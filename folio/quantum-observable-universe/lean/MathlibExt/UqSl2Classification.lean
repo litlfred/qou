@@ -117,6 +117,11 @@ def kOp (j : ℕ) : Module.End R M := p ^ j • ρ.k - (q : R) ^ j • ρ.kinv
 lemma e_kOp_of_e (x : M) (hx : ρ.e x = 0) (j : ℕ) : ρ.e (ρ.kOp j x) = 0 := by
   simp [kOp, e_k_apply, e_kinv_apply, hx]
 
+lemma kOp_eigen {x : M} {a b : R} (hk : ρ.k x = a • x) (hki : ρ.kinv x = b • x) (j : ℕ) :
+    ρ.kOp j x = (p ^ j * a - (q : R) ^ j * b) • x := by
+  rw [kOp, LinearMap.sub_apply, LinearMap.smul_apply, LinearMap.smul_apply, hk, hki, smul_smul,
+    smul_smul, sub_smul]
+
 /-- For `e x = 0`: `(q − q⁻¹) e f^{l+1} x = [l+1] f^l A_l x`. -/
 lemma e_f_pow_succ (x : M) (hx : ρ.e x = 0) (l : ℕ) :
     ((q : R) - p) • ρ.e ((ρ.f ^ (l + 1)) x) = qInt q (l + 1) • (ρ.f ^ l) (ρ.kOp l x) := by
@@ -171,7 +176,22 @@ lemma kPoly_eigen {x : M} {a b : R} (hk : ρ.k x = a • x) (hki : ρ.kinv x = b
       LinearMap.smul_apply, hk, hki, smul_smul, smul_smul, ← sub_smul, map_smul, ih, smul_smul,
       kPolyC, mul_comm]
 
+/-- A submodule stable under `e`, `f`, `k` and `k⁻¹`. -/
+def Stable (S : Submodule R M) : Prop :=
+  ∀ x ∈ S, ρ.e x ∈ S ∧ ρ.f x ∈ S ∧ ρ.k x ∈ S ∧ ρ.kinv x ∈ S
+
+/-- A simple module: nonzero, with `⊥` and `⊤` its only stable submodules. -/
+def IsSimple : Prop :=
+  Nontrivial M ∧ ∀ S : Submodule R M, ρ.Stable S → S = ⊥ ∨ S = ⊤
+
 end QRep
+
+lemma QIntertwines.kinv {N : Type*} [AddCommGroup N] [Module R N] {ρ : QRep q M} {σ : QRep q N}
+    {φ : M →ₗ[R] N} (h : QIntertwines ρ σ φ) : φ ∘ₗ ρ.kinv = σ.kinv ∘ₗ φ := by
+  refine LinearMap.ext fun x => ?_
+  have := LinearMap.congr_fun h.k (ρ.kinv x)
+  simp only [LinearMap.comp_apply, QRep.k_kinv_apply] at this ⊢
+  rw [← σ.kinv_k_apply (φ (ρ.kinv x)), ← this]
 
 /-! ### Over a field, `q` not a root of unity -/
 
@@ -247,6 +267,301 @@ theorem QRep.isNilpotent_e (ρ : QRep q W) : IsNilpotent ρ.e := by
   simp [D] at this
 
 theorem QRep.isNilpotent_f (ρ : QRep q W) : IsNilpotent ρ.f := ρ.symm.isNilpotent_e hq
+
+omit hq in
+lemma kPolyC_ne_zero {a b : 𝕜} (r : ℕ) (h : ∀ j < r, p ^ j * a - (q : 𝕜) ^ j * b ≠ 0) :
+    kPolyC q a b r ≠ 0 := by
+  induction r with
+  | zero => simp [kPolyC]
+  | succ r ih => exact mul_ne_zero (ih fun j hj => h j (by omega)) (h r (by omega))
+
+namespace QRep
+
+variable (ρ : QRep q W)
+
+/-- A nonzero vector of an `e`-stable subspace has a nonzero multiple `eʲ x` killed by `e`. -/
+lemma exists_ker_e_mem (S : Submodule 𝕜 W) (hS : ∀ x ∈ S, ρ.e x ∈ S) {x : W} (hx : x ∈ S)
+    (hx0 : x ≠ 0) : ∃ y ∈ S, y ≠ 0 ∧ ρ.e y = 0 := by
+  classical
+  obtain ⟨n, hn⟩ := ρ.isNilpotent_e hq
+  have hex : ∃ k, (ρ.e ^ k) x = 0 := ⟨n, by simp [hn]⟩
+  have hk0 : Nat.find hex ≠ 0 := by
+    intro h; have := Nat.find_spec hex; rw [h] at this; exact hx0 (by simpa using this)
+  have hmem : ∀ j, (ρ.e ^ j) x ∈ S := by
+    intro j; induction j with
+    | zero => simpa using hx
+    | succ j ih => rw [pow_succ', Module.End.mul_apply]; exact hS _ ih
+  refine ⟨(ρ.e ^ (Nat.find hex - 1)) x, hmem _, Nat.find_min hex (by omega), ?_⟩
+  rw [← Module.End.mul_apply, ← pow_succ', Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.mpr hk0)]
+  exact Nat.find_spec hex
+
+/-- Every nonzero finite-dimensional module has a highest-weight vector, of weight `ε qⁿ` with
+`ε = ±1` and `n ∈ ℕ` [kassel1995, Prop. VI.3.3]. -/
+theorem exists_highest_weight [Nontrivial W] :
+    ∃ w : W, ∃ n : ℕ, ∃ ε : 𝕜, (ε = 1 ∨ ε = -1) ∧ w ≠ 0 ∧ ρ.e w = 0 ∧
+      ρ.k w = (ε * (q : 𝕜) ^ n) • w := by
+  obtain ⟨x0, hx0⟩ := exists_ne (0 : W)
+  obtain ⟨x, -, hx, hex⟩ := ρ.exists_ker_e_mem hq ⊤ (fun _ _ => trivial) trivial hx0
+  obtain ⟨m, hm⟩ := ρ.isNilpotent_f hq
+  have h1 := ρ.e_pow_f_pow m x hex
+  rw [hm, LinearMap.zero_apply, map_zero, smul_zero, eq_comm, smul_eq_zero] at h1
+  have hP := h1.resolve_left (qFact_ne_zero hq m)
+  obtain ⟨j, -, y, hy, hey, hAy⟩ := ρ.exists_eigen_of_kPoly m x hx hex hP
+  have h2 := congrArg ρ.k hAy
+  simp only [kOp, LinearMap.sub_apply, LinearMap.smul_apply, map_sub, map_smul, k_kinv_apply,
+    map_zero] at h2
+  have hqj : (q : 𝕜) ^ j * p ^ j = 1 := by rw [← mul_pow, q.mul_inv, one_pow]
+  have hkk : ρ.k (ρ.k y) = ((q : 𝕜) ^ j * (q : 𝕜) ^ j) • y := by
+    linear_combination (norm := module) ((q : 𝕜) ^ j) • h2 - hqj • ρ.k (ρ.k y)
+  by_cases hz : ρ.k y + (q : 𝕜) ^ j • y = 0
+  · refine ⟨y, j, -1, Or.inr rfl, hy, hey, ?_⟩
+    linear_combination (norm := module) hz
+  · refine ⟨ρ.k y + (q : 𝕜) ^ j • y, j, 1, Or.inl rfl, hz, ?_, ?_⟩
+    · simp [e_k_apply, hey]
+    · rw [map_add, map_smul, hkk]
+      module
+
+variable {ρ}
+
+omit hq [FiniteDimensional 𝕜 W] in
+lemma kinv_of_k {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) :
+    ρ.kinv w = (ε * p ^ n) • w := by
+  have h0 : (ε * (q : 𝕜) ^ n) • ρ.kinv w = w := by rw [← map_smul, ← hk, kinv_k_apply]
+  have hpq : p ^ n * (q : 𝕜) ^ n = 1 := by rw [← mul_pow, q.inv_mul, one_pow]
+  linear_combination (norm := module) (ε * p ^ n) • h0 - (hε + ε * ε * hpq) • ρ.kinv w
+
+theorem f_pow_succ_eq_zero {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (he : ρ.e w = 0)
+    (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) : (ρ.f ^ (n + 1)) w = 0 := by
+  have hki := kinv_of_k hε hk
+  set x := (ρ.f ^ (n + 1)) w with hxdef
+  have hex : ρ.e x = 0 := by
+    have h := ρ.e_f_pow_succ w he n
+    rw [ρ.kOp_eigen hk hki, map_smul, smul_smul] at h
+    have hc : qInt q (n + 1) * (p ^ n * (ε * (q : 𝕜) ^ n) - (q : 𝕜) ^ n * (ε * p ^ n)) = 0 := by
+      ring
+    rw [hc, zero_smul, smul_eq_zero] at h
+    exact h.resolve_left (sub_inv_ne_zero hq)
+  have hkx : ρ.k x = (p ^ (2 * (n + 1)) * (ε * (q : 𝕜) ^ n)) • x := by
+    rw [hxdef, k_f_pow_apply, hk, map_smul, smul_smul]
+  have hkix : ρ.kinv x = ((q : 𝕜) ^ (2 * (n + 1)) * (ε * p ^ n)) • x := by
+    rw [hxdef, kinv_f_pow_apply, hki, map_smul, smul_smul]
+  obtain ⟨m, hm⟩ := ρ.isNilpotent_f hq
+  have h1 := ρ.e_pow_f_pow m x hex
+  rw [hm, LinearMap.zero_apply, map_zero, smul_zero, ρ.kPoly_eigen hkx hkix, smul_smul,
+    eq_comm, smul_eq_zero] at h1
+  refine h1.resolve_left (mul_ne_zero (qFact_ne_zero hq m) (kPolyC_ne_zero m fun j _ => ?_))
+  have hε0 : ε ≠ 0 := by rintro rfl; simp at hε
+  have : p ^ j * (p ^ (2 * (n + 1)) * (ε * (q : 𝕜) ^ n)) -
+      (q : 𝕜) ^ j * ((q : 𝕜) ^ (2 * (n + 1)) * (ε * p ^ n)) =
+      ε * (p ^ (j + 2 * (n + 1)) * (q : 𝕜) ^ n - (q : 𝕜) ^ (j + 2 * (n + 1)) * p ^ n) := by ring
+  rw [this]
+  exact mul_ne_zero hε0 (sub_ne_zero.mpr (cross_ne hq (by omega)))
+
+
+omit hq [FiniteDimensional 𝕜 W] in
+lemma e_f_pow_succ_hw {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (he : ρ.e w = 0)
+    (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) (l : ℕ) :
+    ((q : 𝕜) - p) • ρ.e ((ρ.f ^ (l + 1)) w) =
+      (qInt q (l + 1) * (ε * (p ^ l * (q : 𝕜) ^ n - (q : 𝕜) ^ l * p ^ n))) • (ρ.f ^ l) w := by
+  rw [ρ.e_f_pow_succ w he l, ρ.kOp_eigen hk (kinv_of_k hε hk), map_smul, smul_smul]
+  congr 1; ring
+
+omit [FiniteDimensional 𝕜 W] in
+lemma f_pow_ne_zero {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (hw : w ≠ 0) (he : ρ.e w = 0)
+    (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) : ∀ l, l ≤ n → (ρ.f ^ l) w ≠ 0 := by
+  have hε0 : ε ≠ 0 := by rintro rfl; simp at hε
+  intro l
+  induction l with
+  | zero => intro _; simpa using hw
+  | succ l ih =>
+    intro hl h0
+    have h := e_f_pow_succ_hw hε he hk l
+    rw [h0, map_zero, smul_zero, eq_comm, smul_eq_zero] at h
+    refine ih (by omega) (h.resolve_left ?_)
+    exact mul_ne_zero (qInt_ne_zero hq (by omega))
+      (mul_ne_zero hε0 (sub_ne_zero.mpr (cross_ne hq (by omega))))
+
+omit hq [FiniteDimensional 𝕜 W] in
+variable (ρ) in
+/-- `v_l ↦ f^l w / [l]!`, the map `V_{ε,n} → W` generated by `w`. -/
+noncomputable def hwMap (w : W) (n : ℕ) : (Fin (n + 1) → 𝕜) →ₗ[𝕜] W :=
+  Fintype.linearCombination 𝕜 fun l : Fin (n + 1) => (qFact q l.val)⁻¹ • (ρ.f ^ l.val) w
+
+omit hq [FiniteDimensional 𝕜 W] in
+lemma hwMap_single (w : W) (n : ℕ) (l : Fin (n + 1)) :
+    ρ.hwMap w n (Pi.single l 1) = (qFact q l.val)⁻¹ • (ρ.f ^ l.val) w := by
+  simp [hwMap, Fintype.linearCombination_apply_single]
+
+/-- A highest-weight vector `w` of weight `ε qⁿ` generates a map of modules `V_{ε,n} → W`. -/
+theorem hwMap_intertwines {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (he : ρ.e w = 0)
+    (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) : QIntertwines (V q n hε) ρ (ρ.hwMap w n) := by
+  have hf := f_pow_succ_eq_zero hq hε he hk
+  have hpq : ∀ i : ℕ, p ^ i * (q : 𝕜) ^ i = 1 := fun i => by rw [← mul_pow, q.inv_mul, one_pow]
+  refine ⟨?_, ?_, ?_⟩ <;> refine (Pi.basisFun 𝕜 (Fin (n + 1))).ext fun i => ?_ <;>
+    simp only [Pi.basisFun_apply, LinearMap.comp_apply, V_e, V_f, V_k]
+  · rw [eV_single]
+    split_ifs with hi
+    · obtain ⟨i, hin⟩ := i
+      obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by simp at hi; omega⟩
+      rw [map_smul, hwMap_single, hwMap_single, map_smul]
+      simp only [Nat.add_sub_cancel]
+      have hne := sub_inv_ne_zero hq
+      have hE := e_f_pow_succ_hw hε he hk j
+      have hE' : ρ.e ((ρ.f ^ (j + 1)) w) =
+          (((q : 𝕜) - p)⁻¹ * (qInt q (j + 1) * (ε * (p ^ j * (q : 𝕜) ^ n - (q : 𝕜) ^ j * p ^ n)))) •
+            (ρ.f ^ j) w := by
+        rw [← smul_smul, ← hE, smul_smul, inv_mul_cancel₀ hne, one_smul]
+      rw [hE', smul_smul, smul_smul]
+      congr 1
+      obtain ⟨m, rfl⟩ : ∃ m, n = j + 1 + m := ⟨n - (j + 1), by omega⟩
+      have hm : j + 1 + m - (j + 1) + 1 = m + 1 := by omega
+      have hc : p ^ j * (q : 𝕜) ^ (j + 1 + m) - (q : 𝕜) ^ j * p ^ (j + 1 + m) =
+          ((q : 𝕜) - p) * qInt q (m + 1) := by
+        rw [sub_mul_qInt, show j + 1 + m = j + (m + 1) by omega, pow_add, pow_add]
+        linear_combination ((q : 𝕜) ^ (m + 1) - p ^ (m + 1)) * hpq j
+      rw [hm, hc, qFact]
+      have h1 : (qInt q (j + 1))⁻¹ * qInt q (j + 1) = 1 :=
+        inv_mul_cancel₀ (qInt_ne_zero hq (by omega))
+      have h2 : ((q : 𝕜) - p)⁻¹ * ((q : 𝕜) - p) = 1 := inv_mul_cancel₀ hne
+      rw [mul_inv]
+      linear_combination -(ε * qInt q (m + 1) * (qFact q j)⁻¹ * ((q : 𝕜) - p)⁻¹ *
+        ((q : 𝕜) - p)) * h1 - (ε * qInt q (m + 1) * (qFact q j)⁻¹) * h2
+    · obtain ⟨i, hin⟩ := i
+      have : i = 0 := by simp at hi; omega
+      subst this
+      simp [hwMap_single, he]
+  · rw [fV_single]
+    split_ifs with hi
+    · rw [map_smul, hwMap_single, hwMap_single, map_smul, smul_smul, ← Module.End.mul_apply,
+        ← pow_succ']
+      congr 1
+      simp only [qFact, mul_inv]
+      rw [← mul_assoc, mul_inv_cancel₀ (qInt_ne_zero hq (by omega)), one_mul]
+    · have : i.val = n := by omega
+      rw [map_zero, hwMap_single, map_smul, ← Module.End.mul_apply, ← pow_succ', this, hf,
+        smul_zero]
+  · rw [kV_single, map_smul, hwMap_single, map_smul, k_f_pow_apply, hk, map_smul, smul_smul,
+      smul_smul, smul_smul]
+    congr 1
+    obtain ⟨i, hin⟩ := i
+    obtain ⟨m, rfl⟩ : ∃ m, n = i + m := ⟨n - i, by omega⟩
+    simp only [Nat.add_sub_cancel_left]
+    rw [pow_add]
+    linear_combination (-(ε * (q : 𝕜) ^ m * p ^ i * (qFact q i)⁻¹)) * hpq i
+
+omit [FiniteDimensional 𝕜 W] in
+lemma pinv_pow_ne_pow {a b : ℕ} (hab : a ≠ b) : p ^ a ≠ p ^ b := by
+  intro h
+  apply pow_ne_pow hq (Ne.symm hab)
+  have ha : (q : 𝕜) ^ a * p ^ a = 1 := by rw [← mul_pow, q.mul_inv, one_pow]
+  have hb : (q : 𝕜) ^ b * p ^ b = 1 := by rw [← mul_pow, q.mul_inv, one_pow]
+  linear_combination ((q : 𝕜) ^ a * (q : 𝕜) ^ b) * h - (q : 𝕜) ^ b * ha + (q : 𝕜) ^ a * hb
+
+omit [FiniteDimensional 𝕜 W] in
+/-- The map `V_{ε,n} → W` generated by a highest-weight vector is injective. -/
+theorem hwMap_injective {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (hw : w ≠ 0)
+    (he : ρ.e w = 0) (hk : ρ.k w = (ε * (q : 𝕜) ^ n) • w) : Function.Injective (ρ.hwMap w n) := by
+  classical
+  have hε0 : ε ≠ 0 := by rintro rfl; simp at hε
+  rw [← LinearMap.ker_eq_bot, Submodule.eq_bot_iff]
+  intro c hc
+  rw [LinearMap.mem_ker, hwMap, Fintype.linearCombination_apply] at hc
+  funext l
+  have h0 := Sl2Mod.eq_zero_of_sum_eigen ρ.k
+    (fun l : Fin (n + 1) => p ^ (2 * l.val) * (ε * (q : 𝕜) ^ n)) Finset.univ
+    (fun a _ b _ hab => by
+      refine Ne.isUnit ?_
+      rw [← sub_mul]
+      exact mul_ne_zero (sub_ne_zero.mpr (pinv_pow_ne_pow hq fun h => hab (Fin.ext (by omega))))
+        (mul_ne_zero hε0 (pow_ne_zero _ q.ne_zero)))
+    (fun l => c l • (qFact q l.val)⁻¹ • (ρ.f ^ l.val) w)
+    (fun l _ => by
+      simp only [map_smul, k_f_pow_apply, hk, smul_smul]
+      congr 1; ring)
+    hc l (Finset.mem_univ _)
+  rw [smul_eq_zero, smul_eq_zero] at h0
+  rcases h0 with h0 | h0 | h0
+  · exact h0
+  · exact absurd h0 (inv_ne_zero (qFact_ne_zero hq _))
+  · exact absurd h0 (f_pow_ne_zero hq hε hw he hk l (by omega))
+
+omit hq [FiniteDimensional 𝕜 W] in
+lemma hwMap_mem {S : Submodule 𝕜 W} (hS : ρ.Stable S) {w : W} (hw : w ∈ S) (n : ℕ)
+    (c : Fin (n + 1) → 𝕜) : ρ.hwMap w n c ∈ S := by
+  rw [hwMap, Fintype.linearCombination_apply]
+  refine Submodule.sum_mem _ fun l _ => S.smul_mem _ (S.smul_mem _ ?_)
+  induction l.val with
+  | zero => simpa using hw
+  | succ j ih => rw [pow_succ', Module.End.mul_apply]; exact (hS _ ih).2.1
+
+variable (ρ)
+
+/-- **Classification for `q` not a root of unity** [kassel1995, Th. VI.3.5]: a simple
+finite-dimensional `U_q(sl₂)`-module is isomorphic to `V_{ε,n}` with `ε = ±1` and `n + 1` its
+dimension. -/
+theorem exists_iso_of_isSimple (hs : ρ.IsSimple) :
+    ∃ n : ℕ, ∃ ε : 𝕜, ∃ hε : ε * ε = 1, (ε = 1 ∨ ε = -1) ∧ Module.finrank 𝕜 W = n + 1 ∧
+      ∃ φ : (Fin (n + 1) → 𝕜) ≃ₗ[𝕜] W, QIntertwines (V q n hε) ρ φ.toLinearMap := by
+  haveI := hs.1
+  obtain ⟨w, n, ε, hε1, hw, he, hk⟩ := ρ.exists_highest_weight hq
+  have hε : ε * ε = 1 := by rcases hε1 with rfl | rfl <;> norm_num
+  have hint := hwMap_intertwines hq hε he hk
+  have hinj := hwMap_injective hq hε hw he hk
+  have hrange : LinearMap.range (ρ.hwMap w n) = ⊤ := by
+    refine (hs.2 _ ?_).resolve_left ?_
+    · rintro _ ⟨c, rfl⟩
+      exact ⟨⟨_, LinearMap.congr_fun hint.e c⟩, ⟨_, LinearMap.congr_fun hint.f c⟩,
+        ⟨_, LinearMap.congr_fun hint.k c⟩, ⟨_, LinearMap.congr_fun hint.kinv c⟩⟩
+    · intro h0
+      have : ρ.hwMap w n (Pi.single 0 1) ∈ LinearMap.range (ρ.hwMap w n) := ⟨_, rfl⟩
+      rw [h0, Submodule.mem_bot, hwMap_single] at this
+      simp [qFact] at this
+      exact hw this
+  let φ := LinearEquiv.ofBijective (ρ.hwMap w n) ⟨hinj, LinearMap.range_eq_top.mp hrange⟩
+  refine ⟨n, ε, hε, hε1, ?_, φ, hint⟩
+  rw [← φ.finrank_eq, Module.finrank_fin_fun]
+
+end QRep
+
+omit [FiniteDimensional 𝕜 W] in
+/-- Each `V_{ε,n}` is simple [kassel1995, Th. VI.3.5]. -/
+theorem isSimple_V (n : ℕ) {ε : 𝕜} (hε : ε * ε = 1) : (V q n hε).IsSimple := by
+  classical
+  have hε0 : ε ≠ 0 := by rintro rfl; simp at hε
+  refine ⟨inferInstance, fun S hS => or_iff_not_imp_left.mpr fun hne => ?_⟩
+  obtain ⟨x, hx, hx0⟩ := Submodule.exists_mem_ne_zero_of_ne_bot hne
+  obtain ⟨y, hy, hy0, hey⟩ :=
+    (V q n hε).exists_ker_e_mem hq S (fun z hz => (hS z hz).1) hx hx0
+  have hyi : ∀ i : Fin (n + 1), 0 < i.val → y i = 0 := by
+    intro i hi
+    have := congrFun hey ⟨i.val - 1, by omega⟩
+    rw [V_e, eV_apply, dif_pos (show i.val - 1 < n by omega)] at this
+    simp only [Pi.zero_apply, mul_eq_zero] at this
+    rcases this with (h | h) | h
+    · exact absurd h hε0
+    · exact absurd h (qInt_ne_zero hq (by omega))
+    · simpa [Nat.sub_add_cancel hi] using h
+  have hy_eq : y = y 0 • (Pi.single 0 1 : Fin (n + 1) → 𝕜) := by
+    funext i
+    by_cases hi : i = 0
+    · subst hi; simp
+    · simp [hi, hyi i (Nat.pos_of_ne_zero (fun h => hi (Fin.ext h)))]
+  have hy00 : y 0 ≠ 0 := by intro h; apply hy0; rw [hy_eq, h, zero_smul]
+  have hv0 : (Pi.single 0 1 : Fin (n + 1) → 𝕜) ∈ S := by
+    have h1 : (y 0)⁻¹ • y = Pi.single 0 1 := by
+      rw [congrArg ((y 0)⁻¹ • ·) hy_eq, smul_smul, inv_mul_cancel₀ hy00, one_smul]
+    rw [← h1]; exact S.smul_mem _ hy
+  have he0 : (V q n hε).e (Pi.single 0 1) = 0 := by
+    rw [V_e, eV_single]; simp
+  have hk0 : (V q n hε).k (Pi.single 0 1) =
+      (ε * (q : 𝕜) ^ n) • (Pi.single 0 1 : Fin (n + 1) → 𝕜) := by
+    rw [V_k, kV_single]; simp
+  have hinj := (V q n hε).hwMap_injective hq hε (by simp [funext_iff, Pi.single_apply]) he0 hk0
+  have hsurj := LinearMap.injective_iff_surjective.mp hinj
+  rw [eq_top_iff]
+  intro z _
+  obtain ⟨c, rfl⟩ := hsurj z
+  exact (V q n hε).hwMap_mem hS hv0 n c
 
 end Field
 

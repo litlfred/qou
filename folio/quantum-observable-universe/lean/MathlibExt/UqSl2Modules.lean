@@ -140,6 +140,33 @@ lemma eV_apply (v : Fin (n + 1) → R) (i : Fin (n + 1)) :
       else 0 := by
   unfold eV; split_ifs <;> simp [*]
 
+lemma kV_single (i : Fin (n + 1)) :
+    kV q ε n (Pi.single i 1) = (ε * (q : R) ^ (n - i.val) * ((q⁻¹ : Rˣ) : R) ^ i.val) •
+      (Pi.single i 1 : Fin (n + 1) → R) := by
+  funext j
+  simp only [kV_apply, Pi.single_apply, Pi.smul_apply, smul_eq_mul]
+  split_ifs with h <;> simp [h]
+
+lemma fV_single (i : Fin (n + 1)) :
+    fV q n (Pi.single i 1) =
+      if h : i.val < n then qInt q (i.val + 1) •
+        (Pi.single ⟨i.val + 1, by omega⟩ 1 : Fin (n + 1) → R) else 0 := by
+  funext j
+  obtain ⟨i, hi⟩ := i; obtain ⟨j, hj⟩ := j
+  simp only [fV_apply, dite_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, Pi.single_apply,
+    Fin.mk.injEq]
+  split_ifs <;> simp_all <;> omega
+
+lemma eV_single (i : Fin (n + 1)) :
+    eV q ε n (Pi.single i 1) =
+      if h : 0 < i.val then (ε * qInt q (n - i.val + 1)) •
+        (Pi.single ⟨i.val - 1, by omega⟩ 1 : Fin (n + 1) → R) else 0 := by
+  funext j
+  obtain ⟨i, hi⟩ := i; obtain ⟨j, hj⟩ := j
+  simp only [eV_apply, dite_apply, Pi.smul_apply, smul_eq_mul, Pi.zero_apply, Pi.single_apply,
+    Fin.mk.injEq]
+  split_ifs <;> simp_all <;> first | omega | (congr 2; omega)
+
 variable {ε}
 
 /-- The module `V_{ε,n}` of [kassel1995, Th. VI.3.5], for `ε² = 1`. -/
@@ -216,6 +243,11 @@ def V (hε : ε * ε = 1) : QRep q (Fin (n + 1) → R) where
     · obtain rfl : i = 0 := by omega
       obtain rfl : n = 0 := by omega
       simp
+
+@[simp] lemma V_e (hε : ε * ε = 1) : (V q n hε).e = eV q ε n := rfl
+@[simp] lemma V_f (hε : ε * ε = 1) : (V q n hε).f = fV q n := rfl
+@[simp] lemma V_k (hε : ε * ε = 1) : (V q n hε).k = kV q ε n := rfl
+@[simp] lemma V_kinv (hε : ε * ε = 1) : (V q n hε).kinv = kinvV q ε n := rfl
 
 end V
 
