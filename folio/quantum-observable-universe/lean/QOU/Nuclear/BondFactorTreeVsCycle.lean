@@ -19,7 +19,7 @@ The proposition's three parts, bundled so the block's `lean.ref` covers all of i
    (`BondShareCycleLength.tr_close_cycle_length_q`), and `q⁴ · zinv = z` at the corpus
    parameter.
 
-`defect_ne_zero_of_pos` gives the real case: over an ordered field with `q > 0` the hypotheses
+`defect_ne_zero_of_pos` gives the real case: over an ordered commutative ring with `q > 0` the hypotheses
 of (2) hold. Ring-first, no division.
 -/
 
@@ -67,11 +67,26 @@ theorem bond_factor_tree_vs_cycle_statement (T : MarkovTrace R A) {q qi : R}
     fun hbt h hq hh => ⟨tr_close_cycle_length_q T hq hqqi hh, fun hz => corpus_zinv_ratio hqqi hz ?_⟩⟩
   rw [T.markovParam_inv_eq_sub 0 h (hq 0), hh]
 
-/-- **The real case.** Over an ordered field with `q > 0`, the hypotheses `q ≠ 0` and
-`q⁴ + q² + 1 ≠ 0` of part (2) hold, so the corpus defect is nonzero. -/
-theorem defect_ne_zero_of_pos {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- **The real case.** Over an ordered commutative ring with `q > 0`, the corpus defect is
+nonzero (indeed `z > 0` and `(z − q)(z + qi) < 0`). Ring-first: no field, no division. -/
+theorem defect_ne_zero_of_pos {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {q qi z : K} (hqqi : q * qi = 1) (hz : (q ^ 2 + 1) * z = q ^ 3) (hq : 0 < q) :
-    -(z * ((z - q) * (z + qi))) ≠ 0 :=
-  corpus_defect_ne_zero hqqi hz hq.ne' (by positivity)
+    -(z * ((z - q) * (z + qi))) ≠ 0 := by
+  have hid := close_cycle_defect_corpus hqqi hz
+  have hP : 0 < q ^ 2 + 1 := by positivity
+  have hzpos : 0 < z := by
+    by_contra hle
+    push_neg at hle
+    have : (q ^ 2 + 1) * z ≤ 0 := mul_nonpos_of_nonneg_of_nonpos hP.le hle
+    have : 0 < q ^ 3 := by positivity
+    linarith
+  have hX : (z - q) * (z + qi) < 0 := by
+    by_contra hge
+    push_neg at hge
+    have h1 : 0 ≤ (q ^ 2 + 1) ^ 2 * q * ((z - q) * (z + qi)) := by positivity
+    have h2 : 0 < q * (q ^ 4 + q ^ 2 + 1) := by positivity
+    linarith
+  have : z * ((z - q) * (z + qi)) < 0 := mul_neg_of_pos_of_neg hzpos hX
+  linarith
 
 end QOU.Nuclear.BondFactorTreeVsCycle
