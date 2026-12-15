@@ -111,3 +111,16 @@ What is **cited, not formalised**:
 - the Lieb–Simon monotonicity.
 
 The numerical side of each certificate is the exact-rational Python, which the nonexact-compute ratchet now reports clean. The C3 lower bounds pick their trial vectors by exact inverse iteration, with no mpmath precision setting.
+
+## C4, step 1: finer grid (2026-12-15)
+I halved the C2 spacing on [6/5, 4] to 1/2000 and set it to 1/400 on [4, 6]. That gives 6963 proved points; the certificate still fails at R = 40. The largest envelope gap in the well [3/2, 7/2] fell from 2.1 × 10⁻⁷ to 5.3 × 10⁻⁸ E_h. The second-order scaling predicts a factor of 4, and that is what we got. I then reran C3 on the finer grid. All assertions still pass, and every level is now 1.1–1.2 × 10⁻⁸ E_h wide, down from 4.8 × 10⁻⁸. The previous coarse-grid proofs are superseded; the current witness and `c3-levels.json` hold the fine-grid ones.
+
+| Observable (BO, proved) | interval (cm⁻¹) | width |
+|---|---|---|
+| D₀ | [21375.92856, 21375.93125] | 0.0027 |
+| ΔG₁/₂ | [2192.01866, 2192.02393] | 0.0053 |
+| G₂ − G₀ | [4256.70726, 4256.71245] | 0.0052 |
+| N = 1 rotational | [58.26253, 58.26789] | 0.0054 |
+| N = 2 rotational | [174.32828, 174.33363] | 0.0053 |
+
+Born–Oppenheimer is now proved to be off from the measured fundamental by between 0.8920 and 0.8973 cm⁻¹.
