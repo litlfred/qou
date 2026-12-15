@@ -2,13 +2,13 @@
 # qou-ekga
 $schema: bean/1.0.0
 title: 'GAP: 8 vacuous existentials, hidden by an ASCII-only detector — one claims to discharge an axiomatic class'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-05T08:33:27Z
-updated_at: 2026-12-15T06:20:00Z
+updated_at: 2026-12-15T07:50:00Z
 parent: qou-5vkl
 ---
 
@@ -289,3 +289,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 batch 1 (owner card "Fix all 30 in batches now")
 
 PR #14575 (issue #14574) restates `gram_determinant_plancherel_ratio` as the Prop `GramPlancherelRatioConjecture`; old file in fsh-guts/retired-lean/vacuous-batch1/. `scripts/lean-vacuous-existential-audit.py` now reports 0. Complete this bean when #14575 merges.
+
+## 2026-12-15 merged
+
+#14575 merged (90fa964061). `scripts/lean-vacuous-existential-audit.py` reports 0. Completed.
