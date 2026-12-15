@@ -1,14 +1,13 @@
 ---
 # qou-3qla
-$schema: bean/1.0.0
 title: 'Resurgence arc: 45 of 73 audits are convention-C-conditional and none says so; the Borel singularity and the Bring saddle are never connected'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T09:11:28Z
-updated_at: 2026-12-15T12:15:58Z
+updated_at: 2026-12-15T12:53:50Z
 parent: qou-frzo
 ---
 
@@ -180,3 +179,6 @@ Verdict: **APPLIES, unaffected.** This bean is about labelling 45 audits as conv
 ## 2026-12-15 — re-checked under convention D (PR #14606, issue #14605)
 
 The 45 banners from qou-h6o3 each gain one verdict line; docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md lists them. Basis: the D-frame Q_beta row is a rational function of q (DFrameCkLadderExact, PR #11616), so its ladder converges and has no Borel singularity, Stokes constant or alien derivative. Verdicts: 14 superseded in both frames (bar-odd D-ladder), 20 knot-side results stand with their Q_beta use void, 7 never ladder-dependent, 4 stay C-conditional. Recommendation 3 of the bean (re-status picard-lefschetz-plan.md) is not part of this PR. Complete this bean when #14606 merges.
+
+## 2026-12-15 — completed
+PR #14606 merged (head 7e601cf1ec). Every one of the 45 banners now carries its convention-D verdict; docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md is on main.
