@@ -472,6 +472,8 @@ import MathlibExt.SeparatedHeight
 import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
+import MathlibExt.Sl2ClebschGordan
+import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
 import MathlibExt.StackGerbeCentralExtensionTheorem417
