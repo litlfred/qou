@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ozvb",
+  "dcterms:title": "Excise pyhecke.constants float64: alpha_EM CS-tower + E_HARTREE (rounded 511000.0) -> mp-derived with back-compat float aliases",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:06:29Z",
+  "dcterms:modified": "2026-08-30T03:15:40Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ozvb--excise-pyheckeconstants-float64-alpha-em-cs-tower.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-my68",
+  "dcterms:title": "Infra: GS-filtration ↔ cyclotomic-projection identification (b3ix residual same_element)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T17:48:54Z",
+  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-my68--infra-gs-filtration-cyclotomic-projection-identifi.md"
+  },
+  "dcterms:description": "N1 (polynomial-shadow injectivity) attempted: rootsOfUnity_infinite via primitive-root order-uniqueness — blocked in sandbox on Complex.isPrimitiveRoot_exp (not in cached imports; needs Mathlib.RingTheory.RootsOfUnity.Complex build). poly_eq_of_eval_eq_on_rootsOfUnity then follows from Polynomial.eq_of_infinite_eval_eq + Set.Infinite.mono. Do in full-build session alongside the meromorphic clone. Plan: docs/workplans/2026-07-18-alien-habiro-hard-infra-execution-plan.md §2 (N1 first — days-scale, discharges atom instances of HabiroGBSameElement).\n\n\n## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: OPEN.** N1 is done (PolynomialShadowRigidity.lean, sorry-free, via qou-uqen). The target `HabiroGBSameElement` no longer exists in the Lean tree, so re-scope what \"same_element\" this bean should discharge before resuming N2–N4.\n\nEvidence: N1 landed as `qou-uqen` (completed): `folio/.../lean/QOU/BraidKnot/PolynomialShadowRigidity.lean` (`setOf_isRootOfUnity_infinite`, `eq_of_eval_eq_on_rootsOfUnity`, no sorry). However, `HabiroGBSameElement`, the structure N1 was meant to discharge (`docs/workplans/2026-07-18-alien-habiro-hard-infra-execution-plan.md` §2), appears in no `.lean` file in the tree. N2–N4 have not been done.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n## Round 54 Implementation Progress (PR #8250)\n- **Status:** `in-progress` (per no-unilateral-closure policy)\n- **PR:** https://github.com/litlfred/qou/pull/8250 (head `6ee51e358507527bd6866f4cac2f3d6f10b8818b`, Commit 1 `ee378949fa465d0b0bd6d825c653bded4b4ca1c9`)\n- **Lean 4 Module & Theorems:** `QOU/QBeta/MonotoneKernelLockGSFiltrationAndPipelineTolerance.lean` (`cyclotomic_totient_sum_and_shadow_margin`)\n- **80-dps Witness:** `computations/probes/round54-tau-functor-borromean-monotone-gs-pipeline.witness.json` (`scriptHash: de41a1d3c1e1`, `allPassed: true`, `0` raw `float64`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8250, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

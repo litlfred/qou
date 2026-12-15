@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-h4i0",
+  "dcterms:title": "T2: rebase+tidy PR #3934 onto main (no merge without go)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T00:59:29Z",
+  "dcterms:modified": "2026-07-19T01:05:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-h4i0--t2-rebasetidy-pr-3934-onto-main-no-merge-without-g.md"
+  },
+  "dcterms:description": ""
+}

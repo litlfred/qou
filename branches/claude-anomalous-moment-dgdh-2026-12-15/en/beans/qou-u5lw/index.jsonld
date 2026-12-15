@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u5lw",
+  "dcterms:title": "F4 [scope]: #3805 GGM Stokes integer status — what it provides to F1, coordination",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-17T20:47:20Z",
+  "dcterms:modified": "2026-07-17T20:58:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u5lw--f4-scope-3805-ggm-stokes-integer-status-what-it-pr.md"
+  },
+  "dcterms:description": ""
+}

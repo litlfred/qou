@@ -1,0 +1,144 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1103.3475v3",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1103.3475v3#proposition:2.2",
+   "kind": "proposition",
+   "number": "2.2",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.kennellyYDelta",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 57
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennellyYDelta",
+     "description": {
+      "layer": "L2",
+      "text": "Star conductances `(a,b,c)` to triangle conductances `(A,B,C)`:\n`A = bc/(a+b+c)`, `B = ac/(a+b+c)`, `C = ab/(a+b+c)`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.kennellyDeltaY",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 63
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennellyDeltaY",
+     "description": {
+      "layer": "L2",
+      "text": "Triangle conductances `(A,B,C)` to star conductances:\n`a = (AB+AC+BC)/A`, `b = (AB+AC+BC)/B`, `c = (AB+AC+BC)/C`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.kennelly_DeltaY_YDelta",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 76
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennelly_DeltaY_YDelta",
+     "description": {
+      "layer": "L2",
+      "text": "**Lam–Pylyavskyy Prop. 2.2, the parametrisation half: Δ→Y undoes Y→Δ.**"
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 84
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.kennelly_YDelta_DeltaY",
+     "usedBy": []
+    }
+   ],
+   "name": "Y − ∆ transformation",
+   "pages": "4-5",
+   "section": "Electrically-equivalent transformations of networks",
+   "sectionFile": "sections/sec-004-23-electrically-equivalent-transformations-of-ne.md",
+   "block": "prop-sec-004-02",
+   "excerpt": {
+    "text": "(Kennelly.) If A = bc/(a+b+c), B = ac/(a+b+c), C = ab/(a+b+c), equivalently a = (AB+AC+BC)/A, b = (AB+AC+BC)/B, c = (AB+AC+BC)/C, then switching a local part of an electrical network between the Y and Δ configurations of Figure 3 does not change the response matrix of the whole network.",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1103.3475v3#theorem:4.1",
+   "kind": "theorem",
+   "number": "4.1",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.electrical_braid_kks",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 147
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.electrical_braid_kks",
+     "description": {
+      "layer": "L2",
+      "text": "**Lam–Pylyavskyy Thm 4.1(3), written through the KKS map.** The corpus `electrical_braid`\n(nilpotent realisation `e² = f² = 0`, `efe = e`, `fef = f`) with its parameters read off `kksR`:\n`u_e(a) u_f(b) u_e(c) = u_f(R₃) u_e(R₂) u_f(R₁)`, `R = kksR (a,b,c)`."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "6-7",
+   "section": "The electrical Lie group EL2n",
+   "sectionFile": "sections/sec-006-4-the-electrical-lie-group-el2n.md",
+   "block": "thm-sec-006-01",
+   "excerpt": {
+    "text": "In EL_{2n}, u_i(a) = exp(a e_i) satisfy (1) u_i(a)u_i(b) = u_i(a+b); (2) u_i(a)u_j(b) = u_j(b)u_i(a) for |i−j| > 1; (3) u_i(a)u_j(b)u_i(c) = u_j(bc/(a+c+abc)) u_i(a+c+abc) u_j(ab/(a+c+abc)) for |i−j| = 1 (electrical braid relation; proof by the SL_2(R) identity). Remark 4.1: the τ-deformation a+c+τabc interpolates Lusztig's relation (τ = 0) and (3) (τ = 1).",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "source": {
+  "title": "Electrical networks and Lie theory",
+  "reference": "lam-pylyavskyy2015",
+  "authors": [
+   "Thomas Lam",
+   "Pavlo Pylyavskyy"
+  ],
+  "issued": "2015",
+  "container": "Algebra & Number Theory",
+  "url": "https://arxiv.org/abs/1103.3475"
+ }
+}

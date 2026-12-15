@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:categorical-mass-markov</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-categorical-mass-markov",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:categorical-mass-markov",
+  "kind": "proof",
+  "title": "Proof of Categorical mass as Markov trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-categorical-mass-markov",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel"
+  ],
+  "text": "categorical-mass-markov-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-categorical-mass-markov/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:categorical-mass-markov</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-categorical-mass-markov</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:categorical-mass-markov">en/quantum-observable-universe/#prf:categorical-mass-markov</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Categorical mass as Markov trace.</strong> <strong>Proof.</strong> The displayed formula is a definition, so what has to be proved are the facts that make it a sensible one: the quotient <code class="language-math math-inline">A</code> exists and carries a non-degenerate form, <code class="language-math math-inline">\int_A</code> is not a counit, and the quotient is genuinely needed for <code class="language-math math-inline">n \ge 3</code>. Throughout, <code class="language-math math-inline">q</code> is generic: it lies in a field of characteristic zero, is not a root of unity, and <code class="language-math math-inline">q^2 + 1 \neq 0</code>. Then <code class="language-math math-inline">H_n(q)</code> is semisimple, a product of matrix blocks indexed by the partitions <code class="language-math math-inline">\lambda</code> of <code class="language-math math-inline">n</code>, and the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a> is a weighted sum of block traces, <code class="language-math math-inline">\int x = \sum_\lambda w_\lambda \, \chi_\lambda(x)</code>, with Ocneanu weights <code class="language-math math-inline">w_\lambda</code>. Every step below reads off this decomposition.</p>
+<p><em>The radical is an ideal, and <code class="language-math math-inline">A</code> is Frobenius.</em> The trace is cyclic, <code class="language-math math-inline">\int xy = \int yx</code>. If <code class="language-math math-inline">x \in \mathrm{rad}</code> and <code class="language-math math-inline">a, y</code> are arbitrary, then <code class="language-math math-inline">\int (ax) y = \int x (ya) = 0</code> and <code class="language-math math-inline">\int (xa) y = \int x (ay) = 0</code>, so <code class="language-math math-inline">ax</code> and <code class="language-math math-inline">xa</code> lie in <code class="language-math math-inline">\mathrm{rad}</code>. Thus <code class="language-math math-inline">\mathrm{rad}</code> is a two-sided ideal, <code class="language-math math-inline">A</code> is an algebra, and <code class="language-math math-inline">\int</code> descends to <code class="language-math math-inline">\int_A</code> because it vanishes on <code class="language-math math-inline">\mathrm{rad}</code> (take <code class="language-math math-inline">y = 1</code>). Non-degeneracy on <code class="language-math math-inline">A</code> is built in: if <code class="language-math math-inline">\int_A [x][y] = 0</code> for every <code class="language-math math-inline">y</code>, then <code class="language-math math-inline">x \in \mathrm{rad}</code> and <code class="language-math math-inline">[x] = 0</code>.</p>
+<p><em>Which blocks survive.</em> Against the block decomposition, an element pairs to zero with everything exactly when it is supported on blocks with <code class="language-math math-inline">w_\lambda = 0</code>: inside a block with <code class="language-math math-inline">w_\lambda \ne 0</code> the pairing is <code class="language-math math-inline">w_\lambda</code> times the matrix trace form, which is non-degenerate. So <code class="language-math math-inline">\mathrm{rad}</code> is the sum of the blocks with vanishing weight, and <code class="language-math math-inline">A</code> is the product of the others. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the weights are read off Ocneanu's content-product formula. For a shape <code class="language-math math-inline">\lambda</code>,</p>
+<pre><code class="language-math math-display">  w_\lambda \;=\; \frac{\prod_{(i,j) \in \lambda} \bigl(q^{2i}(q^2 - 1 - qz) + q^{2j+1} z\bigr)}{\prod_{(i,j) \in \lambda} \bigl(q^{2h(i,j)} - 1\bigr)},</code></pre>
+<p>with <code class="language-math math-inline">(i, j)</code> the row and column of a cell, counted from <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">h(i,j)</code> its hook length. The denominator is non-zero because <code class="language-math math-inline">q</code> is not a root of unity. At <code class="language-math math-inline">z = q^3/(q^2+1)</code> the factor of the cell <code class="language-math math-inline">(i, j)</code> is</p>
+<pre><code class="language-math math-display">  q^{2i}(q^2 - 1 - qz) + q^{2j+1} z \;=\; \frac{q^{2i}\bigl(q^{2(c+2)} - 1\bigr)}{q^2 + 1}, \qquad c = j - i ,</code></pre>
+<p>since <code class="language-math math-inline">(q^2 - 1)(q^2 + 1) - q^4 = -1</code>. It depends on the cell only through its content <code class="language-math math-inline">c</code> and the power <code class="language-math math-inline">q^{2i}</code>, and, <code class="language-math math-inline">q</code> not being a root of unity, it vanishes exactly when <code class="language-math math-inline">c = -2</code>. The cell <code class="language-math math-inline">(2, 0)</code> has content <code class="language-math math-inline">-2</code>, and it lies in every shape with three or more rows, so all those weights vanish. A shape with at most two rows has <code class="language-math math-inline">i \le 1</code> and <code class="language-math math-inline">j \ge 0</code>, so every cell has <code class="language-math math-inline">c \ge -1</code> and <code class="language-math math-inline">c + 2 \ge 1</code>; no factor vanishes, and <code class="language-math math-inline">w_\lambda \neq 0</code>. Hence <code class="language-math math-inline">\mathrm{rad}</code> is exactly the three-row part and <code class="language-math math-inline">A = \prod_{k} \mathrm{Mat}(S_{(n-k,k)})</code>. For <code class="language-math math-inline">n \ge 3</code> the three-row shape <code class="language-math math-inline">(n-2,1,1)</code> exists, so <code class="language-math math-inline">\mathrm{rad} \ne 0</code> and the pairing on <code class="language-math math-inline">H_n(q)</code> itself is degenerate. This is why the statement passes to the quotient <code class="language-math math-inline">H_n(q)/\mathrm{rad}</code>, which is the Temperley–Lieb algebra.</p>
+<p><em><code class="language-math math-inline">\int_A</code> is not a counit.</em> A bialgebra counit is an algebra homomorphism, so it suffices to show <code class="language-math math-inline">\int_A</code> is not multiplicative. Suppose it were. Then for every <code class="language-math math-inline">x</code> the element <code class="language-math math-inline">x - (\int x)\,1</code> pairs to zero with every <code class="language-math math-inline">b</code>, since <code class="language-math math-inline">\int\bigl((x - \int x)\, b\bigr) = \int x \int b - \int x \int b = 0</code>; by non-degeneracy <code class="language-math math-inline">[x] = (\int x)\,1</code> in <code class="language-math math-inline">A</code>, so <code class="language-math math-inline">A</code> would be one-dimensional. But for <code class="language-math math-inline">n \ge 2</code> the two shapes <code class="language-math math-inline">(n)</code> and <code class="language-math math-inline">(n-1, 1)</code> both have at most two rows, so <code class="language-math math-inline">A</code> has at least two blocks. Concretely, the central idempotent <code class="language-math math-inline">e</code> that is the identity on block <code class="language-math math-inline">(n)</code> and zero on <code class="language-math math-inline">(n-1,1)</code> would have to equal <code class="language-math math-inline">(\int e)\,1</code> on both blocks, forcing <code class="language-math math-inline">\int e = 1</code> and <code class="language-math math-inline">\int e = 0</code> at once. So no algebra homomorphism <code class="language-math math-inline">A \to K</code> equals <code class="language-math math-inline">\int_A</code>. The form <code class="language-math math-inline">\int_A</code> is still the counit of the Frobenius coalgebra built from its own dual basis, but that coalgebra is not part of any bialgebra on <code class="language-math math-inline">A</code>. <code class="language-math math-inline">\square</code></p>
+<p>In summary: non-degeneracy is the descended pairing on the quotient, non-multiplicativity says that no algebra homomorphism equals the quotient trace, and the degenerate element for <code class="language-math math-inline">n \ge 3</code> is the Wedderburn preimage of the unit of the <code class="language-math math-inline">(n-2, 1, 1)</code> block, killed by the pairing because its block contains the cell <code class="language-math math-inline">(2,0)</code> of content <code class="language-math math-inline">-2</code>, so its weight vanishes.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/categorical-mass-markov-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:categorical-mass-markov</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Categorical mass as Markov trace</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-categorical-mass-markov</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/thm-hecke-radical-is-tl-kernel</li></ul></dd>
+<dt>text</dt><dd>categorical-mass-markov-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

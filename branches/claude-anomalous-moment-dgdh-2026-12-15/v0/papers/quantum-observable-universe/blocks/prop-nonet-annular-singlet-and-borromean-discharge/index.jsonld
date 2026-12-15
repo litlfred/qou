@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:nonet-annular-singlet-and-borromean-discharge",
+  "kind": "proposition",
+  "title": "Pre-fibre annular-blob $\\mathrm{U}(1)_A$ meson-nonet dichotomy, first-order multiplicative Borromean propagator scale reduction, $S^{(2,1)}$ central ribbon twist, and annular meridian quadrupole holonomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-meson-octet-decomposition",
+    "papers/quantum-observable-universe/blocks/prop-borromean-decuplet",
+    "papers/quantum-observable-universe/blocks/prop-baryon-octet-decomposition"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-nonet-annular-singlet-and-borromean-discharge"
+  ],
+  "cites": [
+    "references/martin-saleur1994",
+    "references/temperley-lieb1971",
+    "references/gellmann1962",
+    "references/okubo1962",
+    "references/jimbo1986",
+    "references/cottingham1963"
+  ],
+  "tags": [
+    "eightfold-way",
+    "meson-nonet",
+    "annular-temperley-lieb",
+    "ozi-rule",
+    "nucleon-mass-splitting",
+    "jucys-murphy"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.NonetAnnularSingletAndBorromeanDischarge.nonet_annular_singlet_and_borromean_discharge_package",
+  "text": "nonet-annular-singlet-and-borromean-discharge.md",
+  "leanSource": "nonet-annular-singlet-and-borromean-discharge.lean",
+  "provenance": "authored"
+}

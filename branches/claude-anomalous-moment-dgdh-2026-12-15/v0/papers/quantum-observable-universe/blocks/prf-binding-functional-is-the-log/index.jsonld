@@ -1,0 +1,24 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-binding-functional-is-the-log",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:binding-functional-is-the-log",
+  "kind": "proof",
+  "title": "Proof that the logarithmic binding functional is extensive and the linear one is not",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-binding-functional-is-the-log",
+    "papers/quantum-observable-universe/blocks/def-mass-identity",
+    "papers/quantum-observable-universe/blocks/prop-cauchy-log-uniqueness",
+    "papers/quantum-observable-universe/blocks/prop-markov-stabilisation-needs-a-fresh-generator"
+  ],
+  "text": "binding-functional-is-the-log-proof.md",
+  "provenance": "authored"
+}

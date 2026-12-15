@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "b9ra",
+  "dcterms:title": "Audit doc: 5 remaining Delta_lambda-ansatz refutations at correct anchors (NON-Lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-05T12:55:00Z",
+  "dcterms:modified": "2026-07-05T12:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9ms/",
+    "dcterms:identifier": "b9ms",
+    "dcterms:title": "9b binding-side Lean formalization campaign — prove everything tractable around Step 9b"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/b9ra--audit-doc-5-remaining-delta-lambda-ansatz-refutation.md"
+  },
+  "dcterms:description": "Owner directive: refutations do NOT need Lean formalization (audit doc only) unless needed as a lemma for another proof. Document Demazure (H5-7 anchor, NOT deuteron), LP-Plancherel, LP-Frobenius, crystal, augmented-Markov refutations as an audit doc, scope-(a)/(b) disciplined. co-Casimir already Lean sorry-free (DeltaLambdaRefutation.lean) — cite, don't redo.\n\nDONE: docs/audits/2026-07-05-delta-lambda-ansatz-refutations-anchored.md — 5 refutations anchored + scope-disciplined; co-Casimir cross-referenced (already Lean). Non-Lean per owner directive."
+}

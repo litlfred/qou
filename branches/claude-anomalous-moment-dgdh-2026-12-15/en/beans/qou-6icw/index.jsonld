@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6icw",
+  "dcterms:title": "Hyperbolic Volume Independence conjecture (HyperbolicVolumeIndependence.lean)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-12T10:23:09Z",
+  "dcterms:modified": "2026-10-04T15:20:47Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6icw--hyperbolic-volume-independence-conjecture-hyperbol.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-cfxs` (work-plan reorganisation 2026-10-04). Evidence: HyperbolicVolumeIndependence.lean, open number theory [B]\nContent is untouched; only this work item is closed."
+}

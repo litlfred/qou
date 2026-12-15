@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/rozansky1997",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Higher order terms in the Melvin-Morton expansion of the colored Jones polynomial",
+  "dcterms:creator": [
+    "Rozansky, L."
+  ],
+  "dcterms:issued": "1997",
+  "dcterms:isPartOf": "Communications in Mathematical Physics",
+  "bibo:volume": "183",
+  "bibo:issue": "2",
+  "bibo:pages": "291-306",
+  "bibo:doi": "10.1007/bf02506408",
+  "dcterms:identifier": "https://doi.org/10.1007/bf02506408"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xu3c",
+  "dcterms:title": "Excise all Convention C (and internal Convention D label) references from external-reader monograph prose + add voice-leak ratchet",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-24T08:30:14Z",
+  "dcterms:modified": "2026-11-24T11:10:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xu3c--excise-all-convention-c-and-internal-convention-d.md"
+  },
+  "dcterms:description": "Closed post-merge: landed on origin/main in PR #9300 (95448ab43f4)."
+}

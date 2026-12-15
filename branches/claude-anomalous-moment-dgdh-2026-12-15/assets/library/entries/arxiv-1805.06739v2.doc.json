@@ -1,0 +1,3454 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1805.06739v2",
+  "title": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics 1",
+  "variant": "pdf",
+  "pages": 53,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Composition and Clifford algebras",
+      "number": "1",
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-composition-and-clifford-algebras"
+    },
+    {
+      "level": 2,
+      "title": "Normed alternative algebras (R08 Sect.1)",
+      "number": "1.1",
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-11-normed-alternative-algebras-r08-sect1"
+    },
+    {
+      "level": 2,
+      "title": "Relation to Clifford algebras. Classification.",
+      "number": "1.2",
+      "page": 7,
+      "pageLabel": "6",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-12-relation-to-clifford-algebras-classification"
+    },
+    {
+      "level": 2,
+      "title": "Historical note",
+      "number": "1.3",
+      "page": 9,
+      "pageLabel": "8",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-13-historical-note"
+    },
+    {
+      "level": 1,
+      "title": "Octonions. Isometries and automorphisms",
+      "number": "2",
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-2-octonions-isometries-and-automorphisms"
+    },
+    {
+      "level": 2,
+      "title": "Eight dimensional alternative algebras",
+      "number": "2.1",
+      "page": 11,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-21-eight-dimensional-alternative-algebras"
+    },
+    {
+      "level": 2,
+      "title": "Isometry group of the (split) octonions. Triality",
+      "number": "2.2",
+      "page": 13,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-22-isometry-group-of-the-split-octonions-trialit"
+    },
+    {
+      "level": 2,
+      "title": "Automorphism group G2 of the octonions.",
+      "number": "2.3",
+      "page": 17,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-23-automorphism-group-g2-of-the-octonions"
+    },
+    {
+      "level": 2,
+      "title": "Roots and weights of g2B3 D4",
+      "number": "2.4",
+      "page": 19,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-24-roots-and-weights-of-g2b3-d4"
+    },
+    {
+      "level": 1,
+      "title": "Jordan algrbras and related groups",
+      "number": "3",
+      "page": 22,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-3-jordan-algrbras-and-related-groups"
+    },
+    {
+      "level": 2,
+      "title": "Classification of finite dimensional Jordan algebras",
+      "number": "3.1",
+      "page": 22,
+      "pageLabel": "21",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-31-classification-of-finite-dimensional-jordan-a"
+    },
+    {
+      "level": 2,
+      "title": "The Tits-Kantor-Koecher (TKK) construction",
+      "number": "3.2",
+      "page": 25,
+      "pageLabel": "24",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-32-the-tits-kantor-koecher-tkk-construction"
+    },
+    {
+      "level": 2,
+      "title": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups",
+      "number": "3.3",
+      "page": 27,
+      "pageLabel": "26",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-33-automorphism-groups-of-the-exceptional-jordan"
+    },
+    {
+      "level": 1,
+      "title": "F4 as a grand unified symmetry of the standard model",
+      "number": "4",
+      "page": 31,
+      "pageLabel": "30",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-4-f4-as-a-grand-unified-symmetry-of-the-standard"
+    },
+    {
+      "level": 2,
+      "title": "The Jordan subalgebra JSpin9 of H3(O)",
+      "number": "4.1",
+      "page": 31,
+      "pageLabel": "30",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-41-the-jordan-subalgebra-jspin9-of-h3o"
+    },
+    {
+      "level": 2,
+      "title": "The representation 26 of F4",
+      "number": "4.2",
+      "page": 35,
+      "pageLabel": "34",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-42-the-representation-26-of-f4"
+    },
+    {
+      "level": 2,
+      "title": "The symmetry group of the standard model",
+      "number": "4.3",
+      "page": 38,
+      "pageLabel": "37",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-43-the-symmetry-group-of-the-standard-model"
+    },
+    {
+      "level": 1,
+      "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+      "number": "5",
+      "page": 39,
+      "pageLabel": "38",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-5-extended-euclidean-jordan-algebra-the-32-primi"
+    },
+    {
+      "level": 2,
+      "title": "Euclidean extension of J82. Fermion Fock space",
+      "number": "5.1",
+      "page": 40,
+      "pageLabel": "39",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-51-euclidean-extension-of-j82-fermion-fock-space"
+    },
+    {
+      "level": 2,
+      "title": "Fermion state space in terms of primitive idempotents",
+      "number": "5.2",
+      "page": 41,
+      "pageLabel": "40",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-52-fermion-state-space-in-terms-of-primitive-ide"
+    },
+    {
+      "level": 2,
+      "title": "Nonabelian superselection sectors",
+      "number": "5.3",
+      "page": 42,
+      "pageLabel": "41",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-53-nonabelian-superselection-sectors"
+    },
+    {
+      "level": 1,
+      "title": "Concluding remarks",
+      "number": "6",
+      "page": 44,
+      "pageLabel": "43",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-6-concluding-remarks"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 49,
+      "pageLabel": "48",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 3,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 914,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exceptional jordan",
+          "heading": false
+        },
+        {
+          "term": "jordan algebras",
+          "heading": false
+        },
+        {
+          "term": "euclidean jordan",
+          "heading": false
+        },
+        {
+          "term": "dimensional jordan",
+          "heading": false
+        },
+        {
+          "term": "cliﬀord algebras",
+          "heading": false
+        },
+        {
+          "term": "fermion fock",
+          "heading": false
+        },
+        {
+          "term": "grand uniﬁed",
+          "heading": false
+        },
+        {
+          "term": "alternative algebras",
+          "heading": false
+        }
+      ],
+      "extract": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics1 Ivan Todorov and Svetla Drenska Institute for Nuclear Research and Nuclear Energy Bulgarian Academy of Sciences Tsarigradsko Chaussee 72, BG-1784 Soﬁa, Bulgaria e-mail: ivbortodorov@gmail.com, sdren@abv.bg Abstract Normed division rings are reviewed in the more general framework of composition algebras that include the split",
+      "extractCut": true,
+      "blocks": [
+        "library/arxiv-1805.06739v2/blocks/prose-sec-front-matter",
+        "library/arxiv-1805.06739v2/blocks/table-001"
+      ]
+    },
+    {
+      "id": "sec-000-1-composition-and-clifford-algebras",
+      "number": "1",
+      "title": "Composition and Clifford algebras",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "Composition and Cliﬀord algebras 1.1",
+      "extractCut": false
+    },
+    {
+      "id": "sec-001-11-normed-alternative-algebras-r08-sect1",
+      "number": "1.1",
+      "title": "Normed alternative algebras (R08 Sect.1)",
+      "level": 2,
+      "pageStart": 3,
+      "pageEnd": 7,
+      "labelStart": "2",
+      "labelEnd": "6",
+      "words": 1019,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cayley conjugation",
+          "heading": false
+        },
+        {
+          "term": "norm",
+          "heading": false
+        },
+        {
+          "term": "alternative",
+          "heading": true
+        },
+        {
+          "term": "composition algebra",
+          "heading": false
+        },
+        {
+          "term": "e1a",
+          "heading": false
+        },
+        {
+          "term": "quadratic relation",
+          "heading": false
+        },
+        {
+          "term": "split complex",
+          "heading": false
+        },
+        {
+          "term": "trace",
+          "heading": false
+        }
+      ],
+      "extract": "A composition (or Hurwitz) algebra A is a vector space over a ﬁeld K = (R, C, . . . ) equipped with a bilinear (not necessarily associative) product xy with a unit 1 (1x = x1 = x) and a nondegenarate quadratic form N(x), the 2For related attempts to provide an algebraic counterpart of the Standard Model of particle physics see [D04, D10, D14, CGKK, F16, S18, F18] and references therein. 2 norm, satisfying N(xy) =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-12-relation-to-clifford-algebras-classification",
+      "number": "1.2",
+      "title": "Relation to Clifford algebras. Classification.",
+      "level": 2,
+      "pageStart": 7,
+      "pageEnd": 9,
+      "labelStart": "6",
+      "labelEnd": "8",
+      "words": 866,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cliﬀord algebras",
+          "heading": false
+        },
+        {
+          "term": "composition algebras",
+          "heading": false
+        },
+        {
+          "term": "iﬀa",
+          "heading": false
+        },
+        {
+          "term": "irreducible spinor",
+          "heading": false
+        },
+        {
+          "term": "imaginary elements",
+          "heading": false
+        },
+        {
+          "term": "sign convention",
+          "heading": false
+        },
+        {
+          "term": "irreducible representation",
+          "heading": false
+        },
+        {
+          "term": "automorphism group",
+          "heading": false
+        }
+      ],
+      "extract": "Relation to Cliﬀord algebras. Classiﬁcation. Given a composition algebra A we deﬁne subspace A0 ⊂A of pure imaginary elements with respect to the Cayley conjugation (1.6): A0 = {y ∈A; y∗= −y}. (1.21) It is a subspace of co-dimension one, orthogonal to the unit 1 of A . For any x ∈A we deﬁne its imaginary part as x0 = 1 2(x −x∗) = x−< x, 1 >⇛< x0, 1 >= 0. (1.22) From the expression N(x) = xx∗(1.8) and from the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-13-historical-note",
+      "number": "1.3",
+      "title": "Historical note",
+      "level": 2,
+      "pageStart": 9,
+      "pageEnd": 11,
+      "labelStart": "8",
+      "labelEnd": "10",
+      "words": 396,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "division algebras",
+          "heading": false
+        },
+        {
+          "term": "complex numbers",
+          "heading": false
+        },
+        {
+          "term": "mathematician",
+          "heading": false
+        },
+        {
+          "term": "historical",
+          "heading": true
+        },
+        {
+          "term": "hamilton",
+          "heading": false
+        },
+        {
+          "term": "octonions",
+          "heading": false
+        },
+        {
+          "term": "late",
+          "heading": false
+        },
+        {
+          "term": "quaternions",
+          "heading": false
+        }
+      ],
+      "extract": "Historical note The simplest relation of type (1.1), the one applicable to the absolute value square of a product of complex numbers (xu −yv)2 + (xv + yu)2 = (x2 + y2)(u2 + v2) 8 (x, y, u, v ∈R), was found by Diophantus of Alexandria around 250. A more general relation of this type, (xu + Dyv)2 −D(xv + yu)2 = (x2 −Dy2)(u2 −Dv2) occurs for special values of D in Indian mathematics (Brahmegupta 598) - see [B61]",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-2-octonions-isometries-and-automorphisms",
+      "number": "2",
+      "title": "Octonions. Isometries and automorphisms",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 4,
+      "summary": null,
+      "keywords": [],
+      "extract": "Octonions. Isometries and automorphisms",
+      "extractCut": false
+    },
+    {
+      "id": "sec-005-21-eight-dimensional-alternative-algebras",
+      "number": "2.1",
+      "title": "Eight dimensional alternative algebras",
+      "level": 2,
+      "pageStart": 11,
+      "pageEnd": 13,
+      "labelStart": "10",
+      "labelEnd": "12",
+      "words": 695,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "octonion units",
+          "heading": false
+        },
+        {
+          "term": "e3j",
+          "heading": false
+        },
+        {
+          "term": "e7v",
+          "heading": false
+        },
+        {
+          "term": "e2k",
+          "heading": false
+        },
+        {
+          "term": "imaginary unit",
+          "heading": false
+        },
+        {
+          "term": "cayley-dickson",
+          "heading": false
+        },
+        {
+          "term": "δjk",
+          "heading": false
+        },
+        {
+          "term": "x1x",
+          "heading": false
+        }
+      ],
+      "extract": "Eight dimensional alternative algebras The multiplication table of the imaginary octonions (see Appendix A) can be introduced by ﬁrst selecting a quaternion subalgebra ejek = ϵjklel −δjk, j, k, l = 1, 2, 4, ϵ124 = 1 = ϵ412 = ϵ241 = 1 = −ϵ214 = . . . . (2.1) The somewhat exotic labeling of the units (jumping over 3) is justiﬁed by the following memorable multiplication rules mod7: eiej = ek ⇒ei+1ej+1 = ek+1, e2ie2j =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-22-isometry-group-of-the-split-octonions-trialit",
+      "number": "2.2",
+      "title": "Isometry group of the (split) octonions. Triality",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 17,
+      "labelStart": "12",
+      "labelEnd": "16",
+      "words": 1171,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "triality",
+          "heading": true
+        },
+        {
+          "term": "inﬁnitesimal triality",
+          "heading": false
+        },
+        {
+          "term": "octonions",
+          "heading": true
+        },
+        {
+          "term": "outer automorphisms",
+          "heading": false
+        },
+        {
+          "term": "trilinear form",
+          "heading": false
+        },
+        {
+          "term": "fab",
+          "heading": false
+        },
+        {
+          "term": "theoretic counterpart",
+          "heading": false
+        },
+        {
+          "term": "lek",
+          "heading": false
+        }
+      ],
+      "extract": "Isometry group of the (split) octonions. Triality The norm N(x) (1.17) and the associated scalar product of the (split) octo- nions, N(s)(x) = 7 X a=0 η(s) a x2 a, ηa = 1 for all a, for x ∈O ηs 0 = ηs 1 = ηs 2 = ηs 4 = 1 = −ηs 7 = −ηs 3 = −ηs 6 = −ηs 5, for x ∈Os (2.12) is the (compact) orthogonal group O(8) (respectively, the split orthogonal group O(4, 4)). As stressed in [B], while invariant quadratic forms are",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-23-automorphism-group-g2-of-the-octonions",
+      "number": "2.3",
+      "title": "Automorphism group G2 of the octonions.",
+      "level": 2,
+      "pageStart": 17,
+      "pageEnd": 19,
+      "labelStart": "16",
+      "labelEnd": "18",
+      "words": 440,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "automorphism group",
+          "heading": true
+        },
+        {
+          "term": "octonions",
+          "heading": true
+        },
+        {
+          "term": "e7e",
+          "heading": false
+        },
+        {
+          "term": "e7v",
+          "heading": false
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        },
+        {
+          "term": "vector space",
+          "heading": false
+        },
+        {
+          "term": "characterized",
+          "heading": false
+        }
+      ],
+      "extract": "Automorphism group G2 of the octonions. As proven by ´Elie Cartan in 1914, the automorphism group of the octonions is the rank 2 exceptional Lie group G2 which can thus be deﬁned by G2 = {g ∈L(O, R)|(gx)(gy) = g(xy), x, y ∈O} (2.27) where L(O, R) is the group of non-singular linear transformations of the 8- dimensional real vector space O. It follows from e2 0 = e0 = 1 and e∗ k = −ek for k > 0 that G2 preserves the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-24-roots-and-weights-of-g2b3-d4",
+      "number": "2.4",
+      "title": "Roots and weights of g2B3 D4",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 22,
+      "labelStart": "18",
+      "labelEnd": "21",
+      "words": 1094,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "map ˆea",
+          "heading": false
+        },
+        {
+          "term": "ˆpa",
+          "heading": false
+        },
+        {
+          "term": "ˆpb",
+          "heading": false
+        },
+        {
+          "term": "cliﬀord algebra",
+          "heading": false
+        },
+        {
+          "term": "ˆpab",
+          "heading": false
+        },
+        {
+          "term": "gab",
+          "heading": false
+        },
+        {
+          "term": "roots",
+          "heading": true
+        },
+        {
+          "term": "lie algebra",
+          "heading": false
+        }
+      ],
+      "extract": "It is convenient (in particular, for the study of the Jordan algebra JSpin9 in Sect. 3.3 below to view the Lie algebra D4 as embedded into the Cliﬀord algebra Cℓ8). Indeed, its 16×16 matrix-generators ˆP, a = 0, 1, . . . , 7, satisfy the same anticommutation relations as the 2×2 hermitian octonionic matrices ˆea = \u0012 0 ea e∗ a 0 \u0013 , i.e. ˆe0 = \u0012 0 e0 e0 0 \u0013 , (e0 = 1), ˆek = \u0012 0 ek −ek 0 \u0013 ,(2.34) k = 1, . . . , 7;",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-3-jordan-algrbras-and-related-groups",
+      "number": "3",
+      "title": "Jordan algrbras and related groups",
+      "level": 1,
+      "pageStart": 22,
+      "pageEnd": 22,
+      "labelStart": "21",
+      "labelEnd": "21",
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "Jordan algrbras and related groups",
+      "extractCut": false
+    },
+    {
+      "id": "sec-010-31-classification-of-finite-dimensional-jordan-a",
+      "number": "3.1",
+      "title": "Classification of finite dimensional Jordan algebras",
+      "level": 2,
+      "pageStart": 22,
+      "pageEnd": 25,
+      "labelStart": "21",
+      "labelEnd": "24",
+      "words": 1069,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jordan algebras",
+          "heading": true
+        },
+        {
+          "term": "euclidean jordan",
+          "heading": false
+        },
+        {
+          "term": "jspinn",
+          "heading": false
+        },
+        {
+          "term": "albert algebra",
+          "heading": false
+        },
+        {
+          "term": "hermitian matrices",
+          "heading": false
+        },
+        {
+          "term": "jvnw",
+          "heading": false
+        },
+        {
+          "term": "scalar product",
+          "heading": false
+        },
+        {
+          "term": "dimensional",
+          "heading": true
+        }
+      ],
+      "extract": "Classiﬁcation of ﬁnite dimensional Jordan algebras Pascual Jordan (1902-1980) the \"unsung hero among the creators of quantum theory\" (in the words of Schweber, 1994) asked himself in 1932 a question you would expect of an idle mathematician: Can one construct an algebra of (hermitian) observables without introducing an auxiliary associative prod- uct? He arrived, after some experimenting with the special Jordan",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-32-the-tits-kantor-koecher-tkk-construction",
+      "number": "3.2",
+      "title": "The Tits-Kantor-Koecher (TKK) construction",
+      "level": 2,
+      "pageStart": 25,
+      "pageEnd": 27,
+      "labelStart": "24",
+      "labelEnd": "26",
+      "words": 633,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tkk",
+          "heading": true
+        },
+        {
+          "term": "jspinn",
+          "heading": false
+        },
+        {
+          "term": "jordan triple",
+          "heading": false
+        },
+        {
+          "term": "uvw",
+          "heading": false
+        },
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "suv",
+          "heading": false
+        },
+        {
+          "term": "str",
+          "heading": false
+        },
+        {
+          "term": "tits-kantor-koecher",
+          "heading": true
+        }
+      ],
+      "extract": "The Tits-Kantor-Koecher (TKK) construction The symmetrized product u ◦x (3.1) is not the only way to construct a hermitean operator out of two such operators u and x. The quadratic in u binary operation Pux = uxu also gives a hermitean result whenever u and x are hermitean. Its expression in terms of the Jordan product looks somewhat clumsy: Pu = 2L2 u −Lu2, −i.e. Pux = u ◦(u ◦x) −u2 ◦x (3.16) but, as emphasized by",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-33-automorphism-groups-of-the-exceptional-jordan",
+      "number": "3.3",
+      "title": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 31,
+      "labelStart": "26",
+      "labelEnd": "30",
+      "words": 1330,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exceptional jordan",
+          "heading": true
+        },
+        {
+          "term": "z1e z2e",
+          "heading": false
+        },
+        {
+          "term": "colour group",
+          "heading": false
+        },
+        {
+          "term": "subgroups",
+          "heading": true
+        },
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "maximal",
+          "heading": true
+        },
+        {
+          "term": "maximal rank",
+          "heading": false
+        },
+        {
+          "term": "zjej",
+          "heading": false
+        }
+      ],
+      "extract": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups Classical Lie groups appear as symmetries of classical symmetric spaces. For quite some time there was no such interpretation for the exceptional Lie groups. The situation only changed with the discovery of the exceptional Jordan algebra H3(O) and its split octonions’ cousin H3(Os). The automorphism group of H3(O) is the rank",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-4-f4-as-a-grand-unified-symmetry-of-the-standard",
+      "number": "4",
+      "title": "F4 as a grand unified symmetry of the standard model",
+      "level": 1,
+      "pageStart": 31,
+      "pageEnd": 31,
+      "labelStart": "30",
+      "labelEnd": "30",
+      "words": 104,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "standard model",
+          "heading": true
+        },
+        {
+          "term": "jordan",
+          "heading": false
+        },
+        {
+          "term": "jspin",
+          "heading": false
+        }
+      ],
+      "extract": "of the standard model This chapter provides a tentative application of the exceptional Jordan al- gebra to the standard model (SM) of particle physics. We ﬁrst study, in Sect. 4.1, the special Jordan subalgebra JSpin9 of J and its automorphism group Spin(9) ⊂F4 singling out the 16-dimensiional spinor representation of Spin(9) and interpret it in terms of the fundamental fermionic doublets of the SM. Then, in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-41-the-jordan-subalgebra-jspin9-of-h3o",
+      "number": "4.1",
+      "title": "The Jordan subalgebra JSpin9 of H3(O)",
+      "level": 2,
+      "pageStart": 31,
+      "pageEnd": 35,
+      "labelStart": "30",
+      "labelEnd": "34",
+      "words": 1119,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jordan subalgebra",
+          "heading": true
+        },
+        {
+          "term": "jspin",
+          "heading": true
+        },
+        {
+          "term": "chiral doublets",
+          "heading": false
+        },
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "spinor representation",
+          "heading": false
+        },
+        {
+          "term": "weak isospin",
+          "heading": false
+        },
+        {
+          "term": "ˆpa",
+          "heading": false
+        },
+        {
+          "term": "ˆpab",
+          "heading": false
+        }
+      ],
+      "extract": "The Jordan subalgebra JSpin9 of H3(O) The ten dimensional Jordan algebra JSpin9 can be identiﬁed with the algebra of 2 × 2 hermitian octonionic matrices H2(O) equipped with the Jordan 30 matrix product. It is generated by the 9-dimensional vector subspace sH2(O) of traceless matrices of H2(O) whose square is, in fact, a positive real scalar: X = \u0012 ξ x x∗ −ξ \u0013 ⇒X2 = (ξ2 + x∗x)1, x ∈O, ξ ∈R. (4.1) JSpin9 is a",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-42-the-representation-26-of-f4",
+      "number": "4.2",
+      "title": "The representation 26 of F4",
+      "level": 2,
+      "pageStart": 35,
+      "pageEnd": 38,
+      "labelStart": "34",
+      "labelEnd": "37",
+      "words": 1139,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "right handed",
+          "heading": false
+        },
+        {
+          "term": "ﬁrst generation",
+          "heading": false
+        },
+        {
+          "term": "fundamental fermions",
+          "heading": false
+        },
+        {
+          "term": "wedge products",
+          "heading": false
+        },
+        {
+          "term": "exterior products",
+          "heading": false
+        },
+        {
+          "term": "fundamental particles",
+          "heading": false
+        },
+        {
+          "term": "representation",
+          "heading": true
+        },
+        {
+          "term": "doublets",
+          "heading": false
+        }
+      ],
+      "extract": "of F4 As the automorphism group F4 of J = H3(O) preserves the unit element and the trace of J it acts faithfully and irreducibly on the 26-dimensional subspace J0 = sH3(O) ⊂J of traceless 3 × 3 hermitian octonionic matrices. In fact, 26 is the lowest nontrivial (fundamental) representation (of highest weight Λ0) of F4. Restricted to the maximal subgroup Spin(9) of F4 it splits into three irreducible components: 26 =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-43-the-symmetry-group-of-the-standard-model",
+      "number": "4.3",
+      "title": "The symmetry group of the standard model",
+      "level": 2,
+      "pageStart": 38,
+      "pageEnd": 39,
+      "labelStart": "37",
+      "labelEnd": "38",
+      "words": 327,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "symmetry group",
+          "heading": true
+        },
+        {
+          "term": "admissible maximal",
+          "heading": false
+        },
+        {
+          "term": "total isospin",
+          "heading": false
+        },
+        {
+          "term": "gsm",
+          "heading": false
+        },
+        {
+          "term": "chirality",
+          "heading": false
+        },
+        {
+          "term": "colour",
+          "heading": false
+        }
+      ],
+      "extract": "The symmetry group of the standard model It has been observed by Baez and Huerta [BH] that the gauge group of the SM, GSM = S(U(2) × U(3)) = SU(2) × SU(3) × U(1) Z6 (4.26) can be obtained as the intersection of the Georgi-Glashow and Pati-Salam grand uniﬁed theory groups SU(5) and (SU(4) × SU(2) × SU(2))/Z2 viewed 7The element X(ξ, 0) = ξ1Λ3 carries total isospin I = 1 while ξ2Λ8 corresponds to I = 0, both having I3",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-5-extended-euclidean-jordan-algebra-the-32-primi",
+      "number": "5",
+      "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+      "level": 1,
+      "pageStart": 39,
+      "pageEnd": 40,
+      "labelStart": "38",
+      "labelEnd": "39",
+      "words": 168,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "primitive idempotents",
+          "heading": true
+        },
+        {
+          "term": "jordan algebra",
+          "heading": true
+        },
+        {
+          "term": "fermion",
+          "heading": true
+        },
+        {
+          "term": "d-v",
+          "heading": false
+        },
+        {
+          "term": "special jordan",
+          "heading": false
+        }
+      ],
+      "extract": "primitive idempotents of the fermion states The purpose of this section is to relate our treatment of fundamental fermions in Sect. 4 with the recent realization [D-V.T] that a natural euclidean exten- sion of the special Jordan algebra J8 2 = JSpin9 plays the role of the quantum observable algebra of the ﬁrst generation of the SM. We shall proceed in three steps. First, we recall the notion of an euclidean",
+      "extractCut": true
+    },
+    {
+      "id": "sec-018-51-euclidean-extension-of-j82-fermion-fock-space",
+      "number": "5.1",
+      "title": "Euclidean extension of J82. Fermion Fock space",
+      "level": 2,
+      "pageStart": 40,
+      "pageEnd": 41,
+      "labelStart": "39",
+      "labelEnd": "40",
+      "words": 347,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "associative envelope",
+          "heading": false
+        },
+        {
+          "term": "cliﬀord algebra",
+          "heading": false
+        },
+        {
+          "term": "euclidean",
+          "heading": true
+        },
+        {
+          "term": "fock",
+          "heading": true
+        }
+      ],
+      "extract": "2. Fermion Fock space The associative envelope of the spin factor J8 2 is given by the real Cliﬀord algebra Cℓ9 = R[16] ⊕R[16] which is again a Jordan algebra (under an- ticommutation) but is not euclidean. As observed in [D-V.T] the Jordan subalgebra of hermitian matrices H16(C) ⊕H16(C) of the complexiﬁed Clif- ford algebra Cℓ9(C) is euclidean (and has the same real dimension 2×162, as the above real associative",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-52-fermion-state-space-in-terms-of-primitive-ide",
+      "number": "5.2",
+      "title": "Fermion state space in terms of primitive idempotents",
+      "level": 2,
+      "pageStart": 41,
+      "pageEnd": 42,
+      "labelStart": "40",
+      "labelEnd": "41",
+      "words": 435,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "primitive idempotents",
+          "heading": true
+        },
+        {
+          "term": "aµaν",
+          "heading": false
+        },
+        {
+          "term": "ωby",
+          "heading": false
+        },
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "span",
+          "heading": false
+        },
+        {
+          "term": "ﬁve",
+          "heading": false
+        },
+        {
+          "term": "fermion",
+          "heading": true
+        },
+        {
+          "term": "splits",
+          "heading": false
+        }
+      ],
+      "extract": "idempotents The states of an euclidean Jordan algebra are given by idempotents - (hermi- tian) projection operators. The fermion creation and annihilation operators (5.1) allow to deﬁne ﬁve pairs of commuting idempotents πµ = aµa∗ µ, πµ = a∗ µaµ, πµ + πµ = 1, µ = 0, 1, 2, 4, 8. (5.4) The canonical anticommutation relations imply the deﬁning relation for idem- potents: π2 µ = πµ, (π2 µ = πµ). (5.5) The products of πµ",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-53-nonabelian-superselection-sectors",
+      "number": "5.3",
+      "title": "Nonabelian superselection sectors",
+      "level": 2,
+      "pageStart": 42,
+      "pageEnd": 44,
+      "labelStart": "41",
+      "labelEnd": "43",
+      "words": 487,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "superselection",
+          "heading": true
+        },
+        {
+          "term": "nonabelian",
+          "heading": true
+        },
+        {
+          "term": "antiparticle",
+          "heading": false
+        },
+        {
+          "term": "sectors",
+          "heading": true
+        }
+      ],
+      "extract": "Nonabelian superselection sectors The leptons are given by conventional (1-dimensional) pure states charac- terized by the eigenvalues of the superselected charges (in the terminology introduced in [WWW]) (Q, Y, B −L) (5.3). We have: (Q, Y, B −L)Ω = (0, 0, −1)Ω⇒Ω= |νR >< νR| (Q, Y, B −L)Ω = (0, 0, 1)Ω⇒Ω= |νL >< νL|; (5.9) similarly a∗ 0Ωa0 = |νL >< νL| ⇔(0, −1, −1) a∗ 8Ωa8 = |e− L >< e− L| ⇔(−1, −1, −1) a∗ 0a∗",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-6-concluding-remarks",
+      "number": "6",
+      "title": "Concluding remarks",
+      "level": 1,
+      "pageStart": 44,
+      "pageEnd": 49,
+      "labelStart": "43",
+      "labelEnd": "48",
+      "words": 1292,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "x1x x3x",
+          "heading": false
+        },
+        {
+          "term": "x1x x2x",
+          "heading": false
+        },
+        {
+          "term": "exceptional jordan",
+          "heading": false
+        },
+        {
+          "term": "michel dubois-violette",
+          "heading": false
+        },
+        {
+          "term": "regular solids",
+          "heading": false
+        },
+        {
+          "term": "jordan algebra",
+          "heading": false
+        },
+        {
+          "term": "counted mod",
+          "heading": false
+        },
+        {
+          "term": "fab",
+          "heading": false
+        }
+      ],
+      "extract": "Concluding remarks The idea that exceptional structures in mathematics should characterize the fundamental constituents of matter has been with us since the Ancient Greeks ﬁrst contemplated the Platonic solids8. The octonions, the elements of the ultimate division algebra, have been linked to the Standard Model of par- ticle physics starting with the paper of G¨unaydin and G¨ursey [GG] which related them to the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 49,
+      "pageEnd": 53,
+      "labelStart": "48",
+      "labelEnd": "52",
+      "words": 1121,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exceptional jordan",
+          "heading": false
+        },
+        {
+          "term": "jordan algebras",
+          "heading": false
+        },
+        {
+          "term": "cliﬀord algebras",
+          "heading": false
+        },
+        {
+          "term": "division algebras",
+          "heading": false
+        },
+        {
+          "term": "van suijlekom",
+          "heading": false
+        },
+        {
+          "term": "nonassociative algebras",
+          "heading": false
+        },
+        {
+          "term": "particle physics",
+          "heading": false
+        },
+        {
+          "term": "hep-th",
+          "heading": false
+        }
+      ],
+      "extract": "[A] J.F.Adams, Lectures on Exceptional Lie Groups, eds. Z. Mahmud, M. Mimira, Univ. Chicago Press, 1996. [ABS] M.F. Atiyah, R. Bott, A. Shapiro, Cliﬀord modules, Topology 3, Suppl. 1 (1964) 3-38. [A95] R.Ablamowicz, Construction of spinors via Witt decomposition and primitive idempotents: a review, Cliﬀord algebras and spinor struc- tures. Kluwer Academic Publishers, 1995. [B] J. Baez, The octonions, Bull. Amer.",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 0,
+        "items": []
+      },
+      "found_not_listed": {
+        "count": 1,
+        "items": [
+          "2 Fermion Fock space"
+        ]
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "jordan algebra",
+      "heading": true
+    },
+    {
+      "term": "exceptional jordan",
+      "heading": true
+    },
+    {
+      "term": "jordan subalgebra",
+      "heading": true
+    },
+    {
+      "term": "dimensional jordan",
+      "heading": true
+    },
+    {
+      "term": "euclidean jordan",
+      "heading": true
+    },
+    {
+      "term": "jordan product",
+      "heading": false
+    },
+    {
+      "term": "special jordan",
+      "heading": false
+    },
+    {
+      "term": "pascual jordan",
+      "heading": false
+    },
+    {
+      "term": "jordan triple",
+      "heading": false
+    },
+    {
+      "term": "cliﬀord algebra",
+      "heading": false
+    },
+    {
+      "term": "jordan modules",
+      "heading": false
+    },
+    {
+      "term": "split octonions",
+      "heading": true
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "1",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "2",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 4,
+      "label": "3",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "4",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "5",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "6",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 8,
+      "label": "7",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "8",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 10,
+      "label": "9",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "10",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 12,
+      "label": "11",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "12",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 14,
+      "label": "13",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "14",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "15",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "16",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 18,
+      "label": "17",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "18",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 20,
+      "label": "19",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "20",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "21",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 23,
+      "label": "22",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "23",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "24",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 26,
+      "label": "25",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "26",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 28,
+      "label": "27",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "28",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "29",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "30",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 32,
+      "label": "31",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 33,
+      "label": "32",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "33",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "34",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 36,
+      "label": "35",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 37,
+      "label": "36",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 38,
+      "label": "37",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 39,
+      "label": "38",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 40,
+      "label": "39",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 41,
+      "label": "40",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 42,
+      "label": "41",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 43,
+      "label": "42",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "43",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 45,
+      "label": "44",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 46,
+      "label": "45",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 47,
+      "label": "46",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 48,
+      "label": "47",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 49,
+      "label": "48",
+      "source": "pdf-labels",
+      "confidence": 0.85
+    },
+    {
+      "physical": 50,
+      "label": "49",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 51,
+      "label": "50",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 52,
+      "label": "51",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    },
+    {
+      "physical": 53,
+      "label": "52",
+      "source": "pdf-labels",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Irreducible spinors in the Cliﬀord algebras Cℓ(1−n)",
+      "page": 8,
+      "pageLabel": "7",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "The Dynkin diagram of the Lie algebra D4",
+      "page": 14,
+      "pageLabel": "13",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "Projective plane in Z3",
+      "page": 46,
+      "pageLabel": "45",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "img-p014-1",
+      "file": "images/img-p014-1.png",
+      "page": 14,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-1",
+      "file": "images/img-p046-1.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-2",
+      "file": "images/img-p046-2.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-3",
+      "file": "images/img-p046-3.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-4",
+      "file": "images/img-p046-4.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-5",
+      "file": "images/img-p046-5.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-6",
+      "file": "images/img-p046-6.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    },
+    {
+      "id": "img-p046-7",
+      "file": "images/img-p046-7.png",
+      "page": 46,
+      "narratives": {},
+      "state": "draft"
+    }
+  ],
+  "tables": [
+    {
+      "label": "Table 1",
+      "caption": "",
+      "pages": [
+        1
+      ],
+      "columns": [
+        {
+          "titles": ""
+        },
+        {
+          "titles": "role of the group F4 in particle physics1"
+        }
+      ],
+      "rows": [
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "Ivan Todorov and Svetla Drenska"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "Institute for Nuclear Research and Nuclear Energy"
+        ],
+        [
+          "8",
+          "Bulgarian Academy of Sciences"
+        ],
+        [
+          "10",
+          "Tsarigradsko Chaussee 72, BG-1784 Sofia, Bulgaria"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "2",
+          "e-mail: ivbortodorov@gmail.com, sdren@abv.bg"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "p",
+          ""
+        ],
+        [
+          "e",
+          "Abstract"
+        ],
+        [
+          "S",
+          ""
+        ],
+        [
+          "7",
+          "Normed division rings are reviewed in the more general framework"
+        ],
+        [
+          "2",
+          "of composition algebras that include the split (indefinite metric) case."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "]",
+          "The Jordan - von Neumann - Wigner classification of finite euclidean"
+        ],
+        [
+          "ht",
+          "Jordanalgebrasisoutlinedwithspecialattentiontothe27dimensional"
+        ],
+        [
+          "-",
+          ""
+        ],
+        [
+          "",
+          "exceptional Jordan algebra J. The automorphism group F of J and 4"
+        ],
+        [
+          "p",
+          "SU(3)×SU(3)"
+        ],
+        [
+          "e",
+          "its maximal Borel - de Siebenthal subgroups and Spin(9) Z 3"
+        ],
+        [
+          "h[",
+          "are studied in detail and applied to the classification of fundamental"
+        ],
+        [
+          "",
+          "fermions and gauge bosons. Their intersection in F is demonstrated 4"
+        ],
+        [
+          "2",
+          "to coincide with the gauge group of the Standard Model of particle"
+        ],
+        [
+          "v9",
+          "physics. The first generation’s fundamental fermions form a basis of"
+        ],
+        [
+          "3",
+          "primitive idempotents in the euclidean extension of the Jordan subal-"
+        ],
+        [
+          "7",
+          "8"
+        ],
+        [
+          "",
+          "gebra J of J. 2"
+        ],
+        [
+          "60.5",
+          ""
+        ],
+        [
+          "0",
+          "Keywords: Automorphismgroups,Cliffordalgebras,ExceptionalJordan"
+        ],
+        [
+          "8",
+          "algebra, Octonions, Standard Model."
+        ],
+        [
+          "1:viXra",
+          ""
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-1.csv"
+    },
+    {
+      "label": "Table 2",
+      "caption": "",
+      "pages": [
+        48
+      ],
+      "columns": [
+        {
+          "titles": "Note"
+        },
+        {
+          "titles": "that"
+        },
+        {
+          "titles": "w"
+        },
+        {
+          "titles": "ith"
+        },
+        {
+          "titles": ""
+        },
+        {
+          "titles": "the"
+        },
+        {
+          "titles": "abc"
+        },
+        {
+          "titles": ""
+        },
+        {
+          "titles": "are"
+        },
+        {
+          "titles": "ord"
+        },
+        {
+          "titles": "e"
+        },
+        {
+          "titles": "ring"
+        },
+        {
+          "titles": "(1,2,4,3,7,5,6) Th"
+        },
+        {
+          "titles": "e firs"
+        },
+        {
+          "titles": "t (p"
+        },
+        {
+          "titles": "os"
+        },
+        {
+          "titles": "it"
+        },
+        {
+          "titles": "ive"
+        },
+        {
+          "titles": ") in-"
+        }
+      ],
+      "rows": [
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "dices",
+          "of G",
+          "(2",
+          ",3",
+          ",",
+          "5;",
+          "1,3,7",
+          ";",
+          "1,2",
+          ",4",
+          ")",
+          "corre",
+          "spond to quaternion",
+          "ic tr",
+          "iple",
+          "s:e",
+          "e 2",
+          "= 3",
+          "e , 5"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "e e = 1 3",
+          "e , 7",
+          "e 1",
+          "e 2",
+          "=",
+          "e",
+          ". Se 4",
+          "t",
+          "ting",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "",
+          "   G",
+          "",
+          "",
+          "G",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "01 24",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "02 14",
+          "04   G 12 ",
+          "",
+          "",
+          "0 G 1",
+          "3 7",
+          "",
+          ""
+        ],
+        [
+          "G 1",
+          "=",
+          "",
+          " ",
+          "G",
+          "37",
+          ",G ",
+          "",
+          "= 2",
+          " ",
+          "G",
+          "35",
+          ",G =  ,  4  G 36 ",
+          "G = 3",
+          " ",
+          "G 2",
+          "5",
+          " ",
+          ","
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "56",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "76",
+          "G 75",
+          "",
+          "",
+          "G 4",
+          "6",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "",
+          "   G",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "07 13",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "05 16",
+          "06   G 15 ",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "G 7",
+          "=",
+          "",
+          " ",
+          "G",
+          "26",
+          ",G ",
+          "",
+          "= 5",
+          " ",
+          "G",
+          "23",
+          ",G =  ,  6  G 27 ",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "45",
+          "",
+          "",
+          "",
+          "",
+          "G",
+          "47",
+          "G 43",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "and s",
+          "imila",
+          "rl",
+          "y f",
+          "or",
+          "F",
+          ",..˙.F 1",
+          "",
+          "we 6",
+          "fi",
+          "n",
+          "d",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "F a",
+          "=",
+          "X a",
+          "G a",
+          ",",
+          "a =",
+          "1,2,4,3,7,5,6,with",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "1",
+          "",
+          "1",
+          "",
+          "1",
+          " ",
+          "1",
+          "−1",
+          "1",
+          "",
+          "−",
+          " 1"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "1",
+          "1",
+          "",
+          "−1",
+          "",
+          "−1",
+          " 1 ",
+          "−1",
+          "1",
+          "1",
+          "",
+          "−",
+          "1 "
+        ],
+        [
+          "X 1",
+          "= X",
+          "7",
+          "=",
+          "",
+          "",
+          "1",
+          "−",
+          "1",
+          "1",
+          "",
+          "−1",
+          ",X = X =  2 5",
+          "1",
+          "1",
+          "1",
+          "",
+          "1",
+          ","
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "2",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          " 2 ",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "−",
+          "1",
+          "−1",
+          "",
+          "1",
+          "",
+          "−1",
+          "−1",
+          "1",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "1",
+          "−1",
+          "",
+          "−1",
+          "  1 −",
+          "1 −",
+          "1",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "1",
+          "",
+          "1",
+          "",
+          "1",
+          "1",
+          "",
+          "1",
+          " 1  −1",
+          "1 −",
+          "1",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "X 4",
+          "= X",
+          "6",
+          "=",
+          "",
+          "",
+          "−1",
+          "",
+          "1",
+          "1",
+          "",
+          "−1",
+          ",X =  3 −1 −",
+          "1",
+          "1",
+          "1",
+          "",
+          ".",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "2",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          " 2 ",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "−1",
+          "",
+          "1",
+          "−1",
+          "",
+          "1",
+          "1",
+          "1",
+          "1",
+          "1",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "They",
+          "all d",
+          "efi",
+          "ne",
+          "i",
+          "nv",
+          "oluti",
+          "v",
+          "e tr",
+          "an",
+          "sf",
+          "orma",
+          "tions:",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "2",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "X k",
+          "",
+          "= 1I,",
+          "d",
+          "et",
+          "X k",
+          "= −1, k = 1,2,3,4.",
+          "",
+          "",
+          "",
+          "",
+          "(",
+          "B.5)"
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "and s",
+          "atisf",
+          "y",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "0",
+          "",
+          "1 0",
+          "",
+          "",
+          "",
+          " 0",
+          "0",
+          "",
+          "0",
+          "",
+          "1",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "X",
+          "X",
+          "=",
+          "",
+          "0",
+          "",
+          "0",
+          "",
+          "0 −",
+          "1",
+          "",
+          "= −",
+          " 0 X X ,X X =",
+          "0",
+          "",
+          "−1",
+          "",
+          "0",
+          " = −"
+        ],
+        [
+          "1",
+          "2",
+          "",
+          " ",
+          "1",
+          "",
+          "0",
+          "",
+          "0 0",
+          "",
+          " ",
+          "",
+          " 3 4 1 3  0",
+          "−1",
+          "",
+          "0",
+          "",
+          "0",
+          " "
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "−1",
+          "",
+          "0 0",
+          "",
+          "",
+          "",
+          "1",
+          "0",
+          "",
+          "0",
+          "",
+          "0",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "1 0",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "X",
+          "X",
+          "=",
+          "",
+          "1",
+          "",
+          "0 0",
+          "",
+          "0",
+          "",
+          "",
+          "",
+          "⇒ X X X X",
+          "= −",
+          "1I.",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "1",
+          "4",
+          "",
+          " ",
+          "0",
+          "",
+          "0 0",
+          "",
+          "−",
+          "1",
+          " ",
+          "",
+          "1 2 3 4",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "0",
+          "",
+          "0 −",
+          "",
+          "1 0",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        [
+          "(X i",
+          "X j",
+          "=",
+          "X",
+          "X j",
+          ", i",
+          "",
+          "",
+          "X X 1",
+          "+ 2",
+          "",
+          "X X 3",
+          "= 0, X X + 4 1 3",
+          "X X 2 4",
+          "=",
+          "0).",
+          "",
+          "",
+          "(B.6)"
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-2.csv"
+    },
+    {
+      "label": "Table 3",
+      "caption": "",
+      "pages": [
+        52
+      ],
+      "columns": [
+        {
+          "titles": "[L18]"
+        },
+        {
+          "titles": "F. Lizzi, Noncommutattive geometry and particle physics, Proc.of Sci."
+        }
+      ],
+      "rows": [
+        [
+          "",
+          "Corfu Summer Institute 2017; arXiv:1805.00411 [hep-th]."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[L]",
+          "P. Loumesto, Clifford Algebras and Spinors, second edition, London"
+        ],
+        [
+          "",
+          "Math. Soc. Lecture Notes Series 286, Cambridge Univ. Press, 2001."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[McC]",
+          "K. McCrimmon, A Taste of Jordan Algebras, Springer, 2004 (xxv +"
+        ],
+        [
+          "",
+          "564pages); Jordanalgebrasandthneirapplications, Bull. Amer. Math."
+        ],
+        [
+          "",
+          "Soc. 84:4 (1978) 612-627,"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[McK",
+          "ay] John McKay, A rapid introduction to ADE theory,"
+        ],
+        [
+          "",
+          "http://math.ucr.edu/home/baez/ADE.html"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[M]",
+          "G. Meng, Euclidean Jotdan algebras, hidden actions, and J-Kepler"
+        ],
+        [
+          "",
+          "problems, J. Math. Phys. 52 (2011) 112104; arXiv:0911.2977v3 [math-"
+        ],
+        [
+          "",
+          "ph]."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[M89]",
+          "Shingo Murakami, Diferential Geometry and Topology. Exceptional"
+        ],
+        [
+          "",
+          "SimpleLieGroupsandRelatedTopicsinRecentDifferentialGeometry,"
+        ],
+        [
+          "",
+          "in: Differential Geometry and Topology, (Jiang B., Peng Ch.-K., Hou"
+        ],
+        [
+          "",
+          "Z., eds.), Lecture Notes in Math. 1369, Springer, 1989, pp. 183-221."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[P]",
+          "J. Palmkvist, A generalization of the Kantor-Koecher-Tits construc-"
+        ],
+        [
+          "",
+          "tion, J. Gen. Lie Theory Appl. 2 (2008) 226; arXiv:1308.3761"
+        ],
+        [
+          "",
+          "[math.RA]."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[R08]",
+          "G. Roos, Exceptional symmetric domains, in: Bruce Guilling et al."
+        ],
+        [
+          "",
+          "(eds.), Symmetries in Complex Analysis, AMS, Contemporary Mathe-"
+        ],
+        [
+          "",
+          "matics 468 (2008) 157-189; arXiv:0801.4076 [math.CV]."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[S]",
+          "R.D. Schafer, Structure and representations of nonassociative algebras,"
+        ],
+        [
+          "",
+          "Bull. Amer. Math. Soc. 61:6 (1955) 469-484; -, An Introduction to"
+        ],
+        [
+          "",
+          "Nonassociative Algebras, Dover, N.Y. 1995."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[S18]",
+          "O.C. Stoica, The standard model algebra - leptons, quarks, and gauge"
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "",
+          "from the complex Clifford algebra C(cid:96) , Adv. Appl. Clifford Algebras 28 6"
+        ],
+        [
+          "",
+          "(2018) 52; arXiv:1702.04336v3 [hep-th]."
+        ],
+        [
+          "",
+          ""
+        ],
+        [
+          "[T]",
+          "I. Todorov, Clifford algebras and spinors, Bulg. J. Phys. 58:1 (2011)"
+        ],
+        [
+          "",
+          "3-28; arXiv:1106.3197[math-ph]."
+        ]
+      ],
+      "narratives": {},
+      "csv": "tables/table-3.csv"
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 23,
+      "note": "contents from outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 24
+    },
+    {
+      "kind": "figures",
+      "state": "partial",
+      "count": 8,
+      "note": "8 kept (8 raster, 0 vector); 1 vector render(s) not yet inspected; 3 caption(s) read off the pages"
+    },
+    {
+      "kind": "tables",
+      "state": "found",
+      "count": 3,
+      "note": "drafts; backend pdfplumber 0.11.10; 7 candidate(s) dropped: under two columns or no row under the header; 41 dropped as prose cut into columns (a word cut at a quarter or more of the cell boundaries)"
+    },
+    {
+      "kind": "references",
+      "state": "found",
+      "count": 50
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no glossary, definitions or abbreviations section in the entry's sections",
+      "count": 0
+    },
+    {
+      "kind": "footnotes",
+      "state": "found",
+      "count": 8,
+      "note": "called from the text; also kept: 624 mark(s) with no note found"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 24 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1805.06739v2"
+  }
+}

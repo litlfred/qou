@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "library/leitner2005-thesis/blocks/table-002",
+  "@type": [
+    "folio-assistant-core:Table",
+    "doco:Table"
+  ],
+  "kind": "table",
+  "label": "Table 2",
+  "file": "../tables/table-2.csv",
+  "headers": [
+    "",
+    "6"
+  ],
+  "pageStart": 7,
+  "pageEnd": 7,
+  "derivedFrom": "library/leitner2005-thesis/sections/sec-front-matter",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/leitner2005-thesis",
+  "provenance": "ingested"
+}

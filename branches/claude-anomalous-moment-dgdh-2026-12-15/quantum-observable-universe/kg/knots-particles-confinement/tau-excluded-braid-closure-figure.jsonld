@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-tau-excluded-braid-closure",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:tau-excluded-braid-closure",
+  "kind": "diagram",
+  "title": "Earlier tau candidate braids and their closures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/fig-tau-candidates-braid-closure",
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "tau",
+    "lepton"
+  ],
+  "text": "tau-excluded-braid-closure-figure.md",
+  "meta": {
+    "file": "figures/braid-closures/fig-tau-excluded.pdf",
+    "altFile": "figures/braid-closures/fig-tau-excluded.svg",
+    "generator": "computations/figures/braid_closures/draw_braids.py",
+    "witness": "computations/figures/braid_closures/braid-closure-invariants.json",
+    "witnessKey": [
+      "C0",
+      "C1",
+      "C2b",
+      "C3a",
+      "C3b",
+      "C3c"
+    ]
+  },
+  "provenance": "authored"
+}

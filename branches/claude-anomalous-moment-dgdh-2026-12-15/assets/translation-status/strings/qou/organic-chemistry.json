@@ -1,0 +1,176 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "organic-chemistry",
+ "hashes": {
+  "ar": "4eafbe0de9748cd3",
+  "es": "f32555bf7c29377b",
+  "fr": "b6b5a397deacfcff",
+  "ru": "ac6a70bb40d7ca36",
+  "zh": "46580881963eae1b"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Organic Chemistry from Hopf Chains",
+   "hash": "ec0161caa60b389f",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكيمياء العضوية من سلاسل هوبف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Química orgánica a partir de cadenas de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chimie organique à partir de chaînes de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Органическая химия из цепочек Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由霍普夫链得到的有机化学",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Covalent bonding as shared sub-Hopf links",
+   "hash": "e6604191310bf2fe",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الترابط التساهمي بوصفه وصلات هوبف فرعية مشتركة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El enlace covalente como enlaces sub-Hopf compartidos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La liaison covalente comme entrelacs sous-Hopf partagés",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ковалентная связь как общие подзацепления Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为共享子霍普夫链环的共价键",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Molecular Hopf chains and rings",
+   "hash": "d5bd9a454eca2808",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سلاسل هوبف الجزيئية وحلقاتها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cadenas y anillos moleculares de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaînes et anneaux de Hopf moléculaires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Молекулярные цепочки и кольца Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分子霍普夫链与环",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Carbon chains, benzene, and organic chain taxonomy",
+   "hash": "75cc7fb0df629baf",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سلاسل الكربون، والبنزين، وتصنيف السلاسل العضوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cadenas de carbono, benceno y taxonomía de las cadenas orgánicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaînes carbonées, benzène et taxonomie des chaînes organiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Углеродные цепочки, бензол и таксономия органических цепочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "碳链、苯与有机链分类",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

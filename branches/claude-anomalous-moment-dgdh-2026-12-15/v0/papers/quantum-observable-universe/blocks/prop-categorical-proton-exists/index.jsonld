@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-categorical-proton-exists",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:categorical-proton-exists",
+  "kind": "proposition",
+  "title": "Existence of the categorical proton",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-proton"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-categorical-proton-exists"
+  ],
+  "tags": [
+    "existence",
+    "proton",
+    "baryon"
+  ],
+  "leanRef": "qou:QOU.CategoricalProton.exists_in_hecke",
+  "text": "categorical-proton-exists.md",
+  "leanSource": "categorical-proton-exists.lean",
+  "provenance": "authored"
+}

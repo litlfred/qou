@@ -1,0 +1,149 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "arxiv-1107.5588v2",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "arxiv-1107.5588v2#equation:49",
+   "kind": "equation",
+   "number": "49",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gk49",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 68
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gk49",
+     "description": {
+      "layer": "L2",
+      "text": "Goncharov–Kenyon eq. (49): `α = bc/(a+b+c)`, `β = ac/(a+b+c)`, `γ = ab/(a+b+c)`."
+     },
+     "usedBy": []
+    }
+   ]
+  },
+  {
+   "claim": "arxiv-1107.5588v2#lemma:5.11",
+   "kind": "lemma",
+   "number": "5.11",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.Electrical.Cited.gkFour",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/Electrical/CitedStarTriangle.lean",
+      "line": 233
+     },
+     "package": "qou",
+     "module": "MathlibExt.Electrical.CitedStarTriangle",
+     "href": "en/lean/qou/#/m/MathlibExt.Electrical.CitedStarTriangle/MathlibExt.Electrical.Cited.gkFour",
+     "description": {
+      "layer": "L2",
+      "text": "The new triangle-face coordinates after the four mutations of GK Lemma 5.11 (proof, p. 60):\n`X₁⁽⁴⁾ = (1+X₁+X₁X₃)/(X₃(1+X₂+X₁X₂))` and cyclically."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "58-60",
+   "section": "Action of the Y–move on coordinates.",
+   "sectionFile": "sections/sec-070-532-action-of-the-ymove-on-coordinates.md",
+   "block": "lem-sec-070-01",
+   "excerpt": {
+    "text": "The Y–Δ move G→G′ of resistor networks is a composition of four cluster mutations: there are commutative diagrams A′_G ← B′_G, X′_G ← R′_G (down arrows = the birational maps of the Y–Δ move on the B- and C-variables, eqs. (61) and (49)–(50)) whose right arrows are compositions of four cluster A- and X-mutations (Figure 30). Proof gives X_1^(4) = (1+X_1+X_1X_3)/(X_3(1+X_2+X_1X_2)) and cyclic, with ",
+    "truncated": true,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "arxiv-1107.5588v2#theorem:4.7",
+   "kind": "theorem",
+   "number": "4.7",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedClusterDilog.spider",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+      "line": 62
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedClusterDilog",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.spider",
+     "description": {
+      "layer": "L2",
+      "text": "GK eq. (39): `W′ = W⁻¹`, `W′ᵢ = Wᵢ(1+W)` (`i = 1, 3`), `W′ⱼ = Wⱼ(1+W⁻¹)⁻¹` (`j = 2, 4`),\nover a commutative ring with `W` a unit (`(1+W⁻¹)⁻¹` is `Ring.inverse`)."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedClusterDilog.spider_prod",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedClusterDilog.lean",
+      "line": 70
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedClusterDilog",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedClusterDilog/MathlibExt.CitedClusterDilog.spider_prod",
+     "description": {
+      "layer": "L2",
+      "text": "**GK Thm. 4.7: the spider mutation preserves the product of the face weights**, for a unit\n`W` with `1 + W` a unit (over a field: `W ≠ 0`, `1 + W ≠ 0`)."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "42-45",
+   "section": "Spider moves and partition functions",
+   "sectionFile": "sections/sec-053-42-spider-moves-and-partition-functions.md",
+   "block": "thm-sec-053-01",
+   "excerpt": {
+    "text": "Given a spider move Γ→Γ′, there is a unique rational transformation of the face weights preserving the modified partition function P_α. It is the cluster Poisson transformation (39): W′ = W⁻¹, W′_i = W_i(1+W) for i = 1,3, W′_j = W_j(1+W⁻¹)⁻¹ for j = 2,4 (Figure 21). It preserves the product of the face weights.",
+    "truncated": false,
+    "layer": "L1"
+   },
+   "snapshot": {
+    "layer": "L1",
+    "href": "assets/library/realisations/snapshots/arxiv-1107.5588v2/theorem-4-7.png",
+    "page": 42,
+    "width": 1003,
+    "height": 577,
+    "truncated": false,
+    "context": [
+     5,
+     5
+    ],
+    "marked": true
+   }
+  }
+ ],
+ "source": {
+  "title": "Dimers and cluster integrable systems",
+  "reference": "goncharov-kenyon2013",
+  "authors": [
+   "Alexander B. Goncharov",
+   "Richard Kenyon"
+  ],
+  "issued": "2013",
+  "container": "Annales scientifiques de l'École normale supérieure",
+  "url": "https://arxiv.org/abs/1107.5588"
+ }
+}

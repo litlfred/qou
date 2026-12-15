@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cj151",
+  "dcterms:title": "Conjecture carrier: jet_filtered_knot_factor (jet_filtered_knot_factor.lean) — §3b, framework/substrate §3b carrier",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-07-05T13:20:00Z",
+  "dcterms:modified": "2026-11-29T10:26:35Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-j5ch/",
+    "dcterms:identifier": "qou-j5ch",
+    "dcterms:title": "Conjectures: Habiro / jet / GS filtration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cj151--conjecture-jet-filtered-knot-factor.md"
+  },
+  "dcterms:description": "§3b conjecture-class Lean carrier `instance : jet_filtered_knot_factor := sorry` at folio/quantum-observable-universe/lean/QOU/BraidKnot/jet_filtered_knot_factor.lean:67. The sorry IS the conjecture (per AGENTS.md §3b) — do NOT fabricate an instance (audit-dodge). Category: framework/substrate §3b carrier. Track backing/derivation status; advance only via genuine derivation or owner-directed reframing. Parent: b9cj.\n\n## Progress Update (2026-11-18 — Round 66, PR #8415)\n\n- Added unconditional q-Plancherel weight consequences (`jetWeight_eq_zero_of_dq_zero`, `jetWeight_mul_partitionFunction`), conditional `jet_filtered_knot_factor` consumer theorems (`factor_sub_eq_zero`, `weighted_factor_eq`, `factor_diff_eq`), and falsifiability witness `not_of_mismatch` in `QOU/BraidKnot/jet_filtered_knot_factor.lean` (PR litlfred/qou#8415).\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. jet_filtered_knot_factor carrier has no physics mention on main. The cited batch PR #8415 is still open and unmerged, so it is not evidence of progress.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10036` (`claude/drain-cj05-kummer-filtration-and-cj151-jet-factor-20261128` @ `014807148e46`) onto `origin/main` at `a6e28adf8051481fee4e6a33043b1ce8c8fe5692` (`MISSING: 0`, draining `[CommRing]` / `0 Real.*` theorems; kept open/in-progress per Rule 13a for §3b conjecture carrier).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>q-deformed double-slit pattern</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* The massive-particle intensity of rem:double-slit-massive-pattern with the spin-core terms
+   set to zero (they are not determined in the corpus): I_q(x) = cos²(πx/q) sinc²(πx(a/d)/q),
+   x = d sinθ/λ, normalised to I_q(0) = 1. Marker positions (fringe centres x = mq, envelope
+   zeros x = ±q d/a) are exact rationals; the curve itself is drawn in floating point. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--acc:var(--qf-accent);--fill:var(--qf-fill-a)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--acc:#7da2e0;--fill:#1d2a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:820px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl input[type=text]{font:inherit;width:10em;padding:4px 6px;min-height:36px}
+.ctl button{font:inherit;padding:6px 12px;min-height:40px;min-width:44px;cursor:pointer}
+#fig{width:100%;max-width:900px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/q_double_slit_pattern.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1 data-qou-chrome><i>q</i>-deformed double-slit pattern (massive particle)</h1>
+<p class="sub" data-qou-chrome>From the massive-particle pattern: <i>I<sub>q</sub></i>(θ) = 4<i>I</i>₀ cos²(ΔΦ<sub><i>q</i></sub>/2) (sin β<sub><i>q</i></sub>/β<sub><i>q</i></sub>)², with ΔΦ<sub><i>q</i></sub> = <i>q</i>⁻¹·2π<i>d</i> sin θ/λ and β<sub><i>q</i></sub> = <i>q</i>⁻¹·π<i>a</i> sin θ/λ once the spin-core terms are set to zero.
+In <i>x</i> = <i>d</i> sin θ/λ the whole pattern is the classical one stretched by <i>q</i>: fringe centres at <i>x</i> = <i>mq</i>, envelope zeros at <i>x</i> = ±<i>q d</i>/<i>a</i>. Every <i>q</i> and the ratio <i>d</i>/<i>a</i> are illustrative.</p>
+<div class="ctl" data-qou-chrome>
+  <label>q values <input id="qs" type="text" value="1, 6/5, 3/2" aria-label="q values"></label>
+  <label>d/a <input id="ratio" type="text" value="3" aria-label="slit separation over slit width"></label>
+  <button id="go" type="button">Draw</button>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const { Q } = QouExact;
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { qs: (P.qs || "1,6/5,3/2").split(",").map((s) => Q.parse(s)), ratio: Q.parse(P.ratio || "3"), xmax: Q.parse(P.xmax || "5") };
+
+const sinc = (u) => (Math.abs(u) < 1e-12 ? 1 : Math.sin(u) / u);
+const I = (x, q, r) => Math.cos((Math.PI * x) / q) ** 2 * sinc((Math.PI * x) / (q * r)) ** 2;
+
+/** Exact marker positions for one q: fringe centres mq inside the range, envelope zeros ±q·(d/a). */
+function markers(q) {
+  const fr = [];
+  for (let m = -12; m <= 12; m++) { const x = q.mul(m); if (x.cmp(st.xmax) <= 0 && x.cmp(st.xmax.neg()) >= 0) fr.push({ m, x }); }
+  const z = q.mul(st.ratio);
+  return { fringes: fr, zeros: [z.neg(), z], spacing: q, missing: fr.filter((f) => f.x.div(z).q === 1n && f.m !== 0).map((f) => f.m) };
+}
+
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let data = null;
+function draw() {
+  const svg = document.getElementById("fig");
+  [...svg.querySelectorAll(":scope > :not(title)")].forEach((n) => n.remove());
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), ACC = css("--acc"), FILL = css("--fill");
+  const W = 760, L = 70, Rr = W - 20, ROW = 120, TOP = 16, n = st.qs.length, H0 = TOP + ROW * n + 52;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H0}`);
+  el("rect", { width: W, height: H0, fill: css("--bg") }, svg);
+  const xm = st.xmax.toNumber(), r = st.ratio.toNumber();
+  const X = (x) => L + ((x + xm) / (2 * xm)) * (Rr - L);
+  const N = 1200, curve = (q) => { const out = []; for (let j = 0; j <= N; j++) { const x = -xm + (2 * xm * j) / N; out.push([x, I(x, q, r)]); } return out; };
+  const ref = curve(1);
+  data = { ratio: st.ratio.toString(), xmax: st.xmax.toString(), spinCore: "omitted (Δφ_ξ = β_ξ = 0)", panels: [] };
+  st.qs.forEach((q, i) => {
+    const y0 = TOP + ROW * i, base = y0 + ROW - 26, hgt = ROW - 40;
+    const Y = (v) => base - v * hgt;
+    const g = el("g", { "data-q": q.toString() }, svg);
+    const mk = markers(q);
+    // envelope zeros (exact), as faint verticals
+    mk.zeros.forEach((z) => { const xx = z.toNumber(); if (Math.abs(xx) <= xm) el("line", { x1: fmt(X(xx)), y1: base, x2: fmt(X(xx)), y2: y0 + 8, stroke: GHOST, "stroke-width": 1, "stroke-dasharray": "3 3" }, g); });
+    el("line", { x1: L, y1: base, x2: Rr, y2: base, stroke: DIM, "stroke-width": 0.8 }, g);
+    if (!q.eq(1)) el("polyline", { points: ref.map(([x, v]) => `${fmt(X(x))},${fmt(Y(v))}`).join(" "), fill: "none", stroke: DIM, "stroke-width": 1, opacity: 0.7 }, g);
+    const c = curve(q.toNumber());
+    el("polygon", { points: [[c[0][0], 0], ...c, [c[c.length - 1][0], 0]].map(([x, v]) => `${fmt(X(x))},${fmt(Y(v))}`).join(" "), fill: FILL, stroke: "none" }, g);
+    el("polyline", { points: c.map(([x, v]) => `${fmt(X(x))},${fmt(Y(v))}`).join(" "), fill: "none", stroke: q.eq(1) ? INK : ACC, "stroke-width": 1.6 }, g);
+    // fringe centres x = mq (exact), ticks under the axis
+    mk.fringes.forEach(({ m, x }) => {
+      const xx = X(x.toNumber());
+      el("line", { x1: fmt(xx), y1: base, x2: fmt(xx), y2: base + 5, stroke: INK, "stroke-width": 1 }, g);
+      if (Math.abs(m) <= 4) el("text", { x: fmt(xx), y: base + 16, "font-size": 10, "text-anchor": "middle", class: "dim" }, g, m === 0 ? "0" : `${m < 0 ? "−" : ""}${Math.abs(m) === 1 ? "" : Math.abs(m)}q`);
+    });
+    el("text", { x: 8, y: y0 + 34, "font-size": 13 }, g).innerHTML = `<tspan font-style="italic">q</tspan> = ${q.label()}`;
+    el("text", { x: 8, y: y0 + 50, "font-size": 10, class: "dim" }, g, `spacing ${q.label()}`);
+    el("text", { x: 8, y: y0 + 64, "font-size": 10, class: "dim" }, g, `zeros ±${q.mul(st.ratio).label()}`);
+    data.panels.push({ q: q.toString(), fringeCentres: mk.fringes.map((f) => ({ m: f.m, x: f.x.toString() })),
+      envelopeZeros: mk.zeros.map(String), spacing: mk.spacing.toString(), missingOrders: mk.missing });
+  });
+  const by = TOP + ROW * n;
+  [-xm, -xm / 2, 0, xm / 2, xm].forEach((x) => el("text", { x: fmt(X(x)), y: by + 8, "font-size": 10, "text-anchor": "middle", class: "dim" }, svg, (x < 0 ? "−" : "") + Math.abs(x)));
+  el("text", { x: (L + Rr) / 2, y: by + 24, "font-size": 12, "text-anchor": "middle" }, svg).innerHTML = `<tspan font-style="italic">x</tspan> = <tspan font-style="italic">d</tspan> sin θ / λ`;
+  el("text", { x: 8, y: H0 - 6, "font-size": 10, class: "dim" }, svg, `Grey: q = 1 (Fraunhofer). Spin-core terms omitted. Illustrative q and d/a = ${st.ratio.label()}; dashed lines: envelope zeros.`);
+  document.getElementById("fig-alt").textContent = "Double-slit intensity against x = d sin theta / lambda for q = " + st.qs.map(String).join(", ") +
+    ": each pattern is the q = 1 Fraunhofer pattern stretched by q, fringe centres at m q and envelope zeros at plus or minus q d/a.";
+}
+document.getElementById("qs").value = st.qs.map(String).join(", ");
+document.getElementById("ratio").value = st.ratio.toString();
+document.getElementById("go").addEventListener("click", () => { st.qs = document.getElementById("qs").value.split(",").map((s) => Q.parse(s)); st.ratio = Q.parse(document.getElementById("ratio").value); draw(); });
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:q-double-slit-pattern", title: "q-deformed double-slit pattern (massive particle)", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt rationals for marker positions, lib/qou-exact.js)",
+    empiricalInputs: false,
+    uses: ["rem:double-slit-massive-pattern"],
+    mirrors: ["computations/figures/q_double_slit_pattern/q_double_slit_pattern.py"],
+    getParams: () => ({ qs: st.qs.map(String).join(","), ratio: st.ratio.toString(), xmax: st.xmax.toString() }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

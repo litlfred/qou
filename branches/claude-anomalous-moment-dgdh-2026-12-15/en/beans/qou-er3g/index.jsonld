@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-er3g",
+  "dcterms:title": "Brick 3: dilog reflection identity Li2(x)+Li2(1-x)=π²/6-ln x ln(1-x) for LiTwo (research)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:57:00Z",
+  "dcterms:modified": "2026-07-24T16:03:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-er3g--brick-3-dilog-reflection-identity-li2xli21-x%CF%806-ln.md"
+  },
+  "dcterms:description": ""
+}

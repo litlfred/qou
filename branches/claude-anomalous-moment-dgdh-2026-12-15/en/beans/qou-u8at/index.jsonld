@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u8at",
+  "dcterms:title": "PR #4006 WIP (NOT ready): uploaded-papers ideas 1-4 — 5/6 checklist items open",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:14:01Z",
+  "dcterms:modified": "2026-07-25T02:10:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u8at--pr-4006-wip-not-ready-uploaded-papers-ideas-1-4-56.md"
+  },
+  "dcterms:description": "Vector-2 double pincer / I_𝓑₃ 3D-index / t₅=−10 gate / SL₂(ℤ) trace prune. Body checklist: only bean-closure chore [x]; A5+B4, B1, A2, A3, per-file Lean status all [ ] unchecked. 18 files, +1378, 7 commits. NOT merge-ready — needs the 5 items finished + honest per-file Lean verification. Resume the branch session or re-scope."
+}

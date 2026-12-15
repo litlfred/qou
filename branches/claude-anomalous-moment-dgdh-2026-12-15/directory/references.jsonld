@@ -1,0 +1,29 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/directory/references.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/anomalous-moment-dgdh-2026-12-15",
+    "sha": "b304e31884780a45e0da936e3e4e7671c0cc8ac3",
+    "pr": "claude/anomalous-moment-dgdh-2026-12-15",
+    "run": "49575115668"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/directory/references",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "references",
+      "path": "folio/references/",
+      "contentSource": {
+        "kind": "directory",
+        "declaredIn": "default"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/references"
+      ],
+      "description": "The bibliography: one CSL-JSON entry per file, `<key>.json`, each a `folio-reference/v1` Reference node; folio/schema/references.ts loads them in its ORDER list and references.bib is generated from them (bean qou-l7pj).",
+      "fileCount": 2366,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/references"
+    }
+  ]
+}

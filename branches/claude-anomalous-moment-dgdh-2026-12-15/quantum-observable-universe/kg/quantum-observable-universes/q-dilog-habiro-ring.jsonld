@@ -1,0 +1,40 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-dilog-habiro-ring",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-dilog-habiro-ring",
+  "kind": "remark",
+  "title": "Native algebraic home of $\\mathrm{Li}_2^q$, the Schwarz–Christoffel polylogarithmic staircase, and concave chord-sum telescoping",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
+    "papers/quantum-observable-universe/blocks/def-habiro-ring"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
+  "cites": [
+    "references/habiro2004",
+    "references/zagier-dilogarithm",
+    "references/jackson1905",
+    "references/faddeev_kashaev1994",
+    "references/murakami-murakami2001",
+    "references/garoufalidis-le-2011"
+  ],
+  "tags": [
+    "hopf-algebra",
+    "dilogarithm",
+    "habiro-ring",
+    "q-series",
+    "archimedean"
+  ],
+  "leanRef": "qou:QOU.Core.ConcaveHermiteHadamardStagedCut.scLinearComb_squeeze",
+  "text": "q-dilog-habiro-ring.md",
+  "leanSource": "q-dilog-habiro-ring.lean",
+  "provenance": "authored"
+}

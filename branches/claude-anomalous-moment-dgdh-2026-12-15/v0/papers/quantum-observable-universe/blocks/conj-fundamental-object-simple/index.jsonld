@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fundamental-object-simple",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fundamental-object-simple",
+  "kind": "conjecture",
+  "title": "The fundamental object is simple (named choice N68)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+  ],
+  "cites": [
+    "references/wigner1939"
+  ],
+  "tags": [
+    "fundamental-object",
+    "fusion",
+    "named-choice",
+    "conditional"
+  ],
+  "text": "fundamental-object-simple.md",
+  "provenance": "authored"
+}

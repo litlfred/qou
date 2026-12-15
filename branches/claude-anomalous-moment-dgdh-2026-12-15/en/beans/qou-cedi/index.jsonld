@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-cedi",
+  "dcterms:title": "SM gap (row 34): connect euler to the row-34 statement and give the quantum-pressure profile an instance",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:48Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-cedi--sm-gap-row-34-connect-euler-to-the-row-34-statemen.md"
+  },
+  "dcterms:description": "## Gap\nThe real operator euler lives in TransferChannelAndQuantumPressureCalculus.lean, which the completeness file does not import; the profile is Conditional.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/TransferChannelAndQuantumPressureCalculus.lean\n\n## What would discharge it\nImport and restate row 34 on euler; instantiate the profile. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Wire SM-36 rows to real operators](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuPvi5qfCvLafU9oXy1Vj3T4)\n\n## Source\nPR 14055 §4 row 34. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
+}

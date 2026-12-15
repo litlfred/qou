@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-xy6z",
+  "dcterms:title": "R6: chip conjecture→conditional-theorem where QOU-internal (promote provable in-QOU chains)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:01:34Z",
+  "dcterms:modified": "2026-07-24T16:18:28Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vn3a/",
+    "dcterms:identifier": "qou-vn3a",
+    "dcterms:title": "Session: q-NS in-QOU conditional reframing + gap-closing"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-xy6z--r6-chip-conjectureconditional-theorem-where-qou-in.md"
+  },
+  "dcterms:description": ""
+}

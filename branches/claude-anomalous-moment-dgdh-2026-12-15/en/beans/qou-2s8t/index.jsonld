@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2s8t",
+  "dcterms:title": "decay=binding route: S as LP/SDP dual shadow price on the ghost channel of β(4₁)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T14:50:00Z",
+  "dcterms:modified": "2026-07-11T15:03:33Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2s8t--decaybinding-route-s-as-lpsdp-dual-shadow-price-on.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/luck-schick1999",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "L²-torsion of hyperbolic manifolds of finite volume",
+  "dcterms:creator": [
+    "Lück, W.",
+    "Schick, T."
+  ],
+  "dcterms:issued": "1999",
+  "dcterms:isPartOf": "Geometric and Functional Analysis",
+  "bibo:volume": "9",
+  "bibo:issue": "3",
+  "bibo:pages": "518-567",
+  "bibo:doi": "10.1007/s000390050095"
+}

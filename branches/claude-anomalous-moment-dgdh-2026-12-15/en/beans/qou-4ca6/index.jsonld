@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4ca6",
+  "dcterms:title": "W3: cross-face convergence — Masbaum exact C_{5₂,n} Habiro bar-odd data vs the σ3-pair state-integral face (two faces, one 5₂ odd datum)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T15:49:42Z",
+  "dcterms:modified": "2026-07-24T21:17:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-yaz3/",
+    "dcterms:identifier": "qou-yaz3",
+    "dcterms:title": "Session: 5₂ M-dictionary resync — u=0 layer merged (#4011/13/14/15); 2c-2 obstructed by sibling; requeue"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4ca6--w3-cross-face-convergence-masbaum-exact-c-5n-habir.md"
+  },
+  "dcterms:description": ""
+}

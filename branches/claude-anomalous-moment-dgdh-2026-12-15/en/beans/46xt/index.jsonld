@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "46xt",
+  "dcterms:title": "Promote g_reeb derivation chain (§2b–§2e) to content blocks: proposition (Lean exists) + §3b conjecture for the CWF linking postulate + appendix-mass-binding sync",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-07T03:19:35Z",
+  "dcterms:modified": "2026-07-07T03:55:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../il97/",
+    "dcterms:identifier": "il97",
+    "dcterms:title": "Session: norm-mass-binding-gap — post-reset workplan 2026-07-06 (branch restarted from main)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/46xt--promote-g-reeb-derivation-chain-2b2e-to-content-bl.md"
+  },
+  "dcterms:description": "CONSTRAINT (Anti-Laundering rule, main a7d43a46b2, 2026-07-06): the §3b\nconjecture class for the CWF linking postulate is an honest OPEN carrier\nonly — it does NOT count as proving the ²H law and does NOT authorize any\nproduction wiring of E_unit / 5g beyond the already-owner-landed tier.\nThe proposition block covers ONLY the sorry-free Lean content\n(I1/I2/criticality/trace-blindness). The near-match label (§3f) must ride\nalong. Design the blocks so nothing empirical is laundered through the\nclass."
+}

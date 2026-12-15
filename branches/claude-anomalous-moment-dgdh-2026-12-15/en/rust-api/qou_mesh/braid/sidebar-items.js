@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["crossing_change","hecke_projectors","sgn"],"struct":["BraidState"],"type":["Letter"]};

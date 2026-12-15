@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-unstable-atom-decay-channel",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:unstable-atom-decay-channel",
+  "kind": "proof",
+  "title": "Proof of Uniqueness of the decay channel off the boundary variety",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-unstable-atom-decay-channel"
+  ],
+  "text": "unstable-atom-decay-channel-proof.md",
+  "provenance": "authored"
+}

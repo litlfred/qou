@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t02u",
+  "dcterms:title": "Formalize the pole-subtraction algebraic identity log(1-xqᵏ)=log(xqᵏ)+log(1-(xqᵏ)⁻¹)+iπ",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T08:31:07Z",
+  "dcterms:modified": "2026-07-18T08:48:18Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t02u--formalize-the-pole-subtraction-algebraic-identity.md"
+  },
+  "dcterms:description": ""
+}

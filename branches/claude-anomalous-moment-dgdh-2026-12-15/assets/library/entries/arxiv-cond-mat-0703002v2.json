@@ -1,0 +1,405 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-cond-mat-0703002v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:cond-mat/0703002v2  [cond-mat.mes-hall]  26 Sep 2007\nCharge insensitive qubit design derived from the Cooper pair box\nJens Koch,1 Terri M. Yu,1 Jay Gambetta,1 A. A. Houck,1 D. I. Schuster,1 J.\nMajer,1 Alexandre Blais,2 M. H. Devoret,1 S. M. Girvin,1 and R. J. Schoelkopf1\n1Departments of Physics and Applied Physics, Yale University, New Haven, Connecticut 06520, USA\n2D´epartement de Physique et Regroupement Qu´eb´ecois sur les Mat´eriaux de Pointe,\nUniversit´e de Sherbrooke, Sherbrooke, Qu´ebec, Canada, J1K 2R1\n(Dated: September 26, 2007)\nShort dephasing times pose one of the main challen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "CPB, one can greatly reduce charge noise sensitivity in\nthe qubit while only sacriﬁcing a small amount of anhar-\nmonicity. In fact, the charge dispersion can be so strongly\nsuppressed that the qubit becomes practically insensitive\nto charge. This eliminates the need for individual electro-\nstatic gates and tuning to a charge sweet spot, and avoids\nthe susceptibility to quasiparticle poisoning, which both\nbeneﬁt the scaling to larger numbers of qubits. Amaz-\ningly, the transmon can at the same time increase the\nstrength of electrical coupling between qubits, or between\na qubit and a transmissio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "trolled by a gate electrode capacitively coupled to the\nisland such that ng = Qr/2e + CgVg/2e. Here Vg and\nCg denote the gate voltage and capacitance, respectively,\nand Qr represents the environment-induced oﬀset charge.\nThe crucial modiﬁcation distinguishing the transmon\nfrom the CPB is a shunting connection of the two super-\nconductors via a large capacitance CB, accompanied by\na similar increase in the gate capacitance Cg. As shown\nin Appendix A, the eﬀective Hamiltonian can be reduced\nto a form identical to that of the CPB system [20],\nˆH = 4EC (ˆn −ng)2 −EJ cos ˆϕ.\n(2.1)\nIt describes the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "FIG. 3: (Color online) (a) Rotor analogy for the transmon.\nThe transmon Hamiltonian can be understood as a charged\nquantum rotor in a constant magnetic ﬁeld ∼ng. For large\nEJ/EC, there is a signiﬁcant “gravitational” pull on the pen-\ndulum and the system typically remains in the vicinity of\nϕ = 0. Only tunneling events between adjacent cosine wells\n(i.e. a full 2π rotor movement) will acquire an Aharonov-\nBohm like phase due to ng. The tunneling probability de-\ncreases exponentially with EJ/EC, explaining the exponential\ndecrease of the charge dispersion. (b) Cosine potential (black\nsolid line",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "FIG. 4: (Color online) Comparison of numerically exact and\nasymptotic expressions for the charge dispersion and energy\nlevels. (a) Charge dispersion |ǫm| as a function of the ratio\nEJ/EC for the lowest four levels. The solid curves depict the\nexact results using Mathieu characteristic values, the dashed\ncurves represent the asymptotic expansion, Eq. (2.5).\nThe\nright vertical scale gives the charge dispersion in MHz for\na transition frequency of 7 GHz. (b) Energy level diﬀerence\nE0m = Em −E0 at ng = 1/2 as a function of the EJ/EC\nratio. Solid curves show the exact results; dashed lines are\nbase",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "FIG. 5: (Color online) Relative (a) and absolute (b) anhar-\nmonicity at the degeneracy point as a function of the ra-\ntio EJ/EC.\nThe solid curves show the exact results from\nEq. (2.2), the dashed curves depict the perturbative result\nfrom Eq. (2.12). (c) Minimum pulse duration τp (blue/gray\nline) and dephasing time due to charge ﬂuctuations T2 (black\nline, Eq. (5.9)) as a function of EJ/EC. (Arrows indicate the\ncorresponding axis.)\nStarting in the charge regime, an in-\ncrease of the EJ/EC ratio initially leads to a strong increase\nin the minimum pulse duration, which diverges when the an-\nharm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "FIG. 6: (Color online) Solutions to the qubit Hamiltonian\n(2.1) in the charge basis. Panel (a) shows plots of the prob-\nabilities |⟨n | ψm ⟩|2 for the presence of n Cooper pairs when\nresiding in the transmon eigenstates m = 0 and 1 for three dif-\nferent EJ/EC ratios (ng = 1/2). In the limit EJ/EC ≫1, the\nsolutions converge to (a discretized version of the) harmonic\noscillator wavefunctions with increasing width. (b) Fluctua-\ntions of the number of Cooper pairs n as a function of EJ/EC\nfor the ﬁrst three transmon levels. Solid lines show numeri-\ncal exact results, dashed lines correspond to the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "the relevant resonator mode is the ℓ= 2 mode (volt-\nage antinode at the center of the resonator), and it can\nbe described by a simple LC oscillator [19]. In the real-\nistic limit of large resonator capacitance Cr ≫CΣ, the\nquantization of the circuit results in the eﬀective Hamil-\ntonian\nˆH =4EC(ˆn −ng)2 −EJ cos ˆϕ + ℏωrˆa†ˆa\n+ 2βeV 0\nrmsˆn(ˆa + ˆa†),\n(3.1)\nsee Appendix A for the detailed derivation. Here, ωr =\n1/√LrCr denotes the resonator frequency, and ˆa (ˆa†)\nannihilates (creates) one photon in the transmission line.\nThe root mean square voltage of the local oscillator is\ndenoted by V 0\nrm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "FIG. 7: (Color online) (a) Oﬀ-diagonal matrix elements of\nthe Cooper-pair number operator as a function of the en-\nergy ratio EJ/EC (ng = 1/2).\nSolid curves represent the\nexact result, dashed curves depict the asymptotic behavior,\nEq. (3.4). The results illustrate that coupling between neigh-\nboring transmon states is the only relevant coupling in the\nlimit of large EJ/EC.(b) Level scheme for the coupled trans-\nmon system. Transmon states are denoted by | i ⟩, i = 1, 2, 3\nfor the ground, ﬁrst and second excited state. Photon num-\nbers nph in the cavity are plotted vertically. The two arrows\non",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "both the qubit transition frequency and the resonance\nfrequency of the cavity get renormalized due to the in-\nteraction, ω′\nr = ωr −χ12/2 and ω′\n01 = ω01 + χ01. (The\ndeﬁnitions of the partial dispersive shifts χij will be dis-\ncussed below.)\nThe crucial point of Eq. (3.8) is that the form of\nthis Hamiltonian is identical to the dynamical Stark-shift\nHamiltonian encountered for a CPB coupled to a trans-\nmission line resonator[19, 39]. Remarkably, despite its\nreduced anharmonicity the transmon behaves in a way\nquite similar to a CPB when operated in the dispersive\nregime. This is very convenient",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "particularly interesting for qubit operations and readout.\nIt is not completely obvious from the outset that the\nstraddling regime can be occupied without either violat-\ning the dispersive constraint g01/ |∆0| , g01/ |∆0 + α| ≪\n1, or losing strong coupling which requires g ≫Γ =\nmax{κ, γ}. Here, κ and γ denote the cavity and qubit\ndecay rates, respectively. In the following, using realis-\ntic values for the relevant parameters, we demonstrate\nthat the straddling regime can indeed be accessed in the\nstrong-coupling and dispersive regime, and that it can\nlead to larger overall dispersive shifts χ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "In the resonant limit of zero detuning, the system’s low-\nest excitation consists of an equally weighted superpo-\nsition of the single photon state and the excited qubit\nstate. Consequently, we obtain the standard result that\nthe resonator’s bath will relax this excited state at rate\nκ/2.\nBy contrast, in the dispersive limit the transmon states\nacquire only a small photonic component (and photons\nonly a small qubit component), which can be obtained\nperturbatively from Eq. (3.6),\n| n, j ⟩= | n, j ⟩+\n√ngj,j+1\nωj,j+1 −ωr\n| n −1, j + 1 ⟩\n(4.6)\n−\n√n + 1gj,j+1\nωj−1,j −ωr\n| n + 1, j −1 ⟩.\nAs a result",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "FIG. 10: Number of quasiparticles and contributions to the\nrelaxation time T1 due to inelastic quasiparticle tunneling as a\nfunction of temperature at EJ/EC = 60. From this estimate,\ntunneling of quasiparticles is not expected to limit the perfor-\nmance of the transmon at cryogenic temperatures. In typical\ndilution refrigerator experiments, (phonon) temperatures are\nof the order of 20 mK, marked in the plot by a vertical bar.\nquasiparticle tunneling is depicted in Fig. 10. The con-\nclusion we draw from Fig. 10 is that below 100 mK quasi-\nparticles should not lead to signiﬁcant contributions to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "realizing the ﬂux bias line with a coplanar waveguide, it\nis natural to displace the line in order to maximize cou-\npling to the SQUID loop. The resulting mutual induc-\ntance can be estimated and we obtain values of the order\nof M ′ = 10Φ0/A. Using realistic numbers for the Joseph-\nson coupling, charging energy, and the environmental\nimpedance [EJ = 20 GHz, EC = 0.35 GHz, R = 50Ω]\nwe obtain relaxation times of the order of 70 ms. There-\nfore, relaxation due to ﬂux coupling is unlikely to limit\nthe performance of the transmon system. This can be\nexplained by the smallness of the eﬀective coupli",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "which yields [15, 48],\nρ01(t) = eiω01t exp\n\u0014\n−1\n2\nZ ∞\n−∞\ndω\n2π Sv(ω)sin2(ωt/2)\n(ω/2)2\n\u0015\n.\n(5.5)\nAs a consequence, the resulting dephasing critically de-\npends on the magnitude of the autocorrelation time tc of\nthe noise. For correlation times small compared to the\ntypical acquisition time, tc ≪t, the dephasing follows an\nexponential law\nρ01(t) ≃eiω01t exp\n\u0014\n−1\n2 |t| Sv(ω = 0)\n\u0015\n.\n(5.6)\nThe corresponding lineshape is Lorentzian (homogeneous\nbroadening) and the dephasing time T2 ≃2/Sv(ω = 0).\nNote that this expression is valid for noise spectra with\na regular low-frequency behavior. For spectra",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 16",
+      "pageStart": 16,
+      "pageEnd": 16,
+      "target": "../sections/page-016.md",
+      "narrative": null,
+      "content": "For simplicity, we consider the symmetric junction case\nd = 0. Since in the experiment ﬂux is used to tune the\nqubit transition frequency via EJ [23], we consider both\nﬂux noise at and away from the ﬂux sweet spot. Assum-\ning that the ﬂux noise is suﬃciently small, we can employ\nEq. (5.8) and obtain\nT2 ≃ℏ\nA\n\f\f\f\f\n∂E01\n∂Φ\n\f\f\f\f\n−1\n(5.14)\n= ℏ\nA\nΦ0\nπ\n\u0012\n2ECEJΣ\n\f\f\f\fsin πΦ\nΦ0\ntan πΦ\nΦ0\n\f\f\f\f\n\u0013−1/2\n,\nvalid for EJ ≫EC. In this transmon regime, the device\nis necessarily operated away from points of half-integer\nnumbers of ﬂux quanta where EJ = 0 and T2 vanishes.\nFor an order of magnitude estimate, we may",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 17",
+      "pageStart": 17,
+      "pageEnd": 17,
+      "target": "../sections/page-017.md",
+      "narrative": null,
+      "content": "Noise source\ntransmon\nCPB\nEJ/EC = 85\nEJ/EC = 1\ndephasing\n1/f amplitude\nT2 [ns]\nT2 [ns]\ncharge\nA = 10−4 −10−3e [51]\n400,000\n1,000∗\nﬂux\nA = 10−6 −10−5Φ0 [52, 54]\n3,600,000∗\n1,000,000∗\ncrit. current\nA = 10−7 −10−6I0 [53]\n35,000\n17,000\nTABLE I: Comparison of dephasing times for the transmon and Cooper pair box qubits. Contributions to T2 are theoretical\npredictions based on Section V. Entries in bold face mark the dominant noise channel. For the CPB second-order charge noise\nat the sweet spot is most likely limiting the performance of the qubit. In contrast, for the transmon dephasing is suppresse",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 18",
+      "pageStart": 18,
+      "pageEnd": 18,
+      "target": "../sections/page-018.md",
+      "narrative": null,
+      "content": "FIG. 12: (Color online) (a) Full capacitance network for the\ntransmon device. (b) Simpliﬁed schematic of the transmon\ndevice design (not to scale). (c) Reduced network.\ning only the eﬀective voltage V between bottom ground\nplane and center pin.\nBy Th´evenin’s theorem, any single-port linear network\nof impedances and voltage sources can be substituted\nby an equivalent circuit consisting of one voltage source\nV ′ and one impedance. In our particular case it is use-\nful to retain the original gate voltage source Vg in the\nequivalent circuit. This can be accomplished by allow-\ning for one addition",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 19",
+      "pageStart": 19,
+      "pageEnd": 19,
+      "target": "../sections/page-019.md",
+      "narrative": null,
+      "content": "The 2π-periodicity of ψ(ϕ) translates into a pseudo-\nperiodicity of g(x) with characteristic exponent ν =\n−2(ng −k), where k ∈Z.\nFollowing the notation of\nMeixner and Sch¨afke [57], Eq. (B2) is solved by the\nFloquet-type solution meν(q = −EJ\n2EC , x). Accordingly,\nthe eigenenergies E are ﬁxed by Mathieu’s characteris-\ntic value, see Eq. (2.2), and the wavefunctions can be\nrepresented as\nψm(ϕ) = exp(ingϕ)\n√\n2\nme−2[ng−k(m,ng)]\n\u0012\n−EJ\n2EC\n, ϕ\n2\n\u0013\n.\n(B3)\nThe integer numbers k have to be chosen in such a\nway to correctly sort the eigenenergies and eigenstates.\nThis implies that k becomes a function",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 20",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/page-020.md",
+      "narrative": null,
+      "content": "[1] N. Gisin, G. Ribordy, W. Tittel, and H. Zbinden, Rev.\nMod. Phys. 74, 145 (2002).\n[2] P. W. Shor, SIAM J. Comp. 26, 1484 (1997).\n[3] D. Deutsch and R. Jozsa, Proc. R. Soc. London A 439,\n553 (1992).\n[4] L. K. Grover, Phys. Rev. Lett. 79, 325 (1997).\n[5] Y. Makhlin, G. Sch¨on, and A. Shnirman, Rev. Mod.\nPhys. 73, 357 (2001).\n[6] M. H. Devoret and J. M. Martinis, in Quantum entan-\nglement and information processing (Les Houches Ses-\nsion LXXIX), edited by J.-M. Raimond, J. Dalibard,\nand D. Esteve (Elsevier, 2003), pp. 443–485; M. H. De-\nvoret, A. Wallraﬀ, and J. M. Martinis, cond-mat/0411174\n(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-cond-mat-0703002v2/blocks/prose-page-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 21",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/page-021.md",
+      "narrative": null,
+      "content": "[44] R. Lutchyn, L. Glazman, and A. Larkin, Phys. Rev. B\n72, 014517 (2005).\n[45] R. M. Lutchyn, L. I. Glazman, and A. I. Larkin, Phys.\nRev. B 74, 064515 (2006).\n[46] L. B. Ioﬀe, V. B. Geshkenbein, C. Helm, and G. Blatter,\nPhys. Rev. Lett. 93, 057001 (2004).\n[47] D. H. Hurley and K. L. Telschow, Phys. Rev. B 66,\n153301 (2002).\n[48] Y. Makhlin and A. Shnirman, Phys. Rev. Lett. 92,\n178301 (2004).\n[49] A. Cottet, A. Steinbach, P. Joyez, D. Vion, H. Poth-\nier, D. Esteve, and M. E. Huber, in Macroscopic Quan-\ntum Coherence and Quantum Computing, edited by D. V.\nAverin, B. Ruggiero, and P. Silvestrin",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

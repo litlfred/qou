@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "1ict",
+  "dcterms:title": "Analyze: Elliott SU(3) shell↔collective equivalence vs QOU Schur-Weyl shell picture",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T04:46:38Z",
+  "dcterms:modified": "2026-07-11T19:10:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../4lss/",
+    "dcterms:identifier": "4lss",
+    "dcterms:title": "Session: Elliott SU(3) + q-deformed nuclear/atomic screening — incorporation analysis"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/1ict--analyze-elliott-su3-shellcollective-equivalence-vs.md"
+  },
+  "dcterms:description": "## Resolution (2026-07-11)\n\nCorpus-grep first (per the anti-guessing/corpus-grep discipline): the Elliott\nliterature anchor **already existed** in `observations/q-deformed-nuclear-models-comparison.md`\n§\"Elliott SU(3)\" — it cites Elliott 1958 via `\\cite{elliott1958}` (the correct\nCSL ref, DOI 10.1098/rspa.1958.0072, already in `references.ts`) and gives the\nanswer to the \"q->1 shadow?\" question: **NO** — Elliott is the undeformed (q=1)\norganizing symmetry; the magic-number signal of `prop:magic-numbers-from-q` is a\ngenuinely q!=1 coherence effect that vanishes at q=1, so Elliott is complementary,\nnot the classical limit of the mechanism. So the \"remark/prose block + cite\" part\nof the deliverable was already done; NOT re-created (would duplicate).\n\nThe one genuinely-new categorical finding — the bean's core \"does our\nSchur-Weyl/Wedderburn shell decomposition already encode this equivalence?\"\nquestion — landed as an enhancement to that section: Elliott's SU(3) and the\nmany-body Hecke trace are the **two mutual centralizers of quantum Schur-Weyl\nduality** on (C^3)^{⊗n}, i.e. the U_q(gl_3) factor (Elliott, at q=1) and the\nH_n(q)/partition factor (our Hecke trace), degenerating to GL(3)×S_n at q=1 —\nwhich is exactly `prop:shell-schur-weyl-self-duality`. The duality is an algebraic\nidentity at every q, so it coexists with (does not contradict) the magic signal\nbeing q!=1. Cross-ref added to `uses[]`.\n\n**Answer:** yes — the Wedderburn shell decomposition already encodes the\nElliott equivalence categorically, via `prop:shell-schur-weyl-self-duality`, with\nElliott sitting at the q=1 corner of that same duality.\n\nLanded: content(elliott) commit on branch `claude/elliott-su3-schur-weyl-anchor-2026-07-11`.\n\n\nElliott (1958): HO magic-number boundaries map to SU(3) irreps; single-particle shell model = collective rotation, mathematically equivalent. QOU angle: does our Schur-Weyl/Wedderburn shell decomposition (observations/magic-numbers-from-q.md, particle-interactions/shell-schur-weyl-self-duality, wigner-su4-from-spin-isospin) already encode this equivalence categorically? Test whether Elliott SU(3) is the q->1 classical shadow of the H_k(q) Hoefsmit route. Deliverable: remark/prose block siting Elliott as literature anchor + cite arXiv 9605013. §7c: keep generic ring where algebraic.\n\nCORRECTION 2026-07-06 (Copilot review): do NOT cite arXiv 9605013 as the Elliott SU(3) anchor — 9605013 is the SU_q(2) q-ROTOR paper (Minkov-Bonatsos, bean alyr), NOT Elliott. The Elliott anchor is Elliott 1958, Proc. R. Soc. Lond. A 245, 128 (add its own CSL ref id elliott1958); no uploaded PDF for it in this batch. Supersedes the '+ cite arXiv 9605013' in the original body above."
+}

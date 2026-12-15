@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i3yg",
+  "dcterms:title": "Drain circular-anchor ledger: 11 candidates still needs-agent (docs/audits/circular-anchor-review-ledger.json). Run bun run content/pipeline/circular-anchor-audit.ts computations --review-ledger <ledger> then adjudicate each as genuine/legit/advisory with evidence. Already done: 6 genuine (T4 x4, T3 x2), 1 legit (awpk E_SUB false positive). Also: fix the 6 genuine ones (T4/T3) — the hardcoded check literals should be computed comparisons, and the T4-inverted theta values must carry 'conditional on A_omega=3' wherever consumed.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T21:25:06Z",
+  "dcterms:modified": "2026-08-07T20:58:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i3yg--drain-circular-anchor-ledger-11-candidates-still-n.md"
+  },
+  "dcterms:description": "---\n\n## 2026-08-07 DRAINED — 0 needs-agent, and the detector is the real finding\n\nAll 11 outstanding candidates adjudicated with evidence. Ledger now 10 genuine /\n8 legit / 0 needs-agent; `--check-ledger` exits 0.\n\n4 new genuine: VOL_41 (a REAL inversion — VOL_41 → q0 then a VERIFY print; in\n_deprecated/), hecke_relation_verified and frobenius_passes (hardcoded True, no\ncomputed counterpart), attractive_channel_confirmed (hardcoded True with the\ngenuine computed check on the line ABOVE it — **fixed**, bound to that\nexpression).\n\n7 legit: two hardcoded-**False** recordings of genuine negative results, and\nfive outright false positives.\n\n**`circ-anchor-inverted-roundtrip` fired 5 FPs of 6 candidates (~83%).** Filed\nas **qou-yfsp** with both defects specified: it matches confirmation language\ninside DOCSTRINGS, and \"inverted to define\" is really just \"used downstream\"\nwith no direction check (it calls an mpmath DPS knob an anchor inversion).\n\nApplied here: `circ-vacuous-check` now splits severity by direction — a literal\nFalse cannot launder a pass (advisory), a literal True can (critical). Verified\nit does not suppress the genuine T4 cases.\n\nNot fixed here, belongs with the T4 probe's other literals: `q0 = 1.11020` is\nuntraceable AND wrong vs canonical ~1.1099786 (surfaced by qou-skum)."
+}

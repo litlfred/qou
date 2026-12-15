@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hwuu",
+  "dcterms:title": "SM gap: loop bound on theta-bar beyond tree level",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T12:23:33Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hwuu--sm-gap-loop-bound-on-theta-bar-beyond-tree-level.md"
+  },
+  "dcterms:description": "## Gap\ntheta-bar_tree = 0 for the skew-Cayley form is proved conditionally; no bound on the loop correction exists.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/StrongCPNearestNeighborSU3.lean, ThetaQcdFramingCp.lean\n\n## What would discharge it\nProve a loop-order bound on theta-bar from the skew-Cayley structure (no measured value), then instantiate the class. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Fix strong-CP and colour-bridge classes](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuELju2fLMBeqZHNiJUR7G2a)\n\n## Source\nPR 14055 §3 row 24, row 4; qou-tcpx. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
+}

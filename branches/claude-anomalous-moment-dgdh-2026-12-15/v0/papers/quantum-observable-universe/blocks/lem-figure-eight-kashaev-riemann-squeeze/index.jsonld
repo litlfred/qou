@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-riemann-squeeze",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:figure-eight-kashaev-riemann-squeeze",
+  "kind": "lemma",
+  "title": "A uniform Riemann-sum bound for the log-sine sums, and the squeeze $\\frac{2\\pi}{N}\\log\\langle 4_1\\rangle_N \\to 2\\,\\mathrm{Cl}_2(\\pi/3)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-figure-eight-kashaev-saddle",
+    "papers/quantum-observable-universe/blocks/prop-figure-eight-kashaev-habiro-reading"
+  ],
+  "cites": [
+    "references/kashaev1997",
+    "references/murakami-murakami2001",
+    "references/andersen-hansen2006"
+  ],
+  "tags": [
+    "kashaev",
+    "volume-conjecture",
+    "riemann-sum",
+    "clausen",
+    "figure-eight"
+  ],
+  "leanRef": "qou:QOU.Knot.FigureEightVolume.abs_deviation_le_masterErr",
+  "text": "figure-eight-kashaev-riemann-squeeze.md",
+  "provenance": "authored"
+}

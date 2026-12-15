@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e84s",
+  "dcterms:title": "R3: experimental Qβ sensitivity budget (dq*/dQβ≈−0.54 vs current σ(Qβ))",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T11:50:40Z",
+  "dcterms:modified": "2026-07-12T16:08:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e84s--r3-experimental-q%CE%B2-sensitivity-budget-dqdq%CE%B2054-v.md"
+  },
+  "dcterms:description": ""
+}

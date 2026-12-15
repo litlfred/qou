@@ -1,0 +1,127 @@
+{
+ "$schema": "library-realisation/v1",
+ "id": "beck-robins2015",
+ "generatedBy": "folio-assistant-sci/scripts/cited-result-audit.py",
+ "statements": [
+  {
+   "claim": "beck-robins2015#theorem:3.8",
+   "kind": "theorem",
+   "number": "3.8",
+   "rung": "proved",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.EhrhartTheorem",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
+      "line": 36
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartTheorem",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem** (Beck–Robins Thm. 3.8, p. 84): for an integral convex polytope `P = conv S`\nof full dimension `d`, `t ↦ #(tP ∩ ℤᵈ)` is a polynomial of degree `d` on `t ≥ 1`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.CuboctahedronEhrhart",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 116
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.CuboctahedronEhrhart",
+     "description": {
+      "layer": "L2",
+      "text": "**The cuboctahedron's Ehrhart statement** over `Polynomial ℚ`: the count is a polynomial of\ndegree at most `3` in `R`, for all `R ≥ 0`."
+     },
+     "usedBy": []
+    },
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
+     "keyword": "theorem",
+     "status": "proved",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
+      "line": 382
+     },
+     "package": "qou",
+     "module": "MathlibExt.CitedLatticeCounts",
+     "href": "en/lean/qou/#/m/MathlibExt.CitedLatticeCounts/MathlibExt.CitedLattice.cuboctahedronEhrhart_holds",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart's theorem for the cuboctahedron, proved** (no hypothesis): the count is the cubic\n`(2R+1)(5R²+5R+3)/3`. This discharges `CuboctahedronEhrhart`."
+     },
+     "usedBy": []
+    }
+   ],
+   "name": "Ehrhart’s theorem",
+   "pages": "80-87",
+   "section": "Integer-Point Transforms for Rational Cones",
+   "sectionFile": "sections/sec-022-33-integer-point-transforms-for-rational-cones.md",
+   "block": "thm-sec-022-02",
+   "excerpt": {
+    "text": "(Ehrhart's theorem.) If P is an integral convex d-polytope, then L_P(t) = #(tP ∩ Z^d) is a polynomial in t of degree d. (Author-posted 2nd-edition text dated 19 June 2020, PDF p. 84.)",
+    "truncated": false,
+    "layer": "L1"
+   }
+  },
+  {
+   "claim": "beck-robins2015#theorem:4.1",
+   "kind": "theorem",
+   "number": "4.1",
+   "rung": "stated",
+   "realisations": [
+    {
+     "layer": "L3",
+     "form": "lean",
+     "name": "MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
+     "keyword": "def",
+     "status": "stated",
+     "source": {
+      "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/CitedLatticeCountsReal.lean",
+      "line": 44
+     },
+     "package": "qou",
+     "module": "QOU.Transcendental.MathlibExt.CitedLatticeCountsReal",
+     "href": "en/lean/qou/#/m/QOU.Transcendental.MathlibExt.CitedLatticeCountsReal/MathlibExt.CitedLattice.EhrhartMacdonaldReciprocity",
+     "description": {
+      "layer": "L2",
+      "text": "**Ehrhart–Macdonald reciprocity** (Beck–Robins Thm. 4.1, p. 106), integral full-dimensional case."
+     },
+     "usedBy": []
+    }
+   ],
+   "pages": "109-110",
+   "section": "Ehrhart–Macdonald Reciprocity for Rational Polytopes",
+   "sectionFile": "sections/sec-033-43-ehrhartmacdonald-reciprocity-for-rational-pol.md",
+   "block": "thm-sec-033-02",
+   "excerpt": {
+    "text": "(Ehrhart–Macdonald reciprocity.) If P is a convex rational polytope, then L_P(−t) = (−1)^{dim P} L_{P°}(t), where P° is the relative interior. (PDF p. 106; proof on p. 110 via Theorem 4.4.)",
+    "truncated": false,
+    "layer": "L1"
+   }
+  }
+ ],
+ "source": {
+  "title": "Computing the Continuous Discretely: Integer-Point Enumeration in Polyhedra",
+  "reference": "beck-robins2015",
+  "authors": [
+   "Matthias Beck",
+   "Sinai Robins"
+  ],
+  "issued": "2015"
+ }
+}

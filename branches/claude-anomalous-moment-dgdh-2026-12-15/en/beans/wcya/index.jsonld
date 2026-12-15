@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "wcya",
+  "dcterms:title": "Session: claude/integration-audit-proof-2026-06-21",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-21T10:44:14Z",
+  "dcterms:modified": "2026-06-21T19:20:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/wcya--session-claudeintegration-audit-proof-2026-06-21.md"
+  },
+  "dcterms:description": ""
+}

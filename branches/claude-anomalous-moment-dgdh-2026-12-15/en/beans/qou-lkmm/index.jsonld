@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lkmm",
+  "dcterms:title": "Probe: involution atlas — which involution each parity word is computed against",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T21:05:23Z",
+  "dcterms:modified": "2026-08-08T21:30:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lkmm--probe-involution-atlas-which-involution-each-parit.md"
+  },
+  "dcterms:description": ""
+}

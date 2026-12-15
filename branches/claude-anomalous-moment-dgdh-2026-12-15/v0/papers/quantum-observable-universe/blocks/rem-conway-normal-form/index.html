@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:conway-normal-form</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-conway-normal-form",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:conway-normal-form",
+  "kind": "remark",
+  "title": "Conway normal form unifies Big-O / little-o / $\\Theta$ / $\\sim$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-birthday-grading",
+  "cites": [
+    "references/conway1976",
+    "references/gonshor1986",
+    "references/ehrlich2012"
+  ],
+  "tags": [
+    "surreal-numbers",
+    "conway-normal-form",
+    "big-o",
+    "little-o",
+    "asymptotic",
+    "leading-exponent",
+    "notation",
+    "cross-reference"
+  ],
+  "text": "conway-normal-form.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-conway-normal-form/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:conway-normal-form</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-conway-normal-form</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:conway-normal-form">en/quantum-observable-universe/#rem:conway-normal-form</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Conway normal form unifies Big-O / little-o / <code class="language-math math-inline">\Theta</code> / <code class="language-math math-inline">\sim</code>.</strong> Every surreal <code class="language-math math-inline">x \in \mathbf{No}</code> admits a unique Conway normal form:</p>
+<pre><code class="language-math math-display">  x = \sum_{i &#x3C; \lambda} \omega^{y_i} \, r_i</code></pre>
+<p>where <code class="language-math math-inline">y_0 > y_1 > \cdots</code> is a strictly decreasing sequence of surreals, <code class="language-math math-inline">r_i \in \mathbb{R} \setminus \{0\}</code>, and <code class="language-math math-inline">\omega</code> is the first infinite surreal. The sum has well-ordered support. This embeds <code class="language-math math-inline">\mathbf{No}</code> into the Hahn field <code class="language-math math-inline">\mathbb{R}((\omega^{\mathbf{No}}))</code>.</p>
+<p>For <code class="language-math math-inline">x \neq 0</code>, define the leading exponent and leading coefficient:</p>
+<pre><code class="language-math math-display">  \ordw(x) := y_0, \qquad \mathrm{lc}(x) := r_0.</code></pre>
+<p>The map <code class="language-math math-inline">\ordw</code> is a group homomorphism <code class="language-math math-inline">(\mathbf{No}^\times, \cdot) \to (\mathbf{No}, +)</code>:</p>
+<pre><code class="language-math math-display">  \ordw(x \cdot y) = \ordw(x) + \ordw(y).</code></pre>
+<p>It is the non-archimedean valuation associated to the valuation ring <code class="language-math math-inline">\mathcal{O}</code> of finite surreals (<a href="../../../../../en/quantum-observable-universe/#rem:valuation-ring-finite-surreals">valuation ring</a>):</p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th>Condition on <code class="language-math math-inline">\ordw(x)</code></th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">x</code> infinitesimal</td>
+<td><code class="language-math math-inline">\ordw(x) &#x3C; 0</code></td>
+<td><code class="language-math math-inline">x \in \mathfrak{m}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">x</code> finite non-inf.</td>
+<td><code class="language-math math-inline">\ordw(x) = 0</code></td>
+<td><code class="language-math math-inline">\mathrm{st}(x) \neq 0</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">x</code> infinite</td>
+<td><code class="language-math math-inline">\ordw(x) > 0</code></td>
+<td><code class="language-math math-inline">x \notin \mathcal{O}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Classical asymptotic notation is a leading-exponent statement in disguise. For <code class="language-math math-inline">f, g</code> evaluated at <code class="language-math math-inline">q = 1 + \varepsilon</code> (equivalently, for <code class="language-math math-inline">f, g</code> in the Hahn field):</p>
+<table>
+<thead>
+<tr>
+<th>Classical</th>
+<th>Surreal</th>
+<th>Proposed notation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">f = O(g)</code></td>
+<td><code class="language-math math-inline">\ordw(f) \leq \ordw(g)</code></td>
+<td><code class="language-math math-inline">f \preceq g</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">f = o(g)</code></td>
+<td><code class="language-math math-inline">\ordw(f) &#x3C; \ordw(g)</code></td>
+<td><code class="language-math math-inline">f \prec g</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">f = \Theta(g)</code></td>
+<td><code class="language-math math-inline">\ordw(f) = \ordw(g)</code></td>
+<td><code class="language-math math-inline">f \asymp g</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">f \sim g</code></td>
+<td><code class="language-math math-inline">\ordw(f) = \ordw(g)</code> and <code class="language-math math-inline">\mathrm{lc}(f) = \mathrm{lc}(g)</code></td>
+<td><code class="language-math math-inline">f \simeq g</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">f = g + O(h)</code></td>
+<td><code class="language-math math-inline">\ordw(f - g) \leq \ordw(h)</code></td>
+<td><code class="language-math math-inline">f \equiv g \pmod{\preceq h}</code></td>
+</tr>
+</tbody>
+</table>
+<p>Classical Big-O has three pathologies:</p>
+<ol>
+<li><code class="language-math math-inline">f = O(g)</code> is an abuse of equality; <code class="language-math math-inline">O(g)</code> is a set.</li>
+<li><code class="language-math math-inline">O(f) + O(g) = O(f+g)</code> is asymmetric and not an algebraic identity.</li>
+<li>It cannot distinguish sub-polynomial behaviours: <code class="language-math math-inline">e^{-1/\varepsilon}</code> and <code class="language-math math-inline">\varepsilon^\omega</code> are both <code class="language-math math-inline">o(\varepsilon^n)</code> for all <code class="language-math math-inline">n \in \mathbb{N}</code>.</li>
+</ol>
+<p>The surreal valuation replaces these with:</p>
+<ol>
+<li>A strict inequality <code class="language-math math-inline">\ordw(f) \leq \ordw(g)</code> in the ordered group <code class="language-math math-inline">(\mathbf{No}, +)</code>.</li>
+<li>Algebraic laws: <code class="language-math math-inline">\ordw(f \cdot g) = \ordw(f) + \ordw(g)</code> and <code class="language-math math-inline">\ordw(f + g) \leq \max(\ordw(f), \ordw(g))</code>.</li>
+<li>Strict refinement by birthday. When leading exponents match, the birthday of the exponent gives an ordinal-valued depth gauge. <code class="language-math math-inline">\ordw(e^{-1/\varepsilon})</code> and <code class="language-math math-inline">\ordw(\varepsilon^\omega)</code> are both negative infinite, but at different birthdays.</li>
+</ol>
+<p>Example translations:</p>
+<table>
+<thead>
+<tr>
+<th>Classical</th>
+<th>Surreal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">f(x) = x^2 + 5x + O(1)</code> as <code class="language-math math-inline">x \to \infty</code></td>
+<td><code class="language-math math-inline">f(x) = x^2 + 5x + r</code> where <code class="language-math math-inline">r \prec 1</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">f(q) = g(q) + O((q-1)^2)</code> as <code class="language-math math-inline">q \to 1</code></td>
+<td><code class="language-math math-inline">f \equiv g \pmod{\prec \varepsilon^2}</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">\int_0^1 e^{-x/\varepsilon} dx \sim \varepsilon</code> as <code class="language-math math-inline">\varepsilon \to 0^+</code></td>
+<td><code class="language-math math-inline">\int_0^1 e^{-x/\varepsilon} dx \simeq \varepsilon</code></td>
+</tr>
+</tbody>
+</table>
+<p>The surreal valuation serves three specific purposes in QOU:</p>
+<ol>
+<li><strong>Experimental fits</strong>: Writing predictions as <code class="language-math math-inline">\mathfrak{m}_{\mathfrak{H}} = \hat{\mathfrak{m}}_{\mathfrak{H}} + r</code> with <code class="language-math math-inline">r \prec 1</code> makes the order of the residual an explicit surreal exponent rather than a hidden Big-O.</li>
+<li><strong>Spectral gaps and singularity formation</strong>: The leading exponent determines whether a <code class="language-math math-inline">q</code>-deformed spectral gap closes algebraically or transcendentally as <code class="language-math math-inline">q \to 1</code>.</li>
+<li><strong>Renormalisation counterterms</strong>: Each counterterm in the blow-up calculus has a specific leading exponent. Matching counterterms to divergences means matching leading exponents.</li>
+</ol>
+<p>The appendix uses <code class="language-math math-inline">\preceq, \prec, \asymp, \simeq</code> uniformly.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/conway-normal-form.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-surreals/conway-normal-form.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:conway-normal-form</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Conway normal form unifies Big-O / little-o / $\Theta$ / $\sim$</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-surreal-blowup-calculus</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-birthday-grading</dd>
+<dt>cites</dt><dd><ul><li>references/conway1976</li><li>references/gonshor1986</li><li>references/ehrlich2012</li></ul></dd>
+<dt>tags</dt><dd><ul><li>surreal-numbers</li><li>conway-normal-form</li><li>big-o</li><li>little-o</li><li>asymptotic</li><li>leading-exponent</li><li>notation</li><li>cross-reference</li></ul></dd>
+<dt>text</dt><dd>conway-normal-form.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ezas",
+  "dcterms:title": "Step 3: state monoidality as a PivotalCategory field",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-26T18:00:28Z",
+  "dcterms:modified": "2026-08-26T20:51:57Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ezas--step-3-state-monoidality-as-a-pivotalcategory-fiel.md"
+  },
+  "dcterms:description": "## Half done 2026-08-26: the comparison iso exists; the FIELD is deliberately not added\n\ntensorDoubleDualIso is built and verified (QOU/MathlibExt/RigidTensorDual.lean),\nand the monoidality statement TYPECHECKS against it:\n\n    (drinfeldIso (X tensor Y)).hom >> (tensorDoubleDualIso X Y).hom\n      = (drinfeldIso X).hom tensorHom (drinfeldIso Y).hom\n\nThe FIELD is not added to PivotalCategory, on purpose. That class is already\nmerged to main, so adding a field breaks pivotalOfBraided unless the proof\n(qou-wqst) lands in the same commit. Field and proof go together or not at all --\ndo not add the field speculatively.\n\nBLOCKED 2026-08-26: see qou-wqst — the monoidality field is unprovable for pivotalOfBraided because drinfeldIso is not monoidal.\n\n\n\n## UNBLOCKED 2026-08-26 (PR #5859)\n\nThe blocker was formulational and is gone: `twist_drinfeld_monoidal_tensorDoubleDualIso` states\nthe monoidality in the exact shape a field would take.\n\n**Still not a mechanical edit.** The field cannot be added while `pivotalOfBraided` is an\ninstance — it is unprovable there because it is FALSE.  Landing the field means replacing that\ninstance with a ribbon-hypothesis one, i.e. a behavioural change to a class already on main.\nOwn PR, own review.\n\n\n\n## DONE 2026-08-26 — PR #5860 (Option A, owner-chosen)\n\n`PivotalCategory` now carries `pivotor_tensor`.  `pivotalOfBraided` removed (unconstructible\nbecause false); `pivotalOfRibbon` added, requiring `[BalancedCategory C]`.\n\n**Measured, not assumed:** instance search confirmed a symmetric right-rigid category still\nresolves `PivotalCategory` automatically (Ribbon.lean's symmetric ⇒ balanced), so the apparent\ncost of dropping the braided instance is near-zero in this corpus.  Zero code consumers existed;\nfive stale prose claims corrected across two files.\n\nRequired a prerequisite split — `rightDualIso_hom_unique`/`_evaluation`/`_trans` moved to\n`RightDualIsoUnique.lean` to break a circular import (the field must mention\n`tensorDoubleDualIso`, which lives downstream of where the class sat)."
+}

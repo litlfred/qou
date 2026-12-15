@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/lem-su2-emergence-volume-determinant",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:su2-emergence-volume-determinant",
+  "kind": "lemma",
+  "title": "Volume constraint forces $\\det(g_V) = 1$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-fibre-rank-naturality",
+    "papers/quantum-observable-universe/blocks/conj-fibre-polynomial-growth",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-su2-emergence-volume-determinant"
+  ],
+  "tags": [
+    "tannaka-krein",
+    "volume-constraint",
+    "determinant",
+    "sl2"
+  ],
+  "leanRef": "qou:QOU.StandardModel.su2_emergence_volume_determinant_of_preserves",
+  "text": "su2-emergence-volume-determinant.md",
+  "provenance": "authored"
+}

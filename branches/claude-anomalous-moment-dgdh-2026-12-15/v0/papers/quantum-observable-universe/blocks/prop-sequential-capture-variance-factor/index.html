@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:sequential-capture-variance-factor</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-sequential-capture-variance-factor",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:sequential-capture-variance-factor",
+  "kind": "proposition",
+  "title": "The product-rule defect of sequential capture carries the generator variance",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional",
+    "papers/quantum-observable-universe/blocks/prop-light-nuclei-a2-bond-tail"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-sequential-capture-variance-factor"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "markov-trace",
+    "light-nuclei",
+    "gamma-gamma-bond",
+    "binding",
+    "product-rule"
+  ],
+  "leanRef": "qou:QOU.SequentialCapture.sequential_capture_variance_factor",
+  "text": "sequential-capture-variance-factor.md",
+  "leanSource": "sequential-capture-variance-factor.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-sequential-capture-variance-factor/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:sequential-capture-variance-factor</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-sequential-capture-variance-factor</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:sequential-capture-variance-factor">en/quantum-observable-universe/#prop:sequential-capture-variance-factor</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>The product-rule defect of sequential capture carries the generator variance.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring, let <code class="language-math math-inline">z, h \in R</code>, and write <code class="language-math math-inline">\mathrm{tr}</code> for the Markov trace
+on the Hecke tower with parameter <code class="language-math math-inline">z</code> and <code class="language-math math-inline">\sigma_i^2 = h\,\sigma_i + 1</code>. Then:</em></p>
+<ol>
+<li><em>For every generator,</em></li>
+</ol>
+<pre><code class="language-math math-display">\mathrm{tr}(\sigma_i\sigma_i) - \mathrm{tr}(\sigma_i)^2 = 1 + hz - z^2 .</code></pre>
+<ol start="2">
+<li>
+<p><em>If <code class="language-math math-inline">z^2 = hz + 1</code>, then <code class="language-math math-inline">\mathrm{tr}(XY) = \mathrm{tr}(X)\,\mathrm{tr}(Y)</code> for all <code class="language-math math-inline">X, Y</code>
+in the tower.</em></p>
+</li>
+<li>
+<p><em>Consequently, if <code class="language-math math-inline">z^2 = hz + 1</code>, then for every element <code class="language-math math-inline">Y</code> and every list of insertions
+<code class="language-math math-inline">g_1, \dots, g_k</code>,</em></p>
+</li>
+</ol>
+<pre><code class="language-math math-display">\mathrm{tr}(Y g_1 \cdots g_k)\,\mathrm{tr}(Y)^{k-1} = \prod_{i=1}^{k} \mathrm{tr}(Y g_i) .</code></pre>
+<p>The quantity <code class="language-math math-inline">V = 1 + hz - z^2</code> is the variance of a single generator in the trace. Its two
+roots, <code class="language-math math-inline">z = q</code> and <code class="language-math math-inline">z = -q^{-1}</code> with <code class="language-math math-inline">h = q - q^{-1}</code>, are exactly the parameters at which the
+Markov trace is a one-dimensional character, <code class="language-math math-inline">\sigma_i \mapsto z</code>. Item 2 is this statement,
+proved from the uniqueness of the Markov trace: the function <code class="language-math math-inline">w \mapsto z^{|w|}</code> satisfies the
+Markov axioms precisely when <code class="language-math math-inline">z^2 = hz + 1</code>.</p>
+<h2>Application to the light-nuclei product rule</h2>
+<p>In the light-nuclei bond traces, <code class="language-math math-inline">Y</code> is the free atom word and each <code class="language-math math-inline">g_i</code> is a <code class="language-math math-inline">\gamma\gamma</code>
+bond. The product-rule defect</p>
+<pre><code class="language-math math-display">X = \mathrm{atom}\cdot\mathrm{free}^{|S|-1} - \prod_{b \in S}\mathrm{single}_b</code></pre>
+<p>is a polynomial in <code class="language-math math-inline">h</code> and <code class="language-math math-inline">z</code>. By item 3 it vanishes on the curve <code class="language-math math-inline">z^2 - hz - 1 = 0</code>. That
+polynomial is monic in <code class="language-math math-inline">z</code> with two distinct roots for each <code class="language-math math-inline">h</code>, so <code class="language-math math-inline">V</code> divides <code class="language-math math-inline">X</code>.
+This explains the coefficient <code class="language-math math-inline">m(1 - z^2)</code> of the first nonzero order <code class="language-math math-inline">h^6</code>: <code class="language-math math-inline">1 - z^2</code> is <code class="language-math math-inline">V</code> at
+<code class="language-math math-inline">h = 0</code>. The divisibility and the leading term <code class="language-math math-inline">m\,h^6\,\mathrm{free}(0)^{|S|}</code> of <code class="language-math math-inline">X/V</code> were
+checked exactly in <code class="language-math math-inline">\mathbb{Q}[h, z]</code> at <code class="language-math math-inline">A = 3</code> (all orders) and at <code class="language-math math-inline">A = 4</code> (orders
+<code class="language-math math-inline">ppnn</code> and <code class="language-math math-inline">pnpn</code>). Here <code class="language-math math-inline">m</code> is the number of pairs of bonds that share a receiving nucleon.</p>
+<p>Under convention D, <code class="language-math math-inline">z_D = q^3/(q^2+1)</code>, the variance is</p>
+<pre><code class="language-math math-display">V(z_D) = \frac{q^4 + q^2 + 1}{(q^2+1)^2} = \frac{[3]_q}{[2]_q^2},</code></pre>
+<p>which is positive for every real <code class="language-math math-inline">q</code>. So the defect is never killed by the trace itself. The
+only states carried between nucleons beyond the one-dimensional channel enter through this
+factor.</p>
+<p>What is not established: a bound on the quotient <code class="language-math math-inline">X/V</code> at all orders in <code class="language-math math-inline">h</code>. The statement
+above fixes a factor of the defect, not its size.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-endomorphism/sequential-capture-variance-factor.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:sequential-capture-variance-factor</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The product-rule defect of sequential capture carries the generator variance</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-markov-trace-hecke-functional</li><li>papers/quantum-observable-universe/blocks/prop-light-nuclei-a2-bond-tail</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-sequential-capture-variance-factor</dd>
+<dt>cites</dt><dd>references/jones1987</dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>light-nuclei</li><li>gamma-gamma-bond</li><li>binding</li><li>product-rule</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.SequentialCapture.sequential_capture_variance_factor</dd>
+<dt>text</dt><dd>sequential-capture-variance-factor.md</dd>
+<dt>leanSource</dt><dd>sequential-capture-variance-factor.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/baezduarte2005",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A sequential Riesz-like criterion for the Riemann hypothesis",
+  "dcterms:creator": [
+    "Báez-Duarte, L."
+  ],
+  "dcterms:issued": "2005",
+  "dcterms:isPartOf": "International Journal of Mathematics and Mathematical Sciences",
+  "bibo:volume": "2005",
+  "bibo:issue": "21",
+  "bibo:pages": "3527-3537",
+  "bibo:doi": "10.1155/IJMMS.2005.3527"
+}

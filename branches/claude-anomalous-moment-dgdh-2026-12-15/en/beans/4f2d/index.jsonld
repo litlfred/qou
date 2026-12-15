@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "4f2d",
+  "dcterms:title": "λ_A excision: per-knot Hecke density across QOU",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T01:21:09Z",
+  "dcterms:modified": "2026-11-28T17:23:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/4f2d--%CE%BB-a-excision-per-knot-hecke-density-across-qou.md"
+  },
+  "dcterms:description": "## 2026-08-08 — this milestone appears finished; every child is closed\n\nPicked up as live work (owner: \"ok to overlap\"). It is not live, as far as the\nrecord shows. **Every child bean is `completed`** — `0voz`, `3pe5`, `ki79`,\n`stv9`, `x5az` — as is the session bean `zeu7`, which records the milestone\nsuperseded by the 2026-06-24 owner ruling and closed in #3340. This bean itself\nis `in-progress` **with an empty body**, so nothing here says otherwise.\n\nRe-verified in the corpus rather than trusting the beans (PR #4822):\n\n* `vol_density_borromean` and `mass_vol_density` both emit `DeprecationWarning`;\n  `vol_density_borromean_spectral` calls the former, so it inherits it.\n* `mass_vol_density()` still has **zero external callers**.\n* `noncanonical_reentry_audit.py`: **0 re-entry violations / 2104 scripts**.\n* Two functions compute the deprecated `Vol·ρ/ℏ_q²` shape unguarded —\n  `vol_density_vd` (docstring: *\"the purge target\"*) and\n  `vol_density_borromean_bring_color_weighted`. Neither is a live hole:\n  `vol_density_vd` has **zero** callers, and the other's only caller is a probe,\n  which guardrail §3 permits. Recorded as known-empty, not fixed — a warning\n  there would fire only in legitimate exploratory use.\n\nOne real defect found and fixed in #4822: `mass_table_comprehensive.py`'s\ndocstrings still advertised the removed λ_A form as \"the current production\ninfrastructure\" while the code below used the `canonical_mass` facade. Compute\nwas correct; the prose was two years of drift. Guard extension + the `\\bNOT\\b`\nregex bug that hid it are in the same PR; the untriaged remainder is `qou-efcv`.\n\n**Status left `in-progress` deliberately — closing is the owner's call.** If the\naxis is done, this is a candidate to close.\n\n### For `qou-3wc5`\n\nFourth instance of the stale-summary pattern, and one the proposed `status:`\ncheck would miss: this bean's own status is `in-progress`; it is the **parent**\nthat is stale relative to its children. Suggested extra rule — *a milestone with\nno open children and no body is a candidate stale parent.*\n\n## 2026-08-08 — closed by the owner\n\nOwner authorised the close against the #4822 evidence above. Status\n`in-progress` → `completed`. The axis is done: the compute carries the\n2026-06-24 canonical-mass ruling, the last stale prose is fixed, and the\nremaining untriaged guard hits are tracked separately as `qou-efcv`."
+}

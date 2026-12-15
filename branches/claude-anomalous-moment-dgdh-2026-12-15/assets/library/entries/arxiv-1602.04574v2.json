@@ -1,0 +1,367 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1602.04574v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "This is a continuation of the paper [15] hereafter called Part I, wher e an n-species totally asym-\nmetric zero range process ( n-TAZRP) was introduced. It is a Markov process on one-dimensiona l\nperiodic chain ZL in which n-species of particles occupying the sites without an exclusion rule ho p\nto the adjacent sites only in one direction under the constraint tha t smaller species ones have the\npriority. For a general background concerning zero range proce sses, see for example [5, 7, 9].\nIn Part I it was shown that the n-TAZRP is the image of a projection from another stochastic\nsystem called",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1602.04574v2  [math-ph]  12 Oct 2016\nMUL TISPECIES TOT ALL Y ASYMMETRIC ZERO RANGE PROCESS:\nII. HA T RELA TION AND TETRAHEDRON EQUA TION\nATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO\nDedicated to the memory of Professor Peter Petrovich Kulish\nAbstract\nWe consider a three-dimensional (3D) lattice model associated with the intertwiner of the quantized\ncoordinate ring Aq(sl3), and introduce a family of layer to layer transfer matrices on m × n square\nlattice. By using the tetrahedron equation we derive their commuta tivity and bilinear relations\nmixing various boundary conditions. At q =",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "n-TAZRP",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-21-n-tazrp.md",
+      "narrative": null,
+      "content": "n-species q-boson process in [21] at µ = 0 and the model in [20] at n = 1.\nThe paper is organized as follows. In Section 2 we brieﬂy recall the n-TAZRP and formulate the\nmain result. In Section 3 the 3D R-operator and its properties necessary in the later sections are\ngiven. In Section 4 the layer to layer transfer matrices are introdu ced and their bilinear relations\nare derived. In Section 5 the specialization of the bilinear relation is an alyzed and the proof of\nthe hat relation is completed. The paper is readable without consultin g Part I, although the\ndescription of those overlapping pa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definitions and main result",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-002-2-definitions-and-main-result.md",
+      "narrative": null,
+      "content": "2.1. n-T AZRP. Let us quickly recapitulate the deﬁnition of the n-TAZRP. A more detailed\nexposition is available in Part I. Consider a periodic one-dimensional lat tice ZL of L sites. There\nare ﬁnitely many n-species of particles occupying the sites with no exclusion rule. Thus the local\nstate at a site is speciﬁed by the variable of the form α = ( α1, . . . , αn) ∈ (Z≥0)n meaning that\nthe number of species a particles there is αa2. We set |α| = α1 + · · · + αn. Thus a local state\nα = (2, 0, 1, 3) for example signiﬁes the site populated with the |α| = 6 particles 113444.\nFor two pairs of local",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Main result",
+      "pageStart": 4,
+      "pageEnd": 5,
+      "target": "../sections/sec-003-23-main-result.md",
+      "narrative": null,
+      "content": "Theorem 2.3 (Hat relation) . For any α, β ∈ (Z≥0)n, the operators (2.6) satisfy\n∑\nγ,δ\nhα,β\nγ,δ XγXδ = ˆXαXβ − Xα ˆXβ,\nwhere the sum extends over all the n-TAZRP local states γ, δ ∈ (Z≥0)n.\nThe left hand side is a ﬁnite sum due to (2.2). The proof will be achieved in the end of Section\n5, where a Baxterization, i.e., spectral parameter dependent gen eralization (5.11) is obtained.\nCorollary 2.4. The steady state probability of the n-TAZRP is expressed as\nP(σ1, . . . , σL) = Tr(Xσ1 · · ·XσL ),\nwhere the trace is taken over F ⊗n(n−1)/2.\n4 In this paper we do not bother to write F ⊗ n(n− 1)/ 2[z,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3D R-operators and tetrahedron equation",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-004-3-3d-r-operators-and-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "Here we introduce the q-version of the objects in the previous section such as F, F ∗, a±, k. For\nsimplicity we use the same notation for them.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "q-oscillators",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-005-31-q-oscillators.md",
+      "narrative": null,
+      "content": "m≥0 C(q)|m⟩ and F ∗ = ⨁\nm≥0 C(q)⟨m|\nbe the Fock space and its dual with the bilinear pairing ⟨m|m′⟩ = (q2)mδm\nm′. Let a+, a−, k be the\noperators acting on them as\na+|m⟩ = |m + 1⟩, a−|m⟩ = (1 − q2m)|m − 1⟩, k|m⟩ = qm|m⟩,\n⟨m|a− = ⟨m + 1|, ⟨m|a+ = (1 − q2m)⟨m − 1|, ⟨m|k = qm⟨m|.\n(3.1)\nThey satisfy\nk a± = q±1a± k, a+ a− = 1 − k2, a− a+ = 1 − q2k2. (3.2)\nThe pairing fulﬁlls ⟨m|(X|m′⟩) = ( ⟨m|X)|m′⟩. The algebra generated by a±, k with these relations\nwill be called the q-oscillator algebra Aq. It reduces to A0 in Section 2.2 at q = 0.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3D R-operator with spectral parameter",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-006-32-3d-r-operator-with-spectral-parameter.md",
+      "narrative": null,
+      "content": "ij (z), ˆSab\nij (z) ∈ Aq de-\npending on the spectral parameter z by6\nˆRab\nij (z) = ˆSba\nji (z−1) = δa+b\ni+j zj−b ∑\nλ+µ=b\n(−1)λqλ+µ2−ib\n( i\nµ\n)\nq2\n( j\nλ\n)\nq2\n(a−)µ(a+)j−λki+λ−µ (3.3)\nfor a, b, i, j ∈ Z≥0. The sum extends over λ ∈ [0, j], µ ∈ [0, i] such that λ + µ = b, and\n( m\nj\n)\nq =\n(q)m\n(q)j (q)m−j\nis the q-binomial coeﬃcient. We depict them as 3D vertices as follows:\nˆRab\nij (z) = ✛\n✻\nq\ni\nb\nj\na\nˆSab\nij (z) = ✛\n✻\nq\ni\nb\nj\na\n(3.4)\nThe blue and green arrows are to be understood as the operators in Aq which act either on F or\nF ∗. The two colors are used to distinguish ˆRab\nij (z) and ˆSab\nij (z",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Tetrahedron equation",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-007-33-tetrahedron-equation.md",
+      "narrative": null,
+      "content": "[R123, xh1 (xy)h2 yh3] = 0 , (3.9)\nR = R−1, R123 = R321, Rabc\nijk = (q2)i(q2)j (q2)k\n(q2)a(q2)b(q2)c\nRijk\nabc. (3.10)\nThe ﬁrst one, where x, y are generic parameters, follows straightforwardly from (3.7). Fo r (3.10)\nsee [16] where the deﬁnitions of R and Rabc\nijk are identical with this paper. The second relation\nmeans Rabc\nijk = Rcba\nkji . The most signiﬁcant property of the 3D R-operators is the following.\nTheorem 3.1 (Tetrahedron equation with spectral parameter) . Set zij = zi/zj where z1, . . . , z4\nare generic. As an operator on F ⊗6, the following equality holds:\nS(z12)126S(z34)346R(z1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Eigenvectors of the 3D R-operator",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-008-34-eigenvectors-of-the-3d-r-operator.md",
+      "narrative": null,
+      "content": "|χ(z)⟩ =\n∑\nm≥0\nχm(z)|m⟩ ∈ F, ⟨χ(z)| =\n∑\nm≥0\nχm(z)⟨m| ∈ F ∗, (3.13)\nχm(z) = χm zm, χ ′\nm(z) = χ′\nm zm, χ m = 1\n(q)m\n, χ ′\nm = (q2)m\n(q)m\n. (3.14)\nLemma 3.2. ([18, Pro. 4.1]) The constant 3D R-operator has the eigenvectors as\nR\n(\n|χ(x)⟩⊗|χ(xy)⟩⊗|χ(y)⟩\n)\n= |χ(x)⟩⊗|χ(xy)⟩⊗|χ(y)⟩,\n(\n⟨χ(x)| ⊗ ⟨χ(xy)| ⊗ ⟨χ(y)|\n)\nR = ⟨χ(x)| ⊗ ⟨χ(xy)| ⊗ ⟨χ(y)|.\nWe adapt it to the form applicable to our analysis in the next section.\nLemma 3.3. ∑\ni,j\nχi(λ)χj (µ)ˆSab\nij (z)|χ( λ\nµz )⟩ = χa(λ)χb(µ)|χ( λ\nµz )⟩, (3.15)\n∑\na,b\nχ′\na(λ)χ′\nb(µ)⟨χ( λz\nµ )|ˆSab\nij (z) = χ′\ni(λ)χ′\nj (µ)⟨χ( λz\nµ )|. (3.16)\nProof. From χi(λ)χj (µ)ˆSab",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Layer to Layer transfer matrices",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-009-4-layer-to-layer-transfer-matrices.md",
+      "narrative": null,
+      "content": "For any N ∈ Z≥1 and array i = (i1, . . . , iN ) ∈ (Z≥0)N , we will use the notation\nχi = χi1 · · · χiN , χ ′\ni = χ′\ni1 · · · χ′\niN ,\nχi(z) = χi1 (z) · · ·χiN (z), χ ′\ni(z) = χ′\ni1 (z) · · · χ′\niN (z), (4.1)\n8 The |χ (z)⟩ and ⟨χ (z)| should actually be considered in a completion of F and F ∗ .\n8 ATSUO KUNIBA, SHOUYA MARUYAMA, AND MASATO OKADO\nwhere the right hand sides are deﬁned in (3.14). Recall also that |i| = i1 + · · ·+ iN as already used\nin (2.2).",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition of layer to layer transfer matrices",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-010-41-definition-of-layer-to-layer-transfer-matrice.md",
+      "narrative": null,
+      "content": "with the arrays b = ( b1, . . ., bn), j = ( j1, . . ., jn) ∈ (Z≥0)n and a = ( a1, . . ., am), i = ( i1, . . ., im) ∈\n(Z≥0)m, we introduce T (z)a,b\ni,j ∈ A⊗mn\nq by\nT (z)a,b\ni,j =\n∑\n✲✲\n✲\n✲✲\n✻✻✻✻\nb1 b2 ... bn\nj1 j2 ... jn\na1\na2\n...\nam\ni1\ni2\n...\nim\n✲✻i a\nb\nj\n= ˆRab\nij (z) in (3.3).\n(4.2)\nThe sum here is taken with respect to all the internal edges over Z≥0. It is the “partition function”\nof a 2D vertex model with ﬁxed boundary condition. The “Boltzmann weight” of a conﬁguration\nis the tensor product of ˆRab\nij (z) ∈ Aq (3.3) attached to each vertex 9. It is naturally regarded as an\nelement in End(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bilinear relations",
+      "pageStart": 9,
+      "pageEnd": 11,
+      "target": "../sections/sec-011-42-bilinear-relations.md",
+      "narrative": null,
+      "content": "Proposition 4.2. For any x, x′, y, y′ and arrays a, a′, i, i′ ∈ (Z≥0)m and b, b′, j, j′ ∈ (Z≥0)n, the\nfollowing equality holds as an operator on F ⊗ F ⊗mn:\n∑\na′′,a′′′,b′′,b′′′\n(\nˆSama′\nm\na′′ma′′′m\n( x\nx′ )· · ·ˆSa1a′\n1\na′′\n1 a′′′\n1\n( x\nx′ )\n)(\nˆSbnb′\nn\nb′′nb′′′n\n( y\ny′ )· · ·ˆSb1b′\n1\nb′′\n1 b′′′\n1\n( y\ny′ )\n)\nT ( x\ny )a′′b′′\ni j T ( x′\ny′ )a′′′b′′′\ni′ j′\n=\n∑\ni′′,i′′′,j′′,j′′′\nT ( x′\ny′ )a′b′\ni′′′j′′′T ( x\ny )a b\ni′′j′′\n(\nˆSj′′\nn j′′′\nn\njnj′n\n( y\ny′ )· · ·ˆSj′′\n1 j′′′\n1\nj1j′\n1\n( y\ny′ )\n)(\nˆSi′′\nmi′′′\nm\nimi′m\n( x\nx′ )· · ·ˆSi′′\n1 i′′′\n1\ni1i′\n1\n( x\nx′ )\n)\n, (4.5)\nwhere the sums are taken over the a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Application to n-TAZRP",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-012-5-application-to-n-tazrp.md",
+      "narrative": null,
+      "content": "Here we specialize the results in Section 3 and 4 to q = 0 and m = n. All the objects remain\nwell-deﬁned. In particular the oscillators a+, a−, k in this section mean those in A0 deﬁned by\n(2.3) and (2.4). We write α≥j = αj + αj+1 + · · · + αn for an array α = (α1, . . . , αn) ∈ (Z≥0)n.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "R-operators at q=0",
+      "pageStart": 11,
+      "pageEnd": 12,
+      "target": "../sections/sec-013-51-r-operators-at-q0.md",
+      "narrative": null,
+      "content": "ijk (3.7) is a polynomial in q, one can safely set\nRabc\nijk := Rabc\nijk |q=0 = δa\nj+(i−k)+ δb\nmin(i,k)δc\nj+(k−i)+ , (5.1)\nwhere the latter equality is due to [16, eq.(2.32)] and R−1 = R (3.10).\nLemma 5.1. ˆRab\nij (z)|q=0 = zj−b ˆRab\nij .\nProof. Recall that ˆRab\nij (z) is speciﬁed by (3.5) with (3.7), and ˆRab\nij is deﬁned in (2.5). As the\nboth sides are operators in A0, it suﬃces to check the equality under the evaluation ⟨c|(· · · )|k⟩\nfor arbitrary c, k ∈ Z≥0. From (3.5), we see that ⟨c|zb−j ˆRab\nij (z)|q=0|k⟩ = Rabc\nijk |q=0 = Rabc\nijk . On\nthe other hand ⟨c| ˆRab\nij |k⟩ has been calculated",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Layer to Layer transfer matrix at q=0",
+      "pageStart": 12,
+      "pageEnd": 13,
+      "target": "../sections/sec-014-52-layer-to-layer-transfer-matrix-at-q0.md",
+      "narrative": null,
+      "content": "i\ndenote the layer to layer transfer matrix (4.3) |m=n specialized at q = 0. By Lemma 5.1 and (4.1),\nwe ﬁnd\nT(z)b\ni =\n∑\na,j\nz|j|−|b|\n✲\n✲\n✲\n✲\n✻✻✻✻\nb1 b2 ... bn\nj1 j2 ... jn\na1\na2\n...\nan\ni1\ni2\n...\nin\n✲✻i a\nb\nj\n= ˆRab\nij in (2.5).\n(5.2)\nIn what follows, the n2-fold tensor product contained in (5.2) will always be arranged acco rding\nto the order speciﬁed in Example 2.2.\nProposition 5.2 (Embedding of Xα(z) into q = 0 layer to layer transfer matrix) . For any r ∈ Z≥0,\nthe T(z)0,...,0,r\n0,...,0,r is expanded in terms of the n-TAZRP operator Xα(z) (2.7) as\nT(z)0,...,0,r\n0,...,0,r\n= z−r ∑\nα∈(Z≥0)n\nXα(",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bilinear relations at q=0",
+      "pageStart": 13,
+      "pageEnd": 15,
+      "target": "../sections/sec-015-53-bilinear-relations-at-q0.md",
+      "narrative": null,
+      "content": "T(z)0,...,0,s\n0,...,0,r = 0 unless r ≥ s. Therefore specialization of (4.7) to q = 0 leads to\nCorollary 5.4. For any r ∈ Z≥0, the q = 0 layer to layer transfer matrices obey the bilinear\nrelation ∑\nr1,r2\nr1+r2=r\nx2r1 y2r2 T(x)0,...,0,r1\n0,...,0,r1T(y)0,...,0,r2\n0,...,0,r2 = (x ↔ y).\nIt is natural to substitute Proposition 5.2 into Corollary 5.4 and seek the consequence on the\nTAZRP operators. The result is given by\nProposition 5.5 (Bilinear identities of TAZRP operators) . For any α,β ∈ (Z≥0)n,\nx|β| ∑\n(γ,δ )≥(α,β)\nXγ(x)Xδ(y) = ( x ↔ y), (5.4)\nwhere (γ, δ) ≥ (α, β) has been deﬁned around (2.1).",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-016-acknowledgments.md",
+      "narrative": null,
+      "content": "This work is supported by Grants-in-Aid for Scientiﬁc Research No. 15K04892, No. 15K13429\nand No. 23340007 from JSPS.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1602.04574v2/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-017-references.md",
+      "narrative": null,
+      "content": "[1] R. J. Baxter, Exactly solved models in statistical mechanics , Dover (2007).\n[2] V. V. Bazhanov and S. M. Sergeev, Zamolodchikov’s tetrah edron equation and hidden structure of quantum\ngroups, J. Phys. A: Math. Gen. 39 (2006) 3295–3310.\n[3] V. V. Bazhanov, V. V. Mangazeev and S. M. Sergeev, Quantum geometry of 3-dimensional lattices , J. Stat.\nMech. P07004 (2008).\n[4] B. Derrida, M.R. Evans, V.Hakim and V. Pasquier, Exact so lution of a 1D asymmetric exclusion model using\na matrix formulation, J. Phys. A: Math. Gen. 26 (1993) 1493–1517.\n[5] M. R. Evans and T. Hanney, Nonequilibrium statist",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

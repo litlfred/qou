@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-observability-q-independent",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:observability-q-independent",
+  "kind": "conjecture",
+  "title": "Observability is a base property: $\\mathrm{Hom}(\\mathbf{1}, \\mathrm{Ad}(A)) = 0$ is independent of the aether section",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-line-bundle"
+  ],
+  "cites": [
+    "references/lusztig1989",
+    "references/rosso1988",
+    "references/andersen1992"
+  ],
+  "tags": [
+    "observability",
+    "q-independent",
+    "base-property",
+    "categorical"
+  ],
+  "text": "observability-q-independent.md",
+  "provenance": "authored"
+}

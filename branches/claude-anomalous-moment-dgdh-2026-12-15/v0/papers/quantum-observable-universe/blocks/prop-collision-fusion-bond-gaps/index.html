@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:collision-fusion-bond-gaps</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-collision-fusion-bond-gaps",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:collision-fusion-bond-gaps",
+  "kind": "proposition",
+  "title": "Compound formation thresholds, mirror branching equality, and proper three-edge-colouring stability gaps",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-collision-transition",
+    "papers/quantum-observable-universe/blocks/prop-collision-gap-threshold",
+    "papers/quantum-observable-universe/blocks/def-confined-particle"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-collision-fusion-bond-gaps"
+  ],
+  "tags": [
+    "confinement",
+    "collision",
+    "fusion",
+    "bond-graph",
+    "tait-colouring",
+    "stability-gap"
+  ],
+  "leanRef": "qou:QOU.Confinement.collision_fusion_bond_gaps",
+  "text": "collision-fusion-bond-gaps.md",
+  "leanSource": "collision-fusion-bond-gaps.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-collision-fusion-bond-gaps/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:collision-fusion-bond-gaps</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-collision-fusion-bond-gaps</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:collision-fusion-bond-gaps">en/quantum-observable-universe/#prop:collision-fusion-bond-gaps</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Compound formation thresholds, mirror branching equality, and proper three-edge-colouring stability gaps.</strong> <em>In the setting of <a href="../../../../../en/quantum-observable-universe/#def:collision-transition">collision transitions</a> between <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confined</a> bond graphs:</em></p>
+<ol>
+<li>
+<p><em>Compound formation threshold and mirror branching symmetry.</em> For any connected entrance state <code class="language-math math-inline">a</code> and compound state <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\mathrm{ht}(a) \le \mathrm{ht}(c)</code>,</p>
+<pre><code class="language-math math-display">\mathrm{gap}(a, c) \;=\; \bigl(\mathrm{ht}(c) - \mathrm{ht}(a)\bigr) + \mathrm{gap}(c, a).</code></pre>
+<p>Moreover, if <code class="language-math math-inline">\sigma</code> and <code class="language-math math-inline">\tau</code> are endomorphisms of the state space preserving moves, height, and confinement that fix <code class="language-math math-inline">c</code> and exchange two exit channels <code class="language-math math-inline">b_1 \leftrightarrow b_2</code>, then <code class="language-math math-inline">c \to b_1</code> and <code class="language-math math-inline">c \to b_2</code> open at the same energies and satisfy <code class="language-math math-inline">\mathrm{gap}(c, b_1) = \mathrm{gap}(c, b_2)</code>. Under proton–neutron-symmetric confinement, mirror two-body exits such as <code class="language-math math-inline">{}^2\mathrm{H} + {}^2\mathrm{H} \to {}^3\mathrm{He} + n</code> and <code class="language-math math-inline">{}^3\mathrm{H} + p</code> therefore carry equal nuclear gaps prior to electromagnetic splitting.</p>
+</li>
+<li>
+<p><em>Zero open-chain balance on <code class="language-math math-inline">2 \to 2</code> rearrangements.</em> For a fragment list <code class="language-math math-inline">(A_1, \dots, A_r)</code> with <code class="language-math math-inline">A_i \ge 1</code> and open-chain bond count <code class="language-math math-inline">n_{\mathrm{chain}}(A) = A - 1</code>, define the net bond balance <code class="language-math math-inline">Q_n(\mathrm{reac}, \mathrm{prod}) = \sum_{B \in \mathrm{prod}} n(B) - \sum_{A \in \mathrm{reac}} n(A)</code>. Whenever total mass number is conserved (<code class="language-math math-inline">\sum \mathrm{reac} = \sum \mathrm{prod}</code>),</p>
+<pre><code class="language-math math-display">Q_{n_{\mathrm{chain}}}(\mathrm{reac}, \mathrm{prod}) \;=\; |\mathrm{reac}| - |\mathrm{prod}|.</code></pre>
+<p>In particular, every <code class="language-math math-inline">2 \to 2</code> channel with <code class="language-math math-inline">a + b = c + d</code> satisfies <code class="language-math math-inline">Q_{n_{\mathrm{chain}}}([a, b], [c, d]) = 0</code>: an open chain of pairwise bonds releases no net bond count in any two-body rearrangement.</p>
+</li>
+<li>
+<p><em>Proper <code class="language-math math-inline">3</code>-edge-colouring stability gaps at <code class="language-math math-inline">A = 5</code> and <code class="language-math math-inline">A = 8</code>.</em> Under the proper <code class="language-math math-inline">3</code>-edge-colouring bond cap</p>
+<pre><code class="language-math math-display">n_{\mathrm{Tait}}(A) \;=\; \min\!\left(\binom{A}{2},\, 3\lfloor A/2 \rfloor\right),</code></pre>
+<p>the maximum bond counts for <code class="language-math math-inline">A = 1, \dots, 12</code> are <code class="language-math math-inline">(0, 1, 3, 6, 6, 9, 9, 12, 12, 15, 15, 18)</code>. In particular,</p>
+<pre><code class="language-math math-display">n_{\mathrm{Tait}}(5) \;=\; n_{\mathrm{Tait}}(4) + n_{\mathrm{Tait}}(1), \qquad
+n_{\mathrm{Tait}}(8) \;=\; n_{\mathrm{Tait}}(4) + n_{\mathrm{Tait}}(4), \qquad
+n_{\mathrm{Tait}}(6) \;=\; n_{\mathrm{Tait}}(4) + n_{\mathrm{Tait}}(2) + 2,</code></pre>
+<p>so five-nucleon and eight-nucleon graphs gain zero bonds over <code class="language-math math-inline">{}^4\mathrm{He} + N</code> and <code class="language-math math-inline">{}^4\mathrm{He} + {}^4\mathrm{He}</code> without invoking a dimensional energy scale, whereas <code class="language-math math-inline">A = 6</code> gains two bonds over <code class="language-math math-inline">{}^4\mathrm{He} + {}^2\mathrm{H}</code> and <code class="language-math math-inline">{}^2\mathrm{H} + {}^3\mathrm{H} \to {}^4\mathrm{He} + n</code> gains <code class="language-math math-inline">Q_{n_{\mathrm{Tait}}}([2, 3], [4, 1]) = 2</code> bonds.</p>
+</li>
+</ol>
+<p><em>Scope of uniform bond counting.</em> Assigning a single constant energy to every counted bond yields <code class="language-math math-inline">Q_{n_{\mathrm{Tait}}}([3, 3], [4, 1, 1]) = 0</code> on three-body breakups (<code class="language-math math-inline">{}^3\mathrm{H} + {}^3\mathrm{H}</code> and <code class="language-math math-inline">{}^3\mathrm{He} + {}^3\mathrm{He}</code>) and <code class="language-math math-inline">n_{\mathrm{Tait}}(12) = 3\,n_{\mathrm{Tait}}(4) = 18</code>, placing <code class="language-math math-inline">{}^{12}\mathrm{C}</code> at bond-count degeneracy with three four-nucleon clusters rather than strictly bound below the three-alpha threshold; capturing exothermic <code class="language-math math-inline">3 + 3 \to 4 + 1 + 1</code> release and <code class="language-math math-inline">{}^{12}\mathrm{C}</code> binding beyond three alphas requires the rise in energy per bond with four-nucleon clique saturation rather than uniform pair counting alone.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/collision-fusion-bond-gaps.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:collision-fusion-bond-gaps</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Compound formation thresholds, mirror branching equality, and proper three-edge-colouring stability gaps</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-collision-transition</li><li>papers/quantum-observable-universe/blocks/prop-collision-gap-threshold</li><li>papers/quantum-observable-universe/blocks/def-confined-particle</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-collision-fusion-bond-gaps</dd>
+<dt>tags</dt><dd><ul><li>confinement</li><li>collision</li><li>fusion</li><li>bond-graph</li><li>tait-colouring</li><li>stability-gap</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Confinement.collision_fusion_bond_gaps</dd>
+<dt>text</dt><dd>collision-fusion-bond-gaps.md</dd>
+<dt>leanSource</dt><dd>collision-fusion-bond-gaps.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-m5sd",
+  "dcterms:title": "T3: SU(3) colour -- run the dimension battery FIRST",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:critical",
+  "dcterms:created": "2026-08-03T23:27:16Z",
+  "dcterms:modified": "2026-08-04T10:09:39Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-8lxd/",
+    "dcterms:identifier": "qou-8lxd",
+    "dcterms:title": "EPIC: eightfold way / SM derived from QOU"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-m5sd--t3-su3-colour-run-the-dimension-battery-first.md"
+  },
+  "dcterms:description": "dim H_3(q) = 6, Wedderburn blocks 1,2,1 -> no 8+1 anywhere in the block decomposition. Name the categorical object carrying the adjoint 8 and check its dimension before any construction. Constrained by the proved SU(2)-emergence theorem to live at groupoid level, not single-fibre."
+}

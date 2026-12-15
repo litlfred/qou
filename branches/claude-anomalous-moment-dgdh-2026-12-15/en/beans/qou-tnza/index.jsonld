@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tnza",
+  "dcterms:title": "α_EM, nuclear, mass tower, q-NS, cuts and other families",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T20:40:00Z",
+  "dcterms:modified": "2026-12-04T20:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tnz0/",
+    "dcterms:identifier": "qou-tnz0",
+    "dcterms:title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tnza--alpha-em-nuclear-mass-tower-q-ns-cuts-and-other.md"
+  },
+  "dcterms:description": "α_EM 28, nuclear 126, mass 90, q-NS 18, cuts 14, other 100 modules: algebra to Core, one archimedean step each.\n\nRules: qou-lean-rules §7e. Gate: transcendental-per-theorem. Don't edit other threads' open PRs."
+}

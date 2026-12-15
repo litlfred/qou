@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hmji",
+  "dcterms:title": "[TOOLS T6b] overnight run-*.sh drivers are broken as written — repair or retire?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-05T10:10:28Z",
+  "dcterms:modified": "2026-10-05T13:37:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k3er/",
+    "dcterms:identifier": "qou-k3er",
+    "dcterms:title": "Migration: computations, witnesses and Tool nodes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hmji--tools-t6b-overnight-run-sh-drivers-are-broken-as-w.md"
+  },
+  "dcterms:description": "Found while closing T6 (qou-kumy), 2026-10-05. The TOOLS report (docs/audits/2026-10-04-workplan-and-migration/TOOLS_report.md, line 84) says these become a **long-run regeneration** process. Measured, none of the three can run as written, so declaring them as Tools would put broken invocations into the KG.\n\n- `computations/run-k8-overnight.sh` and `computations/run-overnight-mac.sh` both call `python3 hecke_characters.py` from `computations/`. That script now lives at `computations/hecke/hecke_characters.py`, so both exit at the first step.\n- `computations/run-sage-witnesses.sh` documents itself as `./scripts/run-sage-witnesses.sh` after `./scripts/setup-sage.sh`. Neither path exists. Its three inputs (`computations/sage-{borromean-gA,cgeom,nuclear-braid}.sage`) exist, but none of the three witnesses it promises (`computations/sage-*.witness.json`) is in the tree.\n- The `hecke-k*.json` outputs (k6–k11) are committed, but no content block names them as a witness, so the producer manifest (tool-defs/producers.json) does not reach them.\n\n## Owner decision\n- **A: repair.** Point the two Hecke drivers at `computations/hecke/`, fix the sage driver's paths, and declare all three as Tools under a long-run-regeneration process with the same approval gate as witness-refresh. No outputs are re-run without approval.\n- **B: retire.** Move the three drivers to fsh-guts/deprecated/ (never deleted), and leave their committed outputs as they are.\n\nDefault if no answer: nothing changes, and the drivers stay broken where they are.\n\n## Done when\n- [ ] owner picks A or B\n- [ ] if A: each driver runs to its first step, the process loads in workflow_list, and no witness is rewritten\n- [ ] content parity: no change to computations/** outputs, folio/** or *.lean\n\n\n2026-10-05 — owner: 'fix all', i.e. take the recommendation, which was B, retire. All three drivers git-mv'd to fsh-guts/deprecated/overnight-drivers/ (moved, not deleted) with a README recording why. Nothing referenced them (git grep: only themselves, the TOOLS inventory and an old file list). Their outputs (computations/hecke-k*.json) and the .sage inputs are untouched. Content parity: no witness, lean, folio or content change."
+}

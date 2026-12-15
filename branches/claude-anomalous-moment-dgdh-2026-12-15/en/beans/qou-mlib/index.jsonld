@@ -1,0 +1,38 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mlib",
+  "dcterms:title": "Lean KG Stage 2: Mathlib4 Best-Practices Audit (`#lint`, Naming, Minimal Imports, §7c Generality) & Present Subgraph Refactor Options",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:22:30Z",
+  "dcterms:modified": "2026-11-24T09:20:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lnkg/",
+    "dcterms:identifier": "qou-lnkg",
+    "dcterms:title": "EPIC: Lean Topical Subgraph Detangling, Mathlib4 Upstreaming Preparation, KG Detangler Skill Upgrade, & Lean Libraries Annex"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-kgdt/",
+      "dcterms:identifier": "qou-kgdt",
+      "dcterms:title": "Lean KG Stage 1: Upgrade KG & Detangler Skills (`content-graph`, `lean-mathlibext-curator`, `lean-kg-detangler.py`) and Map Full 4,545-File Lean Subgraph DAG"
+    }
+  ],
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-lref/",
+      "dcterms:identifier": "qou-lref",
+      "dcterms:title": "Lean KG Stage 3: Execute Approved Topical Subgraph Refactor (`78 -> ~14` Dirs + `Mathlib4`-Compliant Pure-Math Subgraphs)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mlib--mathlib4-best-practices-audit-and-refactor-optio.md"
+  },
+  "dcterms:description": "## Deliverables\n1. Audit all pure-math candidate modules (`Mathlib/`, `MathlibExt/`, `MathlibInfra/`, plus pure algebra/Hopf/toric/Rieffel/Hecke/Jackson modules) against `Mathlib4` style & linter rules (`snake_case`/`UpperCamelCase`, module `/-! ... -/` & decl `/-- ... -/` docstrings, minimal `import Mathlib.<Specific>`, `@[simp]`/`@[ext]` lemmas, `simpNF`/`docBlame`/`unusedArguments`, §7c typeclass generality).\n2. Present concrete structured `AskUserQuestion` options (with full 6-part framing) for (a) separate `MathlibStaging/` root vs `QOU/MathlibExt/<MathlibPath>/` mirror, (b) collapsing the `78` `QOU/*` dirs into `~12-14` canonical chapter-aligned subgraphs, and (c) phased upstream PR slicing to `leanprover-community/mathlib4`.\n\n\n## Updated Scope (`2026-11-23`): Reservoir Community `lean_lib` Packages + Selective `Mathlib4` Core\nPresent structured `AskUserQuestion` options comparing:\n- Multi-library `lakefile.toml` layout (`lean_lib` community packages depending only on `Mathlib`, zero `QOU` imports, directly publishable to Lean Reservoir / `leanprover-community` ecosystem) + selective `MathlibExt` core-PR staging, vs.\n- Single `QOU.MathlibContrib.*` namespace mirror, alongside collapsing the remaining QOU-specific `78` dirs into `~13` chapter-aligned `QOU.*` subgraphs.\n\n\n\n## Worker 27 Stage 1b Readiness Delivery (2026-11-23 — Issue #9235, Ready PR #9236)\n- Implemented `scripts/lean-best-practices-lint.py` (`BP001`–`BP009`: `autoImplicit false`, copyright/module header + Lean 4.24+ import order, minimal imports, `snake_case`/`UpperCamelCase` naming, §7c ring/universe generality, empirical/decimal literal ban, `: True`/projection vacuity ban, strict zero-`QOU.*` upward import boundary, synonym-dir blocklist) + `pytest` suite (`7/7` green in `0.21s`).\n- Quantified Tier-A (`321` modules, `312` cone-pure) and 6 Tier-B Reservoir `lean_lib` packages (`HeckeTemperleyLieb` `635`, `TwistedFrobeniusHopf` `38`, `ToricConicOpt` `33`, `CompactQuantumMetrics` `10` [0 cut-edges!], `QCalculus` `58`, `BraidKnotOctonion` `585`; `1,489` cone-pure immediately extractable, `191` cut-blocked by `188` edges).\n- Ready PR: https://github.com/litlfred/qou/pull/9236 (Stage 2 directory moves gated on owner `AskUserQuestion` per `qou-lref`).\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9236 (e54c69cdd49) and PR #9274 (25716ea95b4)."
+}

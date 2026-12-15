@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qjkc",
+  "dcterms:title": "Escalate cited results: claim node, Lean named hypothesis, proof",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-28T22:31:53Z",
+  "dcterms:modified": "2026-11-28T22:43:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1qhv/",
+    "dcterms:identifier": "qou-1qhv",
+    "dcterms:title": "Citation and library-intake backlog"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qjkc--escalate-cited-results-claim-node-lean-named-hypot.md"
+  },
+  "dcterms:description": "Owner, project thread \"Deepen literature ingestion for cited results\", 2026-11-28T22:10:58Z, verbatim: *\"update processes for ingestion. math papers should get key results (i think already does) for paper KG. if an author acutally cites a particular result then fuller KG ingestion should start. including formalization of result statment in lean at a minimum and ideally proof to build out full KG. if paper builds on external result it should use / refernece it.\"* Card tap 22:30Z: *\"Yes, open it with a bean\"* (qou follow-up PR).\n\nHarness side: litlfred/folio-assistant-sci#240 (issue #239): the math extractor records `evidence_location` / `external_refs`; Tool `cited-result-audit`; skill `cited-result-escalation`.\n\nqou side (this bean):\n- [x] `scripts/library-claim-citation-audit.py` runs the new tool (it wrapped a cat-harness-tools script that does not exist).\n- [x] `skills/local/{paper-importer,document-intake,paper-relevance-triage,evidence-gathering-and-provenance}.md` follow the ladder: named hypothesis with `Cited result: <claim id>`, never `sorry`/`axiom`; build on the external result's node.\n- [x] Ingest requests for a cited result (`for-agy` beans included) name the result and locator; the ingest reports the claim id and rung.\n- [x] Ruling row in `docs/coordination/owner-rulings.md`.\n- [x] Re-pin folio-assistant-sci once #240 merges (separate re-pin train).\n\nBaseline, `cited-result-audit --root .` on main 4ce2dfd: not-held 567, unknown-reference 74, paper-only 230, not-extracted 94, extracted 49, stated 0, proved 0.\n\n\n2026-11-28T22:45Z: qou draft PR litlfred/qou#10206 (script + skills + ruling row); platform PR litlfred/folio-assistant-sci#240. Waiting on owner merge of #240, then re-pin.\n\n\n2026-11-28T22:55Z: merged folio-assistant-sci#240 (cf3f442) and qou#10206 (3f683ec, merge commit: rebase refused because main was merged into the branch). Re-pin of folio-assistant-sci rode on #10206. Pre-merge gate: gen-block-jsonld --check, 3947 siblings up to date."
+}

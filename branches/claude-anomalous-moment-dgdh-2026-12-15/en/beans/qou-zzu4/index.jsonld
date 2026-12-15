@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zzu4",
+  "dcterms:title": "Dispatch: Lean gap drain (background agent, non-C-frame sorry)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T10:16:07Z",
+  "dcterms:modified": "2026-08-29T10:40:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zzu4--dispatch-lean-gap-drain-background-agent-non-c-fra.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-fiber-adjoint-involution-conjecture",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:fiber-adjoint-involution-conjecture",
+  "kind": "conjecture",
+  "title": "The projective line is a coadjoint orbit in the adjoint object, and observability for irreducible gauge groups",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fiber-adjoint-involution",
+    "papers/quantum-observable-universe/blocks/conj-fai-projector-coadjoint-orbit-conjecture",
+    "papers/quantum-observable-universe/blocks/def-frobenius-pairing",
+    "papers/quantum-observable-universe/blocks/def-projective-line-object",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
+  ],
+  "tags": [
+    "involution",
+    "adjoint",
+    "coadjoint-orbit",
+    "conditional"
+  ],
+  "text": "fiber-adjoint-involution-conjecture.md",
+  "provenance": "authored"
+}
