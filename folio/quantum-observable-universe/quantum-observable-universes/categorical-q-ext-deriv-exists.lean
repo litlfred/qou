@@ -1,6 +1,9 @@
 import QOU.Core.Instanton
 import QOU.Core.TrivialWitness
 import QOU.Core.QExtDerivUniversal
+import QOU.Core.ContactProjection
+import MathlibExt.ExteriorContactProjection
+import Mathlib.Algebra.Category.ModuleCat.Basic
 
 
 /-!
@@ -55,3 +58,72 @@ theorem CategoricalQExtDeriv.exists
      proj_V_idem := CategoryTheory.Category.comp_id _ }⟩
 
 end QOU
+
+/-! ## The contact projection on the exterior algebra
+
+The exterior algebra `Λ_R(M)` of an `R`-module `M` (the forms at a point), with
+`Θ ∈ M` and `ξ ∈ M^∨`, is an object of the `R`-linear category `ModuleCat R`.
+Mathlib's contraction `ι_ξ` and the wedge `Θ ∧ ·` satisfy `ι_ξ² = 0` and, when
+`ξ(Θ) = 1`, the Cartan relation; so `QOU.ContactProjection` applies, and both
+propositions hold for `π_V = Θ ∧ ι_ξ` with no idempotency hypothesis. The
+differential `d` is any morphism into the forms. -/
+
+namespace QOU.ContactProjection.Exterior
+
+open CategoryTheory
+
+universe w
+
+variable {R M : Type w} [CommRing R] [AddCommGroup M] [Module R M]
+
+/-- The forms `Λ_R(M)` as an object of `ModuleCat R`. -/
+abbrev forms (R M : Type w) [CommRing R] [AddCommGroup M] [Module R M] : ModuleCat.{w} R :=
+  ModuleCat.of R (ExteriorAlgebra R M)
+
+/-- The contraction `ι_ξ` as an endomorphism of the forms. -/
+def iotaHom (ξ : Module.Dual R M) : forms R M ⟶ forms R M :=
+  ModuleCat.ofHom (MathlibExt.ContactProjection.iota ξ)
+
+/-- The wedge `Θ ∧ ·` as an endomorphism of the forms. -/
+def thetaHom (Θ : M) : forms R M ⟶ forms R M :=
+  ModuleCat.ofHom (LinearMap.mulLeft R (ExteriorAlgebra.ι R Θ))
+
+theorem iotaHom_sq (ξ : Module.Dual R M) : iotaHom ξ ≫ iotaHom ξ = 0 := by
+  ext x
+  exact MathlibExt.ContactProjection.iota_iota ξ x
+
+theorem cartan {ξ : Module.Dual R M} {Θ : M} (h : ξ Θ = 1) :
+    iotaHom ξ ≫ thetaHom Θ + thetaHom Θ ≫ iotaHom ξ = 𝟙 (forms R M) := by
+  ext x
+  change ExteriorAlgebra.ι R Θ * MathlibExt.ContactProjection.iota ξ x +
+      MathlibExt.ContactProjection.iota ξ (ExteriorAlgebra.ι R Θ * x) = x
+  rw [add_comm, MathlibExt.ContactProjection.iota_mulLeft_add, h, one_smul]
+
+/-- `piV` of these two morphisms is Mathlib-level `contactProj`. -/
+theorem piV_eq (ξ : Module.Dual R M) (Θ : M) :
+    piV (iotaHom ξ) (thetaHom Θ) =
+      ModuleCat.ofHom (MathlibExt.ContactProjection.contactProj ξ Θ) := rfl
+
+/-- **Existence on the exterior algebra** (`prop:categorical-q-ext-deriv-exists`,
+contact case): for `ξ(Θ) = 1` and any `R`-linear `d : X → Λ_R(M)`, `d_q` built
+with `π_V = Θ ∧ ι_ξ` satisfies both component conditions. -/
+theorem exterior_dq_conditions {ξ : Module.Dual R M} {Θ : M} (h : ξ Θ = 1)
+    {X : ModuleCat.{w} R} (d : X ⟶ forms R M) (qinv : R) :
+    QExtDeriv.dq qinv d (piV (iotaHom ξ) (thetaHom Θ)) ≫
+          QExtDeriv.horiz (piV (iotaHom ξ) (thetaHom Θ)) =
+        qinv • (d ≫ QExtDeriv.horiz (piV (iotaHom ξ) (thetaHom Θ))) ∧
+      QExtDeriv.dq qinv d (piV (iotaHom ξ) (thetaHom Θ)) ≫ piV (iotaHom ξ) (thetaHom Θ) =
+        d ≫ piV (iotaHom ξ) (thetaHom Θ) :=
+  contact_dq_conditions (iotaHom_sq ξ) (cartan h) d qinv
+
+/-- **Uniqueness on the exterior algebra** (`prop:categorical-q-ext-deriv-unique`,
+contact case). -/
+theorem exterior_existsUnique_dq {ξ : Module.Dual R M} {Θ : M} (h : ξ Θ = 1)
+    {X : ModuleCat.{w} R} (d : X ⟶ forms R M) (qinv : R) :
+    ∃! D : X ⟶ forms R M,
+      D ≫ QExtDeriv.horiz (piV (iotaHom ξ) (thetaHom Θ)) =
+          qinv • (d ≫ QExtDeriv.horiz (piV (iotaHom ξ) (thetaHom Θ))) ∧
+        D ≫ piV (iotaHom ξ) (thetaHom Θ) = d ≫ piV (iotaHom ξ) (thetaHom Θ) :=
+  contact_existsUnique_dq (iotaHom_sq ξ) (cartan h) d qinv
+
+end QOU.ContactProjection.Exterior

@@ -286,6 +286,24 @@
         "reviewed_sha": "73092a91d204516aba6e864f2f2cf3e3837bacd4",
         "evidence": "Only change: a trailing forward pointer to the uniqueness proposition is removed; statement items (1) and (2) unchanged.",
         "notes": "Re-review after PR #14454 (narrative QA drain: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "74b59426dbd8",
+          "ts": "249e562431e3",
+          "lean": "6c03fe68958d"
+        },
+        "result": "pass",
+        "notes": "Independent re-review (reviewer did not write the Lean), head f340e4c1, after a first-round warn whose fixes (lean.ref re-pointed, one coherent caveat, idempotency derived before the end mark) were checked. lean.ref QOU.ContactProjection.q_ext_deriv_exists: part (i) is the general claim via QOU.QExtDeriv for any idempotent pi_V; part (ii) the contact clause: pi_V = theta∘iota idempotent from iota^2 = 0 and the Cartan relation (piV_idem), with the exterior-algebra model in QOU.ContactProjection.Exterior. Axioms propext, Quot.sound; no sorry, no fractions, no measured values. Caveat states the unformalised parts (QOU forms, grading, de Rham d).",
+        "reviewed_at": "2026-12-15T13:15:18.000Z",
+        "reviewed_sha": "f340e4c1ca44c687397d701f6cb0df4e967d41ad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14649",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
