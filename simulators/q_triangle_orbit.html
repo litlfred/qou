@@ -189,7 +189,6 @@ if (window.QouSim) {
     engine: "JavaScript in the page (exact BigInt rationals, lib/qou-exact.js)",
     empiricalInputs: false,
     uses: ["prop:pion-half-figure-eight", "rem:figure-eight-reeb-theta-value"],
-    lean: ["qou:QOU.BraidsAndKnots.pion_half_figure_eight"],
     mirrors: ["computations/figures/q_triangle_orbit/q_triangle_orbit.py"],
     getParams: () => ({ qs: st.qs.map(String).join(","), steps: st.steps, theta: st.theta }),
     getData: () => data,
