@@ -27,7 +27,8 @@ def test_decimal_string_and_stated_zeros():
     assert fmt_datum("1.50", 3) == "1.50"
 
 
-@pytest.mark.parametrize("bad", [0, -1, True, 2.0])
+# A float digit count is built by division, not typed as a literal.
+@pytest.mark.parametrize("bad", [0, -1, True, 4 / 2])
 def test_bad_digit_count(bad):
     with pytest.raises(ValueError):
         fmt_datum("1.5", bad)
@@ -35,4 +36,4 @@ def test_bad_digit_count(bad):
 
 def test_float_rejected():
     with pytest.raises(TypeError):
-        fmt_datum(2.2245662, 8)
+        fmt_datum(22245662 / 10**7, 8)  # a float64 built from ints
