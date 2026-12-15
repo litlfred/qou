@@ -9,16 +9,18 @@ body-order decomposition of the binding coincides, term by term, with the
 jet-order filtration,
 
 $$
-\sum_{n} (\text{$n$-body term}) \;=\; \sum_{n}\mathrm{gr}_n ,
+\sum_{n} V_n \;=\; \sum_{n}\mathrm{gr}_n ,
 $$
 
-where:
+where $V_n$ is the [$n$-body term](#def:cluster-n-body-term), the cluster (Möbius) expansion of the Markov traces of the sub-braids, and where:
 
 1. the sub-braid spanning an $n$-nucleon cluster lies in **jet vertical
    degree $n$** — its Gröbner--Shirshov normal form has filtration degree
    $n$; and
 2. the associated-graded component $\mathrm{gr}_n$ of the filtration is
-   exactly the **$n$-body cluster contribution**.
+   exactly the **$n$-body cluster contribution** $V_n$.
+
+The left side is defined; the right side needs the degree $\mathrm{gr}_n$ of the jet-prefix filtration, which [the jet-prefix conjecture](#conj:jet-prefix-gb-filtration) fixes through the Wedderburn block idempotents. With both sides fixed, the identity is a finite statement for each nucleus, to be tested exactly for the deuteron and ${}^4\mathrm{He}$.
 
 The obligation-(C) identification, the exhaustiveness of the cluster
 decomposition, and the physical framing are collected in

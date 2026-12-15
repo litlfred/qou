@@ -355,6 +355,7 @@ export default chapter({
       blocks: [
         "hoefsmit-binding-genfun-closure-intro",
         "jet-prefix-gb-filtration",
+        "cluster-n-body-term",
         "bond-order-eq-jet-degree",
         "binding-manybody-jet-filtration",
         "binding-genfun-qdifference",
