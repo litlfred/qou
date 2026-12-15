@@ -8,28 +8,20 @@ import Mathlib.CategoryTheory.Monoidal.Preadditive
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 
 /-!
-# QOU.StandardModel.ColourBridge — the strengthened colour-action conjecture (option A)
-
-Bean `qou-cb3r` (option A, owner-approved 2026-11-15). Audit:
-`docs/audits/2026-11-15-colour-stabilizer-bridge.md`, §1 and §5.
+# QOU.StandardModel.ColourBridge — the colour bridge at generic `q`
 
 `ColourStabilizerAction g V` (`QOU.StandardModel.ColourStabilizerAction`) asks only for an
 injective linear map `g → End V`, and is equivalent to `finrank g ≤ (finrank V)²`
 (`ColourBridgeObstructions.colourStabilizerAction_of_finrank_le`). An instance of it is therefore
-no evidence of a bridge. This file states the strengthening the audit proposes:
+no evidence of a bridge. The colour bridge class of this file is `ColourBridgeQ` (Part 2): a faithful
+Lie action of the colour algebra `g` on the tower triplet whose image contains the Chevalley vectors,
+paired with the tower crossing through Jimbo's coproduct.
 
-* **Lie hom.** `Φ : g →ₗ⁅K⁆ gl₃(K)` respects brackets, not only linear structure.
-* **Complex structure.** The base field `K` is a parameter. The intended `K` is `ℚ(i)`, with `i`
-  acting on the octonion colour triplet as `+L_e` or `−L_e`. Asking `Φ` to be `K`-linear is asking
-  it to intertwine that complex structure. The choice `±L_e` is the one 3 vs 3̄ bit (audit §0, item 2);
-  the class does not fix it.
-* **Crossing compatibility.** For every `x`, the primitive coproduct `x ⊗ 1 + 1 ⊗ x` of `Φ x`
-  commutes with Jimbo's crossing `Ř(q, q⁻¹)` on `K³ ⊗ K³`, the tower's level-3 colour channel.
-
-The intended instance of `ColourBridge` is `g = su3 e ⊗ ℚ(i)`, `K = ℚ(i)`. It is **not provided**:
-the class carries the crossing field, which forces `q = 1` (`ColourBridge.q_eq_one_of_e01_mem`).
-Complexification of `su3 e` is not formalised in the corpus, so the classes are stated over an
-abstract `g`.
+**Why not the primitive coproduct (Part 1).** Asking instead that the primitive coproduct
+`x ⊗ 1 + 1 ⊗ x` of every image matrix commute with Jimbo's crossing `Ř(q, qi)` on `K³ ⊗ K³` forces
+`(q − 1)⁅x, y⁆ = 0` for every bracket in `g` (`smul_lie_eq_zero_of_primDelta_commute`). The colour
+algebra is not abelian, so that requirement holds for it only at `q = 1`
+(`q_eq_one_of_primDelta_commute`).
 
 The `q`-free form `ColourBridgeQ` **is** instantiated by the octonion colour algebra
 (`FureyIdeal.colourBridgeQ_octonion`, in `QOU.EightfoldWay.FureyIdealTowerTest`). Over any field `K ∋ i` with `i² = −1`
@@ -53,12 +45,14 @@ triplet (`FureyIdeal.fock_neg_tIdx`, `FureyIdeal.extD_level2_expand`). So naming
 leaves exactly one choice: Furey's level-1 triplet (anti-down quarks, sign `+i`) or her level-2 triplet
 (up quarks, sign `-i`), arXiv:1611.09182 §6.8. That choice is an identification, not a theorem.
 
-Proved here:
-* `ColourBridge.q_eq_one_of_e01_mem` — if the image of `Φ` contains the root vector `E₀₁`, the
-  crossing field forces `q = 1`. This is `JimboClassicalLimit.primitive_commute_rCheckN_iff`
-  read through the class. By the audit (§0, §8, §8.1) the class is a `q = 1` statement.
-* `colourBridge_gl3_one` — calibration: at `q = 1` the class is satisfiable, by `gl₃(K)` itself
-  with `Φ = id`. So the class is not vacuous at the classical point.
+Proved here (Part 1, over any commutative ring `K`):
+* `offdiag_of_primDelta_commute_rCheckN` — if the primitive coproduct of a `3 × 3` kernel commutes
+  with `Ř(q, qi)`, then `q − 1` and `qi − 1` kill each of its off-diagonal entries.
+* `smul_commutator_entry_eq_of_offdiag` — kernels whose off-diagonal part is killed by `c` commute
+  up to `c`.
+* `smul_lie_eq_zero_of_primDelta_commute` — for an injective Lie hom `Φ : g → gl₃(K)` whose image
+  passes the primitive test, `(q − 1) • ⁅x, y⁆ = 0`.
+* `q_eq_one_of_primDelta_commute` — with no zero divisors on `g`, one nonzero bracket forces `q = 1`.
 
 -- Ref: [furey2016] Furey (2016), Standard model physics from an algebra?, arXiv:1611.09182v1, §§6.2, 6.7–6.8 — SU(3)_c × U(1)_em as the C ⊗ O minimal-left-ideal symmetry subgroup of G₂ fixing an imaginary octonionic unit
 -- Ref: [dubois-violette-todorov2018] Dubois-Violette & Todorov (2018), Exceptional quantum geometry and particle physics II, Nucl. Phys. B 938, 751–761 — 1 ⊕ 3 decomposition of O under su(3) = ker(ev_e)
@@ -68,54 +62,74 @@ namespace QOU.StandardModel
 
 open QOU.IwahoriHecke.TensorEmbedGL QOU.IwahoriHecke.JimboClassicalLimit Matrix
 
-/-- **Conjecture (colour bridge, strengthened).** Over a field `K` (intended: `ℚ(i)`, carrying the
-octonion complex structure `±L_e`), the colour Lie algebra `g` (intended: `su3 e ⊗ ℚ(i)`) maps
-injectively and bracket-preservingly into `gl₃(K)`, and every image matrix, acting by the primitive
-coproduct, commutes with Jimbo's crossing `Ř(q, q⁻¹)` on `K³ ⊗ K³`. -/
-class ColourBridge (K : Type*) [Field K] (g : Type*) [LieRing g] [LieAlgebra K g] (q : K) :
-    Prop where
-  /-- A faithful Lie action on the tower triplet, compatible with the tower crossing at `q`. -/
-  bridge : ∃ Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K, Function.Injective Φ ∧
-    ∀ x, rCheckN q q⁻¹ * primDelta (Φ x) = primDelta (Φ x) * rCheckN q q⁻¹
+/-- **Every off-diagonal entry is killed by `q - 1` and `qi - 1`.** If the primitive coproduct of a
+`3 × 3` kernel `x` commutes with Jimbo's crossing `Ř(q, qi)`, then `(q - 1) x_ab = 0` and
+`(qi - 1) x_ab = 0` for every `a ≠ b`. The `((a,a),(b,a))` and `((a,a),(a,b))` entries of the
+commutator carry these factors; `comm_entry_q`, `comm_entry_qi` are the case `x = E₀₁`. -/
+theorem offdiag_of_primDelta_commute_rCheckN {R : Type*} [CommRing R] (q qi : R)
+    (x : Fin 3 → Fin 3 → R)
+    (h : rCheckN q qi * primDelta x = primDelta x * rCheckN q qi) (a b : Fin 3) (hab : a ≠ b) :
+    (q - 1) * x a b = 0 ∧ (qi - 1) * x a b = 0 := by
+  have e1 := congrArg (fun M => M (a, a) (b, a)) h
+  have e2 := congrArg (fun M => M (a, a) (a, b)) h
+  fin_cases a <;> fin_cases b <;> simp at hab <;>
+  simp [mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, primDelta,
+    rCheckN_apply, Prod.ext_iff] at e1 e2 <;>
+  simp only [Fin.isValue, Fin.zero_eta, Fin.mk_one, Fin.reduceFinMk] <;>
+  constructor <;> first
+    | linear_combination e1 | linear_combination -e1
+    | linear_combination e2
 
-/-- **The crossing field forces `q = 1` once `E₀₁` is in the image.** -/
-theorem ColourBridge.q_eq_one_of_e01_mem {K : Type*} [Field K] {g : Type*} [LieRing g]
-    [LieAlgebra K g] {q : K} (Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K)
-    (hΦ : ∀ x, rCheckN q q⁻¹ * primDelta (Φ x) = primDelta (Φ x) * rCheckN q q⁻¹)
-    (x : g) (hx : Φ x = e01) : q = 1 :=
-  ((primitive_commute_rCheckN_iff q q⁻¹).mp (hx ▸ hΦ x)).1
+/-- **Kernels whose off-diagonal part is killed by `c` commute up to `c`.** Each term
+`X_ak Y_kb - Y_ak X_kb` of the commutator has an off-diagonal factor, or is `X_aa Y_aa - Y_aa X_aa`. -/
+theorem smul_commutator_entry_eq_of_offdiag {R : Type*} [CommRing R] {ι : Type*} [Fintype ι]
+    [DecidableEq ι] (c : R) (X Y : ι → ι → R)
+    (hX : ∀ a b, a ≠ b → c * X a b = 0) (hY : ∀ a b, a ≠ b → c * Y a b = 0) (a b : ι) :
+    c * ∑ k, X a k * Y k b = c * ∑ k, Y a k * X k b := by
+  rw [← sub_eq_zero, ← mul_sub, ← Finset.sum_sub_distrib, Finset.mul_sum]
+  refine Finset.sum_eq_zero fun k _ => ?_
+  by_cases hak : a = k
+  · subst hak
+    by_cases hab : a = b
+    · subst hab; ring
+    · linear_combination X a a * hY a b hab - Y a a * hX a b hab
+  · linear_combination Y k b * hX a k hak - X k b * hY a k hak
 
-/-- At `q = 1` Jimbo's crossing is the flip. -/
-private theorem rCheckN_one_inv_one {K : Type*} [Field K] :
-    rCheckN (d := 3) (1 : K) (1 : K)⁻¹ = Matrix.of fun a b => if a = b.swap then 1 else 0 := by
+/-- **The primitive test kills `(q - 1)` times every bracket.** For an injective Lie hom
+`Φ : g → gl₃(K)` whose image matrices have primitive coproducts commuting with `Ř(q, qi)`, every
+image matrix has its off-diagonal part killed by `q - 1`, so `(q - 1)` times a commutator of image
+matrices vanishes, and injectivity of `Φ` pulls this back to `g`. -/
+theorem smul_lie_eq_zero_of_primDelta_commute {K : Type*} [CommRing K] {g : Type*} [LieRing g]
+    [LieAlgebra K g] (q qi : K) (Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K) (hinj : Function.Injective Φ)
+    (hΦ : ∀ x, rCheckN q qi * primDelta (Φ x) = primDelta (Φ x) * rCheckN q qi) (x y : g) :
+    (q - 1) • ⁅x, y⁆ = 0 := by
+  apply hinj
+  rw [LieHom.map_smul, LieHom.map_lie, LieHom.map_zero, Ring.lie_def]
   ext a b
-  rcases a with ⟨a1, a2⟩
-  rcases b with ⟨b1, b2⟩
-  simp only [rCheckN_apply, inv_one, sub_self, Matrix.of_apply, Prod.swap_prod_mk, Prod.ext_iff]
-  by_cases h1 : a1 = b1 <;> by_cases h2 : a2 = b2 <;> by_cases h3 : b1 = b2 <;>
-    by_cases h4 : b1 < b2 <;> simp_all
+  simp only [smul_apply, sub_apply, mul_apply, zero_apply, smul_eq_mul, mul_sub]
+  exact sub_eq_zero.mpr (smul_commutator_entry_eq_of_offdiag _ _ _
+    (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ x) a b hab).1)
+    (fun a b hab => (offdiag_of_primDelta_commute_rCheckN q qi _ (hΦ y) a b hab).1) a b)
 
-/-- **Calibration: the class is satisfiable at `q = 1`**, by `gl₃(K)` with `Φ = id`. -/
-theorem colourBridge_gl3_one (K : Type*) [Field K] :
-    ColourBridge K (Matrix (Fin 3) (Fin 3) K) 1 := by
-  refine ⟨⟨LieHom.id, Function.injective_id, fun x => ?_⟩⟩
-  rw [rCheckN_one_inv_one]
-  ext ⟨a1, a2⟩ ⟨b1, b2⟩
-  simp only [Matrix.mul_apply, Matrix.of_apply, Fintype.sum_prod_type, primDelta,
-    Prod.swap_prod_mk, Prod.ext_iff, LieHom.coe_id, id_eq]
-  simp [ite_and, Finset.sum_ite_eq, eq_comm]
-  ring
+/-- **The `q = 1` obstruction.** One nonzero bracket in `g` forces `q = 1` for any injective Lie hom
+into `gl₃(K)` whose image passes the primitive test. The colour algebra `su3 e ⊗ ℚ(i)` is not
+abelian, so the primitive test holds for it at `q = 1` or not at all. -/
+theorem q_eq_one_of_primDelta_commute {K : Type*} [CommRing K] {g : Type*} [LieRing g]
+    [LieAlgebra K g] [NoZeroSMulDivisors K g] (q qi : K) (Φ : g →ₗ⁅K⁆ Matrix (Fin 3) (Fin 3) K)
+    (hinj : Function.Injective Φ)
+    (hΦ : ∀ x, rCheckN q qi * primDelta (Φ x) = primDelta (Φ x) * rCheckN q qi)
+    {x y : g} (hxy : ⁅x, y⁆ ≠ 0) : q = 1 :=
+  sub_eq_zero.mp ((smul_eq_zero.mp
+    (smul_lie_eq_zero_of_primDelta_commute q qi Φ hinj hΦ x y)).resolve_right hxy)
 
 end QOU.StandardModel
 
 /-!
 ## Part 2 — `ColourBridgeQ` — the colour bridge through Jimbo's `U_q(sl₃)` coproduct
 
-Bean `qou-z4wf` (parent: SM closure epic `qou-4iop`). Replaces, as a proposal, the crossing field of
-`QOU.StandardModel.ColourBridge`, which asks the **primitive** coproduct `x ⊗ 1 + 1 ⊗ x` of every
-image matrix to commute with Jimbo's crossing `Ř(q, q⁻¹)`. That field forces `q = 1` as soon as the
-root vector `E₀₁` is in the image (`ColourBridge.q_eq_one_of_e01_mem`), so for the intended colour
-algebra (whose image is all of `sl₃`) the old class is a `q = 1` statement.
+Bean `qou-z4wf` (parent: SM closure epic `qou-4iop`). Asking the **primitive** coproduct
+`x ⊗ 1 + 1 ⊗ x` of every image matrix to commute with Jimbo's crossing `Ř(q, q⁻¹)` forces `q = 1`
+for any non-abelian colour algebra (`q_eq_one_of_primDelta_commute`, Part 1).
 
 The tower's colour channel is a `U_q(sl₃)`-module, not a Lie-module: Jimbo (1986). This file states
 the bridge through the deformed coproduct instead and proves the deformed half:
@@ -335,9 +349,8 @@ theorem ColourBridgeQ.tower_compatible (K : Type*) [CommRing K] (g : Type*) [Lie
   · exact (jimbo_coproduct_commutes_rCheck q qi hq i).1
   · exact (jimbo_coproduct_commutes_rCheck q qi hq i).2.1
 
-/-- **Calibration: `gl₃` satisfies the class**, with `Φ = id`. Unlike the old `ColourBridge`, whose
-`gl₃` calibration exists only at `q = 1`, this one carries no `q` and pairs with the tower crossing
-at every `q` through `ColourBridgeQ.tower_compatible`. -/
+/-- **Calibration: `gl₃` satisfies the class**, with `Φ = id`. The class carries no `q` and pairs
+with the tower crossing at every `q` through `ColourBridgeQ.tower_compatible`. -/
 theorem colourBridgeQ_gl3 (K : Type*) [CommRing K] :
     ColourBridgeQ K (Module.End K (Fin 3 → K)) :=
   ⟨⟨LieHom.id, Function.injective_id, fun i => ⟨⟨chevE i, rfl⟩, ⟨chevF i, rfl⟩⟩⟩⟩
