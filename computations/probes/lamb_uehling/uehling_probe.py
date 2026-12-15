@@ -31,7 +31,10 @@ cert_S2 = (sp.expand(sp.diff(G, x) - 30 * x**2 * (1 - x)**2) == 0, G.subs(x, 1) 
 # Lamb bracket: delta V = -4 pi Z alpha * Pi'(0) delta^3(r); <delta^3> = (Z alpha m)^3/(pi n^3);
 # Bethe unit 4 alpha (Z alpha)^4 m /(3 pi n^3). Ratio, alpha/pi and (Z alpha)^4 m/n^3 cancel:
 def bracket(slope):
-    dE = -4 * sp.pi * slope / sp.pi        # in units alpha (Z alpha)^4 m / (pi n^3)
+    # contact strength -4 pi (Z alpha) * (alpha/pi) slope / m^2; S-state density (Z alpha m)^3/(pi n^3)
+    contact = -4 * sp.pi            # times (Z alpha)(alpha/pi) slope / m^2
+    density = 1 / sp.pi             # times (Z alpha m)^3 / n^3
+    dE = contact * slope * density  # in units alpha (Z alpha)^4 m / (pi n^3)
     unit = sp.Rational(4, 3)
     return sp.nsimplify(dE / unit)
 

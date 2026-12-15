@@ -9,9 +9,11 @@
   What is proved here, with no division and no analysis:
 
   * `spinor_angle_average`: the angle average of the spin-½ pair current
-    `1 + cos²θ + (1 − β²) sin²θ` is `(2/3)(3 − β²)`, from the same trace fact
-    `3 ⟨cos²θ⟩ = ⟨1⟩` that carries the Bethe `2/3` (`PhotonModeLatticeTrace.three_avg_zz`);
-    `scalar_angle_average` gives `(2/3) β²` for a spin-0 pair;
+    `1 + cos²θ + (1 − β²) sin²θ` is `(2/3)(3 − β²)`, given `3 ⟨cos²θ⟩ = ⟨1⟩`, which
+    `three_avg_cos_sq` proves from the unit-vector constraint and axis symmetry (the argument of
+    `PhotonModeLatticeTrace.three_avg_zz` with `p_i = n_i²`); `scalar_angle_average` gives
+    `(2/3) β²` for `β² sin²θ`, and the spin-0 current is half of that, `(1/2) β² sin²θ`, in the
+    normalisation where the spin-½ weight is `ρ = (3/4) β ⟨current⟩ = β(3 − β²)/2`;
   * `jacobian_spinor`, `jacobian_scalar`: under `4m²/s = 1 − β²` the measure `ds/s²` becomes
     `2β dβ / 4m²`, so the spinor integrand `2ρ = β(3 − β²)` becomes `2 β²(3 − β²)`;
   * `spinor_moment_certificate`: `F = 5β³ − β⁵` has `F' = 5 β²(3 − β²)` and `F(1) − F(0) = 4`,
@@ -20,7 +22,12 @@
     `G(1) − G(0) = 1`, the Feynman-parameter route to the same `1/15`;
   * `scalar_moment_certificate`, `spin_ratio`: the spin-0 moment is `1/8` of the spin-½ one, so the
     number `−1/5` is the spin-½ value (a spin-0 pair would give `−1/40`);
-  * `lamb_bracket`: `15 ΔE = −4K` and `3 E₀ = 4K` give `5 ΔE + E₀ = 0`.
+  * `uehling_chain`: the moment `5 I = 4`, the slope `12 P = I` (the `1/3` of `α/3π`, the `1/4`
+    of `4m²`), the contact shift `ΔE = −4 P` (the `4π` of the contact term against the `1/π` of the
+    S-state density) and the Bethe unit `3 E₀ = 4` give `5 ΔE + E₀ = 0`.
+
+  Each step is certified separately; the link from an antiderivative certificate to the
+  integral (the fundamental theorem of calculus) is the informal step between them.
 
   Premises not derived here (named, not measured): the spectral form (U-a), the spin-½ pair
   current (U-b) and the S-state contact density (U-c). Preregistration and exact probe:
@@ -38,6 +45,22 @@ namespace QOU.StandardModel.LambUehling
 open Polynomial
 
 variable {R S : Type*} [CommRing R]
+
+/-- **The cos² trace.** For a unit vector `n` and an average that does not see which axis is
+which, `3 ⟨n₂²⟩ = ⟨1⟩`. The argument of `PhotonModeLatticeTrace.three_avg_zz` with `p_i = n_i²`. -/
+theorem three_avg_cos_sq (avg : (S → R) → R)
+    (hadd : ∀ f g, avg (f + g) = avg f + avg g)
+    (n : Fin 3 → S → R) (hn : ∀ s, n 0 s * n 0 s + n 1 s * n 1 s + n 2 s * n 2 s = 1)
+    (hsym : ∀ i j : Fin 3, avg (fun s => n i s * n i s) = avg (fun s => n j s * n j s)) :
+    3 * avg (fun s => n 2 s * n 2 s) = avg (fun _ => 1) := by
+  have hsum : (fun s => n 0 s * n 0 s) + (fun s => n 1 s * n 1 s) + (fun s => n 2 s * n 2 s)
+      = fun _ => (1 : R) := by
+    funext s
+    simp only [Pi.add_apply]
+    exact hn s
+  have hlin := congrArg avg hsum
+  rw [hadd, hadd, hsym 0 2, hsym 1 2] at hlin
+  linear_combination hlin
 
 /-- **The spin-½ pair current, angle-averaged.** If `3 ⟨c²⟩ = ⟨1⟩` (the trace fact of the Bethe
 `2/3`), the average of `1 + c² + (1 − β²)(1 − c²)` is `(2/3)(3 − β²)` times `⟨1⟩`. -/
@@ -135,13 +158,14 @@ theorem routes_agree (p f : R) (hp : 3 * 4 * 5 * p = 4) (hf : 30 * f = 2) :
     60 * (p - f) = 0 := by
   linear_combination hp - 2 * hf
 
-/-- **The Lamb bracket.** A contact shift `ΔE` with `15 ΔE = −4K` (the slope `1/15`, the factor
-`4π` of the contact term and `π` of the S-state density cancelling) against the Bethe unit
-`3 E₀ = 4K` is `−1/5` of it: `5 ΔE + E₀ = 0`, wherever `3` is not a zero divisor. -/
-theorem lamb_bracket (ΔE E₀ K : R) (h3 : ∀ y : R, 3 * y = 0 → y = 0)
-    (hΔ : 15 * ΔE = -4 * K) (hE : 3 * E₀ = 4 * K) :
+/-- **The chain to −1/5.** Moment `5 I = 4` (`spinor_moment_certificate`), slope `12 P = I`
+(`Π'(0) m² = (1/3)(1/4) I` in units `α/π`), contact shift `ΔE = −4 P` (units
+`α (Zα)⁴ m / (π n³)`: `−4π` from the contact term, `1/π` from `(Zαm)³/(πn³)`), Bethe unit
+`3 E₀ = 4` in the same units. Then `5 ΔE + E₀ = 0` wherever `3` is not a zero divisor. -/
+theorem uehling_chain (I P ΔE E₀ : R) (h3 : ∀ y : R, 3 * y = 0 → y = 0)
+    (hI : 5 * I = 4) (hP : 12 * P = I) (hΔ : ΔE = -4 * P) (hE : 3 * E₀ = 4) :
     5 * ΔE + E₀ = 0 := by
   apply h3
-  linear_combination hΔ + hE
+  linear_combination 15 * hΔ + hE - 5 * hP - hI
 
 end QOU.StandardModel.LambUehling
