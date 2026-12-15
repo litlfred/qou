@@ -209,3 +209,25 @@ A − 4 share a basin, and there it is a constant: about 45.4 MeV below A ≈ 18
 A ≈ 236. That is a QOU-internal smooth step with zero rearrangement. Its level differs from S_reg
 (51–52 MeV) by the p = ½ reading. Away from those windows, comparing the two needs a global ground
 state, which single-site moves do not reach. Nothing is adopted.
+
+## 11. Stage W: exact count in the constant windows, and the proton–neutron pattern (addendum 8; `stage_w.py` → `stage-w.json`)
+
+**W1, exact formula for the constant step: fails as preregistered.** The integer class-count
+difference n_κ(A) − n_κ(A − 4) is not the same vector across either window (A = 156–176 or
+220–240). The near-constant step (45.2–45.5 MeV and 46.4–46.9 MeV at p = ½) is a numerical
+near-constancy, not one integer vector. What is constant is coarser: the radial order adds four
+sites from one radial shell per step (r²·4 = 67, 75, 83, 91, 99), and in the windows each added site
+has 5 contacts. The four added sites are not a K₄. Where a new radial shell opens (A = 180, 268) the
+added sites have 3 contacts and the step drops (21.4, 29.0 MeV).
+
+**W2, fixed proton sublattice ((x,y,z) mod 2 ∈ {(0,0,0),(1,1,0)}).** In the windows the patterned
+step is 58.2–59.1 MeV (A = 156–176) and 57.4–58.4 MeV (A = 220–240), against S_reg ≈ 51. Over all
+A the mean S_pat − S_reg is −0.02 MeV, but the jitter is larger (sd 7.3 against 5.6 MeV for S_half).
+The sublattice does not add exactly 2 protons and 2 neutrons per step: dZ ranges over 0–3.
+
+**Scores on the 248 window emitters are negative:** arm_4 16.66 %, S_half 128.4 %, S_pat 180.1 %.
+
+**Reading.** The window constancy comes from the shell-by-shell filling geometry (four 5-contact
+sites per step), so an exact formula has to be per radial layer, with a separate opening term when
+a new shell starts. A proton–neutron pattern that adds exactly 2p + 2n per α step is needed before
+the pattern can be scored as an α step. Nothing is adopted.
