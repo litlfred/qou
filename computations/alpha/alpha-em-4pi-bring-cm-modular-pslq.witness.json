@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-05T11:18:57.419243+00:00",
-  "commitSha": "ce39b659e64f7bb00a5b6c01399cc7f595da16e0",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-15T12:05:35.967669+00:00",
+  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
   "assertions": [
     {
       "name": "pslq_sweep_complete",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 236,
+  "durationMs": 126,
   "computation": "alpha-em-4pi-bring-cm-modular-pslq",
   "scriptFile": "alpha_em_4pi_bring_cm_modular_pslq.py",
-  "scriptHash": "6c27e724a9cf",
-  "scriptCommitSha": "a13f0066fec64dfc824ffff5690bd3571bcdeb94",
+  "scriptHash": "c84530abbbaf",
+  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -26,11 +26,21 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/alpha/alpha_em_4pi_bring_cm_modular_pslq.py"
+    ],
+    "reproduce": "python3 -u computations/alpha/alpha_em_4pi_bring_cm_modular_pslq.py"
   },
   "description": "Option-3 derivation continuation of #1457 (q-hyperbolic B_3 PSLQ): extends the search from unit-circle Bring-symmetric angles to OFF-unit-circle modular CM-τ candidates for Bring's curve. Four canonical τ-candidates (pentagon, quintic, Bring-Schwarz, icosahedral) give |z| ≠ 1 evaluations where the full Goncharov D_3 regulator becomes informative (the log|z|·Im(Li_2) and log²|z|·arg(1-z) terms are NOT visible on the unit circle that #1457 explored). PSLQ at maxcoeff = 50, 200, 1000 against the augmented basis. Honest derive-or-refute, no fit.",
   "contentBlock": "prop:em-coupling-bring-zero-mode",
