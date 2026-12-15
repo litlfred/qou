@@ -276,6 +276,27 @@ theorem photonSpace_pow_eq_top_of_le {k : ℕ} (hk : (m + 1) ^ 2 / 4 ≤ k) :
     Submodule.subset_span (Or.inl (Or.inl rfl))
   exact eq_top_iff.mpr ((photonSpace_pow_eq_top K q qi m).symm ▸ pow_mono_of_one_mem h1 hk)
 
+/-- **Photon stopping depth conjecture**, on presentation C. Let `q * qi = 1` (so `σᵢσInv i = 1`
+and the quadratic relation is `σ² = (q − qi)σ + 1`). If `q` is not a root of unity, the least
+power of the photon space that fills `H_{m+1}(q)` is `⌊(m+1)²/4⌋`. It is a named `Prop`, not
+asserted anywhere. (Restated by transport from `QOU.Hecke.IwahoriHecke`, owner card
+2026-12-15.) -/
+def PhotonStoppingDepthConj : Prop :=
+  q * qi = 1 → (∀ r : ℕ, 0 < r → q ^ r ≠ 1) →
+    IsLeast {k : ℕ | photonSpace K q qi m ^ k = ⊤} ((m + 1) ^ 2 / 4)
+
+/-- With the upper bound proved, the conjecture is exactly its lower half. -/
+theorem conj_iff_lower :
+    PhotonStoppingDepthConj K q qi m ↔
+      (q * qi = 1 → (∀ r : ℕ, 0 < r → q ^ r ≠ 1) →
+        ∀ k < (m + 1) ^ 2 / 4, photonSpace K q qi m ^ k ≠ ⊤) := by
+  constructor
+  · intro h hqi hq k hk htop
+    exact absurd ((h hqi hq).2 htop) (not_le.mpr hk)
+  · intro h hqi hq
+    exact ⟨photonSpace_pow_eq_top K q qi m,
+      fun k hk => not_lt.mp fun hlt => h hqi hq k hlt hk⟩
+
 end PresentationC
 
 end QOU.PhotonStoppingDepth

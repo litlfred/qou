@@ -24,7 +24,7 @@
     "open-problem",
     "conjectural-framing"
   ],
-  "leanRef": "qou:QOU.StandardModel.PhotonStoppingDepthConjecture.PhotonStoppingDepthConj",
+  "leanRef": "qou:QOU.PhotonStoppingDepth.PhotonStoppingDepthConj",
   "text": "photon-stopping-depth.md",
   "provenance": "authored"
 }
