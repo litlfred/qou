@@ -1,7 +1,7 @@
 # Typed conjecture carriers, wave C2 (2026-12-15)
 
 Owner card 2026-12-14 23:54Z, option *"Typed Prop + non-vacuity witness"* (row in
-[`owner-rulings.md`](../coordination/owner-rulings.md)). Bean `qou-cj02`. Wave C1 is in
+[`owner-rulings.md`](../coordination/owner-rulings.md)). Bean `qou-cj02`; issue #14516. Wave C1 is in
 [`2026-12-15-typed-carriers-wave-c1.md`](2026-12-15-typed-carriers-wave-c1.md), which also
 says what "stated on the corpus objects" and "non-vacuity witness" mean here.
 
