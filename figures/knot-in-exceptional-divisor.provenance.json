@@ -26,10 +26,10 @@
     "ref": "sim:knot-exceptional-divisor",
     "title": "A knot in the exceptional divisor",
     "path": "simulators/knot_exceptional_divisor.html",
-    "commit": "1cfbfadcd378e7fa6d9d2e87c3f3a973c0e92245",
+    "commit": "8055170896f2c0b3f348bc3b044743f09f85a84b",
     "uncommittedChanges": [],
     "files": {
-      "simulators/knot_exceptional_divisor.html": "42729953089fe5852abfac1e2d25a930617d0acb9cd86a5b6a2ca6c07ce53c82",
+      "simulators/knot_exceptional_divisor.html": "08e344972cf28b1596650056e114e5a5e2c80f448095d014f04de3616e42046a",
       "simulators/lib/figure-provenance.js": "4ffa34f951ba9dbb27e54028a8216696f8fa604e821281c438037e9f6840f679",
       "simulators/lib/qou-exact.js": "390a5f132e4aaeb09051fbfb628ad852c8357799e0e724ee9fa16737e4089c63",
       "simulators/lib/qou-figure.css": "de311d4f7f98501d1f9dbed591e74a7f5be9ba6a7c64a9999bfb746009f5df69",
@@ -55,10 +55,10 @@
     "path": "figures/knot-in-exceptional-divisor.svg",
     "pdf": "figures/knot-in-exceptional-divisor.pdf",
     "mime": "image/svg+xml",
-    "sha256": "4e81fa03e82efe4ad1ee02d8db030bed130c2f0cb4443de765fcae77a9ff76e3"
+    "sha256": "35e08f4e8b52bc54a4abea6e6cb0af345d53f35cd8c421d08c07b4460083a79b"
   },
   "sceneUrl": "simulators/knot_exceptional_divisor.html?n=2",
-  "generatedAt": "2026-12-15T02:25:20Z",
+  "generatedAt": "2026-12-15T02:25:50Z",
   "generatedBy": "scripts/figure-from-simulator.mjs (Playwright, Chromium 158.0.8127.88)",
-  "generatedWith": "Generated with: A knot in the exceptional divisor (sim:knot-exceptional-divisor), view default, n = 2; simulators/knot_exceptional_divisor.html at 1cfbfad (JavaScript in the page (exact BigInt Laurent polynomials for the closure invariants)); no random seed; output sha256 4e81fa03e82e; 2026-12-15."
+  "generatedWith": "Generated with: A knot in the exceptional divisor (sim:knot-exceptional-divisor), view default, n = 2; simulators/knot_exceptional_divisor.html at 8055170 (JavaScript in the page (exact BigInt Laurent polynomials for the closure invariants)); no random seed; output sha256 35e08f4e8b52; 2026-12-15."
 }
