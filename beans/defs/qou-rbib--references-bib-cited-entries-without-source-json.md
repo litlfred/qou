@@ -19,3 +19,9 @@ Found by the merge steward on 2026-12-11 while resolving #13377 (issue #13427).
 `bun run scripts/check-references-bib.ts --write` cannot reproduce main's `references.bib`. Four entries that blocks cite have no CSL-JSON source under `folio/references/` and no line in the `folio/schema/references.ts` ORDER list: `kauffman-lins1994` (6 citing files), `difrancesco-golinelli-guitter1997` (2), `biedenharn1953` (2), `elliott1953` (2). A full regeneration drops them. (#13377 also added the two ben-zvi-brochier-jordan2018 sources that main was missing from ORDER.)
 
 Next: add verified CSL-JSON sources for the four entries, list them in ORDER where the bib places them, and confirm that `check-references-bib.ts --write` is a no-op on main.
+
+- 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
+- qou-rbib: The original four entries are resolved; each now has a source JSON and an ORDER entry. Two new problems turned up:
+  - check-references-bib.ts can no longer regenerate. 50 extracted references, folio/references/arxiv-1805.06739v2.sec-*.json, were added by PR #14633 (da2c22657) and are not in ORDER.
+  - Even with those set aside, references.bib has drifted from the sources. jackson1999 and matheron1975 differ. lawler-limic2010, spitzer1976 and dlmf-ch10 are in the bib with no source and no citer.
+  Left to the lanes that are editing these files. The bean stays open.

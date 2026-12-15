@@ -81,3 +81,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 `lean-vacuity-ledger-freshness-audit.py` on main: 317 entries; invariant holds for 3; STALE 5; file_sha matches no revision 137; no reviewed_at 172.
 
 Corpus-wide on that commit (comments stripped, .lake excluded): 0 `axiom` declarations, 0 `sorry` in folio/quantum-observable-universe (real-sorry-scan: 7, all in the FothLeitner2003/Leitner2005 library folios); lean-self-assuming-audit 39 candidates (6 class-field, 1 conjunction, 32 rewrite-by-own-hypotheses); lean-vacuous-theorem-scan 0; lean-vacuous-existential-audit 0.
+
+- 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
+- qou-wsx3: Re-measured the ledger (317 entries, 80 genuine). 32 genuine entries are stale and 48 name missing files; none is live. The ledger was touched today by PR #14586, so it is left to that lane.

@@ -35,3 +35,6 @@ Progress 2026-12-15 (milestone drain qou-sfms, batch C): re-measured on main @ba
 2026-12-15 round 2: PR #14603 repoints 3 lean.ref values and 11 single-target MISREF source paths (head 08169ea8). Remaining: 7 two-target MISREF, 33 ROT, 61 RECORD (scripts/dead-lean-pointer-audit.py), 3 unresolved refs (a class field, two glossary.json entries).
 
 2026-12-15 13:35Z thread "File and reconcile unfiled and exposition beans": PR #14603 merged (issue #14601): the dangling lean.ref part. Three refs repointed and 11 MISREF path comments fixed; unresolved Lean refs 6 → 3 (BraidKnot.GBResidueSpectralSum.spectral_decomposition, CyclotomicPrincipalPart, SortingColorEnergyGap). Broken links, missing scripts and cite keys not re-measured, so the bean stays open.
+
+- 2026-12-15 15:47Z (round 3 slice 04, carriers thread, relayed by manager):
+- qou-x78p: There are still no sources for constantin1993, beiraodaveiga2002, enciso2017 and ebin-marsden1970.
