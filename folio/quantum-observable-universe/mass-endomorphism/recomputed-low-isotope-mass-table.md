@@ -71,17 +71,15 @@ The canonical values are rigorously evaluated via formal trace definitions.
 
 See [Table 4](#tbl:recomputed-low-isotope-mass-table-table4-data).
 
-## Categorical verification of the proton pole order
+## Pole order of the proton and the deuteron
 
 $$
-  \mathrm{ord}_{u=0}\bigl(\mathrm{tr}_M(\mathcal{B}_p)\bigr) = 19 = 18 Z + 21 N + 1 \quad \text{at } (Z, N) = (1, 0).
+  \mathrm{ord}^{\mathrm{pole}}_{u=0}\bigl(\mathrm{tr}_M(\mathcal{B}_p)\bigr) = 18,
+  \qquad
+  \mathrm{ord}^{\mathrm{pole}}_{u=0}\bigl(\mathrm{tr}_M(\beta_D)\bigr) = 46 = 12 + 20 + 14 .
 $$
 
-$$
-  \mathrm{ord}_{u=0}\bigl(\mathrm{tr}_M(\beta_D)\bigr) = 40 = 18 (1) + 21 (1) + 1.
-$$
-
-These orders are rigorously exact, as lower-order poles cannot cancel a strict maximum. This closes the multi-nucleon case. The coefficient 18 is the per-proton additive contribution to the summed $u$-pole order. It is not the $q$-pole order of any individual representation (the maximum per-irrep order at $H_3$ is 11 for $\lambda = (2, 1)$).
+The proton trace is $q^{-9}$ times a quotient of polynomials with non-zero constant terms, which gives $18$ in $u = q^{1/2}$. For two or more nucleons the trace is a product over nucleons and bonds, so the pole order is additive: $12Z + 20N + 14$ for $Z, N \ge 1$ ([per-nucleon additivity of the pole order](#prop:per-nucleon-shift-additive-linearity)).
 
 ## Cross-references
 
