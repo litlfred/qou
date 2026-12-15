@@ -1,0 +1,241 @@
+{
+  "$schema": "folio-tabular-csvw/v1",
+  "doc_id": "arxiv-1805.06739v2",
+  "source": {
+    "file": "arxiv-1805.06739v2.pdf",
+    "sha256": "7201a60bfd1117dc719c8c5dc1ee9ee9f5c8589e0a499507dc24b168b209db20",
+    "bytes": 1614724,
+    "pages": 53,
+    "text_source": "embedded",
+    "extractor": "pymupdf",
+    "mtime": "2026-12-15T12:21:52Z",
+    "mimetype_sniffed": "application/pdf",
+    "mimetype_source": "magic-bytes",
+    "note": "tables extracted from the PDF pages by pdf-tables.py — drafts, not checked against the page"
+  },
+  "narrative": {
+    "text": null,
+    "state": "not-authored"
+  },
+  "tables": [
+    {
+      "url": "tables/table-1.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "col-1",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "role-of-the-group-f4-in-particle-physics1",
+            "titles": "role of the group F4 in particle physics1",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 32,
+        "columns": 2,
+        "source": "measured"
+      },
+      "fac:label": "Table 1",
+      "fac:pages": [
+        1
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.10",
+        "confidence": null,
+        "id": "tab-p001-001",
+        "at": "2026-12-15"
+      }
+    },
+    {
+      "url": "tables/table-2.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "note",
+            "titles": "Note",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "that",
+            "titles": "that",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "w",
+            "titles": "w",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "ith",
+            "titles": "ith",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-5",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "the",
+            "titles": "the",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "abc",
+            "titles": "abc",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "col-8",
+            "titles": "",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "are",
+            "titles": "are",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "ord",
+            "titles": "ord",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "e",
+            "titles": "e",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "ring",
+            "titles": "ring",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "1-2-4-3-7-5-6-th",
+            "titles": "(1,2,4,3,7,5,6) Th",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "e-firs",
+            "titles": "e firs",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "t-p",
+            "titles": "t (p",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "os",
+            "titles": "os",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "it",
+            "titles": "it",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "ive",
+            "titles": "ive",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "in",
+            "titles": ") in-",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 60,
+        "columns": 19,
+        "source": "measured"
+      },
+      "fac:label": "Table 2",
+      "fac:pages": [
+        48
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.10",
+        "confidence": null,
+        "id": "tab-p048-048",
+        "at": "2026-12-15"
+      }
+    },
+    {
+      "url": "tables/table-3.csv",
+      "tableSchema": {
+        "columns": [
+          {
+            "name": "l18",
+            "titles": "[L18]",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          },
+          {
+            "name": "f-lizzi-noncommutattive-geometry-and-particle-ph",
+            "titles": "F. Lizzi, Noncommutattive geometry and particle physics, Proc.of Sci.",
+            "datatype": "any",
+            "datatypeSource": "undetermined"
+          }
+        ]
+      },
+      "fac:anchor": null,
+      "fac:headerRow": 1,
+      "fac:extent": {
+        "rows": 40,
+        "columns": 2,
+        "source": "measured"
+      },
+      "fac:label": "Table 3",
+      "fac:pages": [
+        52
+      ],
+      "fac:extracted": {
+        "tool": "pdf-tables.py",
+        "version": "b3b9e4012c21",
+        "backend": "pdfplumber",
+        "backendVersion": "0.11.10",
+        "confidence": null,
+        "id": "tab-p052-052",
+        "at": "2026-12-15"
+      }
+    }
+  ]
+}
