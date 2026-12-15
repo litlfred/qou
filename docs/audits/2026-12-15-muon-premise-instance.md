@@ -44,3 +44,32 @@ standard axioms.
 ## What stays open
 Why the muon carries the Bloch class of its connector, with the factor ħ_q⁻². The muon stays
 Conditional. The intro's "derived" label for m_μ is wrong (bean qou-3oqj).
+
+## Follow-up (same day): cone-sum Bloch mass, and a derivation from def:mass-identity
+Owner cards "Cone-sum Bloch mass, as a theorem"; owner "try B as well".
+
+**A, proved.** `QOU/MassTheory/MuonConeBlochMass.lean`, block prop:muon-cone-bloch-mass. In
+R[[p]], p = q⁻¹, the cone sum C = Σ_{γ∈ℕ²} p^{|γ|₁} = (Σpⁿ)² has coefficients n + 1 and satisfies
+(1 − p)²C = 1. In any ring receiving R[[p]] with p ↦ q⁻¹ (a model: ℤ[[p]][p⁻¹], nontrivial),
+μ_cone = C·m_e·ι(2[ζ]) satisfies the restated premise. The limit is q⁻¹-adic: no archimedean step.
+What stays a hypothesis: m_μ = μ_cone.
+
+**B, literature and corpus (no probe run, nothing to preregister).** Kashaev 1996 (Heisenberg
+double: the canonical element satisfies the pentagon; the Drinfeld double's R-matrix is built
+from it), Faddeev–Kashaev 1994 (quantum dilogarithm pentagon), Goncharov (quantum dilogarithm and
+the classical five-term relation as its q → 1 limit), Baseilhac–Benedetti 2004/2007 (quantum
+hyperbolic invariants from matrix dilogarithms), Suzuki (arXiv:1612.08262, universal quantum
+invariant and colored ideal triangulations). Corpus: def:quantum-bloch-group (pentagon of
+Φ_q(z) = Π(1 − q⁻ᵏz)⁻¹ as a q⁻¹-series), prop:faddeev-kashaev-pentagon-quantum-plane, and the
+exact identity −log(x; q⁻¹)_∞ = Li₂^J(x)/ħ_q (2026-11-29 carrier-gap route 1).
+
+Verdict. The only route in the corpus from a Frobenius–Hopf object (via its Heisenberg double)
+to a dilogarithm lands on the *quantum* Bloch class: one Φ_q per tetrahedron, whose readout at
+the 4₁ shapes is Q_J(q) = 2·Im Li₂^J(ζ₆). Its q → 1 specialisation is the classical class 2[ζ]
+(algebraic), but its value at q₀ is Q_J, and m_μ/m_e = Q_J/ħ² was scored on 2026-12-07: +0.0186 %
+with the same carrier in the proton pin (881× today's residual). So def:mass-identity, through
+this route, derives the quantum relation, not μ_cone. Reaching μ_cone from it needs the classical
+part of the class (q → 1) paired with the deformed factor ħ_q⁻² (q = q₀): a choice of which
+pieces are specialised, i.e. the same mixing the conjecture already makes. B is therefore a
+negative in scope (a): no corpus construction derives μ_cone from the mass identity. Not ruled
+out: a Frobenius–Hopf object whose mass integrand yields the classical class directly.
