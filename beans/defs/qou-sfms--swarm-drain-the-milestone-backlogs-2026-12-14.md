@@ -298,3 +298,5 @@ Correction: the 16:10Z entry said 94 math beans; the true count is 98.
 Lean gaps (owner "fix all gap"): rpjz → PR #14909; fi1p parked on the bond-letter ruling (owner tap); 943d already done on main (00d370ec67), completed; vs2i → PR #14931 (exchange lemma + two conjectures); 0tiw, 006b, ukqh, 5jqv re-measured, each needs a math ruling. Precision: fl9i batch 1 → PR #14920. Earlier PRs #14871, #14887, #14890 with the steward.
 
 - 2026-12-15 17:33Z manager heartbeat: open beans 2507 → 2163 (15:31Z 2194, −31; round 3 slices in progress). Table: /mnt/project-files/milestone-drain-2026-12-15/RESULT-round2-1732Z.md
+
+- 2026-12-15 19:35Z manager: round 2/3 heartbeats closed. Open beans 2507 → 2173 (17:33Z 2163; +10 from new findings filed). Net drain has plateaued: what remains is owner-gated cards in sibling threads or research. Siblings keep working their slices per owner 15:34Z "have them keep work". Final table: /mnt/project-files/milestone-drain-2026-12-15/RESULT-round2-1934Z.md
