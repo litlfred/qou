@@ -25,3 +25,17 @@ numerical step of the 2026-12-13 audit (Schur's lemma, block form `1 ⊗ M`): fo
 weight-space traces of Hecke words (every bond letter, including the cup-cap `e = q − g`), charge
 symmetry holds over `ℤ[q, q⁻¹]` with no semisimplicity. What it does not reach is unchanged: the
 production strong part is a classical placement, not such a trace.
+
+## Addendum (same day): Lean, and overlap with main
+
+`QOU/Nuclear/HeckeWeightTraceMirror.lean` proves C ring-first: the Garside identity for the half
+twist (`delta_mul`), the abstract trace mirror (`trace_weight_mirror`), L0 and L1 for the local
+Jimbo matrices (`wproj_commute_gen`, `flipRevMat_mul_gen`, `flipRevMat_mul_wproj`), and
+`jimbo_weight_trace_mirror`. The braid relation and invertibility of the local matrices are the
+cited input `JimboHecke`. `lean -DautoImplicit=false` exits 0; axioms `propext`,
+`Classical.choice`, `Quot.sound`.
+
+Found after the run: main already removes the Schur step another way
+(`LoweringBijectiveEveryN.weightTrace_rev_adjoin`, bean `qou-i9et`, lowering `F^m` inverted on
+Casimir blocks), under `Generic q`. This route is a second proof that needs no genericity (roots of
+unity included) but takes the Jimbo relations as a cited input.
