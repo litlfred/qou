@@ -2,6 +2,7 @@ import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Data.Matrix.Mul
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic
+import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 
 /-!
 # QOU.Core.MobiusDivisionRing — linear fractional maps over a (noncommutative) ring
@@ -181,6 +182,29 @@ theorem eq_diagonal_translation {a b d : K} (hdet : a * d = 1) :
   fin_cases i <;> fin_cases j <;>
     simp [translation, diagonal, Matrix.mul_apply, Fin.sum_univ_two]
   linear_combination (-b) * hdet
+
+
+/-! ## `SL(2)` on column vectors, in entries
+
+The bridge from the coordinate action `g *ᵥ v` to the entry formulas, used to pass from
+`SL(2)` acting on vectors to the basis-free forms of `QOU.Core.IdealFaceForm`. -/
+
+theorem sl_det (g : SpecialLinearGroup (Fin 2) K) : g 0 0 * g 1 1 - g 0 1 * g 1 0 = 1 := by
+  have h := g.2
+  rwa [det_fin_two] at h
+
+theorem sl_mulVec_zero (g : SpecialLinearGroup (Fin 2) K) (v : Fin 2 → K) :
+    (g.1 *ᵥ v) 0 = g 0 0 * v 0 + g 0 1 * v 1 := by
+  simp [mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem sl_mulVec_one (g : SpecialLinearGroup (Fin 2) K) (v : Fin 2 → K) :
+    (g.1 *ᵥ v) 1 = g 1 0 * v 0 + g 1 1 * v 1 := by
+  simp [mulVec, dotProduct, Fin.sum_univ_two]
+
+theorem sl_inv_entries (g : SpecialLinearGroup (Fin 2) K) :
+    g⁻¹ 0 0 = g 1 1 ∧ g⁻¹ 0 1 = - g 0 1 ∧ g⁻¹ 1 0 = - g 1 0 ∧ g⁻¹ 1 1 = g 0 0 := by
+  rw [SpecialLinearGroup.coe_inv]
+  simp [adjugate_fin_two]
 
 end CommRing
 
