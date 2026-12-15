@@ -1210,5 +1210,8 @@
    "B_AME_MeV": "2072.63000000"
   }
  ],
- "wall_seconds": 40
+ "wall_seconds": 45,
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736",
+ "q0AnchorReason": "evaluates at mtc.q_at, the proton default"
 }
