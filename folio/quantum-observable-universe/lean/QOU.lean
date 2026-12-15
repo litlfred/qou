@@ -2382,6 +2382,7 @@ import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.L2_100x_SharedRoot
 import QOU.Observations.LayeredTriangulation
+import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonColouredBurau
 import QOU.Observations.LeptonFareyWords
