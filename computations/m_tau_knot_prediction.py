@@ -9,7 +9,7 @@ Per the CAL-2 audit (PR #1246), the muon mass identity
 
     m_mu / m_e = Vol(4_1) / hbar_q^2
 
-is structurally cohomological: Vol(4_1) = 2 * Lambda(pi/3) is a Bloch-Wigner
+is structurally cohomological: Vol(4_1) = 2 * D(e^{i pi/3}) = 2 * Cl_2(pi/3) = 6 * Lambda(pi/3) is a Bloch-Wigner
 motivic period, hbar_q = (q-1)/q is algebraic in q, and the substrate q_0 is
 pinned by CODATA m_mu/m_e (currently un-derived).
 

@@ -22,7 +22,7 @@ quantum dilogarithm Φ_q, and the algebraic-JSJ stratification —
 all currently formalised at the prop-class level in upstream
 modules.
 
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 Ref: [wenzl1988] https://doi.org/10.1007/BF01393378
 Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -/
