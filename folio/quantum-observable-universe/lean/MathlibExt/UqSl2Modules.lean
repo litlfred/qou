@@ -244,10 +244,10 @@ def V (hε : ε * ε = 1) : QRep q (Fin (n + 1) → R) where
       obtain rfl : n = 0 := by omega
       simp
 
-@[simp] lemma V_e (hε : ε * ε = 1) : (V q n hε).e = eV q ε n := rfl
-@[simp] lemma V_f (hε : ε * ε = 1) : (V q n hε).f = fV q n := rfl
-@[simp] lemma V_k (hε : ε * ε = 1) : (V q n hε).k = kV q ε n := rfl
-@[simp] lemma V_kinv (hε : ε * ε = 1) : (V q n hε).kinv = kinvV q ε n := rfl
+@[simp] lemma v_e (hε : ε * ε = 1) : (V q n hε).e = eV q ε n := rfl
+@[simp] lemma v_f (hε : ε * ε = 1) : (V q n hε).f = fV q n := rfl
+@[simp] lemma v_k (hε : ε * ε = 1) : (V q n hε).k = kV q ε n := rfl
+@[simp] lemma v_kinv (hε : ε * ε = 1) : (V q n hε).kinv = kinvV q ε n := rfl
 
 end V
 

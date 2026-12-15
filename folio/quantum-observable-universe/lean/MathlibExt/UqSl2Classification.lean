@@ -398,7 +398,7 @@ theorem hwMap_intertwines {w : W} {n : ℕ} {ε : 𝕜} (hε : ε * ε = 1) (he 
   have hf := f_pow_succ_eq_zero hq hε he hk
   have hpq : ∀ i : ℕ, p ^ i * (q : 𝕜) ^ i = 1 := fun i => by rw [← mul_pow, q.inv_mul, one_pow]
   refine ⟨?_, ?_, ?_⟩ <;> refine (Pi.basisFun 𝕜 (Fin (n + 1))).ext fun i => ?_ <;>
-    simp only [Pi.basisFun_apply, LinearMap.comp_apply, V_e, V_f, V_k]
+    simp only [Pi.basisFun_apply, LinearMap.comp_apply, v_e, v_f, v_k]
   · rw [eV_single]
     split_ifs with hi
     · obtain ⟨i, hin⟩ := i
@@ -535,7 +535,7 @@ theorem isSimple_V (n : ℕ) {ε : 𝕜} (hε : ε * ε = 1) : (V q n hε).IsSim
   have hyi : ∀ i : Fin (n + 1), 0 < i.val → y i = 0 := by
     intro i hi
     have := congrFun hey ⟨i.val - 1, by omega⟩
-    rw [V_e, eV_apply, dif_pos (show i.val - 1 < n by omega)] at this
+    rw [v_e, eV_apply, dif_pos (show i.val - 1 < n by omega)] at this
     simp only [Pi.zero_apply, mul_eq_zero] at this
     rcases this with (h | h) | h
     · exact absurd h hε0
@@ -552,10 +552,10 @@ theorem isSimple_V (n : ℕ) {ε : 𝕜} (hε : ε * ε = 1) : (V q n hε).IsSim
       rw [congrArg ((y 0)⁻¹ • ·) hy_eq, smul_smul, inv_mul_cancel₀ hy00, one_smul]
     rw [← h1]; exact S.smul_mem _ hy
   have he0 : (V q n hε).e (Pi.single 0 1) = 0 := by
-    rw [V_e, eV_single]; simp
+    rw [v_e, eV_single]; simp
   have hk0 : (V q n hε).k (Pi.single 0 1) =
       (ε * (q : 𝕜) ^ n) • (Pi.single 0 1 : Fin (n + 1) → 𝕜) := by
-    rw [V_k, kV_single]; simp
+    rw [v_k, kV_single]; simp
   have hinj := (V q n hε).hwMap_injective hq hε (by simp [funext_iff, Pi.single_apply]) he0 hk0
   have hsurj := LinearMap.injective_iff_surjective.mp hinj
   rw [eq_top_iff]
