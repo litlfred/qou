@@ -136,3 +136,7 @@ Reconciled 30 un-noted rows against main 129211883: none completed or superseded
 12:10Z lean-foundations batch: 3 theme cards saved unposted (check clean) in milestone-drain-2026-12-15/batch-lean-foundations-cards; manager messaged. 4 beans completed, 2 noted. Chore PR: folio-assistant-sci #305. PR #14465 handed to merge steward.
 
 2026-12-15 round 2, Exposition batch (thread File and reconcile unfiled and exposition beans): all 237 un-noted rows were reconciled in round 1; z2pd, xbs1, lyni now completed on fresh evidence. PR #14603 (dangling Lean refs, x78p) handed to the steward.
+
+## 2026-12-15 12:45Z — resurgence lane (thread "Work the resurgence and alien-calculus lane")
+
+Scope: qou-frzo's 30 todo children + qou-tr5s, qou-gfsr, qou-28qh, qou-134z. qou-3qla done as docs PR #14606 (issue #14605): 45 banners re-checked under D (14 superseded both frames, 20 knot results stand, 7 not ladder-dependent, 4 stay C-conditional). 33 beans reconciled: none completed or superseded on main; 25 carried progress notes citing batch PRs closed unmerged (#8191-#8240, #8531), now flagged. Theme cards R1 (C1 operator), R2 (knot-side Stokes/DT/Habiro), R3 (infrastructure, re-homing, closing) next.
