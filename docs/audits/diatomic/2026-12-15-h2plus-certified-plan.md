@@ -52,3 +52,41 @@ Envelopes (`certify_c2_envelope.py`, witness `h2plus-certified-c2.witness.json`;
 | [8, 31] | 1.7 × 10⁻³ |
 
 The plan's estimate of 10⁻⁸ E_h was optimistic by a factor of 4 to 20 inside the well; the gap is second order in the spacing, so a 2× finer grid there gains 4×. 10⁻⁷ E_h is 0.02 cm⁻¹, well below the 0.9 cm⁻¹ Born–Oppenheimer error, so C3 can go ahead on this grid.
+
+## C3 results: certified Born–Oppenheimer levels (2026-12-15)
+Runner [`certify_c3.py`](../../../computations/probes/h2plus/certify_c3.py) (upper bounds in `certify_c3_levels.py`, lower bounds in `certify_c3_lower.py`); witness `h2plus-certified-c3.witness.json`, per-N proofs in `c3-levels.json`. Exact rationals throughout; the nonexact-compute ratchet reports none of these files. mpmath is used only to pick trial vectors (inverse iteration), which never affects validity.
+
+How each bound is proved:
+- **Upper:** λ_k(T + U) ≤ λ_k(T + U_hi) ≤ λ_k with Dirichlet on [3/5, 61/10]. The trial space is χ = R²φ, with φ a C¹ piecewise polynomial (elements of 1/4 a₀, degree 10, 196 dofs). Since R⁴U_hi = R²(A + BR) + R³ on each envelope cell, every matrix element is rational. The bound λ_k ≤ E holds when H − ES has at least k+1 negative pivots in an exact LDLᵀ (Sylvester).
+- **Lower:** Kato–Temple on T + Ũ, where Ũ is built from three pieces:
+  - U_lo on the certified range [0.4, 29];
+  - 1/R − 2 below it, from E_el ≥ −2 by splitting the kinetic energy between the two hydrogen problems;
+  - E_el,lo(29) above it, using the monotonicity of E_el(R) proved by [Lieb and Simon, J. Phys. B 11 (1978) L537](https://collaborate.princeton.edu/en/publications/monotonicity-of-the-electronic-contribution-to-the-born-oppenheim), cited.
+  
+  The bound on the next level comes from a Morse potential c + D(1 − e^{−a(R−R_e)})² with R_e = 99/50, a = 9/10, L = 25/2 (so D = L²a²/2μ) and c = −1207/2000. It lies below Ũ, checked cell by cell with rational bounds on exp, with a smallest margin of 1.3 × 10⁻⁵ E_h. Its levels c + (a²/2μ)(2L(k+½) − (k+½)²) are exact rationals. The rotational term is ≥ 0, so the same comparison serves N = 1 and 2.
+- **Temple variances** are 4 × 10⁻¹⁶ to 3 × 10⁻¹⁴, so the lower bounds are limited by the C2 envelope, not by the trial functions. A first window of [1, 9/2] gave variances near 10⁻⁷, because the clamped boundary at R = 1 sits where the v = 0 function is still 4 × 10⁻⁴ of its peak.
+
+Proved intervals (E_h); every level is about 4.8 × 10⁻⁸ wide:
+
+| | v = 0 | v = 1 | v = 2 |
+|---|---|---|---|
+| N = 0 | [−0.597395921353, −0.597395872419] | [−0.587408336796, −0.587408289614] | [−0.578000922856, −0.578000877442] |
+| N = 1 | [−0.597130445448, −0.597130396676] | [−0.587156841511, −0.587156794488] | [−0.577762929545, −0.577762884286] |
+| N = 2 | [−0.596601610891, −0.596601562440] | [−0.586655879759, −0.586655833051] | [−0.577288888501, −0.577288843551] |
+
+Observables in cm⁻¹. These are proved Born–Oppenheimer values; the dissociation limit is −1/2 exactly, and the conversion uses 2R∞.
+
+| | interval | width |
+|---|---|---|
+| D₀ | [21375.92320, 21375.93394] | 0.011 |
+| ΔG₁/₂ | [2192.01070, 2192.03179] | 0.021 |
+| G₂ − G₀ | [4256.69941, 4256.72011] | 0.021 |
+| N = 1 rotational | [58.25449, 58.27593] | 0.021 |
+| N = 2 rotational | [174.32026, 174.34163] | 0.021 |
+
+All nine exploratory DVR levels from the Born–Oppenheimer probe lie inside these intervals. Born–Oppenheimer is therefore proved to be off from the measured fundamental 2191.126614(17) by between 0.884 and 0.905 cm⁻¹. That is the gap the adiabatic, nonadiabatic and α² steps close, but those steps are still exploratory.
+
+**Next (C4):**
+- Narrow the widths by making the grid finer where the C2 gap is largest, near R ≈ 1.5 and in [4, 8].
+- Certify the corrections themselves. The adiabatic integrals are polynomial-exponential once the eigenfunction bounds are in hand.
+- Then retire the exploratory Born–Oppenheimer probe and two_centre.py to fsh-guts, and repoint the correction probes at the certified curve.
