@@ -1,6 +1,7 @@
 import BraidKnotOctonion.MurphyFirstRowIdeal
 import HeckeTemperleyLieb.HeckeCarrierEquiv
 import HeckeTemperleyLieb.Sl3AltFirstColumn
+import BraidKnotOctonion.HeckeFirstRowInvariant
 
 /-!
 # From the skein presentation at `(q, qi)` to the Iwahori presentation at `Q = qi²`
@@ -35,11 +36,11 @@ noncomputable def signFlipHom : Hecke R q qi n →ₐ[R] Hecke R qi q n :=
     (by
       intro i
       rw [neg_mul_neg, Hecke.σ_quadratic]
-      simp only [smul_neg, neg_smul]
+      simp only [smul_neg]
       rw [show qi - q = -(q - qi) by ring, neg_smul, mul_comm qi q])
     (by
       intro i hi
-      simp only [neg_mul_neg, mul_neg, neg_mul]
+      simp only [mul_neg, neg_mul]
       rw [Hecke.σ_braid])
     (by
       intro i j hij
@@ -122,5 +123,229 @@ theorem toIwahoriSq_altAt (hqi : q * qi = 1) (m : ℕ) :
   rfl
 
 end AltImage
+
+/-! ### Supports and the coefficient of `T_1` -/
+
+section Support
+
+open Equiv QOU.Hecke.TwBasis
+open QOU.BraidKnot.HeckeMurphy (sw mul_sw_sw)
+open QOU.BraidKnot.HeckeFirstRowInvariant (Rs_apply)
+
+variable {R} {qi : R} {m : ℕ}
+
+/-- `z` has no `T_u` coefficient outside `G`. -/
+def SuppIn (G : Set (Perm (Fin (m + 3 + 1)))) (z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) :
+    Prop :=
+  ∀ u, u ∉ G → orbitMap R (qi ^ 2) (m + 3) z u = 0
+
+theorem orbit_σ_mul (i : Fin (m + 3)) (z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3))
+    (u : Perm (Fin (m + 3 + 1))) :
+    orbitMap R (qi ^ 2) (m + 3) (QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i * z) u =
+      if u i.castSucc < u i.succ then qi ^ 2 * orbitMap R (qi ^ 2) (m + 3) z (u * sw i)
+      else orbitMap R (qi ^ 2) (m + 3) z (u * sw i)
+        + (qi ^ 2 - 1) * orbitMap R (qi ^ 2) (m + 3) z u := by
+  rw [orbitMap_mul, toEnd_σ, Rs_apply]
+
+theorem SuppIn.add {G : Set (Perm (Fin (m + 3 + 1)))}
+    {y z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)} (hy : SuppIn G y) (hz : SuppIn G z) :
+    SuppIn G (y + z) := fun u hu => by
+  rw [map_add, Finsupp.add_apply, hy u hu, hz u hu, add_zero]
+
+theorem SuppIn.σ_mul {G : Set (Perm (Fin (m + 3 + 1)))} (i : Fin (m + 3))
+    (hG : ∀ u, u ∉ G → u * sw i ∉ G)
+    {z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)} (hz : SuppIn G z) :
+    SuppIn G (QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i * z) := fun u hu => by
+  rw [orbit_σ_mul, hz _ (hG u hu), hz u hu]
+  simp
+
+theorem SuppIn.one {G : Set (Perm (Fin (m + 3 + 1)))} (h1 : (1 : Perm (Fin (m + 3 + 1))) ∈ G) :
+    SuppIn G (1 : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) := fun u hu => by
+  have hne : (1 : Perm (Fin (m + 3 + 1))) ≠ u := fun h => hu (h ▸ h1)
+  rw [orbitMap_apply, map_one, Module.End.one_apply, Finsupp.single_apply, if_neg hne]
+
+/-- The permutations fixing every label below `j`. -/
+def Fix (m j : ℕ) : Set (Perm (Fin (m + 3 + 1))) := {u | ∀ a : Fin (m + 3 + 1), (a : ℕ) < j → u a = a}
+
+theorem not_mem_Fix_mul_sw {j : ℕ} (i : Fin (m + 3)) (hij : j ≤ (i : ℕ))
+    (u : Perm (Fin (m + 3 + 1))) (hu : u ∉ Fix m j) : u * sw i ∉ Fix m j := by
+  intro h
+  apply hu
+  intro a ha
+  have := h a ha
+  rwa [Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne (by simp [Fin.ext_iff]; omega)
+    (by simp [Fin.ext_iff]; omega)] at this
+
+theorem not_mem_young_mul_sw (i : Fin (m + 3)) (hi : (i : ℕ) < 3)
+    (u : Perm (Fin (m + 3 + 1)))
+    (hu : u ∉ QOU.BraidKnot.CompositionYoung.youngOfComp
+      (QOU.BraidKnot.MurphyFirstRowIdeal.cFirst m)) :
+    u * sw i ∉ QOU.BraidKnot.CompositionYoung.youngOfComp
+      (QOU.BraidKnot.MurphyFirstRowIdeal.cFirst m) := by
+  intro h
+  apply hu
+  have hs : sw i ∈ QOU.BraidKnot.CompositionYoung.youngOfComp
+      (QOU.BraidKnot.MurphyFirstRowIdeal.cFirst m) :=
+    QOU.BraidKnot.CompositionMurphy.mem_youngOfComp_sw.2 (by
+      have hpos := QOU.BraidKnot.MurphyFirstRowIdeal.cFirst_length_pos m
+      have e1 := QOU.BraidKnot.MurphyFirstRowIdeal.index_eq_zero_of_lt _ hpos i.castSucc
+        (by rw [QOU.BraidKnot.MurphyFirstRowIdeal.cFirst_blocksFun_zero]; simp; omega)
+      have e2 := QOU.BraidKnot.MurphyFirstRowIdeal.index_eq_zero_of_lt _ hpos i.succ
+        (by rw [QOU.BraidKnot.MurphyFirstRowIdeal.cFirst_blocksFun_zero]; simp; omega)
+      exact Fin.ext (e1.trans e2.symm))
+  have := mul_mem h hs
+  rwa [mul_sw_sw] at this
+
+end Support
+
+/-! ### `Alt₄ ↦ x₄` -/
+
+/-- Decide a comparison or an inequality between values of an explicit product of adjacent
+transpositions of `Fin (m + 4)`, uniformly in `m`. -/
+local macro "permcalc" : tactic => `(tactic| (simp only [QOU.BraidKnot.HeckeMurphy.sw,
+  Equiv.Perm.mul_apply, Equiv.Perm.one_apply, Equiv.swap_apply_def, Fin.castSucc_mk, Fin.succ_mk,
+  Fin.mk.injEq, Fin.mk_lt_mk, ne_eq, OfNat.ofNat_ne_one, one_ne_zero, Nat.reduceEqDiff,
+  reduceIte, Nat.succ_ne_self, Nat.lt_irrefl] <;> first | decide | omega | simp))
+
+section AltX
+
+open Equiv QOU.Hecke.TwBasis
+open QOU.BraidKnot.HeckeMurphy (sw mul_sw_sw)
+open QOU.BraidKnot.CompositionYoung (youngOfComp)
+open QOU.BraidKnot.MurphyFirstRowIdeal (cFirst)
+open QOU.MassTheory.BridgeASl3Tower
+
+variable {R} {q qi : R} {m : ℕ}
+
+theorem one_mem_Fix (j : ℕ) : (1 : Perm (Fin (m + 3 + 1))) ∈ Fix m j := fun _ _ => rfl
+
+theorem orbit_zero_of_fix {j : ℕ} {z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)}
+    (hz : SuppIn (Fix m j) z) (u : Perm (Fin (m + 3 + 1))) (a : Fin (m + 3 + 1))
+    (ha : (a : ℕ) < j) (hu : u a ≠ a) : orbitMap R (qi ^ 2) (m + 3) z u = 0 :=
+  hz u fun h => hu (h a ha)
+
+/-- **The image of `Alt₄` is exactly `x₄`**, over any commutative ring with `q · qi = 1`. -/
+theorem toIwahoriSq_altAt_eq (hqi : q * qi = 1) (m : ℕ) :
+    toIwahoriSq R (m + 3) hqi (altAt R q qi m)
+      = QOU.BraidKnot.CompositionMurphy.xComp R (qi ^ 2) (cFirst m) := by
+  letI : Invertible (qi ^ 2) := invertibleSq R hqi
+  set T : ∀ k : ℕ, k < 3 → QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3) :=
+    fun k hk => QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) ⟨k, by omega⟩ with hT
+  set Z := (1 : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) + T 2 (by omega) * 1 with hZdef
+  set Y := Z + T 1 (by omega) * Z + T 2 (by omega) * (T 1 (by omega) * Z) with hYdef
+  set P := toIwahoriSq R (m + 3) hqi (altAt R q qi m) with hPdef
+  have hP : P = Y + T 0 (by omega) * Y + T 1 (by omega) * (T 0 (by omega) * Y)
+      + T 2 (by omega) * (T 1 (by omega) * (T 0 (by omega) * Y)) := by
+    rw [hPdef, toIwahoriSq_altAt]
+    simp only [hYdef, hZdef, hT, T3, add_mul, one_mul, mul_one, mul_assoc]
+  -- supports
+  have sZ2 : SuppIn (Fix m 2) Z :=
+    (SuppIn.one (one_mem_Fix 2)).add
+      ((SuppIn.one (one_mem_Fix 2)).σ_mul _ (not_mem_Fix_mul_sw _ (by simp)))
+  have sY1 : SuppIn (Fix m 1) Y := by
+    have sZ1 : SuppIn (Fix m 1) Z := fun u hu => sZ2 u fun h => hu fun a ha => h a (by omega)
+    exact (sZ1.add (sZ1.σ_mul _ (not_mem_Fix_mul_sw _ (by simp)))).add
+      ((sZ1.σ_mul _ (not_mem_Fix_mul_sw _ (by simp))).σ_mul _ (not_mem_Fix_mul_sw _ (by simp)))
+  have hSc : ∀ k (hk : k < 3), ∀ u, u ∉ (youngOfComp (cFirst m) : Set _) →
+      u * sw (⟨k, by omega⟩ : Fin (m + 3)) ∉ (youngOfComp (cFirst m) : Set _) :=
+    fun k hk u hu => not_mem_young_mul_sw _ (by simp; omega) u hu
+  have s1 : SuppIn (youngOfComp (cFirst m) : Set _) (1 : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) :=
+    SuppIn.one (one_mem _)
+  have sZ : SuppIn (youngOfComp (cFirst m) : Set _) Z := s1.add (s1.σ_mul _ (hSc 2 (by omega)))
+  have sY : SuppIn (youngOfComp (cFirst m) : Set _) Y :=
+    (sZ.add (sZ.σ_mul _ (hSc 1 (by omega)))).add
+      ((sZ.σ_mul _ (hSc 1 (by omega))).σ_mul _ (hSc 2 (by omega)))
+  have sP : SuppIn (youngOfComp (cFirst m) : Set _) P := by
+    rw [hP]
+    exact ((sY.add (sY.σ_mul _ (hSc 0 (by omega)))).add
+      ((sY.σ_mul _ (hSc 0 (by omega))).σ_mul _ (hSc 1 (by omega)))).add
+      (((sY.σ_mul _ (hSc 0 (by omega))).σ_mul _ (hSc 1 (by omega))).σ_mul _ (hSc 2 (by omega)))
+  -- the coefficient of `T_1`
+  have cZ : orbitMap R (qi ^ 2) (m + 3) Z 1 = 1 := by
+    rw [hZdef, map_add, Finsupp.add_apply, orbit_σ_mul]
+    simp [Fin.lt_def]
+  have cY : orbitMap R (qi ^ 2) (m + 3) Y 1 = 1 := by
+    have t1 : orbitMap R (qi ^ 2) (m + 3) (T 1 (by omega) * Z) 1 = 0 := by
+      simp only [hT]
+      rw [orbit_σ_mul, if_pos (by permcalc),
+        orbit_zero_of_fix sZ2 _ ⟨1, by omega⟩ (by simp) (by permcalc), mul_zero]
+    have t2 : orbitMap R (qi ^ 2) (m + 3) (T 2 (by omega) * (T 1 (by omega) * Z)) 1 = 0 := by
+      simp only [hT]
+      rw [orbit_σ_mul, if_pos (by permcalc), orbit_σ_mul, if_pos (by permcalc),
+        orbit_zero_of_fix sZ2 _ ⟨1, by omega⟩ (by simp) (by permcalc), mul_zero, mul_zero]
+    rw [hYdef, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply, cZ, t1, t2]
+    simp
+  have cP : orbitMap R (qi ^ 2) (m + 3) P 1 = 1 := by
+    have t1 : orbitMap R (qi ^ 2) (m + 3) (T 0 (by omega) * Y) 1 = 0 := by
+      simp only [hT]
+      rw [orbit_σ_mul, if_pos (by permcalc),
+        orbit_zero_of_fix sY1 _ ⟨0, by omega⟩ (by simp) (by permcalc), mul_zero]
+    have t2 : orbitMap R (qi ^ 2) (m + 3) (T 1 (by omega) * (T 0 (by omega) * Y)) 1 = 0 := by
+      simp only [hT]
+      rw [orbit_σ_mul, if_pos (by permcalc), orbit_σ_mul, if_pos (by permcalc),
+        orbit_zero_of_fix sY1 _ ⟨0, by omega⟩ (by simp) (by permcalc), mul_zero, mul_zero]
+    have t3 : orbitMap R (qi ^ 2) (m + 3)
+        (T 2 (by omega) * (T 1 (by omega) * (T 0 (by omega) * Y))) 1 = 0 := by
+      simp only [hT]
+      rw [orbit_σ_mul, if_pos (by permcalc), orbit_σ_mul, if_pos (by permcalc),
+        orbit_σ_mul, if_pos (by permcalc),
+        orbit_zero_of_fix sY1 _ ⟨0, by omega⟩ (by simp) (by permcalc), mul_zero, mul_zero,
+        mul_zero]
+    rw [hP, map_add, map_add, map_add, Finsupp.add_apply, Finsupp.add_apply, Finsupp.add_apply,
+      cY, t1, t2, t3]
+    simp
+  -- right invariance of `P`, from `Alt₄ · (σᵢ + qi) = 0`
+  have hR : ∀ i : Fin (m + 3), (i : ℕ) < 3 →
+      P * QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i = qi ^ 2 • P := by
+    intro i hi
+    have h0 := alt4_absorb (q := q) (qi := qi) hqi ⟨i, hi⟩
+    have h1 := congrArg
+      (fun x => toIwahoriSq R (m + 3) hqi (HeckeTemperleyLieb.Sl3AltFirstColumn.iota R q qi m x)) h0
+    simp only [map_mul, map_add, map_smul, map_one, map_zero,
+      HeckeTemperleyLieb.Sl3AltFirstColumn.iota_alt4,
+      HeckeTemperleyLieb.Sl3AltFirstColumn.iota_σ, toIwahoriSq_σ] at h1
+    rw [← hPdef] at h1
+    have hi' : (⟨((⟨i, hi⟩ : Fin 3) : ℕ), by omega⟩ : Fin (m + 3)) = i := Fin.ext rfl
+    rw [hi', mul_add, mul_neg, mul_smul_comm, mul_smul_comm, mul_one, neg_add_eq_zero] at h1
+    calc P * QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i
+        = (qi * q) • (P * QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i) := by
+          rw [mul_comm qi q, hqi, one_smul]
+      _ = qi ^ 2 • P := by rw [mul_smul, h1, smul_smul, ← sq]
+  -- `hstar P` is left invariant, supported on `S₄`, with `T_1`-coefficient `1`
+  have horb : ∀ (z : QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3)) (u : Perm (Fin (m + 3 + 1))),
+      orbitMap R (qi ^ 2) (m + 3) (QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) z) u
+        = orbitMap R (qi ^ 2) (m + 3) z u⁻¹ := by
+    intro z u
+    have hlin := (basisTwOfField R (qi ^ 2) (m + 3)).ext
+      (f₁ := (Finsupp.lapply u) ∘ₗ (orbitMap R (qi ^ 2) (m + 3)) ∘ₗ
+        QOU.BraidKnot.MurphySpanning.starLin R (qi ^ 2))
+      (f₂ := (Finsupp.lapply u⁻¹) ∘ₗ (orbitMap R (qi ^ 2) (m + 3))) (fun w => by
+        simp only [LinearMap.coe_comp, Function.comp_apply, coe_basisTwOfField,
+          QOU.BraidKnot.MurphySpanning.starLin, LinearMap.coe_mk, AddHom.coe_mk,
+          QOU.BraidKnot.HeckeStarRing.hstar_Tw, orbitMap_Tw, Finsupp.lapply_apply,
+          Finsupp.single_apply]
+        congr 1
+        exact propext inv_eq_iff_eq_inv)
+    exact LinearMap.congr_fun hlin z
+  have hL : ∀ i : Fin (m + 3), (i : ℕ) < 3 →
+      QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) i
+        * QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) P
+        = qi ^ 2 • QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) P := by
+    intro i hi
+    rw [← QOU.BraidKnot.HeckeStarRing.hstar_σ (K := R) (q := qi ^ 2) i,
+      ← QOU.BraidKnot.HeckeStarRing.hstar_mul, hR i hi, QOU.BraidKnot.HeckeStarRing.hstar_smul]
+  have hS : ∀ u, u ∉ youngOfComp (cFirst m) → orbitMap R (qi ^ 2) (m + 3)
+      (QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) P) u = 0 := by
+    intro u hu
+    rw [horb]
+    exact sP _ (fun h => hu (by simpa using inv_mem h))
+  have key := QOU.BraidKnot.HeckeFirstRowInvariant.eq_smul_xFirst_of_eigen (qi ^ 2)
+    (QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) P) hL hS
+  rw [horb, inv_one, cP, one_smul] at key
+  calc P = QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3)
+        (QOU.BraidKnot.HeckeStarRing.hstar R (qi ^ 2) (m + 3) P) :=
+          (QOU.BraidKnot.HeckeStarRing.hstar_hstar P).symm
+    _ = _ := by rw [key, QOU.BraidKnot.MurphySpanning.hstar_xComp]
+end AltX
 
 end QOU.BraidKnot.Sl3AltIwahori
