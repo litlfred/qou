@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6955b7334130",
+          "ts": "2ca362d70d95",
+          "lean": "8ac1ab5889b4",
+          "lean_statement": "f7f7c3646ccb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:10:53.102Z",
+        "reviewed_sha": "309592d129f1109f52631ce263d8cd9bf8205449",
+        "notes": "prf Steps 1-5 match QOU.ChartTransition: swap_conj_scale/swap_conj_zpow (1), zpowers_normal (2), mem_H_iff + H_eq_sup (3), laurent_witness + inf_eq_bot (4), semidirect_laurent (2-4 on S[T,T^-1]), not_commute (5). The 'proper subgroup' sentence is commentary, stated conditionally. Sorry-free; axioms propext/choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T17:10:53.102Z"
+}

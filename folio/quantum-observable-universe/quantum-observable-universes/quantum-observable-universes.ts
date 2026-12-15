@@ -611,6 +611,7 @@ export default chapter({
         "categorical-coordinate-ring",
         "categorical-coordinate-ring-proof",
         "categorical-chart-transition-semidirect",
+        "categorical-chart-transition-semidirect-proof",
       ],
     }),
 
