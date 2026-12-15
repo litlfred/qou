@@ -1851,6 +1851,7 @@ import QOU.MassTheory.MuonBlochRelation
 import QOU.MassTheory.ProtonBlochRelation
 import QOU.MassTheory.MuonConeBlochMass
 import QOU.MassTheory.MassRuleVacuumLoop
+import QOU.MassTheory.GenerationTwistTrace
 import QOU.MassTheory.MuonLevelRatio
 import QOU.MassTheory.MuonN5ConnectorAndFrechet
 import QOU.MassTheory.NaStokesKeystone
@@ -2383,6 +2384,7 @@ import QOU.Observations.InhomogeneousLeptonLoopResolvent
 import QOU.Observations.KnotConvolutedTensor
 import QOU.Observations.L2_100x_SharedRoot
 import QOU.Observations.LayeredTriangulation
+import QOU.Observations.TauConnectorMonodromy
 import QOU.Observations.LeptonChargeClassTrace
 import QOU.Observations.LeptonColouredBurau
 import QOU.Observations.LeptonFareyWords

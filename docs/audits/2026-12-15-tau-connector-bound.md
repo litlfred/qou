@@ -44,3 +44,61 @@ closure weights (Markov trace, Jones, Burau trace), all vacuum-ring scalars from
 
 ## Next
 Preregistered search: computations/probes/lepton_trace_weight_rule/PREREG.md (not yet run).
+
+## Result of the preregistered trace-weight search (run once, 2026-12-15)
+Probe: computations/probes/lepton_trace_weight_rule/probe.py (exact sympy), output probe.out.txt.
+Validation: F_Bor(1) = 6, and the production pin 2·Vol/ħ²·F_Bor − 12 reproduces r_pe to 12 digits,
+so the H_3 convention-D trace in the probe is the production one.
+
+All 13 candidate rows fail. No weight gets the tau within 85 %:
+| weight | best m_tau/m_mu over all rows | measured |
+|---|---|---|
+| W1 Markov trace × [3]!/q³ (as F_Bor) | 1.30 | 16.82 |
+| W2 Jones of the closure | 1.20 | 16.82 |
+| W3 Burau trace | 1.50 | 16.82 |
+| W4 volume (control, upper bound) | 2.00 | 16.82 |
+Re-pinning q0 with each candidate's own muon value brings the muon to within 2–8 % (W1 column B:
++1.8 %), but never moves the tau.
+
+Why, structurally: every candidate weight is a Laurent polynomial in q of low degree, and the
+generation step τμ⁻¹ = σ₀² changes it by a factor near q^{±2} ≈ 1.2–1.5 at q0 ≈ 1.11. A factor of
+16.8 per generation cannot come from a bounded-degree vacuum-ring weight at this q. So a single
+rule "weight/ħ²" with one ħ for all leptons is ruled out for these four weights; a single rule
+would need the generation to enter through something that scales like a power of 1/ħ (≈ 10 per
+power at q0) or of the twist at much larger degree. Neither is derived; no candidate is selected.
+
+## Calibration and length scales (owner asked 2026-12-15: "recall different length scales and CAL123... are they applied approtiatley here?")
+- CAL-1 (m_e, λ_C): every rule is a ratio m_x/m_e; no absolute mass. Correct.
+- CAL-2 (q₀, L-β): in the canonical layer q₀ is defined by m_μ/m_e = Vol(4₁)/ħ², so a muon row is not a
+  test there; only m_τ/m_μ is. The search used the proton-pinned production q₀ (physical-layer
+  precision substitution), and its column (b) re-pin is a selection move, reported but not evidence.
+- CAL-3 (m_π, λ̄_π): not used. Using it for the tau would be a fourth calibration.
+- Robustness: m_τ/m_μ for every trace weight across 1 < q ≤ 2 stays ≤ 7 (≈ 1.2–1.5 at q ≈ 1.11; scan
+  over q = 1.01…2.0). The volume bound is q-free. So no choice of length scale for q rescues these
+  rules. prop:generation-twist-trace explains why: a linear trace weight changes by a factor tending
+  to q² per generation. A per-generation factor ≈ 16.8 would need the generation to enter through a
+  different scale per generation (e.g. a factor ≈ 1/ħ ≈ 10), which would have to be derived.
+
+## Exact volumes of the generation connectors (SnapPy census, punctured-torus bundles `b++<word>`)
+| connector | word | census | volume |
+|---|---|---|---|
+| μ e⁻¹ | LR | m004 (4₁) | 2.029883 |
+| (R²L) | LLR | m009 | 2.666745 |
+| τ e⁻¹ | LLLR | m023 | 2.989120 |
+| generation 4 | L⁵R | s000 | 3.296902 |
+So under the volume rule m_τ/m_μ = 2.98912/2.02988 = 1.473 exactly-up-to-census (bound was 2).
+Volumes grow sublinearly in the word length, which strengthens the negative.
+
+## Per-generation partition functions (PREREG computations/probes/generation_partition_functions, run once)
+Owner: "each generation has derivable paritition function for scales?"; "all".
+| rule | m_τ/m_μ at q0 | over 1 < q ≤ 2 | verdict |
+|---|---|---|---|
+| A1 full cone ℕ² (C = ħ⁻² for every generation) | 1.473 | 1.473 (q-free) | fail |
+| A2 fundamental domain ℕ² \ M_k ℕ² | 1.698 | 1.68–1.73 | fail |
+| B state sum, leading order (= census volumes) | 1.473 | q-free | fail |
+| C Hecke level 2g, all partitions | 1.009 | 1.00–1.31 | fail |
+| C Hecke level 2g, ≤ 2 rows | 0.314 | 0.31–0.32 | fail |
+Measured 16.82. Structural reading: the cone of every connector is the same ℕ² (two Jackson
+directions, so ħ⁻² for every generation); its fundamental domain and the level-2g Plancherel sums move
+the scale by O(1), never by a factor ~10. None of the three derivable partition functions supplies a
+per-generation scale.
