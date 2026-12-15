@@ -78,8 +78,8 @@ def certify(R, beta, I_=13, J_=6, pool=None):
     Tpsi = sv + abs(e) + Upsi
     Td = sv + de_ + 4 * ge + L0 * sd
     cross = 4 * L0 * Upsi * sd + 4 * Upsi * 4 * ge + 2 * 8 * Tpsi * ge
-    quad = 4 * L0 * 4 * sd * ge + 4 * 16 * ge * ge + 2 * ge * 8 * Td
-    err = 2 * cross + quad
+    second_order = 4 * L0 * 4 * sd * ge + 4 * 16 * ge * ge + 2 * ge * 8 * Td
+    err = 2 * cross + second_order
     c2_lo = 1 - Wb
     Q_lo = (Qt[0] - err)
     Q_hi = (Qt[1] + err) / c2_lo
