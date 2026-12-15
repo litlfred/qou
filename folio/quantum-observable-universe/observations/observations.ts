@@ -186,6 +186,8 @@ export default chapter({
         "em-coupling-form-b-additive",
         "proton-borromean-assembly",
         "muon-lepton-relation",
+        "rem-hbar-square-cone-jackson",
+        "rem-cone-nonabelian-stokes",
       ],
     }),
     section({

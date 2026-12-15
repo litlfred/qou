@@ -3,8 +3,8 @@
   "label": "rem:bar-involution-geometric-kac-sunada",
   "kind": "remark",
   "paths": {
-    "ts": "folio/quantum-observable-universe/braids-and-knots/bar-involution-geometric-kac-sunada.ts",
-    "md": "folio/quantum-observable-universe/braids-and-knots/bar-involution-geometric-kac-sunada.md"
+    "ts": "folio/quantum-observable-universe/brings-surface/bar-involution-geometric-kac-sunada.ts",
+    "md": "folio/quantum-observable-universe/brings-surface/bar-involution-geometric-kac-sunada.md"
   },
   "source_hashes": {
     "md": "e3a305de5b17",
@@ -597,7 +597,7 @@
         "reviewed_at": "2026-08-09T11:32:14.438Z",
         "reviewed_sha": "f689f12d2d06aee2959002f13b9ac39c1a79e3cf",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/bar-involution-geometric-kac-sunada.md:3: Kac-Sunada theorem — named result, no citation in block"
+        "evidence": "folio/quantum-observable-universe/brings-surface/bar-involution-geometric-kac-sunada.md:3: Kac-Sunada theorem — named result, no citation in block"
       },
       {
         "field_hash": {
@@ -616,7 +616,7 @@
         },
         "reviewed_tree": "0d5f9be636be85fc1a25d241f0038c4374d2a452",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/braids-and-knots/bar-involution-geometric-kac-sunada.md:3: Kac-Sunada theorem — named result, no citation in block"
+        "evidence": "folio/quantum-observable-universe/brings-surface/bar-involution-geometric-kac-sunada.md:3: Kac-Sunada theorem — named result, no citation in block"
       }
     ],
     "voice-agent-speak": [
