@@ -355,6 +355,15 @@ export default chapter({
             "dirac-square-spin-factor",
           ],
         }),
+        section({
+          title: "Fine structure: the Dirac operator with a mass and a potential",
+          label: "sec:fine-structure",
+          blocks: [
+            "fine-structure-intro",
+            "dirac-coulomb-large-component",
+            "dirac-coulomb-first-order",
+          ],
+        }),
       ],
     }),
     section({
