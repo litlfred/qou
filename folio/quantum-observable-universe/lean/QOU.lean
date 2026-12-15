@@ -88,6 +88,7 @@ import BraidKnotOctonion.OS.NonVacuity
 import BraidKnotOctonion.OS.Syntax
 import BraidKnotOctonion.OS.Unique
 import BraidKnotOctonion.OS.Universal
+import BraidKnotOctonion.OcneanuMarkovStabilisation
 import BraidKnotOctonion.OcneanuMarkovTraceEveryZ
 import BraidKnotOctonion.OcneanuTraceFaithful
 import BraidKnotOctonion.OctonionCocycle
@@ -171,6 +172,7 @@ import BraidKnotOctonion.SkewBranchingTwoOne
 import BraidKnotOctonion.SkewSYTBranchingBijection
 import BraidKnotOctonion.SkewSYTMaxCorner
 import BraidKnotOctonion.SnIsotypicSpechtSplitInstance
+import BraidKnotOctonion.SortingInversionMinimality
 import BraidKnotOctonion.SpechtCentralC2Scalar
 import BraidKnotOctonion.SpechtWedderburnGeneral
 import BraidKnotOctonion.SpechtWedderburnLe12
@@ -224,6 +226,7 @@ import HeckeTemperleyLieb.DeterminantalMayaBesselDepoissonization
 import HeckeTemperleyLieb.DominanceIsBruhat
 import HeckeTemperleyLieb.ExplicitCentralIdempotentHecke
 import HeckeTemperleyLieb.Fig8SeminormalTrace
+import HeckeTemperleyLieb.Fig8ClassCount
 import HeckeTemperleyLieb.FramedTangleAndReshetikhinTuraevFunctor
 import HeckeTemperleyLieb.GCTMultiplicityObstruction
 import HeckeTemperleyLieb.GCTSchurMultiplicity
@@ -474,13 +477,17 @@ import MathlibExt.SeparatedHeight
 import MathlibExt.SeparatedIndex
 import MathlibExt.SeparatedRepresentation
 import MathlibExt.SeparatedWronskian
+import MathlibExt.Sl2Classification
 import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
+import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.UqSl2Classification
+import MathlibExt.UqSl2Modules
 import MathlibExt.WronskianHeight
 import MathlibExt.WronskianIndex
 import MathlibExt.YekutieliIntegration
@@ -2458,6 +2465,7 @@ import QOU.StandardModel.AlphaEmFormBMonotonicityAndTwoLoop
 import QOU.StandardModel.AlphaEmSpechtHookExclusion90
 import QOU.StandardModel.AlphaEmTreeNotSpecht
 import QOU.StandardModel.AnnularLabelUniversalTrace
+import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AxialVectorCoincidence
@@ -3789,6 +3797,7 @@ import QOU.Transcendental.StandardModel.AlphaEmFormBFormCExclusive
 import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
 import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
+import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal

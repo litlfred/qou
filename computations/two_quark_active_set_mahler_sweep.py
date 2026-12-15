@@ -405,16 +405,31 @@ def main() -> None:
             "point shadow.",
         ],
     }
+    # Precision tier (issue #14781): the LP is solved in double precision
+    # (HiGHS / clarabel), so every LP number here is a float64 shadow.
+    # classify_production_reach.py (2026-12-15) finds no production reader.
+    witness["precision_tier"] = "float64"
+    witness["deprecated"] = {
+        "reason": "float64 LP (HiGHS/clarabel double precision) and a "
+                  "limit_denominator Mahler proxy; an exact algebraic LP "
+                  "(sympy or QSOpt-Ex) was never built. Do not quote an LP "
+                  "value from this witness as a value.",
+        "not_production": "computations/classify_production_reach.py "
+                          "(2026-12-15): NOT-PRODUCTION, no reader.",
+        "issue": "#14781",
+    }
     out_json = HERE / "two-quark-active-set-mahler-sweep.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
-    # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
+    # scriptFile a downstream pass had added. q0 IS in this producer's cone
+    # (the sweep starts at Q0 and the anchors record it), so the anchor is
+    # resolved from the payload rather than declared independent.
     import os as _os  # noqa: E402 -- provenance stamp
     from qou_substrate.witness import WitnessBuilder as _WB
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
-        witness, script_path=__file__, engine=None, q0_anchor=False)
+        witness, script_path=__file__, engine=None, q0_anchor=None)
     out_json.write_text(json.dumps(witness, indent=2) + "\n")
     print(f"Saved witness: {out_json}", file=sys.stderr)
 
