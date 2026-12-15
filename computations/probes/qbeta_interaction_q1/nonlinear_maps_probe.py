@@ -7,7 +7,7 @@ for _p in ("computations", "tools/qou-substrate/python"):
     sys.path.insert(0, str(_ROOT / _p))
 import mpmath as mp
 import qou_substrate.constants as C
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = mp.mpf(C.Q_50_DIGIT_STR); me = mp.mpf(str(C.M_E_MEV))
 
 def eps(q):

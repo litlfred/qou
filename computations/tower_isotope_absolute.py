@@ -69,7 +69,7 @@ QI = Q_INV_MP
 B2 = Q0 + QI                            # [2]_q
 HBAR = (Q0 - mp.mpf(1)) / Q0            # ℏ_q
 HBAR_SQ = HBAR * HBAR
-Z_MP = mp.mpf(str(float(Z_MARKOV)))
+Z_MP = Q_MP ** 3 / (Q_MP ** 2 + 1)  # exact z = q^3/(q^2+1) at the high-precision pin (was an f64 round-trip, qou-b7cf)
 Z_SQ = Z_MP * Z_MP
 
 # CODATA masses (MeV) — atomic masses, neutral atom
