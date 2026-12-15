@@ -12,7 +12,7 @@
   ],
   "label": "prop:atom-braid-word-commutative",
   "kind": "proposition",
-  "title": "The atom word generates a commutative subalgebra; commuting generators give binomial ranks in the length-graded Hecke algebra",
+  "title": "A one-element subalgebra is commutative; commuting generators give binomial ranks in the length-graded Hecke algebra",
   "tags": [
     "tier:S",
     "atom-braid",
