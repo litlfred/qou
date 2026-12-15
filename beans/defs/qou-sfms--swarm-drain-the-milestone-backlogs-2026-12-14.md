@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T00:54:04Z
+updated_at: 2026-12-15T01:18:25Z
 parent: qou-swrm
 ---
 
@@ -75,3 +75,5 @@ Swarm work item (handover document) for the milestone-backlog drain. Rule: paren
 - 2026-12-15 00:40Z (relayed for the carriers thread): on main 592a0a9, lean-overclaim-audit.py finds 1 live contentless carrier (HigherStrandCharacterBifurcation) and 9 empty carriers, down from 39 for qou-hprp. Wave C1: PR #14498 (issue #14496) ready, head d8885b267 with the steward; 7 carriers stated on corpus objects, 8 recorded with the object that must exist first. Cards pending 0. Next wave C2.
 
 - 2026-12-15 00:55Z heartbeat 2: open beans 2507 → 2375 (−132). Merged from the drain: #14483, #14489, #14492, #14494, #14499, #14500, #14501, #14504, #14508, #14509. Open: #14498 (carriers C1), #14505 (sl3 faithfulness), #14506 (Poincaré P1+P2, hyperbolic library), #14511, #14512. Card R posted to owner.
+
+- 2026-12-15 01:18Z (relayed for the carriers thread): wave C2 PR #14517 (issue #14516, head 5096a1748) with the steward; 3 carriers typed with witnesses (surreal limit transfer at ℝ*, classical-limit-stpart on ℝ[q], trilog orbit-sum on clausenCos3/ζ(3) still open); dilog-archimedean-limit already typed; 8 blocked on missing objects (docs/audits/2026-12-15-typed-carriers-wave-c2.md). Next wave C3.
