@@ -1,4 +1,4 @@
-**Proof.** A meson state is an element of $V \otimes V^*$, which is the same as
+A meson state is an element of $V \otimes V^*$, which is the same as
 a linear map $V \to V$. Every such map is a multiple of the identity plus a
 traceless part, and this splitting is canonical: the identity is the only
 invariant direction, and the trace is the only invariant functional. The octet
