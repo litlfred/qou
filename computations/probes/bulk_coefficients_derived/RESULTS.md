@@ -240,3 +240,34 @@ Witnesses: the `D2` blocks of `score-{P,W,WX,WXF}.json`. A ≥ 57, AME non-estim
 the virial-half reading. No corpus object supplies it, and the literature value is fitted. The candidate derivation is
 the second-order one-pion tensor term on the sites at range λ̄_π. Its sign is already proved in the corpus; the
 coupling strength is the open input.
+
+## 12. Arm T: the one-pion tensor term on the ordered sites (addendum 6)
+
+Script `tensor.py`, witness `tensor.json`. These are certified arb lattice sums over |v| < 40 lattice units, with a
+proved tail bound of 3.3·10⁻¹⁴.
+
+| Quantity | Value |
+|---|---|
+| Strength c (reading: 3c·Y(3/2) = b_pair) | 5.105 MeV |
+| S_same (in-layer and same-parity layers) | 1.78715, of which central −0.36374 and tensor +2.15089 |
+| S_cross (opposite-parity layers) | 0, exactly: the (x, y) swap flips (−1)^x, so the sum cancels |
+| **a_T, reading D (dilution)** | **+9.12 MeV** per δ² |
+| Linear coefficient, reading D | +9.12 MeV per δ |
+| a_T^U, reading U (uniform, diagnostic) | +4.56 MeV per δ² |
+
+| Prediction | Outcome |
+|---|---|
+| P1: a_T > 0 (stiffens) | **held** |
+| P2: a_T in [0.7, 6.6] MeV | **failed**: 9.12, about 4 times the +2.2 target |
+| P3: the tensor part dominates S_same | **held**: +2.15 against −0.36 |
+
+**Arm T fails its preregistered test**, so WXT is not scored. Reading D also exposes two further problems:
+* In the ordered state the term is not purely isovector. At N = Z it adds (c/2)·S_same = +4.56 MeV per nucleon of
+  repulsion between like-isospin pairs in a layer, which would undo the a_vol derivation.
+* Because S_cross = 0, the linear term equals the quadratic one, giving +9.12|δ| per nucleon. With the layered isospin
+  order, the tensor term favours diluting the layers, so the ordered N = Z state is not its minimum.
+
+**Diagnostic, not scored.** The uniform reading has no isoscalar part and no linear term. Its 4.56 MeV is 1.6–2.1
+times the target (2.2–2.9). The weak link is the strength reading. For comparison only, and never used: the
+measured OPE prefactor (f²/4π)(m_π/3) ≈ 3.5 MeV would give a_T^U ≈ 3.1 MeV. The corpus has no f_π and only a g_A in
+tension, so the strength is the open input.
