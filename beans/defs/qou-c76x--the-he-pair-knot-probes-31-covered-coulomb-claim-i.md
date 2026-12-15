@@ -17,3 +17,10 @@ computations/probes/he3_pairknot_composite_lp_probe.py still asserts 0.1 < cover
 Other places quoting the old figure (grep on main, 2026-12-15): computations/probes/mtower/briefs/f10j_cable_register.md:104 ('~31% of the split'); dated audits docs/audits/2026-06-03-charge-coulomb-tn3he-derived.md:34 and docs/audits/2026-07-13-mirror-split-one-third-mechanism-probe.md:62 (historical records). No paper block (folio/**) quotes it.
 
 Done when: the probe's assertion and prose are restated for the ruled word (decide whether 5.91% is 'partial coverage' or the route is closed), the f10j brief is corrected, and the witness passes or records a stated negative. Site-sum Coulomb owner: thread 'Probe lattice stiffness and anisotropy'.
+
+## 2026-12-15 site-sum Coulomb does not replace this route (thread "Probe lattice stiffness and anisotropy")
+The FCC site-sum Coulomb (merged #14648; Fock-Slater arm #14730) is a separate route: the direct, isospin-averaged
+pair sum over the first A FCC sites, not the β_Bor pair-knot B_pp. It does not restate or supersede the coverage
+claim here. For context only (diagnostic, not a replacement): its ³He direct E_C at d = (3/2)λ̄_π is 0.594 MeV
+(Y½ spread), 0.673 (Y4), 0.679 (point), against the measured ³H–³He split of 0.764 MeV. In #14730 the light-phase
+mirrors, ³He included, keep the producer's light-sector Coulomb.
