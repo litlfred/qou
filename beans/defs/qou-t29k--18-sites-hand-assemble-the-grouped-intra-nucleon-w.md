@@ -3,13 +3,13 @@
 $schema: bean/1.0.0
 title: '18 sites hand-assemble the grouped intra-nucleon word: a third mechanism, distinct from qou-cgyn and qou-y2o7'
 status: todo
-pr: 8344
+pr: 15054
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T06:35:57Z
-updated_at: 2026-12-15T16:40:00Z
+updated_at: 2026-12-15T20:51:00Z
 parent: qou-v2om
 ---
 
@@ -540,3 +540,6 @@ Re-checked on main; still open. Ranked and handed to the binding threads; see /m
 
 ## 2026-12-15 — 3 -> 1 (owner card tap 16:14Z, "Switch both, record as negatives")
 Both escalated sites (qou-u8ji, qou-y1w0) are switched to the canonical word, and their grouped-only agreements are recorded as negatives. Audit baseline 3 -> 1. The one remaining site is `fitted_ideal_low_isotope_calibration:172`, a module paused by the owner ruling of 2026-08-26 and left alone. PR https://github.com/litlfred/qou/pull/14901.
+
+## 2026-12-15 — 1 -> 0 (`intra-ordering-structural-assembly-baseline.json` emptied, PR #15054)
+Replaced `_nucleon_word(g0, g1)` in `computations/fitted_ideal_low_isotope_calibration.py` with explicit `pyhecke.atom.nucleon_word_letters(["u", "u", "d"], intra_order="grouped")` and `nucleon_word_letters(["u", "d", "d"], intra_order="grouped")` calls via the named API (`set_compute_dps(85)`, plus `y[lam] == 0` row-cap guard in `tau_H3_at`), preserving the paused 2026-08-26 diagnostic semantics and `GATE` vs `low-isotopes-binding-sweep.witness.json` (`worst |rel_diff| = 1.186e-16 < 1e-6`, vs `-0.7358` under `"borromean"`). Rebaselined `computations/audits/intra-ordering-structural-assembly-baseline.json` from `1 -> 0` (`"sites": []`). PR https://github.com/litlfred/qou/pull/15054 (Closes #15046).
