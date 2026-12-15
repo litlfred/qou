@@ -724,6 +724,9 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "soibelman1991" },
   { id: "takhtajan1994" },
   { id: "vaisman1994" },
+  // Decomposability of Nambu-Poisson tensors: the corrected Lemma 3.6 of fothleitner2003.
+  { id: "gautheron1996" },
+  { id: "alekseevsky-guha1996" },
 
   // Morita: the left–right symmetric SU(2)_L × SU(2)_R × U(1) quaternionic
   // reformulation of Weinberg–Salam theory.
