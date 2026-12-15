@@ -1,4 +1,4 @@
-import BraidKnotOctonion.MurphySpanning
+import BraidKnotOctonion.MurphyBasis
 
 /-!
 # The ideal of the four-strand symmetriser is a Murphy span
@@ -284,5 +284,84 @@ theorem span_mul_xFirstRow_mul_eq :
     simp only [mStar, hZ, mul_assoc]
 
 end Ideal
+
+/-! ### 4. The quotient by `H · x₄ · H` is free on the Murphy elements with `ν₁ ≤ 3` -/
+
+section Quotient
+
+open QOU.BraidKnot.RowStandardTableau QOU.BraidKnot.SpechtStandardBasis
+open QOU.BraidKnot.HeckeMurphyYoung (MurphyIndex)
+open QOU.BraidKnot.MurphyBasis (murphyStarFamily tableauToSYT sytToTableau_tableauToSYT
+  linearIndependent_murphyStarFamily)
+open QOU.BraidKnot.MurphySpanning (spanMurphy_eq_top)
+
+variable {n : ℕ} (K : Type*) [CommRing K] (q : K)
+
+/-- The shape of a Murphy index, as a shape of the right size. -/
+def shapeOf (x : MurphyIndex (n + 1)) : PartOf (n + 1) :=
+  ⟨QOU.Mathlib.partitionShape x.1, QOU.Mathlib.partitionShape_card x.1⟩
+
+/-- A Murphy span over a set of shapes lies in the span of the Murphy family over the indices
+of those shapes. -/
+theorem spanMurphy_le_span_image (P : PartOf (n + 1) → Prop) :
+    spanMurphy K q P
+      ≤ Submodule.span K (murphyStarFamily K q '' {x | P (shapeOf x)}) := by
+  refine Submodule.span_le.2 ?_
+  rintro y ⟨⟨ν, hν⟩, u, v, hP, hu, hv, rfl⟩
+  obtain ⟨p, rfl⟩ := QOU.Mathlib.exists_partitionShape_eq ν hν
+  refine Submodule.subset_span ⟨⟨p, (sytEquiv _ (tableauToSYT u hu),
+    sytEquiv _ (tableauToSYT v hv))⟩, hP, ?_⟩
+  have e1 : toBraidKnotSYT (sytEquiv _ (tableauToSYT u hu)) = tableauToSYT u hu :=
+    (sytEquiv _).symm_apply_apply _
+  have e2 : toBraidKnotSYT (sytEquiv _ (tableauToSYT v hv)) = tableauToSYT v hv :=
+    (sytEquiv _).symm_apply_apply _
+  simp only [murphyStarFamily, e1, e2, sytToTableau_tableauToSYT]
+
+variable [Invertible q]
+
+/-- Every element is a Murphy combination over `P` plus one over its complement. -/
+theorem top_le_spanMurphy_sup (P : PartOf (n + 1) → Prop) :
+    ⊤ ≤ spanMurphy K q P ⊔ spanMurphy K q (fun ν => ¬ P ν) := by
+  rw [← spanMurphy_eq_top K q]
+  refine Submodule.span_le.2 ?_
+  rintro y ⟨ν, u, v, -, hu, hv, rfl⟩
+  by_cases hP : P ν
+  · exact Submodule.mem_sup_left (Submodule.subset_span ⟨ν, u, v, hP, hu, hv, rfl⟩)
+  · exact Submodule.mem_sup_right (Submodule.subset_span ⟨ν, u, v, hP, hu, hv, rfl⟩)
+
+/-- **A Murphy span is complemented by the Murphy family over the other shapes.** -/
+theorem isCompl_spanMurphy (P : PartOf (n + 1) → Prop) :
+    IsCompl (spanMurphy K q P)
+      (Submodule.span K (murphyStarFamily K q '' {x | ¬ P (shapeOf x)})) := by
+  constructor
+  · refine Disjoint.mono_left (spanMurphy_le_span_image K q P) ?_
+    exact (linearIndependent_murphyStarFamily K q).disjoint_span_image
+      (Set.disjoint_left.2 fun x hx hx' => hx' hx)
+  · rw [codisjoint_iff, eq_top_iff]
+    refine (top_le_spanMurphy_sup K q P).trans (sup_le_sup_left ?_ _)
+    exact spanMurphy_le_span_image K q _
+
+/-- The Murphy indices whose shape has first row at most `3`. -/
+def lowIdx (m : ℕ) : Set (MurphyIndex (m + 3 + 1)) :=
+  {x | ¬ 4 ≤ (shapeOf x).1.rowLen 0}
+
+/-- **`H · x₄ · H` is complemented by the Murphy elements with `ν₁ ≤ 3`**, over any commutative
+ring with `q` invertible. -/
+theorem isCompl_idealFirst (m : ℕ) :
+    IsCompl (idealFirst K q m)
+      (Submodule.span K (murphyStarFamily K q '' lowIdx m)) := by
+  rw [span_mul_xFirstRow_mul_eq]
+  exact isCompl_spanMurphy K q _
+
+/-- **The quotient `H_{m+4}(q) / H · x₄ · H` is free**, with basis the images of the standard
+Murphy elements whose shape has first row at most `3`. -/
+noncomputable def quotientBasis (m : ℕ) :
+    Module.Basis (lowIdx m) K (QOU.Hecke.IwahoriHecke K q (m + 3) ⧸ idealFirst K q m) :=
+  ((Module.Basis.span ((linearIndependent_murphyStarFamily K q).comp _
+      Subtype.val_injective)).map
+    (LinearEquiv.ofEq _ _ (by rw [Set.range_comp, Subtype.range_coe]))).map
+    (Submodule.quotientEquivOfIsCompl _ _ (isCompl_idealFirst K q m)).symm
+
+end Quotient
 
 end QOU.BraidKnot.MurphyFirstRowIdeal
