@@ -28,7 +28,9 @@ with `μ ∈ E` the pre-archimedean muon mass. Nothing here is archimedean:
   readout of the Bloch class, applied once, at the end.
 * `MuonBlochRelation.of_leptonRelation`: conversely, in `E = K` with `ι` given, the numeric relation
   with `v = ι (2[ζ])` is the restated premise. So the restatement loses nothing.
-* `muonBlochRelation_consistent`: the class has a model (non-vacuity), with no global instance.
+* `muonBlochRelation_of_isUnit`: whenever `ħ_q` is a unit the relation has a solution for every `ζ`
+  and `ι` (non-vacuity; `muonBlochRelation_consistent` is the `q = 2` model over `ℚ`). No global
+  instance is declared.
 
 The archimedean step is the Bloch–Wigner regulator `D : P(ℂ) →+ ℝ` at `ζ = e^{iπ/3}`, where
 `D (2[ζ]) = 2·Cl₂(π/3) = Vol(4₁)` (`regulator_fig8Class`, under `QOU/Transcendental/`); taking
@@ -95,6 +97,17 @@ theorem MuonBlochRelation.of_leptonRelation {q mE mMu : K} {ζ : F} {ι : PreBlo
   relation := by
     simp only [Algebra.algebraMap_self, RingHom.id_apply]
     exact (hbar_sq_mul_mMu (h := h)).trans (mul_comm _ _)
+
+/-- **Consistency, in general.** Whenever `ħ_q` is a unit and `ζ² − ζ + 1 = 0`, every class map
+`ι` admits a solution, `μ = ħ_q⁻² m_e · ι (2[ζ])`. This defines `μ` from the class, which is what
+the conjecture asserts and does not prove; it shows only that the relation is not contradictory. -/
+theorem muonBlochRelation_of_isUnit {q mE : K} {ζ : F} (ι : PreBloch F →+ E)
+    (hu : IsUnit (hbarQ q)) (hζ : ζ ^ 2 - ζ + 1 = 0) :
+    MuonBlochRelation q mE ζ ι (algebraMap K E (Ring.inverse (hbarQ q ^ 2) * mE) * ι (fig8Class ζ)) where
+  hbar_unit := hu
+  phi6 := hζ
+  relation := by
+    rw [← mul_assoc, ← map_mul, ← mul_assoc, Ring.mul_inverse_cancel _ (hu.pow 2), one_mul]
 
 end
 

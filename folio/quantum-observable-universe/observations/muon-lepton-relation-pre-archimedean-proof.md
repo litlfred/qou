@@ -4,6 +4,6 @@ The point is that a readout that commutes with the scalars of $K$ commutes with 
 
 *Nothing is lost.* In $E = K$ the map $K \to E$ is the identity, so the scalars act by multiplication. The lepton relation $m_\mu = m_e v \hbar_q^{-2}$, multiplied by $\hbar_q^2$, is $\hbar_q^2 m_\mu = m_e v$ with $v = \iota(2[\zeta])$, which is the pre-archimedean relation; the readout step above, with $r$ the identity, goes back.
 
-*Consistency.* Take $K = E = \mathbb{Q}$, $q = 2$ (so $\hbar_q = 1/2$), $m_e = 1$ and $\mu = 4\,\iota(2[\zeta])$. Then $\hbar_q^2\mu = \tfrac14 \cdot 4\,\iota(2[\zeta]) = m_e\,\iota(2[\zeta])$. This model defines $\mu$ from the class, which is what the hypothesis asserts; it shows only that the relation is not contradictory.
+*Consistency.* With $\mu = \hbar_q^{-2} m_e\, \iota(2[\zeta])$, the left side is $\hbar_q^2 \hbar_q^{-2} m_e\, \iota(2[\zeta]) = m_e\, \iota(2[\zeta])$, because $\hbar_q^2$ is a unit. This solution defines $\mu$ from the class, which is what the hypothesis asserts; it shows only that the relation is not contradictory. (Over $K = E = \mathbb{Q}$ at $q = 2$, where $\hbar_q = 1/2$, it is $\mu = 4\,\iota(2[\zeta])$.)
 
 No step uses an inequality, a limit or a measured value; division is by the unit $\hbar_q^2$ only. The class $2[\zeta]$ lies in $B(F)$ because $1 - \zeta = \zeta^{-1}$ makes $\delta[\zeta] = \zeta \wedge \zeta^{-1} = 0$ ([figure-eight Bloch class](#prop:pre-archimedean-figure-eight-bloch-class)). $\square$
