@@ -137,4 +137,19 @@ theorem singles_before_pairs {O : Type*} [Fintype O] [DecidableEq O]
     ∀ o', valence o' → x (o', 0) = 1 :=
   fun o' ho' => full_of_cheaper hx (hgap o o' ho ho') hpair
 
+/-- **`prop:shell-filling-exchange`**, the three clauses together: (1) exchange,
+(2) aufbau under cost separation, (3) Hund under the pairing gap. -/
+theorem shell_filling_exchange :
+    (∀ {S : Type} [Fintype S] [DecidableEq S] {c : S → R} {Z : R} {x : S → R},
+      IsOptimal c Z x → ∀ s t, c s < c t → 0 < x t → x s = 1) ∧
+    (∀ {S : Type} [Fintype S] [DecidableEq S] {c : S → R} {Z : R} {x : S → R}
+      {shell : S → ℕ} {nval : ℕ}, CostSeparation c shell nval → IsOptimal c Z x →
+      ∀ t, shell t = nval → 0 < x t → ∀ s, shell s < nval → x s = 1) ∧
+    (∀ {O : Type} [Fintype O] [DecidableEq O] {c : O × Fin 2 → R} {Z : R}
+      {x : O × Fin 2 → R} {valence : O → Prop}, PairingGap c valence → IsOptimal c Z x →
+      ∀ o, valence o → 0 < x (o, 1) → ∀ o', valence o' → x (o', 0) = 1) :=
+  ⟨fun hx _ _ hc ht => full_of_cheaper hx hc ht,
+   fun hsep hx _ ht hocc => inner_full hsep hx ht hocc,
+   fun hgap hx _ ho hp => singles_before_pairs hgap hx ho hp⟩
+
 end QOU.Molecular.ShellFillingExchange

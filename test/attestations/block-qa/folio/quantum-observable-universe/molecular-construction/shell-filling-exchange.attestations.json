@@ -1,0 +1,32 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/molecular-construction/shell-filling-exchange",
+    "path": "folio/quantum-observable-universe/molecular-construction/shell-filling-exchange"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "c1e5903999a5",
+          "ts": "989f276ec7bf",
+          "lean": "dfd8a097f901",
+          "lean_statement": "ccf83b1b59a0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-shell-filling-exchange",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        },
+        "reviewed_at": "2026-12-15T16:56:34.786Z",
+        "reviewed_sha": "b3ffc1862b9cb3e5868abce7d2f1a19165329f38",
+        "notes": "Independent review: statement, narrative and shell_filling_exchange match clause by clause (md slots 1/2 = Lean Fin 2 indices 0/1); narrative explains the exchange move e = min(1 - x_s, x_t) and the cost drop e(c_s - c_t), i.e. shift/feasible_shift/cost_shift/full_of_cheaper in words; CostSeparation and PairingGap are Prop hypotheses only, never instances; no measured values."
+      }
+    ]
+  }
+}

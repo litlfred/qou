@@ -25,7 +25,7 @@
     "exchange-argument",
     "electron-configuration"
   ],
-  "leanRef": "qou:QOU.Molecular.ShellFillingExchange.full_of_cheaper",
+  "leanRef": "qou:QOU.Molecular.ShellFillingExchange.shell_filling_exchange",
   "text": "shell-filling-exchange.md",
   "provenance": "authored"
 }
