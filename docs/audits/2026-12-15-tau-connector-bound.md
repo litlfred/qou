@@ -177,3 +177,17 @@ algebra; additivity is not the right way to put it back.
   k = 6, 3.3776; k = 7, 3.4345. Post-hoc near-misses (not claimed): (5/3)·Vol(4₁) = 3.3831 (+254 ppm);
   Vol(R⁶L) = 3.3776 (−0.14 %), the τ word's own monodromy, which conflicts with the μ using its
   connector.
+
+## Routes A, B, C (owner: "A B C", 2026-12-15; each preregistered, run once)
+- C, literature: Bonahon–Wong–Yang (arXiv:2112.12852) build the quantum trace of a punctured-torus
+  mapping class flip by flip, one quantum dilogarithm per diagonal exchange. Its leading growth is
+  vol/(4π); the subleading terms are 1-loop (torsion) invariants (Dimofte–Garoufalidis). No
+  convention ties their expansion parameter to ħ_q, so this route gives no testable rule yet.
+- A, multiplicative step (computations/probes/tau_multiplicative_step): m_τ/m_μ = R·λ/ħ with
+  λ ∈ {1, q², q⁻², (q²+q⁻²)/2} and R ∈ {1, Vol ratio}. Best: R = Vol ratio with λ = (q²+q⁻²)/2,
+  15.19 (−9.7 %); then λ = q², 18.31 (+8.9 %). All 8 fail.
+- B, vertex inside the trace (computations/probes/tau_vertex_in_trace): m_τ/m_μ = R·W_τ/W_μ/ħ with
+  W ∈ {|tr_M|, |χ_(2,1)|} of the whole connector element. Best: χ_(2,1) with the volume ratio,
+  16.13 (−4.1 %). All 4 fail.
+Net: the closest rule so far is −4.1 %, and it is still ~800 σ from PDG. No derivation of the τ
+scale has been found.
