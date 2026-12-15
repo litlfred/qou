@@ -2,7 +2,7 @@
 # qou-o929
 $schema: bean/1.0.0
 title: 'SM gap: instance of ColourBridge without forcing q = 1'
-status: todo
+status: completed
 type: task
 priority: critical
 tags:
@@ -30,3 +30,6 @@ PR 14055 §3b alpha_s, G1, G15. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements).
+
+## 2026-12-15 completed
+PR #14669 merged (9dd9ac056aa). Proved: the primitive-coproduct test forces (q - 1) times every bracket to vanish, so no non-abelian colour algebra has an instance at q != 1 (q_eq_one_of_primDelta_commute, ring-first). Owner card 2026-12-15 "Retire the old class": ColourBridge moved to fsh-guts; ColourBridgeQ (instantiated by the octonion colour algebra) is the only colour bridge class.
