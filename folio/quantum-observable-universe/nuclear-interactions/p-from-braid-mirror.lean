@@ -254,7 +254,7 @@ objects and is not encoded. The block's kind and prose are unchanged.
 
 section OnCorpus
 
-open QOU.IwahoriHecke.MarkovTraceSymmetries
+open QOU.IwahoriHecke.MarkovTraceSymmetries QOU.IwahoriHecke.JonesNormalForm
 
 variable {R : Type*} [CommRing R] {N : ℕ} {A : Type*} [Ring A] [Algebra R A]
 
@@ -292,6 +292,51 @@ theorem pFromBraidMirrorStatement_at_zero (s : ℕ → A) (t : A →ₗ[R] R) :
   | cons p w ih =>
     simp only [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror, List.map_cons, evalWord_cons] at ih ⊢
     rw [letter_mirror_zero, ih]
+
+/-- The mirror on signed words is an involution. -/
+theorem corpus_mirror_involutive (w : List (Fin N × Bool)) :
+    _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror
+      (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) = w := by
+  induction w with
+  | nil => rfl
+  | cons p w ih =>
+    simp only [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror, List.map_map,
+      List.map_cons] at ih ⊢
+    simp [ih]
+
+/-- **`prop:p-from-braid-mirror`, the mirror law (package).** On signed braid words with
+`N ≥ 1` strands and Hecke quadratic `sᵢ² = a·sᵢ + 1`:
+1. the mirror is an involution;
+2. it negates the writhe;
+3. for `a ≠ 0` it does not preserve the Markov trace at fixed `a`;
+4. writhe-normalised, it carries the Markov trace with data `(a, z)` and normaliser `μ` to any
+   normalised Markov trace with data `(−a, z − a)` and normaliser `μ⁻¹`
+   (with `a = q − q⁻¹`: `q ↦ q⁻¹`, `μ ↦ μ⁻¹`). -/
+theorem p_from_braid_mirror_package {a z : R} {s : ℕ → A} (hs : HeckeFamily N a 1 s)
+    (t : A →ₗ[R] R) (ht1 : t 1 = 1) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = z * t x)
+    (hN : 0 < N) (ha : a ≠ 0)
+    {B : Type*} [Ring B] [Algebra R B] {s' : ℕ → B} (hs' : HeckeFamily N (-a) 1 s')
+    (t' : B →ₗ[R] R) (ht1' : t' 1 = 1) (hcyc' : ∀ x y : B, t' (x * y) = t' (y * x))
+    (hmark' : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s' '' Set.Iio k),
+      t' (x * s' k) = (z - a) * t' x)
+    (μ : Rˣ) :
+    (∀ w : List (Fin N × Bool), _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror
+        (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) = w) ∧
+    (∀ w : List (Fin N × Bool), _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe
+        (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) =
+          -_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe w) ∧
+    ¬ PFromBraidMirrorStatement (N := N) a s t ∧
+    (∀ w : List (Fin N × Bool),
+      ((μ ^ _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe
+          (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) : Rˣ) : R) *
+        t (evalWord (stdα a) stdβ s (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w))
+      = ((μ⁻¹ ^ _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe w : Rˣ) : R) *
+        t' (evalWord (stdα (-a)) stdβ s' w)) :=
+  ⟨corpus_mirror_involutive,
+   _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe_mirror,
+   pFromBraidMirrorStatement_refuted t ht1 hN hmark ha,
+   fun w => normalised_mirror_law hs z t ht1 hcyc hmark hs' t' ht1' hcyc' hmark' μ w⟩
 
 end OnCorpus
 
