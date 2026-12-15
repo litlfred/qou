@@ -111,3 +111,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8219, closed o
 ## 2026-11-21 — binding-hygiene drain (session https://claude.ai/code/session_01Qmmkt97hXiyVzatJQADqZY)
 
 Premise check against `docs/coordination/owner-rulings.md` on main `2ae54ab40` (owner instruction 2026-11-21: no bean is worked on a superseded basis). **Superseded premise found:** both carriers compare `interfaceFactor` values for the old pp/nn/pn interface letters (γγ rescope), and `InterfaceScalar` also quotes a convention-C number. The writhe-sign disagreement is still a real Lean inconsistency to settle when the γγ word defines its bond letters. Not changed here.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).

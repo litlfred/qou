@@ -22,3 +22,7 @@ A derivation of the Wigner-term coefficient from the categorical mass formula wi
 ## Filed 2026-12-15
 
 Filed under milestone qou-mfx1 (Fix the mass formula) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).

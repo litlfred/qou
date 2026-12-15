@@ -271,3 +271,7 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 ## 2026-12-15 15:55Z — round 3 slice 00 (thread "Derive the binding slope across the α step")
 91 beans re-measured on main 13a638a0c2; all still todo. One chore done: qou-y3x4's platform fix, folio-assistant-sci PR #307 / issue #306 (audit checks §3b-cond item 2 and configures Lean packages). The rest are mathematics; dated notes added and grouped on one owner card in that thread.
 - 2026-12-15: qou-saiv in PR #14856, with steward (V⊗3; general n still open).
+
+
+## 2026-12-15 16:10Z — round 3 slice 01 (thread "Probe lattice stiffness and anisotropy")
+Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjudication) with the steward. 94 math/content beans noted and grouped into three cards posted in the thread: Lean formalisation (13), precision hygiene (28), physics research (57 minus done). Earlier: #14459, #14598, #14648, #14707, #14730 merged.

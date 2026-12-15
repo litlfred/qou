@@ -86,3 +86,7 @@ becomes a wrong citation with a confident commit message behind it.
 ## Filed 2026-12-15
 
 Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
+
+
+## 2026-12-15 — PR #14854 (round 3 slice 01)
+Re-measured: 30 sites left (from 52). Per-site: 26 cite Jones-polynomial values (Bull AMS 1985), so the key stays and the DOI becomes 10.1090/S0273-0979-1985-15304-2; 4 cite the Hecke-algebra Markov trace or seminormal forms (per-braid-mass-tower, archimedean-remainder, color-spacetime tr_M, HoefsmitBBarInvariant), so the key becomes jones1987. Issue #14853. Complete when the PR merges.

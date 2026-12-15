@@ -31,3 +31,7 @@ Opened 2026-12-11 on the owner card (verbatim): *"Close; bean for ΔN=2 mixing (
 ## 2026-12-12 status (recorded by the handoff-bean thread from the dn2m thread)
 
 The status "not started" is stale. Draft PR #13543 (head 12ccf4f717) has run stages 1 to 6: stage 1 refuted at N_max 32; stage 1' converged at N*=23 under 1 keV; stage 2 Q_alpha 180-209 error 32.47 to 16.35 %; stage 3 full range refuted (18.44 to 25.89 %); stages 6' to 6'''' phase-shift / l2 follow-up. Nothing promoted; production stays arm_4. Scope (a).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).

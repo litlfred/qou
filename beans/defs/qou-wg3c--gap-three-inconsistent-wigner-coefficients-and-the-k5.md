@@ -171,3 +171,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed o
 ## 2026-11-21 (honesty-audits sibling, PR #8888)
 
 `axiom wigner_coefficient_axiom` (|[5]_q!·m_e − 68.896|/68.896 < 0.03 at the retired CODATA-2018 muon q₀) is deleted. `wigner_coefficient` now proves only the product expansion `[5]_q!·m_e = [1][2][3][4][5]·m_e`, sorry-free. The proof .md no longer quotes 67.1 vs 68.9, and its false header Σ_λ dim_q(λ)² = [n]_q! is corrected. The gap this bean records (three inconsistent coefficients, k = 5 row cap) is NOT resolved; stays todo.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).

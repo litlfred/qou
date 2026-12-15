@@ -31,3 +31,7 @@ Either (a) the nuclear Coulomb radius r_rms(A) used by `mass_table_comprehensive
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). r_rms_cal3_conditional still used by mass_table_comprehensive.py on main. The site-sum Coulomb (branch claude/coulomb-site-sum-radii-2026-12-14, no PR yet) makes c an output and is the live route to (a). Grouped under Theme C (Coulomb radius and shape).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

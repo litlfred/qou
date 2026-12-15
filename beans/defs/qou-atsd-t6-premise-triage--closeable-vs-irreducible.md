@@ -74,3 +74,7 @@ The closeable core `sp₂ = sl₂` is on main: `QOU/Confinement/AtomicitySelfDua
 `QOU/Confinement/AtomicityFormInvariance.lean` (sorry-free, standard axioms): `annihilates_iff_mem_sp`
 (A kills ε(x,y)=xᵀJy as a derivation ⟺ A ∈ sp(l), any l) and `selfDualToSymplectic_of_annihilates`.
 The remaining T6 content is only: Lie(Tannaka G) annihilates the morphism ε : V⊗V→𝟙 (group → Lie passage).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).

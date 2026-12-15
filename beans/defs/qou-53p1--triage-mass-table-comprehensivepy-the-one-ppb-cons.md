@@ -401,3 +401,7 @@ cable pieces. Tested under qou-sv7h (`computations/probes/cable_cut_rank/RESULTS
 sequential-capture (all-pairs) word the cut rank at the middle nucleon boundary grows with A
 (5 at A = 5, 10 at A = 6; 8 at A = 7, 8 on physical blocks), so no fixed-width cable cut exists.
 Not unblocked by this route.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

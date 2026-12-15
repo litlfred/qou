@@ -21,3 +21,7 @@ Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim
 **Caveat.** The q-dimension weighting W_A:W_H = [1]:[5] is a named assumption (not a fit); the owner should confirm before it is cited as evidence.
 
 **Done when.** Literals witnessed and cited; assumption labelled.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

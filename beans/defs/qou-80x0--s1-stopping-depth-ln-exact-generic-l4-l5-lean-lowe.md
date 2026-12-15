@@ -29,3 +29,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15: L(5)=6 exact over Q(q) (dim F_5 = 116; obstruction = T_w-coefficients of 53412, 53421, 54312, 54321) and the upper bound F_1^floor(n^2/4) = H_n proved in Lean on presentation C (photonSpace_pow_eq_top). PR #14693 / issue #14692. Remaining for the conjecture: the general lower bound. Complete the upper-bound/L(5) part on merge.
 
 2026-12-15: PR #14693 merged: L(5)=6 exact over Q(q), upper bound for every n in Lean, conjecture restated on presentation C. Open: the general lower bound F_1^k != H_n for k < floor(n^2/4); the coordinate obstruction (T_w-coefficients of 53412, 53421, 54312, 54321 at n=5) is a lead. Claim released.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Physics/research group: card "Run preregistered probes on three production-relevant research gaps now?" posted in the thread (rec. A: dn2m, edt7, 48is probes; others get one-line scopes).

@@ -365,3 +365,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — re-measured (milestone drain round 2, qou-sfms, batch compute-binding)
 q0_anchor_ratchet.py on main 1292118838: baseline 1462, drained since baseline 99, NEW 18 (exit 0, so it no longer fails red on main). The 18 new unstamped witnesses are all recent probes: probes/averaged_strong_readout{,_budget}/ (5), probes/lamb_*/ (5), probes/port_cap_channel_weighted/ (8). Fix is producer-side: each producer must save q0Anchor (muon/proton/independent) via save(extra=...); not hand-edited. Then regenerate the baseline to bank the 99 drained. Status unchanged.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

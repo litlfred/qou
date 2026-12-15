@@ -41,3 +41,7 @@ Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c
 
 ## 2026-12-04 — self-conjugacy test (S4)
 `HiggsSelfConjugacyTest.lean` (PR #11308): a self-conjugate word has lk = 0, so T(2,8) (lk 4) and Z = T(2,6) (lk 3) are not their own antiparticles under def:antiparticle; 4₁ passes. By component count 4₁ reads as a fermion and T(2,8) as a boson. No candidate passes both; a boson passing both needs 2 components and lk = 0. Gap map §7.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Lean-formalisation group: card "Scrap the five cited-only Lean beans and keep eight real gaps?" posted in the thread (rec. B).

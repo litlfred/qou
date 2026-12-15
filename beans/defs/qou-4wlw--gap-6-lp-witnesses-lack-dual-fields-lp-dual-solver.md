@@ -12,3 +12,7 @@ parent: qou-9nnz
 
 Validator flags 6/32. Not re-routable: forms min t.x s.t. Gx>=Gv (4 probes), knapsack (benzene_assembly_spine), mixed bounds (collision_lagrangian_height_probe). Options: emit duals from existing solves (and mpmath), or extend lp_dual_solver. See .claude/agent-memory/compute-precision-auditor/lp-dual-validator-flags.md.
 Source: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).

@@ -90,3 +90,7 @@ Item (b): inherited Class-A audit-only banner added to computations/delta_lambda
 
 ## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
 https://github.com/litlfred/qou/pull/14611 merged: item (b) done. Items (a) and (c) remain.
+
+
+## 2026-12-15 — round 3 slice 01 triage (thread "Probe lattice stiffness and anisotropy")
+Status unchanged. Math or content, not a chore. Precision/witness-hygiene group: card "Drain the mechanical precision beans now as non-math PRs?" posted in the thread (rec. A; ep6t, fiiz, cd2y stay owner-gated).
