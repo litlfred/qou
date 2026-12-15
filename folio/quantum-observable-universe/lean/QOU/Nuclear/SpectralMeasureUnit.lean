@@ -125,4 +125,46 @@ theorem not_linearSpectralMeasure_of_mode_one {q me b1 c : K} (hq : 1 < q) (hu :
 
 end Ordered
 
+
+section GeneratorMode
+
+/-! ### The conjecture as one premise (owner card 2026-12-15, R1)
+
+`conj:linear-spectral-measure` is restated as the premise that the generator mode carries the
+electron unit: `I₀²·w₂(q⁻¹) = m_e`, the pair weight being the Dirac-law sum
+`I₀²·ħ_q q⁻¹ℳ₁(q⁻¹)·b₁`. Under the premise the production pair weight follows
+(`linearSpectralMeasure_of_generatorModeUnit`, any commutative ring), and conversely the
+production pair weight forces the premise (`generatorModeUnit_of_linearSpectralMeasure`). -/
+
+/-- **Conjecture: the generator mode carries the electron unit.** The pair current unit `I0sq`
+gives the Dirac word `X²Y` (weight `w₂ = ħ_q q⁻²`) the weight `m_e`. A `Prop` class with no
+instance. -/
+class GeneratorModeUnit (K : Type*) [CommRing K] (q I0sq me : K) : Prop where
+  unit_eq : I0sq * diracModeWeight (Ring.inverse q) 2 = me
+
+/-- Under the premise, the Dirac-law pair weight is the production pair weight
+`m_e·q·ℳ₁(q⁻¹)·b₁`. -/
+theorem linearSpectralMeasure_of_generatorModeUnit {K : Type*} [CommRing K] {q I0sq me b1 : K}
+    [h : GeneratorModeUnit K q I0sq me] (hu : IsUnit q) :
+    LinearSpectralMeasure K q me b1 (I0sq * diracSpectralMeasure (Ring.inverse q) * b1) := by
+  refine ⟨?_⟩
+  rw [dirac_eq_mode_two_production (Ring.mul_inverse_cancel q hu), ← h.unit_eq]
+  ring
+
+/-- Conversely, if the Dirac-law pair weight is the production one, the generator mode carries
+`m_e`. -/
+theorem generatorModeUnit_of_linearSpectralMeasure {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {q I0sq me b1 : K} (hq : 1 < q) (hu : IsUnit q)
+    (uρ : IsUnit (1 - Ring.inverse q)) (hme : IsUnit me) (hb1 : IsUnit b1)
+    (h : LinearSpectralMeasure K q me b1 (I0sq * diracSpectralMeasure (Ring.inverse q) * b1)) :
+    GeneratorModeUnit K q I0sq me := by
+  have e : me * (Ring.inverse me * I0sq) = I0sq := by
+    rw [← mul_assoc, Ring.mul_inverse_cancel me hme, one_mul]
+  rw [← e] at h
+  have hc := (linearSpectralMeasure_iff_mode_two hq hu uρ hme hb1).mp h
+  have em : me * Ring.inverse me = 1 := Ring.mul_inverse_cancel me hme
+  exact ⟨by linear_combination me * hc - I0sq * diracModeWeight (Ring.inverse q) 2 * em⟩
+
+end GeneratorMode
+
 end QOU.Nuclear.SpectralMeasureUnit
