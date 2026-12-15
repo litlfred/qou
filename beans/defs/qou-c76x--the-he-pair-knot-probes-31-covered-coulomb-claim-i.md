@@ -4,11 +4,12 @@ $schema: bean/1.0.0
 title: 'The ³He pair-knot probe''s ''31% covered'' Coulomb claim is stale: upstream coverage is now 5.91%'
 status: todo
 type: bug
+parent: qou-10v9
 priority: normal
 tags:
     - milestone-drain-2026-12-15
 created_at: 2026-12-15T14:39:35Z
-updated_at: 2026-12-15T14:39:35Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 charge-coulomb-tn3he-derived.witness.json: fraction_of_split_covered moved 0.2897 -> 0.0591 in db484518e0 (2026-11-27, 'refresh on the ruled nucleon word'; owner ruling 2026-09-05 made the confinement core beta_Bor = (sigma_0 sigma_1^-1)^3; B_pp 2.12836 -> 0.434439 MeV, remaining factor 3.45x -> 16.91x).
@@ -25,3 +26,7 @@ pair sum over the first A FCC sites, not the β_Bor pair-knot B_pp. It does not 
 claim here. For context only (diagnostic, not a replacement): its ³He direct E_C at d = (3/2)λ̄_π is 0.594 MeV
 (Y½ spread), 0.673 (Y4), 0.679 (point), against the measured ³H–³He split of 0.764 MeV. In #14730 the light-phase
 mirrors, ³He included, keep the producer's light-sector Coulomb.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-10v9 (Compute & accuracy) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

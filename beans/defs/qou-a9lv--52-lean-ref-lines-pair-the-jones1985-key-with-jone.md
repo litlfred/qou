@@ -4,9 +4,10 @@ $schema: bean/1.0.0
 title: '52 Lean -- Ref: lines across 39 files pair the jones1985 KEY with jones1987''s DOI — per-site adjudication, a blanket key-swap is wrong'
 status: todo
 type: task
+parent: qou-lpep
 priority: normal
 created_at: 2026-12-04T16:01:54Z
-updated_at: 2026-12-04T20:20:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Measured on `main` `36dceb9d9b7`, 2026-12-04T16:01:54Z.
@@ -81,3 +82,7 @@ becomes a wrong citation with a confident commit message behind it.
 2026-12-04: PR #11422 (the 23-site key fix) merged into main e47663fe1. The bean stays open for the 29 ambiguous sites and for ingesting jones1987, which needs the PDF.
 
 2026-12-13: owner chose "Agent proposes, you review". Proposal PR 14035 (docs/audits/2026-12-13-jones-key-proposals-qou-a9lv.md): 30 sites, 22 proposed jones1987, 8 UNDECIDED. Bean stays open until the owner approves and an edit PR lands.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-lpep (Exposition & paper) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

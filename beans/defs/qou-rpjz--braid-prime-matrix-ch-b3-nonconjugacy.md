@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise ring-first the matrix specialisation and B3 non-conjugacy for the braid-prime tests'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +19,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 A ring-first Lean (no Matrix / !![ ) proves both, passing the pre-transcription ratchet, and the remark cites it.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

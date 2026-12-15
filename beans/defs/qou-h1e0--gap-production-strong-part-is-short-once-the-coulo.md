@@ -4,9 +4,10 @@ $schema: bean/1.0.0
 title: 'GAP: production strong part is short once the Coulomb is right (Pb208 needs ~2504 MeV, has 1769)'
 status: todo
 type: task
+parent: qou-mfx1
 priority: normal
 created_at: 2026-12-04T06:50:21Z
-updated_at: 2026-12-13T23:52:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Opened from docs/audits/2026-12-04-binding-error-anatomy.md (owner card 2026-12-04, option B: open derivation work). Production B_pred now uses the corpus Coulomb (coulomb_energy_mev), so the residual is visible. Derive from the corpus; textbook coefficients are comparison only and must not be wired. Probe: computations/probes/binding_error_anatomy/. Related: qou-nvoq (A4 pairing = Delta_lambda chirality sign), qou-mgq3 (magic numbers).
@@ -40,3 +41,7 @@ Still open; do not close (rule 13a).
 - **F1 (scope a):** the third-order cluster term b3 is 0 when the strands are disjoint and negative otherwise. The Mayer wall stands; this route does not give b3 > 0.
 - **F2 (scope a):** α is nearly transparent to α (|δ| ≤ 0.032 in every labelling) but not to a nucleon (up to 0.129); the effect scales like ln²q. Transparency does not supply the missing binding term.
 - Paper: prop:vacuum-restriction-braided and rem:transparency-does-not-give-restriction. Thread: "Prove restriction via the Müger centre" (cmsg_011bkBLBMGfXd4kzKFRJBWKuG9VKoMM4GHDqjjhge95g75). Open conjecture work stays open; this bean is not closed.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-mfx1 (Fix the mass formula) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

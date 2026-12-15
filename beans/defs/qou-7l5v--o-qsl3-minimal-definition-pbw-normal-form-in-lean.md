@@ -4,9 +4,10 @@ $schema: bean/1.0.0
 title: 'O_q(SL3): minimal definition + PBW normal form in Lean (base for SU(3) Haar rows)'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 created_at: 2026-12-13T04:16:27Z
-updated_at: 2026-12-13T17:57:19Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 2026-12-13: step 1 done: OqMatDefs.lean (O_q(M_n) FRT quotient, relations, lift). Next: qdet for n=3, O_q(SL3), spanning by ordered monomials, then independence via a representation.
@@ -24,3 +25,7 @@ PREREG 2026-12-13 (ratio gap): Literature (not in held library; Woronowicz 1987 
 Step 5: qdet3_central (OqMatQdetCentral.lean, stacked on PR 14140). Next: Delta(qdet3)=qdet3⊗qdet3, quotient O_q(SL3), antipode.
 
 Step 6: Delta3 (OqMatCopHom.lean, PR 14166). Next: Delta3(qdet3)=qdet3⊗qdet3 via (a) vanishing of q-antisymmetrised x_{k,σ} for repeated k, (b) x_{0τ0}x_{1τ1}x_{2τ2} reorder to (-q)^ℓ(τ)-weighted qdet3 form.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

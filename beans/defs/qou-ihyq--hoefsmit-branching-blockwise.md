@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise the Halverson–Ram branching rule for the Hoefsmit module (blockwise action hypotheses h₁, h₂)'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T18:55:00Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,7 @@ Lean instantiates h₁, h₂ for the Hoefsmit module at generic q; the citation 
 ## Progress
 
 - 2026-12-11: the dead class HeckeBranchingTraceDecomposition (q : ℝ) and branch_trace / branch_trace_character removed from the Lean sibling; original archived at fsh-guts/retired-lean/hecke-branching-trace-decomposition-class-2026-12-11/ (qou branch claude/vol-i-ii-follow-ups-2026-12-11). Remaining: instantiate h₁, h₂ for the Hoefsmit module at generic q.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

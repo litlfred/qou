@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Formalise the binding-period involution statistic: Stanley citation, degree n²−H_min(n), small-n values'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T18:55:00Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -22,3 +23,7 @@ Lean formalises the cited result and the degree statements; exact Stanley locato
 ## Progress
 
 - 2026-12-11: exact Stanley locator verified (qou branch claude/vol-i-ii-follow-ups-2026-12-11): EC2 Cor. 7.21.5 (q-hook-length formula for maj over SYT(λ)), §7.13 (RSK symmetry, P = Q on involutions), Lemma 7.23.1 (Des(w) = Des(Q(w))). provedIn locator and the proof's citations updated. Remaining: the Lean formalisation of the general identity and the degree statements.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

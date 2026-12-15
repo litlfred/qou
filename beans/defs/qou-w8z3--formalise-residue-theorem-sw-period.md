@@ -4,13 +4,14 @@ $schema: bean/1.0.0
 title: 'Formalise in Lean the bounding-cycle residue theorem used by prop:sw-period-residue-sum (cited forster1981 Thm 10.21)'
 status: todo
 type: task
+parent: qou-rtxm
 priority: normal
 tags:
     - result-completeness
     - citation-lean
     - brings-surface
 created_at: 2026-12-11T19:10:00Z
-updated_at: 2026-12-11T23:00:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Result-completeness drain vol3, 2026-12-11. prop:sw-period-residue-sum is provedIn forster1981 Thm. 10.21 (residue theorem). The Lean declaration period_eq_zero_of_total_residue_vanishes takes the period-residue identity as a structure field. Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean".
@@ -25,3 +26,7 @@ Also (prose-only steps of prf:sw-period-residue-sum):
 - *Classical-jet vanishing*: the residue of an exact meromorphic form dg is zero at every pole (termwise derivative of a Laurent series has no t⁻¹ term).
 
 Scope widened 2026-12-11 (vol3 fix round 2, after independent review rr-vol3 note 3): this bean covers the cited theorem AND the steps argued only in prose in the proof block, which have no Lean either.
+
+## Filed 2026-12-15
+
+Filed under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

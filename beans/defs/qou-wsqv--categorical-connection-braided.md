@@ -4,12 +4,13 @@ $schema: bean/1.0.0
 title: 'Prove or refute existence of the universal categorical connection in a braided abelian setting'
 status: todo
 type: task
+parent: b9cj
 priority: normal
 tags:
     - result-completeness
     - lean-formalisation
 created_at: 2026-12-11T15:50:00Z
-updated_at: 2026-12-11T15:50:00Z
+updated_at: 2026-12-15T16:00:00Z
 related: [qou-h0v1]
 ---
 
@@ -18,3 +19,7 @@ Filed by the Vol I–II result-completeness drain (owner standing rule 2026-12-1
 ## Done when
 
 Proof (Lean) or counterexample for the braided statement; conjecture status updated.
+
+## Filed 2026-12-15
+
+Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

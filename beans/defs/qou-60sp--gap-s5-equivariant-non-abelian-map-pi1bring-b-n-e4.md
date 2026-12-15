@@ -4,9 +4,10 @@ $schema: bean/1.0.0
 title: 'GAP: S5-equivariant non-abelian map pi1(Bring) -> B_n (E4 follow-up)'
 status: todo
 type: task
+parent: b9cj
 priority: normal
 created_at: 2026-12-13T22:17:40Z
-updated_at: 2026-12-14T10:42:00Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n has writhe zero on every loop: the abelianised reading fails (trivial and sign characters absent from H1 = 2*(2,1^3); Lean twisted_equivariant_eq_zero). Open: a non-abelian equivariant map, or a reason none exists. Also open: role of (H1 (x) sgn)_{S5} = Z/5 (a sign-equivariant mod-5 label survives). Equivariant AGMV sector labels exist only into lattices with the sign-twisted standard rep (A4 (x) sgn, Z^5 signed perms: rank 2). Audit: docs/audits/2026-12-13-e4-bring-theta-vertex-indexing.md. Parent: structural-gaps synthesis PR #14200.
@@ -25,3 +26,7 @@ E4 (issue #14215, PR #14219) shows every S5-equivariant map pi1(Bring) -> B_n ha
 - n ≥ 10: nontrivial abelian example (5 tubes of 2 strands), checked exactly on B_10. Non-abelian examples by induction from point stabilisers at n = 60, 90, 180.
 - Open: non-abelian images for 10 ≤ n ≤ 59. Bean stays open.
 - Branch claude/project-thread-t97dl7 head 78af05236; audit docs/audits/2026-12-14-e4-reducible-centralisers.md; Lean MathlibExt/EquivariantReducibleImages.lean (sorry-free); PR waits on owner card.
+
+## Filed 2026-12-15
+
+Filed under milestone b9cj (Open conjectures (formal mathematics) (a prove-or-refute item)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").

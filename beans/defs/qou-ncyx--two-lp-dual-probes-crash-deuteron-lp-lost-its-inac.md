@@ -3,11 +3,12 @@
 title: 'Two LP-dual probes crash: deuteron LP lost its inactive channels under convention D'
 status: todo
 type: bug
+parent: qou-5vkl
 priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-12-15T15:15:16Z
-updated_at: 2026-12-15T15:15:20Z
+updated_at: 2026-12-15T16:00:00Z
 ---
 
 Two probes read the deuteron LP dual from computations/deuteron-real-sdp.witness.json and crash on main:
@@ -22,3 +23,7 @@ Re-reading what each probe tests under convention D is a content question; the p
 
 
 Related: qou-tmou (the change that caused it).
+
+## Filed 2026-12-15
+
+Filed under milestone qou-5vkl (Stability (a crashing probe)) in the round-3 unfiled sweep (thread "Drain figure and chore backlogs").
