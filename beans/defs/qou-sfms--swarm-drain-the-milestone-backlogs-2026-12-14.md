@@ -158,3 +158,6 @@ Docs PR #14606 handed to the merge steward (head 57d1112531). Cards R1 (C1 opera
 
 ## 2026-12-15 12:30Z — muon-q0 migration lane (thread "Migrate muon-q0 records to the proton anchor")
 Claimed qou-1c4y, qou-bypn, qou-9ugp under card R "Everything, including migrations". Live count on main 088284e8f: 206 witnesses hold a muon-valued anchor key (not ~840); 121 also hold proton. Next: classification, then directory tranches. Overlap with the ACCURACY rebuild thread will be coordinated before any shared file is touched.
+
+## 2026-12-15 12:55Z — conjectures slice (qou-tpzf 36 + b9cj direct 126; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Re-measured all 162 against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z. None plainly done or superseded (tbmr landed in #6898 but awaits a lean-direct check; four cited de-vacuify PRs were closed unmerged; tmdb and w61k labels renamed). Dated note and theme on every bean. Cards G1 (Bring graph theory), G2 (settle or narrow 71), G3 (route 33 volume beans, park 22) in conjectures-cards/, checker-clean, unposted. Also: N51/N54 production adoption staged (issue #14615) and type-B convention pushed, both waiting on owner cards in this thread.
