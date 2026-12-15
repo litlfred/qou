@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/ecf8f57a4267ef72230a949c6c5d4be701b0f6fc",
-  "sourceCommitSha": "ecf8f57a4267ef72230a949c6c5d4be701b0f6fc",
-  "sourceTree": "8ddf03ee84fdd2eae90f3cc349e52495856c3fce",
-  "sourceCommitAt": "2026-12-14T22:21:38-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/8af89f95ca109b765a1c3312f37535f726a25fc2",
+  "sourceCommitSha": "8af89f95ca109b765a1c3312f37535f726a25fc2",
+  "sourceTree": "9f67c3a47b3b125b799daf2f914df3610a83b3e5",
+  "sourceCommitAt": "2026-12-15T00:19:24-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -45676,7 +45676,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30193,
+      "fileCount": 30211,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45742,7 +45742,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 15761,
+      "fileCount": 15770,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -45758,7 +45758,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/figure-provenance"
       ],
       "description": "Paper figures and their provenance records. A figure made by a simulator or a script has `<slug>.provenance.json` (qou-figure-provenance/v1) beside its image, naming the tool, its commit and file hashes, the parameters and seed, the Lean declarations it depends on and the hash of the output; the figure's caption cites it as a Generated-with line (folio/schema/figure-provenance.ts). Older figures here predate the record and carry their generator in the block's `meta` instead. Written by scripts/figure-from-simulator.mjs, checked by scripts/check-figure-provenance.ts. Issue #11131.",
-      "fileCount": 45,
+      "fileCount": 54,
       "inSubgraph": "https://litlfred.github.io/qou/directory/figures"
     },
     {

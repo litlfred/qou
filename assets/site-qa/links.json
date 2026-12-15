@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 98853,
+ "pages": 98863,
  "unresolved": [
   {
    "page": "ar/speculative-open-problems/index.html",
@@ -9374,6 +9374,6 @@
   }
  ],
  "content": [],
- "diagrams": 165,
+ "diagrams": 171,
  "inDiagrams": []
 }

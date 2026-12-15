@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2338,
+      "count": 2332,
       "unit": "open beans"
     }
   },
@@ -11907,7 +11907,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-15T06:44:54Z",
-      "updatedAt": "2026-12-15T05:45:00Z",
+      "updatedAt": "2026-12-15T08:40:00Z",
       "preview": "## MEASURED 2026-09-15 — three probes, one variable each\n\nFound while running the required self-assuming audit on new work for bean\n`qou-h0ou`. This is the SUCCESSOR cause to `qou-24m2`, not a duplicate of it:\n`qou-24m2` (fixed 2026-08-22) taught rule 2 to parse `[name : T]` and `{name : T}`\nbinders and to match a projection APPLICATION. That fix works — probe C below\nconfirms it live. The residua",
       "file": "beans/defs/qou-1ccx--gap-detector-lean-self-assuming-auditpy-rule-2-mis.md",
       "page": "qou-1ccx/"
@@ -31658,7 +31658,7 @@
     {
       "id": "qou-96jx",
       "title": "Figure: Bring's surface tessellation seen from an exceptional-divisor point",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ftm4",
@@ -48268,14 +48268,14 @@
     {
       "id": "qou-ekga",
       "title": "GAP: 8 vacuous existentials, hidden by an ASCII-only detector — one claims to discharge an axiomatic class",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-05T08:33:27Z",
-      "updatedAt": "2026-11-29T10:26:03Z",
+      "updatedAt": "2026-12-15T07:50:00Z",
       "preview": "## What was found\n\n`scripts/lean-vacuous-existential-audit.py` reported **0 candidates in 0 files**\non a tree holding **eight** live instances of the shape it exists to find.\n\nCause: `EXISTS_EQ` bound the variable with `[A-Za-z_][A-Za-z0-9_']*` — ASCII-only\n— in a corpus that names its mathematical variables κ, δ, λ, τ, ρ by convention.\nEvery Greek-bound existential was structurally invisible. Fix",
       "file": "beans/defs/qou-ekga--gap-8-vacuous-existentials-hidden-by-an-ascii-only.md",
       "page": "qou-ekga/"
@@ -54445,14 +54445,14 @@
     {
       "id": "qou-gydc",
       "title": "Issue #2472: Campaign: drain the 199 self-assuming-projection vacuity defects (/integration-backlog proof)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-5vkl",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T15:51:31Z",
-      "updatedAt": "2026-12-05T09:00:00Z",
+      "updatedAt": "2026-12-15T05:55:00Z",
       "preview": "Mirror of GitHub issue https://github.com/litlfred/qou/issues/2472 (no bean was named in it).\nMerged PRs that reference it: #4846, #4882.\n\nNext step: read the merged PRs against the issue. If they settle it, mark this bean\ncompleted and close the issue. Otherwise record what is still open here.\n\n## Issue text (copied 2026-12-04)\n\n## Campaign tracker — `/integration-backlog proof` (Phase 1: self-as",
       "file": "beans/defs/qou-gydc--issue-2472-campaign-drain-the-199-self-assuming-projecti.md",
       "page": "qou-gydc/"
@@ -67266,6 +67266,21 @@
       "page": "qou-lpa6/"
     },
     {
+      "id": "qou-lpc1",
+      "title": "Lean cache: stale MassDerivation/Calculations/CODATAChain oleans make LightningPath look red",
+      "status": "todo",
+      "type": "bug",
+      "priority": "normal",
+      "parent": "qou-sfms",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-15T08:10:00Z",
+      "updatedAt": "2026-12-15T08:10:00Z",
+      "preview": "Issue #14584. lean-direct reports an error at `end_to_end` in `QOU/Core/LightningPath.lean` on main 90fa964061. The source compiles: the restored Lake cache has oleans for `QOU.MassTheory.MassDerivation`, `QOU.Observations.Calculations` and `QOU.Observations.CODATAChain` built before the 2026-12-11 symbolic restatement. Rebuilding those three in order (each rc 0) makes LightningPath compile with n",
+      "file": "beans/defs/qou-lpc1--lean-cache-stale-massderivation-oleans-make-lightningpath-look-red.md",
+      "page": "qou-lpc1/"
+    },
+    {
       "id": "qou-lpdr",
       "title": "Drain the float LP/SDP solves the widened nonexact-compute ratchet exposed",
       "status": "in-progress",
@@ -76317,14 +76332,14 @@
     {
       "id": "qou-oq5r",
       "title": "GAP: mass_categorical_descent Lean carrier — no honest conditional fix exists. Flat B = B_desc + B_trans is refutable (qou-octr) and has NO upstream sub-hypotheses in the corpus: any conditional class collapses into a self-assuming projection (forbidden, §3b-cond item 5); a residual-split (B_res field + residual_vanishes) is the defined-residual laundering pattern. Honest dispositions: (a) demote prop:mass-categorical-descent to conjecture with a content-bearing carrier class (no instance, no projection theorem, §3b-tax) — requires prop→conj re-kind + uses[] cone audit in mass-theory; or (b) real formalization: additive carrier + linear binding functional + centre/exceptional-divisor decomposition, deriving additivity — a project, not a chip. Owner input useful on (a) vs (b). Found during q-NS post-SF4 session (PR #5019).",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-14T16:14:50Z",
-      "updatedAt": "2026-12-15T05:30:00Z",
+      "updatedAt": "2026-12-15T05:40:00Z",
       "preview": "- **Round 90 (`https://github.com/litlfred/qou/pull/8410`, head `507a878f2b14ab11470e7af5019207b486d15e86`)**: Formalized theorem + 80-dps witness (`status: in-progress`).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset qui",
       "file": "beans/defs/qou-oq5r--gap-mass-categorical-descent-lean-carrier-no-hones.md",
       "page": "qou-oq5r/"
@@ -80106,14 +80121,14 @@
     {
       "id": "qou-q0lp",
       "title": "q₀: re-centre the 79 Lean statements, plus 8 content sites deferred from the legibility pass",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-2002",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-08-21T15:55:00Z",
-      "updatedAt": "2026-12-15T05:30:00Z",
+      "updatedAt": "2026-12-15T06:20:00Z",
       "preview": "The 2026-08-21 legibility + prose pass (option 3 + 2 of\n[`docs/audits/2026-08-21-three-reconciliations.md`](../docs/audits/2026-08-21-three-reconciliations.md))\nrelabelled 22 `(50 dps)` sites, corrected 13 mis-rounded prose values and\none digit transposition. What it deliberately did not touch:\n\n## 1. The Lean layer — the bulk of the problem\n\n`1.1097` appears **110 times in `.lean`**, **79 of them",
       "file": "beans/defs/qou-q0lp--q0-lean-recentring-and-the-deferred-content-sites.md",
       "page": "qou-q0lp/"
@@ -87923,14 +87938,14 @@
     {
       "id": "qou-sfms",
       "title": "Swarm: drain the milestone backlogs (2026-12-14)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-swrm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-14T23:34:08Z",
-      "updatedAt": "2026-12-15T02:26:09Z",
+      "updatedAt": "2026-12-15T06:25:00Z",
       "preview": "Swarm work item (handover document) for the milestone-backlog drain. Rule: parent milestone qou-swrm.\n\n**Goal.** Owner, 2026-12-14 23:29Z, verbatim: \"drain mileston backlogs on idle siblgins\". Drain the open beans of the work-plan milestones (qou has no GitHub milestones; the milestones are beans) in independent batches, a few sibling threads at a time.\n\n**Manager.** Project thread \"Drain the mile",
       "file": "beans/defs/qou-sfms--swarm-drain-the-milestone-backlogs-2026-12-14.md",
       "page": "qou-sfms/"
@@ -89024,7 +89039,7 @@
     {
       "id": "qou-sptw",
       "title": "Figure: knot in the exceptional divisor on Bring's surface",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ftm4",
@@ -96396,7 +96411,7 @@
     {
       "id": "qou-v3bp",
       "title": "Figure: q-triangle orbit and q-tetrahedron (V = s0 s1^-1)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-ftm4",
@@ -116220,13 +116235,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 984,
-        "closed": 402,
-        "open": 582,
-        "inProgress": 28,
-        "todo": 554,
+        "closed": 403,
+        "open": 581,
+        "inProgress": 29,
+        "todo": 552,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.40853658536585363,
+        "share": 0.4095528455284553,
         "page": "qou-10v9/"
       },
       {
@@ -116268,13 +116283,13 @@
         "status": "todo",
         "epics": 17,
         "total": 872,
-        "closed": 528,
-        "open": 344,
-        "inProgress": 86,
+        "closed": 531,
+        "open": 341,
+        "inProgress": 83,
         "todo": 258,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6055045871559633,
+        "share": 0.6089449541284404,
         "page": "qou-lpep/"
       },
       {
@@ -116363,14 +116378,14 @@
         "file": "beans/defs/qou-swrm--milestone-swarm-management.md",
         "status": "in-progress",
         "epics": 0,
-        "total": 2,
-        "closed": 0,
+        "total": 3,
+        "closed": 1,
         "open": 2,
-        "inProgress": 2,
-        "todo": 0,
+        "inProgress": 1,
+        "todo": 1,
         "draft": 0,
         "unclassified": 0,
-        "share": 0,
+        "share": 0.3333333333333333,
         "page": "qou-swrm/"
       },
       {
@@ -116476,13 +116491,13 @@
         "status": "in-progress",
         "epics": 41,
         "total": 636,
-        "closed": 428,
-        "open": 208,
+        "closed": 430,
+        "open": 206,
         "inProgress": 38,
-        "todo": 168,
+        "todo": 166,
         "draft": 2,
         "unclassified": 0,
-        "share": 0.6729559748427673,
+        "share": 0.6761006289308176,
         "page": "qou-5vkl/"
       },
       {
@@ -116503,8 +116518,8 @@
       }
     ],
     "orphanOpen": 145,
-    "openTotal": 2338,
-    "coveredOpen": 2178,
+    "openTotal": 2332,
+    "coveredOpen": 2172,
     "duplicateIds": 0
   }
 }

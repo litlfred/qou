@@ -2556,8 +2556,8 @@
         },
         {
           "path": "pipeline/witness-substitution-audit.ts",
-          "bytes": 39233,
-          "size": "38.3 KB"
+          "bytes": 39500,
+          "size": "38.6 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
@@ -9946,8 +9946,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 15279,
-          "size": "14.9 KB"
+          "bytes": 15314,
+          "size": "15.0 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces-proof.jsonld",
@@ -12390,6 +12390,36 @@
           "size": "118 B"
         },
         {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-figure.jsonld",
+          "bytes": 1050,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-figure.md",
+          "bytes": 882,
+          "size": "882 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-figure.ts",
+          "bytes": 666,
+          "size": "666 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.jsonld",
+          "bytes": 760,
+          "size": "760 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.md",
+          "bytes": 868,
+          "size": "868 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.ts",
+          "bytes": 939,
+          "size": "939 B"
+        },
+        {
           "path": "quantum-observable-universe/braids-and-knots/quantum-integer-steinberg-factorisation.jsonld",
           "bytes": 796,
           "size": "796 B"
@@ -13600,6 +13630,21 @@
           "size": "126 B"
         },
         {
+          "path": "quantum-observable-universe/brings-surface/bring-branch-point-sim.jsonld",
+          "bytes": 735,
+          "size": "735 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-branch-point-sim.md",
+          "bytes": 1623,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-branch-point-sim.ts",
+          "bytes": 1028,
+          "size": "1.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/brings-surface/bring-cone-2i-action.jsonld",
           "bytes": 1030,
           "size": "1.0 KB"
@@ -14065,6 +14110,21 @@
           "size": "1.4 KB"
         },
         {
+          "path": "quantum-observable-universe/brings-surface/bring-tessellation-at-branch-point-figure.jsonld",
+          "bytes": 1182,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-tessellation-at-branch-point-figure.md",
+          "bytes": 1124,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-tessellation-at-branch-point-figure.ts",
+          "bytes": 685,
+          "size": "685 B"
+        },
+        {
           "path": "quantum-observable-universe/brings-surface/bring-tree-cotree.jsonld",
           "bytes": 874,
           "size": "874 B"
@@ -14506,7 +14566,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-surface.ts",
-          "bytes": 16539,
+          "bytes": 16638,
           "size": "16.2 KB"
         },
         {
@@ -16198,6 +16258,36 @@
           "path": "quantum-observable-universe/brings-surface/knot-basis-color-content.ts",
           "bytes": 616,
           "size": "616 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.jsonld",
+          "bytes": 790,
+          "size": "790 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.md",
+          "bytes": 942,
+          "size": "942 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-exceptional-divisor-sim.ts",
+          "bytes": 1028,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-in-exceptional-divisor-figure.jsonld",
+          "bytes": 1198,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-in-exceptional-divisor-figure.md",
+          "bytes": 917,
+          "size": "917 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/knot-in-exceptional-divisor-figure.ts",
+          "bytes": 641,
+          "size": "641 B"
         },
         {
           "path": "quantum-observable-universe/brings-surface/lattice-qcd-from-qou.jsonld",
@@ -79396,8 +79486,8 @@
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-benchmark.md",
-          "bytes": 1521,
-          "size": "1.5 KB"
+          "bytes": 1677,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/lifting-and-descent/jet-stratified-benchmark.ts",
