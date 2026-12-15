@@ -196,6 +196,7 @@ export default chapter({
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
         "photon-stopping-depth-upper-bound",
+        "electron-anomalous-moment-sum-rule",
       ],
     }),
     section({
