@@ -1,0 +1,40 @@
+D1 x - P(P+4) = 0
+D1 phi (x=1): P = -2 + sqrt(5) = 0.23606797749978969641, q = 1.6180339887498948482
+D1 q_N (x=sqrt3-1): P = -2 + sqrt(sqrt(3) + 3) = 0.17532774716107487377, q = 1.5154637121642135334
+D1 q_D (x=(sqrt19-3)/2): P = -2 + sqrt(sqrt(19)/2 + 5/2) = 0.16320352065411006166, q = 1.4937453857085283205
+D1 sqrt(phi) (x=sqrt5-2): P = -2 + sqrt(2 + sqrt(5)) = 0.058171027271492250322, q = 1.2720196495140689643
+D2 chi_3 = -(x + 1)*(x**2 + 2*x - 2) = -x**3 - 3*x**2 + 2
+D2 W^2 - cW + 1 = 0: True
+D2 c - (-2) = -(x - 1)*(x + 2)**2 ; 2 - c = x**2*(x + 3)
+D2 elliptic (|c|<2) on x>0 iff x<1: roots of c+2: [1]
+D3 q_D: q=1.493745385708528 x=0.67944947177 P=0.163203520654 3delta=1.41953198198 pi/(6delta)=1.10655930739 N_B(formula)=1 N_B(direct)=1 Lambda_B=4.42623722957 first non-nucleon knot k=2
+D3 sqrt_phi: q=1.272019649514069 x=0.2360679775 P=0.0581710272715 3delta=0.427921970683 pi/(6delta)=3.67075409633 N_B(formula)=3 N_B(direct)=3 Lambda_B=14.6830163853 first non-nucleon knot k=5
+D3 q0: q=1.109978595642739 x=0.0437062182976 P=0.0108968691352 3delta=0.0762693181393 pi/(6delta)=20.5953896681 N_B(formula)=20 N_B(direct)=20 Lambda_B=82.3815586722 first non-nucleon knot k=23
+D3 q0(1+1e-3): q=1.111088574238382 x=0.0445506795633 P=0.0111068294756 3delta=0.0777544661675 pi/(6delta)=20.202007733 N_B(formula)=20 N_B(direct)=20 Lambda_B=80.8080309322 first non-nucleon knot k=23
+D4 d delta/dx at 0 = sqrt(3)/3
+D5 at q0: delta=0.0254231060464202, pi/(6delta)=20.5953896680546
+D5 knot length 29 onset: q=1.0920678292587 u=-0.016136137 crossed_by_u<=1e-3=False
+D5 knot length 26 onset: q=1.0974320661429 u=-0.011303398 crossed_by_u<=1e-3=False
+D5 knot length 23 onset: q=1.1038384692691 u=-0.0055317521 crossed_by_u<=1e-3=False
+D5 N_B falls below 21: q=1.1088703692492 u=-0.00099842141 crossed_by_u<=1e-3=False
+D5 knot length 20 onset: q=1.1116715453634 u=0.0015252093 crossed_by_u<=1e-3=False
+D5 N_B falls below 20: q=1.1116715453634 u=0.0015252093 crossed_by_u<=1e-3=False
+D5 N_B falls below 19: q=1.1146963010816 u=0.004250267 crossed_by_u<=1e-3=False
+D5 knot length 17 onset: q=1.1215475678183 u=0.010422698 crossed_by_u<=1e-3=False
+D5 knot length 14 onset: q=1.13453069648 u=0.022119436 crossed_by_u<=1e-3=False
+D5 knot length 11 onset: q=1.1526587784281 u=0.038451357 crossed_by_u<=1e-3=False
+D5 knot length 8 onset: q=1.1804860558924 u=0.063521459 crossed_by_u<=1e-3=False
+D5 knot length 28 onset: q=1.2178102914107 u=0.097147545 crossed_by_u<=1e-3=False
+D5 knot length 5 onset: q=1.2312163081062 u=0.10922527 crossed_by_u<=1e-3=False
+D5 knot length 25 onset: q=1.2312163081062 u=0.10922527 crossed_by_u<=1e-3=False
+D5 knot length 22 onset: q=1.2473165708008 u=0.12373029 crossed_by_u<=1e-3=False
+D5 knot length 19 onset: q=1.2671261389253 u=0.14157709 crossed_by_u<=1e-3=False
+D5 knot length 16 onset: q=1.2922752515015 u=0.16423439 crossed_by_u<=1e-3=False
+D5 knot length 13 onset: q=1.325570849607 u=0.194231 crossed_by_u<=1e-3=False
+D5 knot length 2 onset: q=1.3722986212605 u=0.2363289 crossed_by_u<=1e-3=False
+D5 knot length 10 onset: q=1.3722986212605 u=0.2363289 crossed_by_u<=1e-3=False
+D5 knot length 7 onset: q=1.4435240290593 u=0.30049718 crossed_by_u<=1e-3=False
+D5 q_D: q=1.4937453857085 u=0.34574251 crossed_by_u<=1e-3=False
+D5 q_N: q=1.5154637121642 u=0.36530895 crossed_by_u<=1e-3=False
+D5 knot length 4 onset: q=1.561250521862 u=0.40655912 crossed_by_u<=1e-3=False
+D5 phi: q=1.6180339887499 u=0.45771639 crossed_by_u<=1e-3=False

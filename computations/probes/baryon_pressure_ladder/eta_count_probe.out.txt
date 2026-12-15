@@ -1,0 +1,57 @@
+check 1.05: tr V = -1.00952947846, -1-h^2 = -1.00952947846
+check q0(proton): tr V = -1.04370620853, -1-h^2 = -1.04370620853
+check 1.3: tr V = -1.28171597633, -1-h^2 = -1.28171597633
+check q_N: tr V = -1.73205080757, -1-h^2 = -1.73205080757
+check phi: tr V = -2.0, -1-h^2 = -2.0
+S1 1.05 l=1: words=3 pure=0 feasible_pure=0 undecided=0 F=0.0 rate=inf
+S1 1.05 l=2: words=9 pure=2 feasible_pure=2 undecided=0 F=0.22222 rate=0.752
+S1 1.05 l=3: words=27 pure=4 feasible_pure=4 undecided=0 F=0.14815 rate=0.6365
+S1 1.05 l=4: words=81 pure=14 feasible_pure=14 undecided=0 F=0.17284 rate=0.4388
+S1 1.05 l=5: words=243 pure=40 feasible_pure=40 undecided=0 F=0.16461 rate=0.3608
+S1 1.05 l=6: words=729 pure=122 feasible_pure=122 undecided=0 F=0.16735 rate=0.2979
+S1 1.05 l=7: words=2187 pure=364 feasible_pure=364 undecided=0 F=0.16644 rate=0.2562
+S1 1.05 l=8: words=6561 pure=1094 feasible_pure=1094 undecided=0 F=0.16674 rate=0.2239
+S1 1.05 l=9: words=19683 pure=3280 feasible_pure=3280 undecided=0 F=0.16664 rate=0.1991
+S1 q0(proton) l=1: words=3 pure=0 feasible_pure=0 undecided=0 F=0.0 rate=inf
+S1 q0(proton) l=2: words=9 pure=2 feasible_pure=2 undecided=0 F=0.22222 rate=0.752
+S1 q0(proton) l=3: words=27 pure=4 feasible_pure=4 undecided=0 F=0.14815 rate=0.6365
+S1 q0(proton) l=4: words=81 pure=14 feasible_pure=14 undecided=0 F=0.17284 rate=0.4388
+S1 q0(proton) l=5: words=243 pure=40 feasible_pure=40 undecided=0 F=0.16461 rate=0.3608
+S1 q0(proton) l=6: words=729 pure=122 feasible_pure=122 undecided=0 F=0.16735 rate=0.2979
+S1 q0(proton) l=7: words=2187 pure=364 feasible_pure=364 undecided=0 F=0.16644 rate=0.2562
+S1 q0(proton) l=8: words=6561 pure=1094 feasible_pure=1094 undecided=0 F=0.16674 rate=0.2239
+S1 q0(proton) l=9: words=19683 pure=3280 feasible_pure=3280 undecided=0 F=0.16664 rate=0.1991
+S1 q0(proton) l=10: words=59049 pure=9842 feasible_pure=9842 undecided=0 F=0.16668 rate=0.1792
+S1 1.3 l=1: words=3 pure=0 feasible_pure=0 undecided=0 F=0.0 rate=inf
+S1 1.3 l=2: words=9 pure=2 feasible_pure=2 undecided=0 F=0.22222 rate=0.752
+S1 1.3 l=3: words=27 pure=4 feasible_pure=4 undecided=0 F=0.14815 rate=0.6365
+S1 1.3 l=4: words=81 pure=14 feasible_pure=14 undecided=0 F=0.17284 rate=0.4388
+S1 1.3 l=5: words=243 pure=40 feasible_pure=40 undecided=0 F=0.16461 rate=0.3608
+S1 1.3 l=6: words=729 pure=122 feasible_pure=122 undecided=0 F=0.16735 rate=0.2979
+S1 1.3 l=7: words=2187 pure=364 feasible_pure=364 undecided=0 F=0.16644 rate=0.2562
+S1 1.3 l=8: words=6561 pure=1094 feasible_pure=1094 undecided=0 F=0.16674 rate=0.2239
+S1 1.3 l=9: words=19683 pure=3280 feasible_pure=3277 undecided=0 F=0.16649 rate=0.1992
+S1 q_N l=1: words=3 pure=0 feasible_pure=0 undecided=0 F=0.0 rate=inf
+S1 q_N l=2: words=9 pure=2 feasible_pure=2 undecided=0 F=0.22222 rate=0.752
+S1 q_N l=3: words=27 pure=4 feasible_pure=3 undecided=1 F=0.11111 rate=0.7324
+S1 q_N l=4: words=81 pure=14 feasible_pure=14 undecided=0 F=0.17284 rate=0.4388
+S1 q_N l=5: words=243 pure=40 feasible_pure=35 undecided=0 F=0.14403 rate=0.3875
+S1 q_N l=6: words=729 pure=122 feasible_pure=109 undecided=0 F=0.14952 rate=0.3167
+S1 q_N l=7: words=2187 pure=364 feasible_pure=308 undecided=7 F=0.14083 rate=0.28
+S1 q_N l=8: words=6561 pure=1094 feasible_pure=894 undecided=56 F=0.13626 rate=0.2491
+S1 q_N l=9: words=19683 pure=3280 feasible_pure=2556 undecided=217 F=0.12986 rate=0.2268
+S1 phi l=1: words=3 pure=0 feasible_pure=0 undecided=0 F=0.0 rate=inf
+S1 phi l=2: words=9 pure=2 feasible_pure=2 undecided=0 F=0.22222 rate=0.752
+S1 phi l=3: words=27 pure=4 feasible_pure=3 undecided=0 F=0.11111 rate=0.7324
+S1 phi l=4: words=81 pure=14 feasible_pure=14 undecided=0 F=0.17284 rate=0.4388
+S1 phi l=5: words=243 pure=40 feasible_pure=35 undecided=0 F=0.14403 rate=0.3875
+S1 phi l=6: words=729 pure=122 feasible_pure=110 undecided=0 F=0.15089 rate=0.3152
+S1 phi l=7: words=2187 pure=364 feasible_pure=308 undecided=0 F=0.14083 rate=0.28
+S1 phi l=8: words=6561 pure=1094 feasible_pure=902 undecided=0 F=0.13748 rate=0.248
+S1 phi l=9: words=19683 pure=3280 feasible_pure=2574 undecided=0 F=0.13077 rate=0.226
+S2 1.05: fraction of V^k (k<= 300) that are confined baryon multiples = 95/300 = 0.31667
+S2 q0(proton): fraction of V^k (k<= 300) that are confined baryon multiples = 59/300 = 0.19667
+S2 1.3: fraction of V^k (k<= 300) that are confined baryon multiples = 51/300 = 0.17
+S2 q_N: fraction of V^k (k<= 300) that are confined baryon multiples = 50/300 = 0.16667
+S2 phi: fraction of V^k (k<= 300) that are confined baryon multiples = 50/300 = 0.16667
+S3 hits within factor 2 of 6.1e-10 among 12 constants x n<=80: 10: hbar_q^9=9.2e-10, 1/3^19=8.6e-10, 1/2^30=9.31e-10, 1/2^31=4.66e-10, 1/phi^43=1.03e-9, 1/phi^44=6.38e-10, 1/phi^45=3.94e-10, 1/phi^2^22=6.38e-10, 1/e^21=7.58e-10, 1/[3]_q^19=6.54e-10
