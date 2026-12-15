@@ -301,3 +301,43 @@ site-sum Coulomb now exposes. The asymmetry residual (+1.66 in (N−Z)²/A) and 
 the same gap seen from two sides: the potential half needs about +2.9 MeV, roughly x₀ ≈ 0.11 in the exchange mixture.
 For orientation only: large N_c puts SU(4) breaking at O(1/N_c²) ≈ 0.11, which is a power count with an unknown O(1)
 coefficient, not a derivation.
+
+## 14. D3: Q_α by term (addendum 8)
+
+Witnesses: the `D3` blocks of `score-{P,W,WX,WXL}.json`. Medians over parents with A ≥ 100, Q_AME > 0, and the
+daughter in AME (216 / 557 / 345 decays by band).
+
+| Arm | ⁴He model B (AME 28.296) | r_α median, MeV: 100–150 / 151–208 / > 208 | \|r_α\|/Q median |
+|---|---|---|---|
+| P | 29.103 (+0.81) | −0.37 / −0.98 / +0.02 | 33 / 25 / 9 % |
+| W | 29.103 (+0.81) | −1.59 / −2.28 / −1.42 | 105 / 60 / 24 % |
+| WX | 30.085 (+1.79) | +2.48 / +2.48 / +3.81 | 158 / 58 / 54 % |
+| WXL | 30.085 (+1.79) | +2.48 / +2.49 / +3.82 | 158 / 58 / 54 % |
+
+Change in the median parts of Q (daughter minus parent), MeV, by band:
+
+| Step | Volume | Surface | Coulomb | ⁴He | Total Δr |
+|---|---|---|---|---|---|
+| P → W | −2.48 | +1.27 / +1.15 / +1.07 | 0 | 0 | −1.22 / −1.30 / −1.44 |
+| W → WX | 0 | 0 | +2.84 / +3.83 / +4.28 | +0.98 | +4.07 / +4.76 / +5.23 |
+
+| Prediction | Outcome |
+|---|---|
+| P → W shifts Q by about −1.4 MeV at A = 208, from volume and surface | **held**: −1.41 (volume + surface, > 208 band) |
+| The W − P change is ≥ 80 % volume + surface + ⁴He | **held**: about 100 % |
+| The W → WX Coulomb change is under a third of the P → W change | **failed**: it is 3–4 times larger, with the opposite sign |
+
+**What this says.**
+* The derived volume and surface lower Q_α by 1.2–1.4 MeV. The site-sum Coulomb raises it by 2.8–4.3 MeV, and ⁴He's
+  model binding gains another 1.0 MeV. The net overshoot is +2.5 to +3.8 MeV.
+* So Q_α's loss in WX is mainly the Coulomb difference between parent and daughter, and the light-cluster binding of
+  ⁴He (+1.79 MeV over AME). It is not the symmetry term, whose part is unchanged.
+* This is the opposite of what the isobar steps ask. Along isobars (D2), the site-sum Coulomb is right and the
+  symmetry is too weak. Along the α line, the site-sum Coulomb's change of E_C with (Z, A) is about 3 MeV too large.
+  A Coulomb energy cannot satisfy both unless its A-dependence at fixed Z/A differs from the site sum's. Where the
+  charges sit (charge radius against r_p, §1 of `coulomb_fcc_site_radii`) is the place to look.
+* ⁴He is a separate light-sector term: its model binding error enters every Q_α at once.
+
+**Note from route B (parallel thread, PR #14995).** The exact whole-nucleus Fermi-sea state with the contact force
+gives the potential symmetry half as exactly D²/A at c = V₀/3 = 12.999 MeV, identical to L1. With that shape, the
+WX step residual grows to −1.52 / −1.73 / −2.56 MeV, so the stiffness still needed rises to about 1.5–2.6 MeV per step.

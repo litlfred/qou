@@ -213,5 +213,34 @@ for b, (lo, hi) in bands.items():
     d2["step_residual"][b] = {"median": median(rs), "n_steps": len(rs)}
     d2["step_parts"][b] = {k: median(v) for k, v in parts.items()}
 out["D2"] = d2
+# Addendum 8 (D3): Q_alpha by term, A >= 100 parents with an AME daughter and Q_AME > 0. Diagnostic only.
+bame = {(z, n): mp.mpf(str(e["binding_energy_per_A_keV"])) * (z + n) / 1000 for (z, n), e in ame.items()
+        if not e.get("binding_energy_per_A_estimated") and e.get("binding_energy_per_A_keV") is not None}
+qbands = {"100-150": (100, 150), "151-208": (151, 208), ">208": (209, 999)}
+he = (2, 2)
+d3 = {"r_alpha": {}, "rel_abs": {}, "parts": {}, "B_he4_model": H["bmap"][he], "B_he4_ame": bame.get(he)}
+for b, (lo, hi) in qbands.items():
+    rr, rel, parts = [], [], defaultdict(list)
+    for (z, n), be in bame.items():
+        a = z + n
+        dz = (z - 2, n - 2)
+        if not (lo <= a <= hi) or dz not in bame or dz not in H["parts"] or (z, n) not in H["parts"]:
+            continue
+        q_ame = bame[dz] + bame[he] - be
+        if q_ame <= 0:
+            continue
+        q_m = H["bmap"][dz] + H["bmap"][he] - H["bmap"][(z, n)]
+        rr.append(q_m - q_ame)
+        rel.append(abs(q_m - q_ame) / q_ame)
+        pp, pd = H["parts"][(z, n)], H["parts"][dz]
+        for t in TERMS:
+            parts[t].append(mp.mpf(pd[t]) - mp.mpf(pp[t]))
+        parts["he4_model_binding"].append(H["bmap"][he])
+    if not rr:
+        continue
+    d3["r_alpha"][b] = {"median": median(rr), "n": len(rr)}
+    d3["rel_abs"][b] = median(rel)
+    d3["parts"][b] = {k: median(v) for k, v in parts.items()}
+out["D3"] = d3
 (HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 20)) + "\n")
 print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=lambda v: mp.nstr(v, 10)))
