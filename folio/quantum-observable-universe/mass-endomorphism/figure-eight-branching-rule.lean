@@ -14,7 +14,9 @@
   irreps of H_3. This file computes those three characters (the 2-dimensional
   one from explicit seminormal matrices, checked to satisfy the Hecke and braid
   relations) and assembles the formula. The branching rule itself enters as
-  the hypothesis `hbranch`.
+  the hypothesis `hbranch`; for the seminormal representation it is proved
+  (`figure_eight_hbranch_seminormal`, last section). That section indexes the
+  generators from 1, so `σ₁σ₂⁻¹` there is the word `σ₀σ₁⁻¹` here.
 
   Ref: [hoefsmit1974] Hoefsmit, PhD thesis, UBC 1974.
        [leitner2026] §5.11, prop:figure-eight-branching-rule
@@ -243,8 +245,9 @@ theorem skewSYTCount_eq_skewCount (mu lam : List ℕ) (hmu : mu.Pairwise (· ≥
   rw [dif_pos ⟨hmu, hlam⟩]
 
 /-- **`hbranch` holds for the seminormal representation.** Over a field with `q ≠ 0` and
-`q⁴ ≠ 1`, for every partition `λ` of at least three, the trace of `(σ₁σ₂⁻¹)²` in Hoefsmit's
-seminormal representation `ρ_λ` is the branching sum over `μ ⊢ 3` of `f^{λ/μ}` times the
+`q⁴ ≠ 1`, for every partition `λ` of at least three, the trace of `(σ₁σ₂⁻¹)²` under
+Hoefsmit's seminormal formulas `ρ_λ` for `σ₁, σ₂` (a representation of `H₃` under these
+hypotheses, and of `H_n` for generic `q`) is the branching sum over `μ ⊢ 3` of `f^{λ/μ}` times the
 character of the word in `ρ_μ`. The proof sorts the standard tableaux of shape `λ` by where
 `1, 2, 3` sit (`Fig8SeminormalTrace.fig8Trace_eq`) and counts each class by corner recursion
 (`Fig8ClassCount.fig8Trace_ofRowLens`). -/

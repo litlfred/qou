@@ -443,7 +443,8 @@ three, over a commutative ring with `q` and `1 - q⁴` units,
 
 `tr ρ_λ((σ₁σ₂⁻¹)²) = f^{λ/(3)} + f^{λ/(1,1,1)} + f^{λ/(2,1)}·(-1 + 2h² + h⁴)`,
 
-`h = q - q⁻¹`, where `ρ_λ` is Hoefsmit's seminormal representation and `f^{λ/ν}` is the
+`h = q - q⁻¹`, where `ρ_λ` is given by Hoefsmit's seminormal formulas for `σ₁, σ₂` (a
+representation of `H₃` under these hypotheses, and of `H_n` for generic `q`) and `f^{λ/ν}` is the
 corner-recursion count of standard tableaux of skew shape `λ/ν`. No branching hypothesis. -/
 theorem fig8Trace_ofRowLens {K : Type*} [CommRing K] {q : K} (hq : IsUnit q)
     (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ (YoungDiagram.ofRowLens lam hlam).cells.card) :
