@@ -7,7 +7,7 @@ The symbol register above is the primary notation index. Notation that a chapter
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Introduction](#chap:introduction) |
+| Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | [Introduction](#chap:introduction) |
 
 ### Volume I: Quantum Universes and their Models
 

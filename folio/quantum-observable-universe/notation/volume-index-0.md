@@ -14,4 +14,4 @@ This volume covers [Introduction](#chap:introduction), [Author's Note](#chap:aut
 
 | Notation | Where | Chapter |
 |----------|-------|---------|
-| Physics notation and partially applied slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | Introduction |
+| Physics notation and bra–ket slot operators | [prose:intro-physics-notation-translation](#prose:intro-physics-notation-translation) | Introduction |
