@@ -6,7 +6,7 @@ $$
 
 *Then:*
 
-1. ***Levels.*** *$\mathcal{E}_n(r_n) = E_n$, that is $4\tau n^2 E_n = -\kappa^2$, and $n^2 E_n = E_1$.*
+1. ***Levels.*** *$\mathcal{E}_n(r_n) = E_n$; in cleared form $4\tau n^2 E_n = -\kappa^2$; and $n^2 E_n = E_1$.*
 2. ***Radii.*** *$\kappa\, r_n = 2\tau n^2$ and $r_n = n^2 r_1$.*
 3. ***Virial relation.*** *With the kinetic part $T_n = \tau n^2/r_n^2$ and the potential part $V_n = -\kappa/r_n$ at the minimiser, $2T_n + V_n = 0$, $E_n = -T_n$ and $2E_n = V_n$.*
 4. ***Rydberg formula.*** *For $m, n \ge 1$ both units, $4\tau m^2 n^2 (E_m - E_n) = \kappa^2 (m^2 - n^2)$.*
