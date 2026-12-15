@@ -32,3 +32,25 @@ Lean: `tr_close_cycle`, `tr_double_bond`, `close_cycle_defect_ne_zero_corpus`.
 On the trace reading, "degree independence" is a theorem on forests and false on cycles.
 The scored row's share is a classical budget weight, not a trace factor, so nothing here
 decides s = 1/2 versus s = 1/4; that is the port-budget clash (`PortBudgetClash.lean`).
+
+## Amendment 1 results: cycles of length k = 3, 4, 5 (`probe_cycles.out.txt`)
+
+- P-D holds: the double bond D_k has ratio − z = −(z − q)(qz + 1)/(qz) for k = 3, 4, 5.
+- P-C holds: every C_k defect is nonzero and divisible by (z − q)(qz + 1). The exact pattern is
+
+      ratio − z = −(z − q)(z + q⁻¹)/z · (z̄/z)^(k−2),  z̄ = z − (q − q⁻¹),
+
+  since (qz − q² + 1)/(qz) = z̄/z.
+- Exploratory: at the corpus value, z̄/z = q⁻⁴ exactly, so each extra edge of the cycle
+  multiplies the relative defect by q⁻⁴ (at the test point q = 2: 21/64, 21/1024, 21/16384,
+  21/262144 for D and k = 3, 4, 5). For q > 1 it shrinks geometrically; for q < 1 it grows;
+  at q = 1 it is constant.
+
+Lean, for every cycle length on any Markov trace of a braided tower:
+`QOU.Nuclear.BondShareCycleLength.tr_close_cycle_length`
+(tr(P·C) − z·tr(P) = z̄^t (1 + hz − z²) for a cycle of length t + 2) and
+`corpus_zinv_ratio` (q⁴ z̄ = z at (q² + 1)z = q³).
+
+Bearing on the conjecture: the FCC network's shortest cycles are triangles (k = 3), whose
+defect is the largest, so the geometric decay with length does not rescue bulk degree
+independence. It does say which bonds break it most: the bonds in the smallest cycles.
