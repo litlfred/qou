@@ -547,6 +547,35 @@
       ]
     },
     {
+      "ref": "sim:q-parallel-transport",
+      "title": "Parallel transport round the triangle of $V$",
+      "page": "simulators/q_parallel_transport.html",
+      "block": "folio/quantum-observable-universe/quantum-observable-universes/q-parallel-transport-sim.ts",
+      "uses": [
+        "prop:pion-half-figure-eight",
+        "ex:q-connection"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Holonomy at $q = 1, 6/5, 4/3, 3/2$",
+          "params": {
+            "qs": "1,6/5,4/3,3/2"
+          }
+        }
+      ],
+      "url": "simulators/q_parallel_transport.html?qs=1%2C6%2F5%2C4%2F3%2C3%2F2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_parallel_transport/q_parallel_transport.py"
+      ]
+    },
+    {
       "ref": "sim:quantum-brings-surface",
       "title": "Quantum Bring's Surface Simulator",
       "page": "simulators/quantum_brings_surface.html",
