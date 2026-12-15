@@ -2,7 +2,7 @@
 # qou-8zve
 $schema: bean/1.0.0
 title: 'SM gap (ledger C9): W36 witness precision metadata and provenance hash disagree'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
@@ -36,3 +36,7 @@ PR 14055 §7 C9. Epic qou-4iop, milestone qou-htfv.
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: witness. Verdict: open; card W (producer re-runs move digits). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-15 — merged in PR #14880
+
+https://github.com/litlfred/qou/pull/14880 (issue #14879). WitnessBuilder now records the live working precision and declared output precision. W36 was re-run with no data change, its precisionMetadata reads 95/85, and ACCURACY.md was regenerated.
