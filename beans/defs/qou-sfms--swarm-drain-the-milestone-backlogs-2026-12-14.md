@@ -179,3 +179,4 @@ LG-1..LG-8 (qou-lg01..08) and epic qou-lg99 closed on owner tap: re-measured on 
 
 ## 2026-12-15 12:50Z — knot-theory infra lane (13 beans), thread "Build knot-theory Lean layer"
 Closed: qou-7lyl (its last stage #14230 had merged). PR #14656 (issue #14655): HOMFLY on braid classes from the Ocneanu trace, generic over braided Markov traces; advances qou-e6db (step 3 done, step 4 MFW wiring open), qou-dyij, 60iz. Handed to the merge steward. Next per owner card: mp3m / hkmt+bwrt / 963q+40n1. Not started: bwse, bwsc (cited/open research), qou-3exy (umbrella), qou-72du (locator checks).
+2026-12-15 lane riemann-surfaces-bring: qou-a56g (b) orbit-stabiliser/Burnside counts proved, PR #14662 to the merge steward.
