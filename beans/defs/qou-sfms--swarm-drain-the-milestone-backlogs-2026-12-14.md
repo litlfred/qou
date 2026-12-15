@@ -281,3 +281,10 @@ Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjud
 - 2026-12-15 17:45Z (thread "Drain figure and chore backlogs", round 3): R3-A binding 33 re-checked, qou-tcl2 completed (64c1332e1ca6), ranked handoff to 5 binding threads; R3-B keystone 14 re-checked, none answered, routed to resurgence + Bring threads; R3-C drains: px38 retired in PR #14869, 6 beans re-measured (q0dr 329→5 stale), 27 not re-measured. Files: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/{binding-handoff,keystone-handoff,drains-report}.md
 
 - 2026-12-15 (riemann-surfaces-bring lane): #14806 and #14822 merged; #14893 (S₅-symmetric locus) sent to the merge steward at head 80e4339.
+
+- 2026-12-15 16:28Z (slice 04, carriers thread, relayed by manager), PR #14904 with the steward:
+  ## 2026-12-15 update (vacuous Lean fix)
+  - qou-hqpv: Lean ref repointed to proved sum_dim_weight_eq_one. Statement-vs-Lean gap noted in the block. PR #14904 is with the steward.
+  - qou-lby1: Lean ref repointed to new proved yLambdaRecipe_eq_ocneanuWeight. PR #14904.
+  - qou-vs34: Lean ref repointed to new proved macdonald_hook_telescope_lattice. It covers the lattice X=Q^r; generic X stays cited. PR #14904.
+  - The 8 with no Lean: owner said "add the large marhlib". Next is the general-n Hecke normal form for qou-4r3o/qou-dme6.
