@@ -2421,6 +2421,7 @@ import QOU.Observations.RydbergPressureGreen
 import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
+import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SubstrateParameterLocality
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Observations.VolumeOrderRule
