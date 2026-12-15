@@ -60,6 +60,9 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "finalSteps": [
+            "site:deploy-exclude"
+          ],
           "links": "report",
           "coverage": "report",
           "keep": [
