@@ -26,3 +26,5 @@ Field-level consumers (QuantumGLHWDim, QuantumGLHWSpechtId, QuantumGLGenericFiel
 - QuantumGLWeightsRing.lean has 0 Matrix tokens and the strangler matrix-use ratchet drains by 2 with no other crossing.
 - New Module.End files have 0 Matrix tokens, no new axioms, lean-verify sorry-free.
 - No paper statement changes (Lean only); any change found to be needed goes on an owner card first.
+
+2026-12-15 owner card (thread "Build Hecke cell modules through Wenzl"): "Port after the Specht link". Start this after S^λ ≅ seminormal Specht lands.
