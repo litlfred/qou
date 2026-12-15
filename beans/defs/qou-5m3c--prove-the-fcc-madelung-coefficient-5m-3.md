@@ -10,7 +10,7 @@ tags:
     - coulomb
     - number-theory
 created_at: 2026-12-15T14:45:00Z
-updated_at: 2026-12-15T17:30:00Z
+updated_at: 2026-12-15T20:30:00Z
 ---
 
 Owner card 2026-12-15 14:37Z: "Full proof with van der Corput". Goal: in Lean,
@@ -36,7 +36,10 @@ Progress 2026-12-15:
   radial_little_o: sum over FCC of (R - |a|)_+ = pi R^4/6 + o(R^2); radial_bound gives
   (18 delta + 66 eta + 33/(H+1)) R^2 + 1960 (H+1) eta^-3 R^(3/2) + O(R). Step C's sum is the ring identity
   QOU/Core/FccRadialFaulhaber.lean. Standard axioms only.
-- Next: angular part E(sigma) = o(A), energy bookkeeping, intrinsic M, assembly.
+- Assembly proved under one premise (commit 38b5d225483): fccBall_madelung, |S_A - (6/5)A^2/rho + c A| <= eps A,
+  c = Epair(iota 0) + sum' (Epair(iota w) - 1/|iota w|) + pi/2, given class FccBallSurfaceEnergySmall
+  (surface self-energy o(A)). 13 one-theorem modules under Radial/ and FccMadelung/; standard axioms.
+- Next: discharge the premise, tracked in qou-5m3s.
 
 ## Done when
 The expansion with o(A) is proved in Lean, sorry-free, no measured input, and the block's note states it.
