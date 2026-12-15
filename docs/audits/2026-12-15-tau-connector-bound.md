@@ -78,3 +78,13 @@ power at q0) or of the twist at much larger degree. Neither is derived; no candi
   rules. prop:generation-twist-trace explains why: a linear trace weight changes by a factor tending
   to q² per generation. A per-generation factor ≈ 16.8 would need the generation to enter through a
   different scale per generation (e.g. a factor ≈ 1/ħ ≈ 10), which would have to be derived.
+
+## Exact volumes of the generation connectors (SnapPy census, punctured-torus bundles `b++<word>`)
+| connector | word | census | volume |
+|---|---|---|---|
+| μ e⁻¹ | LR | m004 (4₁) | 2.029883 |
+| (R²L) | LLR | m009 | 2.666745 |
+| τ e⁻¹ | LLLR | m023 | 2.989120 |
+| generation 4 | L⁵R | s000 | 3.296902 |
+So under the volume rule m_τ/m_μ = 2.98912/2.02988 = 1.473 exactly-up-to-census (bound was 2).
+Volumes grow sublinearly in the word length, which strengthens the negative.
