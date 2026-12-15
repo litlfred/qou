@@ -240,3 +240,5 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 - 2026-12-15 14:00Z muon-q0 lane: PRs #14700, #14742, #14744, #14754 with the steward (27 producers moved to the proton pin, no verdict changed). Detail on qou-1c4y.
 - 2026-12-15T14:45Z figures batch follow-up (thread "Draw the nine paper figures"): owner chose A on all three theme cards. Completed 6s8k, th6g, vnqx with evidence; Lean-gap ranking handed to the manager; docs PR #14750 (4x8r) with the steward; literature notes on hy54 and t7az; Lean PR for 1gkf + js8z (owner card "Do P1 and P2 as one Lean PR") being compiled.
 - 2026-12-15 lane 1 (riemann-surfaces-bring, thread cmsg_01H9cBvdoT3vcjHkS7QAyTqgD3bPEeWtTiwYXjM4ta9Aro): further PRs to merge steward: #14709 (a56g item a, S5 code model + class distributions), #14726 (2eum step 1, Siegel over Module.End per owner card), #14757 (mq3p step 2, hyperelliptic one-point RR). All strangler clean, KG PASS.
+
+- 2026-12-15 Hecke core (thread "Build Hecke cell modules through Wenzl"): step 1 cell modules → PR #14784 (issue #14782), handed to merge steward. Starting step 2 (highest weight).

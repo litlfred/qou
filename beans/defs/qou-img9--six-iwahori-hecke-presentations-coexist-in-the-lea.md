@@ -293,3 +293,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15: PR #14505 adds Sl3AltIwahori.toIwahoriSq, an explicit AlgEquiv between the skein presentation Hecke R q qi n (σ² = (q−qi)σ + q·qi) and IwahoriHecke R (qi²) n (T² = (Q−1)T + Q), σ ↦ −q·T, over any CommRing with q·qi = 1. One more cheap isomorphism for the consolidation map.
 
 2026-12-15: migration plan on draft PR #14616 (issue #14614), measured on main 088284e8f4. C (SchurWeyl.Hecke) has 255 consumers and B (Hecke.IwahoriHecke) has 78. B carries the Murphy basis, so it is ported by transport. D and HeckeTwBasis.Hecke have 0 consumers. Session https://claude.ai/code/session_01Qmmkt88rCRVW6cTqNPcmjv
+
+
+2026-12-15 thread "Build Hecke cell modules through Wenzl": plan §7 step 1 done on PR #14784 (issue #14782). BraidKnotOctonion/MurphyCellular.lean: cellular rule (Mathas 3.20) left and right, H^{>λ} = span of Murphy basis vectors above λ, cell module S^λ ⊂ H/H^{>λ} with a K-basis indexed by standard tableaux; MurphyCellularCanonical.lean transports the rule and ideal to A and C. Ring-first, no new axioms, ratchet clean, KG PASS. Next: highest weight, Schur–Weyl, Wenzl.
