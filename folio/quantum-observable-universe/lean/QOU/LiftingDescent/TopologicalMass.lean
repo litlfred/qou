@@ -117,15 +117,9 @@ structure TopologicalMassDecomposition (M : Type*) where
   -- Ref: [leitner2026] §4-torsion
   transient_supported_on_boundary : ∀ (i : Fin numBlowups), ∃ p : M, p ∈ bb.boundary
 
-/-- Not derived here: this returns the structure field
-    `TopologicalMassDecomposition.decomposition` as it is, so the content
-    is carried by that structure argument. A derivation is pending (§3b
-    placeholder). -/
-theorem topological_mass_decomposition {M : Type*}
-    (tmd : TopologicalMassDecomposition M) :
-    tmd.totalMass = tmd.baselineHolonomy +
-      (Finset.univ.sum fun i => tmd.exceptionalContribution i) :=
-  tmd.decomposition
+-- `topological_mass_decomposition` restated the hypothesis `TopologicalMassDecomposition.decomposition` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `TopologicalMassDecomposition.decomposition`.
 
 /-- The total mass is bounded below by the baseline holonomy. -/
 theorem mass_ge_baseline {M : Type*}

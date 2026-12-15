@@ -235,36 +235,9 @@ theorem categorical_irreducible {C : Type u} [CategoryTheory.Category.{v} C]
   haveI := h.form_mono
   exact ⟨fun s t => (CategoryTheory.cancel_mono _).mp (h.form_indistinguishes s t)⟩
 
-/-- **Proposition (Categorical self-duality).**
-    LaTeX: `\label{prop:categorical-self-duality}`
-
-    Any `CategoricalInstanton` is self-dual by construction: self-duality
-    is encoded as the `self_dual` field of the structure.  This is a
-    structural accessor theorem and derives nothing.
-
-    The pointer this docstring carried until 2026-09-07 — "for the
-    derivation of self-duality from the variational principle see
-    `variational_einstein`" — went to the wrong place.
-    That name stated `ca.gravity = einsteinTensor + stressTensor`, the
-    Einstein equation, as a projection of `HasCategoricalEOM.einstein`
-    (retired 2026-12-15; the field itself is the hypothesis), and
-    `variational_yang_mills` stated the gauge equation of motion.  Neither is the self-duality step.
-
-    The derivation the block claims — that every critical point of the
-    categorical Yang-Mills functional is an instanton — is the Bogomolny
-    decomposition, and it lives in the manuscript proof
-    `prf:categorical-self-duality`, not in Lean.  Formalising it needs the
-    dagger-category decomposition `∫(F* · F) = 2∫(F⁻* · F⁻) + ∫(F ∧_q F)`
-    and the topological invariance of the second term; the structure here
-    carries no variational data at all, so the implication cannot be
-    stated against it. -/
--- Ref: [leitner2026] §1-quantum-observable-universe
-theorem categorical_self_duality {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C]
-    (fh : @FrobeniusHopfData C _ _ _)
-    (inst : @CategoricalInstanton C _ _ _ fh) :
-    inst.hodge.IsSelfDual inst.curvature :=
-  inst.self_dual
+-- `categorical_self_duality` restated the hypothesis `CategoricalInstanton.self_dual` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `CategoricalInstanton.self_dual`.
 
 /-- **Classical limit of d_q².**
     LaTeX: `\label{prop:categorical-dq-squared}`
