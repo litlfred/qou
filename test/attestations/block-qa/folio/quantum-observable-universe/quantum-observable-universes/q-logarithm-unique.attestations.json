@@ -213,6 +213,24 @@
         "severity": "major",
         "evidence": "lean/QOU/Core/QAnalysis.lean:123-127: primitive_left : (coprod log_q).1 = log_q; primitive_right : (coprod log_q).2 = log_q; counit_eq_zero : counit log_q = 0 — exactly the antecedents of prim_rigid (QAnalysisUniqueness.lean:89-90), so prim_rigid l1.log_q ... : l1.log_q = 0.",
         "notes": "Lean QOU.QLogarithm.unique_of_prim_rigid mirrors the md wording, but prim_rigid is self-assuming: log_q itself satisfies (coprod log_q).1 = log_q, .2 = log_q and counit log_q = 0 (structure fields), so prim_rigid forces l1.log_q = 0 = l2.log_q directly; the conclusion is degenerate. Also 'primitive' is encoded as coprod x = (x, x) (a diagonal/grouplike shape), not Δx = x⊗1 + 1⊗x (Class D/C drift). Proposed fix: model primitivity as Δx = x⊗1+1⊗x in a real bialgebra, state rigidity on the D_q-fixed graded piece with a normalisation that log_q does not trivially meet, or restate as conjecture with a bean."
+      },
+      {
+        "field_hash": {
+          "md": "9eb7429006a5",
+          "ts": "de7b8c558e9c",
+          "lean": "0896ba62164f"
+        },
+        "result": "pass",
+        "notes": "eq_of_series_eq states injectivity of the series sum c_n p^n (c_1=1) on elements with no degree-0 part, which is the .md's general claim; GradedCompletion (ext + Cauchy product rule) is a faithful model of prod_d H_d and primitivity enters only as pi_0 p=0, as the .md says. seriesComponent truncates at n<=d (justified in prose, not in Lean, as p^n starts in degree n); narrative mirrors pi_pow_congr, pi_zero_pow, pi_pow_eq_of_lt and the strong induction.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -986,6 +1004,26 @@
         "reviewed_sha": "b361aaa45382d8054712719f1e2a1290c382a216",
         "evidence": "Read the block aloud-style for noun-heavy chains that stall. Block is one-sentence uniqueness proposition; sentences are speakable.",
         "notes": "No fix needed."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "9eb7429006a5",
+          "ts": "de7b8c558e9c",
+          "lean": "0896ba62164f"
+        },
+        "result": "pass",
+        "notes": "Compiles with no sorry (standard axioms); powerSeriesGradedCompletion shows the structure is inhabited by R[[X]], so the hypotheses are not vacuous; the proof is a genuine degree induction.",
+        "reviewed_at": "2026-12-15T02:10:59.000Z",
+        "reviewed_sha": "54ee932621e3177da534edda9927a5c66f362d29",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:batch-c-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }
