@@ -37,3 +37,6 @@ The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.
 ## Round-3 note 2026-12-15
 
 Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
+
+## R3-A handoff 2026-12-15
+Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
