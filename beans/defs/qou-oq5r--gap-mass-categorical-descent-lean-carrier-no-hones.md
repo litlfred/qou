@@ -2,13 +2,13 @@
 # qou-oq5r
 $schema: bean/1.0.0
 title: 'GAP: mass_categorical_descent Lean carrier — no honest conditional fix exists. Flat B = B_desc + B_trans is refutable (qou-octr) and has NO upstream sub-hypotheses in the corpus: any conditional class collapses into a self-assuming projection (forbidden, §3b-cond item 5); a residual-split (B_res field + residual_vanishes) is the defined-residual laundering pattern. Honest dispositions: (a) demote prop:mass-categorical-descent to conjecture with a content-bearing carrier class (no instance, no projection theorem, §3b-tax) — requires prop→conj re-kind + uses[] cone audit in mass-theory; or (b) real formalization: additive carrier + linear binding functional + centre/exceptional-divisor decomposition, deriving additivity — a project, not a chip. Owner input useful on (a) vs (b). Found during q-NS post-SF4 session (PR #5019).'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-14T16:14:50Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-15T05:40:00Z
 parent: qou-v2om
 ---
 
@@ -21,3 +21,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 No Lean change can close this: the bean itself says no honest conditional fix exists. It needs an owner ruling on how the carrier is stated (see the batch D grouped card).
+
+## 2026-12-15 — owner chose route (b): build the real formalisation
+Owner card tap 04:50:55Z "Build the real formalisation". Claimed by thread "Formalise the mass categorical descent". Issue #14572. Plan: (1) generic cocentre factorisation of trace readouts + derived additivity + transient = 0 iff trace — draft PR #14577 (`QOU/MassTheory/MassDescentReadout.lean`, T2, sorry-free); (2) instance on the Hecke tower / production Markov-trace atom readout; (3) restate `conj:mass-categorical-descent` on this basis (card first).
