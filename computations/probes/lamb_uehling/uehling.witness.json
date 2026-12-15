@@ -1,0 +1,21 @@
+{
+  "moment_spinor_beta": "1/5",
+  "moment_spinor_s": "1/5",
+  "slope_dispersive": "1/15",
+  "slope_feynman": "1/15",
+  "routes_agree": true,
+  "cert_S1": [
+    true,
+    "4"
+  ],
+  "cert_S2": [
+    true,
+    "1"
+  ],
+  "bracket_spinor": "-1/5",
+  "moment_scalar": "1/40",
+  "scalar_over_spinor": "1/8",
+  "bracket_scalar": "-1/40",
+  "P2_held": true,
+  "P3_held": true
+}
