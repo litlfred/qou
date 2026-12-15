@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["BRING_NBR"],"fn":["bring_graph","complete","grid"],"struct":["SlitLayout"]};

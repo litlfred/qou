@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"enum":["Cmd","SchemaKind"],"fn":["exec_legacy","main"],"struct":["Cli"]};

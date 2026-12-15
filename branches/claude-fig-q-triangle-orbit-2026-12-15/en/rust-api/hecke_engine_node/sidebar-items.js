@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["chi_lambda_braid","gram_det","gram_matrix","hecke_h","lr_coefficient","markov_z","tr_m_atomic_mpfr","trace_weights","version"]};

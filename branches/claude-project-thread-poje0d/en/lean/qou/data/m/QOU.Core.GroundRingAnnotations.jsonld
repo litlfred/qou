@@ -1,1 +1,0 @@
-{"@context":{"lean":"lean:","block":"block:","imports":{"@type":"@id"}},"@graph":[{"@id":"lean:module:QOU.Core.GroundRingAnnotations","@type":"LeanModule","name":"QOU.Core.GroundRingAnnotations","imports":["lean:module:Init","lean:module:Mathlib.Tactic.Ring"],"declarations":0,"chunks":0}]}

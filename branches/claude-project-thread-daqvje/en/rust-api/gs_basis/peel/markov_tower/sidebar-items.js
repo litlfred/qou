@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["peel_top_layer","peel_top_layer_homogeneous","peel_tower_trace","streaming_markov_trace","streaming_markov_trace_homogeneous"],"struct":["LinearFactor","StreamingHeckeAccumulator"]};

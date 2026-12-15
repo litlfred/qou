@@ -1,8 +1,0 @@
-{
-  "$schema": "qou-figure-index/v1",
-  "records": [
-    "braid-closure-electron.provenance.json",
-    "facet-split-net-depth2.provenance.json",
-    "ring-mesh-slit-steps.provenance.json"
-  ]
-}

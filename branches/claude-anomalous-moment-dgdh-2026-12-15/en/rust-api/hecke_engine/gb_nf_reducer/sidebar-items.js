@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["DENSE_PERMUTAHEDRON_MAX_STRANDS"],"enum":["BraidLetter"],"fn":["coxeter_length","lehmer_rank_1based","lehmer_unrank_1based","perm_apply_s","perm_identity","perm_to_canonical_word"],"struct":["DensePermutahedron","HeckeElement","LaurentQ"]};

@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"fn":["_force_link","main","read_input","run"],"struct":["Args","ChiTerm","FactorSpec","InputSpec","Output"]};

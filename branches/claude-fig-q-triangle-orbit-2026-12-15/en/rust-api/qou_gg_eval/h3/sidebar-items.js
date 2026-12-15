@@ -1,1 +1,0 @@
-window.SIDEBAR_ITEMS = {"constant":["H3_BASIS_NAMES"],"fn":["analyze_b3_closure","build_all_h3_rows","evaluate_h3_elem","gram_matrix_h3","gram_radical_h3","trace_weights_h3"],"struct":["H3Elem","H3EvaluatedRow","HadronA1Supplements","U1NeutralityInfo"]};
