@@ -67,6 +67,12 @@ theorem linkEdge_ne : ∀ m k : Fin 4, m ≠ k → (linkEdge m k).1 ≠ m ∧ (l
     (linkEdge m k).1 ≠ k ∧ (linkEdge m k).2 ≠ k ∧ (linkEdge m k).1 ≠ (linkEdge m k).2 := by
   decide
 
+/-- The other two edges of the link of `m`: away from the edge opposite `k`, the edge
+opposite `k''` runs from the end of that edge to `k`, or from `k` to its start. -/
+theorem linkEdge_other : ∀ m k k'' : Fin 4, k ≠ m → k'' ≠ m → k'' ≠ k →
+    linkEdge m k'' = ((linkEdge m k).2, k) ∨ linkEdge m k'' = (k, (linkEdge m k).1) := by
+  decide
+
 /-- The tile indices: a corner and the holonomy of a cusp walk from `c₀` to it. -/
 abbrev LinkIdx := {p : (Fin n × Fin 4) × SL2C // CuspReach G pair c₀ p.1 p.2}
 
@@ -140,6 +146,27 @@ theorem linkTile_cross_eq (hwf : G.WellFormed) (j : LinkIdx G pair c₀) (k : Fi
   obtain ⟨d₁, hd₁, hp₁⟩ := hpv _ h1k
   obtain ⟨d₂, hd₂, hp₂⟩ := hpv _ h2k
   rw [linkVertex_cross W g₀ j k hk _ hd₁ hp₁, linkVertex_cross W g₀ j k hk _ hd₂ hp₂]
+
+/-- **Seen from the tile across a face, the shared edge is reversed**: the edge of the
+neighbour opposite the partner face has the vertices of the old edge, in the other order. -/
+theorem linkCross_edge (hwf : G.WellFormed) (j : LinkIdx G pair c₀) (k : Fin 4)
+    (hk : k ≠ j.1.1.2)
+    (hpv : ∀ x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair j.1.1.1 k) (W (j.1.1.1, x)) =
+      d • W ((G.partner j.1.1.1 k).1, G.perm j.1.1.1 k x)) :
+    linkVertex W g₀ (linkCross j k hk) (linkEdge (linkCross j k hk).1.1.2
+        (G.partner j.1.1.1 k).2).1 = linkVertex W g₀ j (linkEdge j.1.1.2 k).2 ∧
+    linkVertex W g₀ (linkCross j k hk) (linkEdge (linkCross j k hk).1.1.2
+        (G.partner j.1.1.1 k).2).2 = linkVertex W g₀ j (linkEdge j.1.1.2 k).1 := by
+  have hwf' := hwf
+  obtain ⟨-, -, hopp, hinv, hodd⟩ := hwf'
+  have hinj : Function.Injective (G.perm j.1.1.1 k) := fun a b h => by
+    rw [← hinv j.1.1.1 k a, ← hinv j.1.1.1 k b, h]
+  have hm : (linkCross j k hk).1.1.2 = G.perm j.1.1.1 k j.1.1.2 := rfl
+  rw [hm, ← hopp, linkEdge_odd _ hinj (hodd j.1.1.1 k) j.1.1.2 k hk.symm]
+  obtain ⟨-, -, h1k, h2k, -⟩ := linkEdge_ne j.1.1.2 k hk.symm
+  obtain ⟨d₁, hd₁, hp₁⟩ := hpv _ h1k
+  obtain ⟨d₂, hd₂, hp₂⟩ := hpv _ h2k
+  exact ⟨linkVertex_cross W g₀ j k hk _ hd₂ hp₂, linkVertex_cross W g₀ j k hk _ hd₁ hp₁⟩
 
 /-- **A point strictly inside a side of a tile is not in the tile across that side.** -/
 theorem not_mem_linkTile_cross (hwf : G.WellFormed) (j : LinkIdx G pair c₀) (k : Fin 4)
@@ -267,5 +294,35 @@ theorem linkStep_isolated_of_mem_int (hwf : G.WellFormed)
     subst hb
     rw [← hback] at hya
     exact hout _ _ hya
+
+/-- **Only one neighbour can contain a point near an edge.** If `y` is strictly inside the two
+sides of `j` at the corner `k` (the sides other than the edge opposite `k`), no tile across
+another face of `j` contains `y`. -/
+theorem not_mem_linkTile_cross_other (hwf : G.WellFormed)
+    (hpv : ∀ i k x, x ≠ k → ∃ d : ℂ, d ≠ 0 ∧ linSL (pair i k) (W (i, x)) =
+      d • W ((G.partner i k).1, G.perm i k x))
+    (j : LinkIdx G pair c₀) (k : Fin 4) (hk : k ≠ j.1.1.2) {y : ℂ}
+    (hs1 : 0 < cross (linkVertex W g₀ j k - linkVertex W g₀ j (linkEdge j.1.1.2 k).2)
+      (y - linkVertex W g₀ j (linkEdge j.1.1.2 k).2))
+    (hs2 : 0 < cross (linkVertex W g₀ j (linkEdge j.1.1.2 k).1 - linkVertex W g₀ j k)
+      (y - linkVertex W g₀ j k))
+    (k'' : Fin 4) (hk'' : k'' ≠ j.1.1.2) (hne : k'' ≠ k) :
+    y ∉ linkTile W g₀ (linkCross j k'' hk'') := by
+  apply not_mem_linkTile_cross W g₀ hwf j k'' hk'' (hpv j.1.1.1 k'')
+  rcases linkEdge_other j.1.1.2 k k'' hk hk'' hne with h | h <;> rw [h] <;> assumption
+
+/-- A face crossing goes both ways: the start is across a face of the end. -/
+theorem linkStep_back (hwf : G.WellFormed)
+    (hpp : ∀ i k, pair (G.partner i k).1 (G.partner i k).2 = (pair i k)⁻¹)
+    {y : ℂ} {a b : LinkIdx G pair c₀} (h : linkStep W g₀ y a b) :
+    ∃ k, ∃ hk : k ≠ b.1.1.2, a = linkCross b k hk := by
+  obtain ⟨-, -, k, hk, rfl⟩ := h
+  have hwf' := hwf
+  obtain ⟨-, -, hopp, hinv, -⟩ := hwf'
+  have hinj : Function.Injective (G.perm a.1.1.1 k) := fun x z h => by
+    rw [← hinv a.1.1.1 k x, ← hinv a.1.1.1 k z, h]
+  have hk' : (G.partner a.1.1.1 k).2 ≠ (linkCross a k hk).1.1.2 := by
+    rw [← hopp]; exact fun h => hk (hinj h)
+  exact ⟨_, hk', (linkCross_back hwf hpp a k hk hk').symm⟩
 
 end QOU.Core.CuspLinkTiles
