@@ -80,6 +80,9 @@ import pyhecke_native as pn
 
 mp.dps = 60
 
+import _path_bridge  # noqa: E402,F401  (puts computations/substrate on sys.path)
+from q_parameter import q_str  # noqa: E402
+
 # Tolerance for the closed-form checks.  Well above the 50-dps native
 # precision floor and well below any quantity being distinguished.
 TOL = mpf("1e-45")
@@ -102,7 +105,7 @@ WORDS = {
 # q = 1 (the seminormal pole, checked separately).
 SAMPLE_Q = [
     "0.779544663820934968877573423932",   # q*, the Jones-coincidence root
-    "1.1099785956427390466817951293800017527",  # substrate q0 (muon pin)
+    q_str(40),  # substrate q0: the proton pin (was the muon pin under this label)
     "0.5",
     "2.0",
     "0.1",

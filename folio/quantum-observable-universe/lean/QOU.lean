@@ -927,6 +927,8 @@ import QOU.Core.ContactSpectralFunctionalRealAlgebra
 import QOU.Core.ContactSpectralLogCuts
 import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.FccBallCoulombLimit
+import QOU.Core.FccCubeCross
+import QOU.Core.FccCrossMultipole
 import QOU.Core.HalfTwistPositions
 import QOU.Core.TwoTwistPositions
 import QOU.Core.BlockRotationPositions
@@ -2539,6 +2541,7 @@ import QOU.StandardModel.Particles.Words
 import QOU.StandardModel.PathIntegrals
 import QOU.StandardModel.PhotonBraidedConjecture
 import QOU.StandardModel.PhotonGaugeBlindReadout
+import QOU.StandardModel.PhotonClass
 import QOU.StandardModel.PhotonJet
 import QOU.StandardModel.PhotonModeLatticeTrace
 import QOU.StandardModel.PhotonStoppingDepth
@@ -3582,6 +3585,10 @@ import QOU.Transcendental.Nuclear.EigenphaseCarrierClassicalLimit
 import QOU.Transcendental.Nuclear.EigenphaseQuantization
 import QOU.Transcendental.Nuclear.EllipticRTheta
 import QOU.Transcendental.Nuclear.FccBallCoulombLimit
+import QOU.Transcendental.Nuclear.NewtonBallPotential
+import QOU.Transcendental.Nuclear.FccPairMultipole
+import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
+import QOU.Transcendental.Nuclear.FccBallSiteSumBound
 import QOU.Transcendental.Nuclear.FccContinuumPressureRadius
 import QOU.Transcendental.Nuclear.FccPackingNotElevenSixteenths
 import QOU.Transcendental.Nuclear.FccPauliKineticSymReal
