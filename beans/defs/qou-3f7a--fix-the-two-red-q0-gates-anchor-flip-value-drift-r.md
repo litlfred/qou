@@ -1,6 +1,5 @@
 ---
 # qou-3f7a
-$schema: bean/1.0.0
 title: 'Fix the two RED q0 gates: anchor flip + value drift ratchet'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-29T02:13:12Z
-updated_at: 2026-11-29T10:24:26Z
+updated_at: 2026-12-15T12:19:37Z
 parent: qou-cdx1
 ---
 
@@ -360,3 +359,8 @@ was `qou-m7py` (called satisfied off one grepped line), the second was the
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-measured (milestone drain round 2, qou-sfms, batch compute-binding)
+q0_anchor_ratchet.py on main 1292118838: baseline 1462, drained since baseline 99, NEW 18 (exit 0, so it no longer fails red on main). The 18 new unstamped witnesses are all recent probes: probes/averaged_strong_readout{,_budget}/ (5), probes/lamb_*/ (5), probes/port_cap_channel_weighted/ (8). Fix is producer-side: each producer must save q0Anchor (muon/proton/independent) via save(extra=...); not hand-edited. Then regenerate the baseline to bank the 99 drained. Status unchanged.
