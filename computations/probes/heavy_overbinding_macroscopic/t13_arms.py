@@ -4,6 +4,7 @@ Runs the production source with the shell term replaced as the addendum fixes (r
 dumps arm_4's per-nuclide binding to t13-<arm>-raw.json. The producer's witness is never written.
 """
 import json, sys
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import mpmath as mp
 HERE = Path(__file__).resolve().parent
@@ -110,5 +111,5 @@ out = {"arm": arm, "stats": STATS, "binding_2548_median_pct": a4["binding_2548_m
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"][:12],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"][:12],
        "bmap": {f"{z},{n}": float(b) for (z, n), b in H["bmap"].items()}}
-(HERE / f"t13-{arm}-raw.json").write_text(json.dumps(out))
+(HERE / f"t13-{arm}-raw.json").write_text(json.dumps(out, default=_mpf_strict_json_default))
 print({k: v for k, v in out.items() if k != "bmap"})
