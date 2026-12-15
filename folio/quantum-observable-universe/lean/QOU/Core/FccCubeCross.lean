@@ -38,6 +38,10 @@ def crossW (d : Site) : ℤ := if d = (0, 0, 0) then 6 else if d ∈ crossSuppor
 /-- Coordinates of a site. -/
 def coord (d : Site) : Fin 3 → ℤ := ![d.1, d.2.1, d.2.2]
 
+@[simp] theorem coord_zero (d : Site) : coord d 0 = d.1 := rfl
+@[simp] theorem coord_one (d : Site) : coord d 1 = d.2.1 := rfl
+@[simp] theorem coord_two (d : Site) : coord d 2 = d.2.2 := rfl
+
 /-- **Uniform density.** Every unit cube `c` of `ℤ³` receives total weight `6` (density `1/2`)
 from the crosses of the FCC sites `c - d`. -/
 theorem cross_uniform (c : Site) :

@@ -208,7 +208,7 @@ theorem crossMeasure_facts :
           (|crossCentre d 2| + 1 / 2) ^ 2 ≤ 4 := by
         simp only [crossSupport, Finset.mem_insert, Finset.mem_singleton] at hd
         rcases hd with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;>
-          norm_num [crossCentre, coord, Matrix.cons_val_two, Matrix.tail_cons, Matrix.head_cons]
+          norm_num [crossCentre, coord_zero, coord_one, coord_two]
       nlinarith [norm_nonneg x]
     rw [hsub]; simp
   refine ⟨cross_support, integral_crossMeasure, fun z hz => ?_⟩

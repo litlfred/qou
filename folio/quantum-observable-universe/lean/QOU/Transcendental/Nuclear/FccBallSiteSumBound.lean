@@ -1,6 +1,5 @@
 import QOU.Transcendental.Nuclear.NewtonBallPotential
 import QOU.Transcendental.Nuclear.FccCubeCrossMeasure
-import QOU.Core.FccLatticeSum
 import Mathlib.MeasureTheory.Group.Integral
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 
@@ -18,7 +17,8 @@ compares three energies.
 
 * Sites against crosses: two crosses at separation `z` interact as points up to
   `17·32⁴/|z|_∞⁴` (the multipole bound of `crossMeasure_facts` far out, `4π` near), and the shell
-  count `Σ_{z≠0} |z|_∞⁻⁴ ≤ 52` makes the total error at most a constant times `|P|`.
+  count (the sup-norm shell `|z|_∞ = k` of `ℤ³` has `24k² + 2` points, so `Σ_{z≠0} |z|_∞⁻⁴ ≤ 52`)
+  makes the total error at most a constant times `|P|`.
 * Crosses against the ball: the smeared filling equals the uniform density `1/2` inside radius
   `R − 2` and vanishes outside `R + 2` (`R² = N`), so `|R − ρ| ≤ 2` and the difference `h` lives in
   the shell `ρ − 4 ≤ |x| ≤ ρ + 4`. Newton's theorem (`newton_ball`) bounds `E(h,h)` and the
@@ -29,6 +29,7 @@ No measured value appears; `π` enters only through the volume and potential of 
 
 Archimedean step: T3 fccBall_siteSum_bound
 -/
+
 
 open MeasureTheory Set Real
 
@@ -56,6 +57,13 @@ noncomputable def E (f g : K3 → ℝ) : ℝ := ∫ p : K3 × K3, f p.1 * g p.2 
 
 /-- Energy of two cube crosses whose centres differ by `z`. -/
 noncomputable def Epair (z : K3) : ℝ := E (fun x => kR (x - z)) kR
+
+/-- The box `[-k, k]³` of `ℤ³`. -/
+def box (k : ℕ) : Finset Site :=
+  Finset.Icc (-(k : ℤ)) k ×ˢ Finset.Icc (-(k : ℤ)) k ×ˢ Finset.Icc (-(k : ℤ)) k
+
+/-- The sup norm. -/
+def supNorm (z : Site) : ℕ := max z.1.natAbs (max z.2.1.natAbs z.2.2.natAbs)
 
 /-- Half the indicator of the ball of radius `r`. -/
 noncomputable def gB (r : ℝ) (x : K3) : ℝ := (Metric.ball (0 : K3) r).indicator (fun _ => (1 : ℝ) / 2) x
@@ -214,8 +222,8 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
       simp only [unitCube, Set.mem_preimage, Set.mem_univ_pi, Set.mem_Ico, crossCentre]; rfl
     rw [e, Fin.forall_fin_succ, Fin.forall_fin_succ, Fin.forall_fin_succ, flr, Prod.ext_iff, Prod.ext_iff,
       Int.floor_eq_iff, Int.floor_eq_iff, Int.floor_eq_iff]
-    simp only [coord, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_succ, IsEmpty.forall_iff, and_true]
-    simp only [Fin.succ_zero_eq_one, Fin.succ_one_eq_two]
+    simp only [Fin.succ_zero_eq_one, Fin.succ_one_eq_two, coord_zero, coord_one, coord_two, IsEmpty.forall_iff,
+      and_true]
     constructor
     · rintro ⟨⟨a1, a2⟩, ⟨b1, b2⟩, ⟨c1, c2⟩⟩
       exact ⟨⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩, ⟨by linarith, by linarith⟩⟩
@@ -231,7 +239,7 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
     rw [kR]
     have : ∀ d, (crossW d : ℝ) / 12 * (CrossMeasure.unitCube (CrossMeasure.crossCentre d)).indicator 1 x =
         if flr x = d then (crossW d : ℝ) / 12 else 0 := by
-      intro d; classical
+      intro d
       by_cases h : flr x = d
       · rw [Set.indicator_of_mem ((mem_unitCube_iff x d).mpr h), if_pos h]; simp
       · rw [Set.indicator_of_notMem (fun hm => h ((mem_unitCube_iff x d).mp hm)), if_neg h]; simp
@@ -246,8 +254,7 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
   have flr_sub : ∀ (x : K3) (a : Site), flr (x - ι a) = flr x - a := by
     intro x a
     have h : ∀ i, (x - ι a) i = x i - (coord a i : ℝ) := fun i => rfl
-    simp only [flr, h, coord, Fin.isValue, Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
-      Matrix.tail_cons, Matrix.head_cons]
+    simp only [flr, h, coord_zero, coord_one, coord_two]
     rw [Prod.ext_iff, Prod.ext_iff]
     simp only [Prod.fst_sub, Prod.snd_sub]
     refine ⟨?_, ?_, ?_⟩ <;>
@@ -295,7 +302,6 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
     nlinarith [norm_nonneg y]
   have fP_eq : ∀ (P : Finset Site) (x : K3), fP P x = (∑ d ∈ crossSupport, if flr x - d ∈ P then (crossW d : ℝ) else 0) / 12 := by
     intro P x
-    classical
     rw [fP, Finset.sum_div]
     simp_rw [kR_sub]
     have hR : ∀ d ∈ crossSupport, (if flr x - d ∈ P then (crossW d : ℝ) else 0) / 12 =
@@ -407,6 +413,95 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
     rw [mul_one_div]
     congr 2
     abel
+  have card_box : ∀ (k : ℕ), (box k).card = (2 * k + 1) ^ 3 := by
+    intro k
+    simp only [box, Finset.card_product, Int.card_Icc]
+    have : (k : ℤ) + 1 - -(k : ℤ) = ((2 * k + 1 : ℕ) : ℤ) := by push_cast; ring
+    rw [this, Int.toNat_natCast]; ring
+  have mem_box_iff : ∀ (k : ℕ) (z : Site), z ∈ box k ↔ supNorm z ≤ k := by
+    intro k z
+    obtain ⟨a, b, c⟩ := z
+    simp only [box, Finset.mem_product, Finset.mem_Icc, supNorm, max_le_iff]
+    omega
+  have card_shell : ∀ (k : ℕ) (hk : 1 ≤ k), ((box k).filter (fun z => supNorm z = k)).card = 24 * k ^ 2 + 2 := by
+    intro k hk
+    have hsplit : (box k).filter (fun z => supNorm z = k) = box k \ box (k - 1) := by
+      ext z; simp only [Finset.mem_filter, Finset.mem_sdiff, mem_box_iff]; omega
+    have hsub : box (k - 1) ⊆ box k := by
+      intro z; simp only [mem_box_iff]; omega
+    rw [hsplit, Finset.card_sdiff, Finset.inter_eq_left.mpr hsub, card_box, card_box]
+    obtain ⟨j, rfl⟩ : ∃ j, k = j + 1 := ⟨k - 1, by omega⟩
+    simp only [Nat.add_sub_cancel]
+    have : (2 * (j + 1) + 1) ^ 3 = (2 * j + 1) ^ 3 + (24 * (j + 1) ^ 2 + 2) := by ring
+    omega
+  have sum_inv_sq_le : ∀ (n : ℕ), ∑ k ∈ Finset.Icc 1 n, (1 : ℝ) / (k : ℝ) ^ 2 ≤ 2 - 1 / (max n 1 : ℕ) := by
+    intro n
+    induction n with
+    | zero => simp
+    | succ n ih =>
+      rw [Finset.sum_Icc_succ_top (by omega)]
+      rcases Nat.eq_zero_or_pos n with rfl | hn
+      · norm_num
+      · have hmax : (max n 1 : ℕ) = n := by omega
+        have hmax' : (max (n + 1) 1 : ℕ) = n + 1 := by omega
+        rw [hmax] at ih; rw [hmax']
+        have hn' : (0 : ℝ) < n := by exact_mod_cast hn
+        have key : 1 / ((n + 1 : ℕ) : ℝ) ^ 2 ≤ 1 / (n : ℝ) - 1 / ((n + 1 : ℕ) : ℝ) := by
+          push_cast
+          rw [div_sub_div _ _ hn'.ne' (by positivity), div_le_div_iff₀ (by positivity) (by positivity)]
+          nlinarith
+        linarith
+  have lattice_sum_le : ∀ (S : Finset Site), ∑ z ∈ S.filter (· ≠ 0), (1 : ℝ) / (supNorm z : ℝ) ^ 4 ≤ 52 := by
+    intro S
+    set M := S.sup supNorm
+    have hsub : S.filter (· ≠ 0) ⊆ (box M).filter (· ≠ 0) := by
+      intro z hz
+      simp only [Finset.mem_filter] at hz ⊢
+      exact ⟨(mem_box_iff M z).mpr (Finset.le_sup hz.1), hz.2⟩
+    have hnn : ∀ z ∈ (box M).filter (· ≠ 0), z ∉ S.filter (· ≠ 0) →
+        (0 : ℝ) ≤ 1 / (supNorm z : ℝ) ^ 4 := fun _ _ _ => by positivity
+    refine (Finset.sum_le_sum_of_subset_of_nonneg hsub hnn).trans ?_
+    have hmaps : ∀ z ∈ (box M).filter (· ≠ 0), supNorm z ∈ Finset.Icc 1 M := by
+      intro z hz
+      simp only [Finset.mem_filter, mem_box_iff] at hz
+      simp only [Finset.mem_Icc]
+      refine ⟨?_, hz.1⟩
+      obtain ⟨a, b, c⟩ := z
+      by_contra h
+      apply hz.2
+      simp only [supNorm] at h
+      show (a, b, c) = ((0 : ℤ), (0 : ℤ), (0 : ℤ))
+      simp only [Prod.mk.injEq]; omega
+    rw [← Finset.sum_fiberwise_of_maps_to hmaps]
+    have hfib : ∀ k ∈ Finset.Icc 1 M,
+        ∑ z ∈ ((box M).filter (· ≠ 0)).filter (fun z => supNorm z = k), (1 : ℝ) / (supNorm z : ℝ) ^ 4
+          ≤ 26 * (1 / (k : ℝ) ^ 2) := by
+      intro k hk
+      simp only [Finset.mem_Icc] at hk
+      have hfeq : ((box M).filter (· ≠ 0)).filter (fun z => supNorm z = k) =
+          (box k).filter (fun z => supNorm z = k) := by
+        ext z; simp only [Finset.mem_filter, mem_box_iff]
+        constructor
+        · rintro ⟨⟨_, _⟩, h⟩; exact ⟨h.le, h⟩
+        · rintro ⟨_, h⟩
+          refine ⟨⟨by omega, ?_⟩, h⟩
+          rintro rfl; simp [supNorm] at h; omega
+      rw [hfeq, Finset.sum_congr rfl (fun z hz => by rw [(Finset.mem_filter.mp hz).2]),
+        Finset.sum_const, card_shell k hk.1, nsmul_eq_mul]
+      have hk0 : (0 : ℝ) < k := by exact_mod_cast hk.1
+      push_cast
+      rw [show (1 : ℝ) / (k : ℝ) ^ 4 = 1 / (k : ℝ) ^ 2 * (1 / (k : ℝ) ^ 2) by field_simp]
+      have h1 : (1 : ℝ) / (k : ℝ) ^ 2 ≤ 1 := by
+        rw [div_le_one (by positivity)]; exact_mod_cast Nat.one_le_pow _ _ hk.1
+      have h0 : (0 : ℝ) ≤ 1 / (k : ℝ) ^ 2 := by positivity
+      have : (24 * (k : ℝ) ^ 2 + 2) * (1 / (k : ℝ) ^ 2) = 24 + 2 * (1 / (k : ℝ) ^ 2) := by
+        field_simp
+      nlinarith
+    refine (Finset.sum_le_sum hfib).trans ?_
+    rw [← Finset.mul_sum]
+    have := sum_inv_sq_le M
+    have hpos : (0 : ℝ) ≤ 1 / (max M 1 : ℕ) := by positivity
+    nlinarith
   have supNorm_sq_le : ∀ (w : Site), ((supNorm w : ℕ) : ℝ) ^ 2 ≤ (normSq w : ℝ) := by
     intro w
     have e : (normSq w : ℝ) = (w.1.natAbs : ℝ) ^ 2 + (w.2.1.natAbs : ℝ) ^ 2 + (w.2.2.natAbs : ℝ) ^ 2 := by
@@ -461,7 +556,6 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
       nlinarith
   have pair_error_sum : ∀ (P : Finset Site), |∑ q ∈ P.offDiag, (Epair (ι (q.1 - q.2)) - 1 / ‖ι (q.1 - q.2)‖)| ≤ 52 * (17 * 32 ^ 4) * P.card := by
     intro P
-    classical
     set C : ℝ := 17 * 32 ^ 4
     let G : Site × Site → ℝ := fun q => if q.1 = q.2 then 0 else C / (supNorm (q.1 - q.2) : ℝ) ^ 4
     have hG0 : ∀ q, 0 ≤ G q := fun q => by simp only [G]; split_ifs <;> positivity
@@ -483,7 +577,7 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
             simp only [G, sub_ne_zero]
             by_cases h : a = b <;> simp [h, div_eq_mul_inv]
           rw [e]
-          have := lattice_sum_le (K := ℝ) (P.image (fun b => a - b))
+          have := lattice_sum_le (P.image (fun b => a - b))
           have hC : 0 ≤ C := by positivity
           nlinarith
       _ = 52 * C * P.card := by rw [Finset.sum_const, nsmul_eq_mul]; ring
@@ -521,7 +615,6 @@ theorem fccBall_siteSum_bound (P : Finset Site) (hP : IsBallFilling P) (ρ : ℝ
     rw [← norm_ι_sq, Real.sqrt_sq (norm_nonneg _)]
   have smeared_vs_sitesum : ∀ (P : Finset Site), |E (fP P) (fP P) - pairSum (fun m : ℤ => 1 / √(m : ℝ)) P| ≤ (52 * (17 * 32 ^ 4) + 4 * π) * P.card := by
     intro P
-    classical
     rw [(E_fP P).2, pairSum_eq, ← Finset.sum_product' (f := fun a b => Epair (ι (a - b))),
       ← Finset.diag_union_offDiag, Finset.sum_union (Finset.disjoint_diag_offDiag _)]
     have hd : ∑ q ∈ P.diag, Epair (ι (q.1 - q.2)) = P.card * Epair (ι 0) := by
