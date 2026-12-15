@@ -15,7 +15,8 @@
   "title": "The $\\Phi_1$ site costs separate the inner shells from the valence shell",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
-    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity"
+    "papers/quantum-observable-universe/blocks/def-electron-shell-braid-capacity",
+    "papers/quantum-observable-universe/blocks/prop-shell-schur-weyl-self-duality"
   ],
   "tags": [
     "aufbau",

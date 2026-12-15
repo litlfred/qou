@@ -23,7 +23,9 @@ site `s`: the occupation stays feasible and the total drops by `e * (c t - c s) 
 The two physical readings are corollaries, each under a hypothesis on the costs that is stated
 as a `Prop` and **not** assumed anywhere as an instance:
 
-* `CostSeparation` (aufbau): every site of an inner shell is cheaper than every valence site.
+* `CostSeparation` (aufbau): shells are indexed by an ordered set (the characters of the
+  site module, in fill order), and every site of an inner shell is cheaper than every
+  valence site.
   Then, once any valence site is occupied, every inner site is full (`inner_full`).
 * `PairingGap` (Hund): with sites `(orbital, slot)`, slot `1` being the second electron of an
   orbital, every paired valence slot costs more than every unpaired valence slot. Then, once
@@ -108,14 +110,17 @@ theorem full_of_cheaper {c : S → R} {Z : R} {x : S → R} (hx : IsOptimal c Z 
   have : e * (c s - c t) < 0 := mul_neg_of_pos_of_neg he0 (by linarith)
   linarith
 
-/-- **Cost separation** (the aufbau hypothesis on the costs): every site of a shell below
-`nval` is strictly cheaper than every site of shell `nval`. A hypothesis, never an instance. -/
-def CostSeparation (c : S → R) (shell : S → ℕ) (nval : ℕ) : Prop :=
+/-- **Cost separation** (the aufbau hypothesis on the costs): shells are indexed by any
+partially ordered set `ι` (in the corpus: the irreducible characters of the site module, in
+fill order); every site of a shell below `nval` is strictly cheaper than every site of shell
+`nval`. A hypothesis, never an instance. -/
+def CostSeparation {ι : Type*} [Preorder ι] (c : S → R) (shell : S → ι) (nval : ι) : Prop :=
   ∀ s t, shell s < nval → shell t = nval → c s < c t
 
 /-- **Aufbau from cost separation.** If the costs separate the shells and some site of the
 valence shell is occupied at an optimum, then every site of every inner shell is full. -/
-theorem inner_full {c : S → R} {Z : R} {x : S → R} {shell : S → ℕ} {nval : ℕ}
+theorem inner_full {ι : Type*} [Preorder ι] {c : S → R} {Z : R} {x : S → R}
+    {shell : S → ι} {nval : ι}
     (hsep : CostSeparation c shell nval) (hx : IsOptimal c Z x)
     {t : S} (ht : shell t = nval) (hocc : 0 < x t) :
     ∀ s, shell s < nval → x s = 1 :=
@@ -142,8 +147,8 @@ theorem singles_before_pairs {O : Type*} [Fintype O] [DecidableEq O]
 theorem shell_filling_exchange :
     (∀ {S : Type} [Fintype S] [DecidableEq S] {c : S → R} {Z : R} {x : S → R},
       IsOptimal c Z x → ∀ s t, c s < c t → 0 < x t → x s = 1) ∧
-    (∀ {S : Type} [Fintype S] [DecidableEq S] {c : S → R} {Z : R} {x : S → R}
-      {shell : S → ℕ} {nval : ℕ}, CostSeparation c shell nval → IsOptimal c Z x →
+    (∀ {S ι : Type} [Fintype S] [DecidableEq S] [Preorder ι] {c : S → R} {Z : R}
+      {x : S → R} {shell : S → ι} {nval : ι}, CostSeparation c shell nval → IsOptimal c Z x →
       ∀ t, shell t = nval → 0 < x t → ∀ s, shell s < nval → x s = 1) ∧
     (∀ {O : Type} [Fintype O] [DecidableEq O] {c : O × Fin 2 → R} {Z : R}
       {x : O × Fin 2 → R} {valence : O → Prop}, PairingGap c valence → IsOptimal c Z x →
