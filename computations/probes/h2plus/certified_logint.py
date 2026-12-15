@@ -259,9 +259,7 @@ def logint(A, b, tol=F(1, 10 ** 30)):
 
 if __name__ == "__main__":
     import mpmath as mp
+    q = lambda x: mp.nstr(mp.mpf(x.numerator) / x.denominator, 30)
     for A, b in (([1], 3), ([0, 0, 1], F(5, 2)), ([1, -2, 3], 4)):
         v = logint(A, b)
-        f = lambda x: mp.exp(-b * (x - 1)) * sum(a * x ** k for k, a in enumerate(A)) * mp.log((x + 1) / (x - 1)) / x
-        ref = mp.quad(f, [1, 1.001, 1.1, 2, 10, mp.inf])
-        print(A, b, mp.nstr(mp.mpf(v.lo.numerator) / v.lo.denominator, 30), mp.nstr(ref, 30),
-              mp.nstr(mp.mpf((v.hi - v.lo).numerator) / (v.hi - v.lo).denominator, 3))
+        print(A, b, q(v.lo), q(v.hi), q(v.hi - v.lo))
