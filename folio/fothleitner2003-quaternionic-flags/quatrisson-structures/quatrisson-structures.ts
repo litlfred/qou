@@ -5,9 +5,19 @@ export default chapter({
   label: "chap:quatrisson-structures",
   sections: [
     section({
+      title: "Tetraplectic and quatrisson structures",
+      label: "sec:fl-tetraplectic-and-quatrisson",
+      blocks: ["fl-quatrisson-motivation", "fl-tetraplectic", "fl-example-s4-tetraplectic", "fl-schouten-bracket", "fl-quatrisson", "fl-quatrisson-map"],
+    }),
+    section({
       title: "Rank",
       label: "sec:rank",
       blocks: ["rank-of-quatrisson", "rank-divisible-by-four"],
+    }),
+    section({
+      title: "Tetraplectic leaves",
+      label: "sec:fl-tetraplectic-leaves",
+      blocks: ["fl-tetraplectic-leaf", "fl-characteristic-distribution", "fl-example-invariant-quatrisson"],
     }),
   ],
 });
