@@ -62,3 +62,32 @@ the scores. Base arm WX reproduces PR #14965 §10 (r = −0.80 / −1.22 / −2.
 * **Reading (unchanged):** the contact force itself and V0 = a_vol + (3/5)ε_F; production's D(D+4) (now known to
   exceed the derived shape by 4D/A).
 * **Comparison reading, not derived:** Wigner's T(T+4) (B2).
+
+## 5. Addendum 1: B3, isovector pairing (owner card 18:43Z, "PR the probe, then try pairing")
+
+Preregistered in f77e4dce3 before any number. Witnesses `score-WXB3.json`, `score-WXB3K.json`.
+
+| Arm | Kinetic half | Potential half | Binding | Q_α | Q_β 1009 | median r: 57–150 / 151–208 / > 208 | median ΔZ₀ |
+|---|---|---|---|---|---|---|---|
+| WX | a_kin·D² | a_kin·D(D+4) (reading) | 0.51 % | 59.0 % | 25.3 % | −0.80 / −1.22 / −2.11 | 0 / −1 / −2 |
+| B0 | a_kin·D² | c_B·D² | 0.43 % | 62.3 % | 40.8 % | −1.52 / −1.73 / −2.56 | −1 / −2 / −2 |
+| **B3** | a_kin·D(D+2) | c_B·D² | **0.42 %** | 60.7 % | 31.4 % | −1.18 / −1.50 / −2.38 | −0.5 / −1 / −2 |
+| B3κ | a_kin·D(D+2) | c_B·D(D+2) | 0.49 % | 59.2 % | 26.3 % | −0.85 / −1.28 / −2.20 | 0 / −1 / −2 |
+
+| Prediction | Outcome |
+|---|---|
+| P-B3: r in [−1.25, −0.9] / [−1.6, −1.3] / [−2.45, −2.15]; Q_β between 25.3 and 40.8 % | **held**: −1.18 / −1.50 / −2.38; 31.4 % |
+| P-B3κ: r within 0.1 MeV of WX; Q_β within 2 points of 25.3 % | **held**: 0.05 / 0.06 / 0.09; 26.3 % |
+| Pass: \|r\| ≤ 0.5 every band | **both fail, as predicted** |
+
+**What this says.**
+* Isovector pairing turns the kinetic half's T² into T(T+1) (the neutron–proton Nambu–Goldstone mode). That is half of
+  the linear term production carries. B3 (kinetic T(T+1) under the pairing reading, potential D² derived) gives the
+  best binding of any arm, 0.42 %, but Q_β of 31.4 %.
+* B3κ, with both halves as isospin Casimirs, is production's 2a_kin·D(D+2)/A to 1.1 %, and scores like WX. So
+  production's whole symmetry form is "kinetic + potential, both T(T+1)". The kinetic linear piece now has a
+  derivation route (pairing). The potential linear piece needs a κ t·t isospin Casimir, which the model's contact force
+  is not (S2).
+* **Route B is closed on stiffness.** No isospin-invariant whole-nucleus state tested here, with or without isovector
+  pairing, is stiffer on the isobar step than production. The +11 % (about +2.1 MeV on the > 208 step) lies outside
+  the isospin-invariant sector: the one-pion tensor term (route A) or an effective mass m* < m.

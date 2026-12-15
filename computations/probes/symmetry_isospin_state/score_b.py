@@ -23,7 +23,7 @@ COMP = HERE.parents[1]
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("WX", "WXB0", "WXB2"), arm
+assert arm in ("WX", "WXB0", "WXB2", "WXB3", "WXB3K"), arm
 D = json.loads((HERE / "derive.json").read_text())
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
@@ -64,6 +64,16 @@ if arm == "WXF":
     edits.append((_qb, "            _ak = a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)\n"
                   "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (a_kin_fcc / (one + kappa_ss * ua))"
                   " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
+if arm in ("WXB3", "WXB3K"):  # addendum 1: kinetic half a_kin D(D+2); potential c_B D^2 (B3) or c_B D(D+2) (B3K)
+    _CB = json.loads((OUT / "structure.json").read_text())["S3_c_B_MeV"]
+    _PS = "(d_iso * d_iso)" if arm == "WXB3" else "(d_iso * (d_iso + 2))"
+    _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
+    edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)"
+                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf" + _PS + " / am)\n"))
+    _g = (lambda x: x + " * " + x) if arm == "WXB3" else (lambda x: x + " * (" + x + " + 2)")
+    _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
+    edits.append((_qb, "            d_sym = (-(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(df * (df + 2) - di * (di + 2)) / am))"
+                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf(" + _g("df") + " - " + _g("di") + ") / am)\n"))
 if arm in ("WXB0", "WXB2"):
     _CB = json.loads((OUT / "structure.json").read_text())["S3_c_B_MeV"]
     _SH = "(d_iso * d_iso)" if arm == "WXB0" else "(d_iso * (d_iso + 8))"
