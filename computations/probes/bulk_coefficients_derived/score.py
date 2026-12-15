@@ -8,23 +8,47 @@ Arms: P (production as is), V1, V2, W (Wulff a_surf, addendum 2); O1, O1V1, O1V2
 Usage: score.py ARM
 """
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
 
+os.environ.setdefault("QOU_COMPUTE_DPS", "85")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
+
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
+REPO = COMP.parent
+for _rel in (
+    "tools/qou-substrate/python",
+    "schemas/witness-schema/python",
+    "computations/substrate",
+    "computations",
+):
+    _p = str(REPO / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL"), arm
-D = json.loads((HERE / "derive.json").read_text())
+assert arm in ("P", "V1", "V2", "O1", "O1V1", "O1V2", "W", "WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT"), arm
+D = json.loads((HERE / "derive.json").read_text(encoding="utf-8"), parse_float=str)
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
-SITE = arm in ("WX", "WXF", "WXL", "WXFL")
+SITE = arm in ("WX", "WXF", "WXL", "WXFL", "WXLT", "WXFLT")
 BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
+
+_ATU_MP = mp.mpf(0)
+if "T" in arm:
+    _TJSON = json.loads((HERE / "tensor.json").read_text(encoding="utf-8"), parse_float=str)
+    _ATU_MP = mp.mpf(str(_TJSON["chiral_ope_derived"]["a_T_chiral_ope_U_R40_midpoint_85dps"]))
 
 src = PROD.read_text(encoding="utf-8")
 edits = [
@@ -49,19 +73,23 @@ if SITE:
     _yuk = ("    def ec_single_yukawa(z_i: int, a_i: int, r0_fm: mp.mpf) -> mp.mpf:\n"
             "        if z_i < 2 or a_i < 1:\n            return zero\n")
     edits.append((_yuk, _yuk + "        return _SITE(z_i, a_i)\n"))
-if arm in ("WXF", "WXL", "WXFL"):
+if arm in ("WXF", "WXL", "WXFL", "WXLT", "WXFLT"):
     # Kinetic half: kappa_k (F1) or kappa_ss. Virial half: a_kin (reading) or the L1 Wigner-exchange c_pot (addendum 7).
-    _KK = ("mp.mpf('" + json.loads((BT / "fermi-split.json").read_text())["Y_half"]["kappa_k"] + "')") if "F" in arm else "kappa_ss"
+    # Addendum 9 ("T"): plus zero-fit delocalized chiral OPE pion-tensor stiffness a_T^U(q_0) * D^2 / A (no linear |D| cusp).
+    _KK = ("mp.mpf('" + json.loads((BT / "fermi-split.json").read_text(encoding="utf-8"), parse_float=str)["Y_half"]["kappa_k"] + "')") if "F" in arm else "kappa_ss"
     _CP = "(((one) / three) * (a_vol_tfcg + (mp.mpf(9) / five) * a_kin_fcc))" if "L" in arm else "a_kin_fcc"
+    _AT_TERM = " - (_ATU / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am)" if "T" in arm else ""
+    _AT_QB = " - (_ATU / (one + kappa_ss * ua)) * (mp.mpf(df * df - di * di) / am)" if "T" in arm else ""
     _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
     edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + " + _KK + " * ua)) * (mp.mpf(d_iso * d_iso) / am)"
-                  " - (" + _CP + " / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)\n"))
+                  " - (" + _CP + " / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 4)) / am)" + _AT_TERM + "\n"))
     _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
     edits.append((_qb, "            _ak = a_kin_fcc / (one + " + _KK + " * ua)\n"
                   "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (" + _CP + " / (one + kappa_ss * ua))"
-                  " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
+                  " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)" + _AT_QB + "\n"))
     if "L" in arm:
-        edits.append(("    _H['a_vol'] = a_vol_tfcg\n", "    _H['a_vol'] = a_vol_tfcg\n    _H['c_pot'] = " + _CP + "\n"))
+        edits.append(("    _H['a_vol'] = a_vol_tfcg\n",
+                      "    _H['a_vol'] = a_vol_tfcg\n    _H['c_pot'] = " + _CP + "\n    _H['a_T_U'] = _ATU\n"))
 if base == "O1":
     edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
 for a, b in edits:
@@ -100,16 +128,18 @@ acurv = mp.mpf(0)
 if V == "V1":
     avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V1"]["a_surf"])
 elif V == "W":  # addendum 2: a_surf from facet energies and the Wulff shape (wulff.json)
-    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(json.loads((HERE / "wulff.json").read_text())[base]["a_surf_W"])
+    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(json.loads((HERE / "wulff.json").read_text(encoding="utf-8"), parse_float=str)[base]["a_surf_W"])
 elif V == "V2":
     avol, asurf, acurv = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V2"]["a_surf"]), mp.mpf(B["V2"]["a_curv"])
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_coeff_score", "__file__": str(PROD), "_H": {},
-     "_AVOL": avol, "_ASURF": asurf, "_SITE": _site_ec, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"])}
+     "_AVOL": avol, "_ASURF": asurf, "_SITE": _site_ec, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"]),
+     "_ATU": _ATU_MP}
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
+set_compute_dps(85)
 H = g["_H"]
 a4 = H["arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text())["entries"]}
+ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text(encoding="utf-8"), parse_float=str)["entries"]}
 rows = []
 for (z, n), (ec, es) in H["terms"].items():
     e = ame.get((z, n))
@@ -144,7 +174,9 @@ db = [d for _, d, _ in bulk]
 Xg = [[mp.mpf(a) for a, _, _ in bulk], [mp.mpf(a) ** (mp.mpf(2) / 3) for a, _, _ in bulk],
       [mp.mpf(a - 2 * z) ** 2 / a for a, _, z in bulk]]
 c, res3 = normal_solve(Xg, db)
-out = {"arm": arm, "c_pot": H.get("c_pot"), "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
+out = {"q0Anchor": "proton", "arm": arm, "c_pot": H.get("c_pot"), "a_T_U": H.get("a_T_U"),
+       "c_pot_plus_a_T_U": (H["c_pot"] + H["a_T_U"]) if (H.get("c_pot") is not None and H.get("a_T_U") is not None) else None,
+       "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
        "binding_2548_median_pct": a4["binding_2548_median_pct"],
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
@@ -242,5 +274,17 @@ for b, (lo, hi) in qbands.items():
     d3["rel_abs"][b] = median(rel)
     d3["parts"][b] = {k: median(v) for k, v in parts.items()}
 out["D3"] = d3
-(HERE / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 20)) + "\n")
-print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=lambda v: mp.nstr(v, 10)))
+
+
+def _to_json_ready(obj, digits=85):
+    if isinstance(obj, mp.mpf):
+        return mp.nstr(obj, digits)
+    if isinstance(obj, dict):
+        return {k: _to_json_ready(v, digits) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_to_json_ready(v, digits) for v in obj]
+    return obj
+
+
+atomic_write_json(HERE / f"score-{arm}.json", _to_json_ready(out, 85))
+print(json.dumps(_to_json_ready({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, 10)))
