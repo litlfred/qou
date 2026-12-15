@@ -279,3 +279,5 @@ Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjud
 - 2026-12-15 15:47Z round 3: slice 03 (stability thread) 57 noted, 3 cards in its thread; slice 04 (carriers thread) zdz5 PR #14852, hbox completed, rbib ORDER drift from #14633, 23-formalisation card in its thread. Lines: /mnt/project-files/milestone-drain-2026-12-15/slice-04/progress-2026-12-15.md
 
 - 2026-12-15 17:45Z (thread "Drain figure and chore backlogs", round 3): R3-A binding 33 re-checked, qou-tcl2 completed (64c1332e1ca6), ranked handoff to 5 binding threads; R3-B keystone 14 re-checked, none answered, routed to resurgence + Bring threads; R3-C drains: px38 retired in PR #14869, 6 beans re-measured (q0dr 329→5 stale), 27 not re-measured. Files: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/{binding-handoff,keystone-handoff,drains-report}.md
+
+- 2026-12-15 (riemann-surfaces-bring lane): #14806 and #14822 merged; #14893 (S₅-symmetric locus) sent to the merge steward at head 80e4339.
