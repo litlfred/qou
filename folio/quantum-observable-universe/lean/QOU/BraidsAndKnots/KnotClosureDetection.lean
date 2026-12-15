@@ -8,7 +8,7 @@ import Mathlib.Tactic.Ring
 Lean for `prop:knot-eigenbasis-detection`. In a Hecke algebra with quadratic `σ² = a·σ + 1`, let
 `ψ` be any linear functional with `ψ 1 ≠ 0`. This covers a block character `χ_λ` (with
 `χ_λ(1) = dim S_λ`) and its weighted component `y_λ χ_λ` in a Markov trace. Then some braid
-`σ₀^{m₀} σ₁^{m₁} ⋯ σ_{N-1}^{m_{N-1}}` with every `mᵢ ∈ {3, 5}` has `ψ ≠ 0`, provided the
+`s₀^{m₀} s₁^{m₁} ⋯ s_{N-1}^{m_{N-1}}` (the narrative's `σ₁ ⋯ σ_{n-1}`, with `N = n − 1`) with every `mᵢ ∈ {3, 5}` has `ψ ≠ 0`, provided the
 coefficient ring has no zero divisors and `a ≠ 0`.
 
 **Why.** An odd power is linear in `σ`: `σ³ = (a² + 1)σ + a` and
