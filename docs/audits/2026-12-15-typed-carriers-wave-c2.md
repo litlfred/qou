@@ -5,7 +5,7 @@ Owner card 2026-12-14 23:54Z, option *"Typed Prop + non-vacuity witness"* (row i
 [`2026-12-15-typed-carriers-wave-c1.md`](2026-12-15-typed-carriers-wave-c1.md), which also
 says what "stated on the corpus objects" and "non-vacuity witness" mean here.
 
-No `.md`, kind, `lean.ref` or number changes in this wave. Where the corpus already proves the
+No `.md`, kind, `lean.ref` or number changes in this wave. Witnesses are kept out of `QOU/Transcendental/` so the per-theorem strangler does not grow; only definitions were added there. Where the corpus already proves the
 typed statement, the kind is the owner's call.
 
 ## Literature
@@ -19,9 +19,9 @@ intended model. The trilog row is the `K = 5` case of the classical distribution
 
 | block | typed statement (file) | on the corpus objects | non-vacuity witness |
 |---|---|---|---|
-| `conj:surreal-limit-transfer` | `IsLimitTransfer ev`, `SurrealLimitTransferStatement K` (`lean/QOU/Observations/SurrealLimitTransfer.lean`) | **holds at `ℝ*`** (`surrealLimitTransferStatement_hyperreal`, `lean/QOU/Transcendental/HyperrealLimitTransfer.lean`, `Hyperreal.ofSeq`); open at `𝐍𝐨`, which has no field structure in Mathlib | the zero map fails it in every `K` |
+| `conj:surreal-limit-transfer` | `IsLimitTransfer ev`, `SurrealLimitTransferStatement K` (`lean/QOU/Observations/SurrealLimitTransfer.lean`) | **holds at `ℝ*`**: `surrealLimitTransferStatement_of_class` applied to the existing `surrealLimitTransferHyperreal` (`Hyperreal.ofSeq`); open at `𝐍𝐨`, which has no field structure in Mathlib | the zero map fails it in every `K` |
 | `conj:classical-limit-stpart` | `HasStpartClassicalLimit K p c`, `ClassicalLimitStpartStatement K` (`lean/QOU/Observations/ClassicalLimitStpart.lean`), on `polySubstrateEval` at `q = 1 + ε` | **proved for every real polynomial quantity** in every `SurrealBase` (`classicalLimitStpartStatement_holds`); quantities outside `ℝ[q]` (Laurent polynomials such as `[n]_q`, power series) are not stated | fails at `c = p(1) + 1` |
-| `conj:bring-trilog-depth-3-witness` | `Cl3OrbitSumIs N c`, `BringTrilogDepth3Statement` (`lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence.lean`), on `clausenCos3` and `ζ(3) = Σ 1/n³` | open in Lean (the class carried `ζ(3)` and the four Clausen values as free reals). Route: `Σ_{k=1}^{4} cos(2πkm/5) = 5·[5∣m] − 1`, then reindex the multiples of 5 | holds at `N = 1, c = 0`; fails at `N = 1, c = 1` since `ζ(3) > 0` |
+| `conj:bring-trilog-depth-3-witness` | predicate `Cl3OrbitSumIs cl3 zeta3 N c` over a commutative ring (`lean/BraidKnotOctonion/BringTrilogDepth3Witness.lean`); statement `BringTrilogDepth3Statement` on `clausenCos3` and `riemannZeta 3` (`lean/QOU/Transcendental/BraidsAndKnots/Cl3Zeta5PslqIndependence.lean`) | open in Lean (the class carried `ζ(3)` and the four Clausen values as free reals). Route: `Σ_{k=1}^{4} cos(2πkm/5) = 5·[5∣m] − 1`, then reindex the multiples of 5 | holds at `N = 1, c = 0` for every input; fails at `N = 1, c = 1` whenever `ζ(3) ≠ 0` (Mathlib's non-vanishing of `ζ` on `Re s > 1` is not in the restored cache, so the corpus instance of that side is not compiled here) |
 | `conj:dilogarithm-archimedean-limit` | `ArchimedeanLimit x` (`lean/QOU/Transcendental/MathlibExt/DilogarithmArchimedeanLimit.lean`) | already a predicate on the corpus objects `partialProductLocal` and `LiTwo`; no change | holds at `x = 0` (`archimedeanLimit_zero`, on main) |
 
 ## Carriers that cannot yet be stated on corpus objects

@@ -1,6 +1,8 @@
 import Mathlib.Data.Nat.Basic
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic
 import Mathlib.Analysis.PSeries
+import Mathlib.NumberTheory.LSeries.RiemannZeta
+import BraidKnotOctonion.BringTrilogDepth3Witness
 
 /-!
 # PSLQ certifies Cl_3(2π/5) - Cl_3(4π/5) is independent
@@ -151,41 +153,12 @@ writes the projection directly, which is what the removed body did.
 Bean `qou-z9ws`.
 -/
 
-/-! ### `conj:bring-trilog-depth-3-witness` as a typed statement
-
-`BringTrilogDepth3Witness` carries `ζ(3)` and the four Clausen values as
-free real fields, so an instance chooses its own numbers. Here the same
-orbit-sum relation is stated on the defined series: `clausenCos3` above
-and `ζ(3) = Σ_{n≥1} 1/n³`. The predicate `Cl3OrbitSumIs N c` is not
-vacuous: it holds at `N = 1, c = 0` (empty sum) and fails at
-`N = 1, c = 1` because `ζ(3) > 0`. The Bring row `N = 5, c = −24/25` is
-the statement; it is not proved here. -/
-
-/-- `ζ(3)` as the series `Σ_{n≥1} 1/n³`. -/
-noncomputable def zeta3Series : ℝ := ∑' n : ℕ, 1 / ((n : ℝ) + 1) ^ 3
-
-theorem zeta3Series_pos : 0 < zeta3Series := by
-  have hs : Summable (fun n : ℕ => 1 / ((n : ℝ) + 1) ^ 3) := by
-    have h := (Real.summable_one_div_nat_pow (p := 3)).mpr (by norm_num)
-    exact_mod_cast (summable_nat_add_iff 1).mpr h
-  exact hs.tsum_pos (fun n => by positivity) 0 (by positivity)
-
-/-- The `N`-orbit sum of `Cl₃` at the `N`-th roots of unity is `c · ζ(3)`. -/
-def Cl3OrbitSumIs (N : ℕ) (c : ℝ) : Prop :=
-  ∑ k ∈ Finset.Ico 1 N, clausenCos3 (2 * π * k / N) = c * zeta3Series
-
-/-- **`conj:bring-trilog-depth-3-witness`, typed.** The `ζ₅` orbit sum of
-    `Cl₃` is `−(24/25) ζ(3)`. -/
-def BringTrilogDepth3Statement : Prop := Cl3OrbitSumIs 5 (-(24 / 25))
-
-/-- Non-vacuity, holding side. -/
-theorem cl3OrbitSumIs_one_zero : Cl3OrbitSumIs 1 0 := by
-  simp [Cl3OrbitSumIs]
-
-/-- Non-vacuity, failing side. -/
-theorem not_cl3OrbitSumIs_one_one : ¬ Cl3OrbitSumIs 1 1 := by
-  intro h
-  simp only [Cl3OrbitSumIs, Finset.Ico_self, Finset.sum_empty, one_mul] at h
-  exact (ne_of_lt zeta3Series_pos) h
+/-- **`conj:bring-trilog-depth-3-witness`, typed on the analytic objects.**
+    The `ζ₅` orbit sum of `Cl₃` is `−(24/25) ζ(3)`, with `Cl₃ = clausenCos3`
+    and `ζ(3)` Mathlib's `riemannZeta 3`. Open in Lean; the predicate and its
+    two-sided witnesses are `QOU.BraidKnot.Cl3OrbitSumIs` and its lemmas. -/
+def BringTrilogDepth3Statement : Prop :=
+  QOU.BraidKnot.Cl3OrbitSumIs (fun N k => clausenCos3 (2 * π * k / N)) (riemannZeta 3).re 5
+    (-(24 / 25))
 
 end QOU.BraidKnot.Cl3Zeta5PslqIndependence

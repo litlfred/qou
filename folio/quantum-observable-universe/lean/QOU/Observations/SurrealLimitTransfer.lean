@@ -154,7 +154,8 @@ evaluation map, and `SurrealLimitTransferStatement K` asks for some map
 with it. The predicate is not vacuous in either direction: the zero map
 fails it in every `K` (`not_isLimitTransfer_zero`), and Robinson's
 `Hyperreal.ofSeq` satisfies it at `ℝ*`
-(`HyperrealTransfer.surrealLimitTransferStatement_hyperreal`). The
+(`surrealLimitTransferStatement_of_class` applied to
+`HyperrealTransfer.surrealLimitTransferHyperreal`). The
 intended model is Conway's `𝐍𝐨`, which has no field structure in Mathlib
 yet, so at `𝐍𝐨` the statement stays a conjecture. -/
 

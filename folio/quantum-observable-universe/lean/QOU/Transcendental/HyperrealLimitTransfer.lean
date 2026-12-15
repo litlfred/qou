@@ -240,13 +240,6 @@ noncomputable def surrealLimitTransferHyperreal : SurrealLimitTransfer ℝ* wher
   evalOmega_isClose_of_tendstoReal a L h :=
     (isClose_iff_isSt (Hyperreal.ofSeq a) L).2 (isSt_ofSeq_of_tendstoReal h)
 
-/-- Non-vacuity, holding side: `Hyperreal.ofSeq` is a transfer map at
-    `ℝ*`, so the typed statement holds there. -/
-theorem surrealLimitTransferStatement_hyperreal :
-    SurrealLimitTransferStatement ℝ* :=
-  letI := surrealLimitTransferHyperreal
-  surrealLimitTransferStatement_of_class
-
 end LocalWitness
 
 end QOU.AppendixSurreals.HyperrealTransfer
