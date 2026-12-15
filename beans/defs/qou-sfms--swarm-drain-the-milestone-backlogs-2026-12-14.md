@@ -199,3 +199,9 @@ Scope: qou-frzo's 30 todo children + qou-tr5s, qou-gfsr, qou-28qh, qou-134z. qou
 
 ## 2026-12-15 13:05Z — Lean infra lane 2, manifold-forms-contact (thread "Build manifold forms and contact Lean layer")
 10 beans: jvua, vspi, 6ers, x7wk, pan0, tmeq, oilr, 533j, 3fxj, tx5g. qou-vspi manifold tranche done as PR #14681 (issue #14680), handed to the merge steward: Reeb vector (ring-first, MathlibExt), IsContactForm on manifolds, pullback invariance, ℝ³ example with Reeb = ∂_z. Split agreed with thread "Strengthen seven QOU-chapter Lean proofs": its contact projection (PR #14649, QOU.ContactProjection T2) is the base for x7wk, which stays in this lane. Next: x7wk, then jvua.
+## 2026-12-15 12:30Z — muon-q0 migration lane (thread "Migrate muon-q0 records to the proton anchor")
+Claimed qou-1c4y, qou-bypn, qou-9ugp under card R "Everything, including migrations". Live count on main 088284e8f: 206 witnesses hold a muon-valued anchor key (not ~840); 121 also hold proton. Next: classification, then directory tranches. Overlap with the ACCURACY rebuild thread will be coordinated before any shared file is touched.
+
+## 2026-12-15 13:20Z — batch D round 2 log
+
+Reconcile is done (139 notes). PR #14630 (precision-gates reds) is with the steward. Cards G, L2 and T went to the manager, and G and L2 were posted to the owner. T (tsd2) is built on branch, with the PR awaiting the owner's card. s5ik: the static guard prototype is too noisy, so it stays open (note on the bean).
