@@ -102,7 +102,7 @@ theorem bar_equivariant {ι X : Type*} (β : X → X) (ρ : FreeGroup ι →* Eq
   | mul a b iha ihb =>
       simp only [map_mul, Equiv.Perm.mul_apply, iha, ihb]
 
-/-- The Hoefsmit generator `S0_22R` of the `22` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S0_22R` of the `(2,2)` cell acting on coordinate vectors
 (`x ↦ S0_22R *ᵥ x`, written out entry by entry). -/
 def gen22_0 (q : Rˣ) (x : Fin 2 → R) : Fin 2 → R :=
   ![((q : R)) * x 0,
@@ -152,11 +152,11 @@ def perm22_0 (q : Rˣ) : Equiv.Perm (Fin 2 → R) where
   left_inv := shift_gen22_0 q
   right_inv := gen22_0_shift q
 
-/-- The Hoefsmit generator `S1_22R` of the `22` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S1_22R` of the `(2,2)` cell acting on coordinate vectors
 (`x ↦ S1_22R *ᵥ x`, written out entry by entry). -/
 def gen22_1 (q u2 : Rˣ) (x : Fin 2 → R) : Fin 2 → R :=
   ![(-((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)) * x 0 + (1) * x 1,
-    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^2 - (q : R) + 1)*((q : R)^2 + (q : R) + 1)) * x 0 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 1]
+    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^4 + (q : R)^2 + 1)) * x 0 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 1]
 
 set_option linter.unusedSimpArgs false in
 /-- Bar self-duality of `gen22_1`: `σ ∘ (gen22_1 x) = (gen22_1 - h) (σ ∘ x)`. -/
@@ -168,9 +168,16 @@ theorem bar_gen22_1 (σ : R →+* R) (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 
   funext k
   fin_cases k
   · simp [gen22_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (-σ (x 0)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 + (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (-σ (x 0)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 +
+        (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
   · simp [gen22_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 0)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 1)*(q : R) + σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 + (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 1)*(q : R) +
+        σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 +
+        (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
 
 set_option linter.unusedSimpArgs false in
 /-- `gen22_1 - h` is a left inverse of `gen22_1` (the Hecke quadratic relation). -/
@@ -181,9 +188,15 @@ theorem shift_gen22_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 2
   funext k
   fin_cases k
   · simp [gen22_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 + (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 +
+            x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen22_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 + (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
 
 set_option linter.unusedSimpArgs false in
 /-- `gen22_1 - h` is a right inverse of `gen22_1`. -/
@@ -194,9 +207,15 @@ theorem gen22_1_shift (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 2
   funext k
   fin_cases k
   · simp [gen22_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 + (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 +
+            x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen22_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 + (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
 
 /-- `gen22_1` as a permutation of `Fin 2 → R`. -/
 def perm22_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) : Equiv.Perm (Fin 2 → R) where
@@ -205,8 +224,8 @@ def perm22_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) : Equiv.Perm (Fin 2
   left_inv := shift_gen22_1 q u2 hu2
   right_inv := gen22_1_shift q u2 hu2
 
-/-- The Hoefsmit generator `S0_22R` of the `22` cell acting on coordinate vectors
-(`x ↦ S0_22R *ᵥ x`, written out entry by entry). -/
+/-- The Hoefsmit generator `S2_22R` of the `(2,2)` cell acting on coordinate vectors
+(`x ↦ S2_22R *ᵥ x`, written out entry by entry). -/
 def gen22_2 (q : Rˣ) (x : Fin 2 → R) : Fin 2 → R :=
   ![((q : R)) * x 0,
     (-((q⁻¹ : Rˣ) : R)) * x 1]
@@ -255,7 +274,7 @@ def perm22_2 (q : Rˣ) : Equiv.Perm (Fin 2 → R) where
   left_inv := shift_gen22_2 q
   right_inv := gen22_2_shift q
 
-/-- The Hoefsmit generator `S0_31R` of the `31` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S0_31R` of the `(3,1)` cell acting on coordinate vectors
 (`x ↦ S0_31R *ᵥ x`, written out entry by entry). -/
 def gen31_0 (q : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![((q : R)) * x 0,
@@ -312,12 +331,12 @@ def perm31_0 (q : Rˣ) : Equiv.Perm (Fin 3 → R) where
   left_inv := shift_gen31_0 q
   right_inv := gen31_0_shift q
 
-/-- The Hoefsmit generator `S1_31R` of the `31` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S1_31R` of the `(3,1)` cell acting on coordinate vectors
 (`x ↦ S1_31R *ᵥ x`, written out entry by entry). -/
 def gen31_1 (q u2 : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![((q : R)) * x 0,
     (-((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)) * x 1 + (1) * x 2,
-    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^2 - (q : R) + 1)*((q : R)^2 + (q : R) + 1)) * x 1 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 2]
+    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^4 + (q : R)^2 + 1)) * x 1 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 2]
 
 set_option linter.unusedSimpArgs false in
 /-- Bar self-duality of `gen31_1`: `σ ∘ (gen31_1 x) = (gen31_1 - h) (σ ∘ x)`. -/
@@ -331,9 +350,16 @@ theorem bar_gen31_1 (σ : R →+* R) (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 
   · simp [gen31_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
     linear_combination
   · simp [gen31_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (-σ (x 1)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 + (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (-σ (x 1)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 +
+        (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
   · simp [gen31_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*((u2⁻¹ : Rˣ) : R) + σ (x 2)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 2)*(q : R) + σ (x 2)*((q⁻¹ : Rˣ) : R))) * h1 + (-σ (x 2)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 1)*((u2⁻¹ : Rˣ) : R) + σ (x 2)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 2)*(q : R) +
+        σ (x 2)*((q⁻¹ : Rˣ) : R))) * h1 +
+        (-σ (x 2)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
 
 set_option linter.unusedSimpArgs false in
 /-- `gen31_1 - h` is a left inverse of `gen31_1` (the Hecke quadratic relation). -/
@@ -346,9 +372,15 @@ theorem shift_gen31_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 3
   · simp [gen31_1, shift, h]
     linear_combination (x 0) * h1
   · simp [gen31_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R))) * h1 + (x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 1*((u2⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 1 +
+            x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen31_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 1*((u2⁻¹ : Rˣ) : R) - x 2*(q : R))) * h1 + (x 1*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 2*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 2*((u2⁻¹ : Rˣ) : R) + x 2) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 1*((u2⁻¹ : Rˣ) : R) - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 2*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 2*((u2⁻¹ : Rˣ) : R) + x 2) * hc
 
 set_option linter.unusedSimpArgs false in
 /-- `gen31_1 - h` is a right inverse of `gen31_1`. -/
@@ -361,9 +393,15 @@ theorem gen31_1_shift (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 3
   · simp [gen31_1, shift, h]
     linear_combination (x 0) * h1
   · simp [gen31_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R))) * h1 + (x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 1*((u2⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 1 +
+            x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen31_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 1*((u2⁻¹ : Rˣ) : R) - x 2*(q : R))) * h1 + (x 1*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 2*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 2*((u2⁻¹ : Rˣ) : R) + x 2) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 1*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 1*((u2⁻¹ : Rˣ) : R) - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 2*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 2*((u2⁻¹ : Rˣ) : R) + x 2) * hc
 
 /-- `gen31_1` as a permutation of `Fin 3 → R`. -/
 def perm31_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3 → R) where
@@ -372,11 +410,12 @@ def perm31_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3
   left_inv := shift_gen31_1 q u2 hu2
   right_inv := gen31_1_shift q u2 hu2
 
-/-- The Hoefsmit generator `S2_31R` of the `31` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S2_31R` of the `(3,1)` cell acting on coordinate vectors
 (`x ↦ S2_31R *ᵥ x`, written out entry by entry). -/
 def gen31_2 (q u3 : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![(-((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)) * x 0 + (1) * x 1,
-    (((u3⁻¹ : Rˣ) : R)^2*((q : R)^2 + 1)^2*((q : R)^4 + 1)) * x 0 + ((q : R)^5*((u3⁻¹ : Rˣ) : R)) * x 1,
+    (((u3⁻¹ : Rˣ) : R)^2*((q : R)^2 + 1)^2*((q : R)^4 + 1)) * x 0 +
+        ((q : R)^5*((u3⁻¹ : Rˣ) : R)) * x 1,
     ((q : R)) * x 2]
 
 set_option linter.unusedSimpArgs false in
@@ -389,9 +428,31 @@ theorem bar_gen31_2 (σ : R →+* R) (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 
   funext k
   fin_cases k
   · simp [gen31_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
-    linear_combination (-σ (x 0)*(q : R)*((u3⁻¹ : Rˣ) : R)*((q : R)^2 + 1)) * h1 + (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
+    linear_combination (-σ (x 0)*(q : R)*((u3⁻¹ : Rˣ) : R)*((q : R)^2 + 1)) * h1 +
+        (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
   · simp [gen31_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
-    linear_combination (((u3⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^7*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^6*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^6*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^4*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^4*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^4*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 0)*(q : R)^2*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 0)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^4 - σ (x 1)*(q : R)^3 + σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^3 + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 1)*(q : R) + σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 + (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
+    linear_combination (((u3⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^7*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^7*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^6*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^6*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^6*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^5*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^4*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^4*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^4*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 0)*(q : R)^2*((u3⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 0)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^4 - σ (x 1)*(q : R)^3 +
+        σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^3 + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 -
+        σ (x 1)*(q : R) + σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 +
+        (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
   · simp [gen31_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
     linear_combination
 
@@ -404,9 +465,22 @@ theorem shift_gen31_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 +
   funext k
   fin_cases k
   · simp [gen31_2, shift, h]
-    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R)^3 - x 1*(q : R))) * h1 + (x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hd
+    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 0*((u3⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R)^3 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 0*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) -
+            x 1*((q⁻¹ : Rˣ) : R)) * hd
   · simp [gen31_2, shift, h]
-    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*((u3⁻¹ : Rˣ) : R) - x 1*(q : R)^3)) * h1 + (x 0*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 0*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 - x 0*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R) + x 1) * hd
+    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*((u3⁻¹ : Rˣ) : R) -
+        x 1*(q : R)^3)) * h1 +
+        (x 0*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 0*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 -
+            x 0*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 1*((u3⁻¹ : Rˣ) : R) + x 1) * hd
   · simp [gen31_2, shift, h]
     linear_combination (x 2) * h1
 
@@ -419,20 +493,34 @@ theorem gen31_2_shift (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 +
   funext k
   fin_cases k
   · simp [gen31_2, shift, h]
-    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R)^3 - x 1*(q : R))) * h1 + (x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hd
+    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 0*((u3⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R)^3 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 0*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) -
+            x 1*((q⁻¹ : Rˣ) : R)) * hd
   · simp [gen31_2, shift, h]
-    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*((u3⁻¹ : Rˣ) : R) - x 1*(q : R)^3)) * h1 + (x 0*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 0*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 - x 0*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R) + x 1) * hd
+    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 0*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 0*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 0*((u3⁻¹ : Rˣ) : R)^2 - 2*x 0*((u3⁻¹ : Rˣ) : R) -
+        x 1*(q : R)^3)) * h1 +
+        (x 0*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 0*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 -
+            x 0*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 1*((u3⁻¹ : Rˣ) : R) + x 1) * hd
   · simp [gen31_2, shift, h]
     linear_combination (x 2) * h1
 
 /-- `gen31_2` as a permutation of `Fin 3 → R`. -/
-def perm31_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3 → R) where
+def perm31_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 +
+    (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3 → R) where
   toFun := gen31_2 q u3
   invFun := shift q (gen31_2 q u3)
   left_inv := shift_gen31_2 q u3 hu3
   right_inv := gen31_2_shift q u3 hu3
 
-/-- The Hoefsmit generator `S0_211R` of the `211` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S0_211R` of the `(2,1,1)` cell acting on coordinate vectors
 (`x ↦ S0_211R *ᵥ x`, written out entry by entry). -/
 def gen211_0 (q : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![((q : R)) * x 0,
@@ -489,11 +577,11 @@ def perm211_0 (q : Rˣ) : Equiv.Perm (Fin 3 → R) where
   left_inv := shift_gen211_0 q
   right_inv := gen211_0_shift q
 
-/-- The Hoefsmit generator `S1_211R` of the `211` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S1_211R` of the `(2,1,1)` cell acting on coordinate vectors
 (`x ↦ S1_211R *ᵥ x`, written out entry by entry). -/
 def gen211_1 (q u2 : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![(-((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)) * x 0 + (1) * x 1,
-    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^2 - (q : R) + 1)*((q : R)^2 + (q : R) + 1)) * x 0 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 1,
+    (((u2⁻¹ : Rˣ) : R)^2*((q : R)^4 + (q : R)^2 + 1)) * x 0 + ((q : R)^3*((u2⁻¹ : Rˣ) : R)) * x 1,
     (-((q⁻¹ : Rˣ) : R)) * x 2]
 
 set_option linter.unusedSimpArgs false in
@@ -506,9 +594,16 @@ theorem bar_gen211_1 (σ : R →+* R) (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2
   funext k
   fin_cases k
   · simp [gen211_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (-σ (x 0)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 + (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (-σ (x 0)*(q : R)*((u2⁻¹ : Rˣ) : R)) * h1 +
+        (-σ (x 0)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
   · simp [gen211_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
-    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + σ (x 0)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 1)*(q : R) + σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 + (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
+    linear_combination (((u2⁻¹ : Rˣ) : R)*(σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*(q : R)^2*((u2⁻¹ : Rˣ) : R) + σ (x 0)*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        σ (x 0)*((u2⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 1)*(q : R) +
+        σ (x 1)*((q⁻¹ : Rˣ) : R))) * h1 +
+        (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hc
   · simp [gen211_1, shift, h, hσ, sigma_qinv σ q hσ, sigma_u2inv σ q u2 hσ hu2]
     linear_combination
 
@@ -521,9 +616,15 @@ theorem shift_gen211_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 
   funext k
   fin_cases k
   · simp [gen211_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 + (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 +
+            x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen211_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 + (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
   · simp [gen211_1, shift, h]
     linear_combination (x 2) * h1
 
@@ -536,9 +637,15 @@ theorem gen211_1_shift (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) (x : Fin 
   funext k
   fin_cases k
   · simp [gen211_1, shift, h]
-    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) + x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 + (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 + x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
+    linear_combination (-((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R) +
+        x 0*((u2⁻¹ : Rˣ) : R) - x 0 - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) + x 0*((q⁻¹ : Rˣ) : R)^2*((u2⁻¹ : Rˣ) : R) + x 0 +
+            x 1*(q : R) - x 1*((q⁻¹ : Rˣ) : R)) * hc
   · simp [gen211_1, shift, h]
-    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 - x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 + (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
+    linear_combination (-(q : R)*((u2⁻¹ : Rˣ) : R)*(x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R)^2 -
+        x 0*(q : R)^2*((u2⁻¹ : Rˣ) : R) - x 0*((u2⁻¹ : Rˣ) : R) - x 1*(q : R))) * h1 +
+        (x 0*(q : R)^5*((u2⁻¹ : Rˣ) : R)^2 - x 0*((q⁻¹ : Rˣ) : R)*((u2⁻¹ : Rˣ) : R)^2 +
+            x 1*(q : R)^4*((u2⁻¹ : Rˣ) : R) + x 1*((u2⁻¹ : Rˣ) : R) + x 1) * hc
   · simp [gen211_1, shift, h]
     linear_combination (x 2) * h1
 
@@ -549,12 +656,13 @@ def perm211_1 (q u2 : Rˣ) (hu2 : (u2 : R) = (q : R) ^ 2 + 1) : Equiv.Perm (Fin 
   left_inv := shift_gen211_1 q u2 hu2
   right_inv := gen211_1_shift q u2 hu2
 
-/-- The Hoefsmit generator `S2_211R` of the `211` cell acting on coordinate vectors
+/-- The Hoefsmit generator `S2_211R` of the `(2,1,1)` cell acting on coordinate vectors
 (`x ↦ S2_211R *ᵥ x`, written out entry by entry). -/
 def gen211_2 (q u3 : Rˣ) (x : Fin 3 → R) : Fin 3 → R :=
   ![(-((q⁻¹ : Rˣ) : R)) * x 0,
     (-((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)) * x 1 + (1) * x 2,
-    (((u3⁻¹ : Rˣ) : R)^2*((q : R)^2 + 1)^2*((q : R)^4 + 1)) * x 1 + ((q : R)^5*((u3⁻¹ : Rˣ) : R)) * x 2]
+    (((u3⁻¹ : Rˣ) : R)^2*((q : R)^2 + 1)^2*((q : R)^4 + 1)) * x 1 +
+        ((q : R)^5*((u3⁻¹ : Rˣ) : R)) * x 2]
 
 set_option linter.unusedSimpArgs false in
 /-- Bar self-duality of `gen211_2`: `σ ∘ (gen211_2 x) = (gen211_2 - h) (σ ∘ x)`. -/
@@ -568,13 +676,36 @@ theorem bar_gen211_2 (σ : R →+* R) (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4
   · simp [gen211_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
     linear_combination
   · simp [gen211_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
-    linear_combination (-σ (x 1)*(q : R)*((u3⁻¹ : Rˣ) : R)*((q : R)^2 + 1)) * h1 + (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
+    linear_combination (-σ (x 1)*(q : R)*((u3⁻¹ : Rˣ) : R)*((q : R)^2 + 1)) * h1 +
+        (-σ (x 1)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
   · simp [gen211_2, shift, h, hσ, sigma_qinv σ q hσ, sigma_u3inv σ q u3 hσ hu3]
-    linear_combination (((u3⁻¹ : Rˣ) : R)*(σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^7*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^6*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^6*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^4*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^4*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^4*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + 2*σ (x 1)*(q : R)^2*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + σ (x 1)*((u3⁻¹ : Rˣ) : R) + σ (x 2)*(q : R)^3*((q⁻¹ : Rˣ) : R)^4 - σ (x 2)*(q : R)^3 + σ (x 2)*(q : R)^2*((q⁻¹ : Rˣ) : R)^3 + σ (x 2)*(q : R)*((q⁻¹ : Rˣ) : R)^2 - σ (x 2)*(q : R) + σ (x 2)*((q⁻¹ : Rˣ) : R))) * h1 + (-σ (x 2)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
+    linear_combination (((u3⁻¹ : Rˣ) : R)*(σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^7*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^7*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^6*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^6*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^6*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)^5*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^5*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^4*((q⁻¹ : Rˣ) : R)^4*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^4*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^4*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)^3*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*(q : R)^2*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) +
+        2*σ (x 1)*(q : R)^2*((u3⁻¹ : Rˣ) : R) + σ (x 1)*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        σ (x 1)*((u3⁻¹ : Rˣ) : R) + σ (x 2)*(q : R)^3*((q⁻¹ : Rˣ) : R)^4 - σ (x 2)*(q : R)^3 +
+        σ (x 2)*(q : R)^2*((q⁻¹ : Rˣ) : R)^3 + σ (x 2)*(q : R)*((q⁻¹ : Rˣ) : R)^2 -
+        σ (x 2)*(q : R) + σ (x 2)*((q⁻¹ : Rˣ) : R))) * h1 +
+        (-σ (x 2)*((q : R) - ((q⁻¹ : Rˣ) : R))) * hd
 
 set_option linter.unusedSimpArgs false in
 /-- `gen211_2 - h` is a left inverse of `gen211_2` (the Hecke quadratic relation). -/
-theorem shift_gen211_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 + 1) (x : Fin 3 → R) :
+theorem shift_gen211_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 +
+    (q : R) ^ 2 + 1) (x : Fin 3 → R) :
     shift q (gen211_2 q u3) (gen211_2 q u3 x) = x := by
   have h1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have hd := inv_mul_u3 q u3 hu3
@@ -583,13 +714,27 @@ theorem shift_gen211_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 
   · simp [gen211_2, shift, h]
     linear_combination (x 0) * h1
   · simp [gen211_2, shift, h]
-    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R)^3 - x 2*(q : R))) * h1 + (x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hd
+    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 1*((u3⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R)^3 - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 1*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) -
+            x 2*((q⁻¹ : Rˣ) : R)) * hd
   · simp [gen211_2, shift, h]
-    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 - x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*((u3⁻¹ : Rˣ) : R) - x 2*(q : R)^3)) * h1 + (x 1*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 - x 1*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 + x 2*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 2*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 2*((u3⁻¹ : Rˣ) : R) + x 2) * hd
+    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 -
+        x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*((u3⁻¹ : Rˣ) : R) -
+        x 2*(q : R)^3)) * h1 +
+        (x 1*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 -
+            x 1*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 +
+            x 2*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 2*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 2*((u3⁻¹ : Rˣ) : R) + x 2) * hd
 
 set_option linter.unusedSimpArgs false in
 /-- `gen211_2 - h` is a right inverse of `gen211_2`. -/
-theorem gen211_2_shift (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 + 1) (x : Fin 3 → R) :
+theorem gen211_2_shift (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 +
+    (q : R) ^ 2 + 1) (x : Fin 3 → R) :
     gen211_2 q u3 (shift q (gen211_2 q u3) x) = x := by
   have h1 : (q : R) * ((q⁻¹ : Rˣ) : R) = 1 := q.mul_inv
   have hd := inv_mul_u3 q u3 hu3
@@ -598,12 +743,26 @@ theorem gen211_2_shift (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 
   · simp [gen211_2, shift, h]
     linear_combination (x 0) * h1
   · simp [gen211_2, shift, h]
-    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R)^3 - x 2*(q : R))) * h1 + (x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) - x 2*((q⁻¹ : Rˣ) : R)) * hd
+    linear_combination (-((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^3*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R) +
+        x 1*((u3⁻¹ : Rˣ) : R) - x 1 - x 2*(q : R)^3 - x 2*(q : R))) * h1 +
+        (x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 1*((q⁻¹ : Rˣ) : R)^2*((u3⁻¹ : Rˣ) : R) + x 1 + x 2*(q : R) -
+            x 2*((q⁻¹ : Rˣ) : R)) * hd
   · simp [gen211_2, shift, h]
-    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 - x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*((u3⁻¹ : Rˣ) : R) - x 2*(q : R)^3)) * h1 + (x 1*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 - x 1*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 + x 2*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 2*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 2*((u3⁻¹ : Rˣ) : R) + x 2) * hd
+    linear_combination (-(q : R)*((u3⁻¹ : Rˣ) : R)*(x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R)^2 -
+        x 1*(q : R)^6*((u3⁻¹ : Rˣ) : R) + 2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 1*(q : R)^4*((u3⁻¹ : Rˣ) : R) + x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R)^2 -
+        2*x 1*(q : R)^2*((u3⁻¹ : Rˣ) : R) + x 1*((u3⁻¹ : Rˣ) : R)^2 - 2*x 1*((u3⁻¹ : Rˣ) : R) -
+        x 2*(q : R)^3)) * h1 +
+        (x 1*(q : R)^9*((u3⁻¹ : Rˣ) : R)^2 + x 1*(q : R)^7*((u3⁻¹ : Rˣ) : R)^2 -
+            x 1*(q : R)*((u3⁻¹ : Rˣ) : R)^2 - x 1*((q⁻¹ : Rˣ) : R)*((u3⁻¹ : Rˣ) : R)^2 +
+            x 2*(q : R)^6*((u3⁻¹ : Rˣ) : R) + x 2*(q : R)^2*((u3⁻¹ : Rˣ) : R) +
+            x 2*((u3⁻¹ : Rˣ) : R) + x 2) * hd
 
 /-- `gen211_2` as a permutation of `Fin 3 → R`. -/
-def perm211_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 + (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3 → R) where
+def perm211_2 (q u3 : Rˣ) (hu3 : (u3 : R) = (q : R) ^ 4 +
+    (q : R) ^ 2 + 1) : Equiv.Perm (Fin 3 → R) where
   toFun := gen211_2 q u3
   invFun := shift q (gen211_2 q u3)
   left_inv := shift_gen211_2 q u3 hu3
