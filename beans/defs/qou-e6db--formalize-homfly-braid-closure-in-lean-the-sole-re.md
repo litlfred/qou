@@ -2,7 +2,7 @@
 # qou-e6db
 $schema: bean/1.0.0
 title: Formalize HOMFLY + braid closure in Lean — the sole residue of MFW (split from qou-9ttb)
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
@@ -787,3 +787,6 @@ Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`oc
 
 ## 2026-12-15 — step 4 scoped (not started)
 `MFWWitness` needs mindeg_v / maxdeg_v of HOMFLY in Z[v^±, z^±]. `homflyTot` (PR #14656) is valued in any comm ring R with UNITS c, d solving c d z = 1, d z' = c; at c = v the unlink factor d = (v^-1 - v)/z is not a unit of Z[v^±, z^±], and the corpus Ocneanu trace exists only over a field (generic q). So step 4 needs either (a) a Markov trace over the Laurent ring with a non-unit unlink factor (normalise by d^level with d not inverted: adapt `IsScaledMarkov.normalise_isMarkovInvariant` to the d-multiplicative form, stabilisation multiplies by d, no inverse needed) plus existence of the Ocneanu trace over Z[q^±, z] (skein-theoretic or via the field trace on a fraction field + integrality), or (b) take degrees in a valued field. (a) is the honest route; sized at a multi-session build.
+
+## 2026-12-15 13:05Z — PR #14656 merged; claim released
+HOMFLY on braid classes is on main. Remaining: step 4 (MFW window on actual braids), scoped above. Status in-progress -> todo.
