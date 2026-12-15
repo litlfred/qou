@@ -2,7 +2,7 @@
 # qou-4x8r
 $schema: bean/1.0.0
 title: Sec.10b's 2H over-binding is +27.4% in convention D, not the recorded +74.9% (that figure is convention C)
-status: in-progress
+status: completed
 pr: 8205
 type: task
 priority: normal
@@ -68,3 +68,7 @@ Grouped on theme card C (other math) for the owner. (thread "Draw the nine paper
 ## Re-check 2026-12-15
 
 Re-measured on main 2026-12-15 with ursell_alternation_sign_identity_probe.py (check_boltzmann_chain): convention D gives mu_pn = 0.5082297894 and B(2H) = 2.833162572 MeV, 1.2736 x AME (+27.4%); convention C reproduces +74.9%. The figure is not in the paper (grep of folio/). Currency note in docs PR #14750 (issue #14749), handed to the merge steward. Completes when it merges; the other §10 tables are still in convention C.
+
+## Summary of Changes
+
+PR #14750 merged 2026-12-15T13:57Z: currency note at §10a of the 2026-08-08 audit (convention D +27.4%, convention C +74.9%). The other §10 tables remain convention C, as the note says.
