@@ -1,13 +1,13 @@
 ---
 # qou-19jc
 title: '2H ATTACK B: test whether the required d = -0.1195h is the sigma^2 stacked crossing or another Hecke-admissible element, NOT a free parameter'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-25T18:37:51Z
-updated_at: 2026-12-15T01:45:59Z
+updated_at: 2026-12-15T12:21:24Z
 parent: qou-10v9
 ---
 
@@ -131,3 +131,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8249, closed o
 Still open: this bean is about the single-crossing interface letter that production binding still uses (pn_convention bring_color_weighted). Whether production switches to V(2)³ is undecided, so the question stands; if it switches, re-scope or scrap this bean.
 Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+SCRAPPED (not deleted): the test is over the family a·σ + b·I of the single-crossing interface letter, which is no longer the bond. The negative result (PR #5765) stays recorded above. Any interface-offset question for V(2)³ starts fresh, not from this list.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

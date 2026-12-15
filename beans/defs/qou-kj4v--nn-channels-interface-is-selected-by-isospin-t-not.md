@@ -1,13 +1,13 @@
 ---
 # qou-kj4v
 title: 'NN channels: interface is selected by isospin T, not by nucleon content -- crossing-multiplicity route is REFUTED, not merely unfitted'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T02:34:49Z
-updated_at: 2026-12-15T01:46:04Z
+updated_at: 2026-12-15T12:21:26Z
 parent: qou-v2om
 ---
 
@@ -187,3 +187,9 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8278, closed o
 Still open: its listed next steps (radical as a subspace/ideal, a space index for ³S₁–³D₁ mixing, the two-row channel) are not settled by the h³ result. Note that under V(2)³ the isospin dependence sits in the T-projected channel ratios, which both start at h³.
 Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+SCRAPPED (not deleted): the crossing-multiplicity route (m_pp = m_nn = 2) is refuted above, and the interface scalar it selects is the single-crossing one. Lean stays on main at QOU/Nuclear/InterfaceScalar.lean. The two-row channel follow-up is tracked on qou-xwur.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

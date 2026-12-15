@@ -8,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-15T01:45:58Z
+updated_at: 2026-12-15T12:21:26Z
 parent: qou-2tzh
 ---
 
@@ -188,3 +188,9 @@ the bond polynomial splits pn/like, or keep. Details: qou-sq2r; branch claude/qb
 Still open. V(2)³'s isospin split is order h³ (at most 0.0281 MeV with E₀ on the whole interval), so it cannot supply the missing symmetry-energy layer; the production-arm question in this bean stands.
 Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
 Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
+
+
+
+## 2026-12-15 — bond theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
+RE-SCOPED, stays open: the missing symmetry term is letter-independent. The binding error stands (median 0.556% with production's j-parity split), and V(2)³'s own isospin gap is order h³, far too small to supply (N−Z)²/A. Still the single tracker for the symmetry term.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter); PR https://github.com/litlfred/qou/pull/14511 (V(2)³ isospin gap is order h³); bond-switch check, draft PR https://github.com/litlfred/qou/pull/14588 (production already uses V(2)³; the spin reading made binding worse, median 0.556% → 3.37%, so production keeps its j-parity split; this corrects the 'read on spin' wording of the earlier note). Session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
