@@ -9,7 +9,7 @@ WITHOUT the SUPERSEDED `ρ_q = 1/ℏ_q²` dimensional factor.
 
 If YES: F_ℓ IS the per-braid mass tower (no separate ξ_ℓ needed);
 the SUPERSEDED ρ_q is an artifact of the Skein-formula
-specialisation, and conj:lepton-mass-tower-canonical is settled
+specialisation, and ident:lepton-mass-tower-canonical is settled
 constructively.
 
 If NO: per-braid mass tower alone is insufficient for lepton

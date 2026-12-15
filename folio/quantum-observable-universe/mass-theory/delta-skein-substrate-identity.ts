@@ -5,7 +5,7 @@ export default remark({
   renamedFrom: ["rem:delta-skein-substrate-identity"],
   title:
     "Aether identity for the proton–neutron Skein difference $\\Delta S(n-p)$",
-  interprets: "conj:borromean-baryon-mass-formula",
+  interprets: "ident:borromean-baryon-mass-formula",
   computation: {
     engine: "mpmath",
     script:
@@ -17,7 +17,7 @@ export default remark({
     status: "verified",
   },
   uses: [
-    "conj:borromean-baryon-mass-formula",
+    "ident:borromean-baryon-mass-formula",
     "conj:q-beta-spectral-bridge",
   ],
   cites: ["codata2022"],

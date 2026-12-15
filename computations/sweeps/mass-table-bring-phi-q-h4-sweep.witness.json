@@ -34,7 +34,7 @@
     "reproduce": "python3 -u computations/sweeps/mass_table_bring_phi_q_h4_sweep.py"
   },
   "description": "Sweep of the Bring color-tube + compact-q-dilog h⁴ candidate linking_weight `1/(1 − h·q^{10}) + 1/(1 − h⁴) − 1` against the Family A production output across the full isotope mass table (mass-table-comprehensive.witness.json). The candidate shifts m_p, m_n each by ~−27 MeV (closing the +2.89 % gap to +108 ppm); the shift propagates linearly to atomic masses as Z·Δm_p + N·Δm_n (binding unchanged). RULE 14 compliance: both factors are Φ_q functional-equation ratios at substrate-natural z values (driver i iterated compact-q-dilog + driver xiii KLR positivity). Open load-bearing step: additive-vs-multiplicative composition categorical proof at H_4.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80,
     "linking_weight_FamilyA": "2.532779656399391492051515",

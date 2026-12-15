@@ -155,7 +155,7 @@ $g'^2 = 0$. Coulomb is therefore the unbroken $W^3 + B$ exchange minus the
 $Z$ exchange, and it needs, besides $Y$: the mixing $s^2 = \sin^2\theta_W$,
 and a $Z$ mass scale that removes the second term at nuclear distance.
 Neither is derived in this framework: the electroweak torus-link triplet
-of [the electroweak conjecture](#conj:electroweak-higgs-torus-link-triplet)
+of [the electroweak conjecture](#ident:electroweak-higgs-torus-link-triplet)
 orders $m_W < m_Z < m_H$ by crossing number but fixes no absolute scale.
 
 **Split-bundle framing $F = V_2 \oplus W_3^*$ and conditional hypercharge coupling.**

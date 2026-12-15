@@ -118,7 +118,7 @@ $$
 $$
 
 with $\delta$ the aether flavour split of
-[the aether flavor split conjecture](#conj:flavor-split-aether-mass). A like-flavour
+[the aether flavor split conjecture](#ident:flavor-split-aether-mass). A like-flavour
 bond has no mean to tilt: averaging $f_{pp}$ with itself returns $f_{pp}$ for
 any weights summing to one. This is why the weighting is defined at the p-n
 interface and nowhere else.

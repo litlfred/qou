@@ -10,7 +10,7 @@ $$
   H \;\longleftrightarrow\; \sigma_5^{\,8} \;\;(\text{strands 5--6}),
 $$
 
-and the six patterns other than $(s,s,s)$ and $(a,a,a)$ are named by the carriers whose idempotent is antisymmetric: $(a,s,s)$, $(s,a,s)$ and $(s,s,a)$ are the $W$, $Z$ and $H$ patterns, and $(a,a,s)$, $(a,s,a)$ and $(s,a,a)$ are the $WZ$, $WH$ and $ZH$ patterns. These labels carry no charge assignment. On its own strand pair the carrier $\sigma^{2k}$, $k = 2, 3, 4$, closes to a two-component link of writhe $2k$, and in the standard braid presentation of torus links that closure is the torus link $T(2, 2k)$; so the carriers are read as $T(2,4), T(2,6), T(2,8)$ on Bring's surface. This is a naming of constructions. That these links are the physical $W^\pm, Z$ and $H$ is [the electroweak/Higgs torus-link identification](#conj:electroweak-higgs-torus-link-triplet). It is not used by the theorem.
+and the six patterns other than $(s,s,s)$ and $(a,a,a)$ are named by the carriers whose idempotent is antisymmetric: $(a,s,s)$, $(s,a,s)$ and $(s,s,a)$ are the $W$, $Z$ and $H$ patterns, and $(a,a,s)$, $(a,s,a)$ and $(s,a,a)$ are the $WZ$, $WH$ and $ZH$ patterns. These labels carry no charge assignment. On its own strand pair the carrier $\sigma^{2k}$, $k = 2, 3, 4$, closes to a two-component link of writhe $2k$, and in the standard braid presentation of torus links that closure is the torus link $T(2, 2k)$; so the carriers are read as $T(2,4), T(2,6), T(2,8)$ on Bring's surface. This is a naming of constructions. That these links are the physical $W^\pm, Z$ and $H$ is [the electroweak/Higgs torus-link identification](#ident:electroweak-higgs-torus-link-triplet). It is not used by the theorem.
 
 ### Minimality of $n = 6$
 

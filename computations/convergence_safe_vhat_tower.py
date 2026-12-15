@@ -31,7 +31,7 @@ BECAUSE it converges/fits is a FIT (RED). Each candidate's categorical
 justification is stated, THEN finiteness is checked. The {e-, p, n}
 masses are the FALSIFICATION TEST, never fit targets. All values RAW.
 
-The canonical mass tower per conj:mass-endomorphism-tower uses
+The canonical mass tower per ident:mass-endomorphism-tower uses
 −Li_2^q(−|V̂_i|) (NEGATIVE argument); the production
 compute_t2_t3_from_vols uses +|V̂_i|. Both have radius |z| < q₀, so the
 proton σ₀ divergence is sign-independent for finiteness; we report both.
@@ -132,7 +132,7 @@ def q_log_lambert(z, q, qi, m_terms=6000):
 def li_2_q_continued(z, q, qi):
     """Analytic continuation of Li_2^q(z) past |z|=q, in CLOSED FORM.
 
-    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (conj:mass-endomorphism-tower proof).
+    Li_2^q(z) = −∫_0^z ln_q(1−u)/u du (ident:mass-endomorphism-tower proof).
     Integrating the Lambert form of ln_q termwise gives the q-Pochhammer log
         Li_2^q(z) = −h·Σ_{m≥0} log(1 − z q^{-(2m+1)}) = −h·log(z/q; q^{-2})_∞,
     whose only singularities are the branch points z = q^{2m+1}. The +i0
