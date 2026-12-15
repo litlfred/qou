@@ -17,8 +17,8 @@ divisibility or parity condition on the rank survives:
 * `rankOf_xi7`: `e₀∧e₁∧e₂∧e₃ + e₃∧e₄∧e₅∧e₆` has rank `7`.
 
 Each is a constant 4-vector field on `ℝ⁸`, hence quatrisson (constant coefficients); that step
-is not formalised. The general bound (no rank `1`, `2`, `3`, `5`) is proved in the narrative
-and is not yet in Lean.
+is not formalised. The general bound (no rank `1`, `2`, `3`, `5`) is
+`RankClassification.rank_ne_one_two_three_five`.
 -/
 
 namespace FothLeitner2003.RankCorrected
