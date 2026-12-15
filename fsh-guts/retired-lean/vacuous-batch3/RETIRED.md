@@ -1,0 +1,12 @@
+# Retired to the Recycle Bin: retired-lean/vacuous-batch3
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-15 | `folio/quantum-observable-universe/lean/HeckeTemperleyLieb/SkewSYT.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/lean/QOU/Core/Instanton.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/lean/QOU/FluidDynamics/acoustic_horizon_conditions.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/lean/QOU/MassTheory/CoordinationBinding.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/lean/QOU/MassTheory/cat_descended_is_base_mass.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/lean/QOU/Transcendental/LiftingDescent/tm_dilogarithm_evaluation.lean` | 8f823d344f | Each file held a theorem that returned a hypothesis (class or structure field) verbatim and derived nothing; on the working branch the theorem is removed, or its one caller now uses the field directly. | Fix all 30 in batches now | kept |
