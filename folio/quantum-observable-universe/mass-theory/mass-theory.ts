@@ -1149,7 +1149,6 @@ export default chapter({
         "pre-archimedean-derivation-chain-table2-data",
         "pre-archimedean-derivation-chain-table1-data",
         "conj-canonical-knot-id-sdp",
-        "conj-rho-prefactor-structural",
       ],
     }),
     section({

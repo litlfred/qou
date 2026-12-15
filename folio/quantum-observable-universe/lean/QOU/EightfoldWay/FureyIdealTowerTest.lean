@@ -1277,6 +1277,20 @@ theorem colour_three_strand (hi : i * i = -1) :
     exact (mul_eq_zero.mp hr).resolve_left three_ne_zero
   · rw [psi_bracket hi, LieHom.map_lie]
 
+/-- **The rank-3 case of the restated colour conjecture.** On a pure colour strand `K³`
+(no fibre gauge operators), the octonion colour algebra acts on `(K³)^{⊗3}` by an injective
+Lie map commuting with both crossings `Ř₁`, `Ř₂` at `q = 1`. -/
+theorem colourCrossingGauge_rank_three (hi : i * i = -1) :
+    CrossingGaugeCompatible K (colourSpan i) (Fin 3 × Fin 3 × Fin 3 → K)
+      (rc1End 1 1) (rc2End 1 1) (Empty.elim : Empty → Module.End K _) := by
+  refine ⟨lie3End.comp (colourSpan i).incl, ?_, fun x => ?_⟩
+  · intro x y h
+    have h3 : ∀ r : K, (3 : K) * r = 0 → r = 0 :=
+      fun r hr => (mul_eq_zero.mp hr).resolve_left three_ne_zero
+    exact Subtype.ext (lie3End_injective h3 h)
+  · obtain ⟨h1, h2⟩ := lie3End_commutes_of_mem_slEnd (colourSpan_le_slEnd x.2)
+    exact ⟨h1, h2, fun e => e.elim⟩
+
 end Field
 
 end QOU.Eightfold.FureyIdeal
