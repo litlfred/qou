@@ -288,3 +288,7 @@ Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjud
   - qou-lby1: Lean ref repointed to new proved yLambdaRecipe_eq_ocneanuWeight. PR #14904.
   - qou-vs34: Lean ref repointed to new proved macdonald_hook_telescope_lattice. It covers the lattice X=Q^r; generic X stays cited. PR #14904.
   - The 8 with no Lean: owner said "add the large marhlib". Next is the general-n Hecke normal form for qou-4r3o/qou-dme6.
+
+- 2026-12-15 16:51Z (slice 04, carriers thread, relayed), PR #14918:
+  - qou-4r3o: the braid-level half is proved: `homflyTot_csum` (P(β#β′)=P(β)P(β′), for every Markov trace on a braided tower). connected-sum-multiplicativity's lean.ref is wired to it. PR #14918 is with the steward. The link-level statement stays cited.
+  - qou-dme6: the split braid word `csum` is defined, and a status note added. The topological statement stays cited because no geometric link carrier exists yet. PR #14918.
