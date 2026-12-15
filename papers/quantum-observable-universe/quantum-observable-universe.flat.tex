@@ -338,7 +338,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Carl Leitner}
-\date{2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/45e831a79e056caa6fbae94a1fd662a19985d704}{\texttt{45e831a79}})}
+\date{2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/7168b851f657053612e543db117fb622130920de}{\texttt{7168b851f}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -357,7 +357,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Carl Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/45e831a79e056caa6fbae94a1fd662a19985d704}{\texttt{45e831a79}})}
+{\large 2026-12-15 (commit \href{https://github.com/litlfred/qou/commit/7168b851f657053612e543db117fb622130920de}{\texttt{7168b851f}})}
 \end{center}
 
 \vspace{0.8em}
@@ -12427,7 +12427,7 @@ $(0,2,2)$ & $w_{122}$ & $(1,2,2)$ & $-q \, w_{022}$ & $(2,2,2)$ & $w_{222}$ \\
   \item \emph{$T$ is a scalar multiple of the bare colour relabelling $s$ only if $q^2 = 1$.}
 \end{enumerate}
 
-\emph{The map $T$ is the candidate for the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is \hyperref[conj:quantum-weyl-colour-swap-is-lusztig]{a conjecture}.}
+\emph{The map $T$ is the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is proved in \hyperref[prop:quantum-weyl-colour-swap-is-lusztig]{the Lusztig identification}, with the divided powers of Lusztig's integral form over $\mathbb{Z}[q, q^{-1}]$ specialised to $K$.}
 \end{proposition}
 
 \begin{proof}[{Proof that the quantum Weyl colour swap commutes with the braiding and fixes the singlet}]
@@ -12445,9 +12445,9 @@ For (3), suppose $T = c\,s$ for a scalar $c$. Apply both sides to the basis tens
 The bare relabelling $s$ keeps $\varepsilon_q$ only at $q^2 = 1$, so (2) and (3) together say that $T$ is a $q$-deformation of the colour swap that keeps the singlet for every $q$.
 \end{proof}
 
-\begin{conjecture}[{The explicit colour swap is Lusztig's quantum Weyl element}]
-  \label{conj:quantum-weyl-colour-swap-is-lusztig}
-  \blockannot[drafted]{conj:quantum-weyl-colour-swap-is-lusztig}{}{quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-is-lusztig.md}
+\begin{proposition}[{The explicit colour swap is Lusztig's quantum Weyl element}]
+  \label{prop:quantum-weyl-colour-swap-is-lusztig}
+  \blockannot[compiled]{prop:quantum-weyl-colour-swap-is-lusztig}{QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig}{quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-is-lusztig.md}
   \uses{prop:quantum-weyl-colour-swap}
 \emph{Let $T$ be the map of $V^{\otimes 3}$, $V = K^3$, given by the table in \hyperref[prop:quantum-weyl-colour-swap]{the explicit colour swap}. Then $T$ is the action on $V^{\otimes 3}$, through the iterated coproduct of $U_q(\mathfrak{gl}_3)$, of Lusztig's quantum Weyl element for the simple root exchanging colours $0$ and $1$ \cite{lusztig1993}, given on a vector $v$ of weight $n$ under the simple coroot by}
 
@@ -12455,16 +12455,33 @@ The bare relabelling $s$ keeps $\varepsilon_q$ only at $q^2 = 1$, so (2) and (3)
   T v = \sum_{a - b + c = -n} (-1)^{b} q^{\,b - ac} E^{(a)} F^{(b)} E^{(c)} v .
 \]
 
-\emph{In particular, on $V$ itself $T$ sends $e_0 \mapsto -q\,e_1$, $e_1 \mapsto e_0$ and $e_2 \mapsto e_2$.}
-\end{conjecture}
+\emph{Here $E^{(a)}$ and $F^{(b)}$ are the divided powers of Lusztig's integral form over $\mathbb{Z}[q, q^{-1}]$, whose action on $V^{\otimes 3}$ has entries in $\mathbb{Z}[q, q^{-1}]$, specialised to $K$; the identity holds for every unit $q$ of any commutative ring $K$. (Formalised: the identity for the explicit matrices $E^{(a)}, F^{(b)}$ with $[a]_q!\,E^{(a)} = E^a$ and $[b]_q!\,F^{(b)} = F^b$; that these matrices are the specialisations of the integral-form divided powers is the standard step recorded in the proof and not formalised, and so is the weight argument that discards the terms with $a$, $b$ or $c \ge 4$.)}
+
+On $V$ itself the same formula gives $e_0 \mapsto -q\,e_1$, $e_1 \mapsto e_0$ and $e_2 \mapsto e_2$, the corrected swap (checked by hand in the proof, not formalised).
+\end{proposition}
+
+\begin{proof}[{Proof that the explicit colour swap is Lusztig's quantum Weyl element}]
+  \label{prf:quantum-weyl-colour-swap-is-lusztig}
+  \blockannot[compiled]{prf:quantum-weyl-colour-swap-is-lusztig}{QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig}{quantum-observable-universe/braids-and-knots/quantum-weyl-colour-swap-is-lusztig-proof.md}
+  \uses{prop:quantum-weyl-colour-swap-is-lusztig, prop:quantum-weyl-colour-swap}
+The idea is that Lusztig's formula only ever sees the simple root $\alpha_0$, and on $V^{\otimes 3}$ that root acts through a very small module, so the formula can be evaluated exactly and compared with the table entry by entry.
+
+\textbf{The $\alpha_0$-module.} Through the iterated coproduct $\Delta^2 E =\allowbreak{} E\otimes K\otimes K +\allowbreak{} 1\otimes E\otimes K +\allowbreak{} 1\otimes 1\otimes E$ and $\Delta^2 F =\allowbreak{} F\otimes 1\otimes 1 +\allowbreak{} K^{-1}\otimes F\otimes 1 +\allowbreak{} K^{-1}\otimes K^{-1}\otimes F$, the generators $E = E_0$ and $F = F_0$ move colour $1$ to colour $0$ and back in one tensor factor at a time, and leave colour $2$ alone. A basis tensor $e_a\otimes e_b\otimes e_c$ is therefore a weight vector for the coroot $h_0$, with weight $n$ equal to the number of colours $0$ minus the number of colours $1$ among $a, b, c$. So $n$ lies between $-3$ and $3$, and $E$ raises it by $2$ while $F$ lowers it by $2$. Since $E^{(a)}$ raises the weight by $2a$ and $F^{(b)}$ lowers it by $2b$, any $E^{(a)}$ or $F^{(b)}$ with $a$ or $b \ge 4$ moves every weight out of the range $-3, \dots, 3$ and so acts as zero, at every $q$, roots of unity included. So in Lusztig's sum only $a, b, c \le 3$ can contribute.
+
+\textbf{Divided powers without division.} Lusztig's formula uses $E^{(a)} = E^a/[a]_q!$. On $V^{\otimes 3}$ these operators have entries in $\mathbb{Z}[q, q^{-1}]$, as they must, because the integral form of $U_q$ preserves the integral lattice spanned by the basis tensors. We write $E^{(2)}, E^{(3)}, F^{(2)}, F^{(3)}$ by their entries and check that $[2]_q E^{(2)} = E^2$, $[2]_q[3]_q E^{(3)} = E^3$ and likewise for $F$. This pins them down at every $q$ where $[a]_q!$ is not a zero divisor, without dividing by anything. These entries are Laurent polynomials equal to $E^a/[a]_q!$ over $\mathbb{Q}(q)$, so they are the matrices of Lusztig's integral-form divided powers over $\mathbb{Z}[q, q^{-1}]$, and specialising gives the divided powers at every unit $q$ of $K$, including the roots of unity where $[a]_q! = 0$; this specialisation step is standard and is not formalised.
+
+\textbf{The comparison.} For a vector $v$ of weight $n$, Lusztig's element acts by $T v =\allowbreak{} \sum_{a-b+c=-n} (-1)^b q^{b-ac} E^{(a)} F^{(b)} E^{(c)} v$ \cite{lusztig1993}. Split an arbitrary $w$ into its seven weight pieces, apply this sum to each piece and add. On each of the $27$ coordinates, the result is a short Laurent polynomial combination of the coordinates of $w$, and it equals the corresponding row of the table that defines $T$ in \hyperref[prop:quantum-weyl-colour-swap]{the explicit colour swap}. For example, on $V$ alone the same computation gives $T e_1 =\allowbreak{} E e_1 +\allowbreak{} E e_1 -\allowbreak{} EFE\,e_1 =\allowbreak{} e_0$ and $T e_0 = -q\,F e_0 = -q\,e_1$, while $e_2$ has weight $0$ and is killed by $E$ and $F$, so only the term $a = b = c = 0$ survives and $T e_2 = e_2$. This is the corrected swap.
+
+So the table is the quantum Weyl element, for every unit $q$ of any commutative ring: the Lean check works over $\mathbb{Z}[q, q^{-1}]$-style data with $q\,q^{-1} = 1$ written as a hypothesis, never dividing. Combined with \hyperref[prop:quantum-weyl-colour-swap]{the explicit colour swap}, this shows that Lusztig's quantum Weyl element commutes with both Jimbo braidings, as it should, and fixes the colour singlet $\varepsilon_q$. The bare relabelling of colours does neither unless $q^2 = 1$.
+\end{proof}
 
 \begin{conjecture}[{Colour-tube monodromy commutes with the colour braiding}]
   \label{conj:colour-tube-monodromy-braided}
   \blockannot[drafted]{conj:colour-tube-monodromy-braided}{}{quantum-observable-universe/braids-and-knots/colour-tube-monodromy-braided.md}
-  \uses{def:color-tube-fibers, prop:colour-braid-commuting-singlet, prop:quantum-weyl-colour-swap, conj:quantum-weyl-colour-swap-is-lusztig}
+  \uses{def:color-tube-fibers, prop:colour-braid-commuting-singlet, prop:quantum-weyl-colour-swap, prop:quantum-weyl-colour-swap-is-lusztig}
 \emph{Going once around a branch point of the colour tube over \refterm{brings-surface}{Bring's surface} acts on the three-strand colour space $(K^3)^{\otimes 3}$ by a $K$-linear map that commutes with Jimbo's braidings $\check R_{12}$ and $\check R_{23}$. That map is not the bare permutation of the two colliding sheets. It is that permutation corrected by the braiding, in the manner of the quantum Weyl group of $U_q(\mathfrak{gl}_3)$ \cite{lusztig1993}.}
 
-If the conjecture holds, \hyperref[prop:colour-braid-commuting-singlet]{the commuting-singlet proposition} shows that the monodromy keeps the colour singlet $\varepsilon_q$ up to a scalar for every $q$ with $q^2 + 1 \neq 0$. The identification of the tube's sheets with an ordered colour basis would then hold globally, up to that correction. The expectation comes from the Drinfeld–Kohno theorem: the monodromy of a flat connection on configuration space with values in a representation is computed by the braiding \cite{kohno1987,drinfeld1990}. The algebraic half is proved for an explicit corrected swap: it commutes with both braidings and fixes $\varepsilon_q$ exactly (\hyperref[prop:quantum-weyl-colour-swap]{the explicit colour-swap proposition}); that this swap is Lusztig's quantum Weyl element is \hyperref[conj:quantum-weyl-colour-swap-is-lusztig]{a conjecture}. What is not shown is that the colour cubic on Bring's surface carries such a connection, and that its branch-point monodromy is the corrected swap.
+If the conjecture holds, \hyperref[prop:colour-braid-commuting-singlet]{the commuting-singlet proposition} shows that the monodromy keeps the colour singlet $\varepsilon_q$ up to a scalar for every $q$ with $q^2 + 1 \neq 0$. The identification of the tube's sheets with an ordered colour basis would then hold globally, up to that correction. The expectation comes from the Drinfeld–Kohno theorem: the monodromy of a flat connection on configuration space with values in a representation is computed by the braiding \cite{kohno1987,drinfeld1990}. The algebraic half is proved for an explicit corrected swap: it commutes with both braidings and fixes $\varepsilon_q$ exactly (\hyperref[prop:quantum-weyl-colour-swap]{the explicit colour-swap proposition}); and this swap is Lusztig's quantum Weyl element (\hyperref[prop:quantum-weyl-colour-swap-is-lusztig]{the Lusztig identification}). What is not shown is that the colour cubic on Bring's surface carries such a connection, and that its branch-point monodromy is the corrected swap.
 \end{conjecture}
 
 \section{Categorical braiding: Hecke quotient and knot eigenbasis}
@@ -20903,7 +20920,7 @@ Symmetry & Categorical source & Acts on \\
 \end{tabular}
 \end{adjustbox}
 
-The bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the \textbf{composite CPT} in this categorisation, not as C alone. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
+On Markov traces, the bar-involution $q \mapsto q^{-1}$, $\sigma_i \mapsto \sigma_i^{-1}$ acts as the \textbf{composite CPT} in this categorisation, not as C alone. As maps of $H_n(q)$ it does not factor this way: the mirror $\sigma_i \mapsto \sigma_i^{-1}$ is an algebra map only together with $q \mapsto q^{-1}$, so $P$ is already the bar-involution, and $T$ is the non-trivial anti-involution $\sigma_w \mapsto \sigma_{w^{-1}}$. The C-component acts on the color sheets, orthogonal to P (braid-diagram mirror) and T (trace reversal).
 
 \paragraph{The conjectural content}
 
@@ -20912,10 +20929,10 @@ The proposition relies on the color-sheet flavor structure established in \hyper
 \begin{enumerate}
   \item \textbf{C is well-defined.} The flavor-content map $(F_1, F_2) \mapsto\allowbreak{} (\bar F_1, \bar F_2)$ commutes with the color-tube weight tensor $W_{c_1 c_2}(F_1, F_2)$—i.e. $W_{c_1 c_2}(\bar F_1, \bar F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ (the weights are flavor-conjugation invariant).
   \item \textbf{C is an involution.} Each color sheet flips back to its original flavor under two applications.
-  \item \textbf{C commutes with bar-involution on the algebraic side.} This forces $\mathrm{CP} \cdot \mathrm{T}$ and $\mathrm{C} \cdot \mathrm{PT}$ to reduce to the bar-involution identity classified in \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}.
+  \item \textbf{CPT factors on traces.} For the Markov trace, $\mathrm{tr} \circ \overline{(\cdot)} =\allowbreak{} \mathrm{tr} \circ (C \circ P \circ T)$: $C$ acts on colour-sheet labels only, so it fixes $H_n(q)$, and word reversal $T$ preserves the Markov trace, so on traces the composite is the mirror $P$, which is the bar-involution of \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}. This item holds without any conjecture; items 1 and 2 are the conjectural content.
 \end{enumerate}
 
-When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. The CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order, as three commuting Z/2 actions on the color-tube structure.
+When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry on the color-sheet flavor data. On Markov traces the CPT composite factors as $\mathrm{CPT} = C \cdot P \cdot T$ in the natural order.
 
 \paragraph{Algebraic invariants}
 
@@ -20927,7 +20944,7 @@ When all three hold, $C$ constitutes the well-defined Z/2 categorical symmetry o
 
 \paragraph{The hypothesis in summary}
 
-The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the bar-involution factoring as $C \circ P \circ T$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once \hyperref[conj:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting} is established.
+The conjecture asserts a map $C$ on color-sheet flavors with $C^2 = \mathrm{id}$, with $W_{c_1 c_2}(C F_1, C F_2) =\allowbreak{} W_{c_1 c_2}(F_1, F_2)$ for all nucleon flavor contents $F_1, F_2$ and color sheets $c_1, c_2$, and with the Markov trace of the bar-involution factoring as $\mathrm{tr} \circ (C \circ P \circ T)$, where $P$ is the braid-diagram mirror and $T$ is the Markov-trace word reversal. These data are supplied by the color-tube weighting once \hyperref[conj:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting} is established.
 
 \paragraph{Downstream consequence}
 
@@ -20943,7 +20960,7 @@ The statement is conjectural only for as long as \hyperref[conj:inter-nucleon-ch
 
 \begin{itemize}
   \item Upstream class: \hyperref[conj:inter-nucleon-channel-color-tube]{Inter-nucleon Hecke channel assignment from Bring color-tube weighting}
-  \item \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}—the bar-involution = CPT composite identification at the algebraic level
+  \item \href{../braids-and-knots/bar-involution.md}{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}—the bar-involution = CPT composite identification on Markov traces
 \end{itemize}
 \end{conjecture}
 
@@ -23468,13 +23485,12 @@ The proposal is that the Frobenius–Hopf \refterm{aether} $A$ in $\mathbf{Rep}(
 \subparagraph{The four constraints}
 
 \textbf{Constraint (G-1) — $G$-isotypic decomposition.}
-The aether $A$ decomposes as a direct sum of $G$-isotypic components:
+The aether $A$ decomposes as a direct sum of $G$-isotypic components, one for each irreducible representation $(j, y)$ of $G =\allowbreak{} \mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ that occurs:
 
 \[
-  A \;=\; A^{(\gamma)} \;\oplus\; A^{(W^+)} \;\oplus\; A^{(W^-)}
-  \;\oplus\; A^{(Z)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)}
+  A \;=\; A^{(W)} \;\oplus\; A^{(B)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)},
 \]
-where each $A^{(X)}$ carries a unique irreducible representation of $G$. See \hyperref[tbl:g-action-on-aether-table1-data]{Table 1}.
+with $A^{(W)}$ the adjoint $(1, 0)$, $A^{(B)}$ the trivial $(0, 0)$ and $A^{(H)}$ the doublet $(\tfrac12, \tfrac12)$. The $W^+$ and $W^-$ are the $T^{+}$ and $T^{-}$ weight lines of $A^{(W)}$, and $W^3$ is its $T^3 = 0$ line. The photon and the $Z$ are \textbf{not} $G$-isotypic: they are the two orthogonal mixtures of the $W^3$ line and $A^{(B)}$, $\gamma =\allowbreak{} \sin\theta_W\,W^3 +\allowbreak{} \cos\theta_W\,B$ and $Z =\allowbreak{} \cos\theta_W\,W^3 -\allowbreak{} \sin\theta_W\,B$, and become separate only after the Higgs vacuum of (G-3) breaks $G$ to $\mathrm{U}(1)_{\rm em}$. Below, $A^{(W^\pm)}$ and $A^{(Z)}$ denote these lines (the $W^\pm$ lines of $A^{(W)}$ and the $Z$ line of $A^{(W)} \oplus A^{(B)}$); they are subspaces, not $G$-submodules. See \hyperref[tbl:g-action-on-aether-table1-data]{Table 1}.
 
 \textbf{Constraint (G-2) — Per-host $q$-dimension assignment.}
 The categorical $q$-dimension of each component is determined by its torus-link host:
@@ -23519,7 +23535,7 @@ Writing
 $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ as $\dim_q$ of the image of $e_{\rm sym}^{\rm EW}$ on $A^{(W^+)} \oplus\allowbreak{} A^{(W^-)} \oplus\allowbreak{} A^{(Z)}$ times $\dim_q(e_H \cdot A^{(H)})$, and then multiplying the per-host dimensions, is not justified, for two reasons.
 
 \begin{enumerate}
-  \item \emph{$q$-dimension is additive over direct sums and multiplicative over tensor products.} (G-1) makes $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ direct summands of $A$, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
+  \item \emph{$q$-dimension is additive over direct sums and multiplicative over tensor products.} $A^{(W^+)}$, $A^{(W^-)}$, $A^{(Z)}$ and $A^{(H)}$ are direct summands of $A$ as modules over the coefficient ring, so the $q$-dimension of their direct sum is the sum of the per-host values, not their product.
   \item \emph{The trace of a composite of idempotents is not in general a product of traces.} If $e_{\rm sym}^{\rm EW}$ and $e_H$ are idempotents of $A$ supported on the orthogonal summands of (G-1), then $e_{\rm sym}^{\rm EW} \cdot e_H = 0$. A non-zero value of $\mathrm{tr}_F(e_{\rm sym}^{\rm EW} \cdot e_H)$ therefore needs the two idempotents to act on different tensor factors, which (G-1) does not supply.
 \end{enumerate}
 
@@ -23592,16 +23608,16 @@ The factor $3\,m_p/m_e \approx 5508$ is the proton mass counted in crossings; th
   \caption{Electroweak $\mathrm{SU}(2)_L \times \mathrm{U}(1)_Y$ irreducible summands of the Frobenius–Hopf aether}
   \label{tbl:g-action-on-aether-table1-data}
 \begin{adjustbox}{max width=\linewidth}
-\begin{tabular}{l>{\raggedright\arraybackslash}p{0.258\linewidth}>{\raggedright\arraybackslash}p{0.434\linewidth}}
+\begin{tabular}{l>{\raggedright\arraybackslash}p{0.257\linewidth}>{\raggedright\arraybackslash}p{0.257\linewidth}>{\raggedright\arraybackslash}p{0.257\linewidth}}
 \toprule
-component & $G$-irrep $(j, y)$ & post-EWSB role \\
+component & $G$-irrep $(j, y)$ & content & post-EWSB role \\
 \midrule
-$A^{(\gamma)}$ & $(0, 0)$ & unbroken \refterm{photon} \\
-$A^{(W^+)}$ & $(1, 0)\rvert_{T^+}$ & $W^+$ vector boson \\
-$A^{(W^-)}$ & $(1, 0)\rvert_{T^-}$ & $W^-$ vector boson \\
-$A^{(Z)}$ & $(1, 0)\rvert_{(T^3,\,Y)}$ & $Z$ vector boson (mixed $T^3$/$Y$ component) \\
-$A^{(H)}$ & $(1/2, 1/2)\rvert_{\langle\Phi\rangle\text{-fixed}}$ & Higgs scalar (residual) \\
-$A^{(\rm matter)}$ & residual matter sector & leptons + quarks (orthogonal) \\
+$A^{(W)}$ & $(1, 0)$ & $W^+$, $W^-$ ($T^\pm$ lines), $W^3$ ($T^3 = 0$ line) & $W^\pm$; $W^3$ mixes with $B$ \\
+$A^{(B)}$ & $(0, 0)$ & $B$ & mixes with $W^3$ \\
+— & not isotypic & $\gamma =\allowbreak{} \sin\theta_W W^3 +\allowbreak{} \cos\theta_W B$ & unbroken \refterm{photon} \\
+— & not isotypic & $Z =\allowbreak{} \cos\theta_W W^3 -\allowbreak{} \sin\theta_W B$ & $Z$ vector boson \\
+$A^{(H)}$ & $(1/2, 1/2)$ & Higgs doublet & neutral component fixed by $\langle\Phi\rangle$ \\
+$A^{(\rm matter)}$ & residual matter sector & leptons + quarks & orthogonal \\
 \bottomrule
 \end{tabular}
 \end{adjustbox}
@@ -59048,18 +59064,20 @@ ${}^{9}$Be & 9 & 8392.7490 & 8414.1242 & +0.255 \\
 \end{adjustbox}
 \end{table}
 
-\begin{conjecture}[{Crystal-limit isospin degeneracy: $S_{\mathrm{crystal}}$ is invariant under $\sigma_i \leftrightarrow \sigma_i^{-1}$}]
-  \label{conj:crystal-isospin-degeneracy}
-  \blockannot[spec]{conj:crystal-isospin-degeneracy}{QOU.BraidKnot.crystal_isospin_degeneracy}{quantum-observable-universe/mass-theory/crystal-isospin-degeneracy.md}
-  \uses{conj:crystal-graph-realization, prop:content-scaling-correspondence, prop:spin-involution-lp-dual-invariance}
-\emph{Let $\beta_A$ be an \refterm{atomic-braid}{atomic braid} expressed as a finite word of signed generators $\sigma_i^{\pm 1}$. Inverting the sign of any subset of generators leaves the crystal-limit shell-correction sum invariant:}
+\begin{proposition}[{Isospin mirror as the sign twist: $\sigma_i \mapsto -\sigma_i^{-1}$ exchanges $\lambda$ and $\lambda'$}]
+  \label{prop:crystal-isospin-degeneracy}
+  \blockannot[compiled]{prop:crystal-isospin-degeneracy}{QOU.BraidKnot.CentralIdempotentInvolution.hashMap_centralIdem}{quantum-observable-universe/mass-theory/crystal-isospin-degeneracy.md}
+  \uses{thm:explicit-central-idempotent-cross-checks}
+\emph{Let $\#$ be the sign twist of $H_n(q)$, $\sigma_i \mapsto -\sigma_i^{-1}$ with $q$ fixed, at generic $q$. Then $\#$ is a $K$-algebra endomorphism of $H_n(q)$, and it exchanges each Wedderburn block with its conjugate:}
 
 \[
-  S_{\mathrm{crystal}}(\beta_A) \;=\; S_{\mathrm{crystal}}(\beta_A').
+  \#(e_\lambda) \;=\; e_{\lambda'} \qquad \text{for every } \lambda \vdash n .
 \]
 
-The crystal limit $q \to 0$ completely masks generator inversions. It cannot distinguish between \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} structures inside the crystal model. This is a property of the model, which sets the $q = 0$ actions of $\sigma_i$ and $\sigma_i^{-1}$ equal by definition; it is not a property of the Hecke algebra $H_n(q)$, where $\sigma_i$ and $\sigma_i^{-1}$ have different eigenvalues. Any non-zero mass splitting between isospin mirrors, such as $^3\mathrm{H}$ and $^3\mathrm{He}$, must originate strictly outside the crystal limit or via an asymmetric interface protocol.
-\end{conjecture}
+\emph{Explicitly, on words, $\#$ sends a braid word $\sigma_{i_1}^{\varepsilon_1}\cdots\sigma_{i_k}^{\varepsilon_k}$ to $(-1)^k\,\sigma_{i_1}^{-\varepsilon_1}\cdots\sigma_{i_k}^{-\varepsilon_k}$. So inverting \textbf{every} letter of a word is, up to the sign $(-1)^k$, the symmetry that exchanges $\lambda$ with $\lambda'$; this is the form the isospin mirror $\mathfrak{p} \leftrightarrow \mathfrak{n}$ takes inside the Hecke algebra.}
+
+Inverting only \emph{some} letters is not a symmetry of $H_n(q)$: since $\sigma_i^{-1} = \sigma_i - h$, the two letters have different eigenvalues, $\{q, -q^{-1}\}$ for $\sigma_i$ and $\{q^{-1}, -q\}$ for $\sigma_i^{-1}$. The crystal model used for the shell-correction sum sets the $q = 0$ actions of $\sigma_i$ and $\sigma_i^{-1}$ equal by definition, so there every partial inversion is invisible by construction; any mass splitting between isospin mirrors such as ${}^3\mathrm{H}$ and ${}^3\mathrm{He}$ therefore has to be read off outside that model.
+\end{proposition}
 
 \begin{table}[htbp]
   \centering
@@ -59084,7 +59102,7 @@ ${}^4\mathrm{He}$ & $4$ & $83.09\%$ \\
 \begin{conjecture}[{Canonical $\mathrm{SU}(2)_I$ isospin from the operator-valued $\bowtie_K$ interface (regularised crystal extension)}]
   \label{conj:isospin-from-canonical-bowtie}
   \blockannot[spec]{conj:isospin-from-canonical-bowtie}{QOU.BraidsAndKnots.IsospinFromCanonicalBowtie}{quantum-observable-universe/mass-theory/isospin-from-canonical-bowtie.md}
-  \uses{conj:crystal-isospin-degeneracy, conj:inter-nucleon-channel-color-tube, conj:flavor-split-aether-mass, def:bar-involution}
+  \uses{prop:crystal-isospin-degeneracy, conj:inter-nucleon-channel-color-tube, conj:flavor-split-aether-mass, def:bar-involution}
 \emph{Let $\beta_A$ be an \refterm{atomic-braid}{atomic braid} using the canonical operator-valued interface $\bowtie_K$. The regularised crystal functional leaves the canonical isospin swap invariant up to a single isospin-Z/2-anti-symmetric residue.}
 
 \emph{This residue resolves precisely to the \refterm{aether} flavor split evaluated at $q_0$:}
@@ -59907,7 +59925,18 @@ $^4$He & $(3, 3, 3, 2, 1)$ & $\{(9,3), (6,6), (12), (6,3,3), (3,3,3,3)\}$ & $4.4
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:q-character-closes-parity-gap}\phantomsection\label{rem:atomic-mass-gb-nf-interpretation}\phantomsection\label{rem:curvature-rank-gb-stratification-proof-sketch}\phantomsection\label{rem:geometric-invariant-piecewise}\phantomsection\label{rem:frobenius-limits-aether-cost}\phantomsection\label{rem:content-scaling-dictionary}\phantomsection\label{rem:frobenius-codim-universal-interpretation}\phantomsection\label{rem:six-term-per-derivation-weights-argument}\phantomsection\label{rem:crystal-isospin-degeneracy-sketch}\phantomsection\label{rem:isospin-mass-split-em-localisation}\phantomsection\label{rem:option-e-isospin-test}\phantomsection\label{rem:crystal-bases-path-a}\begin{table}[htbp]
+\phantomsection\label{rem:q-character-closes-parity-gap}\phantomsection\label{rem:atomic-mass-gb-nf-interpretation}\phantomsection\label{rem:curvature-rank-gb-stratification-proof-sketch}\phantomsection\label{rem:geometric-invariant-piecewise}\phantomsection\label{rem:frobenius-limits-aether-cost}\phantomsection\label{rem:content-scaling-dictionary}\phantomsection\label{rem:frobenius-codim-universal-interpretation}\phantomsection\label{rem:six-term-per-derivation-weights-argument}\begin{proof}[{Proof that the sign twist exchanges conjugate Wedderburn blocks}]
+  \label{prf:crystal-isospin-degeneracy}
+  \blockannot[compiled]{prf:crystal-isospin-degeneracy}{QOU.BraidKnot.CentralIdempotentInvolution.hashMap_centralIdem}{quantum-observable-universe/mass-theory/crystal-isospin-degeneracy-proof.md}
+  \uses{prop:crystal-isospin-degeneracy, thm:explicit-central-idempotent-cross-checks}
+\textbf{Why $\#$ is an algebra map.} The Hecke algebra is presented by the braid relations and the quadratic relation $\sigma_i^2 = h\sigma_i + 1$. The element $x = -\sigma_i^{-1}$ satisfies the same quadratic relation: from $\sigma_i^{-2} = 1 - h\sigma_i^{-1}$ we get $x^2 -\allowbreak{} hx -\allowbreak{} 1 =\allowbreak{} \sigma_i^{-2} +\allowbreak{} h\sigma_i^{-1} -\allowbreak{} 1 =\allowbreak{} 0$. The elements $-\sigma_i^{-1}$ also satisfy the braid relations, since the inverses do and the signs balance on both sides, and far generators still commute. So $\sigma_i \mapsto -\sigma_i^{-1}$ extends to a $K$-algebra endomorphism, with no change to $q$. This is the opposite of the bar involution, which inverts the letters but must also send $q$ to $q^{-1}$, because $\sigma_i^{-1}$ alone satisfies $y^2 + hy - 1 = 0$.
+
+\textbf{Why it exchanges $\lambda$ and $\lambda'$.} The twist sends each multiplicative Jucys–Murphy element $L_k$ to $L_k^{-1}$. For a standard tableau $T$, the projector $\pi_T$ is the Lagrange product in the $L_k$ that picks out the eigenvalues $q^{2c_k(T)}$, where $c_k(T)$ is the content of the box holding $k$. Its image under $\#$ therefore picks out the eigenvalues $q^{-2c_k(T)}$, the contents of the transposed tableau $T'$, so $\#(\pi_T) = \pi_{T'}$. The central idempotent $e_\lambda$ is the sum of $\pi_T$ over the standard tableaux of shape $\lambda$, and $T \mapsto T'$ is a bijection onto the standard tableaux of shape $\lambda'$, so $\#(e_\lambda) = e_{\lambda'}$. This is item 4 of \hyperref[thm:explicit-central-idempotent-cross-checks]{the central-idempotent cross-checks}, proved for every $\lambda$ at generic $q$ in any characteristic.
+
+\textbf{The word form.} An algebra map is determined by the generators, and $\#(\sigma_i^{-1}) =\allowbreak{} (-\sigma_i^{-1})^{-1} =\allowbreak{} -\sigma_i$ (Lean: \texttt{hash\allowbreak{}Map\_\allowbreak{}σInv}). Applying $\#$ letter by letter to $\sigma_{i_1}^{\varepsilon_1}\cdots\sigma_{i_k}^{\varepsilon_k}$ gives one sign per letter and inverts every exponent, which is the displayed formula.
+\end{proof}
+
+\phantomsection\label{rem:isospin-mass-split-em-localisation}\phantomsection\label{rem:option-e-isospin-test}\phantomsection\label{rem:crystal-bases-path-a}\begin{table}[htbp]
   \centering
   \caption{Evaluation runtime comparison between symbolic Gröbner–Shirshov reduction and crystal-basis pole tracking}
   \label{tbl:crystal-bases-path-a-table3-data}
@@ -61847,16 +61876,31 @@ Spherical-harmonic levels of $\mathrm{SO}(3)$ organise higher-order corrections.
 Closing spin together with isospin unlocks Wigner $\mathrm{SU}(4)$, the categorical source for nuclear-shell structure.
 \end{conjecture}
 
-\begin{conjecture}[{Wigner $\mathrm{SU}(4) = \mathrm{SU}(2)_S \times \mathrm{SU}(2)_I$ as the categorical source for nuclear-shell binding}]
+\begin{proposition}[{The four-nucleon spin-isospin singlet: $\dim \Lambda^4(K^2 \otimes K^2) = 1$}]
+  \label{prop:wigner-spin-isospin-singlet}
+  \blockannot[compiled]{prop:wigner-spin-isospin-singlet}{QOU.BraidsAndKnots.wigner_spin_isospin_singlet}{quantum-observable-universe/nuclear-interactions/wigner-spin-isospin-singlet.md}
+\emph{Let $V = K^2 \otimes K^2$ be the spin-isospin space of one nucleon, with basis $\vert s, t\rangle$, $s, t \in \{0, 1\}$. The standard basis of $\Lambda^k V$ is indexed by the $k$-element subsets of these four states. Hence $\dim V = 4$, the four-nucleon totally antisymmetric space $\Lambda^4 V$ is one-dimensional, and $\Lambda^k V = 0$ for every $k > 4$.}
+\end{proposition}
+
+\begin{proof}[{Proof of the four-nucleon spin-isospin singlet}]
+  \label{prf:wigner-spin-isospin-singlet}
+  \blockannot[compiled]{prf:wigner-spin-isospin-singlet}{QOU.BraidsAndKnots.wigner_spin_isospin_singlet}{quantum-observable-universe/nuclear-interactions/wigner-spin-isospin-singlet-proof.md}
+  \uses{prop:wigner-spin-isospin-singlet}
+A basis of $\Lambda^k V$ is given by the wedge products of $k$ distinct basis vectors of $V$, one for each $k$-element subset of the four states $\vert s, t\rangle$. So $\dim \Lambda^k V = \binom{4}{k}$. For $k = 4$ there is exactly one subset, all four states, which gives the single totally antisymmetric four-nucleon state: every spin and isospin slot is filled once, as in a closed s-shell. For $k > 4$ there is no $k$-element subset of a four-element set, so $\Lambda^k V = 0$; this is the Pauli exclusion principle on one spatial orbital. The Lean proof counts these subsets directly; the wedge-basis fact itself is standard linear algebra and is not formalised.
+\end{proof}
+
+\begin{conjecture}[{Wigner $\mathrm{SU}(4) \supset \mathrm{SU}(2)_S \times \mathrm{SU}(2)_I / \pm 1$ and the magic $A\cdot 8G$ closure}]
   \label{conj:wigner-su4-from-spin-isospin}
   \blockannot[spec]{conj:wigner-su4-from-spin-isospin}{QOU.BraidsAndKnots.WignerSU4FromSpinIsospin}{quantum-observable-universe/nuclear-interactions/wigner-su4-from-spin-isospin.md}
-  \uses{conj:isospin-from-canonical-bowtie, conj:spin-from-so3-fiber}
+  \uses{prop:wigner-spin-isospin-singlet, conj:isospin-from-canonical-bowtie, conj:spin-from-so3-fiber}
 \textbf{Conditional on spin and isospin.}
-\emph{The Wigner spin-isospin symmetry $\mathrm{SU}(4) =\allowbreak{} \mathrm{SU}(2)_S \times \mathrm{SU}(2)_I$ arises in the QOU framework as the combined \refterm{classical-limit-functor}{classical limit} of the spin $\mathrm{SO}(3)$ fiber action and the canonical isospin $\mathbb{Z}/2$ swap acting on the color-sheet flavor triples of nucleon braids. The $A = 4$ first magic shell ($^{4}\!\mathrm{He}$) forms the first $\mathrm{SU}(4)$ supermultiplet (the trivial $\mathbf{1}$ representation). This provides the categorical origin for the framework's "magic $A\cdot 8G$" closure.}
+\emph{The spin $\mathrm{SO}(3)$ fibre action and the canonical isospin swap act on the four-dimensional spin-isospin space $K^2 \otimes K^2$ of a nucleon through $(\mathrm{SU}(2)_S \times \mathrm{SU}(2)_I)/\{\pm\allowbreak{}(1,1)\}$, a subgroup of Wigner's $\mathrm{SU}(4)$ \cite{wigner1937}. The conjecture is that the framework's "magic $A\cdot 8G$" closure constant equals the $\mathrm{SU}(4)$-singlet projection coefficient of the saturated four-nucleon braid, evaluated under the $\mathrm{SO}(3)$-fibre and bar-symmetric crystal functional.}
 
-The combined symmetry $\mathrm{SU}(2)_S \times \mathrm{SU}(2)_I =\allowbreak{} \mathrm{SU}(4)$ acts on the four-dimensional internal space of each nucleon. The totally-antisymmetric tensor product of four nucleons fills the trivial representation $\mathbf{1}_{\mathrm{SU}(4)}$. This yields Wigner's 1937 supermultiplet theory. It explains the special status of $^{4}\!\mathrm{He}$ as a closed s-shell.
+The four-nucleon singlet itself is not conjectural: \hyperref[prop:wigner-spin-isospin-singlet]{the spin-isospin singlet} shows that the totally antisymmetric four-nucleon space is one-dimensional and that nothing totally antisymmetric survives above four nucleons. This is Wigner's 1937 supermultiplet picture of $^{4}\!\mathrm{He}$ as a closed s-shell, the $\mathbf{1}$ of $\mathrm{SU}(4)$ given by $\Lambda^4(K^2 \otimes K^2)$, the determinant representation.
 
-The framework's nuclear-shell binding relies on an explicit \texttt{magic A·8\allowbreak{}G} rule for $^{4}\!\mathrm{He}$ and an $\alpha$-cluster recursion for $A \geq 8$. This conjecture identifies the magic $A\cdot 8G$ closure as the $\mathrm{SU}(4)$ supermultiplet structure. The magic $A\cdot 8G$ constant equals the $\mathrm{SU}(4)$-singlet projection coefficient of the saturated four-nucleon braid evaluated under the $\mathrm{SO}(3)$-fiber and bar-symmetric crystal functional.
+The framework's nuclear-shell binding relies on an explicit \texttt{magic A·8\allowbreak{}G} rule for $^{4}\!\mathrm{He}$ and an $\alpha$-cluster recursion for $A \geq 8$. What stays open is only the identification of that constant with the singlet projection coefficient.
+
+The groups are not equal: $\mathrm{SU}(4)$ has dimension $15$ and $\mathrm{SU}(2) \times \mathrm{SU}(2)$ has dimension $6$, and the Kronecker map $\mathrm{SU}(2) \times \mathrm{SU}(2) \to\allowbreak{} \mathrm{SU}(4)$ has kernel $\{(1,1), (-1,-1)\}$.
 \end{conjecture}
 
 \phantomsection\label{rem:alpha-wigner-supermultiplet-context}\begin{proposition}[{$Q(A_3) \simeq_{\mathbb{Z}} D_3$ root-lattice isometry, Kashiwara crystal saturation, and Watson--Cserti $12$-neighbour harmonic identity}]
@@ -73849,7 +73893,7 @@ Everything rests on one fact about the geometric series $G(p) = \sum_{a \ge 0} p
 No step takes a limit of real numbers or uses a measured value; the infinite sums are formal power series. $\square$
 \end{proof}
 
-\begin{proposition}[{The lepton mass rule in the vacuum ring: $hbar^2$ is the loop's departure from −2}]
+\begin{proposition}[{The lepton mass rule in the vacuum ring: $\hbar^2$ is the loop's departure from −2}]
   \label{prop:lepton-mass-rule-loop-form}
   \blockannot[compiled]{prop:lepton-mass-rule-loop-form}{QOU.MassTheory.MuonRelation.relation_iff_loop}{quantum-observable-universe/observations/lepton-mass-rule-loop-form.md}
   \uses{cor:vacuum-ring, prop:loop-parameter-lift, prop:muon-lepton-relation-pre-archimedean, prop:muon-cone-bloch-mass}
@@ -79039,7 +79083,7 @@ The energy cost of ring-opening is:
 \]
 \end{conjecture}
 
-\phantomsection\label{rem:hopf-ring-rigidity}\phantomsection\label{rem:chain-spring-modes}\phantomsection\label{rem:ring-closure-superstability}\section{Linear $mathrm{C}_6$, benzene, and the cyclisation barrier}
+\phantomsection\label{rem:hopf-ring-rigidity}\phantomsection\label{rem:chain-spring-modes}\phantomsection\label{rem:ring-closure-superstability}\section{Linear $\mathrm{C}_6$, benzene, and the cyclisation barrier}
 \label{sec:carbon-chains-benzene}
 \sectionannot{sec:carbon-chains-benzene}
 \phantomsection\label{sec:carbon-chains-benzene-intro}
@@ -82281,7 +82325,7 @@ Complementing \hyperref[prop:adelic-reeb-restricted-product]{the adelic Reeb res
   \uses{conj:reverse-limit-q-to-infinity, conj:kazhdan-lusztig-classical-limit}
 \textbf{Conditional on \hyperref[conj:kazhdan-lusztig-classical-limit]{Kazhdan–Lusztig classical limit}.}
 
-\emph{At the \refterm{classical-limit-functor}{classical limit} $q = 1$, the Kashiwara crystal of $H_n(q)$ (\hyperref[conj:crystal-isospin-degeneracy]{Crystal-limit isospin degeneracy}, at $q \to 0$) \textbf{decategorifies} to the Lusztig canonical basis of the group algebra $\mathbb{Z}[S_n]$. The Kazhdan–Lusztig basis polynomials $\{P_{y, w}(q)\}$ are the structure constants of this decategorification. At $q = 1$, they reduce to integer multiplicities of canonical-basis elements.}
+\emph{At the \refterm{classical-limit-functor}{classical limit} $q = 1$, the Kashiwara crystal of $H_n(q)$ (\hyperref[conj:crystal-graph-realization]{the crystal-graph realization}, at $q \to 0$) \textbf{decategorifies} to the Lusztig canonical basis of the group algebra $\mathbb{Z}[S_n]$. The Kazhdan–Lusztig basis polynomials $\{P_{y, w}(q)\}$ are the structure constants of this decategorification. At $q = 1$, they reduce to integer multiplicities of canonical-basis elements.}
 
 \emph{Combined with the $q \to 0$ Kashiwara limit and the $q \to \infty$ reverse limit (\href{reverse-limit-q-to-infinity.md}{Reverse limit $q \to \infty$}), this completes the limit-duality picture for $H_n(q)$:}
 
@@ -82352,8 +82396,8 @@ The full AJ-conjecture statement, the significance of the unified context-sortin
 \phantomsection\label{rem:phi-q-aj-machinery-identification-details}\begin{conjecture}[{Reverse limit $q \to \infty$ — symmetric counterpart of Kashiwara crystal $q \to 0$ via bar involution (algebraic fragment)}]
   \label{conj:reverse-limit-q-to-infinity}
   \blockannot[spec]{conj:reverse-limit-q-to-infinity}{HeckeTemperleyLieb.HeckeReverseLimitCanonical.evalAtInfty_comp_polyToInvPolyHomA}{quantum-observable-universe/stochastic-mechanics/reverse-limit-q-to-infinity.md}
-  \uses{def:bar-involution, conj:crystal-isospin-degeneracy}
-\emph{The Kashiwara crystal limit $q \to 0$ (\hyperref[conj:crystal-isospin-degeneracy]{Crystal-limit isospin degeneracy}) has a structural counterpart at $q \to \infty$, related to the $q \to 0$ limit by the bar involution $q \mapsto q^{-1}$ (\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, D1).}
+  \uses{def:bar-involution, conj:crystal-graph-realization}
+\emph{The Kashiwara crystal limit $q \to 0$ (\hyperref[conj:crystal-graph-realization]{the crystal-graph realization}) has a structural counterpart at $q \to \infty$, related to the $q \to 0$ limit by the bar involution $q \mapsto q^{-1}$ (\hyperref[def:bar-involution]{Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections}, D1).}
 
 \emph{The $q \to \infty$ limit produces a "reverse crystal" whose combinatorial structure is the bar-image of the Kashiwara crystal, with the same combinatorial invariants but inverted $q$-character orderings. Together, the pair $(q \to 0, q \to \infty)$ + the \refterm{classical-limit-functor}{classical limit} $q = 1$ + the \refterm{aether} $q = q_0$ form the complete picture of limit dualities on $H_n(q)$.}
 
@@ -85395,7 +85439,7 @@ $H_6(q_0)$ neutral lepton-pair words & $n = 6$, $L \le 5$ in $\{V_0..V_3\}$ (\te
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:gluon-model-comparison}\section{Nuclide registry ($Z = 0ldots 118$) and light-atom knot diagrams}
+\phantomsection\label{rem:gluon-model-comparison}\section{Nuclide registry ($Z = 0\ldots 118$) and light-atom knot diagrams}
 \label{sec:knot-periodic-table}
 \sectionannot{sec:knot-periodic-table}
 \phantomsection\label{prose:intro-knot-periodic-table}
@@ -88453,20 +88497,22 @@ One candidate for the second datum, recorded without endorsement, is the ribbon-
 \begin{conjecture}[{Standard-Model truncation: $\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)$ in the archimedean gauge image}]
   \label{conj:sm-gauge-truncation}
   \blockannot[spec]{conj:sm-gauge-truncation}{QOU.StandardModel.StandardModelTruncation}{quantum-observable-universe/appendix-standard-model/sm-gauge-truncation.md}
-  \uses{def:gauge-action-groupoid, thm:su2-emergence, def:coulomb-charge, conj:g-action-on-aether, conj:electroweak-higgs-torus-link-triplet}
-The conjecture is that the archimedean truncation of the categorical gauge symmetry — the image of the \refterm{gauge-action-groupoid}{gauge action groupoid}'s symmetries at observable scales under the fibre functor $\tau$ — contains the Standard Model gauge group: there is a group $G_{\mathrm{arch}}$ receiving the truncation together with an injective group homomorphism
+  \uses{prop:quantum-weyl-colour-swap-is-lusztig, def:gauge-action-groupoid, thm:su2-emergence, def:coulomb-charge, conj:g-action-on-aether, conj:electroweak-higgs-torus-link-triplet}
+Let $G_{\mathrm{arch}}$ be the image of the \refterm{gauge-action-groupoid}{gauge action groupoid}'s symmetries at observable scales under the fibre functor $\tau$, that is, the group $\mathrm{Aut}^{\otimes}(\tau\vert _{\mathrm{obs}})$ of tensor automorphisms of $\tau$ restricted to the observable-scale truncation, so that $G_{\mathrm{arch}}$ is determined by the framework and not chosen. The conjecture is that this group contains the Standard Model gauge group: there is an injective group homomorphism
 
 \[
   \mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1)
   \;\hookrightarrow\;
-  G_{\mathrm{arch}}.
+  G_{\mathrm{arch}} = \mathrm{Aut}^{\otimes}(\tau|_{\mathrm{obs}}).
 \]
+
+Without fixing $G_{\mathrm{arch}}$ the statement would be empty, since any group can be enlarged to receive an injection; with it fixed, the statement can fail.
 
 The statement is deliberately \emph{containment}, not isomorphism: the truncation may carry symmetry beyond the Standard Model factors, and the global form of the physical gauge group is $(\mathrm{SU}(3) \times \mathrm{SU}(2) \times \mathrm{U}(1))/\Gamma$ with $\Gamma \subseteq \mathbb{Z}_6$ undetermined by current experiment \cite{tong2017}; an isomorphism claim would overstate both what the framework supports and what experiment fixes. A completed derivation would, conversely, have to predict $\Gamma$ — a sharper falsifiable output than the containment itself.
 
 The per-factor evidence is uneven, and the conjecture must be read against a structural constraint the framework has already proved. By \hyperref[thm:su2-emergence]{the $\mathrm{SU}(2)$-emergence theorem}, the gauge group of tensor automorphisms of a \emph{single} \refterm{quantum-observable-universe}{quantum observable universe} fibre is exactly $\mathrm{SU}(2)$ (or its split real form). Consequently the embedding above cannot land in the gauge group of one fibre: any realisation of the $\mathrm{SU}(3)$ and $\mathrm{U}(1)$ factors must come from symmetry visible only at the groupoid level — multi-strand structure, framing data, and the interaction of distinct fibres — and a proposed realisation that places all three factors inside $\mathrm{Aut}^{\otimes}(\tau)$ of one fibre contradicts a proved theorem of the framework.
 
-Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the nucleon braid word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ; this nucleon doublet is the instance of the non-factorization clause of \hyperref[conj:sm-hypercharge-invariant]{the hypercharge-invariant conjecture}), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists; what is available here is octonion and colour-complex-structure fragments consistent with a colour sector, but no construction of an $\mathrm{SU}(3)$ action from the three-strand structure. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
+Current per-factor status. The $\mathrm{SU}(2)$ factor is the proved fibre gauge group. For the $\mathrm{U}(1)$ factor, the framing phase supplies a derived charge — the Coulomb charge $Q = w/2$ of \hyperref[def:coulomb-charge]{the Coulomb-charge definition}, evaluated at the tower's lowest level, since the writhe is preserved by conjugation but shifted by $\pm 1$ under stabilisation; this charge is not the electric charge, because the \refterm{categorical-proton}{proton} and \refterm{categorical-neutron}{neutron} share the nucleon braid word, of writhe $0$ — and the writhe ladder of the inter-nucleon arc matches the third isospin component $I_3$ across the nucleon doublet without a fitted scale (a comparison made at fixed strand number, so the level caveat does not weaken it); the hypercharge $Y$, however, is not obtained: the writhe map is falsified as a $Y$ assignment (the proton and neutron share $Y = +1$ while their writhes differ; this nucleon doublet is the instance of the non-factorization clause of \hyperref[conj:sm-hypercharge-invariant]{the hypercharge-invariant conjecture}), and the precisely identified missing object is a second crossing invariant independent of the writhe. One candidate direction, recorded here without endorsement, is the ribbon-framing twist: on a framed link the twist and the writhe are exactly the two independent components of the self-linking number, and the helon model of Bilson-Thompson reads electric charge off ribbon twist in units of $e/3$ \cite{bilson-thompson2005}; whether a \refterm{strand-twist-datum}{per-strand framing datum} exists categorically in this framework, and whether it survives the Gell-Mann–Nishijima and hypercharge-spectrum consistency batteries, is untested. For the $\mathrm{SU}(3)$ factor no categorical derivation exists from the $\mathrm{SU}_q(2)$ data alone, and by the $\mathrm{SU}(2)$-emergence theorem none can. What is proved is the colour input once it is supplied: with $V = K^3$, the Jimbo $U_q(\mathfrak{gl}_3)$ action on $V^{\otimes 3}$ commutes with both braidings and fixes the colour singlet $\varepsilon_q$, and its quantum Weyl elements are \hyperref[prop:quantum-weyl-colour-swap-is-lusztig]{Lusztig's}. So the $\mathrm{SU}(3)$ factor of $G_{\mathrm{arch}}$ requires that colour space as an explicit input to the truncation; it is not produced by the three-strand braid structure on its own. The electroweak isotypic decomposition proposed in \hyperref[conj:g-action-on-aether]{the $G$-action-on-aether conjecture} and the torus-link identifications of \hyperref[conj:electroweak-higgs-torus-link-triplet]{the electroweak triplet conjecture} are themselves conjectural inputs, not support.
 
 Finally, the truncation \emph{mechanism} — the suppression of high-action morphisms at observable scales that would reduce the full categorical symmetry to an effective finite-dimensional group — is a heuristic with no derivation. The conjecture as stated therefore asserts only the containment; it does not assert that the containment is induced by any particular freeze-out mechanism.
 \end{conjecture}
