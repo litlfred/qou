@@ -66,3 +66,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: The PR it cites (#8206) was closed unmerged. The block now lives as su2-volume-from-rigidity; the label in the title is renamed, so re-read the defect against that block.
 Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5: the rigidity route is replaced by the Poincare-polyhedron route for 4_1 and 5_2. Note the label is now su2-volume-from-rigidity. Revisit at P5 merge.

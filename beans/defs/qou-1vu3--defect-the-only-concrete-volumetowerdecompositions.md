@@ -27,3 +27,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Checked against main 129211883 and the 124 PRs merged since 2026-12-14 20:00Z: no merged PR or main commit since then names this bean or its labels; nothing in it is done or superseded.
 Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-space library thread (card G3).
+
+## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Folded into P5 (partly): P5 makes Vol(4_1) and Vol(5_2) unconditional; the baseline tower decompositions themselves stay a separate defect. Revisit at P5 merge.
