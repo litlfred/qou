@@ -69,3 +69,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8388, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Detector scripts exist (scripts/known-constant-literal-audit.py); the sampled defect-rate audit this bean asks for is not on main. Taken as a non-math chore in this drain. Grouped under non-math chore.
+
+## 2026-12-15 — sampled defect rate measured (PR #14598, issue #14597)
+Scan on main 129211883: 3,045 sites / 810 files; 750 with >= 6 digits. Seeded sample of 40: D computable pasted 13 (rate 0.33, 0.20-0.48; ~240 sites), R datum typed not imported 16 (~300), L legitimate 11. CODATA 2018 alpha^-1 typed in 62 files. Audit docs/audits/2026-12-15-pasted-decimal-literals/. Done-when of the measuring step met; the drain itself is a separate, owner-visible task.
