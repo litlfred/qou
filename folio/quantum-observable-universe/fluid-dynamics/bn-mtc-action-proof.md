@@ -1,4 +1,4 @@
-**Proof.** The representation comes for free from the axioms of a braided category, and the only question is whether it remembers the difference between a crossing and its inverse; that is decided by the square of the braiding on $\mathbf{V} \otimes \mathbf{V}$. Each $c_i$ is invertible because $c_{\mathbf{V},\mathbf{V}}$ is an isomorphism, so $\rho_n$ lands in automorphisms. Well-definedness of $\rho_n$ is the coherence theorem for braided
+The representation comes for free from the axioms of a braided category, and the only question is whether it remembers the difference between a crossing and its inverse; that is decided by the square of the braiding on $\mathbf{V} \otimes \mathbf{V}$. Each $c_i$ is invertible because $c_{\mathbf{V},\mathbf{V}}$ is an isomorphism, so $\rho_n$ lands in automorphisms. Well-definedness of $\rho_n$ is the coherence theorem for braided
 monoidal categories: the assignment $\sigma_i \mapsto c_i$ satisfies
 the braid relations $\sigma_i \sigma_{i+1} \sigma_i =
 \sigma_{i+1} \sigma_i \sigma_{i+1}$ by the hexagon axioms together with naturality of $c$ (the Yang–Baxter equation),
