@@ -41,6 +41,22 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "51698362ec84",
+          "ts": "22fc24baa081"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14933",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:53:10.470Z",
+        "reviewed_sha": "afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88",
+        "evidence": "Statement (V finite-dimensional over a field K, xi in Lambda^4 V nonzero, r = dim W, W the image of contraction Lambda^3 V* -> V; W is the smallest U with xi in Lambda^4 U; r = 4 iff xi decomposable; otherwise r >= 6; so r is never 1,2,3,5) matches FothLeitner2003.RankClassification.lemma_3_6_corrected: [Field K] [FiniteDimensional K V], hxi : xi in Lambda^4 V, h0 : xi != 0; conclusion (xi in Carried 4 (contrSpan xi) and minimality over all U) and (rank xi = 4 <-> IsDecomposable xi) and (not decomposable -> 6 <= rank xi). contrSpan is the span of all triple contractions, which is the image of Lambda^3 V* -> V; Carried 4 U is the span of products of 4 vectors of U, i.e. Lambda^4 U inside Lambda^4 V. \"In particular\" follows from the two items and is also rank_ne_one_two_three_five. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound.",
+        "notes": "Non-blocking: the module docstring of RankCorrected.lean still says the general bound (no rank 1, 2, 3, 5) \"is proved in the narrative and is not yet in Lean\"; RankClassification.lean now proves it."
       }
     ]
   }
