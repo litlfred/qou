@@ -2320,24 +2320,21 @@ end Bundle
 
 end QOU.BraidKnot.HeckeFunctional
 
-/-! ## The canonical presentations A and C
+/-! ## The canonical presentation C
 
-The 2026-12-07 owner ruling makes two presentations of `H_n(q)` canonical: the T-form
-`IwahoriHeckeOfSn K q (n + 1)` (presentation A, at `strandMatrix (n + 1)`) and the two-parameter
-σ-form `QOU.SchurWeyl.Hecke R q qi n` (presentation C, `σ² = (q − qi) σ + q qi`). This section
-carries the Markov functional above to both by transport, and states the proposition's finite
-part on them. Nothing new is proved: every statement is the image of one above under an algebra
-isomorphism that is already on main.
+The 2026-12-07 owner ruling makes the two-parameter σ-form `QOU.SchurWeyl.Hecke R q qi n`
+(presentation C, `σ² = (q − qi) σ + q qi`) canonical, beside the T-form A. This section carries
+the Markov functional above to C by transport and states the proposition on it. Nothing new is
+proved: every statement is the image of one above under an algebra isomorphism already on main.
 
-* **C.** At `q · qi = 1`, `QOU.SchurWeyl.carrierEquiv` with `Q = q · q`, `c = qi`, `d = q` is an
-  isomorphism `C R q qi n ≃ₐ H_n(q · q)`, `σ_i ↦ qi · T_i`. With `s = q`, `h = q − qi` the
-  rescaling `toTower` then sends `σ_i` to the tower generator itself (`toTowerC_σ`), so the trace
-  on C takes the value `z` on every generator, and the inclusion, shift, disjoint, connected-sum
-  and interface rules hold with no factor `s` (bean `qou-img9`, plan step 5: the ℕ-indexed tower
-  is kept as the generic-`h` engine and pointed at C). Ring-first: any commutative ring, `q` a
-  unit with named inverse `qi`, no division.
-* **A.** `QOU.BraidKnot.Hecke.algEquiv : IwahoriHeckeOfSn K q (n + 1) ≃ₐ H_n(q)`, `T_i ↦ T_i`,
-  carries the T-form statement at `s² = q`, `s h = q − 1` as it is written in the proposition.
+At `q · qi = 1`, `QOU.SchurWeyl.carrierEquiv` with `Q = q · q`, `c = qi`, `d = q` is an
+isomorphism `C R q qi n ≃ₐ H_n(q · q)`, `σ_i ↦ qi · T_i`. So C is the proposition's `H_n` at
+`s = q`, and with `h = q − qi` the rescaling `toTower` sends `σ_i` to the tower generator itself
+(`toTowerC_σ`). The trace on C therefore takes the value `z` on every generator, and the
+inclusion, shift, disjoint, connected-sum and interface rules hold with no factor `s`. The
+ℕ-indexed tower stays as the generic-`h` engine and is pointed at C (bean `qou-img9`, plan
+step 5). Ring-first: any commutative ring, `q` a unit with named inverse `qi`, no division, no
+square root (`s = q` is the parameter of C itself).
 -/
 
 namespace QOU.BraidKnot.HeckeFunctional.Canonical
