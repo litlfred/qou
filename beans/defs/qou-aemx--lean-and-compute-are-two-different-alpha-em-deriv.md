@@ -2,14 +2,14 @@
 # qou-aemx
 $schema: bean/1.0.0
 title: The alpha_em Lean file holds TWO rival conjectures and the block cites only one; the 470 ppb figure compares the .md to the UNCITED one (corrected 2026-08-29)
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-28T16:32:49Z
-updated_at: 2026-12-13T12:36:02Z
+updated_at: 2026-12-15T13:45:00Z
 parent: qou-3l2l
 ---
 
@@ -435,3 +435,14 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 - New Lean `QOU/EightfoldWay/ParabolicPairFamily.lean`: α tree and meson core are P_N = [N]_q[N+1]_q at N = 9 and N = 3; all-N Clebsch–Gordan count and parabolic index proved over a comm ring; each selection is one integer. Audit `docs/audits/2026-12-04-alpha-em-chain-and-meson-leg.md`.
 
 2026-12-13 (thread Derive two-loop alpha coefficient, PR #14088): Lean proves Delta_B3 has no second-order germ at q = 1 (FormCDefectGerm.no_second_order_germ_log), so no finite-graph route to c2. A derivation needs an all-orders resummation (H-resum). c2 stays Conditional. Audit docs/audits/2026-12-13-formc-two-loop-coefficient.md.
+
+## 2026-12-15 — canonical form settled: Form C (owner card, thread "Settle the canonical α form")
+
+Owner tap 13:26:33Z, option A "Form C canonical, B kept beside" (card cmsg_01H9cBvdoT3vcjHkS7QAyTqgHqkMjD7tuYa1aq1W2smgzs).
+Math basis only: Form B and Form C differ in one premise, the α² term (formB_formC_exclusive); neither is derived;
+Form C's has partial Lean reductions, Form B's zero has none. Independent review corrected the first draft
+("B's premises ⊂ C's" was false: B asserts Δ₂ = 0 as a premise). Enacted on branch claude/project-thread-2cye5d:
+α row and m_K/m_π consume Form C; ACCURACY lists Form C first; Form B block relabelled the rival zero-defect
+statement, "each piece is proved" corrected; rulings rows 2026-12-15 and the missing 2026-12-04. Complete this bean
+when that PR merges. Open follow-ups: H-mellin (polylog order 3 not given by corpus definitions);
+probes still on Form B keep their preregistered form.
