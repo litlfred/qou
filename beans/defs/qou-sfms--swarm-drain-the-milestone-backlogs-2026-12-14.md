@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T04:28:30Z
+updated_at: 2026-12-15T06:25:00Z
 parent: qou-swrm
 ---
 
@@ -98,3 +98,8 @@ Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou
 - 2026-12-15T02:35Z figures sibling: all eight drawable figures now have draft PRs with exact simulators and sympy mirrors: #14531 v3bp, #14539 hmv1 (inserted, owner yes; handed to steward), #14541 ds3f (inserted, owner yes; handed to steward), #14548 tuig, #14550 9gxz, #14558 2foe, #14564 96jx (branch point computed: an edge midpoint, Delta(z) = -(16z^6+24z^5+35z^4+50z^3+35z^2+24z+16)), #14566 sptw (sigma_0^2 Hopf link, schematic base). Insertion cards pending for v3bp, tuig, 9gxz, 2foe, 96jx, sptw. o0lc waits on PR #14290.
 
 - 2026-12-15 04:30Z closing: open beans 2507 → 2338 (146 completed, 25 scrapped). Table: /mnt/project-files/milestone-drain-2026-12-14/RESULT.md. All siblings done or owner-gated. Pending owner cards (LA, E2, oq5r descent, q re-point) are in the manager thread; figure previews in thread 'Draw the nine paper figures'.
+
+## 2026-12-15 06:25Z batch D log (after completion)
+
+- #14573 (q re-point) merged; q0lp completed.
+- Vacuous Lean batch 1: PR #14575 handed to the steward (head c28f8be13fb4). Batches 2–4 (gydc's 27 projections) continue under owner card "Fix all 30 in batches now".
