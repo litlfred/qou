@@ -2,7 +2,7 @@
 # qou-i229
 $schema: bean/1.0.0
 title: 'AUDIT: 35 published figures have no computational provenance anywhere in the repo'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -1210,3 +1210,7 @@ refresh above, not a labelling fix.
 ## Drain note 2026-12-15
 
 The audit script scanned content/** (gone since the move to folio/), so it reported on nothing. Repaired in PR #14621 (issue #14620). On main today: 0 published figures with deprecated-only provenance; 60 of 660 with no source anywhere (candidates only). Report: /mnt/project-files/milestone-drain-2026-12-15/reports/i229-unsourced-figures-2026-12-15.txt. Completes when #14621 merges; triaging the 60 is a separate content task. (thread "Draw the nine paper figures".)
+
+## Summary of Changes
+
+PR #14621 merged 2026-12-15T12:34Z: the audit scans folio/ again (0 deprecated-only, 60 of 660 unsourced candidates). Triaging the 60 is separate content work.
