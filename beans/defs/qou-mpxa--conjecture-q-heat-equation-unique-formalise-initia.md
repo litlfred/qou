@@ -1,14 +1,14 @@
 ---
 # qou-mpxa
 title: 'Conjecture q-heat-equation-unique: formalise initial-value uniqueness on each finite-dimensional V_j'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - tracking
 created_at: 2026-12-08T00:01:18Z
-updated_at: 2026-12-15T02:15:34Z
+updated_at: 2026-12-15T02:39:12Z
 parent: qou-qx5g
 ---
 
@@ -16,3 +16,6 @@ Tracks conj:q-heat-equation-unique (folio/quantum-observable-universe/quantum-ob
 
 
 2026-12-15: proved in ring-first Lean and restored to a proposition in PR #14560 (head ec28e7db, issue #14544); independent agreement verdict pass. Complete after merge.
+
+
+2026-12-15: done; PR #14560 merged.

@@ -1,14 +1,14 @@
 ---
 # qou-y3q5
 title: 'Conjecture q-logarithm-unique: state and prove uniqueness of the q-logarithm primitive with a non-self-assuming rigidity'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - conjecture
     - tracking
 created_at: 2026-12-08T00:01:17Z
-updated_at: 2026-12-15T02:15:33Z
+updated_at: 2026-12-15T02:39:11Z
 parent: qou-qx5g
 ---
 
@@ -16,3 +16,6 @@ Tracks conj:q-logarithm-unique (folio/quantum-observable-universe/quantum-observ
 
 
 2026-12-15: proved in ring-first Lean and restored to a proposition in PR #14560 (head ec28e7db, issue #14544); independent agreement verdict pass. Complete after merge.
+
+
+2026-12-15: done; PR #14560 merged.
