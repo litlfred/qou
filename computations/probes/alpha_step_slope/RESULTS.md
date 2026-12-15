@@ -132,3 +132,36 @@ so about −17 MeV for ²⁰⁸Pb (both species).
 - The q-weighted row fails at every order. Weighting the levels by [2j+1]_q/(2j+1) is not a
   workable reading of the shell trace.
 - Nothing is adopted.
+
+## 8. Stage K: the α step as an exact q-weighted K₄ insertion (addendum 5; `stage_k.py` → `stage-k.json`, `stage-k-exact.json`)
+
+**The formula is exact.** For each parent A (164 values, 104 ≤ A ≤ 270), every K₄ placement glued
+to the A − 4 core changes integer counts n_κ of simplex classes. The q-weighted step is
+Σ_κ N_κ(A; q) u_κ / Z_A(q), with Z_A, N_κ ∈ ℤ[q] written exactly to `stage-k-exact.json` (362–602
+placements per A). The class-count functional reproduces the producer's simplex sum at p = ½ to
+10⁻⁹³ (A = 40, 68).
+
+**Negative result.**
+
+| row | median | A < 150 | 150–209 | A ≥ 210 | step − S_reg (mean ± sd, MeV) |
+|---|---|---|---|---|---|
+| arm_4 | 18.44 % | 30.2 % | 24.2 % | 8.2 % | 0 |
+| K-gs (best placement) | 303 % | 752 % | 350 % | 195 % | −14.1 ± 2.6 |
+| K-q (q₀-weighted) | 550 % | 1499 % | 597 % | 396 % | −26.5 ± 0.7 |
+| K-1 (uniform) | 577 % | 1574 % | 621 % | 420 % | −27.9 ± 0.7 |
+| K-fix (fixed order, p = ½) | 173 % | 399 % | 213 % | 119 % | −9.7 ± 5.6 |
+
+**Why.**
+- *p = ½ reading.* The control K-fix sits 9.7 MeV per step below S_reg. Spreading isospin evenly
+  over every site loses the proton–neutron bond pattern that the producer's star polynomial builds
+  at Z = A/2. That much is a cost of the reading, not of the insertion.
+- *Rigid core.* Net of that, a single K₄ glued onto a frozen A − 4 core binds 4.4 MeV less than the
+  fixed-order step at best (K-gs) and about 17 MeV less on average (K-q). The trace identity
+  ΔB = tr(E(X_A) − X_{A−4}) is exact, but E(X_A) − X_{A−4} contains the rearrangement of the core, not
+  only the added tetrahedron. A rigid-core insertion drops that term.
+- *Weak weights.* q₀^k with q₀ = 1.11 hardly separates placements: k runs from about 1 to 12, so the
+  weights span a factor of about 3. The average is dominated by barely-touching placements.
+  K-q and K-1 differ by only 1.4 MeV.
+
+The q-weighted average is smooth in A (sd 0.7 MeV), as expected, but its level is wrong.
+Nothing is adopted.
