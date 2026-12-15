@@ -10,8 +10,8 @@ namespace Fig8SeminormalTrace
 
 variable {μ : YoungDiagram}
 
-/-- An entry `e` sitting below a cell forces that cell's entry below `e`, and every entry is
-at least `1`: the up-neighbour of the cell holding `e` carries an entry in `[1, e)`. -/
+/-- The cell above a cell of `μ` carries a smaller entry, and every entry is at least `1`:
+the up-neighbour of a cell holding `e` carries an entry in `[1, e)`. -/
 theorem up_entry (T : StandardYoungTableau μ) {a b : ℕ} (ha : 1 ≤ a) (hab : (a, b) ∈ μ) :
     1 ≤ T.entry (a - 1) b ∧ T.entry (a - 1) b < T.entry a b := by
   have hm : (a - 1, b) ∈ μ := μ.up_left_mem (Nat.sub_le a 1) (le_refl b) hab
@@ -140,38 +140,59 @@ open QOU.SchurWeyl.Seminormal QOU.SchurWeyl.GenericParameter
 
 variable {K : Type*} [CommRing K] {q : K}
 
-theorem param_one (hq : IsUnit q) (hq2 : GenericUnits q) : seminormalParam q 1 = q :=
-  seminormalParam_one_of_isUnit q hq (hq2 _ (by norm_num))
+/-- The four units the figure-eight computation needs, `1 - q^{±2}` and `1 - q^{±4}`, all
+follow from `1 - q⁴` being a unit (`q` a unit). -/
+theorem unit_rz (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) {m : ℤ}
+    (hm : m = -2 ∨ m = 2 ∨ m = -4 ∨ m = 4) : IsUnit (1 - rzpow q m) := by
+  have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
+  have hQ : IsUnit (Ring.inverse q) := hq.ringInverse
+  have h2 : IsUnit (1 - q ^ 2) := by
+    have e : 1 - q ^ 4 = (1 - q ^ 2) * (1 + q ^ 2) := by ring
+    rw [e] at h4; exact isUnit_of_mul_isUnit_left h4
+  rcases hm with rfl | rfl | rfl | rfl
+  · rw [show (-2 : ℤ) = -((2 : ℕ) : ℤ) by norm_num, rzpow_neg_natCast]
+    have e : 1 - Ring.inverse q ^ 2 = Ring.inverse q ^ 2 * -(1 - q ^ 2) := by
+      linear_combination (-(q * Ring.inverse q) - 1) * h1
+    rw [e]; exact (hQ.pow 2).mul h2.neg
+  · rw [show (2 : ℤ) = ((2 : ℕ) : ℤ) by norm_num, rzpow_natCast]; exact h2
+  · rw [show (-4 : ℤ) = -((4 : ℕ) : ℤ) by norm_num, rzpow_neg_natCast]
+    have e : 1 - Ring.inverse q ^ 4 = Ring.inverse q ^ 4 * -(1 - q ^ 4) := by
+      linear_combination (-(q * Ring.inverse q) ^ 3 - (q * Ring.inverse q) ^ 2
+        - q * Ring.inverse q - 1) * h1
+    rw [e]; exact (hQ.pow 4).mul h4.neg
+  · rw [show (4 : ℤ) = ((4 : ℕ) : ℤ) by norm_num, rzpow_natCast]; exact h4
 
-theorem param_neg_one (hq : IsUnit q) (hq2 : GenericUnits q) :
+theorem param_one (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) : seminormalParam q 1 = q :=
+  seminormalParam_one_of_isUnit q hq (unit_rz hq h4 (by norm_num))
+
+theorem param_neg_one (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     seminormalParam q (-1) = -Ring.inverse q :=
-  seminormalParam_neg_one_of_isUnit q hq (hq2 _ (by norm_num))
+  seminormalParam_neg_one_of_isUnit q hq (unit_rz hq h4 (by norm_num))
 
 /-- `a(2)·(q + q⁻¹) = q²`: the seminormal recursion `a(p+r)(a(p) + a(r) - h) = a(p) a(r)`
 at `p = r = 1`. -/
-theorem param_two (hq : IsUnit q) (hq2 : GenericUnits q) :
+theorem param_two (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     seminormalParam q 2 * (q + Ring.inverse q) = q ^ 2 := by
-  have e := seminormalParam_rel_of_isUnit q 1 1 hq (hq2 _ (by norm_num)) (hq2 _ (by norm_num))
-    (hq2 _ (by norm_num))
-  rw [param_one hq hq2, show (1 + 1 : ℤ) = 2 by norm_num] at e
+  have e := seminormalParam_rel_of_isUnit q 1 1 hq (unit_rz hq h4 (by norm_num)) (unit_rz hq h4 (by norm_num))
+    (unit_rz hq h4 (by norm_num))
+  rw [param_one hq h4, show (1 + 1 : ℤ) = 2 by norm_num] at e
   linear_combination e
 
 /-- `a(-2)·(q + q⁻¹) = -q⁻²`, the same recursion at `p = r = -1`. -/
-theorem param_neg_two (hq : IsUnit q) (hq2 : GenericUnits q) :
+theorem param_neg_two (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     seminormalParam q (-2) * (q + Ring.inverse q) = -Ring.inverse q ^ 2 := by
-  have e := seminormalParam_rel_of_isUnit q (-1) (-1) hq (hq2 _ (by norm_num))
-    (hq2 _ (by norm_num)) (hq2 _ (by norm_num))
-  rw [param_neg_one hq hq2, show (-1 + -1 : ℤ) = -2 by norm_num] at e
+  have e := seminormalParam_rel_of_isUnit q (-1) (-1) hq (unit_rz hq h4 (by norm_num))
+    (unit_rz hq h4 (by norm_num)) (unit_rz hq h4 (by norm_num))
+  rw [param_neg_one hq h4, show (-1 + -1 : ℤ) = -2 by norm_num] at e
   linear_combination -e
 
 /-- `q + q⁻¹ = q⁻¹ (1 + q²)` is a unit: `1 - q⁴ = (1 - q²)(1 + q²)` is one. -/
-theorem isUnit_q_add_inv (hq : IsUnit q) (hq2 : GenericUnits q) :
+theorem isUnit_q_add_inv (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     IsUnit (q + Ring.inverse q) := by
-  have h4 : IsUnit (1 - rzpow q 4) := hq2 4 (by norm_num)
-  rw [show (4 : ℤ) = ((4 : ℕ) : ℤ) by norm_num, rzpow_natCast] at h4
+  have h4' := h4
   have hfac : (1 - q ^ 4) = (1 + q ^ 2) * (1 - q ^ 2) := by ring
-  rw [hfac] at h4
-  have hs : IsUnit (1 + q ^ 2) := isUnit_of_mul_isUnit_left h4
+  rw [hfac] at h4'
+  have hs : IsUnit (1 + q ^ 2) := isUnit_of_mul_isUnit_left h4'
   have hqi : IsUnit (Ring.inverse q) := hq.ringInverse
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   have : q + Ring.inverse q = Ring.inverse q * (1 + q ^ 2) := by linear_combination -q * h1
@@ -180,7 +201,7 @@ theorem isUnit_q_add_inv (hq : IsUnit q) (hq2 : GenericUnits q) :
 
 /-- **The `(2,1)` pair value.** With `x = a(-2)`, `y = a(2)`, `h = q - q⁻¹`:
 `q²(x - h)² + q⁻²(y - h)² - 2(1 + xy) = -1 + 2h² + h⁴`. -/
-theorem pair_value (hq : IsUnit q) (hq2 : GenericUnits q) :
+theorem pair_value (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) :
     q ^ 2 * (seminormalParam q (-2) - (q - Ring.inverse q)) ^ 2
       + Ring.inverse q ^ 2 * (seminormalParam q 2 - (q - Ring.inverse q)) ^ 2
       - 2 * (1 + seminormalParam q (-2) * seminormalParam q 2)
@@ -189,9 +210,9 @@ theorem pair_value (hq : IsUnit q) (hq2 : GenericUnits q) :
   set x := seminormalParam q (-2)
   set y := seminormalParam q 2
   have h1 : q * Q = 1 := Ring.mul_inverse_cancel q hq
-  have hx : x * (q + Q) = -Q ^ 2 := param_neg_two hq hq2
-  have hy : y * (q + Q) = q ^ 2 := param_two hq hq2
-  have hu := (isUnit_q_add_inv hq hq2).pow 2
+  have hx : x * (q + Q) = -Q ^ 2 := param_neg_two hq h4
+  have hy : y * (q + Q) = q ^ 2 := param_two hq h4
+  have hu := (isUnit_q_add_inv hq h4).pow 2
   have key : (q ^ 2 * (x - (q - Q)) ^ 2 + Q ^ 2 * (y - (q - Q)) ^ 2 - 2 * (1 + x * y)
       - (-1 + 2 * (q - Q) ^ 2 + (q - Q) ^ 4)) * (q + Q) ^ 2 = 0 := by
     linear_combination (Q^2*q^2 + Q*q^2*x - 2*Q*y - 2*q^4 + q^3*x - 2*q*y) * hx
@@ -402,27 +423,27 @@ noncomputable def valY (q : K) : K :=
   Ring.inverse q ^ 2 * (seminormalParam q 2 - (q - Ring.inverse q)) ^ 2
     - (1 + seminormalParam q (-2) * seminormalParam q 2)
 
-theorem inner_R (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card)
+theorem inner_R (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (h2 : cellOf T 2 = (0, 1)) (h3 : cellOf T 3 = (0, 2)) :
     inner q hn T = 1 := by
   have hadm : ¬ SwapAdmissible T 2 := fun h => h.1 (by rw [h2, h3])
   have e1 : axialDist T 1 = 1 := by rw [axialDist_one_of T hn h2]; simp [cellContent]
   have e2 : axialDist T 2 = 1 := by rw [axialDist_two_of T h2 h3]; simp [cellContent]
-  rw [inner, inner_of_not_admissible q hn T hadm, e1, e2, param_one hq hq2]
+  rw [inner, inner_of_not_admissible q hn T hadm, e1, e2, param_one hq h4]
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   linear_combination (q * Ring.inverse q + 1) * h1
 
-theorem inner_C (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card)
+theorem inner_C (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (h2 : cellOf T 2 = (1, 0)) (h3 : cellOf T 3 = (2, 0)) :
     inner q hn T = 1 := by
   have hadm : ¬ SwapAdmissible T 2 := fun h => h.2 (by rw [h2, h3])
   have e1 : axialDist T 1 = -1 := by rw [axialDist_one_of T hn h2]; simp [cellContent]
   have e2 : axialDist T 2 = -1 := by rw [axialDist_two_of T h2 h3]; simp [cellContent]
-  rw [inner, inner_of_not_admissible q hn T hadm, e1, e2, param_neg_one hq hq2]
+  rw [inner, inner_of_not_admissible q hn T hadm, e1, e2, param_neg_one hq h4]
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   linear_combination (q * Ring.inverse q + 1) * h1
 
-theorem inner_X (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card)
+theorem inner_X (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (h2 : cellOf T 2 = (0, 1)) (h3 : cellOf T 3 = (1, 0)) :
     inner q hn T = valX q := by
   have hadm := admissible_of_X h2 h3
@@ -433,13 +454,13 @@ theorem inner_X (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card
     rw [axialDist_one_of _ hn (s2.trans h3)]; simp [cellContent]
   have f2 : axialDist (swapTableau T 2 (by norm_num) hn hadm) 2 = 2 := by
     rw [axialDist_two_of _ (s2.trans h3) (s3.trans h2)]; simp [cellContent]
-  rw [inner, inner_of_admissible q hn T hadm, e1, e2, f1, f2, param_one hq hq2,
-    param_neg_one hq hq2, offDiag_of_not_neg q (by norm_num : ¬ (2 : ℤ) < 0), offDiag,
+  rw [inner, inner_of_admissible q hn T hadm, e1, e2, f1, f2, param_one hq h4,
+    param_neg_one hq h4, offDiag_of_not_neg q (by norm_num : ¬ (2 : ℤ) < 0), offDiag,
     if_pos (by norm_num : (-2 : ℤ) < 0), valX, show -(-2 : ℤ) = 2 by norm_num]
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
   linear_combination -(1 + seminormalParam q (-2) * seminormalParam q 2) * h1
 
-theorem inner_Y (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card)
+theorem inner_Y (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ μ.cells.card)
     {T : StandardYoungTableau μ} (h2 : cellOf T 2 = (1, 0)) (h3 : cellOf T 3 = (0, 1)) :
     inner q hn T = valY q := by
   have hadm := admissible_of_Y h2 h3
@@ -451,21 +472,21 @@ theorem inner_Y (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card
   have f2 : axialDist (swapTableau T 2 (by norm_num) hn hadm) 2 = -2 := by
     rw [axialDist_two_of _ (s2.trans h3) (s3.trans h2)]; simp [cellContent]
   have h1 : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel q hq
-  rw [inner, inner_of_admissible q hn T hadm, e1, e2, f1, f2, param_one hq hq2,
-    param_neg_one hq hq2, offDiag_of_not_neg q (by norm_num : ¬ (2 : ℤ) < 0), offDiag,
+  rw [inner, inner_of_admissible q hn T hadm, e1, e2, f1, f2, param_one hq h4,
+    param_neg_one hq h4, offDiag_of_not_neg q (by norm_num : ¬ (2 : ℤ) < 0), offDiag,
     if_pos (by norm_num : (-2 : ℤ) < 0), valY, show -(-2 : ℤ) = 2 by norm_num]
   linear_combination -(1 + seminormalParam q (-2) * seminormalParam q 2) * h1
 
 /-- **The figure-eight character of the seminormal representation.** For every Young
-diagram `μ` with at least three cells, over a commutative ring with `q` a unit and
-`1 - q^m` a unit for `m ≠ 0`,
+diagram `μ` with at least three cells, over a commutative ring with `q` and `1 - q⁴` units
+(implied by `GenericUnits q`; over a field: `q ≠ 0`, `q⁴ ≠ 1`),
 
 `tr ρ_μ((σ₁σ₂⁻¹)²) = |R| + |C| + |X|·(-1 + 2h² + h⁴)`, `h = q - q⁻¹`,
 
 where `R`, `C`, `X` are the standard tableaux of shape `μ` whose entries `1, 2, 3` fill the
 row `(0,0),(0,1),(0,2)`, the column `(0,0),(1,0),(2,0)`, or the cells `(0,0),(0,1),(1,0)`
 in that order. -/
-theorem fig8Trace_eq (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells.card) :
+theorem fig8Trace_eq (hq : IsUnit q) (h4 : IsUnit (1 - q ^ 4)) (hn : 3 ≤ μ.cells.card) :
     fig8Trace q hn = ((classR μ).card + (classC μ).card : K)
       + ((classX μ).card : K)
         * (-1 + 2 * (q - Ring.inverse q) ^ 2 + (q - Ring.inverse q) ^ 4) := by
@@ -475,15 +496,15 @@ theorem fig8Trace_eq (hq : IsUnit q) (hq2 : GenericUnits q) (hn : 3 ≤ μ.cells
         + (if T ∈ classX μ then valX q else 0) + (if T ∈ classY μ then valY q else 0)) := by
     intro T
     rcases cellOf_three T hn with ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩ | ⟨h2, h3⟩
-    · simp [classR, classC, classX, classY, h2, h3, inner_R hq hq2 hn h2 h3]
-    · simp [classR, classC, classX, classY, h2, h3, inner_C hq hq2 hn h2 h3]
-    · simp [classR, classC, classX, classY, h2, h3, inner_X hq hq2 hn h2 h3]
-    · simp [classR, classC, classX, classY, h2, h3, inner_Y hq hq2 hn h2 h3]
+    · simp [classR, classC, classX, classY, h2, h3, inner_R hq h4 hn h2 h3]
+    · simp [classR, classC, classX, classY, h2, h3, inner_C hq h4 hn h2 h3]
+    · simp [classR, classC, classX, classY, h2, h3, inner_X hq h4 hn h2 h3]
+    · simp [classR, classC, classX, classY, h2, h3, inner_Y hq h4 hn h2 h3]
   rw [hsum, Finset.sum_congr rfl fun T _ => hpt T]
   simp only [Finset.sum_add_distrib, Finset.sum_ite_mem, Finset.univ_inter, Finset.sum_const,
     nsmul_eq_mul, mul_one]
   rw [← card_classX_eq_classY hn]
-  have hp := pair_value hq hq2
+  have hp := pair_value hq h4
   unfold valX valY
   linear_combination ((classX μ).card : K) * hp
 
