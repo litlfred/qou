@@ -347,6 +347,37 @@
       ]
     },
     {
+      "ref": "sim:jet-tower",
+      "title": "Jet tower of the $q$-exponential",
+      "page": "simulators/jet_tower.html",
+      "block": "folio/quantum-observable-universe/information-theory/jet-tower-sim.ts",
+      "uses": [
+        "prop:q-exponential-taylor",
+        "thm:graded-observational-completeness-and-inner-outer-ca"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Levels $N = 0, \\dots, 4$ at $q = 3/2$",
+          "params": {
+            "q": "3/2",
+            "top": 4,
+            "tmax": "2"
+          }
+        }
+      ],
+      "url": "simulators/jet_tower.html?q=3%2F2&top=4&tmax=2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/jet_tower/jet_tower.py"
+      ]
+    },
+    {
       "ref": "sim:knot-atom-diagrams",
       "title": "Knot Diagrams of Light Atoms ($Z \\leq 4$)",
       "page": "simulators/knot_atom_diagrams.html",

@@ -273,6 +273,7 @@ export default chapter({
         "cmb-functor",
         "graded-observational-completeness",
         "graded-observational-completeness-proof",
+        "jet-tower-figure",
         "aeon-boundary-generates-chart",
         "horizon-conformal-invariance",
         "horizon-conformal-invariance-proof",
