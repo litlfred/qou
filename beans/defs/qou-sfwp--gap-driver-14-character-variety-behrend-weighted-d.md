@@ -1,15 +1,13 @@
 ---
 # qou-sfwp
-$schema: bean/1.0.0
 title: 'GAP: driver-14 (character-variety Behrend-weighted DT moduli) is external — not a QOU scalar driver'
 status: todo
-pr: 8199
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:31:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T12:15:46Z
 parent: qou-frzo
 ---
 
@@ -57,3 +55,10 @@ Audit: docs/audits/2026-08-02-driver-14-character-variety-dt-moduli-constructibi
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8199, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8199, #8531 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
+Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

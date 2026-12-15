@@ -1,6 +1,5 @@
 ---
 # qou-jwbq
-$schema: bean/1.0.0
 title: 'Door-i: analytic summation functor (RSZ ch.5 transcendental q-Borel/q-Laplace) — the ONLY surviving C1<->GGM bridge class (slope-changing); investigate + probe'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-20T03:44:42Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-15T12:15:43Z
 parent: qou-frzo
 ---
 
@@ -30,3 +29,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Verdict: **APPLIES as mathematics; binding motivation NEEDS-OWNER.** The no-gos (#12706, #12768) say Ramis–Sauloy–Zhang summation does not apply to the deuteron-wall series or to the derived binding period, because neither solves a linear q-difference equation. This bean's object is the C1 module and its bridge to GGM, which are q-difference modules, so the no-gos do not touch it. Its link to binding goes through a named q-lift, as for `qou-dk8a`. The PR #8195 progress block above cites a PR that was closed unmerged; `C1SingularLocusAndSlopeLevelBridge.lean` is not evidence on main.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8195 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
+Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

@@ -1,6 +1,5 @@
 ---
 # qou-rsrg
-$schema: bean/1.0.0
 title: 'SEPARATE LANE (not a dependency): resurgence / Stokes as an INDEPENDENT check on S(0) = 3·S(π) = −3π²/2'
 status: todo
 type: task
@@ -12,7 +11,7 @@ tags:
     - qou-0yqu
     - reorg-2026-10-04
 created_at: 2026-08-08T17:30:00Z
-updated_at: 2026-12-07T07:50:00Z
+updated_at: 2026-12-15T12:15:45Z
 parent: qou-frzo
 ---
 
@@ -103,3 +102,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-07 — applicability review after the q-Borel no-gos (thread "Close the resurgence and answered beans")
 
 Verdict: **APPLIES, unaffected.** This bean's object is the 5₂ (or 4₁) knot series and its state integrals, which are q-holonomic (Garoufalidis–Gu–Mariño, arXiv:2007.10190: the Stokes data are fixed by linear q-difference equations). The no-gos of #12706 and #12768 concern the deuteron-wall series and the derived binding period, which solve no linear q-difference equation, so they say nothing here. The progress block above cites a PR closed unmerged (#8204 or #8235), so its Lean file is not evidence on main.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8204 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
+Grouped under theme R2 (knot-side Stokes, DT and Habiro); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

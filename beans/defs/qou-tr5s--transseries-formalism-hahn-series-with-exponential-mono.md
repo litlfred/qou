@@ -1,6 +1,5 @@
 ---
 # qou-tr5s
-$schema: bean/1.0.0
 title: 'Transseries formalism: Hahn series with exponential monomials, for formal error tracking and the polylog/dilog asymptotics'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - constructive
 created_at: 2026-11-28T20:05:00Z
-updated_at: 2026-12-03T14:30:00Z
+updated_at: 2026-12-15T12:15:48Z
 parent: qou-dk7p
 ---
 
@@ -69,3 +68,9 @@ Oscillation and its character-variety source, as finite checks only:
 ## 2026-12-03 — stage 3 completed with the actual coefficients (PR #10938, issue #10936)
 #10810 (`HabiroAdicCutAndHahnTransseriesError`, `QSqrtNeg3.borelBase41_period_four_signs`) already proved the rotation of `(72√−3)^k` for an ASSUMED `c > 0`. New `QOU/Observations/FigureEightKashaevOscillation.lean` (branch `claude/dk7p-habiro-stokes-2026-12-03` @ d2e7c685e, sorry-free, propext/Classical.choice/Quot.sound) supplies the actual input: `kashaevCoeff_pos` (a_n = A301732(n)/(A301733(n) n!) > 0, n ≤ 9, from the corpus lowest-terms bridge), `term_normal_form` (division-free, any CommRing, from 15552x² = −h²), `signedCoeff_pos_iff` (signs + + − − + + − − + +), `x_sq_of_sqrt_neg_three` (non-vacuity). Answer to the owner's question, through order 9: yes, period 4. All-n stays the cited large-order law.
 Remaining: stage 2 (formal d/dh on `Trans`, non-vacuity of the `AlienBridgeEquation` hypothesis on a natural alien family), stage 4 (map into `OmegaOrder`/surreal classes, Berarducci–Mantova cited). Stage 5 library done (#10174).
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.
+Grouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.

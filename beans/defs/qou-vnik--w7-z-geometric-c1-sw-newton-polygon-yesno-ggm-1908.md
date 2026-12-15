@@ -1,6 +1,5 @@
 ---
 # qou-vnik
-$schema: bean/1.0.0
 title: 'W7: z-geometric C1<->SW Newton-polygon yes/no (GGM 1908.07065)'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T15:53:20Z
-updated_at: 2026-11-29T10:23:37Z
+updated_at: 2026-12-15T12:15:44Z
 parent: qou-frzo
 ---
 
@@ -21,3 +20,11 @@ parent: qou-frzo
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)
+
+Checked against origin/main 129211883: not completed, not superseded; stays todo.
+The progress notes citing PR #8201 refer to batch PRs closed unmerged; their Lean files and witnesses are not on main.
+Convention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): see below.
+The module-level Newton-polygon answer is on main: QOU/MassTheory/ThetaSlopeArithmetic.lean (ggm_anisoclinic, pullback_cannot_reach_ggm): C1 slopes {1/2,1/2} and GGM {-1,+1} are inequivalent and no ramified pullback reaches GGM. Whether the z-geometric version asks anything more is put on the R1 card.
+Grouped under theme R1 (C1 q-difference operator); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/.
