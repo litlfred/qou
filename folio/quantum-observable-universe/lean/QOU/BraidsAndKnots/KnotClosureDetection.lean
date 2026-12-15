@@ -72,29 +72,36 @@ theorem pow_pw {a : R} {x : A} (hx : x * x = a • x + (1 : R) • (1 : A)) (b :
 theorem det_eq (a : R) : coefA a false * coefB a true - coefA a true * coefB a false = a := by
   simp [coefA, coefB]; ring
 
+/-- `ψ` is `R`-linear: additive and homogeneous. (Stated by hand so that the file stays in the
+pre-fibre `[CommRing R]` stage.) -/
+structure IsLinear (ψ : A → R) : Prop where
+  add : ∀ x y, ψ (x + y) = ψ x + ψ y
+  smul : ∀ (r : R) x, ψ (r • x) = r * ψ x
+
 /-- **Elimination step.** If `ψ` vanishes on every product of chosen odd powers, it vanishes
 at `1`. -/
 theorem vanish_one [NoZeroDivisors R] {a : R} (ha : a ≠ 0) :
     ∀ (L : List A), (∀ x ∈ L, x * x = a • x + (1 : R) • (1 : A)) →
-    ∀ ψ : A →ₗ[R] R, (∀ c : List Bool, c.length = L.length → ψ (prodPow L c) = 0) → ψ 1 = 0 := by
+    ∀ ψ : A → R, IsLinear ψ →
+      (∀ c : List Bool, c.length = L.length → ψ (prodPow L c) = 0) → ψ 1 = 0 := by
   intro L
   induction L with
   | nil =>
-    intro _ ψ h
+    intro _ ψ _ h
     simpa [prodPow] using h [] rfl
   | cons x L ih =>
-    intro hL ψ h
+    intro hL ψ hψ h
     have hx := hL x (List.mem_cons_self ..)
     have hL' : ∀ y ∈ L, y * y = a • y + (1 : R) • (1 : A) :=
       fun y hy => hL y (List.mem_cons_of_mem _ hy)
-    apply ih hL' ψ
+    apply ih hL' ψ hψ
     intro c hc
     have e : ∀ b : Bool, coefA a b * ψ (x * prodPow L c) + coefB a b * ψ (prodPow L c) = 0 := by
       intro b
       have := h (b :: c) (by simp [hc])
       simp only [prodPow] at this
-      rw [pow_pw hx b, add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, map_add,
-        map_smul, map_smul, smul_eq_mul, smul_eq_mul] at this
+      rw [pow_pw hx b, add_mul, smul_mul_assoc, smul_mul_assoc, one_mul, hψ.add,
+        hψ.smul, hψ.smul] at this
       exact this
     have key : a * ψ (prodPow L c) = 0 := by
       have e0 := e false
@@ -114,13 +121,13 @@ functional `ψ` with `ψ 1 ≠ 0` is non-zero on some word `s₀^{m₀} ⋯ s_{N
 `mᵢ ∈ {3, 5}`. -/
 theorem exists_odd_powers_ne_zero [NoZeroDivisors R] {N : ℕ} {a : R} {s : ℕ → A}
     (hs : QOU.IwahoriHecke.JonesNormalForm.HeckeFamily N a 1 s) (ha : a ≠ 0)
-    (ψ : A →ₗ[R] R) (h1 : ψ 1 ≠ 0) :
+    (ψ : A → R) (hψ : IsLinear ψ) (h1 : ψ 1 ≠ 0) :
     ∃ c : List Bool, c.length = N ∧
       ψ (prodPow (List.ofFn fun i : Fin N => s i) c) ≠ 0 := by
   by_contra hne
   push_neg at hne
   apply h1
-  refine vanish_one ha (List.ofFn fun i : Fin N => s i) ?_ ψ ?_
+  refine vanish_one ha (List.ofFn fun i : Fin N => s i) ?_ ψ hψ ?_
   · intro x hx
     obtain ⟨i, rfl⟩ := List.mem_ofFn.mp hx
     exact hs.quad i i.2

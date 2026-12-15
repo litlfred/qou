@@ -107,35 +107,34 @@ def photonElement (a φ₀ φ₁ φ₀₁ : R) (s : ℕ → A) : A :=
 def threadedElement (a φ₀ φ₁ φ₀₁ : R) (s : ℕ → A) (β : List (Fin N × Bool)) : A :=
   photonElement a φ₀ φ₁ φ₀₁ s * evalWord (stdα a) stdβ s β
 
-/-- The weight of an element: the sum of its coefficients in a basis `T` of `A`, intended to be
-the standard basis `{T_w}` of the Hecke algebra, in which the normal form is unique. -/
-noncomputable def coeffSum {ι : Type*} [Fintype ι] (T : Module.Basis ι R A) (x : A) : R :=
-  ∑ i, T.repr x i
-
 /-- **`conj:photon-threading-mass`, normal-form statement (no instance).** For a hadron braid
-word `β` with mass `m`, `m = (q − 1)² · coeffSum T (threaded element)`, where `q` is the Hecke
-parameter (`a = q − q⁻¹`) and `T` the standard basis. -/
-class PhotonThreadingNormalForm {ι : Type*} [Fintype ι] (q qi a φ₀ φ₁ φ₀₁ : R) (s : ℕ → A)
-    (T : Module.Basis ι R A) (β : List (Fin N × Bool)) (m : R) : Prop where
+word `β` with mass `m`, `m = (q − 1)² · wt (threaded element)`, where `q` is the Hecke parameter
+(`a = q − q⁻¹`) and `wt` is the weight: the sum of the coefficients in the standard basis
+`{T_w}`, in which the normal form is unique. The weight is passed as an `R`-linear function with
+`wt (T_w) = 1` for every standard basis vector; the class records the two basis vectors the
+statement needs, `T_e = 1` and `T_{σ₀} = σ₀` (stated by hand, so the file stays at the
+pre-fibre `[CommRing R]` stage). -/
+class PhotonThreadingNormalForm (q qi a φ₀ φ₁ φ₀₁ : R) (s : ℕ → A) (wt : A → R)
+    (β : List (Fin N × Bool)) (m : R) : Prop where
   hecke : HeckeFamily N a 1 s
   q_inv : q * qi = 1
   a_eq : a = q - qi
-  mass_eq : m = (q - 1) ^ 2 * coeffSum T (threadedElement a φ₀ φ₁ φ₀₁ s β)
+  wt_add : ∀ x y, wt (x + y) = wt x + wt y
+  wt_smul : ∀ (r : R) x, wt (r • x) = r * wt x
+  wt_one : wt 1 = 1
+  wt_s0 : wt (s 0) = 1
+  mass_eq : m = (q - 1) ^ 2 * wt (threadedElement a φ₀ φ₁ φ₀₁ s β)
 
-/-- **The weight is not multiplicative,** so the order in the threaded element matters: with a
-Hecke family on at least one generator and a basis whose first two vectors are `1` and `σ₀`,
-`coeffSum (σ₀ · σ₀) = a + 1`, while `coeffSum σ₀ · coeffSum σ₀ = 1`. -/
-theorem coeffSum_sigma_sq {s : ℕ → A} {a : R} (hs : HeckeFamily N a 1 s) (hN : 0 < N)
-    {ι : Type*} [Fintype ι] [DecidableEq ι] (T : Module.Basis ι R A) (i₀ i₁ : ι)
-    (h0 : T i₀ = 1) (h1 : T i₁ = s 0) :
-    coeffSum T (s 0 * s 0) = a + 1 ∧ coeffSum T (s 0) * coeffSum T (s 0) = 1 := by
-  have hq : s 0 * s 0 = a • s 0 + (1 : R) • 1 := hs.quad 0 hN
-  have e1 : T.repr (s 0) = Finsupp.single i₁ 1 := by rw [← h1, T.repr_self]
-  have e0 : T.repr (1 : A) = Finsupp.single i₀ 1 := by rw [← h0, T.repr_self]
-  refine ⟨?_, ?_⟩
-  · rw [hq, coeffSum, map_add, map_smul, map_smul, e1, e0]
-    simp [Finsupp.single_apply, Finset.sum_add_distrib]
-  · simp [coeffSum, e1, Finsupp.single_apply]
+/-- **The weight is not multiplicative,** so the order in the threaded element matters: for any
+additive, homogeneous `wt` with `wt 1 = 1` and `wt σ₀ = 1`, `wt (σ₀ · σ₀) = a + 1`, while
+`wt σ₀ · wt σ₀ = 1`. -/
+theorem wt_sigma_sq {s : ℕ → A} {a : R} (hs : HeckeFamily N a 1 s) (hN : 0 < N) (wt : A → R)
+    (hadd : ∀ x y, wt (x + y) = wt x + wt y) (hsmul : ∀ (r : R) x, wt (r • x) = r * wt x)
+    (h1 : wt 1 = 1) (hs0 : wt (s 0) = 1) :
+    wt (s 0 * s 0) = a + 1 ∧ wt (s 0) * wt (s 0) = 1 := by
+  refine ⟨?_, by rw [hs0, mul_one]⟩
+  rw [hs.quad 0 hN, hadd, hsmul, hsmul, h1, hs0]
+  ring
 
 end NormalForm
 
