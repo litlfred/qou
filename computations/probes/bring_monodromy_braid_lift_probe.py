@@ -62,7 +62,7 @@ import sympy as sp  # noqa: E402
 
 WITNESS_OUT = HERE / "bring-monodromy-braid-lift-probe.witness.json"
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 N_CIRCLE = 4000
 N_SEGMENT = 1500
 Z_BASE_RE_STR = "2"

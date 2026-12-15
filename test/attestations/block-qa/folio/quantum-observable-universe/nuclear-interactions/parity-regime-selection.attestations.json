@@ -227,6 +227,24 @@
         "reviewed_at": "2026-12-07T18:40:43.007Z",
         "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
         "notes": "Backed by QOU.ParticleInteractions.parity_regime_selection (lean/QOU/Confinement/parity_regime_selection.lean, strictly ordered comm ring, same N=M+1 and neg_pow argument), verified sorry-free. Statement lean.ref QOU.Confinement.parity_regime_selection does not resolve: repoint."
+      },
+      {
+        "field_hash": {
+          "md": "2d7255af7c56",
+          "ts": "429cd47ab31c",
+          "lean": "9a6c676da8d5",
+          "lean_statement": "1151c604a280"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14956",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:10:28.171Z",
+        "reviewed_sha": "22f0cf5e1d5be0199275bc0e62409f32d4d04287",
+        "evidence": "Only change in #14956: the remark after the statement now says the theorem is about any a, b < 0 and that whether the per-nucleon channel sums satisfy the hypotheses is unverified (issue #14936). The statement (a, b < 0 in a strictly ordered field, N >= 1, A = Z + N, (-1)^{A-1} a^Z b^{N-1} > 0) and the proof (N = M + 1, a = -a', b = -b', the sign (-1)^{2(Z+M)} cancels, a product of positives is positive) are unchanged and match QOU.ParticleInteractions.parity_regime_selection (CommRing, LinearOrder, IsStrictOrderedRing: a strictly ordered commutative ring, so the field statement is a special case; hypotheses ha, hb, hN; conclusion 0 < (-1)^(Z+N-1) * (a^Z * b^(N-1))). .lean unchanged (hash 9a6c676da8d5), no sorry.",
+        "notes": "Re-review after PR #14956. Non-blocking, for the PR author: the closing paragraph of parity-regime-selection-proof.md still says the spectator normalization \"supplies\" a < 0 and b < 0 for the per-nucleon channel sums at every q > 1, which the new remark marks unverified."
       }
     ],
     "proof-rater-strategy-clarity": [
