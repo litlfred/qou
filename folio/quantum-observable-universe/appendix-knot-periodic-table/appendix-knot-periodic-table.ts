@@ -50,7 +50,7 @@ export default chapter({
       ],
     }),
     section({
-      title: "Nuclide registry ($Z = 0\ldots 118$) and light-atom knot diagrams",
+      title: "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams",
       label: "sec:knot-periodic-table",
       blocks: [
         "intro-knot-periodic-table",
