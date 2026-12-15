@@ -1,5 +1,6 @@
 import BraidKnotOctonion.MurphyFirstRowIdeal
 import HeckeTemperleyLieb.HeckeCarrierEquiv
+import HeckeTemperleyLieb.Sl3AltFirstColumn
 
 /-!
 # From the skein presentation at `(q, qi)` to the Iwahori presentation at `Q = qi²`
@@ -73,5 +74,53 @@ theorem toIwahoriSq_σ (hqi : q * qi = 1) (i : Fin n) :
 /-- `qi²` is invertible, with inverse `q²`. -/
 def invertibleSq (hqi : q * qi = 1) : Invertible (qi ^ 2) :=
   ⟨q ^ 2, by linear_combination (q * qi + 1) * hqi, by linear_combination (q * qi + 1) * hqi⟩
+
+/-! ### `Alt₄` goes to the product of the three symmetriser coset sums -/
+
+section AltImage
+
+open QOU.MassTheory.BridgeASl3Tower HeckeTemperleyLieb.Sl3AltFirstColumn
+
+variable (q qi)
+
+/-- The normalised skein generator `t_i = −qi · σ_i`, which goes to `T_i`. -/
+noncomputable def t (i : Fin n) : Hecke R q qi n := (-qi) • Hecke.σ R q qi n i
+
+/-- **`Alt₄` as a product of coset sums** in the normalised generators:
+`Alt₄ = (1 + t₀ + t₁t₀ + t₂t₁t₀)(1 + t₁ + t₂t₁)(1 + t₂)`. -/
+theorem alt4_eq_prod :
+    alt4 q qi = (1 + t R q qi 3 0 + t R q qi 3 1 * t R q qi 3 0
+        + t R q qi 3 2 * (t R q qi 3 1 * t R q qi 3 0))
+      * ((1 + t R q qi 3 1 + t R q qi 3 2 * t R q qi 3 1) * (1 + t R q qi 3 2)) := by
+  simp only [alt4, A123, F, t, smul_mul_assoc, mul_smul_comm, smul_smul, mul_add, add_mul,
+    sub_mul, mul_sub, one_mul, mul_one, mul_assoc]
+  module
+
+variable {q qi}
+
+theorem toIwahoriSq_t (hqi : q * qi = 1) (i : Fin n) :
+    toIwahoriSq R n hqi (t R q qi n i) = QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) n i := by
+  rw [t, map_smul, toIwahoriSq_σ, smul_neg, neg_smul, neg_neg, smul_smul,
+    show qi * q = 1 by linear_combination hqi, one_smul]
+
+theorem iota_t (m : ℕ) (i : Fin 3) :
+    iota R q qi m (t R q qi 3 i) = t R q qi (m + 3) ⟨i, by omega⟩ := by
+  rw [t, map_smul, iota_σ, t]
+
+/-- The generator `T_k` of `H^Iw_{m+4}(qi²)` for `k < 3`. -/
+noncomputable abbrev T3 (qi : R) (m : ℕ) (k : ℕ) (hk : k < m + 3 := by omega) :
+    QOU.Hecke.IwahoriHecke R (qi ^ 2) (m + 3) :=
+  QOU.Hecke.IwahoriHecke.σ R (qi ^ 2) (m + 3) ⟨k, hk⟩
+
+/-- **The image of `Alt₄`** in the Iwahori presentation. -/
+theorem toIwahoriSq_altAt (hqi : q * qi = 1) (m : ℕ) :
+    toIwahoriSq R (m + 3) hqi (altAt R q qi m)
+      = (1 + T3 R qi m 0 + T3 R qi m 1 * T3 R qi m 0 + T3 R qi m 2 * (T3 R qi m 1 * T3 R qi m 0))
+        * ((1 + T3 R qi m 1 + T3 R qi m 2 * T3 R qi m 1) * (1 + T3 R qi m 2)) := by
+  rw [← iota_alt4, alt4_eq_prod]
+  simp only [map_mul, map_add, map_one, iota_t, toIwahoriSq_t]
+  rfl
+
+end AltImage
 
 end QOU.BraidKnot.Sl3AltIwahori
