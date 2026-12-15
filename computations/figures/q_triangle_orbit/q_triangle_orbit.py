@@ -5,7 +5,7 @@ Recomputes, with sympy Rationals only, every algebraic value the page draws:
 the relation V^3 = 1 + h^2 V - h^2 V^2 for V = T_1 T_2^{-1} in the Hecke algebra
 H_3(q) (checked in the 6-dimensional regular representation, symbolic in q),
 the orbit V^k = A_k + B_k V + C_k V^2, the fixed point and cos(theta).
-mpmath (50 digits) is used only for theta = arccos(...).
+theta = arccos(cos theta) is kept symbolic and evaluated (sympy evalf) only for the display string.
 
     python3 computations/figures/q_triangle_orbit/q_triangle_orbit.py            # write the witness
     python3 computations/figures/q_triangle_orbit/q_triangle_orbit.py --page D.json  # compare with the page's getData
@@ -17,10 +17,8 @@ import json
 import sys
 from pathlib import Path
 
-import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
 QS = [sp.Integer(1), sp.Rational(6, 5), sp.Rational(4, 3), sp.Rational(3, 2)]
 STEPS = 6
 HERE = Path(__file__).resolve().parent
@@ -82,11 +80,11 @@ def panel(q, K=STEPS):
     F = (a, a * (H + 1), a)
     assert (F[2], F[0] + H * F[2], F[1] - H * F[2]) == F  # fixed point of the step
     c = -(1 + H) / 2
-    th = mp.acos(mp.mpf(c.p) / c.q)
+    th = sp.acos(c)
     return {
         "q": str(q), "h2": str(H), "cosTheta": str(c), "fixedPoint": [str(x) for x in F],
         "orbit": [[str(x) for x in p] for p in pts],
-        "thetaDeg": mp.nstr(th * 180 / mp.pi, 30), "closesAt3": pts[3] == pts[0],
+        "thetaDeg": str((th * 180 / sp.pi).evalf(30)), "closesAt3": pts[3] == pts[0],
     }
 
 
@@ -101,7 +99,7 @@ def main():
             for k in ("q", "h2", "cosTheta", "fixedPoint", "orbit", "closesAt3"):
                 if mine[k] != theirs[k]:
                     print(f"q={mine['q']}: {k} differs: {mine[k]} vs {theirs[k]}"); bad += 1
-            if abs(mp.mpf(mine["thetaDeg"]) - theirs["thetaDeg"]) > mp.mpf("1e-9"):
+            if abs(sp.Float(mine["thetaDeg"], 30) - sp.Float(repr(theirs["thetaDeg"]), 30)) > sp.Rational(1, 10**9):
                 print(f"q={mine['q']}: theta differs"); bad += 1
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
