@@ -1077,6 +1077,7 @@ import QOU.Core.CuspVerticalFace
 import QOU.Core.CuspChimney
 import QOU.Core.DevelopedTets
 import QOU.Core.TetHolonomy
+import QOU.Core.TetTileGroup
 import QOU.Core.CuspBottomBound
 import QOU.Core.CuspNearVertex
 import QOU.Core.PoincareHeight
@@ -3232,6 +3233,8 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TilingThickThin
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedCuspSection
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetTiling
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HermZeroNull
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedFundamentalDomain
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
