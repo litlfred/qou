@@ -3191,6 +3191,8 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TriangleEdgeStarSid
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.CuspLinkStarInterior
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.CuspLinkStarEdge
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.CuspLinkStarVertex
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PolarOfTurns
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurnAny
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
