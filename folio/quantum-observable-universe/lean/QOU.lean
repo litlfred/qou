@@ -3259,6 +3259,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetTiling
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HermZeroNull
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedFundamentalDomain
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PoincareInstance
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
@@ -3332,6 +3333,8 @@ import QOU.Transcendental.MassTheory.KashaevCarrierBridge
 import QOU.Transcendental.MassTheory.KashaevCarrierFacts
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
 import QOU.Transcendental.MassTheory.KnotComplementPoincare
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolumeProved
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolumeProved
 import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
