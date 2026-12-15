@@ -133,7 +133,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402 — dps must rise before module constants
+from _precision import fmt, set_compute_dps  # noqa: E402 — dps must rise before module constants
 
 from witness_base import WitnessBuilder, record_upstream            # noqa: E402
 
@@ -390,7 +390,7 @@ def main() -> int:
     # reading sound. It now fails if the ordering flips.
     w.add_assertion("favours_published_V3",
                     computed=d_ggm, expected=0.0,
-                    tolerance=float(d_leg),
+                    tolerance=fmt(d_leg),  # computed bound: carry the mpf (bean qou-hytc)
                     source="V3_measured is closer to the published GGM value "
                            "than to the legacy literal")
     w.add_data("measurement", {
