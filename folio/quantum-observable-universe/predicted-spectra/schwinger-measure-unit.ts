@@ -22,7 +22,7 @@ export default definition({
   defines: ["schwinger-measure-unit"],
   title: "Schwinger proper-time measure and its unit $\\varsigma$",
   lean: {
-    ref: "qou:QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density",
+    ref: "qou:QOU.Archimedean.SchwingerMeasureUnit.density",
     validation: "not_checked",
   },
   uses: [
