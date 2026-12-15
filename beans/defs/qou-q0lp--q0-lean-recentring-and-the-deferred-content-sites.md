@@ -81,5 +81,5 @@ pin it is. That is what the pass fixed.
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
-## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
-Mostly drained: on main 1.1097 now appears on 14 lines of .lean (was 110), so the rest is small, and the claimed CodataTruncationAndQ0AnchorRecentering.lean was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. Re-centring changes Lean statements, so it is on the batch D grouped card.
+## 2026-12-15 — Lean check on main (milestone drain, batch D)
+The Lean part is done. All 14 remaining `1.1097` lines in `.lean` are comments or docstrings; the statements were restated symbolically under the owner's card of 2026-12-11 ("Restate symbolic, retire windows"). The claimed CodataTruncationAndQ0AnchorRecentering.lean never merged, but it is no longer needed. Left: one prose site, `lifting-and-descent/jet-stratified-benchmark.md` (`q = 1.1097`), together with the literal that `folio/pipeline/witness-substitution-audit.ts` keys on. That is on the batch D grouped card (option D).
