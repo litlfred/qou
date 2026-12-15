@@ -8,7 +8,7 @@ priority: normal
 tags:
     - graph-theory
 created_at: 2026-11-29T18:40:00Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:30:00Z
 parent: qou-tpzf
 ---
 
@@ -17,3 +17,7 @@ Options doc 5b, marked [P, unchecked]. The vertex figure {5,4} is the type of th
 ## Drain note 2026-12-15
 
 Grouped on theme card C (other math) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Literature note 2026-12-15 (owner card "Re-check corrections, read the two"). Secondary sources only: Wikipedia, "Uniform honeycombs in hyperbolic space" (https://en.wikipedia.org/wiki/Uniform_honeycombs_in_hyperbolic_space), summarising Coxeter. They say there are no regular non-convex compact honeycombs in H^3; a form with a regular star polyhedron as cell or vertex figure turns out spherical. They list no {5/2,5,4}. That covers only the compact case. With vertex figure {5,4} the vertices are hyperideal, which those sources do not treat. Verdict: not established as usable. No source constructs it, and the compact theory rules out the finite-volume version. Confirming the hyperideal case needs Coxeter 1954 (primary), not read here.

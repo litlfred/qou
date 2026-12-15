@@ -8,7 +8,7 @@ priority: deferred
 tags:
     - graph-theory
 created_at: 2026-11-29T16:10:07Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-15T14:30:00Z
 parent: qou-tpzf
 ---
 
@@ -17,3 +17,7 @@ From the graph-theory analysis of 2026-11-29 (project file graph-theory-bring-20
 ## Drain note 2026-12-15
 
 Grouped on theme card C (other math) for the owner. (thread "Draw the nine paper figures".)
+
+## Re-check 2026-12-15
+
+Left for later by the owner card "Re-check corrections, read the two" (2026-12-15).
