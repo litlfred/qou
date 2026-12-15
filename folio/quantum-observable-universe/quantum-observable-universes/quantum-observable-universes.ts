@@ -151,6 +151,7 @@ export default chapter({
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
         "braiding-eigenvalue-extraction-conjecture",
+        "braiding-hecke-scalars-proof",
         "spectral-chart-correspondence",
         "spectral-chart-correspondence-proof",
         "quantum-su2",

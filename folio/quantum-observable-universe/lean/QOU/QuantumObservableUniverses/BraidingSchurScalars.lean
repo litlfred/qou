@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # The braiding on `V ⊗ V` acts by two scalars and satisfies the Hecke relation
 
-Setting of `conj:braiding-eigenvalue-extraction-conjecture`, ring-first. Let `A` be an
+Setting of `prop:braiding-hecke-scalars`, ring-first. Let `A` be an
 algebra over a commutative ring `K` (think `A = End(V ⊗ V)`) with two complementary
 orthogonal idempotents `e₊, e₋` (the projections onto `S²V` and `Λ²V`) that span `A`:
 every element is `a e₊ + b e₋`. This is the semisimple setting of the conjecture:

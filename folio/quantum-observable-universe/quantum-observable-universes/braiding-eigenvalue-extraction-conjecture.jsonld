@@ -5,18 +5,21 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-braiding-eigenvalue-extraction-conjecture",
+  "@id": "papers/quantum-observable-universe/blocks/prop-braiding-hecke-scalars",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:braiding-eigenvalue-extraction-conjecture",
-  "kind": "conjecture",
+  "label": "prop:braiding-hecke-scalars",
+  "kind": "proposition",
   "title": "The braiding acts by scalars and satisfies the Hecke relation",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-braiding-eigenvalue-extraction",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence",
     "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-braiding-hecke-scalars"
   ],
   "cites": [
     "references/kassel1995"
@@ -25,8 +28,9 @@
     "braiding",
     "eigenvalue",
     "hecke-algebra",
-    "conditional"
+    "schur"
   ],
+  "leanRef": "qou:QOU.QuantumObservableUniverses.BraidingSchurScalars",
   "text": "braiding-eigenvalue-extraction-conjecture.md",
   "provenance": "authored"
 }
