@@ -22,7 +22,10 @@ The owner tapped *"Publish result, Lean and prose"* at 13:08:43Z. This note reco
 - `sigmaPoly_neg_of_lt`: strictly below such a point `sigmaPoly` is negative, so it has at most one root above 1.
 - `borromean_lpStable_zD_range`: stable for $1 < q \le 31/20$, unstable for $q \ge 311/200$.
 - The sibling theorems state the iff, the initial-segment and at-most-one-root lemmas over every ordered commutative ring (so over ℝ), and the two bounds over ℚ.
-- So stability holds exactly on $1 < q \le q^*$; this is proved, not just sampled. The one step not in Lean is the existence of the real root $q^*$ between the two bounds, which is the intermediate value theorem.
+- `borromean_lpStable_zD_real` (`QOU/Transcendental/MassTheory/BorromeanLPStabilityReal.lean`): over ℝ the root $q^* \in (31/20, 311/200)$ exists (intermediate value theorem) and, for $q > 1$, stability holds exactly when $q \le q^*$. The block siblings restate it.
+- So stability holds exactly on $1 < q \le q^*$, all in Lean. The decimal $q^* \approx 1.5548$ is a numerical value, not formalised; the Lean bracket is $(31/20, 311/200)$.
+
+**Independent review (2026-12-15).** A first independent review found the mathematics correct but the statements claiming slightly more than the Lean (the real root, the decimal, the channel of $1$ at $q = 2$), plus stale author notes. Fixed: the real-root lemma above, the statements narrowed, the stale notes marked superseded, the singular Gram matrix at $z_D$ noted in the proof.
 
 **Basis.** `gramMatrix` is invariant under swapping the two length-2 words, so the product-orientation convention does not affect the result.
 

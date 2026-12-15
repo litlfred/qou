@@ -1,6 +1,7 @@
 import Mathlib.Data.Real.Basic
 import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.BorromeanLPStability
+import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 
 
 /-!
@@ -63,7 +64,8 @@ theorem CategoricalNeutron.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
     element. Over any ordered commutative ring (so over `ℝ`), with `q·qi = 1`, `z(q²+1) = q³` and
     `h = q − qi`, it is LP-stable exactly when `sigmaPoly q ≤ 0`, the stable `q > 1` form an
     initial segment, and `sigmaPoly` has at most one root `q > 1`; over `ℚ`, it is stable for
-    `1 < q ≤ 31/20` and unstable for `q ≥ 311/200`. See `QOU/MassTheory/BorromeanLPStability.lean`. -/
+    `1 < q ≤ 31/20` and unstable for `q ≥ 311/200`; over `ℝ`, the root
+    `q* ∈ (31/20, 311/200)` exists and stability for `q > 1` is exactly `q ≤ q*`. See `QOU/MassTheory/BorromeanLPStability.lean`. -/
 theorem CategoricalNeutron.lpStable_at_zD :
     (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qi z : R),
         1 < q → q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 →
@@ -75,10 +77,14 @@ theorem CategoricalNeutron.lpStable_at_zD :
       (∀ q : ℚ, 1 < q → q ≤ 31 / 20 →
         BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
       (∀ q : ℚ, 311 / 200 ≤ q →
-        ¬ BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) :=
+        ¬ BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
+      (∃ qs : ℝ, 31 / 20 < qs ∧ qs < 311 / 200 ∧ BorromeanNF.sigmaPoly qs = 0 ∧
+        ∀ q : ℝ, 1 < q → (BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) ↔
+          q ≤ qs)) :=
   ⟨fun q qi z hq hqi hz => BorromeanNF.borromean_lpStable_zD_iff q qi z hq hqi hz,
     fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_nonpos_of_le h1 h2 h3,
     fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_neg_of_lt h1 h2 h3,
-    BorromeanNF.borromean_lpStable_zD_range.1, BorromeanNF.borromean_lpStable_zD_range.2⟩
+    BorromeanNF.borromean_lpStable_zD_range.1, BorromeanNF.borromean_lpStable_zD_range.2,
+    BorromeanNF.borromean_lpStable_zD_real⟩
 
 end QOU

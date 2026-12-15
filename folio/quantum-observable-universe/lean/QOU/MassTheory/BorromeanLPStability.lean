@@ -84,13 +84,13 @@ segment (`sigmaPoly_nonpos_of_le`), and its end lies in `[31/20, 311/200)`
 
 section ZD
 
-variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R]
 
 /-- Channel `i` of `G x`: `(G x)ᵢ = ∑ⱼ Gᵢⱼ xⱼ`. -/
 def channel (z h : R) (i : Fin 6) : R :=
   ∑ j, gramMatrix z h i j * (borromeanPow h 3).toVec j
 
-theorem lpStableAt_iff_channel (z h : R) :
+theorem lpStableAt_iff_channel [LinearOrder R] (z h : R) :
     BorromeanLPStableAt z h ↔ ∀ i, 0 ≤ channel z h i := Iff.rfl
 
 /-- The numerator of the `σ₀` channel, up to sign:
@@ -204,6 +204,8 @@ theorem channel5_zD (q qi z : R) (hqi : q * qi = 1) (hz : z * (q ^ 2 + 1) = q ^ 
   have hc : channel z (q - qi) 5 = z*((q - qi)*z + 1) := channel_eq_5 z (q - qi)
   rw [hc]
   linear_combination (0) * hqi + (q^4 + 2*q^3*z + 2*q*z + 1) * hz + (-q^4*z - 2*q^2*z - z) * h3
+
+variable [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- **LP stability at `z_D`, for every `q > 1`.** The Borromean element is LP-stable exactly
     when `sigmaPoly q ≤ 0`. -/

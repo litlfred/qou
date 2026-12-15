@@ -2968,6 +2968,7 @@ import QOU.Transcendental.InformationTheory.HeckeLogDecompositionReal
 import QOU.Transcendental.InformationTheory.QCollatz
 import QOU.Transcendental.LiftingDescent.MultiplicativeIntegralCurvature
 import QOU.Transcendental.LiftingDescent.tm_dilogarithm_evaluation
+import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.EventuallySmall
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesBorelZagier
 import QOU.Transcendental.MassTheory.HyperbolicVolumeTranscendence.ImpliesSingleIrrational
