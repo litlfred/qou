@@ -77,9 +77,10 @@ theorem volume_hermZero_eq_zero (H : HermForm ℝ) (hβ : Horiz H.β)
       simp only [mem_setOf_eq, hev] at hp
       simp only [mem_preimage, mem_sphere_iff_norm, EuclideanSpace.norm_eq, Fin.sum_univ_three]
       congr 1
-      simp only [x, PiLp.sub_apply, PiLp.toLp_apply, Real.norm_eq_abs, sq_abs,
-        Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two, Matrix.head_cons,
-        Matrix.tail_cons, ρ]
+      have e0 : (![-H.β.re / H.A, -H.β.imI / H.A, 0] : Fin 3 → ℝ) 0 = -H.β.re / H.A := rfl
+      have e1 : (![-H.β.re / H.A, -H.β.imI / H.A, 0] : Fin 3 → ℝ) 1 = -H.β.imI / H.A := rfl
+      have e2 : (![-H.β.re / H.A, -H.β.imI / H.A, 0] : Fin 3 → ℝ) 2 = 0 := rfl
+      simp only [x, PiLp.sub_apply, PiLp.toLp_apply, Real.norm_eq_abs, sq_abs, e0, e1, e2, ρ]
       field_simp
       linear_combination H.A * hp
     refine measure_mono_null hsub ?_
