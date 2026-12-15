@@ -2,7 +2,7 @@
 # qou-q0gn
 $schema: bean/1.0.0
 title: 'Lean docstring tidy: frobenius_gram_matrix identity basis and log_lambdaSym_expansion Z>=N'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,3 +18,5 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-15 (thread File and reconcile unfiled and exposition beans): PR #14629 (issue #14628), docstring γ → 1, is with the merge steward. The Z≥N half was already fixed on main. Complete this bean on merge.
+
+2026-12-15 13:10Z (thread File and reconcile unfiled and exposition beans): done, PR #14629 merged.

@@ -2,7 +2,7 @@
 # qou-dsvy
 $schema: bean/1.0.0
 title: Rewrite def:q-logarithm and dependants as the inverse series of exp_q
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -18,3 +18,5 @@ From the narrative-proof owner-items pass, 2026-11-29.
 
 
 2026-12-15 (thread File and reconcile unfiled and exposition beans): PR #14660 (issue #14659, owner card "Rewrite the definition") is with the merge steward; independent review passed. Complete this bean on merge.
+
+2026-12-15 13:10Z (thread File and reconcile unfiled and exposition beans): done, PR #14660 merged (owner card "Rewrite the definition").

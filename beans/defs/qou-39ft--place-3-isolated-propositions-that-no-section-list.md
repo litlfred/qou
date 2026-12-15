@@ -2,7 +2,7 @@
 # qou-39ft
 $schema: bean/1.0.0
 title: 'Place 3 isolated propositions that no section lists: atomic-q-reeb-universal-rho, qbeta-toroidal-harmonics-basis, delta-max-numerical-scale'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -21,3 +21,5 @@ Found by the orphaned-content census 2026-10-04 (inventory: 3,383 rows). Report 
 
 
 2026-12-15 (thread File and reconcile unfiled and exposition beans): PR #14619 (issue #14618, owner card "Place each by topic") is with the merge steward. Complete this bean on merge.
+
+2026-12-15 13:10Z (thread File and reconcile unfiled and exposition beans): done, PR #14619 merged.
