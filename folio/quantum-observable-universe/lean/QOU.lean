@@ -2135,6 +2135,7 @@ import QOU.Nuclear.GreedyLadderTermination
 import QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder
 import QOU.Nuclear.HeckeCommutesCoproductEveryN
 import QOU.Nuclear.HeckeSeriesCollapse
+import QOU.Nuclear.HexadecapoleAndHeavyMonopoleQAlpha
 import QOU.Nuclear.HolonomySpectrumSignObstruction
 import QOU.Nuclear.HydrogenCaptureFactor
 import QOU.Nuclear.HydrogenFlavourSplit
