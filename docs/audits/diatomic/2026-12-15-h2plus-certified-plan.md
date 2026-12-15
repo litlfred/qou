@@ -124,3 +124,14 @@ I halved the C2 spacing on [6/5, 4] to 1/2000 and set it to 1/400 on [4, 6]. Tha
 | N = 2 rotational | [174.32828, 174.33363] | 0.0053 |
 
 Born–Oppenheimer is now proved to be off from the measured fundamental by between 0.8920 and 0.8973 cm⁻¹.
+
+## C5 design: certifying the corrections (not started)
+The adiabatic, nonadiabatic and α² terms are expectation values and resolvent norms of the **exact** electronic eigenfunction, so an eigenvalue bound is not enough. They need eigenfunction bounds. The route:
+
+1. **3D residual of the Ritz electronic state.** For the Ritz ψ̃ at each R, compute the variance ⟨(H_el − η)²⟩. The integrands carry 1/(ξ² − η²). As in the relativistic probe, the η-integral is done in closed form as a log. Each 1D log integral must then get a rational enclosure (a Taylor model of the log with remainder), not quadrature.
+2. **Closeness.** `weight_far_le_variance` (now in Lean, `Core/SpectralGapVarianceBounds.lean`) gives ‖ψ̃ − Pψ̃‖² ≤ var/(β − η)², with β the C1 lower bound on the next Σ_g level.
+3. **Expectation bounds.** For an operator A that is bounded relative to H_el (p⁴, ∇², ∂_R through the dilation generator), |⟨A⟩_ψ − ⟨A⟩_ψ̃| is controlled by the closeness and the energy-norm residual. The constants come from H_el ≥ −2 and the hydrogen form bounds.
+4. **Darwin term.** ψ(nucleus)² is not form-bounded. Use the Drachman-type global identity ⟨δ(r_i)⟩ = (1/2π)⟨ψ|∂_{r_i}V|ψ⟩-style regularisation, which expresses it as a form-bounded expectation.
+5. **Second order (nonadiabatic W).** W is a resolvent expectation ⟨φ|(H − E)⁻¹|φ⟩ on the orthogonal complement. Bound it from both sides with a Ritz value of the response, plus a Temple-type bound for the inverse, using the gap β − E.
+
+Each step has an exact-rational certificate and a small Lean lemma, like C1–C3. Step 1 is the next piece of work.

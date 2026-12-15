@@ -25,6 +25,8 @@ commutative ring:
 * `kato_temple_window` — the two combined, as the certificate uses them: a window
   `[η − t, η + t] ⊂ (α, β)` with `t² ≥` variance finds the one eigenvalue allowed there, and
   Temple bounds it from below.
+* `weight_far_le_variance` — the weight at distance `≥ t` from `η` is at most `var/t²`
+  (eigenvector closeness).
 * `exists_point_sq_dist_le_variance` — **Weinstein.** Some point carrying positive weight
   lies within the standard deviation of `η`: `(lam i − η)² ≤ q₂ − η²`. This is what pins
   the eigenvalue in a Kato–Temple window down to the one wanted.
@@ -132,5 +134,24 @@ theorem kato_temple_window (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w 
     · left; linarith [hlo.1]
     · right; exact h
     · left; exact h.le
+
+/-- **Eigenvector closeness (the weight outside the window).** The total weight on points at
+distance at least `t` from the mean is at most `var / t²`, in product form:
+`t² · ∑_{|lam i − η| ≥ t} w i ≤ q₂ − η²`. With `t = β − η` this bounds how much of a Ritz
+vector lies on the excited states, `‖ψ̃ − Pψ̃‖² ≤ var/(β − η)²`; it is the input for bounding
+expectation values (adiabatic, relativistic) of the exact eigenfunction. -/
+theorem weight_far_le_variance (hw : ∀ i ∈ s, 0 ≤ w i) (hsum : ∑ i ∈ s, w i = 1) (t : R) :
+    t ^ 2 * ∑ i ∈ s.filter (fun i => t ^ 2 ≤ (lam i - mean s w lam) ^ 2), w i ≤
+      secondMoment s w lam - mean s w lam ^ 2 := by
+  rw [variance_eq_sum_sq s w lam hsum, mul_sum]
+  calc ∑ i ∈ s.filter (fun i => t ^ 2 ≤ (lam i - mean s w lam) ^ 2), t ^ 2 * w i
+      ≤ ∑ i ∈ s.filter (fun i => t ^ 2 ≤ (lam i - mean s w lam) ^ 2),
+          w i * (lam i - mean s w lam) ^ 2 := by
+        refine sum_le_sum fun i hi => ?_
+        rw [mem_filter] at hi
+        nlinarith [hw i hi.1, hi.2]
+    _ ≤ ∑ i ∈ s, w i * (lam i - mean s w lam) ^ 2 :=
+        sum_le_sum_of_subset_of_nonneg (filter_subset _ _)
+          fun i hi _ => mul_nonneg (hw i hi) (sq_nonneg _)
 
 end QOU.Core.SpectralGapVarianceBounds
