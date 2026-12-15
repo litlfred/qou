@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "proof-rater-strategy-clarity",
+ "family": "proof-integrity",
+ "commit": "7d4fcca91f7b81e1f8cde71861f318db3188c78a",
+ "counts": {
+  "pass": 22,
+  "unknown": 1049
+ },
+ "stale": 1049,
+ "by_reviewer": {
+  "agent:unknown": 1049,
+  "agent:pass": 22
+ }
+}

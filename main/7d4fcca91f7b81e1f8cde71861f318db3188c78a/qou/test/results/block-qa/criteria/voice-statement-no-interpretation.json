@@ -1,0 +1,19 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-statement-no-interpretation",
+ "family": "statement",
+ "commit": "7d4fcca91f7b81e1f8cde71861f318db3188c78a",
+ "counts": {
+  "pass": 321,
+  "warn": 14,
+  "fail": 2,
+  "unknown": 70
+ },
+ "stale": 70,
+ "by_reviewer": {
+  "agent:pass": 321,
+  "agent:warn": 14,
+  "agent:unknown": 70,
+  "agent:fail": 2
+ }
+}

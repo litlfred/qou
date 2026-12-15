@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-referee-verdict",
+ "family": "other",
+ "commit": "7d4fcca91f7b81e1f8cde71861f318db3188c78a",
+ "counts": {
+  "pass": 150,
+  "warn": 13,
+  "fail": 7,
+  "unknown": 2427
+ },
+ "stale": 2427,
+ "by_reviewer": {
+  "agent:unknown": 2427,
+  "agent:pass": 150,
+  "agent:n/a": 18,
+  "agent:warn": 13,
+  "agent:fail": 7
+ }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 11.1,
+  "output_sha256": "3377deca2cf3207436bfd8b882814356cfc9d716f9546700663eafa1cf904fef",
+  "output_head": "NEW  lean/BraidKnotOctonion/QuantumGLWeightsRing.lean  type: 0 -> 2  (restate over Module.End, see skills/local/matrix-to-end.md)\nSHRANK lean/QOU/StandardModel/ColourBridge.lean  type: 8 -> 3  (run --shrink to lower the baseline)\nSHRANK quantum-observable-universes/categorical-action-exists.lean  type: 1 -> 0  (run --shrink to lower the baseline)\nmatrix uses: 35349 in 1374 files (baseline 35353 in 1374); new/grew 1, shrank 2",
+  "counts": {
+    "fail": 1
+  }
+}

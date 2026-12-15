@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-reproducibility",
+ "family": "other",
+ "commit": "7d4fcca91f7b81e1f8cde71861f318db3188c78a",
+ "counts": {
+  "pass": 155,
+  "warn": 3,
+  "fail": 1,
+  "unknown": 2434
+ },
+ "stale": 2434,
+ "by_reviewer": {
+  "agent:unknown": 2434,
+  "agent:pass": 155,
+  "agent:n/a": 23,
+  "agent:warn": 3,
+  "agent:fail": 1
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "trap-negation-contrast",
+ "family": "one-voice",
+ "commit": "7d4fcca91f7b81e1f8cde71861f318db3188c78a",
+ "counts": {
+  "pass": 3323,
+  "warn": 6,
+  "fail": 35
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 3323,
+  "agent:n/a": 62,
+  "agent:fail": 35,
+  "agent:warn": 6
+ }
+}
