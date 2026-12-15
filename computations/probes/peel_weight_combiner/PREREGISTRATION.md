@@ -10,7 +10,7 @@
 
 ## Candidate (fixed before the run)
 
-Peeling one nucleon restricts `H_{3A+3}(q) ⊇ H_{3A}(q) ⊗ H_3(q)`, with Littlewood–Richardson multiplicities `c^{λ_{A+1}}_{λ_A, μ}`, `μ ⊢ 3`. On the component `V_{λ_A} ⊗ V_μ ⊂ V_{λ_{A+1}}` the double braiding of the peeled nucleon around the rest (the Wenzl/Jucys–Murphy interface operator) acts by `q^{2(κ(λ_{A+1}) − κ(λ_A) − κ(μ))}`, where `κ(λ) = Σ_{(i,j)∈λ} (j − i)` is the content sum. The candidate is
+Peeling one nucleon restricts `H_{3A+3}(q) ⊇ H_{3A}(q) ⊗ H_3(q)`, with Littlewood–Richardson multiplicities `c^{λ_{A+1}}_{λ_A, μ}`, `μ ⊢ 3`. On the component `V_{λ_A} ⊗ V_μ ⊂ V_{λ_{A+1}}` the double braiding of the peeled nucleon around the rest (the Wenzl/Jucys–Murphy interface operator) acts by `q^{2(κ(λ_{A+1}) − κ(λ_A) − κ(μ))}`, where `κ(λ) = Σ_{(i,j)∈λ} (j − i)` is the content sum, in the convention `(T_i − q)(T_i + q⁻¹) = 0` with the one-row partition on the q-eigenspace. Keeping only the λ_A-component of the restriction is part of the hypothesis. The candidate is
 
     w(A) = Σ_{μ ⊢ 3} c^{λ_{A+1}}_{λ_A, μ} · χ^μ(β_N) · q^{2(κ(λ_{A+1}) − κ(λ_A) − κ(μ))},
 
@@ -25,4 +25,4 @@ with `β_N` the 3-strand nucleon word in `H_3(q)`. No other weight, fit or choic
 
 ## Literature
 
-Littlewood–Richardson restriction for Hecke algebras at generic q (Wenzl 1988, Invent. Math. 92); action of the full twist / Jucys–Murphy elements by content (Ram 1991; Kleshchev's book, ch. 2). No result in the corpus computes `w(A)` from LR data.
+Littlewood–Richardson restriction for Hecke algebras at generic q (Wenzl 1988, Invent. Math. 92); Jucys–Murphy elements of the Hecke algebra and the action of the full twist by contents (Mathas, Iwahori–Hecke algebras and Schur algebras of the symmetric group, ch. 3). No result in the corpus computes `w(A)` from LR data.

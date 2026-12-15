@@ -23,6 +23,6 @@ $$
   m_\lambda \;=\; \sum_{\mu \vdash 3} \bigl[\mathrm{Res}^{H_n}_{H_3} V_\lambda : V_\mu\bigr],
 $$
 
-where $\lambda$ runs over the blocks in $\varepsilon_{k-3}$ and $m_\lambda$ counts the irreducible constituents of the restriction, with multiplicity. The numerator is the Markov trace restricted to the block sum.
+where $\lambda$ runs over the blocks in $\varepsilon_{k-3}$, the weights $w_\lambda$ are those of the candidate Term 6 and are not fixed by this definition, and $m_\lambda$ counts the irreducible constituents of the restriction, with multiplicity. The numerator is the Markov trace restricted to the block sum.
 
 **What the Lean covers.** `QOU.MassTheory.JetPrefixBlockIdempotent` proves, for pairwise orthogonal idempotents in any ring, that their sum $\varepsilon$ is idempotent (`sum_idempotent`), that $x \mapsto x\varepsilon$ is a projection (`mul_eps_idem`), and that the sums over disjoint level sets are orthogonal (`mul_eps_of_disjoint`).

@@ -17,7 +17,7 @@ export default proposition({
       kind: "status",
       date: "2026-05-25",
       body:
-        "**Empirically verified across 4 atoms (D, T, ³He, ⁴He) via the " +
+        "**Superseded 2026-12-15: the exterior-algebra reading below is false; see the status note above.** **Empirically verified across 4 atoms (D, T, ³He, ⁴He) via the " +
         "R5-full ⁴He Rust solver extension** (this PR). Filtration shapes " +
         "are Pascal's triangle row (3A−Z) shifted by δ = Z−1; totals are " +
         "2^{3A−Z}. **NOT** the standard Wedderburn ⊕_λ V_λ^d_λ dim (which " +
@@ -31,12 +31,11 @@ export default proposition({
   tags: [
     "tier:S",
     "atom-braid",
-    "exterior-algebra",
-    "fermion-fock-space",
+    "truncated-polynomial-algebra",
+    "negative-result",
     "schur-weyl",
     "crystal-basis",
     "hecke-algebra",
     "R5-full",
-    "open-conjecture",
   ],
 });

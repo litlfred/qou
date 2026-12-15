@@ -2,4 +2,4 @@
 
 *Conjecture. The relations of the [plain presentation](#conj:vertex-algebra-presentation) lift to level $n$; the generators, acting on the tensor powers of the level-$n$ fundamental object as the catalogue describes, satisfy the 24 relations, so $\mathcal{P}_n$ acts on them; and this action is faithful.*
 
-Two of the relations, the idempotence of $\hat{\tau}_n$ and observability at each level (J-5), are proved in [the proposition](#prop:vertex-algebra-jet-relations). Open are the remaining relations on the tensor powers and the faithfulness of the action, which replaces the question of whether the list is complete.
+Two of the relations, the idempotence of $\hat{\tau}_n$ and observability at each level (J-5), are proved on the tensor powers in [the proposition](#prop:vertex-algebra-jet-relations). Open are the remaining relations on the tensor powers and the faithfulness of the action.

@@ -9,4 +9,4 @@ The **:defterm[$n$-body term]{#cluster-n-body-term}** of the nucleus is
 \]
 ```
 
-The inner sum is the Möbius inversion of $E$ on the lattice of subsets, the connected part of $E$ on the cluster $S$. Möbius inversion gives back $E$ from these parts, $E(N) = \sum_{\varnothing \neq S \subseteq N} \sum_{T \subseteq S} (-1)^{|S|-|T|} E(T)$, so the decomposition is exhaustive: $\sum_{n=1}^{A} V_n = E(N)$.
+The inner sum is the Möbius inversion of $E$ on the lattice of subsets. Möbius inversion gives back $E$ from these parts, $E(N) = \sum_{\varnothing \neq S \subseteq N} \sum_{T \subseteq S} (-1)^{|S|-|T|} E(T)$, so the decomposition is exhaustive: $\sum_{n=1}^{A} V_n = E(N)$.

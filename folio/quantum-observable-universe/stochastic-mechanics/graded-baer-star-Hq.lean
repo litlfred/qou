@@ -9,7 +9,7 @@ Lean side of [`prop:jackson-depth-baer-star`](graded-baer-star-Hq.md). The
 Jackson depth pieces live in the power-series ring `K[[z]]`, `K = ℚ(q)`, a
 commutative ring with no zero divisors, with the coefficientwise bar involution.
 Every `*`-subalgebra of such a ring is a Baer `*`-ring with only the projections
-`0` and `1`. The two facts:
+`0` and `1`. The facts:
 
 * `rightAnn_eq_zero`, `rightAnn_eq_univ`: the right annihilator of a set `S` is
   `{0}` if `S` has a non-zero element, and everything otherwise; so it is
