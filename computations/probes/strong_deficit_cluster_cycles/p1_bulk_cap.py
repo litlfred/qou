@@ -17,6 +17,7 @@ Coulomb not subtracted) is comparison only. mpmath, no float64.
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import os
 import sys
 from functools import lru_cache
@@ -81,7 +82,7 @@ def main():
                    "AME_B_over_A_MeV": mp.nstr(Bame / (Z + N), 5), "gap_pct": mp.nstr(100 * (B / Bame - 1), 4)}
             res["cap"][f"{arm} {nm}"] = row
             print(arm, nm, row, flush=True)
-    (HERE / "p1_bulk_cap.out.json").write_text(json.dumps(res, indent=1) + "\n")
+    (HERE / "p1_bulk_cap.out.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

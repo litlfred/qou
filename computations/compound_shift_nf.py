@@ -45,6 +45,14 @@ Audit:   docs/audits/2026-05-16-compound-shift-nf-impl.md
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import json
@@ -713,7 +721,7 @@ def verify_alpha_em_chain(dps: int = 50) -> dict:
         q0 = q_at(dps + 5)
         inv_alpha = q0 * q_int_mp(q0, 9) * q_int_mp(q0, 10)
         alpha = 1 / inv_alpha
-        codata_inv = mp.mpf("137.035999084")
+        codata_inv = _ALPHA_EM_INV
         rel_err = abs(inv_alpha - codata_inv) / codata_inv
 
         # Format inside the workdps block so nstr sees full precision.

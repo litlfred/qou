@@ -1,0 +1,104 @@
+# The tau connector bound and the loop form of the lepton rule (2026-12-15)
+
+Thread "Restate the muon premise pre-archimedean". Owner card "Record the tau bound, then search";
+owner asked "can we write that rule in terms of cap/cup/vacuum ring?" and "lean prove all you can".
+
+## Literature
+Floyd–Hatcher and Guéritaud 2006 (layered triangulation of a once-punctured torus bundle: one
+tetrahedron per letter of the monodromy word in R, L; the layered complex is canonical);
+Thurston 1978 (Anosov monodromy gives a hyperbolic bundle; a straightened ideal tetrahedron has
+volume at most v_tet = 1.01494...); Neumann–Zagier 1985 (Bloch invariant). The corpus already had
+the layering code (QOU/Observations/LayeredTriangulation.lean) and the muon connector chain
+(ConnectorVol41Chain.lean); the tau computation reuses both.
+
+## Proved (Lean, ring level)
+TauConnectorMonodromy.lean:
+- connector_conj: sigma0^-2 (sigma0^n sigma1^-1 e^-1) sigma0^2 = sigma0^(n-3) sigma1^-1 for all n.
+  One conjugator for muon (n = 4) and tau (n = 6).
+- rho(sigma0^k sigma1^-1) = R^k L; rho(tau e^-1) = R^2 (R^3 L) R^-2, so tau connector ~ R^3 L (trace 5 via the layering closing map). Group equations only, no coordinate matrices (matrix-use ratchet).
+- tau mu^-1 = sigma0^2 (image R^2, parabolic).
+- layering of LLLR: four tetrahedra, closing map R^3 L, edges assigned, faces match.
+- tau_le_two_mu: under one rule hbar^2 m_x = m_e Vol for both, with Vol(mu) = 2v and
+  Vol(tau) <= 4v, m_tau <= 2 m_mu. No q.
+MassRuleVacuumLoop.lean:
+- q hbar_q^2 = -(d + 2), d = cap o cup the loop (Kauffman sign, q root of t^2 + d t + 1).
+- hbar_q unit iff d + 2 unit; the restated muon premise is equivalent to
+  -(d + 2) mu = q m_e iota(2[zeta]); the cone sum satisfies -(d + 2) phi(C) = q; the same identity
+  in End(1) of any preadditive monoidal category, for any cup and cap.
+
+## The bound against measurement (here only, never in a proof)
+| quantity | volume rule | measured | factor |
+|---|---|---|---|
+| m_tau / m_mu | <= 2 (q-free) | 16.817 (PDG) | >= 8.4 short |
+| m_tau / m_e at the production q0 | <= 2 x 206.77 = 413.5 | 3477.2 | >= 8.4 short |
+So the volume rule cannot be the single lepton rule. The stale tau word in ConnectorVol41Chain.lean
+(sigma0^2 sigma1^-1 sigma0 sigma1^-1, connector parabolic) and the "tau connector parabolic" note
+in cone-jackson.md predate the 2026-12-04 ruling; under the ruled word the connector is hyperbolic
+but too small.
+
+## Cup/cap reading of the rule
+hbar_q^2 = -q^-1 (cap o cup + 2): the step is the loop's departure from its classical value -2,
+times the chirality q^-1. So the rule needs the loop, q and one weight per connector. The volume
+weight is the regulator of a Bloch class (the only archimedean step); the next candidates are
+closure weights (Markov trace, Jones, Burau trace), all vacuum-ring scalars from cup and cap.
+
+## Next
+Preregistered search: computations/probes/lepton_trace_weight_rule/PREREG.md (not yet run).
+
+## Result of the preregistered trace-weight search (run once, 2026-12-15)
+Probe: computations/probes/lepton_trace_weight_rule/probe.py (exact sympy), output probe.out.txt.
+Validation: F_Bor(1) = 6, and the production pin 2·Vol/ħ²·F_Bor − 12 reproduces r_pe to 12 digits,
+so the H_3 convention-D trace in the probe is the production one.
+
+All 13 candidate rows fail. No weight gets the tau within 85 %:
+| weight | best m_tau/m_mu over all rows | measured |
+|---|---|---|
+| W1 Markov trace × [3]!/q³ (as F_Bor) | 1.30 | 16.82 |
+| W2 Jones of the closure | 1.20 | 16.82 |
+| W3 Burau trace | 1.50 | 16.82 |
+| W4 volume (control, upper bound) | 2.00 | 16.82 |
+Re-pinning q0 with each candidate's own muon value brings the muon to within 2–8 % (W1 column B:
++1.8 %), but never moves the tau.
+
+Why, structurally: every candidate weight is a Laurent polynomial in q of low degree, and the
+generation step τμ⁻¹ = σ₀² changes it by a factor near q^{±2} ≈ 1.2–1.5 at q0 ≈ 1.11. A factor of
+16.8 per generation cannot come from a bounded-degree vacuum-ring weight at this q. So a single
+rule "weight/ħ²" with one ħ for all leptons is ruled out for these four weights; a single rule
+would need the generation to enter through something that scales like a power of 1/ħ (≈ 10 per
+power at q0) or of the twist at much larger degree. Neither is derived; no candidate is selected.
+
+## Calibration and length scales (owner asked 2026-12-15: "recall different length scales and CAL123... are they applied approtiatley here?")
+- CAL-1 (m_e, λ_C): every rule is a ratio m_x/m_e; no absolute mass. Correct.
+- CAL-2 (q₀, L-β): in the canonical layer q₀ is defined by m_μ/m_e = Vol(4₁)/ħ², so a muon row is not a
+  test there; only m_τ/m_μ is. The search used the proton-pinned production q₀ (physical-layer
+  precision substitution), and its column (b) re-pin is a selection move, reported but not evidence.
+- CAL-3 (m_π, λ̄_π): not used. Using it for the tau would be a fourth calibration.
+- Robustness: m_τ/m_μ for every trace weight across 1 < q ≤ 2 stays ≤ 7 (≈ 1.2–1.5 at q ≈ 1.11; scan
+  over q = 1.01…2.0). The volume bound is q-free. So no choice of length scale for q rescues these
+  rules. prop:generation-twist-trace explains why: a linear trace weight changes by a factor tending
+  to q² per generation. A per-generation factor ≈ 16.8 would need the generation to enter through a
+  different scale per generation (e.g. a factor ≈ 1/ħ ≈ 10), which would have to be derived.
+
+## Exact volumes of the generation connectors (SnapPy census, punctured-torus bundles `b++<word>`)
+| connector | word | census | volume |
+|---|---|---|---|
+| μ e⁻¹ | LR | m004 (4₁) | 2.029883 |
+| (R²L) | LLR | m009 | 2.666745 |
+| τ e⁻¹ | LLLR | m023 | 2.989120 |
+| generation 4 | L⁵R | s000 | 3.296902 |
+So under the volume rule m_τ/m_μ = 2.98912/2.02988 = 1.473 exactly-up-to-census (bound was 2).
+Volumes grow sublinearly in the word length, which strengthens the negative.
+
+## Per-generation partition functions (PREREG computations/probes/generation_partition_functions, run once)
+Owner: "each generation has derivable paritition function for scales?"; "all".
+| rule | m_τ/m_μ at q0 | over 1 < q ≤ 2 | verdict |
+|---|---|---|---|
+| A1 full cone ℕ² (C = ħ⁻² for every generation) | 1.473 | 1.473 (q-free) | fail |
+| A2 fundamental domain ℕ² \ M_k ℕ² | 1.698 | 1.68–1.73 | fail |
+| B state sum, leading order (= census volumes) | 1.473 | q-free | fail |
+| C Hecke level 2g, all partitions | 1.009 | 1.00–1.31 | fail |
+| C Hecke level 2g, ≤ 2 rows | 0.314 | 0.31–0.32 | fail |
+Measured 16.82. Structural reading: the cone of every connector is the same ℕ² (two Jackson
+directions, so ħ⁻² for every generation); its fundamental domain and the level-2g Plancherel sums move
+the scale by O(1), never by a factor ~10. None of the three derivable partition functions supplies a
+per-generation scale.

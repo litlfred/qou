@@ -1,0 +1,33 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "eides2001",
+  "type": "article-journal",
+  "title": "Theory of light hydrogenlike atoms",
+  "author": [
+    {
+      "family": "Eides",
+      "given": "Michael I."
+    },
+    {
+      "family": "Grotch",
+      "given": "Howard"
+    },
+    {
+      "family": "Shelyuto",
+      "given": "Valery A."
+    }
+  ],
+  "container-title": "Physics Reports",
+  "volume": "342",
+  "issue": "2-3",
+  "page": "63-261",
+  "issued": {
+    "date-parts": [
+      [
+        2001
+      ]
+    ]
+  },
+  "DOI": "10.1016/S0370-1573(00)00077-6",
+  "URL": "https://doi.org/10.1016/S0370-1573(00)00077-6"
+}

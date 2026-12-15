@@ -5,7 +5,8 @@
 Owner question: "can we use the eigenbasis insight to prove gaps?" Yes — for the
 *structural* gaps that PR #2496 and the reframing established only numerically. The
 content/twist eigenbasis, anchored on the **Lean-proved** ribbon eigenvalue
-θ_λ=q^{2c(λ)} (`QOU/BraidKnot/ChiralityWritheRibbon.lean`), promotes three
+θ_λ=q^{2c(λ)} (`seminormalRep_gamma_pow`, BraidKnotOctonion/AlphaShiftTorus/
+FullTwistValuation.lean, generic q; PR #13400), promotes three
 verified-only observations to rigorous, Lean-formalizable lemmas. This probe states
 each lemma, gives its proof skeleton, and verifies it exactly (exact symbolic, all q).
 
@@ -214,14 +215,14 @@ def _emit_witness(assertions, signs):
         "auditOnly": True,
         "probe": True,
         "anchored_on_axiom_class": "θ_λ=q^{2c(λ)} — the FULL-twist eigenvalue. "
-                              "AXIOMATIZED as class RibbonTwistEigenvalue in "
-                              "QOU/BraidKnot/ChiralityWritheRibbon.lean, which has "
-                              "ZERO instances; every consumer takes it as a "
-                              "hypothesis. sorry-free is true but not evidence of "
-                              "provenness — a class declaration has no sorry because "
-                              "it asserts rather than proves. Cited to Kassel Ch. XIV "
-                              "/ Mathas 3. NOTE it is the SQUARE of the Lean ribbon "
-                              "twist Keystone.theta = q^{c(λ)}, since Δ² = θ².",
+                              "PROVED for generic q (q ≠ 0, not a root of unity) as "
+                              "seminormalRep_gamma_pow in BraidKnotOctonion/AlphaShiftTorus/"
+                              "FullTwistValuation.lean (PR #13400). The older class "
+                              "RibbonTwistEigenvalue in QOU/BraidsAndKnots/"
+                              "ChiralityWritheRibbon.lean still states it as an assumed "
+                              "class with no instance and is not the proof. Cited to "
+                              "Kassel Ch. XIV / Mathas 3. NOTE it is the SQUARE of the "
+                              "Lean ribbon twist Keystone.theta = q^{c(λ)}, since Δ² = θ².",
         "lemmas": {
             "L1_order_parity": "χ_λ(β) Laurent exponents ≡ (word length) mod 2; "
                                "proof: Hoefsmit crossing factors are odd Laurent degree.",

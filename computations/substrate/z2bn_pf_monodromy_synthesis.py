@@ -50,7 +50,11 @@ min_q = [c for c in min_q if c.is_positive]
 from _precision import set_compute_dps  # noqa: E402
 set_compute_dps()
 tau_f = sp.lambdify(q, tau, 'mpmath')
-q0 = mp.mpf('1.10997859555733471')
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+# typed as a literal (beans qou-1c4y, qou-9ugp).
+from q_parameter import q_at  # noqa: E402
+q0 = q_at(mp.mp.dps)
 tau0 = tau_f(q0); lamp0 = (tau0 + mp.sqrt(tau0**2 - 4))/2
 
 assert det_M == 1 and qint_identity == 0 and bar_even == 0
