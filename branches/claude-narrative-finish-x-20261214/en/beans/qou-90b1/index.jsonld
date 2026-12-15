@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-90b1",
+  "dcterms:title": "M3: ramified double cover — does the odd branch seed w_3 structurally",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T04:17:57Z",
+  "dcterms:modified": "2026-08-30T04:50:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-90b1--m3-ramified-double-cover-does-the-odd-branch-seed.md"
+  },
+  "dcterms:description": ""
+}

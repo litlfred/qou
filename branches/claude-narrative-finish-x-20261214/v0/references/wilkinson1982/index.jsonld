@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/wilkinson1982",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Analysis of neutron β-decay",
+  "dcterms:creator": [
+    "Wilkinson, D. H."
+  ],
+  "dcterms:issued": "1982",
+  "dcterms:isPartOf": "Nuclear Physics A",
+  "bibo:volume": "377",
+  "bibo:issue": "2-3",
+  "bibo:pages": "474-504",
+  "bibo:doi": "10.1016/0375-9474(82)90051-3"
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-electron-braid-closure",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:electron-braid-closure",
+  "kind": "diagram",
+  "title": "The electron braid $\\sigma_0\\sigma_1\\sigma_0$ and its Hopf-link closure",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/ex-electron-knot-concrete"
+  ],
+  "tags": [
+    "figure",
+    "braid-closure",
+    "electron",
+    "lepton"
+  ],
+  "text": "electron-braid-closure-figure.md",
+  "meta": {
+    "file": "figures/braid-closures/fig-electron.pdf",
+    "altFile": "figures/braid-closures/fig-electron.svg",
+    "generator": "computations/figures/braid_closures/draw_braids.py",
+    "witness": "computations/figures/braid_closures/braid-closure-invariants.json",
+    "witnessKey": "e"
+  },
+  "provenance": "authored"
+}

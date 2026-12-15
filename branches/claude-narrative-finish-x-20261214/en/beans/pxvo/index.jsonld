@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "pxvo",
+  "dcterms:title": "z-ck-fmap: Z3 carrier preflight — κ q=1 vanishing order + parity-vs-shadow tension (T3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T23:40:24Z",
+  "dcterms:modified": "2026-07-06T23:46:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../uz9i/",
+    "dcterms:identifier": "uz9i",
+    "dcterms:title": "Session: z→c_k f-map keystone (claude/z-c-k-f-map-keystone-ub5yix)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pxvo--z-ck-fmap-z3-carrier-preflight-%CE%BA-q1-vanishing-ord.md"
+  },
+  "dcterms:description": ""
+}

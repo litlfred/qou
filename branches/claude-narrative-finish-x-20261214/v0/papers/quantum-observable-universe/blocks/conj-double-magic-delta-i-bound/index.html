@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:double-magic-delta-i-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-double-magic-delta-i-bound",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:double-magic-delta-i-bound",
+  "kind": "conjecture",
+  "title": "Empirical double-magic isotopes satisfy $|\\Delta i| \\leq 1$ across Bring shell indices",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion",
+    "papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding"
+  ],
+  "cites": [
+    "references/mathas1999",
+    "references/kassel1995"
+  ],
+  "tags": [
+    "tier:E",
+    "double-magic",
+    "lr-fusion",
+    "bring-shell",
+    "delta-i",
+    "compatibility",
+    "open-problem",
+    "axiom-class"
+  ],
+  "leanRef": "qou:QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture",
+  "text": "double-magic-delta-i-bound.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-double-magic-delta-i-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:double-magic-delta-i-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-double-magic-delta-i-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:double-magic-delta-i-bound">en/quantum-observable-universe/#conj:double-magic-delta-i-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Empirical double-magic isotopes satisfy <code class="language-math math-inline">|\Delta i| \leq 1</code> across Bring shell indices.</strong> <em>Let <code class="language-math math-inline">(i_Z, i_N) \in \{1, \ldots, 7\} \times \{1, \ldots, 7\}</code> be the Bring shell indices of an isotope's <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> and <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> magic numbers. Define <code class="language-math math-inline">\Delta i := i_N - i_Z</code>. Then every empirically observed doubly-magic isotope has</em></p>
+<pre><code class="language-math math-display">  \Delta i \;\in\; \{0, 1\}.</code></pre>
+<p><em>No isotope with <code class="language-math math-inline">\Delta i \geq 2</code> is doubly-magic.</em></p>
+<h2>Empirical data</h2>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:double-magic-delta-i-bound-table1-data">Table 1</a>.</p>
+<p>All nine observed doubly-magic isotopes have <code class="language-math math-inline">\Delta i \in \{0, 1\}</code>. No empirical isotope with <code class="language-math math-inline">\Delta i \geq 2</code> is doubly-magic.</p>
+<h2>Categorical interpretation</h2>
+<p>Per <a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">diagrammatic double-magic LR-fusion rigidity</a>, double-magic stability requires the LR-fusion</p>
+<pre><code class="language-math math-display">  V_{\lambda_Z} \otimes V_{\lambda_N}
+  \;\hookrightarrow\;
+  H_A(q_0)</code></pre>
+<p>to have a dominant rank-1 component <code class="language-math math-inline">V_{\lambda_A}</code> that is self-conjugate and gapless. Compare the Bring-shell-binding picture of the <a href="../../../../../en/quantum-observable-universe/#rem:torus-knot-shell-binding">withdrawn torus-knot shell-binding proposal</a>, whose shell-size rule has no derivation.</p>
+<p>See <a href="../../../../../en/quantum-observable-universe/#tbl:double-magic-delta-i-bound-table2-data">Table 2</a>.</p>
+<p>The mechanism is as follows. Let <code class="language-math math-inline">\lambda_Z</code> be a Bring shell-<code class="language-math math-inline">i</code> diagram and <code class="language-math math-inline">\lambda_N</code> be a Bring shell-<code class="language-math math-inline">j</code> diagram. The LR-tensor's structure depends on the relationship between <code class="language-math math-inline">i</code> and <code class="language-math math-inline">j</code>:</p>
+<ul>
+<li><code class="language-math math-inline">i = j</code>: <code class="language-math math-inline">V_\lambda \otimes V_\lambda</code> has a dominant self-conjugate component <code class="language-math math-inline">\lambda_A</code> matching the doubled diagram (compatible).</li>
+<li><code class="language-math math-inline">j = i + 1</code>: <code class="language-math math-inline">V_{\lambda_Z} \otimes V_{\lambda_N}</code> has a dominant component obtained by extending <code class="language-math math-inline">\lambda_Z</code> by the new shell-<code class="language-math math-inline">(i+1)</code> cells of <code class="language-math math-inline">\lambda_N</code> (compatible).</li>
+<li><code class="language-math math-inline">j \geq i + 2</code>: The LR-tensor has multiple competing components. None are dominant, preventing rank-1 collapse (incompatible).</li>
+</ul>
+<p>The <code class="language-math math-inline">\Delta i \leq 1</code> rule forms the LR-fusion compatibility constraint between Bring shells.</p>
+<h2>Discussion</h2>
+<p>Conjecture:</p>
+<ul>
+<li><strong>Forward direction</strong> (<code class="language-math math-inline">\Delta i \leq 1 \Rightarrow</code> LR-fusion compatible): Relies on the LR-rigidity of adjacent Bring shells.</li>
+<li><strong>Reverse direction</strong> (<code class="language-math math-inline">\Delta i \geq 2 \Rightarrow</code> LR-fusion shattered): Relies on a categorical shell-gap argument.</li>
+</ul>
+<p>The empirical fact (<code class="language-math math-inline">\Delta i \in \{0, 1\}</code> for all known double-magics) confirms the prediction.</p>
+<h2>Predictions</h2>
+<ol>
+<li><strong>No <code class="language-math math-inline">\Delta i \geq 2</code> doubly-magic</strong>: Isotopes like <code class="language-math math-inline">(Z, N) = (20, 50)</code> or <code class="language-math math-inline">(28, 82)</code> are not doubly-magic. Empirically, these are far from the valley of stability and decay rapidly.</li>
+<li><strong>Heaviest doubly-magic is <code class="language-math math-inline">(i, j) = (6, 7)</code></strong>: Predicts <code class="language-math math-inline">{}^{208}\mathrm{Pb}</code> as the terminus. Empirically confirmed.</li>
+<li><strong>Symmetric <code class="language-math math-inline">(6, 6)</code> and <code class="language-math math-inline">(7, 7)</code> are categorically allowed</strong> (<code class="language-math math-inline">\Delta i = 0</code>): Excluded by the valley-of-stability dynamical input. These correspond to <code class="language-math math-inline">A = 164</code> and <code class="language-math math-inline">A = 252</code> superheavies, both unstable.</li>
+</ol>
+<h2>Compute optimisations</h2>
+<p>The <code class="language-math math-inline">\Delta i \leq 1</code> constraint reduces the search space for double-magic LR-fusion verification:</p>
+<ul>
+<li><strong>Without rule</strong>: Check all <code class="language-math math-inline">7 \times 7 = 49</code> index pairs <code class="language-math math-inline">(i_Z, i_N)</code>.</li>
+<li><strong>With rule</strong>: <code class="language-math math-inline">19</code> pairs (<code class="language-math math-inline">7</code> diagonal + <code class="language-math math-inline">12</code> off-diagonal). A <code class="language-math math-inline">61\%</code> reduction.</li>
+<li><strong>With rule + physical convention <code class="language-math math-inline">i_Z \leq i_N</code></strong>: <code class="language-math math-inline">13</code> pairs (<code class="language-math math-inline">7</code> diagonal + <code class="language-math math-inline">6</code> above). A <code class="language-math math-inline">73\%</code> reduction.</li>
+</ul>
+<p>This restriction accelerates the algebraic-primality verifier. The LR-coefficient computation per pair scales as <code class="language-math math-inline">O(p(n))^2</code>.</p>
+<p>Empirical tests on small-<code class="language-math math-inline">n</code> pairs measure an approximate <code class="language-math math-inline">16\times</code> speedup on the tractable subset.</p>
+<p>Coupled with the Bring 6-knot basis restriction, which cuts partition enumeration from <code class="language-math math-inline">p(n)</code> to <code class="language-math math-inline">\leq 6</code> for shell-binding analysis, these structural predictions enable significant compute savings beyond generic LP/SDP solvers.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/double-magic-delta-i-bound.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/double-magic-delta-i-bound.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:double-magic-delta-i-bound</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Empirical double-magic isotopes satisfy $|\Delta i| \leq 1$ across Bring shell indices</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion</li><li>papers/quantum-observable-universe/blocks/rem-torus-knot-shell-binding</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/mathas1999</li><li>references/kassel1995</li></ul></dd>
+<dt>tags</dt><dd><ul><li>tier:E</li><li>double-magic</li><li>lr-fusion</li><li>bring-shell</li><li>delta-i</li><li>compatibility</li><li>open-problem</li><li>axiom-class</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Interactions.DoubleMagicDeltaI.DeltaIBoundConjecture</dd>
+<dt>text</dt><dd>double-magic-delta-i-bound.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

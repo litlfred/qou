@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "pw2e",
+  "dcterms:title": "Playwright simulator E2E flakiness — diagnose + patch + live-verify (folio-assistant)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-16T02:46:00Z",
+  "dcterms:modified": "2026-06-16T03:35:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../w5q7/",
+    "dcterms:identifier": "w5q7",
+    "dcterms:title": "Session: determined-hawking — Δ_λ merge + vacuity drains + Lean cascade drains"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/pw2e--playwright-simulator-e2e-flakiness-diagnosis.md"
+  },
+  "dcterms:description": "Deferred \"OOM/SIGTERM/Timeouts in tests/simulators.spec.ts\" task. The harness\nlives in the external litlfred/folio-assistant repo (gitignored in qou), so the\nfix shipped as a patch + diagnosis doc in qou.\n\nFINDINGS: the referenced spec was never committed (lost in the platform\nmigration — not in either repo's history); test-server.cjs was missing;\nplaywright.config.ts had anti-patterns (duplicate timeout key, fullyParallel\nvs workers:1, no container launch flags); and the two WebGL sims reference an\nunvendored three.min.js (real broken-asset bug). Root flakiness drivers:\nsmall CI /dev/shm + no-GPU WebGL + networkidle waits against rAF loops.\n\nDELIVERED (PR #2350, MERGED): docs/audits/2026-06-16-playwright-simulators-\nflakiness-diagnosis.md + .patch (5 files) — disable-dev-shm-usage + SwiftShader\n+ serial + domcontentloaded waits; dependency-free test-server.cjs;\nreconstructed source-accurate serial spec; turnkey three.min.js vendoring\n(three@0.149.0 devDep + scripts/vendor-three.cjs + pretest:e2e).\n\nLIVE-VERIFIED (follow-up PR, branch claude/playwright-e2e-live-verify-2026-06-16):\n7/7 tests pass in 6.8s against Chrome 149 (@sparticuz/chromium via npm/GitHub,\nsince cdn.playwright.dev is egress-blocked) — incl. all 3 WebGL tests and the\nheaviest Quantum Brings scene; no OOM/SIGTERM/timeout. Added a\nPLAYWRIGHT_CHROMIUM_PATH executablePath hook + an egress-restricted CI recipe.\n\nNote: applying the patch + (optionally) committing simulators/three.min.js for\nproduction is folio-assistant-repo work, out of this session's GitHub scope."
+}

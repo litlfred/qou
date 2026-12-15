@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "3vrf",
+  "dcterms:title": "Implement proof term in parity_regime_selection.lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T04:23:22Z",
+  "dcterms:modified": "2026-06-24T04:23:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../4klh/",
+    "dcterms:identifier": "4klh",
+    "dcterms:title": "Session: Parity Regime Selection"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/3vrf--implement-proof-term-in-parity-regime-selectionlea.md"
+  },
+  "dcterms:description": ""
+}

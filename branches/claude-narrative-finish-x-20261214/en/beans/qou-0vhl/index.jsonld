@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0vhl",
+  "dcterms:title": "CLOSABLE: Rivin Lemma 1.2 — cone angle = sum of exterior dihedral angles (Finset identity)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T15:57:50Z",
+  "dcterms:modified": "2026-08-15T20:45:18Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5lm6/",
+    "dcterms:identifier": "qou-5lm6",
+    "dcterms:title": "Rivin math/9907032 utilization + gap-closure workplan"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0vhl--closable-rivin-lemma-12-cone-angle-sum-of-exterior.md"
+  },
+  "dcterms:description": "A finite Finset.sum identity over edges incident to a vertex; generic, sorry-free-able. Anchors the angle-structure vertex constraint (sum = 2pi). Cite rivin2003 Lemma 1.2."
+}

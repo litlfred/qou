@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-90a0",
+  "dcterms:title": "Sub-lemma [2]_q² = (q+1)² discriminant identity (arithmetic core of the H_2 Gram det) — provable now",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:29:22Z",
+  "dcterms:modified": "2026-07-25T03:32:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-90a0--sub-lemma-2-q-q1-discriminant-identity-arithmetic.md"
+  },
+  "dcterms:description": ""
+}

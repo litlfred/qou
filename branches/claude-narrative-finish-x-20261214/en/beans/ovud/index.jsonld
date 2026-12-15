@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ovud",
+  "dcterms:title": "Wire Li2q brane-tower into production F_Bor (replace /q3 normalization)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T03:48:33Z",
+  "dcterms:modified": "2026-11-29T10:23:51Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2002/",
+    "dcterms:identifier": "qou-2002",
+    "dcterms:title": "Anchors, mu-p pin tension and calibration"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ovud--wire-li2q-brane-tower-into-production-f-bor-replac.md"
+  },
+  "dcterms:description": "## Method (owner-specified, 2026-06-24): expansion-truncation, not raw tower\n\nReplace the /q³ monomial normalization in F_Bor with a c_k-style\ntruncated expansion of the bounded brane-tower:\n\n1. Bounded object: −Li₂^q(−V) = Σ_{n≥1} (−1)^{n+1} V^n / [n]_q.\n2. Expand in u = b·ℏ_q² ≈ 0.0085 (or h² = (q−q⁻¹)²).\n3. Truncate at order N: N ≥ log₁₀(1/ε)/2.07 − 1 (same rule as Q_β ladder).\n4. Error control: truncation residual ~ u^{N+1} (vs /q³ = order-0, no\n   error control).\n\nDISCIPLINE: principled only to the order whose coefficients are DERIVED\nsymbolically from the q-dilog series (no CODATA fit). Unlike the refuted\nQ_β c_k≥4 classes, these coefficients come from a known function\n(Li₂^q), so low orders are genuinely derivable. Tier each order\nproved/derived/fitted per the c_k framing (AGENTS.md).\n\nCross-ref: docs/audits/2026-05-31-qbeta-ck-truncation-order-canonical-framing.md\n\n## FINDING (2026-06-24, PR #2691): premise reframed — /q³ is EXACT\n\nProbe `computations/li2q_fbor_expansion_probe.py` proves:\n- [3]_q!/q³ = 1 + 2q⁻² + 2q⁻⁴ + q⁻⁶ EXACTLY (sympy, residual 0). The\n  /q³ is q-factorial balancing, NOT a fit. F_Bor is a fully exact form.\n- F_Bor alone lands m_p at −242 ppb.\n- The habiro_ratio (1+46u⁴)(1+4u⁵)(1−29u⁶) supplies +2.42e-7 = +242 ppb,\n  cancelling that residual to 0.0004 ppb. The {46,4,29} are the genuine\n  CODATA-anchored fit — THIS is the improvement target, not /q³.\n- The Li₂^q brane-tower (terms 2/3) is O(1) on the proton's O(1) per-gen\n  volumes (Σ −Li₂^q(−|V̂|) = 1.618) — WRONG scale by 10⁷ for the O(1e-7)\n  correction. The +242 ppb closer is the term-6 Habiro residue tail.\n\nREMAINING (the real ovud): deriving the {46,4,29} term-6 Habiro residue\nis the SAME open Habiro-element problem as the Q_β c_k ladder (s5bb\nkeystone). NOT a Li₂^q-tower reparametrisation. Gated on s5bb.\n\n\n\n## Claim reset 2026-10-04\n\nWas in-progress with no bean update since 2026-06-24 and no main commit naming it since 2026-09-20 (owner decision 3). Re-claim with `bun run beans:claim` if you pick it up.\n\n## Formalisation & Verification Update (2026-11-16, PR [`litlfred/qou#8158`](https://github.com/litlfred/qou/pull/8158), commit `75b6b451ceab7004d7b1dbd5350d3c71eff04c1c`)\n\n- Formalised the exact Laurent balancing identity in Lean 4 at `folio/quantum-observable-universe/lean/QOU/Observations/SubstrateParameterLocality.lean` (`qfact3_eq_q3_mul_laurent_balancing` and `qfact3_expanded_laurent`, `0` `sorry`, generic `CommRing R` with `q * qi = 1`): $(q^2 + 1 + qi^2)(q + qi) = q^3(1 + 2qi^2 + 2qi^4 + qi^6) = q^3 + 2q + 2qi + qi^3$.\n- Verified symbolic exactness and 50-dps logarithmic sensitivity $\\frac{d\\ln([3]_q!/q^3)}{d\\ln q}\\big|_{q_0} = -2.35361087\\dots$ in `computations/probes/substrate_parameter_locality_varying_constants_probe.py`.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

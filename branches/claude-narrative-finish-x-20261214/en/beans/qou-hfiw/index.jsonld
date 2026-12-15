@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hfiw",
+  "dcterms:title": "DEFERRED: promote Model G record to content blocks (owner-gated timing; see docs/audits/2026-07-14-model-g-consolidated-record.md)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-14T01:46:19Z",
+  "dcterms:modified": "2026-10-04T15:18:41Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hfiw--deferred-promote-model-g-record-to-content-blocks.md"
+  },
+  "dcterms:description": ""
+}

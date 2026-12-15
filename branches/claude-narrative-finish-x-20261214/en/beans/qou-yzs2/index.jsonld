@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-yzs2",
+  "dcterms:title": "saddle E3 (medium): max of −2Cl₂(2πx) on [0,1] = 2Cl₂(π/3) at x=5/6 (continuous_Cl_2 + saddle_critical_point on (0,2π) both roots π/3,5π/3 + antisymmetry + boundary lemmas)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T13:12:36Z",
+  "dcterms:modified": "2026-07-19T17:32:22Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-yzs2--saddle-e3-medium-max-of-2cl2%CF%80x-on-01-2cl%CF%803-at-x5.md"
+  },
+  "dcterms:description": ""
+}

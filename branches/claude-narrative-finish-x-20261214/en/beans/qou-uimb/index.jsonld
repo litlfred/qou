@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uimb",
+  "dcterms:title": "Site works on a phone: tap targets, rail, cards and math on Android",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-11T14:45:00Z",
+  "dcterms:modified": "2026-12-11T14:45:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ufju/",
+    "dcterms:identifier": "qou-ufju",
+    "dcterms:title": "UI and site presentation"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uimb--site-works-on-a-phone-tap-targets-rail-cards-and-m.md"
+  },
+  "dcterms:description": "Owner, 2026-12-11 14:25Z (card tap in project thread \"Plan the UI milestone\"): \"The qou site (all of it)\" on \"Which UI should the UI milestone cover?\". Survey of gh-pages and Actions at 14:30-14:45Z the same day.\n\nThe owner often reviews from an Android phone. Check the main site, the review page and the Lean viewer at phone width: rail opens and closes with one tap (only the [>] pin when shut, qou-ugjg), tap targets at least 44 px, no horizontal scroll on formulas (scroll inside the formula box instead), tables scroll inside their own box, contents card readable. Screenshots at 390 px width go in the PR. Fixes are platform CSS, then re-pin."
+}

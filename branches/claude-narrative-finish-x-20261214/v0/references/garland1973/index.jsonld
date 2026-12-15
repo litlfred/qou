@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/garland1973",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "p-adic curvature and the cohomology of discrete subgroups of p-adic groups",
+  "dcterms:creator": [
+    "Garland, Howard"
+  ],
+  "dcterms:issued": "1973",
+  "dcterms:isPartOf": "Annals of Mathematics",
+  "bibo:volume": "97",
+  "bibo:issue": "3",
+  "bibo:pages": "375-423",
+  "bibo:doi": "10.2307/1970829",
+  "dcterms:identifier": "https://doi.org/10.2307/1970829"
+}

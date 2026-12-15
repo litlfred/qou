@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qx6u",
+  "dcterms:title": "T1A: Close 5 vacuous axioms (one_pow, rfl, def replacement)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-03T15:06:27Z",
+  "dcterms:modified": "2026-08-03T15:08:22Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kk96/",
+    "dcterms:identifier": "qou-kk96",
+    "dcterms:title": "Session: lean-formalization-closure — close vacuous axioms, provable-from-Mathlib axioms, easy sorry gaps, build fixes"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qx6u--t1a-close-5-vacuous-axioms-one-pow-rfl-def-replace.md"
+  },
+  "dcterms:description": "Note: diracLogDet_zero, zero_not_in_cemetery, and phi-q-wkb were re-triaged as not-vacuous (genuine boundary specification/instance data constraints)."
+}

@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gdcu",
+  "dcterms:title": "PROVE(lean) queue (P2)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-10-04T15:22:32Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gdcu--provelean-queue-p2.md"
+  },
+  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P2 (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Grouping bean kept by owner decision 4 (2026-10-04)."
+}

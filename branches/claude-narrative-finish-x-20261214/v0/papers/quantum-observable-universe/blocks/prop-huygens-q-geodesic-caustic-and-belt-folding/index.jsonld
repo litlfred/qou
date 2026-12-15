@@ -1,0 +1,52 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-huygens-q-geodesic-caustic-and-belt-folding",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:huygens-q-geodesic-caustic-and-belt-folding",
+  "kind": "proposition",
+  "title": "Huygens $q$-geodesic stationarity, focal caustic nullity, and the Chebyshev--Regge bridge from single-hinge folds to tetrahedral belt closures",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-reeb",
+    "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator",
+    "papers/quantum-observable-universe/blocks/def-categorical-q-reeb-flow",
+    "papers/quantum-observable-universe/blocks/prop-jet-prolongation",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge",
+    "papers/quantum-observable-universe/blocks/prop-electrical-network-constructive-strata"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-huygens-q-geodesic-caustic-and-belt-folding"
+  ],
+  "cites": [
+    "references/huygens1673",
+    "references/huygens1690",
+    "references/arnold-gusein-zade-varchenko1988",
+    "references/yekutieli2010",
+    "references/regge1961",
+    "references/bring1786",
+    "references/mayer1949",
+    "references/haxel-jensen-suess1949",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "huygens-principle",
+    "q-geodesic",
+    "focal-caustic",
+    "reeb-flow",
+    "chebyshev",
+    "regge-calculus",
+    "magic-numbers",
+    "torus-knot"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.huygens_q_geodesic_caustic_and_belt_folding",
+  "text": "huygens-q-geodesic-caustic-and-belt-folding.md",
+  "leanSource": "huygens-q-geodesic-caustic-and-belt-folding.lean",
+  "provenance": "authored"
+}

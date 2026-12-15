@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zckm",
+  "dcterms:title": "RC drain: mass-coefficient-shadow-price (structural conjecture-untracked)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:30:49Z",
+  "dcterms:modified": "2026-12-07T23:30:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hitc/",
+    "dcterms:identifier": "qou-hitc",
+    "dcterms:title": "Drain mass-theory result-completeness, blocks i–p"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zckm--rc-drain-mass-coefficient-shadow-price-structural.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.ts — result-completeness finding `structural|conjecture-untracked` on main a30b40654. Claimed by thread \"Drain mass-theory proofs, blocks i–p\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement."
+}

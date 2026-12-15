@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:speed-of-light-regimes-lieb-robinson</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-speed-of-light-regimes-lieb-robinson",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:speed-of-light-regimes-lieb-robinson",
+  "kind": "remark",
+  "title": "Regime behaviour and Lieb--Robinson decay for $c_q$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
+    "papers/quantum-observable-universe/blocks/def-information-bandwidth",
+    "papers/quantum-observable-universe/blocks/ex-q-connection",
+    "papers/quantum-observable-universe/blocks/rem-light-cone-affine"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
+  "tags": [
+    "speed-of-light",
+    "information-theory",
+    "lieb-robinson",
+    "causal-structure",
+    "q-connection"
+  ],
+  "text": "speed-of-light-regimes-lieb-robinson.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-speed-of-light-regimes-lieb-robinson/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:speed-of-light-regimes-lieb-robinson</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-speed-of-light-regimes-lieb-robinson</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:speed-of-light-regimes-lieb-robinson">en/quantum-observable-universe/#rem:speed-of-light-regimes-lieb-robinson</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Regime behaviour and Lieb--Robinson decay for <code class="language-math math-inline">c_q</code>.</strong> The speed of light <code class="language-math math-inline">c_q = 1/(q-1)</code>
+(<a href="../../../../../en/quantum-observable-universe/#def:information-speed-of-light">speed of light</a>) is a derived,
+<code class="language-math math-inline">q</code>-dependent quantity. This remark records the <code class="language-math math-inline">q</code>-connection
+decomposition that produces it, its regime behaviour, the
+Lieb--Robinson decay of the causal cone, and its place among the
+information-theoretic speed limits.</p>
+<p><strong>The <code class="language-math math-inline">q</code>-connection decomposition.</strong>
+The archimedean <code class="language-math math-inline">q</code>-connection
+(<a href="../../../../../en/quantum-observable-universe/#ex:q-connection"><code class="language-math math-inline">q</code>-connection</a>) splits the gauge potential
+into horizontal (spatial) and vertical (Reeb/temporal) components:</p>
+<pre><code class="language-math math-display">  A_q =  q^{-1}A
+  +  (1 - q^{-1})\iota_\xi A\varTheta
+  =  q^{-1}A
+  +  \hbar_q\iota_\xi A\varTheta.</code></pre>
+<p>The weight <code class="language-math math-inline">q^{-1}</code> controls horizontal information transfer
+(spatial propagation between fibres), while <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code>
+controls vertical information processing (Reeb flow within a fibre).
+Each <code class="language-math math-inline">f_q</code>-iteration applies <code class="language-math math-inline">A_q</code> once, simultaneously advancing
+the Reeb phase by <code class="language-math math-inline">\hbar_q</code> and correlating adjacent fibres with
+coupling strength <code class="language-math math-inline">q^{-1}</code>.</p>
+<p><strong>Physical meaning.</strong>
+In each discrete <code class="language-math math-inline">f_q</code>-iteration:</p>
+<ul>
+<li>The Reeb flow advances the fibre phase by <code class="language-math math-inline">\hbar_q</code> (temporal
+information: one tick of the internal clock).</li>
+<li>The <code class="language-math math-inline">q</code>-connection correlates the current fibre with adjacent
+fibres at coupling <code class="language-math math-inline">q^{-1}</code> (spatial information: one step of
+horizontal propagation).</li>
+</ul>
+<p>A measurement within the light cone compares these two rates.
+The speed of light is how many fibres of spatial information are
+correlated per unit of Reeb phase advance:</p>
+<pre><code class="language-math math-display">  c_q =  \frac{\text{spatial coupling per step}}
+                   {\text{temporal advance per step}}
+  =  \frac{q^{-1}}{\hbar_q}
+  =  \frac{1}{q - 1}.</code></pre>
+<p><strong>Regime behaviour.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Regime</th>
+<th><code class="language-math math-inline">q</code></th>
+<th><code class="language-math math-inline">c_q = 1/(q-1)</code></th>
+<th>Interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deep-quantum</td>
+<td><code class="language-math math-inline">q \to \infty</code></td>
+<td><code class="language-math math-inline">\to 0</code></td>
+<td>No spatial propagation; each fibre is isolated</td>
+</tr>
+<tr>
+<td>Golden threshold</td>
+<td><code class="language-math math-inline">\varphi^2 \approx 2.618</code></td>
+<td><code class="language-math math-inline">\approx 0.618 = 1/\varphi</code></td>
+<td>Sub-luminal; spatial coupling suppressed</td>
+</tr>
+<tr>
+<td>The observed universe</td>
+<td><code class="language-math math-inline">q_0</code></td>
+<td><code class="language-math math-inline">\approx 9.093</code></td>
+<td><code class="language-math math-inline">{\sim}9</code> fibres correlated per Reeb phase advance</td>
+</tr>
+<tr>
+<td>Near-classical</td>
+<td><code class="language-math math-inline">1.01</code></td>
+<td><code class="language-math math-inline">100</code></td>
+<td>Fast spatial propagation; nearly continuous</td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-classical-limit-functor">Classical limit</a></td>
+<td><code class="language-math math-inline">q \to 1^+</code></td>
+<td><code class="language-math math-inline">\to \infty</code></td>
+<td>Instantaneous spatial coupling; the <code class="language-math math-inline">q</code>-connection reduces to <code class="language-math math-inline">A</code></td>
+</tr>
+</tbody>
+</table>
+<p>At <code class="language-math math-inline">q = q_0</code>, the speed of light is <code class="language-math math-inline">c \approx 9.093</code> in units
+where one Reeb phase advance <code class="language-math math-inline">= 1</code>. This is <strong>not</strong> <code class="language-math math-inline">1</code>. The
+value <code class="language-math math-inline">c = 1</code> arises only if one redefines length units so that
+one "Planck length" equals <code class="language-math math-inline">c_q</code> Reeb phases --- but that obscures
+the physics. In the natural units of the <code class="language-math math-inline">q</code>-connection (where
+temporal ticks and spatial couplings are measured on the same
+footing), <code class="language-math math-inline">c</code> is <code class="language-math math-inline">q</code>-dependent and equals <code class="language-math math-inline">1/(q-1)</code>.</p>
+<p><strong>Consistency: <code class="language-math math-inline">c</code> diverges at the classical limit.</strong>
+As <code class="language-math math-inline">q \to 1</code>, the <code class="language-math math-inline">q</code>-connection <code class="language-math math-inline">A_q \to A</code> (the full <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-instanton">instanton</a>
+connection): the horizontal component dominates, spatial correlations
+propagate instantly relative to the Reeb tick, and smooth
+Riemannian geometry with <code class="language-math math-inline">c = \infty</code> (instantaneous spatial
+coupling) emerges. This is the Newtonian limit. To recover finite
+<code class="language-math math-inline">c</code> in SI units, one rescales by the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-planck-time">Planck time</a>
+<code class="language-math math-inline">t_P^{\mathrm{SI}} = \sqrt{\hbar G / c_{\mathrm{SI}}^5}</code>, which
+absorbs the divergence into the ratio of human-scale seconds to
+Reeb ticks.</p>
+<p><strong>Connection to the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-contact-affine-chart">contact affine chart</a>.</strong>
+The light cone of an affine chart
+(<a href="../../../../../en/quantum-observable-universe/#rem:light-cone-affine">light cone</a>) is the locus <code class="language-math math-inline">|Z| = c_q</code>:
+the boundary where horizontal diffusion exactly matches vertical
+advance. Inside the cone (<code class="language-math math-inline">|Z| &#x3C; c_q</code>), spatial signals arrive
+within one Reeb circuit. Outside (<code class="language-math math-inline">|Z| > c_q</code>), the signal
+requires multiple Reeb circuits and is causally delayed.</p>
+<p><strong>Lieb--Robinson bound.</strong>
+The locality of <code class="language-math math-inline">\nabla_q</code> (it acts on adjacent fibres only) and
+the unitarity of the <code class="language-math math-inline">R</code>-matrix (norm-preserving braiding in the
+rigid <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a> <code class="language-math math-inline">\mathbf{C}</code>) give an exponential decay
+outside the causal cone:</p>
+<pre><code class="language-math math-display">  \bigl\lVert
+    [\mathcal{O}_x(n), \mathcal{O}_y(0)]
+  \bigr\rVert
+   \leq 
+  C  e^{-\mu(d(x,y) -  n \cdot c_q \cdot \hbar_q)}</code></pre>
+<p>for constants <code class="language-math math-inline">C, \mu > 0</code> depending on <code class="language-math math-inline">q</code>. The causal cone
+boundary is <code class="language-math math-inline">d(x,y) = n \cdot c_q \cdot \hbar_q = n \cdot q^{-1}</code>:
+after <code class="language-math math-inline">n</code> discrete steps, a signal has propagated <code class="language-math math-inline">n \cdot q^{-1}</code>
+units of base-manifold distance.</p>
+<p><strong>Comparison with information-theoretic speed limits.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Result</th>
+<th>Bound</th>
+<th>QOU analog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Margolus--Levitin (1998)</td>
+<td><code class="language-math math-inline">\leq 2E/\pi\hbar</code> ops/sec</td>
+<td><code class="language-math math-inline">n_R(q) = 1/\hbar_q</code> ops per Planck time</td>
+</tr>
+<tr>
+<td>Bremermann (1962)</td>
+<td><code class="language-math math-inline">\leq mc^2/h</code> bits/sec/kg</td>
+<td><code class="language-math math-inline">\mathfrak{B}(q) = q\eta_q / (q-1)^2</code> bits per Planck time</td>
+</tr>
+<tr>
+<td>Bekenstein (1981)</td>
+<td><code class="language-math math-inline">S \leq 2\pi RE / \hbar c</code></td>
+<td>Fibre entropy <code class="language-math math-inline">\leq \eta_q</code> per operation</td>
+</tr>
+<tr>
+<td>Pawlowski (2009)</td>
+<td>No-signaling from information causality</td>
+<td>Lieb--Robinson decay outside <code class="language-math math-inline">\lvert Z\rvert = c_q</code> cone</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/speed-of-light-regimes-lieb-robinson.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/speed-of-light-regimes-lieb-robinson.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:speed-of-light-regimes-lieb-robinson</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Regime behaviour and Lieb--Robinson decay for $c_q$</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-information-speed-of-light</li><li>papers/quantum-observable-universe/blocks/def-information-bandwidth</li><li>papers/quantum-observable-universe/blocks/ex-q-connection</li><li>papers/quantum-observable-universe/blocks/rem-light-cone-affine</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/def-information-speed-of-light</dd>
+<dt>tags</dt><dd><ul><li>speed-of-light</li><li>information-theory</li><li>lieb-robinson</li><li>causal-structure</li><li>q-connection</li></ul></dd>
+<dt>text</dt><dd>speed-of-light-regimes-lieb-robinson.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

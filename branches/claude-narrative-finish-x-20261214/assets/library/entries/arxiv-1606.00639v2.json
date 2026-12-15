@@ -1,0 +1,348 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1606.00639v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Stationary distributions in one dimensional asymmetric si mple exclusion (ASEP) have\nbeen fully explored by Liggett [21]. The extremal ones are tr anslation-invariant iid.\nBernoulli distributions characterized by a density 0 ≤ ̺ ≤ 1, and non translation-\ninvariant distributions that come from a product but not ide ntically distributed Berno-\nulli measure by conditioning on a conserved quantity of the d ynamics. The former are\nnon-reversible, while the latter are. This manuscript focu ses on such non-homogeneous\nreversible product stationary structures in several model s. Such measures are men-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1606.00639v2  [math.PR]  8 Dec 2016\nProduct blocking measures and a particle system\nproof of the Jacobi triple product\nM´ arton Bal´ azs∗ Ross Bowen †\nDecember 9, 2016\nAbstract\nWe review product form blocking measures in the general fram ework\nof nearest neighbor asymmetric one dimensional misanthrop e processes.\nThis class includes exclusion, zero range, bricklayers, an d many other\nmodels. We characterize the cases when such measures exist i n inﬁnite\nvolume, and when ﬁnite boundaries need to be added. By lookin g at\ninter-particle distances, we extend the construction to so me 0-1 val",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The models",
+      "pageStart": 2,
+      "pageEnd": 5,
+      "target": "../sections/sec-001-2-the-models.md",
+      "narrative": null,
+      "content": "The family of models we investigate is closely related to the misanthrope processes\nintroduced by Cocozza-Thivent [12] and further generalize d in T´ oth and Valk´ o [28]\nand in Bal´ azs [5]. The deviation form their original setup i s that we shall sometimes\nrestrict the volume from Z to a half-inﬁnite integer line or to a ﬁnite segment, and\nthat in search for reversible product distributions we can r elax some assumptions that\nwere required before to obtain certain telescopic properti es of the generator.\nGiven are two, possibly inﬁnite, integers −∞ ≤ ℓ ≤ 0 ≤ r ≤ ∞, and our dynamics\nwill tak",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Results",
+      "pageStart": 5,
+      "pageEnd": 7,
+      "target": "../sections/sec-002-3-results.md",
+      "narrative": null,
+      "content": "Following Cocozza-Thivent [12], T´ oth and Valk´ o [28], andBal´ azs [5], we ﬁx\n(3.1)\nθmin : =\n\n\n\n− ∞, if ωmin > −∞,\nlim\nz→−∞\nln f (z), if ωmin = −∞,\nθmax : =\n{ ∞, if ωmax < ∞,\nlim\nz→∞\nln f (z), if ωmax = ∞.\nFor z ∈ I we abbreviate\nf (z)! =\n\n\n\nz∏\ny=1\nf (z), for z > 0,\n1, for z = 0,\n1∏ 0\ny=z+1 f (z)\n, for z < 0,\nso that f (z)! = f (z) · f (z − 1)!.\nDeﬁne, for θmin < θ < θ max the distribution\n(3.2) µθ(z) : = 1\nZ(θ) · eθz\nf (z)! ,\nwith normalization\nZ(θ) =\n∑\ny∈ I\neθy\nf (y)! < ∞.\nSet θmin < c < θ max, recall p > q , and deﬁne\nθi = c + i · (ln p − ln q), (i ∈ Z),(3.3)\nµi = µθi ,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Models we directly cover",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-003-4-models-we-directly-cover.md",
+      "narrative": null,
+      "content": "We give several examples for which our results apply. We also refer to results in the\nliterature, where available.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric simple exclusion",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-004-41-asymmetric-simple-exclusion.md",
+      "narrative": null,
+      "content": "The asymmetric simple exclusion (ASEP) is obtained by the ch oices ωmin = 0, ωmax =\n1, s(y, z ) = /BD {y ≤ 1, z ≤ 1}, and f (y) = y. Since I is ﬁnite, θmin = −∞ and\nθmax = ∞, and product blocking measures exist on the whole of Z. The marginals\n(3.2) become Bernoulli( ̺i) with ̺i = eθi\n1+eθi =\nec( p\nq )i\n1+ec( p\nq )i . Setting θi constant across the\nlattice results in translation-invariant non-reversible product stationary distributions.\nBlocking measures in ASEP have been well known for a long time (Liggett [21]),\nand have been used (e.g., Ferrari, Kipnis and Saada [14]). Wh en the nearest nei",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric K-exclusion",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-42-asymmetric-k-exclusion.md",
+      "narrative": null,
+      "content": "This model is obtained by ﬁxing a K ≥ 2 integer, and generalizing the ASEP to\nωmin = 0 and ωmax = K, s(y, z ) = /BD {y ≤ K, z ≤ K}, f (y) = /BD {y ≥ 1}. Again,\nθmin = −∞ and θmax = ∞, and we obtain product reversible blocking measures on\nthe whole of Z, with truncated Geometric marginals. These have been known for\nK-exclusion before.\nIn contrast to the blocking situation, the product measure o f marginals (3.2) is\nnot stationary if θi is kept constant across the lattice. The structure of transl ation-\ninvariant stationary distributions is unknown, in fact eve n the existence of extremal\nstatio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric rate one zero range process",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-006-43-asymmetric-rate-one-zero-range-process.md",
+      "narrative": null,
+      "content": "Zero range processes are obtained by the choices ωmin = 0, ωmax = ∞, s(y, z ) ≡ 1, and\nf any non-decreasing function with f (0) = 0, f (y) > 0 for y > 0. Construction (up\nto bounded increment f ’s) and discussion of the stationary distributions can be fo und\nin Liggett [20] and Andjel [1], this was later partially exte nded for faster growing\n7\nf ’s by Bal´ azs, Sepp¨ al¨ ainen, Sethuraman and Rassoul-Agha[7]. We remark that in\nour countable state space Ω no restriction (other than attra ctivity) is needed on f to\nconstruct the zero range dynamics.\nThe most common choice for the rate function",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric independent walkers",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-44-asymmetric-independent-walkers.md",
+      "narrative": null,
+      "content": "This is a variant of zero range with f (y) = y. Here particles jump independently of\neach other, and the marginals (3.2) become Poisson. As θmin = −∞ and θmax = ∞,\n(3.3) does not impose restrictions on ℓ or r. However, as ωmax = ∞, our assumption\n(2.2) does not allow r = ∞ as this would imply an uncountable state space, see the\nremark after Corollary 3.4.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric q-zero range process",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-008-45-asymmetric-q-zero-range-process.md",
+      "narrative": null,
+      "content": "For later purposes we emphasize yet another special choice o f zero range processes:\nf (y) = 1 − ˆqy with a parameter 0 ≤ ˆq < 1. (This parameter has nothing to do with the\nasymmetry q = 1 − p.) The totally asymmetric version p = 1 − q = 1 of this process\nwas considered in Bal´ azs, Komj´ athy and Sepp¨ al¨ ainen [6]. We again have r < ∞ by\nRemark 3.2.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "An asymmetric are-you-alone process",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-009-46-an-asymmetric-are-you-alone-process.md",
+      "narrative": null,
+      "content": "Again for later purposes we now consider a very particular ch oice. Let ωmin = 0,\nωmax = ∞, ﬁx |δ| ≤ ε < 1 parameters, and abbreviate by ≥ z any integer at least z in\nthe arguments below:\ns(1, 1) : = 1 − δ\n1 − ε , s (1, ≥ 2) = s(≥ 2, 1) : = 1 , s (≥ 2, ≥ 2) : = 1 + δ\n1 + ε ,\nf (0) : = 0 , f (1) : = 1 − ε, f (≥ 2) : = 1 + ε.\nThese result in\np(1, 0) = p · (1 − δ), q(0, 1) = q · (1 − δ),\np(1, ≥ 1) = p · (1 − ε), q(≥ 1, 1) = q · (1 − ε),\np(≥ 2, 0) = p · (1 + ε), q(0, ≥ 2) = q · (1 + ε),\np(≥ 2, ≥ 1) = p · (1 + δ), q(≥ 1, ≥ 2) = q · (1 + δ),\nand zero in all other cases. The rates are only sensitive",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric bricklayers",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-010-47-asymmetric-bricklayers.md",
+      "narrative": null,
+      "content": "We ﬁnish the line of examples on which our results apply direc tly by a natural model\nwith ωmin = −∞ and ωmax = ∞. Set any non-decreasing (and non-constant) function\nf : Z → R+ with the property that f (z) · f (1 − z) = 1 for all z ∈ Z. Let s(y, z ) =\n1 + 1\nf (y)f (z) . Then\np(y, z ) = p ·\n(\nf (y) + f (−z)\n)\n, q(y, z ) = q ·\n(\nf (−y) + f (z)\n)\n.\n8\nA natural choice is f (z) = e β(z− 1\n2 ), in which case θmin = −∞ and θmax = ∞. As\nexplained after Corollary 3.4, we restrict both ℓ > −∞ and r < ∞ for countability\nreasons, but conjecture that existence of the dynamics and p roduct blocking measures",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Models we first stand up and then cover",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-011-5-models-we-first-stand-up-and-then-cover.md",
+      "narrative": null,
+      "content": "We now explain how a simple combinatorial transformation ex tends our results to\nmodels which are not directly covered by the assumptions we m ade on the dynamics.\nThis is also an important step in our probabilistic proof of t he Jacobi triple product.\nIn this section we consider models ω(t) ∈ Ω with ωmin = 0, ωmax = ∞, θmin = −∞,\nθmax < ∞, ℓ = −∞ and r = 0. We set\n(5.1) θi = θmax + (i − 1) · (ln p − ln q) ( i ≤ 0),\nand on the right boundary\npr(y) = lim\nz→∞\np(y, z ), qr(y) = lim\nz→∞\nq(y, z ).\nWe also assume that these limits are non-zero for all y > 0, see the remark after\nTheorem 3.1. Notice",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric simple exclusion",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-012-51-asymmetric-simple-exclusion.md",
+      "narrative": null,
+      "content": "If ω(t) is the rate one zero range process of Section 4.3, then its la id-down version\nη(t) = Ln(ω(t)) is ASEP on Z with the same asymmetry parameters p = 1 − q. This\nwill enable us to proceed to the Jacobi triple product in Sect ion 7.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric q-simple exclusion",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-013-52-asymmetric-q-simple-exclusion.md",
+      "narrative": null,
+      "content": "The laid-down of the asymmetric q-ZRP in Section 4.5 is the q-ASEP, hence a blocking\nmeasure follows from our construction on this process. In q-ASEP jump rates of\nparticles depend on the distance to the nearest particle in t he direction of the jump\nclosing to 1 from below in an exponential manner with base ˆ q. The totally asymmetric\nversion appeared in Borodin and Corwin [8].",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Asymmetric Katz-Lebowitz-Spohn process",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/sec-014-53-asymmetric-katz-lebowitz-spohn-process.md",
+      "narrative": null,
+      "content": "The laid-down of the are-you-alone process of Section 4.6 is the Katz-Lebowitz-Spohn\nprocess in one dimension [18]. Here particles repel each oth er when they are nearest\nneighbors i.e., jumping from a neighboring particle to an em pty site with no neighbors\nhappens with rates p(1 +ε) and q(1 +ε), while jumping from one with no neighbors to\nan empty site with a neighbor occurs with rates p(1 − ε) and q(1 − ε). The parameter\nδ can also tune the rates when the jump happens between two site s with no neighbors\n(p(1 + δ) and q(1 + δ)) or between two sites with neighbors ( p(1 − δ) and q(1 − δ)).\nB",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "General proofs",
+      "pageStart": 10,
+      "pageEnd": 14,
+      "target": "../sections/sec-015-6-general-proofs.md",
+      "narrative": null,
+      "content": "We start with showing that under the attractivity condition s the dynamics is well-\ndeﬁned.\nProof of Lemma 2.1. We emphasize again that by construction our state space is\ncountable. Hence we can directly apply the theory of countab le Markov chains with-\nout the need of using heavy analytic tools like semigroup and generator machinery. In\n10\nparticular, we do not need to look at Feller property; our pro cesses indeed might fail\nto be Feller (using the discrete topology of the countable st ate space) with attractivity\nbeing the only assumption on the jump rates. Nevertheless th e inﬁnitesimal d",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1606.00639v2/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "ASEP, ZRP, and the Jacobi triple product",
+      "pageStart": 14,
+      "pageEnd": 18,
+      "target": "../sections/sec-016-7-asep-zrp-and-the-jacobi-triple-product.md",
+      "narrative": null,
+      "content": "In this section we assume the setup of Section 5 for the state s pace Ω and the model\nω(t). Recall the deﬁnition (5.3), and notice that for a ∈ H n and due to ηmax − ηmin =\n1 − 0 = 1 (these now play the role of ωmin and ωmax in the ASEP η(t)), (6.4) allows\nto ﬁne tune N (a) in steps of 1 by simply shifting the conﬁguration. Also, for the same\nreason, Corollaries 6.2 and 6.3 allow recursions of the dist ribution of N (η) w.r.t. µc\nand of νn in steps of 1. This would not work in cases with ηmax − ηmin > 1.\nProof of Lemma 5.1. Pick z ∈ Ω as described in Section 5. From Np(z) < ∞ it\nfollows that L",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

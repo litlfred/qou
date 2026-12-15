@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-143e",
+  "dcterms:title": "EPIC [Q-Drain-4]: Nuclear Binding, H_4(q) GPMT Cumulants & 3D alpha-Simplex Compute/Lean",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-23T20:55:47Z",
+  "dcterms:modified": "2026-11-24T09:20:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hksc/",
+    "dcterms:identifier": "qou-hksc",
+    "dcterms:title": "Session: 2026-11-23 PR Consolidation, L2 1-ppQ, SM/Eightfold, Lean KG & Repo Backlog Drain"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-xip2/",
+      "dcterms:identifier": "qou-xip2",
+      "dcterms:title": "EPIC: Continuous Repo Backlog Drain (Beans, Legacy PRs #5402..#9159, & Open Issues #2472..#9158)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-143e--epic-q-drain-4-nuclear-binding-h-4q-gpmt-cumulants.md"
+  },
+  "dcterms:description": "**Theme:** Nuclear Binding, H_4(q) GPMT Cumulants & 3D alpha-Simplex Compute/Lean\n**Rationale:** Closes zero-fit Layer-2 ChamberGS, H_4/H_K GPMT modified quantum dimensions, 4x4 Hankel Z_{3A}^{(4)}, and binding compute scaling.\n**Child Beans (12):** `qou-5lct`, `qou-h6ef`, `qou-sbn9`, `qou-xsmr`, `qou-n0so`, `qou-br4t`, `qou-yd54`, `qou-ozdk`, `qou-pg2f`, `qou-ndsa`, `qou-sv7h`, `qou-s7ld`\n\n### Prioritized Beans in This Batch\n- **`qou-5lct`** (`critical`, `in-progress`) — 5-Layer Iterated Confinement Tower (ConfinementLayer RG), Adiabatic Gap Stability, & Layer-4 Chemical Toric/Diophantine Gröbner Stoichiometry\n- **`qou-h6ef`** (`high`, `in-progress`) — Layer-2 ChamberGS architecture: explicit nuclear motif conservation matrix A, universal Grobner / Graver basis, odd-even monomer staggering & capacitated Mayer-Jensen shell flips\n- **`qou-sbn9`** (`high`, `todo`) — Formalize H_4(q) Wedderburn Weights, Killed 3- and 4-Row GPMT Modified Quantum Dimensions d_D(S^{(2,1,1)}) & d_D(S^{(1^4)}), and Per-Partition A=4 Cumulant Weighting\n- **`qou-xsmr`** (`high`, `todo`) — General-K H_K(q) GPMT Modified Quantum Dimension Generating Function & Mayer/Ursell Cluster Resummation\n- **`qou-n0so`** (`high`, `todo`) — Closed-Form 3D Tetrahedral alpha-Simplex Nuclear Coordination & Isospin-Asymmetry Operator (56Fe, 208Pb, 238U Saturation)\n- **`qou-br4t`** (`high`, `todo`) — Closed-Form 4x4 Hankel/Cauchy Determinant Identity for 4-Row SU(4) q-Plancherel Normalization Z_{3A}^{(4)}(q)\n- **`qou-yd54`** (`high`, `todo`) — Wire 3D Stacked alpha-Simplex + 4x4 Hankel Z_{3A}^{(4)} + Two-Term QED Across Z=0..118 Isotope Witnesses & Periodic-Table Atlas\n- **`qou-ozdk`** (`high`, `todo`) — N5 [Higher-Order GPMT Ideal & H_12(q) Cabled (3^4) Singlet Bridge]: Formalize (z - z_D)^m Filtration & Bridge H_12(q) supset H_3(q)^4 to H_4(q) Alpha Cell *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-pg2f`** (`high`, `todo`) — N3 [Retire alpha_cluster_recursion.py & Rewire Consumers]: Excise Non-Lean 64 m_e G + Vol(7^2_1) Cluster Recursion & Wire Lean-Backed Simplicial/H_4 Compute *(Rule 13a: 0-instance classes: `Recursion`)*\n- **`qou-ndsa`** (`high`, `in-progress`) — Break the confinement-LP homogeneity: get the braid into t or G, not just n_target\n- **`qou-sv7h`** (`high`, `in-progress`) — Binding compute cannot scale: sparse path unreachable, zero Rust, float64 straddle *(Rule 13a: Rule 13a `stays open`/conjecture guard)*\n- **`qou-s7ld`** (`high`, `in-progress`) — chi scaling wall: the Rust GP minimal-length reduction is the cost, not dim — a dim-free seminormal path-sum makes 5Li/6Li seconds\n\n### Worker Protocol\n- Claim individual child beans via `beans update <bean-id> --status in-progress --body-append \"Claimed by <branch> (YYYY-MM-DD)\"`.\n- Never mark a bean `completed` while an uninstantiated conjecture `class` or explicit `stays open` item remains (AGENTS.md Rule 13a).\n- Enforce single-thread CPU caps (`LEAN_NUM_THREADS=1`, `nice -n 15`), zero float64 (`mpmath` >= 50-80 dps), and zero fitting.\n\nBatch 4 Q-Drain-4 complete on PR #9241 (b11dd7654d5): qou-5lct & qou-h6ef closed; qou-sbn9/qou-ndsa/qou-s7ld upgrades staged in PR #9241.\n\nClosed via post-merge reconciliation: landed on origin/main in PR #9241 (a053f8c64bb)."
+}

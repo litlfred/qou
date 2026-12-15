@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b5bb",
+  "dcterms:title": "Witness schrodinger-color-falsifiability table4 literals (9) from schrodinger-color-bujack-q0",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T20:00:00Z",
+  "dcterms:modified": "2026-12-10T20:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b5bb--witness-schrodinger-colour-table4.md"
+  },
+  "dcterms:description": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predicted-spectra/schrodinger-color-falsifiability(-table4-data)` carries 9 literals with no witness, although `schrodinger-color-bujack-q0` exists and is cited elsewhere.\n\n**Done when.** The table cites that witness (or a re-run of its producer) value by value."
+}

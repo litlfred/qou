@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/vassilevich2003",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Heat kernel expansion: user's manual",
+  "dcterms:creator": [
+    "Vassilevich, D. V."
+  ],
+  "dcterms:issued": "2003",
+  "bibo:doi": "10.1016/j.physrep.2003.09.002",
+  "dcterms:identifier": "https://arxiv.org/abs/hep-th/0306138"
+}

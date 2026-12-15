@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="generator" content="rustdoc"><meta name="description" content="Source of the Rust file `crates/qou-mesh/src/aether.rs`."><title>aether.rs - source</title><script>if(window.location.protocol!=="file:")document.head.insertAdjacentHTML("beforeend","SourceSerif4-Regular-6b053e98.ttf.woff2,FiraSans-Italic-81dc35de.woff2,FiraSans-Regular-0fe48ade.woff2,FiraSans-MediumItalic-ccf7e434.woff2,FiraSans-Medium-e1aa3f0a.woff2,SourceCodePro-Regular-8badfe75.ttf.woff2,SourceCodePro-Semibold-aa29a496.ttf.woff2".split(",").map(f=>`<link rel="preload" as="font" type="font/woff2"href="../../static.files/${f}">`).join(""))</script><link rel="stylesheet" href="../../static.files/normalize-9960930a.css"><link rel="stylesheet" href="../../static.files/rustdoc-203241e4.css"><meta name="rustdoc-vars" data-root-path="../../" data-static-root-path="../../static.files/" data-current-crate="qou_mesh" data-themes="" data-resource-suffix="" data-rustdoc-version="1.100.1 (20ddd0171 2026-11-25)" data-channel="1.100.1" data-search-js="search-b167f383.js" data-stringdex-js="stringdex-b5109af9.js" data-settings-js="settings-170eb4bf.js" ><script src="../../static.files/storage-41dd4d93.js"></script><script defer src="../../static.files/src-script-813739b1.js"></script><script defer src="../../src-files.js"></script><script defer src="../../static.files/main-1814ead3.js"></script><noscript><link rel="stylesheet" href="../../static.files/noscript-9f56287d.css"></noscript><link rel="alternate icon" type="image/png" href="../../static.files/favicon-32x32-eab170b8.png"><link rel="icon" type="image/svg+xml" href="../../static.files/favicon-044be391.svg"><link rel="stylesheet" href="../../../../assets/css/navbar.css"><script src="../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../assets/js/navbar.js" defer></script><script src="../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../assets/css/navbar-row.css"><script src="../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../.."></head><body class="rustdoc src"><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../..">{"data":"rail-2dtsu7qepqi","here":"/en/rust-api/src/qou_mesh/aether.rs.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div><a class="skip-main-content" href="#main-content">Skip to main content</a><!--[if lte IE 11]><div class="warning">This old browser is unsupported and will most likely display funky things.</div><![endif]--><nav class="sidebar"><div class="src-sidebar-title"><h2>Files</h2></div></nav><div class="sidebar-resizer" title="Drag to resize sidebar"></div><main><section id="main-content" class="content" tabindex="-1"><div class="main-heading"><h1><div class="sub-heading">qou_mesh/</div>aether.rs</h1><rustdoc-toolbar></rustdoc-toolbar></div><div class="example-wrap digits-3"><pre class="rust"><code><a href=#1 id=1 data-nosnippet>1</a><span class="doccomment">//! The aether network, its forced shunt, and the field-sum quantum pressure of a particle
+<a href=#2 id=2 data-nosnippet>2</a>//! configuration, for the simulators.
+<a href=#3 id=3 data-nosnippet>3</a>//!
+<a href=#4 id=4 data-nosnippet>4</a>//! What is proved, and where:
+<a href=#5 id=5 data-nosnippet>5</a>//! - The aether network of a generator `X` is its fusion graph (vertices the simple objects
+<a href=#6 id=6 data-nosnippet>6</a>//!   `V_0, V_1, ...` of `U_q(sl_2)`, weights the fusion multiplicities), and the shunt that makes
+<a href=#7 id=7 data-nosnippet>7</a>//!   empty aether (the quantum dimensions) source-free in the bulk is forced:
+<a href=#8 id=8 data-nosnippet>8</a>//!   `m^2 = dim_q X - dim X`. For `X = V_1` that is `[2]_q - 2 = q^{-1} (q - 1)^2`, and the unit
+<a href=#9 id=9 data-nosnippet>9</a>//!   object `V_0` is then the only source (`prop:aether-shunt-forced`, Lean
+<a href=#10 id=10 data-nosnippet>10</a>//!   `QOU.FluidDynamics.AetherNetworkShunt`, merged in #13077). The general generator `V_k`,
+<a href=#11 id=11 data-nosnippet>11</a>//!   `m^2 = [k+1] - (k+1)` with wall sources `-(k - n)[n+1]` for `n &lt; k`, is on open PR #13152.
+<a href=#12 id=12 data-nosnippet>12</a>//! - The field-sum pressure of a configuration of signed sources `J` is the solution `P` of
+<a href=#13 id=13 data-nosnippet>13</a>//!   `(-Delta + m^2) P = J`, and its Madelung pressure is `Q_A(P) = J_A P_A^{-1} - m^2`: `-m^2`
+<a href=#14 id=14 data-nosnippet>14</a>//!   wherever there is no particle (`prop:field-sum-quantum-pressure`, open PR #12980). So the
+<a href=#15 id=15 data-nosnippet>15</a>//!   pressure here is computed from the configuration, not set by a coefficient.
+<a href=#16 id=16 data-nosnippet>16</a>//! - Kron elimination of an interior that carries sources is exact: the reduced network with
+<a href=#17 id=17 data-nosnippet>17</a>//!   the effective charges gives the same pressure on the kept vertices (PR #12980 part (e)).
+<a href=#18 id=18 data-nosnippet>18</a>//!   That is the finite form of the Kron limit and of observer duality in #13145: an observer
+<a href=#19 id=19 data-nosnippet>19</a>//!   who keeps fewer levels sees the same values on what they keep.
+<a href=#20 id=20 data-nosnippet>20</a>//!
+<a href=#21 id=21 data-nosnippet>21</a>//! What is NOT captured, and the page says so (commutativity audit, 2026-12-07): every
+<a href=#22 id=22 data-nosnippet>22</a>//! conductance here is a commuting scalar, so this is the abelian shadow of the Kron limit,
+<a href=#23 id=23 data-nosnippet>23</a>//! and the braiding `R` is not used. Pending PR #13145 has Lean for both in the theory
+<a href=#24 id=24 data-nosnippet>24</a>//! (`MathlibExt/BlockSchurDirichlet.lean`: trace property for PSD block conductances;
+<a href=#25 id=25 data-nosnippet>25</a>//! `CompactQuantumMetrics/OqSU2RForm.lean`: the R-form on O_q(SU(2))); this engine does not
+<a href=#26 id=26 data-nosnippet>26</a>//! compute them. Still open: a single tower index orders events that may be spacelike.
+<a href=#27 id=27 data-nosnippet>27</a>//! Particles enter only linearly, through their charges.
+<a href=#28 id=28 data-nosnippet>28</a>//!
+<a href=#29 id=29 data-nosnippet>29</a>//! defined-in: prop:aether-shunt-forced
+<a href=#30 id=30 data-nosnippet>30</a>
+<a href=#31 id=31 data-nosnippet>31</a></span><span class="kw">use </span>gs_basis::scalar::RingScalar;
+<a href=#32 id=32 data-nosnippet>32</a><span class="kw">use </span>serde::{Deserialize, Serialize};
+<a href=#33 id=33 data-nosnippet>33</a>
+<a href=#34 id=34 data-nosnippet>34</a><span class="kw">use </span><span class="kw">crate</span>::mesh::Mesh;
+<a href=#35 id=35 data-nosnippet>35</a><span class="kw">use </span><span class="kw">crate</span>::network::matrix_inverse;
+<a href=#36 id=36 data-nosnippet>36</a>
+<a href=#37 id=37 data-nosnippet>37</a><span class="doccomment">/// The quantum integers `[0], [1], ..., [len - 1]` from `[0] = 0`, `[1] = 1`,
+<a href=#38 id=38 data-nosnippet>38</a>/// `[n + 1] = [2][n] - [n - 1]`, with `[2] = q + q^{-1}`. `None` when `q` is not a unit.
+<a href=#39 id=39 data-nosnippet>39</a>/// So `[n + 1]` is the quantum dimension of `V_n`; at `q = 1` it is `n + 1`.
+<a href=#40 id=40 data-nosnippet>40</a></span><span class="kw">pub fn </span>quantum_integers&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R, len: usize) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;R&gt;&gt; {
+<a href=#41 id=41 data-nosnippet>41</a>    <span class="kw">let </span>two_q = q.add_val(<span class="kw-2">&amp;</span>q.try_inv()<span class="question-mark">?</span>);
+<a href=#42 id=42 data-nosnippet>42</a>    <span class="kw">let </span><span class="kw-2">mut </span>out: Vec&lt;R&gt; = Vec::with_capacity(len);
+<a href=#43 id=43 data-nosnippet>43</a>    <span class="kw">for </span>n <span class="kw">in </span><span class="number">0</span>..len {
+<a href=#44 id=44 data-nosnippet>44</a>        <span class="kw">let </span>v = <span class="kw">match </span>n {
+<a href=#45 id=45 data-nosnippet>45</a>            <span class="number">0 </span>=&gt; R::zero(),
+<a href=#46 id=46 data-nosnippet>46</a>            <span class="number">1 </span>=&gt; R::one(),
+<a href=#47 id=47 data-nosnippet>47</a>            <span class="kw">_ </span>=&gt; two_q.mul_val(<span class="kw-2">&amp;</span>out[n - <span class="number">1</span>]).sub_val(<span class="kw-2">&amp;</span>out[n - <span class="number">2</span>]),
+<a href=#48 id=48 data-nosnippet>48</a>        };
+<a href=#49 id=49 data-nosnippet>49</a>        out.push(v);
+<a href=#50 id=50 data-nosnippet>50</a>    }
+<a href=#51 id=51 data-nosnippet>51</a>    <span class="prelude-val">Some</span>(out)
+<a href=#52 id=52 data-nosnippet>52</a>}
+<a href=#53 id=53 data-nosnippet>53</a>
+<a href=#54 id=54 data-nosnippet>54</a><span class="doccomment">/// The quantum dimensions `d_n = [n + 1]` of `V_0, ..., V_{levels - 1}`: empty aether.
+<a href=#55 id=55 data-nosnippet>55</a></span><span class="kw">pub fn </span>quantum_dims&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R, levels: usize) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;R&gt;&gt; {
+<a href=#56 id=56 data-nosnippet>56</a>    <span class="prelude-val">Some</span>(quantum_integers(q, levels + <span class="number">1</span>)<span class="question-mark">?</span>.into_iter().skip(<span class="number">1</span>).collect())
+<a href=#57 id=57 data-nosnippet>57</a>}
+<a href=#58 id=58 data-nosnippet>58</a>
+<a href=#59 id=59 data-nosnippet>59</a><span class="doccomment">/// The forced shunt of the generator `V_k`: `m^2 = dim_q V_k - dim V_k = [k + 1] - (k + 1)`.
+<a href=#60 id=60 data-nosnippet>60</a>/// For `k = 1` it is `[2] - 2 = q^{-1}(q - 1)^2`; it is `0` at `q = 1`. `None` when `q` is not
+<a href=#61 id=61 data-nosnippet>61</a>/// a unit.
+<a href=#62 id=62 data-nosnippet>62</a>///
+<a href=#63 id=63 data-nosnippet>63</a>/// lean-ref: qou:QOU.FluidDynamics.AetherNetworkShunt.sl2_shunt computes
+<a href=#64 id=64 data-nosnippet>64</a></span><span class="kw">pub fn </span>forced_shunt&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R, k: usize) -&gt; <span class="prelude-ty">Option</span>&lt;R&gt; {
+<a href=#65 id=65 data-nosnippet>65</a>    <span class="kw">let </span>qi = quantum_integers(q, k + <span class="number">2</span>)<span class="question-mark">?</span>;
+<a href=#66 id=66 data-nosnippet>66</a>    <span class="prelude-val">Some</span>(qi[k + <span class="number">1</span>].sub_val(<span class="kw-2">&amp;</span>R::from_i64(k <span class="kw">as </span>i64 + <span class="number">1</span>)))
+<a href=#67 id=67 data-nosnippet>67</a>}
+<a href=#68 id=68 data-nosnippet>68</a>
+<a href=#69 id=69 data-nosnippet>69</a><span class="doccomment">/// The fusion graph of `V_k` on the levels `V_0, ..., V_{levels - 1}`: `V_n` joins `V_m` when
+<a href=#70 id=70 data-nosnippet>70</a>/// `V_m` occurs in `V_k (x) V_n`, that is `|n - k| &lt;= m &lt;= n + k` and `m = n + k (mod 2)`
+<a href=#71 id=71 data-nosnippet>71</a>/// (Clebsch–Gordan, generic `q`). For `k = 1` it is the half-line `V_0 - V_1 - V_2 - ...`.
+<a href=#72 id=72 data-nosnippet>72</a>/// Every multiplicity is `0` or `1`. For even `k` there are self-loops (`m = n`); they do not
+<a href=#73 id=73 data-nosnippet>73</a>/// enter the Laplacian.
+<a href=#74 id=74 data-nosnippet>74</a></span><span class="kw">pub fn </span>fusion_graph&lt;R: RingScalar&gt;(k: usize, levels: usize) -&gt; Mesh&lt;R&gt; {
+<a href=#75 id=75 data-nosnippet>75</a>    <span class="kw">let </span><span class="kw-2">mut </span>m = Mesh::empty(levels);
+<a href=#76 id=76 data-nosnippet>76</a>    <span class="kw">for </span>n <span class="kw">in </span><span class="number">0</span>..levels {
+<a href=#77 id=77 data-nosnippet>77</a>        <span class="kw">let </span>lo = n.abs_diff(k);
+<a href=#78 id=78 data-nosnippet>78</a>        <span class="kw">let </span><span class="kw-2">mut </span>j = lo;
+<a href=#79 id=79 data-nosnippet>79</a>        <span class="kw">while </span>j &lt;= n + k &amp;&amp; j &lt; levels {
+<a href=#80 id=80 data-nosnippet>80</a>            m.set_weight(n, j, R::one());
+<a href=#81 id=81 data-nosnippet>81</a>            j += <span class="number">2</span>;
+<a href=#82 id=82 data-nosnippet>82</a>        }
+<a href=#83 id=83 data-nosnippet>83</a>    }
+<a href=#84 id=84 data-nosnippet>84</a>    m
+<a href=#85 id=85 data-nosnippet>85</a>}
+<a href=#86 id=86 data-nosnippet>86</a>
+<a href=#87 id=87 data-nosnippet>87</a><span class="doccomment">/// A network with a shunt to ground at every vertex: the operator `L + m^2`, `L = -Delta`.
+<a href=#88 id=88 data-nosnippet>88</a></span><span class="attr">#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+<a href=#89 id=89 data-nosnippet>89</a></span><span class="kw">pub struct </span>ScreenedNetwork&lt;R&gt; {
+<a href=#90 id=90 data-nosnippet>90</a>    <span class="doccomment">/// Conductances.
+<a href=#91 id=91 data-nosnippet>91</a>    </span><span class="kw">pub </span>mesh: Mesh&lt;R&gt;,
+<a href=#92 id=92 data-nosnippet>92</a>    <span class="doccomment">/// Shunt (conductance to ground) at each vertex.
+<a href=#93 id=93 data-nosnippet>93</a>    </span><span class="kw">pub </span>shunt: Vec&lt;R&gt;,
+<a href=#94 id=94 data-nosnippet>94</a>}
+<a href=#95 id=95 data-nosnippet>95</a>
+<a href=#96 id=96 data-nosnippet>96</a><span class="kw">impl</span>&lt;R: RingScalar&gt; ScreenedNetwork&lt;R&gt; {
+<a href=#97 id=97 data-nosnippet>97</a>    <span class="doccomment">/// The network `mesh` with no shunt.
+<a href=#98 id=98 data-nosnippet>98</a>    </span><span class="kw">pub fn </span>unshunted(mesh: Mesh&lt;R&gt;) -&gt; <span class="self">Self </span>{
+<a href=#99 id=99 data-nosnippet>99</a>        <span class="kw">let </span>n = mesh.len();
+<a href=#100 id=100 data-nosnippet>100</a>        <span class="self">Self </span>{ mesh, shunt: <span class="macro">vec!</span>[R::zero(); n] }
+<a href=#101 id=101 data-nosnippet>101</a>    }
+<a href=#102 id=102 data-nosnippet>102</a>
+<a href=#103 id=103 data-nosnippet>103</a>    <span class="doccomment">/// Number of vertices.
+<a href=#104 id=104 data-nosnippet>104</a>    </span><span class="kw">pub fn </span>len(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; usize {
+<a href=#105 id=105 data-nosnippet>105</a>        <span class="self">self</span>.mesh.len()
+<a href=#106 id=106 data-nosnippet>106</a>    }
+<a href=#107 id=107 data-nosnippet>107</a>
+<a href=#108 id=108 data-nosnippet>108</a>    <span class="doccomment">/// `true` when there are no vertices.
+<a href=#109 id=109 data-nosnippet>109</a>    </span><span class="kw">pub fn </span>is_empty(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; bool {
+<a href=#110 id=110 data-nosnippet>110</a>        <span class="self">self</span>.mesh.is_empty()
+<a href=#111 id=111 data-nosnippet>111</a>    }
+<a href=#112 id=112 data-nosnippet>112</a>
+<a href=#113 id=113 data-nosnippet>113</a>    <span class="doccomment">/// `((L + m^2) a)_A = sum_B kappa_AB (a_A - a_B) + m^2_A a_A`: the sources of `a`.
+<a href=#114 id=114 data-nosnippet>114</a>    ///
+<a href=#115 id=115 data-nosnippet>115</a>    /// lean-ref: qou:QOU.FluidDynamics.AetherNetworkShunt.shuntedOp computes
+<a href=#116 id=116 data-nosnippet>116</a>    </span><span class="kw">pub fn </span>apply(<span class="kw-2">&amp;</span><span class="self">self</span>, a: <span class="kw-2">&amp;</span>[R]) -&gt; Vec&lt;R&gt; {
+<a href=#117 id=117 data-nosnippet>117</a>        <span class="self">self</span>.mesh
+<a href=#118 id=118 data-nosnippet>118</a>            .laplacian(a)
+<a href=#119 id=119 data-nosnippet>119</a>            .iter()
+<a href=#120 id=120 data-nosnippet>120</a>            .zip(a)
+<a href=#121 id=121 data-nosnippet>121</a>            .zip(<span class="kw-2">&amp;</span><span class="self">self</span>.shunt)
+<a href=#122 id=122 data-nosnippet>122</a>            .map(|((l, x), s)| s.mul_val(x).sub_val(l))
+<a href=#123 id=123 data-nosnippet>123</a>            .collect()
+<a href=#124 id=124 data-nosnippet>124</a>    }
+<a href=#125 id=125 data-nosnippet>125</a>
+<a href=#126 id=126 data-nosnippet>126</a>    <span class="doccomment">/// The matrix of `L + m^2`.
+<a href=#127 id=127 data-nosnippet>127</a>    </span><span class="kw">pub fn </span>matrix(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; Vec&lt;Vec&lt;R&gt;&gt; {
+<a href=#128 id=128 data-nosnippet>128</a>        <span class="kw">let </span>n = <span class="self">self</span>.len();
+<a href=#129 id=129 data-nosnippet>129</a>        (<span class="number">0</span>..n)
+<a href=#130 id=130 data-nosnippet>130</a>            .map(|a| {
+<a href=#131 id=131 data-nosnippet>131</a>                (<span class="number">0</span>..n)
+<a href=#132 id=132 data-nosnippet>132</a>                    .map(|b| {
+<a href=#133 id=133 data-nosnippet>133</a>                        <span class="kw">if </span>a == b {
+<a href=#134 id=134 data-nosnippet>134</a>                            <span class="kw">let </span>off = <span class="self">self</span>.mesh.degree(a).sub_val(<span class="self">self</span>.mesh.weight(a, a));
+<a href=#135 id=135 data-nosnippet>135</a>                            off.add_val(<span class="kw-2">&amp;</span><span class="self">self</span>.shunt[a])
+<a href=#136 id=136 data-nosnippet>136</a>                        } <span class="kw">else </span>{
+<a href=#137 id=137 data-nosnippet>137</a>                            <span class="self">self</span>.mesh.weight(a, b).neg_val()
+<a href=#138 id=138 data-nosnippet>138</a>                        }
+<a href=#139 id=139 data-nosnippet>139</a>                    })
+<a href=#140 id=140 data-nosnippet>140</a>                    .collect()
+<a href=#141 id=141 data-nosnippet>141</a>            })
+<a href=#142 id=142 data-nosnippet>142</a>            .collect()
+<a href=#143 id=143 data-nosnippet>143</a>    }
+<a href=#144 id=144 data-nosnippet>144</a>
+<a href=#145 id=145 data-nosnippet>145</a>    <span class="doccomment">/// The Green function `G = (L + m^2)^{-1}`, or `None` when no unit pivot is found.
+<a href=#146 id=146 data-nosnippet>146</a>    </span><span class="kw">pub fn </span>green(<span class="kw-2">&amp;</span><span class="self">self</span>) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;Vec&lt;R&gt;&gt;&gt; {
+<a href=#147 id=147 data-nosnippet>147</a>        matrix_inverse(<span class="self">self</span>.matrix())
+<a href=#148 id=148 data-nosnippet>148</a>    }
+<a href=#149 id=149 data-nosnippet>149</a>
+<a href=#150 id=150 data-nosnippet>150</a>    <span class="doccomment">/// The field-sum pressure of the configuration `j`: the solution `P` of
+<a href=#151 id=151 data-nosnippet>151</a>    /// `(L + m^2) P = J`, that is `P = G J`. `None` when `L + m^2` has no unit-pivot inverse.
+<a href=#152 id=152 data-nosnippet>152</a>    </span><span class="kw">pub fn </span>field_sum(<span class="kw-2">&amp;</span><span class="self">self</span>, j: <span class="kw-2">&amp;</span>[R]) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;R&gt;&gt; {
+<a href=#153 id=153 data-nosnippet>153</a>        <span class="kw">let </span>g = <span class="self">self</span>.green()<span class="question-mark">?</span>;
+<a href=#154 id=154 data-nosnippet>154</a>        <span class="prelude-val">Some</span>(
+<a href=#155 id=155 data-nosnippet>155</a>            g.iter()
+<a href=#156 id=156 data-nosnippet>156</a>                .map(|row| row.iter().zip(j).fold(R::zero(), |acc, (x, y)| acc.add_val(<span class="kw-2">&amp;</span>x.mul_val(y))))
+<a href=#157 id=157 data-nosnippet>157</a>                .collect(),
+<a href=#158 id=158 data-nosnippet>158</a>        )
+<a href=#159 id=159 data-nosnippet>159</a>    }
+<a href=#160 id=160 data-nosnippet>160</a>
+<a href=#161 id=161 data-nosnippet>161</a>    <span class="doccomment">/// The Madelung pressure `Q_A(P) = -(Delta P)_A / P_A` where `P_A` is a unit. When
+<a href=#162 id=162 data-nosnippet>162</a>    /// `(L + m^2) P = J` it equals `J_A P_A^{-1} - m^2_A`, so `-m^2_A` off the particles.
+<a href=#163 id=163 data-nosnippet>163</a>    </span><span class="kw">pub fn </span>pressure(<span class="kw-2">&amp;</span><span class="self">self</span>, p: <span class="kw-2">&amp;</span>[R]) -&gt; Vec&lt;<span class="prelude-ty">Option</span>&lt;R&gt;&gt; {
+<a href=#164 id=164 data-nosnippet>164</a>        <span class="self">self</span>.mesh.pressure(p)
+<a href=#165 id=165 data-nosnippet>165</a>    }
+<a href=#166 id=166 data-nosnippet>166</a>
+<a href=#167 id=167 data-nosnippet>167</a>    <span class="doccomment">/// Kron-eliminate vertex `v` from the network carrying sources `j`: the Schur complement
+<a href=#168 id=168 data-nosnippet>168</a>    /// of `L + m^2` and the effective charges `J_a - M_av M_vv^{-1} J_v`. The result is again a
+<a href=#169 id=169 data-nosnippet>169</a>    /// screened network (off-diagonal entries give conductances, row sums give shunts).
+<a href=#170 id=170 data-nosnippet>170</a>    /// Vertices after `v` move down by one. `None` when `M_vv` is not a unit.
+<a href=#171 id=171 data-nosnippet>171</a>    </span><span class="kw">pub fn </span>eliminate(<span class="kw-2">&amp;</span><span class="self">self</span>, v: usize, j: <span class="kw-2">&amp;</span>[R]) -&gt; <span class="prelude-ty">Option</span>&lt;(<span class="self">Self</span>, Vec&lt;R&gt;)&gt; {
+<a href=#172 id=172 data-nosnippet>172</a>        <span class="kw">let </span>m = <span class="self">self</span>.matrix();
+<a href=#173 id=173 data-nosnippet>173</a>        <span class="kw">let </span>pinv = m[v][v].try_inv()<span class="question-mark">?</span>;
+<a href=#174 id=174 data-nosnippet>174</a>        <span class="kw">let </span>keep: Vec&lt;usize&gt; = (<span class="number">0</span>..<span class="self">self</span>.len()).filter(|<span class="kw-2">&amp;</span>i| i != v).collect();
+<a href=#175 id=175 data-nosnippet>175</a>        <span class="kw">let </span>red: Vec&lt;Vec&lt;R&gt;&gt; = keep
+<a href=#176 id=176 data-nosnippet>176</a>            .iter()
+<a href=#177 id=177 data-nosnippet>177</a>            .map(|<span class="kw-2">&amp;</span>a| keep.iter().map(|<span class="kw-2">&amp;</span>b| m[a][b].sub_val(<span class="kw-2">&amp;</span>m[a][v].mul_val(<span class="kw-2">&amp;</span>pinv).mul_val(<span class="kw-2">&amp;</span>m[v][b]))).collect())
+<a href=#178 id=178 data-nosnippet>178</a>            .collect();
+<a href=#179 id=179 data-nosnippet>179</a>        <span class="kw">let </span>jr: Vec&lt;R&gt; = keep.iter().map(|<span class="kw-2">&amp;</span>a| j[a].sub_val(<span class="kw-2">&amp;</span>m[a][v].mul_val(<span class="kw-2">&amp;</span>pinv).mul_val(<span class="kw-2">&amp;</span>j[v]))).collect();
+<a href=#180 id=180 data-nosnippet>180</a>        <span class="kw">let </span>n = keep.len();
+<a href=#181 id=181 data-nosnippet>181</a>        <span class="kw">let </span><span class="kw-2">mut </span>mesh = Mesh::empty(n);
+<a href=#182 id=182 data-nosnippet>182</a>        <span class="kw">let </span><span class="kw-2">mut </span>shunt = <span class="macro">vec!</span>[R::zero(); n];
+<a href=#183 id=183 data-nosnippet>183</a>        <span class="kw">for </span>(a, (row, s)) <span class="kw">in </span>red.iter().zip(shunt.iter_mut()).enumerate() {
+<a href=#184 id=184 data-nosnippet>184</a>            <span class="kw">for </span>(b, x) <span class="kw">in </span>row.iter().enumerate() {
+<a href=#185 id=185 data-nosnippet>185</a>                <span class="kw-2">*</span>s = s.add_val(x);
+<a href=#186 id=186 data-nosnippet>186</a>                <span class="kw">if </span>a != b {
+<a href=#187 id=187 data-nosnippet>187</a>                    mesh.set_weight(a, b, x.neg_val());
+<a href=#188 id=188 data-nosnippet>188</a>                }
+<a href=#189 id=189 data-nosnippet>189</a>            }
+<a href=#190 id=190 data-nosnippet>190</a>        }
+<a href=#191 id=191 data-nosnippet>191</a>        <span class="prelude-val">Some</span>((<span class="self">Self </span>{ mesh, shunt }, jr))
+<a href=#192 id=192 data-nosnippet>192</a>    }
+<a href=#193 id=193 data-nosnippet>193</a>
+<a href=#194 id=194 data-nosnippet>194</a>    <span class="doccomment">/// Kron reduction onto the first `keep` vertices with effective charges: what an observer
+<a href=#195 id=195 data-nosnippet>195</a>    /// who keeps only those levels sees. The field-sum pressure of the result equals the full
+<a href=#196 id=196 data-nosnippet>196</a>    /// one restricted to the kept vertices.
+<a href=#197 id=197 data-nosnippet>197</a>    </span><span class="kw">pub fn </span>kron_onto(<span class="kw-2">&amp;</span><span class="self">self</span>, keep: usize, j: <span class="kw-2">&amp;</span>[R]) -&gt; <span class="prelude-ty">Option</span>&lt;(<span class="self">Self</span>, Vec&lt;R&gt;)&gt; {
+<a href=#198 id=198 data-nosnippet>198</a>        <span class="kw">let </span><span class="kw-2">mut </span>net = <span class="self">self</span>.clone();
+<a href=#199 id=199 data-nosnippet>199</a>        <span class="kw">let </span><span class="kw-2">mut </span>jj = j.to_vec();
+<a href=#200 id=200 data-nosnippet>200</a>        <span class="kw">while </span>net.len() &gt; keep {
+<a href=#201 id=201 data-nosnippet>201</a>            <span class="kw">let </span>v = net.len() - <span class="number">1</span>;
+<a href=#202 id=202 data-nosnippet>202</a>            <span class="kw">let </span>(n2, j2) = net.eliminate(v, <span class="kw-2">&amp;</span>jj)<span class="question-mark">?</span>;
+<a href=#203 id=203 data-nosnippet>203</a>            net = n2;
+<a href=#204 id=204 data-nosnippet>204</a>            jj = j2;
+<a href=#205 id=205 data-nosnippet>205</a>        }
+<a href=#206 id=206 data-nosnippet>206</a>        <span class="prelude-val">Some</span>((net, jj))
+<a href=#207 id=207 data-nosnippet>207</a>    }
+<a href=#208 id=208 data-nosnippet>208</a>}
+<a href=#209 id=209 data-nosnippet>209</a>
+<a href=#210 id=210 data-nosnippet>210</a><span class="doccomment">/// The aether of the generator `V_k`, cut at `levels` levels, with the forced shunt
+<a href=#211 id=211 data-nosnippet>211</a>/// `[k + 1] - (k + 1)` at every vertex.
+<a href=#212 id=212 data-nosnippet>212</a>///
+<a href=#213 id=213 data-nosnippet>213</a>/// With `tail = true` (only for `k = 1`) the levels beyond the cut are not dropped but
+<a href=#214 id=214 data-nosnippet>214</a>/// Kron-reduced: on the half-line the solution of `(L + m^2) g = 0` that decays as `q^{-n}`
+<a href=#215 id=215 data-nosnippet>215</a>/// sends flux `g_N - g_{N+1} = (1 - q^{-1}) g_N` across the cut, so the whole tail acts on the
+<a href=#216 id=216 data-nosnippet>216</a>/// last kept vertex as one extra shunt `hbar_q = 1 - q^{-1}`. Every cut then gives the same
+<a href=#217 id=217 data-nosnippet>217</a>/// vacuum Green function `g_n = q^{-n} / (q - 1)` (Lean `sl2_vacuum_green` on the half-line):
+<a href=#218 id=218 data-nosnippet>218</a>/// observers at every resolution agree. Without the tail the cut is a hard wall and they do
+<a href=#219 id=219 data-nosnippet>219</a>/// not. Over a finite ring "decays" is not a property; the tail is then the exact algebraic
+<a href=#220 id=220 data-nosnippet>220</a>/// boundary condition of the `q^{-1}` root. `None` when `q` is not a unit.
+<a href=#221 id=221 data-nosnippet>221</a></span><span class="kw">pub fn </span>aether&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R, k: usize, levels: usize, tail: bool) -&gt; <span class="prelude-ty">Option</span>&lt;ScreenedNetwork&lt;R&gt;&gt; {
+<a href=#222 id=222 data-nosnippet>222</a>    <span class="kw">let </span>m2 = forced_shunt(q, k)<span class="question-mark">?</span>;
+<a href=#223 id=223 data-nosnippet>223</a>    <span class="kw">let </span><span class="kw-2">mut </span>shunt = <span class="macro">vec!</span>[m2; levels];
+<a href=#224 id=224 data-nosnippet>224</a>    <span class="kw">if </span>tail &amp;&amp; k == <span class="number">1 </span>&amp;&amp; levels &gt; <span class="number">0 </span>{
+<a href=#225 id=225 data-nosnippet>225</a>        <span class="kw">let </span>hbar = R::one().sub_val(<span class="kw-2">&amp;</span>q.try_inv()<span class="question-mark">?</span>);
+<a href=#226 id=226 data-nosnippet>226</a>        shunt[levels - <span class="number">1</span>] = shunt[levels - <span class="number">1</span>].add_val(<span class="kw-2">&amp;</span>hbar);
+<a href=#227 id=227 data-nosnippet>227</a>    }
+<a href=#228 id=228 data-nosnippet>228</a>    <span class="prelude-val">Some</span>(ScreenedNetwork { mesh: fusion_graph(k, levels), shunt })
+<a href=#229 id=229 data-nosnippet>229</a>}
+<a href=#230 id=230 data-nosnippet>230</a>
+<a href=#231 id=231 data-nosnippet>231</a><span class="doccomment">/// The vacuum Green function `g_n = q^{-n} / (q - 1)` on `levels` levels. `None` when `q` or
+<a href=#232 id=232 data-nosnippet>232</a>/// `q - 1` is not a unit.
+<a href=#233 id=233 data-nosnippet>233</a>///
+<a href=#234 id=234 data-nosnippet>234</a>/// lean-ref: qou:QOU.FluidDynamics.AetherNetworkShunt.sl2_vacuum_green computes
+<a href=#235 id=235 data-nosnippet>235</a></span><span class="kw">pub fn </span>vacuum_green&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R, levels: usize) -&gt; <span class="prelude-ty">Option</span>&lt;Vec&lt;R&gt;&gt; {
+<a href=#236 id=236 data-nosnippet>236</a>    <span class="kw">let </span>qi = q.try_inv()<span class="question-mark">?</span>;
+<a href=#237 id=237 data-nosnippet>237</a>    <span class="kw">let </span>c = q.sub_val(<span class="kw-2">&amp;</span>R::one()).try_inv()<span class="question-mark">?</span>;
+<a href=#238 id=238 data-nosnippet>238</a>    <span class="kw">let </span><span class="kw-2">mut </span>out = Vec::with_capacity(levels);
+<a href=#239 id=239 data-nosnippet>239</a>    <span class="kw">let </span><span class="kw-2">mut </span>x = c;
+<a href=#240 id=240 data-nosnippet>240</a>    <span class="kw">for _ in </span><span class="number">0</span>..levels {
+<a href=#241 id=241 data-nosnippet>241</a>        out.push(x.clone());
+<a href=#242 id=242 data-nosnippet>242</a>        x = x.mul_val(<span class="kw-2">&amp;</span>qi);
+<a href=#243 id=243 data-nosnippet>243</a>    }
+<a href=#244 id=244 data-nosnippet>244</a>    <span class="prelude-val">Some</span>(out)
+<a href=#245 id=245 data-nosnippet>245</a>}
+<a href=#246 id=246 data-nosnippet>246</a>
+<a href=#247 id=247 data-nosnippet>247</a><span class="doccomment">/// `nu_q = hbar_q / 2 = (1 - q^{-1}) / 2`: the quantum-pressure coefficient in the chart where
+<a href=#248 id=248 data-nosnippet>248</a>/// one Reeb step has weight `hbar_q`, so that light crosses one edge per step (`c_q = 1`;
+<a href=#249 id=249 data-nosnippet>249</a>/// owner's card on PR #13091, 2026-12-07). `None` when `q` or `2` is not a unit.
+<a href=#250 id=250 data-nosnippet>250</a></span><span class="kw">pub fn </span>nu_q&lt;R: RingScalar&gt;(q: <span class="kw-2">&amp;</span>R) -&gt; <span class="prelude-ty">Option</span>&lt;R&gt; {
+<a href=#251 id=251 data-nosnippet>251</a>    <span class="kw">let </span>hbar = R::one().sub_val(<span class="kw-2">&amp;</span>q.try_inv()<span class="question-mark">?</span>);
+<a href=#252 id=252 data-nosnippet>252</a>    <span class="prelude-val">Some</span>(hbar.mul_val(<span class="kw-2">&amp;</span>R::from_i64(<span class="number">2</span>).try_inv()<span class="question-mark">?</span>))
+<a href=#253 id=253 data-nosnippet>253</a>}
+<a href=#254 id=254 data-nosnippet>254</a>
+<a href=#255 id=255 data-nosnippet>255</a><span class="attr">#[cfg(test)]
+<a href=#256 id=256 data-nosnippet>256</a></span><span class="kw">mod </span>tests {
+<a href=#257 id=257 data-nosnippet>257</a>    <span class="kw">use super</span>::<span class="kw-2">*</span>;
+<a href=#258 id=258 data-nosnippet>258</a>    <span class="kw">use </span><span class="kw">crate</span>::ZMod;
+<a href=#259 id=259 data-nosnippet>259</a>    <span class="kw">use </span>num_rational::BigRational;
+<a href=#260 id=260 data-nosnippet>260</a>
+<a href=#261 id=261 data-nosnippet>261</a>    <span class="kw">type </span>F = ZMod&lt;<span class="number">65537</span>&gt;;
+<a href=#262 id=262 data-nosnippet>262</a>
+<a href=#263 id=263 data-nosnippet>263</a>    <span class="kw">fn </span>rat(n: i64, d: i64) -&gt; BigRational {
+<a href=#264 id=264 data-nosnippet>264</a>        BigRational::new(n.into(), d.into())
+<a href=#265 id=265 data-nosnippet>265</a>    }
+<a href=#266 id=266 data-nosnippet>266</a>
+<a href=#267 id=267 data-nosnippet>267</a>    <span class="attr">#[test]
+<a href=#268 id=268 data-nosnippet>268</a>    </span><span class="kw">fn </span>sl2_shunt_is_q_inverse_times_square() {
+<a href=#269 id=269 data-nosnippet>269</a>        <span class="kw">let </span>q = F::new(<span class="number">5</span>);
+<a href=#270 id=270 data-nosnippet>270</a>        <span class="kw">let </span>m2 = forced_shunt(<span class="kw-2">&amp;</span>q, <span class="number">1</span>).unwrap();
+<a href=#271 id=271 data-nosnippet>271</a>        <span class="kw">let </span>qm1 = q.sub_val(<span class="kw-2">&amp;</span>F::one());
+<a href=#272 id=272 data-nosnippet>272</a>        <span class="macro">assert_eq!</span>(m2, q.try_inv().unwrap().mul_val(<span class="kw-2">&amp;</span>qm1.mul_val(<span class="kw-2">&amp;</span>qm1)));
+<a href=#273 id=273 data-nosnippet>273</a>        <span class="comment">// Classical limit: the shunt vanishes at q = 1 for every generator.
+<a href=#274 id=274 data-nosnippet>274</a>        </span><span class="kw">for </span>k <span class="kw">in </span><span class="number">0</span>..<span class="number">6 </span>{
+<a href=#275 id=275 data-nosnippet>275</a>            <span class="macro">assert!</span>(forced_shunt(<span class="kw-2">&amp;</span>F::one(), k).unwrap().is_zero());
+<a href=#276 id=276 data-nosnippet>276</a>        }
+<a href=#277 id=277 data-nosnippet>277</a>    }
+<a href=#278 id=278 data-nosnippet>278</a>
+<a href=#279 id=279 data-nosnippet>279</a>    <span class="attr">#[test]
+<a href=#280 id=280 data-nosnippet>280</a>    </span><span class="kw">fn </span>empty_aether_sources_only_at_walls() {
+<a href=#281 id=281 data-nosnippet>281</a>        <span class="comment">// Generator V_k: the quantum dimensions are source-free in the bulk; the walls n &lt; k
+<a href=#282 id=282 data-nosnippet>282</a>        // carry -(k - n)[n + 1]. The cut at the top is a hard wall, so the top k levels carry
+<a href=#283 id=283 data-nosnippet>283</a>        // sources too; they are not looked at here.
+<a href=#284 id=284 data-nosnippet>284</a>        </span><span class="kw">let </span>q = F::new(<span class="number">3</span>);
+<a href=#285 id=285 data-nosnippet>285</a>        <span class="kw">for </span>k <span class="kw">in </span><span class="number">1</span>..<span class="number">5 </span>{
+<a href=#286 id=286 data-nosnippet>286</a>            <span class="kw">let </span>levels = <span class="number">12</span>;
+<a href=#287 id=287 data-nosnippet>287</a>            <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, k, levels, <span class="bool-val">false</span>).unwrap();
+<a href=#288 id=288 data-nosnippet>288</a>            <span class="kw">let </span>d = quantum_dims(<span class="kw-2">&amp;</span>q, levels).unwrap();
+<a href=#289 id=289 data-nosnippet>289</a>            <span class="kw">let </span>s = net.apply(<span class="kw-2">&amp;</span>d);
+<a href=#290 id=290 data-nosnippet>290</a>            <span class="kw">for </span>n <span class="kw">in </span><span class="number">0</span>..levels - k {
+<a href=#291 id=291 data-nosnippet>291</a>                <span class="kw">let </span>want = <span class="kw">if </span>n &lt; k { F::from_i64(-((k - n) <span class="kw">as </span>i64)).mul_val(<span class="kw-2">&amp;</span>d[n]) } <span class="kw">else </span>{ F::zero() };
+<a href=#292 id=292 data-nosnippet>292</a>                <span class="macro">assert_eq!</span>(s[n], want, <span class="string">"k={k} n={n}"</span>);
+<a href=#293 id=293 data-nosnippet>293</a>            }
+<a href=#294 id=294 data-nosnippet>294</a>        }
+<a href=#295 id=295 data-nosnippet>295</a>    }
+<a href=#296 id=296 data-nosnippet>296</a>
+<a href=#297 id=297 data-nosnippet>297</a>    <span class="attr">#[test]
+<a href=#298 id=298 data-nosnippet>298</a>    </span><span class="kw">fn </span>empty_aether_pressure_is_minus_shunt() {
+<a href=#299 id=299 data-nosnippet>299</a>        <span class="comment">// Off the walls the Madelung pressure of empty aether is -m^2 = (k + 1) - [k + 1].
+<a href=#300 id=300 data-nosnippet>300</a>        </span><span class="kw">let </span>q = rat(<span class="number">3</span>, <span class="number">2</span>);
+<a href=#301 id=301 data-nosnippet>301</a>        <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, <span class="number">1</span>, <span class="number">10</span>, <span class="bool-val">false</span>).unwrap();
+<a href=#302 id=302 data-nosnippet>302</a>        <span class="kw">let </span>d = quantum_dims(<span class="kw-2">&amp;</span>q, <span class="number">10</span>).unwrap();
+<a href=#303 id=303 data-nosnippet>303</a>        <span class="kw">let </span>m2 = forced_shunt(<span class="kw-2">&amp;</span>q, <span class="number">1</span>).unwrap();
+<a href=#304 id=304 data-nosnippet>304</a>        <span class="kw">for </span>p <span class="kw">in </span><span class="kw-2">&amp;</span>net.pressure(<span class="kw-2">&amp;</span>d)[<span class="number">1</span>..<span class="number">9</span>] {
+<a href=#305 id=305 data-nosnippet>305</a>            <span class="macro">assert_eq!</span>(p.clone().unwrap(), m2.neg_val());
+<a href=#306 id=306 data-nosnippet>306</a>        }
+<a href=#307 id=307 data-nosnippet>307</a>    }
+<a href=#308 id=308 data-nosnippet>308</a>
+<a href=#309 id=309 data-nosnippet>309</a>    <span class="attr">#[test]
+<a href=#310 id=310 data-nosnippet>310</a>    </span><span class="kw">fn </span>tail_makes_every_cut_agree() {
+<a href=#311 id=311 data-nosnippet>311</a>        <span class="comment">// With the Kron-reduced tail, the vacuum Green function is the same at every cut.
+<a href=#312 id=312 data-nosnippet>312</a>        </span><span class="kw">let </span>q = rat(<span class="number">5</span>, <span class="number">4</span>);
+<a href=#313 id=313 data-nosnippet>313</a>        <span class="kw">for </span>levels <span class="kw">in </span><span class="number">1</span>..<span class="number">9 </span>{
+<a href=#314 id=314 data-nosnippet>314</a>            <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, <span class="number">1</span>, levels, <span class="bool-val">true</span>).unwrap();
+<a href=#315 id=315 data-nosnippet>315</a>            <span class="kw">let </span><span class="kw-2">mut </span>j = <span class="macro">vec!</span>[rat(<span class="number">0</span>, <span class="number">1</span>); levels];
+<a href=#316 id=316 data-nosnippet>316</a>            j[<span class="number">0</span>] = rat(<span class="number">1</span>, <span class="number">1</span>);
+<a href=#317 id=317 data-nosnippet>317</a>            <span class="kw">let </span>p = net.field_sum(<span class="kw-2">&amp;</span>j).unwrap();
+<a href=#318 id=318 data-nosnippet>318</a>            <span class="macro">assert_eq!</span>(p, vacuum_green(<span class="kw-2">&amp;</span>q, levels).unwrap(), <span class="string">"levels={levels}"</span>);
+<a href=#319 id=319 data-nosnippet>319</a>            <span class="macro">assert_eq!</span>(p[<span class="number">0</span>], rat(<span class="number">4</span>, <span class="number">1</span>)); <span class="comment">// 1 / (q - 1)
+<a href=#320 id=320 data-nosnippet>320</a>        </span>}
+<a href=#321 id=321 data-nosnippet>321</a>        <span class="comment">// Without the tail the vacuum value moves with the cut.
+<a href=#322 id=322 data-nosnippet>322</a>        </span><span class="kw">let </span>hard = |l: usize| {
+<a href=#323 id=323 data-nosnippet>323</a>            <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, <span class="number">1</span>, l, <span class="bool-val">false</span>).unwrap();
+<a href=#324 id=324 data-nosnippet>324</a>            <span class="kw">let </span><span class="kw-2">mut </span>j = <span class="macro">vec!</span>[rat(<span class="number">0</span>, <span class="number">1</span>); l];
+<a href=#325 id=325 data-nosnippet>325</a>            j[<span class="number">0</span>] = rat(<span class="number">1</span>, <span class="number">1</span>);
+<a href=#326 id=326 data-nosnippet>326</a>            net.field_sum(<span class="kw-2">&amp;</span>j).unwrap()[<span class="number">0</span>].clone()
+<a href=#327 id=327 data-nosnippet>327</a>        };
+<a href=#328 id=328 data-nosnippet>328</a>        <span class="macro">assert_ne!</span>(hard(<span class="number">3</span>), hard(<span class="number">4</span>));
+<a href=#329 id=329 data-nosnippet>329</a>    }
+<a href=#330 id=330 data-nosnippet>330</a>
+<a href=#331 id=331 data-nosnippet>331</a>    <span class="attr">#[test]
+<a href=#332 id=332 data-nosnippet>332</a>    </span><span class="kw">fn </span>field_sum_pressure_reads_the_configuration() {
+<a href=#333 id=333 data-nosnippet>333</a>        <span class="comment">// Q_A(P) = J_A / P_A - m^2 at every unit site.
+<a href=#334 id=334 data-nosnippet>334</a>        </span><span class="kw">let </span>q = F::new(<span class="number">7</span>);
+<a href=#335 id=335 data-nosnippet>335</a>        <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, <span class="number">1</span>, <span class="number">16</span>, <span class="bool-val">true</span>).unwrap();
+<a href=#336 id=336 data-nosnippet>336</a>        <span class="kw">let </span><span class="kw-2">mut </span>j = <span class="macro">vec!</span>[F::zero(); <span class="number">16</span>];
+<a href=#337 id=337 data-nosnippet>337</a>        j[<span class="number">3</span>] = F::new(<span class="number">2</span>);
+<a href=#338 id=338 data-nosnippet>338</a>        j[<span class="number">9</span>] = F::from_i64(-<span class="number">1</span>);
+<a href=#339 id=339 data-nosnippet>339</a>        <span class="kw">let </span>p = net.field_sum(<span class="kw-2">&amp;</span>j).unwrap();
+<a href=#340 id=340 data-nosnippet>340</a>        <span class="macro">assert_eq!</span>(net.apply(<span class="kw-2">&amp;</span>p), j);
+<a href=#341 id=341 data-nosnippet>341</a>        <span class="kw">for </span>(a, qa) <span class="kw">in </span>net.pressure(<span class="kw-2">&amp;</span>p).into_iter().enumerate() {
+<a href=#342 id=342 data-nosnippet>342</a>            <span class="kw">if let </span>(<span class="prelude-val">Some</span>(qa), <span class="prelude-val">Some</span>(inv)) = (qa, p[a].try_inv()) {
+<a href=#343 id=343 data-nosnippet>343</a>                <span class="comment">// The last vertex carries m^2 + hbar_q (the tail).
+<a href=#344 id=344 data-nosnippet>344</a>                </span><span class="macro">assert_eq!</span>(qa, j[a].mul_val(<span class="kw-2">&amp;</span>inv).sub_val(<span class="kw-2">&amp;</span>net.shunt[a]));
+<a href=#345 id=345 data-nosnippet>345</a>            }
+<a href=#346 id=346 data-nosnippet>346</a>        }
+<a href=#347 id=347 data-nosnippet>347</a>    }
+<a href=#348 id=348 data-nosnippet>348</a>
+<a href=#349 id=349 data-nosnippet>349</a>    <span class="attr">#[test]
+<a href=#350 id=350 data-nosnippet>350</a>    </span><span class="kw">fn </span>kron_observer_sees_the_same_pressure() {
+<a href=#351 id=351 data-nosnippet>351</a>        <span class="kw">let </span>q = rat(<span class="number">3</span>, <span class="number">2</span>);
+<a href=#352 id=352 data-nosnippet>352</a>        <span class="kw">let </span>net = aether(<span class="kw-2">&amp;</span>q, <span class="number">2</span>, <span class="number">9</span>, <span class="bool-val">false</span>).unwrap();
+<a href=#353 id=353 data-nosnippet>353</a>        <span class="kw">let </span>j: Vec&lt;BigRational&gt; = (<span class="number">0</span>..<span class="number">9</span>).map(|i| rat(<span class="kw">if </span>i % <span class="number">3 </span>== <span class="number">0 </span>{ <span class="number">1 </span>} <span class="kw">else </span>{ <span class="number">0 </span>}, <span class="number">1</span>)).collect();
+<a href=#354 id=354 data-nosnippet>354</a>        <span class="kw">let </span>full = net.field_sum(<span class="kw-2">&amp;</span>j).unwrap();
+<a href=#355 id=355 data-nosnippet>355</a>        <span class="kw">for </span>keep <span class="kw">in </span><span class="number">1</span>..<span class="number">9 </span>{
+<a href=#356 id=356 data-nosnippet>356</a>            <span class="kw">let </span>(red, jr) = net.kron_onto(keep, <span class="kw-2">&amp;</span>j).unwrap();
+<a href=#357 id=357 data-nosnippet>357</a>            <span class="macro">assert_eq!</span>(red.field_sum(<span class="kw-2">&amp;</span>jr).unwrap(), full[..keep].to_vec(), <span class="string">"keep={keep}"</span>);
+<a href=#358 id=358 data-nosnippet>358</a>            <span class="macro">assert!</span>(red.mesh.is_symmetric());
+<a href=#359 id=359 data-nosnippet>359</a>        }
+<a href=#360 id=360 data-nosnippet>360</a>    }
+<a href=#361 id=361 data-nosnippet>361</a>
+<a href=#362 id=362 data-nosnippet>362</a>    <span class="attr">#[test]
+<a href=#363 id=363 data-nosnippet>363</a>    </span><span class="kw">fn </span>nu_q_is_half_hbar() {
+<a href=#364 id=364 data-nosnippet>364</a>        <span class="kw">let </span>q = F::new(<span class="number">9</span>);
+<a href=#365 id=365 data-nosnippet>365</a>        <span class="kw">let </span>two = F::new(<span class="number">2</span>);
+<a href=#366 id=366 data-nosnippet>366</a>        <span class="macro">assert_eq!</span>(two.mul_val(<span class="kw-2">&amp;</span>nu_q(<span class="kw-2">&amp;</span>q).unwrap()), F::one().sub_val(<span class="kw-2">&amp;</span>q.try_inv().unwrap()));
+<a href=#367 id=367 data-nosnippet>367</a>        <span class="macro">assert!</span>(nu_q(<span class="kw-2">&amp;</span>ZMod::&lt;<span class="number">12</span>&gt;::new(<span class="number">5</span>)).is_none()); <span class="comment">// 2 is not a unit mod 12
+<a href=#368 id=368 data-nosnippet>368</a>    </span>}
+<a href=#369 id=369 data-nosnippet>369</a>}
+</code></pre></div></section></main></body></html>

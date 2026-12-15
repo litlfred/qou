@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t4r0",
+  "dcterms:title": "Session: alien-calculus/resurgence utility review → binding-kernel Borel workplan",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-12T15:28:21Z",
+  "dcterms:modified": "2026-07-12T21:13:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t4r0--session-alien-calculusresurgence-utility-review-bi.md"
+  },
+  "dcterms:description": ""
+}

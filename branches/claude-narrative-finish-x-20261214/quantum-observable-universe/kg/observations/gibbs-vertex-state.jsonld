@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-gibbs-vertex-state",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:gibbs-vertex-state",
+  "kind": "conjecture",
+  "title": "The vertex state is the Gibbs state of $K$, and the weak vertex sits on two doublet legs",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-one-sided-vertex-normalisation"
+  ],
+  "tags": [
+    "beta-decay",
+    "neutron-mass",
+    "gibbs"
+  ],
+  "leanRef": "qou:QOU.Nuclear.GibbsVertexState.VertexOnExtremalLegs",
+  "text": "gibbs-vertex-state.md",
+  "provenance": "authored"
+}

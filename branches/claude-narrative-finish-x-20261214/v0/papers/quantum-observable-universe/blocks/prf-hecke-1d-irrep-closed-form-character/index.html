@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:hecke-1d-irrep-closed-form-character</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-hecke-1d-irrep-closed-form-character",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:hecke-1d-irrep-closed-form-character",
+  "kind": "proof",
+  "title": "Proof of Universal closed form for 1-d Hecke irrep characters",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character"
+  ],
+  "text": "hecke-1d-irrep-closed-form-character-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-hecke-1d-irrep-closed-form-character/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:hecke-1d-irrep-closed-form-character</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-hecke-1d-irrep-closed-form-character</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:hecke-1d-irrep-closed-form-character">en/quantum-observable-universe/#prf:hecke-1d-irrep-closed-form-character</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of Universal closed form for 1-d Hecke irrep characters.</strong> On a one-dimensional representation every generator acts by the same scalar, and the quadratic relation leaves only two possible scalars. A braid word then acts by the product of the scalars of its letters, so the character depends only on how many letters of each crossing type occur, counted with sign.</p>
+<p>A 1-dimensional irrep <code class="language-math math-inline">V_\lambda</code> of <code class="language-math math-inline">H_n(q)</code> is determined by the
+generator-image scalar <code class="language-math math-inline">\rho_\lambda(\sigma_i) = \lambda_\sigma</code>,
+which by the Iwahori-Hecke relation
+<code class="language-math math-inline">(\sigma_i - q)(\sigma_i + q^{-1}) = 0</code> must satisfy
+<code class="language-math math-inline">\lambda_\sigma \in \{+q,\, -q^{-1}\}</code>.  The two choices give the
+trivial and sign 1-d irreps respectively (per the
+<a href="../../../../../en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition">Hecke branching trace decomposition</a>).</p>
+<p>For a typed braid <code class="language-math math-inline">\beta = c_1 c_2 \cdots c_L</code> with crossings
+<code class="language-math math-inline">c_\ell \in \{\sigma_i,\, \sigma_i^{-1},\, \sigma_i - h/2\}</code>, the
+1-d action is multiplicative:</p>
+<pre><code class="language-math math-display">  \rho_\lambda(\beta) \;=\; \prod_{\ell=1}^{L} \rho_\lambda(c_\ell),</code></pre>
+<p>with the three crossing types contributing:</p>
+<pre><code class="language-math math-display">\begin{aligned}
+  \rho_\lambda(\sigma_i)              &#x26;= \lambda_\sigma, \\
+  \rho_\lambda(\sigma_i^{-1})         &#x26;= \lambda_\sigma^{-1}, \\
+  \rho_\lambda(\sigma_i - \tfrac{h}{2}\mathbf{1})
+                                       &#x26;= \lambda_\sigma - \tfrac{h}{2}.
+\end{aligned}</code></pre>
+<p>Hence</p>
+<pre><code class="language-math math-display">  \rho_\lambda(\beta)
+   \;=\;
+   \lambda_\sigma^{w(\beta)} \cdot
+   \bigl(\lambda_\sigma - \tfrac{h}{2}\bigr)^{m(\beta)} .</code></pre>
+<p>The <code class="language-math math-inline">q</code>-character <code class="language-math math-inline">\chi^\lambda_q(\beta) = \mathrm{tr}_{V_\lambda} \rho_\lambda(\beta) = \rho_\lambda(\beta)</code>
+(trace on 1-d space).  Substituting <code class="language-math math-inline">\lambda_\sigma = +q</code> and using
+<code class="language-math math-inline">q - h/2 = q - (q - q^{-1})/2 = (q + q^{-1})/2 = [2]_q/2</code>:</p>
+<pre><code class="language-math math-display">  \chi^{(n)}_q(\beta) \;=\; q^{w(\beta)} \cdot \bigl(\tfrac{[2]_q}{2}\bigr)^{m(\beta)}.</code></pre>
+<p>Similarly <code class="language-math math-inline">\lambda_\sigma = -q^{-1}</code> gives <code class="language-math math-inline">-q^{-1} - h/2 = -[2]_q/2</code>, so</p>
+<pre><code class="language-math math-display">  \chi^{(1^n)}_q(\beta) \;=\; (-q^{-1})^{w(\beta)} \cdot \bigl(-\tfrac{[2]_q}{2}\bigr)^{m(\beta)}.</code></pre>
+<p>The formulas hold for every <code class="language-math math-inline">n</code> because the generator scalars <code class="language-math math-inline">q</code> and <code class="language-math math-inline">-q^{-1}</code>
+come from the quadratic relation alone, which is the same at every <code class="language-math math-inline">n</code>.</p>
+<h2>Role in the τ_M decomposition</h2>
+<p>The full Markov trace at any <code class="language-math math-inline">n</code> decomposes as</p>
+<pre><code class="language-math math-display">  \mathrm{tr}_M(\beta)
+   \;=\;
+   y_{(n)} \cdot \chi^{(n)}_q(\beta)
+   \;+\;
+   \sum_{\substack{\lambda \vdash n \\ \dim V_\lambda \geq 2}}
+     y_\lambda \cdot \chi^\lambda_q(\beta)
+   \;+\;
+   y_{(1^n)} \cdot \chi^{(1^n)}_q(\beta),</code></pre>
+<p>where the one-dimensional part
+<code class="language-math math-inline">y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}</code> is given in closed form for any <code class="language-math math-inline">n</code> by the formulas above, and the
+<code class="language-math math-inline">\dim \geq 2</code> middle terms require the Hoefsmit seminormal matrix
+characters (per the <a href="../../../../../en/quantum-observable-universe/#prop:hecke-branching-trace-decomposition">Hecke branching trace decomposition</a>).</p>
+<h2>Recursion to higher <code class="language-math math-inline">n</code></h2>
+<p>For <code class="language-math math-inline">n \geq 4</code> the trivial and sign irreps remain 1-dimensional with the
+same generator eigenvalues, so this closed form extends without
+modification to <code class="language-math math-inline">{}^{4}</code>He (<code class="language-math math-inline">H_{12}</code>), <code class="language-math math-inline">{}^{6}</code>Li (<code class="language-math math-inline">H_{18}</code>), and all heavier
+isotopes. The higher-dimensional irreducibles grow in number and size with <code class="language-math math-inline">n</code>,
+but they do not enter the one-dimensional part of <code class="language-math math-inline">\mathrm{tr}_M</code>; what changes
+with <code class="language-math math-inline">n</code> is only the weights <code class="language-math math-inline">y_\lambda</code> and the seminormal matrices of the
+blocks of dimension at least <code class="language-math math-inline">2</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:hecke-1d-irrep-closed-form-character</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of Universal closed form for 1-d Hecke irrep characters</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-hecke-1d-irrep-closed-form-character</dd>
+<dt>text</dt><dd>hecke-1d-irrep-closed-form-character-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

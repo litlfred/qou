@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-lengths.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-22hqkyolyly.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-22hqkyolyly","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-lengths.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-lengths.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/calibration-lengths.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/calibration-lengths&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/calibration-lengths&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9b0ec98347a&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;5979aeca5acc&quot;,
+        &quot;lean_statement&quot;: &quot;4416f34d7ead&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:23:52.313Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;18683f5a55a52dd3cdb90edbd389f43c37be6dbb&quot;,
+      &quot;evidence&quot;: &quot;Each item maps to a conjunct of calibration_lengths_statement (compiles; axioms propext/Classical.choice/Quot.sound only). Item 1 = conjunct 1 (omega, exact iff). Item 2 trace identity = conjunct 2 with t = 2 tr. Item 2 f_beta|tr| = q(q-1) (equivalently L_beta/lambda_C = f_beta) = conjunct 6, f t + 2q(q-1) = 0 times q^2(q^2+1)(q+1)(q^4+1), ring-first, cancellable since the factor is nonzero at real q; |tr| = -tr because the conjunct-2 product is negative for q&gt;1. Item 3 f-1 factor = conjunct 3; f(1)=1 and slope 3/2 in hbar_q = conjunct 4 (q(1-x)=1 encodes x = 1 - q^{-1}; explicit x^2 remainder). Item 4 bar weight = conjunct 5, q^3 g = f times the denominator. Dimensional readings (L_beta, Q_beta, E_0, absolute value, q&gt;1) are definitions/readings and the proof says so in its last paragraph.&quot;,
+      &quot;notes&quot;: &quot;Suggested tightening, not blocking: the statement leaves q&gt;1 implicit in &#39;fixed by CAL-2&#39; (q_0&gt;1); f_beta|tr| = q(q-1) and L_beta&gt;0 fail for 0&lt;q&lt;1 (E_0&lt;0). Adding &#39;(so q &gt; 1)&#39; after &#39;fixed by CAL-2&#39; makes the absolute-value reading explicit. Lean conjuncts 4-6 carry a denominator factor; the narrative may say &#39;wherever the denominators are units&#39;.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6e210af3a2c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;b0c2231a2f5d&quot;,
+        &quot;lean_statement&quot;: &quot;65f86b44082a&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:27:53.919Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3350a75a50968562299acfa213ec6e7bf006cc78&quot;,
+      &quot;severity&quot;: &quot;major&quot;,
+      &quot;evidence&quot;: &quot;calibration-lengths.md item 1: &#39;a monomial ħ^a c^b m_e^d m_π^e is a length exactly when a = 1, b = -1 and d + e = -1; the lengths are λ_C (m_e/m_π)^e&#39;. With d = -1-e the monomial is ħ c^-1 m_e^(-1-e) m_π^e = λ_C (m_π/m_e)^e, not λ_C (m_e/m_π)^e (check e = -1: must give λ̄_π = ħ/(m_π c); the stated formula gives λ_C m_π/m_e). The Lean conjunct (length_exponents_two_masses, CalibrationLengths.lean:148) proves only the exponent iff, so this wrong closed form is a claim of the italic statement that is neither a conjunct nor true as written. Items 2-4 agree with conjuncts (ii)-(vi) under the ring-first encoding (t = 2 tr, f carried with its defining equation, nonvanishing factors, x = ħ_q via q(1-x)=1); compiles, axioms propext/Classical.choice/Quot.sound only.&quot;,
+      &quot;notes&quot;: &quot;Change &#39;(m_e/m_π)^e&#39; to &#39;(m_π/m_e)^e&#39; in calibration-lengths.md item 1, calibration-lengths-proof.md Item 1, and the CalibrationLengths.lean module docstring line 18; optionally add a field-valued conjunct ħ c⁻¹ m_e^(-1-e) m_π^e = (ħ/(m_e c))·(m_π/m_e)^e.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;34f720ecd709&quot;,
+        &quot;lean_statement&quot;: &quot;0f4ae85365aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-3-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:32:38.268Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f35e20c3b078d2b4b2741204d3957080aa93817f&quot;,
+      &quot;evidence&quot;: &quot;HEAD f35e20c3b07. calibration_lengths_statement compiles clean; axioms propext/Classical.choice/Quot.sound only. Item 1 = conjunct 1 (exact omega iff); closed form now lambda_C (m_pi/m_e)^e, which is ħ c^-1 m_e^(-1-e) m_pi^e with d = -1-e (e = -1 gives bar-lambda_pi): correct, a notational rewrite of d+e=-1. Item 2 trace identity = conjunct 2 with t = 2 tr (checked by hand: (q^2+1)(q^2-1)^2 - 2q^4(q^2-1) = -(q^2-1)(q^4+1)). L_beta/lambda_C = m_e c^2/Q_beta = q(q-1)/|tr| by the stated definitions, and f_beta |tr| = q(q-1) is conjunct 6 (f t = -2q(q-1) times the factor q^2(q^2+1)(q+1)(q^4+1), nonzero for q&gt;1), with |tr| = -tr from conjunct 2 under the now explicit q&gt;1. Item 3 factor = conjunct 3 (checked: both sides q^5-q^4+2q^3-q-1), f(1)=1 is conjunct 3 at q=1, slope 3/2 in hbar_q = conjunct 4 (q(1-x)=1, explicit x^2 remainder). Item 4 bar weight = conjunct 5 (q^3 g = f times denominator; checked by hand). The round-2 exponent-sign defect is fixed in statement, proof and Lean docstring.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;9623dc968916&quot;,
+        &quot;lean_statement&quot;: &quot;07fc7d24cd6b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-4-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:35:27.762Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c54b30ddcf53c0d148e943930ccf5b8d59de9677&quot;,
+      &quot;notes&quot;: &quot;Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q&gt;1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q&gt;1/abs only in the reading of item 2, as the proof says.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9b0ec98347a&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;5979aeca5acc&quot;,
+        &quot;lean_statement&quot;: &quot;4416f34d7ead&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:23:52.963Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;18683f5a55a52dd3cdb90edbd389f43c37be6dbb&quot;,
+      &quot;evidence&quot;: &quot;All six conjuncts are non-trivial ring identities or an integer iff proved by omega/linear_combination; no True, no sorry, no axiom.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6e210af3a2c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;b0c2231a2f5d&quot;,
+        &quot;lean_statement&quot;: &quot;65f86b44082a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:27:54.664Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3350a75a50968562299acfa213ec6e7bf006cc78&quot;,
+      &quot;notes&quot;: &quot;calibration_lengths_statement: six genuine conjuncts discharged by omega and explicit linear_combination certificates (trace_zD_delta_short, calTwo_sub_one, calTwo_hbar_form+calTwo_first_order, calTwo_bar, calTwo_mul_trace); no sorry; axioms standard only.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;34f720ecd709&quot;,
+        &quot;lean_statement&quot;: &quot;0f4ae85365aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-3-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:32:38.923Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f35e20c3b078d2b4b2741204d3957080aa93817f&quot;,
+      &quot;evidence&quot;: &quot;Six genuine conjuncts: omega iff and explicit linear_combination certificates; no sorry, no True, standard axioms.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;9623dc968916&quot;,
+        &quot;lean_statement&quot;: &quot;07fc7d24cd6b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-4-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:35:29.226Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c54b30ddcf53c0d148e943930ccf5b8d59de9677&quot;,
+      &quot;notes&quot;: &quot;Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q&gt;1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q&gt;1/abs only in the reading of item 2, as the proof says.&quot;
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9b0ec98347a&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;5979aeca5acc&quot;,
+        &quot;lean_statement&quot;: &quot;4416f34d7ead&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:23:53.608Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;18683f5a55a52dd3cdb90edbd389f43c37be6dbb&quot;,
+      &quot;evidence&quot;: &quot;Hypotheses hq,hh,hz,ht,hf,hg,hx are jointly satisfiable non-degenerately (R = Q(q), qi=1/q, h=q-1/q, z=q^3/(q^2+1), f,g the rational functions, x=1-1/q); conjunct 1 is hypothesis-free; no conclusion follows from inconsistent hypotheses.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6e210af3a2c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;b0c2231a2f5d&quot;,
+        &quot;lean_statement&quot;: &quot;65f86b44082a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:27:55.404Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3350a75a50968562299acfa213ec6e7bf006cc78&quot;,
+      &quot;notes&quot;: &quot;Hypotheses jointly satisfiable (R = ℚ, q = 2, qi = 1/2, h = 3/2, z = 8/5, x = 1/2, f, g the closed forms); conclusions are non-trivial polynomial identities; nonvanishing multiplier factors are nonzero for q &gt; 1.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;34f720ecd709&quot;,
+        &quot;lean_statement&quot;: &quot;0f4ae85365aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-3-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:32:39.670Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f35e20c3b078d2b4b2741204d3957080aa93817f&quot;,
+      &quot;evidence&quot;: &quot;Hypotheses jointly satisfiable non-degenerately: R = Q, q = 2, qi = 1/2, h = 3/2, z = 8/5, t = h^2-2hz, f, g the closed forms, x = 1/2.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;9623dc968916&quot;,
+        &quot;lean_statement&quot;: &quot;07fc7d24cd6b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-4-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:35:30.806Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c54b30ddcf53c0d148e943930ccf5b8d59de9677&quot;,
+      &quot;notes&quot;: &quot;Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q&gt;1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q&gt;1/abs only in the reading of item 2, as the proof says.&quot;
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9b0ec98347a&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;5979aeca5acc&quot;,
+        &quot;lean_statement&quot;: &quot;4416f34d7ead&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:23:54.218Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;18683f5a55a52dd3cdb90edbd389f43c37be6dbb&quot;,
+      &quot;evidence&quot;: &quot;No True / trivial conclusion in calibration_lengths_statement or its cone.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6e210af3a2c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;b0c2231a2f5d&quot;,
+        &quot;lean_statement&quot;: &quot;65f86b44082a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:27:56.125Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3350a75a50968562299acfa213ec6e7bf006cc78&quot;,
+      &quot;notes&quot;: &quot;No True / trivial conclusion in calibration_lengths_statement or its cone.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;34f720ecd709&quot;,
+        &quot;lean_statement&quot;: &quot;0f4ae85365aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-3-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:32:40.432Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f35e20c3b078d2b4b2741204d3957080aa93817f&quot;,
+      &quot;evidence&quot;: &quot;No True or trivially true conclusion in the statement theorem or its cone.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;9623dc968916&quot;,
+        &quot;lean_statement&quot;: &quot;07fc7d24cd6b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-4-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:35:32.357Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c54b30ddcf53c0d148e943930ccf5b8d59de9677&quot;,
+      &quot;notes&quot;: &quot;Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q&gt;1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q&gt;1/abs only in the reading of item 2, as the proof says.&quot;
+    }
+  ],
+  &quot;lean-no-definitional-laundering&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c9b0ec98347a&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;5979aeca5acc&quot;,
+        &quot;lean_statement&quot;: &quot;4416f34d7ead&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:23:54.888Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;18683f5a55a52dd3cdb90edbd389f43c37be6dbb&quot;,
+      &quot;evidence&quot;: &quot;f_beta and g are carried as data with their defining equations as hypotheses (hf, hg), not as definitions that make the claims rfl; every conjunct needs a real linear_combination/omega step.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;a6e210af3a2c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;b0c2231a2f5d&quot;,
+        &quot;lean_statement&quot;: &quot;65f86b44082a&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-2-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:27:56.857Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;3350a75a50968562299acfa213ec6e7bf006cc78&quot;,
+      &quot;notes&quot;: &quot;f is carried as data with its closed-form defining equation, and the theorem proves the independent relation f·t = -2q(q-1) (i.e. f_β|tr| = q(q-1), the definition of L_β/λ_C), the trace identity, the q-1 factor, first order in ħ_q and bar weight: nothing claimed is assumed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;34f720ecd709&quot;,
+        &quot;lean_statement&quot;: &quot;0f4ae85365aa&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-3-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:32:41.201Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f35e20c3b078d2b4b2741204d3957080aa93817f&quot;,
+      &quot;evidence&quot;: &quot;f and g are data with closed-form defining equations; the theorem proves the independent relation f t = -2q(q-1) (the defining property of L_beta/lambda_C), not an assumed one.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;01a8dba2fd5c&quot;,
+        &quot;ts&quot;: &quot;e00e832654e7&quot;,
+        &quot;lean&quot;: &quot;9623dc968916&quot;,
+        &quot;lean_statement&quot;: &quot;07fc7d24cd6b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-4-2026-12-14&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-14T14:35:33.814Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c54b30ddcf53c0d148e943930ccf5b8d59de9677&quot;,
+      &quot;notes&quot;: &quot;Reviewed at c54b30ddcf5; CalibrationLengths.lean compiles clean; #print axioms calibration_lengths_statement = [propext, Classical.choice, Quot.sound]. Items: (1) exponent iff (o), lambda_C (m_pi/m_e)^e is the substitution d=-1-e; (2) q^2(q^2+1)t=-(q^2-1)(q^4+1) with t=2tr, and f.t=-2q(q-1) up to q^2(q^2+1)(q+1)(q^4+1) i.e. f|tr|=q(q-1) for q&gt;1, hence L_beta/lambda_C=f; (3) (f-1)(q+1)(q^4+1)=(q-1)(q^4+2q^2+2q+1) (expanded by hand: both q^5-q^4+2q^3-q-1), f(1)=1 by instantiating q=1, slope via (2f-(2+3x))D=x^2(3x^4-16x^3+30x^2-20x+2) on q(1-x)=1 (checked by hand); (4) (q^3 g - f)(q+1)(q^4+1)=0. Ring-first encodings with f,g as data and q&gt;1/abs only in the reading of item 2, as the proof says.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

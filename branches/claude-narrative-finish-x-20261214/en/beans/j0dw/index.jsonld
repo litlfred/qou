@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "j0dw",
+  "dcterms:title": "Session: prove-skein-finiteness-bound",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-24T00:19:01Z",
+  "dcterms:modified": "2026-06-24T00:19:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/j0dw--session-prove-skein-finiteness-bound.md"
+  },
+  "dcterms:description": ""
+}

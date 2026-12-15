@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-q-normal-perpendicular",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:q-normal-perpendicular",
+  "kind": "proof",
+  "title": "Proof that the q-normal is a quarter turn",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-normal-perpendicular"
+  ],
+  "text": "q-normal-perpendicular-proof.md",
+  "provenance": "authored"
+}

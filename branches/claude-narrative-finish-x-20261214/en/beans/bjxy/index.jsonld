@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "bjxy",
+  "dcterms:title": "Lean: Q_beta_proxy = E0·h·(2−h)/2 over generic [Field R] (§7c) — the D 1/h-scale exact reduction (probe_d_qbeta_h_invariant)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T00:17:39Z",
+  "dcterms:modified": "2026-07-05T02:31:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/bjxy--lean-q-beta-proxy-e0h2h2-over-generic-field-r-7c-t.md"
+  },
+  "dcterms:description": ""
+}

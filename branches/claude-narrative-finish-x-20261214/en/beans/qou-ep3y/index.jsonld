@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ep3y",
+  "dcterms:title": "q-NS statement observations for owner: viscous-term sign, double viscous term, q-heat D, #quantum-pressure id collision",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-11-30T12:16:36Z",
+  "dcterms:modified": "2026-11-30T12:16:36Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qrrb/",
+    "dcterms:identifier": "qou-qrrb",
+    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ep3y--q-ns-statement-observations-for-owner-viscous-term.md"
+  },
+  "dcterms:description": "Sibling of qou-0nqs (nu_q). Audit §4. No edits; owner decision."
+}

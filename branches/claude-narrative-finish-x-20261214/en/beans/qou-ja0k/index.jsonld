@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-ja0k",
+  "dcterms:title": "Scaffold Markov Trace",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-08T14:00:13Z",
+  "dcterms:modified": "2026-10-04T15:24:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ja0k--scaffold-markov-trace.md"
+  },
+  "dcterms:description": "## Reasons for Scrapping\n\nDuplicate of `qou-juz3` (work-plan reorganisation 2026-10-04). Evidence: Scaffold Markov Trace (empty) superseded by MarkovTrace infra beans; EMPTY body\nContent is untouched; only this work item is closed."
+}

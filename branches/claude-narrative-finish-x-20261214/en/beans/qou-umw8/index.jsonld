@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-umw8",
+  "dcterms:title": "Paper formalization: content-block props for no_linear_selection + rogers_szego_even (+ A≥1 nuance in corpus)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T21:14:17Z",
+  "dcterms:modified": "2026-07-14T01:21:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-umw8--paper-formalization-content-block-props-for-no-lin.md"
+  },
+  "dcterms:description": ""
+}

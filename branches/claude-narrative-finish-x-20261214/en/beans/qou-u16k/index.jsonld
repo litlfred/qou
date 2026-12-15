@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u16k",
+  "dcterms:title": "FLAGGED: eigenbasis-structural-lemmas.md:2 attributes an eigenvalue swap to the bar involution; neither half nor the composite produces it (Iwahori-Matsumoto does). Scope (a) - does not test the chi_lambda conjugate identity drawn from it. Author's call. Ref PR #4826.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T21:31:02Z",
+  "dcterms:modified": "2026-08-08T21:47:52Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u16k--flagged-eigenbasis-structural-lemmasmd2-attributes.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cottingham-np-split",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cottingham-np-split",
+  "kind": "proof",
+  "title": "Proof of the diquark squared-charge quadrupole $S_3$ cancellation, $\\mathrm{SU}(6)$ spin--flavour polarization contrast, Pell-hyperbola Euclidean Cottingham reduction, and $O(Q^{-11})$ dipole power counting",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-type-b-higgs-pole-split",
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity.diquark_quadrupole_and_cottingham_type_b_package",
+  "text": "cottingham-np-split-proof.md",
+  "provenance": "authored"
+}

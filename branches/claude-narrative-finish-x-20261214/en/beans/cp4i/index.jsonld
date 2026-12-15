@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "cp4i",
+  "dcterms:title": "4_1 probe: compare proved AJ operator shape (nguyen-tran-2021 / figure_eight_aj_operator.py) vs AW three-term channel form — structural shape test only, gated: read 2026-07-02-1jrh parity constraints first",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T05:48:47Z",
+  "dcterms:modified": "2026-07-03T06:02:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/cp4i--4-1-probe-compare-proved-aj-operator-shape-nguyen.md"
+  },
+  "dcterms:description": ""
+}

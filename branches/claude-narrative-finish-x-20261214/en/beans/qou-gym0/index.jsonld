@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-gym0",
+  "dcterms:title": "Real categorical τ-functor construction (genuine multi-week research; may not close)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T23:14:41Z",
+  "dcterms:modified": "2026-07-18T23:49:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-w1z0/",
+    "dcterms:identifier": "qou-w1z0",
+    "dcterms:title": "Session: stalled-PR triage (4012/4009/4010/4006/3948/3683/3671) + follow-up work beans"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gym0--real-categorical-%CF%84-functor-construction-genuine-m.md"
+  },
+  "dcterms:description": "Attack the real categorical τ-functor (fibre functor) construction — the genuine multi-week research. May not close. This is the honest hard problem behind the wall; distinct from the Hodge-side scaffolding (W1). Open-ended; log progress + negatives per anti-refutation discipline (scope (a)/(b))."
+}

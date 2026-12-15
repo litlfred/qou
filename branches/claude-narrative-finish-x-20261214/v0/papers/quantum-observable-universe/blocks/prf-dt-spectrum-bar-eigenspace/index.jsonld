@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-dt-spectrum-bar-eigenspace",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:dt-spectrum-bar-eigenspace",
+  "kind": "proof",
+  "title": "Proof that the $5_2$ DT-spectrum split is a bar-eigenspace decomposition",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-dt-spectrum-bar-eigenspace",
+    "papers/quantum-observable-universe/blocks/def-bar-involution"
+  ],
+  "cites": [
+    "references/garoufalidis-gu-marino2023peacock",
+    "references/garoufalidis-gu-marino2021"
+  ],
+  "text": "dt-spectrum-bar-eigenspace-proof.md",
+  "provenance": "authored"
+}

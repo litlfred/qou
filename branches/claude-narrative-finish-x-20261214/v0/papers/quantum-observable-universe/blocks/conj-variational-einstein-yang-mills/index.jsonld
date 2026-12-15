@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-variational-einstein-yang-mills",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:variational-einstein-yang-mills",
+  "kind": "conjecture",
+  "title": "Einstein and Yang–Mills equations of the categorical action",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-categorical-action",
+    "papers/quantum-observable-universe/blocks/prop-variational-equations",
+    "papers/quantum-observable-universe/blocks/prop-palatini-trace-reversal",
+    "papers/quantum-observable-universe/blocks/prop-qou-canonical-action"
+  ],
+  "tags": [
+    "variational",
+    "yang-mills",
+    "einstein"
+  ],
+  "text": "variational-einstein-yang-mills.md",
+  "provenance": "authored"
+}

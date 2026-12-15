@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zb3v",
+  "dcterms:title": "Gist §1.2: Formalize crystal Box-Ball soliton cellular automaton deterministic two-soliton phase delay",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-08T14:04:37Z",
+  "dcterms:modified": "2026-12-08T14:04:38Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-o9iw/",
+    "dcterms:identifier": "qou-o9iw",
+    "dcterms:title": "Session: Gist 35e9fe5c41880fc549b66e553a6bc00b triage & relational quantum pressure gradient"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zb3v--gist-12-formalize-crystal-box-ball-soliton-cellula.md"
+  },
+  "dcterms:description": "From Gist `35e9fe5c41880fc549b66e553a6bc00b` §1.2. Formalize the deterministic combinatorial `R`-matrix / tropical carrier Box-Ball System two-soliton scattering phase-shift identity (Takahashi–Satsuma 1990, DOI `10.1143/JPSJ.59.3514`; Hatayama–Kuniba–Okado–Takagi–Yamada 2002, `arXiv:math/0007175`) as an integrable-systems precedent for deterministic resonant collision linger steps without stochastic amplitudes."
+}

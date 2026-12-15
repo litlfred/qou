@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-mass-states-classification",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:mass-states-classification",
+  "kind": "proposition",
+  "title": "States on the $K_0$-valued mass, classified by their forcing axiom",
+  "tags": [
+    "mass-tower",
+    "quantum-group",
+    "markov-trace",
+    "hecke-algebra"
+  ],
+  "leanRef": "qou:QOU.MTower.SuqStates.multiplicative_state_forced",
+  "text": "mass-states-classification.md",
+  "provenance": "authored"
+}

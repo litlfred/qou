@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["bruhat_le"],"struct":["KLContext","Perm","Polynomial"]};

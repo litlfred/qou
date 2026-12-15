@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:crystal-photon-collision-invariant",
+  "kind": "proposition",
+  "title": "A photon collision on a three-site crystal preserves a hidden $q$-tower invariant",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-observation",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/rem-lattice-layout"
+  ],
+  "tags": [
+    "crystal",
+    "photon",
+    "collision",
+    "observation",
+    "resonance",
+    "intent"
+  ],
+  "leanRef": "qou:QOU.Observations.CrystalPhotonCollision.crystal_photon_collision_invariant",
+  "text": "crystal-photon-collision-invariant.md",
+  "provenance": "authored"
+}

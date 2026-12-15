@@ -1,0 +1,291 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-quant-ph-9907009v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:quant-ph/9907009v2  10 Nov 1999\nThe Importance of Quantum Decoherence in Brain Processes\nMax Tegmark\nInstitute for Advanced Study, Olden Lane, Princeton, NJ 08540; max@ias.edu\nDept. of Physics, Univ. of Pennsylvania, Philadelphia, PA 19104\n(Submitted to Phys. Rev. E July 2 1999, accepted October 25)\nBased on a calculation of neural decoherence rates, we ar-\ngue that that the degrees of freedom of the human brain that\nrelate to cognitive processes should be thought of as a classical\nrather than quantum system, i.e., that there is nothing funda-\nmentally wrong with the current classical ap",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "A. Notation\nLet us ﬁrst brieﬂy review the quantum mechanics of\nsubsystems. The state of an arbitrary quantum system\nis described by its density matrix ρ, which left in isolation\nwill evolve in time according to the Schr¨odinger equation\n˙ρ = −i[H, ρ]/¯h.\n(1)\nIt is often useful to view a system as composed of two\nsubsystems, so that some of the degrees of freedom cor-\nrespond to the 1st and the rest to the 2nd. The state of\nsubsystem i is described by the reduced density matrix\nρi obtained by tracing (marginalizing) over the degrees\nof freedom of the other: ρ1 ≡tr 2ρ, ρ2 ≡tr 1ρ. Let us\ndecompos",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "that τdiss/τdec ∼M/m in our example, i.e., that decoher-\nence is much faster than dissipation for macroscopic ob-\njects, and this qualitative result has been shown to hold\nquite generally as well (see [43] and references therein).\nLoosely speaking, this is because each microscopic par-\nticle that scatters oﬀof the subsystem carries away only\na tiny fraction m/M of the total momentum, but essen-\ntially all of the necessary information.\nQUANTUM\nSYSTEM\nNOT \nINDEPENDENT\nSYSTEM\nIMPOSSIBLE\nCLASSICAL\nSYSTEM\n0.1\n1\n1\n0.1\n10\n100\n10\n100\nDissipation time/Decoherence time\nDynamical time/Decoherence time\nFI",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "SUBJECT\nOBJECT\nENVIRONMENT\nHs\nHo\nHe\nHso\nHoe\nHse\nObject \ndecoherence\nSubject\ndecoherence,\nfinalizing \ndecisions\nMeasurement,\nobservation,\n\"wavefuntion \ncollapse\",\nwillful action\n(Always traced over)\n(Always zero entropy)\nFIG. 2. An observer can always decompose the world into three\nsubsystems: the degrees of freedom corresponding to her subjective\nperceptions (the subject), the degrees of freedom being studied (the\nobject), and everything else (the environment). As indicated, the\nsubsystem Hamiltonians Hs, Ho, He and the interaction Hamilto-\nnians Hso, Hoe, Hse can cause qualitatively very diﬀe",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "Na+\nNa+\ndendrites\naxon\ncell body\nmyelin\ninsulation\nfraction f\nnot insulated\nthickness h\nHere\nif\nfiring\nHere\nif not\nfiring\nvoltage\nsensitive\ngate\nlength\nL\naxon\nmembrane\npulse\ndi\nre\nct\nio\nn\ndiameter d\nFIG. 3. Schematic illustration of a neuron (left), a section of\nthe myelinated axon (center) and and a piece of its axon membrane\n(right).\nThe axon is typically insulated (myelinated) with small\nbare patches every 0.5 mm or so (so-called Nodes of Ranvier) where\nthe voltage-sensitive sodium and potassium gates are concentrated\n[51,52]. If the neuron is in a superposition of ﬁring and not ﬁring,\nthen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 6",
+      "pageStart": 6,
+      "pageEnd": 6,
+      "target": "../sections/page-006.md",
+      "narrative": null,
+      "content": "λ =\n2π¯h\n√\n3mkT\n≈0.03 nm\n(7)\nat 310K, way smaller than the the membrane thickness\nh ∼10 nm over which we need to maintain quantum\ncoherence, we are clearly in the |x′ −x| ≫λ limit of\nequation (6). This means that the spatial superposition\nof an ion decays exponentially Λ−1, of order its mean\nfree time between collisions. Since the superposition of\nthe neuron states “resting” and “ﬁring” involves N such\nsuperposed ions, it thus gets destroyed on a timescale\nτ ≡(NΛ)−1.\nLet us now evaluate τ. Coulomb scattering between\ntwo ions of unit charge gives substantial deﬂection angles\n(θ ∼1) with a cross",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 7",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/page-007.md",
+      "narrative": null,
+      "content": "∆x =\n¯h\n2∆p ∼\n¯h\n√\nmkT\n.\n(18)\nSubstituting this into equation (17) and dividing by the\nnumber of ions N, we obtain the decoherence timescale\nτ ∼\na3√\nmkT\nNgq2|r′ −r|.\n(19)\ncaused by a single environment ion a distance a away.\nEach such ion will produce its own suppression factor f,\nso we need to sum the exponent in equation (15) over all\nions. Since the tidal force M ∝a−3 causes the exponent\nto drop as a−6, this sum will generally be dominated by\nthe very closest ion, which will typically be a distance\na ∼n−1/3 away. We are interested in decoherence for\nseparations |r′ −r| = h, the membrane thi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 8",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/page-008.md",
+      "narrative": null,
+      "content": "ﬁring is quenched, we neglected the contribution of other\nabundant ions such as Cl−to η, and and we ignored col-\nlisions with water molecules in the microtubule case.\nSince we were only interested in order-of-magnitude\nestimates, we made a number of crude approximations,\ne.g., for the cross sections. We neglected screening ef-\nfects because the decoherence rates were dominated by\nthe particles closest to the system, i.e., the very same par-\nticles that are responsible for screening the charge from\nmore distant ones.\nTable 1. Decoherence timescales.\nObject\nEnvironment\nτdec\nNeuron\nColliding ion",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 9",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/page-009.md",
+      "narrative": null,
+      "content": "FIG. 4. Time evolution of the 6×6 density matrix for the basis\nstates |¨- ↑⟩, |¨- ↓⟩, | ¨⌣↑⟩, | ¨⌣↓⟩, | ¨\n⌢↑⟩, | ¨⌢↓⟩as the object evolves in\nisolation, then decoheres, then gets observed by the subject. The\nﬁnal result is a statistical mixture of the states | ¨⌣↑⟩and | ¨⌢↓⟩,\nsimple zero-entropy states like the one we started with.\n1. Eﬀect of Ho: constant entropy\nIf the object were to evolve during a time interval t\nwithout interacting with the subject or the environment\n(Hso = Hoe = 0), then according to equation (1) its\nreduced density matrix ρo would evolve into UρoU † with\nthe same entrop",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 10",
+      "pageStart": 10,
+      "pageEnd": 10,
+      "target": "../sections/page-010.md",
+      "narrative": null,
+      "content": "=\n+\nSubject\nevolution\nSubject\ndecohe-\nrence\nHs\n(Snap \ndecision)\n\nHse\n\n2\n1_\n2\n1_\nFIG. 5. Time evolution of the same 6 × 6 density matrix as in\nFigure 4 when the subject evolves in isolation, then decoheres. The\nobject remains in the state |↑⟩the whole time. The ﬁnal result is\na statistical mixture of the two states | ¨⌣↑⟩and | ¨\n⌢↑⟩.\n4. Eﬀect if Hs: the thought process\nSo far, we have focused on the object and discussed\neﬀects of its internal dynamics (Ho) and its interactions\nwith the environment (Hoe) and subject (Hso). Let us\nnow turn to the subject and consider the role played by\nits intern",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 11",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/page-011.md",
+      "narrative": null,
+      "content": "freedom in the total system. It is therefore very fortu-\nnate that we can so often ignore it, considering only those\nlimited aspects of it that aﬀect the subject and object.\nFor the most general H, there can also be an ugly\nirreducible residual term Hsoe ≡H −Hs −Ho −He −\nHso −Hoe −Hse.\nD. Implications for modeling cognitive processes\nFor the neural network community, the implication of\nour result is “business as usual”, i.e., there is no need\nto worry about the fact that current simulations do not\nincorporate eﬀects of quantum coherence. The only rem-\nnant from quantum mechanics is the apparen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 12",
+      "pageStart": 12,
+      "pageEnd": 12,
+      "target": "../sections/page-012.md",
+      "narrative": null,
+      "content": "3. The binding problem\nOne of the motivations for models with quantum co-\nherence in the brain was the so-called binding problem.\nIn the words of James [75,76], “the only realities are the\nseparate molecules, or at most cells. Their aggregation\ninto a ‘brain’ is a ﬁction of popular speech”. James’ con-\ncern, shared by many after him, was that consciousness\ndid not seem to be spatially localized to any one small\npart of the brain, yet subjectively feels like a coherent\nentity. Because of this, Stapp [3] and many others have\nappealed to quantum coherence, arguing that this could\nmake consciousne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 13",
+      "pageStart": 13,
+      "pageEnd": 13,
+      "target": "../sections/page-013.md",
+      "narrative": null,
+      "content": "f(x1, x′\n1, t) ≈\neiφ(x1,x′\n1,t)\nZ\nρ2(x2, x′\n2, t0)e−it(x′\n1−x1)tMx2/¯hd3x2 =\neiφ(x1,x′\n1,t)bp2[M(x′\n1 −x1)t/¯h].\n(A5)\nHere the phase factor\neiφ(x,x′,t) ≡e\ni\n¯h[F·(x′−x)+ 1\n2 x′tMx′−1\n2 xtMx]\n(A6)\nis of no importance for decoherence, since it does not\nsuppress the magnitude |ρ1(x1, x′\n1, t)| of the oﬀ-diagonal\nelements – it merely causes momentum transfer related\nto ﬂuctuation and dissipation.\nIt is the other term\nthat causes decoherence. bp2 is the Fourier transform of\np2(x) ≡ρ2(x, x, t0), the probability distribution for the\nlocation of the environment particle.\n2. Properties of the eﬀect\nLet",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 14",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/page-014.md",
+      "narrative": null,
+      "content": "[1] R. Penrose, The Emperor’s New Mind (Oxford, Oxford\nUniv. Press, 1989).\n[2] R. Penrose, in The Large, the Small and the Human\nMind, ed.\nM. Longair (Cambridge, Cambridge Univ.\nPress, 1997).\n[3] H. P. Stapp, Mind, Matter and Quantum Mechanics\n(Berlin, Springer, 1993).\n[4] D. J. Amit, Modeling Brain Functions (Cambridge, Cam-\nbridge Univ. Press, 1989).\n[5] M. M´ezard, G. Parisi, and M. Virasoro, Spin Glass The-\nory and Beyond (Singapore, World Scientiﬁc, 1993).\n[6] R. L. Harvey, Neural Network Principles (Englewood\nCliﬀs, Prentice Hall, 1994).\n[7] F. H. Eeckman and J. M. Bower, Computation and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-quant-ph-9907009v2/blocks/prose-page-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 15",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/page-015.md",
+      "narrative": null,
+      "content": "at www-physics.lbl.gov/ stapp/stappﬁles.html.\n[64] H. Everett III, Rev. Mod. Phys. 29, 454 (1957).\nH. Everett III, The Many-Worlds Interpretation of Quan-\ntum Mechanics, B. S. DeWitt and N. Graham (Prince-\nton, Princeton Univ. Press, 1986).\n[65] J. A. Wheeler, Rev. Mod. Phys. 29, 463;1957 (1957).\nL. M. Cooper and D. van Vechten, Am. J. Phys 37, 1212\n(1969).\nB. S. DeWitt, Phys. Today 23, 30 (1971).\n[66] M. Lockwood, Mind, Brain and the Quantum (Cam-\nbridge, Blackwell, 1989).\n[67] D. Deutsch The Fabric of Reality (Allen Lane, New York,\n1997).\n[68] D. N. Page A 1995, gr-qc/9507025\n[69] M. J. Dona",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

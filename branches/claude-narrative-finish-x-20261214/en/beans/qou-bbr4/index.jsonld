@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bbr4",
+  "dcterms:title": "Regenerate canonical-isotope shards and index cleanly after Coulomb shape factor (#9699)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-11-27T21:20:51Z",
+  "dcterms:modified": "2026-11-28T11:36:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-myts/",
+    "dcterms:identifier": "qou-myts",
+    "dcterms:title": "EPIC: Improve QOU compute accuracy — error sources and plan of attack (2026-11-27)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bbr4--regenerate-canonical-isotope-shards-and-index-clea.md"
+  },
+  "dcterms:description": "Left out of #9715: a regeneration run in a resource-limited container truncated the index (z_max 118 -> 20) and moved rows at A >= 5. Regenerate on a container that can complete the full run, then verify z_max = 118 before committing.\n\nClosed post-merge: all 119 `Z00..Z118` canonical-isotope shards + index regenerated on proton pin and synced to `qou-mass` vendor in PR #10000."
+}

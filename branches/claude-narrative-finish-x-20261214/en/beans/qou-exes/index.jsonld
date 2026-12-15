@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-exes",
+  "dcterms:title": "Audit 2026-07-25-5two-gk-bridge-attack + ledger row + coordination comment",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T19:18:28Z",
+  "dcterms:modified": "2026-07-25T19:28:37Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-exes--audit-2026-07-25-5two-gk-bridge-attack-ledger-row.md"
+  },
+  "dcterms:description": ""
+}

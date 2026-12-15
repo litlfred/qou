@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sd8y",
+  "dcterms:title": "BUILD: re-base Archimedean.HyperbolicMetric.dH on Mathlib Geometry/Manifold/Riemannian PathELength",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:08:08Z",
+  "dcterms:modified": "2026-11-29T10:24:07Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sd8y--build-re-base-archimedeanhyperbolicmetricdh-on-mat.md"
+  },
+  "dcterms:description": "**BUILD — a method proposal for an already-open gap, not a new gap.**\n\n`QOU/Archimedean/HyperbolicMetric.lean:131` defines\n\n    noncomputable def dH (x y : E) : ℝ≥0∞\n\nas an infimum of path lengths, hand-rolled. The existing bean *\"GAP: hyperbolic dH\nmetric axioms — symmetry, triangle, separation\"* records what is unproved about it.\nThis bean records that **upstream API now exists to prove it against**.\n\n**Mathlib status, measured 2026-09-04 at `f897ebcf72c`:**\n`Mathlib/Geometry/Manifold/Riemannian/{Basic,PathELength}.lean` package exactly the\nconstruction — `class IsRiemannianManifold I M : Prop` is literally *\"the distance is\nthe infimum of lengths of paths\"*, with `ContMDiffRiemannianMetric`,\n`riemannianMetricVectorSpace`, and `EmetricSpace.ofRiemannianMetric`. `PathELength.lean`\ncarries the measurability/integrability plumbing the symmetry and triangle proofs need\n(`MeasureTheory/Function/JacobianOneDim`, `MeasurePreserving` on `Icc`,\n`Measure.Subtype.measureSpace`). Also `Geometry/Manifold/VectorBundle/Riemannian.lean`\nand `Topology/VectorBundle/Riemannian.lean`.\n\n**What Mathlib still does NOT give**, so the gap does not close by import:\n* no Riemannian **volume measure** — this is why `Archimedean/HyperbolicVolumeMeasure.lean`\n  builds `μ_hyp` by hand and must;\n* no curvature (`grep -rln 'curvature' Mathlib/` → 1 hit, `Measure/Doubling.lean`,\n  unrelated);\n* no geodesics as a named object.\n\n**Size: medium.** The value is not the lines saved, it is that the three open metric\naxioms become theorems against an upstream interface instead of hand proofs.\n\n**Do NOT read this as \"the hyperbolic gap is closed.\"** `qou-5gai`'s ℍ³ verdict stands.\nWhat is corrected there is one sentence about ℍ² — see the false-claim bean filed\nalongside this one.\n\nSource: `docs/audits/2026-09-04-mathlib-infrastructure-inventory.md` §B5, §H3.\n\n## 2026-11-17 — Poincaré Hyperbolic Chord Symmetry & Path-Length Reversal (`litlfred/qou#8237`)\n- Formalized `poincareChordSq_symm_and_self` and `path_length_reversal_symmetric` over generic `CommRingOps R` in `folio/quantum-observable-universe/lean/QOU/Foundations/BarConditionHyperbolicSphericalMetric.lean` (wired into `QOU.lean`, `0` `sorry`, `0` warnings, `0` vacuity advisories, commit `62b14488de4f16d02964a9976964f16ed12bcdcd`, PR [https://github.com/litlfred/qou/pull/8237](https://github.com/litlfred/qou/pull/8237)).\n- Kept `status: in-progress` per no-unilateral-closure policy.\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+}

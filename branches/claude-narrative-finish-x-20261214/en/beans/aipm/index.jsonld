@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "aipm",
+  "dcterms:title": "Move extracted commentary to docs/audits/2026-06-28-audit-move-mass-theory.md",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-06-28T23:17:36Z",
+  "dcterms:modified": "2026-07-05T05:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/aipm--move-extracted-commentary-to-docsaudits2026-06-28.md"
+  },
+  "dcterms:description": "> **Resolved 2026-07-05 (swarm 2, PR #3346).** Extracted commentary moved to docs/audits/2026-06-28-audit-move-mass-theory.md."
+}

@@ -1,0 +1,3878 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "ecalle-81-06",
+  "title": "ecalle-81-06",
+  "variant": "pdf",
+  "pages": 287,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction à la deuxième partie.",
+      "number": null,
+      "page": 6,
+      "pageLabel": "251",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction-à-la-deuxième-partie"
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 8 : Le groupe G° et les groupes apparentés.",
+      "number": null,
+      "page": 12,
+      "pageLabel": "257",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-chapitre-8-le-groupe-g-et-les-groupes-apparentés"
+    },
+    {
+      "level": 2,
+      "title": "8a : Introduction. La notion de groupe plein.",
+      "number": null,
+      "page": 12,
+      "pageLabel": "257",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-8a-introduction-la-notion-de-groupe-plein"
+    },
+    {
+      "level": 2,
+      "title": "8b : Le prototype des groupes pleins et la triade G°, G', ...",
+      "number": null,
+      "page": 20,
+      "pageLabel": "265",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-8b-le-prototype-des-groupes-pleins-et-la-triade"
+    },
+    {
+      "level": 2,
+      "title": "8c : Résultats classique s relatifs au groupe maximal ...",
+      "number": null,
+      "page": 27,
+      "pageLabel": "272",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-8c-résultats-classique-s-relatifs-au-groupe-maxi"
+    },
+    {
+      "level": 2,
+      "title": "8d : Résultats classiques relatifs au groupe minimal G°",
+      "number": null,
+      "page": 30,
+      "pageLabel": "275",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "8e : Les ultrarayons et l'intervalle de Lie. [G', ...]",
+      "number": null,
+      "page": 36,
+      "pageLabel": "281",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-8e-les-ultrarayons-et-lintervalle-de-lie-g"
+    },
+    {
+      "level": 2,
+      "title": "8f : La transformation de Borel et l'intervalle critique [G°, G']",
+      "number": null,
+      "page": 55,
+      "pageLabel": "300",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-8f-la-transformation-de-borel-et-lintervalle-cri"
+    },
+    {
+      "level": 2,
+      "title": "8g : Résumé.",
+      "number": null,
+      "page": 61,
+      "pageLabel": "306",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 9 : L'itération continue dans G° et les groupes apparentés. Le phénomène de la résurgence.",
+      "number": null,
+      "page": 63,
+      "pageLabel": "308",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "9a : Introduction. Les quatre équations fondamentales.",
+      "number": null,
+      "page": 63,
+      "pageLabel": "308",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-9a-introduction-les-quatre-équations-fondamental"
+    },
+    {
+      "level": 2,
+      "title": "9b : Itération continue dans les groupes G' et ...",
+      "number": null,
+      "page": 65,
+      "pageLabel": "310",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "9c : Itération continue dans le groupes G°.",
+      "number": null,
+      "page": 76,
+      "pageLabel": "321",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-9c-itération-continue-dans-le-groupes-g"
+    },
+    {
+      "level": 2,
+      "title": "9d : Itération continue dans les groupes apparentés à G°.",
+      "number": null,
+      "page": 83,
+      "pageLabel": "328",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-9d-itération-continue-dans-les-groupes-apparenté"
+    },
+    {
+      "level": 2,
+      "title": "9e : Les équations de résurgence. Formes déployées et formes restreintes.",
+      "number": null,
+      "page": 92,
+      "pageLabel": "337",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-9e-les-équations-de-résurgence-formes-déployées"
+    },
+    {
+      "level": 2,
+      "title": "9f : Le cas général (p, ..., ... quelconques)",
+      "number": null,
+      "page": 101,
+      "pageLabel": "346",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "9g : Résumé.",
+      "number": null,
+      "page": 109,
+      "pageLabel": "354",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 10 : Les algèbres de résurgence réduites.",
+      "number": null,
+      "page": 111,
+      "pageLabel": "356",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-chapitre-10-les-algèbres-de-résurgence-réduites"
+    },
+    {
+      "level": 2,
+      "title": "10a : L'algèbre réduite ...",
+      "number": null,
+      "page": 111,
+      "pageLabel": "356",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-10a-lalgèbre-réduite"
+    },
+    {
+      "level": 2,
+      "title": "10b : Calculs dans l'algèbre réduite.",
+      "number": null,
+      "page": 116,
+      "pageLabel": "361",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-013-10b-calculs-dans-lalgèbre-réduite"
+    },
+    {
+      "level": 2,
+      "title": "10c : Formules de Taylor et décompositions canoniques.",
+      "number": null,
+      "page": 126,
+      "pageLabel": "371",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-014-10c-formules-de-taylor-et-décompositions-canoniq"
+    },
+    {
+      "level": 2,
+      "title": "10d : Décomposition canonique de <f*> et <*f>",
+      "number": null,
+      "page": 133,
+      "pageLabel": "378",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-015-10d-décomposition-canonique-de-f-et-f"
+    },
+    {
+      "level": 2,
+      "title": "10e : Les algèbres réduites ...",
+      "number": null,
+      "page": 135,
+      "pageLabel": "380",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-016-10e-les-algèbres-réduites"
+    },
+    {
+      "level": 2,
+      "title": "10f : Résumé.",
+      "number": null,
+      "page": 138,
+      "pageLabel": "383",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 11 : Le phénomène de l'enrichissement algébrique et les théorèmes d'indépendance.",
+      "number": null,
+      "page": 139,
+      "pageLabel": "384",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-017-chapitre-11-le-phénomène-de-lenrichissement-algé"
+    },
+    {
+      "level": 2,
+      "title": "11a : Enrichissement algébrique des extensions.",
+      "number": null,
+      "page": 139,
+      "pageLabel": "384",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-018-11a-enrichissement-algébrique-des-extensions"
+    },
+    {
+      "level": 2,
+      "title": "11b : Théorèmes d'indépendance faible.",
+      "number": null,
+      "page": 146,
+      "pageLabel": "391",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-019-11b-théorèmes-dindépendance-faible"
+    },
+    {
+      "level": 2,
+      "title": "11c : Théorèmes d'indépendance forte.",
+      "number": null,
+      "page": 152,
+      "pageLabel": "397",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-020-11c-théorèmes-dindépendance-forte"
+    },
+    {
+      "level": 2,
+      "title": "11d : Résumé.",
+      "number": null,
+      "page": 157,
+      "pageLabel": "402",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 12 : L'analyse harmonique sur G° et les groupes apparentés.",
+      "number": null,
+      "page": 158,
+      "pageLabel": "403",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "12a : Introduction. Fonctions centrales et invariants.",
+      "number": null,
+      "page": 158,
+      "pageLabel": "403",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-021-12a-introduction-fonctions-centrales-et-invarian"
+    },
+    {
+      "level": 2,
+      "title": "12b : Analyse harmonique sur ...",
+      "number": null,
+      "page": 159,
+      "pageLabel": "404",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-022-12b-analyse-harmonique-sur"
+    },
+    {
+      "level": 2,
+      "title": "12c Analyse harmonique sur G°.",
+      "number": null,
+      "page": 170,
+      "pageLabel": "415",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "12d : Analyse harmonique sur les groupes apparentés à G°.",
+      "number": null,
+      "page": 178,
+      "pageLabel": "423",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-023-12d-analyse-harmonique-sur-les-groupes-apparenté"
+    },
+    {
+      "level": 2,
+      "title": "12e : Calcul pratique des invariants fondamentaux.",
+      "number": null,
+      "page": 181,
+      "pageLabel": "426",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-024-12e-calcul-pratique-des-invariants-fondamentaux"
+    },
+    {
+      "level": 2,
+      "title": "12f : Le cas général (p, ..., ... quelconques). Analyse harmonique multiple.",
+      "number": null,
+      "page": 189,
+      "pageLabel": "434",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "12g : Représentation de G° et des groupes apparentés dans des Hilberts.",
+      "number": null,
+      "page": 191,
+      "pageLabel": "436",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "12h : Résumé.",
+      "number": null,
+      "page": 194,
+      "pageLabel": "439",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 1,
+      "title": "Chapitre 13 : La synthèse harmonique sur G° et les groupes apparentés.",
+      "number": null,
+      "page": 197,
+      "pageLabel": "442",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "13a : Introduction. Position du problème.",
+      "number": null,
+      "page": 197,
+      "pageLabel": "442",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "13b : Synthèse harmonique sur ....",
+      "number": null,
+      "page": 198,
+      "pageLabel": "443",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-025-13b-synthèse-harmonique-sur"
+    },
+    {
+      "level": 2,
+      "title": "13c : Synthèse harmonique sur G°. Existence et construction.",
+      "number": null,
+      "page": 204,
+      "pageLabel": "449",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "13d : Représentants canoniques. Invariants et coinvariants.",
+      "number": null,
+      "page": 211,
+      "pageLabel": "456",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-026-13d-représentants-canoniques-invariants-et-coinv"
+    },
+    {
+      "level": 2,
+      "title": "13e : Représentants canoniques. Le cas unitaire.",
+      "number": null,
+      "page": 227,
+      "pageLabel": "472",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-027-13e-représentants-canoniques-le-cas-unitaire"
+    },
+    {
+      "level": 2,
+      "title": "13f : Représentants canoniques. Le cas binaire.",
+      "number": null,
+      "page": 231,
+      "pageLabel": "476",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-028-13f-représentants-canoniques-le-cas-binaire"
+    },
+    {
+      "level": 2,
+      "title": "13g : Représentants canoniques. Le cas uniltéral.",
+      "number": null,
+      "page": 247,
+      "pageLabel": "492",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-029-13g-représentants-canoniques-le-cas-uniltéral"
+    },
+    {
+      "level": 2,
+      "title": "13h : Représentants canoniques. Le cas bilatéral.",
+      "number": null,
+      "page": 272,
+      "pageLabel": "517",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-030-13h-représentants-canoniques-le-cas-bilatéral"
+    },
+    {
+      "level": 2,
+      "title": "13i : Synthèse harmonique sur les grouopes apparentés à G°.",
+      "number": null,
+      "page": 280,
+      "pageLabel": "525",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-031-13i-synthèse-harmonique-sur-les-grouopes-apparen"
+    },
+    {
+      "level": 2,
+      "title": "13j : Le cas général (p, ..., ... quelconques). Questions connexes.",
+      "number": null,
+      "page": 281,
+      "pageLabel": "526",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    },
+    {
+      "level": 2,
+      "title": "13k : Résumé.",
+      "number": null,
+      "page": 283,
+      "pageLabel": "528",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": null
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": "251",
+      "words": 535,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "représentants canoniques",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "les fonctions",
+          "heading": false
+        },
+        {
+          "term": "groupes apparentés",
+          "heading": false
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "fonctions resurgentes",
+          "heading": false
+        },
+        {
+          "term": "itération continue",
+          "heading": false
+        },
+        {
+          "term": "fonctions résurgentes",
+          "heading": false
+        }
+      ],
+      "extract": "PUBI --'ICATIONS l\\l i'-THEI\\L~ TIQUES LES FONCT IONS RESURGENTES ( en tr ois part ies ) Jean ECALLE 81 - 06 Tome II : Les fonctions résurgentes appliquée s à l'itération. Université de Paris - Sud Département de Mathématique Bât . 425 9t4os ORSAY France l~UBI~ICATIONS ~li~ THEl\\iIA TIQ {_JE S o-oRSAY LES FONCTIONS RESURGENTES ( en trois parties) Jean ECALLE 81 - 06 ~ II : Les fonctions résurgentes appliquées à 11",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction-à-la-deuxième-partie",
+      "number": null,
+      "title": "Introduction à la deuxième partie.",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 12,
+      "labelStart": "251",
+      "labelEnd": "257",
+      "words": 1168,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les équations",
+          "heading": false
+        },
+        {
+          "term": "des équations",
+          "heading": false
+        },
+        {
+          "term": "qui sont",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "les séries",
+          "heading": false
+        },
+        {
+          "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "synthèse harmonique",
+          "heading": false
+        },
+        {
+          "term": "possèdent des",
+          "heading": false
+        }
+      ],
+      "extract": "Cette Partie II applique la théorie de la résurgence à l'étude du n'o 1.1..? (le groupe de tous les germes de transformations holomorphes groupe tangentes à l'identité et de point fixe donné) ainsi qu'à toute une famille de groupes apparentés. 1. La triade fondamentale Il est commode d'envoyer le point fixe à l'infini.· Les éléments de 0 (G sont alors représentables par des séries de la forme : (II .1) avec (II. 2)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-chapitre-8-le-groupe-g-et-les-groupes-apparentés",
+      "number": null,
+      "title": "Chapitre 8 : Le groupe G° et les groupes apparentés.",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "257",
+      "labelEnd": "257",
+      "words": 6,
+      "summary": null,
+      "keywords": [],
+      "extract": "et les groupes apparentés. Section 8a",
+      "extractCut": false
+    },
+    {
+      "id": "sec-002-8a-introduction-la-notion-de-groupe-plein",
+      "number": null,
+      "title": "8a : Introduction. La notion de groupe plein.",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 20,
+      "labelStart": "257",
+      "labelEnd": "265",
+      "words": 2055,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "groupe plein",
+          "heading": true
+        },
+        {
+          "term": "groupe médian",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "sur les",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "suite des",
+          "heading": false
+        },
+        {
+          "term": "fonctions centrales",
+          "heading": false
+        },
+        {
+          "term": "par suite",
+          "heading": false
+        }
+      ],
+      "extract": "La notion de groupe plein. La partie II de ce travail est consacrée au groupe b 0 , constitué par tous les germes (au point oO) de transformations holomorphes tangentes à l'identité. Nous examinerons aussi toute une série de groupes apparentés à \"' ri: . ID , notamment les groupes '1, Les fonctions résurgentes, construites à la partie I, seront l'outil principal de cette étude. Nous mettrons l'accent sur quatre",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-8b-le-prototype-des-groupes-pleins-et-la-triade",
+      "number": null,
+      "title": "8b : Le prototype des groupes pleins et la triade G°, G', ...",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 27,
+      "labelStart": "265",
+      "labelEnd": "272",
+      "words": 1788,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "groupes pleins",
+          "heading": true
+        },
+        {
+          "term": "des groupes",
+          "heading": true
+        },
+        {
+          "term": "pleins apparentés",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "groupe médian",
+          "heading": false
+        },
+        {
+          "term": "triade",
+          "heading": true
+        },
+        {
+          "term": "tout groupe",
+          "heading": false
+        },
+        {
+          "term": "que des",
+          "heading": false
+        }
+      ],
+      "extract": "des groupes pleins et la triade (/, ~}, (;,~ Le groupe {; 0 , prototype des groupes pleins. r\" Soit U., le groupe des germes (en un point donné) de transformations holomorphes (à une variable) et tangentes à l'identité. Comme point fixe commun à toutes les transformations, il est commode de prendre non pas l'ori- gine O , mais oO , point à l'infini de la sphère de Riemann. (/s'identifie alors à l'ensemble des séries",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-8c-résultats-classique-s-relatifs-au-groupe-maxi",
+      "number": null,
+      "title": "8c : Résultats classique s relatifs au groupe maximal ...",
+      "level": 2,
+      "pageStart": 27,
+      "pageEnd": 36,
+      "labelStart": "272",
+      "labelEnd": "281",
+      "words": 1870,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "continûment itérables",
+          "heading": false
+        },
+        {
+          "term": "fonctions centrales",
+          "heading": false
+        },
+        {
+          "term": "pour tout",
+          "heading": false
+        },
+        {
+          "term": "les trois",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "centrales sur",
+          "heading": false
+        }
+      ],
+      "extract": "relatifs au groupe maximal Voici un bref rappel des principaux énoncés concernant le groupe Pour Plus de détails, se reporter à Th. Inv. Hol., chapitres 1 et 2. Ces résultats, très simples, n'ont d'autre but que de préparer à l'étude des ,(\\ oP groupes pleins non \"triviaux\", c'est-à-dire des sous-groupes stricts de lb ,(' I et, plus encore, des sous groupes stricts de <D Proposition 8cl (Automorphismes et fonctions",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-8e-les-ultrarayons-et-lintervalle-de-lie-g",
+      "number": null,
+      "title": "8e : Les ultrarayons et l'intervalle de Lie. [G', ...]",
+      "level": 2,
+      "pageStart": 36,
+      "pageEnd": 55,
+      "labelStart": "281",
+      "labelEnd": "300",
+      "words": 3130,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "groupes radiaux",
+          "heading": false
+        },
+        {
+          "term": "ultrarayons",
+          "heading": true
+        },
+        {
+          "term": "groupes pleins",
+          "heading": false
+        },
+        {
+          "term": "que nous",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "une suite",
+          "heading": false
+        },
+        {
+          "term": "certaine suite",
+          "heading": false
+        },
+        {
+          "term": "des groupes",
+          "heading": false
+        }
+      ],
+      "extract": "Les ultrarayons et l'intervalle de Lie [d;', (; cP] Cette section est consacrée à la recherche, parmi les groupes pleins apparentés à f> 0 , de ceux qui n'ont que des éléments continûment itérables et que nous qualifierons, pour faire bref, de groupes de Lie. Il se trouve que ce sont exactement les surgroupes pleins de (;' ou, si l'on préfère, [\" •/ \",,,,1 l'intervalle lb \\1,:) • Mais, pour commencer, il est commode",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-8f-la-transformation-de-borel-et-lintervalle-cri",
+      "number": null,
+      "title": "8f : La transformation de Borel et l'intervalle critique [G°, G']",
+      "level": 2,
+      "pageStart": 55,
+      "pageEnd": 63,
+      "labelStart": "300",
+      "labelEnd": "308",
+      "words": 1545,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "l'intervalle critique",
+          "heading": true
+        },
+        {
+          "term": "groupes pleins",
+          "heading": false
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "des groupes",
+          "heading": false
+        },
+        {
+          "term": "intervalle critique",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "les éléments",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        }
+      ],
+      "extract": "de Borel et l'intervalle critique (C) u, Lorsqu'un groupe plein {, n'appartient pas à l'intervalle de Lie [f>' 1 f>QIO] , c'est-à-dire lorsque {; est soit incomparable ~ 4;' soit f\"I ,('O • contenu dans Il,;) , il se comporte en gros comme le groupe Il,:, Autrement. dit, il présente des classes de conjugaison non élémentaires, possède beaucoup d'éléments non itérables, etc ••• Toutefois, ces groupes ont pour",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-9a-introduction-les-quatre-équations-fondamental",
+      "number": null,
+      "title": "9a : Introduction. Les quatre équations fondamentales.",
+      "level": 2,
+      "pageStart": 63,
+      "pageEnd": 76,
+      "labelStart": "308",
+      "labelEnd": "321",
+      "words": 2591,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les quatre",
+          "heading": true
+        },
+        {
+          "term": "quatre équations",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "que tout",
+          "heading": false
+        },
+        {
+          "term": "pour tout",
+          "heading": false
+        },
+        {
+          "term": "sur tout",
+          "heading": false
+        },
+        {
+          "term": "que nous",
+          "heading": false
+        },
+        {
+          "term": "les séries",
+          "heading": false
+        }
+      ],
+      "extract": "Les quatre équations fondamentales. Soit {1; un groupe plein apparenté à ... b 0 et soit /A : d; - J l'algèbre pleine qui lui correspond. On sait que $ et Jl sont respectivement constitués par des séries formelles du type (9al) (9albis) avec des coefficients a-4'- vérifiant une certaine condition tK de croissance à l'infini. On sait aussi que le groupe (; admet une partition eti classes formelles G paramétrées par",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-9c-itération-continue-dans-le-groupes-g",
+      "number": null,
+      "title": "9c : Itération continue dans le groupes G°.",
+      "level": 2,
+      "pageStart": 76,
+      "pageEnd": 83,
+      "labelStart": "321",
+      "labelEnd": "328",
+      "words": 1324,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "continue dans",
+          "heading": true
+        },
+        {
+          "term": "l'axe réel",
+          "heading": false
+        },
+        {
+          "term": "sur l'axe",
+          "heading": false
+        },
+        {
+          "term": "croissance exponentielle",
+          "heading": false
+        },
+        {
+          "term": "réel positif",
+          "heading": false
+        },
+        {
+          "term": "ceci achève",
+          "heading": false
+        },
+        {
+          "term": "fonction résurgente",
+          "heading": false
+        },
+        {
+          "term": "plan complexe",
+          "heading": false
+        }
+      ],
+      "extract": "continue dans le groupe Rappelons que /P. 0 ( 11.:il.) désigne la on trouverait de même et on en déduit aussitôt, entier. sous-algèbre de 11/ ( l1.Jl) formée de toutes les fonctions résurgentes qui sont de croissance au plus exponentielle le long de chaque droite inscrite sur (K et que 6\" ( l I J2) désigne le groupe associé. I',, ) Proposition 9cl (Itération continue dans lb p ~o Soit d appartenant à b et de la",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-9d-itération-continue-dans-les-groupes-apparenté",
+      "number": null,
+      "title": "9d : Itération continue dans les groupes apparentés à G°.",
+      "level": 2,
+      "pageStart": 83,
+      "pageEnd": 92,
+      "labelStart": "328",
+      "labelEnd": "337",
+      "words": 1582,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dans les",
+          "heading": true
+        },
+        {
+          "term": "les groupes",
+          "heading": true
+        },
+        {
+          "term": "continue dans",
+          "heading": true
+        },
+        {
+          "term": "itération continue",
+          "heading": true
+        },
+        {
+          "term": "sur les",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "une majoration",
+          "heading": false
+        },
+        {
+          "term": "les constantes",
+          "heading": false
+        }
+      ],
+      "extract": "continue dans les groupes apparentés à Nous allons, comme d'habitude, considérer séparément les sous-groupes de les surgroupes de d;' et les groupes non comparables à [ I' ', /\\r,t>] Intervalle de Lie Il:> O D'après la proposition Se, tout groupe plein est de Lie. Autrement dit, si J E {;, et ,w- G <L (; contenant .,. 6' E (G et , alors ! ceci règle la question de l'itération continue dans ces groupes. Groupes non",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-9e-les-équations-de-résurgence-formes-déployées",
+      "number": null,
+      "title": "9e : Les équations de résurgence. Formes déployées et formes restreintes.",
+      "level": 2,
+      "pageStart": 92,
+      "pageEnd": 111,
+      "labelStart": "337",
+      "labelEnd": "356",
+      "words": 3780,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les équations",
+          "heading": true
+        },
+        {
+          "term": "les formes",
+          "heading": true
+        },
+        {
+          "term": "formes déployées",
+          "heading": true
+        },
+        {
+          "term": "résurgence",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "les pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "des équations",
+          "heading": false
+        }
+      ],
+      "extract": "de résurgence. Formes déployées et formes restreintes. Soit appartenant au groupe et de la forme (9a5). Nous avons vu à. la section 9b que les solutions des quatre équations fondamentales (9a6), (9a7), (9a8), (9a9) avaient pour transformées de Borel des fonctions résurgentes, ~ définies holomorphes sur la surface â( ::=. 'C. ..:..Jl avec .JL ::::. .. 2.-rr t ~ . Nous allons maintenant montrer que ces mêmes fonctions",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-chapitre-10-les-algèbres-de-résurgence-réduites",
+      "number": null,
+      "title": "Chapitre 10 : Les algèbres de résurgence réduites.",
+      "level": 1,
+      "pageStart": 111,
+      "pageEnd": 111,
+      "labelStart": "356",
+      "labelEnd": "356",
+      "words": 5,
+      "summary": null,
+      "keywords": [],
+      "extract": "de résurgence réduites. Section 10a",
+      "extractCut": false
+    },
+    {
+      "id": "sec-012-10a-lalgèbre-réduite",
+      "number": null,
+      "title": "10a : L'algèbre réduite ...",
+      "level": 2,
+      "pageStart": 111,
+      "pageEnd": 116,
+      "labelStart": "356",
+      "labelEnd": "361",
+      "words": 1073,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "l'algèbre",
+          "heading": true
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "les parties",
+          "heading": false
+        },
+        {
+          "term": "réduite",
+          "heading": true
+        },
+        {
+          "term": "des dérivations",
+          "heading": false
+        },
+        {
+          "term": "tous les",
+          "heading": false
+        },
+        {
+          "term": "sont des",
+          "heading": false
+        },
+        {
+          "term": "des algèbres",
+          "heading": false
+        }
+      ],
+      "extract": "réduite {d (11 fl..} Les équations (9e'f) montrent que, à un facteur scalaire près qui est fonction de la suite ~* l'application à O d'un opéra- teur ~ - /1 /l · w - c..,J\\... . w, donne un résultat qui ne dépend que de la somme · I( w Il ':I c..,, +.. . WA. On doit donc à ce que a* et les trois fonctions résurgentes associées , _appartiennent à des sous- · algèbres assez petites. C'est à ces sous-algèbres",
+      "extractCut": true
+    },
+    {
+      "id": "sec-013-10b-calculs-dans-lalgèbre-réduite",
+      "number": null,
+      "title": "10b : Calculs dans l'algèbre réduite.",
+      "level": 2,
+      "pageStart": 116,
+      "pageEnd": 126,
+      "labelStart": "361",
+      "labelEnd": "371",
+      "words": 1853,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "l'algèbre réduite",
+          "heading": true
+        },
+        {
+          "term": "dans l'algèbre",
+          "heading": true
+        },
+        {
+          "term": "pseudovariables réduites",
+          "heading": false
+        },
+        {
+          "term": "représentations réduites",
+          "heading": false
+        },
+        {
+          "term": "étrangères réduites",
+          "heading": false
+        },
+        {
+          "term": "les pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "des pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "des moules",
+          "heading": false
+        }
+      ],
+      "extract": "dans l'algèbre réduite. Désignons par Qà. ( \\1 Jl.) le quotient de l'algèbre /A. (11 JL) par l'idéal JJ . Comme les éléments cle ~ (11 Jl) opèrent sur l'algèbre réduite ~ (l I Jl) on les appelle dérivations étrangères réduites. Cherchons leur forme générale. Pour tout multiindice ~ trouver. w ' tel que t,./ = w - - et que la classe modulo J) du quotient choix de w1 . Nous la noterons donc sans ordre et non dégénéré,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-014-10c-formules-de-taylor-et-décompositions-canoniq",
+      "number": null,
+      "title": "10c : Formules de Taylor et décompositions canoniques.",
+      "level": 2,
+      "pageStart": 126,
+      "pageEnd": 133,
+      "labelStart": "371",
+      "labelEnd": "378",
+      "words": 1650,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "décompositions canoniques",
+          "heading": true
+        },
+        {
+          "term": "les produits",
+          "heading": false
+        },
+        {
+          "term": "des produits",
+          "heading": false
+        },
+        {
+          "term": "des pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "deux décompositions",
+          "heading": false
+        },
+        {
+          "term": "pseudovariables réduites",
+          "heading": false
+        }
+      ],
+      "extract": "de Taylor et décompositions canoniques. Soit à résoudre un système différentiel étranger pur, c'est-à-dire un système d'équations à inconnue dans l'algèbre de résurgence /ô.. C 11 Jl.) et ne faisant intervenir que les dérivation étrangères /1~ , mais pas la dérivation naturelle. On étudiera un tel système à la section t;b. La méthode générale consiste à résoudre le système différentiel d'abord dans l'algèbre des",
+      "extractCut": true
+    },
+    {
+      "id": "sec-015-10d-décomposition-canonique-de-f-et-f",
+      "number": null,
+      "title": "10d : Décomposition canonique de <f*> et <*f>",
+      "level": 2,
+      "pageStart": 133,
+      "pageEnd": 135,
+      "labelStart": "378",
+      "labelEnd": "380",
+      "words": 449,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les formules",
+          "heading": false
+        },
+        {
+          "term": "des pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "les formes",
+          "heading": false
+        },
+        {
+          "term": "des blocs",
+          "heading": false
+        },
+        {
+          "term": "sur les",
+          "heading": false
+        },
+        {
+          "term": "que sont",
+          "heading": false
+        },
+        {
+          "term": "formes restreintes",
+          "heading": false
+        },
+        {
+          "term": "elles",
+          "heading": false
+        }
+      ],
+      "extract": "canonique de _ < f') !.!:.,. < * J > Revenons au point de départ de ce chapitre, c'est,-à-dire aux solutions des quatre équations fondamentales. Les formes restreintes de ces solutions ont été calculées à la proposition 9e2. Moyennant l'introduction des pseudovariables réduites, elles revêtent une forme encore plus simple. Par exemple, les formes restreintes de ~* et ~g s'écrivent: (lOdl) <t'> - r L A6J z 'E. G, -",
+      "extractCut": true
+    },
+    {
+      "id": "sec-016-10e-les-algèbres-réduites",
+      "number": null,
+      "title": "10e : Les algèbres réduites ...",
+      "level": 2,
+      "pageStart": 135,
+      "pageEnd": 139,
+      "labelStart": "380",
+      "labelEnd": "384",
+      "words": 736,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les algèbres",
+          "heading": true
+        },
+        {
+          "term": "les pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "annulée par",
+          "heading": false
+        },
+        {
+          "term": "réduites",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "les opérateurs",
+          "heading": false
+        },
+        {
+          "term": "engendrée par",
+          "heading": false
+        },
+        {
+          "term": "tout multiindice",
+          "heading": false
+        }
+      ],
+      "extract": "réduites 1/J Cr-, 11) . Examinons brièvement ce qu_i se passe dans le cas général, c'est-à-dire lorsqu'on itère une ... ~ de paramètres f-, IX If quelconques. On a vu à la section 9f que, pour des valeurs données de· ~ et o( , les algèbres de pseudovariables à considérer étaient toutes isomorphes entre elles. Il suffit donc d'étudier la structure réduite dans le cas f = ô , c'est-à-dire sur les algèbres /A { ~ 1 JL)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-017-chapitre-11-le-phénomène-de-lenrichissement-algé",
+      "number": null,
+      "title": "Chapitre 11 : Le phénomène de l'enrichissement algébrique et les théorèmes d'indépendance.",
+      "level": 1,
+      "pageStart": 139,
+      "pageEnd": 139,
+      "labelStart": "384",
+      "labelEnd": "384",
+      "words": 12,
+      "summary": null,
+      "keywords": [],
+      "extract": "11 Le phénomène de l'enrichissement algébrique et les théorèmes d'indépendance. Section lla",
+      "extractCut": false
+    },
+    {
+      "id": "sec-018-11a-enrichissement-algébrique-des-extensions",
+      "number": null,
+      "title": "11a : Enrichissement algébrique des extensions.",
+      "level": 2,
+      "pageStart": 139,
+      "pageEnd": 146,
+      "labelStart": "384",
+      "labelEnd": "391",
+      "words": 1797,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "des extensions",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "lla bis",
+          "heading": false
+        },
+        {
+          "term": "les équations",
+          "heading": false
+        },
+        {
+          "term": "associent les",
+          "heading": false
+        },
+        {
+          "term": "c'est-à-dire les",
+          "heading": false
+        },
+        {
+          "term": "les sous-espaces",
+          "heading": false
+        },
+        {
+          "term": "sur les",
+          "heading": false
+        }
+      ],
+      "extract": "algébrique des extensions. groupe 'fle:in· ('t) Tout au long de ce chapit.re, t désignera un if' i- et d1 inclus dans lb in désignera l'algèbre associée à b = r + /R , que a; agit dans. dl et que (; I fi b . Rappelons que s.ont tous deux consti- tués par des séries formelles aux coéfficients vérifiant une condition de croissance à l'infini. Grâce aux quatre opérations (addition, multiplication, dérivation naturelle,",
+      "extractCut": true
+    },
+    {
+      "id": "sec-019-11b-théorèmes-dindépendance-faible",
+      "number": null,
+      "title": "11b : Théorèmes d'indépendance faible.",
+      "level": 2,
+      "pageStart": 146,
+      "pageEnd": 152,
+      "labelStart": "391",
+      "labelEnd": "397",
+      "words": 1123,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "proposition llb",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "forme restreinte",
+          "heading": false
+        },
+        {
+          "term": "combinant des",
+          "heading": false
+        },
+        {
+          "term": "indépendance des",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "des générateurs",
+          "heading": false
+        },
+        {
+          "term": "des exponentielles",
+          "heading": false
+        }
+      ],
+      "extract": "faible. Les. théorèmes en question font intervenir un nombre fini d'éléments étrangers et disent que ces éléments sont indépendants, c'est-à-dire qu'il n'existe entre eux aucune relation autre que les relations de définition et toutes celles qui en découlent par des manipulations élémentair.es. Commençons par deux exemples(-,() Proposition llbl: (Indépendance des itérées fractionnaires) Toutes les relations",
+      "extractCut": true
+    },
+    {
+      "id": "sec-020-11c-théorèmes-dindépendance-forte",
+      "number": null,
+      "title": "11c : Théorèmes d'indépendance forte.",
+      "level": 2,
+      "pageStart": 152,
+      "pageEnd": 158,
+      "labelStart": "397",
+      "labelEnd": "403",
+      "words": 1253,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "théorèmes d'indépendance",
+          "heading": true
+        },
+        {
+          "term": "d'indépendance forte",
+          "heading": true
+        },
+        {
+          "term": "les générateurs",
+          "heading": false
+        },
+        {
+          "term": "d'indépendance faible",
+          "heading": false
+        },
+        {
+          "term": "des théorèmes",
+          "heading": false
+        },
+        {
+          "term": "d'éléments étrangers",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "des itérées",
+          "heading": false
+        }
+      ],
+      "extract": "forte. Contrairement aux théorèmes d'indépendance faible, les théorèmes d'indépendance forte font intervenir des passages à la limite (relativement à la topologie naturelle des extensions). Ils disent en gros qu'un élément étranger ne peut pas, sauf cas triviaux. être approché indéfiniment au moyen de combinaisons d'éléments étrangers donnés. Pour simplifier, supposons toujours que les éléments étrangers en question",
+      "extractCut": true
+    },
+    {
+      "id": "sec-021-12a-introduction-fonctions-centrales-et-invarian",
+      "number": null,
+      "title": "12a : Introduction. Fonctions centrales et invariants.",
+      "level": 2,
+      "pageStart": 158,
+      "pageEnd": 159,
+      "labelStart": "403",
+      "labelEnd": "404",
+      "words": 275,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "fonctions centrales",
+          "heading": true
+        },
+        {
+          "term": "les fonctions",
+          "heading": false
+        },
+        {
+          "term": "les invariants",
+          "heading": false
+        },
+        {
+          "term": "des",
+          "heading": false
+        },
+        {
+          "term": "complets",
+          "heading": false
+        },
+        {
+          "term": "que",
+          "heading": false
+        },
+        {
+          "term": "c'est-à-dire",
+          "heading": false
+        },
+        {
+          "term": "passe",
+          "heading": false
+        }
+      ],
+      "extract": "Fonctions centrales et invariants •. Ce chapitre étudie les fonctions centrales sur les groupes de croissance, c'est-à-dire les applications A de (; 0 dans ( telles que (12al) A CS) En fait, on est obligé de considérer aussi des fonctions \"presque centrales 11 , c'est-à-dire des A qui vérifient (12al) lorsque t1 ( R..) > r,(g) • Pour faire bref, on qualifiera ces fonctions-là d'invariants sur t. Les invariants sont",
+      "extractCut": true
+    },
+    {
+      "id": "sec-022-12b-analyse-harmonique-sur",
+      "number": null,
+      "title": "12b : Analyse harmonique sur ...",
+      "level": 2,
+      "pageStart": 159,
+      "pageEnd": 179,
+      "labelStart": "404",
+      "labelEnd": "424",
+      "words": 4271,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "harmonique sur",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "analyse harmonique",
+          "heading": true
+        },
+        {
+          "term": "fonction des",
+          "heading": false
+        },
+        {
+          "term": "les opérateurs",
+          "heading": false
+        },
+        {
+          "term": "une fonction",
+          "heading": false
+        },
+        {
+          "term": "est une",
+          "heading": false
+        }
+      ],
+      "extract": "harmonique sur le groupe b 1- Soit 8 un élément de (l:; de la forme (9a5). On a vu que l'équation (9a8) admettait une solution unique g>I et que celle-ci appartenait à 1 1 algèbre /A ( 1 r9l) de Borel r = Œ, l* se • Cela signifie en particulier que la transformée ~ ot =- (f, .:_ Jl prolonge à toute la surface et admet en chaque point de ramification de la forme (12bl) g~(P) - 'f'Q ( P) + 21ti. avec • Aa. + i-41 .",
+      "extractCut": true
+    },
+    {
+      "id": "sec-023-12d-analyse-harmonique-sur-les-groupes-apparenté",
+      "number": null,
+      "title": "12d : Analyse harmonique sur les groupes apparentés à G°.",
+      "level": 2,
+      "pageStart": 179,
+      "pageEnd": 181,
+      "labelStart": "424",
+      "labelEnd": "426",
+      "words": 633,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sur les",
+          "heading": true
+        },
+        {
+          "term": "les groupes",
+          "heading": true
+        },
+        {
+          "term": "l'intervalle critique",
+          "heading": false
+        },
+        {
+          "term": "pour l'intervalle",
+          "heading": false
+        },
+        {
+          "term": "les trois",
+          "heading": false
+        },
+        {
+          "term": "groupe régulier",
+          "heading": false
+        },
+        {
+          "term": "pour établir",
+          "heading": false
+        },
+        {
+          "term": "holomorphe sur",
+          "heading": false
+        }
+      ],
+      "extract": "harmonique sur les groupes de l'intervalle critique) r/...) Soit l K~ ~ une suite surlinéaire vérifiant (8fl3) et soit f((~ défini comme en (8f7). Alors, si S de la forme (9a5) appartient au groupe à bord f (I(._) , les invariants scalaires ,4: lS) et /( (J) qui lui sont associés vérifient : (12dl) ~~ et si 3 appartient (12d2) ± 1/iwJ t A eu / K(lwl) l · au groupe radial ½ tll:iJ ¾ KC1w1J <. CID b((K~)) , ils",
+      "extractCut": true
+    },
+    {
+      "id": "sec-024-12e-calcul-pratique-des-invariants-fondamentaux",
+      "number": null,
+      "title": "12e : Calcul pratique des invariants fondamentaux.",
+      "level": 2,
+      "pageStart": 181,
+      "pageEnd": 198,
+      "labelStart": "426",
+      "labelEnd": "443",
+      "words": 3773,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "des invariants",
+          "heading": true
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "fonction des",
+          "heading": false
+        },
+        {
+          "term": "les formules",
+          "heading": false
+        },
+        {
+          "term": "les opérateurs",
+          "heading": false
+        },
+        {
+          "term": "les séries",
+          "heading": false
+        },
+        {
+          "term": "que dans",
+          "heading": false
+        }
+      ],
+      "extract": "des invariants fondamentaux. Partons comme d'habitude d'une 8 de la forme (9a5) et posons -1 e o t: Q 'I\\. Les invariants scalaires comme limites dans les modèles additifs ou de Poincaré. Dans le des résidus, aux Plus exactement, (12el) • avec w = q modèle points pour è additif, les invariants A~ CS} apparaissent comme Q~ d°Ot , de la fonctions résurgente g*. voisin de Q , on a : 1..n.i. + régulières au point Q •",
+      "extractCut": true
+    },
+    {
+      "id": "sec-025-13b-synthèse-harmonique-sur",
+      "number": null,
+      "title": "13b : Synthèse harmonique sur ....",
+      "level": 2,
+      "pageStart": 198,
+      "pageEnd": 211,
+      "labelStart": "443",
+      "labelEnd": "456",
+      "words": 2863,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les itérateurs",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "les valeurs",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "itérateurs sectoriels",
+          "heading": false
+        },
+        {
+          "term": "pour couple",
+          "heading": false
+        },
+        {
+          "term": "les formules",
+          "heading": false
+        },
+        {
+          "term": "pour tout",
+          "heading": false
+        }
+      ],
+      "extract": "harmonique dans Rappelons que le groupe ,- ({; est formé de toutes les séries ~ (t) = =l-( l + L. A\"' .:f\"') d \"';:,., 1 _, '!~ ?I. 10.\"'t -.::.> 0 pour lesquelles quand $. ➔(X) et que c'est le plus grand groupe radial de l'intervalle critique. Raisonnons sur des éléments de \"'- lb de la forme-type (9a5). Si on passe au modèle additif, g est de la forme , où sont des diracs et } une fonction entière libre de croître",
+      "extractCut": true
+    },
+    {
+      "id": "sec-026-13d-représentants-canoniques-invariants-et-coinv",
+      "number": null,
+      "title": "13d : Représentants canoniques. Invariants et coinvariants.",
+      "level": 2,
+      "pageStart": 211,
+      "pageEnd": 227,
+      "labelStart": "456",
+      "labelEnd": "472",
+      "words": 3056,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "les itérateurs",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "les cas",
+          "heading": false
+        },
+        {
+          "term": "sur les",
+          "heading": false
+        },
+        {
+          "term": "les séries",
+          "heading": false
+        },
+        {
+          "term": "les équations",
+          "heading": false
+        },
+        {
+          "term": "les verticales",
+          "heading": false
+        }
+      ],
+      "extract": "canoniques. Invariants et coinvariants. Nous avons vu à la section précédente que la synthèse harmonique l' () ' était toujours possible sur \\b au.trement dit qu'il y avait correspondance biunivoque entre les classes de conjugaison de ([; 0 (*) et les couples de germes périodiques définis à une (~~) translation près. Pour construire des représentants canoniques des diverses classes de conjugaison de «; 0 , il est",
+      "extractCut": true
+    },
+    {
+      "id": "sec-027-13e-représentants-canoniques-le-cas-unitaire",
+      "number": null,
+      "title": "13e : Représentants canoniques. Le cas unitaire.",
+      "level": 2,
+      "pageStart": 227,
+      "pageEnd": 231,
+      "labelStart": "472",
+      "labelEnd": "476",
+      "words": 808,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cas unitaire",
+          "heading": true
+        },
+        {
+          "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "que pour",
+          "heading": false
+        },
+        {
+          "term": "les fonctions",
+          "heading": false
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "pour tout",
+          "heading": false
+        },
+        {
+          "term": "tous les",
+          "heading": false
+        },
+        {
+          "term": "ainsi que",
+          "heading": false
+        }
+      ],
+      "extract": "canoniques : le cas unitaire. Il s'agit du cas le plus simple, celui où tous les invariants Alv et tous les coinvariants 8~ sont nuls, sauf pour une valeur donnée 'X. de l'indice. En se rapportant aux relations (13dl6) - (13dl7) et compte tenu du caractère alterné des moules V• et v· , on voit que dans le cas unitaire (13el) Supposons pour fixer les idées que 'X,. E-n+ , CI est-à-dire que -x.:2.nl1L avec 'h.. (:;",
+      "extractCut": true
+    },
+    {
+      "id": "sec-028-13f-représentants-canoniques-le-cas-binaire",
+      "number": null,
+      "title": "13f : Représentants canoniques. Le cas binaire.",
+      "level": 2,
+      "pageStart": 231,
+      "pageEnd": 247,
+      "labelStart": "476",
+      "labelEnd": "492",
+      "words": 3009,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cas binaire",
+          "heading": true
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "les blocs",
+          "heading": false
+        },
+        {
+          "term": "les équations",
+          "heading": false
+        },
+        {
+          "term": "les modèles",
+          "heading": false
+        },
+        {
+          "term": "tous les",
+          "heading": false
+        },
+        {
+          "term": "par rapport",
+          "heading": false
+        },
+        {
+          "term": "toutes les",
+          "heading": false
+        }
+      ],
+      "extract": "canoniques : le cas binaire. Il s'agit du cas où tous les invariants Aw et tous les coinvariants Bi., sont nuls, sauf pour w ::: ±x , ,:.. étant fixé dans Jt*. Mais il faut d'abord montrer que cette définition a un sens, autrement dit qu'on a l'équi- valence (13fl) 0 ô Supposons par exemple que r.,_, f. ±x. et calculons les B\"' • . grâce à la formule (13dl6). Vu l'alternance du moule V , cette formule s'écrit(*)",
+      "extractCut": true
+    },
+    {
+      "id": "sec-029-13g-représentants-canoniques-le-cas-uniltéral",
+      "number": null,
+      "title": "13g : Représentants canoniques. Le cas uniltéral.",
+      "level": 2,
+      "pageStart": 247,
+      "pageEnd": 272,
+      "labelStart": "492",
+      "labelEnd": "517",
+      "words": 4791,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "les flêches",
+          "heading": false
+        },
+        {
+          "term": "deux flêches",
+          "heading": false
+        },
+        {
+          "term": "pour les",
+          "heading": false
+        },
+        {
+          "term": "conservent toujours",
+          "heading": false
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "conservent pas",
+          "heading": false
+        },
+        {
+          "term": "pour des",
+          "heading": false
+        },
+        {
+          "term": "est convergente",
+          "heading": false
+        }
+      ],
+      "extract": "canoniques le cas unilatéral. Eléments semi-itérables. l'o Dans cette section, nous travaillons toujours sur des élements de (b de la forme-type g (t) = ë + 1 + fr l \"i;_ ,.) , mais nous supposons en outre que les invariants At.u I A~ I A~ associés à fréquence w appartient à l'une des deux moitiés de j sont nuls quand la .fL , à savoir JL+ = 2:n<. JN* ou 1t :::: -2.:n L IN >t • Nous dirons pour faire bref que ces",
+      "extractCut": true
+    },
+    {
+      "id": "sec-030-13h-représentants-canoniques-le-cas-bilatéral",
+      "number": null,
+      "title": "13h : Représentants canoniques. Le cas bilatéral.",
+      "level": 2,
+      "pageStart": 272,
+      "pageEnd": 280,
+      "labelStart": "517",
+      "labelEnd": "525",
+      "words": 1941,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cas bilatéral",
+          "heading": true
+        },
+        {
+          "term": "les flêches",
+          "heading": false
+        },
+        {
+          "term": "recouvrement sur",
+          "heading": false
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "par les",
+          "heading": false
+        },
+        {
+          "term": "moyennant une",
+          "heading": false
+        },
+        {
+          "term": "une représentation",
+          "heading": false
+        },
+        {
+          "term": "les formules",
+          "heading": false
+        }
+      ],
+      "extract": "canoniques le cas bilatéral. Il s'agit de la situation la plus générale, où l'on n'impose à nt- et TT- aucune autre condition que de converger, respectivement \"en bas\" et nen haue 1 • Nous nous bornerons à décrire l'allure générale des résultats, car leur justification détaillée nous entraînerait beaucoup trop loin. Au lieu du diagramme (13g ) de la section précédente, il convient d'envisager ici le diagramme (",
+      "extractCut": true
+    },
+    {
+      "id": "sec-031-13i-synthèse-harmonique-sur-les-grouopes-apparen",
+      "number": null,
+      "title": "13i : Synthèse harmonique sur les grouopes apparentés à G°.",
+      "level": 2,
+      "pageStart": 280,
+      "pageEnd": 287,
+      "labelStart": "525",
+      "labelEnd": null,
+      "words": 1598,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "sur les",
+          "heading": true
+        },
+        {
+          "term": "harmonique sur",
+          "heading": true
+        },
+        {
+          "term": "que les",
+          "heading": false
+        },
+        {
+          "term": "dans les",
+          "heading": false
+        },
+        {
+          "term": "synthèse",
+          "heading": true
+        },
+        {
+          "term": "les groupes",
+          "heading": false
+        },
+        {
+          "term": "des pseudovariables",
+          "heading": false
+        },
+        {
+          "term": "des représentants",
+          "heading": false
+        }
+      ],
+      "extract": "harmonique sur les groupes apparentes à \\D Puisque nous ne savons pas construire explicitement de systèmes complets et libres d'invariants sur les groupes f, à cheval sur le groupe médian lb q:: G et G p G et puisque les groupes de 1' intervalle de Lie [(1; 1 1 (;,o0j ne possèdent que les trois invariants élémentaires '(t-,c<,J , le problème de la synthèse harmonique ne se pose que pour les groupes de l'inter- valle",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "que les",
+      "heading": false
+    },
+    {
+      "term": "pour les",
+      "heading": false
+    },
+    {
+      "term": "dans les",
+      "heading": true
+    },
+    {
+      "term": "par les",
+      "heading": false
+    },
+    {
+      "term": "les sont",
+      "heading": false
+    },
+    {
+      "term": "que des",
+      "heading": false
+    },
+    {
+      "term": "sur les",
+      "heading": true
+    },
+    {
+      "term": "est que",
+      "heading": false
+    },
+    {
+      "term": "avec les",
+      "heading": false
+    },
+    {
+      "term": "les cas",
+      "heading": false
+    },
+    {
+      "term": "comme les",
+      "heading": false
+    },
+    {
+      "term": "qui dans",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": "248",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "249",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "250",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "251",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "252",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "253",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "254",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "255",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "256",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "257",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "258",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "259",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "260",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "261",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 17,
+      "label": "262",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 18,
+      "label": "263",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 19,
+      "label": "264",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 20,
+      "label": "265",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 21,
+      "label": "266",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 22,
+      "label": "267",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 23,
+      "label": "268",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 24,
+      "label": "269",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 25,
+      "label": "270",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 26,
+      "label": "271",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 27,
+      "label": "272",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 28,
+      "label": "273",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 29,
+      "label": "274",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 30,
+      "label": "275",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 31,
+      "label": "276",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 32,
+      "label": "277",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 33,
+      "label": "278",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 34,
+      "label": "279",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 35,
+      "label": "280",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 36,
+      "label": "281",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 37,
+      "label": "282",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 38,
+      "label": "283",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 39,
+      "label": "284",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 40,
+      "label": "285",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 41,
+      "label": "286",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 42,
+      "label": "287",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 43,
+      "label": "288",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 44,
+      "label": "289",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 45,
+      "label": "290",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 46,
+      "label": "291",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 47,
+      "label": "292",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 48,
+      "label": "293",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 49,
+      "label": "294",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 50,
+      "label": "295",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 51,
+      "label": "296",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 52,
+      "label": "297",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 53,
+      "label": "298",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 54,
+      "label": "299",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 55,
+      "label": "300",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 56,
+      "label": "301",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 57,
+      "label": "302",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 58,
+      "label": "303",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 59,
+      "label": "304",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 60,
+      "label": "305",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 61,
+      "label": "306",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 62,
+      "label": "307",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 63,
+      "label": "308",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 64,
+      "label": "309",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 65,
+      "label": "310",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 66,
+      "label": "311",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 67,
+      "label": "312",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 68,
+      "label": "313",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 69,
+      "label": "314",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 70,
+      "label": "315",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 71,
+      "label": "316",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 72,
+      "label": "317",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 73,
+      "label": "318",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 74,
+      "label": "319",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 75,
+      "label": "320",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 76,
+      "label": "321",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 77,
+      "label": "322",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 78,
+      "label": "323",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 79,
+      "label": "324",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 80,
+      "label": "325",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 81,
+      "label": "326",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 82,
+      "label": "327",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 83,
+      "label": "328",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 84,
+      "label": "329",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 85,
+      "label": "330",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 86,
+      "label": "331",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 87,
+      "label": "332",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 88,
+      "label": "333",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 89,
+      "label": "334",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 90,
+      "label": "335",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 91,
+      "label": "336",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 92,
+      "label": "337",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 93,
+      "label": "338",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 94,
+      "label": "339",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 95,
+      "label": "340",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 96,
+      "label": "341",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 97,
+      "label": "342",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 98,
+      "label": "343",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 99,
+      "label": "344",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 100,
+      "label": "345",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 101,
+      "label": "346",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 102,
+      "label": "347",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 103,
+      "label": "348",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 104,
+      "label": "349",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 105,
+      "label": "350",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 106,
+      "label": "351",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 107,
+      "label": "352",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 108,
+      "label": "353",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 109,
+      "label": "354",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 110,
+      "label": "355",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 111,
+      "label": "356",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 112,
+      "label": "357",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 113,
+      "label": "358",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 114,
+      "label": "359",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 115,
+      "label": "360",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 116,
+      "label": "361",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 117,
+      "label": "362",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 118,
+      "label": "363",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 119,
+      "label": "364",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 120,
+      "label": "365",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 121,
+      "label": "366",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 122,
+      "label": "367",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 123,
+      "label": "368",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 124,
+      "label": "369",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 125,
+      "label": "370",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 126,
+      "label": "371",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 127,
+      "label": "372",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 128,
+      "label": "373",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 129,
+      "label": "374",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 130,
+      "label": "375",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 131,
+      "label": "376",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 132,
+      "label": "377",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 133,
+      "label": "378",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 134,
+      "label": "379",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 135,
+      "label": "380",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 136,
+      "label": "381",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 137,
+      "label": "382",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 138,
+      "label": "383",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 139,
+      "label": "384",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 140,
+      "label": "385",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 141,
+      "label": "386",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 142,
+      "label": "387",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 143,
+      "label": "388",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 144,
+      "label": "389",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 145,
+      "label": "390",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 146,
+      "label": "391",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 147,
+      "label": "392",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 148,
+      "label": "393",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 149,
+      "label": "394",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 150,
+      "label": "395",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 151,
+      "label": "396",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 152,
+      "label": "397",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 153,
+      "label": "398",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 154,
+      "label": "399",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 155,
+      "label": "400",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 156,
+      "label": "401",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 157,
+      "label": "402",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 158,
+      "label": "403",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 159,
+      "label": "404",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 160,
+      "label": "405",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 161,
+      "label": "406",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 162,
+      "label": "407",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 163,
+      "label": "408",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 164,
+      "label": "409",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 165,
+      "label": "410",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 166,
+      "label": "411",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 167,
+      "label": "412",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 168,
+      "label": "413",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 169,
+      "label": "414",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 170,
+      "label": "415",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 171,
+      "label": "416",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 172,
+      "label": "417",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 173,
+      "label": "418",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 174,
+      "label": "419",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 175,
+      "label": "420",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 176,
+      "label": "421",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 177,
+      "label": "422",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 178,
+      "label": "423",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 179,
+      "label": "424",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 180,
+      "label": "425",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 181,
+      "label": "426",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 182,
+      "label": "427",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 183,
+      "label": "428",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 184,
+      "label": "429",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 185,
+      "label": "430",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 186,
+      "label": "431",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 187,
+      "label": "432",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 188,
+      "label": "433",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 189,
+      "label": "434",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 190,
+      "label": "435",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 191,
+      "label": "436",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 192,
+      "label": "437",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 193,
+      "label": "438",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 194,
+      "label": "439",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 195,
+      "label": "440",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 196,
+      "label": "441",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 197,
+      "label": "442",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 198,
+      "label": "443",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 199,
+      "label": "444",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 200,
+      "label": "445",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 201,
+      "label": "446",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 202,
+      "label": "447",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 203,
+      "label": "448",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 204,
+      "label": "449",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 205,
+      "label": "450",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 206,
+      "label": "451",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 207,
+      "label": "452",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 208,
+      "label": "453",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 209,
+      "label": "454",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 210,
+      "label": "455",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 211,
+      "label": "456",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 212,
+      "label": "457",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 213,
+      "label": "458",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 214,
+      "label": "459",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 215,
+      "label": "460",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 216,
+      "label": "461",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 217,
+      "label": "462",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 218,
+      "label": "463",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 219,
+      "label": "464",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 220,
+      "label": "465",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 221,
+      "label": "466",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 222,
+      "label": "467",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 223,
+      "label": "468",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 224,
+      "label": "469",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 225,
+      "label": "470",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 226,
+      "label": "471",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 227,
+      "label": "472",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 228,
+      "label": "473",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 229,
+      "label": "474",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 230,
+      "label": "475",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 231,
+      "label": "476",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 232,
+      "label": "477",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 233,
+      "label": "478",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 234,
+      "label": "479",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 235,
+      "label": "480",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 236,
+      "label": "481",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 237,
+      "label": "482",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 238,
+      "label": "483",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 239,
+      "label": "484",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 240,
+      "label": "485",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 241,
+      "label": "486",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 242,
+      "label": "487",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 243,
+      "label": "488",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 244,
+      "label": "489",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 245,
+      "label": "490",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 246,
+      "label": "491",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 247,
+      "label": "492",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 248,
+      "label": "493",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 249,
+      "label": "494",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 250,
+      "label": "495",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 251,
+      "label": "496",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 252,
+      "label": "497",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 253,
+      "label": "498",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 254,
+      "label": "499",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 255,
+      "label": "500",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 256,
+      "label": "501",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 257,
+      "label": "502",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 258,
+      "label": "503",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 259,
+      "label": "504",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 260,
+      "label": "505",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 261,
+      "label": "506",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 262,
+      "label": "507",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 263,
+      "label": "508",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 264,
+      "label": "509",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 265,
+      "label": "510",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 266,
+      "label": "511",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 267,
+      "label": "512",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 268,
+      "label": "513",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 269,
+      "label": "514",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 270,
+      "label": "515",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 271,
+      "label": "516",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 272,
+      "label": "517",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 273,
+      "label": "518",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 274,
+      "label": "519",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 275,
+      "label": "520",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 276,
+      "label": "521",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 277,
+      "label": "522",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 278,
+      "label": "523",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 279,
+      "label": "524",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 280,
+      "label": "525",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 281,
+      "label": "526",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 282,
+      "label": "527",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 283,
+      "label": "528",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 284,
+      "label": "529",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 285,
+      "label": "530",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 286,
+      "label": "531",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 287,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 50,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 33,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "not-extracted",
+      "note": "a glossary section is in the text (p159); its entries are not extracted"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 33 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/ecalle-81-06"
+  }
+}

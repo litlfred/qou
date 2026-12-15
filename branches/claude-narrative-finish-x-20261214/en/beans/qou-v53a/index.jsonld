@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-v53a",
+  "dcterms:title": "Post-merge review sweep: triage Gemini/Copilot comments on merged #4007 when quota resets; land fixes on fresh branch",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-19T02:15:21Z",
+  "dcterms:modified": "2026-07-19T02:15:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v53a--post-merge-review-sweep-triage-geminicopilot-comme.md"
+  },
+  "dcterms:description": ""
+}

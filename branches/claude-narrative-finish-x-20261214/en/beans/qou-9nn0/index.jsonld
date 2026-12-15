@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9nn0",
+  "dcterms:title": "two q-integer outliers: keystone_qhankel_eq2_vacuum_row.py uses (q^n-1)/(sqrt q - 1/sqrt q); qbeta_5two_colored_tower_barodd_qstar_probe.py is symmetric in q^2 — deliberate or defect?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-07T14:02:19Z",
+  "dcterms:modified": "2026-09-13T06:01:26Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9nn0--two-q-integer-outliers-keystone-qhankel-eq2-vacuum.md"
+  },
+  "dcterms:description": "RESOLVED 2026-09-13. BOTH 'outliers' were the symmetric bracket written in a square-root variable, and MY OWN AUDIT MISCLASSIFIED BOTH. Verified symbolically at n = 2,3,5,7 (sympy, exact).\n\nOUTLIER 2 -- qbeta_5two_colored_tower_barodd_qstar_probe.py:93-95\n  body: (a**(2m) - a**(-2m)) / (a**2 - a**-2)\n  EXACTLY the symmetric bracket in the variable a^2 (difference 0 at every n\n  tested), and with a = sqrt(q) EXACTLY the canonical [m]_q (difference 0).\n  NOT an outlier, NOT a defect, no change made -- it is the standard\n  coloured-Jones spelling where a = q^(1/2). My audit called it 'symmetric in\n  q^2', which is the same function under a different name.\n\nOUTLIER 1 -- keystone_qhankel_eq2_vacuum_row.py:66-69  *** REAL DEFECT ***\n  My bean said it used (q^n - 1)/(sqrt q - 1/sqrt q). THAT IS WRONG -- measured,\n  the difference from that form is nonzero and grows with n. The body is\n  (s^n - s^-n)/(s - 1/s) with s = sqrt(q): the symmetric bracket in sqrt(q).\n  Same CONVENTION, different ARGUMENT -- as a function of q a different\n  function, and that is the distinction my audit collapsed.\n\n  Still a genuine defect, decided by the file against itself. Its module\n  docstring publishes the target the probe exists to reproduce,\n      d_q = ([1],[4],[5],[4][3]/[2]) ~ (1, 4.10968, 5.22044, 6.22044)\n  citing PR #3292 FACT 1. Canonical [n]_q reproduces it to 2.4e-6 (that vector's\n  own rounding); the old body gave (1, 4.0273, 5.0546, 6.0546), off by 0.166.\n  The probe's gate is 1% and the target error was 2.0% on [4] / 3.2% on [5], so\n  the committed witness recorded REFUTED-as-is (scope a) against a target the\n  file's own docstring does not name, and a candidate matching the TRUE vector\n  within 1% would have been rejected. Fixed (38b3a3bc03); verdict re-run and\n  UNCHANGED (still REFUTED-as-is, coherent_4vector_match False) -- right answer,\n  wrong reason, now right reason.\n\nCONSEQUENCE FOR THE PUBLISHED FIGURE, and I owe this correction:\n  reported (PR #7077, audit sec 21, beans qou-c041 / qou-3ul5):\n      366 definitions, FOUR forms -- 126 symmetric / 30 classical /\n      1 sqrt-normalised / 1 symmetric-in-q^2\n  correct:\n      366 definitions, TWO conventions -- 128 symmetric / 30 classical /\n      ZERO outliers\n  Detector-blindness rows 17-21 (the qou-t9r1 family, 'the sqrt-variable\n  spelling with the variable equal to sqrt q') landing on my own audit -- the\n  class sec 21.3 item 2 named, one level up: I compared representations without\n  substituting each variable's definition. Recorded as audit sec 25.\n\n  The Lean (QOU/Substrate/QIntegerConventions.lean) claims only TWO forms and is\n  UNAFFECTED."
+}

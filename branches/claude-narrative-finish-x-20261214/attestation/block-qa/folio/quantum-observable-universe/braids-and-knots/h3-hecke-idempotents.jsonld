@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/narrative-finish-x-20261214",
+    "sha": "74996c7c6456e8775f497a8db44e12d81344927e",
+    "pr": "claude/narrative-finish-x-20261214",
+    "run": "49438124377"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents (folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/braids-and-knots/h3-hecke-idempotents.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

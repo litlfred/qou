@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j6i3",
+  "dcterms:title": "A6: GSWZ Habiro-ring-of-number-field 5_2 element — archimedean evaluation (open problem, backlog)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-18T14:22:55Z",
+  "dcterms:modified": "2026-11-22T22:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-cv7z/",
+    "dcterms:identifier": "qou-cv7z",
+    "dcterms:title": "Conjectures: periods, Bloch group, irrationality"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j6i3--a6-gswz-habiro-ring-of-number-field-5-2-element-ar.md"
+  },
+  "dcterms:description": "## Round 87 Progress (`litlfred/qou#8326`)\n- **Lean 4.24.0 Module**: `folio/quantum-observable-universe/lean/QOU/QBeta/JetHorizonHabiroAndSteinMarginBrick.lean` (`0` `sorry`, `0` `axiom`, `0` warnings; `0` CRITICAL, `0` major, `0` advisory across all directory-mode static audits).\n- **80-dps Probe & Witness**: `computations/probes/jet_horizon_habiro_and_stein_margin_brick_probe.py` & `computations/probes/jet-horizon-habiro-and-stein-margin-brick.witness.json` (`scriptCommitSha = 34352b344244b9e4cceaf3e3a4c56aa375f7bdc5`, HEAD `10540538cb20efacf68a8b53a97722f79167a3a5`, `allPassed = true`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8326, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-11-22 — applicability verdict (STRICT review, wave-2 brief)\n\n**APPLIES.** pure number theory / q-series; no retired premise found; claim released by W4 2026-11-20 where applicable."
+}

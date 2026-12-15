@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/buzzard-hughes-lau-livingston-mir-morrison2022",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "Schemes in Lean",
+  "dcterms:creator": [
+    "Buzzard, Kevin",
+    "Hughes, Chris",
+    "Lau, Kenny",
+    "Livingston, Amelia",
+    "Mir, Ramon Fernández",
+    "Morrison, Scott"
+  ],
+  "dcterms:issued": "2022"
+}

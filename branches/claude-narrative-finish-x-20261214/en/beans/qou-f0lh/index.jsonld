@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-f0lh",
+  "dcterms:title": "MEASURED: --check-ledger DOES gate proof-carrier-inhabited-by-probe (qou-jr5r leg refuted)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T10:03:23Z",
+  "dcterms:modified": "2026-08-30T10:03:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-f0lh--measured-check-ledger-does-gate-proof-carrier-inha.md"
+  },
+  "dcterms:description": "Cross-refs bean `qou-jr5r` (sibling), PR #6162 comment thread.\n\n## Claim under test\n\nA sibling reported a THIRD ledger hazard: `--check-ledger` \"does not gate the\n`proof-carrier-inhabited-by-probe` category at all\", evidenced by the string\n`carrier-inhabited-by-probe` appearing 0 times in the audit's output JSON and\nhaving no row in the per-category console summary, with a worked case\n(`QOU.AlgebraicSubstrate.BlowupYekutieli`) whose ledger `file_sha`\n`3f4362244eaf` was said to be stale against a live `4d855ce423f8`.\n\n## Measured on main — two of three legs do not hold\n\n**1. The category IS gated. Settled by FAULT INJECTION, not by reading.**\nCorrupted the `file_sha` on that exact entry in a ledger copy and re-ran:\n\n    real ledger      -> 3 candidates lack a fresh verdict\n    corrupted copy   -> 4, the extra being\n      ConditionalClasses.lean:203\n      [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses]\n      QOU.AlgebraicSubstrate.BlowupYekutieli\n\n**Where the inference went wrong.** The evidence is about the FINDINGS array;\nthe gate iterates the CANDIDATES array. `seedProbeInhabitedCandidates` pushes\ndirectly into `candidates` at `lean-vacuity-axiom-audit.ts:2985`, inside the\n`if (reviewLedger || checkLedger)` block at :2943 — so probe-seeded candidates\nnever traverse the scanner's findings pipeline. Their absence from the output\nJSON and from the summary is CORRECT and says nothing about gating.\n\n**2. Count is 21, not 5** — `genuine` 17, `legit` 4.\n\n**3. The worked case is FRESH on main** — ledger `3f4362244eaf` == live\n`3f4362244eaf`, and `git diff origin/main -- ConditionalClasses.lean` is empty.\nAll 21 in the category: fresh 21, stale 0, missing 0. The `4d855ce423f8` is\npresumably that file as modified on the sibling's own branch.\n\n## What I could NOT reproduce, and did not claim against them\n\nThey report `--check-ledger` exit 0. On main it exits **1**, on three\n`proof-dependent-conjecture-not-conditional` candidates in files byte-identical\nto main (inherited, not from #6162). A DIFFERENT hazard would explain an exit 0\nand is worth separating in `qou-jr5r`: if a probe-inhabited candidate stops\nbeing SEEDED (decl renamed, or the probe baseline no longer proving it\ninhabitable), it drops out of `candidates` and is never asked about again. That\nis a real gap with a different fix from \"the category is not gated\".\n\n## TRAP for the taxonomy\n\nAbsence from a detector's OUTPUT is not evidence about that detector's GATE\nwhen the two iterate different arrays. Same family as the arity conflation:\nthe measurement was sound; the thing measured was not the thing claimed.\n\n## Side effect worth knowing\n\nRunning the audit REWRITES `docs/audits/2026-06-17-lean-vacuity-axiom-audit.json`\n(+410/-37 vs main on a fresh run). Restore it after any investigative run or it\nlands in an unrelated PR."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8vou",
+  "dcterms:title": "B2 sub-piece (ii): equivariance ⇒ τ(Markov)∝Hodge conditional reduction",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:24:05Z",
+  "dcterms:modified": "2026-07-25T03:24:05Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8vou--b2-sub-piece-ii-equivariance-%CF%84markovhodge-conditi.md"
+  },
+  "dcterms:description": ""
+}

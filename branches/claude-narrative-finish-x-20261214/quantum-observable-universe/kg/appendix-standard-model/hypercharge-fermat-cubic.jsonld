@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:hypercharge-fermat-cubic",
+  "kind": "proposition",
+  "title": "Gauge anomalies and Fermat's cubic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-sm-hypercharge-invariant"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-hypercharge-fermat-cubic"
+  ],
+  "cites": [
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/geng-marshak1989",
+    "references/minahan-ramond-warner1990"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "hypercharge",
+    "anomaly",
+    "number-theory"
+  ],
+  "leanRef": "qou:QOU.StandardModel.AnomalyFreeHypercharge.gaugeAnomalyFree_iff_rat",
+  "text": "hypercharge-fermat-cubic.md",
+  "provenance": "authored"
+}

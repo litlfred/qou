@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-lg03",
+  "dcterms:title": "LG-3: Mid Part II Semantic Lean Upgrades (Mass Endomorphism 13 + q-Hyperbolic Climax 13 = 26 blocks)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "open",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T19:55:00Z",
+  "dcterms:modified": "2026-11-19T19:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lg99/",
+    "dcterms:identifier": "qou-lg99",
+    "dcterms:title": "Epic: Corpus-Wide Semantic Lean Gap Elimination (351 flagged provable blocks + 5 conjecture refs across LG-1..LG-8)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lg03--lg-3-mid-part-ii-semantic-lean-upgrades-mass-endomor.md"
+  },
+  "dcterms:description": "Upgrade the 26 flagged `.lean` files across `mass-endomorphism` and `climax-volume-mass` (`explicit-central-idempotent`, `markov-trace-antipode-polynomial-symmetry`, `mass-identity-C`, `confinement-local-constancy`, `jones-mobius-diagonal`, `knot-operator-energy-exists`, etc.)."
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "t1uw",
+  "dcterms:title": "Session: ket-notation purge — remove particle-channel bra-ket notation",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "scrapped",
+  "dcterms:created": "2026-07-06T17:07:19Z",
+  "dcterms:modified": "2026-07-06T17:07:19Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/t1uw--session-ket-notation-purge-remove-particle-channel.md"
+  },
+  "dcterms:description": ""
+}

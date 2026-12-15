@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-weak-kms-passivity-and-neutron-lifetime",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:weak-kms-passivity-and-neutron-lifetime",
+  "kind": "proof",
+  "title": "Proof of reflection-depleted axial coupling, unitary Cayley Cabibbo weight, KMS ground-state passivity, and conditional neutron lifetime",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-kms-passivity-and-neutron-lifetime"
+  ],
+  "leanRef": "qou:QOU.PredictedSpectra.weak_kms_passivity_and_neutron_lifetime_proof_steps",
+  "text": "weak-kms-passivity-and-neutron-lifetime-proof.md",
+  "leanSource": "weak-kms-passivity-and-neutron-lifetime-proof.lean",
+  "provenance": "authored"
+}

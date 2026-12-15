@@ -1,0 +1,329 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1108.2164v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Random walks on lattices, such as the face-centered cubic lattice, are an impor-\ntant concept in various applications in physics, chemistry, ecology, economics, and\ncomputer science, when lattice vibration problems (phonons), diﬀu sion models, lumi-\nnescence, Markov processes and other random processes are s tudied. A fundamental\nobject to investigate is the probability generating function of a latt ice, called the\nlattice Green’s function (LGF). For example, the return probability of a lattice can\nbe expressed in terms of the LGF. The LGFs of three-dimensional la ttices have\nbeen computed and",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1108.2164v2  [math.CO]  11 Mar 2013\nLattice Green’s Functions of the Higher-Dimensional\nFace-Centered Cubic Lattices\nChristoph Koutschan\nJohann Radon Institute for Computational and Applied Mathematic s\nAustrian Academy of Sciences\nAltenberger Straße 69, A-4040 Linz, Austria\nAugust 18, 2018\nAbstract\nWe study the face-centered cubic lattice (fcc) in up to six di mensions. In\nparticular, we are concerned with lattice Green’s function s (LGF) and return\nprobabilities. Computer algebra techniques, such as the me thod of creative\ntelescoping, are used for deriving an ODE for a given LGF. For",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bravais Lattices",
+      "pageStart": 2,
+      "pageEnd": 3,
+      "target": "../sections/sec-001-11-bravais-lattices.md",
+      "narrative": null,
+      "content": "We consider lattices in /CA\nd that are given as inﬁnite sets of points\n{ d∑\ni=1\nniai : n1, . . . , n d ∈ /CI\n}\n⊆ /CA\nd\nfor some linearly independent vectors a1, . . . , ad ∈ /CA\nd (throughout this paper, vectors\nare denoted by bold letters). In three dimensions such lattices are called Bravais\nlattices. The simplest instance of such a lattice is obtained by choosing ai = ei, the\ni-th unit vector; the result is the integer lattice /CI\nd which is also called the square\nlattice (for d = 2), or the cubic lattice (for d = 3), or the hypercubic lattice (for\nd /greaterorequalslant4).\nThe face-centere",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Random Walks",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-002-12-random-walks.md",
+      "narrative": null,
+      "content": "For the sake of simplicity, the fcc lattice as introduced in the previou s section, is\nstretched by a factor of 2 in all coordinate directions so that all lat tice points have\nintegral coordinates. This convention is kept throughout the pap er as it does not\nchange the relevant quantities that we are interested in (e.g., the r eturn probability,\nsee below).\nThe aim of this paper is to study random walks on the fcc lattice in seve ral\ndimensions. We consider walks that allow only steps to the nearest ne ighbors of a\npoint (with respect to the Euclidean metric). Furthermore it is assu med that a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Lattice Green’s Function",
+      "pageStart": 3,
+      "pageEnd": 5,
+      "target": "../sections/sec-003-13-lattice-greens-function.md",
+      "narrative": null,
+      "content": "Let pn(x) denote the probability that a random walk which started at the orig in 0\nends at point x after n steps. Note that in our setting of unrestricted walks, cnpn(x)\nis an integer and gives the total number of walks that end at location x after n steps,\nwhere c is the coordination number of the lattice.\nIn order to achieve information about random walks on the fcc lattic e, the follow-\ning multivariate generating function is introduced:\nP (x; z) =\n∞∑\nn=0\npn(x)zn. (2)\n3\nThis function is called the lattice Green’s function (LGF). By deﬁning the structure\nfunction λ(k) = λ(k1, . . . , k d) of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Diﬀerential Equation Detour",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-004-14-the-diﬀerential-equation-detour.md",
+      "narrative": null,
+      "content": "The return probability in the fcc lattice in three dimensions was ﬁrst c omputed by\nWatson [7] as one of the three integrals which were later named afte r him, and\nwhich give the return probabilities in diﬀerent three-dimensional latt ices. These\nprobabilities can be expressed in terms of algebraic numbers, π , and values of the\nGamma function at rational arguments. For example, the probabilit y of returning to\nthe origin in the 3D fcc lattice is given by\n1 − 16\n3√\n4π 4\n9\n(\nΓ( 1\n3 )\n) 6 .\nFor the three-dimensional fcc lattice, Joyce expressed the lattic e Green’s function also\nin terms of comp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "An Experimental Mathematics Approach",
+      "pageStart": 6,
+      "pageEnd": 7,
+      "target": "../sections/sec-005-2-an-experimental-mathematics-approach.md",
+      "narrative": null,
+      "content": "This section presents some results that were obtained in a non-rigo rous way using\nthe method of guessing [8]. That is, for ﬁnding a linear diﬀerential equ ation\ncm(x)f (m)(x) + · · · + c1(x)f ′(x) + c0(x)f (x) = 0\n6\nfor a certain function f (x), one computes the ﬁrst terms of the Taylor expansion\nof f (x) and then makes an ansatz with undetermined polynomial coeﬃcient s cj(x).\nIf the resulting linear system is overdetermined (i.e., if suﬃciently man y Taylor co-\neﬃcients were used) but still admits a nontrivial solution, then the d etected ODE is\nvery likely to be correct. Another strategy to",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Starting from the Integral Representation",
+      "pageStart": 7,
+      "pageEnd": 7,
+      "target": "../sections/sec-006-21-starting-from-the-integral-representation.md",
+      "narrative": null,
+      "content": "In this section we brieﬂy recapitulate some previous work done by Br oadhurst and\nGuttmann, who used the integral representation (3) of the LGF a s a starting point.\nGuttmann computed a diﬀerential equation for the LGF of the four -dimensional\nfcc lattice [2] (see also Theorem 1): for this purpose, the four-fo ld integral was rewrit-\nten as a double integral whose integrand was expanded as a power s eries. Term-by-\nterm integration yielded a truncated Taylor expansion of the LGF wh ich allowed him\nto apply the method of guessing.\nRecently, Broadhurst had obtained an ODE for the LGF of the ﬁve-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Counting the walks",
+      "pageStart": 7,
+      "pageEnd": 8,
+      "target": "../sections/sec-007-22-counting-the-walks.md",
+      "narrative": null,
+      "content": "A diﬀerent way to crank out as many Taylor coeﬃcients of the LGF as necessary is\nto explicitly count all possible excursions with a certain number of ste ps. Let an(x)\nbe the number of walks from 0 to x with n steps and let c denote the coordination\nnumber of the lattice, then the lattice Green’s function P (0; z) = ∑ ∞\nn=0 an(0)(z/c )n,\nas we have already remarked earlier. The values of the ( d + 1)-dimensional sequence\n(d again denotes the dimensionality of the lattice) can be computed with the re-\ncurrence (6). To obtain the ﬁrst n Taylor coeﬃcients hence requires one to ﬁll the\n(d + 1)-dim",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Multi-Step guessing",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-008-23-multi-step-guessing.md",
+      "narrative": null,
+      "content": "How can the recurrence for an(0) be computed without calculating all the values of the\nmultivariate sequence an(x) in the box [0 , n ]d+1 (or some slightly optimized version of\nit)? In the previous section, we ﬁrst computed lots of data, then t hrew away most of\nit, and did a single guessing step. But the guessing can be done in seve ral steps which\nwe call multi-step guessing . The method is illustrated on the 5D fcc example. As\nbefore, we start with the recurrence (6) to crank out a moderat e number of values for\nthe six-dimensional sequence an(x1, . . . , x 5), namely in the box [0 , 15]6,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Computer Algebra Approach",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-009-3-a-computer-algebra-approach.md",
+      "narrative": null,
+      "content": "Again, we want to emphasize that the results presented in the prev ious section are\ncertainly nice, but lack mathematical rigor. To achieve ultimate conﬁ dence in their\ncorrectness we have to apply a diﬀerent method. One possible such method is called",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Creative Telescoping",
+      "pageStart": 9,
+      "pageEnd": 11,
+      "target": "../sections/sec-010-31-creative-telescoping.md",
+      "narrative": null,
+      "content": "After that we are able to state our results in the form of theorems .\n3.1 Creative Telescoping\nThis method has been popularized by Zeilberger in his seminal paper [9]. Since then\nit has been applied to innumerable identities involving hypergeometric s ummations,\nmultisums, integrals of special functions, and various other kinds o f problems. The\nbasic idea is very simple and we illustrate it on the example of a deﬁnite int egral\nF (z) =\n∫ b\na f (x, z ) dx. The main step in the algorithm consists in ﬁnding a partial\ndiﬀerential equation for f (x, z ) that can be written in the form\n(\nA(z, D z)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Results",
+      "pageStart": 11,
+      "pageEnd": 14,
+      "target": "../sections/sec-011-32-results.md",
+      "narrative": null,
+      "content": "Using the above methodology and software, we have computed diﬀe rential equations\nfor the LGFs of the fcc lattices in four, ﬁve, and six dimensions, and rigorously\nproved their correctness. Additionally, this allows the computation of the return\nprobabilities in the respective lattices up to very high precision.\nTheorem 1. The lattice Green’s function of the four-dimensional face- centered cubic\nlattice\nP (z) = 1\nπ 4\n∫ π\n0\n∫ π\n0\n∫ π\n0\n∫ π\n0\ndk1 dk2 dk3 dk4\n1 − z\n6\n(\ncos k1 cos k2 + cos k1 cos k3 + · · · + cos k3 cos k4\n)\nsatisﬁes the diﬀerential equation\n(z − 1)(z + 2)(z + 3)(z + 6)(z + 8)(3z",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "2. The full equation is too long to be printed here, but can be found in [14].",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-012-1-2-the-full-equation-is-too-long-to-be-printed.md",
+      "narrative": null,
+      "content": "found in [14].\nProof. The proof is very analogous to that of Theorem 1 and is given in detail in the\nsupplementary material [14].\nAs in the ﬁve-dimensional fcc lattice, the diﬀerential equation of Th eorem 5 lacks\nMUM and therefore is not Calabi-Yau.\nCorollary 6. The LGF of the six-dimensional fcc lattice, evaluated at z = 1 is\nP (1) ≈ 1. 02774910062749883985936367927396850209243990900114872425172,\nand therefore the return probability is\nR ≈ 0. 02699987828795612426936417542619638021612262676239501413843.\nWe want to conclude this section with an overview of our results conc erning the\nreturn pr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Outlook",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-013-4-outlook.md",
+      "narrative": null,
+      "content": "While the calculations for Theorem 1 and Theorem 3 are performed in a few minutes\nrespectively hours, it was a major eﬀort of several days to compu te the certiﬁcates\nthat prove Theorem 5; they are several hundred MegaBytes in siz e. With the methods\ndescribed in this paper and with the current hardware, it is complete ly out of the\nquestion to attack the fcc lattice in seven dimensions. An interestin g question is\nwhether the pattern that showed up in dimensions four to six contin ues. This would\nsuggest a diﬀerential equation of order 10 with indicial equation λ 7(λ − 1)3. But who\nknows?\nFor",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-014-acknowledgments.md",
+      "narrative": null,
+      "content": "Anthony Guttmann aroused my interest in computing LGFs during his talk at the\n65th S´ eminaire Lotharingien de Combinatoire in Strobl, Austria. I would like to thank\nhim for his encouragement and advice. I am grateful to my colleague Manuel Kauers\nfor interesting discussions and for pointing me to the trick of multi-s tep guessing. This\nresearch was carried out while the author was employed at the Rese arch Institute for\nSymbolic Computation (RISC), Linz, Austria. The author was suppo rted by the\nAustrian Science Fund (FWF): P20162-N18.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1108.2164v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-015-references.md",
+      "narrative": null,
+      "content": "[1] G. S. Joyce. On the cubic modular transformation and the cubic la ttice Green\nfunctions. Journal of Physics A: Mathematical and General , 31:5105–5115, 1998.\n[2] Anthony J. Guttmann. Lattice Green functions and Calabi-Yau d iﬀerential\nequations. Journal of Physics A: Mathematical and Theoretical , 42:232001 (6pp),\n2009.\n[3] David Broadhurst. Bessel moments, random walks and Calabi-Ya u equations.\nUnpublished, http://carma.newcastle.edu.au/jon/Preprints/Pap ers/Submitted\nPapers/4step-walks/walk-broadhurst.pdf, 2009.\n[4] Anthony J. Guttmann. Lattice Green’s functions in all dimensions . Jour",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

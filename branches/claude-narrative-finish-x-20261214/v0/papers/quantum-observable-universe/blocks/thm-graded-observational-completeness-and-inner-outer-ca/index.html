@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:graded-observational-completeness-and-inner-outer-ca</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:graded-observational-completeness-and-inner-outer-ca",
+  "kind": "theorem",
+  "title": "Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/def-computational-horizon",
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
+    "papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon",
+    "papers/quantum-observable-universe/blocks/def-jet-horizon",
+    "papers/quantum-observable-universe/blocks/def-observable-subcategory",
+    "papers/quantum-observable-universe/blocks/def-horizon-functor"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-observational-completeness-and-inner-outer-ca"
+  ],
+  "cites": [
+    "references/goedel1930",
+    "references/goedel1931",
+    "references/turing1936",
+    "references/loeb1955",
+    "references/lawvere1969",
+    "references/lawvere1973",
+    "references/pudlak1986",
+    "references/wolpert2008",
+    "references/birkedal2012",
+    "references/toffoli1980"
+  ],
+  "tags": [
+    "goedel",
+    "completeness",
+    "incompleteness",
+    "cellular-automaton",
+    "lawvere-fixed-point",
+    "guarded-recursion",
+    "jet-horizon",
+    "accuracy-tower",
+    "observer-back-action"
+  ],
+  "leanRef": "qou:QOU.Information.graded_observational_completeness",
+  "text": "graded-observational-completeness.md",
+  "leanSource": "graded-observational-completeness.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:graded-observational-completeness-and-inner-outer-ca</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-graded-observational-completeness-and-inner-outer-ca</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:graded-observational-completeness-and-inner-outer-ca">en/quantum-observable-universe/#thm:graded-observational-completeness-and-inner-outer-ca</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem</span> <strong>Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders.</strong> <em>Consider a discrete reversible cellular universe <code class="language-math math-inline">(S, \mathrm{step})</code> instantiated by the <a href="../../../../../en/quantum-observable-universe/#prop:q-game-of-life">quantum Game of Life</a> local gate algebra, paired with an observational accuracy tower <code class="language-math math-inline">\mathcal{T} = \{(\mathrm{Stage}_N, \pi_N : \mathrm{Stage}_{N+1} \to \mathrm{Stage}_N)\}_{N \in \mathbb{N}}</code> arising either from light-cone jet truncations or from coherent transcriptions <code class="language-math math-inline">\tau_N : \mathcal{A} \to R_N</code> of the physical <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether">aether</a> <code class="language-math math-inline">\mathcal{A}</code> into a projective tower of commutative counting rings <code class="language-math math-inline">\pi_N : R_{N+1} \twoheadrightarrow R_N</code>. Four structural laws govern observation, intent back-action, and logical completeness across <code class="language-math math-inline">\mathcal{T}</code>:</em></p>
+<ol>
+<li>
+<p><em><strong>Outer-observer exact decidability versus inner-intent diagonal obstruction.</strong></em> <em>Every decoupled outer observer <code class="language-math math-inline">(\mathrm{observe} : S \to \mathrm{Obs},\, \mathrm{outerStep})</code> satisfying <code class="language-math math-inline">\mathrm{observe} \circ \mathrm{step} = \mathrm{outerStep} \circ \mathrm{observe}</code> exerts zero back-action on <code class="language-math math-inline">S</code> and predicts every <code class="language-math math-inline">N</code>-tick observable predicate without contradiction:</em></p>
+<pre><code class="language-math math-display">  \mathrm{outerStep}^{[N]}\!\bigl(\mathrm{observe}(s)\bigr)
+  \;=\;
+  \mathrm{observe}\!\bigl(\mathrm{step}^{[N]}(s)\bigr) .</code></pre>
+<p><em>Conversely, whenever an embedded inner observer both observes and actuates back on a coupled state space <code class="language-math math-inline">S_{\mathrm{in}} \times S_{\mathrm{env}}</code> with a fixed-point-free counter-action <code class="language-math math-inline">\nu : \Omega \to \Omega</code> (<code class="language-math math-inline">\nu(\omega) \neq \omega</code>), no internal predictor <code class="language-math math-inline">\mathrm{predict} : S_{\mathrm{in}} \to (S_{\mathrm{in}} \to \Omega)</code> is surjective [@lawvere1969; @wolpert2008]. For any repertoire <code class="language-math math-inline">\mathrm{Code}</code> of candidate boolean self-predictors <code class="language-math math-inline">\mathrm{evalPred} : \mathrm{Code} \to (\mathrm{Code} \to \{0,1\})</code>, the involutive reversible cellular gate <code class="language-math math-inline">(c, b) \mapsto \bigl(c,\, b \oplus \neg\mathrm{evalPred}(c,c)\bigr)</code> refutes every predictor <code class="language-math math-inline">c \in \mathrm{Code}</code> on <code class="language-math math-inline">(c, 0)</code>, placing the diagonal specification behind the <a href="../../../../../en/quantum-observable-universe/#def:computational-horizon">computational horizon</a> as an inaccessible degree-<code class="language-math math-inline">0</code> datum in <a href="../../../../../en/quantum-observable-universe/#thm:geometry-of-incompleteness">the geometry of incompleteness</a>.</em></p>
+</li>
+<li>
+<p><em><strong>Monotone counting-ring resolution and unique guarded jet fixed points.</strong></em> <em>Along any coherent aether transcription tower <code class="language-math math-inline">\pi_N(\tau_{N+1}(a)) = \tau_N(a)</code>, observational indistinguishability <code class="language-math math-inline">a_1 \sim_N a_2 \iff \tau_N(a_1) = \tau_N(a_2)</code> shrinks monotonically as <code class="language-math math-inline">N</code> increases (<code class="language-math math-inline">M \le N \implies {\sim_N} \subseteq {\sim_M}</code>). Every <code class="language-math math-inline">1</code>-tick guarded feedback operator <code class="language-math math-inline">G = (s_0, \{g_N : \mathrm{Stage}_N \to \mathrm{Stage}_{N+1}\})</code> satisfying <code class="language-math math-inline">\pi_N(g_N(s)) = s</code> admits a unique fixed point <code class="language-math math-inline">x^* \in \prod_{N \in \mathbb{N}} \mathrm{Stage}_N</code> [@loeb1955; @birkedal2012], and <code class="language-math math-inline">x^*</code> is projectively coherent (<code class="language-math math-inline">\pi_N(x^*_{N+1}) = x^*_N</code>) with zero contradiction at every finite accuracy order <code class="language-math math-inline">N</code>.</em></p>
+</li>
+<li>
+<p><em><strong>Degree-<code class="language-math math-inline">0</code> jet-horizon vanishing from frontier alternation.</strong></em> <em>On the boolean jet tower <code class="language-math math-inline">\mathrm{Stage}_N = \{0,1\}^{N+1}</code> under negated diagonal feedback <code class="language-math math-inline">g_N(f) = (f,\, \neg f_N)</code>, the unique coherent jet section <code class="language-math math-inline">x^*</code> has alternating frontier bit <code class="language-math math-inline">x^*_N(N) = (\neg)^{[N]}(b_0)</code> and admits no stabilizing degree-<code class="language-math math-inline">0</code> limit <code class="language-math math-inline">L \in \{0,1\}</code>, realizing a <a href="../../../../../en/quantum-observable-universe/#def:jet-horizon">jet horizon</a> on which degree-<code class="language-math math-inline">0</code> sections vanish (<code class="language-math math-inline">\Gamma(\mathcal{H}, A_0) = 0</code>) while finite-order jets (<code class="language-math math-inline">k \ge 1</code>) remain non-zero outside the <a href="../../../../../en/quantum-observable-universe/#def:observable-subcategory">observable subcategory</a>.</em></p>
+</li>
+<li>
+<p><em><strong>Graded Gödel completeness and stratified consistency reflection.</strong></em> <em>For every finite admissible stage <code class="language-math math-inline">\mathrm{Adm}_N \subseteq \mathrm{Stage}_N</code>, let <code class="language-math math-inline">\mathcal{L}_N</code> denote the bounded observational predicate calculus with atomic tests, <code class="language-math math-inline">\bot</code>, <code class="language-math math-inline">\Rightarrow</code>, and stage-bounded quantifiers <code class="language-math math-inline">\forall_N, \exists_N</code>. Constructive signed-tableau Hilbert derivability <code class="language-math math-inline">\vdash_N \varphi</code> is sound and complete for stage-<code class="language-math math-inline">N</code> semantic validity <code class="language-math math-inline">\mathrm{Valid}_N(\varphi)</code> [@goedel1930], pullback <code class="language-math math-inline">\pi_N^*</code> along surjective coarse-graining <code class="language-math math-inline">\pi_N(\mathrm{Adm}_{N+1}) = \mathrm{Adm}_N</code> is a conservative extension (<code class="language-math math-inline">\vdash_{N+1} \pi_N^*\varphi \iff \vdash_N \varphi</code>), and any inhabited stage-<code class="language-math math-inline">(N+1)</code> lift <code class="language-math math-inline">\pi_N(s_{N+1}) \in \mathrm{Adm}_N</code> both certifies <code class="language-math math-inline">\not\vdash_N \bot</code> and syntactically proves the consistency reflection sentence <code class="language-math math-inline">\mathrm{Con}_N := \exists_{N+1} s,\, \pi_N^*(\neg\bot)(s)</code> inside <code class="language-math math-inline">\mathcal{L}_{N+1}</code> [@goedel1931; @pudlak1986].</em></p>
+</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/graded-observational-completeness.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/graded-observational-completeness.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:graded-observational-completeness-and-inner-outer-ca</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Inner versus outer cellular-automaton decidability, guarded jet fixed points, and graded Gödel completeness across accuracy orders</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-q-game-of-life</li><li>papers/quantum-observable-universe/blocks/def-computational-horizon</li><li>papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness</li><li>papers/quantum-observable-universe/blocks/prop-incompleteness-implies-horizon</li><li>papers/quantum-observable-universe/blocks/def-jet-horizon</li><li>papers/quantum-observable-universe/blocks/def-observable-subcategory</li><li>papers/quantum-observable-universe/blocks/def-horizon-functor</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-graded-observational-completeness-and-inner-outer-ca</dd>
+<dt>cites</dt><dd><ul><li>references/goedel1930</li><li>references/goedel1931</li><li>references/turing1936</li><li>references/loeb1955</li><li>references/lawvere1969</li><li>references/lawvere1973</li><li>references/pudlak1986</li><li>references/wolpert2008</li><li>references/birkedal2012</li><li>references/toffoli1980</li></ul></dd>
+<dt>tags</dt><dd><ul><li>goedel</li><li>completeness</li><li>incompleteness</li><li>cellular-automaton</li><li>lawvere-fixed-point</li><li>guarded-recursion</li><li>jet-horizon</li><li>accuracy-tower</li><li>observer-back-action</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Information.graded_observational_completeness</dd>
+<dt>text</dt><dd>graded-observational-completeness.md</dd>
+<dt>leanSource</dt><dd>graded-observational-completeness.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

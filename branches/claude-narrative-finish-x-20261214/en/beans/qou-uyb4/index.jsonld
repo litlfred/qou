@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uyb4",
+  "dcterms:title": "q-deformed Schur-Weyl: the K-weighted permutation character over the tensor power (the TRACE-WEIGHT half of q!=1)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-05T07:40:22Z",
+  "dcterms:modified": "2026-09-05T07:46:28Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uyb4--q-deformed-schur-weyl-the-k-weighted-permutation-c.md"
+  },
+  "dcterms:description": "DONE 2026-09-05, sorry-free, lean-direct exit 0 (2.9 s), zero warnings, #print axioms\nclean on all five public results.\n\n    sum_{f invariant} prod_i w(f i)  =  prod_{orbits O} sum_k w(k)^|O|\n\nTHE DEFORMATION LIVES ENTIRELY IN THE ORBIT SIZES, which the q=1 count discards. That\nis the whole content and it explains why the undeformed statement could get away with\nCOUNTING orbits rather than MEASURING them.\n\nThree checks, and the middle one is the one that matters:\n * sum_orbitSize -- orbit sizes sum to card alpha (they really do partition).\n * weighted_permutation_character_one -- at w == 1 the product collapses to\n   (card kappa)^orbitCount sigma, THE CHARACTER PROVED IN OrbitQuotientCount. So the\n   deformation is not a new object; it is the same character with sizes retained. If\n   this had failed, orbitSize or the equiv was wrong and the rest was decoration.\n * weighted_character_two -- at kappa = Fin 2 with K = diag(1, q^2) (the weight the\n   corpus's own Schur-Weyl normalisation uses) the character is\n   prod_O (1 + q^(2|O|)), one q-binomial per orbit. At q=1 each factor is 2.\n\nCORROBORATION from the corpus, not designed for: derived_chi_catalogue_matrix_m_*.py\ncarry norm_scalar = (1+q^2)(1+q^2+q^4). Those are exactly [2]_{q^2} and [3]_{q^2},\ni.e. the size-1 orbit factors for |kappa| = 2 and 3 -- the shape this theorem predicts.\n\n🛑 WHICH q != 1 THIS IS. 'Quantum Schur-Weyl' is TWO independent deformations:\n  (a) the TRACE WEIGHT -- flat trace -> K-weighted trace, K = diag(1,q^2)^{tensor n}.\n      PROVED HERE.\n  (b) the BRAIDING -- permutation P_sigma -> R-matrix Rcheck(q), S_n -> H_n(q).\n      NOT HERE, NOT STARTED.\nThe double centralizer needs both. qou-mpq5's multi-week assessment STANDS.\n\nMEASURED 2026-09-05: Mathlib has ZERO files matching QuantumGroup, HeckeAlgebra,\nBraidGroup, RMatrix, YangBaxter, TemperleyLieb -- only Coxeter groups. So (b) is a\nfrom-scratch development, not a gap closable by finding the right lemma. Do NOT cite\nWeightedPermutationCharacter.lean as quantum Schur-Weyl."
+}

@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"enum":["BratteliTransferError"],"fn":["monotone_bratteli_characters","two_row_bratteli_trace"],"type":["Partition"]};

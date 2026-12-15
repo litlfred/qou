@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-self-dual-loop-sign",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:self-dual-loop-sign",
+  "kind": "proposition",
+  "title": "The loop of a rank-two self-duality: rescaling invariance and the snake sign",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-snake-identity",
+    "papers/quantum-observable-universe/blocks/def-categorical-trace",
+    "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-self-dual-loop-sign"
+  ],
+  "cites": [
+    "references/kauffman-lins1994"
+  ],
+  "tags": [
+    "self-dual",
+    "snake-sign",
+    "loop-value",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign",
+  "text": "self-dual-loop-sign.md",
+  "provenance": "authored"
+}

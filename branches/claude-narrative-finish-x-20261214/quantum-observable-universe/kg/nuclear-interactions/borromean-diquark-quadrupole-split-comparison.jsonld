@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-borromean-diquark-quadrupole-split-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:borromean-diquark-quadrupole-split-comparison",
+  "kind": "remark",
+  "title": "Opposite-sign strong diquark and charge-quadrupole nucleon splitting, free-neutron $Q_{\\beta^-}$, and discharge boundary of the nucleon mass-split scale",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+    "papers/quantum-observable-universe/blocks/prop-neutron-proton-isospin-two-row-em-bridge",
+    "papers/quantum-observable-universe/blocks/rem-neutron-proton-cottingham-kms-comparison"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split",
+  "cites": [
+    "references/borsanyi-et-al-2015",
+    "references/cottingham1963",
+    "references/codata2022"
+  ],
+  "tags": [
+    "hecke-algebra",
+    "isospin",
+    "diquark",
+    "quadrupole",
+    "beta-decay",
+    "comparison-boundary"
+  ],
+  "text": "borromean-diquark-quadrupole-split-comparison.md",
+  "provenance": "authored"
+}

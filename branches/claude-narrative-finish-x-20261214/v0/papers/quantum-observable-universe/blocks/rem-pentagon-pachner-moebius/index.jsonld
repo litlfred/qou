@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-pentagon-pachner-moebius",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pentagon-pachner-moebius",
+  "kind": "remark",
+  "title": "Pentagon, Biedenharn–Elliott and the 2–3 Pachner move; channels and z ↦ 1/(1−z)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-drinfeld-kohno-theorem"
+  ],
+  "cites": [
+    "references/biedenharn1953",
+    "references/elliott1953",
+    "references/pachner1991",
+    "references/turaev-viro1992",
+    "references/moore-seiberg1989",
+    "references/drinfeld1990"
+  ],
+  "tags": [
+    "pentagon",
+    "6j-symbols",
+    "pachner",
+    "kz",
+    "moduli"
+  ],
+  "text": "pentagon-pachner-moebius.md",
+  "provenance": "authored"
+}

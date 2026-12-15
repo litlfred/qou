@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photons-cannot-hear-tl-kernel",
+  "kind": "proposition",
+  "title": "Under convention D the photons cannot hear the Temperley–Lieb kernel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "photon",
+    "markov-trace",
+    "convention-d",
+    "temperley-lieb",
+    "isospectral",
+    "vacuum-ring",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.PhotonInaudibleTL.trace_factors_through_TL",
+  "text": "photons-cannot-hear-tl-kernel.md",
+  "provenance": "authored"
+}

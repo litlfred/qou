@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-mztw",
+  "dcterms:title": "SM gap: instance of TwoStageWeinbergThresholdRGClass, with its free log-lengths and multiplet counts (N-table F6)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T12:23:30Z",
+  "dcterms:modified": "2026-12-13T12:23:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-mztw--sm-gap-instance-of-twostageweinbergthresholdrgclas.md"
+  },
+  "dcterms:description": "## Gap\nsin^2 theta_W runs from the derived tree value 3/8 to M_Z through two chiral thresholds (M_R, Lambda_EWB). The class fixes neither the log-lengths L_UV, L_IR nor the multiplet counts N_Phi, N_chi, N_Delta; they are free factors. Rows carried: sin^2 theta_W(M_Z), m_nu2,3 threshold, m_t focusing, m_H starting point.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/TwoStageWeinbergThresholdRG.lean : TwoStageWeinbergThresholdRGClass (no instance)\n\n## What would discharge it\nDerive L_UV, L_IR from the threshold construction (M_R, M_U) and the multiplet counts from the fibre content, then build an instance; or name each remaining factor as a premise in the N-table. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Construct SM M_R and M_U threshold](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu7pJfs7za89f2LxvXZLxGBv)\n\n## Source\nPR 14055 §3b, §6 G8; PR 14071 F6. Epic qou-4iop, milestone qou-htfv."
+}

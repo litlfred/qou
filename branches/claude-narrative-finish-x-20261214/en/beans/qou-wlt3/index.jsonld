@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wlt3",
+  "dcterms:title": "production hygiene: add the m <= p (braid index) guard to rosso_jones_three_strand_delta_q and alpha_k_per_force_assembly",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-11T00:25:48Z",
+  "dcterms:modified": "2026-08-11T01:07:10Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wlt3--production-hygiene-add-the-m-p-braid-index-guard-t.md"
+  },
+  "dcterms:description": ""
+}

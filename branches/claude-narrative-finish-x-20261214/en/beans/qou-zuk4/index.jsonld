@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zuk4",
+  "dcterms:title": "Geometric u(q₀): real boost u=ln q₀ is muon-sign-correct under corrected form but refuted as full map (nearly-const across anchors); sign-flip needs the boost→spin complex part (diagonal-crossing). Correct third wrong-form probe.",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-27T00:27:42Z",
+  "dcterms:modified": "2026-11-28T15:18:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-avtq/",
+    "dcterms:identifier": "qou-avtq",
+    "dcterms:title": "MILESTONE: attack-vector queue (Q_beta / c3^odd / f-map)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-cds1/",
+      "dcterms:identifier": "qou-cds1",
+      "dcterms:title": "S1 (SCIENCE): re-derive the Q_beta c_k ladder under D — not a z-swap, and that is proved"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zuk4--geometric-uq-real-boost-uln-q-is-muon-sign-correct.md"
+  },
+  "dcterms:description": "## 2026-10-10 — evidence re-check (verification sweep of `qou-avtq`)\n\n**Verdict: EVIDENCE-UNRELIABLE.** Both conclusions presuppose the anchor sign flip, which CAL-3 does not resolve, and the C-frame swing. Redo after qou-cds1 or a sign-resolved c3.\n\nEvidence: Commit 81ae834c38. \"Muon-sign-correct\" and \"sign-flip needs spin\" both presuppose the anchor signs (unresolved per the witness). \"Nearly constant across anchors\" uses the C-frame swing.\n\nStatus: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).\nChecked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10042` (`claude/drain-zuva-cos-resum-and-zuk4-boost-proton-20261128` @ `67a9b0351def`) onto `origin/main` at `1b28564df68ccd3cbbc42cdb138673d272f81356` (`MISSING: 0`, `QBetaCosResummationAndBoostD.lean` + 85-dps proton-pinned witnesses). Marked `completed`."
+}

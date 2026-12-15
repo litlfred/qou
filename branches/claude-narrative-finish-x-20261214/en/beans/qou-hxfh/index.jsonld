@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-hxfh",
+  "dcterms:title": "Session: keep bar-even/bar-odd + explain involutions C and D (PR #4802 pickup)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T21:05:06Z",
+  "dcterms:modified": "2026-08-08T21:47:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hxfh--session-keep-bar-evenbar-odd-explain-involutions-c.md"
+  },
+  "dcterms:description": ""
+}

@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-kenyon-angle-divided-powers",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:kenyon-angle-divided-powers",
+  "kind": "proposition",
+  "title": "The Kenyon angle of a braid letter in divided powers",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-q-step-identities",
+    "papers/quantum-observable-universe/blocks/rem-base-ring-normalisation-constraint"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kenyon-angle-divided-powers"
+  ],
+  "tags": [
+    "kenyon",
+    "isoradial",
+    "divided-powers",
+    "electrical-network",
+    "ground-ring"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.KenyonAngle.kenyon_angle_divided_powers_full",
+  "text": "kenyon-angle-divided-powers.md",
+  "leanSource": "kenyon-angle-divided-powers.lean",
+  "provenance": "authored"
+}

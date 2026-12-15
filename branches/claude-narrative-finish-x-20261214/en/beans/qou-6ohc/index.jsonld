@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6ohc",
+  "dcterms:title": "Audit + ledger + PR + coordinate #4047 / PROBE-2 / s5-so3",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-26T01:26:25Z",
+  "dcterms:modified": "2026-07-26T01:47:25Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6ohc--audit-ledger-pr-coordinate-4047-probe-2-s5-so3.md"
+  },
+  "dcterms:description": ""
+}
