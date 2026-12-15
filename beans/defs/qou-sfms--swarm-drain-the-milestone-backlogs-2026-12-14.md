@@ -176,3 +176,6 @@ LG-1..LG-8 (qou-lg01..08) and epic qou-lg99 closed on owner tap: re-measured on 
 - 2026-12-15 13:15Z thread "Formalise the finite-algebra cited results" (T1-cited, option A "Finite algebra first"): qou-t2t6 → PR #14654 (H_3(q) ≅ K × End(K²) × K, ring-first, axioms clean). Split agreed with the Hecke-core thread: this lane takes qou-kaz0, 9k9a, kolg, nhd1, m9sh; Hecke core keeps qy9v, urho, hqpv, lby1. Module-level results (CG, Sym², Λ², spin labels) wait on an owner card (exact sl₂ layer vs character identities).
 
 2026-12-15 photon-stopping-depth thread: T2 option A delivered as PR #14658 (head ea9f5514), handed to the merge steward; beans xs4g and 7t4v in-progress. T3 option A started (bean qou-80x0); asked the lattice-local-CLT thread for the Hecke core.
+
+## 2026-12-15 12:50Z — knot-theory infra lane (13 beans), thread "Build knot-theory Lean layer"
+Closed: qou-7lyl (its last stage #14230 had merged). PR #14656 (issue #14655): HOMFLY on braid classes from the Ocneanu trace, generic over braided Markov traces; advances qou-e6db (step 3 done, step 4 MFW wiring open), qou-dyij, 60iz. Handed to the merge steward. Next per owner card: mp3m / hkmt+bwrt / 963q+40n1. Not started: bwse, bwsc (cited/open research), qou-3exy (umbrella), qou-72du (locator checks).
