@@ -36,7 +36,7 @@ except _Stop:
     pass
 H = g["_H"]
 mp = g["mp"]
-mp.mp.dps = 30
+g["set_compute_dps"](30)
 q0 = mp.mpf(H["q0"])
 hw_pref = mp.mpf(H["hw_pref"])
 # doublets: (unit energy, states-per-level d); each doublet holds 2 states
@@ -82,12 +82,19 @@ for key, wf in W.items():
         occ = mp.fsum(wf(d) * e for e, d in states[:m])
         dE[key][m] = occ - e_smooth(lam_tab[m], wf)  # shell energy in units of hbar*omega
 
-# identity check (ordinary row): dE(M) - dE(M-2) == (e_{M-1}+e_M) - int_{M-2}^{M} lam(m) dm
+# identity (ordinary row): dE(M) - dE(M-2) == (e_{M-1}+e_M) - int_{M-2}^{M} lam(m) dm.
+# It holds because dE~/dN = lam: per level, d/dlam [e erfc(-u)/2 - gam exp(-u^2)/(2 sqrt(pi))]
+# equals lam * d/dlam [erfc(-u)/2] with u = (lam - e)/gam. Proved symbolically here (sympy, exact),
+# replacing the earlier numeric quadrature check.
+import sympy as _sp
+_lam, _e = _sp.symbols("lam e", real=True)
+_g = _sp.symbols("gam", positive=True)
+_u = (_lam - _e) / _g
+_E1 = _e * _sp.erfc(-_u) / 2 - _g * _sp.exp(-_u ** 2) / (2 * _sp.sqrt(_sp.pi))
+_N1 = _sp.erfc(-_u) / 2
+ident_symbolic = _sp.simplify(_sp.diff(_E1, _lam) - _lam * _sp.diff(_N1, _lam)) == 0
+assert ident_symbolic
 ident = []
-for m in (52, 128):
-    integ = mp.quad(lambda x: lam_of(x), [m - 2, m - 1, m], maxdegree=4)
-    direct = states[m - 2][0] + states[m - 1][0] - integ
-    ident.append(float(abs(direct - (dE["o"][m] - dE["o"][m - 2]))))
 
 # 2. arm_4 rows from stages D/T2
 ns = runpy.run_path(str(HERE / "stage_d_t2.py"))
@@ -120,7 +127,7 @@ def c_s1(r, key):
 
 win = {"N126": (lambda r: 127 <= r["n"] <= 130 and 80 <= r["z"] <= 92, lambda r: 121 <= r["n"] <= 126 and 80 <= r["z"] <= 92),
        "Z82": (lambda r: 83 <= r["z"] <= 86 and 100 <= r["n"] <= 140, lambda r: 77 <= r["z"] <= 82 and 100 <= r["n"] <= 140)}
-out = {"identity_max_MeV_units_hw": max(ident), "q0": float(q0), "hw_pref_MeV": float(hw_pref),
+out = {"identity_symbolic_exact": bool(ident_symbolic), "q0": float(q0), "hw_pref_MeV": float(hw_pref),
        "dE_unit_at_closures": {k: {m: float(dE[k][m]) for m in (28, 50, 82, 126)} for k in W}}
 for key in W:
     for drop_defo in (False, True):

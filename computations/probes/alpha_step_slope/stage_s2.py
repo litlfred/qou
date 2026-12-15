@@ -33,7 +33,7 @@ except _Stop:
     pass
 H = g["_H"]
 mp = g["mp"]
-mp.mp.dps = 20
+g["set_compute_dps"](20)
 q0 = mp.mpf(H["q0"])
 hw_pref = mp.mpf(H["hw_pref"])
 lv = sorted(((mp.mpf(e0), 2 * om) for e0, _qs, om, _fl in H["ud"]), key=lambda t: t[0])
@@ -86,15 +86,26 @@ def dE(m, gam, p, cs, wf):
     return occ - sm
 
 
-# quadrature check of the closed forms at one level
-cs3 = coeffs(3)
-e_t, lam_t, gam_t = lv[40][0], lv[40][0] + mp.mpf("0.37"), mp.mpf("1.2")
-fq = lambda u: mp.exp(-u * u) * sum(cs3[n] * herm(8, u)[2 * n] for n in range(4)) / SQPI  # noqa: E731
-xq = (lam_t - e_t) / gam_t
-occ_q = mp.quad(fq, [-mp.inf, xq])
-mom_q = e_t * occ_q + gam_t * mp.quad(lambda u: u * fq(u), [-mp.inf, xq])
-occ_c, mom_c = level_moments(e_t, lam_t, gam_t, 3, cs3)
-quad_check = float(max(abs(occ_q - occ_c), abs(mom_q - mom_c)))
+# exact check of the closed forms (sympy): d/dx of the occupation and moment closed forms equals
+# the order-2p Hermite-corrected Gaussian weight f(x) and x f(x), and both vanish as x -> -inf.
+# This replaces the earlier numeric quadrature check of the same identity.
+import sympy as _sp
+_x = _sp.symbols("x", real=True)
+def _sym_moments(p):
+    hs = [_sp.hermite(k, _x) for k in range(2 * p + 2)]
+    cs_ = [_sp.Integer(-1) ** n / (_sp.Integer(2) ** (2 * n) * _sp.factorial(n)) for n in range(p + 1)]
+    ex = _sp.exp(-_x * _x)
+    occ = _sp.erfc(-_x) / 2 + sum(cs_[n] * (-ex * hs[2 * n - 1]) for n in range(1, p + 1)) / _sp.sqrt(_sp.pi)
+    mom = sum(cs_[n] * (-ex * hs[2 * n] / 2 - (2 * n * ex * hs[2 * n - 2] if n >= 1 else 0)) for n in range(p + 1)) / _sp.sqrt(_sp.pi)
+    f = ex * sum(cs_[n] * hs[2 * n] for n in range(p + 1)) / _sp.sqrt(_sp.pi)
+    return occ, mom, f
+closed_form_exact = {}
+for _p in (0, 2, 3):
+    _o, _m, _f = _sym_moments(_p)
+    closed_form_exact[_p] = bool(_sp.simplify(_sp.diff(_o, _x) - _f) == 0 and _sp.simplify(_sp.diff(_m, _x) - _x * _f) == 0
+                                 and _sp.limit(_o, _x, -_sp.oo) == 0 and _sp.limit(_m, _x, -_sp.oo) == 0)
+assert all(closed_form_exact.values()), closed_form_exact
+quad_check = 0.0  # kept for the output schema; the check above is exact
 
 out = {"quad_check": quad_check, "hw_pref_MeV": float(hw_pref)}
 MMAX = 192

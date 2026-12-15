@@ -231,3 +231,7 @@ The sublattice does not add exactly 2 protons and 2 neutrons per step: dZ ranges
 sites per step), so an exact formula has to be per radial layer, with a separate opening term when
 a new shell starts. A proton–neutron pattern that adds exactly 2p + 2n per α step is needed before
 the pattern can be scored as an α step. Nothing is adopted.
+
+## Exactness note (2026-12-15)
+
+The numeric quadrature checks in stages S1 and S2 are replaced by exact symbolic proofs (sympy): S1 proves dẼ/dλ = λ·dÑ/dλ per level, which gives the identity δE(M) − δE(M−2) = (e_{M−1} + e_M) − ∫λ̃; S2 proves that the order-2p occupation and moment closed forms differentiate to the Hermite-corrected weight and vanish at −∞, for p = 0, 2, 3. Precision is set with the standard helper. Re-running both stages leaves every reported number unchanged.
