@@ -46,6 +46,23 @@
           "reverse-limit-q-to-infinity.ts:27-41 authorNote 2026-11-29 still says 'Kept as conjecture' (informational, superseded by the 2026-12-15 note)."
         ],
         "notes": "Re-review after the md/lean revision. Previous findings resolved: unformalised steps (freeness, psi(qL)=q^-1 psiL, induced iso L/qL -> psiL/q^-1 psiL, cited existence/uniqueness inputs) now disclosed at md:21; balanced-triple wording now 'L_infty member' (Kashiwara 1991 (V_Q, L, psi L)); lean:8 link fixed. Mathematics checked against Kashiwara 1991 and Lusztig 1990: bar on U_q (E,F fixed, K->K^-1, q->q^-1), psi(u v_lambda) = bar(u) v_lambda, weight preservation, bar-invariance of [n]_i! and divided powers, transport of the i-string decomposition, A_0 -> A_infty lattice, arrow colours i -> i: all correct. weight_preserved and smul_mem_image match md:13 and md:11 exactly; no hypothesis restates a conclusion (hF/hG/hE concern F,G,E, not ft). Compiled with verify-lean-direct.sh EXIT 0, 0 sorry; axioms: kashiwara_commute [propext, Quot.sound], weight_preserved [Quot.sound], smul_mem_image [Quot.sound]. lean_statement hash = sha256 of 'theorem kashiwara_commute ...' up to ':= by', stripped."
+      },
+      {
+        "field_hash": {
+          "md": "f192435cc43a",
+          "ts": "20d6e925888c",
+          "lean": "d34cdf99ad06",
+          "lean_statement": "cb149e5b5cd8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:19:49Z",
+        "reviewed_sha": "ed1e607033a9076452428bf8d38cc68151de7133",
+        "notes": "Re-review after the e~_i disclosure fix. md:21 and lean:31-32 now say kashiwara_commute formalises f~_i only (G n = F(n+1)); e~_i is prose only, with the reason (non-zero-term restriction) stated. For f~_i the hypotheses are satisfiable by the genuine operator on an integrable module: hft over arbitrary finite s and u in ker E holds because F^{(n)}u = 0 implies F^{(n+1)}u = 0 and f~_i is additive across weight components; hdec is the existence of i-string decompositions; hF/hG are bar-invariance of divided powers (hG follows from hF); hE is psi E = E psi. No hypothesis mentions ft(psi v) or restates the conclusion. weight_preserved matches md:13 (K' = K^{-1}, sigma c * c = 1 for c = q^n); smul_mem_image matches the stability half of md:11; freeness, psi(qL) = q^{-1} psi L and the induced isomorphism L/qL -> psiL/q^{-1}psiL, plus existence of the crystal base, the bar involution of V(lambda) and string-decomposition uniqueness, are disclosed as prose-only/cited. Mathematics agrees with Kashiwara 1991 (balanced triple (V_Q, L, psi L), L_infty = bar L_0; bar on U_q: E,F fixed, K -> K^{-1}, q -> q^{-1}) and Lusztig 1990 (psi(u v_lambda) = bar(u) v_lambda); arrow colours i -> i and weights preserved. Minor wording, non-blocking: md:15 'unique decomposition' is unique only up to terms with F_i^{(n)}u_n = 0 (or with u_n of weight wt v + n alpha_i), and the e~_i formula needs the convention F^{(-1)} = 0; lean:13-15 module header says 'any Kashiwara operator f~', which could be read as covering e~_i, though the theorem docstring excludes it. Referenced Hecke theorem evalAtInfty_comp_polyToInvPolyHomA exists. Compiled with verify-lean-direct.sh EXIT 0, 0 sorry; axioms: kashiwara_commute [propext, Quot.sound], weight_preserved [Quot.sound], smul_mem_image [Quot.sound]; temporary #print axioms removed (lean hash unchanged)."
       }
     ]
   }
