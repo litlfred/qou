@@ -19,10 +19,11 @@
     i.e. (N/(2Q))' = g/x², where the right side is 2x · (x u² g).
   * `kappa_of_sum_rule` — if 4πα κ = 2α² I, I = 1 and α is a non-zero-divisor,
     then 2π κ = α (Schwinger's κ = α/(2π), stated without division).
-  * `lamb_constant_of_kappa` — the Bethe-form Lamb constant C_a of the anomalous moment,
-    defined by 4α C_a = 3π κ, satisfies 8 C_a = 3 (i.e. C_a = 3/8) when 2πκ = α.
+  * `lamb_constant_of_kappa` — the Bethe-form Lamb constant C_a of the anomalous moment for
+    an S level (l = 0, shift κ (Zα)⁴ m / n³), defined by 4α C_a = 3π κ, satisfies 8 C_a = 3 (i.e. C_a = 3/8) when 2πκ = α.
 
-  `π` and `α` are ring elements here; nothing archimedean is used. The value I = 1 itself
+  `π`, `α`, `κ` and `I` are ring elements and the physics lives in the hypotheses: the sum
+  rule `hsum` is cited, and `hI` is discharged by `improper_integral_eq_one`. Nothing archimedean is used. The value I = 1 itself
   (an improper integral) is `QOU.Transcendental.StandardModel.AnomalousMomentIntegral`.
   No measured value appears.
 

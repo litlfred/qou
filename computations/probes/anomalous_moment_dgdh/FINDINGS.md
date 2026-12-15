@@ -1,7 +1,8 @@
 # Findings: the electron anomalous moment from real-photon Compton scattering
 
-2026-12-15. Preregistration: `PREREGISTRATION.md` (committed before any code). All five
-predictions hold. No measured value is used anywhere.
+2026-12-15. Preregistration: `PREREGISTRATION.md` (committed before any code). All four
+predictions (P1 to P4) hold; P4 holds numerically, not yet in the exact form the
+preregistration promised (see the deviation below). No measured value is used anywhere.
 
 ## What was shown
 
@@ -19,8 +20,13 @@ Implementation notes. Stage 1's 50-digit quadrature cross-check (in the preregis
 once (|I − 1| below 1e-49 once the near-zero cancellation was given guard digits) and was then
 removed, so the probe is exact sympy. Stage 2's first run used a κ₀ step of 1e-3 and agreed only
 to 1e-6: |M|² is quartic in κ₀, so a central difference errs at O(h²). With h = 1e-12 the
-agreement is 1e-19. An exact sympy version of stage 2 (`dgdh_stage2_exact.py`) does the
-angular integral in closed form.
+agreement is 1e-19.
+
+**Deviation from the preregistration (P4).** P4 promised an exact sympy computation equal to
+Eq. 12 identically in x. What is delivered is a 30-digit spinor computation at 7 energies, with
+a finite difference in κ₀. The exact version (`dgdh_stage2_exact.py`, closed-form angular
+integral) is committed but its run has not finished; until it does, P4 holds numerically at 7
+points only, and the probe is a nonexact-compute crossing.
 
 ## Lean (sorry-free, standard axioms only)
 
@@ -34,8 +40,10 @@ angular integral in closed form.
 
 ## What is not shown (the named inputs)
 
-1. The derivative GDH sum rule itself (low-energy theorem + unsubtracted dispersion relation in
-   the photon energy). Cited: Gerasimov 1966; Drell and Hearn 1966; Pascalutsa, Holstein and
+1. The derivative GDH sum rule itself. It rests on two assumptions: the low-energy theorem
+   (Low; Gell-Mann and Goldberger) that identifies the forward Compton spin-flip amplitude at
+   zero energy with κ², and an unsubtracted dispersion relation in the photon energy (the
+   high-energy behaviour). Cited: Gerasimov 1966; Drell and Hearn 1966; Pascalutsa, Holstein and
    Vanderhaeghen 2004. Every state in it is on shell: the sum rule integrates real
    photoabsorption cross sections.
 2. That QOU's photon vertex is the tree Compton vertex with charge e and Dirac moment g = 2
@@ -46,6 +54,11 @@ angular integral in closed form.
    Phys. Rep. 342 (2001).
 
 ## Why this route
+
+By the optical theorem Δσ₁ is the absorptive part of the forward Compton amplitude at one
+loop, so the sum rule is dispersively equivalent to the loop calculation. What changes is the
+input: every quantity in it is an on-shell cross section of real photons, and no off-shell
+photon propagator is used.
 
 The Schwinger one-loop vertex is a virtual-photon loop, and the owner ruling "virtual photons do
 not exist in QOU" (2026-11-16, re-confirmed 2026-11-21) excludes it as a derivation. The

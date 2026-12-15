@@ -6,8 +6,8 @@
   2πα²/(M²x)), this file proves that the improper integral ∫₀^∞ g(x)/x² dx equals 1:
 
   * `hasDerivAt_F` — F(x) = (−x(8x+3) + ½(2x+1)(4x+3) ln(2x+1)) / (x²(2x+1)) has
-    derivative g(x)/x² at every x > 0 (the cleared form of this identity is the ring
-    lemma `AnomalousMomentSumRule.cleared_antiderivative`);
+    derivative g(x)/x² at every x > 0 (its cleared form is proved separately over a
+    ring as `AnomalousMomentSumRule.cleared_antiderivative`; this proof does not use it);
   * `integral_eq_F_sub` — ∫_ε^T g/x² = F T − F ε for 0 < ε ≤ T;
   * `tendsto_F_atTop` — F → 0 at +∞;
   * `tendsto_F_zero` — F → −1 as x → 0⁺ (second-order Taylor bound on the logarithm);
