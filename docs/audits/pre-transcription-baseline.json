@@ -718,9 +718,6 @@
   "QOU/BringsSurface/OhtsukiKappaFormal.lean": {
    "stage": 4
   },
-  "QOU/BringsSurface/OneLoopDefect.lean": {
-   "stage": 3
-  },
   "QOU/BringsSurface/PatchLocality.lean": {
    "stage": 4
   },
@@ -1561,12 +1558,6 @@
   "QOU/Core/TarskiSignKashaev.lean": {
    "stage": 4
   },
-  "QOU/Core/TarskiSignKashaevGen.lean": {
-   "stage": 4
-  },
-  "QOU/Core/TarskiSignKashaevGen2.lean": {
-   "stage": 4
-  },
   "QOU/Core/TarskiSignUnbounded.lean": {
    "stage": 4
   },
@@ -1589,9 +1580,6 @@
    "stage": 4
   },
   "QOU/Core/UqSl2HochschildComplex.lean": {
-   "stage": 3
-  },
-  "QOU/Core/VirtualProjection.lean": {
    "stage": 3
   },
   "QOU/Core/WeakSpectralCompleteness.lean": {
@@ -1931,9 +1919,6 @@
    "stage": 4
   },
   "QOU/Information/AdjointTraceSpinOne.lean": {
-   "stage": 3
-  },
-  "QOU/Information/VacuumZeroPoint.lean": {
    "stage": 3
   },
   "QOU/InformationTheory/AdiabaticBoundaryObservationalUncertainty.lean": {
@@ -2449,9 +2434,6 @@
   "QOU/MassTheory/DeuteronConwaySkeinJet.lean": {
    "stage": 3
   },
-  "QOU/MassTheory/DeuteronDescentSplit.lean": {
-   "stage": 3
-  },
   "QOU/MassTheory/DeuteronTwoBodyKernel.lean": {
    "stage": 4
   },
@@ -2646,9 +2628,6 @@
   },
   "QOU/MassTheory/InfinitesimalPureBraid.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/InterfaceLetterCrossingMixture.lean": {
-   "stage": 3
   },
   "QOU/MassTheory/InterfaceMonotoneBlocksSignMixed.lean": {
    "stage": 4
@@ -3427,9 +3406,6 @@
   "QOU/Nuclear/CoulombShellShapeFactor.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/CrossingChangeTrace.lean": {
-   "stage": 3
-  },
   "QOU/Nuclear/CrossingWeightAffine.lean": {
    "stage": 4
   },
@@ -4204,9 +4180,6 @@
   "QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean": {
    "stage": 3
   },
-  "QOU/QuantumObservableUniverses/HqMarkovTowerPremises.lean": {
-   "stage": 3
-  },
   "QOU/StandardModel/AlphaEmBlochCatalanConditionalDischarge.lean": {
    "stage": 3
   },
@@ -4408,9 +4381,6 @@
   "QOU/StandardModel/PhotonStoppingDepth.lean": {
    "stage": 3
   },
-  "QOU/StandardModel/PhotonStoppingDepthConjecture.lean": {
-   "stage": 3
-  },
   "QOU/StandardModel/PhotonStoppingDepthThree.lean": {
    "stage": 3
   },
@@ -4434,9 +4404,6 @@
   },
   "QOU/StandardModel/QuarkWordMassDeterminant.lean": {
    "stage": 4
-  },
-  "QOU/StandardModel/RealStructureCannotPickSignL.lean": {
-   "stage": 3
   },
   "QOU/StandardModel/ReebRootNeutralSectorGauge.lean": {
    "stage": 3

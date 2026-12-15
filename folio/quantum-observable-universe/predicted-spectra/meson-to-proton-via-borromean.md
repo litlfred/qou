@@ -1,6 +1,6 @@
 Baryon number conservation prevents adding a quark to a :refterm[meson]{#categorical-meson} to form a :refterm[proton]{#categorical-proton}. A meson consists of a quark--antiquark pair ($q\bar{q}$) and carries baryon number $B = 0$. A single quark carries $B = 1/3$. Their sum $q\bar{q} + q$ yields $B = 1/3$. A baryon requires $B = 1$. Baryon number conservation prevents the antiquark from spontaneously converting into a quark.
 
-## Meson instability at $q_0$
+**Meson instability at $q_0$**
 
 The meson word is the Hopf class $\sigma_0^{\pm 2}$ ([meson](#def:categorical-meson)), with normal forms
 
@@ -12,7 +12,7 @@ $$
 
 with nets $\approx +1.209$ and $\approx +0.835$. Only $\pi^-$ has a negative coefficient, so a demand-profile argument does not make both chiralities unstable. The meson's instability is an observed input, not a consequence of the normal form: it is the observed fact that the meson is not confined by a three-component Borromean closure. Observations align with this property. The charged pion decays in $\sim 26$ ns. Borromean topology $\mathcal{B}_3$ confinement provides genuine 3-body binding. This produces the only stable hadronic states, the proton and neutron.
 
-## Three pair productions yield one proton
+**Three pair productions yield one proton**
 
 The proton requires three quarks ($\mathfrak{u}\mathfrak{u}\mathfrak{d}$) with no antiquarks. Three independent quark--antiquark productions supply these constituents. Colliding colored photons create each $q\bar{q}$ pair:
 
@@ -37,7 +37,7 @@ $$
 
 The three antiquarks ($\bar{\mathfrak{u}}_1$, $\bar{\mathfrak{u}}_2$, $\bar{\mathfrak{d}}_3$) annihilate back to photons or form an antiproton $\bar{\mathfrak{p}}$. Total baryon number remains conserved: $3 \times (1/3 - 1/3) = 0$ input, $1 + (-1) = 0$ output.
 
-## Typed crossings: the physical proton and neutron
+**Typed crossings: the physical proton and neutron**
 
 Untyped composition yields $\mathrm{net} \approx 1.506$. The CODATA \cite{codata2022} proton net is $\approx 0.999$. Typed crossings close this gap. Quark flavor determines the crossing eigenvalue in $H_3(q)$.
 
@@ -56,7 +56,7 @@ Typed crossings at $q_0 \approx 1.1100$ produce:
 | Proton $\mathfrak{p}$ | $\mathfrak{u}\mathfrak{u}\mathfrak{d}$ | $+0.9991$ |
 | Neutron $\mathfrak{n}$ | $\mathfrak{u}\mathfrak{d}\mathfrak{d}$ | $+0.8108$ |
 
-## The scale $\mathfrak{E}_0 = Q / |\Delta\mathrm{net}|$
+**The scale $\mathfrak{E}_0 = Q / |\Delta\mathrm{net}|$**
 
 The normal form coefficients represent dimensionless Laurent polynomials in $q$. Converting them to physical energies (MeV) requires a single scale $\mathfrak{E}_0$. The beta decay $Q$-value fixes this scale.
 

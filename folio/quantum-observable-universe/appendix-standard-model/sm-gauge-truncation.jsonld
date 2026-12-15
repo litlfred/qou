@@ -14,6 +14,7 @@
   "kind": "conjecture",
   "title": "Standard-Model truncation: $\\mathrm{SU}(3) \\times \\mathrm{SU}(2) \\times \\mathrm{U}(1)$ in the archimedean gauge image",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-quantum-weyl-colour-swap-is-lusztig",
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
     "papers/quantum-observable-universe/blocks/thm-su2-emergence",
     "papers/quantum-observable-universe/blocks/def-coulomb-charge",

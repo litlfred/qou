@@ -123,6 +123,24 @@
         "reviewed_at": "2026-12-11T15:36:56.269Z",
         "reviewed_sha": "41cc9b43670112ba20fd98288a4c64cacb690640",
         "evidence": "knot-operator-selection.lean:129 knot_operator_selection_iii (q : R): det G = 0, v != 0, ker G = span{v}, Gx = c solvable iff c.v = 0, supplies unique mod v, for G = gramMatrixD (GramMatrixH3Symbolic.lean:636, the z = q^3/(q^2+1) Gram entries) and v = gramRadicalD (:658) = (-q^3,q^2,q^2,-q,-q,1). Narrowed statement items 1-4 match one for one; former (i)/(ii) moved to rem:knot-operator-selection-multichannel with the d_lambda weighting corrected (Phi = sum Phi_lambda, d_lambda enters through the trace). Proof .md explains the sign-block kernel and the 5x5 minor rank argument the Lean uses. Caveat: the Gram entries are explicit in Lean, not derived from tr_M there. lean-direct compiled 2026-12-11, #print axioms = propext, Classical.choice, Quot.sound (no sorryAx)"
+      },
+      {
+        "field_hash": {
+          "md": "b6f2f8dd19d6",
+          "ts": "c695840bc9e0",
+          "lean": "0751df2546a8",
+          "lean_statement": "586e9175183b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:14.133Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the run-in label \"Proposition (knot operator selection: the demand–supply pairing).\" is removed from the .md and \"(the demand–supply pairing)\" moves into the .ts title. Statement unchanged.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-statement-integrity": [

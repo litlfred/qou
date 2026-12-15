@@ -69,7 +69,7 @@ BASELINE="$ROOT/scripts/lint-baseline.json"
 PAPER_LEAN="folio/quantum-observable-universe/lean"
 LEAN_LIBS=(MathlibExt QCalculus TwistedFrobeniusHopf ToricConicOpt CompactQuantumMetrics HeckeTemperleyLieb BraidKnotOctonion)
 ACTIONLINT_MIN="1.7.12"
-TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs lean-refs lean-kg references-bib)
+TOOLS=(ruff clippy rustfmt shellcheck actionlint eslint lean-lint lean-bp lean-sorry term-links lean-callouts internal-refs block-layout lean-refs lean-kg references-bib)
 
 ONLY="" JSON_OUT="" WRITE_BASELINE=0
 while [ $# -gt 0 ]; do
@@ -340,6 +340,15 @@ run_internal_refs() {
   n=$(python3 scripts/internal-ref-check.py --count 2>/dev/null) || { skip internal-refs "checker failed"; return; }
   put internal-refs "$n" "unlinked Chapter/Section/Appendix references in .md"
 }
+# Owner, 2026-12-15: content blocks present structured content and never do
+# their own layout. Headings, centring and font-size switches in a block body
+# render louder than the real chapter and section titles
+# (scripts/block-layout-check.py; --fix demotes them).
+run_block_layout() {
+  local n
+  n=$(python3 -I scripts/block-layout-check.py --count 2>/dev/null) || { skip block-layout "checker failed"; return; }
+  put block-layout "$n" "headings, centring or font sizes in content-block .md bodies"
+}
 
 # ---------------------------------------------------------------- lean.ref links
 # Block lean.refs that name no declaration or module of the Lean sources, so
@@ -388,6 +397,7 @@ want lean-sorry && run_lean_sorry
 want term-links && run_term_links
 want lean-callouts && run_lean_callouts
 want internal-refs && run_internal_refs
+want block-layout && run_block_layout
 want lean-refs  && run_lean_refs
 want references-bib && run_references_bib
 want lean-kg    && run_lean_kg

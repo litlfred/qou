@@ -4,7 +4,7 @@ trace field by exchanging the complex-conjugate pair $\xi_1 \leftrightarrow
 fixes where a bar-odd datum can live, and it is stated separately from the
 identity it follows from.
 
-## The even and odd channels are geometrically distinguishable
+**The even and odd channels are geometrically distinguishable**
 
 Write $P$ for any quantity attached to an embedding — a shape, a series
 coefficient, a period. The two combinations
@@ -23,7 +23,7 @@ $\sqrt{-23}$ generates the quadratic resolvent that $A_3$ fixes.
 one a symmetric pairing can reach; the bar-odd channel is confined to a single
 line, and that line is determined by the discriminant of the trace field.**
 
-## Why $5_2$ rather than $4_1$
+**Why $5_2$ rather than $4_1$**
 
 For an amphichiral knot the mirror is the knot itself, so the Jones polynomial
 satisfies $J_{K^{*}}(q) = J_K(q^{-1}) = J_K(q)$ and the bar-odd part vanishes
@@ -36,7 +36,7 @@ tracks the same distinction: $4_1$ has the quadratic $\mathbb{Q}(\sqrt{-3})$ and
 $5_2$ the cubic of discriminant $-23$, with a genuine complex-conjugate pair to
 separate.
 
-## What is and is not settled
+**What is and is not settled**
 
 Settled: the *location*. Any bar-odd datum assembled from the conjugate pair
 lies on the $\sqrt{-23}$ line. This is a consequence of the field structure
@@ -49,7 +49,7 @@ interprets. The sum rule
 the conjugate pair and therefore bar-even; it constrains the even channel and
 leaves the odd one open.
 
-## Alexander layer versus geometric layer
+**Alexander layer versus geometric layer**
 
 The bar-odd channel's arithmetic home is not $\mathbb{Q}(\sqrt{-7})$, the
 field one would infer from $\det(5_2) = 7$. That is the Alexander layer, not

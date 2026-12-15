@@ -106,6 +106,8 @@ A handful of common letters carry overloaded meanings in the literature. One enf
 
 **Categories vs CPT operators.** One typesets categories in bold, $\mathbf{C}$, $\mathbf{Rep}$, etc. One reserves the calligraphic $\mathcal{C}$ for the charge-conjugation operator in CPT discussions (parity $\mathcal{P}$, time-reversal $\mathcal{T}$, combined $\mathcal{CP}$, $\mathcal{CPT}$). Calligraphic $\mathcal{C}$ never denotes a category in this paper. Readers should parse a calligraphic $\mathcal{C}$ in context as a discrete symmetry operator. The $\mathcal{P}$ / $\mathcal{T}$ / $\mathcal{CP}$ companions are likewise CPT operators. They do not collide with any categorical or geometric reservation.
 
+**Composition and tensoring with identities.** Composition of morphisms is written $g \circ f$ (first $f$, then $g$) throughout; the paper uses no diagrammatic composition symbol. A morphism tensored with an identity is written out as $f \otimes \mathrm{id}_X$ or $\mathrm{id}_X \otimes f$, with no whiskering symbol. The symbols $\triangleright$ and $\triangleleft$ are kept for named actions and relations that are not whiskering: the convolution action $\triangleright_X$, the adjoint action $h \triangleright a$ of a Hopf algebra, a quandle operation $a \triangleleft b$, and an ideal $I \triangleleft R$.
+
 **Dirac bra–ket $\lvert \psi \rangle$ / $\langle \phi \vert \psi \rangle$ — default mathematical notation with typed physical-context exception.** Across this monograph, standard mathematical notation is favored by default: states and basis elements in algebraic, categorical, Frobenius-algebra, and Hecke-module Gram-matrix contexts ($H_n(R, q)$, Young seminormal bases $v_T \in S_\lambda$, channel vectors $v_c$, and bilinear forms highlighting explicit left/right adjoint placement $\langle u, \Phi v\rangle_F$ versus $\langle \Phi^* u, v\rangle_F$) are written as module or algebra elements paired in comma form $\langle x, y \rangle_F$. :refterm[Categorical bra–ket notation]{#categorical-bra-ket} ($\lvert\psi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$, $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, $\langle\phi \mid f \mid \psi\rangle \in \operatorname{End}_{\mathbf{C}}(\mathbf{1}) \cong R$, and $\lvert\psi\rangle\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(Y, X)$) and the curried slot operators of [the physics-to-mathematics notation translation table](#prose:intro-physics-notation-translation) are formally adopted as a **typed exception in appropriate physical contexts** — two-state site fibres $\lvert 0\rangle, \lvert 1\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V)$ and product register kets $\lvert 01\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, V \otimes V)$, the vertex-operator vacuum $\lvert 0\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, A_0)$, multi-particle spin--isospin Slater kets $\lvert {}^3\mathrm{H}\uparrow\rangle$, quantum-circuit registers, and standard quantum-mechanical amplitude comparisons — provided context explicitly specifies the carrier object $X \in \mathrm{Ob}(\mathbf{C})$ (or its fibre $\tau(X)$) and whether the costate $\langle x\rvert$ is $R$-bilinear Frobenius-curried (for which $\langle x, f y \rangle_F = \langle x \mid f \mid y \rangle_F$ identically in $\operatorname{End}_{\mathbf{C}}(\mathbf{1})$) or $\bar{q}$-semilinear bar-dagger transposed.
 
 **Base ring convention.** The generic ground ring is $R$, with the weakest structure that admits the construction (a commutative ring, a field, a group with zero, etc.). The real numbers $\mathbb{R}$ enter only past the archimedean wall — specifically, when a statement genuinely needs square roots, real powers, cosines, exponentials or logarithms, an ordering predicate ($0 < q$), or a CODATA / experimental numerical value. Categorical content, algebraic identities, q-deformation combinatorics, and Wenzl / Hecke / Hoefsmit structural data all live over generic $R$. The aether parameter is written $q \in R$ when only the algebraic structure matters, and $q \in \mathbb{R}$ only when an archimedean evaluation is under discussion.
@@ -161,7 +163,7 @@ These are genuine functors (they act on morphisms). What is **not** a functor is
 $$ B_{\mathrm{sym}} / B_{\mathrm{lin}} \;\approx\; q_0^{\,5(2A-1)}, $$
 i.e. the $\Delta_\lambda = B_{\mathrm{AME}}/B_{\mathrm{lin}}$ residual. One always subscripts $B$. A bare $B$ in prose denotes the production $B_{\mathrm{lin}}$.
 
-## Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$
+**Mass: endomorphism $\mathcal{M}$ vs element $\Phi_{\mathrm{mass}}$ vs functional $\mathfrak{m}$**
 
 The phrase "mass endomorphism" names **three** distinct objects across the mass
 chapter. They must not be conflated: only the first is an endomorphism, only the
@@ -213,7 +215,7 @@ Convention: reserve $\mathcal{M}$ (calligraphic operator) for the **endomorphism
 > case rather than by a blanket substitution; some earlier text still uses
 > $\mathcal{M}$ in the functional sense.
 
-## Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)
+**Quantum dilogarithm: $\Phi_q$ (compact) vs $\Phi_b$ (Faddeev non-compact)**
 
 Two distinct functions were historically both called "Faddeev $\Phi_q$",
 which is **forbidden**:
@@ -236,7 +238,7 @@ which is **forbidden**:
   meant. That collision is unresolved: no distinct glyph is reserved for it
   here, so disambiguate from the surrounding prose.
 
-## Photon $\gamma$ vs the unknot $0_1$
+**Photon $\gamma$ vs the unknot $0_1$**
 
 The photon and the unknot are **different objects** and must never be
 identified:
@@ -251,14 +253,12 @@ $H_n(R, q)$, with no closed strand at all. The unknot $0_1$ is a **closed
 strand** and represents the neutrino. The closure of the photon's identity
 word on $n$ strands is $n$ disjoint unknots; describing that *closure* as
 disjoint unknots is correct, but assigning the single unknot $0_1$ to the
-photon as its knot identity is a canon violation. Authoritative statements:
-[Two photons hitting a heavy nucleus](../nuclear-interactions/two-photon-pair-production.md)
-("the photon $\gamma$ is the empty knot $\varnothing$ … distinct from the
-unknot $0_1$ representing the neutrino") and the atlas registry
+photon as its knot identity is a canon violation. Authoritative statement:
+the atlas registry
 ([Atlas registry](../appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md):
 "the bare photon (identity $\mathbf{1}$, not the unknot)").
 
-## Bar-even / bar-odd: always the coefficient half
+**Bar-even / bar-odd: always the coefficient half**
 
 The words **bar-even** and **bar-odd** label four different gradings in this
 paper. They are not four involutions. All four descend from the single
@@ -326,7 +326,7 @@ independently by the Temperley--Lieb loop weight — see
 [Primitive Markov-trace axioms](../quantum-observable-universes/markov-axioms-primitive.md)).
 When the object being graded lies in the algebra, use both halves.
 
-## QCD vocabulary: five words that mean something else here
+**QCD vocabulary: five words that mean something else here**
 
 Every collision above is **internal** — two objects inside this framework
 wearing one glyph. This section records a different hazard: five terms that
@@ -357,7 +357,7 @@ families in
 the same discipline — resolve a name to its definition before reasoning about
 what it denotes.
 
-## "One-dimensional": four senses, and the spatial one is the rarest
+**"One-dimensional": four senses, and the spatial one is the rarest**
 
 Four unrelated senses share the phrase *one-dimensional*:
 
@@ -378,7 +378,7 @@ it explicitly as $\dim M_k = 1$ or qualify it in words as *spatially
 one-dimensional* / *one spatial dimension*; a bare *one-dimensional* without
 spatial qualification denotes algebraic or representation dimension.
 
-## Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$
+**Demand magnitude: always $|\mathrm{dem}|$, never $|\mathrm{def}|$**
 
 [Demand profile of a derived atom](#def:demand-profile) defines, for a derived atom in
 normal form $\mathcal{A}(Z,N) = \sum_w c_w \cdot w$,
@@ -396,7 +396,7 @@ symbol: $|\mathrm{dem}|$.** In prose, *deficit-free*, *deficit closure*, and
 [O-16: doubly magic at $Z = N = 8$](#ex:o16-derived-nf)), whereas the mathematical
 symbol is always $|\mathrm{dem}|$ and never $|\mathrm{def}|$.
 
-## Translation generators $P_\mu$ and the mass-shell quadric $P^2$
+**Translation generators $P_\mu$ and the mass-shell quadric $P^2$**
 
 The four-momentum of a free field is written $P_\mu$ and called the
 *translation generators*; in light-cone coordinates

@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Item 2 restated (owner card \"All six as proposed\", 2026-12-15; issue #14952; answers the audit verdict FALSE of 2026-11-28): density is on the irreducible Jones–Wenzl summands, Freedman–Larsen–Wang 2002 Thm 0.1 (r ≥ 5, r ≠ 6, 10, n ≥ 3; or r = 10, n ≥ 5), not on SU(2^n). Items 1, 3 and 4 are unchanged and remain the conjecture. Superseded wording in fsh-guts retired-content/2026-12-15-t2-restatements/." },
     {
       kind: "deprecated",
       date: "2026-11-28",
@@ -34,5 +35,6 @@ export default conjecture({
   ],
   cites: [
     "freedman2003",
+    "freedman-larsen-wang2002",
   ],
 });

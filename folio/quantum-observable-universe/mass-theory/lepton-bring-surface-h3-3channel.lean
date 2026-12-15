@@ -12,7 +12,7 @@ Ref: [leitner2026] conj:lepton-bring-surface-h3-3channel
 Ref: [leitner2026] docs/audits/2026-05-25-lepton-bring-surface-h3-3channel-convention.md
 
 Proves the closed-form algebraic identity:
-  V̂_ℓ = W_SYM · q^(2m+1) + W_STD · (z · a_{2m+1} + b_{2m+1})
+  V̂_ℓ = W_SYM · q^(2m+1) + W_STD · (a_{2m+1} · h + 2 b_{2m+1})
        + W_ALT · (-q⁻¹)^(2m+1)
 
 Where (a_n, b_n) come from the Hecke recursion σ^n = a_n σ + b_n
@@ -78,31 +78,104 @@ theorem hecke_ab_correct
 /-- The closed-form V̂_ℓ for a lepton with torus braid σ_1^(2m+1),
     using H_3 3-channel Plancherel formula. -/
 noncomputable def lepton_V_hat_h3_3channel
-    {R : Type*} [CommRing R] (q : Rˣ) (h z : R) (qfac_3 : Rˣ) (two_q : R)
+    {R : Type*} [CommRing R] (q : Rˣ) (h : R) (qfac_3 : Rˣ) (two_q : R)
     (m : ℕ) : R :=
   let n := 2 * m + 1
   let q_inv : R := (↑q⁻¹ : R)
   let (a_n, b_n) := hecke_ab h n
   let χ_sym := (q : R)^n
   let χ_alt := (-q_inv)^n
-  let std_markov_traced := z * a_n + b_n
+  let χ_std := a_n * h + 2 * b_n
   (W_1D_irrep qfac_3) * χ_sym +
-  (W_STD two_q qfac_3) * std_markov_traced +
+  (W_STD two_q qfac_3) * χ_std +
   (W_1D_irrep qfac_3) * χ_alt
 
 /-- **THEOREM.** For m = 1 (electron σ_1³), the formula expands as
-    V̂_e = W_SYM · q³ + W_STD · ((h² + 1) z + h) + W_ALT · (-q⁻¹)³.
-    Matches `mass-endomorphism-tower.md`'s V̂_e ≈ 0.594 paper convention. -/
+    V̂_e = W_SYM · q³ + W_STD · ((h² + 1) h + 2h) + W_ALT · (-q⁻¹)³. -/
 theorem lepton_V_hat_electron_formula
-    {R : Type*} [CommRing R] (q : Rˣ) (h z : R) (qfac_3 : Rˣ) (two_q : R)
-    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
-    lepton_V_hat_h3_3channel q h z qfac_3 two_q 1
+    {R : Type*} [CommRing R] (q : Rˣ) (h : R) (qfac_3 : Rˣ) (two_q : R) :
+    lepton_V_hat_h3_3channel q h qfac_3 two_q 1
       = (W_1D_irrep qfac_3) * (q : R)^3
-      + (W_STD two_q qfac_3) * ((h^2 + 1) * z + h)
+      + (W_STD two_q qfac_3) * ((h^2 + 1) * h + 2 * h)
       + (W_1D_irrep qfac_3) * (-(↑q⁻¹ : R))^3 := by
   -- Unfold the definition; the (a_3, b_3) from hecke_ab evaluates to (h² + 1, h)
   unfold lepton_V_hat_h3_3channel
   simp only [hecke_ab]
   ring
+
+/-! ## The three H₃ characters on σ₁ⁿ
+
+Scope: the Lean below proves scalar identities about the two eigenvalues `q` and
+`-q⁻¹`. That these are the eigenvalues of σ₁ on the seminormal blocks is the
+standard seminormal form (Hoefsmit), cited, not built here.
+
+In Young's seminormal basis σ₁ acts diagonally on every irreducible H₃-block: on
+a standard tableau with `1, 2` in one row it is `q`, with `1, 2` in one column it
+is `-q⁻¹`. So σ₁ⁿ has character `qⁿ` on the trivial block (3), `(-q⁻¹)ⁿ` on the sign
+block (1,1,1), and `qⁿ + (-q⁻¹)ⁿ` on the two-dimensional block (2,1), whose two
+tableaux give one eigenvalue each. Both eigenvalues are roots of the Hecke quadratic
+`x² = h x + 1`, so the recursion `σ₁ⁿ = a_n σ₁ + b_n` evaluates on each of them, and
+the three characters are `a_n q + b_n`, `a_n (-q⁻¹) + b_n` and their sum
+`a_n h + 2 b_n`. The former standard term `z a_n + b_n` is not this character: it is the functional `1 ↦ 1, σ₁ ↦ z` on `H₂ = span{1, σ₁}` applied to
+σ₁ⁿ (the Ocneanu–Markov trace with parameter `z`). -/
+
+/-- `q` is a root of the Hecke quadratic `x² = h x + 1` when `h = q - q⁻¹`. -/
+theorem q_root {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (q : R)^2 = h * (q : R) + 1 := by
+  rw [hh_def, sub_mul, Units.inv_mul]; ring
+
+/-- `-q⁻¹` is a root of the Hecke quadratic `x² = h x + 1` when `h = q - q⁻¹`. -/
+theorem neg_qinv_root {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (-(↑q⁻¹ : R))^2 = h * (-(↑q⁻¹ : R)) + 1 := by
+  have hq : (q : R) * (↑q⁻¹ : R) = 1 := Units.mul_inv q
+  calc (-(↑q⁻¹ : R))^2 = (↑q⁻¹ : R)^2 - (q : R) * (↑q⁻¹ : R) + 1 := by rw [hq]; ring
+    _ = h * (-(↑q⁻¹ : R)) + 1 := by rw [hh_def]; ring
+
+/-- **Trivial block (3).** Its character value on σ₁ⁿ, `qⁿ`, equals `a_n q + b_n`. -/
+theorem chi_sym_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (q : R)^n = (hecke_ab h n).1 * (q : R) + (hecke_ab h n).2 :=
+  hecke_ab_correct (q : R) h (q_root q h hh_def) n
+
+/-- **Sign block (1,1,1).** Its character value on σ₁ⁿ, `(-q⁻¹)ⁿ`, equals `a_n (-q⁻¹) + b_n`. -/
+theorem chi_alt_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * (-(↑q⁻¹ : R)) + (hecke_ab h n).2 :=
+  hecke_ab_correct (-(↑q⁻¹ : R)) h (neg_qinv_root q h hh_def) n
+
+/-- **Standard block (2,1).** The character of σ₁ⁿ on the two-dimensional block,
+`qⁿ + (-q⁻¹)ⁿ`, equals `a_n · h + 2 · b_n`. -/
+theorem chi_std_pow {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    (q : R)^n + (-(↑q⁻¹ : R))^n = (hecke_ab h n).1 * h + 2 * (hecke_ab h n).2 := by
+  rw [chi_sym_pow q h hh_def n, chi_alt_pow q h hh_def n, hh_def]; ring
+
+/-- The standard character at `n = 3` (electron σ₁³): `(h² + 1) h + 2 h`, that is
+`h³ + 3h`, against the former term `(h² + 1) z + h`. -/
+theorem chi_std_electron {R : Type*} [CommRing R] (q : Rˣ) (h : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) :
+    (q : R)^3 + (-(↑q⁻¹ : R))^3 = h^3 + 3 * h := by
+  rw [chi_std_pow q h hh_def 3]; simp only [hecke_ab]; ring
+
+/-- At `n = 1` the standard term of the formula reads `z`, while the standard
+character reads `h`: the two functionals are different. -/
+theorem std_term_vs_character_n1 {R : Type*} [CommRing R] (h z : R) :
+    (z * (hecke_ab h 1).1 + (hecke_ab h 1).2 = z) ∧
+      ((hecke_ab h 1).1 * h + 2 * (hecke_ab h 1).2 = h) := by
+  constructor <;> simp [hecke_ab]
+
+/-- **The formula is the Plancherel-weighted sum of the three characters.** For every
+`m`, `V̂ = W_(3) qⁿ + W_(2,1) (qⁿ + (-q⁻¹)ⁿ) + W_(1,1,1) (-q⁻¹)ⁿ`, `n = 2m + 1`. -/
+theorem lepton_V_hat_eq_character_sum
+    {R : Type*} [CommRing R] (q : Rˣ) (h : R) (qfac_3 : Rˣ) (two_q : R)
+    (hh_def : h = (q : R) - (↑q⁻¹ : R)) (m : ℕ) :
+    lepton_V_hat_h3_3channel q h qfac_3 two_q m
+      = (W_1D_irrep qfac_3) * (q : R)^(2 * m + 1)
+      + (W_STD two_q qfac_3) * ((q : R)^(2 * m + 1) + (-(↑q⁻¹ : R))^(2 * m + 1))
+      + (W_1D_irrep qfac_3) * (-(↑q⁻¹ : R))^(2 * m + 1) := by
+  rw [chi_std_pow q h hh_def (2 * m + 1)]
+  rfl
 
 end QOU.BraidKnot.LeptonBringSurfaceH3

@@ -1,4 +1,4 @@
-**Proof.** The braiding pair is an odd pair like any other, so its square is governed by [the square of the odd Dirac operator](#thm:odd-dirac-square-laplacian); what is special is that its Laplacians are monodromies, and that monodromies are controlled by the twist.
+The braiding pair is an odd pair like any other, so its square is governed by [the square of the odd Dirac operator](#thm:odd-dirac-square-laplacian); what is special is that its Laplacians are monodromies, and that monodromies are controlled by the twist.
 
 **The square.** By item 1 of the theorem, $D_\beta \circ D_\beta$ is block diagonal with blocks $x_- \circ x_+ = \beta_{Y,X} \circ \beta_{X,Y}$ on $X \otimes Y$ and $x_+ \circ x_- = \beta_{X,Y} \circ \beta_{Y,X}$ on $Y \otimes X$. Each block is a double braiding, the monodromy of one factor around the other. That is item 1.
 

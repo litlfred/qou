@@ -7,7 +7,7 @@ export default remark({
   label: "rem:phi-q-tower-algebraic-stratification",
   interprets: "conj:mass-endomorphism-tower",
   title:
-    "Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language)",
+    "Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language; conditional)",
   lean: {
     ref: "qou:QOU.BraidKnot.phi_q_tower_algebraic_stratification_of_regrouping",
     validation: "not_checked",

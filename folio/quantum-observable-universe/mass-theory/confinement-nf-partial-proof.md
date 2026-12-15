@@ -1,4 +1,4 @@
-# Partial formal proof of confinement-NF-structure-forcing
+**Partial formal proof of confinement-NF-structure-forcing**
 
 **Proposition (conditional on Sub-lemma 2.1 for $T_2$).**
 *Let $n \ge 1$ and let $\Lambda$ be the set of partitions $\lambda \vdash n$. Consider a finite linear program in the variables $t = (t_\lambda)_{\lambda \in \Lambda}$: maximise $c^{\top} t$ subject to $t \ge 0$, the normalisation $\sum_\lambda t_\lambda \le 1$, and one constraint $a_\lambda^{\top} t \le b_\lambda$ with $b_\lambda \ge 0$ for each $\lambda \in \Lambda$. Write $y_\lambda \ge 0$ for the dual variable of the constraint indexed by $\lambda$, $\mathrm{duality\_gap}$ for the difference of the primal and dual optimal values, and $A = \{\lambda : y^*_\lambda > 0\}$ for the active set of an optimal dual solution $y^*$. Then:*
@@ -11,7 +11,7 @@
 
 Parts 1 and 2 are the classical duality and strict complementary slackness (Goldman–Tucker) theorems of linear programming \cite{schrijver1986theory,goldman-tucker1956} applied to this program; part 3 is the step specific to the braid. These are the three claims $T_1, T_2, T_3$ into which [Confinement → NF-structure forcing](#conj:confinement-nf-structure-forcing) decomposes, stated for a linear program whose constraints are indexed by partitions. The [operator-selection program](#prop:operator-selection-lp) has its constraints indexed instead by the $n!$ elements of the normal-form basis and fixes $\sum_i x_i = n_{\mathrm{target}}$; carrying $T_1$ and $T_3$ over to it requires identifying the partition-indexed constraints with a family of its constraints, which is not done here. The interface term $\alpha_{\mathrm{shift}}(I)$ is the torus-knot pole order of [the $\alpha$-shift proposition](#prop:alpha-shift-torus-knot).
 
-## Remarks (not part of the proof): the canonical pppnnn atomic braid
+**Remarks (not part of the proof): the canonical pppnnn atomic braid**
 
 For $\beta = \mathcal{B}_p^Z \star_{(p,n)\text{ averaged}} \mathcal{B}_n^N$
 in canonical pppnnn ordering with $A = Z + N \ge 2$, the partial

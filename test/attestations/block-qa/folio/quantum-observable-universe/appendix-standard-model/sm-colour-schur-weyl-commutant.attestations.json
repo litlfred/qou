@@ -40,6 +40,24 @@
         "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
         "evidence": "Only change, in the Scope paragraph: the link on 'the colour-stabilizer conjecture' is removed, words kept. Statement unchanged.",
         "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "ab042b3a0416",
+          "ts": "40525f220b48",
+          "lean": "d2c06393eee9",
+          "lean_statement": "7dfcb8d93aef"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:27.367Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ],
     "proof-substantive": [

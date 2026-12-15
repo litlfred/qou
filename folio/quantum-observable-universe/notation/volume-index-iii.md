@@ -3,7 +3,7 @@
 
 This volume covers [Bring's Surface](#chap:brings-surface). It has 17 definitions and 1 notation block. The [glossary](#sec:glossary-monoidal) and the [index of definitions](#sec:definition-index) cover the whole paper.
 
-#### Definitions
+**Definitions**
 
 | Definition | Title | Chapter | Lean |
 |------------|-------|---------|------|
@@ -25,7 +25,7 @@ This volume covers [Bring's Surface](#chap:brings-surface). It has 17 definition
 | [def:hyperelliptic-quintic](#def:hyperelliptic-quintic) | The hyperelliptic quintic $\mathcal{X}_5 \colon y^2 = x^5 - 1$ | Bring's Surface | [`QOU.HyperellipticQuintic`](https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.HyperellipticQuintic/QOU.HyperellipticQuintic) |
 | [def:unit-particle-state](#def:unit-particle-state) | The unit particle state $\mathrm{Li}_q(z)$ | Bring's Surface | [`QOU.AlgebraicSubstrate.UnitParticleState`](https://litlfred.github.io/qou/en/lean/qou/#/m/BringsSurface.UnitParticleState/QOU.AlgebraicSubstrate.UnitParticleState) |
 
-#### Notation
+**Notation**
 
 | Notation | Where | Chapter |
 |----------|-------|---------|

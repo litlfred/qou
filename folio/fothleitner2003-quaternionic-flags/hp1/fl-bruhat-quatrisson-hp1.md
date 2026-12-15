@@ -1,0 +1,1 @@
+**Proposition 4.1.** *The 4-vector field $\kappa$ is a quatrisson structure on $\mathrm{Sp}(2)$. Moreover, $\kappa$ descends to a vector field $\aleph$ on $\mathbb{HP}^1\simeq\Sigma\backslash\mathrm{Sp}(2)$ inducing a $\Sigma$-invariant quatrisson structure on $\mathbb{HP}^1$, called the* Bruhat quatrisson structure.
