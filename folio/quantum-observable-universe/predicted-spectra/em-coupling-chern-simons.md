@@ -1,4 +1,4 @@
-### Chern--Simons level from existence of the quantum observable universe
+**Chern--Simons level from existence of the quantum observable universe**
 
 The Chern--Simons level $k$ is not an independent input. The existence proof for a quantum observable universe ([QOU existence](#prop:quantum-observable-universe-exists)) sets $q = e^{\pi i/(k + h^{\vee})}$. This makes $\mathbf{C} = \mathbf{Rep}_{k}(\widehat{\mathfrak{g}})$ the modular tensor category. This category simultaneously fixes the braiding in the Skein relation and the Chern-Simons partition function on the brane. The index $k = \langle c_{2}(\mathrm{Ad}(P)), [M] \rangle$ determines the $q$-deformation of the $q$-dimensions $[m]_{q}, [n]_{q}$ and the functional $\mathrm{CS}(T_{m, n})$ through a single Reshetikhin-Turaev construction. The numerical prediction specialises this shared object. It does not combine two independent quantities.
 

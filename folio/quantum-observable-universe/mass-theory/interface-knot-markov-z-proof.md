@@ -56,7 +56,7 @@ connectors, gives $\mathrm{tr}_M(\mathcal{B}_K) = z^{p_+}(z-h)^{p_-}
 = \prod_i \mathrm{tr}_M(b_i)$. Dividing yields the boxed identity
 ($\star$).
 
-### Averaged (bar-invariant) p-n interface
+**Averaged (bar-invariant) p-n interface**
 
 The proposition assumes every connector is a single generator
 $\sigma_g^{\pm1}$. The same Markov input also evaluates a connector that is
@@ -83,7 +83,7 @@ $\mathrm{tr}_M(\alpha(\sigma_g+\sigma_g^{-1})) = (2z-h)\,\mathrm{tr}_M(\alpha)$ 
 over any commutative ring (the $\tfrac12$ normalisation is
 deferred to the archimedean realisation, per the base-ring convention).
 
-### The three factors are one bar-orbit
+**The three factors are one bar-orbit**
 
 Writing $\overline{\phantom{x}}$ for the involution $q \mapsto q^{-1}$, the
 positive and negative factors are **bar-conjugates of each other**:
@@ -137,7 +137,7 @@ the derivation in this proof, by trace-linearity from the single Markov axiom,
 yields that one. The weighted form requires $\delta$ as an additional input
 and is therefore not obtained here.
 
-### The obstruction is one factor of $q^{2}$, and it is repairable
+**The obstruction is one factor of $q^{2}$, and it is repairable**
 
 Write a general weighted p-n factor with offset $\varepsilon$,
 $f_{pn}(\varepsilon) = (\tfrac12 + \varepsilon) f_{pp} + (\tfrac12 - \varepsilon) f_{nn}$.
@@ -172,7 +172,7 @@ bar-symmetriser form, the bar defect $-(\overline{\varepsilon} + \varepsilon)h$,
 equivalence of bar-evenness with a bar-odd offset are identities of rational functions and hold over an arbitrary field of
 characteristic zero.
 
-### Interface census
+**Interface census**
 
 Per-atom interface census, read off the canonical atom braid words:
 
@@ -181,7 +181,7 @@ Per-atom interface census, read off the canonical atom braid words:
 - **${}^{3}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n$: 2 positive (p-p, p-n).
 - **${}^{4}$He**: $p \cdot \sigma_3 \cdot p \cdot \sigma_6 \cdot n \cdot \sigma_9^{-1} \cdot n$: 2 positive (p-p, p-n) + 1 negative (n-n).
 
-### Structural reading
+**Structural reading**
 
 The interface knot $\bowtie_K$ is the Markov-axiom
 boundary contribution to the canonical atomic braid:

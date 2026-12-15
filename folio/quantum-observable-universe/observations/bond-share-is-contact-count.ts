@@ -13,6 +13,7 @@ export default conjecture({
   tags: ["nuclear-binding"],
   authorNotes: [
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `BondShareIsContactCount` and theorems `totalShare_bulk`, `totalShare_lt_budget`, `totalShare_strictMono` in [`ContactDependentBudgetConjecture.lean`](../lean/QOU/Nuclear/ContactDependentBudgetConjecture.lean)." },
+    { kind: "status", date: "2026-12-15", body: "Restated by owner card tap 17:11:06Z (thread \"Prove or restate the bond-share conjecture\"), option \"Split: proved + W6 choice\": the trace part is proved in `prop:bond-factor-tree-vs-cycle`; the share 1/2 is a named choice conditional on W6; the clash with P1+P2 is proved in `QOU/Nuclear/PortBudgetClash.lean` (`half_share_forces_budget_six`). The Lean class is satisfied by any constant function (`bondShareIsContactCount_const`), so it ties nothing to the model; no number moves." },
     {
       kind: "status",
       date: "2026-12-07",

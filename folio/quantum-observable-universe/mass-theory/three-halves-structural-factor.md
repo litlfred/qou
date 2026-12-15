@@ -31,7 +31,7 @@ the quotient presentations*
 $\frac{3 + h^2}{2 + h^2} = \frac{[3]_q \cdot [2]_q}{[4]_q}$ *and*
 $\frac{[5]_q \cdot [3]_q}{[6]_q} = \frac{[5]_q}{[2]_q \cdot (1 + h^2)}$.
 
-## Scope of the identities
+**Scope of the identities**
 
 All five identities hold over a generic commutative ring with the modulus
 $q$ a unit, without division or ordering. A field is used only to recover
@@ -40,7 +40,7 @@ identities therefore apply at the aether $q_0 \approx 1.110$ by
 specialisation; numerical cross-checks at 50 digits verify each identity
 to $\leq 10^{-40}$.
 
-## Role in the framework
+**Role in the framework**
 
 The structural identities reveal that the canonical lepton-tower
 closure factors $\xi_m$ live in a single $h$-graded family of

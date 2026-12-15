@@ -111,7 +111,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
+          "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +132,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
-              "evidence": "litlfred 2026-12-14T20:23Z tapped \"Yes, re-pin after 977 merges\" on the card \"Re-pin qou to core once PR 977 merges, so the bibliography page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgSJJPjABpCgzKnf1vCHNEUH) in the project thread \"Finish the library ingests blocking the site\", then 20:26Z \"Merge core PR 977\". Then 20:37Z tapped \"Merge 979, 980 and re-pin qou\" on the card \"Merge core PRs 979 and 980 and re-pin qou so the glossary page returns?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgW8v6TmpiriEzCC3wLJhSz9). Brings folio-assistant-core #977 (the bibliography duplicate-key check is scoped to its layer, so qou and folio-assistant-sci may both hold codata-2022), #979 (a term defined in a table row is given that row) and #980 (a layer glossary page past 400 A-Z terms is split by first letter)."
+              "on": "2026-12-15",
+              "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205",
+              "evidence": "Owner litlfred in the qou publish thread, 2026-12-15: \"repin and merge all. republish\""
             }
           }
         }
@@ -145,7 +145,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
+          "ref": "bb74f999e14fe6d417e1b1f2a1568e16ae9d8a4f",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +160,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
-              "evidence": "litlfred 2026-12-14T22:15Z said \"merge triangle prs\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgRKhCJnfUinbFh3C8i3JW2r), then 22:17Z tapped \"Re-pin both, then merge\" on the card \"Re-pin qou to the triangle-toggle fix in cat-harness-tools and cat-harness?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJDReMrk3RLhG5EhS4b1MN1) in the project thread \"Take over the swarm from the handover\". Brings cat-harness-tools #2666 and cat-harness #1507 (the contents-rail fold triangles are bigger, have 44px touch targets, and a row with no link toggles)."
+              "on": "2026-12-15",
+              "ref": "bb74f999e14fe6d417e1b1f2a1568e16ae9d8a4f",
+              "evidence": "Owner litlfred in the qou publish thread, 2026-12-15: \"repin and merge all. republish\""
             }
           }
         }

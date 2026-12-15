@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33394,
+  "type": 33360,
   "literal": 1959
  },
  "files": {
@@ -1398,14 +1398,11 @@
   "lean/QOU/BraidsAndKnots/FrobeniusSelfDualityForcesLPDualExtraction.lean": {
    "type": 12
   },
-  "lean/QOU/BraidsAndKnots/FuchsianFormal.lean": {
-   "type": 18
-  },
   "lean/QOU/BraidsAndKnots/GLnKZAlgebra.lean": {
    "type": 12
   },
   "lean/QOU/BraidsAndKnots/GLnResidues.lean": {
-   "type": 9
+   "type": 3
   },
   "lean/QOU/BraidsAndKnots/GSNormalForm.lean": {
    "type": 4,
@@ -2200,9 +2197,6 @@
   "lean/QOU/Core/Suq2NetworkElectrodynamics.lean": {
    "type": 48,
    "literal": 7
-  },
-  "lean/QOU/Core/UnitSphereInversion.lean": {
-   "type": 2
   },
   "lean/QOU/Core/UniversalRMatrixPentagonBridge.lean": {
    "type": 12
@@ -3395,7 +3389,7 @@
    "literal": 4
   },
   "lean/QOU/StandardModel/ColourBridge.lean": {
-   "type": 8
+   "type": 3
   },
   "lean/QOU/StandardModel/ColourLeviA2.lean": {
    "type": 4
@@ -3942,9 +3936,6 @@
   "lean/QOU/Transcendental/MassTheory/HyperbolicMobiusAction/PoincareExt.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/MassTheory/HyperbolicVolumeInversion.lean": {
-   "type": 2
-  },
   "lean/QOU/Transcendental/MassTheory/IdealPoincarePolyhedron.lean": {
    "type": 11,
    "literal": 2
@@ -4405,9 +4396,6 @@
   },
   "quantum-networks-and-entanglement/tetrahedron-plaquette-hinge-spectral-bridge.lean": {
    "type": 3
-  },
-  "quantum-observable-universes/categorical-action-exists.lean": {
-   "type": 1
   },
   "quantum-observable-universes/fiber-adjoint-involution.lean": {
    "type": 25

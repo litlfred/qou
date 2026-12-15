@@ -20,7 +20,8 @@
     "papers/quantum-observable-universe/blocks/rem-complex-aether-interpretation"
   ],
   "cites": [
-    "references/freedman2003"
+    "references/freedman2003",
+    "references/freedman-larsen-wang2002"
   ],
   "tags": [
     "tier:S",

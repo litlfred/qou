@@ -18,7 +18,6 @@ export default remark({
   },
   uses: [
     "ident:borromean-baryon-mass-formula",
-    "conj:q-beta-spectral-bridge",
   ],
   cites: ["codata2022"],
   tags: [

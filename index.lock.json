@@ -10,12 +10,12 @@
     {
       "harness": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "ref": "c2d3013f889298bff702750bc18f78908a1c92e5"
+      "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205"
     },
     {
       "harness": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c"
+      "ref": "bb74f999e14fe6d417e1b1f2a1568e16ae9d8a4f"
     },
     {
       "harness": "cat-harness-tools",
@@ -95,7 +95,7 @@
     {
       "instance": "cat-harness",
       "repository": "litlfred/cat-harness",
-      "sha": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
+      "sha": "bb74f999e14fe6d417e1b1f2a1568e16ae9d8a4f",
       "upstreamRoot": "",
       "path": "cat-harness",
       "via": "cat-harness",
@@ -109,7 +109,7 @@
           "id": "*",
           "path": "cat-harness",
           "upstreamPath": ".",
-          "treeDigest": "dfc819b7d5af00dafdcd632946973506eff6f9388c9e2770738d4105e90b3fd8",
+          "treeDigest": "5ced575b5611d261135a7c7a43a8710f8522f9b4db026aae2bdff425ff93f3b5",
           "files": 2732,
           "except": [
             "docs/proposals",
@@ -128,8 +128,8 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-14",
-        "ref": "1d6c7fa73a204f32915d69d9001369a566b8ce1c",
+        "on": "2026-12-15",
+        "ref": "bb74f999e14fe6d417e1b1f2a1568e16ae9d8a4f",
         "approver": "declared"
       }
     },
@@ -165,7 +165,7 @@
     {
       "instance": "folio-assistant-core",
       "repository": "litlfred/folio-assistant-core",
-      "sha": "c2d3013f889298bff702750bc18f78908a1c92e5",
+      "sha": "c67e31053b526cf1ab6aab1c432a3bd767035205",
       "upstreamRoot": "",
       "path": "folio-assistant-core",
       "via": "folio-assistant-core",
@@ -179,7 +179,7 @@
           "id": "*",
           "path": "folio-assistant-core",
           "upstreamPath": ".",
-          "treeDigest": "237f40084ebd10e52af52a18e65ec14a6e59889dfafe16be75bf4254ad576095",
+          "treeDigest": "a3a5cb5f97ce832cf4622e78d61599a6c89efee464aedf04cd2b1e67bdf3cb87",
           "files": 1722,
           "except": [
             "board",
@@ -193,8 +193,8 @@
       "trust": {
         "basis": "consent",
         "by": "litlfred",
-        "on": "2026-12-14",
-        "ref": "c2d3013f889298bff702750bc18f78908a1c92e5",
+        "on": "2026-12-15",
+        "ref": "c67e31053b526cf1ab6aab1c432a3bd767035205",
         "approver": "declared"
       }
     },

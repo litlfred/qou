@@ -15,7 +15,8 @@
   "title": "JSJ additivity of nucleon braids",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atom-knot",
-    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity"
+    "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
+    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
   ],
   "cites": [
     "references/thurston1978"

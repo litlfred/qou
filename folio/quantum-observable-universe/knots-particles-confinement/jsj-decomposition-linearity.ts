@@ -33,9 +33,11 @@ export default conjecture({
   uses: [
     "def:atom-knot",
     "prop:thurston-volume-additivity",
+    "prop:per-nucleon-shift-additive-linearity",
   ],
   cites: ["thurston1978"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Owner card tap 19:34:37Z 2026-12-15, verbatim option \"Add trace part, keep volume open\" on \"Restate the JSJ volume-linearity conjecture how?\" (thread \"Prove the nuclear pole-order pullbacks\"). Added the proved trace statement (the trace is a product over nucleons and bonds: Lean QOU.Mass.AtomTraceFactorisation.tr_atomWord, QOU.Mass.AtomTracePoleOrder) and the note that the production nucleon blocks contain averaged letters, so the atom word is not a braid. The volume claim stays a conjecture; bean qou-jsjv tracks it." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: PROVABLE on the pp/nn braid word; UNDEFINED for pn. If the atom word is the blocks ⊗ (σ₀σ₁⁻¹)³ joined by single crossings σ_{3k+2}^{±1}, its closure is the connected sum of A Borromean links (closure of β₁·σ_m·β₂ is β̂₁ # β̂₂), and hyperbolic volume is additive under connected sum, so Vol = A·Vol(B₃) ≈ 7.3277·A with Vol_p = Vol_n. The pn connector σ_avg = (σ + σ⁻¹)/2 is a Hecke element, not a braid, so the \"knot\" is undefined there; def:atom-knot's \"any braid representative of T_w\" is also not well defined. Lean projects the split from a context class.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",

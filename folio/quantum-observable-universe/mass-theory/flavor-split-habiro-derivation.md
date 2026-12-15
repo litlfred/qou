@@ -10,7 +10,7 @@ $$
 
 The goal is to derive structurally, rather than merely evaluate numerically, the residual for the nucleon flavor split, treating the weak $\beta$-decay insertion the same way the :refterm[photon]{#photon} vertex is treated in the $\alpha_{\mathrm{EM}}$ derivation ([$\alpha_{\mathrm{EM}}$ Habiro element](#prop:alpha-em-habiro-bar-involution)).
 
-## Topological parity and the Hopf antipode
+**Topological parity and the Hopf antipode**
 
 The proton ($uud$) and neutron ($udd$) differ topologically by a single crossing reversal, which corresponds to the Hopf antipode $S(T_w) = T_{w^{-1}}$ in the Hecke algebra $H_n(q)$. The mass difference is driven by the trace difference $\mathrm{tr}_M(T_{w^{-1}}) - \mathrm{tr}_M(T_w)$. For the 3-strand nucleon braid word $\sigma_1^{3}$, the crossing reversal evaluates algebraically as
 
@@ -26,7 +26,7 @@ $$
 
 The bare topological difference is thus a central scalar: the chiral $\sigma_1$ terms cancel identically, leaving exactly $q^{3} - q^{-3} = h\,(h^{2}+3)$. This identity is exact algebra over any commutative ring containing the Hecke data.
 
-## The $X(q)$ baseline coupling
+**The $X(q)$ baseline coupling**
 
 The empirical flavor split is the fractional difference
 
@@ -42,7 +42,7 @@ $$
 
 is a structured near-match, not a derived closed form: it reproduces the target to a residual of $\approx 1.76 \times 10^{-6}$ absolute ($\approx 0.128\%$ relative), and its status is that of a candidate whose categorical derivation is open.
 
-## The identified $X(q)$ Habiro element
+**The identified $X(q)$ Habiro element**
 
 In the $\alpha_{\mathrm{EM}}$ case, the $\mathcal{O}(\alpha^{2})$ residual $(1 - h^{2}\alpha)$ arises by projecting the two-vertex insertion onto the fully antisymmetric (singlet) photon-exchange channel, whose $\sigma_i$ eigenvalue is $-q^{-1}$. The identification transports this mechanism to the weak $\beta$-decay flavor split:
 
