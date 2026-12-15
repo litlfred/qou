@@ -2,7 +2,7 @@
 # qou-e6db
 $schema: bean/1.0.0
 title: Formalize HOMFLY + braid closure in Lean — the sole residue of MFW (split from qou-9ttb)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -778,3 +778,6 @@ Was in-progress with no bean update since 2026-08-29 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8385, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-29: "chore(beans): qou-m7nj block-factorisation join; qou-e6db cycleLen_inv closed"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-15 — claimed (lane 3, thread "Build knot-theory Lean layer")
+Plan: define HOMFLY of a braid word as the normalised Ocneanu colimit trace (`ocneanuMarkovTraceAt`, every z), prove invariance under conjugation and both stabilisations (Markov moves) with ring-first normalisation hypotheses, and connect `MFWWitness` to it.
