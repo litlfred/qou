@@ -15,7 +15,8 @@
   "title": "The fundamental object is simple (named choice N68)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
-    "papers/quantum-observable-universe/blocks/def-fundamental-object"
+    "papers/quantum-observable-universe/blocks/def-fundamental-object",
+    "papers/quantum-observable-universe/blocks/prop-quantum-observable-universe-exists"
   ],
   "cites": [
     "references/wigner1939"

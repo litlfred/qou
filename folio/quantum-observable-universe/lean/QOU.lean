@@ -936,6 +936,7 @@ import QOU.Core.ConfigurationDiscriminant
 import QOU.Core.FccBallCoulombLimit
 import QOU.Core.FccCubeCross
 import QOU.Core.FccCrossMultipole
+import QOU.Core.FundamentalObjectNotSimpleWitness
 import QOU.Core.HalfTwistPositions
 import QOU.Core.TwoTwistPositions
 import QOU.Core.BlockRotationPositions
