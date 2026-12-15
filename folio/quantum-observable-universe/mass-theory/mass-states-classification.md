@@ -1,4 +1,4 @@
-**Proposition.** *Let $\varphi$ be a state on $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2)) \otimes \mathbb R$ and write $\delta = \varphi[V_1]$. Let $[n]_\delta$ be the Chebyshev integers, $[0]_\delta = 0$, $[1]_\delta = 1$, $[n+2]_\delta = \delta\,[n+1]_\delta - [n]_\delta$.*
+*Let $\varphi$ be a state on $K_0(\mathrm{Rep}\,U_q(\mathfrak{sl}_2)) \otimes \mathbb R$ and write $\delta = \varphi[V_1]$. Let $[n]_\delta$ be the Chebyshev integers, $[0]_\delta = 0$, $[1]_\delta = 1$, $[n+2]_\delta = \delta\,[n+1]_\delta - [n]_\delta$.*
 
 1. *(Multiplicative.) If $\varphi$ respects the Clebsch–Gordan product, then $\varphi[V_k] = [k+1]_\delta$ for every $k$: a multiplicative state is determined by $\delta$ alone.*
 2. *(Pivotal.) If moreover $\delta = q + q^{-1}$, the pivotal dimension of $V_1$, then $\varphi[V_k] = (q^{k+1} - q^{-(k+1)})/(q - q^{-1})$, the quantum dimension. Normalising by $\delta^k$ gives the Markov weight $\tau(P_k) = [k+1]_q/[2]_q^{\,k}$ of the [colour–fidelity tower](#def:mass-tower-colour-fidelity). The Markov weight is a state but is not multiplicative: $\tau(P_1)^2 \ne \tau(P_2) + \tau(P_0)$ for $q > 1$.*

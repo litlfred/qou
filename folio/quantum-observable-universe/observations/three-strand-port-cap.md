@@ -1,4 +1,4 @@
-**Conjecture.** In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and $\min(3, d)$ pairs in all, and the share it gives a bond is that bond's occupancy: the total weight of the placements that put a pair on it.
+In the production binding network a nucleon of degree $d$ places its quark strand pairs on its bonds, at most one pair on each bond and $\min(3, d)$ pairs in all, and the share it gives a bond is that bond's occupancy: the total weight of the placements that put a pair on it.
 
 What the conjecture asserts is the placement: one pair per bond (P1) and three pairs, or all $d$ when $d < 3$ (P2). The three comes from the corpus. The density operator is a $(3,3)$-web with six ports. If $^4\mathrm{He} = K_4$ uses all six ports of each of its degree-three nucleons, a bond uses $6/3 = 2$ ports, which is one strand pair, and a nucleon has three pairs. Reading W6, one port per bond, would give a budget of six instead. Everything below is stated for a budget $b$, so both readings are covered and they differ only in $b$.
 

@@ -1,4 +1,4 @@
-**Proposition.** *Let $K$ be a commutative ring, $q \in K$ a unit, $Q = q^2$, and suppose
+*Let $K$ be a commutative ring, $q \in K$ a unit, $Q = q^2$, and suppose
 $[3]_Q = 1 + Q + Q^2$ is a unit. Put*
 
 $$
