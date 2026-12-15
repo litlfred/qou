@@ -1,0 +1,28 @@
+== Q1: standard super Hecke symmetries
+L=2 odd=(): braid=True hecke=True rank(-1/q channel)=1 exclusion per level={0: True, 1: True}
+L=2 odd=(1,): braid=True hecke=True rank(-1/q channel)=2 exclusion per level={0: True, 1: False}
+L=3 odd=(): braid=True hecke=True rank(-1/q channel)=3 exclusion per level={0: True, 1: True, 2: True}
+L=3 odd=(1,): braid=True hecke=True rank(-1/q channel)=4 exclusion per level={0: True, 1: False, 2: True}
+
+== Q2/Q3: L=2, full admissible family (weight-preserving, braid, Hecke)
+solution {a: -1/q, b: -1/q, p: q - 1/q, r: 1/s, t: 0}: rank(-1/q)=3 exclusion={0: False, 1: False}
+solution {a: -1/q, b: q, p: q - 1/q, r: 1/s, t: 0}: rank(-1/q)=2 exclusion={0: False, 1: True}
+solution {a: q, b: -1/q, p: q - 1/q, r: 1/s, t: 0}: rank(-1/q)=2 exclusion={0: True, 1: False}
+solution {a: q, b: q, p: q - 1/q, r: 1/s, t: 0}: rank(-1/q)=1 exclusion={0: True, 1: True}
+solution {a: -1/q, b: -1/q, p: -1/q, r: 0, s: 0, t: -1/q}: rank(-1/q)=4 exclusion={0: False, 1: False}
+solution {a: q, b: q, p: q, r: 0, s: 0, t: q}: rank(-1/q)=0 exclusion={0: True, 1: True}
+Q3 check: every solution with rank(-1/q channel) = 1 has exclusion on both levels: True
+
+== Q4: L=3 multiparameter family (generic c_ij), even levels
+braid=True hecke=True rank(-1/q)=3 exclusion={0: True, 1: True, 2: True}
+
+== Q2 cross-check: Groebner basis of the L=2 system at q = 2 (exact rationals)
+Groebner basis (lex, z eliminates det = 0):
+   (2*p**2 - 3*p + 2*r*s - 2)/2
+   p*s*(2*p - 3)/2
+   p*r*(2*p - 3)/2
+   -(8*b*p**2 - 12*b*p - 6*p**2 + 5*p - 4*t + 6)/4
+   p*(-b + p)*(2*p - 3)/2
+   p*(a - b)*(2*p - 3)/2
+   (a - 2)*(2*a + 1)/2
+   (b - 2)*(2*b + 1)/2

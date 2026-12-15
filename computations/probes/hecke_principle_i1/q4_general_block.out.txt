@@ -1,0 +1,7 @@
+Hecke: True
+braid: True
+det: -q**3
+rank(-1/q channel): 3
+  v1v1 coefficient: 0  vector: [0, -q, 0, 1, 0, 0, 0, 0, 0]
+  v1v1 coefficient: -e*q  vector: [0, 0, -1, 0, -e*q, 0, 1, 0, 0]
+  v1v1 coefficient: 0  vector: [0, 0, 0, 0, 0, -q, 0, 1, 0]
