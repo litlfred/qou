@@ -3223,6 +3223,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedVerticalFace
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedBottomFace
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PoincareExtContinuous
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetStar
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetConnected
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns

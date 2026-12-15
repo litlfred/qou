@@ -17,6 +17,8 @@ it.
   (`QOU.Core.CuspChimney`), a point of a tetrahedron lies strictly inside the half-space of at
   least one of the three faces through any chosen vertex; that face is a bottom face from
   which the point is seen strictly above.
+* **The midpoint of a side is in the triangle** (`mid_mem_tri`): it is a point that two
+  triangles sharing that side have in common.
 
 Ring arithmetic.
 
@@ -67,5 +69,20 @@ theorem exists_edge_pos (s : Fin 4 → ℂ) (m : Fin 4)
   rw [e2] at q2
   simp only at q1 q2 q3
   linarith
+
+/-- **The midpoint of a side lies in a positively oriented triangle.** -/
+theorem mid_mem_tri {a b c z : ℂ} (hor : 0 < cross (b - a) (c - a)) (hz : 2 * z = a + b) :
+    z ∈ tri a b c := by
+  have hre : z.re = (a.re + b.re) / 2 := by
+    have := congrArg Complex.re hz; simp at this; linarith
+  have him : z.im = (a.im + b.im) / 2 := by
+    have := congrArg Complex.im hz; simp at this; linarith
+  have e1 : cross (b - a) (z - a) = 0 := by
+    simp only [cross, Complex.sub_re, Complex.sub_im, hre, him]; ring
+  have e2 : 2 * cross (c - b) (z - b) = cross (b - a) (c - a) := by
+    simp only [cross, Complex.sub_re, Complex.sub_im, hre, him]; ring
+  have e3 : 2 * cross (a - c) (z - c) = cross (b - a) (c - a) := by
+    simp only [cross, Complex.sub_re, Complex.sub_im, hre, him]; ring
+  exact ⟨e1.ge, by linarith, by linarith⟩
 
 end QOU.Core.CuspFrame
