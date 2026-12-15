@@ -23,4 +23,27 @@ theorem sign_eq_neg_one_of_inversions :
     ∀ σ : Equiv.Perm (Fin 4), inversions σ % 2 = 1 → Equiv.Perm.sign σ = -1 := by
   decide
 
+/-- **The twelve even permutations of `Fin 4`**, listed as the Klein orbits of
+`(0 1 2 3)`, `(0 2 3 1)`, `(0 3 1 2)` (checked over all 24). -/
+theorem even_perm_cases :
+    ∀ τ : Equiv.Perm (Fin 4), Equiv.Perm.sign τ = 1 →
+      (τ 0 = 0 ∧ τ 1 = 1 ∧ τ 2 = 2 ∧ τ 3 = 3) ∨
+      (τ 0 = 1 ∧ τ 1 = 0 ∧ τ 2 = 3 ∧ τ 3 = 2) ∨
+      (τ 0 = 2 ∧ τ 1 = 3 ∧ τ 2 = 0 ∧ τ 3 = 1) ∨
+      (τ 0 = 3 ∧ τ 1 = 2 ∧ τ 2 = 1 ∧ τ 3 = 0) ∨
+      (τ 0 = 0 ∧ τ 1 = 2 ∧ τ 2 = 3 ∧ τ 3 = 1) ∨
+      (τ 0 = 2 ∧ τ 1 = 0 ∧ τ 2 = 1 ∧ τ 3 = 3) ∨
+      (τ 0 = 3 ∧ τ 1 = 1 ∧ τ 2 = 0 ∧ τ 3 = 2) ∨
+      (τ 0 = 1 ∧ τ 1 = 3 ∧ τ 2 = 2 ∧ τ 3 = 0) ∨
+      (τ 0 = 0 ∧ τ 1 = 3 ∧ τ 2 = 1 ∧ τ 3 = 2) ∨
+      (τ 0 = 3 ∧ τ 1 = 0 ∧ τ 2 = 2 ∧ τ 3 = 1) ∨
+      (τ 0 = 1 ∧ τ 1 = 2 ∧ τ 2 = 0 ∧ τ 3 = 3) ∨
+      (τ 0 = 2 ∧ τ 1 = 1 ∧ τ 2 = 3 ∧ τ 3 = 0) := by
+  decide
+
+/-- Any two distinct labels are the last two values of an even permutation. -/
+theorem exists_even_perm : ∀ k l : Fin 4, k ≠ l →
+    ∃ τ : Equiv.Perm (Fin 4), Equiv.Perm.sign τ = 1 ∧ τ 2 = k ∧ τ 3 = l := by
+  decide
+
 end QOU.Core.GluingPermSign

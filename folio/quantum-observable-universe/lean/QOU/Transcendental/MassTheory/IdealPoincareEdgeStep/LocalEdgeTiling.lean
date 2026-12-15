@@ -41,31 +41,31 @@ theorem local_edge_tiling {N : ℕ} (φ : ℕ → ℝ) (hmono : ∀ s < N, φ s 
     (hlt : ∀ s < N, φ (s + 1) - φ s < π) (hsum : φ N = φ 0 + 2 * π) (t₀ : ℝ)
     (H : ℕ → Fin 4 → HermForm ℝ) (hβ : ∀ s k, Horiz (H s k).β)
     (hface : ∀ s < N, ∀ k,
-      (∃ c : ℝ, 0 < c ∧ ∀ p, (H s k).eval (emb p) =
-        c * ((starRingEnd ℂ) (exp (φ s * I)) * (⟨p 0, p 1⟩ : ℂ)).im) ∨
-      (∃ c : ℝ, 0 < c ∧ ∀ p, (H s k).eval (emb p) =
-        -(c * ((starRingEnd ℂ) (exp (φ (s + 1) * I)) * (⟨p 0, p 1⟩ : ℂ)).im)) ∨
+      (∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ ∀ p, c * (H s k).eval (emb p) =
+        c' * ((starRingEnd ℂ) (exp (φ s * I)) * (⟨p 0, p 1⟩ : ℂ)).im) ∨
+      (∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ ∀ p, c * (H s k).eval (emb p) =
+        -(c' * ((starRingEnd ℂ) (exp (φ (s + 1) * I)) * (⟨p 0, p 1⟩ : ℂ)).im)) ∨
       0 < (H s k).A * t₀ ^ 2 + (H s k).D)
-    (hlow : ∀ s < N, ∃ k, ∃ c : ℝ, 0 < c ∧ ∀ p, (H s k).eval (emb p) =
-        c * ((starRingEnd ℂ) (exp (φ s * I)) * (⟨p 0, p 1⟩ : ℂ)).im)
-    (hup : ∀ s < N, ∃ k, ∃ c : ℝ, 0 < c ∧ ∀ p, (H s k).eval (emb p) =
-        -(c * ((starRingEnd ℂ) (exp (φ (s + 1) * I)) * (⟨p 0, p 1⟩ : ℂ)).im)) :
+    (hlow : ∀ s < N, ∃ k, ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ ∀ p, c * (H s k).eval (emb p) =
+        c' * ((starRingEnd ℂ) (exp (φ s * I)) * (⟨p 0, p 1⟩ : ℂ)).im)
+    (hup : ∀ s < N, ∃ k, ∃ c c' : ℝ, 0 < c ∧ 0 < c' ∧ ∀ p, c * (H s k).eval (emb p) =
+        -(c' * ((starRingEnd ℂ) (exp (φ (s + 1) * I)) * (⟨p 0, p 1⟩ : ℂ)).im)) :
     (∀ s < N, ∀ s' < N, s ≠ s' → Disjoint (halfSpaces (H s)) (halfSpaces (H s'))) ∧
       ∀ᶠ p in nhds (![0, 0, t₀] : Fin 3 → ℝ), ∃ s < N, ∀ k, 0 ≤ (H s k).eval (emb p) := by
   obtain ⟨hdisj, hcover⟩ := sector_tiling φ hmono hlt hsum
   -- an open tetrahedron lies over its open sector
   have hsec : ∀ s < N, ∀ p ∈ halfSpaces (H s), (⟨p 0, p 1⟩ : ℂ) ∈ sector (φ s) (φ (s + 1)) := by
     intro s hs p hp
-    obtain ⟨k₁, c₁, hc₁, he₁⟩ := hlow s hs
-    obtain ⟨k₂, c₂, hc₂, he₂⟩ := hup s hs
-    have h₁ := hp.2 k₁
-    have h₂ := hp.2 k₂
-    rw [he₁] at h₁
-    rw [he₂] at h₂
-    refine ⟨pos_of_mul_pos_right h₁ hc₁.le, ?_⟩
+    obtain ⟨k₁, c₁, d₁, hc₁, hd₁, he₁⟩ := hlow s hs
+    obtain ⟨k₂, c₂, d₂, hc₂, hd₂, he₂⟩ := hup s hs
+    have h₁ := mul_pos hc₁ (hp.2 k₁)
+    have h₂ := mul_pos hc₂ (hp.2 k₂)
+    rw [he₁ p] at h₁
+    rw [he₂ p] at h₂
+    refine ⟨pos_of_mul_pos_right h₁ hd₁.le, ?_⟩
     by_contra hc
     push_neg at hc
-    nlinarith [mul_nonneg hc₁.le hc, mul_nonneg hc₂.le hc]
+    nlinarith [mul_nonneg hd₂.le hc]
   refine ⟨fun s hs s' hs' hne => ?_, ?_⟩
   · rw [Set.disjoint_left]
     intro p hp hp'
@@ -92,15 +92,26 @@ theorem local_edge_tiling {N : ℕ} (φ : ℕ → ℝ) (hmono : ∀ s < N, φ s 
   filter_upwards [hev] with p hp
   by_cases hz : (⟨p 0, p 1⟩ : ℂ) = 0
   · refine ⟨0, hN, fun k => ?_⟩
-    rcases hface 0 hN k with ⟨c, hc, he⟩ | ⟨c, hc, he⟩ | hf
-    · rw [he, hz]; simp
-    · rw [he, hz]; simp
+    rcases hface 0 hN k with ⟨c, d, hc, hd, he⟩ | ⟨c, d, hc, hd, he⟩ | hf
+    · have h := he p
+      rw [hz] at h
+      simp only [mul_zero, Complex.zero_im] at h
+      exact le_of_eq ((mul_eq_zero.mp h).resolve_left hc.ne').symm
+    · have h := he p
+      rw [hz] at h
+      simp only [mul_zero, Complex.zero_im, neg_zero] at h
+      exact le_of_eq ((mul_eq_zero.mp h).resolve_left hc.ne').symm
     · exact (hp 0 (Finset.mem_range.2 hN) k hf).le
   · obtain ⟨s, hs, h₁, h₂⟩ := hcover _ hz
     refine ⟨s, hs, fun k => ?_⟩
-    rcases hface s hs k with ⟨c, hc, he⟩ | ⟨c, hc, he⟩ | hf
-    · rw [he]; exact mul_nonneg hc.le h₁
-    · rw [he]; exact neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hc.le h₂)
+    rcases hface s hs k with ⟨c, d, hc, hd, he⟩ | ⟨c, d, hc, hd, he⟩ | hf
+    · have h := he p
+      have : 0 ≤ c * (H s k).eval (emb p) := by rw [h]; exact mul_nonneg hd.le h₁
+      exact nonneg_of_mul_nonneg_right (by linarith) hc
+    · have h := he p
+      have : 0 ≤ c * (H s k).eval (emb p) := by
+        rw [h]; exact neg_nonneg.2 (mul_nonpos_of_nonneg_of_nonpos hd.le h₂)
+      exact nonneg_of_mul_nonneg_right (by linarith) hc
     · exact (hp s (Finset.mem_range.2 hs) k hf).le
 
 end QOU.Archimedean.IdealPoincareEdgeStep

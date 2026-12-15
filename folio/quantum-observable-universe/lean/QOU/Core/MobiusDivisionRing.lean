@@ -206,6 +206,22 @@ theorem sl_inv_entries (g : SpecialLinearGroup (Fin 2) K) :
   rw [SpecialLinearGroup.coe_inv]
   simp [adjugate_fin_two]
 
+/-- The entries of a product in `SL(2)`. -/
+theorem sl_mul_entries (g h : SpecialLinearGroup (Fin 2) K) :
+    (g * h) 0 0 = g 0 0 * h 0 0 + g 0 1 * h 1 0 ∧ (g * h) 0 1 = g 0 0 * h 0 1 + g 0 1 * h 1 1 ∧
+      (g * h) 1 0 = g 1 0 * h 0 0 + g 1 1 * h 1 0 ∧
+      (g * h) 1 1 = g 1 0 * h 0 1 + g 1 1 * h 1 1 := by
+  simp [SpecialLinearGroup.coe_mul, mul_apply, Fin.sum_univ_two]
+
+/-- The element of `SL(2)` with rows `(a, b)`, `(c, d)`, when `ad − bc = 1`. -/
+def slMk (a b c d : K) (h : a * d - b * c = 1) : SpecialLinearGroup (Fin 2) K :=
+  ⟨of ![![a, b], ![c, d]], by rw [det_fin_two_of]; exact h⟩
+
+theorem slMk_entries (a b c d : K) (h : a * d - b * c = 1) :
+    slMk a b c d h 0 0 = a ∧ slMk a b c d h 0 1 = b ∧ slMk a b c d h 1 0 = c ∧
+      slMk a b c d h 1 1 = d := by
+  simp [slMk]
+
 end CommRing
 
 end QOU.Core.MobiusDivisionRing
