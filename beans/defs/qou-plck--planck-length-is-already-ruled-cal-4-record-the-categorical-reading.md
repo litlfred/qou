@@ -1,14 +1,13 @@
 ---
 # qou-plck
-$schema: bean/1.0.0
 title: 'Planck length: already ruled a CAL-4 violation in the corpus — the live reading is categorical, not metric'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-06T10:56:11Z
-updated_at: 2026-11-21T12:40:00Z
+updated_at: 2026-12-15T11:59:50Z
 parent: qou-ddmn
 ---
 
@@ -83,3 +82,7 @@ Unchanged. The three-objects-named-Planck-length question is an author question;
 ## 2026-11-21 — superseded-premise check (owner instruction 2026-11-21, physics-scope sibling)
 
 Checked against `docs/coordination/owner-rulings.md` on main: no superseded premise found (L± photon, virtual photons, pre-Nov-15 γγ letters, T(2,n_s), convention C, one-term trace, trefoil-as-electron, c₂ = −1, χ₍₂,₁₎ = 2 − h⁴, fitted α/CODATA in proofs, project memory).
+
+
+## 2026-12-15 — completed (milestone drain round 2, physics-scope batch, on main 129211883)
+Answered in the corpus: Planck length as an input is forbidden (braids-and-knots/meridian-exceptional-divisor-note.md: a fourth calibration), and the admissible reading is categorical (brings-surface/approach-to-exceptional-divisor.md). Re-checked 2026-11-21 with no change; no edit pending.

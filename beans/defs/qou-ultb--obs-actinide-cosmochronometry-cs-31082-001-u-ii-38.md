@@ -1,8 +1,7 @@
 ---
 # qou-ultb
-$schema: bean/1.0.0
 title: 'OBS: actinide cosmochronometry (CS 31082-001 U II 3859.57A) — Gamow-amplified alpha_EM probe; bounds |da/a| <~ 2.08e-3, LOOSER than quasars but at the FORMATION site'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +9,7 @@ tags:
     - 8f-obs
     - compute-accuracy
 created_at: 2026-09-07T13:44:35Z
-updated_at: 2026-11-27T14:18:48Z
+updated_at: 2026-12-15T11:59:50Z
 parent: qou-8lxd
 ---
 
@@ -90,3 +89,7 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 — completed (milestone drain round 2, physics-scope batch, on main 129211883)
+Answered in this bean's own 2026-09-13 section: the actinide alpha bound converts to |dq/q| about 2.5e5 times looser than sigma(q0), so it cannot constrain q0. An observation question with a definite answer; batch PR #8196 closed unmerged and is not relied on.

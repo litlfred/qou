@@ -1,15 +1,14 @@
 ---
 # qou-j6lf
-$schema: bean/1.0.0
 title: 'R1: prove β=ln q dictionary — Boltzmann weight e^{-βE_λ} ≡ Frobenius weight y_λ(q); read off E_λ'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
     - 8f-qcd
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T11:59:49Z
 parent: qou-8lxd
 ---
 
@@ -53,3 +52,7 @@ Was in-progress with no bean update since 2026-08-02 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8173, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 — completed (milestone drain round 2, physics-scope batch, on main 129211883)
+Proved on main: QOU/Core/QBetaEnergyDictionary.lean (boltzmann_energyOf, energyOf_unique, energyOf_le_iff, ring-first over a Field with a logMap) and its Transcendental/Core/QBetaEnergyDictionaryReal.lean instance.

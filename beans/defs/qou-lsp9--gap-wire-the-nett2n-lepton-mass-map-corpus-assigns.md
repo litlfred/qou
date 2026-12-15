@@ -1,16 +1,14 @@
 ---
 # qou-lsp9
-$schema: bean/1.0.0
 title: 'GAP: wire the net(T(2,n)) -> lepton mass map. Corpus assigns T(2,n) to generations but the Morgan-Voyce net is a normal-form coefficient, NOT a mass: net ratios 1.2455 and 1.2408 vs observed 206.8 and 16.8. Until wired, the ladder has no predictive content at n=9 to test against the LEP no-4th-lepton bound. Prerequisite to any numerical falsification.'
-status: todo
-pr: 8196
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-01T22:05:54Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T11:59:49Z
 parent: qou-8lxd
 ---
 
@@ -60,3 +58,7 @@ deliberately -- a class was excluded, the goal was not achieved.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-08-07: "lean(qou-lsp9): positivity closes the node escape the rigidity law leaves open"). The work may be partly or fully done. Read the bean before you close it.
+
+
+## 2026-12-15 — completed (milestone drain round 2, physics-scope batch, on main 129211883)
+Closed scope-(b) on main: every positive linear readout of H_2(q) obeys one two-step law (docs/audits/2026-08-07-lepton-linear-readout-rigidity.md, lean QOU/MassTheory/lepton_continuant_binet.lean, 0 sorry). The lepton mass map stays open under its per-term beans (qou-pvu4, qou-se9w).

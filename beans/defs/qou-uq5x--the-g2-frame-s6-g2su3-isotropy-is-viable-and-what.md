@@ -1,15 +1,14 @@
 ---
 # qou-uq5x
-$schema: bean/1.0.0
 title: 'The G2 frame: S6 = G2/SU(3) isotropy is viable, and what it actually costs'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-09-04T02:31:24Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T11:59:48Z
 parent: qou-8lxd
 ---
 
@@ -65,3 +64,7 @@ Was in-progress with no bean update since 2026-09-04 and no main commit naming i
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8149, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+## 2026-12-15 — completed (milestone drain round 2, physics-scope batch, on main 129211883)
+The question (is S^6 = G2/SU(3) viable, and what does it cost) is answered: viable, and it trades postulating W for postulating O. Evidence on main: docs/audits/2026-09-04-the-g2-frame.md and lean/BraidKnotOctonion/G2FrameDimensions.lean. The batch PR #8149 that later claimed it was closed unmerged; nothing of it is relied on.
