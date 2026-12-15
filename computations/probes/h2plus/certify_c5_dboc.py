@@ -77,15 +77,17 @@ def theta_op(a, P):
 S2 = {(2, 0): F(1), (0, 0): F(-1), (2, 2): F(-1), (0, 2): F(1)}           # (xi^2-1)(1-eta^2)
 
 
-def response(R, a, psi, e, I_, J_):
-    """Galerkin g~ for (H - e) g = V psi~ off psi~, made exactly S-orthogonal to psi~."""
+def response(R, a, psi, e, I_, J_, Fw=None):
+    """Galerkin g~ for (H - e) g = f off psi~, made exactly S-orthogonal to psi~; f = e^{-a xi} Fw / w,
+    by default f = V psi~."""
     H, S = matrices(R, a, I_, J_)
     idx = [(i, j) for i in range(I_ + 1) for j in range(J_ + 1)]
     n = len(idx)
     k3 = R ** 3 / 4                                    # matrices() = (R^3/4) x the ii() convention
     x = [psi.get((i, 2 * j), F(0)) for (i, j) in idx]
-    Vpsi_w = sc(pmul(XI, psi), -4 / R)                 # V psi~ w
-    b = [k3 * ii(pmul({(i, 2 * j): F(1)}, Vpsi_w), a) for (i, j) in idx]
+    if Fw is None:
+        Fw = sc(pmul(XI, psi), -4 / R)                 # V psi~ w
+    b = [k3 * ii(pmul({(i, 2 * j): F(1)}, Fw), a) for (i, j) in idx]
     Sx = [sum(S[r][c] * x[c] for c in range(n)) for r in range(n)]
     xSx = sum(x[r] * Sx[r] for r in range(n))
     xb = sum(x[r] * b[r] for r in range(n))
@@ -108,7 +110,7 @@ def _gap(args):
     return C5.gap_certificate(*args)[0]
 
 
-def certify(R, beta, I_=13, J_=6, pool=None):
+def certify(R, beta, I_=13, J_=6, pool=None, internals=False):
     """The six expensive enclosures (five log integrals and the gap certificate) run on `pool` if given."""
     R, beta = F(R), F(beta)
     a = AD.exponent(R)
@@ -188,11 +190,16 @@ def certify(R, beta, I_=13, J_=6, pool=None):
     L2_hi = ((th_hi + rgrad_d) / c_lo) ** 2
     ad_lo = (dR_lo + L2_lo / R ** 2) / (2 * MU)
     ad_hi = (dR_hi + L2_hi / R ** 2) / (2 * MU)
-    return {"R": str(R), "excited_weight_upper": q(Wb, 4), "grad_d_upper": q(ge, 4),
+    row = {"R": str(R), "excited_weight_upper": q(Wb, 4), "grad_d_upper": q(ge, 4),
             "r_grad_d_upper": q(rgrad_d, 4), "response_residual": q(rho_g, 4), "response_error": q(resp_err, 4),
             "total_error": q(E_tot, 4),
             "dR_psi_sq": [q(dR_lo, 12), q(dR_hi, 12)], "dtheta_psi_sq": [q(L2_lo, 12), q(L2_hi, 12)],
             "adiabatic_derivative_terms_Eh": [q(ad_lo, 12), q(ad_hi, 12), q(ad_hi - ad_lo, 3)]}
+    if not internals:
+        return row
+    ctx = dict(R=R, a=a, psi=psi, g=g, e=e, eta=eta, nrm=nrm, t=t, Wb=Wb, eps=eps, sd=sd, c_lo=c_lo, de_=de_,
+               PD=PD, PT=PT, u2=u2, E_tot=E_tot, rgrad_d=rgrad_d, TT=TT, I_=I_, J_=J_)
+    return row, ctx
 
 
 if __name__ == "__main__":

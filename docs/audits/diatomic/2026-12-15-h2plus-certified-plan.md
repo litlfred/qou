@@ -218,3 +218,25 @@ Hydrogen check: this gives 4π ψ(0)² = 4. Summed over both nuclei, U = 1/r_A +
 | 3 | [0.1562327, 0.1562404] | [2.613680e-5, 2.613809e-5] |
 
 The relativistic probe's ψ(nucleus)² at R = 2 is 0.2096697, which lies inside. Together with C5.2 this certifies the whole one-electron α² Breit–Pauli shift for a Σ state, mass–velocity plus Darwin, since spin–orbit vanishes for Σ.
+
+## C5.3b results: the nonadiabatic mass corrections are certified (2026-12-15)
+Script [`certify_c5_nonad.py`](../../../computations/probes/h2plus/certify_c5_nonad.py); witness `h2plus-certified-c5-nonadiabatic.witness.json`. Exact rationals.
+
+Both corrections are resolvent forms ⟨f, (H − λ₀)⁻¹ f⟩.
+- **W_∥** uses f = ∂_Rψ on Σ_g, from C5.3a.
+- **W_⊥** uses f = L_xψ on Π_g.
+
+For any trial response y, 2⟨y, f⟩ − ⟨y, (H − λ₀)y⟩ is a lower bound. Adding ‖f − (H − λ₀)y‖²/gap gives an upper bound, so the error is quadratic in the residual.
+- **Π_g gap.** On m = 1 functions H ≥ −1/2. Split H = (T/2 − 1/r_A) + (T/2 − 1/r_B). Each bracket is a hydrogen operator with mass 1/2 about a point on the axis, and its m = 1 states have n ≥ 2, so each bracket is ≥ −1/4. The gap is therefore −1/2 − λ₀.
+- **m = 1 basis.** The trial basis is s ξ^i η^{2j+1} e^{−aξ} with s = √((ξ²−1)(1−η²)), on which the centrifugal terms cancel exactly.
+- **From trial to exact.** C5.3a's E_tot and ‖|r|∇δ‖ carry the bounds over to the exact state.
+
+| R (a₀) | W_∥ | W_⊥/R² | Δ(1/2μ_∥) (E_h⁻¹ units) | Δ(1/2μ_⊥) |
+|---|---|---|---|---|
+| 3/2 | [0.080324, 0.081346] | [0.011982, 0.012221] | [−9.651e-8, −9.530e-8] | [−1.450e-8, −1.422e-8] |
+| 2 | [0.0866019, 0.0867527] | [0.0188694, 0.0189241] | [−1.02926e-7, −1.02747e-7] | [−2.2452e-8, −2.2387e-8] |
+| 3 | [0.1063277, 0.1063601] | [0.0358833, 0.0358952] | [−1.26189e-7, −1.26150e-7] | [−4.2587e-8, −4.2573e-8] |
+
+The exploratory probe values at R = 2 (W_∥ = 0.0866773, W_⊥/R² = 0.0188967) lie inside.
+
+**C5.3 is now complete at the three points.** Every correction term (adiabatic, nonadiabatic ∥ and ⊥, mass–velocity, Darwin) is proved for the exact electronic state. C5.4 is next: run these certificates on a grid in R, and turn them into certified bounds on the corrected rovibrational levels. That needs either many more points or a certified interpolation, such as Lipschitz bounds in R from the same resolvent estimates.
