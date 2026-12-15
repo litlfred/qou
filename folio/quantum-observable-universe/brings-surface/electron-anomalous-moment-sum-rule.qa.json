@@ -1,0 +1,26 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "74263120e69c",
+          "ts": "d109ccceaf21",
+          "lean": "b7260f576018",
+          "lean_statement": "3b81c45a6d94"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-electron-anomalous-moment",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:58:52.271Z",
+        "reviewed_sha": "f4db1272dfb3479bc79930e8a6e5ac251d088ec2",
+        "evidence": "Independent re-review (second pass; the first failed on the item-3 cancellation step, since fixed). Item 1 matches AnomalousMomentSumRule.cleared_antiderivative (same D, x, L, hx, hL, identity; sympy difference 0). Item 2 matches AnomalousMomentIntegral.improper_integral_eq_one (limit over nhdsWithin 0 (Ioi) x atTop). Item 3 matches kappa_of_sum_rule and lamb_constant_of_kappa (IsLeftRegular = non-zero-divisor). Narrative steps checked in sympy: N/(2Q) = F, F' = g/x^2, F -> 0 at infinity and -1 at 0+, numerator expansion exact, remainder bound from abs_log_sub_add_sum_range_le. No measured value; no sorry.",
+        "notes": "First pass FAIL: 2 alpha (2 pi alpha kappa) = 2 alpha alpha^2 corrected to 2 alpha (2 pi kappa) = 2 alpha alpha; Taylor range 0 < x < 1/2 and 'at leading order in alpha' added."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T14:58:52.271Z"
+}
