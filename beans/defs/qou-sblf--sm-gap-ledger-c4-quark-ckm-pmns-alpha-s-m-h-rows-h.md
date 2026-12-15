@@ -2,7 +2,7 @@
 # qou-sblf
 $schema: bean/1.0.0
 title: 'SM gap (ledger C4): quark, CKM, PMNS, alpha_s, m_H rows have no named conjecture or stale bean bodies'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,6 @@ PR 14055 §3b.4, §7 C4. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still inconsistent on main: intro-sm-26-parameters.md row 24 calls m_mu derived (hook equipartition discharge) while ACCURACY.md rows 18-19 and 134 score it Conditional on conj:muon-lepton-relation; quark rows name no conjecture. Needs the owner's wording; on the label-consistency theme card in sm-closure-cards/.
+
+## 2026-12-15 completed
+PR #14604 merged (owner card T1 "Label both Conditional"): the intro now labels the muon and quark rows to match the accuracy table; no number moved.

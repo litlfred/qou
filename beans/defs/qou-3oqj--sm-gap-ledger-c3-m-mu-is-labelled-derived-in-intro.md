@@ -2,7 +2,7 @@
 # qou-3oqj
 $schema: bean/1.0.0
 title: 'SM gap (ledger C3): m_mu is labelled derived in intro rows 24/29 and Conditional on the scorecard'
-status: todo
+status: completed
 type: task
 priority: high
 tags:
@@ -30,3 +30,6 @@ PR 14055 §7 C3. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still inconsistent on main: intro-sm-26-parameters.md row 24 calls m_mu derived (hook equipartition discharge) while ACCURACY.md rows 18-19 and 134 score it Conditional on conj:muon-lepton-relation; quark rows name no conjecture. Needs the owner's wording; on the label-consistency theme card in sm-closure-cards/.
+
+## 2026-12-15 completed
+PR #14604 merged (owner card T1 "Label both Conditional"): the intro now labels the muon and quark rows to match the accuracy table; no number moved.
