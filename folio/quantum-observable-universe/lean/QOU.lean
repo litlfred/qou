@@ -1094,6 +1094,7 @@ import QOU.Core.CuspVerticalFace
 import QOU.Core.CuspChimney
 import QOU.Core.DevelopedTets
 import QOU.Core.TetHolonomy
+import QOU.Core.TetTileGroup
 import QOU.Core.CuspBottomBound
 import QOU.Core.CuspNearVertex
 import QOU.Core.PoincareHeight
@@ -2433,6 +2434,7 @@ import QOU.Observations.RydbergPressureGreen
 import QOU.Observations.SDPRegimeSwitch
 import QOU.Observations.ShellCapacitySelfSquare
 import QOU.Observations.ShellClosureNfTermCount
+import QOU.Observations.ShellFillingExchange
 import QOU.Observations.SubstrateParameterLocality
 import QOU.Observations.TraceLocalityMeetsGsNonLocality
 import QOU.Observations.VolumeOrderRule
@@ -2510,6 +2512,7 @@ import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
 import QOU.StandardModel.ComplexVolumeSignPlacement
+import QOU.StandardModel.ComptonHelicityTrace
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
 import QOU.StandardModel.DrinfeldKohnoAlgebra
@@ -3256,6 +3259,9 @@ import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.TilingThickThin
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedCuspSection
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedThickPart
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedTetTiling
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HermZeroNull
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedFundamentalDomain
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PoincareInstance
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChordRotation
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.ChimneyCornerTurn
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.PlacedLinkTurns
@@ -3329,6 +3335,8 @@ import QOU.Transcendental.MassTheory.KashaevCarrierBridge
 import QOU.Transcendental.MassTheory.KashaevCarrierFacts
 import QOU.Transcendental.MassTheory.KashaevValueCarrier
 import QOU.Transcendental.MassTheory.KnotComplementPoincare
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.FigureEightVolumeProved
+import QOU.Transcendental.MassTheory.KnotComplementPoincare.FiveTwoVolumeProved
 import QOU.Transcendental.MassTheory.KnotComplementVolume
 import QOU.Transcendental.MassTheory.KnotConvolutionVolume
 import QOU.Transcendental.MassTheory.KnotRateRelations
@@ -3821,6 +3829,7 @@ import QOU.Transcendental.StandardModel.AlphaEmFormBIsZeroDefectFormC
 import QOU.Transcendental.StandardModel.AlphaEmFormBQedTwoLoopComparison
 import QOU.Transcendental.StandardModel.AlphaEmFormCDefectPositivity
 import QOU.Transcendental.StandardModel.AnomalousMomentIntegral
+import QOU.Transcendental.StandardModel.ComptonHelicityAngular
 import QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal
 import QOU.Transcendental.StandardModel.ElectroweakGmPeriodZeroModeScaleReal
 import QOU.Transcendental.StandardModel.ElectroweakVevFixedPointDecompositionReal

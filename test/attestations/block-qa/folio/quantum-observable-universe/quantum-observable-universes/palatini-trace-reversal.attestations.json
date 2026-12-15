@@ -58,6 +58,24 @@
         "reviewed_at": "2026-12-08T01:04:41.989Z",
         "reviewed_sha": "1d94e3f5fa47daa8aa9211f13ee2440695b82d4b",
         "notes": "palatini_trace_reversal_statement matches items 1-2 exactly (2 invertible, double antisymmetry, R-module; contraction 2 delta Scal - 4 Ric and its trace-reversed form; P(e+dtheta)=P+D+Q with Q quadratic and D = -sum h(Ric - 1/2 delta Scal) vol); cone sorry/axiom-free. Inline proof explains the generalised-delta expansion and the slot symmetry; math rechecked; the N28 remark is marked and matches the register."
+      },
+      {
+        "field_hash": {
+          "md": "6fd94bccc759",
+          "ts": "8f8cf1af1a02",
+          "lean": "17c0651731da",
+          "lean_statement": "d1e7e27a4722"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:37:17.962Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

@@ -1,4 +1,4 @@
-**Proof.** The ring is built in two steps, each of which adjoins exactly one piece of chart data and has its own universal property: Laurent polynomials adjoin an invertible element, and the quotient by $i^2 + 1$ adjoins a square root of $-1$. A homomorphism out of the ring is therefore fixed by where $q$ and $i$ go, and it exists as soon as the targets satisfy the same two relations.
+The ring is built in two steps, each of which adjoins exactly one piece of chart data and has its own universal property: Laurent polynomials adjoin an invertible element, and the quotient by $i^2 + 1$ adjoins a square root of $-1$. A homomorphism out of the ring is therefore fixed by where $q$ and $i$ go, and it exists as soon as the targets satisfy the same two relations.
 
 *The two relations hold.* In $R[q, q^{-1}]$ the element $q$ has inverse $q^{-1}$, and a ring homomorphism sends units to units, so the image of $q$ in the quotient is still a unit. The class of $i$ is a root of the defining polynomial $X^2 + 1$, so $i^2 = -1$ in the quotient.
 

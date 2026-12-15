@@ -39,6 +39,7 @@ export default conjecture({
     status: "not_run",
   },
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "G-1 restated with the true SU(2)_L × U(1)_Y irreps (issue #14953, PR #14954). Owner card tap 17:42:34Z 2026-12-15, verbatim option \"Use true irreps\" on \"Fix the G-action on the aether, whose isotypic split is inconsistent?\". W⁺, W⁻, W³ are weight lines of the adjoint (1,0); B is (0,0); the Higgs is the doublet (1/2,1/2); γ and Z are mixtures of W³ and B, not G-isotypic. G-2…G-4 stay conjectural (audit P0 also flags the empirical v²/m_e² in G-3). Old wording in fsh-guts at retired-blocks/knots-particles-confinement/." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: INCONSISTENT + EMPIRICAL-IN-STATEMENT. (G-1) asks for G-isotypic components A^(γ), A^(W⁺), A^(W⁻), A^(Z), A^(H) for G = SU(2)_L × U(1)_Y. But W⁺, W⁻ (with W³) lie in one G-irrep, the adjoint (3)₀, and γ, Z are mixtures of W³ and B, so they are U(1)_em eigenstates, not G-isotypic pieces. (G-3) puts the measured v ≈ 246 GeV into the defining condition tr(ρ*ρ) = v²/m_e².", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     {
       kind: "note",

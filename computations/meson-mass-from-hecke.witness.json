@@ -1,18 +1,18 @@
 {
   "engine": "python",
   "engineVersion": "50dps",
-  "computedAt": "2026-12-15T12:55:37.794891+00:00",
+  "computedAt": "2026-12-15T18:11:35.954575+00:00",
   "computation": "meson-mass-from-hecke",
   "scriptFile": "meson_mass_from_hecke.py",
   "description": "Systematic probe of pion and kaon mass predictions following the same generic structure as the leptonic (CAL-2: m_\u03bc/m_e = Vol(4_1)/\u210f_q\u00b2) and hadronic (Q_\u03b2 = m_e\u00b7|q\u00b2-2q-1|\u00b7(q+1)/(2q\u00b3)) derivation instances. Tests 10+ candidate formulas for absolute m_\u03c0 and ratio m_K/m_\u03c0.",
   "contentBlock": "prop:meson-mass-hecke-prediction",
   "parameters": {
-    "q0": "1.109978595642739046681795129380001752700065561029",
-    "h_q": "0.20906032215031674663080026150191988598013716922588",
-    "Vol_4_1": "2.0298832128193072500424051085490405718833786150606",
+    "q0": "1.109978595642739046681795129380001752700065561029011556974045769999095",
+    "h_q": "0.2090603221503167466308002615019198859801371692258791137037392757061477",
+    "Vol_4_1": "2.029883212819307250042405108549040571883378615060599584034978213553195",
     "m_e_MeV": "0.51099895069",
-    "meson_net": "1.5146703169730890468937256085321258122748543534975",
-    "E_0_MeV": "4.5450312341946399794563849046942032828603027838275"
+    "meson_net": "1.514670316973089046893725608532125812274854353497500049575774614337076",
+    "E_0_MeV": "4.545031234194639979456384904694203282860302783827451857238484399075119"
   },
   "generic_structure": {
     "description": "Two calibration instances in QOU share a generic pattern: a mass observable is determined by an algebraic function of q_0 built from Hecke-algebra eigenvalues and hyperbolic-knot invariants.",
@@ -23,13 +23,13 @@
       "connects": "T_{2,3} (electron) \u2192 T_{2,5} (muon)",
       "predicted": "206.7682827",
       "observed": "206.7682827",
-      "err_ppb": 0.0
+      "err_ppb": 1.1211844553273153e-62
     },
     "instance_2_hadronic": {
       "formula": "Q_\u03b2 = m_e \u00b7 |q\u00b2 - 2q - 1| \u00b7 (q+1) / (2q\u00b3)",
       "transition": "proton \u2192 neutron flavor flip",
       "connects": "uud \u2192 udd (Borromean typed-crossing shift)",
-      "predicted_MeV": "0.78364580374074883745817700758184390541900023458492",
+      "predicted_MeV": "0.7836458037407488374581770075818439054190002345849219181273731549085475",
       "observed_MeV": "0.78233355931",
       "err_ppm": 1677.3464657533118
     },
@@ -82,22 +82,22 @@
   "pion_absolute_mass": {
     "strategy_A": {
       "formula": "net\u00b7E_0",
-      "predicted_MeV": "6.8842239001501854549741116333115953986271070907305",
+      "predicted_MeV": "6.884223900150185454974111633311595398627107090730459912265562462638678",
       "err_ppm": 950675.6132145924
     },
     "strategy_B": {
       "formula": "m_e\u00b7net\u00b7Vol/\u210f_q",
-      "predicted_MeV": "15.85680221973257659958389695790160015481596127263",
+      "predicted_MeV": "15.85680221973257659958389695790160015481596127262974219086827628797079",
       "err_ppm": 886388.4938651201
     },
     "strategy_C": {
       "formula": "m_e\u00b7net\u00b7(q+1)\u00b2/(2q)",
-      "predicted_MeV": "1.5522069460295500693953966471330486864091883998478",
+      "predicted_MeV": "1.552206946029550069395396647133048686409188399847843869098717893364319",
       "err_ppm": 988878.6801697011
     },
     "strategy_D": {
       "formula": "m_e\u00b7|tr_M|\u00b7[2]_q\u00b2/4",
-      "predicted_MeV": "0.2570721299879479016911958077414936518586618576086",
+      "predicted_MeV": "0.2570721299879479016911958077414936518586618576085953562688807297755473",
       "err_ppm": 998158.1184233421
     }
   },
@@ -118,8 +118,8 @@
   "allPassed": true,
   "q0Anchor": "ambiguous",
   "q0AnchorReason": "Derives q0 = 1/(1 - sqrt(Vol(4_1)/(m_mu/m_e))) from the registry ratio rather than reading an anchor, so no manifest entry describes it. The result, 1.10997859564273904668, is value C of qou-khac -- which the owner RULED canonical for the muon anchor on 2026-08-22 (PR #5500, 'A --> CODATA 2022'). This is ambiguous only transitionally: main's anchor witness still holds A, so a 'muon' stamp would read as a Q0_FLIP until #5500 lands. Revisit then; the correct label at that point is 'muon'.",
-  "scriptHash": "d48e30b1992b",
-  "scriptCommitSha": "e05d5e2b31cc9c0583f555b848bea0d90c0d965e",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "scriptHash": "bf0e80d157e0",
+  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "commitSha": "12c35f258c58df6e43d438b43284356551a66c72",
   "durationMs": 0
 }
