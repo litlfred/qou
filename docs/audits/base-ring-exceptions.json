@@ -73,6 +73,11 @@
    "pr": "#11794",
    "reason": "Field-bound upstream: wtrace and Ocneanu uniqueness (eq_wtrace_of_markov) are stated over a field, and the forced Markov parameter z_D = q^3/(q^2+1) needs division by q^2+1."
   },
+  "BraidKnotOctonion/OcneanuMarkovStabilisation.lean": {
+   "field-class": 1,
+   "pr": "branch claude/ocneanu-markov-pm (qou-nhd1)",
+   "reason": "Hand-reviewed 2026-12-15: one file-level binder [Field K]. The file instantiates the existence theorem ocneanuMarkovTraceEveryZ, which is field-level (Wenzl seminormal form, generic q); the stabilisation identity itself is ring-level and already proved over a commutative ring in the block sibling (markov_locality_single_crossing)."
+  },
   "BraidKnotOctonion/PLBall.lean": {
    "field-class": 4,
    "field-tactic": 1,
