@@ -165,7 +165,7 @@ from _li_2_q_util import flavor_split_leading  # noqa: E402
 from codata_constants import _ame_binding_mev  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 
 # --- the t-ladder, rebuilt from the SAME committed data R9 uses --------------
 A_LIGHT = 3

@@ -335,6 +335,9 @@ w.add_data("active_basis_names", [NF_NAMES[i] for i in active_set])
 
 # LP-dual CI gate fields:
 w.add_data("x_star", x_star.tolist())
+# The exact x* evaluated at the pin, beside its float (40 digits, as above).
+with _mp.workdps(60):
+    w.add_data("x_star_str", [_mp.nstr(_egh.at_pin(e, 40), 40) for e in X_EX])
 w.add_data("y0_star", y0_star)
 w.add_data("y_star", y_star.tolist())
 w.add_data("active_set", active_set)

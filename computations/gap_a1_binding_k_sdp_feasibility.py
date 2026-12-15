@@ -121,8 +121,10 @@ def main() -> int:
     print("  Step 2 — per-block χ^λ(K) at H_6(q_0):")
     print(f"    {'λ':<16}{'χ^λ(K)':>12}{'y_λ':>12}{'|y_λ·χ^λ|':>14}{'dim_q':>8}")
     for r in per_lambda:
-        print(f"    {str(tuple(r['lambda'])):<16}{r['chi_K']:>12.6f}"
-              f"{r['y_lambda']:>12.6f}{r['abs_y_chi']:>14.6f}{r['dim_q']:>8.3f}")
+        # Wenzl weights now arrive as mpf; float() is for display only.
+        print(f"    {str(tuple(r['lambda'])):<16}{float(r['chi_K']):>12.6f}"
+              f"{float(r['y_lambda']):>12.6f}{float(r['abs_y_chi']):>14.6f}"
+              f"{r['dim_q']:>8.3f}")
     print(f"    dominant λ*(K) = {tuple(dominant['lambda'])} "
           f"(by |y_λ·χ^λ|)")
     print()
@@ -148,6 +150,12 @@ def main() -> int:
     if Z:
         sdp_d["y0_star"] = float(Z[0])
         sdp_d["y_star"] = [float(v) for v in Z[1:]]
+        # Full-precision companions from the MPFR solve (Z_star_str is
+        # None only on an f64 path, which the pinned backend rules out).
+        Z_s = list(sdp_d.get("Z_star_str") or [])
+        if Z_s:
+            sdp_d["y0_star_str"] = Z_s[0]
+            sdp_d["y_star_str"] = Z_s[1:]
     else:
         sdp_d["y0_star"] = float("nan")
         sdp_d["y_star"] = []
@@ -182,9 +190,9 @@ def main() -> int:
     # satisfies it; the solution set is a (11−1)=10-dim affine subspace.
     constraint_rhs_in_me_units = B_AME_D_MEV / M_E_MEV  # ≈ 4.353
     print("  Step 4 — DECISIVE map test χ^λ(K) → Δ_λ → B:")
-    print(f"    Σ_λ y_λ·χ^λ(K) (Schur-Weyl-like sum)   = {sum_y_chi:+.6f}")
+    print(f"    Σ_λ y_λ·χ^λ(K) (Schur-Weyl-like sum)   = {float(sum_y_chi):+.6f}")
     print(f"    binding eq:  B/m_e = Σ_λ y_λ χ^λ Δ_λ   (target |B|/m_e ≈ "
-          f"{constraint_rhs_in_me_units:.3f})")
+          f"{float(constraint_rhs_in_me_units):.3f})")
     print(f"    unknowns {{Δ_λ}} : p(6) = {n_unknowns}")
     print(f"    equations       : {n_equations}")
     print(f"    → underdetermined: {n_unknowns - n_equations}-dim solution set")

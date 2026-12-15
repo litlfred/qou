@@ -89,53 +89,111 @@ B_D_AME_MeV = _NI.AME2020_B_H2_MEV
 NINE_PAIR = {"uu": 2, "ud": 4, "du": 1, "dd": 2}  # multiplicities, Σ = 9
 
 
-def solve_lp_with_eq(t, G, A_eq, b_eq, n_target):
-    """LP-dual solve via the canonical entry point, with optional extra
-    equality rows folded into the square-Gram operator-selection form.
+def _to_q(v):
+    """A rational for the exact LP. Fractions and ints pass through; a decimal
+    string or an mpf is read at its full precision; a binary64 float becomes
+    the exact rational of that double (never a rounded decimal), so the LP is
+    solved exactly on the inputs it was given."""
+    from fractions import Fraction as _F
+    if isinstance(v, (_F, int)) and not isinstance(v, bool):
+        return _F(v)
+    if isinstance(v, str):
+        return _F(v)
+    try:
+        import mpmath as _mpm
+        if isinstance(v, _mpm.mpf):
+            return _F(_mpm.nstr(v, 60))
+    except ImportError:  # pragma: no cover
+        pass
+    return _F(float(v))
+
+
+def _is_exact_input(v) -> bool:
+    """True when `v` carries no binary64 rounding: a Fraction, int, decimal
+    string, or an integral float (exact in binary64)."""
+    from fractions import Fraction as _F
+    if isinstance(v, (_F, int, str)):
+        return True
+    f = float(v)
+    return f.is_integer()
+
+
+def solve_lp_with_eq(t, G, A_eq, b_eq, n_target, *, t_q=None, g_q=None):
+    """LP-dual solve with extra equality rows, solved EXACTLY.
 
     The pyhecke entry point takes (t, G_square, n_target) where the only
     constraints are Σx = n_target and Gx ≥ 0. Equality rows A_eq x = b_eq
-    are not natively supported there, so for methods that need them we fall
-    back to a direct scipy/HiGHS solve and report primal+dual ourselves.
+    are not natively supported there, so the phase-B methods solve the LP
+    directly: min t·x s.t. Gx ≥ 0, Σx = n_target, A_eq x = b_eq,
+    -1e6 ≤ x ≤ 1e6 (the same program the scipy/HiGHS solve used, box
+    included). It is solved by `exact_lp.bounded_lp_min`, a two-phase simplex
+    over Fractions with an exactly checked certificate (bean qou/ftuv), so no
+    solver tolerance enters. `t_q`/`g_q`, when given, are the cost and Gram
+    diagonal as exact rationals from the upstream 60-digit strings; without
+    them the float arrays are read as the exact rationals of their doubles.
+    `inputs_precision` records which inputs were exact.
     """
     import numpy as _np
-    from scipy.optimize import linprog as _linprog
+    import mpmath as _mpm
+    from exact_lp import bounded_lp_min
 
-    t = _np.asarray(t, float)
     G = _np.asarray(G, float)
     d = len(t)
-    A_ub = -G  # Gx ≥ 0  ⇔  -Gx ≤ 0
-    b_ub = _np.zeros(G.shape[0])
-    A_eq_full = [_np.ones(d)]
-    b_eq_full = [n_target]
+    tq = list(t_q) if t_q is not None else [_to_q(v) for v in t]
+    if g_q is not None:
+        Gq = [[(g_q[i] if i == j else _to_q(0)) for j in range(d)] for i in range(d)]
+    else:
+        Gq = [[_to_q(G[i, j]) for j in range(d)] for i in range(d)]
+    A_ub = [[-v for v in row] for row in Gq]  # Gx ≥ 0  ⇔  -Gx ≤ 0
+    b_ub = [_to_q(0)] * d
+    nq = _to_q(n_target)
+    A_eq_q = [[_to_q(1)] * d]
+    b_eq_q = [nq]
+    rows_exact = True
     if A_eq is not None:
         for row, rhs in zip(A_eq, b_eq):
-            A_eq_full.append(_np.asarray(row, float))
-            b_eq_full.append(float(rhs))
-    res = _linprog(
-        c=t, A_ub=A_ub, b_ub=b_ub,
-        A_eq=_np.array(A_eq_full), b_eq=_np.array(b_eq_full),
-        bounds=[(-1e6, 1e6)] * d, method="highs",
-    )
+            A_eq_q.append([_to_q(v) for v in row])
+            b_eq_q.append(_to_q(rhs))
+            rows_exact = rows_exact and all(_is_exact_input(v) for v in row) \
+                and _is_exact_input(rhs)
+    M = _to_q(10 ** 6)
+    r = bounded_lp_min(tq, A_ub, b_ub, A_eq_q, b_eq_q, [-M] * d, [M] * d)
+
+    def _s(v):
+        with _mpm.workdps(80):
+            return _mpm.nstr(_mpm.mpf(v.numerator) / v.denominator, 60)
+
     out = {
-        "status": res.status,
-        "feasible": bool(res.success),
-        "primal_obj": float(res.fun) if res.success else None,
-        "x_star": res.x.tolist() if res.success else None,
-        "duality_gap": 0.0 if res.success else None,
-        # This is a RAW scipy solve, not the canonical entry point: the
-        # phase-B methods stack extra equality rows onto `A_eq`, which
-        # `solve_operator_selection_lp` cannot express (it takes the net row
-        # plus `Gx >= 0`). So it is genuinely f64 and has no MPFR path today —
-        # the same gap `solve_frobenius_dual_lp` has, and for the same reason.
-        # Recording the backend is what lets the float64 gate SEE it instead
-        # of it sitting in the unannotated bucket. Bean `qou/ftuv`.
-        "backend": "scipy-highs",
+        "status": r["status"],
+        "feasible": bool(r["feasible"]),
+        "backend": "exact-simplex (exact_lp.bounded_lp_min, Fraction)",
+        "certified": bool(r["certified"]),
+        "inputs_precision": {
+            "cost_and_gram": ("exact (upstream 60-digit strings)"
+                              if t_q is not None else "binary64 doubles, read exactly"),
+            "constraint_rows": ("exact" if rows_exact
+                                else "binary64 doubles, read exactly"),
+            "net_target": ("exact" if _is_exact_input(n_target)
+                           else "binary64 double, read exactly"),
+        },
     }
-    if res.success and res.eqlin is not None:
-        out["eq_duals"] = _np.asarray(res.eqlin.marginals).tolist()
-    if res.success and res.ineqlin is not None:
-        out["ineq_duals"] = _np.asarray(res.ineqlin.marginals).tolist()
+    if not r["feasible"]:
+        out.update({"primal_obj": None, "x_star": None, "duality_gap": None})
+        return out
+    out.update({
+        "primal_obj": float(r["primal_obj"]),
+        "x_star": [float(v) for v in r["x_star"]],
+        "duality_gap": float(r["duality_gap"]),
+        "primal_obj_str": _s(r["primal_obj"]),
+        "dual_obj_str": _s(r["dual_obj"]),
+        "x_star_str": [_s(v) for v in r["x_star"]],
+        "duality_gap_str": _s(r["duality_gap"]),
+        "certificate": dict(r["certificate"]),
+        "eq_duals": [float(v) for v in r["eq_duals"]],
+        "eq_duals_str": [_s(v) for v in r["eq_duals"]],
+        "ineq_duals": [float(v) for v in r["ineq_duals"]],
+        "ineq_duals_str": [_s(v) for v in r["ineq_duals"]],
+    })
     return out
 
 
@@ -175,12 +233,15 @@ def project_rows_to_support(A_eq, b_eq, support_idx, n_blocks):
                         else "vacuous (0 = 0)" if degenerate
                         else "ok"),
         })
-        rows_out.append(a[support_idx])
-        rhs_out.append(float(rhs))
+        # Keep the row's own entries (exact rationals stay exact); `a` is a
+        # float copy used only for the weight report above.
+        rows_out.append([list(row)[i] for i in support_idx])
+        rhs_out.append(rhs)
     return rows_out, rhs_out, report
 
 
-def solve_lp_with_eq_both(t, frob_diag, A_eq, b_eq, n_target, support_idx):
+def solve_lp_with_eq_both(t, frob_diag, A_eq, b_eq, n_target, support_idx,
+                          *, t_q=None, g_q=None):
     """Full-space solve plus the support-projected one, with the row report.
 
     Under convention D the full-space answer is not a result: the kernel blocks
@@ -190,12 +251,19 @@ def solve_lp_with_eq_both(t, frob_diag, A_eq, b_eq, n_target, support_idx):
     stays auditable rather than being asserted in prose.
     """
     import numpy as _np
-    full = solve_lp_with_eq(t, _np.diag(frob_diag), A_eq, b_eq, n_target)
+    # With exact cost/Gram, the net target is their exact sum (the same
+    # number as the float n_target, without its rounding).
+    n_q = sum(t_q[1:], t_q[0]) if t_q is not None else n_target
+    full = solve_lp_with_eq(t, _np.diag(frob_diag), A_eq, b_eq, n_q,
+                            t_q=t_q, g_q=g_q)
     t_sup = _np.asarray(t, float)[support_idx]
     g_sup = _np.diag(_np.asarray(frob_diag, float)[support_idx])
     rows_sup, rhs_sup, report = project_rows_to_support(
         A_eq, b_eq, support_idx, len(t))
-    proj = solve_lp_with_eq(t_sup, g_sup, rows_sup, rhs_sup, n_target)
+    proj = solve_lp_with_eq(
+        t_sup, g_sup, rows_sup, rhs_sup, n_q,
+        t_q=[t_q[i] for i in support_idx] if t_q is not None else None,
+        g_q=[g_q[i] for i in support_idx] if g_q is not None else None)
     return {
         "result": full,
         "result_support_projected": proj,
@@ -245,6 +313,11 @@ def main() -> int:
     keys, parts, dims = _cg.keys, _cg.parts, _cg.dims
     y, chi = _cg.y, _cg.chi
     t, frob_diag = _cg.t, _cg.frob_diag
+    # The same cost and Gram diagonal as exact rationals, from the upstream
+    # 60-digit strings (t_λ = y_λ·χ^λ, G_λλ = y_λ·dim S^λ), for the exact
+    # phase-B LP. The float arrays above stay for every other use.
+    t_q = [_to_q(y_lambda[k]) * _to_q(chi_beta_D[k]) for k in keys]
+    g_q = [_to_q(y_lambda[k]) * dims[i] for i, k in enumerate(keys)]
     tr_M_beta_D = _cg.tr_M
     n_target = tr_M_beta_D            # net constraint
     tr_M_recorded = float(data["tr_M_check_at_q0"])
@@ -415,7 +488,8 @@ def main() -> int:
     # Each tries to regularise the indefinite-Gram unbounded program with a
     # different physical constraint. Reported together so the encoding choice
     # is auditable; method (2) is explicitly flagged as an un-vetted ansatz.
-    chi = np.array([chi_beta_D[k] for k in keys])  # χ^λ(β_D) per block
+    # The upstream serializes χ as 60-digit strings; float() for the numpy rows.
+    chi = np.array([float(chi_beta_D[k]) for k in keys])  # χ^λ(β_D) per block
     n_blocks = len(keys)
     methods = {}
 
@@ -436,7 +510,8 @@ def main() -> int:
     methods["1_bar_involution_fold"] = {
         "description": "x_λ = x_λ' (bar-involution/Type-B fold, §7b) — symmetry regulariser",
         "ansatz_flag": False,
-        **solve_lp_with_eq_both(t, frob_diag, fold_rows, fold_rhs, n_target, support_idx),
+        **solve_lp_with_eq_both(t, frob_diag, fold_rows, fold_rhs, n_target, support_idx,
+                                 t_q=t_q, g_q=g_q),
     }
 
     # (2) Character-projection color-flavor constraints (UN-VETTED ANSATZ).
@@ -455,7 +530,8 @@ def main() -> int:
         "description": "per-pair χ^λ projection rows + AME-apportioned RHS",
         "ansatz_flag": True,
         "ansatz_warning": "UN-VETTED: pair→block map invented here; flag to canonical-watcher / CAL-4 discipline before any production use.",
-        **solve_lp_with_eq_both(t, frob_diag, cf_rows, cf_rhs, n_target, support_idx),
+        **solve_lp_with_eq_both(t, frob_diag, cf_rows, cf_rhs, n_target, support_idx,
+                                 t_q=t_q, g_q=g_q),
     }
 
     # (3) Conservation-law constraints only: baryon number (Σx fixes total)
@@ -467,7 +543,8 @@ def main() -> int:
     methods["3_conservation_laws"] = {
         "description": "baryon (net) + charge (sign-weighted) conservation rows",
         "ansatz_flag": False,
-        **solve_lp_with_eq_both(t, frob_diag, cons_rows, cons_rhs, n_target, support_idx),
+        **solve_lp_with_eq_both(t, frob_diag, cons_rows, cons_rhs, n_target, support_idx,
+                                 t_q=t_q, g_q=g_q),
     }
 
     # (4) AME-binding equality: retarget the net constraint to the physical
@@ -480,7 +557,8 @@ def main() -> int:
         "non_default_reason": "imposes the AME binding as an equality (consumes "
                               "the experimental answer); a validation anchor, not "
                               "a substrate derivation.",
-        **solve_lp_with_eq_both(t, frob_diag, [t], [B_D_AME_MeV], n_target, support_idx),
+        **solve_lp_with_eq_both(t, frob_diag, [t_q], [B_D_AME_MeV], n_target, support_idx,
+                                 t_q=t_q, g_q=g_q),
     }
 
     # (5) CANONICAL — Littlewood-Richardson branching H_6 ⊃ H_3 × H_3.
@@ -534,7 +612,8 @@ def main() -> int:
         "canonical": True,
         "production_default": True,
         "tr_M_neutron": tr_M_neutron,
-        **solve_lp_with_eq_both(t, frob_diag, lr_rows, lr_rhs, n_target, support_idx),
+        **solve_lp_with_eq_both(t, frob_diag, lr_rows, lr_rhs, n_target, support_idx,
+                                 t_q=t_q, g_q=g_q),
     }
 
     # (6) Scalar 9-pair weighted ratio (FITTED — must be labelled near-match).
@@ -557,7 +636,7 @@ def main() -> int:
         "discipline_label": "near-match / exploratory — NOT substrate-canonical (CAL-4)",
         **solve_lp_with_eq_both(
             t, frob_diag, [r_lambda], [ratio_scalar * n_target], n_target,
-            support_idx,
+            support_idx, t_q=t_q, g_q=g_q,
         ),
     }
 
