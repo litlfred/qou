@@ -59,10 +59,14 @@ export default paper({
     "Results come in exact closed form, most often a rational number or a rational function " +
     "of $q$, and are evaluated numerically only when they meet a measurement.  Each prediction is a " +
     "self-contained module whose exact computation runs on an ordinary desktop computer.  " +
-    "Three exact tools turn traces into such numbers: a Gröbner--Shirshov normal form for " +
-    "nucleus elements of $H_n(q)$, which needs only the quadratic Hecke rule; a simplicial " +
-    "non-abelian Stokes theorem on the tetrahedron; and a $q$-tetrahedral network geometry, " +
-    "which gives the mass and binding values and rests on named conjectures.  " +
+    "Three exact tools turn this into numbers.  The action is proved to be the categorical " +
+    "trace of $\\mathcal{L}_q$, and a simplicial non-abelian Stokes theorem, also proved, writes " +
+    "each loop holonomy as an ordered product of face curvatures; that the action is evaluated " +
+    "through this product is a reading, not yet a theorem.  A Gröbner--Shirshov normal form, " +
+    "which needs only the quadratic Hecke rule, reduces the product of a nucleus's crossing " +
+    "factors, one for each crossing of two nucleons, to an exact normal form whose trace gives " +
+    "the mass.  A $q$-tetrahedral network geometry gives the binding values and rests on named " +
+    "conjectures.  " +
     "The shape of the Standard Model follows from five strands: colour on three and the " +
     "weak force on two, one generation as the sixteen even states, hypercharges forced by " +
     "anomaly cancellation, and $27$ interaction terms matching the Standard Model with " +
