@@ -20,7 +20,9 @@ eigenvector.
   −¼⟨P₁⁴⟩ (the −⅛(P₁⁴ + P₂⁴) term) + πZ⟨δ(r₁)⟩ − π⟨δ(r₁₂)⟩ = **−2.480856**.
 - Magnetic (Breit) part, reported apart: spin–spin contact 2π⟨δ(r₁₂)⟩ and orbit–orbit
   −½·kernel: **+0.529446**.
-- Total **−1.951410**.
+- Total **−1.951410**. Literature: −1.9517547 (arXiv:2301.05442); the difference,
+  3.4 × 10⁻⁴ α² E_h ≈ 0.004 cm⁻¹, is basis convergence, mostly ⟨δ(r₁₂)⟩, which is 0.055 % above
+  the converged 0.106345.
 
 ## Ionisation energy against experiment (comparison only)
 
@@ -32,7 +34,15 @@ only.
 | nonrelativistic, fixed nucleus | +33.89 |
 | + finite nuclear mass (reduced mass, mass polarisation) | +1.92 |
 | + α² Dirac–Coulomb part | +7.54 |
-| + α² magnetic (Breit) part | **+1.35** |
+| + α² magnetic (Breit) part, reported apart | +1.35 |
+
+**Headline (Dirac–Coulomb terms only): +7.54 cm⁻¹, 3.8 × 10⁻⁵ relative**, down from +33.89.
+With the magnetic terms, which come from transverse photon exchange and whose status under the
+2026-11-16 ruling is undecided, the gap is +1.35 cm⁻¹.
+
+Finite mass is applied in the all-orders form (E_∞ + (μ/M)⟨p₁·p₂⟩)/(1 + ε), μ/M = ε/(1 + ε),
+rather than the first-order form stated in the preregistration; the difference is about
+0.004 cm⁻¹.
 
 ## Checks and predictions
 
@@ -41,14 +51,23 @@ only.
 2. **Pass.** Virial |⟨T⟩ + E_8| = 9.8 × 10⁻⁸ < 10⁻⁴.
 3. **Pass.** Every expectation value changes by less than 1 % from ω = 6 to 8 (largest:
    ⟨δ(r₁₂)⟩, 0.13 %).
-4. **Pass.** The full gap is +1.35 cm⁻¹ < 5 cm⁻¹, and without the magnetic terms it is larger
+4. **Pass.** (The 5 cm⁻¹ threshold was loose.) The full gap is +1.35 cm⁻¹ < 5 cm⁻¹, and without the magnetic terms it is larger
    (+7.54 cm⁻¹).
+
+## Limitations
+
+- The selftest uses a function without r₁₂; the r₁₂ parts of the Laplacian, of p₁·p₂, the
+  orbit–orbit term and the divergence-cancellation path are checked only against literature
+  values (⟨δ(r₁)⟩ 1.810427 vs 1.810429, ⟨p₁·p₂⟩ 0.1590696 vs 0.1590706, total α² above).
+- Matrix elements are exact; expectation values use a 50-digit variational eigenvector.
 
 ## Reading
 
-The remaining +1.35 cm⁻¹ (6.8 × 10⁻⁶ relative) has the sign and size of the ground-state
-Lamb shift of helium (order α³, about 1.4 cm⁻¹ in the literature), which this probe does not
-include; the basis truncation contributes 0.016 cm⁻¹. The magnetic part (spin–spin contact and
+If the magnetic terms are included, the remaining +1.35 cm⁻¹ (6.8 × 10⁻⁶ relative) is close
+to the leading order-α³ QED shift of the ionisation energy, about −1.35 cm⁻¹ (He⁺ 1s minus
+the atom, from standard literature coefficients; an estimate made in review, not computed in
+this probe). This agreement depends on the magnetic terms and is not evidence for them
+independent of the ruling. The basis truncation contributes 0.016 cm⁻¹. The magnetic part (spin–spin contact and
 orbit–orbit, +0.53 α² E_h, about 6 cm⁻¹) is needed: without it the gap is 7.5 cm⁻¹. It comes
 from transverse photon exchange, so its status under the ruling of 2026-11-16 (no virtual
 photons) is for the owner to decide.

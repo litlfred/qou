@@ -4,7 +4,7 @@ export default remark({
   label: "rem:helium-relativistic-finite-mass",
   title: "Helium ionisation energy with finite nuclear mass and order-α² terms",
   tags: ["helium", "two-electron", "breit-pauli", "fine-structure", "finite-mass", "comparison"],
-  cites: ["hylleraas1929", "pekeris1959"],
+  cites: ["hylleraas1929", "pekeris1959", "bethesalpeter1957", "kandula2010", "fang2023helium"],
   uses: ["prop:helium-scale-balance", "rem:helium-hylleraas-convergence"],
   authorNotes: [
     {

@@ -7,7 +7,7 @@ import mpmath as mp
 mp.mp.dps = 30
 # --- labelled measured inputs (comparison only) ---
 ALPHA = 1 / mp.mpf("137.035999177")          # CODATA 2022
-HARTREE_CM = mp.mpf("219474.63136320")        # 2 R_inf, CODATA 2022, cm^-1
+HARTREE_CM = mp.mpf("219474.63136314")        # 2 R_inf, CODATA 2022, cm^-1
 EPS = 1 / mp.mpf("7294.29954171")             # m_e / m_alpha, CODATA 2022
 IE_MEAS_CM = mp.mpf("198310.66637")          # 4He 1^1S ionisation energy, NIST ASD (Kandula et al. 2010)
 Z = 2
