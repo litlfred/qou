@@ -2430,14 +2430,11 @@
    "field-tactic": 2
   },
   "QOU/Core/TarskiSign.lean": {
-   "field-class": 3,
+   "field-class": 2,
    "field-tactic": 1
   },
   "QOU/Core/TarskiSignKashaev.lean": {
    "field-class": 3
-  },
-  "QOU/Core/TarskiSignKashaevGen.lean": {
-   "field-class": 148
   },
   "QOU/Core/TowerDerivations.lean": {
    "field-class": 1

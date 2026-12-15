@@ -1,15 +1,15 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-10T19:46:20.218485+00:00",
-  "commitSha": "23c0027962a01725bdf0c0f48af288bcf21ca070",
+  "computedAt": "2026-12-15T13:19:34.895001+00:00",
+  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
   "assertions": [],
   "allPassed": true,
   "durationMs": 6,
   "computation": "habiro-exact-mass-endomorphism",
   "scriptFile": "habiro_exact_mass_endomorphism.py",
-  "scriptHash": "e2cb3b24459a",
-  "scriptCommitSha": "a773d820ae7d5bdb99b4677b545819717f573fa6",
+  "scriptHash": "5fbd143b173a",
+  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -21,10 +21,10 @@
     "numpy": "2.5.3",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4",
+    "cvxpy": "absent",
     "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
@@ -33,10 +33,10 @@
     ],
     "reproduce": "python3 -u computations/habiro/habiro_exact_mass_endomorphism.py"
   },
-  "description": "Habiro-everywhere mass-endomorphism: mpmath at 50 dps throughout (q_0, V̂_i Hecke recursion, Φ_q infinite product, Wedderburn weights). Eliminates f64 numerical noise from the baseline f64 pipeline. Quantifies how much of the m_p/m_e residual is f64 vs structural. MEASURED 2026-09-06: 0.00182 percentage points of a 407% residual, so essentially NONE of it is precision -- it is structural. The block previously compared against a hardcoded 1.84% that mass_endomorphism does not produce, and reported 405.218.",
+  "description": "Habiro-everywhere mass-endomorphism: mpmath at 50 dps throughout (q_0, V̂_i Hecke recursion, Φ_q infinite product, Wedderburn weights). Eliminates f64 numerical noise from the baseline f64 pipeline. Quantifies how much of the m_p/m_e residual is f64 vs structural. At one pin the two routes agree to the f64 floor on a 407% residual, so essentially NONE of it is precision -- it is structural. The block previously compared against a hardcoded 1.84% that mass_endomorphism does not produce, and reported 405.218.",
   "contentBlock": "conj:mass-endomorphism-tower",
   "parameters": {
-    "q_0_mpf50": "1.1099785956427390391632225954426977052808226110852",
+    "q_0_mpf50": "1.1099785827513808075916690956107688798744991218736",
     "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000",
     "mpmath_dps": 70,
     "vhat_weights": "pre-convention-D mixture (q-Plancherel W_sym/W_std/W_alt), kept by owner ruling 2026-11-20 until the Phi_q pole (qou-2tuv) is resolved; convention-D z*a+b gives m_p/m_e = inf (PR #8590)"
@@ -47,63 +47,65 @@
         "n_strands": 2,
         "n_generators": 1,
         "V_hat_full": [
-          "0.67301595222203539214365002679443726197642001966416"
+          "0.67301591078814868557045584429419965941201392959759"
         ],
-        "descended_mpf50": "0.67301595222203539214365002679443726197642001966416",
-        "single_mpf50": "1892.5172825188217386087842918882032193284854464775",
+        "descended_mpf50": "0.67301591078814868557045584429419965941201392959759",
+        "single_mpf50": "1892.5178476190129650718450195000912345274283703362",
         "cross_mpf50": "0.0",
-        "total_mpf50": "1893.1902984710437740009279419149976565904618664971",
-        "total_float64": "1893.1902984710437"
+        "total_mpf50": "1893.1908635298011137574154753443854341868403842658",
+        "total_float64": "1893.1908635298012"
       },
       "proton": {
         "n_strands": 3,
         "n_generators": 2,
         "V_hat_full": [
-          "1.0802152951839358533798435911849185476113897308522",
-          "0.94693723158138412551299275418170468867890809618914"
+          "1.080215192517654580199153780193342735369284520047",
+          "0.94693723206569423226402709754245144802384355006511"
         ],
-        "descended_mpf50": "1.0228960811333438774374029610087218112358306871036",
-        "single_mpf50": "16969290.159218096330635704442533338660762102531426",
-        "cross_mpf50": "656994.37244089409831223961110638190009862926203216",
-        "total_mpf50": "17626285.554555071562291821491042681569582543029289",
-        "total_float64": "17626285.554555073"
+        "descended_mpf50": "1.0228959844379788470582942354477829647148901558044",
+        "single_mpf50": "16969232.982157510319126929718505502088257371151958",
+        "cross_mpf50": "656993.57566651037195442740355155446509501540295148",
+        "total_mpf50": "17626227.5807200051290602041803512920011353512698",
+        "total_float64": "17626227.580720004"
       },
       "neutron": {
         "n_strands": 3,
         "n_generators": 2,
         "V_hat_full": [
-          "0.94109159867382878368999040337217011692613884727072",
-          "0.94310120989479347560146334346419538384598044863698"
+          "0.94109151746029702309293373316780244091917062722091",
+          "0.94310120749482651500629579749222078702326286884983"
         ],
-        "descended_mpf50": "0.8875446253311133449937221789761069527051795686045",
-        "single_mpf50": "431062.05414799194023124301139687328569233731545511",
-        "cross_mpf50": "25631.240368149683559794110420932890151263427812157",
-        "total_mpf50": "456694.18206076695490438211553998515195055344844683",
-        "total_float64": "456694.18206076697"
+        "descended_mpf50": "0.88754454647994473294431802533909812888010115344492",
+        "single_mpf50": "431062.30354315967777595217073555369951589093848861",
+        "cross_mpf50": "25631.233728726555861527656144288323637221589860066",
+        "total_mpf50": "456694.42481643271358221277119786736225124140844983",
+        "total_float64": "456694.4248164327"
       }
     },
     "ratios_at_50dps": {
-      "m_p_over_m_e": "9310.36122929121617098767120683",
-      "m_n_over_m_e": "241.229939974653881084226768881",
-      "m_n_over_m_p": "0.0259098367972794922822223366325",
-      "delta_np_over_m_e": "-9069.13128931656228990344443795",
-      "m_p_over_m_e_codata": "1836.152673431236317280978642081602588349142819254503192108912219593983",
-      "m_n_over_m_e_codata": "1838.683662013998802170417036086693025690526002594597565680026937247409",
-      "m_p_over_m_e_diff_pct": "407.058120166709982896209404472926226433936742977297326118857",
-      "m_n_over_m_e_diff_pct": "-86.8802913215412429644466872867039832751511574173334221726126"
+      "m_p_over_m_e": "9310.32782814956099661881141052",
+      "m_n_over_m_e": "241.229996200667694075703936721",
+      "m_n_over_m_p": "0.0259099357888681831555364004766",
+      "delta_np_over_m_e": "-9069.0978319488933025431074738",
+      "m_p_over_m_e_codata": "1836.152673431236317280978642081602588349142819254504250379363924795225",
+      "m_n_over_m_e_codata": "1838.683662013998802170417036086693025690526002594598400270151443194933",
+      "m_p_over_m_e_diff_pct": "407.056301083681731365722403346123569661842254897931880134667",
+      "m_n_over_m_e_diff_pct": "-86.8802882635919624773173630477367340306570416190741204136543"
     },
     "comparison_to_f64": {
-      "habiro_50dps_diff_pct": "407.058120166709982896209404472926226433936742977297326118857",
+      "habiro_50dps_diff_pct": "407.056301083681731365722403346123569661842254897931880134667",
       "f64_m_p_over_m_e_measured": "9310.32782814957000000000000000000000000000000000000000000000",
-      "f64_diff_pct_measured": "407.056301083682221705187027754344271095153469314255901731600",
-      "diff_change_from_f64_to_50dps": "0.00181908302776119102237671858195533878327366304142438725662257",
-      "relative_gap_f64_vs_50dps": "0.00000358753657902178005080258289268419623933334641111847651717546",
-      "reading": "The two routes agree to ~3.6e-6 relative while both sit near 407 % off CODATA, so the residual is STRUCTURAL, not a precision artefact. This is the question the script was built to answer.",
+      "f64_diff_pct_measured": "407.056301083682221705187027754344271095153469314255609488635",
+      "diff_change_from_f64_to_50dps": "-0.000000000000490339464624408220701433311214416323729353968816686196840619",
+      "relative_gap_f64_vs_50dps": "0.000000000000000967031597036568268978671310485107991514421066649442223013957",
+      "reading": "The two routes agree to 9.7e-16 relative while both sit near 407 % off CODATA, so the residual is STRUCTURAL, not a precision artefact. This is the question the script was built to answer.",
       "baseline_source": "computed live from mass_endomorphism's f64 tower, not hardcoded -- the previous literals 1869.85 / 1.84 were stale and that module has never produced them."
     }
   },
   "caveats": [
     "Quantum dilogarithm Φ_q is still evaluated as a series (adaptive truncation to precision floor). The fully-Habiro form would use the cyclotomic expansion Φ_q(z) = Σ_m a_m·(q;q)_m, but that's a separate refactor. For numerical evaluation at q_0 just outside |q|=1, series truncation at ~10⁻⁵⁰ is essentially exact.",
     "If the diff stays at +1.84%, the residual is STRUCTURAL (mass formula incomplete), not numerical (f64). If it shifts, f64 was contributing some of the gap."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }
