@@ -36,4 +36,13 @@ The V(2)³ spin reading gives the right sign, and its size starts at (16/9)h³. 
 
 A V(2)³ bond with this unit cannot by itself produce the ¹⁴N gap. Closing it needs either a unit near 412 MeV that is derived and not chosen, or a term of lower order in h.
 
-Checks still open: S1 check 3, the proved bound on (1, q₀].
+## S1 check 3: proved bound on (1, q₀]
+
+`s1_bound.py` (`s1-bound.result.json`) proves, by exact Sturm root counts over ℚ[q] on (1, 111/100], which contains q₀ = 1.10998…:
+
+- ρ = r₀/r₁ > 1 and ρ is increasing;
+- (ρ−1)/ρ ≥ (16/9)h³ and ρ − 1 ≤ 4h³.
+
+With (x−1)/x ≤ ln x ≤ x − 1 this gives **(16/9)h³ ≤ Δw(q) ≤ 4h³ on the whole interval**. So for any q in (1, 1.11] the ¹⁴N gap is at most E · (5/4) · 4 · (0.11)³ = 0.006655 · E. That is at most 0.0281 MeV with E₀, and it needs E ≥ 347.6 MeV to reach the comparison.
+
+The no-go therefore does not depend on the exact value of q₀.
