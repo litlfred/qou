@@ -2,13 +2,13 @@
 # qou-1ccx
 $schema: bean/1.0.0
 title: 'GAP (detector): lean-self-assuming-audit.py rule 2 misses the ANONYMOUS instance binder - [C X] + ClassName.field. Successor cause to qou-24m2, which fixed the NAMED [ctx : C] case'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-15T06:44:54Z
-updated_at: 2026-12-15T03:46:00Z
+updated_at: 2026-12-15T05:45:00Z
 parent: qou-5vkl
 ---
 
@@ -88,3 +88,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — TS audit follow-up in PR #14562 (milestone drain, batch D)
 The Python rule-2 hunk is on main (PR #8919). PR https://github.com/litlfred/qou/pull/14562 (issue #14561) teaches `folio/pipeline/lean-vacuity-axiom-audit.ts` the same anonymous-binder shape: +3 exempt candidates, adjudicated in the review ledger (GaugeTheory `variational_einstein` and `variational_yang_mills` genuine; `tannaka_krein_isomorphism` advisory). Still open after it merges: the 6 needs-agent rows in category `proof-self-assuming-projection-py`, and restating the two genuine GaugeTheory theorems (a math change; card).
+
+## 2026-12-15 — PR #14562 merged
+The TS audit now catches anonymous-binder projections. The bean goes back to todo for what is left: 6 needs-agent ledger rows (proof-self-assuming-projection-py), and restating the two genuine GaugeTheory theorems, which is on batch D card L-A.
