@@ -2,7 +2,7 @@
 # qou-uzan
 $schema: bean/1.0.0
 title: Content-bearing Lean for prop:figure-eight-branching-rule
-status: in-progress
+status: completed
 type: task
 tags:
     - narrative-proof
@@ -29,3 +29,5 @@ Stage 2, next: show |R|, |C|, |X| equal SkewSYT.skewSYTCount on the list-Partiti
 
 ## 2026-12-15 stage 2 done
 PR #14826 (head 031ff14972, on top of #14791/#14807): Fig8ClassCount proves the class counts equal SkewSYT.skewSYTCount; figure_eight_branching_rule_seminormal states the figure-eight branching rule with no hbranch (field, q ≠ 0, q⁴ ≠ 1). Independent review: no FAILs. Waiting on owner cards: merge #14826; repoint block lean.ref.
+
+2026-12-15: PR #14826 merged; block cites figure_eight_branching_rule_seminormal.
