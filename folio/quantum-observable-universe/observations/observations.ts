@@ -53,6 +53,7 @@ export default chapter({
         "double-slit-intro",
         "double-slit-q-phase",
         "double-slit-massive-pattern",
+        "q-double-slit-pattern-figure",
         "double-slit-two-modes",
         "q-deformed-double-slit",
       ],
