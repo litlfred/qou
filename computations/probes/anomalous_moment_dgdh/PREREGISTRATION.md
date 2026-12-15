@@ -25,7 +25,7 @@ requires. The Schwinger one-loop vertex is a virtual-photon loop and is not used
 ## What the probe checks (no measured value anywhere)
 
 Stage 1 (integral). Let g(x) = 6 − 2x/(1+2x)² − (2 + 3/x) ln(1+2x) and
-I = ∫₀^∞ g(x)/x² dx. Eq. 10 + Eq. 12 give κ = (1/(4π²α))·(2πα²)·I·... ; precisely
+I = ∫₀^∞ g(x)/x² dx. Since dω/ω = dx/x, Eq. 10 + Eq. 12 give
 (4πα/M²)κ = (1/π)(2πα²/M²) I, so κ = α I/(2π). Schwinger's value is I = 1.
 
 - P1. I = 1 exactly: sympy finds an elementary antiderivative F with F' = g/x² (checked
