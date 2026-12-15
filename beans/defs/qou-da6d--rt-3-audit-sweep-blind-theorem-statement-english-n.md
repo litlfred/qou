@@ -1,5 +1,6 @@
 ---
 # qou-da6d
+$schema: bean/1.0.0
 title: 'RT-3 (Audit Sweep): Blind `Theorem Statement <-> English Narrative Proof` Bidirectional Mathematical Self-Consistency'
 status: todo
 type: task

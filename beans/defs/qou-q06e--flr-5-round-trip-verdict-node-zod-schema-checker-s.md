@@ -1,5 +1,6 @@
 ---
 # qou-q06e
+$schema: bean/1.0.0
 title: 'FLR 5: round-trip verdict node zod schema + checker (statement + result; sha256 staleness)'
 status: todo
 type: task

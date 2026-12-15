@@ -1,5 +1,6 @@
 ---
 # qou-k7rb
+$schema: bean/1.0.0
 title: 'GAP: vacuous carriers part B — residuals after PR #8690'
 status: todo
 type: task

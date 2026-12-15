@@ -1,5 +1,6 @@
 ---
 # qou-4ekg
+$schema: bean/1.0.0
 title: 'VACUITY class 3: theorem-returning-Prop — a def in disguise that proves nothing'
 status: todo
 type: task

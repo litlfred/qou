@@ -1,5 +1,6 @@
 ---
 # qou-f36z
+$schema: bean/1.0.0
 title: 'qou_obstruction_reduction: unclosable context gap'
 status: completed
 type: task

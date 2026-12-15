@@ -1,5 +1,6 @@
 ---
 # qou-q0gn
+$schema: bean/1.0.0
 title: 'Lean docstring tidy: frobenius_gram_matrix identity basis and log_lambdaSym_expansion Z>=N'
 status: todo
 type: task

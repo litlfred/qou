@@ -1,5 +1,6 @@
 ---
 # qou-pqmw
+$schema: bean/1.0.0
 title: Add disclosure — 78 bare projections currently exempt (tracked, triage pending)
 status: todo
 type: task

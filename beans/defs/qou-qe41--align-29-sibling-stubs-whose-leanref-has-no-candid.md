@@ -1,5 +1,6 @@
 ---
 # qou-qe41
+$schema: bean/1.0.0
 title: Align 29 sibling stubs whose lean.ref has no candidate-2 resolution (MISMATCH/NEEDED)
 status: todo
 type: task

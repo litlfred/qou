@@ -1,5 +1,6 @@
 ---
 # qou-aqyf
+$schema: bean/1.0.0
 title: 'QU axiom 1: well-foundedness of prec_c stays prose-only (encoding would be vacuous)'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-c8oh
+$schema: bean/1.0.0
 title: 'GAP: Hermitian premise for WeylBalancedFiniteQDilogScale (bar-odd release selects sinh carrier)'
 status: todo
 type: task

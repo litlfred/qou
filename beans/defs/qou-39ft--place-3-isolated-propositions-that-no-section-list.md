@@ -1,5 +1,6 @@
 ---
 # qou-39ft
+$schema: bean/1.0.0
 title: 'Place 3 isolated propositions that no section lists: atomic-q-reeb-universal-rho, qbeta-toroidal-harmonics-basis, delta-max-numerical-scale'
 status: todo
 type: task

@@ -1,5 +1,6 @@
 ---
 # qou-wsx3
+$schema: bean/1.0.0
 title: 'Vacuity ledger: 44 of 149 genuine verdicts are stale and 4 name files that no longer exist — at least 4 are demonstrably already fixed'
 status: todo
 type: task

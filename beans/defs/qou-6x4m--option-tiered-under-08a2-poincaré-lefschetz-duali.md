@@ -1,5 +1,6 @@
 ---
 # qou-6x4m
+$schema: bean/1.0.0
 title: 'OPTION (tiered under 08a2): Poincaré-Lefschetz duality for cusped 3-manifolds → Vol(B3)=8G pairing — heavy Mathlib-gap; scaffold only, anti-laundering: axiomatized duality does NOT verify 8G'
 status: todo
 type: task
