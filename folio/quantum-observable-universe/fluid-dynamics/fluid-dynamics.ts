@@ -125,6 +125,7 @@ export default chapter({
         "p1-spectral-sobolev",
         "quantum-peter-weyl",
         "quantum-peter-weyl-proof",
+        "quantum-peter-weyl-casimir",
         "p1-spectral-sobolev-proof",
         "quantum-peter-weyl-interpretation",
         "p1-nonlinear-uniqueness",
