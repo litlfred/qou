@@ -24,6 +24,23 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "51698362ec84",
+          "ts": "22fc24baa081"
+        },
+        "result": "pass",
+        "notes": "PASS (supersedes the 2026-12-15 disagree). lean.ref is now RankClassification.lemma_3_6_corrected: for V finite-dimensional over any Field K and xi in Lambda^4 V nonzero, (xi in Carried 4 (contrSpan xi) and forall U, xi in Carried 4 U -> contrSpan xi <= U) and (rank xi = 4 <-> IsDecomposable xi) and (not IsDecomposable xi -> 6 <= rank xi); rank_ne_one_two_three_five gives the 'in particular'. Carried 4 U = span of products of 4 vectors of U = image of Lambda^4 U; contrSpan = span of all triple contractions = image of Lambda^3 V* -> V; IsDecomposable = exists v, xi = v1^v2^v3^v4. Same hypotheses and generality as the statement. Narrative proof rewritten to follow the Lean route (splitting identity, Q_j projections, non-degeneracy, carrier, r>=4, r=4 iff dec via det, r!=5 via kernel of w|->w^xi). No sorry; axioms propext, Classical.choice, Quot.sound. Disclosure: this reviewer also wrote the Lean.",
+        "reviewed_at": "2026-12-15T18:12:43.000Z",
+        "reviewed_sha": "5c6345d1ff6ee50c4e98880b57d630df2aaa20c1",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/proof-narrative-lean-equivalence",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }
