@@ -1,5 +1,6 @@
 ---
 # qou-rgiz
+$schema: bean/1.0.0
 title: 'Arc: alpha_EM per-loop measure 1/(8pi) — non-abelian Stokes germ route (owner-gated on MOC/Phi, low program-value)'
 status: todo
 type: feature

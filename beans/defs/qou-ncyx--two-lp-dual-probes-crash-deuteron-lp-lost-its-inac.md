@@ -1,5 +1,6 @@
 ---
 # qou-ncyx
+$schema: bean/1.0.0
 title: 'Two LP-dual probes crash: deuteron LP lost its inactive channels under convention D'
 status: todo
 type: bug

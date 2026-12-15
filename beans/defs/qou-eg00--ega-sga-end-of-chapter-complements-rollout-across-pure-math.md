@@ -1,5 +1,6 @@
 ---
 # qou-eg00
+$schema: bean/1.0.0
 title: 'EGA/SGA treatment of the paper (Éléments / Séminaire style: Compléments, Notes et remarques, Задачи)'
 status: todo
 type: epic

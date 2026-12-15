@@ -1,5 +1,6 @@
 ---
 # qou-0vet
+$schema: bean/1.0.0
 title: Port the Jimbo gl_d stack to Module.End so QuantumGLWeightsRing drops its Matrix bridge
 status: todo
 type: task

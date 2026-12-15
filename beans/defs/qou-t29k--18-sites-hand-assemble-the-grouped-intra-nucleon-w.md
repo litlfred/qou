@@ -9,7 +9,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-14T06:35:57Z
-updated_at: 2026-12-15T16:20:00Z
+updated_at: 2026-12-15T16:40:00Z
 parent: qou-v2om
 ---
 
@@ -536,3 +536,7 @@ Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card 
 
 ## R3-A handoff 2026-12-15
 Re-checked on main; still open. Ranked and handed to the binding threads; see /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/binding-handoff.md.
+
+
+## 2026-12-15 — 3 -> 1 (owner card tap 16:14Z, "Switch both, record as negatives")
+Both escalated sites (qou-u8ji, qou-y1w0) are switched to the canonical word, and their grouped-only agreements are recorded as negatives. Audit baseline 3 -> 1. The one remaining site is `fitted_ideal_low_isotope_calibration:172`, a module paused by the owner ruling of 2026-08-26 and left alone. PR https://github.com/litlfred/qou/pull/14901.

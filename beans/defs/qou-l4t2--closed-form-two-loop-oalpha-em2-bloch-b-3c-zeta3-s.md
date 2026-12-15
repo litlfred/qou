@@ -1,5 +1,6 @@
 ---
 # qou-l4t2
+$schema: bean/1.0.0
 title: Closed-Form Two-Loop O(alpha_EM^2) Bloch-B_3(C) / zeta(3) Schwinger Coefficient c_2 in 1/alpha_EM
 status: todo
 type: task
