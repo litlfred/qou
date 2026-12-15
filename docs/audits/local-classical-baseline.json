@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 941,
-  "open": 185,
+  "tactic": 926,
+  "open": 183,
   "constant": 80
  },
  "files": {
@@ -146,9 +146,6 @@
   "lean/BraidKnotOctonion/OS/Interpret.lean": {
    "open": 1
   },
-  "lean/BraidKnotOctonion/OS/Syntax.lean": {
-   "tactic": 1
-  },
   "lean/BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "tactic": 3
   },
@@ -158,9 +155,6 @@
   "lean/BraidKnotOctonion/PLConeMap.lean": {
    "open": 1
   },
-  "lean/BraidKnotOctonion/PLMaps.lean": {
-   "tactic": 2
-  },
   "lean/BraidKnotOctonion/PLRegularNbhd.lean": {
    "tactic": 2
   },
@@ -169,9 +163,6 @@
   },
   "lean/BraidKnotOctonion/PLStar.lean": {
    "tactic": 1
-  },
-  "lean/BraidKnotOctonion/PhiQTowerAlgebraicStratification.lean": {
-   "tactic": 4
   },
   "lean/BraidKnotOctonion/PlancherelSnDataGeneral.lean": {
    "tactic": 3
@@ -669,9 +660,6 @@
   "lean/HeckeTemperleyLieb/WedderburnConstruction.lean": {
    "tactic": 4
   },
-  "lean/MathlibExt/BalancedQuantumTwist.lean": {
-   "tactic": 1
-  },
   "lean/MathlibExt/BoundedOrderWronskian.lean": {
    "tactic": 7
   },
@@ -769,9 +757,6 @@
   },
   "lean/MathlibExt/LinkDiagramStateSum.lean": {
    "tactic": 12,
-   "open": 1
-  },
-  "lean/MathlibExt/LittlewoodRichardson.lean": {
    "open": 1
   },
   "lean/MathlibExt/MapGenusNonneg.lean": {
@@ -992,9 +977,6 @@
   "lean/QOU/BraidsAndKnots/TFromTraceCyclicityH3.lean": {
    "tactic": 1
   },
-  "lean/QOU/BraidsAndKnots/WeakDoubletRankPolynomial.lean": {
-   "tactic": 1
-  },
   "lean/QOU/BraidsAndKnots/WedderburnTrace.lean": {
    "tactic": 14
   },
@@ -1153,9 +1135,6 @@
   "lean/QOU/MassTheory/BondWeightIsospinSplit.lean": {
    "open": 1
   },
-  "lean/QOU/MassTheory/CategoricalMassAtOne.lean": {
-   "open": 1
-  },
   "lean/QOU/MassTheory/ColouredJonesResidue.lean": {
    "constant": 3
   },
@@ -1169,9 +1148,6 @@
    "tactic": 3
   },
   "lean/QOU/MassTheory/LagrangianKZInputs.lean": {
-   "tactic": 1
-  },
-  "lean/QOU/MassTheory/MTower/TwoRowDepth.lean": {
    "tactic": 1
   },
   "lean/QOU/MassTheory/MaxContactSimplex.lean": {
@@ -1415,9 +1391,6 @@
   "lean/QOU/Transcendental/MathlibExt/LiouvilleThird.lean": {
    "tactic": 2
   },
-  "lean/QOU/Transcendental/MathlibExt/MahlerJensen.lean": {
-   "tactic": 3
-  },
   "lean/QOU/Transcendental/MathlibExt/MultiplicativeEllipticLiouville.lean": {
    "tactic": 1
   },
@@ -1468,17 +1441,11 @@
   "lean/QOU/Transcendental/QCalculus/HadamardQuotient.lean": {
    "tactic": 3
   },
-  "lean/QOU/Transcendental/QCalculus/ModularDoubleShiftCocycle.lean": {
-   "tactic": 1
-  },
   "lean/ToricConicOpt/CollisionBarrier.lean": {
    "tactic": 1,
    "open": 1
   },
   "lean/ToricConicOpt/SDPDuality.lean": {
-   "tactic": 1
-  },
-  "lean/TwistedFrobeniusHopf/BlockMeasureFromFrobeniusPairing.lean": {
    "tactic": 1
   },
   "mass-endomorphism/hecke-baer-star-generic.lean": {

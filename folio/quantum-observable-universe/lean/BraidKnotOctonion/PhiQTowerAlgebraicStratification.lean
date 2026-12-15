@@ -127,7 +127,6 @@ theorem phi_q_tower_algebraic_stratification_of_pentagon
     (hpent : ∀ S ⊆ U, 3 ≤ S.card → f S = 0) :
     ∑ S ∈ U.powerset, f S
       = f ∅ + ∑ S ∈ U.powersetCard 1, f S + ∑ S ∈ U.powersetCard 2, f S := by
-  classical
   set g : ℕ → R := fun i => ∑ S ∈ U.powersetCard i, f S with hg
   have hbig : ∀ i, 3 ≤ i → g i = 0 := by
     intro i hi
@@ -208,7 +207,6 @@ theorem sum_low_strata {R : Type u} [AddCommMonoid R] (U : Finset ℕ)
     (g : Finset ℕ → R) :
     ∑ S ∈ U.powerset.filter (fun S => S.card ≤ 2), g S
       = g ∅ + ∑ S ∈ U.powersetCard 1, g S + ∑ S ∈ U.powersetCard 2, g S := by
-  classical
   have h := phi_q_tower_algebraic_stratification_of_pentagon U
     (fun S => if S.card ≤ 2 then g S else 0)
     (fun S _ hS => by simp only [if_neg (by omega : ¬ S.card ≤ 2)])
@@ -235,7 +233,6 @@ theorem phi_q_tower_algebraic_stratification_of_regrouping
     ∑ S ∈ U.powerset, f S
       - ((f ∅ + δ ∅) + ∑ S ∈ U.powersetCard 1, (f S + δ S)
           + ∑ S ∈ U.powersetCard 2, (f S + δ S)) ∈ J := by
-  classical
   rw [← sum_low_strata U (fun S => f S + δ S), Finset.sum_add_distrib,
     ← Finset.sum_filter_add_sum_filter_not U.powerset (fun S => S.card ≤ 2) f]
   convert hreg using 1
@@ -248,7 +245,6 @@ theorem stratification_vanishing_of_regrouping
     ∑ S ∈ U.powerset, f S
       - (f ∅ + ∑ S ∈ U.powersetCard 1, f S + ∑ S ∈ U.powersetCard 2, f S) ∈
         (⊥ : AddSubgroup R) := by
-  classical
   have h := phi_q_tower_algebraic_stratification_of_regrouping U f 0 ⊥ (by
     rw [AddSubgroup.mem_bot]
     simp only [Pi.zero_apply, Finset.sum_const_zero, sub_zero]
