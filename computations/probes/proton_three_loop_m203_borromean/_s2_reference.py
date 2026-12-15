@@ -92,28 +92,30 @@ def split(v, d):
     rr = sp.nsimplify(sp.re(v))
     return rr, c
 
-out = {}
-for name, d in [('m004', 3), ('m203', 3), ('L6a4', 1)]:
-    res = run(name, d)
-    rows = []
-    for drop, rot, vals in res:
-        row = {'dropped_edges': list(drop), 'relabel': list(rot)}
-        for HS, v in vals.items():
-            rr, c = split(v, d)
-            row[f'HS{HS}'] = {'S2': str(v), 'r': str(rr), 'r_mod_1_24': str(sp.Mod(rr, sp.Rational(1, 24))), 'c': str(c)}
-        rows.append(row)
-    out[name] = rows
-    print(name, json.dumps(rows, indent=1))
+if __name__ == '__main__':
+    out = {}
+    for name, d in [('m004', 3), ('m203', 3), ('L6a4', 1)]:
+        res = run(name, d)
+        rows = []
+        for drop, rot, vals in res:
+            row = {'dropped_edges': list(drop), 'relabel': list(rot)}
+            for HS, v in vals.items():
+                rr, c = split(v, d)
+                row[f'HS{HS}'] = {'S2': str(v), 'r': str(rr), 'r_mod_1_24': str(sp.Mod(rr, sp.Rational(1, 24))), 'c': str(c)}
+            rows.append(row)
+        out[name] = rows
+        print(name, json.dumps(rows, indent=1))
 
-c41 = sp.Rational(11, 216)  # 11/(72*sqrt3) = 11*sqrt3/216 -> coefficient of sqrt(-3)? recorded as |c|
-cands = []
-for name in ('m203', 'L6a4'):
-    for row in out[name]:
-        for HS in (-1, 1):
-            c = sp.Rational(sp.nsimplify(row[f'HS{HS}']['c']))
-            cands += [c, 6 * c]
-out['gate_m004_abs_c'] = sorted({str(abs(sp.Rational(sp.nsimplify(row[f'HS{HS}']['c'])))) for row in out['m004'] for HS in (-1, 1)})
-out['hits'] = [str(x) for x in cands if abs(x) == 12]
-out['pass'] = bool(out['hits'])
-json.dump(out, open('result.json', 'w'), indent=1)
-print('gate', out['gate_m004_abs_c'], 'hits', out['hits'])
+    c41 = sp.Rational(11, 216)  # 11/(72*sqrt3) = 11*sqrt3/216 -> coefficient of sqrt(-3)? recorded as |c|
+    cands = []
+    for name in ('m203', 'L6a4'):
+        for row in out[name]:
+            for HS in (-1, 1):
+                c = sp.Rational(sp.nsimplify(row[f'HS{HS}']['c']))
+                cands += [c, 6 * c]
+    out['gate_m004_abs_c'] = sorted({str(abs(sp.Rational(sp.nsimplify(row[f'HS{HS}']['c'])))) for row in out['m004'] for HS in (-1, 1)})
+    out['hits'] = [str(x) for x in cands if abs(x) == 12]
+    out['pass'] = bool(out['hits'])
+    json.dump(out, open('result.json', 'w'), indent=1)
+    print('gate', out['gate_m004_abs_c'], 'hits', out['hits'])
+
