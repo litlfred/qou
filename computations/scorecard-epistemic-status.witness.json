@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-14T15:12:38.822200+00:00",
-  "commitSha": "fd2e527db54fa659a7f7d9e0ec91e901407cd690",
+  "computedAt": "2026-12-15T13:31:59.111844+00:00",
+  "commitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 3,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "abc3c4ac092a",
-  "scriptCommitSha": "f2c0a072154bb5fbaff4cbac2ae4063ab0828b15",
+  "scriptHash": "31cd77689741",
+  "scriptCommitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -34,7 +34,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "40f22203f532b1f1"
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -1190,7 +1190,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture (formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, the 1-loop factor by EmFermionLoopFourTopology",
+        "gloss": "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): 1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or open: mu1 = 1/(8pi), the index 9 and the additive assembly",
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",
@@ -1203,7 +1203,7 @@
           {
             "row": "alpha_form_c",
             "verified": true,
-            "note": "one-loop truncation of Form C"
+            "note": "rival zero-defect statement of Form C"
           }
         ],
         "name": "fine-structure constant, Form B"
@@ -1247,7 +1247,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/conditional",
         "basis": "folio/quantum-observable-universe/lean/QOU/MassTheory/EmCouplingBringZeroMode.lean",
         "basis_excerpt": "theorem bringZeroMode_fully_tiling_derived",
-        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; one-loop truncation of Form C",
+        "gloss": "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is -2x the alpha^-1 error; rival zero-defect statement of Form C",
         "conjectures": [
           {
             "label": "conj:alpha-em-two-loop-bloch-schwinger",

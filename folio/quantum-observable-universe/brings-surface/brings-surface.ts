@@ -195,7 +195,7 @@ export default chapter({
         "photon-vertex-class-proof",
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
-        "rem-photon-filtration-depth-upper-bound",
+        "photon-stopping-depth-upper-bound",
       ],
     }),
     section({
