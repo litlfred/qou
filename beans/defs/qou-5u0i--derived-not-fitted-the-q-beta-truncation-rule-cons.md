@@ -1,15 +1,14 @@
 ---
 # qou-5u0i
-$schema: bean/1.0.0
 title: 'DERIVED, not fitted: the Q_beta truncation rule constant 2.07 is log10(1/u) = 2.0697 (u = 0.008517234550156142). Ladder term at rung k is O(u^k) so log10(1/u) digits per rung. Closes the qou-ai9u target for this rule, CONDITIONAL on c_k = O(1)'
-status: todo
+status: scrapped
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-10T03:27:53Z
-updated_at: 2026-11-27T14:18:20Z
+updated_at: 2026-12-15T11:57:29Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -32,3 +31,6 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8448, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Scrapped as superseded: the 2.07 = log10(1/u) truncation rule is a property of the convention-C ladder. The convention-D ladder is exact with all rungs in ℤ[1/6] and a measured tail (N = 10: 6.9e−8, N = 40: 2.1e−25; qou-cds1, PR #11616 merged), so the C-frame rule has no consumer. Nothing deleted.

@@ -8,7 +8,7 @@ tags:
     - compute-accuracy
     - needs-owner
 created_at: 2026-12-11T20:08:00Z
-updated_at: 2026-12-14T23:39:09Z
+updated_at: 2026-12-15T11:57:52Z
 parent: qou-10v9
 ---
 
@@ -26,3 +26,6 @@ The other four benchmarks (³H, ¹⁴C, ⁹⁰Sr, ²¹⁰Bi) are ground-to-groun
 To do: decide (owner card) whether the skein rows are meant as g.s. Q or as endpoint Q; if g.s.,
 switch the two targets to the AME2020 single source and re-score. No fitting either way.
 Related: qou-sq2r.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

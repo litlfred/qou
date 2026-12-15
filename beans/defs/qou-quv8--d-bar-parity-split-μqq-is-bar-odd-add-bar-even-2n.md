@@ -1,6 +1,5 @@
 ---
 # qou-quv8
-$schema: bean/1.0.0
 title: 'D: bar-parity split — μ₀∝(q−q⁻¹) is bar-odd; add bar-even 2nd-order term (mirrors Q_β c_k); cross-check A'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-07-19T17:54:15Z
-updated_at: 2026-11-29T10:23:19Z
+updated_at: 2026-12-15T11:57:42Z
 parent: qou-wp3h
 ---
 
@@ -27,3 +26,6 @@ parent: qou-wp3h
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

@@ -1,11 +1,11 @@
 ---
 # qou-v3oz
-$schema: bean/1.0.0
 title: 'Neutron C1 trace normalisation: none of the 6 forced candidates works; open step is the β-decay reduction'
 status: todo
 type: task
+priority: normal
 created_at: 2026-11-29T16:44:48Z
-updated_at: 2026-12-05T10:42:00Z
+updated_at: 2026-12-15T11:57:44Z
 parent: qou-myts
 ---
 
@@ -19,3 +19,6 @@ NOT close-ready. The C1 *shape* is settled: C1 is a theorem under named choice N
 ## 2026-12-05 — correction: ×2.40 figure is stale
 
 The "×2.40 = 1.76 × 1.37" (in this bean's 2026-12-05 note) and ACCURACY.md lines 325 and 452 ("−58.40 %") are stale: they use the older Q_β 0.32543. Live: 0.349879 vs 0.78233 MeV, ×2.236 = 2.0413 (at q = 1) × 1.0954 (flow), per docs/audits/2026-12-05-qbeta-gap-classical-localization.md. ACCURACY rows 109/110/288 "fails ×2.404" are stale too (qou-ewhv housekeeping). The open step sits at q = 1 in one of three places: flavour count P(1) = −3, normalisation [2]³ = 8, or unit residue g(1). All three are core-definition choices that need the user's tap. Status unchanged.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

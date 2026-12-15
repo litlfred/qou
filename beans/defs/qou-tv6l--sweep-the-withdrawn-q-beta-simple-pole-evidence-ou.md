@@ -1,6 +1,5 @@
 ---
 # qou-tv6l
-$schema: bean/1.0.0
 title: Sweep the withdrawn Q_beta simple-pole evidence out of 8 durable artifacts
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T22:22:28Z
-updated_at: 2026-12-12T19:10:00Z
+updated_at: 2026-12-15T11:57:41Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -47,3 +46,6 @@ Carriers still on main:
 - The audits listed above.
 
 Bean stays `todo`.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

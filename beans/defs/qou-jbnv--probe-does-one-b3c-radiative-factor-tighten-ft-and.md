@@ -5,7 +5,7 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-02T22:31:12Z
-updated_at: 2026-12-14T23:38:53Z
+updated_at: 2026-12-15T11:57:45Z
 parent: qou-wk5c
 ---
 
@@ -31,3 +31,6 @@ Item 3 of the 2026-12-02 map. Main: g_A -1.64%, |V_ud| +0.55%, tau_n(f_C) +5.85%
 ## 2026-12-05 — Y = 1/3 derived as Conditional (PR #11805)
 
 Y = 1/3, 6Q̄ = 1 and 3(1 + 2Q̄) = 4 are now derived as Conditional on class HyperchargeInputs in PR #11805 (not yet merged). Named inputs: matter is Λ^even(V ⊕ W*) [qou-qvpl], the W axiom datum, Q = T3 + Y, one neutral lepton, sign Q_e = −1. Status unchanged: conditional, not closed.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

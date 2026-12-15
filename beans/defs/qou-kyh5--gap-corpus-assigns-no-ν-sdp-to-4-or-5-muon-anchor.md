@@ -1,6 +1,5 @@
 ---
 # qou-kyh5
-$schema: bean/1.0.0
 title: 'GAP: corpus assigns no ν_SDP to 4₁ or 5₂ (muon anchor / candidate links only); confirmed atoms are 6₂/8₁₁/L6a4'
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T19:22:08Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T11:57:46Z
 parent: qou-v2om
 ---
 
@@ -19,3 +18,6 @@ parent: qou-v2om
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8330, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

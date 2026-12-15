@@ -1,6 +1,5 @@
 ---
 # qou-egqr
-$schema: bean/1.0.0
 title: qbeta_braid_nf_sdp_offset_probe solves against a Gram that is singular under convention D
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-16T11:29:16Z
-updated_at: 2026-11-29T10:26:28Z
+updated_at: 2026-12-15T11:57:42Z
 parent: qou-cdx1
 ---
 
@@ -183,3 +182,6 @@ but read with §3 in hand, because the red names the wrong failure.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

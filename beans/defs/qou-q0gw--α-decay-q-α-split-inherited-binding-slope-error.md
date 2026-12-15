@@ -1,6 +1,5 @@
 ---
 # qou-q0gw
-$schema: bean/1.0.0
 title: 'α-decay Q_α: split inherited binding-slope error from α-specific (B_α, preformation)'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - compute-accuracy
     - alpha-decay
 created_at: 2026-11-27T19:46:04Z
-updated_at: 2026-11-29T10:25:57Z
+updated_at: 2026-12-15T11:57:51Z
 parent: qou-myts
 ---
 
@@ -48,3 +47,6 @@ Q_α = B_α − ΔB, ΔB = B(Z,N) − B(Z−2,N−2) (Lean QOU.Nuclear.AlphaQInh
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T3-binding-decay-residuals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

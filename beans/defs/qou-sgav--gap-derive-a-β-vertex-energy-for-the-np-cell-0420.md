@@ -1,12 +1,11 @@
 ---
 # qou-sgav
-$schema: bean/1.0.0
 title: 'GAP: derive a β-vertex energy for the n–p cell (0.420 MeV under placement B)'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T09:18:20Z
-updated_at: 2026-11-22T10:47:51Z
+updated_at: 2026-12-15T11:57:45Z
 parent: qou-wxhi
 ---
 
@@ -43,3 +42,6 @@ not by tensor-order choice.
 
 
 2026-11-22: the 0.41979 (placement B) / 0.78233 (placement C) MeV budgets hold under the pure-number reading of def:mass-energy (the current default). Under the conversion reading they become 0.00508 / 0.00946 MeV. Owner call tracked in qou-91w7. Complex-view issues from the same session: qou-t1n8, qou-gg4e, qou-bf19, qou-zslg.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

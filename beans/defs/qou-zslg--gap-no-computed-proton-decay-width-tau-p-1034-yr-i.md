@@ -1,12 +1,11 @@
 ---
 # qou-zslg
-$schema: bean/1.0.0
 title: 'GAP: no computed proton decay width; tau_p >~ 10^34 yr is the experimental bound restated'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-22T10:47:46Z
-updated_at: 2026-12-13T03:01:46Z
+updated_at: 2026-12-15T11:57:45Z
 parent: qou-wxhi
 ---
 
@@ -30,3 +29,6 @@ Not started.
 2026-11-22 (PR #9013, merged with this tranche): the CS of the hydrogen capture-braid closure was computed for both electron placements, preregistered first. W_L and W_R both close to L12n2208, the Borromean rings plus the braid axis: Vol 12.17929927691584…, CS 0, and W_L ≅ W_R. So the placement is invisible to the closure, a scope-(a) negative. A capture-braid CS cannot supply a p/n or placement-dependent width term. Audit 2026-11-21-qbeta-energy-map-spectator §33.
 
 2026-12-13 (diatomic thread, claim): re-read. Corpus check: no new proton/neutron width derivation since PR 8955/9013 (grep docs/audits, beans, probes). Closure CS=0 for both nucleons stays the standing scope-(a) negative; D_beta is CAL-2 (calibration). Nothing new to run in-sample without a preregistered braid-decoration hypothesis. Left open (conjecture-tracking bean, not closed per owner 13a). Unclaiming to todo so a thread with a decoration lead can take it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

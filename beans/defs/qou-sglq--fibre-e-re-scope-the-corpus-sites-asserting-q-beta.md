@@ -1,6 +1,5 @@
 ---
 # qou-sglq
-$schema: bean/1.0.0
 title: 'FIBRE-E: re-scope the corpus sites asserting Q_beta bar-oddness as established -- the supporting quantity is not computable'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T14:21:19Z
-updated_at: 2026-11-27T14:18:45Z
+updated_at: 2026-12-15T11:57:41Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -26,3 +25,6 @@ Evidence: Premise stale: `qou-e58e` (2026-08-19) found that tr_M(q₀⁻¹) does
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).

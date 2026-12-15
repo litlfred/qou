@@ -1,12 +1,11 @@
 ---
 # qou-0whz
-$schema: bean/1.0.0
 title: 'GAP: W braid conflict — T(3,5) in def:beta-decay-skein vs T(2,4)=σ₁⁴ in weak-spectral-completeness'
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-15T19:00:22Z
-updated_at: 2026-11-29T10:25:06Z
+updated_at: 2026-12-15T11:57:43Z
 parent: qou-avtq
 ---
 
@@ -35,3 +34,6 @@ Parent set to `qou-avtq`: no parent (fell into roadmap Miscellaneous). No change
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
+Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
