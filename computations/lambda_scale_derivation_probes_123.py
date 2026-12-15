@@ -33,7 +33,7 @@ import mpmath as mp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
-from witness_base import WitnessBuilder, record_upstream  # noqa: E402
+from witness_base import WitnessBuilder, record_upstream, resolve_q0_anchor_payload_first  # noqa: E402
 
 # Upstream hash records captured before the WitnessBuilder exists;
 # attached at construction. Owned by this module — see
@@ -43,8 +43,11 @@ _UPSTREAM_RECORDS: list = []
 mp.mp.dps = 100
 
 # ── Substrate ─────────────────────────────────────────────────
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-Q = mp.mpf(record_upstream(Q_PIN, _UPSTREAM_RECORDS)["derived_50_digit"]["q"])
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It read the muon anchor's
+# definition, q-pinning-50-digit.witness.json, directly (bean qou-1c4y).
+from q_parameter import q_at  # noqa: E402
+Q = q_at(mp.mp.dps)
 H = Q - mp.mpf(1) / Q
 HBAR_Q = (Q - mp.mpf(1)) / Q
 G = mp.catalan
@@ -265,7 +268,10 @@ def main() -> int:
         source="Vol(B_3) = 16 · Λ(π/4) (Thurston / standard ideal-tetrahedron decomposition)",
     )
 
-    out = w.save()
+    # Stamp the pin the payload was computed at (payload first, so a
+    # QOU_Q0_ANCHOR=muon run is labelled muon).
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": mp.nstr(Q, 50)}, __file__)
+    out = w.save({"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"\nWitness emitted: {out.name}")
     return 0
 

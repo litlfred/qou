@@ -296,10 +296,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
-                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
-                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
-                     "the 1-loop factor by EmFermionLoopFourTopology"),
+                     "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): "
+                     "1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; "
+                     "Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling "
+                     "and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or "
+                     "open: mu1 = 1/(8pi), the index 9 and the additive assembly"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
     # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
@@ -311,7 +312,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                         "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
+                       "-2x the alpha^-1 error; rival zero-defect statement of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -793,7 +794,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "binding_turnback_bulk_share": [("binding_one_cell_edge_share", True, "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]")],
     "binding_light_full_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
-    "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
+    "alpha_form_b": [("alpha_form_c", True, "rival zero-defect statement of Form C")],
     "rydberg_form_b": [("alpha_form_b", True, "uses the Form B alpha")],
     "rydberg_form_c": [("alpha_form_c", True, "uses the Form C alpha")],
     "be8_wkb_width": [("alpha_form_b", True, "uses the Form B fine-structure constant")],

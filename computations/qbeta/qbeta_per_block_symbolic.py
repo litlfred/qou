@@ -134,7 +134,10 @@ def main() -> None:
     print(f"Coefficient of h in χ_(2,1)(T_β): B = {B_coef}")
     print(f"Predicted form: A + B·h = {coeff_const} + {B_coef}·h")
     print(f"Verify: A + B·h at q_0...")
-    q_0_str = json.load(open(_pb.witness_path("q-pinning-50-digit.witness.json", HERE)))["derived_50_digit"]["q"]
+    # q0 (proton pin, ruling 2026-11-28, via q_parameter so QOU_Q0_ANCHOR=muon still
+    # selects muon; it read the muon anchor file q-pinning-50-digit directly, qou-1c4y)
+    from q_parameter import q_str  # noqa: E402
+    q_0_str = q_str(50)
     q_0_val = sp.Float(q_0_str, 50)
     h_at_q0 = q_0_val - 1 / q_0_val
     pred = coeff_const + B_coef * h_at_q0
