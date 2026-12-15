@@ -10,14 +10,15 @@ content. This file draws the consequence for `conj:categorical-neutrality-satura
 * `fixed_iff_support` — on a product of blocks, each acted on by a scalar `c_μ`, an element
   `Φ` satisfies `zΦ = Φ` exactly when every component `Φ_μ` is killed by `c_μ − 1`. When
   `c_μ − 1` cancels (`IsLeftRegular`), that means `Φ_μ = 0` for every block with `c_μ ≠ 1`.
-* `fullTwist_fixed_iff` — for the seminormal blocks with Hoefsmit's scalars, at a generic
-  `q` (`q^{2k} − 1` cancels for `k ≠ 0`), `Δ_n² Φ = Φ` exactly when `Φ` vanishes on every
-  block with `κ_μ ≠ 0`.
+* `fullTwist_fixed_iff` — for the seminormal blocks with Hoefsmit's scalars (which need
+  `q^{2k} − 1` invertible for `k ≠ 0`, as over `ℚ(q)`), `Δ_n² Φ = Φ` exactly when `Φ`
+  vanishes on every block with `κ_μ ≠ 0`.
 * `twoStrand_fixed_eq_zero` — on two strands, in any ring with `σ² = hσ + 1` in which
   multiplication by `h` cancels, the only element fixed by the full twist `σ²` is `0`.
   Both shapes of size two have `κ = ±1`, so there is no block to support `Φ₂`.
 
-No field and no numerical value of `q` is used.
+No field and no numerical value of `q` is used; the only inverses are the units
+`q^{2k} − 1` that Hoefsmit's scalars already require.
 
 -- Ref: [mathas1999] A. Mathas, Iwahori–Hecke Algebras and Schur Algebras of the Symmetric
 --      Group, Ch. 3, Cor. 3.29
@@ -85,12 +86,19 @@ noncomputable def fullTwistBlocks (q : Rˣ) {d : ℤ → R}
 
 /-- **Block support of a full-twist-fixed element.** At a generic `q`, `Δ_n² Φ = Φ` exactly
 when `Φ` vanishes on every block whose total content `κ` is non-zero. -/
-theorem fullTwist_fixed_iff (q : Rˣ) {d : ℤ → R}
+theorem fullTwist_fixed_iff [Nontrivial R] (q : Rˣ) {d : ℤ → R}
     (hd : ∀ x : ℤ, x ≠ 0 → (qpow2 q x - 1) * d x = 1)
-    (hgen : ∀ k : ℤ, k ≠ 0 → IsLeftRegular (((q ^ (2 * k) : Rˣ) : R) - 1))
-    (hne : ∀ k : ℤ, k ≠ 0 → ((q ^ (2 * k) : Rˣ) : R) ≠ 1)
     (Φ : ∀ i, SYT (sh i) n → R) :
     fullTwistBlocks sh n q hd Φ = Φ ↔ ∀ i, kappa (sh i) ≠ 0 → Φ i = 0 := by
+  -- Hoefsmit's scalars already make `q^{2k} − 1` a unit for `k ≠ 0`: it cancels and is not `0`.
+  have hgen : ∀ k : ℤ, k ≠ 0 → IsLeftRegular (((q ^ (2 * k) : Rˣ) : R) - 1) := by
+    intro k hk
+    exact (isUnit_of_mul_eq_one _ _ (hd k hk)).isRegular.left
+  have hne : ∀ k : ℤ, k ≠ 0 → ((q ^ (2 * k) : Rˣ) : R) ≠ 1 := by
+    intro k hk h1
+    have := hd k hk
+    rw [qpow2, h1, sub_self, zero_mul] at this
+    exact zero_ne_one this
   have hblk : fullTwistBlocks sh n q hd Φ
       = (fun i => ((q ^ (2 * kappa (sh i)) : Rˣ) : R) • Φ i) := by
     funext i

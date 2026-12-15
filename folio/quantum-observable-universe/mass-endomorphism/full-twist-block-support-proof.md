@@ -4,8 +4,8 @@
 
 **Step 2: a scalar fixes exactly what $c - 1$ kills.** For a scalar $c_\mu$ on each block, $c_\mu \Phi_\mu = \Phi_\mu$ is the same as $(c_\mu - 1)\Phi_\mu = 0$. If $c_\mu = 1$ this holds for every $\Phi_\mu$. If $c_\mu \neq 1$ and $c_\mu - 1$ is a non-zero-divisor, it holds only for $\Phi_\mu = 0$.
 
-**Step 3: generic $q$.** With $c_\mu = q^{2\kappa_\mu}$, the hypothesis on $q$ says that $c_\mu = 1$ exactly when $\kappa_\mu = 0$, and that otherwise $c_\mu - 1$ is a non-zero-divisor. Step 2 then gives the equivalence.
+**Step 3: generic $q$.** With $c_\mu = q^{2\kappa_\mu}$: if $\kappa_\mu = 0$ then $c_\mu = 1$. If $\kappa_\mu \neq 0$ then $c_\mu - 1$ is invertible by hypothesis, so it is a non-zero-divisor, and it is not $0$ because $R$ is not the zero ring; hence $c_\mu \neq 1$. Step 2 then gives the equivalence.
 
 **Step 4: two strands.** Suppose $\sigma^2\Phi = \Phi$. Since $\sigma^2 - 1 = h\sigma$, this says $h(\sigma\Phi) = 0$, so $\sigma\Phi = 0$ by the cancellation hypothesis. The element $\sigma$ is a unit with inverse $\sigma - h$, so $\Phi = (\sigma - h)\sigma\Phi = 0$. $\square$
 
-No division is used: the hypotheses on $q$ and $h$ are cancellation statements in the ring.
+The only inverses used are the units $q^{2k} - 1$, $k \neq 0$, that Hoefsmit's scalars already require. The two-strand statement assumes none: the inverse $\sigma - h$ of $\sigma$ comes from the quadratic relation.
