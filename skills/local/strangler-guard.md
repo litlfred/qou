@@ -129,6 +129,15 @@ compares against an origin/main that is ahead of HEAD.
   and keep entry literals in a thin concrete file. Technique, applicability test,
   shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
   drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **half-power** (owner 2026-12-11, *"where can restate w/o q^½ do so"*; bean
+  qou-ewqp): a power of q or q₀ with an odd-over-2 exponent, a square root of q
+  adjoined as data (`t ^ 2 = q`), or a name carrying one (`qHalf`), in Lean or
+  in a content `.md`. Restate over ℤ[q^{±1}]: class (a) the parameter change
+  q^½ ↦ q, class (b) clear the factor; keep class (c) (Jones/Kauffman
+  comparison, framing, modular double, ramification). Each restatement is
+  content, so it needs the owner's card. Survey:
+  `docs/audits/2026-12-11-half-power-survey.md`. After a drop, lower the
+  baseline with `scripts/half-power-audit.py --shrink`.
 - **Choosing where to strangle** (owner 2026-12-12): rank shards with
   `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
   counts over modules reachable from `QOU.lean`, import-cycle check, directory
