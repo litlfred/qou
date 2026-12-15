@@ -4293,6 +4293,19 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "lieb-narnhofer1975" },
   { id: "petrache-serfaty2017" },
   { id: "coldwell-horsfall-maradudin1960" },
+  { id: "brio-wu1988" },
+  { id: "luck-schick1999" },
+  { id: "menasco1984" },
+  { id: "dariano-perinotti2014" },
+  { id: "raynal2017" },
+  { id: "hattori-takesue1991" },
+  { id: "boykett2003" },
+  { id: "takahashi-satsuma1990" },
+  { id: "hatayama-kuniba-okado-takagi-yamada2000" },
+  { id: "bialynicki-birula1994" },
+  { id: "dimolfetta-brachet-debbasch2014" },
+  { id: "hamburger1921" },
+  { id: "morishita2012" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
