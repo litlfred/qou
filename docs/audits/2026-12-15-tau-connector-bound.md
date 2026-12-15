@@ -44,3 +44,25 @@ closure weights (Markov trace, Jones, Burau trace), all vacuum-ring scalars from
 
 ## Next
 Preregistered search: computations/probes/lepton_trace_weight_rule/PREREG.md (not yet run).
+
+## Result of the preregistered trace-weight search (run once, 2026-12-15)
+Probe: computations/probes/lepton_trace_weight_rule/probe.py (exact sympy), output probe.out.txt.
+Validation: F_Bor(1) = 6, and the production pin 2·Vol/ħ²·F_Bor − 12 reproduces r_pe to 12 digits,
+so the H_3 convention-D trace in the probe is the production one.
+
+All 13 candidate rows fail. No weight gets the tau within 85 %:
+| weight | best m_tau/m_mu over all rows | measured |
+|---|---|---|
+| W1 Markov trace × [3]!/q³ (as F_Bor) | 1.30 | 16.82 |
+| W2 Jones of the closure | 1.20 | 16.82 |
+| W3 Burau trace | 1.50 | 16.82 |
+| W4 volume (control, upper bound) | 2.00 | 16.82 |
+Re-pinning q0 with each candidate's own muon value brings the muon to within 2–8 % (W1 column B:
++1.8 %), but never moves the tau.
+
+Why, structurally: every candidate weight is a Laurent polynomial in q of low degree, and the
+generation step τμ⁻¹ = σ₀² changes it by a factor near q^{±2} ≈ 1.2–1.5 at q0 ≈ 1.11. A factor of
+16.8 per generation cannot come from a bounded-degree vacuum-ring weight at this q. So a single
+rule "weight/ħ²" with one ħ for all leptons is ruled out for these four weights; a single rule
+would need the generation to enter through something that scales like a power of 1/ħ (≈ 10 per
+power at q0) or of the twist at much larger degree. Neither is derived; no candidate is selected.
