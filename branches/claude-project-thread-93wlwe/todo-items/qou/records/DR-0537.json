@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0537",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Third-party PDFs may be deleted outright; the owner's own papers may not",
+  "decides": "Third-party PDFs may be deleted outright; the owner's own papers may not",
+  "statement": "Third-party PDFs may be deleted outright; the owner's own papers may not.",
+  "topics": [
+    "decision-cards",
+    "site"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L282",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L282",
+      "quote": "Delete outright, PDFs only"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 282"
+    }
+  ],
+  "summary": "Third-party PDFs may be deleted outright; the owner's own papers may not",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L282",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

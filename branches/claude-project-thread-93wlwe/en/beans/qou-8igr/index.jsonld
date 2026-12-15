@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8igr",
+  "dcterms:title": "Test the hinge: is any JSJ-volume-sourced term single-signed in B",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T10:05:08Z",
+  "dcterms:modified": "2026-08-30T10:23:49Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8igr--test-the-hinge-is-any-jsj-volume-sourced-term-sing.md"
+  },
+  "dcterms:description": ""
+}

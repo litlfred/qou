@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-closed-diagram-observer-independence",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:closed-diagram-observer-independence",
+  "kind": "proposition",
+  "title": "Closed diagrams read out the same under monoidally related functors",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-vacuum-monoid",
+    "papers/quantum-observable-universe/blocks/rem-glossary-monoidal-functor"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-closed-diagram-observer-independence"
+  ],
+  "cites": [
+    "references/egno2015",
+    "references/deligne1990"
+  ],
+  "tags": [
+    "category-theory",
+    "monoidal-functor",
+    "gauge",
+    "pre-transcription"
+  ],
+  "leanRef": "qou:QOU.PreTranscription.T0ClosedDiagramGauge.closed_diagram_gauge_invariance",
+  "text": "closed-diagram-observer-independence.md",
+  "provenance": "authored"
+}

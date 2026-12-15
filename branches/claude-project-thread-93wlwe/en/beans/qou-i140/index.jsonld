@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-i140",
+  "dcterms:title": "ROAST: adversarially review the counterfactual machine-check (rm42) — is it vacuous / self-assuming?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T14:55:24Z",
+  "dcterms:modified": "2026-08-15T15:16:29Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-i140--roast-adversarially-review-the-counterfactual-mach.md"
+  },
+  "dcterms:description": ""
+}

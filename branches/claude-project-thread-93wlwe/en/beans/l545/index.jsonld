@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "l545",
+  "dcterms:title": "Write computations/qbeta/toroidal_harmonics.py exploratory script",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T21:47:28Z",
+  "dcterms:modified": "2026-07-06T21:56:27Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/l545--write-computationsqbetatoroidal-harmonicspy-explor.md"
+  },
+  "dcterms:description": ""
+}

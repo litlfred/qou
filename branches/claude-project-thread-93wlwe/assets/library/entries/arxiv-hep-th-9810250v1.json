@@ -1,0 +1,652 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-hep-th-9810250v1",
+  "blocks": [
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 4,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:hep-th/9810250v1  30 Oct 1998\n3-Sasakian Manifolds\nCharles P. Boyer and Krzysztof Galicki\nAn Introduction\nWe begin this review with a brief history of the subject for our exposition shall\nhave little to do with the chronology.\nIn 1960 Sasaki [Sas 1] introduced a geometric\nstructure related to an almost contact structure. This geometry became known as Sasakian\ngeometry and has been studied extensively ever since. In 1970 Kuo [Kuo] reﬁned this\nnotion and introduced manifolds with Sasakian 3-structures (see also [Kuo-Tach, Tach-\nYu]).\nIndependently, the same concept was invented by Udri¸ste",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Deﬁnitions and Basic Properties",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-1-deﬁnitions-and-basic-properties.md",
+      "narrative": null,
+      "content": "In this section we introduce notation, deﬁnitions, and discuss some elementary prop-",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sasakian Manifolds",
+      "pageStart": 4,
+      "pageEnd": 7,
+      "target": "../sections/sec-001-11-sasakian-manifolds.md",
+      "narrative": null,
+      "content": "structures were deﬁned via contact structures by adding a Riemannian metric with some\nadditional conditions.\nWe take a simpler and more geometric approach that uses the\nholonomy reduction of the associated metric cone.\n1.1 Sasakian Manifolds\nDefinition 1.1.1: Let (S, g) be a Riemannian manifold of real dimension m. We say that\n(S, g)\nis\nSasakian\nif\nthe\nholonomy\ngroup\nof\nthe\nmetric\ncone\non\nS\n(C(S), ¯g) = (R+ × S, dr2 + r2g) reduces to a subgroup of U( m+1\n2 ).\nIn particular,\nm = 2n + 1, n ≥1 and (C(S), ¯g) is K¨ahler.\nThe following proposition provides three alternative characterizations of the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3-Sasakian Spaces",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-002-12-3-sasakian-spaces.md",
+      "narrative": null,
+      "content": "Using all the deﬁnitions of the previous section we now describe a more specialized\nsituation. Again, this can be done by an additional holonomy reduction requirement.\nDefinition 1.2.1: Let (S, g) be a Riemannian manifold of real dimension m. We say that\n(S, g)\nis\n3-Sasakian\nif\nthe\nholonomy\ngroup\nof\nthe\nmetric\ncone\non\nS\n(C(S), ¯g) = (R+ × S, dr2 + r2g) reduces to a subgroup of Sp( m+1\n4 ).\nIn particular,\nm = 4n + 3, n ≥1 and (C(S), ¯g) is hyperk¨ahler.\nSince C(S) is hyperk¨ahler it has a hypercomplex structure {I1, I2, I3}. We can deﬁne\nξa = Ia(∂r) for each a = 1, 2, 3. Then using the well-kno",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Fundamental Foliations",
+      "pageStart": 9,
+      "pageEnd": 9,
+      "target": "../sections/sec-003-2-the-fundamental-foliations.md",
+      "narrative": null,
+      "content": "In this section we discuss the foliations associated with Sasakian and 3-Sasakian\nmanifolds and describe their consequences.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Sasakian Foliation",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-004-21-the-sasakian-foliation.md",
+      "narrative": null,
+      "content": "As mentioned in Section 1.1 a Sasakian manifold deﬁnes a Riemannian foliation of\ndimension 1. Using the basic properties described in Propositions 1.1.2 and 1.1.8. we have\nProposition 2.1.1: Let (S, g) be a Sasakian manifold, and let F denote the foliation\ndeﬁned by the characteristic vector ﬁeld ξ. Then\n(i) The metric g is bundle-like.\n(ii) The leaves of F are totally geodesic.\n(iii) The complementary vector bundle H to the trivial line subbundle of TS generated by\nξ deﬁnes a strictly pseudoconvex CR structure on S with vanishing Webster torsion.\nIn order to have a well behaved space of leave",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The One Dimensional 3-Sasakian Foliation",
+      "pageStart": 10,
+      "pageEnd": 13,
+      "target": "../sections/sec-005-22-the-one-dimensional-3-sasakian-foliation.md",
+      "narrative": null,
+      "content": "Fixing a Sasakian structure, say (ξ1, Φ1, η1) in the 3-Sasakian structure, we notice\nthat subbundle H = ker η1 of TS together with I = −Φ1|H deﬁne the CR structure\non S. Actually a 3-Sasakian structure gives a special kind of CR structure, namely, a\nCR structure with a compatible holomorphic contact structure. Notice that the complex\nvalued one form on S deﬁned by η+ = η2 + iη3 is type (1, 0) on S. Moreover, one checks\nthat η+ is holomorphic with respect to the CR structure I. Although the 1-form η+ is\nnot invariant under the circle action generated by ξ1, the trivial complex line bundle\nL+ ge",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Three Dimensional 3-Sasakian Foliation",
+      "pageStart": 13,
+      "pageEnd": 16,
+      "target": "../sections/sec-006-23-the-three-dimensional-3-sasakian-foliation.md",
+      "narrative": null,
+      "content": "Next we consider the three dimensional foliation F3 discussed in Section 1.2.\nProposition 2.3.1: Let (S, g) be a 3-Sasakian manifold such that the characteristic\nvector ﬁelds ξa are complete. Let F3 denote the the canonical three dimensional foliation\non S. Then\n(i) The metric g is bundle-like.\n(ii) The leaves of F3 are totally geodesic spherical space forms Γ\\S3 of constant curvature\none, where Γ ⊂Sp(1) = SU(2) is a ﬁnite subgroup.\n(iii) The 3-Sasakian structure on S restricts to a 3-Sasakian structure on each leaf.\n(iv) The generic leaves are either SU(2) or SO(3).\nProof: The proof of (i), (",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Second Einstein Metric",
+      "pageStart": 16,
+      "pageEnd": 17,
+      "target": "../sections/sec-007-24-the-second-einstein-metric.md",
+      "narrative": null,
+      "content": "Of course, by an Einstein metric we actually mean a homothety class of Einstein\nmetrics. In this section we shall show by using a theorem of Berard-Bergery [Bes] that every\n3-Sasakian manifold has at least two distinct homothety classes of Einstein metrics. The\nmethod involves the canonical variation [Bes] associated with Riemannian submersions.\nDue to the local nature of the calculations involved this construction holds equally well for\norbifold Riemannian submersions. The canonical variation is constructed as follows [Bes]:\nLet π : M−−→B be an orbifold Riemannian submersion with g the Rieman",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Invariants and the Classiﬁcation of 3-Sasakian Structures",
+      "pageStart": 17,
+      "pageEnd": 20,
+      "target": "../sections/sec-008-25-invariants-and-the-classiﬁcation-of-3-sasakia.md",
+      "narrative": null,
+      "content": "We consider the question of equivalence of 3-Sasakian manifolds. A 3-Sasakian struc-\nture {ξa, ηa, Φa}3\na=1 on a manifold (S, g) is determined completely by the metric g and\nthe characteristic vector ﬁelds ξa.\nDefinition 2.5.1: Two 3-Sasakian manifolds (S, g) and (S′, g′) are said to be isomorphic\nif there exist a diﬀeomorphism F : S−−→S′ and an φ ∈Sp(1) such that F ∗g′ = g and\n´ξa = (Adφ)∗F∗ξa, where Ad denotes the adjoint action of Sp(1) on its Lie algebra sp(1).\n17\nIn practice we shall always choose a basis ´ξa of the 3-Sasakian structure on S′ so\nthat F∗ξa = ´ξa. Now given such a diﬀeomorp",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Homogeneous Spaces",
+      "pageStart": 20,
+      "pageEnd": 20,
+      "target": "../sections/sec-009-3-homogeneous-spaces.md",
+      "narrative": null,
+      "content": "In this section we classify Sasakian-Einstein and 3-Sasakian homogeneous spaces. We\nbegin with the Sasakian-Einstein case.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Homogeneous Sasakian-Einstein Manifolds",
+      "pageStart": 20,
+      "pageEnd": 21,
+      "target": "../sections/sec-010-31-homogeneous-sasakian-einstein-manifolds.md",
+      "narrative": null,
+      "content": "As a Sasakian vector ﬁeld ξ is Killing, every Sasakian, and, hence, Sasakian-Einstein\nmanifold S has non-trivial isometries. Recall the following well-known terminology. Let\nG be a complex semi-simple Lie group.\nA maximal solvable complex subgroup B is\ncalled a Borel subgroup, and B is unique up to conjugacy. Any complex subgroup P\nthat contains B is called a parabolic subgroup.\nThen the homogeneous space G/P is\ncalled a generalized ﬂag manifold. A well-known result of Wang [Ahk] says that every\nsimply-connected homogeneous K¨ahler manifold is a generalized ﬂag manifold.\nDefinition 3.1.1: A co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Homogeneous 3-Sasakian Manifolds",
+      "pageStart": 21,
+      "pageEnd": 21,
+      "target": "../sections/sec-011-32-homogeneous-3-sasakian-manifolds.md",
+      "narrative": null,
+      "content": "3.2 Homogeneous 3-Sasakian Manifolds\nEvery 3-Sasakian manifold (S, g) has a nontrivial isometry group I(S, g) of dimension\nat least three. We ﬁrst recall some of the results about I(S, g).\nDefinition 3.2.1: Let I0(S, g) ⊂I(S, g) be the subgroup of the isometry group which\npreserves the 3-Sasakian structure, that is if φk ∈DiﬀS corresponds to k ∈I0(S, g) then\nφk\n∗ξa = ξa, for all a = 1, 2, 3. Then I0(S, g) is called the group of 3-Sasakian isometries\nand when it acts transitively on (S, g) the space S is said to be a 3-Sasakian homogeneous\nspace.\nLemma 3.2.2: Let (S, g) be a 3-Sasakian manifold",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Let LX denote the Lie derivative with respect to X. Then the following conditions are",
+      "pageStart": 21,
+      "pageEnd": 23,
+      "target": "../sections/sec-012-s-let-lx-denote-the-lie-derivative-with-respect.md",
+      "narrative": null,
+      "content": "equivalent\n(i) LXΦa = 0,\na = 1, 2, 3,\n(ii) LXηa = 0,\na = 1, 2, 3,\n(iii) LXξa = 0,\na = 1, 2, 3.\nFurthermore, if any (hence, all) of the conditions above is satisﬁed, then for any vector\nﬁeld Y on S we have Xηa(Y ) = ηa([X, Y ]).\nThe above lemma gives alternative characterizations of the Lie algebra of I0(S, g)\nand it easily follows from the deﬁnition and properties of the 3-Sasakian structure. As its\nimmediate consequence we get the following theorem [Tan 1]:\nTheorem 3.2.3: Let (S, g) be a complete 3-Sasakian manifold which is not of constant\ncurvature. i and i0 denote the Lie algebras of I(S,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3-Sasakian Cohomology",
+      "pageStart": 23,
+      "pageEnd": 23,
+      "target": "../sections/sec-013-4-3-sasakian-cohomology.md",
+      "narrative": null,
+      "content": "In this section we will describe some cohomological properties of 3-Sasakian manifolds\nS. We prove a vanishing theorem and then derive a relation between the Betti numbers of\nS and the Betti numbers of the associated orbifolds Z and O. We conclude with various\nimplications of these relations in the case S is regular.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sasakian Manifolds and Harmonic Theory",
+      "pageStart": 23,
+      "pageEnd": 24,
+      "target": "../sections/sec-014-41-sasakian-manifolds-and-harmonic-theory.md",
+      "narrative": null,
+      "content": "We start by recalling some old results about harmonic forms on Sasakian manifolds\ndue to Tachibana [Tach]. Let (S, g) be a compact Sasakian manifold of dimension 2m + 1\nwith Sasakian structure {ξ, η, Φ} and let Ωp(S) be the space of smooth p-forms on S.\nFurthermore, let Hp(S) = {u ∈Ωp(S) : du = 0 = d ∗u} denote the ﬁnite-dimensional\nspace of harmonic p-forms. By Hodge theory any harmonic form u is necessarily invariant\nunder the isometry group I(S, g) The tensor Φ extends to an endomorphism of Ωp(S) by\nsetting\n4.1.1\n(Φu)(X1, X2, . . ., Xp) =\np\nX\ni=1\nu(X1, . . ., ΦXi, . . ., Xp).\nWith this nota",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Vanishing Theorem",
+      "pageStart": 24,
+      "pageEnd": 26,
+      "target": "../sections/sec-015-42-a-vanishing-theorem.md",
+      "narrative": null,
+      "content": "Now, let (S, g) be a compact 3-Sasakian manifold of dimension 4n+3 and 3-Sasakian\nstructure {ξa, ηa, Φa}. Throughout this section we shall suppose that p ≤2n+1. Referring\nto the splitting of the tangent bundle of S into TS = V3 ⊕H, we shall say that a p-form\nu ∈Ωp(S) has bidegree (i, p−i) if it is a section of the subbundle of Vp T ∗S isomorphic to\nthe dual of Vi V3 ⊗Vp−i H. In particular, u is called 3-horizontal if it has bidegree (0, p),\nor equivalently if ξa⌊u = 0 for a = 1, 2, 3. An element ω ∈Ωp(S) is called invariant if\nh∗ω = ω for all h ∈Sp(1). In the regular case, there is a principal",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3-Sasakian Cohomology As Primitive Cohomology",
+      "pageStart": 26,
+      "pageEnd": 27,
+      "target": "../sections/sec-016-43-3-sasakian-cohomology-as-primitive-cohomology.md",
+      "narrative": null,
+      "content": "We are going to consider connection between the cohomology of S and that of Z and\nO. We will use the vanishing theorem and orbifold Gysin sequence arguments for the\ndiagram of orbifold bundles of ♦(S):\n4.3.1\nS\n−−−→\nZ.\ny\nւ\nO\nProposition 4.3.2: Let S be a compact 3-Sasakian manifold of dimension 4n + 3 and\nZ = S/S1 be the twistor space.\nThen bp(S) = bp(Z) −bp−2(Z), for p ≤2n + 1. In\nparticular, all odd Betti numbers of Z vanish.\nProof: The result follows form the rational Gysin sequence applied to the orbifold ﬁbra-\ntion S1 →S →Z. First, note that the bundle S1 −→S −→Z is a circle V -bundle o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Regular 3-Sasakian Cohomology, Finiteness, and Rigidity",
+      "pageStart": 27,
+      "pageEnd": 29,
+      "target": "../sections/sec-017-44-regular-3-sasakian-cohomology-finiteness-and.md",
+      "narrative": null,
+      "content": "In this Section we shall assume that S is regular and, hence, both Z and O are\nsmooth. In this instance, using the results of the previous section, one can easily translate\nall the results about strong rigidity of positive quaternion K¨ahler manifolds [Le 1, Le-Sal,\nSal 3] (see the chapter in this volume on Quaternionic K¨ahler Manifolds by S. Salamon)\nto compact regular 3-Sasakian manifolds. In particular, we get\nProposition 4.4.1: Let S be a compact regular 3-Sasakian manifold of dimension 4n+3.\nThen π1(S) = 0 unless S = RP4n+3 and\nπ2(S) =\n\nZ\niﬀS = SU(n + 2)/S(U(n) × U(1)),\nfinite\notherwise.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Killing Spinors and G2-Structures",
+      "pageStart": 29,
+      "pageEnd": 31,
+      "target": "../sections/sec-018-5-killing-spinors-and-g2-structures.md",
+      "narrative": null,
+      "content": "In this section we discuss some additional properties of Sasakian and Sasakian-Einstein\nmanifolds which are connected with spin structure and eigenvalues of the Dirac operator\n5.1 Killing Spinors\nDefinition 5.1.1: Let (M, g) be a complete n-dimensional Riemannian spin manifold,\nand let S(M) be the spin bundle of M and ψ a smooth section of S(M). We say that ψ\nis a Killing spinor if\n5.1.2\n∇Xψ = α·X·ψ,\n∀X ∈Γ(TM),\nwhere ∇is the Levi-Civita connection of g and X ·ψ denotes the Cliﬀord product of X\nand ψ. We say that ψ is imaginary when α ∈Im(C∗), ψ is parallel if α = 0 and ψ is real\nif α ∈Re(C∗).",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "G2-Structures",
+      "pageStart": 31,
+      "pageEnd": 33,
+      "target": "../sections/sec-019-52-g2-structures.md",
+      "narrative": null,
+      "content": "Recall, that geometrically G2 is deﬁned to be the Lie group acting on R7 and pre-\nserving the 3-form\n5.2.1\nϕ = α1∧α2∧α3+α1∧(α4∧α5−α6∧α7)+α2∧(α4∧α6−α7∧α5)+α3∧(α4∧α7−α5∧α6),\nwhere {αi}7\ni=1 is a ﬁxed orthonormal basis of the dual of R7. A G2 structure on a 7-\nmanifold M is, by deﬁnition, a reduction of the structure group of the tangent bundle to\nG2. This is equivalent to the existence of a global 3-form ϕ ∈Ω3(M) which may be written\nlocally as 5.2.1. Such a 3-form deﬁnes an associated Riemannian metric, an orientation\nclass, and a spinor ﬁeld of constant length. The following terminology is due",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Quotient Construction",
+      "pageStart": 33,
+      "pageEnd": 33,
+      "target": "../sections/sec-020-6-the-quotient-construction.md",
+      "narrative": null,
+      "content": "In this section we give a general 3-Sasakian reduction procedure which constructs new\n3-Sasakian manifolds from a given 3-Sasakian manifold S with a non-trivial 3-Sasakian\nisometry group I0(S, g) [B-G-M 2]. Actually, this is a reduction that is associated with\na quadruple of spaces of the fundamental diagram ♦(S). At the level of the hyperk¨ahler\ncone C(S) the reduction was discovered by Lindstr¨om and Roˇcek [L-R] in the context of\nsupersymmetric σ-model and later rigorously described by Hitchin et al. in [H-K-L-R]. In\nthe case of the quaternionic K¨ahler base O the reduction was discovered b",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The 3-Sasakian Moment Map",
+      "pageStart": 33,
+      "pageEnd": 35,
+      "target": "../sections/sec-021-61-the-3-sasakian-moment-map.md",
+      "narrative": null,
+      "content": "Let (S, g) be a 3-Sasakian manifold with a nontrivial group I0(S, g) of 3-Sasakian\nisometries. By the Deﬁnition 1.2.1, C(S) = S ×R+ is a hyperk¨ahler manifold with respect\nto the cone metric ¯g. The isometry group I0(S, g) extends to a group I0(C(S), ¯g) ∼= I0(S, g)\nof isometries on C(S) by deﬁning each element to act trivially on R+. Furthermore, it\nfollows easily from the deﬁnition of the complex structures Ia given in equation 1.1.7\n33\nthat these isometries I0(C(S), ¯g) are hyperk¨ahler; that is, they preserve the hyperk¨ahler\nstructure on C(S). Recall [H-K-L-R] shows that any subgroup G ⊂I",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Regular Quotients And Classical Homogeneous Metrics",
+      "pageStart": 35,
+      "pageEnd": 36,
+      "target": "../sections/sec-022-62-regular-quotients-and-classical-homogeneous-m.md",
+      "narrative": null,
+      "content": "We now apply the reduction procedure given in Theorem 6.1.4 to the round unit\nsphere S4n+3 to explicitly construct the Riemannian metrics for the 3-Sasakian homoge-\nneous manifolds arising from the simple classical Lie algebras. These metrics are precisely\nthe ones associated to the three inﬁnite families appearing in Theorem 3.2.6. The quo-\ntient construction applied to ♦(S4n+3) explicitly describes all metrics in the fundamental\ndiagrams ♦(G/H), where G is either the special unitary SU(n + 1) or the orthogonal\ngroup SO(n + 1). To carry out this reduction we must set some conventions. We de-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Structure of Singular Quotients",
+      "pageStart": 36,
+      "pageEnd": 37,
+      "target": "../sections/sec-023-63-the-structure-of-singular-quotients.md",
+      "narrative": null,
+      "content": "In this section we will describe a more general situation, when the zero-level set of\nthe 3-Sasakian moment map 6.1.1 is not necessarily smooth and the group action on the\nlevel set is not necessarily locally free.\nLet G be a Lie group acting smoothly and properly on a manifold S and let H ⊂G\nbe a subgroup. Using standard notation we will denote by SH ⊂S the set of points in S\nwhere the stability group is exactly equal to H and by S(H) ⊂S the set of points with\nstabilizer conjugate to H in G. It follows than that the normalizer N(H) of H in G acts\nfreely on S(H). Then we have the following the",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Toric 3-Sasakian Manifolds",
+      "pageStart": 37,
+      "pageEnd": 37,
+      "target": "../sections/sec-024-7-toric-3-sasakian-manifolds.md",
+      "narrative": null,
+      "content": "In this section we shall describe the quotient construction of large families of 3-\nSasakian manifolds S(Ω). They all have the property that I0(S(Ω), g(Ω)) ⊃T m, where\ndim(S(Ω)) = 4m−1, and following the ideas of [Bi-D] we shall call such 3-Sasakian mani-\nfolds toric (See 7.6.1 for a precise deﬁnition). We also describe some interesting geometric\nand topological properties of such spaces. Up until now all known examples of 3-Sasakian\nmanifolds are either homogeneous or toric or discrete quotients of them.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Toral Reductions of Spheres",
+      "pageStart": 37,
+      "pageEnd": 38,
+      "target": "../sections/sec-025-71-toral-reductions-of-spheres.md",
+      "narrative": null,
+      "content": "Using the notation of the previous section we start with the unit (4n+3)-dimensional\nsphere embedded in the quaternionic vector space Hn+1. The subgroup of the full isometry\ngroup O(4n + 3) that preserves the quaternionic structure is Sp(n + 1)·Sp(1) acting by\n7.1.1\nϕA,σ(u) = Auσ−1,\nwhere A ∈Sp(n + 1) is the quaternionic (n + 1) × (n + 1) matrix of the quaternionic\nrepresentation of Sp(n + 1), and σ ∈Sp(1) is a unit quaternion. As the diagonal Z2\nacts trivially this is indeed an Sp(n + 1) · Sp(1) action.\nThe group Sp(n + 1) is the\nsubgroup of Sp(n + 1)·Sp(1) which preserves the 3-Sasakian stru",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Equivalence Problem and Admissibility",
+      "pageStart": 38,
+      "pageEnd": 39,
+      "target": "../sections/sec-026-72-equivalence-problem-and-admissibility.md",
+      "narrative": null,
+      "content": "Before we show how these properties of the matrix Ωimpact on the geometry of the\nquotient S(Ω) we need to discuss the notion of the equivalence of T k-actions on S4n+3\nand obtain a normal form for admissible weight matrices. We are free to change bases\nof the Lie algebra tk. This can be done by the group of unimodular matrices GL(k, Z).\nMoreover, if we ﬁx a maximal torus T n+1 of Sp(n + 1), its normalizer, the Weyl group\nW(Sp(n + 1)) ≃Σn+1 >⊳(Z2)n+1, preserves the 3-Sasakian structure on S4n+3 and inter-\ntwines the T k actions. Thus, there is an induced action of GL(k, Z) × W(Sp(n + 1)) on\n38",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Combinatorics and Admissibility",
+      "pageStart": 39,
+      "pageEnd": 41,
+      "target": "../sections/sec-027-733-combinatorics-and-admissibility.md",
+      "narrative": null,
+      "content": "In general Theorem 7.2.3 is not yet an existence theorem, since Ak,n+1(Z) could be\nempty. Indeed, for many pairs (k, n) this is the case and we shall demonstrate this next.\nLet Ω∈Ak,n+1(Z). Since Ωis reduced there is a k by k minor determinant that\nis odd.\nBy permuting columns if necessary this minor can be taken to be the ﬁrst k\ncolumns.\nNow consider the mod 2 reduction Mk,n+1(Z)−−→Mk,n+1(Z2). We have the\n39\nfollowing commutative diagram\n7.3.1\nGL(k, Z) × Mk,n+1(Z)\n−−→\nMk,n+1(Z)\ny\ny\nGL(k, Z2) × Mk,n+1(Z2)\n−−→\nMk,n+1(Z2).\nLet ˜Ω∈Ak,n+1(Z2) denote the mod 2 reduction of Ω∈Ak,n+1(Z). Since",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "3-Sasakian Structures on Bi-Quotients",
+      "pageStart": 41,
+      "pageEnd": 47,
+      "target": "../sections/sec-028-74-3-sasakian-structures-on-bi-quotients.md",
+      "narrative": null,
+      "content": "When k = 1 we have Ω= p = (p1, ..., pn+1) and we shall write S(Ω) = S(p),\nN(Ω) = N(p), fΩ= fp, and τ1 = τ.\nThe quotients S(p) are generalizations of the\nhomogeneous examples discussed in Section 6.2. We get\nA1,n+1(Z) = {p ∈(Z)n+1 | pi̸ = 0 ∀i = 1, ..., n + 1 and gcd(pi, pj) = 1\n∀i̸ = j},\nE1,n+1(Z) = {p ∈Zn+1 | 0 < p1 ≤· · · ≤pn+1 and gcd(pi, pj) = 1\n∀i̸ = j}.\nNote that E1,n+1(Z) can be identiﬁed with a certain integral lattice in the positive Weyl\nchamber in t∗\nn+1.\nFirst, by studying the geometry of the foliations in the diagram ♦(S(p)) [B-G-M 6]\none can solve the equivalence problem in this",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Higher Dimensional Toric 3-Sasakian Manifolds",
+      "pageStart": 47,
+      "pageEnd": 49,
+      "target": "../sections/sec-029-76-higher-dimensional-toric-3-sasakian-manifolds.md",
+      "narrative": null,
+      "content": "We begin with the deﬁnition of a toric 3-Sasakian manifolds which is motivated by\nthe hyperk¨ahler case [Bi-D].\nDefinition 7.6.1: A 3-Sasakian manifold (orbifold) of dimension 4m −1 is said to be a\ntoric 3-Sasakian manifold (orbifold) if it admits an eﬀective action of a m-torus T m that\npreserves the 3-Sasakian structure.\nThe importance of toric 3-Sasakian manifolds is underlined by the following recent\nDelzant-type theorem of Bielawski:\nTheorem 7.6.2 [Bi 3]: Let S be a toric 3-Sasakian manifold of dimension 4n −1. Then S\nis isomorphic as a 3-Sasakian T n-manifold to a 3-Sasakian quotient of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Open Problems and Questions",
+      "pageStart": 49,
+      "pageEnd": 51,
+      "target": "../sections/sec-030-8-open-problems-and-questions.md",
+      "narrative": null,
+      "content": "We conclude this section with a short list of interesting problems. Some minor ques-\ntions do appear in the text but these are usually of more technical ones. There, quite\noften, we simply could not provide a complete answer only because of the time constraint\nimposed by the fact that this chapter is a part of a collection of articles. Here we try to\nconcentrate on, what we believe, are more fundamental questions.\nProblem 8.1: Classify all compact simply-connected Sasakian-Einstein manifolds in di-\nmension 5.\nAll the known examples are regular and regular spaces were classiﬁed in [B-G-F-K].\nCa",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Appendix: Fundamentals of Orbifolds",
+      "pageStart": 51,
+      "pageEnd": 54,
+      "target": "../sections/sec-031-appendix-fundamentals-of-orbifolds.md",
+      "narrative": null,
+      "content": "The notion of orbifold was introduced under the name V-manifold by Satake [Sat 1] in\n1956, and subsequently he developed Riemannian geometry on V-manifolds [Sat 2] ending\nwith a proof of the Gauss-Bonnet theorem for V-manifolds. Contemporaneously, Baily\nintroduced complex V-manifolds and generalized both the Hodge decomposition theorem\n[Bai 1], and Kodaira’s projective embedding theorem [Bai 2] to V-manifolds. Somewhat\nlater in the late 1970’s and early 1980’s Kawasaki generalized various index theorems\n[Kaw 1-3] to the category of V-manifolds. It was about this time that Thurston [Thu]\nredisc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-hep-th-9810250v1/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bibliography",
+      "pageStart": 54,
+      "pageEnd": 59,
+      "target": "../sections/sec-032-bibliography.md",
+      "narrative": null,
+      "content": "[A-F-H-S] B. S. Acharya, J. M. Figueroa-O’Farrill, C. M. Hull, and B. Spence, Branes at Conical\nSingularities and Holography, preprint, August 1998; hep-th/9808014.\n[Akh] D. N. Akhiezer, Homogeneous complex manifolds, in Enc.\nMath.\nSci.\nvol 10, Several\nComplex Variables IV, S. G. Gindikin and G. M. Khenkin (Eds)., Springer-Verlag, New\nYork, 1990.\n[Al 1] D. V. Alekseevski, Riemannian manifolds with exceptional holonomy groups, Functional\nAnal. Appl. 2 (1968), 106-114.\n54\n[Al 2] D. V. Alekseevski, Classiﬁcation of quaternionic spaces with solvable group of motions,\nMath. USSR-Izv. 9 (1975), 297-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

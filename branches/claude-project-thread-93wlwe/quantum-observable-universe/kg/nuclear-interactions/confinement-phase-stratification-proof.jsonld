@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-confinement-phase-stratification",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:confinement-phase-stratification",
+  "kind": "proof",
+  "title": "Proof of the confinement locus is open, and the active support is constant on a strictly complementary phase",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-confinement-phase-stratification"
+  ],
+  "text": "confinement-phase-stratification-proof.md",
+  "provenance": "authored"
+}

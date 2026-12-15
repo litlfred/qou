@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/project-thread-93wlwe",
+    "sha": "99e0167b2818310ac5bb5549067043a0a7effd03",
+    "pr": "claude/project-thread-93wlwe",
+    "run": "49588018050"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence (folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-difference-rational-obstruction-and-hypertranscendence.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

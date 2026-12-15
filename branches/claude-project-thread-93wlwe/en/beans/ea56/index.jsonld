@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "ea56",
+  "dcterms:title": "z-ck-fmap: formalize-first — state the non-linear f-map hypothesis class + invariants before any probe",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-06T22:42:13Z",
+  "dcterms:modified": "2026-07-06T23:07:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../uz9i/",
+    "dcterms:identifier": "uz9i",
+    "dcterms:title": "Session: z→c_k f-map keystone (claude/z-c-k-f-map-keystone-ub5yix)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ea56--z-ck-fmap-formalize-first-state-the-non-linear-f-m.md"
+  },
+  "dcterms:description": ""
+}

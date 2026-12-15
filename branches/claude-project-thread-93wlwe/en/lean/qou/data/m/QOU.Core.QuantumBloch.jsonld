@@ -1,0 +1,1 @@
+{"@context":{"lean":"lean:","block":"block:","imports":{"@type":"@id"}},"@graph":[{"@id":"lean:module:QOU.Core.QuantumBloch","@type":"LeanModule","name":"QOU.Core.QuantumBloch","imports":["lean:module:Init","lean:module:QOU.StandardModel.PentagonUvCommutation","lean:module:QOU.StandardModel.pentagon_uv_commutation"],"declarations":0,"chunks":0}]}

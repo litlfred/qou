@@ -1,0 +1,1075 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-1512.03433",
+  "title": "arxiv-1512.03433",
+  "variant": "pdf",
+  "pages": 24,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": null,
+      "page": 2,
+      "pageLabel": null,
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Method",
+      "number": null,
+      "page": 3,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-method"
+    },
+    {
+      "level": 2,
+      "title": "Computing the Hilbert series",
+      "number": null,
+      "page": 5,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-computing-the-hilbert-series"
+    },
+    {
+      "level": 2,
+      "title": "A viewpoint of IBP redundancy using differential forms",
+      "number": null,
+      "page": 6,
+      "pageLabel": "5",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-a-viewpoint-of-ibp-redundancy-using-differential"
+    },
+    {
+      "level": 1,
+      "title": "Hilbert series for the SM EFT",
+      "number": null,
+      "page": 8,
+      "pageLabel": "7",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-hilbert-series-for-the-sm-eft"
+    },
+    {
+      "level": 1,
+      "title": "Selected results",
+      "number": null,
+      "page": 13,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-selected-results"
+    },
+    {
+      "level": 2,
+      "title": "Operator bases at dimension 7 and 8",
+      "number": null,
+      "page": 13,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-operator-bases-at-dimension-7-and-8"
+    },
+    {
+      "level": 2,
+      "title": "Counting at higher dimensions with arbitrary N(f)",
+      "number": null,
+      "page": 16,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-counting-at-higher-dimensions-with-arbitrary-nf"
+    },
+    {
+      "level": 1,
+      "title": "Discussion",
+      "number": null,
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-discussion"
+    },
+    {
+      "level": 1,
+      "title": "Explicit comparison with [7] at dim-8",
+      "number": null,
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-explicit-comparison-with-7-at-dim-8"
+    },
+    {
+      "level": 2,
+      "title": "A quick example: operator class H**4 X mathcalD**2",
+      "number": null,
+      "page": 18,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-010-a-quick-example-operator-class-h4-x-mathcald2"
+    },
+    {
+      "level": 2,
+      "title": "LM over counts IBP relations",
+      "number": null,
+      "page": 19,
+      "pageLabel": "18",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-011-lm-over-counts-ibp-relations"
+    },
+    {
+      "level": 2,
+      "title": "The list of dim-8 operators with two and three derivatives",
+      "number": null,
+      "page": 20,
+      "pageLabel": "19",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-012-the-list-of-dim-8-operators-with-two-and-three-d"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 293,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ective eld",
+          "heading": false
+        },
+        {
+          "term": "fermion generation",
+          "heading": false
+        },
+        {
+          "term": "dimension operators",
+          "heading": false
+        },
+        {
+          "term": "higher dimension",
+          "heading": false
+        },
+        {
+          "term": "berkeley",
+          "heading": false
+        },
+        {
+          "term": "henning",
+          "heading": false
+        },
+        {
+          "term": "brian",
+          "heading": false
+        },
+        {
+          "term": "yale",
+          "heading": false
+        }
+      ],
+      "extract": "JHEP08(2017)016 Published for SISSA by Springer Received: July 4, 2017 Accepted: July 15, 2017 Published: August 4, 2017 2, 84, 30, 993, 560, 15456, 11962, 261485, : : :: higher dimension operators in the SM EFT Brian Henning,a Xiaochuan Lu,b Tom Meliac;d and Hitoshi Murayama c;d;e aDepartment of Physics, Yale University, 216 Prospect St, New Haven, CT 06511, U.S.A. bDepartment of Physics, University of California",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-introduction",
+      "number": null,
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": "2",
+      "words": 487,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ibp",
+          "heading": false
+        },
+        {
+          "term": "hilbert series",
+          "heading": false
+        },
+        {
+          "term": "eom",
+          "heading": false
+        },
+        {
+          "term": "conformal group",
+          "heading": false
+        },
+        {
+          "term": "operator bases",
+          "heading": false
+        },
+        {
+          "term": "elds",
+          "heading": false
+        },
+        {
+          "term": "eld",
+          "heading": false
+        },
+        {
+          "term": "eft",
+          "heading": false
+        }
+      ],
+      "extract": "2 Method 2 2.1 Computing the Hilbert series 4 2.2 A viewpoint of IBP redundancy using di erential forms 5 3 Hilbert series for the SM EFT 7 4 Selected results 12 4.1 Operator bases at dimension 7 and 8 12 4.2 Counting at higher dimensions with arbitrary Nf 15 5 Discussion 17 A Explicit comparison with [ 7] at dim-8 17 A.1 A quick example: operator class H4XD2 17 A.2 LM over counts IBP relations 18 A.3 The list of",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-method",
+      "number": null,
+      "title": "Method",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 5,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 1040,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "eld strengths",
+          "heading": false
+        },
+        {
+          "term": "free eld",
+          "heading": false
+        },
+        {
+          "term": "conformal primaries",
+          "heading": false
+        },
+        {
+          "term": "eld theory",
+          "heading": false
+        },
+        {
+          "term": "eom removed",
+          "heading": false
+        },
+        {
+          "term": "nite tower",
+          "heading": false
+        },
+        {
+          "term": "primary operators",
+          "heading": false
+        },
+        {
+          "term": "conformal group",
+          "heading": false
+        }
+      ],
+      "extract": "ed in the accompanying Mathematica notebook, which we encourage the interested reader to study. In this paper we aim to present the method with a minimal amount of technical details, but to the level at which it can be reproduced and applied to other phenomenological Lagrangians of interest. While the SM EFT is of obvious phenomenological utility, study of it has also led to interesting theoretical questions and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-computing-the-hilbert-series",
+      "number": null,
+      "title": "Computing the Hilbert series",
+      "level": 2,
+      "pageStart": 5,
+      "pageEnd": 6,
+      "labelStart": "4",
+      "labelEnd": "5",
+      "words": 794,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hilbert series",
+          "heading": true
+        },
+        {
+          "term": "plethystic exponential",
+          "heading": false
+        },
+        {
+          "term": "molien formula",
+          "heading": false
+        },
+        {
+          "term": "conformal group",
+          "heading": false
+        },
+        {
+          "term": "gauge singlets",
+          "heading": false
+        },
+        {
+          "term": "tensor products",
+          "heading": false
+        },
+        {
+          "term": "trr",
+          "heading": false
+        },
+        {
+          "term": "generating function",
+          "heading": false
+        }
+      ],
+      "extract": "The computation of the Hilbert series proceeds via elementary use of characters and rep- resentation theory. Here we only provide a schematic picture of the procedure and then quote the nal formula, eq. ( 2.7), that is our launching point. We start with the character for each generating representation, which is a product of its character under the conformal group and its character under the gauge symmetries, \u001f a =\u001f",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-a-viewpoint-of-ibp-redundancy-using-differential",
+      "number": null,
+      "title": "A viewpoint of IBP redundancy using differential forms",
+      "level": 2,
+      "pageStart": 6,
+      "pageEnd": 8,
+      "labelStart": "5",
+      "labelEnd": "7",
+      "words": 639,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ibp redundancy",
+          "heading": true
+        },
+        {
+          "term": "non-exact d-form",
+          "heading": false
+        },
+        {
+          "term": "exact d-form",
+          "heading": false
+        },
+        {
+          "term": "exact k-form",
+          "heading": false
+        },
+        {
+          "term": "ibp relations",
+          "heading": false
+        },
+        {
+          "term": "erential forms",
+          "heading": false
+        },
+        {
+          "term": "k-form comes",
+          "heading": false
+        },
+        {
+          "term": "total derivative",
+          "heading": false
+        }
+      ],
+      "extract": "erential forms The IBP redundancy states that total derivative operators are zero. In our method, this redundancy is accounted for by throwing away all the descendants while only keeping the primaries in each irreducible conformal group representation. However, with a little help from the Hodge dual of di erential forms, one can obtain a quite useful alternative treatment of the IBP redundancy, which reveals the",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-hilbert-series-for-the-sm-eft",
+      "number": null,
+      "title": "Hilbert series for the SM EFT",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 13,
+      "labelStart": "7",
+      "labelEnd": "12",
+      "words": 2005,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hilbert series",
+          "heading": true
+        },
+        {
+          "term": "eld content",
+          "heading": false
+        },
+        {
+          "term": "elds",
+          "heading": false
+        },
+        {
+          "term": "coe cient",
+          "heading": false
+        },
+        {
+          "term": "plethystic exponential",
+          "heading": false
+        },
+        {
+          "term": "fermion generation",
+          "heading": false
+        },
+        {
+          "term": "haar measures",
+          "heading": false
+        },
+        {
+          "term": "mass dimension",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we discuss each of the elements of eq. ( 2.7) explicitly for application to the SM EFT. We then explain how operators are counted in mass dimension, provide an example calculation for the SM Hilbert series, discuss how one can use the Hilbert series to aid in obtaining the explicit form of higher dimension operators, and show how to include multiple fermion avors. Elements of eq. (2.7) We work in",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-selected-results",
+      "number": null,
+      "title": "Selected results",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 50,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "selected",
+          "heading": true
+        },
+        {
+          "term": "cp-odd",
+          "heading": false
+        },
+        {
+          "term": "cp-even",
+          "heading": false
+        }
+      ],
+      "extract": "Full Hilbert series for the SM EFT up to mass dimension 12 are supplied as an auxiliary Mathematica le to this paper. In this section we present selected results. Our convention is to separately count operators which are related by hermitian conjugation; this counts all CP-even and CP-odd operators independently.",
+      "extractCut": false
+    },
+    {
+      "id": "sec-006-operator-bases-at-dimension-7-and-8",
+      "number": null,
+      "title": "Operator bases at dimension 7 and 8",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 16,
+      "labelStart": "12",
+      "labelEnd": "15",
+      "words": 1098,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "baryon violating",
+          "heading": false
+        },
+        {
+          "term": "non-exact forms",
+          "heading": false
+        },
+        {
+          "term": "coe cient",
+          "heading": false
+        },
+        {
+          "term": "baryon number",
+          "heading": false
+        },
+        {
+          "term": "dimension operators",
+          "heading": false
+        },
+        {
+          "term": "dim operators",
+          "heading": false
+        },
+        {
+          "term": "ibp relations",
+          "heading": false
+        },
+        {
+          "term": "additional operators",
+          "heading": false
+        }
+      ],
+      "extract": "In this section we revisit the SM EFT operator basis at dimension 7 and 8 for arbitrary number of avors Nf. We nd that the existing analysis [ 7] | which includes full Nf dependence at dimension 7, andNf = 1 at dimension 8 | missed some operators containing two or more derivatives. In the present section we will explain why that analysis missed some operators and then summarize the dim-7 and dim-8 operator content.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-counting-at-higher-dimensions-with-arbitrary-nf",
+      "number": null,
+      "title": "Counting at higher dimensions with arbitrary N(f)",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 18,
+      "labelStart": "15",
+      "labelEnd": "17",
+      "words": 984,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mass dimension",
+          "heading": false
+        },
+        {
+          "term": "independent operators",
+          "heading": false
+        },
+        {
+          "term": "dim",
+          "heading": false
+        },
+        {
+          "term": "counting",
+          "heading": true
+        },
+        {
+          "term": "solid line",
+          "heading": false
+        },
+        {
+          "term": "retaining",
+          "heading": false
+        },
+        {
+          "term": "hilbert series",
+          "heading": false
+        }
+      ],
+      "extract": "Here we present the number of independent operators in the SM EFT as a function of Nf, up to mass dimension 15. The counting is split up into (\u0001 B = 0) + (\u0001B = 1) + (\u0001B = 2) parts (B is baryon number) up to dimension 12, with the understanding that when there is only one bracket, it is \u0001 B = 0, and when there are only two, the rst is \u0001 B = 0 and the second is \u0001B = 1. We nd, # Dim 5 = \u0012 Nf +N 2 f \u0013 # Dim 6 = \u0012 15+",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-discussion",
+      "number": null,
+      "title": "Discussion",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 292,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "doe grant",
+          "heading": false
+        },
+        {
+          "term": "mext",
+          "heading": false
+        },
+        {
+          "term": "all-order",
+          "heading": false
+        },
+        {
+          "term": "de-ac02-05ch",
+          "heading": false
+        },
+        {
+          "term": "grant-in-aid",
+          "heading": false
+        },
+        {
+          "term": "phy",
+          "heading": false
+        },
+        {
+          "term": "contract",
+          "heading": false
+        }
+      ],
+      "extract": "The method we have outlined in this paper can be extended trivially to determining the con- tent and number of higher dimension operators for any four-dimensional relativistic gauge theory with scalar and fermionic matter. The master equation is eq. ( 3.16), which needs to be modi ed from the SM to the theory of interest. The pieces of eq. ( 3.16) which are SM speci c are the gauge groups (and as such the Haar",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-explicit-comparison-with-7-at-dim-8",
+      "number": null,
+      "title": "Explicit comparison with [7] at dim-8",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 126,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ibp",
+          "heading": false
+        },
+        {
+          "term": "h4xd",
+          "heading": false
+        },
+        {
+          "term": "lehman",
+          "heading": false
+        }
+      ],
+      "extract": "In this appendix we present the comparison with the results and method of Lehman and Martin (LM) [ 7]. As explained in section 4 , di erences will occur as, operationally, LM only use the rst two terms in eq. ( 2.13) to account for IBP. In section A.1 we highlight a simple discrepancy in the operator class H4XD2 by fully reconstructing the SM EFT operators and nding operators not present in LM. In sec- tion A.2, we",
+      "extractCut": true
+    },
+    {
+      "id": "sec-010-a-quick-example-operator-class-h4-x-mathcald2",
+      "number": null,
+      "title": "A quick example: operator class H**4 X mathcalD**2",
+      "level": 2,
+      "pageStart": 18,
+      "pageEnd": 19,
+      "labelStart": "17",
+      "labelEnd": "18",
+      "words": 118,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hyh",
+          "heading": false
+        },
+        {
+          "term": "h4xd",
+          "heading": false
+        },
+        {
+          "term": "erent",
+          "heading": false
+        }
+      ],
+      "extract": "The Hilbert series using our method and that of LM gives: Our analysis: bH8\u001b 2H2Hy2WLD2 +H2Hy2BLD2 + h.c. (A.1) LM’s analysis: bH8\u001b H2Hy2WLD2 + h.c. (A.2) { 17 { JHEP08(2017)016 It is straightforward to explicitly construct the operators in the class H4XD2; one nds that the following three operators and their hermitian conjugates 5 are all independent: h (D\u0016H)y(D\u0017H) i (HyH)BL \u0016\u0017 (A.3) h (D\u0016H)y a(D\u0017H) i (HyH)WL;a \u0016\u0017",
+      "extractCut": true
+    },
+    {
+      "id": "sec-011-lm-over-counts-ibp-relations",
+      "number": null,
+      "title": "LM over counts IBP relations",
+      "level": 2,
+      "pageStart": 19,
+      "pageEnd": 20,
+      "labelStart": "18",
+      "labelEnd": "19",
+      "words": 302,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ibp relations",
+          "heading": true
+        },
+        {
+          "term": "hyh",
+          "heading": false
+        },
+        {
+          "term": "hodge dual",
+          "heading": false
+        },
+        {
+          "term": "exterior derivative",
+          "heading": false
+        },
+        {
+          "term": "exact forms",
+          "heading": false
+        },
+        {
+          "term": "counts",
+          "heading": true
+        },
+        {
+          "term": "generate",
+          "heading": false
+        }
+      ],
+      "extract": "Here we will show how IBPs are over-counted for the operator classH2Hy2BLD2 discussed above. Without imposing IBP, there are two independent operators: h (D\u0016H)y(D\u0017H) i (HyH)BL \u0016\u0017; h (HyD\u0016H) ih (D\u0017H)yH i BL \u0016\u0017: (A.5) With one less power of D, there are also two: A1\u0016 = h Hy(D\u0017H) i (HyH)BL \u0016\u0017; A 2\u0016 = h (HyH) ih (D\u0017H)yH i BL \u0016\u0017: (A.6) In the LM analysis, both A1\u0016 and A2\u0016 are assumed to give an independent IBP relation",
+      "extractCut": true
+    },
+    {
+      "id": "sec-012-the-list-of-dim-8-operators-with-two-and-three-d",
+      "number": null,
+      "title": "The list of dim-8 operators with two and three derivatives",
+      "level": 2,
+      "pageStart": 20,
+      "pageEnd": 24,
+      "labelStart": "19",
+      "labelEnd": null,
+      "words": 1666,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ective eld",
+          "heading": false
+        },
+        {
+          "term": "inspire",
+          "heading": false
+        },
+        {
+          "term": "higgs ective",
+          "heading": false
+        },
+        {
+          "term": "model ective",
+          "heading": false
+        },
+        {
+          "term": "coe cient",
+          "heading": false
+        },
+        {
+          "term": "eld theory",
+          "heading": false
+        },
+        {
+          "term": "conformal eld",
+          "heading": false
+        },
+        {
+          "term": "trott",
+          "heading": false
+        }
+      ],
+      "extract": "In this subsection, we list out all the independent dim-8 operators involving two and three derivatives, highlighting the 62 operators (for Nf = 1) not found by the LM analysis. Two derivatives. For classes involving two derivatives, we nd an additional 60 opera- tors compared to the LM analysis. We nd both larger coe\u000ecients in the Hilbert series for some of the operators found in LM, and also operators which were",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "tocAlignment": {
+      "listed_not_found": {
+        "count": 1,
+        "items": [
+          "Introduction"
+        ]
+      },
+      "found_not_listed": {
+        "count": 1,
+        "items": [
+          "4.1 Operator bases at dimension 7 and 8"
+        ]
+      },
+      "page_mismatch": {
+        "count": 0,
+        "items": []
+      }
+    },
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "conformal eld",
+      "heading": false
+    },
+    {
+      "term": "ective eld",
+      "heading": false
+    },
+    {
+      "term": "dimension operators",
+      "heading": true
+    },
+    {
+      "term": "eld content",
+      "heading": true
+    },
+    {
+      "term": "eld strengths",
+      "heading": false
+    },
+    {
+      "term": "eld theory",
+      "heading": false
+    },
+    {
+      "term": "eld theories",
+      "heading": false
+    },
+    {
+      "term": "eft operator",
+      "heading": false
+    },
+    {
+      "term": "independent operators",
+      "heading": true
+    },
+    {
+      "term": "independent ibp",
+      "heading": false
+    },
+    {
+      "term": "dim operators",
+      "heading": true
+    },
+    {
+      "term": "free eld",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": "2",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": "4",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 6,
+      "label": "5",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": "7",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": "12",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": "15",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": "17",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 19,
+      "label": "18",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 20,
+      "label": "19",
+      "source": "contents",
+      "confidence": 0.6
+    },
+    {
+      "physical": 21,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 22,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 23,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 24,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "The SM (cid:12)eld content and their charges under Lorentz and gauge groups. For each (cid:30)a, the hermitian conjugate (cid:12)eld (cid:30)y",
+      "page": 9,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "2",
+      "title": "Dimension 7 operators for arbitrary Nf as well as for Nf = 1 and Nf = 3. Lines separate classes involving no derivatives, one derivative, and two derivatives. Operators involving four fermions are further distinguished either as preserving baryon number (B) or violating baryon number ( =B)",
+      "page": 14,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "3",
+      "title": "Dimension 8 operators with conventions as in table 2",
+      "page": 15,
+      "pageLabel": null,
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "Growth of the number of independent operators in the SM EFT up to mass dimension 15. Points joined by the lower solid line are for one fermion generation; those joined by the upper solid line are for three generations. Dashed lines are to guide the eye to the growth of the even and odd mass dimensio",
+      "page": 17,
+      "pageLabel": null,
+      "confidence": 0.6,
+      "evidence": [
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 13,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 14,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "3 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p20); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 14 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-1512.03433"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-u2al",
+  "dcterms:title": "PROVE(lean) queue (P2.RES)",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-10-04T15:22:24Z",
+  "dcterms:modified": "2026-12-15T12:15:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-frzo/",
+    "dcterms:identifier": "qou-frzo",
+    "dcterms:title": "EPIC: q-native alien calculus — the C1 successor route the RSZ closure names"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-u2al--provelean-queue-p2res.md"
+  },
+  "dcterms:description": "Groups the machine-generated 'PROVE(lean) queue' beans for P2.RES (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n## 2026-12-15 — reconciled (resurgence lane, swarm qou-sfms)\n\nChecked against origin/main 129211883: not completed, not superseded; stays todo.\nConvention-D re-check (qou-3qla, docs/audits/2026-12-15-resurgence-arc-convention-d-recheck.md, PR #14606): this bean's object is not the Q_beta c_k ladder, so its scope is unchanged.\nGrouped under theme R3 (infrastructure, re-homing, closing); cards in /mnt/project-files/milestone-drain-2026-12-15/conjectures-cards/resurgence-lane/."
+}

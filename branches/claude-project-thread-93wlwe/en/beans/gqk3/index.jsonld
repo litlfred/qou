@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "gqk3",
+  "dcterms:title": "Session: Fix box braid irreducibility numerology",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-29T11:29:35Z",
+  "dcterms:modified": "2026-06-29T11:58:35Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/gqk3--session-fix-box-braid-irreducibility-numerology.md"
+  },
+  "dcterms:description": ""
+}

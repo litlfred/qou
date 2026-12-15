@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0280",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Waist-pairing bridge remark: placed before the operator-selection LP, and it says beside the block-wise cone that it is not the Gram cone",
+  "decides": "Waist-pairing bridge remark: placed before the operator-selection LP, and it says beside the block-wise cone that it is not the Gram cone",
+  "statement": "Waist-pairing bridge remark: placed before the operator-selection LP, and it says beside the block-wise cone that it is not the Gram cone.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "paper",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L468",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L468",
+      "quote": "Bridge subsection before ILP … Beside it, say they differ … Document. The options in the paper and as part of the st ability epic. Redo parts of the accuracy scorecard and show the difference"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-g2ph"
+    }
+  ],
+  "decidedAt": "2026-11-29",
+  "raisedAt": "2026-11-29",
+  "history": [
+    {
+      "at": "2026-11-29",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 468"
+    }
+  ],
+  "summary": "Waist-pairing bridge remark: placed before the operator-selection LP, and it says beside the block-wise cone that it is not the Gram cone",
+  "createdAt": "2026-11-29",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L468",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

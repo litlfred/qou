@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3qi",
+  "dcterms:title": "Critique external AI discussion (3-DOF photon, su(2) triad, 1+I reading)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-25T10:30:32Z",
+  "dcterms:modified": "2026-11-25T10:42:04Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-y2o9/",
+    "dcterms:identifier": "qou-y2o9",
+    "dcterms:title": "Session: photon jet + can you hear the shape of a QOU (child, 2026-11-25)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3qi--critique-external-ai-discussion-3-dof-photon-su2-t.md"
+  },
+  "dcterms:description": "2026-11-25: critique done, audit §4-§5; external follow-up cross-checked."
+}

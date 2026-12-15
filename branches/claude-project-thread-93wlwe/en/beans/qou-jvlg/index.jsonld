@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-jvlg",
+  "dcterms:title": "nu_q opt B: q-BGK Chapman-Enskog nu=(T_q/m)(tau-1/2)dt from q-PV=NT",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-30T12:16:35Z",
+  "dcterms:modified": "2026-11-30T17:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-qrrb/",
+    "dcterms:identifier": "qou-qrrb",
+    "dcterms:title": "Session: holography / q-NS essay review (PR #9428)"
+  },
+  "dcterms:requires": [
+    {
+      "@id": "../qou-s7gn/",
+      "dcterms:identifier": "qou-s7gn",
+      "dcterms:title": "nu_q opt M: reconcile brane-fluid mass normalisation (jet-coaction m=hbar_q vs Madelung m=1)"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jvlg--nu-q-opt-b-q-bgk-chapman-enskog-nut-qmtau-12dt-fro.md"
+  },
+  "dcterms:description": "Sibling of qou-0nqs (nu_q). Audit §3 B/B'. Owner pointer 'maybe q-PV=nRT'. Check whether tau=dt is forced by 'temperature is the Reeb tick rate'; d-dependence check (B').\n\n## Progress 2026-11-30 (session_01EucfRpUXqZL9SqEvsftZap, child of session_01EucfRm6SxmV46zcaaJMjVb)\nDraft PR #10499, branch claude/nu-q-route-b-star-2026-11-30 (head ffaecd86a). Memo docs/audits/2026-11-30-qns-nu-q-route-b-star.md;\nprobe computations/qns_nu_q_route_b_star_probe.py (K1-K15 PASS, symbolic); Lean QOU/FluidDynamics/HeckeStochasticTick.lean (0 sorry).\nResult, scope (a): the 1/2 is the fair coin p_-(1) of prop:hecke-markov-transition (every clock gives g(1)=1/2); no clock gives hbar_q/2 exactly\n(closest gaps (q-1)^2/(2q(q^2+1))). tau != dt. Pre-registered (q-1)^2 hunt: no hit (requirement <S>=(q^2+1)/2 on the unproved anomaly term recorded).\nMass (\"Let B* decide\"): m_PV = m_Nelson forces dt=1/(2g), m = hbar_q/(4g^2 dx^2) -> hbar_q at q->1 (dx=1); m=1 only in an inconsistent branch (warned).\nOwner \"do all\" (12:46Z): (iv) -> child session_01EucfRn1kiBwRDhYd5QQjgD; O1-O3 drafts -> child session_01EucfRq47BhuccMgVB6T4G3. Open: dx unforced; (iv).\n\n2026-11-30T17:40Z: route B* done and merged (#10499 merge 3cab5f16f, #10501 9ce2f7ad7). Value g(q), g(1)=1/2; on d-dim lattice nu=D acts on j=rho u; m -> hbar_q (never 1). Item (iv) closed as negative (owner). qou-0nqs stays open."
+}

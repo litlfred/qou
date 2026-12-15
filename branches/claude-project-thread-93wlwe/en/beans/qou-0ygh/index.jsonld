@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0ygh",
+  "dcterms:title": "Y1: probe script qns_enstrophy_grade_probe.py (Kolmogorov + Gevrey models, α fit, witness JSON, exploratory-labeled)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-25T03:01:55Z",
+  "dcterms:modified": "2026-07-25T03:06:17Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-kqod/",
+    "dcterms:identifier": "qou-kqod",
+    "dcterms:title": "Session: enstrophy grade probe — measure realized α on the q→1⁺ ladder (2 amplitude models)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0ygh--y1-probe-script-qns-enstrophy-grade-probepy-kolmog.md"
+  },
+  "dcterms:description": ""
+}

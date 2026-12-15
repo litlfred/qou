@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-braid-relations-as-structure-laws",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:braid-relations-as-structure-laws",
+  "kind": "remark",
+  "title": "Braid relations as structure laws",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-braid-action-tensor"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
+  "tags": [
+    "braid-group",
+    "braided-monoidal",
+    "yang-baxter",
+    "leibniz",
+    "hopf-frobenius",
+    "weak-hopf"
+  ],
+  "leanRef": "qou:QOU.Core.BraidCounit.mixedBraid_iff_mul",
+  "text": "braid-relations-as-structure-laws.md",
+  "provenance": "authored"
+}

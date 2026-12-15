@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>conj:hyperbolic-volume-transcendence</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:hyperbolic-volume-transcendence",
+  "kind": "conjecture",
+  "title": "Algebraic independence of QOU hyperbolic volumes",
+  "tags": [
+    "tier:famous",
+    "hyperbolic-volume",
+    "transcendence",
+    "algebraic-independence",
+    "bloch-wigner",
+    "open-problem"
+  ],
+  "leanRef": "qou:QOU.Archimedean.VolumeTripleAlgebraicallyIndependent",
+  "text": "hyperbolic-volume-transcendence.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>conj:hyperbolic-volume-transcendence</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-hyperbolic-volume-transcendence</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:hyperbolic-volume-transcendence">en/quantum-observable-universe/#conj:hyperbolic-volume-transcendence</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Conjecture</span> <strong>Algebraic independence of QOU hyperbolic volumes.</strong> The <a href="../../../../../en/quantum-observable-universe/#conj:topological-mass-formula">topological mass formula</a> assigns mass
+<code class="language-math math-inline">\mathfrak{m}(K) = \mathrm{Vol}(K)/\hbar_q^2</code>. Here <code class="language-math math-inline">q</code> denotes the
+<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>. Three non-zero
+hyperbolic volumes drive the Descartes universe mass spectrum:</p>
+<table>
+<thead>
+<tr>
+<th>Knot/Link</th>
+<th>Volume</th>
+<th>QOU identity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Figure-eight <code class="language-math math-inline">4_1</code></td>
+<td><code class="language-math math-inline">\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) \approx 2.02988</code></td>
+<td>Higgs boson</td>
+</tr>
+<tr>
+<td>Three-twist <code class="language-math math-inline">5_2</code></td>
+<td><code class="language-math math-inline">\mathrm{Vol}(5_2) \approx 2.82812</code></td>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-down-quark">Down quark</a></td>
+</tr>
+<tr>
+<td>Borromean rings <code class="language-math math-inline">\mathcal{B}_3</code></td>
+<td><code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3) \approx 7.32772</code></td>
+<td>Nucleon</td>
+</tr>
+</tbody>
+</table>
+<p>All torus knots (trefoil, cinquefoil, septafoil) possess zero hyperbolic
+volume. They contribute no topological mass from this channel.</p>
+<p>The set <code class="language-math math-inline">\{\mathrm{Vol}(4_1),\; \mathrm{Vol}(5_2),\;
+\mathrm{Vol}(\mathcal{B}_3)\}</code> is algebraically independent over
+<code class="language-math math-inline">\mathbb{Q}[q, q^{-1}]</code>. There exists no non-zero polynomial
+<code class="language-math math-inline">P \in \mathbb{Q}[q, q^{-1}][x, y, z]</code> satisfying</p>
+<pre><code class="language-math math-display">  P\bigl(\mathrm{Vol}(4_1),\; \mathrm{Vol}(5_2),\;
+    \mathrm{Vol}(\mathcal{B}_3)\bigr) = 0.</code></pre>
+<p>If the conjecture holds, the physical coefficient ring of the Descartes
+universe forms <code class="language-math math-inline">\mathbb{Q}[q, q^{-1}][\mathrm{Vol}(4_1),\allowbreak \mathrm{Vol}(5_2),\allowbreak
+\mathrm{Vol}(\mathcal{B}_3)]</code>. This defines a polynomial ring in three
+transcendentals over the ground ring. The specialisation map
+<code class="language-math math-inline">\iota \colon \mathbb{Z}[q, q^{-1}] \to \mathbb{R}</code> sending
+<code class="language-math math-inline">q \mapsto q_0</code> extends to an embedding of this ring into <code class="language-math math-inline">\mathbb{R}</code>.
+The three volumes remain algebraically independent over
+<code class="language-math math-inline">\mathbb{Q}(q_0)</code>.</p>
+<p><em>Remark.</em> The irrationality of a single hyperbolic 3-manifold volume remains an open problem. The Borel--Zagier conjecture concerns only
+<code class="language-math math-inline">\mathbb{Q}</code>-linear independence of volumes of non-commensurable
+manifolds. This presents a strictly weaker, yet unresolved, claim.
+Reid (1991) established <code class="language-math math-inline">4_1</code> as the unique arithmetic hyperbolic knot,
+commensurable with <code class="language-math math-inline">\mathrm{PSL}_2(\mathcal{O}_3)</code>. The three-twist
+<code class="language-math math-inline">5_2</code> is non-arithmetic. The Borromean rings <code class="language-math math-inline">\mathcal{B}_3</code>, as a
+3-component link, fall outside Reid's classification. The
+three complements are pairwise non-commensurable. The Borel--Zagier
+conjecture would thus guarantee their <code class="language-math math-inline">\mathbb{Q}</code>-linear independence.</p>
+<p><strong>Scope: external open problem, partial categorical approach.</strong>
+This conjecture remains external to the framework. Its three forms</p>
+<pre><code class="language-math math-display">  \text{irrationality}
+  \;\Longleftarrow\;
+  \mathbb{Q}\text{-linear independence}
+  \;\Longleftarrow\;
+  \text{algebraic independence}</code></pre>
+<p>represent recognised open problems in transcendental
+number theory. The framework specifies only the choice of the three knots <code class="language-math math-inline">4_1, 5_2, \mathcal{B}_3</code>. The mathematical hardness is entirely external.</p>
+<p>The conjecture serves as an ideal statement. It guarantees the predicted spectrum arises from no
+algebraic coincidence. The mass predictions
+and the categorical derivation live entirely over <code class="language-math math-inline">\mathbb{Z}[q, q^{-1}]</code>. They function independently of whether the volumes are transcendental, algebraic, or
+rational.</p>
+<p><strong>Transcendence over <code class="language-math math-inline">\mathbb{Q}</code>.</strong> For every complex root <code class="language-math math-inline">z</code> of <code class="language-math math-inline">z^3 - z^2 + 1</code> with
+positive imaginary part, the three real numbers <code class="language-math math-inline">2\,\mathrm{Cl}_2(\pi/3)</code>,
+<code class="language-math math-inline">3\,D(z)</code> and <code class="language-math math-inline">8G</code> are conjectured to be algebraically independent over <code class="language-math math-inline">\mathbb{Q}</code>, where
+<code class="language-math math-inline">\mathrm{Cl}_2</code> is the Clausen function, <code class="language-math math-inline">D</code> is the Bloch--Wigner function,
+and <code class="language-math math-inline">G</code> is Catalan's constant, corresponding by classical hyperbolic geometry to
+<code class="language-math math-inline">\mathrm{Vol}(4_1)</code>, <code class="language-math math-inline">\mathrm{Vol}(5_2)</code>, and <code class="language-math math-inline">\mathrm{Vol}(\mathcal{B}_3)</code>. Over <code class="language-math math-inline">\mathbb{Q}[q, q^{-1}]</code> with
+<code class="language-math math-inline">q</code> a formal variable this is the same statement, since the three numbers are
+constants, whereas the stronger clause over <code class="language-math math-inline">\mathbb{Q}(q_0)</code> depends additionally on the calibrated value <code class="language-math math-inline">q_0</code>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hyperbolic-volume-transcendence.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/hyperbolic-volume-transcendence.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>conj:hyperbolic-volume-transcendence</dd>
+<dt>kind</dt><dd>conjecture</dd>
+<dt>title</dt><dd>Algebraic independence of QOU hyperbolic volumes</dd>
+<dt>tags</dt><dd><ul><li>tier:famous</li><li>hyperbolic-volume</li><li>transcendence</li><li>algebraic-independence</li><li>bloch-wigner</li><li>open-problem</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Archimedean.VolumeTripleAlgebraicallyIndependent</dd>
+<dt>text</dt><dd>hyperbolic-volume-transcendence.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

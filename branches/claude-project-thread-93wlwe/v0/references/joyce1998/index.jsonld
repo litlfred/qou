@@ -1,0 +1,29 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/joyce1998",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the cubic modular transformation and the cubic lattice Green functions",
+  "dcterms:creator": [
+    "Joyce, G. S."
+  ],
+  "dcterms:issued": "1998",
+  "dcterms:isPartOf": "Journal of Physics A: Mathematical and General",
+  "bibo:volume": "31",
+  "bibo:issue": "22",
+  "bibo:pages": "5105-5115",
+  "bibo:doi": "10.1088/0305-4470/31/22/011",
+  "dcterms:identifier": "https://doi.org/10.1088/0305-4470/31/22/011"
+}

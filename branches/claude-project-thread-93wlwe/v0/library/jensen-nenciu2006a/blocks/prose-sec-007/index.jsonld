@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/folio-assistant/ns/content/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "library/jensen-nenciu2006a/blocks/prose-sec-007",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "kind": "prose",
+  "title": "Schr¨odinger operators on the half line with ℓ≥1",
+  "pageStart": 25,
+  "pageEnd": 28,
+  "text": "../sections/sec-007-53-schrodinger-operators-on-the-half-line-with-ℓ.md",
+  "derivedFrom": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/jensen-nenciu2006a/manifest.jsonld",
+  "sourceDocument": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/jensen-nenciu2006a/manifest.jsonld",
+  "provenance": "ingested"
+}

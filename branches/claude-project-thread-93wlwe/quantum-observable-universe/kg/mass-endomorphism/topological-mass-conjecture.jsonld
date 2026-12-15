@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-topological-decomposition-mass",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:topological-decomposition-mass",
+  "kind": "conjecture",
+  "title": "Conjectural Topological Decomposition of Mass",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-quantum-dilogarithm"
+  ],
+  "tags": [
+    "mass",
+    "topological-decomposition",
+    "divisor",
+    "vortex",
+    "holonomy"
+  ],
+  "leanRef": "qou:QOU.TopologicalMass.TopologicalDecompositionMassOf",
+  "text": "topological-mass-conjecture.md",
+  "leanSource": "topological-mass-conjecture.lean",
+  "provenance": "authored"
+}

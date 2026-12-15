@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:two-stage-weinberg-chiral-threshold-rg</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-two-stage-weinberg-chiral-threshold-rg",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:two-stage-weinberg-chiral-threshold-rg",
+  "kind": "proof",
+  "title": "Proof of pre-fibre two-stage projective Weinberg threshold matching, Left--Right braided parity coupling-triangle shift, and fixed-$\\mathcal{F}t$ neutron-lifetime axial discriminator",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure",
+    "papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical"
+  ],
+  "leanRef": "qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package",
+  "text": "two-stage-weinberg-chiral-threshold-rg-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-two-stage-weinberg-chiral-threshold-rg/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:two-stage-weinberg-chiral-threshold-rg</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-two-stage-weinberg-chiral-threshold-rg</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:two-stage-weinberg-chiral-threshold-rg">en/quantum-observable-universe/#prf:two-stage-weinberg-chiral-threshold-rg</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof of pre-fibre two-stage projective Weinberg threshold matching, Left--Right braided parity coupling-triangle shift, and fixed-<code class="language-math math-inline">\mathcal{F}t</code> neutron-lifetime axial discriminator.</strong> <em>Item 1.</em> Expanding <code class="language-math math-inline">8\mathcal{N}_W - 3\mathcal{D}_W</code> in the commutative ring <code class="language-math math-inline">R</code> gives</p>
+<pre><code class="language-math math-display">\begin{aligned}
+8(3 u_2) - 3(5 u_1 + 3 u_2) &#x26;= 15 u_2 - 15 u_1 = -15(u_1 - u_2) \\
+&#x26;= -15\Bigl((u_U - u_U) + (b_{1,\mathrm{UV}} - b_{2,\mathrm{UV}}) L_{\mathrm{UV}} + (b_{1,\mathrm{IR}} - b_{2,\mathrm{IR}}) L_{\mathrm{IR}}\Bigr) \\
+&#x26;= -15\Bigl((b_{1,\mathrm{UV}} - b_{2,\mathrm{UV}}) L_{\mathrm{UV}} + (b_{1,\mathrm{IR}} - b_{2,\mathrm{IR}}) L_{\mathrm{IR}}\Bigr).
+\end{aligned}</code></pre>
+<p><em>Item 2.</em> Expanding <code class="language-math math-inline">3 B_2^{\mathrm{LR}} + 2 B_{BL}^{\mathrm{LR}}</code> in <code class="language-math math-inline">R</code> yields</p>
+<pre><code class="language-math math-display">3(40 N_g - 220 + 10 N_\Phi + 5 N_\chi + 20 N_\Delta) + 2(40 N_g + 15 N_\chi + 90 N_\Delta) = 200 N_g - 660 + 30 N_\Phi + 45 N_\chi + 240 N_\Delta = 5\,B_1^{\mathrm{LR}}.</code></pre>
+<p>Subtracting <code class="language-math math-inline">B_2^{\mathrm{LR}}</code> from <code class="language-math math-inline">B_1^{\mathrm{LR}}</code> cancels <code class="language-math math-inline">40 N_g - 40 N_g = 0</code> and leaves <code class="language-math math-inline">(-132 + 220) + (6 - 10)N_\Phi + (9 - 5)N_\chi + (48 - 20)N_\Delta = 88 - 4 N_\Phi + 4 N_\chi + 28 N_\Delta</code>. Likewise, <code class="language-math math-inline">B_1^{\mathrm{SM}} - B_2^{\mathrm{SM}} = (40 - 40)N_g + 220 + (3 - 5)N_H = 220 - 2 N_H</code>.</p>
+<p><em>Item 3.</em> Because <code class="language-math math-inline">115 - 333 + 218 = 0</code>, both <code class="language-math math-inline">u_U</code> and every <code class="language-math math-inline">40 N_g</code> term in <code class="language-math math-inline">B_i^{\mathrm{LR}}</code> and <code class="language-math math-inline">B_i^{\mathrm{SM}}</code> cancel identically from <code class="language-math math-inline">\mathcal{T}_{\mathrm{SM1}}(u_1, u_2, u_3) = 115 u_1 - 333 u_2 + 218 u_3</code>. Collecting the coefficients of <code class="language-math math-inline">t_{\mathrm{UV}}</code> gives</p>
+<pre><code class="language-math math-display">\bigl(115(-132) - 333(-220) + 218(-330)\bigr) + (115\cdot 6 - 333\cdot 10)N_\Phi + (115\cdot 9 - 333\cdot 5)N_\chi + (115\cdot 48 - 333\cdot 20)N_\Delta = -(13860 + 2640 N_\Phi + 630 N_\chi + 1140 N_\Delta),</code></pre>
+<p>since <code class="language-math math-inline">-15180 + 73260 - 71940 = -13860</code>, <code class="language-math math-inline">690 - 3330 = -2640</code>, <code class="language-math math-inline">1035 - 1665 = -630</code>, and <code class="language-math math-inline">5520 - 6660 = -1140</code>. Collecting the coefficients of <code class="language-math math-inline">t_{\mathrm{IR}}</code> gives</p>
+<pre><code class="language-math math-display">\bigl(115\cdot 3 - 333\cdot 5\bigr)N_H + \bigl(-333(-220) + 218(-330)\bigr) = -1320 N_H + (73260 - 71940) = -1320(N_H - 1).</code></pre>
+<p><em>Item 4.</em> Factoring out <code class="language-math math-inline">K f_C v \rho_{\mathrm{out}} \rho_V</code> in <code class="language-math math-inline">R</code> gives</p>
+<pre><code class="language-math math-display">2\bigl(\Gamma_n(\lambda_1) - \Gamma_n(\lambda_2)\bigr) = 2 K f_C v \rho_{\mathrm{out}} \rho_V\bigl((1 + 3\lambda_1^2) - (1 + 3\lambda_2^2)\bigr) = 3 f_C \rho_{\mathrm{out}}(2 K v \rho_V)(\lambda_1^2 - \lambda_2^2) = 3 f_C \rho_{\mathrm{out}}\,\Gamma_{00}(K, v, \rho_V)(\lambda_1^2 - \lambda_2^2).</code></pre>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-rg-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:two-stage-weinberg-chiral-threshold-rg</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof of pre-fibre two-stage projective Weinberg threshold matching, Left--Right braided parity coupling-triangle shift, and fixed-$\mathcal{F}t$ neutron-lifetime axial discriminator</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg</li><li>papers/quantum-observable-universe/blocks/def-quantum-observable-universe</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-magnetic-axial-joint-closure</li><li>papers/quantum-observable-universe/blocks/conj-weinberg-angle-categorical</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.TwoStageWeinbergThresholdRG.two_stage_weinberg_threshold_rg_package</dd>
+<dt>text</dt><dd>two-stage-weinberg-chiral-threshold-rg-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

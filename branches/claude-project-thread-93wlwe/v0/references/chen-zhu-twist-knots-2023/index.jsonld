@@ -1,0 +1,25 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/chen-zhu-twist-knots-2023",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "On the asymptotic expansion of various quantum invariants I: the colored Jones polynomial of twist knots at the root of unity",
+  "dcterms:creator": [
+    "Chen, Qingtao",
+    "Zhu, Shengmao"
+  ],
+  "dcterms:issued": "2023",
+  "dcterms:identifier": "https://arxiv.org/abs/2307.12963"
+}

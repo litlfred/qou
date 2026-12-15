@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ex:non-magic-Li6-diagram</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-non-magic-Li6-diagram",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:non-magic-Li6-diagram",
+  "kind": "example",
+  "title": "Non-magic illustration: $^{6}\\mathrm{Li}$ at $Z = N = 3$ (frayed both sides)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion",
+  "tags": [
+    "magic-numbers",
+    "non-magic",
+    "lithium-6",
+    "frayed-blocks",
+    "full-twist-flux",
+    "diagram"
+  ],
+  "text": "non-magic-Li6-diagram.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/ex-non-magic-Li6-diagram/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>ex:non-magic-Li6-diagram</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/ex-non-magic-Li6-diagram</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#ex:non-magic-Li6-diagram">en/quantum-observable-universe/#ex:non-magic-Li6-diagram</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Example</span> <strong>Non-magic illustration: <code class="language-math math-inline">^{6}\mathrm{Li}</code> at <code class="language-math math-inline">Z = N = 3</code> (frayed both sides).</strong> The <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-stable-nucleus">nucleus</a> <code class="language-math math-inline">^{6}\mathrm{Li}</code> (<code class="language-math math-inline">Z = N = 3</code>, <code class="language-math math-inline">A = 6</code>) serves to illustrate the partition-level diagrammatic content of the double-magic LR-fusion conjecture (<a href="../../../../../en/quantum-observable-universe/#conj:diagrammatic-double-magic-lr-fusion">Conjecture (diagrammatic double-magic): LR-fusion rigidity at <code class="language-math math-inline">Z, N \in \mathfrak{M}</code></a>) in a non-magic regime. When neither <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a> nor <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> count lies in <code class="language-math math-inline">\mathfrak{M}</code>, both blocks fray. The categorical mass at each level spreads over multiple non-self-conjugate partitions. The LR fusion produces non-zero full-twist flux vectors in both the <code class="language-math math-inline">Z</code> and <code class="language-math math-inline">N</code> tensor factors.</p>
+<h2><code class="language-math math-inline">Z</code>-block (frayed)</h2>
+<p>The proton count <code class="language-math math-inline">Z = 3</code> is not magic. The categorical mass at level <code class="language-math math-inline">3</code> is not concentrated on a single self-conjugate partition. Instead, the Wedderburn support spans</p>
+<pre><code class="language-math math-display">  \lambda \in \{(3),\, (2, 1),\, (1, 1, 1)\} \;\vdash\; 3,</code></pre>
+<p>with content sums <code class="language-math math-inline">c((3)) = +3</code>, <code class="language-math math-inline">c((2,1)) = 0</code>, and <code class="language-math math-inline">c((1,1,1)) = -3</code>. Only <code class="language-math math-inline">(2, 1)</code> is self-conjugate. The symmetric and antisymmetric partitions <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(1, 1, 1)</code> are conjugates of each other and contribute opposite-sign full-twist eigenvalues <code class="language-math math-inline">q^{+3}</code> versus <code class="language-math math-inline">q^{-3}</code>. Frobenius arms exceed legs in <code class="language-math math-inline">(3)</code>; legs exceed arms in <code class="language-math math-inline">(1, 1, 1)</code>. Neither is balanced.</p>
+<h2><code class="language-math math-inline">N</code>-block (frayed)</h2>
+<p>By symmetry, the same three partitions <code class="language-math math-inline">\{(3), (2, 1), (1, 1, 1)\}</code> contribute on the <code class="language-math math-inline">N</code> side. They carry the same content-sum imbalances.</p>
+<h2>LR fusion at <code class="language-math math-inline">A = 6</code></h2>
+<p>The LR product <code class="language-math math-inline">V_\lambda(Z=3) \otimes V_\mu(N=3)</code> on each pair of frayed blocks spreads over many <code class="language-math math-inline">\nu \vdash 6</code>:</p>
+<pre><code class="language-math math-display">  V_\lambda \otimes V_\mu
+  \;=\;
+  \bigoplus_{\nu \vdash 6}
+    c^\nu_{\lambda, \mu} \, V_\nu,
+\qquad
+  \lambda, \mu \in \{(3), (2,1), (1,1,1)\}.</code></pre>
+<p>The combined Wedderburn support of <code class="language-math math-inline">\Phi_6</code> at <code class="language-math math-inline">^{6}\mathrm{Li}</code> is a weighted sum of all such fusions. The weights are determined by the relative strengths of the three frayed components. The resulting <code class="language-math math-inline">\Phi_6</code> has non-zero off-diagonal full-twist flux vectors. It is not a fixed point of <code class="language-math math-inline">\Delta_6^2</code>.</p>
+<h2>Diagrammatic content</h2>
+<p>Schematically, the <code class="language-math math-inline">^{6}\mathrm{Li}</code> diagram comprises:</p>
+<ul>
+<li><strong>Left</strong>: A fragment of Young's lattice between <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(2,1)</code>, and <code class="language-math math-inline">(1,1,1)</code>. This triangle with <code class="language-math math-inline">(2,1)</code> at the centre carries full-twist flux <code class="language-math math-inline">\pm q^3</code>.</li>
+<li><strong>Right</strong>: An identical copy on the <code class="language-math math-inline">N</code> side.</li>
+<li><strong>Centre</strong>: An LR-fusion spread. This wide arrow produces multiple <code class="language-math math-inline">\nu \vdash 6</code> with <code class="language-math math-inline">c^\nu_{\lambda, \mu}</code> printed at each target. It exhibits multiple non-zero LR coefficients.</li>
+</ul>
+<p>Whereas the <code class="language-math math-inline">^{40}\mathrm{Ca}</code> diagram has a single arrow to a single <code class="language-math math-inline">\nu</code>, the <code class="language-math math-inline">^{6}\mathrm{Li}</code> diagram has a fan of arrows producing the full Wedderburn spread.</p>
+<h2>Loose binding of <code class="language-math math-inline">^{6}\mathrm{Li}</code></h2>
+<p>The empirical <code class="language-math math-inline">^{6}\mathrm{Li}</code> binding energy is <code class="language-math math-inline">31.99</code> MeV (<code class="language-math math-inline">5.33</code> MeV/nucleon). This lies far below the <code class="language-math math-inline">8.55</code> MeV/nucleon of <code class="language-math math-inline">^{40}\mathrm{Ca}</code>. Algebraically, there are many off-diagonal Wedderburn channels at <code class="language-math math-inline">A = 6</code> through which crossing energy can leak. The LR fusion of two frayed blocks produces a spread of full-twist flux vectors that the deuteron-like topology of <code class="language-math math-inline">^{6}\mathrm{Li}</code> cannot absorb without breakup. Phenomenologically, <code class="language-math math-inline">^{6}\mathrm{Li}</code> has many available binding-energy channels, all with non-zero capacity and none shell-closed. The empirical loose binding is the algebraic non-rigidity.</p>
+<h2>Empirical contrast with the magic ladder</h2>
+<table>
+<thead>
+<tr>
+<th align="right">Nuclide</th>
+<th align="left"><code class="language-math math-inline">(Z, N)</code></th>
+<th align="left">Magic regime</th>
+<th align="left"><code class="language-math math-inline">\Phi_n</code> structure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="right"><code class="language-math math-inline">^{6}\mathrm{Li}</code></td>
+<td align="left"><code class="language-math math-inline">(3, 3)</code></td>
+<td align="left">non-magic both sides</td>
+<td align="left">frayed both sides; LR spread</td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">^{16}\mathrm{O}</code></td>
+<td align="left"><code class="language-math math-inline">(8, 8)</code></td>
+<td align="left">double-magic</td>
+<td align="left">rigid both sides; single <code class="language-math math-inline">\nu</code></td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">^{18}\mathrm{O}</code></td>
+<td align="left"><code class="language-math math-inline">(8, 10)</code></td>
+<td align="left">single-magic (<code class="language-math math-inline">Z</code> only)</td>
+<td align="left"><code class="language-math math-inline">Z</code> rigid, <code class="language-math math-inline">N</code> frayed; <code class="language-math math-inline">\kappa</code>-leakage</td>
+</tr>
+<tr>
+<td align="right"><code class="language-math math-inline">^{40}\mathrm{Ca}</code></td>
+<td align="left"><code class="language-math math-inline">(20, 20)</code></td>
+<td align="left">double-magic</td>
+<td align="left">rigid both sides; single <code class="language-math math-inline">\nu</code></td>
+</tr>
+</tbody>
+</table>
+<p>Reading top-to-bottom: as the regime moves from non-magic to single-magic to double-magic, the LR-fusion spread compresses to a single rigid <code class="language-math math-inline">\nu_{ZN}</code>. The binding-per-nucleon climbs from <code class="language-math math-inline">5.3</code> to <code class="language-math math-inline">7.6</code> to <code class="language-math math-inline">8.6</code> MeV. The diagrammatic content of the LR-fusion conjecture is the algebraic mechanism behind the magic-number step pattern in nuclear binding.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/non-magic-Li6-diagram.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/non-magic-Li6-diagram.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Example</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>ex:non-magic-Li6-diagram</dd>
+<dt>kind</dt><dd>example</dd>
+<dt>title</dt><dd>Non-magic illustration: $^{6}\mathrm{Li}$ at $Z = N = 3$ (frayed both sides)</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion</dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/conj-diagrammatic-double-magic-lr-fusion</dd>
+<dt>tags</dt><dd><ul><li>magic-numbers</li><li>non-magic</li><li>lithium-6</li><li>frayed-blocks</li><li>full-twist-flux</li><li>diagram</li></ul></dd>
+<dt>text</dt><dd>non-magic-Li6-diagram.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

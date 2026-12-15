@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fip2",
+  "dcterms:title": "q-holonomic base-3 test — D-ladder not (q-)holonomic in its own 3-adic base (done)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T10:49:24Z",
+  "dcterms:modified": "2026-07-13T11:32:01Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fip2--q-holonomic-base-3-test-d-ladder-not-q-holonomic-i.md"
+  },
+  "dcterms:description": ""
+}

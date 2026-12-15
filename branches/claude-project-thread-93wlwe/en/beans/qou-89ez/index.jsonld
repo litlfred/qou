@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-89ez",
+  "dcterms:title": "qou-shaders: WGSL shared by WebGPU and wgpu, CPU reference kernels",
+  "schema:additionalType": "feature",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-03T21:56:06Z",
+  "dcterms:modified": "2026-12-03T22:09:55Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-2swo/",
+    "dcterms:identifier": "qou-2swo",
+    "dcterms:title": "EPIC: compute libraries for the GPU engine (skeletons, issue #11112)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-89ez--qou-shaders-wgsl-shared-by-webgpu-and-wgpu-cpu-ref.md"
+  },
+  "dcterms:description": "Issue #11112. Skeleton landing: status-style fragment shader, subdivision-expand compute shader, mod-p sparse sweep compute shader, CPU reference kernels and entry-point tests. Remaining: naga validation in tests, a native wgpu runner on a software GPU (no hardware here) checking shader output equals the CPU kernels, dataviz palette tokens as a uniform buffer.\n\n2026-12-03: skeleton in PR #11114 (branch claude/project-thread-nw8u73). Stays open for the remaining items listed above.\n\n2026-12-03 22:09Z: skeleton merged to main (PR #11114). Remaining items above still open."
+}

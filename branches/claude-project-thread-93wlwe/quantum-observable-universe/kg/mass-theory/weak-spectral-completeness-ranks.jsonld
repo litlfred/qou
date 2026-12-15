@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-weak-spectral-completeness-ranks",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:weak-spectral-completeness-ranks",
+  "kind": "remark",
+  "title": "Ranks of the joint electroweak projectors and the pure cell-content trace",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-weak-spectral-completeness",
+    "papers/quantum-observable-universe/blocks/thm-hoefsmit-ew-cell-content"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-weak-spectral-completeness",
+  "tags": [
+    "electroweak",
+    "seminormal-form",
+    "ranks",
+    "cell-content",
+    "frobenius-schur"
+  ],
+  "text": "weak-spectral-completeness-ranks.md",
+  "provenance": "authored"
+}

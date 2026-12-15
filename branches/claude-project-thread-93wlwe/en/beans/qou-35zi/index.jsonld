@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-35zi",
+  "dcterms:title": "beta3IsLChi4_3 is Prop := True asserting beta(3) = L(chi_4, 3)",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-08-24T19:40:58Z",
+  "dcterms:modified": "2026-08-24T19:45:55Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-35zi--beta3islchi4-3-is-prop-true-asserting-beta3-lchi-4.md"
+  },
+  "dcterms:description": "`QOU/Infra/DirichletL.lean:55`.\n\n```\n/-- The classical identity `beta(3) = L(chi_4, 3)` -- encoded as a\n    proposition.  Its proof from Theorem A (via Im Li_3(i) = beta(3))\n    is in `prop:cyclotomic-l-value-decomposition`. -/\ndef beta3IsLChi4_3 : Prop := True   -- placeholder for axiomatic class\n```\n\nThe docstring says the declaration *is* the identity. It is `True`.\n\n**Inert, and that is the whole reason to record it.** `grep -rn beta3IsLChi4_3`\nover the corpus returns exactly one line — its own definition. Nothing imports\nit, nothing applies it, no sidecar cites it. So there is no live claim resting on\nit and the priority is low; the risk is only that a later reader (or a later\ngrep for `beta(3)`) finds a declaration whose name promises a proved identity.\n\n## Fixed 2026-08-24 (branch `claude/mt7r-archimedean-eval-2026-08-24`)\n\nDocstring now says the body is `True`, that the declaration names the identity\nrather than stating it, that nothing references it, and what stating it properly\nwould cost — `beta` and `L(chi, s)` as Mathlib objects, neither of which is in\nscope in this file, which is why the placeholder exists at all. The `def` is\nunchanged.\n\nGates: `scripts/lean-direct-cone.sh QOU.Infra.DirichletL` exit 0;\n`bun run scripts/run-validate.ts` **Valid — 26 issues, 0 errors** (baseline,\nunchanged).\n\n## If someone wants to drain it properly\n\nTwo honest endings, and deleting is the cheaper one:\n\n1. **Delete it.** Zero references; nothing breaks. The identity is already\n   recorded where it belongs, in `prop:cyclotomic-l-value-decomposition`.\n2. **State it**, which needs `Real.beta`-style Catalan values and Dirichlet\n   `L`-functions in scope. That is a Mathlib-gap question, not a five-minute\n   edit, and it is not obviously worth doing for a declaration nothing uses.\n\nDeliberately not chosen here: deleting a public declaration is an API decision,\nnot a disclosure fix."
+}

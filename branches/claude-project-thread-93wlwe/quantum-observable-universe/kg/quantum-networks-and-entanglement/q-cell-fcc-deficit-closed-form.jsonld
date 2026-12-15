@@ -1,0 +1,39 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-q-cell-fcc-deficit-closed-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:q-cell-fcc-deficit-closed-form",
+  "kind": "proposition",
+  "title": "Closed form for the FCC edge deficit of regular hyperbolic $q$-cells",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-simplicial-network-saturation"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-cell-fcc-deficit-closed-form"
+  ],
+  "cites": [
+    "references/ratcliffe",
+    "references/taylor-woodward2005",
+    "references/costantino2007",
+    "references/bonzom-dupuis-girelli-livine2014",
+    "references/charles-livine2015"
+  ],
+  "tags": [
+    "fcc-lattice",
+    "hyperbolic-geometry",
+    "q-tetrahedron",
+    "closed-form"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QTetFccDeficitClosedForm.q_cell_fcc_deficit_closed_form_full",
+  "text": "q-cell-fcc-deficit-closed-form.md",
+  "leanSource": "q-cell-fcc-deficit-closed-form.lean",
+  "provenance": "authored"
+}

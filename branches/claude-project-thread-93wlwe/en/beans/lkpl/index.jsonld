@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "lkpl",
+  "dcterms:title": "Improve compute wiring: promote on-scale log-free-energy functional into canonical binding path",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-23T14:39:13Z",
+  "dcterms:modified": "2026-06-23T14:58:17Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/lkpl--improve-compute-wiring-promote-on-scale-log-free-e.md"
+  },
+  "dcterms:description": ""
+}

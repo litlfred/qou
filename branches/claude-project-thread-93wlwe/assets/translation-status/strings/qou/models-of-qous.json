@@ -1,0 +1,456 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "models-of-qous",
+ "hashes": {
+  "ar": "1342504595bbd4fc",
+  "es": "20a29608bd991053",
+  "fr": "17d54494e5695b35",
+  "ru": "f2fecf02f3c9f9db",
+  "zh": "9964d7077837bc8e"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Models of QOUs",
+   "hash": "fa2c8bfc8b52d3b8",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نماذج QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Modelos de QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Modèles de QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Модели QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "QOU 的模型",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The five-step arc",
+   "hash": "a171647fc7fd757f",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القوس ذو الخطوات الخمس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El arco de cinco pasos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'arc en cinq étapes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пятишаговая дуга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "五步历程",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Physical interpretation and the main result",
+   "hash": "e9962a0f1eeeb79f",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفسير الفيزيائي والنتيجة الرئيسة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Interpretación física y el resultado principal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Interprétation physique et résultat principal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физическая интерпретация и основной результат",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理诠释与主要结果",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Crossing-energy positivity and Levi back-reaction",
+   "hash": "db74c596f3a7d48e",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "موجبية طاقة التقاطع وردّ فعل ليفي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Positividad de la energía de cruce y retroacción de Levi",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Positivité de l'énergie de croisement et rétroaction de Levi",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Положительность энергии пересечения и обратная реакция Леви",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "交叉能量正性与莱维反作用",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The symmetric point $q = 1$",
+   "hash": "d638bafcee1804ea",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النقطة المتناظرة $q = 1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El punto simétrico $q = 1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le point symétrique $q = 1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Симметричная точка $q = 1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "对称点 $q = 1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean witnesses",
+   "hash": "2ea69ba78c651134",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الشواهد الأرخميدية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Testigos arquimedianos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Témoins archimédiens",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедовы свидетели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical-differential bridge",
+   "hash": "8fcd53c9fb2e3554",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجسر الفئوي–التفاضلي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puente categórico-diferencial",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pont catégorique–différentiel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорно-дифференциальный мост",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴–微分桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Non-Archimedean models",
+   "hash": "5eb1e674f8d03bd2",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النماذج غير الأرخميدية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Modelos no arquimedianos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Modèles non archimédiens",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Неархимедовы модели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "非阿基米德模型",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Lifting via Formal Groups and Witt Vectors",
+   "hash": "b0e2d8f2e756ed93",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الرفع عبر الزمر الصورية ومتجهات فيت",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Levantamiento mediante grupos formales y vectores de Witt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Relèvement par les groupes formels et les vecteurs de Witt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Подъём через формальные группы и векторы Витта",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "经由形式群与维特向量的提升",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Finite fields and Jones polynomials",
+   "hash": "3b55c0440f4a0b38",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحقول المنتهية وكثيرات حدود جونز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cuerpos finitos y polinomios de Jones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Corps finis et polynômes de Jones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Конечные поля и многочлены Джонса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有限域与琼斯多项式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mostow confinement and the Archimedean wall",
+   "hash": "dab4241496b8c572",
+   "sources": [
+    "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حبس موستو والجدار الأرخميدي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Confinamiento de Mostow y la pared arquimediana",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Confinement de Mostow et mur archimédien",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Конфайнмент Мостова и архимедова стена",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "莫斯托禁闭与阿基米德壁",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

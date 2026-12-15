@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-vk6f",
+  "dcterms:title": "Triage the 305 gaps: write, cite, or reclassify",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-29T14:51:22Z",
+  "dcterms:modified": "2026-12-15T01:21:34Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uisz/",
+    "dcterms:identifier": "qou-uisz",
+    "dcterms:title": "Fill missing narrative proofs in the QOU paper"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-9elo/",
+      "dcterms:identifier": "qou-9elo",
+      "dcterms:title": "Promote provable-narrative-proof from warning to gate once the backlog is zero"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vk6f--triage-the-305-gaps-write-cite-or-reclassify.md"
+  },
+  "dcterms:description": "For each row of gaps.tsv decide: (W) write a narrative proof; (C) cited result, proof by precise citation (theorem and page); (R) not a mathematical claim (comparison with measurement, numerical fit, or q0-pinned value), so reclassify as remark or conjecture. Record the class per row. Owner decides on R rows before any demotion.\n\nReconciled 2026-12-15 (milestone drain qou-sfms, batch C): done on main @ba19585. python3 scripts/result-completeness-ratchet.py --json classifies all 1,341 result blocks of the qou paper as (a) proved here with a narrative proof, resolving Lean and a current agreeing QA verdict (866), (b) a tracked conjecture (417), or (c) proved elsewhere by citation (58). None is left without a narrative proof: the 305 gaps of 2026-11-29 were written, reclassified as conjectures, or cited by the result-completeness drains of 2026-12-07 to 2026-12-12."
+}

@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-knot-factor-spectral-form",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:knot-factor-spectral-form",
+  "kind": "proposition",
+  "title": "Knot factor $a_K$ as a central Gram pairing",
+  "tags": [
+    "knot-factor",
+    "chirality",
+    "gram-matrix",
+    "plancherel",
+    "wedderburn",
+    "amphicheiral",
+    "borromean",
+    "shell-closed",
+    "no-ad-hoc-fits"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.KnotFactorSpectralDerivation.knot_factor_spectral_derivation",
+  "text": "knot-factor-spectral-derivation.md",
+  "provenance": "authored"
+}

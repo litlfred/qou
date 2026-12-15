@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-9qt1",
+  "dcterms:title": "Categorical: H4 NF tables + 3->4 stabilization rung Lean-grade (closes MarkovTraceOnHecke open item)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T02:08:43Z",
+  "dcterms:modified": "2026-07-19T02:08:43Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9qt1--categorical-h4-nf-tables-3-4-stabilization-rung-le.md"
+  },
+  "dcterms:description": ""
+}

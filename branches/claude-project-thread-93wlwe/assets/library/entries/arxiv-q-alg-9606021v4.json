@@ -1,0 +1,329 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-q-alg-9606021v4",
+  "blocks": [
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Introduction\n1",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Reminders about quasi-triangular quasi-Hopf algebras",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-001-11-reminders-about-quasi-triangular-quasi-hopf-a.md",
+      "narrative": null,
+      "content": "Reminders about quasi-triangular quasi-Hopf algebras\n1\n1.2.\nWhat we do\n2\n1.3.\nAcknowledgement\n4\n2.\nThe basic deﬁnitions\n4\n2.1.\nParenthesized braids and GT\n4\n2.2.\nParenthesized chord diagrams and GRT\n8\n3.\nIsomorphisms and associators\n11\n4.\nThe Main Theorem\n15\n4.1.\nThe statement, consequences, and ﬁrst reduction\n15\n4.2.\nMore on the group \\\nGRT\n15\n4.3.\nThe second reduction\n18\n4.4.\nA cohomological interlude\n19\n4.5.\nProof of the semi-classical hexagon equation\n20\n5.\nJust for completeness\n22\nReferences\n24\n1. Introduction\n1.1. Reminders about quasi-triangular quasi-Hopf algebras. A quasi-triangular q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:q-alg/9606021v4  3 Jun 1999\nON ASSOCIATORS AND THE GROTHENDIECK-TEICHMULLER\nGROUP I\nDROR BAR-NATAN\nAppeared in Selecta Mathematica, New Series 4 (1998) 183–212\nAbstract. We present a formalism within which the relationship (discovered by Drinfel’d\nin [Dr1, Dr2]) between associators (for quasi-triangular quasi-Hopf algebras) and (a variant\nof) the Grothendieck-Teichmuller group becomes simple and natural, leading to a simpliﬁca-\ntion of Drinfel’d’s original work. In particular, we reprove that rational associators exist and\ncan be constructed iteratively, though the proof itself still dep",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "What we do",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-002-12-what-we-do.md",
+      "narrative": null,
+      "content": "set of associators [\nASS, the groups d\nGT and \\\nGRT, and the relevant facts about them are\nnatural. In fact, the mere fact that d\nGT and \\\nGRT exist and act simply transitively on the\nright (for d\nGT) and on the left (for \\\nGRT), with the two actions commuting, stems from the\nfollowing basic principle (which I learned from M. Hutchings):\nPrinciple 1. If B is a mathematical structure (i.e., a set, a set with a basepoint, an algebra,\na category, etc.) and if C is an isomorphic mathematical structure, then on the set A of all\nisomorphisms B →C there are two commuting group actions, with both acti",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgement",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-003-13-acknowledgement.md",
+      "narrative": null,
+      "content": "in the spring semester of 1995, titled “Knot Theory as an Excuse”. One of the advertised\ngoals of that course was to “attempt to read together two papers by Drinfel’d [[Dr1, Dr2]]”3,\nwhere I admitted that “I have read about 20% of the material in these papers, understood\nabout 20% of what I read, and got a lot out of it”. The idea was then to have “a discussion\ngroup in which everybody holds copies of the papers and we jointly try to understand them”.\nCourses like that are usually doomed to fail, but due to the amazing group of participants\nI think we managed to meet the target of “get ourself",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The basic deﬁnitions",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/sec-004-2-the-basic-deﬁnitions.md",
+      "narrative": null,
+      "content": "In this section we introduce the two mathematical structures PaB and PaCD on which\nwe will apply Principle 1. Let A be some ﬁxed commutative associative Q-algebra with unit\n(typically C or Q). Most objects that we will deﬁne below “have coeﬃcients” in A. We will\nmostly suppress A from the notation, except in the few places where it matters.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parenthesized braids and GT",
+      "pageStart": 4,
+      "pageEnd": 8,
+      "target": "../sections/sec-005-21-parenthesized-braids-and-gt.md",
+      "narrative": null,
+      "content": "points ordered along a line) together with a parenthesization of its bottom end (the domain)\nand its top end (the range). A parenthesization of a sequence of points is a speciﬁcation of\na way of “multiplying” them as if they were elements in a non-associative algebra. Rather\nthen giving a formal deﬁnition, Figure 1 contains some examples.\nParenthesized braids form a category in an obvious\nway. The objects of this category are parenthesizations,\nthe morphisms are the parenthesized braids themselves,\nand composition is the operation of putting two paren-\nthesized braid on top of each other, as o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Parenthesized chord diagrams and GRT",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "../sections/sec-006-22-parenthesized-chord-diagrams-and-grt.md",
+      "narrative": null,
+      "content": "dient of the mathematical object C on which we will apply Principle 1, can be viewed as\nnatural in two (equivalent) ways. First, PaCD is natural because it is the associated graded\nof PaB, as will be proven in section 3. PaCD can also be viewed as the category of “chord\ndiagrams for ﬁnite-type (Vassiliev) invariants [B-N1, B-N4, Bi, BL, Go1, Go2, Kon, Va1, Va2]\nof parenthesized braids”, and all the operations that we will deﬁne on PaCD are inherited\nfrom their parallels on parenthesized braids, that were deﬁned in section 2.1. I prefer not\nto make more than a few comments about the latter view",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isomorphisms and associators",
+      "pageStart": 11,
+      "pageEnd": 15,
+      "target": "../sections/sec-007-3-isomorphisms-and-associators.md",
+      "narrative": null,
+      "content": "3. Isomorphisms and associators\nIn this section we make the key observation that makes Principle 1 useful in our case: The\nfact that the set of all associators `a la Drinfel’d [Dr1, Dr2] can be identiﬁed with the set\nof all structure-preserving functors bZ : ˆB →ˆC. Recall that A is some ﬁxed commutative\nassociative Q-algebra with unit.\nDeﬁnition 3.1. An associator is an invertible element Φ of ˆ\nApb\n3 (A) satisfying the following\naxioms:\n• The pentagon axiom holds in ˆ\nApb\n4 :\nd4Φ · d2Φ · d0Φ = d1Φ · d3Φ.\n(\n)\n• The hexagon axioms hold in ˆ\nApb\n3 :\nd1 exp\n\u0012\n±1\n2t12\n\u0013\n= Φ · exp\n\u0012\n±1\n2t23\n\u0013\n· (Φ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Main Theorem",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-008-4-the-main-theorem.md",
+      "narrative": null,
+      "content": "4. The Main Theorem",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The statement, consequences, and ﬁrst reduction",
+      "pageStart": 15,
+      "pageEnd": 15,
+      "target": "../sections/sec-009-41-the-statement-consequences-and-ﬁrst-reduction.md",
+      "narrative": null,
+      "content": "Theorem 4. (Proof on page 18) The natural map ASS(m)(C) →ASS(m−1)(C) is surjective.\nThis theorem means that an associator can be constructed degree by degree. Furthermore,\nif Φm−1 ∈ASS(m−1) is an associator up to degree m −1 and Φm = Φm−1 + ϕm, with\ndeg ϕm = m, then the equations6 that ϕm has to satisfy for Φm to be an associator up to\ndegree m are non-homogeneous linear, with a constant term determined algebraically from\nΦm−1. Therefore, if a Φm−1 is found over the rationals, then a Φm can be found over the\nrationals (i.e., the statement of Theorem 4 also holds over Q). Proceeding using induc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "More on the group \\ GRT",
+      "pageStart": 15,
+      "pageEnd": 18,
+      "target": "../sections/sec-010-42-more-on-the-group-grt.md",
+      "narrative": null,
+      "content": "GRT. To prove the surjectivity of GRT(m)(A) →GRT(m−1)(A)\nfor some ground algebra A, we need to know some more about GRT(m) = Aut C(m) and\nabout the structure C(m) itself. Recall that the category PaCD is generated by the (re-\npeated) di images of the speciﬁc morphisms a±1, X and H.\nProposition 4.5. The (repeated) di images of the relations below generate all the relations\nbetween generators of PaCD:\n• X is its own inverse and it commutes with H.\n• The pentagon d4a ◦d2a ◦d0a = d1a ◦d3a, as for the category PaB.\n6More on these equations can be found in Drinfel’d [Dr2] and in [B-N3].\n16\nDROR BAR-",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The second reduction",
+      "pageStart": 18,
+      "pageEnd": 19,
+      "target": "../sections/sec-011-43-the-second-reduction.md",
+      "narrative": null,
+      "content": "Theorem 5. (Proof on page 20) The pentagon and classical hexagon equations for Γ ∈\nApb(m)\n3\nimply the semi-classical hexagon equation (and hence the cabling equation).\nAssuming Theorem 5, the proof of Theorem 4 reduces to an easy observation and some\nstandard (but non-trivial) facts from the theory of aﬃne group schemes.\nProof of Theorem 4. By Lemma 4.4, it is enough to show that the natural homomorphism\nπ : GRT(m)(C) →GRT(m−1)(C) is surjective. In the next paragraph we will show that\nπ is a homomorphism of connected reduced algebraic group schemes. Hence it is enough\nASSOCIATORS AND THE GROTH",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A cohomological interlude",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-012-44-a-cohomological-interlude.md",
+      "narrative": null,
+      "content": "bit about the second cohomology of Apb\nn . There are two relevant ways of turning the list\nApb\n2 , Apb\n3 , . . . into a cochain complex.\nThe ﬁrst is to deﬁne d = dn : Apb\nn →Apb\nn+1 by\ndn = Pn+1\ni=0 (−1)idn\ni . The second is to deﬁne ˜d = ˜dn : Apb\nn+1 →Apb\nn+2 (notice the shift in\ndimension) by ˜dn = Pn+1\ni=0 (−1)i ˜dn\ni , where ˜di = ˜dn\ni = dn+1\ni\nfor i ≤n, and ˜dn+1 = ˜dn\nn+1 =\n(dn+1\nn+2)12...n(n+2)(n+1) is the operation of “adding an empty strand between strands n and\nn + 1”:\n˜d3\n\u0012\n\u0013\n=\n.\nFor the purpose of proving Theorem 5, all we need is to understand H2\n˜d:\nProposition 4.13. H2\n˜d is 2",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proof of the semi-classical hexagon equation",
+      "pageStart": 20,
+      "pageEnd": 22,
+      "target": "../sections/sec-013-45-proof-of-the-semi-classical-hexagon-equation.md",
+      "narrative": null,
+      "content": "Proof of Theorem 5. Assume that for some Γ ∈Apb(m)\n3\nthe pentagon and the classical hexagon\nhold, but the semi-classical hexagon doesn’t. By Remark 4.11, we know that the quantum\nhexagon (6) has an error proportional to ǫ. Let ǫψ′ be that error:\n1 + ǫψ′ = Γ · eǫt23 · (Γ−1)132 · eǫt13 · Γ312 · e−ǫ(t13+t23).\nBy assumption, ψ′̸ = 0. Let ψ be the lowest degree piece of ψ′, and let k = deg ψ. Clearly,\nk ≥2. From this point on, mod out by degrees higher than k.\nWe claim that\n˜d2ψ = 0.\n(9)\nASSOCIATORS AND THE GROTHENDIECK-TEICHMULLER GROUP\n21\nThe proof of (9) is essentially contained in Figure 5. How",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Just for completeness",
+      "pageStart": 22,
+      "pageEnd": 24,
+      "target": "../sections/sec-014-5-just-for-completeness.md",
+      "narrative": null,
+      "content": "For completeness, this section contains a description of the group law of \\\nGRT, a descrip-\ntion of its action on [\nASS, and similar descriptions for the group d\nGT. This information is\nnot needed in the main part of this paper. Throughout this section one can replace unipotent\ncompletions by unipotent quotients (GRT(m), ASS(m), Apb(m), etc.) with no change to the\nresults.\nProposition 5.1. The group law × of \\\nGRT is expressed in terms of the Γ’s (of Proposi-\ntion 4.8) as\nΓ1 × Γ2 = Γ1 ·\n\u0010\nΓ2|t12→Γ−1\n1 t12Γ1, t13→(Γ−1\n1 )132t13Γ132\n1\n, t23→t23\n\u0011\n,\n(10)\nwhere “·” is the product of ˆ\nApb, Γ−1\n1\ni",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-q-alg-9606021v4/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 24,
+      "pageEnd": 25,
+      "target": "../sections/sec-015-references.md",
+      "narrative": null,
+      "content": "[B-N1]\nD. Bar-Natan, On the Vassiliev knot invariants, Topology 34 423–472 (1995).\n[B-N2]\n, Vassiliev homotopy string link invariants, Jour. of Knot Theory and its Ramiﬁcations 4\n(1995) 13–32.\n[B-N3]\n, Non-associative tangles, in Geometric topology (proceedings of the Georgia international\ntopology conference), (W. H. Kazez, ed.), 139–183, Amer. Math. Soc. and International Press,\nProvidence, 1997.\n[B-N4]\n, Vassiliev and quantum invariants of braids, in Proc. of Symp. in Appl. Math. 51 (1996)\n129–144 The interface of knots and physics, (L. H. Kauﬀman, ed.), Amer. Math. Soc., Providence.\n[B-N5]",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

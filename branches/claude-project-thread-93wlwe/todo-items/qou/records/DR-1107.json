@@ -1,0 +1,95 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1107",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
+  "decides": "Can named choice N18, N20 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N18, N20: Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+  "topics": [
+    "named-choices",
+    "mass-tower"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L12",
+      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L12"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 8"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 7,
+    "groupCell": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
+    "group": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
+    "idCell": ":defterm[N18]{#named-choice-n18}, :defterm[N20]{#named-choice-n20}",
+    "statementCell": "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+    "restsOnCell": "—",
+    "ids": [
+      "N18",
+      "N20"
+    ],
+    "counted": true,
+    "epic": "qou-nt06"
+  },
+  "context": "Rests on or refers to N17.",
+  "workItem": "qou-nq18",
+  "summary": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L12",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq18"
+      }
+    ]
+  }
+}

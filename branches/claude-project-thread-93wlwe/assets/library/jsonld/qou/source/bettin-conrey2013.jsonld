@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/bettin-conrey2013",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "Period functions and cotangent sums",
+  "contains": [],
+  "provenance": "ingested",
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "licenceRecord": {
+    "status": "unknown",
+    "basis": "arXiv 1111.0931v2; licence not recorded.",
+    "written_by": "Bost–Connes ingest thread (session_01VQDpPcVmxJCjApg3PxVTna)"
+  },
+  "meta": {
+    "doc_id": "bettin-conrey2013",
+    "title_source": "referenced",
+    "title_from": "referenced.json identity.title",
+    "source_file": "litlfred/qou-private@80a37ade34bf:uploads/1111.0931v2.pdf",
+    "source_sha256": "ee472e78ff606211e83c236f5fe9ce6980969df6fc52da9959216e9b9cd260b1",
+    "disposition": "referenced source — recorded, text withheld by licence"
+  }
+}

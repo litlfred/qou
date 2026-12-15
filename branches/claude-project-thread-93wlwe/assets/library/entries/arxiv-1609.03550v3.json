@@ -1,0 +1,481 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1609.03550v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "MATHEMATICAL STUDY OF SCATTERING RESONANCES\nMACIEJ ZWORSKI\nContents\n1.\nIntroduction\n2\n1.1.\nMotivation from quantum mechanics\n4\n1.2.\nScattering of waves in one dimension\n6\n1.3.\nResonances in the semiclassical limit\n8\n1.4.\nOther examples from physics and engineering\n11\n2.\nPotential scattering in three dimensions\n13\n2.1.\nThe free resolvent\n14\n2.2.\nMeromorphic continuation and deﬁnition of resonances\n16\n2.3.\nUpper bound on the number of resonances\n19\n2.4.\nResonance free regions\n23\n2.5.\nResonance expansions of scattered waves\n27\n2.6.\nComplex scaling in dimension one\n32\n2.7.\nOther results and open p",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 4,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "Scattering resonances appear in many branches of mathematics, physics and en-\ngineering. They generalize eigenvalues or bound states to systems in which energy\ncan scatter to inﬁnity. A typical state has then a rate of oscillation (just as a bound\nstate does) and a rate of decay. Although this notion is intrinsically dynamical, an\nelegant mathematical formulation comes from considering meromorphic continuations\nof Green’s functions or scattering matrices. The poles of these meromorphic contin-\nuations capture the physical information by identifying the rate of oscillations with\nthe real part o",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Motivation from quantum mechanics",
+      "pageStart": 4,
+      "pageEnd": 6,
+      "target": "../sections/sec-001-11-motivation-from-quantum-mechanics.md",
+      "narrative": null,
+      "content": "described by a wave function ψ which is normalized in L2, ∥ψ∥L2 = 1. The probability\nSCATTERING RESONANCES\n5\nof ﬁnding the particle in a region Ωis the given by the integral of |ψ(x)|2 over Ω. A\npure state is typically an eigenstate of a Hamiltonian P and hence the evolved state\nis given by ψ(t) := e−itPψ = e−itE0ψ where Pψ = E0ψ. In particular the probability\ndensity does not change when the state is propagated.\n0\n2\n4\n6\n8\n10\n−1.2\n−1\n−0.8\n−0.6\n−0.4\n−0.2\n0\n0\n5\n10\n15\n20\n25\n30\nFigure 3. If U(t) is a propagator and f, g are states then the correlation\n(the evolution of f measured by g) is given by",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Scattering of waves in one dimension",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-002-12-scattering-of-waves-in-one-dimension.md",
+      "narrative": null,
+      "content": "given by scattering by compactly supported potentials in dimension one, see Figure\n4 for an example of such potential. Scattering resonances are the rates of oscillations\nand decay of the solution of the wave equation and Figure 6 shows such a solution.\nWe see the main wave escape and some trapped waves bounce in the well created\nby the potential and leak out. Figure 7 shows the values of the solution at one point.\nSCATTERING RESONANCES\n7\nFigure 4.\nA simple one dimensional potential with resonances shown in\nFigure 5. Same potential is used to see propagation, trapping and tunneling\nof a wave i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resonances in the semiclassical limit",
+      "pageStart": 8,
+      "pageEnd": 11,
+      "target": "../sections/sec-003-13-resonances-in-the-semiclassical-limit.md",
+      "narrative": null,
+      "content": "onances can be computed explicitely.\nOne famous example is the Eckart barrier:\n−∂2\nx + cosh−2 x. It falls into the general class of P¨oschel–Teller potentials which can\nalso be used to compute resonances of hyperbolic spaces or hyperbolic cylinders – see\n[Bo16]. Another example is given by scattering in the exterior of a spherical obstacle.\nIn this case scattering resonances are zeros of Hankel functions which in odd dimensions\nare in fact zeros of explicit polynomials – see [St06] and Figure 8.\nIn general however it is impossible to obtain an explicit description of individual\nresonances. Hen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other examples from physics and engineering",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-004-14-other-examples-from-physics-and-engineering.md",
+      "narrative": null,
+      "content": "examples of scattering resonances appearing in physical systems.\nFigure 1 shows resonance peaks for a scanning tunneling microscope experiment\nwhere a circular quantum corral of CO molecules is constructed – see [Mo66] and\nreferences given there. The resonances are very close to eigenvalues of the Dirichlet\nLaplacian (rescaled by ℏ2/meﬀwhere meﬀis the eﬀective mass of the Bloch electron).\nMathematical results explaining existence of resonances created by a barrier (here\nformed by a corral of CO molecules) can be found in [NSZ03].\nFigure 2 shows an experimental set-up for microwave cavities use",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Potential scattering in three dimensions",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "target": "../sections/sec-005-2-potential-scattering-in-three-dimensions.md",
+      "narrative": null,
+      "content": "Operators of the form PV := −∆+ V , where ∆= ∂2\nx1 + ∂2\nx2 + ∂2\nx3, and where\nV is bounded and compactly supported, provide a setting in which one can easily\npresent basic theory. Despite the elementary set up, interesting open problems remain\n– see §2.7. In this section we prove meromorphic continuation of the resolvent of PV ,\nRV (λ) := (PV −λ2)−1, give a sharp bound on the number of resonances in discs, show\nexistence of resonance free regions and justify the expansion (1.2). We also explain\nthe method of complex scaling in the simplest setting of one dimension. These are the\nthemes which r",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The free resolvent",
+      "pageStart": 14,
+      "pageEnd": 16,
+      "target": "../sections/sec-006-21-the-free-resolvent.md",
+      "narrative": null,
+      "content": "L2(R3). We consider its resolvent, writing the spectral parameter as λ2. For Im λ > 0,\nR0(λ)f(x) =\nZ\nR3 R0(λ, x, y)f(y)dy,\nf ∈L2(R3),\n(2.1)\nand we have an explicit formula for the Schwartz kernel of R0(λ):\nR0(λ, x, y) =\neiλ|x−y|\n4π|x −y|.\n(2.2)\n(Since R0(λ, x, y) depends only on |x−y| due to translation and rotation invariance of\n−∆, this can be seen using polar coordinates; see see [DZ, Theorem 3.3] for a diﬀerent\nderivation.)\nFrom this we see that (2.1) makes sense for any λ ∈C and any compactly supported\nf (for instance f ∈L2\ncomp(R3)) and R0(λ)f is then a function locally in L2, R0(λ)f ∈\nL",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Meromorphic continuation and definition of resonances",
+      "pageStart": 16,
+      "pageEnd": 19,
+      "target": "../sections/sec-007-22-meromorphic-continuation-and-definition-of-re.md",
+      "narrative": null,
+      "content": "PV := −∆+ V where V ∈L∞\ncomp(R3) is allowed to be complex valued. Since\nPV −λ2 = (I + V R0(λ))(P0 −λ2)\n(2.12)\nthe study of (PV −λ2)−1 reduces to the study of I + V R0(λ). For Im λ > 0\n\\\nR0(λ)f(ξ) =\nˆf(ξ)\n|ξ|2 −λ2,\nwhere f 7→ˆf is the Fourier transform. This implies that\n∥R0(λ)∥L2→L2 =\n1\nd(λ2, R+) ≤\n1\n|λ| Im λ,\nIm λ > 0.\n(2.13)\nIt follows that\nIm λ ≫1 =⇒∥V R0(λ)∥L2→L2 < 1,\nand hence\nRV (λ) := (PV −λ2)−1\n= R0(λ)(I + V R0(λ))−1\n(2.14)\nis a holomorphic family of operators from L2 to L2 when Im λ ≫1.\nSCATTERING RESONANCES\n17\nWe would like to continue RV (λ) as a meromorphic family of operators L2\nc",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Upper bound on the number of resonances",
+      "pageStart": 19,
+      "pageEnd": 23,
+      "target": "../sections/sec-008-23-upper-bound-on-the-number-of-resonances.md",
+      "narrative": null,
+      "content": "nances it is natural to estimate the number of resonances. Since they are now in the\ncomplex plane the basic counting function is given by\nNV (r) :=\nX\n{m(λ) : |λ| ≤r},\n(2.25)\nwhere m(λ) is deﬁned in (2.22).\nWe will prove the following optimal bound\nTheorem 3. Suppose that V ∈L∞\ncomp(R3). Then\nNV (r) ≤Cr3.\n(2.26)\nThe bound, NV (r) ≤Crn, valid in all odd dimensions n, was proved in [Zw89b] using\nmethods developed by Melrose [Me84a],[Me84b] who proved NV (r) ≤Crn+1. The\nproof presented here uses a substantial simpliﬁcation of the argument due to Vodev\n[Vo92] who proved corresponding upper bounds",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resonance free regions",
+      "pageStart": 23,
+      "pageEnd": 27,
+      "target": "../sections/sec-009-24-resonance-free-regions.md",
+      "narrative": null,
+      "content": "decay rates of the corresponding resonant states – see §2.5 for a justiﬁcation of that\nin the context of the wave equation. If there exists a resonance closest to the real axis\nthen (assuming we can justify expansions like (1.2) – see Theorems 5,12) its imaginary\npart determines the principal rate of decay of waves – see the end of this section for\nsome comments on that. If waves are localized in frequency then imaginary parts of\n24\nMACIEJ ZWORSKI\nresonances with real parts near that frequency should determine the decay of those\nwaves.\nBut to assure the possibility of having a principal resona",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resonance expansions of scattered waves",
+      "pageStart": 27,
+      "pageEnd": 32,
+      "target": "../sections/sec-010-25-resonance-expansions-of-scattered-waves.md",
+      "narrative": null,
+      "content": "an expansion of solutions to the wave equation in terms of resonances – see (1.2) and\nFigures 6 and 7. To simplify the presentation we make the following assumption:\nPV has no eigenvalues and 0 is not a resonance;\nall resonances of PV are simple2,\nsee [DZ, §2.2,3.2.2] for the general case and [DZ, §7.5] for resonance expansions in the\ncase where trapping is allowed.\nTheorem 5. Suppose that V ∈L∞(R3) is real valued, supp V ⊂B(0, R0) and that the\nassumptions above holds. Let w(t, x) be the solution of\n\n\n\n\n\n\n\n(∂2\nt + PV )w(t, x) = 0 ,\nw(0, x) = f(x) ∈H1(B(0, R1)) ,\n∂tw(0, x) = g(x) ∈L2(B(0",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Complex scaling in dimension one",
+      "pageStart": 32,
+      "pageEnd": 36,
+      "target": "../sections/sec-011-26-complex-scaling-in-dimension-one.md",
+      "narrative": null,
+      "content": "tinuation using analytic Fredholm theory. That allowed us to obtain general bounds\non the number of resonances and to justify resonance expansions. To obtain more\nreﬁned results relating geometry to the distribution of resonances, as indicated in §1.3,\nwe would like to use spectral theory of partial diﬀerential equations. And for that we\nwould like to have a diﬀerential operator whose eigenvalues would be given by reso-\nnances. That operator should also have suitable Fredholm properties. We would call\nthis an eﬀective meromorphic continuation.\nThe method of complex scaling produces a natural f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Other results and open problems",
+      "pageStart": 36,
+      "pageEnd": 37,
+      "target": "../sections/sec-012-27-other-results-and-open-problems.md",
+      "narrative": null,
+      "content": "c (Rn), real valued, existence of\ninﬁnitely many resonances was proved by Melrose [Me95] for n = 3 and by S´a Barreto–\nZworski [SZ96] for all odd n (including for any superexponentially decaying potentials).\nThe surprising fact that there exist complex valued potentials in odd dimensions greater\nthan or equal to three that have no resonances at all was discovered by Christiansen\n[Ch06].\nQuantitative statements about the counting function, NV (r), of resonances in {|λ| ≤\nr} were obtained by Christiansen [Ch99] and S´a Barreto [S´a01]:\nlim sup\nr→∞\nNV (r)\nr\n> 0,\nV ∈C∞\nc (Rn; R),\nV̸ = 0.\nFor poten",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Some recent developments",
+      "pageStart": 37,
+      "pageEnd": 38,
+      "target": "../sections/sec-013-3-some-recent-developments.md",
+      "narrative": null,
+      "content": "We will now describe some recent developments in meromorphic continuation, res-\nonance free regions, resonance counting and resonance expansions for semiclassical\noperators −h2∆g +V on Riemannian manifolds with Euclidean and non-Euclidean in-\nﬁnities. We will also formulate some conjectures: some quite realistic (even numbered)\nand some perhaps less so (odd numbered)6.\nBefore doing it let us mention some interesting topics which lie beyond the scope of\nthis survey. We will discuss hyperbolic trapped sets but not homoclinic trapped sets.\nAlthough not stable under perturbations these trapped set",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Meromorphic continuation in geometric scattering",
+      "pageStart": 38,
+      "pageEnd": 45,
+      "target": "../sections/sec-014-31-meromorphic-continuation-in-geometric-scatter.md",
+      "narrative": null,
+      "content": "to continue the resolvent meromorphically across the spectrum using analytic Fredholm\ntheory. In §2.6 we presented the method of complex scaling which provides an eﬀective\nmeromorphic continuation in the sense that resonances are identiﬁed with eigenvalues\nof non-self-adjoint Fredholm operators. As one can see already in the one dimensional\npresentation that method is closely tied to the structure of the operator near inﬁnity.\nWith motivation coming from general relativity in physics (see §3.3) and from anal-\nysis on locally symmetric spaces it is natural to consider diﬀerent structures near i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resonance free regions",
+      "pageStart": 45,
+      "pageEnd": 55,
+      "target": "../sections/sec-015-32-resonance-free-regions.md",
+      "narrative": null,
+      "content": "P = P(h) := −h2∆g + V,\n(3.20)\non Riemannian manifolds (M, g) where M is isometric to (Rn, g0) outside of a com-\npact set, with g0 the Euclidean metric, and V ∈C∞\nc (Rn; R). More general classes of\nmetrics and potentials can be considered – see [Sj96a]. We could also generalize the\nclass of manifolds – see [WZ00]. Later in this section we will also discuss the case of\nasymptotically hyperbolic manifolds of §3.1.\nThe method of complex scaling (see [Sj96a],[WZ00]) gives (see Figure 20)\n(P −z)−1 : C∞\nc (M) →C∞(M)\ncontinues meromorphically from Im z > 0\nto Im z > −θ Re z, Re z > 0.\n(3.21)\nWe denote",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Resonance expansions in general relativity",
+      "pageStart": 55,
+      "pageEnd": 59,
+      "target": "../sections/sec-016-33-resonance-expansions-in-general-relativity.md",
+      "narrative": null,
+      "content": "some recent results concerning expansions of solutions to wave equations for black hole\nmetrics in terms of quasi-normal modes (QNM). That is the name by which scattering\nresonances go in general relativity [KS99]. We want to emphasize the connection to the\nresults of §3.1,§3.2 and in particular to the r–normally hyperbolic dynamics [WZ11].\nWe will consider the case of Kerr–de Sitter, or asymptotically Kerr–de Sitter metrics.\nThese model rotating black holes in the case of positive cosmological constant Λ >\n0. From the mathematical point of view that makes inﬁnity “larger” and provides\nexponen",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Upper bounds on the number of resonances: fractal Weyl laws",
+      "pageStart": 59,
+      "pageEnd": 64,
+      "target": "../sections/sec-017-34-upper-bounds-on-the-number-of-resonances-frac.md",
+      "narrative": null,
+      "content": "standard Weyl law for the density of quantum states was already recalled in (2.29) as\nmotivation for the upper bound on the number of resonances in discs (2.26). In this\nsection we will describe ﬁner upper bounds which take into account the geometry of\nthe trapped set. They were ﬁrst proved by Sj¨ostrand [Sj90] for operators with analytic\ncoeﬃcients but in greater geometric generality than presented here.\nThroughout this section we assume that\nP(h) given by (3.20) has a compact hyperbolic trapped set KE\n(3.50)\nin the sense of Deﬁnition 4 and that M is a manifold for which we have an eﬀective\nm",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pollicott–Ruelle resonances from a scattering theory viewpoint",
+      "pageStart": 64,
+      "pageEnd": 66,
+      "target": "../sections/sec-018-4-pollicottruelle-resonances-from-a-scattering-t.md",
+      "narrative": null,
+      "content": "Suppose that M is a manifold and X a smooth vector ﬁeld on M. The ﬂow ϕt :=\nexp tX gives a group of diﬀeomorphisms ϕt : M →M and a large branch of the theory\nof dynamical systems is concerned with long time properties of the evolution under ϕt.\nOne way to measure this evolution is by considering correlations: for f, g ∈C∞\nc (M)\nwe deﬁne\nρf,g(t) :=\nZ\nM\nf(ϕ−t(x))g(x)dm(x),\n(4.1)\nwith respect to a measure on M. (Sometimes (\nR\nM f) × (\nR\nM g) is subtracted from ρf,g\nin the deﬁnition; it also interesting to consider less regular f and g). What measure\none should take is of great interest and invari",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Anosov dynamical systems",
+      "pageStart": 66,
+      "pageEnd": 67,
+      "target": "../sections/sec-019-41-anosov-dynamical-systems.md",
+      "narrative": null,
+      "content": "M →M a C∞ﬂow generated by X ∈C∞(M; TM).\nIn this article the precise meaning of being chaotic is that the ﬂow is an Anosov\nﬂow. That means that the tangent space to M has a continuous decomposition TxM =\nE0(x) ⊕Es(x) ⊕Eu(x) which is invariant, dϕt(x)E•(x) = E•(ϕt(x)), E0(x) = RXx,\nand for some C and θ > 0 ﬁxed\n|dϕt(x)v|ϕt(x) ≤Ce−θ|t||v|x,\nv ∈Eu(x),\nt < 0,\n|dϕt(x)v|ϕt(x) ≤Ce−θ|t||v|x,\nv ∈Es(x),\nt > 0.\n(4.4)\nwhere | • |y is given by a smooth Riemannian metric on X. This should be compared\nto Deﬁnition 4: in the case when M is compact all of M is “trapped” and Anosov\nﬂows are hyperbolic everywhere",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Definition of Pollicott–Ruelle resonances",
+      "pageStart": 67,
+      "pageEnd": 72,
+      "target": "../sections/sec-020-42-definition-of-pollicottruelle-resonances.md",
+      "narrative": null,
+      "content": "follow Figure 3. We should consider the power spectrum of correlations:\nˆρf,g(λ) :=\nZ ∞\n0\neiλtρf,g(t)dt,\n(4.10)\nwhich is well deﬁned for Im λ > 0. If we show that\nλ 7−→ˆρf,g(λ) continues meromorphically to Im λ > −A,\n(4.11)\nthen the poles of the continuation of ˆρf,g(λ) are the complex frequencies we expect to\nappear in expansions of correlations (4.2).\n68\nMACIEJ ZWORSKI\nLet us assume now that the correlations (4.1) are deﬁned using a smooth (not\nnecessarily invariant) density dm(x). We denote by ⟨•, •⟩the distributional pairing\nusing this density. In the notation of (4.5) and for Im λ > 0,\nˆρ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Connections to dynamical zeta functions",
+      "pageStart": 72,
+      "pageEnd": 77,
+      "target": "../sections/sec-021-43-connections-to-dynamical-zeta-functions.md",
+      "narrative": null,
+      "content": "lations, the study of Pollicott–Ruelle resonances is also motivated by their appearance\nas poles and zeros of dynamical zeta functions. For motivation and history of that\nrich subject we refer to [GLP13, §1] and [Po13]. Here we will consider the Ruelle\nzeta function [Ru76] which is deﬁned by analogy with the Riemann zeta function,\nSCATTERING RESONANCES\n73\nζ(s) = Q\np(1 −p−s)−1, with primes p replaced by lengths of primitive closed geodesics\nζR(λ) :=\nY\nγ∈G\n(1 −eiλℓγ).\n(4.27)\n(We switch to our convention λ = is.) Here G denotes the set of primitive closed\ntrajectories (that is trajectories on whi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Distribution of Pollicott–Ruelle resonances",
+      "pageStart": 77,
+      "pageEnd": 79,
+      "target": "../sections/sec-022-44-distribution-of-pollicottruelle-resonances.md",
+      "narrative": null,
+      "content": "4.4. Distribution of Pollicott–Ruelle resonances. Exponential decay of correla-\ntions (4.3) was established by Dolgopyat [Do98] for systems which include geodesic\nﬂows on negatively curved compact surfaces and by Liverani [Li04] for all contact\nAnosov ﬂows, hence in particular for geodesics ﬂows on negatively curved compact\nmanifolds – see (4.8),(4.9). These two papers can also be consulted for the history of\nthe subject. See also Baladi–Demers–Liverani [BDL16] for some very recent progress\nin the case of hyperbolic billiards.\nComparing (4.3) and (4.12) shows that if we know a resonance free s",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1609.03550v3/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 79,
+      "pageEnd": 91,
+      "target": "../sections/sec-023-references.md",
+      "narrative": null,
+      "content": "[A∗16] B.P. Abbott et al. (LIGO Scientiﬁc Collaboration and Virgo Collaboration), Observation of\nGravitational Waves from a Binary Black Hole Merger, Phys. Rev. Lett. 116 (2016), 061102.\n[Ag86] S. Agmon, Spectral theory of Schr¨odinger operators on Euclidean and non-Euclidean spaces,\nComm. Pure Appl. Math. 39(1986), Number S, Supplement.\n[AC71] J. Aguilar and J.M. Combes, A class of analytic perturbations for one-body Schr¨odinger Hamil-\ntonians, Comm. Math. Phys. 22(1971), 269–279.\n[AT14] I. Alexandrova and H. Tamura, Resonances in scattering by two magnetic ﬁelds at large\nseparation and a co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

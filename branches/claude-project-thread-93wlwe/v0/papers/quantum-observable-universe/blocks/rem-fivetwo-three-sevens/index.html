@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:fivetwo-three-sevens</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-fivetwo-three-sevens",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:fivetwo-three-sevens",
+  "kind": "remark",
+  "title": "Three different sevens attach to $5_2$ — the determinant, the $\\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-dt-spectrum-split",
+    "papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field",
+  "tags": [
+    "five-two",
+    "notation-collision",
+    "trace-field",
+    "alexander-polynomial",
+    "cyclotomic",
+    "anti-conflation"
+  ],
+  "text": "fivetwo-three-sevens.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-fivetwo-three-sevens/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:fivetwo-three-sevens</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-fivetwo-three-sevens</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:fivetwo-three-sevens">en/quantum-observable-universe/#rem:fivetwo-three-sevens</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Three different sevens attach to <code class="language-math math-inline">5_2</code> — the determinant, the <code class="language-math math-inline">\tau</code>-even Stokes sum, and the cyclotomic level — and none of them is the trace field.</strong> Three different sevens attach to the <code class="language-math math-inline">5_2</code> knot. They arise from unrelated
+constructions, they live on different layers, and identifying any two of them is
+unsupported. The corpus has already lost a claim to exactly that error, so the
+distinctions are recorded explicitly here.</p>
+<h2>The three</h2>
+<p><strong>The determinant.</strong> <code class="language-math math-inline">\det(5_2) = |\Delta_{5_2}(-1)| = 7</code>, where
+<code class="language-math math-inline">\Delta_{5_2}(t) = 2t^{2} - 3t + 2</code> has discriminant <code class="language-math math-inline">-7</code> and roots
+<code class="language-math math-inline">(3 \pm i\sqrt{7})/4</code>. This seven is <strong>abelian</strong>: it belongs to the Alexander
+polynomial and the <code class="language-math math-inline">\mathbb{Z}/7</code> double branched cover, and the field it
+generates is <code class="language-math math-inline">\mathbb{Q}(\sqrt{-7})</code>, the imaginary quadratic subfield of
+<code class="language-math math-inline">\mathbb{Q}(\zeta_7)</code>.</p>
+<p><strong>The <code class="language-math math-inline">\tau</code>-even Stokes sum.</strong> The leading Stokes constants of the two
+chirality blocks satisfy <code class="language-math math-inline">\mathrm{dt}^{+} + \mathrm{dt}^{-} = 4 + 3 = 7</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-dt-spectrum-split">The <code class="language-math math-inline">5_2</code> DT spectrum <code class="language-math math-inline">\{3,4\}</code> splits across chirality</a>). This
+seven is a <strong>sum of two integers</strong>, not a field invariant, and no arithmetic
+meaning is attached to it; it appears in the corpus only as one of four distinct
+readings used to show that no single scalar reproduces the leading Stokes data.</p>
+<p><strong>The cyclotomic level.</strong> The level-seven ladder
+(<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-level-seven-ladder">The level-seven ladder</a>) lives in
+<code class="language-math math-inline">\mathbb{Q}(\zeta_7)^{+}</code>, the <strong>totally real</strong> cubic subfield generated by
+<code class="language-math math-inline">w_k = 1 + 2\cos(2\pi k/7)</code>, and its seven enters as the determinant of the reflected
+linear system, whose certificate coefficients have magnitudes <code class="language-math math-inline">\{1,2,4\}</code>, the
+quadratic residues mod <code class="language-math math-inline">7</code>.</p>
+<h2>None of them is the trace field</h2>
+<p>The invariant trace field is the cubic of discriminant <code class="language-math math-inline">-23</code>
+(<a href="../../../../../en/quantum-observable-universe/#prop:fivetwo-trace-field">The <code class="language-math math-inline">5_2</code> saddle cubic has discriminant <code class="language-math math-inline">-23</code></a>), which is a fourth
+object again. Two comparisons are inviting, and both fail.</p>
+<p><code class="language-math math-inline">\mathbb{Q}(\sqrt{-7})</code> <strong>cannot</strong> sit inside the trace field: <code class="language-math math-inline">2 \nmid 3</code>, so
+the tower law forbids it. That is the exclusion the determinant-to-trace-field
+reading violates.</p>
+<p><code class="language-math math-inline">\mathbb{Q}(\zeta_7)^{+}</code> <strong>has the same degree</strong> as the trace field — both are
+cubic — and their minimal polynomials even open the same way,</p>
+<pre><code class="language-math math-display">x^{3} - 2x^{2} - x + 1
+\qquad\text{versus}\qquad
+x^{3} - 2x^{2} + 3x - 1 .</code></pre>
+<p>They are nevertheless different fields, and not marginally: the first has
+discriminant <code class="language-math math-inline">49</code>, is totally real and cyclic; the second has discriminant
+<code class="language-math math-inline">-23</code>, is non-Galois with Galois group <code class="language-math math-inline">S_3</code>, and has one real place and a
+complex-conjugate pair. Matching degrees and matching leading coefficients are
+not evidence of anything.</p>
+<h2>The reusable form</h2>
+<p>Before attaching a field to a knot invariant, ask <strong>which layer</strong> the invariant
+belongs to. Abelian data — the determinant, the Alexander polynomial, the
+branched cover — carries one field. The geometric
+<code class="language-math math-inline">\mathrm{SL}_2(\mathbb{C})</code> representation carries another. A cyclotomic level
+appearing in a transported identity carries a third. They coincide for no
+general reason, and a shared numeral is not a shared structure.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-three-sevens.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-mass-binding-algorithms/fivetwo-three-sevens.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:fivetwo-three-sevens</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Three different sevens attach to $5_2$ — the determinant, the $\tau$-even Stokes sum, and the cyclotomic level — and none of them is the trace field</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-dt-spectrum-split</li><li>papers/quantum-observable-universe/blocks/prop-fivetwo-level-seven-ladder</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-fivetwo-trace-field</dd>
+<dt>tags</dt><dd><ul><li>five-two</li><li>notation-collision</li><li>trace-field</li><li>alexander-polynomial</li><li>cyclotomic</li><li>anti-conflation</li></ul></dd>
+<dt>text</dt><dd>fivetwo-three-sevens.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

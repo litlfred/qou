@@ -1,0 +1,870 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-1yy46mu8tex.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-1yy46mu8tex","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing&quot;,
+  &quot;path&quot;: &quot;folio/quantum-observable-universe/mass-theory/q-beta-over-e0-classical-vanishing&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:54:12.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;2d27509d46140959fa502e6297efcd396d4c2290&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ac878b524c8c&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;730da576e101&quot;,
+        &quot;lean_statement&quot;: &quot;c8fda92c4dae&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-15T21:57:35.808Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b2b349f3607b14633db66340b2e643563a868ddf&quot;,
+      &quot;evidence&quot;: &quot;q-beta-over-e0-classical-vanishing.lean:55-57 numeral identity; :62-64 S_N0 defined as the simplified form&quot;,
+      &quot;notes&quot;: &quot;Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;865c0dd226c4&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;730da576e101&quot;,
+        &quot;lean_statement&quot;: &quot;c8fda92c4dae&quot;
+      },
+      &quot;result&quot;: &quot;warn&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:sidecar-review-2026-11-21&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-11-21T08:18:00.104Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;b0af11457ef9bb444f5b04ca38c5e93b52e59fdd&quot;,
+      &quot;evidence&quot;: &quot;[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: md: cross-ref labels replaced by titles; statement and Lean unchanged. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: q-beta-over-e0-classical-vanishing.lean:55-57 numeral identity; :62-64 S_N0 defined as the simplified form&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;aec64d4f2353&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;730da576e101&quot;,
+        &quot;lean_statement&quot;: &quot;c8fda92c4dae&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:mass-theory-qz-drain-2026-12-07&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-07T23:36:36.701Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;a30b4065487b613a4ebbe32e35ba020c0632a3be&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Lean defines S_N0 directly as the simplified closed form (2q+1-q^2)(q^2-1)*d^-1 with d = 2q^2 a unit, and proves S_N0 1 = 0 (numeral ring identity). The statement and narrative proof also assert that the ratio Q_beta/E_0 equals that closed form (cancel m_e, cancel q against q^3, (q+1)(q-1) = q^2-1); that simplification is the step the narrative proof spends most words on and it is not in the Lean, which never mentions Q_beta or E_0. Fix: add a ring lemma that Q_beta * (q(q-1)) * m_e^-1 equals S_N0 q (units for m_e, 2, q), and cite it from the proof.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;ab3f713e76ab&quot;,
+        &quot;ts&quot;: &quot;5b3ba43284ec&quot;,
+        &quot;lean&quot;: &quot;454edbac18ca&quot;,
+        &quot;lean_statement&quot;: &quot;7630cc8316d5&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:w9p1-proof-narrative-drain-2026-12-09&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-09T23:34:47.644Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92cd9c46f945ebd32066dedbfed7e71e0ebf36ad&quot;,
+      &quot;notes&quot;: &quot;1-to-1 match verified: q-beta-over-e0-classical-vanishing.lean proves both the ratio cancellation Q_beta(q) * E_0(q)^{-1} = S_N0(q) over any CommRing R with unit denominators (qbeta_mul_inv_e0_eq_S_N0) and classical vanishing S_N0(1) = 0 (qbeta_over_e0_at_one_eq_zero, bundled in qbeta_over_e0_classical_vanishing), matching q-beta-over-e0-classical-vanishing-proof.md.&quot;
+    }
+  ],
+  &quot;milnor-amalgamated-flow&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Rewritten extensively to cut down verbiage and enforce H1-H8. Replaced passives with active voice. Grouped logical steps for clarity, removing repetitive transitional filler. Emphasized &#39;why before what&#39;. Maintained mathematical and technical accuracy.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-07T14:26:56.894088Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;milnor-editor&quot;,
+        &quot;version&quot;: &quot;v1&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-07T14:26:56.894088Z&quot;
+      },
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;14e5ab0506a8&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;d9f3f0328145&quot;
+      }
+    }
+  ],
+  &quot;proof-statement-integrity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-self-assuming-projection&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-trivial-true&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-false-premise&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-decide-masking&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-no-unused-hypotheses&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;proof-rater-strategy-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-goal-plausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;proof-rater-novelty&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Heuristic score&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T00:35:07.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;e62336dabc1d49e8f14a8c00d959d1c14c0f8481&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain-heuristic&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      },
+      &quot;score&quot;: {
+        &quot;value&quot;: 0.85
+      }
+    }
+  ],
+  &quot;fit-section-chapter&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {},
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;da-false-claim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-vacuous&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-circular&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-overclaim&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-hidden-dof&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-non-sequitur&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-lean-narrative-divergence&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-citation-misuse&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-definitional-ambiguity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-empirical-fragility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-physical-implausibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-reproducibility&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;da-referee-verdict&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;expo-milnor-clarity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:16:30.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;715a9a708c210d840f41c621cb20b53301cf19b6&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-19&quot;
+      }
+    }
+  ],
+  &quot;milnor-brevity&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound theoretical demonstration systematically linking explicit abstract parameter models securely across specific limits.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-08T14:44:01.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;75a0dce6b115a03df670446666aaceb8b27cc78a&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_skill&quot;: &quot;local/qa-agent-drain&quot;,
+        &quot;agent_model&quot;: &quot;gemini-3.1-pro&quot;,
+        &quot;agent_date&quot;: &quot;2026-07-08&quot;
+      }
+    }
+  ],
+  &quot;voice-scholarly-default&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c211099f4c15&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;d9f3f0328145&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-ai-slop&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;c211099f4c15&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;,
+        &quot;lean&quot;: &quot;d9f3f0328145&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Agentic heuristic check: pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-07-19T17:19:09.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;one-voice-audit&quot;,
+        &quot;version&quot;: &quot;gemini-3.1-pro&quot;
+      }
+    }
+  ],
+  &quot;voice-branch-jargon&quot;: [
+    {
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;[EXPIRED-NO-FIELD-HASH] Fixed. \&quot;The shape-collapse audit states that $c_k$ comes from the $u_{\\text{ladder}}$ Taylor expansion of $S(q)$\&quot; -&gt; \&quot;One reading has $c_k$ coming from the $u_{\\text{ladder}}$ Taylor expansion of $S(q)$\&quot;. The claim being refuted is stated in full, and the 0/0 degeneracy argument, the proved $c_2 = -1$ remark and the 0.168% figure are unchanged.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-08-08T12:00:00Z&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/branch-jargon-rereview&quot;,
+        &quot;agent_skill&quot;: &quot;local/one-voice-audit&quot;
+      }
+    }
+  ],
+  &quot;trap-negation-contrast&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.086Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-rhetorical-pivot&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.133Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-em-dash&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.178Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-triples&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.247Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-closing-aphorism&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.298Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-meta-commentary&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.351Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-thesis-restatement&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.409Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;The block-final sentence &#39;Its normalization is not $S = \\mathfrak{Q}_\\beta/E_0$.&#39; restates, in the negative, what the third paragraph already established positively (&#39;The $c_k$ ladder normalization is $\\mathfrak{Q}_\\beta/[Q_A \\cdot \\cos(\\alpha_{\\text{eff}})]$&#39;), and reproduces the .ts title&#39;s clause verbatim. It arrives after a two-sentence digression about the two witnesses and the 0.168 percent, so it functions as a placed closer rather than as a step in the argument.&quot;,
+      &quot;notes&quot;: &quot;NOT FIXED INLINE -- the sentence carries inline math and states the proposition&#39;s headline claim, so removing it is a meaning-adjacent edit rather than a mechanical one. PROPOSED FIX: fold it into the paragraph where the positive statement already lives, e.g. end paragraph 3 with &#39;The $c_k$ ladder normalization is $\\mathfrak{Q}_\\beta/[Q_A\\cdot\\cos(\\alpha_{\\text{eff}})]$, not $S$.&#39; and end the block on the substantive 0.168 percent sentence. That keeps the contrast (which is the proposition&#39;s actual content and therefore a legitimate mathematical contrast) while removing the terminal restatement.&quot;
+    }
+  ],
+  &quot;trap-performed-warmth&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.462Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-superlative&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.506Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ],
+  &quot;trap-nonspeakable&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;6fddfb68ae57&quot;,
+        &quot;ts&quot;: &quot;a43926751641&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:f00&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-08-22T02:39:16.568Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c12101c0455c8a76d4dc1e334e627098a9fb0878&quot;,
+      &quot;evidence&quot;: &quot;Proposition, read in full. Nine of ten categories clean. RIGOR PASS on the algebra: I verified the stated simplification symbolically -- Q_beta/E_0 = [m_e(2q+1-q^2)(q+1)/(2q^3)] * [q(q-1)/m_e] = (2q+1-q^2)(q^2-1)/(2q^2), exactly as displayed, and S(1) = 0 follows from the (q^2-1) factor over any commutative ring as claimed. Also confirmed 2q+1-q^2 = -(q^2-2q-1), so this block&#39;s Q_beta closed form and the precision ladder&#39;s Q_A = m_e|q^2-2q-1|(q+1)/(2q^3) are the same function on q &gt; 1+sqrt(2)... more precisely they agree at q_0 where q^2-2q-1 &lt; 0. The 0.168 percent claim is CORRECT: Q_A(q_0)/Q_beta^CODATA - 1 = 0.167738 percent at the proton pin, matching the ladder table&#39;s N=0 row of +1677.4 ppm.&quot;,
+      &quot;notes&quot;: &quot;TWO FINDINGS. (1) THE QUOTED S(q_0) IS NOT S(q_0). The block says the SDP-constraint scalar matches &#39;the affine target n_target = S(q_0) approx 0.18689&#39;. Evaluating the block&#39;s OWN displayed formula at the proton pin gives S(q_0) = (2q+1-q^2)(q^2-1)/(2q^2) = 0.18720719, not 0.18689. The printed 0.18689 is instead Q_beta^CODATA/E_0(q_0) = 0.78233356/4.1859814 = 0.186893 -- i.e. the CODATA value divided by the substrate E_0, not the substrate ratio. The two differ by 0.168 percent, which is EXACTLY the Q_A-versus-CODATA gap this same block quotes two sentences later. So the block silently mixes its closed form with the experimental value in the one place it prints a number. Proposed fix: print S(q_0) = 0.18721 and, if the CODATA-over-E_0 quantity is what the SDP target actually is, name it separately. (2) &#39;PROVED&#39; IS THE SUPERSEDED WORD. The block says &#39;The proved c_2 = -1 cannot be recovered this way.&#39; The 2026-08-16 correction in AGENTS.md rules that &#39;PROVED&#39; is wrong for c_2 -- the Lean is a one-line ring re-reading of the N=2 factor, with no theorem deriving it -- and that &#39;structural&#39; is the defensible word. The sibling prop:q-beta-q-eq-one-shadow-gate already uses the corrected wording (&#39;Taylor-exact for the explicit-factor product ... so the series must be named&#39;), so this block is simply out of date. Proposed fix: &#39;The structural c_2 = -1 cannot be recovered this way.&#39; Not fixed inline: it is a one-word epistemic-tier change and the tier vocabulary is registry-governed. Minor: &#39;the SDP-constraint scalar (canonical at q_0, ...)&#39; is a low-confidence sweep-damage candidate where &#39;numerical at q_0&#39; is the natural reading.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

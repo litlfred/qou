@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-esvm",
+  "dcterms:title": "SM gap (L1): graded Molien/Hilbert series with Weyl integration for SU(2), SU(3)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-13T12:23:49Z",
+  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-esvm--sm-gap-l1-graded-molienhilbert-series-with-weyl-in.md"
+  },
+  "dcterms:description": "## Gap\nOnly the torus slice is built. Missing: graded character of Sym^n, the Hilbert series as a power series, Weyl integration and character formulas for SU(2) and SU(3), the non-abelian invariant ring. PR 14063 adds Weyl integration on weight lists.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/MathlibExt/WeylSU3.lean (PR 14063); class CatalogueIsInvariantBasis\n\n## What would discharge it\nFinish the layer, compute one-generation counts (d = 5: 2, d = 6: 84 with conjugates and derivatives, arXiv:1512.03433) and compare with the catalogue. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Count SM operators by Hilbert series (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuAAgohQm5yeWV2PU3xoYCcp)\n\n## Source\nPR 14055 §8 L1; PR 14063. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
+}

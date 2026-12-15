@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["CANONICAL","DELTA_Q0_50DPS","DIVERGENCE_MSG","F_PN_Q0_50DPS","TOL_F64","TOL_MPFR"],"fn":["describe","verify_f64_convergence","verify_mpfr_convergence"],"struct":["CanonicalRow","Divergence"]};

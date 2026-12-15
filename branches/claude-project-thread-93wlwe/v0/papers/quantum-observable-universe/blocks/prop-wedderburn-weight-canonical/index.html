@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:wedderburn-weight-canonical</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:wedderburn-weight-canonical",
+  "kind": "proposition",
+  "title": "Canonical q-deformed Wedderburn-block weight $\\tilde w_\\lambda$ and named scalings (BW, LP for all $\\lambda$)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier",
+    "papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/wenzl1988",
+    "references/kassel1995",
+    "references/orellana1998"
+  ],
+  "tags": [
+    "wedderburn",
+    "weight",
+    "canonical",
+    "bw",
+    "shadow-price",
+    "wenzl-bridge",
+    "self-conjugate",
+    "consolidation"
+  ],
+  "leanRef": "qou:QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical",
+  "text": "wedderburn-weight-canonical.md",
+  "leanSource": "wedderburn-weight-canonical.lean",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:wedderburn-weight-canonical</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-wedderburn-weight-canonical</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:wedderburn-weight-canonical">en/quantum-observable-universe/#prop:wedderburn-weight-canonical</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition</span> <strong>Canonical q-deformed Wedderburn-block weight <code class="language-math math-inline">\tilde w_\lambda</code> and named scalings (BW, LP for all <code class="language-math math-inline">\lambda</code>).</strong> <em>The Bethe-Weizsäcker mass coefficient and the LP shadow-price scale the identical canonical <code class="language-math math-inline">q</code>-deformed Wedderburn-block weight:</em></p>
+<pre><code class="language-math math-display">  \tilde w_\lambda(q)
+  \;:=\;
+  \frac{\dim_q(\lambda)^2}{[n]_q!}.</code></pre>
+<p><em>The quantum hook-length dimension <code class="language-math math-inline">\dim_q(\lambda)</code> is defined by the <code class="language-math math-inline">q</code>-deformed Frame-Robinson-Thrall formula. This identity holds for all <code class="language-math math-inline">\lambda</code>. No relation between the Markov coefficient <code class="language-math math-inline">y_\lambda</code> and <code class="language-math math-inline">\tilde w_\lambda</code> is asserted: the former "Wenzl-bridge reduction" <code class="language-math math-inline">y_\lambda = \tilde w_\lambda(q)</code> on the self-conjugate stratum is false there and was dropped (see below).</em></p>
+<p>This establishes the central canonicity of the weight <code class="language-math math-inline">\tilde w_\lambda(q)</code>. The LP form multiplies this weight by <code class="language-math math-inline">h/2</code>. The Markov coefficient <code class="language-math math-inline">y_\lambda</code>, given by Wenzl's hook-content closed form, is a distinct family on every stratum.</p>
+<blockquote>
+<p><strong>Failure of the Wenzl-bridge premise on the <code class="language-math math-inline">\kappa_\lambda = 0</code> stratum.</strong> The identity <code class="language-math math-inline">y_\lambda = \tilde w_\lambda</code> for <code class="language-math math-inline">\kappa_\lambda = \sum_x c(x) = 0</code> fails at <strong>every</strong> such partition with <code class="language-math math-inline">n \leq 6</code> except the trivial one-cell <code class="language-math math-inline">\lambda = (1)</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code class="language-math math-inline">\lambda</code></th>
+<th align="right"><code class="language-math math-inline">\kappa</code></th>
+<th align="right"><code class="language-math math-inline">y_\lambda(q_0)</code></th>
+<th align="right"><code class="language-math math-inline">\tilde w(q_0)</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">(1)</code></td>
+<td align="right">0</td>
+<td align="right">1.00000000</td>
+<td align="right">1.00000000</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(2,1)</code></td>
+<td align="right">0</td>
+<td align="right">0.24729789</td>
+<td align="right">0.66067377</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(2,2)</code></td>
+<td align="right">0</td>
+<td align="right">0.06115624</td>
+<td align="right">0.16604895</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(3,1,1)</code></td>
+<td align="right">0</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">0.29466896</td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">(3,2,1)</code></td>
+<td align="right">0</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">0.35863564</td>
+</tr>
+</tbody>
+</table>
+<p><strong>The last two rows are a structural exclusion</strong>, not a numerical near-miss. The Markov parameter <code class="language-math math-inline">z = q^3/(q^2+1)</code> is the <code class="language-math math-inline">\mathfrak{sl}_2</code> point of the Ocneanu family (<a href="../../../../../en/mass-endomorphism/markov-z-reconciliation.md">Reconciliation of the Markov parameter <code class="language-math math-inline">z</code></a>), so <code class="language-math math-inline">y_\lambda = 0</code> identically once <code class="language-math math-inline">\lambda</code> has more than two rows — such a <code class="language-math math-inline">\lambda</code> has a cell of content <code class="language-math math-inline">-2</code>, whose Ocneanu numerator factor vanishes. Meanwhile <code class="language-math math-inline">\tilde w_\lambda</code> is a ratio of products of positive quantum integers, hence strictly positive for <code class="language-math math-inline">q > 0</code>. The identity there asserts <code class="language-math math-inline">0 = \text{positive}</code>, and no choice of parameter reconciles it. The other two rows exhibit exact numerical non-equality under six readings of <code class="language-math math-inline">\dim_q(\lambda)^2/[n]_q!</code> (symmetric vs unbalanced quantum integer, <code class="language-math math-inline">q</code>-deformed vs ordinary dimension, squared vs unsquared), none of which matches.</p>
+<p><strong>What this does <em>not</em> invalidate.</strong> The identity <code class="language-math math-inline">y_\lambda = \tilde w_\lambda</code> on self-conjugate partitions was only ever assumed, never proved, so no proved statement is made wrong by its falsity; results conditional on it were vacuous at the intended weights rather than false. The BW and LP scalings <code class="language-math math-inline">\beta_\lambda = -\tfrac12 \tilde w_\lambda</code> and <code class="language-math math-inline">C_\lambda = \tilde w_\lambda \cdot h/2</code> stand as definitional, and the relation <code class="language-math math-inline">\beta_\lambda h = -C_\lambda</code> follows from them alone, without the identity. The off-stratum statement, that <code class="language-math math-inline">y_\lambda</code> and <code class="language-math math-inline">\tilde w_\lambda</code> are genuinely distinct families, is correct — and on this evidence correct on the stratum too.</p>
+<p><strong>Disposition: dropped as a hypothesis.</strong> Accordingly, the weights <code class="language-math math-inline">y_\lambda</code> are retained as separate Markov data only, with no asserted relation to <code class="language-math math-inline">\tilde w_\lambda</code>. The two definitional scalings and the relation <code class="language-math math-inline">\beta_\lambda h = -C_\lambda</code> are unchanged.</p>
+</blockquote>
+<p><strong>Notation.</strong> The weight written here is <code class="language-math math-inline">\tilde w_\lambda</code>, distinct at <code class="language-math math-inline">q \neq 1</code> from both the Ocneanu/Markov family <code class="language-math math-inline">y_\lambda</code> and the <code class="language-math math-inline">q</code>-Plancherel measure <code class="language-math math-inline">\mathbb{M}_{n,q^2}</code> (<a href="../../../../../en/notation/notation-collisions.md">notation collisions</a>).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:wedderburn-weight-canonical</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Canonical q-deformed Wedderburn-block weight $\tilde w_\lambda$ and named scalings (BW, LP for all $\lambda$)</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-wedderburn-as-noncomm-fourier</li><li>papers/quantum-observable-universe/blocks/prop-plancherel-weight-boundedness</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-wedderburn-weight-canonical</dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/wenzl1988</li><li>references/kassel1995</li><li>references/orellana1998</li></ul></dd>
+<dt>tags</dt><dd><ul><li>wedderburn</li><li>weight</li><li>canonical</li><li>bw</li><li>shadow-price</li><li>wenzl-bridge</li><li>self-conjugate</li><li>consolidation</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.MassTheory.Backing.WedderburnWeightCanonical.wedderburn_weight_canonical</dd>
+<dt>text</dt><dd>wedderburn-weight-canonical.md</dd>
+<dt>leanSource</dt><dd>wedderburn-weight-canonical.lean</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

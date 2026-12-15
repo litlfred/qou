@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-z4ti",
+  "dcterms:title": "Retire or restate five conjectures whose own notes call them superseded",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-07T14:20:00Z",
+  "dcterms:modified": "2026-12-07T18:33:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-z4ti--retire-or-restate-five-conjectures-their-own-notes-call-superseded.md"
+  },
+  "dcterms:description": "Follow-up of `qou-za1a` (closed 2026-12-07). Each block below is still kind `conjecture`, but its own text or authorNotes says the claim is superseded or is not a conjecture. Each needs an owner choice (retire to fsh-guts, restate, or keep with a caveat):\n\n- `mass-theory/weak-symmetric-normalization`: the bar-self-dual cell trace \"supersedes both this proposition and the upstream conjecture\"; the note asks for a follow-up demotion.\n- `mass-theory/six-term-mass-formula-complete`: audit M2 verdict NOT-A-CONJECTURE, superseded by `def:mass-identity`.\n- `predicted-spectra/borromean-quark`: VACUOUS-LEAN, NOT-A-CONJECTURE; uses the superseded m = Vol/hbar_q^2.\n- `mass-theory/mass-volume-factorization`: built on the scalar rho_q that the banner calls structurally wrong.\n- `mass-theory/algebraic-geometric-dilog-equivalence`: the same rho_q banner.\n\nSession https://claude.ai/code/session_01Qmmkt5578rmTPRfWrgoQPV.\n\n## Progress 2026-12-07\nAll five owner cards answered. Blocks 1-3 merged in qou #12932 (weak-symmetric-normalization → definition, its historical remark retired per the no-construction-history ruling; mass-volume-factorization retired to fsh-guts; algebraic-geometric-dilog-equivalence keeps clauses 1-2, clause 3 binned). Blocks 4-5 in qou #13009 (six-term → def:six-term-mass-expression; borromean-quark → def:borromean-quark, mass paragraph binned). Done when #13009 merges. Open follow-up: \"No diquark is stable\" vs conj:color-superconductivity-borromean (audit C).\nClosed 2026-12-07: qou #13009 merged."
+}

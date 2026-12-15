@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:droplet-isobaric-and-davies-nix-slope-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-droplet-isobaric-and-davies-nix-slope-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:droplet-isobaric-and-davies-nix-slope-comparison",
+  "kind": "remark",
+  "title": "Empirical comparison of Davies--Nix Maxwell $1/r$ Coulomb, $\\kappa_{SS}(q_0) = \\tfrac{9}{4} q_0^{-1}$ droplet stiffening, derived $Q_\\alpha^{\\mathrm{der}}$ across $1{,}051$ emitters, and end-to-end Fr\\\"oman prolate WKB half-lives",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+    "papers/quantum-observable-universe/blocks/conj-droplet-isobaric-and-davies-nix-slope",
+    "papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb",
+    "papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws",
+  "cites": [
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024",
+    "references/davies-nix1976",
+    "references/myers-swiatecki1969",
+    "references/danielewicz2003",
+    "references/bohr-wheeler1939",
+    "references/rasmussen-segall1956",
+    "references/froman1957",
+    "references/gamow1928"
+  ],
+  "tags": [
+    "nuclear-binding",
+    "alpha-decay",
+    "ame2020",
+    "benchmark",
+    "coulomb-energy",
+    "droplet-model",
+    "prolate-deformation",
+    "wkb"
+  ],
+  "text": "droplet-isobaric-and-davies-nix-slope-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-droplet-isobaric-and-davies-nix-slope-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:droplet-isobaric-and-davies-nix-slope-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-droplet-isobaric-and-davies-nix-slope-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:droplet-isobaric-and-davies-nix-slope-comparison">en/quantum-observable-universe/#rem:droplet-isobaric-and-davies-nix-slope-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark</span> <strong>Empirical comparison of Davies--Nix Maxwell <code class="language-math math-inline">1/r</code> Coulomb, <code class="language-math math-inline">\kappa_{SS}(q_0) = \tfrac{9}{4} q_0^{-1}</code> droplet stiffening, derived <code class="language-math math-inline">Q_\alpha^{\mathrm{der}}</code> across <code class="language-math math-inline">1{,}051</code> emitters, and end-to-end Fr"oman prolate WKB half-lives.</strong> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:droplet-isobaric-and-davies-nix-slope-laws">the Davies--Nix Maxwell <code class="language-math math-inline">1/r</code> Coulomb, droplet stiffening, and deformation sign-trap theorem</a> and <a href="../../../../../en/quantum-observable-universe/#conj:droplet-isobaric-and-davies-nix-slope">the unscreened Davies--Nix droplet prolate slope conjecture</a> at the proton-calibrated substrate parameter <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> [@codata2022], and <code class="language-math math-inline">m_{\pi^\pm}</code> [@pdg2024]; zero fitted parameters) against all <code class="language-math math-inline">2{,}542</code> measured nuclear bindings, <code class="language-math math-inline">36</code> <code class="language-math math-inline">T = \tfrac{1}{2}</code> mirror pairs (<code class="language-math math-inline">A \in [5, 75]</code>), <code class="language-math math-inline">1{,}009</code> composite <code class="language-math math-inline">\beta^-</code> transitions, and <code class="language-math math-inline">1{,}051</code> exothermic <code class="language-math math-inline">\alpha</code>-emitters [@ame2020] yields three parameter-free benchmarks:</p>
+<ol>
+<li>
+<p><em>Unscreened Maxwell <code class="language-math math-inline">1/r</code> Davies--Nix Yukawa-folded Coulomb across <code class="language-math math-inline">36</code> mirror doublets and heavy actinides.</em> Convolving the step sphere <code class="language-math math-inline">R_c = r_0^{\mathrm{FCC}}(q_0) A^{1/3}</code> (<code class="language-math math-inline">r_0^{\mathrm{FCC}} = 1.1721\;\mathrm{fm}</code>) with Yukawa surface diffuseness <code class="language-math math-inline">a = \bar\lambda_\pi / 2 = 0.7069\;\mathrm{fm}</code> against the massless Maxwell <code class="language-math math-inline">1/|r - r'|</code> kernel [@davies-nix1976] reduces the <code class="language-math math-inline">36</code>-mirror-pair median displacement error from <code class="language-math math-inline">23.16\%</code> (<code class="language-math math-inline">q_0^2\bar\lambda_\pi</code> uniform ball) and <code class="language-math math-inline">14.20\%</code> (sharp <code class="language-math math-inline">r_0^{\mathrm{FCC}}</code> sphere) down to <code class="language-math math-inline">2.657\%</code> (<code class="language-math math-inline">3.366\%</code> mean), while preserving quadratic <code class="language-math math-inline">1 - 5\xi^2 + \mathcal{O}(\xi^3)</code> convergence to full macroscopic repulsion at heavy <code class="language-math math-inline">A</code> (<code class="language-math math-inline">\Delta E_{\mathrm{Coul}}({}^{208}\mathrm{Pb} \to {}^{238}\mathrm{U}) = +165.58\;\mathrm{MeV}</code> at <code class="language-math math-inline">r_0^{\mathrm{FCC}}</code> and <code class="language-math math-inline">+138.24\;\mathrm{MeV}</code> at <code class="language-math math-inline">\bar\lambda_\pi</code>, versus <code class="language-math math-inline">+114.04\;\mathrm{MeV}</code> at <code class="language-math math-inline">q_0^2\bar\lambda_\pi</code>).</p>
+</li>
+<li>
+<p><em>Resolution of the actinide deformation sign trap, <code class="language-math math-inline">2{,}542</code>-nuclide binding slope, and <code class="language-math math-inline">1{,}051</code>-emitter derived <code class="language-math math-inline">Q_\alpha^{\mathrm{der}}</code>.</em> Adding variational prolate relaxation <code class="language-math math-inline">+\Delta B_{\mathrm{def}}({}^{238}\mathrm{U}) = +3.70\;\mathrm{MeV} > 0</code> onto a screened or enlarged-radius baseline confirms the sign trap, pushing <code class="language-math math-inline">{}^{238}\mathrm{U}</code> overbinding to <code class="language-math math-inline">+175.88\;\mathrm{MeV}</code> (<code class="language-math math-inline">+35.53\;\mathrm{MeV}</code> <code class="language-math math-inline">\mathrm{Pb}\to\mathrm{U}</code> tilt, <code class="language-math math-inline">116.4\%</code> median <code class="language-math math-inline">Q_\alpha</code> error). Restoring unscreened Davies--Nix Maxwell <code class="language-math math-inline">1/r</code> repulsion and <code class="language-math math-inline">(111)</code> broken-bond droplet stiffening <code class="language-math math-inline">\kappa_{SS}(q_0) = \tfrac{9}{4} q_0^{-1} = 2.0271</code> [@myers-swiatecki1969; @danielewicz2003] flattens the <code class="language-math math-inline">{}^{56}\mathrm{Fe} \to {}^{208}\mathrm{Pb} \to {}^{238}\mathrm{U}</code> chart and cuts heavy-<code class="language-math math-inline">A</code> (<code class="language-math math-inline">A \ge 150</code>) derived-<code class="language-math math-inline">Q_\alpha</code> median relative error from <code class="language-math math-inline">159.4\%</code> down to <code class="language-math math-inline">16.37\%</code>:</p>
+</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Zero-fit <code class="language-math math-inline">3\mathrm{D}</code> <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> Hamiltonian arm (<code class="language-math math-inline">0</code> fitted parameters)</th>
+<th align="right"><code class="language-math math-inline">2{,}542</code> <code class="language-math math-inline">B</code> med / mean</th>
+<th align="right"><code class="language-math math-inline">\delta B({}^{56}\mathrm{Fe})</code> / <code class="language-math math-inline">\delta B({}^{208}\mathrm{Pb})</code> / <code class="language-math math-inline">\delta B({}^{238}\mathrm{U})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">\mathrm{Pb}\to\mathrm{U}</code> tilt (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^{\mathrm{der}}</code> med (<code class="language-math math-inline">A \ge 150</code> / all <code class="language-math math-inline">1{,}051</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^{\mathrm{der}}({}^{208}\mathrm{Pb})</code> / <code class="language-math math-inline">Q_\alpha^{\mathrm{der}}({}^{238}\mathrm{U})</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">1{,}009</code> <code class="language-math math-inline">Q_{\beta^-}</code> med</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#13275</code> radial-star three-strand port-cap + <code class="language-math math-inline">q_0^{-4} a_{\mathrm{kin}}^{\mathrm{FCC}}</code> baseline</td>
+<td align="right">---</td>
+<td align="right">---</td>
+<td align="right"><code class="language-math math-inline">+55.73</code> (<code>#13281</code>)</td>
+<td align="right">--- / <code class="language-math math-inline">159.40\%</code></td>
+<td align="right"><code class="language-math math-inline">-5.72</code> / <code class="language-math math-inline">+13.74</code></td>
+<td align="right"><code class="language-math math-inline">28.41\%</code></td>
+</tr>
+<tr>
+<td>Arm 1: Smooth <code class="language-math math-inline">\Lambda_{\mathrm{FCC}}</code> + Davies--Nix <code class="language-math math-inline">1/r</code> + <code class="language-math math-inline">\kappa_{SS}</code> droplet (spherical <code class="language-math math-inline">\beta_2 = 0</code>)</td>
+<td align="right"><code class="language-math math-inline">0.649\%</code> / <code class="language-math math-inline">0.940\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.38</code> / <code class="language-math math-inline">+11.34</code> / <code class="language-math math-inline">+12.06</code></td>
+<td align="right"><code class="language-math math-inline">+0.73</code></td>
+<td align="right"><code class="language-math math-inline">29.26\%</code> / <code class="language-math math-inline">29.96\%</code></td>
+<td align="right"><code class="language-math math-inline">-1.93</code> / <code class="language-math math-inline">+6.32</code></td>
+<td align="right"><code class="language-math math-inline">19.91\%</code></td>
+</tr>
+<tr>
+<td>Arm 2: Arm 1 + Bohr--Wheeler prolate <code class="language-math math-inline">+\Delta B_{\mathrm{def}}(\beta_2^{\mathrm{FCC}})</code> (undamped shell)</td>
+<td align="right"><code class="language-math math-inline">0.967\%</code> / <code class="language-math math-inline">1.361\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.38</code> / <code class="language-math math-inline">+11.34</code> / <code class="language-math math-inline">+15.77</code></td>
+<td align="right"><code class="language-math math-inline">+4.43</code></td>
+<td align="right"><code class="language-math math-inline">22.82\%</code> / <code class="language-math math-inline">26.48\%</code></td>
+<td align="right"><code class="language-math math-inline">-1.23</code> / <code class="language-math math-inline">+5.96</code></td>
+<td align="right"><code class="language-math math-inline">23.20\%</code></td>
+</tr>
+<tr>
+<td>Arm 3: Full Wave-5 Davies--Nix <code class="language-math math-inline">1/r</code> + <code class="language-math math-inline">\kappa_{SS}</code> droplet + prolate <code class="language-math math-inline">+\Delta B_{\mathrm{def}}</code> + <code class="language-math math-inline">\exp(-\theta^2)</code> shell</td>
+<td align="right"><code class="language-math math-inline">1.051\%</code> / <code class="language-math math-inline">1.411\%</code></td>
+<td align="right"><code class="language-math math-inline">-0.38</code> / <code class="language-math math-inline">+11.34</code> / <code class="language-math math-inline">+18.99</code></td>
+<td align="right"><code class="language-math math-inline">+7.65</code></td>
+<td align="right"><code class="language-math math-inline">16.37\%</code> / <code class="language-math math-inline">18.58\%</code></td>
+<td align="right"><code class="language-math math-inline">-3.47</code> / <code class="language-math math-inline">+4.32</code></td>
+<td align="right"><code class="language-math math-inline">24.43\%</code></td>
+</tr>
+<tr>
+<td>Arm 4: Sign-trap control (<code class="language-math math-inline">q_0^2\bar\lambda_\pi</code> Coulomb + constant symmetry + prolate <code class="language-math math-inline">+\Delta B_{\mathrm{def}}</code>)</td>
+<td align="right"><code class="language-math math-inline">7.107\%</code> / <code class="language-math math-inline">7.025\%</code></td>
+<td align="right"><code class="language-math math-inline">+13.82</code> / <code class="language-math math-inline">+140.35</code> / <code class="language-math math-inline">+175.88</code></td>
+<td align="right"><code class="language-math math-inline">+35.53</code></td>
+<td align="right"><code class="language-math math-inline">102.76\%</code> / <code class="language-math math-inline">116.44\%</code></td>
+<td align="right"><code class="language-math math-inline">-5.93</code> / <code class="language-math math-inline">+0.90</code></td>
+<td align="right"><code class="language-math math-inline">23.92\%</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="3">
+<li><em>First end-to-end zero-fit Fr"oman prolate WKB half-lives <code class="language-math math-inline">T_{1/2}^\alpha(Q_\alpha^{\mathrm{der}})</code> from derived binding differences.</em> Feeding Arm 3's self-consistent <code class="language-math math-inline">Q_\alpha^{\mathrm{der}}(Z, N)</code> directly into Fr"oman's closed-form <code class="language-math math-inline">{}_1F_1(\tfrac{1}{2}; \tfrac{3}{2}; 3 B_2)</code> prolate spheroidal WKB integral [@rasmussen-segall1956; @froman1957; @gamow1928] with parameter-free Mayer--Jensen and Racah seniority preformation [@bohr-wheeler1939] yields an end-to-end median <code class="language-math math-inline">|\log_{10}(T_{1/2}^{\mathrm{der}} / T_{1/2}^{\mathrm{exp}})|</code> of <code class="language-math math-inline">0.982\;\mathrm{dex}</code> across all six trans-lead benchmarks (<code class="language-math math-inline">0.567\;\mathrm{dex}</code> median / <code class="language-math math-inline">1.124\;\mathrm{dex}</code> mean across the five open-shell emitters spanning <code class="language-math math-inline">24</code> orders of magnitude in half-life):</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Emitter</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^{\mathrm{AME}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^{\mathrm{der}}</code> (<code class="language-math math-inline">\mathrm{MeV}</code>)</th>
+<th align="right"><code class="language-math math-inline">Q_\alpha^{\mathrm{der}}</code> rel.\ err.</th>
+<th align="right">Daughter <code class="language-math math-inline">\beta_2^{\mathrm{FCC}}</code></th>
+<th align="right">Seniority <code class="language-math math-inline">S_\alpha</code></th>
+<th align="right">End-to-end <code class="language-math math-inline">\log_{10}\bigl(T_{1/2}^{\mathrm{prol}}(Q_\alpha^{\mathrm{der}}) / T_{1/2}^{\mathrm{exp}}\bigr)</code> (<code class="language-math math-inline">\mathrm{dex}</code>)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code class="language-math math-inline">{}^{210}\mathrm{Po}</code></td>
+<td align="right"><code class="language-math math-inline">5.408</code></td>
+<td align="right"><code class="language-math math-inline">2.936</code></td>
+<td align="right"><code class="language-math math-inline">-45.71\%</code></td>
+<td align="right"><code class="language-math math-inline">0.0052</code></td>
+<td align="right"><code class="language-math math-inline">1/20</code></td>
+<td align="right"><code class="language-math math-inline">+21.074</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{212}\mathrm{Po}</code></td>
+<td align="right"><code class="language-math math-inline">8.954</code></td>
+<td align="right"><code class="language-math math-inline">7.849</code></td>
+<td align="right"><code class="language-math math-inline">-12.34\%</code></td>
+<td align="right"><code class="language-math math-inline">0.0052</code></td>
+<td align="right"><code class="language-math math-inline">25/81</code></td>
+<td align="right"><code class="language-math math-inline">+3.103</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{214}\mathrm{Po}</code></td>
+<td align="right"><code class="language-math math-inline">7.834</code></td>
+<td align="right"><code class="language-math math-inline">7.858</code></td>
+<td align="right"><code class="language-math math-inline">+0.31\%</code></td>
+<td align="right"><code class="language-math math-inline">0.0399</code></td>
+<td align="right"><code class="language-math math-inline">40/81</code></td>
+<td align="right"><code class="language-math math-inline">+0.085</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{222}\mathrm{Rn}</code></td>
+<td align="right"><code class="language-math math-inline">5.590</code></td>
+<td align="right"><code class="language-math math-inline">5.375</code></td>
+<td align="right"><code class="language-math math-inline">-3.86\%</code></td>
+<td align="right"><code class="language-math math-inline">0.1602</code></td>
+<td align="right"><code class="language-math math-inline">40/81</code></td>
+<td align="right"><code class="language-math math-inline">+1.396</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{226}\mathrm{Ra}</code></td>
+<td align="right"><code class="language-math math-inline">4.871</code></td>
+<td align="right"><code class="language-math math-inline">4.977</code></td>
+<td align="right"><code class="language-math math-inline">+2.18\%</code></td>
+<td align="right"><code class="language-math math-inline">0.2034</code></td>
+<td align="right"><code class="language-math math-inline">1/2</code></td>
+<td align="right"><code class="language-math math-inline">-0.567</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">{}^{238}\mathrm{U}</code></td>
+<td align="right"><code class="language-math math-inline">4.270</code></td>
+<td align="right"><code class="language-math math-inline">4.322</code></td>
+<td align="right"><code class="language-math math-inline">+1.23\%</code></td>
+<td align="right"><code class="language-math math-inline">0.2888</code></td>
+<td align="right"><code class="language-math math-inline">25/54</code></td>
+<td align="right"><code class="language-math math-inline">-0.467</code></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:droplet-isobaric-and-davies-nix-slope-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Empirical comparison of Davies--Nix Maxwell $1/r$ Coulomb, $\kappa_{SS}(q_0) = \tfrac{9}{4} q_0^{-1}$ droplet stiffening, derived $Q_\alpha^{\mathrm{der}}$ across $1{,}051$ emitters, and end-to-end Fr\&quot;oman prolate WKB half-lives</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws</li><li>papers/quantum-observable-universe/blocks/conj-droplet-isobaric-and-davies-nix-slope</li><li>papers/quantum-observable-universe/blocks/thm-radial-star-self-consistent-qalpha-and-prolate-wkb</li><li>papers/quantum-observable-universe/blocks/conj-prolate-fcc-quadrupole-wkb</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-droplet-isobaric-and-davies-nix-slope-laws</dd>
+<dt>cites</dt><dd><ul><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li><li>references/davies-nix1976</li><li>references/myers-swiatecki1969</li><li>references/danielewicz2003</li><li>references/bohr-wheeler1939</li><li>references/rasmussen-segall1956</li><li>references/froman1957</li><li>references/gamow1928</li></ul></dd>
+<dt>tags</dt><dd><ul><li>nuclear-binding</li><li>alpha-decay</li><li>ame2020</li><li>benchmark</li><li>coulomb-energy</li><li>droplet-model</li><li>prolate-deformation</li><li>wkb</li></ul></dd>
+<dt>text</dt><dd>droplet-isobaric-and-davies-nix-slope-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

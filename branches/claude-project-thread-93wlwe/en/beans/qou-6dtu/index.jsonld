@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6dtu",
+  "dcterms:title": "Session: ck/Qbeta untested-avenues execution wave A-G (PR #3536)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-11T12:30:31Z",
+  "dcterms:modified": "2026-07-11T18:29:44Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6dtu--session-ckqbeta-untested-avenues-execution-wave-a.md"
+  },
+  "dcterms:description": ""
+}

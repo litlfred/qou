@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uxwc",
+  "dcterms:title": "B1: consistency-forcing search — independent pin of order-u2 Im normalization vs the two conventions (parent qou-yh67)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T02:49:29Z",
+  "dcterms:modified": "2026-08-15T04:03:36Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uxwc--b1-consistency-forcing-search-independent-pin-of-o.md"
+  },
+  "dcterms:description": ""
+}

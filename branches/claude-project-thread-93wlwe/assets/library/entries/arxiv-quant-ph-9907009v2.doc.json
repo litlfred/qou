@@ -1,0 +1,1003 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-quant-ph-9907009v2",
+  "title": "arxiv-quant-ph-9907009v2",
+  "variant": "pdf",
+  "pages": 15,
+  "tocSource": "undetermined",
+  "tocMethod": "font",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 737,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "brain processes",
+          "heading": false
+        },
+        {
+          "term": "cognitive processes",
+          "heading": false
+        },
+        {
+          "term": "neural network",
+          "heading": false
+        },
+        {
+          "term": "decoherence rates",
+          "heading": false
+        },
+        {
+          "term": "neuron ﬁring",
+          "heading": false
+        },
+        {
+          "term": "conscious ness",
+          "heading": false
+        },
+        {
+          "term": "quantum coherence",
+          "heading": false
+        },
+        {
+          "term": "quantum computer",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:quant-ph/9907009v2 10 Nov 1999 The Importance of Quantum Decoherence in Brain Processes Max Tegmark Institute for Advanced Study, Olden Lane, Princeton, NJ 08540; max@ias.edu Dept. of Physics, Univ. of Pennsylvania, Philadelphia, PA 19104 (Submitted to Phys. Rev. E July 2 1999, accepted October 25) Based on a calculation of neural decoherence rates, we ar- gue that that the degrees of freedom of the human",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": "2",
+      "labelEnd": "2",
+      "words": 867,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "water molecule",
+          "heading": false
+        },
+        {
+          "term": "subsys tem",
+          "heading": false
+        },
+        {
+          "term": "colloid",
+          "heading": false
+        },
+        {
+          "term": "subsystems",
+          "heading": false
+        },
+        {
+          "term": "infor mation",
+          "heading": false
+        },
+        {
+          "term": "decoherence",
+          "heading": false
+        },
+        {
+          "term": "hint",
+          "heading": false
+        },
+        {
+          "term": "reduced density",
+          "heading": false
+        }
+      ],
+      "extract": "A. Notation Let us ﬁrst brieﬂy review the quantum mechanics of subsystems. The state of an arbitrary quantum system is described by its density matrix ρ, which left in isolation will evolve in time according to the Schr¨odinger equation ˙ρ = −i[H, ρ]/¯h. (1) It is often useful to view a system as composed of two subsystems, so that some of the degrees of freedom cor- respond to the 1st and the rest to the 2nd. The",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": "3",
+      "labelEnd": "3",
+      "words": 517,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "τdyn τdiss",
+          "heading": false
+        },
+        {
+          "term": "τdec τdiss",
+          "heading": false
+        },
+        {
+          "term": "decoherence time",
+          "heading": false
+        },
+        {
+          "term": "qualitative behavior",
+          "heading": false
+        },
+        {
+          "term": "everything else",
+          "heading": false
+        },
+        {
+          "term": "dissipation",
+          "heading": false
+        },
+        {
+          "term": "macroscopic",
+          "heading": false
+        },
+        {
+          "term": "observer",
+          "heading": false
+        }
+      ],
+      "extract": "that τdiss/τdec ∼M/m in our example, i.e., that decoher- ence is much faster than dissipation for macroscopic ob- jects, and this qualitative result has been shown to hold quite generally as well (see [43] and references therein). Loosely speaking, this is because each microscopic par- ticle that scatters oﬀof the subsystem carries away only a tiny fraction m/M of the total momentum, but essen- tially all of the",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": "4",
+      "labelEnd": "4",
+      "words": 779,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neuron ﬁring",
+          "heading": false
+        },
+        {
+          "term": "axon membrane",
+          "heading": false
+        },
+        {
+          "term": "sodium channels",
+          "heading": false
+        },
+        {
+          "term": "subjective perceptions",
+          "heading": false
+        },
+        {
+          "term": "decoherence rates",
+          "heading": false
+        },
+        {
+          "term": "driven pumps",
+          "heading": false
+        },
+        {
+          "term": "atp driven",
+          "heading": false
+        },
+        {
+          "term": "hso",
+          "heading": false
+        }
+      ],
+      "extract": "SUBJECT OBJECT ENVIRONMENT Hs Ho He Hso Hoe Hse Object decoherence Subject decoherence, finalizing decisions Measurement, observation, \"wavefuntion collapse\", willful action (Always traced over) (Always zero entropy) FIG. 2. An observer can always decompose the world into three subsystems: the degrees of freedom corresponding to her subjective perceptions (the subject), the degrees of freedom being studied (the",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": "5",
+      "labelEnd": "5",
+      "words": 769,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "axon membrane",
+          "heading": false
+        },
+        {
+          "term": "broigle wavelength",
+          "heading": false
+        },
+        {
+          "term": "decoherence mechanisms",
+          "heading": false
+        },
+        {
+          "term": "neuron",
+          "heading": false
+        },
+        {
+          "term": "ions",
+          "heading": false
+        },
+        {
+          "term": "ﬁring",
+          "heading": false
+        },
+        {
+          "term": "ion",
+          "heading": false
+        },
+        {
+          "term": "firing",
+          "heading": false
+        }
+      ],
+      "extract": "Na+ Na+ dendrites axon cell body myelin insulation fraction f not insulated thickness h Here if firing Here if not firing voltage sensitive gate length L axon membrane pulse di re ct io n diameter d FIG. 3. Schematic illustration of a neuron (left), a section of the myelinated axon (center) and and a piece of its axon membrane (right). The axon is typically insulated (myelinated) with small bare patches every 0.5 mm",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": "6",
+      "labelEnd": "6",
+      "words": 726,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ion collisions",
+          "heading": false
+        },
+        {
+          "term": "deﬂection angle",
+          "heading": false
+        },
+        {
+          "term": "thermal states",
+          "heading": false
+        },
+        {
+          "term": "timescale",
+          "heading": false
+        },
+        {
+          "term": "mkt",
+          "heading": false
+        },
+        {
+          "term": "ions",
+          "heading": false
+        },
+        {
+          "term": "resting",
+          "heading": false
+        },
+        {
+          "term": "superposition",
+          "heading": false
+        }
+      ],
+      "extract": "λ = 2π¯h √ 3mkT ≈0.03 nm (7) at 310K, way smaller than the the membrane thickness h ∼10 nm over which we need to maintain quantum coherence, we are clearly in the |x′ −x| ≫λ limit of equation (6). This means that the spatial superposition of an ion decays exponentially Λ−1, of order its mean free time between collisions. Since the superposition of the neuron states “resting” and “ﬁring” involves N such superposed",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": "7",
+      "labelEnd": "7",
+      "words": 854,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tubulin dimers",
+          "heading": false
+        },
+        {
+          "term": "timescale mkt",
+          "heading": false
+        },
+        {
+          "term": "decoherence rate",
+          "heading": false
+        },
+        {
+          "term": "decoherence sources",
+          "heading": false
+        },
+        {
+          "term": "micro tubules",
+          "heading": false
+        },
+        {
+          "term": "nearest ion",
+          "heading": false
+        },
+        {
+          "term": "microtubules",
+          "heading": false
+        },
+        {
+          "term": "electric dipole",
+          "heading": false
+        }
+      ],
+      "extract": "∆x = ¯h 2∆p ∼ ¯h √ mkT . (18) Substituting this into equation (17) and dividing by the number of ions N, we obtain the decoherence timescale τ ∼ a3√ mkT Ngq2|r′ −r|. (19) caused by a single environment ion a distance a away. Each such ion will produce its own suppression factor f, so we need to sum the exponent in equation (15) over all ions. Since the tidal force M ∝a−3 causes the exponent to drop as a−6, this sum",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": "8",
+      "labelEnd": "8",
+      "words": 778,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neuron ﬁring",
+          "heading": false
+        },
+        {
+          "term": "timescale τdyn",
+          "heading": false
+        },
+        {
+          "term": "microtubule kink",
+          "heading": false
+        },
+        {
+          "term": "decoherence timescales",
+          "heading": false
+        },
+        {
+          "term": "decoherence rates",
+          "heading": false
+        },
+        {
+          "term": "τdec",
+          "heading": false
+        },
+        {
+          "term": "kink charge",
+          "heading": false
+        },
+        {
+          "term": "brain",
+          "heading": false
+        }
+      ],
+      "extract": "ﬁring is quenched, we neglected the contribution of other abundant ions such as Cl−to η, and and we ignored col- lisions with water molecules in the microtubule case. Since we were only interested in order-of-magnitude estimates, we made a number of crude approximations, e.g., for the cross sections. We neglected screening ef- fects because the decoherence rates were dominated by the particles closest to the system,",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": "9",
+      "labelEnd": "9",
+      "words": 858,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "object density",
+          "heading": false
+        },
+        {
+          "term": "hso",
+          "heading": false
+        },
+        {
+          "term": "hoe",
+          "heading": false
+        },
+        {
+          "term": "ﬁnal state",
+          "heading": false
+        },
+        {
+          "term": "schr odinger",
+          "heading": false
+        },
+        {
+          "term": "entropy",
+          "heading": false
+        },
+        {
+          "term": "oﬀ-diagonal elements",
+          "heading": false
+        },
+        {
+          "term": "environment",
+          "heading": false
+        }
+      ],
+      "extract": "FIG. 4. Time evolution of the 6×6 density matrix for the basis states |¨- ↑⟩, |¨- ↓⟩, | ¨⌣↑⟩, | ¨⌣↓⟩, | ¨ ⌢↑⟩, | ¨⌢↓⟩as the object evolves in isolation, then decoheres, then gets observed by the subject. The ﬁnal result is a statistical mixture of the states | ¨⌣↑⟩and | ¨⌢↓⟩, simple zero-entropy states like the one we started with. 1. Eﬀect of Ho: constant entropy If the object were to evolve during a time interval",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": "10",
+      "labelEnd": "10",
+      "words": 704,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "subject decoherence",
+          "heading": false
+        },
+        {
+          "term": "metastable state",
+          "heading": false
+        },
+        {
+          "term": "snap decision",
+          "heading": false
+        },
+        {
+          "term": "hse",
+          "heading": false
+        },
+        {
+          "term": "brain",
+          "heading": false
+        },
+        {
+          "term": "hoe",
+          "heading": false
+        },
+        {
+          "term": "decohere",
+          "heading": false
+        },
+        {
+          "term": "time evolution",
+          "heading": false
+        }
+      ],
+      "extract": "= + Subject evolution Subject decohe- rence Hs (Snap decision) Hse 2 1_ 2 1_ FIG. 5. Time evolution of the same 6 × 6 density matrix as in Figure 4 when the subject evolves in isolation, then decoheres. The object remains in the state |↑⟩the whole time. The ﬁnal result is a statistical mixture of the two states | ¨⌣↑⟩and | ¨ ⌢↑⟩. 4. Eﬀect if Hs: the thought process So far, we have focused on the object and discussed",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": "11",
+      "labelEnd": "11",
+      "words": 820,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "neuron ﬁring",
+          "heading": false
+        },
+        {
+          "term": "subject degrees",
+          "heading": false
+        },
+        {
+          "term": "subject system",
+          "heading": false
+        },
+        {
+          "term": "mutual information",
+          "heading": false
+        },
+        {
+          "term": "surroundings",
+          "heading": false
+        },
+        {
+          "term": "outside world",
+          "heading": false
+        },
+        {
+          "term": "hso",
+          "heading": false
+        },
+        {
+          "term": "perceive",
+          "heading": false
+        }
+      ],
+      "extract": "freedom in the total system. It is therefore very fortu- nate that we can so often ignore it, considering only those limited aspects of it that aﬀect the subject and object. For the most general H, there can also be an ugly irreducible residual term Hsoe ≡H −Hs −Ho −He − Hso −Hoe −Hse. D. Implications for modeling cognitive processes For the neural network community, the implication of our result is “business as",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": "12",
+      "labelEnd": "12",
+      "words": 786,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "brain",
+          "heading": false
+        },
+        {
+          "term": "cognitive processes",
+          "heading": false
+        },
+        {
+          "term": "binding problem",
+          "heading": false
+        },
+        {
+          "term": "decoherence",
+          "heading": false
+        },
+        {
+          "term": "zeh",
+          "heading": false
+        },
+        {
+          "term": "feels",
+          "heading": false
+        },
+        {
+          "term": "consciousness",
+          "heading": false
+        },
+        {
+          "term": "nasa",
+          "heading": false
+        }
+      ],
+      "extract": "3. The binding problem One of the motivations for models with quantum co- herence in the brain was the so-called binding problem. In the words of James [75,76], “the only realities are the separate molecules, or at most cells. Their aggregation into a ‘brain’ is a ﬁction of popular speech”. James’ con- cern, shared by many after him, was that consciousness did not seem to be spatially localized to any one small part",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": "13",
+      "labelEnd": "13",
+      "words": 785,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "tidal forces",
+          "heading": false
+        },
+        {
+          "term": "environment particle",
+          "heading": false
+        },
+        {
+          "term": "factor eiφ",
+          "heading": false
+        },
+        {
+          "term": "momentum transfer",
+          "heading": false
+        },
+        {
+          "term": "decoherence",
+          "heading": false
+        },
+        {
+          "term": "spread out",
+          "heading": false
+        },
+        {
+          "term": "phase factor",
+          "heading": false
+        },
+        {
+          "term": "probability distribution",
+          "heading": false
+        }
+      ],
+      "extract": "f(x1, x′ 1, t) ≈ eiφ(x1,x′ 1,t) Z ρ2(x2, x′ 2, t0)e−it(x′ 1−x1)tMx2/¯hd3x2 = eiφ(x1,x′ 1,t)bp2[M(x′ 1 −x1)t/¯h]. (A5) Here the phase factor eiφ(x,x′,t) ≡e i ¯h[F·(x′−x)+ 1 2 x′tMx′−1 2 xtMx] (A6) is of no importance for decoherence, since it does not suppress the magnitude |ρ1(x1, x′ 1, t)| of the oﬀ-diagonal elements – it merely causes momentum transfer related to ﬂuctuation and dissipation. It is the other term",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": "14",
+      "labelEnd": "14",
+      "words": 867,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "nanopoulos",
+          "heading": false
+        },
+        {
+          "term": "cambridge univ",
+          "heading": false
+        },
+        {
+          "term": "mavromatos",
+          "heading": false
+        },
+        {
+          "term": "zeh",
+          "heading": false
+        },
+        {
+          "term": "zurek",
+          "heading": false
+        },
+        {
+          "term": "rev",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        },
+        {
+          "term": "stapp",
+          "heading": false
+        }
+      ],
+      "extract": "[1] R. Penrose, The Emperor’s New Mind (Oxford, Oxford Univ. Press, 1989). [2] R. Penrose, in The Large, the Small and the Human Mind, ed. M. Longair (Cambridge, Cambridge Univ. Press, 1997). [3] H. P. Stapp, Mind, Matter and Quantum Mechanics (Berlin, Springer, 1993). [4] D. J. Amit, Modeling Brain Functions (Cambridge, Cam- bridge Univ. Press, 1989). [5] M. M´ezard, G. Parisi, and M. Virasoro, Spin Glass The- ory",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": "15",
+      "labelEnd": "15",
+      "words": 241,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "quant-ph",
+          "heading": false
+        },
+        {
+          "term": "everett iii",
+          "heading": false
+        },
+        {
+          "term": "quan tum",
+          "heading": false
+        },
+        {
+          "term": "tum mechanics",
+          "heading": false
+        },
+        {
+          "term": "tegmark",
+          "heading": false
+        },
+        {
+          "term": "dewitt",
+          "heading": false
+        },
+        {
+          "term": "phys",
+          "heading": false
+        }
+      ],
+      "extract": "at www-physics.lbl.gov/ stapp/stappﬁles.html. [64] H. Everett III, Rev. Mod. Phys. 29, 454 (1957). H. Everett III, The Many-Worlds Interpretation of Quan- tum Mechanics, B. S. DeWitt and N. Graham (Prince- ton, Princeton Univ. Press, 1986). [65] J. A. Wheeler, Rev. Mod. Phys. 29, 463;1957 (1957). L. M. Cooper and D. van Vechten, Am. J. Phys 37, 1212 (1969). B. S. DeWitt, Phys. Today 23, 30 (1971). [66] M. Lockwood,",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "decoherence timescale",
+      "heading": false
+    },
+    {
+      "term": "object decoherence",
+      "heading": true
+    },
+    {
+      "term": "subject decoherence",
+      "heading": false
+    },
+    {
+      "term": "decoherence eﬀect",
+      "heading": false
+    },
+    {
+      "term": "decoherence time",
+      "heading": false
+    },
+    {
+      "term": "cause decoherence",
+      "heading": false
+    },
+    {
+      "term": "decoherence rates",
+      "heading": false
+    },
+    {
+      "term": "decoherence calculations",
+      "heading": false
+    },
+    {
+      "term": "decoherence mechanisms",
+      "heading": false
+    },
+    {
+      "term": "decoherence sources",
+      "heading": false
+    },
+    {
+      "term": "neuron ﬁring",
+      "heading": false
+    },
+    {
+      "term": "brain processes",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "The qualitative behavior of a subsystem depends on the timescales for dynamics, dissipation and decoherence",
+      "page": 3,
+      "pageLabel": "3",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "An observer can always decompose the world into three subsystems: the degrees of freedom corresponding to her subjective perceptions (the subject), the degrees of freedom being studied (the object), and everything else (the environment). As indicated, the",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Schematic illustration of a neuron (left), a section of the myelinated axon (center) and and a piece of its axon membrane (right)",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    },
+    {
+      "kind": "table",
+      "number": "1",
+      "title": "Decoherence timescales. Object",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "4",
+      "title": "Time evolution of the 6×6 density matrix for the basis states |¨- ↑⟩, |¨- ↓⟩, | ¨⌣↑⟩, | ¨⌣↓⟩, | ¨",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "5",
+      "title": "Time evolution of the same 6 × 6 density matrix as in Figure 4 when the subject evolves in isolation, then decoheres. The object remains in the state |↑⟩the whole time. The ﬁnal result is a statistical mixture of the two states | ¨⌣↑⟩and | ¨",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": 0.9,
+      "evidence": [
+        "referenced",
+        "in-sequence",
+        "graphic"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 15,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted",
+      "note": "1 captioned in the text"
+    },
+    {
+      "kind": "references",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 15 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-quant-ph-9907009v2"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-8js2",
+  "dcterms:title": "Session: binding frontier round 2 (D2-Lean, Vol4 test, kappa-EM, theta-lambda)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:33:05Z",
+  "dcterms:modified": "2026-07-14T01:38:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8js2--session-binding-frontier-round-2-d2-lean-vol4-test.md"
+  },
+  "dcterms:description": ""
+}

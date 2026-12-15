@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parallel transport round the triangle of V</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* Construction (owner card 2026-12-15, "Hyperbolic triangle of V orbit"): read the turning
+   angle theta(q) of V = s0 s1^-1 as the exterior angle of a regular geodesic triangle in the
+   hyperbolic plane (K = -1). A frame carried round it by the Levi-Civita connection comes back
+   turned by the area, 3 theta - 2 pi (Gauss-Bonnet). Algebraic values are exact rationals
+   (lib/qou-exact.js); arccos, the disk map and SVG coordinates are floating point. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--acc:var(--qf-accent);--fill:var(--qf-fill-a);--two:var(--qf-c2)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--acc:#7da2e0;--fill:#1d2a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:820px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl input[type=text]{font:inherit;width:12em;padding:4px 6px;min-height:36px}
+.ctl button{font:inherit;padding:6px 12px;min-height:40px;min-width:44px;cursor:pointer}
+#fig{width:100%;max-width:1080px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/q_parallel_transport.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1 data-qou-chrome>Parallel transport round the triangle of <i>V</i></h1>
+<p class="sub" data-qou-chrome>A construction, not the paper's <i>A<sub>q</sub></i>: the turning angle θ(<i>q</i>) of <i>V</i> = σ₀σ₁⁻¹ (cos θ = −(1 + <i>h</i>²)/2) is read as the exterior angle of a regular geodesic triangle in the hyperbolic plane.
+Its interior angle is α = π − θ, cos α = (1 + <i>h</i>²)/2. A frame carried round the triangle by parallel transport returns turned by the area, 3θ − 2π (Gauss–Bonnet), which is zero only at <i>q</i> = 1. Every <i>q</i> here is illustrative.</p>
+<div class="ctl" data-qou-chrome>
+  <label>q values <input id="qs" type="text" value="1, 6/5, 4/3, 3/2" aria-label="q values, comma separated rationals"></label>
+  <button id="go" type="button">Draw</button>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const { Q } = QouExact;
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { qs: (P.qs || "1,6/5,4/3,3/2").split(",").map((s) => Q.parse(s)) };
+
+/* ---------- exact values ---------- */
+function h2(q) { const d = q.sub(q.inv()); return d.mul(d); }
+function exact(q) {
+  const H = h2(q);
+  if (H.cmp(1) >= 0) throw new RangeError(`q = ${q} is outside 1/φ < q < φ`);
+  return {
+    q, H,
+    cosTheta: H.add(1).div(2).neg(),
+    cosAlpha: H.add(1).div(2),
+    coshEdge: H.isZero() ? null : H.add(1).div(new Q(1).sub(H)),   // edge length a: cosh a = cos α/(1 − cos α)
+    kleinR2: H.mul(4).div(H.add(3)),                                // tanh² of the circumradius
+  };
+}
+
+/* ---------- geometry (floating point, drawing only) ---------- */
+const kleinToDisk = ([x, y]) => { const s = 1 + Math.sqrt(Math.max(0, 1 - x * x - y * y)); return [x / s, y / s]; };
+const sub = (a, b) => [a[0] - b[0], a[1] - b[1]];
+const ang = (v) => Math.atan2(v[1], v[0]);
+const wrap = (x) => { while (x <= -Math.PI) x += 2 * Math.PI; while (x > Math.PI) x -= 2 * Math.PI; return x; };
+
+/** The loop: three Klein-straight (= geodesic) edges, sampled, mapped to the Poincaré disk,
+    with the tangent direction at each sample (the disk map's derivative along the Klein direction). */
+function loop(t, n) {
+  const U = [0, 1, 2].map((k) => [Math.cos(Math.PI / 2 + (2 * Math.PI * k) / 3), Math.sin(Math.PI / 2 + (2 * Math.PI * k) / 3)]);
+  const K = U.map((u) => [t * u[0], t * u[1]]);
+  const edges = [];
+  for (let e = 0; e < 3; e++) {
+    const a = K[e], b = K[(e + 1) % 3], d = sub(b, a), pts = [], tans = [];
+    for (let i = 0; i <= n; i++) {
+      const k = [a[0] + (d[0] * i) / n, a[1] + (d[1] * i) / n], eps = 1e-7;
+      pts.push(kleinToDisk(k));
+      tans.push(ang(sub(kleinToDisk([k[0] + eps * d[0], k[1] + eps * d[1]]), kleinToDisk([k[0] - eps * d[0], k[1] - eps * d[1]]))));
+    }
+    edges.push({ pts, tans });
+  }
+  return edges;
+}
+
+/**
+ * Levi-Civita transport along a geodesic keeps the angle to the tangent constant
+ * (the disk model is conformal, so Euclidean angles in the chart are the true angles).
+ * Returns the frame angle at each sample and the net rotation after one circuit.
+ */
+function transport(edges) {
+  const frames = [];
+  let offset = 0, prevEnd = null, start = null;
+  edges.forEach(({ tans }, e) => {
+    const n = tans.length - 1;
+    if (e === 0) { offset = Math.PI / 2 - tans[0]; start = tans[0] + offset; }   // start frame points "up"
+    else offset = prevEnd - tans[0];                                           // continuity at the corner
+    const row = tans.map((a) => a + offset);
+    frames.push(row);
+    prevEnd = row[n];
+  });
+  return { frames, rotation: wrap(prevEnd - start), start };
+}
+
+/* ---------- drawing ---------- */
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function arrow(g, x, y, a, len, color, w, dash) {
+  const x2 = x + len * Math.cos(a), y2 = y - len * Math.sin(a);
+  el("line", { x1: fmt(x), y1: fmt(y), x2: fmt(x2), y2: fmt(y2), stroke: color, "stroke-width": w, ...(dash ? { "stroke-dasharray": dash } : {}) }, g);
+  const hd = 6, s = 0.45;
+  el("polygon", { points: [[x2, y2], [x2 - hd * Math.cos(a - s), y2 + hd * Math.sin(a - s)], [x2 - hd * Math.cos(a + s), y2 + hd * Math.sin(a + s)]].map((p) => p.map(fmt).join(",")).join(" "), fill: color }, g);
+}
+
+let data = null;
+function draw() {
+  const svg = document.getElementById("fig");
+  [...svg.querySelectorAll(":scope > :not(title)")].forEach((n) => n.remove());
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), ACC = css("--acc"), FILL = css("--fill"), TWO = css("--two");
+  const W = 250, H0 = 290, R = 86, n = st.qs.length, N = 60;
+  const width = W * n, height = H0;
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  el("rect", { width, height, fill: css("--bg") }, svg);
+  data = { construction: "Levi-Civita transport round a regular geodesic triangle in H^2 (K = -1) with interior angle pi - theta(q)", panels: [] };
+  st.qs.forEach((q, i) => {
+    const ex = exact(q);
+    const th = Math.acos(ex.cosTheta.toNumber()), area = 3 * th - 2 * Math.PI;
+    const t = Math.sqrt(ex.kleinR2.toNumber());
+    const cx = W * i + W / 2, cy = 128;
+    const g = el("g", { "data-q": q.toString() }, svg);
+    let edges, scale, rot;
+    if (t === 0) {
+      // q = 1: the Euclidean equilateral triangle (the limit), no holonomy.
+      const U = [0, 1, 2].map((k) => [Math.cos(Math.PI / 2 + (2 * Math.PI * k) / 3), Math.sin(Math.PI / 2 + (2 * Math.PI * k) / 3)]);
+      edges = [0, 1, 2].map((e) => { const a = U[e], b = U[(e + 1) % 3], pts = []; for (let j = 0; j <= N; j++) pts.push([a[0] + ((b[0] - a[0]) * j) / N, a[1] + ((b[1] - a[1]) * j) / N]); return { pts, tans: pts.map(() => ang(sub(b, a))) }; });
+      scale = 1;
+    } else {
+      edges = loop(t, N);
+      const v0 = edges[0].pts[0]; scale = 1 / Math.hypot(v0[0], v0[1]);
+    }
+    const tr = transport(edges); rot = tr.rotation;
+    if (Math.abs(wrap(rot - area)) > 1e-6 && Math.abs(wrap(rot + area)) > 1e-6) throw new Error(`holonomy ${rot} != area ${area}`);
+    const X = (p) => cx + R * scale * p[0], Y = (p) => cy - R * scale * p[1];
+    if (t > 0 && scale < 1.5) el("circle", { cx, cy, r: fmt(R * scale), fill: "none", stroke: GHOST, "stroke-width": 0.8 }, g);
+    const all = edges.flatMap(({ pts }, e) => (e === 0 ? pts : pts.slice(1)));
+    el("polygon", { points: all.map((p) => `${fmt(X(p))},${fmt(Y(p))}`).join(" "), fill: FILL, stroke: INK, "stroke-width": 1.4, "stroke-linejoin": "round" }, g);
+    // Frames along the way: every 15th sample of each edge (grey), the start frame (accent), the returned frame (orange, dashed).
+    edges.forEach(({ pts }, e) => pts.forEach((p, j) => {
+      if (j % 15 !== 0 || (e === 0 && j === 0) || (e === 2 && j === N)) return;
+      arrow(g, X(p), Y(p), tr.frames[e][j], 16, DIM, 1);
+    }));
+    const p0 = edges[0].pts[0], a0 = tr.start, a1 = tr.frames[2][N];
+    arrow(g, X(p0), Y(p0), a0, 30, ACC, 2.2);
+    arrow(g, X(p0), Y(p0), a1, 30, TWO, 2.2, "4 2");
+    if (Math.abs(rot) > 1e-6) {
+      const r = 22, sgn = Math.sign(wrap(a1 - a0)), pts = [];
+      for (let k = 0; k <= 24; k++) { const a = a0 + (wrap(a1 - a0) * k) / 24; pts.push([X(p0) + r * Math.cos(a), Y(p0) - r * Math.sin(a)]); }
+      el("polyline", { points: pts.map((p) => p.map(fmt).join(",")).join(" "), fill: "none", stroke: INK, "stroke-width": 0.9 }, g);
+      void sgn;
+    }
+    const deg = (area * 180) / Math.PI;
+    el("text", { x: cx, y: 222, "font-size": 13, "text-anchor": "middle" }, g).innerHTML = `<tspan font-style="italic">q</tspan> = ${q.label()}`;
+    el("text", { x: cx, y: 240, "font-size": 11, "text-anchor": "middle", class: "dim" }, g, `cos α = ${ex.cosAlpha.label()}` + (ex.coshEdge ? `, cosh(edge) = ${ex.coshEdge.label()}` : ""));
+    el("text", { x: cx, y: 256, "font-size": 11, "text-anchor": "middle", class: "dim" }, g, `turn = area = 3θ − 2π = ${deg.toFixed(3)}°`);
+    data.panels.push({ q: q.toString(), h2: ex.H.toString(), cosTheta: ex.cosTheta.toString(), cosAlpha: ex.cosAlpha.toString(),
+      coshEdge: ex.coshEdge ? ex.coshEdge.toString() : null, kleinRadius2: ex.kleinR2.toString(),
+      areaDeg: deg, transportedTurnDeg: (Math.abs(rot) * 180) / Math.PI });
+  });
+  // Legend
+  const lg = el("g", {}, svg);
+  arrow(lg, 14, height - 12, 0, 22, ACC, 2.2); el("text", { x: 42, y: height - 8, "font-size": 10, class: "dim" }, lg, "frame at the start");
+  arrow(lg, 150, height - 12, 0, 22, TWO, 2.2, "4 2"); el("text", { x: 178, y: height - 8, "font-size": 10, class: "dim" }, lg, "the same frame after one circuit");
+  el("text", { x: width - 8, y: height - 8, "font-size": 10, "text-anchor": "end", class: "dim" }, lg, "Construction: Levi-Civita transport in the hyperbolic plane, K = −1; drawn rescaled. Every q is illustrative.");
+  document.getElementById("fig-alt").textContent = "A frame carried round a regular geodesic triangle in the hyperbolic plane, for q = " +
+    st.qs.map(String).join(", ") + ". It returns turned by the triangle's area 3 theta minus 2 pi, which is zero only at q = 1.";
+}
+document.getElementById("qs").value = st.qs.map(String).join(", ");
+document.getElementById("go").addEventListener("click", () => { st.qs = document.getElementById("qs").value.split(",").map((s) => Q.parse(s)); draw(); });
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:q-parallel-transport", title: "Parallel transport round the triangle of V", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt rationals for algebraic values, lib/qou-exact.js)",
+    empiricalInputs: false,
+    uses: ["prop:pion-half-figure-eight", "ex:q-connection"],
+    mirrors: ["computations/figures/q_parallel_transport/q_parallel_transport.py"],
+    getParams: () => ({ qs: st.qs.map(String).join(",") }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

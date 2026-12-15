@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pydi",
+  "dcterms:title": "Verify q-CLT: does it actually transport algebraic/categorical data to archimedean values, or is it a per-isotope extrapolation/fitting form? (dispatched to subagent)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-10T01:48:18Z",
+  "dcterms:modified": "2026-08-10T02:07:51Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pydi--verify-q-clt-does-it-actually-transport-algebraicc.md"
+  },
+  "dcterms:description": ""
+}

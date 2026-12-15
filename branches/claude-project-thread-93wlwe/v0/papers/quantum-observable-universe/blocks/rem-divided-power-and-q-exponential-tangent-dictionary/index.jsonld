@@ -1,0 +1,71 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-divided-power-and-q-exponential-tangent-dictionary",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:divided-power-and-q-exponential-tangent-dictionary",
+  "kind": "remark",
+  "title": "Unified tangent-to-operator dictionary: divided-power and $q$-divided-power exponentials across six regimes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-categorical-jet",
+    "papers/quantum-observable-universe/blocks/def-bar-involution",
+    "papers/quantum-observable-universe/blocks/def-braid-group",
+    "papers/quantum-observable-universe/blocks/def-quantum-su2",
+    "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+    "papers/quantum-observable-universe/blocks/rem-r-matrix-braiding"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-r-matrix-braiding-structure",
+  "cites": [
+    "references/magnus1954",
+    "references/blanes-casas-oteo-ros2009",
+    "references/chen1957",
+    "references/chen1977",
+    "references/kohno1987",
+    "references/drinfeld1990",
+    "references/drinfeld1991",
+    "references/barnatan1995",
+    "references/barnatan1997-nat",
+    "references/barnatan1998-associators",
+    "references/le-murakami1996",
+    "references/kirillov-reshetikhin1990",
+    "references/levendorskii-soibelman1990",
+    "references/levendorskii-soibelman1991",
+    "references/faddeev_kashaev1994",
+    "references/hasse-schmidt1937",
+    "references/vojta2007",
+    "references/narvaez-macarro2009",
+    "references/malcev1949",
+    "references/quillen1968",
+    "references/quillen1969",
+    "references/hain1997-malcev",
+    "references/papadima-suciu2004",
+    "references/jucys1974",
+    "references/murphy1981",
+    "references/okounkov-vershik1996",
+    "references/vershik-okounkov2005",
+    "references/isaev-ogievetsky2005",
+    "references/isaev-ogievetsky2008",
+    "references/isaev-ogievetsky2009",
+    "references/ram1997"
+  ],
+  "tags": [
+    "r-matrix",
+    "yang-baxter",
+    "quantum-group",
+    "braiding",
+    "hecke-algebra",
+    "divided-powers",
+    "jucys-murphy"
+  ],
+  "text": "divided-power-and-q-exponential-tangent-dictionary.md",
+  "leanSource": "divided-power-and-q-exponential-tangent-dictionary.lean",
+  "provenance": "authored"
+}

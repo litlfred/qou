@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/karapetiants-samko2001",
+  "@type": [
+    "fabio:Work",
+    "bibo:Book"
+  ],
+  "dcterms:title": "Equations with Involutive Operators",
+  "dcterms:creator": [
+    "Karapetiants, Nikolai",
+    "Samko, Stefan"
+  ],
+  "dcterms:issued": "2001",
+  "dcterms:publisher": "Birkhäuser Boston",
+  "bibo:doi": "10.1007/978-1-4612-0183-0",
+  "bibo:isbn": "978-1-4612-0183-0",
+  "dcterms:identifier": "https://doi.org/10.1007/978-1-4612-0183-0"
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "0bt9",
+  "dcterms:title": "T1: TwoFiltrationBridge.dGB → hook-length over YoungDiagram",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-25T17:06:54Z",
+  "dcterms:modified": "2026-11-28T15:11:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../08a2/",
+    "dcterms:identifier": "08a2",
+    "dcterms:title": "EPIC: keystone de-abstraction — hard Mathlib-gap infra (tiered)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/0bt9--t1-twofiltrationbridgedgb-hook-length-over-youngdi.md"
+  },
+  "dcterms:description": "Build/locate GB-depth = max hook length on YoungDiagram (Mathlib YoungDiagram cached; hookLength may need building from cells). De-abstract dGB. File: QOU/BraidKnot/TwoFiltrationBridge.lean (already YoungDiagram-based after #2797).\n\nDone 2026-06-25: hookLength+gbDepth built (max hook over YoungDiagram cells); TwoFiltrationBridge.dGB de-abstracted. lean-direct exit 0.\n\n- **2026-11-28 (merge-steward)**: PR `#10040` (`bae80a340168` -> `e8c9a97154c2256e71fa925f668e7aa5b99d5c17`, `MISSING: 0`) landed `HookLengthAndContentCompleteBridges.lean` (`0 sorry`)."
+}

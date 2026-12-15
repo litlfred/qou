@@ -1,0 +1,31 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4b84",
+  "dcterms:title": "SM gap: gamma-Z mixing has no object",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:44Z",
+  "dcterms:modified": "2026-12-13T12:56:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:isRequiredBy": [
+    {
+      "@id": "../qou-bukc/",
+      "dcterms:identifier": "qou-bukc",
+      "dcterms:title": "Forces table complete"
+    }
+  ],
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4b84--sm-gap-gamma-z-mixing-has-no-object.md"
+  },
+  "dcterms:description": "## Gap\nsin^2 theta_W is a number, not a mixing rotation of vertex objects.\n\n## Lean class / file\nCore/ElectroweakBosonThresholdsAndWeinberg (number only)\n\n## What would discharge it\nConstruct the weak-mixing rotation on the photon and Z words. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14062 §3c. Epic qou-4iop, milestone qou-htfv.\n\n2026-12-13 (gauge self-coupling thread, #14090): waits on the Z vertex word (qou-faa1). Found: WWZ vanishes for a single-pair Z; the chirality sandwich gives a nonzero one. For 4b84: V is not parallel to the s0 Cartan, which looks like gamma-Z mixing; not computed further."
+}

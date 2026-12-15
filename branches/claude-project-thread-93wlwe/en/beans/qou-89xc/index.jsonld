@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-89xc",
+  "dcterms:title": "dpy1(b): LR channel-support probe — induce initial (H6xH9) and final (H12xH3) active sets into H15, compare supports (reuse he4_tensor_fusion machinery)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-30T03:05:29Z",
+  "dcterms:modified": "2026-08-30T03:20:13Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-89xc--dpy1b-lr-channel-support-probe-induce-initial-h6xh.md"
+  },
+  "dcterms:description": "DELIVERED: probes/fusion_channel_lr_support_probe.py — S_fin (23) strictly contained in S_init (79) of 176 partitions of 15; channel = support contraction; no LR obstruction to an H15 channel model. Audit 4b(vi)."
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qk5b",
+  "dcterms:title": "Close HasArgumentPrinciple",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "scrapped",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-24T06:44:05Z",
+  "dcterms:modified": "2026-10-04T15:17:57Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-vkmt/",
+    "dcterms:identifier": "qou-vkmt",
+    "dcterms:title": "Mathlib infra: close class field debt"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qk5b--close-hasargumentprinciple.md"
+  },
+  "dcterms:description": "Once para axioms proved, close EllipticDivisorDegree field.\n\n\n\n## Reasons for Scrapping\n\nDuplicate of `qou-z4jb` (work-plan reorganisation 2026-10-04). Evidence: [M] vkmt-twin child 'Close HasArgumentPrinciple' vs c8p8 child\nContent is untouched; only this work item is closed."
+}

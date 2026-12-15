@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:cellular-dirac-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cellular-dirac-bridge",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cellular-dirac-bridge",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-cellular-dirac-bridge",
+    "papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian"
+  ],
+  "leanRef": "qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge",
+  "text": "cellular-dirac-bridge-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-cellular-dirac-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:cellular-dirac-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cellular-dirac-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cellular-dirac-bridge">en/quantum-observable-universe/#prf:cellular-dirac-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof.</strong> The proposition is the general theorem read in one concrete category, so the work is to see that the abstract biproducts and composites become block matrices, after which the theorem does the rest.</p>
+<p><strong>Biproducts.</strong> In <code class="language-math math-inline">\mathbf{Mat}_R</code> composition is matrix multiplication, so the biproduct relations are identities between block matrices. The inclusion of <code class="language-math math-inline">X</code> into <code class="language-math math-inline">X \sqcup Y</code> is the matrix <code class="language-math math-inline">(I \;\, 0)</code> and the projection onto <code class="language-math math-inline">X</code> is its transpose; multiplying them in the two orders gives the identity of <code class="language-math math-inline">X</code> and the block-diagonal idempotent <code class="language-math math-inline">\mathrm{diag}(I, 0)</code> on <code class="language-math math-inline">X \sqcup Y</code>. The same holds for <code class="language-math math-inline">Y</code>, the mixed products vanish because the identity blocks sit in different rows and columns, and the two idempotents add up to the identity. That is item 1.</p>
+<p><strong>The Hodge pair.</strong> Since rows are indexed by the source, the coboundary <code class="language-math math-inline">d_0</code>, which sends vertex functions to edge functions when matrices act on columns, is the morphism <code class="language-math math-inline">d_0^{\mathsf T} \colon V \to E</code> of <code class="language-math math-inline">\mathbf{Mat}_R</code>; similarly <code class="language-math math-inline">d_1^{\mathsf T} \colon E \to F</code>, while <code class="language-math math-inline">d_0 \colon E \to V</code> and <code class="language-math math-inline">d_1 \colon F \to E</code> run the other way. The composites <code class="language-math math-inline">d_0^{\mathsf T} d_1^{\mathsf T} = (d_1 d_0)^{\mathsf T}</code> and <code class="language-math math-inline">d_1 d_0</code> both vanish, so these four matrices satisfy the hypotheses of item 3 of the theorem. Its odd pair is assembled from them with the block inclusions and projections, and multiplying the blocks out stacks <code class="language-math math-inline">d_0^{\mathsf T}</code> over <code class="language-math math-inline">d_1</code>, which is <code class="language-math math-inline">B</code>, and places <code class="language-math math-inline">d_0</code> beside <code class="language-math math-inline">d_1^{\mathsf T}</code>, which is <code class="language-math math-inline">B^{\mathsf T}</code>. That is item 2.</p>
+<p><strong>The operator and its square.</strong> For the same reason, the odd Dirac operator of the pair <code class="language-math math-inline">(B, B^{\mathsf T})</code>, read through the block biproduct, is the block matrix with <code class="language-math math-inline">B</code> and <code class="language-math math-inline">B^{\mathsf T}</code> off the diagonal; that is item 3. Item 3 of the theorem now gives the square: the vertex and face blocks <code class="language-math math-inline">d_0^{\mathsf T} d_0</code> and <code class="language-math math-inline">d_1 d_1^{\mathsf T}</code>, and the edge block <code class="language-math math-inline">d_0 d_0^{\mathsf T} + d_1^{\mathsf T} d_1</code>. Finally, multiplying out <code class="language-math math-inline">B B^{\mathsf T}</code> produces the same two diagonal blocks together with the cross terms <code class="language-math math-inline">d_1 d_0</code> and its transpose, which vanish, while <code class="language-math math-inline">B^{\mathsf T} B</code> is the edge block term by term. That is item 4. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-networks-and-entanglement/cellular-dirac-bridge-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:cellular-dirac-bridge</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-cellular-dirac-bridge</li><li>papers/quantum-observable-universe/blocks/thm-odd-dirac-square-laplacian</li></ul></dd>
+<dt>leanRef</dt><dd>qou:MathlibExt.Electrical.CellDiracBridge.cell_dirac_bridge</dd>
+<dt>text</dt><dd>cellular-dirac-bridge-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

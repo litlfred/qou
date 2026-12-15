@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-0pzi",
+  "dcterms:title": "writhe-parity test: are the physically-unbound two-nucleon channels at even-negative stacked powers while the deuteron is not?",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-16T00:11:01Z",
+  "dcterms:modified": "2026-11-27T14:18:14Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-0pzi--writhe-parity-test-are-the-physically-unbound-two.md"
+  },
+  "dcterms:description": "## Answer: the parity question is premature — the sector fails on SIGN first\n\nThe test was going to ask whether the physically-unbound channels sit at\neven-negative stacked powers. Running the framework's own two-nucleon\npredictions first:\n\n| system | B_framework | nature | verdict |\n|---|---:|---:|---|\n| pn (deuteron) | +2.8328 | +2.2246 BOUND | bound, +27.3 % over |\n| pp (diproton) | **+2.5416** | ≈ −0.10 **UNBOUND** | **WRONG SIGN** |\n| nn (dineutron) | **+3.3069** | ≈ −0.10 **UNBOUND** | **WRONG SIGN** |\n\n**2 of 3 two-nucleon systems are qualitatively wrong.** Not a normalisation\nartifact — the un-normalised exact traces are +2.0507 and +3.7978, same sign.\n\nThe comparison is fair by the framework's own construction: `_bond_type_L`\ndefines `L_pp` as the isolated `(Z,N)=(2,0)` log-trace-ratio, so `L_pp` **is** the\ndiproton. There is no many-body reasoning in between to appeal to.\n\nSo `pp = sigma`, `nn = sigma^-1` cannot be the right assignment, and asking which\nstacked power they sit at presumes an assignment that is already falsified. The\nparity question survives as a repair *direction* (`qou-pjx4` shows unbinding is\navailable at even-negative powers) but not as a test of the current one.\n\n## Consequences\n\n- The chirality ordering `b_nn > b_pn > b_pp`, reported as a positive structural\n  result (2026-06-16 audit), is an ordering among three numbers **two of which\n  have the wrong sign**.\n- Not confined to the two-nucleon rows: every `B_sym` with `Z >= 2` or `N >= 2`\n  consumes `(Z-1)` pp and `(N-1)` nn bonds at these values.\n- The magnitude framings I have been building (3.01x low at the asymptote,\n  27.3 % over at the deuteron) **understate** the problem. A magnitude residual\n  invites a missing additive term; a sign error says the per-bond object is not\n  the two-nucleon interaction.\n\n## Scope\n\nScope-(a). Does not refute the chain's additivity (1.78e-15 against the exact\np(3A) trace), any Lean theorem, or the framework at large — a statement about the\nper-bond VALUES. Corpus already knew nature's pp/nn are unbound and that\nprojectors cannot unbind (`mu_+ + mu_- = 1`); what is new is that production does\nnot merely fail to unbind them, it binds them at +2.54 / +3.31 and feeds those\ninto every multi-nucleon B_sym.\n\n\n## Progress Update (PR #8205)\n- [x] Pure Lean 4 formalization wired into `QOU.lean` (`AtomNFQDegreeBondSetDichotomy.lean`, `TwoNucleonChannelSignObstruction.lean`, `PairLayerLinearRampParity.lean`, `ChainMirrorSplittingChargeSymmetry.lean`; 0 `sorry`, 0 vacuity advisories across all 6 static audits)\n- [x] 50-dps `mpmath` + exact `TL_3` Laurent polynomial probe (`computations/probes/atom_nf_qdegree_pair_ramp_mirror_probe.py`) and stamped witness (`computations/probes/atom-nf-qdegree-pair-ramp-mirror-probe.witness.json`, 0 raw `float64` fields)\n- [ ] Awaiting adversarial review and Merge Manager merge of PR #8205 (`ready: ed5c0c87c86301f2666c843555cc576831d17a74`)\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8205, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+}

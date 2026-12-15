@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["AME2020_B_2H_MEV","AME2020_B_3HE_MEV","AME2020_B_3H_MEV","AME2020_B_4HE_MEV","CODATA_2022_ME_MEV","CODATA_2022_MP_OVER_ME","DEFAULT_OUT_DPS","DEFAULT_PREC_BITS","MIN_PREC_BITS"],"fn":["compute_vol_figure_eight","fmt_dps","parse_dec","proton_anchor_residual","solve_q0_proton"],"struct":["Q0Params","Q0SummaryJson"]};
