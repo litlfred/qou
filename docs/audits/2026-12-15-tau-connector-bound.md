@@ -132,3 +132,21 @@ miss is +205 ppm (4.0 σ). Equivalently, the τ "volume" S1 would need is 3.3826
 - neither the extra 1/ħ nor the constant Vol(4₁)/3 is derived.
 Status: an observation only. A derivation of the extra direction would have to come first, and
 be preregistered, before this could be tested.
+
+## Step-by-step folding on the Hecke tower (PREREG computations/probes/lepton_folding_tower, diagnostic, run once)
+Owner: "do tetrahedra folding step by step ... full strands, track q^k on the tower. we must have
+dropped a vertex operator". Exact H_3(q) expansion (probe.out.txt). Findings:
+1. The tower x_k = σ0^k σ1⁻¹ obeys x_{k+2} = x_k + h·x_{k+1} (from σ0² = 1 + hσ0). Each generation
+   step multiplies χ_(3) by q², χ_(1,1,1) by q⁻², and the (2,1) block by a matrix with eigenvalues q², q⁻².
+2. The τ connector (conjugate to σ0³σ1⁻¹) is NOT a single vertex: σ0³σ1⁻¹ = V + h·σ0²σ1⁻¹, with
+   V = σ0σ1⁻¹ the photon's vertex term and the μ connector. So the τ carries one extra channel,
+   σ0²σ1⁻¹ (monodromy R²L, census m009), weighted by one power of the step h = q − q⁻¹. The volume rule
+   gives the τ connector one geometric weight and so drops this h-weighted vertex.
+3. q-tracking the traces: |χ_(2,1)| of the connectors is (q^{2n}+1)/(q^{n−1}(q²+1)), with n = 3 (μ)
+   and 5 (τ). It equals 3 and 5 only at q² = −1, which is the SL₂(ℤ) specialisation. At q0 it is 1.0437
+   and 1.1330, a ratio of 1.0856, not 5/3. So the post-hoc (5/3)/ħ observation does not survive
+   tracking q.
+4. Tetrahedra: μ (RL) has 2 regular tetrahedra, D = 1.014942 each. τ (R³L) has 4 tetrahedra in
+   two mirror pairs, D = 0.915891, 0.578669, 0.578669, 0.915891 (sum 2.989120 = Vol). The layering
+   is palindromic.
+No rule is proposed here. Testing reading 2 needs its own PREREG.
