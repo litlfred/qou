@@ -292,3 +292,7 @@ Completed with evidence: cdrf, epxx, 742w. PR #14854 (a9lv, Jones citation adjud
 - 2026-12-15 16:51Z (slice 04, carriers thread, relayed), PR #14918:
   - qou-4r3o: the braid-level half is proved: `homflyTot_csum` (P(β#β′)=P(β)P(β′), for every Markov trace on a braided tower). connected-sum-multiplicativity's lean.ref is wired to it. PR #14918 is with the steward. The link-level statement stays cited.
   - qou-dme6: the split braid word `csum` is defined, and a status note added. The topological statement stays cited because no geometric link carrier exists yet. PR #14918.
+
+## 2026-12-15 17:05Z — slice 01 log (thread "Probe lattice stiffness and anisotropy")
+Correction: the 16:10Z entry said 94 math beans; the true count is 98.
+Lean gaps (owner "fix all gap"): rpjz → PR #14909; fi1p parked on the bond-letter ruling (owner tap); 943d already done on main (00d370ec67), completed; vs2i → PR #14931 (exchange lemma + two conjectures); 0tiw, 006b, ukqh, 5jqv re-measured, each needs a math ruling. Precision: fl9i batch 1 → PR #14920. Earlier PRs #14871, #14887, #14890 with the steward.

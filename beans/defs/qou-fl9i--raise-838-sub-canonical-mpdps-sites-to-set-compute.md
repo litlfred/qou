@@ -346,3 +346,6 @@ Status unchanged. Math or content, not a chore. Precision/witness-hygiene group:
 
 ## 2026-12-15 — precision drain pass (thread "Probe lattice stiffness and anisotropy")
 Re-measured on main (same regex, non-deprecated computations/**/*.py): 585 sites in 574 files set mp.dps below 60 (300 at 50, 190 at 40, 76 at 30, 19 lower), down from 838 / 828. New sites are already blocked: the nonexact-compute ratchet in scripts/strangler-ratchet-diff.py flags mp.dps. Draining the rest is mechanical at the source line, but each producer's witness has to be regenerated with it, and many of those producers run for minutes. So it goes in batches by directory, with their witnesses, not as one sweep. Owner card 2026-12-15 ("Drain the mechanical ones now") covers it.
+
+## 2026-12-15 — batch 1 (PR #14920, issue #14919)
+7 scripts 50 → 70 dps (qbeta_interaction_q1/ ×6, allpairs_decay_turnover_exclusion_probe.py), witnesses byte-identical. Method: baseline run must reproduce the committed witness, then raise and re-run. 14 of 15 other tried candidates did not reproduce at baseline (timestamps or stale values), so a later batch needs a numeric-prefix comparison rather than byte identity.
