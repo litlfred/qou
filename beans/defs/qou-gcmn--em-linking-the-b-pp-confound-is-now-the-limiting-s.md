@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-01T21:25:42Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-10v9
 ---
 
@@ -135,3 +135,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8264, closed o
 
 ## 2026-12-15 — reconciled (milestone drain round 2, thread "Probe lattice stiffness and anisotropy")
 Checked against main 129211883. Status unchanged (todo). Batch PR #8264 closed unmerged; B_pp A-dependence still unbounded on main. Grouped under Theme C (Coulomb radius and shape).
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

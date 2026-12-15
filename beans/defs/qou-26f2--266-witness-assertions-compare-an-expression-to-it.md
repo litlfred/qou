@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-24T23:58:15Z
-updated_at: 2026-12-15T01:10:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -557,3 +557,7 @@ The 2026-08-30 drain to 0 did not hold: `python3 scripts/tautological-assertion-
 ## 2026-12-15 — guard merged, drain waits
 
 PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now runs from scripts/precision-gates.sh. Draining the remaining witnesses moves numbers, so it waits for the ACCURACY rebuild (card W, option A). Released back to todo.
+
+## Round-3 note 2026-12-15
+
+Re-measured on main 2026-12-15 with scripts/tautological-assertion-census.py: 7,393 files parsed, 6,444 add_assertion calls, TAUTOLOGICAL 38 (0.6%), down from 266 (7.6%) when the bean was opened. Still open. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

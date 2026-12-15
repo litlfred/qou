@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-27T02:54:47Z
-updated_at: 2026-11-15T17:33:15Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -23,3 +23,7 @@ Evidence: Commit ea8a329a16 "refuted" the candidate u = ln q0 + i ln q0/2 becaus
 
 Status: `todo` → `todo` (unchanged: edited today by another session, or held in-progress).
 Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap and decisive. A numeric result counts as evidence only where it reproduces and its precision exceeds the gap it decides; convention-C numbers are not evidence about convention-D claims.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

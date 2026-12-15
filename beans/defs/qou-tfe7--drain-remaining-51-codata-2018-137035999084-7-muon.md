@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-19T07:31:23Z
-updated_at: 2026-12-15T11:57:48Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-3l2l
 ---
 
@@ -16,3 +16,7 @@ Granular sub-issue of qou-3l2l (G5). Drain remaining 51 CODATA-2018 137.03599908
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T2-anchors-literals (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

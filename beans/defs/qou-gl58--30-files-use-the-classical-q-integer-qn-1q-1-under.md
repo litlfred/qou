@@ -9,7 +9,7 @@ tags:
     - needs-owner
     - reorg-2026-10-04
 created_at: 2026-09-07T14:02:18Z
-updated_at: 2026-12-15T14:03:35Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-4cu3
 ---
 
@@ -277,3 +277,7 @@ On main 088284e8f4: 22 two-argument classical q_int/qint definitions in computat
 
 ## 2026-12-15 — PR merged (milestone drain qou-sfms, round 2)
 https://github.com/litlfred/qou/pull/14644 merged. Only chirality_avg_content_atomic.py::q_int remains (basis determination).
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

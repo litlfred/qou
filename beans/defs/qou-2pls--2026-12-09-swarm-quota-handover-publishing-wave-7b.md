@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-12-09T16:38:56Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-5vkl
 ---
 
@@ -115,3 +115,7 @@ Resume in order of highest immediate impact / completion percentage:
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: process/tooling. Verdict: open; process or tooling. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## Round-3 note 2026-12-15
+
+Handover record (2026-12-09); kept as a record. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

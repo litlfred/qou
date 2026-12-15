@@ -8,7 +8,7 @@ priority: high
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-03T15:51:43Z
-updated_at: 2026-12-14T23:51:08Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -2047,3 +2047,7 @@ OPEN: why c₂ = 0 on split words (no Lean model of the H₆ Markov trace); A > 
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
 This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, but this bean has newer work (December 2026) on the gamma-gamma word, so it is not recorded as blocked.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

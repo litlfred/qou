@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-19T14:21:19Z
-updated_at: 2026-12-15T11:57:41Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -29,3 +29,7 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked against origin/main: not completed and not superseded. Where this bean's last progress came from a batch PR closed unmerged (2026-11-20 triage, #8531, or the 2026-11-29 reset), its Lean files and probes are not on main (checked by path). Stays todo. Grouped under drain theme T1-qbeta-ladder-stokes (theme cards in /mnt/project-files/milestone-drain-2026-12-15/batch-decay-mass-errors-cards/).
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

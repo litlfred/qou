@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-12-15T11:58:02Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-myts
 ---
 
@@ -20,3 +20,7 @@ Carl 2026-11-27: how do we know we have all the terms in mass/binding/decay; are
 
 ## 2026-12-15 — reconciled (milestone drain round 2, qou-sfms, batch decay-mass-errors)
 Checked: PRs #9658 and #10212 are merged (TermCompleteness.lean, TermCompletenessClebschGordan.lean on main). Stays open as the parent of tcl1..tcl4, which are not all closed. Theme T3-binding-decay-residuals.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

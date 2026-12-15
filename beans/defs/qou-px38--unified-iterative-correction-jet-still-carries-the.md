@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-12T22:56:20Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -66,3 +66,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 The disproved sign gate is code, not a Lean statement. Changing it touches a producer under the ACCURACY hold, so it waits for that rebuild.
+
+## Round-3 note 2026-12-15
+
+Re-measured on main 2026-12-15: unified_iterative_correction_jet still has no caller. Outside its own definition, its name appears only as a string in computations/probes/uic_float64_excision_probe.py:100. The disproved gate is dead code. Still open: retire it to fsh-guts or leave it. Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-23T23:05:02Z
-updated_at: 2026-12-15T12:33:25Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-cdx1
 ---
 
@@ -29,3 +29,7 @@ Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
 
 ## 2026-12-15 — convention-C theme, manager option A (milestone drain qou-sfms, round 2, batch compute-binding)
 Checked, stays open: its work is not a site count the audits close (a detector to build, a table or block to fix, a result to redo in convention D, or an owner ruling). Residue counts now live on qou-wgta.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

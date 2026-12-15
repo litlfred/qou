@@ -9,7 +9,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-01T23:51:10Z
-updated_at: 2026-11-29T10:24:09Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-avtq
 blocked_by:
     - qou-cds1
@@ -106,3 +106,7 @@ Checked against qou `main` at `77695711d2`. Probes were re-run only where cheap 
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

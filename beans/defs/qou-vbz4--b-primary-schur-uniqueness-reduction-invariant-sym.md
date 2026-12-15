@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-24T16:54:55Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-3l2l
 ---
 
@@ -27,3 +27,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 `QOU/AlphaEM/StdBlockHoefsmitMarkovSchur.lean` was never merged (its batch PR closed), so it is not on main; the claim above does not hold for main. The S5 standard-representation commutant and invariant form are in `MathlibExt/RepresentationTheory/SymFiveStandard.lean` (qou-5rmx), which may serve the Schur-uniqueness step.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

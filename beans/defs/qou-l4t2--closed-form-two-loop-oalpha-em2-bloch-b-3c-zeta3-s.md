@@ -8,7 +8,7 @@ priority: high
 tags:
     - compute-accuracy
 created_at: 2026-11-19T06:43:03Z
-updated_at: 2026-12-13T12:36:02Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-3l2l
 ---
 
@@ -128,3 +128,7 @@ Lean now states μ₁ = 1/(8π) as an implication from two hypotheses with no in
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
 
 2026-12-13 (thread Derive two-loop alpha coefficient, PR #14088): Lean proves Delta_B3 has no second-order germ at q = 1 (FormCDefectGerm.no_second_order_germ_log), so no finite-graph route to c2. A derivation needs an all-orders resummation (H-resum). c2 stays Conditional. Audit docs/audits/2026-12-13-formc-two-loop-coefficient.md.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

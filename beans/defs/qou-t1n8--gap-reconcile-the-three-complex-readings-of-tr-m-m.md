@@ -8,7 +8,7 @@ priority: normal
 tags:
     - compute-accuracy
 created_at: 2026-11-22T10:47:44Z
-updated_at: 2026-12-15T12:19:52Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-wxhi
 ---
 
@@ -33,3 +33,7 @@ Checked against origin/main: not completed and not superseded. Where this bean's
 
 ## 2026-12-15: q = 1 trace definition settled (owner tap 12:17Z, card T1a option A)
 The neutron trace keeps the Markov [2]^3 normalisation and g(1) = 1, so the ×2.236 Q_β gap is not in the trace definition. The open item is now reading step D1 (Q_β = |ε_flavour(V³)|·E₀). Audit §4e, issue #14612. Rejected alternatives at q₀: per-state ÷3 gives Q_β 1.296910 MeV (+65.78 %); g(1) = 1/2 gives 0.699758 MeV (−10.55 %).
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

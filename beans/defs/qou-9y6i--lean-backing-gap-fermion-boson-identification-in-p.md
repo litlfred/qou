@@ -8,7 +8,7 @@ priority: normal
 tags:
     - lean-backing
 created_at: 2026-12-07T21:00:00Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-j79y
 ---
 
@@ -19,3 +19,7 @@ Missing: the identification one component <-> alpha_{!=0} != 0 (fermion) and two
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: math: Lean backing gap. Verdict: open; math, goes on theme card L. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+## Round-3 note 2026-12-15
+
+Lean backing gap for prop:fermion-boson-knot-link. Belongs to the Lean foundations work. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

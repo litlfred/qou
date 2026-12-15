@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T01:38:59Z
-updated_at: 2026-12-15T05:30:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-v2om
 ---
 
@@ -35,3 +35,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)
 `lean/HeckeTemperleyLieb/BranchingPushforwardMultiplicativity.lean` is on main, with 10 theorems and no sorry token. I could not compile it here, because the `TwistedFrobeniusHopf` package is not on this lean-direct path, so it is unverified. The bean's second and third parts (the entangled deviation determines the binding; the substrate-phase recursion class) are not formalised.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

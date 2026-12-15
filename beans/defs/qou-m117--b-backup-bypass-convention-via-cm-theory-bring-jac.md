@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-07-25T12:02:29Z
-updated_at: 2026-11-29T10:25:54Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-3l2l
 ---
 
@@ -46,3 +46,7 @@ Route-C ratio under the four entry-[j,j]=1 normalisations: 24.9997 (j=0), 25.087
 
 ## 2026-12-13 — true Neron normalisation done (scope-(a))
 Minimal models E0=[1,0,1,-1,-2] (j=-25/2), E2=[1,0,1,-76,298] (j=-121945/32), 5-isogenous. Covolume ratio V2/V0 = 1/5 to 2.8e-136: Neron Hodge diagonal ratio is exactly 5 (the (1,5,5,5) gate), not 25. So 25=5^2 is not Neron-natural; route-C near-match stays an unexplained normalisation-specific observation. Probe computations/alpha_em_b2_neron_period_probe.py; audit docs/audits/2026-12-13-alpha-em-b2-neron-normalisation-prereg.md. Not closed.
+
+## Round-3 note 2026-12-15
+
+Math: an alpha_EM / Stokes / Bring-period keystone item. Grouped on round-3 card R3-B (alpha_EM and Stokes keystone) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").

@@ -6,7 +6,7 @@ status: todo
 type: task
 priority: high
 created_at: 2026-11-19T16:48:45Z
-updated_at: 2026-11-21T13:45:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-uhx0
 ---
 
@@ -39,3 +39,7 @@ The work this bean tracks now rests only on `docs/coordination/owner-rulings.md`
 Measured on main 2ae54ab40 — the target appendix still carries the replaced electron. `appendix-knot-periodic-table/` uses the trefoil as THE electron in: `knot-periodic-table.md` (l.12, 134-135), `knot-periodic-table-sim.md` (l.15), `knot-atom-diagrams.md` (l.5-6, 23), `knot-atom-diagrams-sim.md` (l.5-7), `knot-centric-table.md` (l.5, 100), `knot-centric-table-intro.md` (l.5), `knot-centric-table-visualization-spec.md` (l.14, 35-51), `recursive-atom-knot-atlas-registry.md` (l.47-49, 108-112). Some also call the proton a trefoil (l.215-216 of the registry), which clashes with the Borromean baryon and the unknot-strand up quark. Fixing those blocks is a content change on the ask-first rule, so it is listed here, not done.
 
 Remaining scope (each needs owner scoping before work): (a) re-word the 8 appendix blocks above to the σ₀σ₁σ₀ Hopf electron; (b) glossary: decide whether 71 entries is a goal at all (32 blocks today); (c) front matter; (d) block audit. Status stays `todo`.
+
+## Round-3 note 2026-12-15
+
+Content: monograph overhaul, owner-gated. Not drained in the round-3 sweep, thread "Drain figure and chore backlogs".

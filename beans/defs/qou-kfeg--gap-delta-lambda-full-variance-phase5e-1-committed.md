@@ -8,7 +8,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-07T09:10:24Z
-updated_at: 2026-12-15T12:52:39Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-9nnz
 ---
 
@@ -162,3 +162,7 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8357, closed o
 
 ## 2026-12-15 re-run (PR #14665, issue #14664)
 Re-ran `delta_lambda_full_variance_phase5e_1.py` on main 868dba75ae. Values move: baseline variance 1.5621 → 1.5778; best full-formula variance 1.3219 → 4.9549. The witness now FAILS its own "FR full formula lowers variance" assertion (allPassed false); full-formula ³He B goes negative (−1.287 MeV). Recorded as found, not tuned. **Finding for the owner**: the FR full formula no longer lowers the variance on the current producer stack. Bean stays open for the owner's call.
+
+## Round-3 note 2026-12-15
+
+Exact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread "Drain figure and chore backlogs").

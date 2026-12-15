@@ -9,7 +9,7 @@ tags:
     - compute-accuracy
     - term-completeness
 created_at: 2026-11-27T20:25:00Z
-updated_at: 2026-11-28T11:36:00Z
+updated_at: 2026-12-15T16:20:00Z
 parent: qou-tcl0
 ---
 
@@ -18,3 +18,7 @@ Closed form tr_M = τ_p^Z τ_n^N ∏ f_i and the Q-CLT proxy are log-linear in Z
 2026-11-27: A-scaling follow-up in qou-o8lo / PR #9747 (T(T+1) coefficient = writhe/(N(N-1))).
 
 2026-11-28 (merge-steward): Division-free `IsobaricBetaWritheCoulombStep.lean` + 80-dps composite beta^- benchmark probe landed on `origin/main` in PR #10000; open symmetry-energy scale items remain.
+
+## Round-3 note 2026-12-15
+
+Math: a binding / nuclear / EM-linking derivation item. Grouped on round-3 card R3-A (binding and nuclear derivation gaps) for the owner (round-3 sweep, thread "Drain figure and chore backlogs").
