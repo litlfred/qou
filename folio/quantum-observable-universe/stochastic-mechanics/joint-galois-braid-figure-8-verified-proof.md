@@ -1,73 +1,17 @@
-### Argument sketch for joint commutativity
+The proof has three steps. First, bar sends each generator to its inverse. Second, this passes from generators to words. Third, it passes from matrices to vectors. Write $h = q - q^{-1}$.
 
-**Step 1 (braid action fixes $e_{(2,2)}$).** $e_{(2,2)} \in Z(H_4(q))$
-is central by definition, so for any $\beta \in B_4$:
-
-$$
-  \beta \cdot e_{(2,2)} \cdot \beta^{-1} \;=\; e_{(2,2)}.
-$$
-
-The braid action on $e_{(2,2)}$ is **trivial** as an automorphism
-of $H_4(q)$.
-
-**Step 2 (bar action on $e_{(2,2)}$).** Self-conjugate partition
-$\Rightarrow$ bar fixes $e_{(2,2)}$:
+**Bar sends each generator to its inverse.** In the seminormal form every generator $S$ acts on a tableau either by a scalar or by a $2 \times 2$ block whose two eigenvalues are $q$ and $-q^{-1}$. The quadratic relation $S^2 = hS + 1$ says $(S - h)S = 1$, so $S^{-1} = S - h$. Applying $*$ to the entries of $S$ gives exactly $S - h$. On the diagonal generators $S = \mathrm{diag}(q, -q^{-1})$ this is $*(S) = \mathrm{diag}(q^{-1}, -q) = S - h$. On the generator with off-diagonal entries,
 
 $$
-  *(e_{(2,2)}) \;=\; e_{(2,2)' } \;=\; e_{(2,2)}
+  S = \begin{pmatrix} -\dfrac{q^{-1}}{q^2+1} & 1 \\[6pt] \dfrac{q^4+q^2+1}{(q^2+1)^2} & \dfrac{q^3}{q^2+1} \end{pmatrix},
 $$
 
-(since $(2, 2)' = (2, 2)$ — transpose of $(2, 2)$ is itself).
-**Trivial action on $e_{(2,2)}$.**
+the only input beyond $*(q) = q^{-1}$ is $*\bigl((q^2+1)^{-1}\bigr) = (q^{-2}+1)^{-1} = q^2 (q^2+1)^{-1}$. With it each entry of $*(S)$ equals the corresponding entry of $S - h$. For example, the top-left entry becomes $-q \cdot q^2 (q^2+1)^{-1} = -q^3/(q^2+1)$, and $-q^{-1}/(q^2+1) - h = -q^3/(q^2+1)$ as well. So $*(S) = S^{-1}$.
 
-**Step 3 (bar action on $\mathrm{Li}_2^q(\zeta_6)$).**
-$* \colon \zeta_6 \mapsto \zeta_6^{-1} = \zeta_6^5 = \overline{\zeta_6}$.
-The depth-2 grouplike maps:
+The reason it works is that $*$ exchanges the two eigenvalues of $S$ with those of $S^{-1}$. It sends $q$ to $q^{-1}$ and $-q^{-1}$ to $-q$, and the seminormal entries are built from $q$ in a way that $*$ carries into the same formulas for $S^{-1}$.
 
-$$
-  *\bigl( \mathrm{Li}_2^q(\zeta_6) \bigr)
-  \;=\;
-  \mathrm{Li}_2^{q^{-1}}(\zeta_6^{-1}).
-$$
+**From generators to words.** Write $*$ on matrices entry by entry. It is multiplicative, $*(AB) = *(A)\,*(B)$, because $*$ is a ring map. Then $*(\rho(\sigma_i)) = \rho(\sigma_i)^{-1} = \rho(\bar\sigma_i)$, and $*(\rho(\sigma_i^{-1})) = \rho(\sigma_i) = \rho(\bar{\sigma_i^{-1}})$. Both sides of $*(\rho(w)) = \rho(\bar w)$ are multiplicative in $w$, so they agree on every word.
 
-Under archimedean realisation:
+**From matrices to vectors.** For a vector $x$, $*(Ax) = *(A)\,*(x)$, again because $*$ is a ring map. Therefore $*(\rho(w)x) = \rho(\bar w)\,*(x)$.
 
-$$
-  \tau_{\mathrm{arch}}\!\bigl(\mathrm{Li}_2^{q^{-1}}(\zeta_6^{-1})\bigr)
-  \;=\;
-  \mathrm{Li}_2(\overline{\zeta_6})
-  \;=\;
-  \overline{\mathrm{Li}_2(\zeta_6)}.
-$$
-
-The Bloch–Wigner companion: $D(\overline{z}) = -D(z)$ for $z$ on the unit
-circle. So bar takes $D(\zeta_6) \mapsto -D(\zeta_6)$.
-
-**Step 4 (braid action on $\mathrm{Li}_2^q(\zeta_6)$).** $B_4$ does
-not act on the input $\zeta_6 \in F^\times$ — the shape parameter is
-not in the Hecke algebra, it's the algebraic argument of the polylog.
-So:
-
-$$
-  \beta \cdot \mathrm{Li}_2^q(\zeta_6) \;=\; \mathrm{Li}_2^q(\zeta_6)
-  \quad\text{for } \beta \in B_4
-$$
-
-(the braid acts on the cell, not on the polylog argument).
-**Trivial action.**
-
-**Step 5 (composite actions).** Compute both compositions:
-
-$$
-  \begin{aligned}
-    \beta \circ * \bigl( e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6) \bigr)
-    & \;=\; \beta \cdot \bigl( e_{(2,2)} \cdot \mathrm{Li}_2^{q^{-1}}(\zeta_6^{-1}) \bigr) \\
-    & \;=\; e_{(2,2)} \cdot \mathrm{Li}_2^{q^{-1}}(\zeta_6^{-1}) \quad\text{(Step 1, 4)} \\[4pt]
-    * \circ \beta \bigl( e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6) \bigr)
-    & \;=\; * \cdot \bigl( e_{(2,2)} \cdot \mathrm{Li}_2^q(\zeta_6) \bigr) \quad\text{(Step 1, 4)} \\
-    & \;=\; e_{(2,2)} \cdot \mathrm{Li}_2^{q^{-1}}(\zeta_6^{-1}). \quad\text{(Step 2, 3)}
-  \end{aligned}
-$$
-
-Both compositions yield the same element. **Joint commutativity
-holds.** $\square$
+The same three steps apply on the cells $(3,1)$ and $(2,1,1)$. There the inverse $(q^4+q^2+1)^{-1}$ also appears, and $*$ sends it to $q^4 (q^4+q^2+1)^{-1}$. $\square$
