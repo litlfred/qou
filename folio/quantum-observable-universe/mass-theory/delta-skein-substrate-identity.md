@@ -11,7 +11,7 @@ $$
   \bigl[\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})} - \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})}\bigr],
 $$
 
-where $\mathfrak{m}_{\mathcal{B}_3}^{(B)}$ is the a-priori baryon-dependent common Borromean term of the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula). If the common-scale conjecture holds, the second bracket vanishes. The identity reduces to:
+where $\mathfrak{m}_{\mathcal{B}_3}^{(B)}$ is the a-priori baryon-dependent common Borromean term of the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). If the common-scale conjecture holds, the second bracket vanishes. The identity reduces to:
 
 $$
   \boxed{\;

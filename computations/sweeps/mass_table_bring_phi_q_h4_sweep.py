@@ -224,7 +224,7 @@ def main() -> int:
         "Open load-bearing step: additive-vs-multiplicative composition "
         "categorical proof at H_4."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_parameter("linking_weight_FamilyA", mp.nstr(lam_A, 25))
     w.add_parameter("linking_weight_Bring_compact q-dilog_h4", mp.nstr(lam_BF, 25))

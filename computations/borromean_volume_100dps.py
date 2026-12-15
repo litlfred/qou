@@ -17,7 +17,7 @@ artifact of whatever literature source was quoted.
 
 This script computes both sides at 100 dps and reports the gap.
 
-Ref: conj:borromean-baryon-mass-formula (the consumer);
+Ref: ident:borromean-baryon-mass-formula (the consumer);
      docs/audits/2026-05-18-lambda-scale-derivation-search.md §93–104
      (the audit raising the question).
 """
