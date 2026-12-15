@@ -33,6 +33,13 @@ and Zeeman from QOU"). U-a and U-b need the pair loop on the photon line: the el
 the photon current, and the subtraction at q² = 0. The α/3π normalisation should come out of the
 same mode count as the Bethe 2α/3π (thread "Prove the photon mode norm 1/(2ω)").
 
+A sharper route for U-a and U-b together: the vacuum polarisation is the A-quadratic part of
+log det(D_A + m). Its F² term (heat-kernel a₂) gives the α/3π, and its F□F term (a₃) gives the
+slope 1/15. The spin-½ curvature term ½c(F) in D_A² is what turns −1/40 into −1/5. The operator
+identity is now in Lean (PR 14740: `TwistedCellDirac.dirac_sq_clifford`, `dirac_sq_spin`;
+`OddDirac.oddDirac_hodge_sq_curved`). The heat-kernel coefficients themselves are not, so U-a and
+U-b would reduce to one premise: "the Uehling slope is the a₃ F□F coefficient of D_A²".
+
 Scope. The contact form is leading order in Zα (the next Uehling terms are O(α(Zα)⁵)), it is
 for S states only, and reduced-mass factors are left out, as in the Bethe unit itself.
 
