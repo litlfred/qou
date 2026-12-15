@@ -59,6 +59,10 @@ export default paper({
     "Results come in exact closed form, most often a rational number or a rational function " +
     "of $q$, and are evaluated numerically only when they meet a measurement.  Each prediction is a " +
     "self-contained module whose exact computation runs on an ordinary desktop computer.  " +
+    "Three exact tools turn traces into such numbers: a Gröbner--Shirshov normal form for " +
+    "nucleus elements of $H_n(q)$, which needs only the quadratic Hecke rule; a simplicial " +
+    "non-abelian Stokes theorem on the tetrahedron; and a $q$-tetrahedral network geometry, " +
+    "which gives the mass and binding values and rests on named conjectures.  " +
     "The shape of the Standard Model follows from five strands: colour on three and the " +
     "weak force on two, one generation as the sixteen even states, hypercharges forced by " +
     "anomaly cancellation, and $27$ interaction terms matching the Standard Model with " +
