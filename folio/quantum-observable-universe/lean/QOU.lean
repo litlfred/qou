@@ -1061,6 +1061,7 @@ import QOU.Core.CuspLinkAction
 import QOU.Core.CuspLinkTurn
 import QOU.Core.PlaneTriangle
 import QOU.Core.CuspLinkTiles
+import QOU.Core.CuspLinkCycle
 import QOU.Core.GeodesicHermitianForm
 import QOU.Core.GeodesicHermitianMobius
 import QOU.Core.IdealTetHermitianFaces
