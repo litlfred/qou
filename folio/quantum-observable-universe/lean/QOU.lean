@@ -526,6 +526,7 @@ import QOU.BraidsAndKnots.BlockResiduesAlgebra
 import QOU.BraidsAndKnots.BorromeanPairwiseLinking
 import QOU.BraidsAndKnots.BoundedDegreeCoulomb
 import QOU.BraidsAndKnots.BraidKnot
+import QOU.BraidsAndKnots.BraidPrimeTestsRingFirst
 import QOU.BraidsAndKnots.BraidTwistFlip
 import QOU.BraidsAndKnots.BraidWordOnShellAndMagicReadout
 import QOU.BraidsAndKnots.Brunnian
