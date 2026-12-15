@@ -1,6 +1,4 @@
 {
   "_comment": "Sites assembling the grouped intra-nucleon word by construction. DRAINS, NEVER GROWS: fix by calling pyhecke.atom.nucleon_word_letters.",
-  "sites": [
-    "computations/fitted_ideal_low_isotope_calibration.py::A::[(\u2026, 0) for \u2026 in g0] + [(\u2026, 1) for \u2026 in g1]::0"
-  ]
+  "sites": []
 }
