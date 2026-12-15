@@ -8,7 +8,7 @@ tags:
     - reorg-2026-10-04
     - compute-accuracy
 created_at: 2026-08-23T07:36:54Z
-updated_at: 2026-12-15T17:17:28Z
+updated_at: 2026-12-15T20:30:20Z
 parent: qou-9nnz
 ---
 
@@ -120,3 +120,6 @@ computations/witness_raw_float64_audit.py on main 088284e8f4: LP-dual carve-out 
 
 
 2026-12-15 later: #14812, #14818, #14827, #14835, #14849 (exact equality-row LP exact_lp.bounded_lp_min + deuteron phase B, owner card option A restated AppliedDeuteronRealSDP.lean prose), #14859 and #14905 merged. LP-dual migration backlog drained; remaining carve-out = 2 reviewed name collisions (LP_DUAL_NAME_COLLISIONS). Two probes that crash on the convention-D active set are bean qou-ncyx (content).
+
+
+2026-12-15 later: q0-anchor follow-ups from this thread: #15032 (bpp stamp), #15036 (straddle audit pin-free fix, qou-dld9), #15039 + #15043 (qou-po7i ratchet and manifest regen). Logged in detail on qou-po7i.

@@ -1,6 +1,5 @@
 ---
 # qou-po7i
-$schema: bean/1.0.0
 title: q0 anchor is selected by sys.argv[0] — 2384 of 2785 producers undeclared, 1887 witnesses carry no anchor
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-12-15T13:00:00Z
+updated_at: 2026-12-15T20:30:20Z
 parent: qou-5vkl
 ---
 
@@ -309,3 +308,10 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 round-2 reconcile (milestone drain, thread "Drain the stability backlog chores")
 
 Category: witness/producer hygiene. Verdict: open; needs producer re-runs or witness work. Checked against origin/main and the merged/closed state of every PR this bean names; no merged PR after this bean's last update settles it. Not re-measured beyond that. Ledger: /mnt/project-files/milestone-drain-2026-12-15/batch-stability-specz-gist-work/reconcile.tsv.
+
+
+## 2026-12-15 (thread Reconcile the compute and accuracy backlog)
+- Ratchet: computations/audits/q0_declared_producer_ratchet.py with baseline computations/q0-undeclared-producers-baseline.json, in PR #15039. It is the strict compute-qa gate q0-declared-producer (post-merge QA). Re-measured on main: 4347 witness-writing producers; 1784 declared via the manifest, 672 self-stamping, 1891 undeclared.
+- First drain, PR #15043 (stacked on #15039): regenerated q0_anchor_manifest.json from the committed witnesses' own q0, adding 383 proton stems (+ hadron_knot_table muon, a retired producer, and 1 ambiguous). The baseline drains to 1674. No live value moves; q0_anchor_consistency_audit output is identical.
+- Next: per-directory batches for the 1674. Mostly producer-side 'independent' stamps, decided by reading each producer (no guessing). Biggest directories: computations/ (top level), probes/, qbeta/, deltalambda/.
+- Note: #15014 (port cap) and #15015 (averaged strong readout) self-stamp 12 more. Run --update after they merge.
