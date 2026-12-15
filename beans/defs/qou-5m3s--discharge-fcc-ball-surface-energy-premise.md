@@ -10,7 +10,7 @@ tags:
     - coulomb
     - number-theory
 created_at: 2026-12-15T20:30:00Z
-updated_at: 2026-12-15T20:30:00Z
+updated_at: 2026-12-15T21:40:00Z
 ---
 
 Tracks the one premise of fccBall_madelung (QOU/Transcendental/FccMadelung/MadelungAssembly.lean,
@@ -26,6 +26,12 @@ Plan (real space, no cusp forms):
 2. Near/far split of the kernel at D = eps R: near part <= C D ||h||_2^2; far kernel smooth.
 3. Smooth angular partition at scale theta; patch multipoles: charges o(R^2) from step 1, dipoles O(R^2 L log R).
 Expected true size O(R^2 log R) (Jarnik-type); the explicit rate follows the rate of step 1.
+
+Progress 2026-12-15 (PR #15066, owner card 21:09Z "PR now, discharge as follow-up"):
+- Proved and in the PR: near_energy (SurfaceNearField), far_field (SurfaceFarField).
+- Remaining: patch charges Q_j = o(R^2), i.e. a weighted FCC ball count. Scratch (compiles, not in the PR):
+  row_P2_bv, full_row_w, stepA_w in project files fcc-5M3-2026-12-15/lean/discharge/ (SAw.lean, built by mkSA.py).
+  Design notes and the obstacle (weighted Steps B/C) in fcc-5M3-2026-12-15/plan.md.
 
 ## Done when
 FccBallSurfaceEnergySmall is an instance proved in Lean, sorry-free, standard axioms, so fccBall_madelung is unconditional.
