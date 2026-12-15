@@ -346,6 +346,17 @@ def _sig_digits(s: str) -> int:
     return len(mantissa.replace(".", "").lstrip("0"))
 
 
+def _exact_integral_pair(v: float, c: str) -> bool:
+    """`v` is an integral double and `c` spells exactly that integer."""
+    if not (v == v and abs(v) < 2 ** 53 and v.is_integer()):
+        return False
+    try:
+        from fractions import Fraction
+        return Fraction(c) == Fraction(int(v))
+    except (ValueError, ZeroDivisionError):
+        return False
+
+
 def _is_full_precision_shadow(value, companion) -> bool:
     """Is `companion` a `*_str` carrying MORE precision than `value`?
 
@@ -419,6 +430,12 @@ def _is_full_precision_shadow(value, companion) -> bool:
                 continue
             if not (isinstance(v, float) and isinstance(c, str)):
                 return False
+            if _exact_integral_pair(v, c):
+                # An integral double beside a companion naming that very
+                # integer ("0.0", "1") is exact: a double holds it with no
+                # loss, so there are no missing digits to shadow.
+                floats += 1
+                continue
             if not (_sig_digits(c) > _F64_SIG_DIGITS and _agrees(v, c)):
                 return False
             floats += 1

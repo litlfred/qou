@@ -1,5 +1,12 @@
 """³He proton pair-knot composite — LP-dual + def:coulomb-charge probe.
 
+⚠ STALE FIGURE (note 2026-12-15, bean qou-f7af follow-up): every "31%" below
+is the 2026-08 coverage on the grouped nucleon word σ₀³σ₁⁻³.  On the ruled
+confinement core β_Bor = (σ₀σ₁⁻¹)³ (owner ruling 2026-09-05; upstream refresh
+db484518e0, 2026-11-27) charge-coulomb-tn3he-derived covers 5.91%, below this
+probe's 10% floor, so `magnitude_open_partial_not_closed` now FAILS.  The
+assertion note and the verdict print the measured value.
+
 The #2467 fix direction for the inverted A=3 mirror ordering was "an LP-dual
 pair-knot composite for the proton near-pole pair + an explicit Z(Z−1) Coulomb
 term". The Coulomb half is ALREADY derived (def:coulomb-charge, Q_pp=+1, ratio
@@ -68,7 +75,9 @@ for _p in (str(_COMP), str(_COMP / "substrate"),
         sys.path.insert(0, _p)
 
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
-from pyhecke.gram import NF_NAMES, TR_M, gram_matrix  # noqa: E402
+from pyhecke.gram import (  # noqa: E402
+    NF_NAMES, gram_matrix_mp_strings, tr_m_mp_strings,
+)
 from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
 # Path bridge: keeps flat-namespace imports working from this cluster
@@ -89,6 +98,16 @@ set_compute_dps()
 SELF_CONJUGATE = (False, False, False, True, True, False)
 
 
+def _dual_strs(res) -> dict:
+    """The solver's full-precision companions that are present."""
+    out = {}
+    for k in ("y0_star", "y_star", "primal_obj", "dual_obj", "duality_gap"):
+        v = getattr(res, f"{k}_str", None)
+        if v is not None:
+            out[f"{k}_str"] = list(v) if isinstance(v, (list, tuple)) else v
+    return out
+
+
 def _load_json(name: str) -> dict:
     return json.loads((_COMP / name).read_text(encoding="utf-8"))
 
@@ -100,8 +119,10 @@ def main() -> int:
 
     # ── PART 1: canonical H_3 operator-selection LP-dual (proton) ──────────
     n_target = mp.mpf(_load_json("chi-proton-h3-at-q0-50dps.witness.json")["tr_M_at_q0"])
-    t = np.asarray([float(x) for x in TR_M], dtype=float)
-    G = np.asarray(gram_matrix(), dtype=float)
+    # Decimal-string inputs (45 digits at q0) so the clarabel-MPFR solver
+    # never sees a double (bean qou-f7af).
+    t = tr_m_mp_strings()
+    G = gram_matrix_mp_strings()
     # Pin clarabel-MPFR (50 dps). This was `backend="scipy"`, pinned for
     # byte-determinism. Measured 2026-08-23: clarabel-MPFR is byte-deterministic
     # too (6 identical solves, 1 output hash), so that reason never distinguished
@@ -109,7 +130,7 @@ def main() -> int:
     # the Rust binary happened to be built; pinning `clarabel` answers it, and
     # QOU_REQUIRE_CLARABEL=1 makes a missing binary an error rather than a
     # changed answer. Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, G, float(n_target), backend="clarabel")
+    res = solve_operator_selection_lp(t, G, mp.nstr(n_target, 50), backend="clarabel")
     y_star = list(res.y_star)
     chi_y = sum(y for y, sc in zip(y_star, SELF_CONJUGATE) if not sc)
     sc_y = sum(y for y, sc in zip(y_star, SELF_CONJUGATE) if sc)
@@ -178,8 +199,9 @@ def main() -> int:
     print()
     print("VERDICT: the pair-knot composite is the RIGHT OBJECT (removes the "
           "spurious per-generator over-count; carries def:coulomb-charge Q_pp=+1, "
-          "correct sign) but its magnitude is the known-OPEN invariant (31% "
-          "covered; residual forbidden-to-fit). A DIRECT LP-dual is "
+          "correct sign) but its magnitude is the known-OPEN invariant "
+          f"({mp.nstr(frac_covered * 100, 3)}% covered; residual forbidden-to-fit). "
+          "A DIRECT LP-dual is "
           "degenerate/intractable — the invariant must come analytically "
           "(C_λ·S_λ, audit §7d). Scopes the open item; does not close it. No fit.")
 
@@ -204,8 +226,9 @@ def main() -> int:
         {"name": "magnitude_open_partial_not_closed",
          "computed": 1 if (mp.mpf("0.1") < frac_covered < mp.mpf("1.0")) else 0,
          "expected": 1, "tolerance": 0,
-         "note": "31% covered — right order, partial, residual is the open "
-                 "(forbidden-to-fit) brane-pairing invariant"},
+         "note": (f"{mp.nstr(frac_covered * 100, 3)}% covered (needs 10-100%); "
+                  "was 31% on the pre-2026-09-05 grouped word. Residual is "
+                  "the open (forbidden-to-fit) brane-pairing invariant")},
     ]
     all_passed = all(a["computed"] == a["expected"] for a in assertions)
 
@@ -263,9 +286,13 @@ def main() -> int:
         "primal_obj": res.primal_obj,
         "dual_obj": res.dual_obj,
         "duality_gap": res.duality_gap,
+        # The solver's 50-digit decimals beside each f64 (bean qou-f7af).
+        **_dual_strs(res),
         "data": {
             "lp_proton": {
                 "y0_star": res.y0_star, "y_star": y_star,
+                **{k: v for k, v in _dual_strs(res).items()
+                   if k in ("y0_star_str", "y_star_str")},
                 "active_set": list(res.active_set),
                 "self_conjugate_y_sum": sc_y, "chirality_y_sum": chi_y,
                 "feasible": res.feasible, "degenerate": lp_degenerate,
