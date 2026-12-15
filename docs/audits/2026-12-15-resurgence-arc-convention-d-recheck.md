@@ -131,9 +131,17 @@ re-check: in the D frame the c_k are the rungs of a rational function and carry 
 
 ## Literature
 
-* J. Écalle, *Les fonctions résurgentes* (1981–85), and D. Sauzin, *Introduction to 1-summability and
-  resurgence*, arXiv:1405.0356: a convergent series has an entire Borel transform, so it is trivially
-  1-summable and every alien derivative of it vanishes.
+* D. Sauzin, *Introduction to 1-summability and resurgence*, arXiv:1405.0356v1 (`sauzin2014`; library
+  entry [`arxiv-1405.0356v1`](../../library/arxiv-1405.0356v1/manifest.jsonld)). Two statements carry point 1,
+  checked against the text on 2026-12-15:
+  - **Lemma 4.2** ([section 4](../../library/arxiv-1405.0356v1/sections/sec-004-4-the-formal-borel-transform-and-the-space-of-1.md)):
+    a formal series `φ̃ ∈ z⁻¹ℂ[[z⁻¹]]` is convergent if and only if its formal Borel transform has infinite
+    radius of convergence and is an entire function of bounded exponential type.
+  - **Remark 27.2** ([section 27](../../library/arxiv-1405.0356v1/sections/sec-033-27-simple--resurgent-functions-and-alien-operato.md)):
+    the intersection of the kernels of all the alien operators `A^{γ,ξ}_ω` is `ℂδ ⊕ O(ℂ)`, so
+    `B⁻¹φ ∈ ℂ{z⁻¹}` implies `A^{γ,ξ}_ω φ = 0`. The alien derivations `Δ_ω` are combinations of these
+    operators (§28), so they vanish on convergent series too.
+  J. Écalle, *Les fonctions résurgentes* (1981–85), is the original source.
 * J.-P. Ramis, J. Sauloy, C. Zhang, *Local analytic classification of q-difference equations*,
   Astérisque 355 (2013): the q-Borel side, relevant only to the C1 operator here.
 * S. Garoufalidis, J. Gu, M. Mariño, *The resurgent structure of quantum knot invariants*,
