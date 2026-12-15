@@ -9,7 +9,7 @@ $$
   A \;=\; A^{(W)} \;\oplus\; A^{(B)} \;\oplus\; A^{(H)} \;\oplus\; A^{(\rm matter)},
 $$
 
-with $A^{(W)}$ the adjoint $(1, 0)$, $A^{(B)}$ the trivial $(0, 0)$ and $A^{(H)}$ the doublet $(\tfrac12, \tfrac12)$. The $W^+$ and $W^-$ are the $T^{+}$ and $T^{-}$ weight lines of $A^{(W)}$, and $W^3$ is its $T^3 = 0$ line. The photon and the $Z$ are **not** $G$-isotypic: they are the two orthogonal mixtures of the $W^3$ line and $A^{(B)}$, $\gamma = \sin\theta_W\,W^3 + \cos\theta_W\,B$ and $Z = \cos\theta_W\,W^3 - \sin\theta_W\,B$, and become separate only after the Higgs vacuum of (G-3) breaks $G$ to $\mathrm{U}(1)_{\rm em}$. See [Table 1](#tbl:g-action-on-aether-table1-data).
+with $A^{(W)}$ the adjoint $(1, 0)$, $A^{(B)}$ the trivial $(0, 0)$ and $A^{(H)}$ the doublet $(\tfrac12, \tfrac12)$. The $W^+$ and $W^-$ are the $T^{+}$ and $T^{-}$ weight lines of $A^{(W)}$, and $W^3$ is its $T^3 = 0$ line. The photon and the $Z$ are **not** $G$-isotypic: they are the two orthogonal mixtures of the $W^3$ line and $A^{(B)}$, $\gamma = \sin\theta_W\,W^3 + \cos\theta_W\,B$ and $Z = \cos\theta_W\,W^3 - \sin\theta_W\,B$, and become separate only after the Higgs vacuum of (G-3) breaks $G$ to $\mathrm{U}(1)_{\rm em}$. Below, $A^{(W^\pm)}$ and $A^{(Z)}$ denote these lines (the $W^\pm$ lines of $A^{(W)}$ and the $Z$ line of $A^{(W)} \oplus A^{(B)}$); they are subspaces, not $G$-submodules. See [Table 1](#tbl:g-action-on-aether-table1-data).
 
 **Constraint (G-2) — Per-host $q$-dimension assignment.**
 The categorical $q$-dimension of each component is determined by its torus-link host:
