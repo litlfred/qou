@@ -30,6 +30,7 @@
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import QOU.StandardModel.PhotonModeLatticeTrace
 
 namespace QOU.StandardModel.PhotonModeNorm
 
@@ -143,5 +144,25 @@ theorem bethe_prefactor_assembly (α π ω e2 T N ρ : R)
   apply hreg
   simp only
   linear_combination h
+
+/-- **The prefactor on a cubic mode shell.** Let `avg` be an additive, `R`-homogeneous average
+over the modes `S` of a cubic shell, `J` the mode weight and `p i` the diagonal of a rank-two
+polarisation sum, with `avg (J · p i)` the same on every axis (the hypotheses of
+`PhotonModeLatticeTrace.three_avg_zz`). Put `Z = avg (J · p 2)` (the density the `z`-dipole sees)
+and suppose the scalar density `avg J` satisfies `2π² avg J = ω²`. With `e² = 4πα` and the mode
+norm `2ωN = 1`, the cleared prefactor identity `4πω (3π e² Z N − 2αω) = 0` holds: the `2/3` is no
+longer a hypothesis but the trace theorem. -/
+theorem bethe_prefactor_of_cubic_shell {S : Type*} (α π ω e2 N : R) (avg : (S → R) → R)
+    (hadd : ∀ f g, avg (f + g) = avg f + avg g)
+    (hscal : ∀ (c : R) f, avg (fun s => c * f s) = c * avg f)
+    (J : S → R) (p : Fin 3 → S → R)
+    (htr : ∀ s, p 0 s + p 1 s + p 2 s = 2)
+    (hsym : ∀ i j : Fin 3, avg (fun s => J s * p i s) = avg (fun s => J s * p j s))
+    (he : e2 = 4 * π * α) (hN : 2 * ω * N = 1) (hρ : 2 * π ^ 2 * avg J = ω ^ 2) :
+    4 * π * ω * (3 * π * (e2 * avg (fun s => J s * p 2 s) * N) - 2 * α * ω) = 0 := by
+  have hZ := QOU.StandardModel.PhotonModeLatticeTrace.three_avg_zz avg hadd hscal J p htr hsym
+  subst he
+  linear_combination (16 * π ^ 3 * α * ω * N) * hZ + (16 * π * α * ω * N) * hρ
+    + (8 * π * α * ω ^ 2) * hN
 
 end QOU.StandardModel.PhotonModeNorm

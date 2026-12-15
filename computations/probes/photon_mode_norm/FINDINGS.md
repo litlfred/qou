@@ -18,8 +18,12 @@ Preregistration `PREREGISTRATION.md` (commit before any code). Probe `photon_mod
 ## Lean (sorry-free; axioms propext, Classical.choice, Quot.sound)
 - `QOU/StandardModel/PhotonModeNorm.lean` (ring-first: any R-algebra, no order, no root, no q):
   `ladder_comm`, `four_omega_sq_vacuum_variance`, `two_omega_vacuum_variance`,
-  `four_vacuum_momentum_variance`, `four_vacuum_energy`, `bethe_prefactor_assembly(_cleared)`.
+  `four_vacuum_momentum_variance`, `four_vacuum_energy`, `bethe_prefactor_assembly(_cleared)`,
+  `bethe_prefactor_of_cubic_shell` (the 2/3 from `three_avg_zz`, PR 14420, now on main).
 - `QOU/Transcendental/StandardModel/PhotonModeDensityHeat.lean`: `heat_transform_mode_density` (P5).
+- `QOU/Transcendental/StandardModel/PhotonModeDensityLatticeCLT.lean`:
+  `lattice_return_matches_mode_density`, t^{3/2} (K_{Z^3}(t;0,0) - heat transform of rho) -> 0, from
+  `tendsto_lattice_local_clt` (PR 14465, now on main).
 - `QOU/Transcendental/StandardModel/PhotonBethePrefactorBridge.lean`: `bethe_prefactor_of_bridge`,
   over C: vacuum + [Q, P] = i + 3T = 2 + 2 pi^2 rho = omega^2 give 3 pi (4 pi alpha) T rho <Q^2> = 2 alpha omega.
 
@@ -27,6 +31,8 @@ Preregistration `PREREGISTRATION.md` (commit before any code). Probe `photon_mod
 Of the four claims in the PR 14420 FINDINGS: claim 3 (the 1/(2 omega)) is proved here, claim 4 (the
 2/3) is `three_avg_zz` on PR 14420. Claims 1 and 2 (the modes are the characters of Z^3 with the
 Laplacian dispersion, so the density at small omega is omega^2/(2 pi^2)) enter only as the named
-premise `hρ`. Its heat transform matches PR 14465's (4 pi t)^{-3/2}; the converse is the Karamata
+premise `hρ`. Its heat transform is the leading term of the Z^3 return kernel (proved); the converse is the Karamata
 Tauberian step, and the identification of the modes is the conjecture of bean `qou-joo1`. Neither
 is proved. Nothing wired; no paper block changes; no measured value.
+
+Proposition block `prop:photon-mode-norm` (brings-surface, photon section), owner card 2026-12-15.

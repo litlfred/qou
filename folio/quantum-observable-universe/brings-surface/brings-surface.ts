@@ -194,6 +194,7 @@ export default chapter({
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
         "rem-photon-filtration-depth-upper-bound",
+        "photon-mode-norm",
       ],
     }),
     section({

@@ -3706,6 +3706,7 @@ import QOU.Transcendental.StandardModel.OneLoopEdgeLattice
 import QOU.Transcendental.StandardModel.PhotonBethePrefactorBridge
 import QOU.Transcendental.StandardModel.PhotonDiscussionChecks
 import QOU.Transcendental.StandardModel.PhotonModeDensityHeat
+import QOU.Transcendental.StandardModel.PhotonModeDensityLatticeCLT
 import QOU.Transcendental.StandardModel.QCDTwoLoopExactIntegralReal
 import QOU.Transcendental.StandardModel.QuaternionicElectroweakReal
 import QOU.Transcendental.StandardModel.QuaternionicSpectralResolventsReal
