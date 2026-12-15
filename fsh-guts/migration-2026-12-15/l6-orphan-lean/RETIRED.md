@@ -1,0 +1,13 @@
+# Retired to the Recycle Bin: migration-2026-12-15/l6-orphan-lean
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-15 | `folio/quantum-observable-universe/braids-and-knots/chi-std-pernucleon-closed-form.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/braids-and-knots/frobenius-antipode-lean-stub.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/braids-and-knots/pentagon-uv-commutation-woronowicz.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/braids-and-knots/scratch.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/molecular-construction/aufbau-open-strand-perron.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/quantum-observable-universes/categorical-irreducible-proof.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
+| 2026-12-15 | `folio/quantum-observable-universe/quantum-universes/topological-mass-formula.lean` | d53b08bfae | L6: block-folder Lean file with no block (scratch, stub, unfinished with sorry, a note-only twin of the block's own sibling, or an older copy of a block that moved chapters) | Attach 4, recycle 5, keep 4 | kept |
