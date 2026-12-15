@@ -8,7 +8,7 @@ tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T13:06:34Z
+updated_at: 2026-12-15T13:16:10Z
 parent: qou-swrm
 ---
 
@@ -210,3 +210,10 @@ Reconcile is done (139 notes). PR #14630 (precision-gates reds) is with the stew
 
 ## 2026-12-15 — compute-binding, manager option A on both cards, then chores
 Bond: 7 scrapped with notes (19jc, c6gx, 5d6k, q7ga, 8r6b, 4g4a, kj4v), 8 re-scoped. ConvC: re-measured on main (18 actionable producer sites, 51 C-sqrtvar, 1+1 witnesses; unchanged from 2026-12-14); ju05 and 46ab folded into qou-wgta, 18 noted. Chores: gl58 → PR #14644; rj7d re-measured (729 fields/116 witnesses), owner call; f7af re-measured (254 fields/19 witnesses); ontj completed (no production compute uses the bad split) + PR #14675; zrbv noted (Lean infra); d2yx → PR #14696. All PRs with the steward.
+
+## 2026-12-15 13:15Z progress (thread "Update ACCURACY with all conditionals and rebuild", batch accuracy-witness)
+- PR #14665 δλ self-stale re-runs (kfeg: full-variance now FAILS its FR-lowers-variance assertion, owner finding; 1fhe reproduces).
+- PR #14686 ACCURACY.md regen after train 191 (hash cells only).
+- Card M (owner tap 13:02Z, all three): PR #14702 bf19 bar-odd wording + ruling row; PR #14712 9bei he_nu premise; v4ux nl84 HELD, card premise was wrong, follow-up card posted.
+- PR #14714 coherent-collapse q0 re-pin (stale-q₀ group). term5_aK_audit and qbeta_h4_route_a_gate_probe exceed 20 min; six_term blocked on qou-imkb.
+- Orphan stale-q₀ witnesses: readers check finds live code readers for several; not retiring blindly.
