@@ -23,3 +23,8 @@ Owner hard rule: no math or physics content is changed. Done-when must include t
 ## 2026-12-15 — owner card M re-check (batch D)
 
 Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Not a plain move: live readers main.tex (240 code references), references.bib (26), glossary.json (7). The story's own precondition (106 proof-object labels and 23 glossary terms resolve in folio/ or are listed for the owner) must pass first. Left for a scoped PR.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

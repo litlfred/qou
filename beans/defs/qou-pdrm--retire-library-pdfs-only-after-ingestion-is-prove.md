@@ -118,3 +118,8 @@ They are listed and left in place, not pruned or moved.
 
 Still held, untouched: `9511222v1`, `arxiv-1202.0067v3`, `arxiv-2408.04921v2`,
 `1-s2-0-0097316595900136-main`. Each loses a real heading, or changes doc_id.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

@@ -165,3 +165,8 @@ primary for the whole route-2 arc, is genuinely OCR-destroyed (established by
 direct inspection of its garbled mathematics, not by this statistic); the
 documented tier-4 discriminator cannot see it; and PR #7315's
 `greppable: yes` was wrong.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

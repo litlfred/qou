@@ -13,3 +13,8 @@ parent: qou-u3jb
 ---
 
 Prove conj:categorical-irreducible (block categorical-irreducible). The current Lean QOU.categorical_irreducible assumes HasCategoricalIrreducibility (form_indistinguishes and Mono of Ad -> A -> 1), which fails in Rep(SU(2)), so it is vacuous in the intended model. Repair: over a preadditive (abelian) C with [Simple (unit)] [Simple Ad] and h : IsEmpty (Ad ≅ unit), conclude ∀ f : unit ⟶ Ad, f = 0 via Mathlib's Schur lemma (isIso_of_hom_simple); drop HasCategoricalIrreducibility; then restate the block as a lemma with that lean.ref. The hypothesis that Ad(A) is the simple spin-1 object stays an input from the SU(2) emergence theorem.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

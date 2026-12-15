@@ -29,3 +29,8 @@ Session: https://claude.ai/code/session_01Qmmkt7b8yRZEmMY5Qwa33W. Checked agains
 ## 2026-12-15 — owner card M re-check (batch D)
 
 Owner tapped "Move files, keep :val, re-scope rest" (2026-12-15). Blocked on the platform: cat-harness-tools pipeline/script-walker.ts:112 and script-sweep.ts still write <dir>/script-qa/<base>.script-qa.json beside each script, so files moved off main would be recreated by the next sweep. Needs script-sweep to write test/results/script-qa first (platform change). Contents: 1,240 files, 1,234 script-derived, 1 agent entry. Only reader-writer in qou: computations/audits/silent_self_check_audit.py --write-sidecars.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

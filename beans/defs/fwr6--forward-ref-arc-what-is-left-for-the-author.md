@@ -174,3 +174,8 @@ Remaining in this bean, all still author decisions: item 1 (the 49-block chain),
 item 3 (the section title), item 4 (two duplications), item 5's third defect (the
 duplicated E0 derivation), and item 6 (the completeness pass, which is agent-doable
 but much larger than this arc).
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: tooling/migration. Verdict: open; platform migration or owner-gated architecture; nothing on main settles it. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

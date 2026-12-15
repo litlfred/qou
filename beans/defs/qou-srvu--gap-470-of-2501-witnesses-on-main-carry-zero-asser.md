@@ -216,3 +216,8 @@ The ratchet `computations/audits/vacuous_green_witness_audit.py` was in no gate 
 ## 2026-12-15 — guard merged, drain waits
 
 PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now runs from scripts/precision-gates.sh. Draining the remaining witnesses moves numbers, so it waits for the ACCURACY rebuild (card W, option A). Released back to todo.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: 362 live witnesses (outside fsh-guts) have an empty assertions list and allPassed=true; it was 470. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

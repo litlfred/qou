@@ -19,3 +19,8 @@ parent: qou-s028
 
 ## 2026-12-13 - reopened (Rule 13a)
 Status was completed, but the entry of 2026-11-28 itself says it was kept in-progress until BringZeroModeScaleIdentification (N_v = v_weak/m_p, the single remaining premise) is discharged, and the 2026-11-28 audit says it stays conditional (a physical coupling law, not an identity of complex analysis). A bean whose subject is an open premise is not closed (owner directive 2026-09-06). Reopened to todo by the kaon-selection thread. Literature not opened: arxiv.org is blocked in this session; no derivation attempted.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

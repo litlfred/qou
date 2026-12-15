@@ -25,3 +25,8 @@ The witness was added at `computations/_deprecated/beta-decay-energy-scale.witne
 
 ## Done when
 `python3 computations/q_beta_predicted.py` runs on main, or the readers are retired with a note.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: `python3 computations/q_beta_predicted.py` still fails with FileNotFoundError on computations/beta-decay-energy-scale.witness.json. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

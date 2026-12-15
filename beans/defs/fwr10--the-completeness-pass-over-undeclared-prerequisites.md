@@ -88,3 +88,8 @@ concentrated exactly where `prn1` predicted it would be.
 2. Re-read the four blocks above **without** the parity argument, checking the
    family's history first.
 3. Only then apply. `prn1`'s restoration is the larger, separate question.
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: exposition. Verdict: open; card E (prose changes are owner-gated). Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

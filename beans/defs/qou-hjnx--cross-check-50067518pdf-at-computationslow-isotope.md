@@ -52,3 +52,8 @@ The comparison was not run, because its input is superseded.
 - The deuteron value (2.2488 MeV) is on the same superseded bond letter, so the second use (lattice deuteron reference) waits too.
 - What is ready for the redo: the Tjon band sits in [klein-fewbody] sections sec-030 (The Tjon band in nuclear lattice EFT), sec-034 (results) and sec-041 (The Tjon band).
 - Unblocks when: a gamma-gamma-selected word per nucleus is ruled (#7876; candidate V = s0 s1^-1 in PR #7741 is not ruled). Then recompute 3H and 4He on it and compare with the band, keeping the caveat in the body (the band comes from tuning an EFT interaction; a miss is the informative outcome).
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.

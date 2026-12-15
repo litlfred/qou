@@ -5131,3 +5131,8 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## Drain note 2026-12-15
 
 A 201-item content ledger; every fix is a content change, so it needs the owner. Left as is. (thread "Draw the nine paper figures".)
+
+
+## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
+
+Category: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
