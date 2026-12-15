@@ -248,3 +248,4 @@ posted (rec. exact probe of arm_4's half-space surface energy first; #14626 alre
 
 - 2026-12-15 14:30Z thread "Port the Hecke tower and Markov functional" (qou-img9 step 5): PR #14792 (issue #14774), head cae188b5c45c, with the steward. Markov trace, rules (2)–(5) and the knot factor carried to C (SchurWeyl.Hecke) along carrierEquiv; lean.ref of prop:markov-trace-hecke-functional and conj:knot-factor-frobenius-pairing repointed. No text changes. Gates: lean-direct clean, ratchet clean, KG PASS. Open for the owner: restating the generic-h tower rules on the C colimit would be a statement change (h = q − q⁻¹).
 - 2026-12-15 18:00Z: qou-6fz0 → PR #14800 (Clebsch–Gordan for SU(2) exact, all spins, Sym²/Λ² parity), stacked on #14789.
+- 2026-12-15 Hecke core: #14784 head 3521a7736 (adds Gram form + radical); step 2 ring-first → PR #14809 (issue #14808), both with merge steward. Next: HW_λ ≅ Murphy cell module, then Schur–Weyl, Wenzl.

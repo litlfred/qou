@@ -296,3 +296,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 2026-12-15 thread "Build Hecke cell modules through Wenzl": plan §7 step 1 done on PR #14784 (issue #14782). BraidKnotOctonion/MurphyCellular.lean: cellular rule (Mathas 3.20) left and right, H^{>λ} = span of Murphy basis vectors above λ, cell module S^λ ⊂ H/H^{>λ} with a K-basis indexed by standard tableaux; MurphyCellularCanonical.lean transports the rule and ideal to A and C. Ring-first, no new axioms, ratchet clean, KG PASS. Next: highest weight, Schur–Weyl, Wenzl.
+
+2026-12-15 thread "Build Hecke cell modules through Wenzl": step 1 extended on PR #14784 (head 3521a7736) with MurphyCellularGram.lean (Gram form symmetric and invariant, radical an H-submodule). Step 2 ring-first on PR #14809 (issue #14808): QuantumGLWeightsRing.lean, Jimbo action of C over any ring on Module.End, V = ⊕ V_μ, weight preservation, HW spaces H-stable; one declared matrix-use admit (2). dim HW = f^λ and HW ≅ S^λ already on main at field level.
