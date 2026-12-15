@@ -8,7 +8,7 @@ priority: critical
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:32Z
-updated_at: 2026-12-13T12:23:32Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,7 @@ Restate the class so that it is consistent at q != 1 (or prove the q = 1 obstruc
 
 ## Source
 PR 14055 §3b alpha_s, G1, G15. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Still open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements).

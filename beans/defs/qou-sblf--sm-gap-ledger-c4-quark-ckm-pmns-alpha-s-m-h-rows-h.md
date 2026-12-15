@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:38Z
-updated_at: 2026-12-13T12:23:38Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,7 @@ Name the conjecture behind each row (or relabel "not stated as a conjecture") an
 
 ## Source
 PR 14055 §3b.4, §7 C4. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Still inconsistent on main: intro-sm-26-parameters.md row 24 calls m_mu derived (hook equipartition discharge) while ACCURACY.md rows 18-19 and 134 score it Conditional on conj:muon-lepton-relation; quark rows name no conjecture. Needs the owner's wording; on the label-consistency theme card in sm-closure-cards/.

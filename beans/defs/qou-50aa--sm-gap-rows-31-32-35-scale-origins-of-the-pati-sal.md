@@ -8,7 +8,7 @@ priority: low
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:49Z
-updated_at: 2026-12-13T12:23:49Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,7 @@ unowned
 
 ## Source
 PR 14055 §4 rows 31, 32, 35. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.

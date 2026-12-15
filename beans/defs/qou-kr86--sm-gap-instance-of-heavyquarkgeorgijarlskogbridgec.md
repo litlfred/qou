@@ -8,7 +8,7 @@ priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:34Z
-updated_at: 2026-12-13T12:23:34Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,7 @@ Derive c10 and the Clebsch from the Lambda^even K^5 content; state the conjectur
 
 ## Source
 PR 14055 §3b; PR 14071 F11. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Still open on main: the class has no derived instance (only a consistency witness at chosen values, where one exists). Owner-gated math; grouped on theme card 'sm-closure-cards/' (free SM factors / class restatements).

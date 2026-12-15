@@ -2,13 +2,13 @@
 # qou-qaq2
 $schema: bean/1.0.0
 title: 'SM gap (ledger C2/E9): eightfold intro row still shows odd windings {3,5,7}; N5 is the even ladder T(2,2g)'
-status: todo
+status: completed
 type: task
 priority: low
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:38Z
-updated_at: 2026-12-13T12:23:38Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,7 @@ Docs fix after checking the chapter body. Derived only with compiled, sorry-free
 
 ## Source
 PR 14055 §7 C2, G19. Epic qou-4iop, milestone qou-htfv.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Done on main. intro-eightfold-status.md row 'Three generations' now states that the odd windings {3,5,7} are superseded as the generation assignment by the even lepton ladder T(2,2g) (N5). The table and N5 agree. Completed.

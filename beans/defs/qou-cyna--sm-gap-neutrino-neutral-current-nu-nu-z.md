@@ -9,7 +9,7 @@ tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:44Z
-updated_at: 2026-12-13T12:56:44Z
+updated_at: 2026-12-15T12:30:00Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -31,3 +31,7 @@ unowned
 PR 14062 §1d. Epic qou-4iop, milestone qou-htfv.
 
 2026-12-13 (gauge self-coupling thread, #14090): waits on the Z vertex word (qou-faa1). Found: WWZ vanishes for a single-pair Z; the chirality sandwich gives a nonzero one. For 4b84: V is not parallel to the s0 Cartan, which looks like gamma-Z mixing; not computed further.
+
+
+## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
+Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.
