@@ -263,6 +263,7 @@ import HeckeTemperleyLieb.HeckeToTemperleyLieb
 import HeckeTemperleyLieb.HeckeTowerBasicConstruction
 import HeckeTemperleyLieb.HeckeTowerBasicConstructionInstances
 import HeckeTemperleyLieb.HeckeWedderburn3
+import HeckeTemperleyLieb.HeckeWedderburn3Ring
 import HeckeTemperleyLieb.HeckeWedderburnData3
 import HeckeTemperleyLieb.HnMarkovTrace
 import HeckeTemperleyLieb.HoefsmitBBarParity
@@ -585,6 +586,7 @@ import QOU.BraidsAndKnots.HabiroAdicCutAndHahnTransseriesError
 import QOU.BraidsAndKnots.HabiroJetGsFiltrationBridge
 import QOU.BraidsAndKnots.HeckeAlgebra
 import QOU.BraidsAndKnots.HeckeAnyonicSubstrate
+import QOU.BraidsAndKnots.HeckeCanonicalTypeABridge
 import QOU.BraidsAndKnots.HeckeInfinitePresentationsEquiv
 import QOU.BraidsAndKnots.HeckeKZGauge
 import QOU.BraidsAndKnots.HeckeWeightSpaceSymmetry
@@ -1935,6 +1937,7 @@ import QOU.Nuclear.BirkhoffAmplitudeWellPosed
 import QOU.Nuclear.BirkhoffBarOddPythagorasBridge
 import QOU.Nuclear.BlockSimilarityInvariants
 import QOU.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Nuclear.FCCMissingBondStiffness
 import QOU.Nuclear.BondCountExtensivity
 import QOU.Nuclear.BondH4Additivity
 import QOU.Nuclear.BondLetterPositiveBasisNoGo
@@ -3506,6 +3509,7 @@ import QOU.Transcendental.Nuclear.BarEvenJetArchimedean
 import QOU.Transcendental.Nuclear.BarOddLadderShape
 import QOU.Transcendental.Nuclear.BetaVertexBudget
 import QOU.Transcendental.Nuclear.BohrWheelerSpheroidShapeFactors
+import QOU.Transcendental.Nuclear.FCCMissingBondStiffness
 import QOU.Transcendental.Nuclear.BondDecayRates
 import QOU.Transcendental.Nuclear.BondScaleUniversality
 import QOU.Transcendental.Nuclear.BondWordOptionsReal

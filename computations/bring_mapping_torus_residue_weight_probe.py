@@ -101,6 +101,14 @@ not a validated result).  Run:  python3 bring_mapping_torus_residue_weight_probe
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import json
 import sys
 from pathlib import Path
@@ -233,8 +241,8 @@ def main() -> int:
     print("      (the family the 100-dps 54-basis PSLQ already excluded).")
     print()
 
-    alpha = 1 / mpf("137.035999084")
-    codata_inv = mpf("137.035999084")
+    alpha = 1 / _ALPHA_EM_INV
+    codata_inv = _ALPHA_EM_INV
     bare = q0 * q_int(9, q0) * q_int(10, q0)
     term_2_3pi = mpf(2) / (3 * pi)
     T_data = codata_inv - bare - term_2_3pi
