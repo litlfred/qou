@@ -10,7 +10,7 @@ import MathlibExt.CategoryTheory.OddDiracCurvature
 /-!
 # QOU.Observations.TwistedCellDirac — a U(1) twist, its curvature, and g = 2
 
-Paper block `prop:twisted-dirac-square-spin-factor`.  Ring-first, no measured value.
+Paper block `prop:dirac-square-spin-factor`.  Ring-first, no measured value.
 
 The categorical Dirac operator takes any connection.  Its coordinate readings so far use the
 uncharged one.  A U(1) twist puts a unit phase on every edge.  This file proves:

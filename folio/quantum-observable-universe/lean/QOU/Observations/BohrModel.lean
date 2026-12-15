@@ -124,7 +124,7 @@ theorem rydberg_formula_cleared (τ κ : K) (h2 : IsUnit (2 : K)) (hτ : IsUnit 
   have hn := bohr_level_cleared τ κ h2 hτ n hnu
   linear_combination (n : K) ^ 2 * hm - (m : K) ^ 2 * hn
 
-/-- **The two scale hypotheses of the Bohr model** (gaps (ii) and (iii) of
+/-- **The two scale hypotheses of the Bohr model** (gaps (3) and (4) of
 `conj:bohr-model-closure`).  `mass`, `hbar`, `c`, `α` are ring elements; nothing numerical.
 `kinetic`: the kinetic coefficient is `τ = ħ²/(2m)`.  `coulomb`: the Coulomb coupling is
 `κ = α ħ c`. -/
@@ -169,15 +169,21 @@ virial balance holds; and the cleared Rydberg formula holds. -/
 theorem bohr_model_statement (τ κ : K) (h2 : IsUnit (2 : K)) (hτ : IsUnit τ) (hκ : IsUnit κ)
     (m n : ℕ) (hn : 1 ≤ n) (hmu : IsUnit (m : K)) (hnu : IsUnit (n : K)) :
     scaleEnergy (τ * ((fourCasimir (n - 1) 0 : K) + 1)) κ (bohrRadius τ κ n) = bohrLevel τ κ n
+      ∧ 4 * τ * (n : K) ^ 2 * bohrLevel τ κ n = -κ ^ 2
       ∧ (n : K) ^ 2 * bohrLevel τ κ n = bohrLevel τ κ 1
+      ∧ κ * bohrRadius τ κ n = 2 * τ * (n : K) ^ 2
       ∧ bohrRadius τ κ n = (n : K) ^ 2 * bohrRadius τ κ 1
-      ∧ 2 * bohrLevel τ κ n = -κ * Ring.inverse (bohrRadius τ κ n)
+      ∧ (2 * (τ * (n : K) ^ 2 * Ring.inverse (bohrRadius τ κ n ^ 2))
+            + -κ * Ring.inverse (bohrRadius τ κ n) = 0
+          ∧ bohrLevel τ κ n = -(τ * (n : K) ^ 2 * Ring.inverse (bohrRadius τ κ n ^ 2))
+          ∧ 2 * bohrLevel τ κ n = -κ * Ring.inverse (bohrRadius τ κ n))
       ∧ 4 * τ * (m : K) ^ 2 * (n : K) ^ 2 * (bohrLevel τ κ m - bohrLevel τ κ n)
           = κ ^ 2 * ((m : K) ^ 2 - (n : K) ^ 2) := by
   have hc : ((fourCasimir (n - 1) 0 : K) + 1) = (n : K) ^ 2 := by
     have := congrArg (Int.cast : ℤ → K) (every_n_occurs n hn); push_cast at this; exact this
-  refine ⟨?_, bohr_level_ladder τ κ h2 hτ n hnu, bohr_radius_scaling τ κ n,
-    (bohr_virial τ κ h2 hτ hκ n hnu).2.2, rydberg_formula_cleared τ κ h2 hτ m n hmu hnu⟩
+  refine ⟨?_, bohr_level_cleared τ κ h2 hτ n hnu, bohr_level_ladder τ κ h2 hτ n hnu,
+    bohr_radius_cleared τ κ hκ n, bohr_radius_scaling τ κ n,
+    bohr_virial τ κ h2 hτ hκ n hnu, rydberg_formula_cleared τ κ h2 hτ m n hmu hnu⟩
   rw [hc]; exact bohr_level τ κ h2 hτ hκ n hnu
 
 end QOU.Observations.BohrModel

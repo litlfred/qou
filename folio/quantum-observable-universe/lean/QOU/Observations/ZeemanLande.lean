@@ -132,7 +132,8 @@ theorem normal_zeeman (u gl : K) : moment2 u gl gl = (gl * (2 * u + 1)) • (1 :
 
 /-- **Statement of `prop:zeeman-lande-spin-half`.**  On the weight block `m = u + 1/2` of
 `V_ℓ ⊗ V_{1/2}` with `β² = (ℓ − u)(ℓ + u + 1)`: the spin-orbit split, the two idempotent
-relations, and the Landé factors of both multiplets. -/
+relations, the Landé factors of both multiplets, their agreement with Landé's formula
+(cleared, `J = 2j`), and the normal Zeeman effect. -/
 theorem zeeman_lande_statement (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
     Qplus ℓ u β * Qminus ℓ u β = 0
       ∧ Qplus ℓ u β * Qplus ℓ u β = (2 * ℓ + 1) • Qplus ℓ u β
@@ -140,8 +141,19 @@ theorem zeeman_lande_statement (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * 
       ∧ Qplus ℓ u β * moment2 u gl gs * Qplus ℓ u β
           = ((2 * u + 1) * (2 * ℓ * gl + gs)) • Qplus ℓ u β
       ∧ Qminus ℓ u β * moment2 u gl gs * Qminus ℓ u β
-          = (-((2 * u + 1) * ((2 * ℓ + 2) * gl - gs))) • Qminus ℓ u β :=
+          = (-((2 * u + 1) * ((2 * ℓ + 2) * gl - gs))) • Qminus ℓ u β
+      ∧ (∀ g : K, (2 * ℓ + 1) * g = 2 * ℓ * gl + gs →
+          2 * ((2 * ℓ + 1) * ((2 * ℓ + 1) + 2)) * g
+            = gl * ((2 * ℓ + 1) * ((2 * ℓ + 1) + 2) + 4 * ℓ * (ℓ + 1) - 3)
+              + gs * ((2 * ℓ + 1) * ((2 * ℓ + 1) + 2) - 4 * ℓ * (ℓ + 1) + 3))
+      ∧ (∀ g : K, (2 * ℓ + 1) * g = (2 * ℓ + 2) * gl - gs →
+          2 * ((2 * ℓ - 1) * ((2 * ℓ - 1) + 2)) * g
+            = gl * ((2 * ℓ - 1) * ((2 * ℓ - 1) + 2) + 4 * ℓ * (ℓ + 1) - 3)
+              + gs * ((2 * ℓ - 1) * ((2 * ℓ - 1) + 2) - 4 * ℓ * (ℓ + 1) + 3))
+      ∧ moment2 u gl gl = (gl * (2 * u + 1)) • (1 : Matrix (Fin 2) (Fin 2) K) :=
   ⟨spinOrbit_split ℓ u β hβ, Qplus_idem ℓ u β hβ, Qminus_idem ℓ u β hβ,
-    lande_plus ℓ u β gl gs hβ, lande_minus ℓ u β gl gs hβ⟩
+    lande_plus ℓ u β gl gs hβ, lande_minus ℓ u β gl gs hβ,
+    fun g hg => lande_formula_plus ℓ gl gs g hg, fun g hg => lande_formula_minus ℓ gl gs g hg,
+    normal_zeeman u gl⟩
 
 end QOU.Observations.ZeemanLande

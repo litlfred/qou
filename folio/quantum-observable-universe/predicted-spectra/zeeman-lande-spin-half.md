@@ -1,4 +1,4 @@
-*Let $K$ be a commutative ring and $\ell, u, \beta, g_\ell, g_s \in K$ with $\beta^2 = (\ell - u)(\ell + u + 1)$. On the weight block of $V_\ell \otimes V_{1/2}$ with magnetic number $m = u + \tfrac12$, spanned by $|m_\ell = u, \uparrow\rangle$ and $|m_\ell = u+1, \downarrow\rangle$, twice the spin–orbit operator and twice the magnetic moment $\mu_z = g_\ell L_z + g_s S_z$ are*
+*Let $K$ be a commutative ring in which $2$ is a unit and $\ell, u, \beta, g_\ell, g_s \in K$ with $\beta^2 = (\ell - u)(\ell + u + 1)$. On the weight block of $V_\ell \otimes V_{1/2}$ with magnetic number $m = u + \tfrac12$, for $-\ell \le u \le \ell - 1$, spanned by $|m_\ell = u, \uparrow\rangle$ and $|m_\ell = u+1, \downarrow\rangle$, twice the spin–orbit operator and twice the magnetic moment $\mu_z = g_\ell L_z + g_s S_z$ are*
 
 $$
   D = 2\,\mathbf{L}\cdot\mathbf{S} = \begin{pmatrix} u & \beta \\ \beta & -(u+1) \end{pmatrix},
@@ -9,7 +9,7 @@ $$
 *Put $Q_+ = D + (\ell + 1)$ and $Q_- = D - \ell$. Then:*
 
 1. ***Spin–orbit split.*** *$Q_+ Q_- = 0$, $Q_+^2 = (2\ell+1) Q_+$ and $Q_-^2 = -(2\ell+1) Q_-$. So $2\mathbf{L}\cdot\mathbf{S}$ takes the values $\ell$ and $-(\ell+1)$, the two multiplets $j = \ell \pm \tfrac12$, and when $2\ell + 1$ is a unit, $Q_+/(2\ell+1)$ and $-Q_-/(2\ell+1)$ are their projectors.*
-2. ***Landé factors.*** *$Q_+ M Q_+ = 2m\,(2\ell g_\ell + g_s)\, Q_+$ and $Q_- M Q_- = -2m\,((2\ell+2) g_\ell - g_s)\, Q_-$. So on $j = \ell + \tfrac12$ the moment is $g_+ m$ with $(2\ell+1) g_+ = 2\ell g_\ell + g_s$, and on $j = \ell - \tfrac12$ it is $g_- m$ with $(2\ell+1) g_- = (2\ell+2) g_\ell - g_s$. Both agree with Landé's formula $2j(j+1) g_J = g_\ell\,(j(j+1) + \ell(\ell+1) - s(s+1)) + g_s\,(j(j+1) - \ell(\ell+1) + s(s+1))$ at $s = \tfrac12$.*
+2. ***Landé factors.*** *$Q_+ M Q_+ = 2m\,(2\ell g_\ell + g_s)\, Q_+$ and $Q_- M Q_- = -2m\,((2\ell+2) g_\ell - g_s)\, Q_-$. So, when $2\ell + 1$ is a unit, the projected (weak-field) moment on $j = \ell + \tfrac12$ is $g_+ m$ with $(2\ell+1) g_+ = 2\ell g_\ell + g_s$, and on $j = \ell - \tfrac12$ it is $g_- m$ with $(2\ell+1) g_- = (2\ell+2) g_\ell - g_s$. Both satisfy Landé's formula at $s = \tfrac12$, written with $J = 2j$ and cleared of denominators: $2J(J+2)\, g_J = g_\ell\,(J(J+2) + 4\ell(\ell+1) - 3) + g_s\,(J(J+2) - 4\ell(\ell+1) + 3)$.*
 3. ***Normal Zeeman effect.*** *If $g_s = g_\ell$ then $M = g_\ell\,(2m)$ on the whole block, whatever $j$.*
 
 *At $g_\ell = 1$, $g_s = 2$ the factors are $g_+ = (2\ell+2)/(2\ell+1)$ and $g_- = 2\ell/(2\ell+1)$, the anomalous Zeeman pattern of hydrogen's fine-structure doublets.*
@@ -18,6 +18,6 @@ $$
 
 *Split.* $D$ has trace $u - (u+1) = -1$ and determinant $-u(u+1) - \beta^2 = -\ell(\ell+1)$, so by Cayley–Hamilton $D^2 + D - \ell(\ell+1) = 0$, which factors as $(D + \ell + 1)(D - \ell) = 0$. That is $Q_+Q_- = 0$. Writing $Q_+ = Q_- + (2\ell + 1)$ gives $Q_+^2 = Q_+Q_- + (2\ell+1)Q_+ = (2\ell+1)Q_+$, and likewise $Q_-^2 = -(2\ell+1)Q_-$. Since $J^2 = L^2 + S^2 + 2\mathbf{L}\cdot\mathbf{S}$, the two values of $D$ are the two values of $j(j+1)$.
 
-*Landé factors.* A rank-one idempotent $P$ in $2 \times 2$ matrices satisfies $PMP = \operatorname{tr}(PM)\,P$, so the moment on each multiplet is a multiple of the projector, and the multiple is the expectation of $M$. Expanding $Q_+ M Q_+$ entry by entry and replacing $\beta^2$ gives $(2u+1)(2\ell g_\ell + g_s)\,Q_+$; the same for $Q_-$ gives the second factor. With $2m = 2u + 1$ these are the stated moments. Substituting $(2\ell+1)g_+ = 2\ell g_\ell + g_s$ into Landé's formula at $j = \ell + \tfrac12$, the difference of the two sides is $2(2\ell+3)$ times that relation, and at $j = \ell - \tfrac12$ it is $2(2\ell-1)$ times the relation for $g_-$.
+*Landé factors.* A rank-one idempotent $P$ in $2 \times 2$ matrices satisfies $PMP = \operatorname{tr}(PM)\,P$, so the moment on each multiplet is a multiple of the projector, and the multiple is the expectation of $M$. Expanding $Q_+ M Q_+$ entry by entry and replacing $\beta^2$ gives $(2u+1)(2\ell g_\ell + g_s)\,Q_+$; the same for $Q_-$ gives the second factor. With $2m = 2u + 1$ these are the stated moments. In Landé's cleared formula at $J = 2\ell + 1$, the difference of the two sides is $2(2\ell+3)$ times the relation $(2\ell+1)g_+ = 2\ell g_\ell + g_s$, so it vanishes; at $J = 2\ell - 1$ it is $2(2\ell-1)$ times the relation for $g_-$.
 
 *Normal effect.* With $g_s = g_\ell$ the two diagonal entries of $M$ are both $g_\ell(2u+1)$. $\square$

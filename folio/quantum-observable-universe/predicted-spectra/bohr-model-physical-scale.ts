@@ -14,6 +14,6 @@ export default corollary({
   uses: ["prop:bohr-model-from-scale-balance", "conj:bohr-model-closure"],
   tags: ["hydrogen", "bohr-model", "bohr-radius", "hartree", "named-hypothesis"],
   authorNotes: [
-    { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.BohrModel.bohr_physical_reading` with the hypotheses bundled as the structure `BohrScaleHypotheses` (fields `kinetic : 2 * mass * τ = hbar ^ 2`, `coulomb : κ = α * hbar * c`, `hbar_unit`). The hypotheses are items (ii) and (iii) of conj:bohr-model-closure (beans qou-5cni, qou-okca); no value is put in." },
+    { kind: "status", date: "2026-12-15", body: "Lean `QOU.Observations.BohrModel.bohr_physical_reading` with the hypotheses bundled as the structure `BohrScaleHypotheses` (fields `kinetic : 2 * mass * τ = hbar ^ 2`, `coulomb : κ = α * hbar * c`, `hbar_unit`). The hypotheses are items (3) and (4) of conj:bohr-model-closure (beans qou-5cni, qou-okca); no value is put in." },
   ],
 });

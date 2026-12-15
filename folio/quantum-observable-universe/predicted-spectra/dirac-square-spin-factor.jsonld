@@ -12,7 +12,7 @@
   ],
   "label": "prop:dirac-square-spin-factor",
   "kind": "proposition",
-  "title": "Spin couples to curvature with factor two, orbital motion with factor one",
+  "title": "One Dirac square couples the field to spin with factor two and to orbital motion with factor one",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-curved-hodge-dirac-square",
     "papers/quantum-observable-universe/blocks/prop-zeeman-lande-spin-half"
@@ -29,7 +29,7 @@
     "zeeman",
     "classical-recovery"
   ],
-  "leanRef": "qou:QOU.Observations.TwistedCellDirac.spin_orbit_factors",
+  "leanRef": "qou:QOU.Observations.PauliSpinFactor.g_factor_statement",
   "text": "dirac-square-spin-factor.md",
   "provenance": "authored"
 }
