@@ -2,11 +2,18 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:photon",
-  title: "Photon (four-term Hecke element with chiral vertex)",
+  title: "Photon (braid class of a four-term Hecke element with chiral vertex)",
   tags: ["photon", "hecke-algebra", "colored-photon", "gamma-gamma", "definition"],
   defines: ["photon", "bare-photon", "colour-weights"],
-  lean: { ref: "qou:QOU.Photon.photon", validation: "leanok" },
+  lean: { ref: "qou:QOU.StandardModel.PhotonClass.photonClass", validation: "leanok" },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body:
+        "**Owner ruling 2026-12-15** (card taps, thread \"Reconcile the photon definition with conjugation\"): *\"Class under B3 conjugation\"*, then *\"Whole γ, vertex as a result\"*. The photon is the class of γ(φ) under conjugation by the image of B₃; γ(φ) is its standard representative; an n-photon configuration is a tuple up to simultaneous conjugation. Lean `QOU.StandardModel.PhotonClass` (`photonClass`, `photon_mem_photonClass`, `trace_photonClass`, `conj_mul_conj`). The element is still `QOU.Photon.photon`. Issue #14688.",
+      see: "https://github.com/litlfred/qou/issues/14688",
+    },
     { kind: "note", date: "2026-11-21", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: break each loop): 4. The Borromean braid is a product of two photons that carry only their vertex term: $(\\sigma_0\\sigma_1^{-1})^3 = \\gamma(0,0,qh)\\,\\gamma(0,0,-q^{-1}h)$ ([two-photon factorisation](#prop:borromean-two-photon-factorisation))." },
     {
       kind: "status",
