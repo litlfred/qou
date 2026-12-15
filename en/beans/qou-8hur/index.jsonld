@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-8hur--cross-check-queue-p5expo.md"
   },
-  "dcterms:description": "Groups the machine-generated 'Cross-check queue' beans for P5.EXPO (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item."
+  "dcterms:description": "Groups the machine-generated 'Cross-check queue' beans for P5.EXPO (owner decision 4, 2026-10-04: group, do not close). Each child is one queue item.\n\n\n## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)\n\nCategory: citation/library. Verdict: open; citation or cross-check queue; each check is a content read, not a chore. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv."
 }

@@ -8,7 +8,7 @@
   "dcterms:identifier": "mvy6",
   "dcterms:title": "Wire prop:joint-galois-braid-figure-8-verified: Hoefsmit (2,2) bar-vs-braid commutation probe + fix vacuous Lean",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-07-06T04:31:27Z",
   "dcterms:modified": "2026-12-15T14:40:00Z",

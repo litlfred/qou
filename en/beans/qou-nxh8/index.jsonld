@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-10T20:00:00Z",
-  "dcterms:modified": "2026-12-10T20:00:00Z",
+  "dcterms:modified": "2026-12-15T16:20:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-10v9/",
     "dcterms:identifier": "qou-10v9",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nxh8--witness-spectral-decomposition-qvalue-literals.md"
   },
-  "dcterms:description": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predicted-spectra/spectral-decomposition-qvalue-*` carry 26 decimal literals with no witness, template or `:val`.\n\n**Producer candidate.** `computations/spectral_decomposition_qvalue_d.py`.\n\n**Done when.** The producer (≥ 80 dps, no float64) emits a witness carrying each literal, the blocks cite it (template or `computation`), and any literal that disagrees is listed with before/after in a draft PR."
+  "dcterms:description": "Opened 2026-12-10 by the compute-parity sibling (owner card 2026-12-10, verbatim \"Witnesses for paper-only numbers\"; audit `/coord/compute-uncited.md` §4 and §0). Rule: write a witness only from a production producer (`skills/local/witnessed-values.md`); never change a reported value without its witness; a re-run that moves a number in a block goes to a draft PR with before/after.\n\n**Gap.** `predicted-spectra/spectral-decomposition-qvalue-*` carry 26 decimal literals with no witness, template or `:val`.\n\n**Producer candidate.** `computations/spectral_decomposition_qvalue_d.py`.\n\n**Done when.** The producer (≥ 80 dps, no float64) emits a witness carrying each literal, the blocks cite it (template or `computation`), and any literal that disagrees is listed with before/after in a draft PR.\n\n## Round-3 note 2026-12-15\n\nExact-arithmetic or witness-hygiene drain: non-math, but multi-file. Grouped on round-3 card R3-C (witness and exact-arithmetic drains), which asks how much agent time to spend (round-3 sweep, thread \"Drain figure and chore backlogs\").\n\n## R3-C re-measure 2026-12-15\nNot re-measured this round (needs its own detector run or a full re-run); stays todo. See /mnt/project-files/milestone-drain-2026-12-15/r3-slice-02-cards/drains-report.md."
 }

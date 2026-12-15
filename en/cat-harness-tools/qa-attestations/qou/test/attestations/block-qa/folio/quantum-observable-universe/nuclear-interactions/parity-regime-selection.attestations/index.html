@@ -346,6 +346,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-07T18:40:43.007Z&quot;,
       &quot;reviewed_sha&quot;: &quot;ae11d419412a623369d97ec2f4c402240226bd54&quot;,
       &quot;notes&quot;: &quot;Backed by QOU.ParticleInteractions.parity_regime_selection (lean/QOU/Confinement/parity_regime_selection.lean, strictly ordered comm ring, same N=M+1 and neg_pow argument), verified sorry-free. Statement lean.ref QOU.Confinement.parity_regime_selection does not resolve: repoint.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;2d7255af7c56&quot;,
+        &quot;ts&quot;: &quot;429cd47ab31c&quot;,
+        &quot;lean&quot;: &quot;9a6c676da8d5&quot;,
+        &quot;lean_statement&quot;: &quot;1151c604a280&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14956&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:10:28.171Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;22f0cf5e1d5be0199275bc0e62409f32d4d04287&quot;,
+      &quot;evidence&quot;: &quot;Only change in #14956: the remark after the statement now says the theorem is about any a, b &lt; 0 and that whether the per-nucleon channel sums satisfy the hypotheses is unverified (issue #14936). The statement (a, b &lt; 0 in a strictly ordered field, N &gt;= 1, A = Z + N, (-1)^{A-1} a^Z b^{N-1} &gt; 0) and the proof (N = M + 1, a = -a&#39;, b = -b&#39;, the sign (-1)^{2(Z+M)} cancels, a product of positives is positive) are unchanged and match QOU.ParticleInteractions.parity_regime_selection (CommRing, LinearOrder, IsStrictOrderedRing: a strictly ordered commutative ring, so the field statement is a special case; hypotheses ha, hb, hN; conclusion 0 &lt; (-1)^(Z+N-1) * (a^Z * b^(N-1))). .lean unchanged (hash 9a6c676da8d5), no sorry.&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14956. Non-blocking, for the PR author: the closing paragraph of parity-regime-selection-proof.md still says the spectator normalization \&quot;supplies\&quot; a &lt; 0 and b &lt; 0 for the per-nucleon channel sums at every q &gt; 1, which the new remark marks unverified.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

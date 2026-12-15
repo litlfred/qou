@@ -194,6 +194,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-14T21:13:50.972Z&quot;,
       &quot;reviewed_sha&quot;: &quot;30ba64612d15b4ff3b78a873ef6e4ec4b06780f2&quot;,
       &quot;notes&quot;: &quot;PR #14399 moved Lean names out of the prose into a verbatim .ts authorNote: dropped the backtick names at .md:24 and .md:52 and the markdown &#39;Formal statements&#39; paragraph, replaced by .md:55 &#39;Items (1) and (2), and the identification z_{N+1} = q^{2N+1}/[N+1]_Q ..., hold over a generic commutative ring&#39;; &#39;(not stated formally here)&#39; became &#39;(not part of the proposition)&#39; at .md:50; .md:64 &#39;its Lean statement is pending&#39; became &#39;used here as an input&#39;. Statement .md:1-19 is unchanged and matches the Lean: item 1 = ocneanuWeight_colourPoint_eq_zero_of_four_rows (lean/BraidKnotOctonion/OcneanuWeightColourPoint.lean:56-58, hq, hS = [3]_Q unit, rowLen 3 &gt; 0), item 2 = ocneanuWeight_colourPoint_oneCubed_isUnit (:78-81, extra units q^2-1, q^4-1, q^6-1 as at .md:18), wenzlZR_succ (:42-43) for the z_{N+1} identification, all over a CommRing as .md:55 says. The proof .md:28-48 (cell identity, vanishing cell (3,0), unit factors of (1,1,1)) still explains the Lean steps. Scope caveats (consequence at every N and the Schur-Weyl identification are outside the proposition) remain in words at .md:50 and .md:64. Agreement holds.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;bc0a17b4e0c9&quot;,
+        &quot;ts&quot;: &quot;21ed4f23c3bd&quot;,
+        &quot;lean&quot;: &quot;851d5c6a09d7&quot;,
+        &quot;lean_statement&quot;: &quot;ef08a3f6d760&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-14915&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:36:20.420Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15&quot;,
+      &quot;evidence&quot;: &quot;Only change in #14915: the leading bold run-in label (\&quot;Proposition.\&quot; / \&quot;Theorem.\&quot; / \&quot;Proof.\&quot;) is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over.&quot;
     }
   ]
 }</pre></dd>

@@ -23,6 +23,11 @@
   "label": "rem:shell-filling-rule-aufbau-hund",
   "kind": "remark",
   "title": "Aufbau and Hund rules from the $\\Phi_1$ minimisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-filling-exchange",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
   "tags": [
     "aufbau",
@@ -65,16 +70,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-shell-filling-rule-aufbau-hund</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:shell-filling-rule-aufbau-hund">en/quantum-observable-universe/#rem:shell-filling-rule-aufbau-hund</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark III.3.21</span> <strong>Aufbau and Hund rules from the <code class="language-math math-inline">\Phi_1</code> minimisation.</strong> The <code class="language-math math-inline">\Phi_1</code>-minimisation of <a href="../../../../../en/quantum-observable-universe/#prop:shell-filling-rule">Shell filling minimises <code class="language-math math-inline">\Phi_1</code>: the LP dual of the electron assignment</a> fills sites up to the level of the dual optimum. Reading that fill order as the aufbau principle and Hund's rule takes two further statements about the ground state, which depend on the values of the site costs <code class="language-math math-inline">\Phi_1^{(s)}</code> and penalties <code class="language-math math-inline">G_{n,s}</code> and which the proposition does not derive: every inner shell <code class="language-math math-inline">n &#x3C; n_{\mathrm{val}}</code> is full in the ground state, and the ground state maximises the number of singly occupied valence sites. The reasons expected for each are below; neither <code class="language-math math-inline">\Phi_1</code> comparison is derived yet, and the order in which shells fill (the Madelung order) is an open derivation target.</p>
+<p><span class="fa-block-kind">Remark III.3.21</span> <strong>Aufbau and Hund rules from the <code class="language-math math-inline">\Phi_1</code> minimisation.</strong> The <code class="language-math math-inline">\Phi_1</code>-minimisation of <a href="../../../../../en/quantum-observable-universe/#prop:shell-filling-rule">Shell filling minimises <code class="language-math math-inline">\Phi_1</code>: the LP dual of the electron assignment</a> fills sites up to the level of the dual optimum. Reading that fill order as the aufbau principle and Hund's rule is a statement about the values of the site costs <code class="language-math math-inline">\Phi_1^{(s)}</code>, which the proposition leaves free. :ref[prop:shell-filling-exchange] isolates exactly what is needed: aufbau follows once every inner-shell site is cheaper than every valence site (:ref[conj:shell-filling-cost-separation]), and Hund's rule follows once a paired valence slot is dearer than every unpaired one (:ref[conj:shell-filling-pairing-gap]). The reasons expected for each inequality are below; neither is derived from the braid yet, and the order in which shells fill (the Madelung order) is an open derivation target.</p>
 <ol>
 <li>
-<p>Inner shells (<code class="language-math math-inline">n &#x3C; n_{\mathrm{val}}</code>) fill completely because each additional <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> in a partly filled inner shell reduces <code class="language-math math-inline">\Phi_1</code> more than any valence electron.</p>
+<p>Inner-shell sites are cheaper because each additional <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-electron-knot">electron</a> in a partly filled inner shell reduces <code class="language-math math-inline">\Phi_1</code> more than any valence electron.</p>
 </li>
 <li>
-<p>Within the valence shell, electrons distribute to maximise the number of singly occupied sites (Hund's rule). Parallel electron trefoils have lower <code class="language-math math-inline">\Phi_1</code> than antiparallel pairs, and the <code class="language-math math-inline">ee</code> crossing (<code class="language-math math-inline">\sigma</code>, repulsive) is minimised when electrons occupy distinct spatial sites.</p>
+<p>Paired slots are dearer because parallel electron trefoils have lower <code class="language-math math-inline">\Phi_1</code> than antiparallel pairs, and the <code class="language-math math-inline">ee</code> crossing (<code class="language-math math-inline">\sigma</code>, repulsive) is paid only when two electrons share an orbital.</p>
 </li>
 </ol>
 </div>
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/shell-filling-rule-aufbau-hund.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/molecular-construction/shell-filling-rule-aufbau-hund.md</a>.</p>
@@ -83,6 +89,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>rem:shell-filling-rule-aufbau-hund</dd>
 <dt>kind</dt><dd>remark</dd>
 <dt>title</dt><dd>Aufbau and Hund rules from the $\Phi_1$ minimisation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-shell-filling-exchange</li><li>papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation</li><li>papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap</li></ul></dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-shell-filling-rule</dd>
 <dt>tags</dt><dd><ul><li>aufbau</li><li>hund</li><li>shell-filling</li><li>electron-configuration</li></ul></dd>
 <dt>text</dt><dd>shell-filling-rule-aufbau-hund.md</dd>

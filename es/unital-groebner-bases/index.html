@@ -364,11 +364,11 @@ addEventListener("DOMContentLoaded", () => {
 </h1>
     
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/unital-groebner-bases/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/unital-groebner-bases/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/unital-groebner-bases/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/unital-groebner-bases/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/unital-groebner-bases/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/unital-groebner-bases/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 29 of 32 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 30 of 33 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 <p class="fa-downloads">Download the current version: <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" download type="application/pdf">PDF</a> · <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/unital-groebner-bases/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/unital-groebner-bases">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner, Robert Pawloski</p>
-<p class="fa-date">2026-12-15 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/ffb3e0d563a1ce3a4192a36b166ddc6027f71e51"><code>ffb3e0d563a</code></a>)</span></p>
+<p class="fa-date">2026-12-15 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/7168b851f657053612e543db117fb622130920de"><code>7168b851f65</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">
@@ -878,9 +878,32 @@ second term of <code class="language-math math-inline">S_{i,j}</code> the source
 it is <code class="language-math math-inline">\LM(h_j)</code>. (c) The source repeats "the the" before "<code class="language-math math-inline">S</code>-polynomials";
 one is written. (d) As in the source, <code class="language-math math-inline">g_i</code> abbreviates <code class="language-math math-inline">g_{\gamma_i}</code>.</p>
 </div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:ugb-buchberger-commutative-ground"></a>
+<span class="fa-block-kind">Observación 2.19</span> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/rem-ugb-buchberger-commutative-ground/" title="This block on its own page">Remark (Buchberger's criterion over a commutative ground ring).</a></strong> For algebras over a commutative algebra <code class="language-math math-inline">K</code> rather than a field, Bokut and Chen
+observe that the Composition-Diamond lemma must work in a "double free"
+algebra <code class="language-math math-inline">M_{k[Y]}(X)</code>, where a leading term <code class="language-math math-inline">u^Y u^X</code> carries a monomial <code class="language-math math-inline">u^Y</code>
+of the ground algebra as its coefficient. A composition whose overlap
+<code class="language-math math-inline">\operatorname{lcm}(u^X, v^X)</code> is trivial is then not automatically trivial
+when <code class="language-math math-inline">\operatorname{lcm}(u^Y, v^Y) \ne u^Y v^Y</code> <span class="cite" data-keys="bokutchen2015pbw">[<a href="../../en/folio-assistant-core/bibliography/references/bokutchen2015pbw/">Bokut and Chen 2015</a>]</span>.</p>
+<p>That situation does not arise under the hypotheses of
+<a href="#thm:buchberger">Theorem 8</a>. The monomial ordering lives on the basis
+<code class="language-math math-inline">\mathcal{B}</code> alone, and the <a href="#def:unital">unital</a> conditions make the leading
+coefficient of every generator <code class="language-math math-inline">g_\gamma</code>, and of every non-zero multiple
+<code class="language-math math-inline">\alpha \cdot g_\gamma \cdot \beta</code> with <code class="language-math math-inline">\alpha, \beta \in \mathcal{B}</code>, a unit
+of <code class="language-math math-inline">R</code>. Two such leading terms with the same leading monomial are therefore
+matched by unit scalars <code class="language-math math-inline">\lambda, \lambda'</code>, so the coefficient part of their
+overlap is trivial, and the only overlaps are those of the leading monomials
+in <code class="language-math math-inline">\mathcal{B}</code>, exactly as over a field. Every division used in the proof
+is a division by a unit leading coefficient. Moreover, the criterion requires
+every <a href="#def:s-polynomial"><code class="language-math math-inline">S</code>-polynomial</a> to reduce to zero, those of trivial
+overlap included, so no composition is set aside as trivial. A rewriting
+system such as Bokut and Chen's, whose leading coefficients are non-unit
+monomials of <code class="language-math math-inline">k[Y]</code>, is not unital, and Theorem 8 makes no claim about it.</p>
+</div>
 <div class="fa-block fa-block-corollary" markdown="1">
 <p><a id="cor:pbw"></a>
-<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every corolario 2.19 in this document">Corolario 2.19</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/cor-pbw/" title="This block on its own page">Corollary 9 (PBW).</a></strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
+<a class="fa-block-kind" href="../../en/unital-groebner-bases/assets/#corollary" title="Every corolario 2.20 in this document">Corolario 2.20</a> <strong><a class="fa-block-title" href="../../v0/papers/unital-groebner-bases/blocks/cor-pbw/" title="This block on its own page">Corollary 9 (PBW).</a></strong> Let <code class="language-math math-inline">\mathfrak{g}</code> be a Lie algebra over <code class="language-math math-inline">R</code>, a commutative ring with unity,
 with Lie bracket <code class="language-math math-inline">[\ ,\ ]_{\mathfrak{g}}</code>, that is free as an <code class="language-math math-inline">R</code>-module on a
 finite basis of at least two elements. Then:</p>
 <pre><code class="language-math math-display">\mathfrak{U}\mathfrak{g} = T\mathfrak{g}/J \text{ where } J = \left( xy - yx - [x,y]_{\mathfrak{g}} \mid x, y \in \mathfrak{g} \hookrightarrow T\mathfrak{g} \right)</code></pre>

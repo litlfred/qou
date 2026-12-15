@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3cf",
+  "dcterms:title": "Formalise the cited confinement-phase results (Tarski-Seidenberg boundary count, analytic stability index)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-15T17:55:00Z",
+  "dcterms:modified": "2026-12-15T17:55:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3cf--formalise-confinement-phase-semialgebraic-and-analytic.md"
+  },
+  "dcterms:description": "prop:confinement-phase-boundaries-semialgebraic cites Bochnak-Coste-Roy (Tarski-Seidenberg; semialgebraic subsets of R) for item 1 and Alizadeh-Haeberly-Overton 1997 plus the analytic implicit function theorem for item 2.\n\nDone when: (1) item 1 is a Lean theorem for the confinement SDP with rational-in-q data, or the missing Mathlib piece (Tarski-Seidenberg over R) is named; (2) item 2 is a Lean theorem under the stated non-degeneracy hypothesis, or the gap is named; (3) conj:confinement-phase-boundaries keeps items 2, 4 and 5 open with this work item linked.\n\nIssue #14939; owner card tap 17:28:42Z 2026-12-15."
+}

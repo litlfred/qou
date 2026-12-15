@@ -11,9 +11,9 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-26T07:05:42Z",
-  "dcterms:modified": "2026-08-26T07:40:23Z",
+  "dcterms:modified": "2026-12-15T15:15:20Z",
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tmou--excise-convention-c-from-deuteron-real-sdp-and-han.md"
   },
-  "dcterms:description": ""
+  "dcterms:description": "2026-12-15: follow-up qou-ncyx: two downstream probes (lpdual-active-set-vs-edge-set-negative, qbk2-reeb-vs-lp-dual-active-channel) still read the convention-C active set and crash since this change."
 }

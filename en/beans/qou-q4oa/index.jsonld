@@ -19,5 +19,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q4oa--statement-correctness-reports-owner-gated-content.md"
   },
-  "dcterms:description": "Sub-epic P5.CORRECT of Exposition and paper (work-plan reorganisation 2026-10-04)."
+  "dcterms:description": "Sub-epic P5.CORRECT of Exposition and paper (work-plan reorganisation 2026-10-04).\n\n\n## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)\n\nCategory: math/content. Verdict: open; math or content, owned elsewhere or too large for this round; no card. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv."
 }

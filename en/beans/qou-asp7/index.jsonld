@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asp7--lean-m-state-markov-forcing-z-m-q-m-m-q-3.md"
   },
-  "dcterms:description": "Extend QOU/BraidsAndKnots/HeckeASEP.lean with the A6b, A1 and A3 identities, over a generic field (7c)."
+  "dcterms:description": "Extend QOU/BraidsAndKnots/HeckeASEP.lean with the A6b, A1 and A3 identities, over a generic field (7c).\n\n## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nRe-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread \"Derive the binding slope across the α step\" rather than done as a chore."
 }

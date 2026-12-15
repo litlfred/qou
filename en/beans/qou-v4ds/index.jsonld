@@ -10,9 +10,14 @@
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
   "dcterms:created": "2026-12-12T12:07:59Z",
-  "dcterms:modified": "2026-12-12T12:07:59Z",
+  "dcterms:modified": "2026-12-15T16:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-v4ds--formalise-leitner-ch-6-propositions-in-lean-625-62.md"
   },
-  "dcterms:description": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs."
+  "dcterms:description": "Blocks classified provedIn leitner2005 (thesis) in the result-completeness drain; narrative proofs exist, no Lean. Tracks the Lean formalisation each citation needs.\n\n## Filed 2026-12-15\n\nFiled under milestone qou-rtxm (Lean / Mathlib foundations (a Lean formalisation item)) in the round-3 unfiled sweep (thread \"Drain figure and chore backlogs\")."
 }

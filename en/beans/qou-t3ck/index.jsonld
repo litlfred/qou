@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3ck",
+  "dcterms:title": "Define the Q_beta c_k ladder at the canonical Markov parameter and recompute it exactly",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-15T21:10:00Z",
+  "dcterms:modified": "2026-12-15T21:10:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3ck--canonical-ck-ladder.md"
+  },
+  "dcterms:description": "Owner card 20 chose \"Define canonical ladder\": define the c_k expansion at z = q^3/(q^2+1) (expansion variable and base point fixed first, from the series itself, with no matching to measured values) and recompute the coefficients in exact arithmetic. The closed forms c_4..c_7 of conj:qbeta-c-k-closed-forms were matched to extracted values at the auxiliary parameter z_aux = sqrt(q)/(q+1) and may not survive.\n\nDone when: a definition block fixes the functional, expansion variable and base point; a preregistered exact computation gives c_2..c_7 at the canonical parameter; the closed-form conjecture is restated or recorded as not holding there.\n\nIssue #14939; owner card tap 17:27:23Z 2026-12-15 (card 20)."
+}
