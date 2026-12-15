@@ -1,6 +1,8 @@
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Algebra.Ring.GeomSum
+import Mathlib.Algebra.Polynomial.Eval.Defs
+import Mathlib.Algebra.Polynomial.AlgebraMap
 
 /-!
 # QOU.FluidDynamics.kelvin_dispersion_derivation — Kelvin dispersion from the q-Laplacian
@@ -119,5 +121,65 @@ theorem zDq_monomial_twice {R : Type*} [CommRing R] (q u z : R) (k : ℕ) :
     qIntPoly q u k * ((q * z) ^ k - (u * z) ^ k)
       = (q - u) * ((qIntPoly q u k) ^ 2 * z ^ k) := by
   rw [zDq_monomial]; ring
+
+/-! ### The ladder and the Laplacian as operators on polynomials
+
+The two monomial identities above, promoted to additive operators on `R[X]` over any commutative
+ring. `zDqPoly q u` sends `zᵏ ↦ [k]_q zᵏ`; the shift identity `zDqPoly_ladder` says it is the
+symmetric `q`-difference operator with the denominator `q − u` cleared, for every polynomial and
+not only for one monomial. `qLaplacianPoly q u = −(zDqPoly q u)²` then has `zᵏ` as an
+eigenvector with eigenvalue `−[k]_q²` (`qLaplacianPoly_X_pow`): this is the field
+`zDq_ladder` together with `laplacian_def` of `KelvinDispersionContext`, derived. -/
+
+open Polynomial in
+/-- `z D_q` on `R[X]`: `zᵏ ↦ [k]_q zᵏ`, extended additively. -/
+noncomputable def zDqPoly {R : Type*} [CommRing R] (q u : R) (p : R[X]) : R[X] :=
+  p.sum fun k a => monomial k (qIntPoly q u k * a)
+
+open Polynomial in
+theorem zDqPoly_monomial {R : Type*} [CommRing R] (q u : R) (k : ℕ) (a : R) :
+    zDqPoly q u (monomial k a) = monomial k (qIntPoly q u k * a) := by
+  rw [zDqPoly, sum_monomial_index]; simp
+
+open Polynomial in
+theorem zDqPoly_add {R : Type*} [CommRing R] (q u : R) (p r : R[X]) :
+    zDqPoly q u (p + r) = zDqPoly q u p + zDqPoly q u r := by
+  rw [zDqPoly, zDqPoly, zDqPoly, sum_add_index] <;> intros <;> simp [mul_add]
+
+open Polynomial in
+/-- **The ladder on every polynomial, division-free.** `p(qz) − p(uz) = (q − u)·(z D_q p)(z)`. -/
+theorem zDqPoly_ladder {R : Type*} [CommRing R] (q u : R) (p : R[X]) :
+    p.comp (C q * X) - p.comp (C u * X) = C (q - u) * zDqPoly q u p := by
+  induction p using Polynomial.induction_on' with
+  | add p r hp hr =>
+    rw [add_comp, add_comp, zDqPoly_add, mul_add, ← hp, ← hr]; ring
+  | monomial k a =>
+    rw [zDqPoly_monomial, ← C_mul_X_pow_eq_monomial, ← C_mul_X_pow_eq_monomial]
+    simp only [mul_comp, C_comp, X_pow_comp, mul_pow, ← C_pow]
+    have h : q ^ k - u ^ k = (q - u) * qIntPoly q u k := by
+      rw [← geom_sum₂_mul, qIntPoly]; ring
+    calc C a * (C (q ^ k) * X ^ k) - C a * (C (u ^ k) * X ^ k)
+        = C (a * (q ^ k - u ^ k)) * X ^ k := by simp only [C_mul, C_sub]; ring
+      _ = C (q - u) * (C (qIntPoly q u k * a) * X ^ k) := by
+        rw [h]; simp only [C_mul]; ring
+
+open Polynomial in
+/-- The `q`-Laplacian `Δ_q = −(z D_q)∘(z D_q)` on `R[X]`. -/
+noncomputable def qLaplacianPoly {R : Type*} [CommRing R] (q u : R) (p : R[X]) : R[X] :=
+  -zDqPoly q u (zDqPoly q u p)
+
+open Polynomial in
+theorem qLaplacianPoly_monomial {R : Type*} [CommRing R] (q u : R) (k : ℕ) (a : R) :
+    qLaplacianPoly q u (monomial k a) = monomial k (-(qIntPoly q u k) ^ 2 * a) := by
+  simp only [qLaplacianPoly, zDqPoly_monomial]
+  rw [← monomial_neg]; congr 1; ring
+
+open Polynomial in
+/-- **`Δ_q (zᵏ) = −[k]_q² zᵏ`** ([`prop:kelvin-dispersion-derivation`]): the monomial `zᵏ` is
+an eigenvector of the `q`-Laplacian with eigenvalue `−[k]_q²`, over any commutative ring. -/
+-- Ref: [leitner2026] prop:kelvin-dispersion-derivation
+theorem qLaplacianPoly_X_pow {R : Type*} [CommRing R] (q u : R) (k : ℕ) :
+    qLaplacianPoly q u (X ^ k) = C (-(qIntPoly q u k) ^ 2) * X ^ k := by
+  rw [← monomial_one_right_eq_X_pow, qLaplacianPoly_monomial, C_mul_monomial]
 
 end QOU.FluidDynamics
