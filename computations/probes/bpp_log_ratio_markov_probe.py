@@ -109,7 +109,10 @@ def main() -> int:
     wb.add_data("z", mp.nstr(z, 30))
     wb.add_data("chain_bond_MeV", mp.nstr(chain_bond, 25))
     wb.add_data("rows", rows)
-    out = wb.save()
+    import q_parameter as _qp  # the anchor Q_MP was resolved under
+    _a = "muon" if _qp._anchor in ("ideal", "muon") else "proton"
+    out = wb.save({"q0Anchor": _a, "q0Value": mp.nstr(Q_MP, 50, strip_zeros=False),
+                   "q0AnchorReason": "evaluates at q_parameter.Q_MP"})
     print(f"\n  witness: {out}")
     return 0
 
