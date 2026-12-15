@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-10T02:20:19Z
-updated_at: 2026-12-15T20:30:20Z
+updated_at: 2026-12-15T21:05:43Z
 parent: qou-5vkl
 ---
 
@@ -315,3 +315,6 @@ Category: witness/producer hygiene. Verdict: open; needs producer re-runs or wit
 - First drain, PR #15043 (stacked on #15039): regenerated q0_anchor_manifest.json from the committed witnesses' own q0, adding 383 proton stems (+ hadron_knot_table muon, a retired producer, and 1 ambiguous). The baseline drains to 1674. No live value moves; q0_anchor_consistency_audit output is identical.
 - Next: per-directory batches for the 1674. Mostly producer-side 'independent' stamps, decided by reading each producer (no guessing). Biggest directories: computations/ (top level), probes/, qbeta/, deltalambda/.
 - Note: #15014 (port cap) and #15015 (averaged strong readout) self-stamp 12 more. Run --update after they merge.
+
+
+- 2026-12-15 later: #15059 stamps the 2 producers behind ACCURACY rows that had no anchor (binding_qhamiltonian_rotational_scale, mirror_nuclei_coulomb_systematics). #15061 stamps 14 producers behind paper-cited witnesses (q via q_parameter or constants.q_at). No value moved past the last carried digits in any re-run. The ratchet now counts q0_comparison() as a stamp (1869 on main; 1669 after #15043). Paper-cited, still to do: 6 producers that mention muon (read each one), 48 that read q only through imported modules, and 17 that hand-roll their JSON. List: 85 producers, regenerate it with the cited-witness scan in this thread's PR bodies.
