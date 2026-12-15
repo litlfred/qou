@@ -39,8 +39,8 @@ Below $q = 1$, the Reeb term flips sign. It actively unwinds internal spin rathe
 The fiber stays smooth along the whole path: its discriminant $-16(4p^3 + 27r^2)$ is negative for every $q > 0$ because $p(q) > 0$, so $j$ stays finite and $\tau$ stays in the upper half-plane. As $q \to q_{\mathrm{gold}}$, $j$ rises to its maximum $1728$, attained exactly where $r = 0$, and the lattice becomes square:
 
 $$
-  \Pi(q) \xrightarrow{q \to q_{\mathrm{gold}}}
-   \mathbb{Z} \oplus i\,\mathbb{Z} .
+  \Lambda(q) \xrightarrow{q \to q_{\mathrm{gold}}}
+   \mathbb{Z} \oplus i\,\mathbb{Z} \quad \text{(up to scaling and the modular group)} .
 $$
 
 The golden-ratio diagonal of $\Pi(q_0)$ is not preserved: the square lattice carries the extra symmetry $\tau \mapsto -1/\tau$ fixing $\tau = i$ instead.
@@ -51,7 +51,7 @@ The golden ratio transitions from a length ratio in $\Pi(q_0)$ to the root of $(
 The shape information of the parallelogram and the algebraic condition $r = 0$ represent the same number. Parallel transport from $q_0$ to $q_{\mathrm{gold}}$ transforms the geometric length into the algebraic threshold.
 
 **Reciprocal asymmetry.**
-The inversion $q \to 1/q$ maps $z = \sqrt{q} - 1/\sqrt{q}$ to $-z$. At $q_{\mathrm{gold}}$, $z = -1$ and the chiral cubic factors as $X(X^2+1) = 0$. At $q_{\mathrm{gold}}^{-1} = \varphi^2$, $z = +1$ and the cubic $X^3 + 2X^2 + 3X + 4 = 0$ is irreducible. The fiber remains smooth with $\Delta = -200$ and $j = 160$. Bring's surface breaks the $q \leftrightarrow 1/q$ symmetry. Although $U_q(\mathfrak{g}) \cong U_{q^{-1}}(\mathfrak{g})$, the elliptic curves $\mathcal{E}_q \not\cong E_{1/q}$.
+The inversion $q \to 1/q$ maps $z = \sqrt{q} - 1/\sqrt{q}$ to $-z$. At $q_{\mathrm{gold}}$, $z = -1$ and the chiral cubic factors as $X(X^2+1) = 0$. At $q_{\mathrm{gold}}^{-1} = \varphi^2$, $z = +1$ and the cubic $X^3 + 2X^2 + 3X + 4 = 0$ is irreducible. The fiber remains smooth: that cubic has discriminant $-200$, and $j = 160$. Bring's surface breaks the $q \leftrightarrow 1/q$ symmetry. Although $U_q(\mathfrak{g}) \cong U_{q^{-1}}(\mathfrak{g})$, the elliptic curves $\mathcal{E}_q \not\cong E_{1/q}$.
 
 **Information transition.**
 The parallelogram $\Pi(q)$ is a fundamental domain containing exactly one period of chiral fiber information. Transporting it to $q_{\mathrm{gold}}$ carries the fiber to the square torus, where its two periods have equal length. The golden ratio marks the point where chiral fiber information is spread most symmetrically, at the maximum $j = 1728$.
