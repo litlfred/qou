@@ -171,6 +171,7 @@ import BraidKnotOctonion.SkewBranchingTwoOne
 import BraidKnotOctonion.SkewSYTBranchingBijection
 import BraidKnotOctonion.SkewSYTMaxCorner
 import BraidKnotOctonion.SnIsotypicSpechtSplitInstance
+import BraidKnotOctonion.SortingInversionMinimality
 import BraidKnotOctonion.SpechtCentralC2Scalar
 import BraidKnotOctonion.SpechtWedderburnGeneral
 import BraidKnotOctonion.SpechtWedderburnLe12
