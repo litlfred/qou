@@ -1596,9 +1596,6 @@
   "MathlibExt/BarParityZeta4Swap.lean": {
    "field-class": 1
   },
-  "MathlibExt/BindingQHermiteOscillator.lean": {
-   "field-class": 1
-  },
   "MathlibExt/BoundedOrderWronskian.lean": {
    "field-class": 3,
    "field-tactic": 1
