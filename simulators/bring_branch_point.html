@@ -101,7 +101,7 @@ const T = (a, z) => cdiv(cadd(z, a), cadd(C(1), cmul(cconj(a), z)));     // disk
 const Tinv = (a, z) => T(C(-a.re, -a.im), z);
 const rotAbout = (a, th, z) => T(a, cmul(cexp(th), Tinv(a, z)));
 function reflect(u, v, z) { const w = Tinv(u, v), n = cabs(w), r = C(w.re / n, w.im / n); return T(u, cmul(cmul(r, r), cconj(Tinv(u, z)))); }
-function geodesic(u, v, n = 14) { const w = Tinv(u, v), pts = []; for (let k = 0; k <= n; k++) pts.push(T(u, C(w.re * k / n, w.im * k / n))); return pts; }
+function geodesic(u, v, n = Math.max(1, Math.min(14, Math.ceil(cabs(csub(u, v)) * 60)))) { const w = Tinv(u, v), pts = []; for (let k = 0; k <= n; k++) pts.push(T(u, C(w.re * k / n, w.im * k / n))); return pts; }
 const tanhHalf = (cosh) => Math.sqrt((cosh - 1) / (cosh + 1));
 
 function tiling(ex) {
@@ -116,7 +116,7 @@ function tiling(ex) {
     for (let k = 0; k < 5; k++) {
       const u = v[k], w = v[(k + 1) % 5];
       const c2 = reflect(u, w, c);
-      if (cabs(c2) > 0.993 || seen.has(key(c2))) continue;
+      if (cabs(c2) > 0.985 || seen.has(key(c2))) continue;
       seen.add(key(c2));
       tiles.push({ c: c2, v: v.map((z) => reflect(u, w, z)).reverse(), par: 1 - par });
     }
