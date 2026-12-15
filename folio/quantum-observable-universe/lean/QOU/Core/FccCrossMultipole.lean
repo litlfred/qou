@@ -1,4 +1,5 @@
 import Mathlib.Tactic
+import QOU.Core.FccCubeCross
 
 /-!
 # The cube-cross multipole tower: the fifth-order truncation of `(1 + u)^{-1/2}`
@@ -60,5 +61,48 @@ theorem truncation_bound (u s : K) (hs : 0 ≤ s) (hss : s ^ 2 = 1 + u) (h1 : -1
       abs_pow]
   have h5 : 0 ≤ |u| ^ 5 := by positivity
   nlinarith [abs_nonneg (128 - s * p4 u)]
+
+/-! ## The order-4 coefficient of the averaged tower -/
+
+section Coefficient
+
+omit [LinearOrder K] [IsStrictOrderedRing K]
+
+/-- **The averaged order-4 term is a cubic harmonic.** Let a cubic-symmetric, centrally symmetric
+distribution of `w` have `E[wᵢ⁴] = α` and `E[wᵢ²wⱼ²] = β` (`i ≠ j`). With
+`E|w|⁴ = 3α + 6β`, `E[(z·w)²|w|²] = r²(α + 2β)` and `E[(z·w)⁴] = α Σzᵢ⁴ + 3β(r⁴ − Σzᵢ⁴)`
+(`r² = |z|²`, `S4 = Σ zᵢ⁴`), the order-4 part `(3/8)b² − (5/16)·12a²b + (35/128)·16a⁴` of
+`(1 + 2a + b)^{-1/2}` (`a = z·w/r²`, `b = |w|²/r²`), times `r⁸`, is `(α − 3β)/8 · (35 S4 − 21 r⁴)`.
+Stated times `128`. -/
+theorem order4_average (α β r2 S4 : K) :
+    48 * ((3 * α + 6 * β) * r2 ^ 2) - 480 * (r2 * (α + 2 * β) * r2) +
+        560 * (α * S4 + 3 * β * (r2 ^ 2 - S4)) =
+      16 * (α - 3 * β) * (35 * S4 - 21 * r2 ^ 2) := by
+  ring
+
+end Coefficient
+
+/-- Moments `∫_{-1/2}^{1/2} tᵏ dt` of the unit interval, `k = 0, 2, 4`, and the second and fourth
+moments of the coordinate `dᵢ + t` of a point of the unit cube at offset `d`. -/
+def cubeM2 (d : ℤ) : ℚ := d ^ 2 + 1 / 12
+
+/-- Fourth moment of `d + t`, `t` uniform on `[-1/2, 1/2]`. -/
+def cubeM4 (d : ℤ) : ℚ := d ^ 4 + d ^ 2 / 2 + 1 / 80
+
+/-- The cube cross's moments: `E[x₀²] = 1/4`, `E[x₀⁴] = 21/80`, `E[x₀²x₁²] = 5/144`. -/
+theorem cross_moments :
+    (∑ d ∈ crossSupport, (crossW d : ℚ) / 12 * cubeM2 d.1) = 1 / 4 ∧
+    (∑ d ∈ crossSupport, (crossW d : ℚ) / 12 * cubeM4 d.1) = 21 / 80 ∧
+    (∑ d ∈ crossSupport, (crossW d : ℚ) / 12 * (cubeM2 d.1 * cubeM2 d.2.1)) = 5 / 144 := by
+  refine ⟨?_, ?_, ?_⟩ <;>
+  · simp only [crossSupport, crossW, cubeM2, cubeM4]
+    norm_num [Finset.sum_insert, Finset.mem_insert, Finset.mem_singleton]
+
+/-- **The coefficient `19/480`.** For the difference `w = x − y` of two independent points of cube
+crosses, `α = 2·(21/80) + 6·(1/4)² = 9/10` and `β = 2·(5/144) + 2·(1/4)² = 7/36`, so the averaged
+order-4 term is `(α − 3β)/8 = 19/480` times `35 Σzᵢ⁴ − 21|z|⁴`. -/
+theorem cross_hexadecapole :
+    ((2 * (21 / 80) + 6 * (1 / 4) ^ 2 : ℚ) - 3 * (2 * (5 / 144) + 2 * (1 / 4) ^ 2)) / 8 = 19 / 480 := by
+  norm_num
 
 end QOU.Nuclear.FccBallCoulombLimit
