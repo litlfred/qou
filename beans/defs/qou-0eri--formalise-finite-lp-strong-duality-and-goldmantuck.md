@@ -2,7 +2,7 @@
 # qou-0eri
 $schema: bean/1.0.0
 title: Formalise finite LP strong duality and Goldman–Tucker strict complementarity in Lean (prop:confinement-nf-partial-proof, provedIn schrijver1986theory)
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -21,3 +21,5 @@ Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/c
 ## Done when
 
 Lean proves strong duality and the existence of a strictly complementary optimal pair for a feasible bounded finite LP (Mathlib's convex/LP API where available) and supplies instances of HasFiniteLPDuality and HasStrictComplementarity from them; lean.ref points at the instantiated theorem.
+
+- 2026-12-15 (finite-algebra thread): already done on main under bean qou-wsyv: QOU.Confinement.GoldmanTucker proves Farkas, LP strong duality with attainment and Goldman–Tucker strict complementarity over ℝ; the block status note of 2026-12-14 records it. Closing.
