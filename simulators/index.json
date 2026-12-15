@@ -669,6 +669,36 @@
       ]
     },
     {
+      "ref": "sim:q-triangle-orbit",
+      "title": "Orbit of $V = \\sigma_0\\sigma_1^{-1}$ in $H_3(q)$",
+      "page": "simulators/q_triangle_orbit.html",
+      "block": "folio/quantum-observable-universe/braids-and-knots/q-triangle-orbit-sim.ts",
+      "uses": [
+        "prop:pion-half-figure-eight",
+        "rem:figure-eight-reeb-theta-value"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "Small multiples at $q = 1, 6/5, 4/3, 3/2$ and $\\theta(q)$",
+          "params": {
+            "qs": "1,6/5,4/3,3/2",
+            "steps": 6
+          }
+        }
+      ],
+      "url": "simulators/q_triangle_orbit.html?qs=1%2C6%2F5%2C4%2F3%2C3%2F2&steps=6",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/q_triangle_orbit/q_triangle_orbit.py"
+      ]
+    },
+    {
       "ref": "sim:quantum-brings-surface",
       "title": "Quantum Bring's Surface Simulator",
       "page": "simulators/quantum_brings_surface.html",
