@@ -50,8 +50,12 @@ leave a cusp `Σ |det(g_i, g_j, M d)| = 72, 96, 144` against `F(W) ∝ 96`, i.e.
 * Cauchy's planar area `½ ∮ (h² − h_θ²) dθ` for a support function `h`, and the support function
   of the drop to second order, `h = R (1 + φ + ½ |∇φ|²)`; together they make the shadow area the
   circle mean of `(1 + φ)² + ψ²`, `ψ` the derivative of `φ` normal to the great circle.
-* The circle mean `(1/2π) ∮` is a `CircleMean` (moments `1, 1/2, 3/8`); and for the cusp, the
-  one-sided derivative of `|a + b x + O(x²)|` at `0` is `sign(a) b` if `a ≠ 0` and `|b|` if `a = 0`.
+* For the Wulff part: the Wulff shape of the support function of a convex body is that body,
+  so the Wulff shape of `Σ_d |d·ν|` is the zonotope `Σ_d [−d, d]`; and the shadow of a zonotope
+  with generators `g_i` on `v̂⊥` has area `Σ_{i<j} |det(g_i, g_j, v̂)|` ([schneider2014]).
+* The one-sided derivative of `|a + b x + O(x²)|` at `0` is `± sign(a) b` if `a ≠ 0` and `|b|` on
+  both sides if `a = 0`. (The circle mean `(1/2π) ∮` being a `CircleMean` is proved, in
+  `QOU.Transcendental.Nuclear.FCCMissingBondStiffness`.)
 
 -- Ref: [matheron1975] G. Matheron, "Random Sets and Integral Geometry", Wiley (1975), §4.3.
 -- Ref: [schneider2014] R. Schneider, "Convex Bodies: The Brunn–Minkowski Theory", 2nd ed.,
