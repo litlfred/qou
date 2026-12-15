@@ -354,10 +354,29 @@ theorem layeredClass_mem_blochGroup_of_gluing : layeredClass ε ∈ BlochGroup F
 
 end Layered
 
+/-- **Bundled statement of `prop:pre-archimedean-five-two-bloch-class`.** For a root `y` of
+`y³ − 2y² + 3y − 1` in a commutative ring, with `ε = y² − y + 1`:
+(1) `ε³ = y`, `ε² = 1 − y`, and `[y] ∈ B(F)`;
+(2) `3[y] = 6[ε]` and `3[y] ∈ B(F)`;
+(3) any shapes `z, w` solving the meridian row and the square of edge row `r₃` give
+`2[z] + 2[w] ∈ B(F)`, and `θ = −(ε + ε²)`, `ε` solve them. -/
+theorem five_two_bloch_class_statement {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * y - 1 = 0) :
+    ((y ^ 2 - y + 1) ^ 3 = y ∧ (y ^ 2 - y + 1) ^ 2 = 1 - y ∧ cls y ∈ BlochGroup F) ∧
+    (fiveTwoClass y = (6 : ℕ) • cls (y ^ 2 - y + 1) ∧ fiveTwoClass y ∈ BlochGroup F) ∧
+    ((∀ z w : F, IsUnit z → IsUnit (1 - z) → IsUnit w → IsUnit (1 - w) →
+        w * (1 - z) ^ 2 * (1 - w) = 1 → (1 - z) ^ 2 * w ^ 4 = z ^ 2 →
+        shapeClass ![z, z, w, w] ∈ BlochGroup F) ∧
+      layeredClass (y ^ 2 - y + 1) ∈ BlochGroup F) :=
+  ⟨⟨eps_cube hy, eps_sq hy, cls_shape_mem_blochGroup hy⟩,
+    ⟨fiveTwoClass_eq_six_smul hy, fiveTwoClass_mem_blochGroup hy⟩,
+    ⟨fun _ _ hz hz' hw hw' hm h3 => shapeClass_mem_blochGroup_of_rows hz hz' hw hw' hm h3,
+      layeredClass_mem_blochGroup_of_gluing (eps_cubic hy)⟩⟩
+
 end
 
 end QOU.Archimedean.FiveTwoShapeBloch
 
+#print axioms QOU.Archimedean.FiveTwoShapeBloch.five_two_bloch_class_statement
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.fiveTwoClass_mem_blochGroup
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.fiveTwoClass_eq_six_smul
 #print axioms QOU.Archimedean.FiveTwoShapeBloch.layeredClass_mem_blochGroup

@@ -589,6 +589,7 @@ export default chapter({
         "dilog-pentagon-is-associator",
         "generating-functions-solve-reeb-flow",
         "pre-archimedean-figure-eight-bloch-class",
+        "pre-archimedean-five-two-bloch-class",
         "archimedean-realisation-volume-compatibility",
       ],
     }),
