@@ -191,6 +191,8 @@ export default chapter({
         "photon-response-hears-chirality",
         "photons-cannot-hear-tl-kernel",
         "photon-gauge-blind-readout",
+        "photon-vertex-class",
+        "photon-vertex-class-proof",
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
         "photon-stopping-depth-upper-bound",
