@@ -3170,6 +3170,7 @@ import QOU.Transcendental.MassTheory.IdealPoincareCuspStep.CuspParabolic
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.CoveringOfSections
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.DevelopedSpace
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCompact
+import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.UniformSectionsCocompact
 import QOU.Transcendental.MassTheory.IdealPoincareGlobalStep.HypNbhd
 import QOU.Transcendental.MassTheory.PlacedIdealTetHalfSpaces
 import QOU.Transcendental.MassTheory.IdealTetVolumeRigidity
