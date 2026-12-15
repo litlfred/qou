@@ -1,0 +1,38 @@
+{
+ "m_e_MeV": "0.51099895069",
+ "S4a_b1_over_h4": {
+  "100": "16.3157064229377",
+  "200": "16.4724393019079",
+  "400": "16.5531752635237"
+ },
+ "check1_converges": true,
+ "check2_Udw_near_1": {
+  "value": "1.87162493953",
+  "target_32me_over_9": "1.81688515801",
+  "pass": false
+ },
+ "S4b": {
+  "q0": "1.1099785827513808076",
+  "U_MeV": "1108.45354372",
+  "dw_q0": "0.0044909001064932",
+  "gap_14N_MeV": "6.222442672",
+  "deuteron_channel_MeV": "8.821627528"
+ },
+ "S4b_comparison_only": {
+  "14N_ratio_pred_over_meas": "2.6902",
+  "deuteron_ratio_pred_over_meas": "3.96555",
+  "within_5x_14N": true
+ },
+ "S4c": {
+  "U_req_14N_MeV": "412.03321",
+  "U_req_deuteron_MeV": "279.52076",
+  "ratio": "1.47407"
+ },
+ "check3_bpair": {
+  "probe": "2.27828018651466563695044434692",
+  "production": "2.27828018651466563695044434692",
+  "pass": true
+ },
+ "production_b_pair_MeV": "2.27828018651",
+ "production_w_like_over_pn": "0.788097438897"
+}
