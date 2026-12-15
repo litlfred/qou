@@ -2,14 +2,14 @@
 # qou-8tlx
 $schema: bean/1.0.0
 title: '[CONTENT C9] Bibliography and references migration (plan + stories B1-B6)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - migration
     - content
 created_at: 2026-10-05T16:00:50Z
-updated_at: 2026-12-15T02:05:00Z
+updated_at: 2026-12-15T04:00:00Z
 parent: qou-5lsb
 ---
 
@@ -30,3 +30,6 @@ Was in-progress with no bean update since October 2026. Reset to todo by the own
 ## 2026-12-15 — owner ruled (card R), work in PR
 
 C9: B3 and B4 already landed (test/attestations/bib-human-review, bib-verification); B6 is PR #14534: references.bib kept committed and regenerated, drift reported by lint-gates (owner tap 'Keep it committed, regenerate'). Closes when #14534 merges.
+
+## 2026-12-15 — completed (milestone drain, batch D)
+PR https://github.com/litlfred/qou/pull/14534 merged (1e16f9c21c 2026-12-15T02:12:34Z). Done-when met by that PR; see its body for the checks.
