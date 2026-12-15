@@ -221,6 +221,13 @@ GATES=(
   #     proton re-pin arc (#5386). Editing it steps on a sibling mid-flight.
   # Drain owners: bean qou-6ort (the dps defect) and the qbeta re-pin arc.
   "witness failed-assertion ratchet|computations/witness_failed_assertion_audit.py|--strict|yes|no"
+  # Tautological assertions: computed and expected are the same expression, so
+  # the assertion passes by construction (bean qou-26f2). Drained to 0 on
+  # 2026-08-30 with nothing gating it, and it grew back to 38 by 2026-12-14
+  # (main bef0c2941d). BLOCKING as a draining ratchet at the count measured on
+  # main, so it is green on arrival and a NEW one fails. Lower --max here in
+  # the commit that drains one; it never rises.
+  "tautological assertion ratchet|scripts/tautological-assertion-census.py|--max 38|yes|yes"
   # ADVISORY, red on arrival at 20 — same terms as the entry above, and
   # deliberately NOT blocking here because the blocking enforcement is
   # diff-scoped in `.github/workflows/word-provenance-gate.yml`. This entry
