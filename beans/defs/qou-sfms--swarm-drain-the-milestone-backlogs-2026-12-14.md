@@ -1,14 +1,14 @@
 ---
 # qou-sfms
 title: 'Swarm: drain the milestone backlogs (2026-12-14)'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - swarm
     - swarm-management
 created_at: 2026-12-14T23:34:08Z
-updated_at: 2026-12-15T02:26:09Z
+updated_at: 2026-12-15T04:28:30Z
 parent: qou-swrm
 ---
 
@@ -96,3 +96,5 @@ Reconciled: 3 completed (e9hg, ldcp earlier; iqjk today). Tooling PR #14562 (qou
 
 - 2026-12-15 02:27Z heartbeat 3: open beans 2507 → 2349 (−158: 135 completed, 25 scrapped). Siblings active: A (bond/convC/lean reconcile), C (citations PR, q-log/q-heat Lean), D (LC issue check, LB ingests, PR #14562), E (N53 cap drop, card E2 pending), carriers (residuals), figures thread. Owner card pending: LA (vacuous Lean), E2 (chart).
 - 2026-12-15T02:35Z figures sibling: all eight drawable figures now have draft PRs with exact simulators and sympy mirrors: #14531 v3bp, #14539 hmv1 (inserted, owner yes; handed to steward), #14541 ds3f (inserted, owner yes; handed to steward), #14548 tuig, #14550 9gxz, #14558 2foe, #14564 96jx (branch point computed: an edge midpoint, Delta(z) = -(16z^6+24z^5+35z^4+50z^3+35z^2+24z+16)), #14566 sptw (sigma_0^2 Hopf link, schematic base). Insertion cards pending for v3bp, tuig, 9gxz, 2foe, 96jx, sptw. o0lc waits on PR #14290.
+
+- 2026-12-15 04:30Z closing: open beans 2507 → 2338 (146 completed, 25 scrapped). Table: /mnt/project-files/milestone-drain-2026-12-14/RESULT.md. All siblings done or owner-gated. Pending owner cards (LA, E2, oq5r descent, q re-point) are in the manager thread; figure previews in thread 'Draw the nine paper figures'.
