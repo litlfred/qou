@@ -62,6 +62,9 @@ if [ -f scripts/site-deploy-exclude.txt ]; then
     ( cd "$SITE" && rm -rf $pat ) || true
   done < scripts/site-deploy-exclude.txt
   echo "== build-site: deploy-size exclusions applied ($(du -sm "$SITE" | cut -f1) MB left)"
+  # The same ruling for the whole search index: drop the excluded locales'
+  # entries, so the file stays under GitHub's 100 MiB limit (GH001, 2026-12-15).
+  python3 scripts/site-search-data-trim.py --site "$SITE" --exclude scripts/site-deploy-exclude.txt
 fi
 # A computed-value placeholder left raw in a page shows in red to the reader.
 # Reported, not gated (owner ruling 2026-11-27: the only red publish gate is the

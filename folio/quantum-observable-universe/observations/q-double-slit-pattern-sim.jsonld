@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sim-q-double-slit-pattern",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:q-double-slit-pattern",
+  "kind": "simulator",
+  "title": "$q$-deformed double-slit pattern (massive particle)",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-double-slit-massive-pattern"
+  ],
+  "tags": [
+    "double-slit",
+    "interference",
+    "small-multiples",
+    "illustrative-q",
+    "simulation"
+  ],
+  "text": "q-double-slit-pattern-sim.md",
+  "provenance": "authored"
+}
