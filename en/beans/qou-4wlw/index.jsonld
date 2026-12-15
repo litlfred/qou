@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T07:53:56Z",
-  "dcterms:modified": "2026-12-04T07:53:56Z",
+  "dcterms:modified": "2026-12-14T23:38:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-9nnz/",
+    "dcterms:identifier": "qou-9nnz",
+    "dcterms:title": "Precision hygiene: float64, dps, gates, witness currency"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4wlw--gap-6-lp-witnesses-lack-dual-fields-lp-dual-solver.md"
   },

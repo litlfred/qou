@@ -333,6 +333,24 @@
       &quot;severity&quot;: &quot;major&quot;,
       &quot;evidence&quot;: &quot;q-logarithm-exists.lean:71-86: QLogarithm.exists_in_shuffle_hopf (H) [Nonempty H] : Nonempty (QLogarithm H) with log_q = one = arbitrary h, coprod _ = (h,h), counit _ = 0 -- unrelated to exp_q, power series or Jackson integers.&quot;,
       &quot;notes&quot;: &quot;The statement (unique compositional inverse log_q(1+y) in yR[[y]] of exp_q, two-sided, with explicit cubic coefficient) has no Lean counterpart; the ref proves inhabitation of an unconstrained record by a degenerate witness (the narrative proof itself admits this). Proposed fix: formalise over a CommRing with the coefficients e_n given (divided-power form, no 1/[n]!): existence/uniqueness of the compositional inverse of x + sum e_n x^n (Mathlib PowerSeries / substitution), two-sidedness, and the order-2/3 coefficients; until then restate as conjecture with a tracking bean. Note statement uses fractions (ring-first).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1b7e02b89e42&quot;,
+        &quot;ts&quot;: &quot;a2e174de9338&quot;,
+        &quot;lean&quot;: &quot;d0d43eef6f1b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Lean log_exists_unique/log_exp/log_coeff_two_three/log_coeff_three_sub_naive state the .md&#39;s existence+uniqueness in yR[[y]], log(exp x)=x, the cubic coefficient and naive-series comparison in cleared ring-first form; E via coeff n E*[n]_q!=1 with symmetric qInt is a faithful encoding (cleared forms check against the displayed rational coefficient). Narrative follows the Lean: first-order step subst_add_sub_dvd, approximants, limit, uniqueness induction, two-sided inverse via associativity, coefficient comparison.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T02:10:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;54ee932621e3177da534edda9927a5c66f362d29&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:batch-c-independent-review-2026-12-15&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [
@@ -1182,6 +1200,26 @@
       &quot;reviewed_sha&quot;: &quot;b361aaa45382d8054712719f1e2a1290c382a216&quot;,
       &quot;evidence&quot;: &quot;Read the block aloud-style for noun-heavy chains that stall. Block is one-sentence existence proposition; sentences are speakable.&quot;,
       &quot;notes&quot;: &quot;Pass. Noted: &#39;Under the hypotheses securing $\\exp_q$&#39; uses &#39;securing&#39; where &#39;guaranteeing the existence of&#39; is meant - the corpus token-substitution class. Provenance checked: the file appears with this wording in root commit 230cdd113 and no earlier revision exists in this clone, so no prior wording can be recovered from git here.&quot;
+    }
+  ],
+  &quot;proof-substantive&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1b7e02b89e42&quot;,
+        &quot;ts&quot;: &quot;a2e174de9338&quot;,
+        &quot;lean&quot;: &quot;d0d43eef6f1b&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;Compiles with no sorry (axioms propext, Classical.choice, Quot.sound); inverse is constructed coefficient by coefficient over an arbitrary commutative ring, no hypothesis assumes the conclusion.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T02:10:59.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;54ee932621e3177da534edda9927a5c66f362d29&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:batch-c-independent-review-2026-12-15&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
     }
   ]
 }</pre></dd>

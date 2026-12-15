@@ -9,8 +9,14 @@
   "dcterms:title": "Universal braid branching: formalise restriction of the seminormal rep rho_lambda to H_3",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:56:38Z",
-  "dcterms:modified": "2026-12-11T20:56:38Z",
+  "dcterms:modified": "2026-12-14T23:39:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-59vq/",
+    "dcterms:identifier": "qou-59vq",
+    "dcterms:title": "EPIC: quantum Schur-Weyl / Hecke Wedderburn for H_n(q) in Mathlib"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-hjsc--universal-braid-branching-formalise-restriction-of.md"
   },

@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise RSK: C_n(1) = sum f^lambda = I(n) (prop:content-genfun-palindromic)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:23:03Z",
-  "dcterms:modified": "2026-12-11T20:23:03Z",
+  "dcterms:modified": "2026-12-14T23:39:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1oif/",
+    "dcterms:identifier": "qou-1oif",
+    "dcterms:title": "S_n / Specht / SYT / RSK residuals (programme sp00 completed)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bjov--formalise-rsk-c-n1-sum-flambda-in-propcontent-genf.md"
   },

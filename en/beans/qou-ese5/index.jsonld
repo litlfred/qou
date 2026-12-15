@@ -9,8 +9,14 @@
   "dcterms:title": "Result-completeness: main-equivalence (Leitner Thm 1.0.1) needs the two natural isomorphisms written and formalised",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T12:13:38Z",
-  "dcterms:modified": "2026-12-12T12:13:38Z",
+  "dcterms:modified": "2026-12-14T23:39:30Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ese5--result-completeness-main-equivalence-leitner-thm-1.md"
   },

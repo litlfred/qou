@@ -9,8 +9,14 @@
   "dcterms:title": "Facet split alternative B: all-positive Kennelly star with assigned area shares",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-03T22:18:15Z",
-  "dcterms:modified": "2026-12-04T01:20:00Z",
+  "dcterms:modified": "2026-12-14T23:38:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-l7dt--facet-split-alternative-b-all-positive-kennelly-st.md"
   },

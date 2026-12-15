@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-qphb",
   "dcterms:title": "Sync & verify litlfred/folio-assistant-sci PR #215 (BPMN checklist/SVG generation + landing-page survey)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-23T21:29:52Z",
-  "dcterms:modified": "2026-11-29T10:25:14Z",
+  "dcterms:modified": "2026-12-14T23:49:34Z",
   "dcterms:isPartOf": {
     "@id": "../qou-hksc/",
     "dcterms:identifier": "qou-hksc",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qphb--sync-verify-litlfredfolio-assistant-sci-pr-215-bpm.md"
   },
-  "dcterms:description": "Completed & pushed 1ea54e5 onto litlfred/folio-assistant-sci PR #215 (held unmerged for owner OK): added 1340x876 0-crossing BPMN DI layout, fixed role-carries-activity-skill & gateway-mixed, generated .checklist.md, .svg, & 5 locale .pot files; bpmn:detangle (0 findings), kg-audit (33/33 pass), folio:render:check (0 errors).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it."
+  "dcterms:description": "Completed & pushed 1ea54e5 onto litlfred/folio-assistant-sci PR #215 (held unmerged for owner OK): added 1340x876 0-crossing BPMN DI layout, fixed role-carries-activity-skill & gateway-mixed, generated .checklist.md, .svg, & 5 locale .pot files; bpmn:detangle (0 findings), kg-audit (33/33 pass), folio:render:check (0 errors).\n\n\n\n## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)\nStatus in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped \"Reset quiet >3h\" in thread \"Drain the stability epic\". Re-claim with `beans update <id> --status in-progress` if you are working it.\n\n## 2026-12-14 — closed on evidence (Stability backlog drain, qou-sfms batch D, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)\n\nlitlfred/folio-assistant-sci#215 merged (squash) as 8216256, \"Landing-page survey and the Formalized Scientific Publication Authoring process (#215)\", on sci main."
 }

@@ -5987,6 +5987,29 @@
     "URL": "https://doi.org/10.2307/1970915"
   },
   {
+    "id": "bialynicki-birula1994",
+    "type": "article-journal",
+    "title": "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata",
+    "author": [
+      {
+        "family": "Bialynicki-Birula",
+        "given": "Iwo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1994
+        ]
+      ]
+    },
+    "container-title": "Physical Review D",
+    "volume": "49",
+    "issue": "12",
+    "page": "6920-6927",
+    "DOI": "10.1103/PhysRevD.49.6920"
+  },
+  {
     "id": "biane1998",
     "type": "article-journal",
     "title": "Representations of symmetric groups and free probability",
@@ -8823,6 +8846,26 @@
     "note": "Crossref-verified (DOI 10.1093/acprof:oso/9780198564959.001.0001). Monograph on Sasakian, Sasaki-Einstein, and 3-Sasakian 5- and 7-manifolds."
   },
   {
+    "id": "boykett2003",
+    "type": "article",
+    "title": "Towards a Noether-like conservation law theorem for one dimensional reversible cellular automata",
+    "author": [
+      {
+        "family": "Boykett",
+        "given": "Tim"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2003
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/nlin/0312003",
+    "note": "arXiv:nlin/0312003"
+  },
+  {
     "id": "boyle2020",
     "type": "article-journal",
     "title": "The standard model, the exceptional Jordan algebra, and triality",
@@ -9493,6 +9536,33 @@
     },
     "number": "arXiv:1105.2012",
     "note": "ACCESS: arXiv open page; PDF read (abstract, contents) for this ingest 2026-12-05 from an owner-supplied copy (v1, 10 May 2011), not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (recalled: Ann. Henri Poincare 13 (2012)). B-model spectral curve for torus knots and links; topological recursion generates colored HOMFLY invariants. Verdict: background (torus knot sigma0^3 is the electron backup word); no QOU gap closed."
+  },
+  {
+    "id": "brio-wu1988",
+    "type": "article-journal",
+    "title": "An upwind differencing scheme for the equations of ideal magnetohydrodynamics",
+    "author": [
+      {
+        "family": "Brio",
+        "given": "M."
+      },
+      {
+        "family": "Wu",
+        "given": "C. C."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1988
+        ]
+      ]
+    },
+    "container-title": "Journal of Computational Physics",
+    "volume": "75",
+    "issue": "2",
+    "page": "400-422",
+    "DOI": "10.1016/0021-9991(88)90120-9"
   },
   {
     "id": "brittenham-jensen2006",
@@ -14873,6 +14943,33 @@
     "note": "arXiv:0906.1267. Connects Monge–Kantorovich–Rubinstein Wasserstein-1 optimal transport to Connes' spectral distance on commutative and finite noncommutative state spaces."
   },
   {
+    "id": "dariano-perinotti2014",
+    "type": "article-journal",
+    "title": "Derivation of the Dirac equation from principles of information processing",
+    "author": [
+      {
+        "family": "D'Ariano",
+        "given": "Giacomo Mauro"
+      },
+      {
+        "family": "Perinotti",
+        "given": "Paolo"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Physical Review A",
+    "volume": "90",
+    "issue": "6",
+    "page": "062106",
+    "DOI": "10.1103/PhysRevA.90.062106"
+  },
+  {
     "id": "dabrowski-sitarz2003",
     "type": "article-journal",
     "title": "Dirac operator on the standard Podleś quantum sphere",
@@ -16378,6 +16475,37 @@
     "volume": "186",
     "page": "1-59",
     "URL": "https://arxiv.org/abs/hep-th/9602025"
+  },
+  {
+    "id": "dimolfetta-brachet-debbasch2014",
+    "type": "article-journal",
+    "title": "Quantum walks in artificial electric and gravitational fields",
+    "author": [
+      {
+        "family": "Di Molfetta",
+        "given": "Giuseppe"
+      },
+      {
+        "family": "Brachet",
+        "given": "Marc"
+      },
+      {
+        "family": "Debbasch",
+        "given": "Fabrice"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2014
+        ]
+      ]
+    },
+    "container-title": "Physica A: Statistical Mechanics and its Applications",
+    "volume": "397",
+    "page": "157-168",
+    "DOI": "10.1016/j.physa.2013.11.036",
+    "URL": "https://arxiv.org/abs/1309.4923"
   },
   {
     "id": "divizio-ramis-sauloy-zhang",
@@ -28590,6 +28718,29 @@
     "note": "Verified 2026-06-23 (doth): Halverson & Ram, 'Murnaghan–Nakayama rules…', Trans. Amer. Math. Soc. 348(10), 3967–3995 — year corrected 1998→1996 (the '-96-' DOI segment + Arun Ram's author-site filename 1996TAMSv348n10p3967.pdf both confirm 1996). The id 'halverson_ram_1998' is retained for cross-ref stability despite the corrected year. DOI→page binding not landing-page-confirmed (sandbox 403). See docs/audits/2026-06-23-bibliography-doi-verification-doth.md §C."
   },
   {
+    "id": "hamburger1921",
+    "type": "article-journal",
+    "title": "Über die Riemannsche Funktionalgleichung der ζ-Funktion (Erste Mitteilung)",
+    "author": [
+      {
+        "family": "Hamburger",
+        "given": "Hans"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1921
+        ]
+      ]
+    },
+    "container-title": "Mathematische Zeitschrift",
+    "volume": "10",
+    "issue": "3-4",
+    "page": "240-254",
+    "DOI": "10.1007/BF01211612"
+  },
+  {
     "id": "hammer2005",
     "type": "article-journal",
     "title": "Universality in few-body systems with large scattering length",
@@ -28986,6 +29137,42 @@
     "note": "Surface and Coulomb shape factors B_s, B_C of deformed drops; the second-order quadrupole coefficients 2/5 and -1/5. Cited by QOU/Nuclear/BohrWheelerSpheroidShapeFactors.lean. Light ingest: citation only."
   },
   {
+    "id": "hatayama-kuniba-okado-takagi-yamada2000",
+    "type": "article",
+    "title": "Scattering rules in soliton cellular automata associated with crystal bases",
+    "author": [
+      {
+        "family": "Hatayama",
+        "given": "G."
+      },
+      {
+        "family": "Kuniba",
+        "given": "A."
+      },
+      {
+        "family": "Okado",
+        "given": "M."
+      },
+      {
+        "family": "Takagi",
+        "given": "T."
+      },
+      {
+        "family": "Yamada",
+        "given": "Y."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2000
+        ]
+      ]
+    },
+    "URL": "https://arxiv.org/abs/math/0007175",
+    "note": "arXiv:math/0007175 (v2 2001). The arXiv page lists no journal reference."
+  },
+  {
     "id": "hatcher-3manifolds-notes",
     "type": "manuscript",
     "title": "Notes on basic 3-manifold topology",
@@ -29017,6 +29204,32 @@
     },
     "publisher": "Cambridge University Press",
     "note": "Added 2026-10-05 so a Lean `-- Ref:` key resolves (C9, issue #7528; owner ruling). Metadata written by an agent from standard bibliographic knowledge and NOT checked against the source in this session; review status stays unreviewed until a human validates it."
+  },
+  {
+    "id": "hattori-takesue1991",
+    "type": "article-journal",
+    "title": "Additive conserved quantities in discrete-time lattice dynamical systems",
+    "author": [
+      {
+        "family": "Hattori",
+        "given": "Tetsuya"
+      },
+      {
+        "family": "Takesue",
+        "given": "Shinji"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1991
+        ]
+      ]
+    },
+    "container-title": "Physica D: Nonlinear Phenomena",
+    "volume": "49",
+    "page": "295-322",
+    "note": "Citation as given in the bibliography of arXiv:0807.3046. The DOI 10.1016/0167-2789(91)90130-2 named in an earlier work item resolves to a different paper (Cenys, Lasiene, Pyragas), so no DOI is recorded."
   },
   {
     "id": "hawking1975",
@@ -41302,6 +41515,33 @@
     "note": "arXiv:math/9911033. Added 2026-05-19 from library/ gap audit. Possible fit with QOU's Riemann-surface / Bring's-surface geometry (archimedean-universe chapters) but no obvious citation target found in current QOU prose; mark pending-placement."
   },
   {
+    "id": "luck-schick1999",
+    "type": "article-journal",
+    "title": "L²-torsion of hyperbolic manifolds of finite volume",
+    "author": [
+      {
+        "family": "Lück",
+        "given": "W."
+      },
+      {
+        "family": "Schick",
+        "given": "T."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1999
+        ]
+      ]
+    },
+    "container-title": "Geometric and Functional Analysis",
+    "volume": "9",
+    "issue": "3",
+    "page": "518-567",
+    "DOI": "10.1007/s000390050095"
+  },
+  {
     "id": "lukac-2001",
     "type": "article-journal",
     "title": "Idempotents of the Hecke algebra become Schur functions in the skein of the annulus",
@@ -43805,6 +44045,29 @@
     "note": "arXiv:2503.08846v1. PDF library/arxiv-2503.08846v1/ — registered from library intake; metadata read from page 1 of the PDF, not verified against the publisher record."
   },
   {
+    "id": "menasco1984",
+    "type": "article-journal",
+    "title": "Closed incompressible surfaces in alternating knot and link complements",
+    "author": [
+      {
+        "family": "Menasco",
+        "given": "W."
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1984
+        ]
+      ]
+    },
+    "container-title": "Topology",
+    "volume": "23",
+    "issue": "1",
+    "page": "37-44",
+    "DOI": "10.1016/0040-9383(84)90023-5"
+  },
+  {
     "id": "menasco-thistlethwaite1991",
     "type": "article-journal",
     "title": "The Tait flyping conjecture",
@@ -44717,6 +44980,28 @@
     "volume": 134,
     "page": "131-173",
     "note": "Cited as [21] in the bibliography of Leitner's 2005 dissertation (leitner2005, library/leitner2005-thesis/sections/sec-020-references.md). Metadata as printed there."
+  },
+  {
+    "id": "morishita2012",
+    "type": "book",
+    "title": "Knots and Primes: An Introduction to Arithmetic Topology",
+    "author": [
+      {
+        "family": "Morishita",
+        "given": "Masanori"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2012
+        ]
+      ]
+    },
+    "publisher": "Springer London",
+    "DOI": "10.1007/978-1-4471-2158-9",
+    "ISBN": "9781447121572",
+    "collection-title": "Universitext"
   },
   {
     "id": "morita1981",
@@ -50726,6 +51011,29 @@
     "URL": "https://arxiv.org/abs/nucl-th/9709034"
   },
   {
+    "id": "raynal2017",
+    "type": "article-journal",
+    "title": "Simple derivation of the Weyl and Dirac quantum cellular automata",
+    "author": [
+      {
+        "family": "Raynal",
+        "given": "Philippe"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          2017
+        ]
+      ]
+    },
+    "container-title": "Physical Review A",
+    "volume": "95",
+    "issue": "6",
+    "page": "062344",
+    "DOI": "10.1103/PhysRevA.95.062344"
+  },
+  {
     "id": "raza-fadel-cesarano2025",
     "type": "article-journal",
     "title": "Two-variable q-Legendre polynomials",
@@ -55314,6 +55622,33 @@
     "page": "1-17",
     "DOI": "10.1143/PTP.70.1",
     "URL": "https://doi.org/10.1143/PTP.70.1"
+  },
+  {
+    "id": "takahashi-satsuma1990",
+    "type": "article-journal",
+    "title": "A soliton cellular automaton",
+    "author": [
+      {
+        "family": "Takahashi",
+        "given": "Daisuke"
+      },
+      {
+        "family": "Satsuma",
+        "given": "Junkichi"
+      }
+    ],
+    "issued": {
+      "date-parts": [
+        [
+          1990
+        ]
+      ]
+    },
+    "container-title": "Journal of the Physical Society of Japan",
+    "volume": "59",
+    "issue": "10",
+    "page": "3514-3519",
+    "DOI": "10.1143/JPSJ.59.3514"
   },
   {
     "id": "takata2004",

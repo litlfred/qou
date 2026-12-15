@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-05T22:15:00Z",
-  "dcterms:modified": "2026-12-05T22:15:00Z",
+  "dcterms:modified": "2026-12-14T23:38:53Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fcep--gap-derive-the-facet-capacitor-scale-parameters-and-g.md"
   },

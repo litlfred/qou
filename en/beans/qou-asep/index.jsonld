@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-30T13:20:00Z",
-  "dcterms:modified": "2026-12-01T00:25:00Z",
+  "dcterms:modified": "2026-12-14T23:38:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-asep--epic-asep-reading-of-the-corpus-hecke-algebra.md"
   },

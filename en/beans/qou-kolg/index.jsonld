@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise q-independence of Hecke branching multiplicities (= LR coefficients) in Lean (prop:lr-coefficient-hecke, provedIn macdonald1995 / geckpfeiffer2000)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:42Z",
-  "dcterms:modified": "2026-12-11T20:16:42Z",
+  "dcterms:modified": "2026-12-14T23:39:11Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-kolg--formalise-q-independence-of-hecke-branching-multip.md"
   },

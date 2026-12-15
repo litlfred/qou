@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-ehwq",
   "dcterms:title": "RC drain: hecke-satisfies-blitvic-hypothesis (agreement stale)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:47:43Z",
-  "dcterms:modified": "2026-12-08T00:01:34Z",
+  "dcterms:modified": "2026-12-14T23:45:21Z",
   "dcterms:isPartOf": {
     "@id": "../qou-kmab/",
     "dcterms:identifier": "qou-kmab",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ehwq--rc-drain-hecke-satisfies-blitvic-hypothesis-agreem.md"
   },
-  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in hecke-satisfies-blitvic-hypothesis.qa.json. lean.ref proves the third-moment fact the .md says is not an obstruction; Condition 2(1) never stated; reason 2 has no Lean. Fix: headline theorem with formal Condition 2(1); prove no scalar mu, or narrow to reason 1. Math fix: ask the owner on a card first."
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.ts — result-completeness finding `agreement|stale` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in hecke-satisfies-blitvic-hypothesis.qa.json. lean.ref proves the third-moment fact the .md says is not an obstruction; Condition 2(1) never stated; reason 2 has no Lean. Fix: headline theorem with formal Condition 2(1); prove no scalar mu, or narrow to reason 1. Math fix: ask the owner on a card first.\n\nReconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main. The block's latest FRESH proof-narrative-lean-equiv verdict in folio/quantum-observable-universe/braids-and-knots/hecke-satisfies-blitvic-hypothesis.qa.json is: pass agent:independent-review-2026-12-11-b8 2026-12-11; scripts/result-completeness-ratchet.py on main @ba19585 reports no agreement or vacuity finding for it."
 }

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-izgs",
   "dcterms:title": "RC drain: coxeter-geometric-representation (agreement unreviewed)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:47:41Z",
-  "dcterms:modified": "2026-12-08T00:01:24Z",
+  "dcterms:modified": "2026-12-14T23:45:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-kmab/",
     "dcterms:identifier": "qou-kmab",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-izgs--rc-drain-coxeter-geometric-representation-agreemen.md"
   },
-  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/coxeter-geometric-representation.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in coxeter-geometric-representation.qa.json. Real form -cos(pi/m) never proved; Lean uses a Classical.choose root over AlgebraicClosure Q. Fix: restate over char-0 field with chosen zeta, or add the R specialisation; fix stale .ts note. Math fix: ask the owner on a card first."
+  "dcterms:description": "folio/quantum-observable-universe/braids-and-knots/coxeter-geometric-representation.ts — result-completeness finding `agreement|unreviewed` on main dff81ab26. Claimed by thread \"Drain braids-and-knots proofs\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement.\n\n\nReview 2026-12-08: FAIL (disagree), recorded in coxeter-geometric-representation.qa.json. Real form -cos(pi/m) never proved; Lean uses a Classical.choose root over AlgebraicClosure Q. Fix: restate over char-0 field with chosen zeta, or add the R specialisation; fix stale .ts note. Math fix: ask the owner on a card first.\n\nReconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main. The block's latest FRESH proof-narrative-lean-equiv verdict in folio/quantum-observable-universe/braids-and-knots/coxeter-geometric-representation.qa.json is: pass agent:independent-review-2026-12-11-b8 2026-12-11; scripts/result-completeness-ratchet.py on main @ba19585 reports no agreement or vacuity finding for it."
 }

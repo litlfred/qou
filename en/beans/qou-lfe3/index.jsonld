@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:30:03Z",
-  "dcterms:modified": "2026-12-08T00:24:04Z",
+  "dcterms:modified": "2026-12-14T23:38:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-lfe3--drain-brings-surface-result-completeness-agreement.md"
   },

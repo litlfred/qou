@@ -3719,6 +3719,23 @@
       "dcterms:identifier": "https://doi.org/10.2307/1970915"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/bialynicki-birula1994",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata",
+      "dcterms:creator": [
+        "Bialynicki-Birula, Iwo"
+      ],
+      "dcterms:issued": "1994",
+      "dcterms:isPartOf": "Physical Review D",
+      "bibo:volume": "49",
+      "bibo:issue": "12",
+      "bibo:pages": "6920-6927",
+      "bibo:doi": "10.1103/PhysRevD.49.6920"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/biane1998",
       "@type": [
         "fabio:Work",
@@ -5477,6 +5494,19 @@
       "dcterms:identifier": "https://doi.org/10.1093/acprof:oso/9780198564959.001.0001"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/boykett2003",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Towards a Noether-like conservation law theorem for one dimensional reversible cellular automata",
+      "dcterms:creator": [
+        "Boykett, Tim"
+      ],
+      "dcterms:issued": "2003",
+      "dcterms:identifier": "https://arxiv.org/abs/nlin/0312003"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/boyle2020",
       "@type": [
         "fabio:Work",
@@ -5883,6 +5913,24 @@
         "Mariño, Marcos"
       ],
       "dcterms:issued": "2011"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/brio-wu1988",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "An upwind differencing scheme for the equations of ideal magnetohydrodynamics",
+      "dcterms:creator": [
+        "Brio, M.",
+        "Wu, C. C."
+      ],
+      "dcterms:issued": "1988",
+      "dcterms:isPartOf": "Journal of Computational Physics",
+      "bibo:volume": "75",
+      "bibo:issue": "2",
+      "bibo:pages": "400-422",
+      "bibo:doi": "10.1016/0021-9991(88)90120-9"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/brittenham-jensen2006",
@@ -9229,6 +9277,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/0906.1267"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/dariano-perinotti2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Derivation of the Dirac equation from principles of information processing",
+      "dcterms:creator": [
+        "D'Ariano, Giacomo Mauro",
+        "Perinotti, Paolo"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Physical Review A",
+      "bibo:volume": "90",
+      "bibo:issue": "6",
+      "bibo:pages": "062106",
+      "bibo:doi": "10.1103/PhysRevA.90.062106"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/dabrowski-sitarz2003",
       "@type": [
         "fabio:Work",
@@ -10132,6 +10198,25 @@
       "bibo:volume": "186",
       "bibo:pages": "1-59",
       "dcterms:identifier": "https://arxiv.org/abs/hep-th/9602025"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/dimolfetta-brachet-debbasch2014",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Quantum walks in artificial electric and gravitational fields",
+      "dcterms:creator": [
+        "Di Molfetta, Giuseppe",
+        "Brachet, Marc",
+        "Debbasch, Fabrice"
+      ],
+      "dcterms:issued": "2014",
+      "dcterms:isPartOf": "Physica A: Statistical Mechanics and its Applications",
+      "bibo:volume": "397",
+      "bibo:pages": "157-168",
+      "bibo:doi": "10.1016/j.physa.2013.11.036",
+      "dcterms:identifier": "https://arxiv.org/abs/1309.4923"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/divizio-ramis-sauloy-zhang",
@@ -17533,6 +17618,23 @@
       "dcterms:identifier": "https://doi.org/10.1090/S0002-9947-96-01622-1"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hamburger1921",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Über die Riemannsche Funktionalgleichung der ζ-Funktion (Erste Mitteilung)",
+      "dcterms:creator": [
+        "Hamburger, Hans"
+      ],
+      "dcterms:issued": "1921",
+      "dcterms:isPartOf": "Mathematische Zeitschrift",
+      "bibo:volume": "10",
+      "bibo:issue": "3-4",
+      "bibo:pages": "240-254",
+      "bibo:doi": "10.1007/BF01211612"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hammer2005",
       "@type": [
         "fabio:Work",
@@ -17786,6 +17888,23 @@
       "bibo:doi": "10.1007/978-3-642-83017-3"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/hatayama-kuniba-okado-takagi-yamada2000",
+      "@type": [
+        "fabio:Work",
+        "bibo:Article"
+      ],
+      "dcterms:title": "Scattering rules in soliton cellular automata associated with crystal bases",
+      "dcterms:creator": [
+        "Hatayama, G.",
+        "Kuniba, A.",
+        "Okado, M.",
+        "Takagi, T.",
+        "Yamada, Y."
+      ],
+      "dcterms:issued": "2000",
+      "dcterms:identifier": "https://arxiv.org/abs/math/0007175"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/hatcher-3manifolds-notes",
       "@type": [
         "fabio:Work",
@@ -17809,6 +17928,22 @@
       ],
       "dcterms:issued": "2002",
       "dcterms:publisher": "Cambridge University Press"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/hattori-takesue1991",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Additive conserved quantities in discrete-time lattice dynamical systems",
+      "dcterms:creator": [
+        "Hattori, Tetsuya",
+        "Takesue, Shinji"
+      ],
+      "dcterms:issued": "1991",
+      "dcterms:isPartOf": "Physica D: Nonlinear Phenomena",
+      "bibo:volume": "49",
+      "bibo:pages": "295-322"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/hawking1975",
@@ -24521,6 +24656,24 @@
       "dcterms:identifier": "https://arxiv.org/abs/math/9911033"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/luck-schick1999",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "L²-torsion of hyperbolic manifolds of finite volume",
+      "dcterms:creator": [
+        "Lück, W.",
+        "Schick, T."
+      ],
+      "dcterms:issued": "1999",
+      "dcterms:isPartOf": "Geometric and Functional Analysis",
+      "bibo:volume": "9",
+      "bibo:issue": "3",
+      "bibo:pages": "518-567",
+      "bibo:doi": "10.1007/s000390050095"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/lukac-2001",
       "@type": [
         "fabio:Work",
@@ -26108,6 +26261,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/2503.08846"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/menasco1984",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Closed incompressible surfaces in alternating knot and link complements",
+      "dcterms:creator": [
+        "Menasco, W."
+      ],
+      "dcterms:issued": "1984",
+      "dcterms:isPartOf": "Topology",
+      "bibo:volume": "23",
+      "bibo:issue": "1",
+      "bibo:pages": "37-44",
+      "bibo:doi": "10.1016/0040-9383(84)90023-5"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/menasco-thistlethwaite1991",
       "@type": [
         "fabio:Work",
@@ -26693,6 +26863,21 @@
       "dcterms:isPartOf": "Theoretical Computer Science",
       "bibo:volume": "134",
       "bibo:pages": "131-173"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/morishita2012",
+      "@type": [
+        "fabio:Work",
+        "bibo:Book"
+      ],
+      "dcterms:title": "Knots and Primes: An Introduction to Arithmetic Topology",
+      "dcterms:creator": [
+        "Morishita, Masanori"
+      ],
+      "dcterms:issued": "2012",
+      "dcterms:publisher": "Springer London",
+      "bibo:doi": "10.1007/978-1-4471-2158-9",
+      "bibo:isbn": "9781447121572"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/morita1981",
@@ -30581,6 +30766,23 @@
       "dcterms:identifier": "https://arxiv.org/abs/nucl-th/9709034"
     },
     {
+      "@id": "https://litlfred.github.io/qou/v0/references/raynal2017",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Simple derivation of the Weyl and Dirac quantum cellular automata",
+      "dcterms:creator": [
+        "Raynal, Philippe"
+      ],
+      "dcterms:issued": "2017",
+      "dcterms:isPartOf": "Physical Review A",
+      "bibo:volume": "95",
+      "bibo:issue": "6",
+      "bibo:pages": "062344",
+      "bibo:doi": "10.1103/PhysRevA.95.062344"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/v0/references/raza-fadel-cesarano2025",
       "@type": [
         "fabio:Work",
@@ -33572,6 +33774,24 @@
       "bibo:pages": "1-17",
       "bibo:doi": "10.1143/PTP.70.1",
       "dcterms:identifier": "https://doi.org/10.1143/PTP.70.1"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/takahashi-satsuma1990",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "A soliton cellular automaton",
+      "dcterms:creator": [
+        "Takahashi, Daisuke",
+        "Satsuma, Junkichi"
+      ],
+      "dcterms:issued": "1990",
+      "dcterms:isPartOf": "Journal of the Physical Society of Japan",
+      "bibo:volume": "59",
+      "bibo:issue": "10",
+      "bibo:pages": "3514-3519",
+      "bibo:doi": "10.1143/JPSJ.59.3514"
     },
     {
       "@id": "https://litlfred.github.io/qou/v0/references/takata2004",

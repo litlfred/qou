@@ -9,8 +9,14 @@
   "dcterms:title": "GAP: Hermitian premise for WeylBalancedFiniteQDilogScale (bar-odd release selects sinh carrier)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-02T22:31:12Z",
-  "dcterms:modified": "2026-12-02T22:31:12Z",
+  "dcterms:modified": "2026-12-14T23:38:48Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-uwyf/",
+    "dcterms:identifier": "qou-uwyf",
+    "dcterms:title": "Lean audit snapshot gaps (2026-11-21 regeneration)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-c8oh--gap-hermitian-premise-for-weylbalancedfiniteqdilog.md"
   },

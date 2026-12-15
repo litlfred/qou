@@ -9,8 +9,14 @@
   "dcterms:title": "N46 Kesten/FPdim principle: does the fibre functor preserve FPdim? (conj:fibre-preserves-fpdim)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T13:09:34Z",
-  "dcterms:modified": "2026-12-13T13:09:34Z",
+  "dcterms:modified": "2026-12-14T23:39:31Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-nr46/",
+    "dcterms:identifier": "qou-nr46",
+    "dcterms:title": "N-table root N46: Polynomial growth of the fibre"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-jenr--n46-kestenfpdim-principle-does-the-fibre-functor-p.md"
   },

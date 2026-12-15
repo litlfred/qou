@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:15:36Z",
-  "dcterms:modified": "2026-12-11T20:15:36Z",
+  "dcterms:modified": "2026-12-14T23:39:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-k4oq/",
+    "dcterms:identifier": "qou-k4oq",
+    "dcterms:title": "Build the Hecke algebra foundation in Lean from scratch — Mathlib has NONE"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gru6--lean-construct-an-ocneanu-markovtracefamily-at-gen.md"
   },

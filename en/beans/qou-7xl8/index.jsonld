@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:critical",
   "dcterms:created": "2026-11-18T19:52:23Z",
-  "dcterms:modified": "2026-11-20T18:40:00Z",
+  "dcterms:modified": "2026-12-14T23:38:45Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx1/",
+    "dcterms:identifier": "qou-mfx1",
+    "dcterms:title": "Fix the mass formula"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7xl8--epic-two-term-categorical-mass-splitting-decomposi.md"
   },

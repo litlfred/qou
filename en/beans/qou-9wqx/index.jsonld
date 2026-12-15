@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:19:06Z",
-  "dcterms:modified": "2026-12-11T20:19:06Z",
+  "dcterms:modified": "2026-12-14T23:39:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-tnz0/",
+    "dcterms:identifier": "qou-tnz0",
+    "dcterms:title": "Milestone: tiny Transcendental — one real realisation, isolated bridges, everything else on cuts"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9wqx--drain-the-transcendental-per-theorem-units-admitte.md"
   },

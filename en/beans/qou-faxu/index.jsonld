@@ -9,8 +9,14 @@
   "dcterms:title": "Nucleon colour tower: coloured Jones J_k of the 3-braid closures for all k, and closureJones3 = Ocneanu trace",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:51:01Z",
-  "dcterms:modified": "2026-12-11T20:51:01Z",
+  "dcterms:modified": "2026-12-14T23:39:23Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-0uga/",
+    "dcterms:identifier": "qou-0uga",
+    "dcterms:title": "Physics scope (SM / eightfold way)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-faxu--nucleon-colour-tower-coloured-jones-j-k-of-the-3-b.md"
   },

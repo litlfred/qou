@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T15:21:59Z",
-  "dcterms:modified": "2026-12-13T15:22:03Z",
+  "dcterms:modified": "2026-12-14T23:39:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-v2om/",
+    "dcterms:identifier": "qou-v2om",
+    "dcterms:title": "EPIC: close the low-isotope binding defect — five fronts, formalize-first"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rnv9--gap-deuteron-unlike-share-1-not-derived-by-the-spi.md"
   },

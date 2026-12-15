@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise the Jucys–Murphy content spectrum on Specht modules in Lean (lem:piece-a-specht-character-trace, provedIn jucys1974)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:43Z",
-  "dcterms:modified": "2026-12-11T20:16:43Z",
+  "dcterms:modified": "2026-12-14T23:39:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-9k9a--formalise-the-jucysmurphy-content-spectrum-on-spec.md"
   },

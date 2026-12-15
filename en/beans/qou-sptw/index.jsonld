@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-sptw",
   "dcterms:title": "Figure: knot in the exceptional divisor on Bring's surface",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T01:18:19Z",
-  "dcterms:modified": "2026-11-29T01:18:19Z",
+  "dcterms:modified": "2026-12-15T01:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ftm4/",
     "dcterms:identifier": "qou-ftm4",

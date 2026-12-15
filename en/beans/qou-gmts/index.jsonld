@@ -8,12 +8,17 @@
   "dcterms:identifier": "qou-gmts",
   "dcterms:title": "GAP: A3PrecisionOrderSeparation runs norm_num on measured AME literals",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T07:53:56Z",
-  "dcterms:modified": "2026-12-04T07:53:56Z",
+  "dcterms:modified": "2026-12-14T23:49:42Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-trd0/",
+    "dcterms:identifier": "qou-trd0",
+    "dcterms:title": "Witness, probe and QA-gate integrity"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-gmts--gap-a3precisionorderseparation-runs-norm-num-on-me.md"
   },
-  "dcterms:description": "Breaks no-measured-values-in-proofs. Move comparison to a probe, keep bounded_order_term_le. 28 Lean files carry measured-looking literals (untriaged). Needs owner consent. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213)."
+  "dcterms:description": "Breaks no-measured-values-in-proofs. Move comparison to a probe, keep bounded_order_term_le. 28 Lean files carry measured-looking literals (untriaged). Needs owner consent. Report F.\nSource: docs/audits/2026-12-04-gg-derivation-chain-red-team.md (red team 2026-12-04, PR 11213).\n\nReconciled 2026-12-14 (milestone drain qou-sfms, batch C): done on main @ba19585. folio/quantum-observable-universe/lean/QOU/MassTheory/A3PrecisionOrderSeparation.lean now holds only the generic bounded_order_term_le over a linearly ordered field; the four norm_num theorems over measured literals were retired on 2026-12-04 (owner card \"All 7 fixes\") to fsh-guts/retired-decls/2026-12-04-gg-red-team/, bin commit e9772f65b, and the comparison lives in computations/deltalambda/a3_precision_order_decomposition_probe.py. The file's header names this bean."
 }

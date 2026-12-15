@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise Markov's theorem (hard direction) in Lean (prop:markov-theorem, provedIn birman1974)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:38Z",
-  "dcterms:modified": "2026-12-11T20:16:38Z",
+  "dcterms:modified": "2026-12-14T23:39:10Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-pcit/",
+    "dcterms:identifier": "qou-pcit",
+    "dcterms:title": "Epic: formalise in Lean every result proved by citation (provedIn)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b44n--formalise-markovs-theorem-hard-direction-in-lean-p.md"
   },

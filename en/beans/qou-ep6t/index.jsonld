@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:08:00Z",
-  "dcterms:modified": "2026-12-11T20:08:00Z",
+  "dcterms:modified": "2026-12-14T23:39:09Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ep6t--six-decay-skein-rows-compare-to-excited-state-endpo.md"
   },

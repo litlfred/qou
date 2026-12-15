@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T00:56:48Z",
-  "dcterms:modified": "2026-12-11T00:56:48Z",
+  "dcterms:modified": "2026-12-14T23:39:03Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-ak2j--prove-h1-and-h2-for-su-q-2-chart-swap-and-reeb-to.md"
   },

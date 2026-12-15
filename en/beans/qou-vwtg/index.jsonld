@@ -9,8 +9,14 @@
   "dcterms:title": "Drain appendix-surreals result-completeness (29 agreement items)",
   "schema:additionalType": "epic",
   "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:50:00Z",
-  "dcterms:modified": "2026-12-07T23:50:00Z",
+  "dcterms:modified": "2026-12-14T23:38:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-lpep/",
+    "dcterms:identifier": "qou-lpep",
+    "dcterms:title": "Exposition & paper"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-vwtg--drain-appendix-surreals-result-completeness.md"
   },

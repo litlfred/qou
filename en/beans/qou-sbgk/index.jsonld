@@ -11,7 +11,7 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T23:15:00Z",
-  "dcterms:modified": "2026-11-29T23:15:00Z",
+  "dcterms:modified": "2026-12-15T05:30:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-10v9/",
     "dcterms:identifier": "qou-10v9",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sbgk--lean-weak-vertex-cannot-raise-the-neutron-r-1-ab.md"
   },
-  "dcterms:description": "Exact over ℚ(q) (neutron-weak-vertex/ PREREG + results): T(3,5)V³ gives R(1)=0, e⁻V³ 1/4, W* loop 3/4 (unchanged), nucleon⊔electron 3/32; N-strand bound C(N,j)/2^N ≤ 3/8 for N≥3. Also record in ACCURACY.md §3.4. The log cell 2E₀ ln q is element-independent (link qou-91w7).\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nBound and W*-invariance proved in Lean; ACCURACY note added."
+  "dcterms:description": "Exact over ℚ(q) (neutron-weak-vertex/ PREREG + results): T(3,5)V³ gives R(1)=0, e⁻V³ 1/4, W* loop 3/4 (unchanged), nucleon⊔electron 3/32; N-strand bound C(N,j)/2^N ≤ 3/8 for N≥3. Also record in ACCURACY.md §3.4. The log cell 2E₀ ln q is element-independent (link qou-91w7).\n\nSource: thread \"Map the open problems behind the accuracy gap\" (2026-11-29), map https://claude.ai/artifact/KZbKapybNbD2uVwDsFjwgx, notes /mnt/project-files/accuracy-gap-problems-2026-11-29/.\n\n## Done when\nBound and W*-invariance proved in Lean; ACCURACY note added.\n\n## 2026-12-15 — Lean check on main 6fcf4f721e (milestone drain, batch D)\nNot found in Lean on main: no bound on the neutron R(1) under the weak vertex. Stays open."
 }

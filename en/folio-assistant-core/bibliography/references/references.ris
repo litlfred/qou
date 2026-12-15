@@ -2914,6 +2914,20 @@ UR  - https://doi.org/10.2307/1970915
 ER  - 
 
 TY  - JOUR
+ID  - bialynicki-birula1994
+AU  - Bialynicki-Birula, Iwo
+TI  - Weyl, Dirac, and Maxwell equations on a lattice as unitary cellular automata
+T2  - Physical Review D
+PY  - 1994
+DA  - 1994
+VL  - 49
+IS  - 12
+SP  - 6920
+EP  - 6927
+DO  - 10.1103/PhysRevD.49.6920
+ER  - 
+
+TY  - JOUR
 ID  - biane1998
 AU  - Biane, Philippe
 TI  - Representations of symmetric groups and free probability
@@ -4298,6 +4312,15 @@ UR  - https://doi.org/10.1093/acprof:oso/9780198564959.001.0001
 ER  - 
 
 TY  - JOUR
+ID  - boykett2003
+AU  - Boykett, Tim
+TI  - Towards a Noether-like conservation law theorem for one dimensional reversible cellular automata
+PY  - 2003
+DA  - 2003
+UR  - https://arxiv.org/abs/nlin/0312003
+ER  - 
+
+TY  - JOUR
 ID  - boyle2020
 AU  - Boyle, Latham
 TI  - The standard model, the exceptional Jordan algebra, and triality
@@ -4615,6 +4638,21 @@ AU  - Mariño, Marcos
 TI  - Torus knots and mirror symmetry
 PY  - 2011
 DA  - 2011
+ER  - 
+
+TY  - JOUR
+ID  - brio-wu1988
+AU  - Brio, M.
+AU  - Wu, C. C.
+TI  - An upwind differencing scheme for the equations of ideal magnetohydrodynamics
+T2  - Journal of Computational Physics
+PY  - 1988
+DA  - 1988
+VL  - 75
+IS  - 2
+SP  - 400
+EP  - 422
+DO  - 10.1016/0021-9991(88)90120-9
 ER  - 
 
 TY  - JOUR
@@ -7213,6 +7251,20 @@ UR  - https://arxiv.org/abs/0906.1267
 ER  - 
 
 TY  - JOUR
+ID  - dariano-perinotti2014
+AU  - D'Ariano, Giacomo Mauro
+AU  - Perinotti, Paolo
+TI  - Derivation of the Dirac equation from principles of information processing
+T2  - Physical Review A
+PY  - 2014
+DA  - 2014
+VL  - 90
+IS  - 6
+SP  - 062106
+DO  - 10.1103/PhysRevA.90.062106
+ER  - 
+
+TY  - JOUR
 ID  - dabrowski-sitarz2003
 AU  - Dąbrowski, Ludwik
 AU  - Sitarz, Andrzej
@@ -7919,6 +7971,22 @@ VL  - 186
 SP  - 1
 EP  - 59
 UR  - https://arxiv.org/abs/hep-th/9602025
+ER  - 
+
+TY  - JOUR
+ID  - dimolfetta-brachet-debbasch2014
+AU  - Di Molfetta, Giuseppe
+AU  - Brachet, Marc
+AU  - Debbasch, Fabrice
+TI  - Quantum walks in artificial electric and gravitational fields
+T2  - Physica A: Statistical Mechanics and its Applications
+PY  - 2014
+DA  - 2014
+VL  - 397
+SP  - 157
+EP  - 168
+DO  - 10.1016/j.physa.2013.11.036
+UR  - https://arxiv.org/abs/1309.4923
 ER  - 
 
 TY  - JOUR
@@ -13734,6 +13802,20 @@ UR  - https://doi.org/10.1090/S0002-9947-96-01622-1
 ER  - 
 
 TY  - JOUR
+ID  - hamburger1921
+AU  - Hamburger, Hans
+TI  - Über die Riemannsche Funktionalgleichung der ζ-Funktion (Erste Mitteilung)
+T2  - Mathematische Zeitschrift
+PY  - 1921
+DA  - 1921
+VL  - 10
+IS  - 3-4
+SP  - 240
+EP  - 254
+DO  - 10.1007/BF01211612
+ER  - 
+
+TY  - JOUR
 ID  - hammer2005
 AU  - Hammer, H.-W.
 TI  - Universality in few-body systems with large scattering length
@@ -13934,6 +14016,19 @@ PB  - Springer
 DO  - 10.1007/978-3-642-83017-3
 ER  - 
 
+TY  - JOUR
+ID  - hatayama-kuniba-okado-takagi-yamada2000
+AU  - Hatayama, G.
+AU  - Kuniba, A.
+AU  - Okado, M.
+AU  - Takagi, T.
+AU  - Yamada, Y.
+TI  - Scattering rules in soliton cellular automata associated with crystal bases
+PY  - 2000
+DA  - 2000
+UR  - https://arxiv.org/abs/math/0007175
+ER  - 
+
 TY  - UNPB
 ID  - hatcher-3manifolds-notes
 AU  - Hatcher, Allen
@@ -13948,6 +14043,19 @@ TI  - Algebraic Topology
 PY  - 2002
 DA  - 2002
 PB  - Cambridge University Press
+ER  - 
+
+TY  - JOUR
+ID  - hattori-takesue1991
+AU  - Hattori, Tetsuya
+AU  - Takesue, Shinji
+TI  - Additive conserved quantities in discrete-time lattice dynamical systems
+T2  - Physica D: Nonlinear Phenomena
+PY  - 1991
+DA  - 1991
+VL  - 49
+SP  - 295
+EP  - 322
 ER  - 
 
 TY  - JOUR
@@ -19164,6 +19272,21 @@ UR  - https://arxiv.org/abs/math/9911033
 ER  - 
 
 TY  - JOUR
+ID  - luck-schick1999
+AU  - Lück, W.
+AU  - Schick, T.
+TI  - L²-torsion of hyperbolic manifolds of finite volume
+T2  - Geometric and Functional Analysis
+PY  - 1999
+DA  - 1999
+VL  - 9
+IS  - 3
+SP  - 518
+EP  - 567
+DO  - 10.1007/s000390050095
+ER  - 
+
+TY  - JOUR
 ID  - lukac-2001
 AU  - Lukac, Sascha G.
 TI  - Idempotents of the Hecke algebra become Schur functions in the skein of the annulus
@@ -20374,6 +20497,20 @@ UR  - https://arxiv.org/abs/2503.08846
 ER  - 
 
 TY  - JOUR
+ID  - menasco1984
+AU  - Menasco, W.
+TI  - Closed incompressible surfaces in alternating knot and link complements
+T2  - Topology
+PY  - 1984
+DA  - 1984
+VL  - 23
+IS  - 1
+SP  - 37
+EP  - 44
+DO  - 10.1016/0040-9383(84)90023-5
+ER  - 
+
+TY  - JOUR
 ID  - menasco-thistlethwaite1991
 AU  - Menasco, William W.
 AU  - Thistlethwaite, Morwen B.
@@ -20836,6 +20973,17 @@ DA  - 1994
 VL  - 134
 SP  - 131
 EP  - 173
+ER  - 
+
+TY  - BOOK
+ID  - morishita2012
+AU  - Morishita, Masanori
+TI  - Knots and Primes: An Introduction to Arithmetic Topology
+PY  - 2012
+DA  - 2012
+PB  - Springer London
+DO  - 10.1007/978-1-4471-2158-9
+SN  - 9781447121572
 ER  - 
 
 TY  - JOUR
@@ -23838,6 +23986,19 @@ UR  - https://arxiv.org/abs/nucl-th/9709034
 ER  - 
 
 TY  - JOUR
+ID  - raynal2017
+AU  - Raynal, Philippe
+TI  - Simple derivation of the Weyl and Dirac quantum cellular automata
+T2  - Physical Review A
+PY  - 2017
+DA  - 2017
+VL  - 95
+IS  - 6
+SP  - 062344
+DO  - 10.1103/PhysRevA.95.062344
+ER  - 
+
+TY  - JOUR
 ID  - raza-fadel-cesarano2025
 AU  - Raza, Nusrat
 AU  - Fadel, Mohammed
@@ -26137,6 +26298,21 @@ SP  - 1
 EP  - 17
 DO  - 10.1143/PTP.70.1
 UR  - https://doi.org/10.1143/PTP.70.1
+ER  - 
+
+TY  - JOUR
+ID  - takahashi-satsuma1990
+AU  - Takahashi, Daisuke
+AU  - Satsuma, Junkichi
+TI  - A soliton cellular automaton
+T2  - Journal of the Physical Society of Japan
+PY  - 1990
+DA  - 1990
+VL  - 59
+IS  - 10
+SP  - 3514
+EP  - 3519
+DO  - 10.1143/JPSJ.59.3514
 ER  - 
 
 TY  - JOUR

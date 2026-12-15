@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-04T07:07:21Z",
-  "dcterms:modified": "2026-12-04T08:26:20Z",
+  "dcterms:modified": "2026-12-14T23:38:50Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1o8n/",
+    "dcterms:identifier": "qou-1o8n",
+    "dcterms:title": "T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-rako--gap-ugb-theorem-2-and-buchberger-for-a-general-fre.md"
   },

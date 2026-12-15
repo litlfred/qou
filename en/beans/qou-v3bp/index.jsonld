@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-v3bp",
   "dcterms:title": "Figure: q-triangle orbit and q-tetrahedron (V = s0 s1^-1)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T01:18:18Z",
-  "dcterms:modified": "2026-11-29T01:18:18Z",
+  "dcterms:modified": "2026-12-15T01:40:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-ftm4/",
     "dcterms:identifier": "qou-ftm4",

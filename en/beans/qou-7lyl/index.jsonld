@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T20:19:55Z",
-  "dcterms:modified": "2026-12-14T10:39:43Z",
+  "dcterms:modified": "2026-12-14T23:39:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-7lyl--gap-lean-proof-that-the-homfly-trace-degree-equals.md"
   },

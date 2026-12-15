@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise the categorical–geometric bridge square tau(pi_V ∘ d) = Theta ∧ iota_xi d (prop:categorical-archimedean-bridge)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:22:53Z",
-  "dcterms:modified": "2026-12-11T20:22:53Z",
+  "dcterms:modified": "2026-12-14T23:39:15Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-x7wk--formalise-the-categoricalgeometric-bridge-square-t.md"
   },

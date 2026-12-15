@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:56:29Z",
-  "dcterms:modified": "2026-12-11T20:56:29Z",
+  "dcterms:modified": "2026-12-14T23:39:24Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k6ch--formalise-metric-connection-orthonormal-frame-reduction-cor-jet-prolongation-c.md"
   },

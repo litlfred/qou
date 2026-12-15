@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jet tower of the q-exponential</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* The tower R_N = Q[t]/(t^{N+1}) with truncations pi_N : R_{N+1} -> R_N, applied to
+   exp_q(t) = sum t^n/[n]_q!, [n]_q = 1 + q + ... + q^{n-1} (prop:q-exponential-taylor), at an
+   illustrative rational q (owner card 2026-12-15: q = 3/2). Coefficients are exact rationals
+   (lib/qou-exact.js); the curves are drawn in floating point. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--acc:var(--qf-accent);--fill:var(--qf-fill-a)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--acc:#7da2e0;--fill:#1d2a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:820px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl input[type=text]{font:inherit;width:6em;padding:4px 6px;min-height:36px}
+.ctl input[type=range]{width:200px;min-height:36px}
+.ctl button{font:inherit;padding:6px 12px;min-height:40px;min-width:44px;cursor:pointer}
+#fig{width:100%;max-width:960px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/jet_tower.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1 data-qou-chrome>Jet tower of the <i>q</i>-exponential</h1>
+<p class="sub" data-qou-chrome>Level <i>N</i> of the tower is the ring <i>R<sub>N</sub></i> = ℚ[<i>t</i>]/(<i>t</i><sup><i>N</i>+1</sup>), which keeps Taylor coefficients up to order <i>N</i>; the truncation π<sub><i>N</i></sub> : <i>R</i><sub><i>N</i>+1</sub> → <i>R<sub>N</sub></i> drops the top one.
+Here the tower carries exp<sub><i>q</i></sub>(<i>t</i>) = Σ <i>t<sup>n</sup></i>/[<i>n</i>]<sub><i>q</i></sub>!, [<i>n</i>]<sub><i>q</i></sub> = 1 + <i>q</i> + ⋯ + <i>q</i><sup><i>n</i>−1</sup>, at an illustrative <i>q</i>. Each level agrees with every level above it below its top order.</p>
+<div class="ctl" data-qou-chrome>
+  <label>q <input id="q" type="text" value="3/2" aria-label="q, a rational"></label>
+  <label>top level <input id="top" type="range" min="1" max="7" step="1" value="4" aria-label="highest level N"> <span id="top-v">4</span></label>
+  <button id="go" type="button">Draw</button>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const { Q } = QouExact;
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { q: Q.parse(P.q || "3/2"), top: Math.max(1, Math.min(7, parseInt(P.top || "4", 10) || 4)), tmax: Q.parse(P.tmax || "2") };
+
+/** [n]_q = 1 + q + ... + q^{n-1}, exact. */
+function qint(q, n) { let s = new Q(0), p = new Q(1); for (let k = 0; k < n; k++) { s = s.add(p); p = p.mul(q); } return s; }
+/** Coefficients 1/[n]_q! for n = 0..N, exact. */
+function coeffs(q, N) { const out = [new Q(1)]; let f = new Q(1); for (let n = 1; n <= N; n++) { f = f.mul(qint(q, n)); out.push(f.inv()); } return out; }
+const sup = (n) => String(n).replace(/./g, (d) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[d]);
+const evalPoly = (c, t) => c.reduceRight((acc, a) => acc * t + a, 0);
+
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let data = null;
+function draw() {
+  const svg = document.getElementById("fig");
+  [...svg.querySelectorAll(":scope > :not(title)")].forEach((n) => n.remove());
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), ACC = css("--acc");
+  const q = st.q; if (q.cmp(1) <= 0) throw new RangeError("this view needs q > 1 (the series then converges for every t)");
+  const top = st.top, ROW = 84, W = 900, PL = 560, PR = W - 20, H0 = 20 + ROW * (top + 1) + 30;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H0}`);
+  el("rect", { width: W, height: H0, fill: css("--bg") }, svg);
+  const all = coeffs(q, Math.max(top, 24)), cf = all.slice(0, top + 1);
+  const tm = st.tmax.toNumber();
+  // y range from the full series on [-tm, tm]
+  const full = (t) => evalPoly(all.map((a) => a.toNumber()), t);
+  const ymin = Math.min(0, full(-tm)) - 0.2, ymax = full(tm) + 0.2;
+  const X = (t) => PL + ((t + tm) / (2 * tm)) * (PR - PL);
+  data = { q: q.toString(), convention: "[n]_q = 1 + q + ... + q^(n-1)", tmax: st.tmax.toString(), levels: [] };
+  for (let N = top; N >= 0; N--) {
+    const row = top - N, y0 = 20 + ROW * row, yb = y0 + ROW - 22, h = ROW - 30;
+    const Y = (v) => yb - ((v - ymin) / (ymax - ymin)) * h;
+    const g = el("g", { "data-level": N }, svg);
+    el("text", { x: 12, y: y0 + 20, "font-size": 14 }, g).innerHTML = `<tspan font-style="italic">R</tspan><tspan font-size="10" dy="3">${N}</tspan><tspan dy="-3"> = ℚ[t]/(t</tspan><tspan font-size="10" dy="-6">${N + 1}</tspan><tspan dy="6">)</tspan>`;
+    const mono = (n) => (n === 0 ? "" : n === 1 ? "t" : "t" + sup(n));
+    const terms = cf.slice(0, N + 1).map((a, n) => (n === 0 ? a.label() : a.eq(1) ? mono(n) : `${a.label()}·${mono(n)}`));
+    const tg = el("text", { x: 12, y: y0 + 42, "font-size": 12 }, g);
+    terms.forEach((s, n) => el("tspan", { fill: n === N ? ACC : INK, "font-weight": n === N ? "bold" : "normal" }, tg, (n ? " + " : "") + s));
+    // plot
+    el("line", { x1: PL, y1: fmt(Y(0)), x2: PR, y2: fmt(Y(0)), stroke: GHOST, "stroke-width": 0.8 }, g);
+    el("line", { x1: X(0), y1: y0 + 4, x2: X(0), y2: yb, stroke: GHOST, "stroke-width": 0.8 }, g);
+    const pf = [], pj = [], cN = cf.slice(0, N + 1).map((a) => a.toNumber());
+    for (let j = 0; j <= 160; j++) { const t = -tm + (2 * tm * j) / 160; pf.push([X(t), Y(full(t))]); pj.push([X(t), Y(evalPoly(cN, t))]); }
+    const cp = el("clipPath", { id: `clip-${N}` }, g); el("rect", { x: PL, y: y0 + 2, width: PR - PL, height: yb - y0 - 2 }, cp);
+    const pg = el("g", { "clip-path": `url(#clip-${N})` }, g);
+    el("polyline", { points: pf.map((p) => p.map(fmt).join(",")).join(" "), fill: "none", stroke: DIM, "stroke-width": 1, "stroke-dasharray": "3 2" }, pg);
+    el("polyline", { points: pj.map((p) => p.map(fmt).join(",")).join(" "), fill: "none", stroke: ACC, "stroke-width": 1.8 }, pg);
+    if (N > 0) {
+      // truncation arrow to the level below
+      const ax = 470, ay1 = yb + 2, ay2 = yb + 26;
+      el("line", { x1: ax, y1: ay1, x2: ax, y2: ay2 - 5, stroke: INK, "stroke-width": 1 }, g);
+      el("polygon", { points: `${ax},${ay2} ${ax - 4},${ay2 - 7} ${ax + 4},${ay2 - 7}`, fill: INK }, g);
+      el("text", { x: ax + 8, y: (ay1 + ay2) / 2 + 4, "font-size": 11 }, g).innerHTML = `π<tspan font-size="8" dy="2">${N - 1}</tspan><tspan dy="-2" class="dim"> drops the ${mono(N)} term</tspan>`;
+    }
+    data.levels.push({ N, coefficients: cf.slice(0, N + 1).map(String) });
+  }
+  const yb = 20 + ROW * (top + 1);
+  [-tm, 0, tm].forEach((t) => el("text", { x: fmt(X(t)), y: yb - 6, "font-size": 10, "text-anchor": "middle", class: "dim" }, svg, (t < 0 ? "−" : "") + Math.abs(t)));
+  el("text", { x: (PL + PR) / 2, y: yb + 10, "font-size": 11, "text-anchor": "middle" }, svg).innerHTML = `<tspan font-style="italic">t</tspan>`;
+  el("text", { x: 12, y: H0 - 8, "font-size": 10, class: "dim" }, svg, `q = ${q.label()} (illustrative). Blue: the N-jet; dashed grey: exp_q itself. Bold blue term: the coefficient level N adds.`);
+  document.getElementById("fig-alt").textContent = `The jet tower of the q-exponential at q = ${q}: levels N = ${top} down to 0, each the polynomial truncation of exp_q to order N with exact coefficients, joined by truncation maps that drop the top coefficient.`;
+}
+document.getElementById("q").value = st.q.toString();
+document.getElementById("top").value = st.top; document.getElementById("top-v").textContent = st.top;
+document.getElementById("top").addEventListener("input", (e) => { st.top = +e.target.value; document.getElementById("top-v").textContent = st.top; draw(); });
+document.getElementById("go").addEventListener("click", () => { st.q = Q.parse(document.getElementById("q").value); draw(); });
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:jet-tower", title: "Jet tower of the q-exponential", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt rationals, lib/qou-exact.js)",
+    empiricalInputs: false,
+    uses: ["prop:q-exponential-taylor", "thm:graded-observational-completeness-and-inner-outer-ca"],
+    mirrors: ["computations/figures/jet_tower/jet_tower.py"],
+    getParams: () => ({ q: st.q.toString(), top: st.top, tmax: st.tmax.toString() }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise Leitner GS Jacobi converse and infinite-basis PBW",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T02:44:18Z",
-  "dcterms:modified": "2026-12-12T02:44:18Z",
+  "dcterms:modified": "2026-12-14T23:39:29Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-1o8n/",
+    "dcterms:identifier": "qou-1o8n",
+    "dcterms:title": "T3: UGB Gröbner-Shirshov formalization (20 axioms + 7 sorries)"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sfpq--formalise-leitner-gs-jacobi-converse-and-infinite.md"
   },

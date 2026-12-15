@@ -9,8 +9,14 @@
   "dcterms:title": "Formalise the main commutative diagram from the field equation and the transport hypothesis (prop:main-commutative-diagram)",
   "schema:additionalType": "task",
   "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:23:38Z",
-  "dcterms:modified": "2026-12-11T20:23:38Z",
+  "dcterms:modified": "2026-12-14T23:39:16Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-th6g--formalise-the-main-commutative-diagram-from-the-fi.md"
   },

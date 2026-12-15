@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T07:53:57Z",
-  "dcterms:modified": "2026-12-05T09:45:00Z",
+  "dcterms:modified": "2026-12-14T23:38:52Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1j51--gap-flavour-p-vs-n-rests-on-c1-with-no-instance.md"
   },

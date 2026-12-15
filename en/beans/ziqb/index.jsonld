@@ -11,7 +11,12 @@
   "schema:creativeWorkStatus": "todo",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-10T18:49:54Z",
-  "dcterms:modified": "2026-12-10T18:49:54Z",
+  "dcterms:modified": "2026-12-14T23:39:01Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mfx1/",
+    "dcterms:identifier": "qou-mfx1",
+    "dcterms:title": "Fix the mass formula"
+  },
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/ziqb--muon-type-b-t0-diag-q2-1-is-verma-m0-convention.md"
   },
