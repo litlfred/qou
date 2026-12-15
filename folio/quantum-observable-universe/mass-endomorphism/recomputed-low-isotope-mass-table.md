@@ -79,7 +79,7 @@ $$
   \mathrm{ord}^{\mathrm{pole}}_{u=0}\bigl(\mathrm{tr}_M(\beta_D)\bigr) = 46 = 12 + 20 + 14 .
 $$
 
-The proton trace is $q^{-9}$ times a quotient of polynomials with non-zero constant terms, which gives $18$ in $u = q^{1/2}$. For two or more nucleons the trace is a product over nucleons and bonds, so the pole order is additive: $12Z + 20N + 14$ for $Z, N \ge 1$ ([per-nucleon additivity of the pole order](#prop:per-nucleon-shift-additive-linearity)).
+The proton trace is $q^{-9}$ times a quotient of polynomials with non-zero constant terms, which gives $18$ in $u$, where $q = u^2$. For two or more nucleons the trace is a product over nucleons and bonds, so the pole order is additive: $12Z + 20N + 14$ for $Z, N \ge 1$ ([per-nucleon additivity of the pole order](#prop:per-nucleon-shift-additive-linearity)).
 
 ## Cross-references
 
