@@ -19,8 +19,26 @@
         "reviewed_sha": "587d64eac29a812b8bc099f02c0eb65939eb92c5",
         "evidence": "TauConnectorMonodromy.lean: item1=connector_conj (n:ℤ, via e_inv_mul_sq, same braid identity as proof); item2=rho_pow_mul_inv (k:ℕ); item3=rho_mu_einv, rho_tauR_einv, rho_tauR_einv_isConj_R3L (muon conjugacy immediate from rho_mu_einv); item4=tauR_mul_mu_inv, rho_tauR_muinv; item5=layer_tau_length, layer_tau_monodromy, R3L_entries, layer_tau_trace, layer_tau_allEdgesAssigned, layer_tau_facesMatch (wTau=LLLR from State.init Farey triangle). Defs checked: e, μ=σ0^4σ1⁻¹, tauR=σ0^6σ1⁻¹, ρ(σ0)=R, ρ(σ1)=L⁻¹. Trailing prose cited (thurston1978, gueritaud2006); its conditional m_τ≤2m_μ is tau_le_two_mu. No measured values.",
         "notes": "No mismatch. Minor: no standalone IsConj theorem for the muon connector; it follows from rho_mu_einv by definition."
+      },
+      {
+        "field_hash": {
+          "md": "3534e3642fb3",
+          "ts": "5636864c722e",
+          "lean": "2254c5aa96d9",
+          "lean_statement": "64c77d916a75"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "lcm-pnle-1215b",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T14:40:39.113Z",
+        "reviewed_sha": "f7e1bed2e22b32b997f56c1bd897f0205e8b34cf",
+        "evidence": "TauConnectorMonodromy.lean: (1) connector_conj [n:Z]; (2) rho_pow_mul_inv [k:N]; (3) rho_mu_einv, rho_tauR_einv, rho_tauR_einv_isConj_R3L; (4) tauR_mul_mu_inv, rho_tauR_muinv; (5) layer_tau_length, layer_tau_monodromy, R3L_entries, layer_tau_trace, layer_tau_allEdgesAssigned, layer_tau_facesMatch; (6) lep, lep_two, lep_three, lep_succ, lep_connector_conj, rho_lep_connector [g:N]; (7) layer_length (every word, every start), layer_gen_length (k=2g+1 gives 2g+2), layer_gen5_monodromy, layer_gen7_monodromy, layer_gen5_checks. Trailing m_tau<=2m_mu = tau_le_two_mu. Proof narrative follows e_inv_mul_sq and the same chain; no measured value.",
+        "notes": "Minor, non-blocking: (a) muon conjugacy to RL is shown by the explicit equation rho_mu_einv, no IsConj theorem (fine). (b) Item 7 does not link wGen 5/7 closing maps to R^5L/R^7L in Lean; the .md does not claim it, keep it so. (c) Trailing prose: 'it adds no hyperbolic volume' is unmarked and uncited; tau_le_two_mu needs h2>0 and m_e>=0, which the prose does not state. Suggest: '...a pure twist, so the cited bounds compare two and at most four tetrahedra' and 'with the same hbar_q and m_e >= 0'."
       }
     ]
   },
-  "updated_at": "2026-12-15T14:20:14.458Z"
+  "updated_at": "2026-12-15T14:40:39.113Z"
 }

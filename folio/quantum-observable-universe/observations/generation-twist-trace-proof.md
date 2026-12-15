@@ -6,4 +6,4 @@ The single input is the Hecke relation $\sigma^2 = h\sigma + 1$.
 
 *The generation step.* The recurrence at $k = 0$ gives $\mathrm{tr}(\sigma^2 x) = h\,\mathrm{tr}(\sigma x) + \mathrm{tr}(x)$. At $k = 1$ it gives $\mathrm{tr}(\sigma^3 x) = h\,\mathrm{tr}(\sigma^2 x) + \mathrm{tr}(\sigma x)$; substituting the first line gives $(h^2 + 1)\,\mathrm{tr}(\sigma x) + h\,\mathrm{tr}(x)$. The matrix $\begin{pmatrix} h^2+1 & h \\ h & 1 \end{pmatrix}$ has trace $h^2 + 2 = q^2 - 2 + q^{-2} + 2$ and determinant $h^2 + 1 - h^2 = 1$, so its eigenvalues are $q^2$ and $q^{-2}$. $\square$
 
-The closing remark on ratios over an ordered field is the standard behaviour of a linear recurrence with a dominant root; it is not part of the Lean statement.
+The closing remarks after the statement (the limit of ratios, the per-generation factor and the Burau analogue) follow from the standard behaviour of a linear recurrence with a dominant root; they are not part of the Lean statement.
