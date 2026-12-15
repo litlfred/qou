@@ -1,11 +1,11 @@
 ---
 # qou-7lyl
 title: 'GAP: Lean proof that the HOMFLY trace degree equals word length on every homogeneous braid (MFW sharpness)'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-12-13T20:19:55Z
-updated_at: 2026-12-14T23:39:32Z
+updated_at: 2026-12-15T12:21:23Z
 parent: qou-rtxm
 ---
 
@@ -27,3 +27,6 @@ Owner 2026-12-13 adopted def:crossing-energy with sinh channel d(beta) = max deg
 Stages 1-3 already existed in the corpus: `HeckeTemperleyLieb/CoxeterReflectionCocycle.strong_exchange` (any word) and `BraidKnotOctonion/OcneanuMarkovTraceEveryZ.ocneanuMarkovTraceColimit` (Ocneanu trace at every z over a field, q, q^2 not roots of unity). My `MathlibExt/CoxeterExchange.lean` duplicated the first and is retired to fsh-guts (641f43ae5) — a corpus-grep miss on my part. Stage 4 done: `QOU/StandardModel/MFWOcneanuInstance.lean` adapts any braided `OcneanuTrace.MarkovTrace` to the MFW `HeckeTower`/`MarkovTrace` and instantiates it at the Ocneanu trace (a = z, delta = 1, h = q - q^-1). Sorry-free. PR #14230. The MFW homogeneous equality therefore holds for the genuine HOMFLY/Ocneanu trace. Bean stays open until the PR merges.
 
 2026-12-14 ~10:50Z: invariant rework theme 2 (owner card A, character channels). Probe computations/probes/n26_character_channels_probe.py; six nucleon/atom blocks reworked (local commits held until #14230 merges). Owner card open on the remaining 53 net blocks (relabel recommended).
+
+## 2026-12-15 — closed (lane 3, thread "Build knot-theory Lean layer")
+PR #14230 (MFWOcneanuInstance, the last open stage) merged into main, as were #14229 (Cromwell homogeneous equality) and #14190 (bound, positive words). The bean said it stays open only until #14230 merges; nothing else is listed as open. Status todo → completed.
