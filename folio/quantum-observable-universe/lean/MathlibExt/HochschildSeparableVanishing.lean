@@ -1,0 +1,286 @@
+import MathlibExt.HochschildCochainCupAndGerstenhaber
+import Mathlib.Data.Matrix.Basis
+import Mathlib.LinearAlgebra.Multilinear.Curry
+import Mathlib.LinearAlgebra.TensorProduct.Basic
+
+/-!
+# Hochschild cohomology of a separable algebra
+
+For a commutative ring `R` and an `R`-algebra `A` with a separability element
+`e = ∑ᵢ aᵢ ⊗ bᵢ ∈ A ⊗[R] A` (so `∑ᵢ aᵢ bᵢ = 1` and `x e = e x` for every `x : A`),
+the Hochschild cohomology with coefficients in `A` vanishes in every positive degree,
+and `HH⁰(A, A)` is the centre of `A` (Weibel, *An Introduction to Homological Algebra*,
+§9.1–§9.2).
+
+The proof is the standard contracting homotopy: `s f (x₁, …, xₙ) = ∑ᵢ aᵢ f(bᵢ, x₁, …, xₙ)`
+satisfies `δ (s f) + s (δ f) = f` on `C^{n+1}(A, A)`, so every positive-degree cocycle
+is a coboundary. Everything is over a commutative ring; no field hypothesis is used.
+
+Main results:
+
+* `IsSeparabilityFamily` — the separability element, given by a finite family of pairs.
+* `coboundary_sepHomotopy_add` — `δ ∘ s + s ∘ δ = id` in positive degree.
+* `hochschildCocycles_succ_eq_coboundaries` — `Zⁿ⁺¹ = Bⁿ⁺¹`.
+* `hhCohom_succ_subsingleton` — `HHⁿ⁺¹(A, A) = 0`.
+* `separable_hochschild` — vanishing in positive degree together with `HH⁰ ≃ Z(A)`.
+* `matrix_isSeparabilityFamily` — `Mₙ(R)` is separable, so the theorem is not vacuous.
+-/
+
+namespace MathlibExt.HochschildSeparableVanishing
+
+open scoped BigOperators TensorProduct
+open MathlibExt.HochschildCochainCupAndGerstenhaber
+
+variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+
+/-! ## Streams -/
+
+/-- Prepend `c` to a stream. -/
+def consS (c : A) (y : ℕ → A) : ℕ → A
+  | 0 => c
+  | k + 1 => y k
+
+/-- The stream with slots `r` and `r + 1` multiplied together. -/
+def mulAt (r : ℕ) (y : ℕ → A) : ℕ → A :=
+  fun k =>
+    if k < r then y k
+    else if k = r then y r * y (r + 1)
+    else y (k + 1)
+
+omit [Ring A] in
+@[simp] theorem consS_zero (c : A) (y : ℕ → A) : consS c y 0 = c := rfl
+
+theorem mulAt_zero_consS (c : A) (y : ℕ → A) :
+    mulAt 0 (consS c y) = consS (c * y 0) (fun t => y (t + 1)) := by
+  funext k
+  cases k with
+  | zero => rfl
+  | succ k => rfl
+
+theorem mulAt_succ_consS (r : ℕ) (c : A) (y : ℕ → A) :
+    mulAt (r + 1) (consS c y) = consS c (mulAt r y) := by
+  funext k
+  cases k with
+  | zero => simp [mulAt, consS]
+  | succ k =>
+    simp only [mulAt, consS, Nat.add_lt_add_iff_right, Nat.add_right_cancel_iff]
+
+/-! ## The coboundary on streams -/
+
+theorem evalNat_coface_zero (n : ℕ) (i : Fin (n + 2)) (hi0 : i.val = 0)
+    (f : HochschildCochain R A n) (y : ℕ → A) :
+    evalNat (hochschildCoface R A n i f) y = y 0 * evalNat f (fun t => y (t + 1)) := by
+  unfold hochschildCoface
+  rw [dif_pos hi0]
+  rfl
+
+theorem evalNat_coface_inner (n : ℕ) (i : Fin (n + 2)) (hi0 : 0 < i.val) (hin : i.val ≤ n)
+    (f : HochschildCochain R A n) (y : ℕ → A) :
+    evalNat (hochschildCoface R A n i f) y = evalNat f (mulAt (i.val - 1) y) := by
+  unfold hochschildCoface
+  rw [dif_neg (by omega), dif_pos hin]
+  unfold evalNat innerCoface
+  dsimp only [LinearMap.coe_mk, AddHom.coe_mk, MultilinearMap.coe_mk]
+  rfl
+
+theorem evalNat_coface_last (n : ℕ) (i : Fin (n + 2)) (hilast : i.val = n + 1)
+    (f : HochschildCochain R A n) (y : ℕ → A) :
+    evalNat (hochschildCoface R A n i f) y = evalNat f y * y n := by
+  unfold hochschildCoface
+  rw [dif_neg (by omega), dif_neg (by omega)]
+  rfl
+
+/-- The Hochschild coboundary evaluated on a stream:
+`δf(y) = y₀ f(y₁, …) + ∑ⱼ (-1)^{j+1} f(…, yⱼ yⱼ₊₁, …) + (-1)^{n+1} f(y₀, …, yₙ₋₁) yₙ`. -/
+theorem evalNat_coboundary (n : ℕ) (f : HochschildCochain R A n) (y : ℕ → A) :
+    evalNat (hochschildCoboundary R A n f) y =
+      y 0 * evalNat f (fun t => y (t + 1)) +
+        ∑ j : Fin n, (-1 : R) ^ (j.val + 1) • evalNat f (mulAt j.val y) +
+        (-1 : R) ^ (n + 1) • (evalNat f y * y n) := by
+  have hsum : hochschildCoboundary R A n f =
+      ∑ i : Fin (n + 2), ((-1 : R) ^ (i : ℕ)) • hochschildCoface R A n i f := by
+    simp only [hochschildCoboundary, LinearMap.coeFn_sum, Finset.sum_apply,
+      LinearMap.smul_apply]
+  rw [hsum, evalNat_sum (R := R)]
+  simp only [evalNat_smul]
+  rw [Fin.sum_univ_succ, Fin.sum_univ_castSucc]
+  rw [evalNat_coface_zero n 0 rfl, evalNat_coface_last n _ (by simp)]
+  simp only [Fin.val_zero, pow_zero, one_smul, Fin.val_succ, Fin.coe_castSucc, Fin.val_last]
+  rw [add_assoc]
+  congr 2
+  refine Finset.sum_congr rfl fun j _ => ?_
+  rw [evalNat_coface_inner n _ (by simp) (by simp only [Fin.val_succ, Fin.coe_castSucc]; omega)]
+  simp only [Fin.val_succ, Fin.coe_castSucc, Nat.add_sub_cancel]
+
+/-! ## Separability and the contracting homotopy -/
+
+/-- A finite family `(aᵢ, bᵢ)` whose element `e = ∑ᵢ aᵢ ⊗ bᵢ ∈ A ⊗[R] A` is a separability
+element: `∑ᵢ aᵢ bᵢ = 1` and `x e = e x` for every `x : A`. -/
+structure IsSeparabilityFamily {ι : Type*} [Fintype ι] (a b : ι → A) : Prop where
+  sum_mul : ∑ i, a i * b i = 1
+  comm : ∀ x : A, ∑ i, (x * a i) ⊗ₜ[R] b i = ∑ i, a i ⊗ₜ[R] (b i * x)
+
+variable {ι : Type*} [Fintype ι] {a b : ι → A}
+
+/-- The separability identity, pushed through a linear map `φ`:
+`∑ᵢ x aᵢ φ(bᵢ) = ∑ᵢ aᵢ φ(bᵢ x)`. -/
+theorem IsSeparabilityFamily.sum_mul_map (h : IsSeparabilityFamily (R := R) a b)
+    (φ : A →ₗ[R] A) (x : A) :
+    ∑ i, x * (a i * φ (b i)) = ∑ i, a i * φ (b i * x) := by
+  have := congrArg (TensorProduct.lift ((LinearMap.mul R A).compl₂ φ)) (h.comm x)
+  simpa only [map_sum, TensorProduct.lift.tmul, LinearMap.compl₂_apply, LinearMap.mul_apply',
+    mul_assoc] using this
+
+/-- `v ↦ f(v, z₀, z₁, …)` as a linear map. -/
+def slotZero (n : ℕ) (f : HochschildCochain R A (n + 1)) (z : ℕ → A) : A →ₗ[R] A where
+  toFun v := evalNat f (consS v z)
+  map_add' u v := by
+    simp only [evalNat]
+    have hc : ∀ w : A, (fun k : Fin (n + 1) => consS w z k.val) =
+        Fin.cons w (fun k : Fin n => z k.val) := fun w => by
+      funext k
+      refine Fin.cases rfl (fun k => rfl) k
+    rw [hc, hc, hc]
+    exact f.cons_add _ u v
+  map_smul' r v := by
+    simp only [evalNat, RingHom.id_apply]
+    have hc : ∀ w : A, (fun k : Fin (n + 1) => consS w z k.val) =
+        Fin.cons w (fun k : Fin n => z k.val) := fun w => by
+      funext k
+      refine Fin.cases rfl (fun k => rfl) k
+    rw [hc, hc]
+    exact f.cons_smul _ r v
+
+/-- The contracting homotopy `s f (x₁, …, xₙ) = ∑ᵢ aᵢ f(bᵢ, x₁, …, xₙ)`. -/
+def sepHomotopy (a b : ι → A) (n : ℕ) :
+    HochschildCochain R A (n + 1) →ₗ[R] HochschildCochain R A n where
+  toFun f := ∑ i, (LinearMap.mulLeft R (a i)).compMultilinearMap (f.curryLeft (b i))
+  map_add' f g := by
+    ext x
+    simp [Finset.sum_add_distrib, mul_add]
+  map_smul' r f := by
+    ext x
+    simp [Finset.smul_sum]
+
+theorem evalNat_sepHomotopy (n : ℕ) (f : HochschildCochain R A (n + 1)) (z : ℕ → A) :
+    evalNat (sepHomotopy a b n f) z = ∑ i, a i * evalNat f (consS (b i) z) := by
+  simp only [sepHomotopy, LinearMap.coe_mk, AddHom.coe_mk, evalNat_sum]
+  refine Finset.sum_congr rfl fun i _ => ?_
+  simp only [evalNat, LinearMap.compMultilinearMap_apply, MultilinearMap.curryLeft_apply,
+    LinearMap.mulLeft_apply]
+  congr 2
+  funext k
+  exact Fin.cases rfl (fun k => rfl) k
+
+/-- **Contracting homotopy.** On `C^{n+1}(A, A)`, `δ (s f) + s (δ f) = f`. -/
+theorem coboundary_sepHomotopy_add (h : IsSeparabilityFamily (R := R) a b) (n : ℕ)
+    (f : HochschildCochain R A (n + 1)) :
+    hochschildCoboundary R A n (sepHomotopy a b n f) +
+      sepHomotopy a b (n + 1) (hochschildCoboundary R A (n + 1) f) = f := by
+  apply cochain_ext_evalNat
+  intro y
+  rw [evalNat_add, evalNat_coboundary, evalNat_sepHomotopy]
+  simp only [evalNat_sepHomotopy, evalNat_coboundary]
+  -- the stream `consS (b i) y`, unfolded
+  have hshift : ∀ c : A, (fun t => consS c y (t + 1)) = y := fun c => rfl
+  have hlast : ∀ c : A, consS c y (n + 1) = y n := fun c => rfl
+  simp only [hshift, hlast, Fin.sum_univ_succ (n := n), Fin.val_zero, Fin.val_succ,
+    mulAt_zero_consS, mulAt_succ_consS]
+  set F : (ℕ → A) → A := evalNat f with hF
+  set z : ℕ → A := fun t => y (t + 1) with hz
+  simp only [consS_zero]
+  have h1 : ∑ i, a i * (b i * F y) = F y := by
+    simp only [← mul_assoc, ← Finset.sum_mul, h.sum_mul, one_mul]
+  have e1 : y 0 * ∑ i, a i * F (consS (b i) z) = ∑ i, a i * F (consS (b i * y 0) z) := by
+    rw [Finset.mul_sum]
+    exact h.sum_mul_map (slotZero n f z) (y 0)
+  rw [e1]
+  simp only [mul_add, Finset.mul_sum, mul_smul_comm, Finset.sum_add_distrib]
+  have e2 : ∑ i, (-1 : R) ^ (0 + 1) • (a i * F (consS (b i * y 0) z)) =
+      -∑ i, a i * F (consS (b i * y 0) z) := by
+    simp only [zero_add, pow_one, neg_smul, one_smul, Finset.sum_neg_distrib]
+  have e3 : ∑ i, ∑ j : Fin n, (-1 : R) ^ (j.val + 1 + 1) • (a i * F (consS (b i) (mulAt j.val y))) =
+      -∑ j : Fin n, (-1 : R) ^ (j.val + 1) • ∑ i, a i * F (consS (b i) (mulAt j.val y)) := by
+    rw [Finset.sum_comm, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [Finset.smul_sum, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [pow_succ _ (j.val + 1), mul_neg_one, neg_smul]
+  have e4 : ∑ i, (-1 : R) ^ (n + 1 + 1) • (a i * (F (consS (b i) y) * y n)) =
+      -((-1 : R) ^ (n + 1) • ((∑ i, a i * F (consS (b i) y)) * y n)) := by
+    rw [Finset.sum_mul, Finset.smul_sum, ← Finset.sum_neg_distrib]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    rw [pow_succ _ (n + 1), mul_neg_one, neg_smul, mul_assoc]
+  rw [e2, e3, e4, h1]
+  abel
+
+/-! ## Vanishing -/
+
+theorem hochschildCocycles_succ_eq_coboundaries (h : IsSeparabilityFamily (R := R) a b)
+    (n : ℕ) : hochschildCocycles R A (n + 1) = hochschildCoboundaries R A (n + 1) := by
+  refine le_antisymm (fun f hf => ?_) (hochschildCoboundaries_le_cocycles R A (n + 1))
+  refine ⟨sepHomotopy a b n f, ?_⟩
+  have hδ : hochschildCoboundary R A (n + 1) f = 0 := hf
+  have := coboundary_sepHomotopy_add h n f
+  rwa [hδ, map_zero, add_zero] at this
+
+/-- **Hochschild vanishing.** `HH^{n+1}(A, A) = 0` for a separable algebra. -/
+theorem hhCohom_succ_subsingleton (h : IsSeparabilityFamily (R := R) a b) (n : ℕ) :
+    Subsingleton (HHCohom R A (n + 1)) := by
+  refine ⟨fun α β => ?_⟩
+  have hz : ∀ γ : HHCohom R A (n + 1), γ = 0 := by
+    rintro ⟨_, f, hf, rfl⟩
+    apply Subtype.ext
+    simp only [Submodule.mkQ_apply, ZeroMemClass.coe_zero, Submodule.Quotient.mk_eq_zero]
+    rwa [← hochschildCocycles_succ_eq_coboundaries h n]
+  rw [hz α, hz β]
+
+/-- **Hochschild's theorem for separable algebras** (Weibel §9.1–§9.2): every positive-degree
+Hochschild cohomology group of `A` with coefficients in `A` vanishes, and `HH⁰(A, A)` is the
+centre of `A`. -/
+theorem separable_hochschild (h : IsSeparabilityFamily (R := R) a b) :
+    (∀ n : ℕ, Subsingleton (HHCohom R A (n + 1))) ∧
+      Nonempty (HHCohom R A 0 ≃ₗ[R] Subalgebra.center R A) :=
+  ⟨hhCohom_succ_subsingleton h, ⟨hh0CohomEquivCenter R A⟩⟩
+
+/-! ## Matrix algebras are separable -/
+
+/-- `e = ∑ⱼ E_{j i₀} ⊗ E_{i₀ j}` is a separability element of `Mₙ(R)`. -/
+theorem matrix_isSeparabilityFamily {m : Type*} [Fintype m] [DecidableEq m] (i₀ : m) :
+    IsSeparabilityFamily (R := R) (A := Matrix m m R)
+      (fun j => Matrix.single j i₀ 1) (fun j => Matrix.single i₀ j 1) := by
+  constructor
+  · simp only [Matrix.single_mul_single_same, mul_one]
+    ext i j
+    simp only [Matrix.sum_apply, Matrix.single, Matrix.of_apply, Matrix.one_apply]
+    by_cases hij : i = j
+    · subst hij
+      simp
+    · simp only [hij, if_false]
+      rw [Finset.sum_eq_zero]
+      rintro k -
+      rw [if_neg]
+      rintro ⟨⟨rfl, -⟩, rfl, -⟩
+      exact hij rfl
+  · intro x
+    have hL : ∀ j, x * Matrix.single j i₀ (1 : R) = ∑ k, x k j • Matrix.single k i₀ (1 : R) := by
+      intro j
+      ext p q
+      simp only [Matrix.mul_apply, Matrix.single, Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply,
+        smul_eq_mul]
+      by_cases hq : i₀ = q
+      · simp [hq]
+      · simp [hq]
+    have hR : ∀ j, Matrix.single i₀ j (1 : R) * x = ∑ l, x j l • Matrix.single i₀ l (1 : R) := by
+      intro j
+      ext p q
+      simp only [Matrix.mul_apply, Matrix.single, Matrix.of_apply, Matrix.sum_apply, Matrix.smul_apply,
+        smul_eq_mul]
+      by_cases hp : i₀ = p
+      · simp [hp]
+      · simp [hp]
+    simp only [hL, hR, TensorProduct.sum_tmul, TensorProduct.tmul_sum, TensorProduct.smul_tmul',
+      TensorProduct.tmul_smul]
+    rw [Finset.sum_comm]
+
+end MathlibExt.HochschildSeparableVanishing

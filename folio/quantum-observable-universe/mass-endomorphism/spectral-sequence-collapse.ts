@@ -5,12 +5,21 @@ export default proposition({
   title: "Limit page of the GB spectral sequence for semisimple $H_n(R, q)$",
   uses: ["prop:gb-spectral-sequence"],
   cites: ["weibel1994"],
+  lean: {
+    ref: "qou:MathlibExt.HochschildSeparableVanishing.separable_hochschild",
+    validation: "leanok",
+  },
   provedIn: {
     cite: "weibel1994",
     locator:
       "§9.2 (HH^k(A, M) = 0 for k >= 1 on separable algebras), §9.1 (HH^0(A, A) = Z(A)), and §5.5 (bounded-filtration spectral-sequence limit page)",
   },
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-15",
+      body: "lean.ref now points at MathlibExt.HochschildSeparableVanishing.separable_hochschild, which proves the two cited algebraic inputs exactly as cited, over any commutative ring R: for an R-algebra A with a separability element e = sum_i a_i (x) b_i (sum_i a_i b_i = 1, x e = e x), HH^{k}(A, A) = 0 for every k >= 1 (weibel1994 §9.2), by the contracting homotopy s f (x_1, ..., x_n) = sum_i a_i f(b_i, x_1, ..., x_n) with delta s + s delta = id; and HH^0(A, A) is isomorphic to the centre Z(A) (weibel1994 §9.1, via hh0CohomEquivCenter). Matrix algebras M_n(R) satisfy the hypothesis (matrix_isSeparabilityFamily), so the statement is not vacuous. No new axioms. The bounded-filtration convergence step (weibel1994 §5.5) and the separability of H_n(R, q) itself are not formalised; the block stays cited.",
+    },
     {
       kind: "note",
       date: "2026-12-09",
