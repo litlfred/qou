@@ -5,7 +5,7 @@ Probe: `probe.py` (exact sympy); result: `result.json`. Plan: `docs/audits/2026-
 
 ## Literature first
 - Weight-0 versus weight-2: Suslin's exact sequence 0 → Tor(F*,F*)~ → K₃^ind(F) → B(F) → 0, where the kernel is the
-  unique nontrivial extension of Tor(F*,F*) = Tor(μ_F, μ_F) by ℤ/2 (Suslin 1991; see Zickert, arXiv 0910.4005).
+  unique nontrivial extension of Tor(F*,F*) = Tor(μ_F, μ_F) by ℤ/2 (Suslin 1991; Zickert, arXiv 0910.4005, eq. (1.1), read in full).
 - The Borel regulator on B(F) ⊗ ℚ is injective (Borel), so a rational, weight-0 constant cannot be the regulator of a
   Bloch class unless that class is torsion.
 - Irrationality of Vol(4₁) = (3√3/2)·L(χ₋₃, 2) is, as far as this search found, not proved. So "Vol-free" below means
@@ -32,7 +32,7 @@ N = 3). Every boundary term is a value of the volume function, so it lies on the
 ## What this settles
 The −12 cannot come from re-expanding or truncating the first term. Any derivation must supply a weight-0 class of its
 own. On the Bloch side the only rational candidates are torsion: for F = ℚ(ζ₆), μ_F = μ₆, so Tor(μ_F, μ_F)~ has order
-2·6 = 12. This is **a reading, not a derivation**: it shares the counting family of 12 = 2|S₃| and is a look-elsewhere
+2·6 = 12. Zickert (arXiv 0910.4005, eq. (1.1) and the Merkurjev–Suslin formula w = 2∏p^{ν_p} quoted there) confirms the counts: for F = ℚ(√−3), ν₂ = 2 and ν₃ = 1, so K₃^ind(F)_tors has order 24, the kernel μ̃_F has order 12, and B(F)_tors = ℤ/2 (ν′₂ = 1, ν′₃ = 0). Two cautions. First, the regulator of a torsion class lies in 4π²·ℚ/4π²ℤ (a Chern–Simons value), which is still weight 2, so 12 enters only as the order of a group, never as a regulator value. Second, Zickert's Theorem 1.2 defines the fundamental class of a cusped manifold only in K₃^ind(k) ⊗ ℤ[½] (8[M] integral), so the class of m203 is itself fixed only up to such torsion. This is **a reading, not a derivation**: it shares the counting family of 12 = 2|S₃| and is a look-elsewhere
 hit until some map sends the proton class to that kernel with coefficient −1. It is recorded here and not promoted.
 
 ## Status of the plan
