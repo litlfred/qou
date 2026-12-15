@@ -56,8 +56,10 @@ open QOU.Core.CuspChimney QOU.Core.CuspFrame QOU.Core.IdealTetSideForms QOU.Core
 open QOU.Archimedean.IdealPoincare QOU.Archimedean.IdealPoincare.PlacedIdealGluing
 
 /-- **The developed tetrahedra are closed and connected, and they glue to a connected,
-nonempty space.** -/
-theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions) :
+nonempty space.** This holds for any topology on the tile indices (it is used with the discrete
+one). -/
+theorem placed_tet_connected {n : ℕ} [NeZero n] (D : PlacedIdealGluing n) (hC : D.Conditions)
+    [TopologicalSpace (TetIdx D.toGluing D.pair 0)] :
     (∀ j, IsClosed (D.devTile j) ∧ IsPreconnected (D.devTile j)) ∧
       PreconnectedSpace (Developed D.devTile D.devRel) ∧ Nonempty (Developed D.devTile D.devRel) := by
   have hwf := hC.wellFormed
