@@ -30,6 +30,7 @@ Run:  python3 -u computations/complex_volume_witness.py 2>&1 | tee /tmp/cv.log
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — substrate/ subdir bridge
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps, fmt  # noqa: E402 — raise dps before any mpmath value
 import sys
 
@@ -58,7 +59,7 @@ from codata_constants import AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDA
 _E0 = mp.mpf(str(_ME)) / (mp.mpf(Q0) * (mp.mpf(Q0) - 1))
 
 # bound states to package (Re channel needs the bound-knot trace → A small)
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 
 # AME binding ground truth (MeV) for the Re cross-check
 B_AME = {"2H": mp.mpf(str(AME_B_DEUTERON_MEV_VALIDATION)), "3H": mp.mpf(str(AME_B_TRITIUM_MEV_VALIDATION)), "3He": mp.mpf(str(AME_B_HE3_MEV_VALIDATION)), "4He": mp.mpf(str(AME_B_HE4_MEV_VALIDATION))}
@@ -81,7 +82,7 @@ def complex_volume(Z: int, N: int):
     linear-defect form E₀·(tr_free−tr_atom) (binding_canonical, Q_β-scaled)
     is retained as `re_linear_MeV` for comparison — it under-predicts 5–40×
     and is NOT used for the polar quantities."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
     # bar-involution conjugate trace: tr̆_M = tr_M(q₀⁻¹). The principled
     # mass-modulus is the BAR-NORM ‖tr_M‖² = tr_M(q₀)·tr_M(q₀⁻¹) (bar-even,
     # the cosh / binding channel), NOT the usual |tr_M(q₀)|² = tr_M(q₀)².
@@ -114,7 +115,7 @@ def complex_volume(Z: int, N: int):
     mass_mod_bar = None
     try:
         q_inv = mp.mpf(1) / mp.mpf(Q0)
-        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=50)
+        ta_i, _, _, _ = tr_m_atom_zn(Z, N, q=q_inv, dps=50, max_rows=2)
         bar_prod = ta * ta_i
         mass_mod_bar = mp.sqrt(bar_prod) if bar_prod > 0 else None
     except Exception:

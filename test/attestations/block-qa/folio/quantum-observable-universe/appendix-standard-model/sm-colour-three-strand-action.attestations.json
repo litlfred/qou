@@ -1,0 +1,62 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-three-strand-action",
+    "path": "folio/quantum-observable-universe/appendix-standard-model/sm-colour-three-strand-action"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "5b77f747afc2",
+          "ts": "aefe6f589cc5",
+          "lean": "ad2a7b02351d",
+          "lean_statement": "d6cdf4bd6ca0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-reviewer-ab2e74d9",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T21:58:06.764Z",
+        "reviewed_sha": "6b1e14922f76c0d0f9333274c028ce3ed602c05d",
+        "evidence": "Blind re-review after fixes: statement matches the Lean (hypotheses and conclusion), Lean non-vacuous, narrative proof explains each step.",
+        "notes": "First blind pass (a7f5934a) gave warn; index range, base case, K_i at q=1, F_i decomposition and uses[] were fixed before this pass."
+      },
+      {
+        "field_hash": {
+          "md": "48c1d61846b0",
+          "ts": "916a7c996575"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14399",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:13:53.072Z",
+        "reviewed_sha": "30ba64612d15b4ff3b78a873ef6e4ec4b06780f2",
+        "notes": "PR #14399 removed only the markdown 'Formal statements' paragraph (old .md:13: item 1 jimbo_three_strand_commutes, item 2 qDelta2_classical, item 3 'the cited declaration', i.e. the lean.ref colour_three_strand), kept verbatim as a .ts authorNote. It carried no scope caveat: 'cited declaration' named the lean.ref, not a literature citation. Statement .md:1-5, proof .md:7-11 and the 'What this does not settle' scope paragraph are unchanged, as are .ts lean.ref and lean/QOU/EightfoldWay/FureyIdealTowerTest.lean; agreement carries over."
+      },
+      {
+        "field_hash": {
+          "md": "d2a67bebea52",
+          "ts": "916a7c996575"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14493",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T00:07:27.929Z",
+        "reviewed_sha": "be3b204df58a0ac6d785cbb794051a78b8925574",
+        "evidence": "Only change, in 'What this does not settle': the link on 'the colour stabilizer conjecture' is removed, words kept. Statement unchanged.",
+        "notes": "Re-review after PR #14493 (owner card 23:42Z: the earlier block in a two-way pointer pair loses its forward link, the words stay). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; .ts and .lean untouched. The earlier pass carries over."
+      }
+    ]
+  }
+}

@@ -13,7 +13,7 @@ $$
   \qquad D(3) = 32 .
 $$
 
-*In particular $\delta > 0$ unless $q = \pm 1$.* Since $D$ is continuous with $D(3) = 32$, the identity gives $\delta^2/8 \approx h^4/64$, that is $\delta = h^2/(2\sqrt{2}) + O(h^4)$; this expansion is read off the identity and is not separately formalised.
+*In particular $\delta > 0$ unless $q = \pm 1$.* Since $D$ is continuous with $D(3) = 32$, the identity gives $\delta^2/8 \approx h^4/64$, that is $\delta = h^2/(2\sqrt{2}) + O(h^4)$; this expansion is read off the identity and is not a separate claim of the proposition.
 
 The cosines are read off the vertex figure. The face angle $\alpha$ of an equilateral hyperbolic triangle of side $\ell$ has $\cos\alpha = \cosh\ell/(\cosh\ell + 1)$ (hyperbolic law of cosines), and the vertex figure of a regular polyhedron with $n$ faces at a vertex is a regular spherical $n$-gon of side $\alpha$ and angle $\theta$, with $\cos(\alpha/2)\sin(\theta/2) = \cos(\pi/n)$ \cite{ratcliffe}. The tetrahedron is $n = 3$ and the octahedron $n = 4$. These two vertex-figure formulas are cited inputs: the proposition computes from them and does not prove them.
 

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-11T02:01:11.878Z",
+  "generated": "2026-12-14T21:09:18.477Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -144,7 +144,7 @@
       "section": "Fundamental fermions",
       "block": "def:antineutrino-knot",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.Antineutrino"
+      "lean": "qou:QOU.StandardModel.Particles.antineutrinoWord"
     },
     {
       "slug": "antiparticle",
@@ -238,10 +238,10 @@
     },
     {
       "slug": "balanced-writhe-knot-energy",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -363,6 +363,15 @@
       "lean": "qou:QOU.Fermion"
     },
     {
+      "slug": "braid-closure",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "Closed diagrams, traces and observers",
+      "block": "def:braid-closure",
+      "kind": "definition",
+      "lean": "qou:QOU.PreTranscription.T0BraidClosureMarkov.braidClosure"
+    },
+    {
       "slug": "braid-group",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -406,6 +415,15 @@
       "block": "def:brane-boundary",
       "kind": "definition",
       "lean": "qou:QOU.Torsion.BraneBoundary"
+    },
+    {
+      "slug": "bratteli-diagram",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-bratteli-diagram",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "breit-wheeler-pair-production",
@@ -612,7 +630,7 @@
       "section": "Categorical neutron and meson",
       "block": "def:categorical-neutron",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalNeutron"
+      "lean": "qou:QOU.StandardModel.Particles.neutronContent"
     },
     {
       "slug": "categorical-point",
@@ -630,7 +648,7 @@
       "section": "Hadron Algebra and Knot Factorisation",
       "block": "def:categorical-proton",
       "kind": "definition",
-      "lean": "qou:QOU.LiftingDescent.Torsion.CategoricalProton"
+      "lean": "qou:QOU.StandardModel.Particles.protonContent"
     },
     {
       "slug": "categorical-q-connection",
@@ -787,28 +805,28 @@
     },
     {
       "slug": "chiral-quantum-pressure",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "chiral-torsion-coupling",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "chiral-torsion-energy",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -903,6 +921,15 @@
       "lean": null
     },
     {
+      "slug": "cohomology",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-cohomology",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "collision-gap",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -967,10 +994,10 @@
     },
     {
       "slug": "colour-weak-kron-schur-coupling",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -1341,7 +1368,7 @@
       "section": "Nucleon derivation from pair production",
       "block": "def:down-quark",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.DownQuark"
+      "lean": "qou:QOU.StandardModel.Particles.downQuark"
     },
     {
       "slug": "dressed-particle",
@@ -1395,7 +1422,7 @@
       "section": "Fundamental fermions",
       "block": "def:electron-knot",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.Electron"
+      "lean": "qou:QOU.StandardModel.Particles.electronWord"
     },
     {
       "slug": "electron-shell-braid-capacity",
@@ -1713,6 +1740,15 @@
       "lean": "qou:QOU.StandardModel.GaugeActionGroupoid"
     },
     {
+      "slug": "gibbs-weight",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:gibbs-weight",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.GibbsVertexState.gibbsUp"
+    },
+    {
       "slug": "gluon",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -1732,73 +1768,73 @@
     },
     {
       "slug": "gqou-index-d",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-h",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-j",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-k",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-psi",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-y",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-ym",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "gqou-index-z",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -1828,6 +1864,15 @@
       "block": "def:graviton",
       "kind": "definition",
       "lean": "qou:QOU.StandardModel.Particles.IsGraviton"
+    },
+    {
+      "slug": "groebner-shirshov-basis",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-groebner-shirshov-basis",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "grothendieck-group",
@@ -2181,6 +2226,33 @@
       "lean": "qou:QOU.InvolutiveStructure"
     },
     {
+      "slug": "isobar",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:nuclide",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Nucleus"
+    },
+    {
+      "slug": "isotone",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:nuclide",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Nucleus"
+    },
+    {
+      "slug": "isotope",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:nuclide",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Nucleus"
+    },
+    {
       "slug": "isotope-knot",
       "chapter": "knots-particles-confinement",
       "chapterTitle": "Knots, Particles, and Confinement",
@@ -2217,6 +2289,15 @@
       "lean": "qou:QOU.StandardModel.Particles.kaonPlus"
     },
     {
+      "slug": "kashaev-invariant",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-kashaev-invariant",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "knot",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -2233,6 +2314,15 @@
       "block": "def:knot-operator-energy",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.KnotOperatorEnergy"
+    },
+    {
+      "slug": "kron-reduction",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: topology, geometry, probability and knots",
+      "block": "rem:glossary-kron-reduction",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "kz-connection-sl2",
@@ -2343,6 +2433,15 @@
       "lean": "qou:QOU.Torsion.LinkingOperation"
     },
     {
+      "slug": "littlewood-richardson-rule",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-littlewood-richardson-rule",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "local-cohomology-group",
       "chapter": "brings-surface",
       "chapterTitle": "Bring's Surface",
@@ -2442,6 +2541,15 @@
       "lean": "qou:QOU.Interactions.markov_peel"
     },
     {
+      "slug": "markov-trace",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-markov-trace",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "mass-identity",
       "chapter": "mass-endomorphism",
       "chapterTitle": "The Mass Endomorphism",
@@ -2501,6 +2609,15 @@
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
       "section": "Glossary of standard terms: topology, geometry, probability and knots",
       "block": "rem:glossary-metric-space",
+      "kind": "remark",
+      "lean": null
+    },
+    {
+      "slug": "modified-trace",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-modified-trace",
       "kind": "remark",
       "lean": null
     },
@@ -2634,7 +2751,7 @@
       "slug": "named-choice-n1",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2643,7 +2760,7 @@
       "slug": "named-choice-n10",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2652,7 +2769,7 @@
       "slug": "named-choice-n11",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2661,7 +2778,7 @@
       "slug": "named-choice-n12",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2670,7 +2787,7 @@
       "slug": "named-choice-n13",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2679,7 +2796,7 @@
       "slug": "named-choice-n14",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2688,7 +2805,7 @@
       "slug": "named-choice-n15",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2697,7 +2814,7 @@
       "slug": "named-choice-n16",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2706,7 +2823,7 @@
       "slug": "named-choice-n17",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2715,7 +2832,7 @@
       "slug": "named-choice-n18",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2724,7 +2841,7 @@
       "slug": "named-choice-n19",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2733,7 +2850,7 @@
       "slug": "named-choice-n2",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2742,7 +2859,7 @@
       "slug": "named-choice-n20",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2751,7 +2868,7 @@
       "slug": "named-choice-n21",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2760,7 +2877,7 @@
       "slug": "named-choice-n22",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2769,7 +2886,7 @@
       "slug": "named-choice-n23",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2778,7 +2895,7 @@
       "slug": "named-choice-n24",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2787,7 +2904,7 @@
       "slug": "named-choice-n25",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2796,7 +2913,7 @@
       "slug": "named-choice-n26",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2805,7 +2922,7 @@
       "slug": "named-choice-n27",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2814,7 +2931,7 @@
       "slug": "named-choice-n28",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2823,7 +2940,7 @@
       "slug": "named-choice-n29",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2832,7 +2949,7 @@
       "slug": "named-choice-n3",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2841,7 +2958,7 @@
       "slug": "named-choice-n30",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2850,7 +2967,7 @@
       "slug": "named-choice-n31",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2859,7 +2976,7 @@
       "slug": "named-choice-n32",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2868,7 +2985,7 @@
       "slug": "named-choice-n33",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2877,7 +2994,7 @@
       "slug": "named-choice-n34",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2886,7 +3003,7 @@
       "slug": "named-choice-n35",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2895,7 +3012,7 @@
       "slug": "named-choice-n36",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2904,7 +3021,7 @@
       "slug": "named-choice-n37",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2913,7 +3030,7 @@
       "slug": "named-choice-n38",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2922,7 +3039,7 @@
       "slug": "named-choice-n39",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2931,7 +3048,7 @@
       "slug": "named-choice-n4",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2940,7 +3057,7 @@
       "slug": "named-choice-n40",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2949,7 +3066,7 @@
       "slug": "named-choice-n41",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2958,7 +3075,7 @@
       "slug": "named-choice-n42",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2967,7 +3084,7 @@
       "slug": "named-choice-n43",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2976,7 +3093,7 @@
       "slug": "named-choice-n44",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2985,7 +3102,7 @@
       "slug": "named-choice-n45",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -2994,7 +3111,7 @@
       "slug": "named-choice-n46",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3003,7 +3120,7 @@
       "slug": "named-choice-n47",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3012,7 +3129,7 @@
       "slug": "named-choice-n48",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3021,7 +3138,7 @@
       "slug": "named-choice-n49",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3030,7 +3147,52 @@
       "slug": "named-choice-n5",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n50",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n51",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n52",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n53",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n54",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3039,7 +3201,43 @@
       "slug": "named-choice-n6",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n64",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n65",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n66",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "sec:introduction-named-choices",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "named-choice-n67",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3048,7 +3246,7 @@
       "slug": "named-choice-n7",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3057,7 +3255,7 @@
       "slug": "named-choice-n8",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3066,7 +3264,7 @@
       "slug": "named-choice-n9",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
-      "section": "Mathematics",
+      "section": "For physicists",
       "block": "sec:introduction-named-choices",
       "kind": "prose",
       "lean": null
@@ -3091,10 +3289,10 @@
     },
     {
       "slug": "neutral-kron-schur-coupling",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -3105,7 +3303,7 @@
       "section": "Fundamental fermions",
       "block": "def:neutrino-knot",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.Neutrino"
+      "lean": "qou:QOU.StandardModel.Particles.neutrinoWord"
     },
     {
       "slug": "no-quasi-zeros",
@@ -3187,6 +3385,15 @@
       "block": "prop:nucleon-block-spectral-coordinates",
       "kind": "proposition",
       "lean": "qou:QOU.Confinement.nucleon_block_spectral_coordinates"
+    },
+    {
+      "slug": "nuclide",
+      "chapter": "knots-particles-confinement",
+      "chapterTitle": "Knots, Particles, and Confinement",
+      "section": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+      "block": "def:nuclide",
+      "kind": "definition",
+      "lean": "qou:QOU.StandardModel.Particles.Nucleus"
     },
     {
       "slug": "observable-mtc",
@@ -3288,6 +3495,15 @@
       "lean": null
     },
     {
+      "slug": "orientation-annulus-index",
+      "chapter": "brings-surface",
+      "chapterTitle": "Bring's Surface",
+      "section": "The genus-ideal filtration",
+      "block": "def:orientation-annulus-index",
+      "kind": "definition",
+      "lean": "qou:QOU.BringsSurface.LinkAnnulusGenerationIndex.genIndex"
+    },
+    {
       "slug": "parabolic-hecke-subalgebra",
       "chapter": "molecular-construction",
       "chapterTitle": "Molecular Construction from Nucleon Braids",
@@ -3369,6 +3585,15 @@
       "lean": null
     },
     {
+      "slug": "plancherel-measure",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: combinatorics and number theory",
+      "block": "rem:glossary-plancherel-measure",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "planck-time",
       "chapter": "information-theory",
       "chapterTitle": "Information-Theoretic Perspectives",
@@ -3429,7 +3654,7 @@
       "section": "Fundamental fermions",
       "block": "def:positron-knot",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.Positron"
+      "lean": "qou:QOU.StandardModel.Particles.positronWord"
     },
     {
       "slug": "power-series",
@@ -3685,10 +3910,10 @@
     },
     {
       "slug": "q-tetrahedral-packing-energy",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -3762,7 +3987,7 @@
       "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-entropy",
       "kind": "definition",
-      "lean": "qou:QOU.Information.quantumEntropy"
+      "lean": "qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp"
     },
     {
       "slug": "quantum-flatness",
@@ -3807,23 +4032,23 @@
       "section": "Surface-integral entropy, temperature, pressure, and fibre knot volume",
       "block": "def:quantum-pressure",
       "kind": "definition",
-      "lean": "qou:QOU.Information.boundaryPressure"
+      "lean": "qou:QOU.Information.QuantumPressureWellFormed.partitionZ"
     },
     {
       "slug": "quantum-pressure-gradient",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
     {
       "slug": "quantum-star-mesh-coupling",
-      "chapter": "introduction",
-      "chapterTitle": "Introduction",
-      "section": "For physicists",
-      "block": "prose:intro-sm-completeness-synopsis",
+      "chapter": "appendix-standard-model",
+      "chapterTitle": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+      "section": "Results surface, gating objects, and open problems",
+      "block": "prose:sm-operator-ledger-tables",
       "kind": "prose",
       "lean": null
     },
@@ -3999,6 +4224,15 @@
       "lean": null
     },
     {
+      "slug": "reshetikhin-turaev-functor",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-reshetikhin-turaev-functor",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "riemann-zeta-function",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -4107,6 +4341,15 @@
       "lean": null
     },
     {
+      "slug": "row-binding-light-full-bond-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-binding-one-cell-edge-share",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
@@ -4126,6 +4369,15 @@
     },
     {
       "slug": "row-binding-pauli-ladder-edge-share",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-binding-turnback-bulk-share",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
@@ -4180,6 +4432,15 @@
     },
     {
       "slug": "row-ft-00-superallowed",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-g-a-shared-g",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
       "section": "For physicists",
@@ -4404,6 +4665,33 @@
       "lean": null
     },
     {
+      "slug": "row-tau-n-inner-sharedg",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-inner-sym3",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
+      "slug": "row-tau-n-outer",
+      "chapter": "introduction",
+      "chapterTitle": "Introduction",
+      "section": "For physicists",
+      "block": "prose:accuracy-dashboard",
+      "kind": "prose",
+      "lean": null
+    },
+    {
       "slug": "row-tau-n-outer",
       "chapter": "introduction",
       "chapterTitle": "Introduction",
@@ -4555,6 +4843,15 @@
       "block": "def:spectator-normalization",
       "kind": "definition",
       "lean": "qou:QOU.Confinement.SpectatorNormalization"
+    },
+    {
+      "slug": "spectral-sequence",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: categories and homological algebra",
+      "block": "rem:glossary-spectral-sequence",
+      "kind": "remark",
+      "lean": null
     },
     {
       "slug": "spin-involution",
@@ -4905,7 +5202,7 @@
       "section": "Nucleon derivation from pair production",
       "block": "def:up-quark",
       "kind": "definition",
-      "lean": "qou:QOU.Archimedean.UpQuark"
+      "lean": "qou:QOU.StandardModel.Particles.upQuark"
     },
     {
       "slug": "vacuum-monoid",
@@ -4962,6 +5259,15 @@
       "lean": null
     },
     {
+      "slug": "vertex-factor",
+      "chapter": "observations",
+      "chapterTitle": "Physical Observations",
+      "section": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+      "block": "def:vertex-factor",
+      "kind": "definition",
+      "lean": "qou:QOU.Nuclear.GibbsVertexState.legWeight"
+    },
+    {
       "slug": "vertex-operator",
       "chapter": "quantum-observable-universes",
       "chapterTitle": "Quantum Observable Universes",
@@ -4989,6 +5295,15 @@
       "lean": "qou:QOU.BraidsAndKnots.weak_symmetric_normalization"
     },
     {
+      "slug": "wedderburn-decomposition",
+      "chapter": "notation",
+      "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
+      "section": "Glossary of standard terms: polynomials, series and algebras",
+      "block": "rem:glossary-wedderburn-decomposition",
+      "kind": "remark",
+      "lean": null
+    },
+    {
       "slug": "weierstrass-projection",
       "chapter": "notation",
       "chapterTitle": "Notation Register, Categorical Glossary, and Index of Definitions",
@@ -5014,6 +5329,15 @@
       "block": "def:wenzl-A-operator",
       "kind": "definition",
       "lean": "qou:QOU.BraidKnot.OperatorValuedCombiner.WenzlAOperator"
+    },
+    {
+      "slug": "width-length",
+      "chapter": "mass-theory",
+      "chapterTitle": "Mass Analysis",
+      "section": "Hecke Mass Normal Form and the Three-Calibration Wedderburn Count",
+      "block": "prop:calibration-lengths",
+      "kind": "proposition",
+      "lean": "qou:QOU.FluidDynamics.CalibrationLengths.calibration_lengths_statement"
     },
     {
       "slug": "witness-12c",
@@ -5108,6 +5432,10 @@
   ],
   "duplicates": {
     "row-delta-m-np-borromean-quadrupole": [
+      "prose:accuracy-dashboard",
+      "prose:accuracy-dashboard"
+    ],
+    "row-tau-n-outer": [
       "prose:accuracy-dashboard",
       "prose:accuracy-dashboard"
     ]

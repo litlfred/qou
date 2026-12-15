@@ -1,0 +1,24 @@
+{
+ "bean": "qou-7kxf",
+ "q0_proton_pin": "1.1099785827513808075916690956107688798744991218736",
+ "arithmetic": "exact (sympy symbolic; Fraction at q0)",
+ "claim1_laurent_identity_m0_to_40": true,
+ "laurent_identity_exact_at_q0_m0_to_79": true,
+ "twoP_m_at_q0": {
+  "0": "1.00000000000000000000",
+  "1": "1.04370620853252198940",
+  "2": "1.13302885826185426615",
+  "3": "1.27187190354374444558",
+  "4": "1.46630364746857321318",
+  "5": "1.72482196438166105053"
+ },
+ "claim2_span_2P4_over_2P0": "1.46630364746857321318",
+ "ratio_2P3_over_2P2": "1.12254149068619942186",
+ "comparison_only": {
+  "R_mW_over_mpi_PDG2024": "575.832739308",
+  "linear_strand_law_k": "575.832",
+  "exponential_slot_law_min_gap_from_m0": 34,
+  "smallest_s_allowed_by_lean_bound_2q^2s_ge_R": 28,
+  "electroweak_W_slot": 2
+ }
+}

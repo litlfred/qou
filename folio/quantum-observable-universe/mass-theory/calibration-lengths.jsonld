@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-calibration-lengths",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:calibration-lengths",
+  "kind": "proposition",
+  "title": "The three calibration lengths: $\\lambda_C$, the width length $L_\\beta$, and $\\bar\\lambda_\\pi$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/rem-energy-scale-planck"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-calibration-lengths"
+  ],
+  "tags": [
+    "calibration",
+    "length",
+    "units",
+    "convention-d",
+    "classical-limit",
+    "bar-involution"
+  ],
+  "defines": [
+    "width-length"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.CalibrationLengths.calibration_lengths_statement",
+  "text": "calibration-lengths.md",
+  "provenance": "authored"
+}

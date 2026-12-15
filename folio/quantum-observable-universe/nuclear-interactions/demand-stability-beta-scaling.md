@@ -2,7 +2,7 @@ This remark reads [the demand-stability proposition](#prop:demand-stability) for
 
 ## Beta decay and the $e^-$ channel
 
-The $e^-$ demand channel in a nucleon normal form records the balance of beta decay. When two normal forms are non-negative in every channel except $e^-$, the one with the less negative $e^-$ coefficient has the smaller demand, so clause 1 prefers it (the comparison in clause 2). The single-wrap typed-crossing normal forms of the proton, $L_+ - \tfrac{h}{2}\sigma_0$, and of the neutron, $L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}$, have $e^-$ coefficient $0$. At single wrap this channel is therefore silent, and the decay of the free neutron is read from the net difference $\mathrm{net}(\mathfrak{n}) < \mathrm{net}(\mathfrak{p})$ instead ([symbolic neutron $Q$-value](#prop:neutron-qvalue-symbolic)).
+The $e^-$ demand channel in a nucleon normal form records the balance of beta decay. When two normal forms are non-negative in every channel except $e^-$, the one with the less negative $e^-$ coefficient has the smaller demand, so clause 1 prefers it (the comparison in clause 2). The single-wrap typed-crossing normal forms of the proton, $L_+ - \tfrac{h}{2}\sigma_0$, and of the neutron, $L_+ - h\sigma_0 - \tfrac{h}{2}\sigma_1 + \tfrac{h^2}{2}$, have $e^-$ coefficient $0$. At single wrap this channel is therefore silent, and the decay of the free neutron is read from the net difference $\mathrm{net}(\mathfrak{n}) < \mathrm{net}(\mathfrak{p})$ instead (the symbolic neutron $Q$-value).
 
 ## Inductive scaling via transfer matrix identities
 
@@ -23,7 +23,7 @@ $$
   = \mathbf{1} - h\,C_{nn}.
 $$
 
-In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. This is why iterated same-type nucleon pairs are expected not to increase the NF complexity beyond linear growth in the number of nucleons; that growth bound is not proved here.
+In both cases a repeated same-type crossing reduces to a combination of one crossing and the identity. This is why iterated same-type nucleon pairs are expected not to increase the NF complexity beyond linear growth in the number of nucleons; that growth bound is pending.
 
 ## Multi-precision $(Z, N)$ grid evaluation
 

@@ -35,7 +35,7 @@ $$
   \mathfrak{B}(F) \otimes \mathbb{Q}
 $$
 
-(Suslin, *$K_3$ of a field and the Bloch group*, Proc. Steklov Inst. Math. 183, 1991). The composed map
+cited \cite{suslin1991} and used here as an input. The composed map
 
 $$
   \mathrm{reg}_2 \;\colon\;

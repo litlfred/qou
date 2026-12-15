@@ -246,6 +246,8 @@ export default chapter({
         "nilsson-deformed-shell-and-oddodd-pairing",
         "nilsson-deformed-shell-and-oddodd-pairing-proof",
         "nilsson-deformed-shell-and-oddodd-pairing-comparison",
+        "bohr-wheeler-quadrupole-shape-factors",
+        "bohr-wheeler-quadrupole-shape-factors-proof",
       ],
     }),
 
@@ -286,6 +288,8 @@ export default chapter({
         "energy-scale-planck",
         "neutron-qvalue-symbolic",
         "neutron-qvalue-symbolic-proof",
+        "deuteron-binding-dressing-proton-net",
+        "deuteron-binding-dressing-proton-net-proof",
         "qbeta-counit-closed-form",
         "qbeta-counit-closed-form-proof",
         "qbeta-counit-descending-comparison",

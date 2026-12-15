@@ -36,6 +36,7 @@ The witness output filename is fixed by WitnessBuilder
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import argparse
 import json
@@ -134,17 +135,7 @@ B_AME_MEV: dict[tuple[int, int], mp.mpf] = {
 # folio/values/registry.ts and any other consumer that indexes
 # into `data.rows`. A (Z, N)-keyed lookup would be more robust;
 # tracked as a follow-up.
-DEFAULT_ATOMS = [
-    (1, 0, "p"),
-    (0, 1, "n"),
-    (1, 1, "D"),
-    (1, 2, "T"),
-    (2, 1, "3He"),
-    (2, 2, "4He"),
-    (3, 2, "5Li"),
-    (3, 3, "6Li"),
-    (3, 4, "7Li"),
-]
+DEFAULT_ATOMS = [(*_nuclide(_lab).zn, _lab) for _lab in ("p", "n", "D", "T", "3He", "4He", "5Li", "6Li", "7Li")]
 
 
 def compute_tr_m_canonical(
@@ -347,7 +338,7 @@ def compute_tr_m_canonical(
                 from tr_m_atom_via_transfer import tr_m_atom_zn
                 t0 = time.time()
                 tr_atom_mp, _tr_free, _chi, _wall = tr_m_atom_zn(
-                    Z, N, dps=mp.mp.dps, q=None,
+                    Z, N, dps=mp.mp.dps, q=None, max_rows=2
                 )
                 return abs(tr_atom_mp), time.time() - t0, None, "branching"
             from canonical_tr_m_via_branching import compute_tr_m_via_branching

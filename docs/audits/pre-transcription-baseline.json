@@ -47,7 +47,7 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/ColourFlavourMirror.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BraidsAndKnots/ColourFlavourMirrorRow.lean": {
    "stage": 4
@@ -1304,7 +1304,7 @@
    "stage": 4
   },
   "QOU/Core/HopfTraceFormula.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Core/HuygensQGeodesicAndTetrahedralReggeBridge.lean": {
    "stage": 4
@@ -1716,6 +1716,15 @@
   },
   "QOU/FieldWithOneElement/ProjectiveCount.lean": {
    "stage": 4
+  },
+  "QOU/FluidDynamics/AetherTLCellMarkov.lean": {
+   "stage": 3
+  },
+  "QOU/FluidDynamics/AetherTLCellMarkovTower.lean": {
+   "stage": 3
+  },
+  "QOU/FluidDynamics/AetherTLCellModule.lean": {
+   "stage": 3
   },
   "QOU/FluidDynamics/BringTessellationNonAbelianStokes.lean": {
    "stage": 4
@@ -2310,6 +2319,9 @@
   },
   "QOU/MassTheory/BranchLocusStabiliserFull.lean": {
    "stage": 4
+  },
+  "QOU/MassTheory/BridgeAAssemblyModel.lean": {
+   "stage": 3
   },
   "QOU/MassTheory/BridgeADeligneGauge.lean": {
    "stage": 4
@@ -3289,6 +3301,15 @@
   "QOU/MassTheory/tau_leptonic_universality.lean": {
    "stage": 4
   },
+  "QOU/MathlibExt/ConformalEOMRank.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/MolienDiagonal.lean": {
+   "stage": 3
+  },
+  "QOU/MathlibExt/WeightedMonomialInvariants.lean": {
+   "stage": 3
+  },
   "QOU/Nuclear/A3AntiSelfAdjointLift.lean": {
    "stage": 4
   },
@@ -3589,9 +3610,6 @@
   "QOU/Nuclear/JimboEveryN.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/JimboEveryNMinPoly.lean": {
-   "stage": 4
-  },
   "QOU/Nuclear/JucysMurphyFourRowWigner.lean": {
    "stage": 3
   },
@@ -3650,6 +3668,9 @@
    "stage": 4
   },
   "QOU/Nuclear/NPCurrentLoopUnit.lean": {
+   "stage": 4
+  },
+  "QOU/Nuclear/NPHookProjection.lean": {
    "stage": 4
   },
   "QOU/Nuclear/NPSplittingSignOrientation.lean": {
@@ -4422,6 +4443,12 @@
   },
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
    "stage": 4
+  },
+  "QOU/StandardModel/SchurWeylCommutantJimbo.lean": {
+   "stage": 3
+  },
+  "QOU/StandardModel/SchurWeylCommutantQ.lean": {
+   "stage": 3
   },
   "QOU/StandardModel/SectorTracialStateUniqueness.lean": {
    "stage": 4

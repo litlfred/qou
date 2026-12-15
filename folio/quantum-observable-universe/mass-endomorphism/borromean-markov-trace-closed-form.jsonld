@@ -30,7 +30,7 @@
     "topological-invariant",
     "linking-weight"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.borromean_markov_trace_closed_form",
+  "leanRef": "qou:QOU.MassTheory.Backing.BorromeanHeckeTrace.borromean_hecke_trace",
   "text": "borromean-markov-trace-closed-form.md",
   "provenance": "authored"
 }

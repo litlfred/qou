@@ -145,6 +145,7 @@ export default chapter({
             "w-boson",
             "z-boson",
             "higgs-boson",
+            "nuclide",
             "deuteron",
             "triton",
             "helion",
@@ -263,6 +264,15 @@ export default chapter({
         "electroweak-higgs-torus-link-triplet-table2-data",
         "electroweak-higgs-torus-link-triplet-table3-data",
         "higgs-vacuum-residual-idempotent",
+        "higgs-singlet-adjoint-channels",
+        "higgs-singlet-adjoint-channels-proof",
+        "higgs-frobenius-nakayama",
+        "higgs-frobenius-nakayama-proof",
+        "higgs-chiral-difference",
+        "higgs-chiral-difference-proof",
+        "higgs-field-boson-frobenius-reading",
+        "ew-trace-ladder-order",
+        "ew-trace-ladder-order-proof",
         "g-action-on-substrate",
         "g-action-on-substrate-table1-data",
         "g-action-on-substrate-table2-data",
@@ -390,11 +400,13 @@ export default chapter({
         "pion-mass-hyperbolic-threshold",
         "gamma-gamma-endpoint-selection",
         "gamma-gamma-endpoint-selection-proof",
+        "live-blocks-audible",
+        "twist-block-constraints",
       ],
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",
       blocks: [
         "nucleon-hecke-element-examples",
@@ -404,7 +416,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: quarks, hadrons and binding knots",
       label: "sec:kpc-complements",
       blocks: [
         "two-particle-sufficiency",

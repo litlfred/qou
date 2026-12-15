@@ -13,6 +13,9 @@
   "label": "def:z-boson",
   "kind": "definition",
   "title": "Z boson",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+  ],
   "tags": [
     "z-boson",
     "boson",

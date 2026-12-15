@@ -39,7 +39,7 @@ $$
 
 The former reading split bar into three factors:
 
-| Acts on | Symbol map | Former reading | Reading under the 2026-12-07 rulings |
+| Acts on | Symbol map | Former reading | Adopted reading |
 |---------|------------|----------------|------------------------------------|
 | Hecke generator chirality only | $\sigma_i \mapsto \sigma_i^{-1}$, $q$ fixed | $P$ | $P$, the word part of the antiparticle |
 | Color sheets only | flavor $u \leftrightarrow \bar u$ | $C$ | $C$, the dual weights |
@@ -100,7 +100,7 @@ The conjecture asserts an involution on braid-group elements, $\beta \mapsto \be
 
 - The sibling $\mathbb{Z}/2$ factors — charge conjugation and word reversal:
   [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md),
-  [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../nuclear-interactions/t-from-trace-cyclicity.md)
+  [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../mass-endomorphism/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) Tables 1-4
 
 ## Refutation of trace preservation at fixed $q$

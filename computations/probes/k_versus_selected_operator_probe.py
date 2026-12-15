@@ -1,6 +1,16 @@
 #!/usr/bin/env python3
 """Does the selected operator have anything to do with `K`? No — and it cannot.
 
+CORRECTION (2026-12-15, exact; bean qou-sprt)
+---------------------------------------------
+The T/3He "separation" below is a vertex artefact. In exact arithmetic (Q at
+q = 11099/10000 and 111/100, and Q(q) on an interval containing q_0) T and 3He
+have the SAME optimal partition: the 27 words {sigma_1, L+, L-}^(x)3, with
+sigma_1(x)sigma_1(x)sigma_1 the only binding row. Their optimal values differ only
+by the scalar a_p/a_n (a_x = (G_3 NF_x)_sigma_1), about 1.1206 at q_0. The
+supports quoted here are two vertices of that one face. Certificate:
+computations/probes/sprt_exact_optimal_partition/RESULTS.md.
+
 THE QUESTION
 ------------
 `positive_sector_operator_selection_probe.py` found an operator `x*` by solving
@@ -136,6 +146,7 @@ sys.path.insert(0, str(ROOT / "tools" / "pyhecke" / "python"))
 sys.path.insert(0, str(COMP / "substrate"))
 sys.path.insert(0, str(COMP))
 import _path_bridge  # noqa: F401,E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import numpy as np  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -158,7 +169,7 @@ GM = np.asarray(G3, dtype=float)
 TM = np.asarray(TR_M, dtype=float)
 BASIS = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
 ONE = [1.0, 0, 0, 0, 0, 0]
-NUCLEI = (("D", 1, 1), ("T", 1, 2), ("He3", 2, 1), ("He4", 2, 2), ("Li6", 3, 3))
+NUCLEI = tuple((_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "He3", "He4", "Li6"))
 
 
 def _apply(nf, letters):

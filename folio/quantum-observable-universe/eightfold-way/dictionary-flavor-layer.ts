@@ -31,4 +31,8 @@ export default remark({
       body: "Framed meson clasp injectivity (`qou-8fw2`, `qou-3ttt`, `qou-qpj9`, `qou-8fl1`): `QOU/EightfoldWay/HyperbolicMesonClaspAndDiquarkSplit.lean` proves `Dmeson_K0_generationPair_swapped` (`D̄⁰ ↦ (4,2) ≠ (2,4) ↤ K⁰`), `claspMarkovTrace_separates_Dbar0_K0`, and `framedMesonClaspDatum_injective` across all five dictionary mesons (`pion`, `kaon`, `etaPhi`, `Dmeson`, `K0`).",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "b6bc5e2172be" },
+  ],
+
 });

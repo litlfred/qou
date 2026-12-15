@@ -12,6 +12,6 @@ The following are proved and do not depend on the choice.
 3. If $n \ge 3$, then $d_k \ge 2^k$ for every $k$.
 4. For non-negative ranks, polynomial growth holds if and only if $n = 2$. Every $n \ge 2$ meets the recurrence and non-negativity, so the categorical data alone do not select the rank; this matches the fibre functors of every rank $n \ge 2$ of \cite{bichon2003}.
 
-The recurrence follows from the Clebsch–Gordan rule for any rank that is invariant under isomorphism, additive, multiplicative and one on the unit; the Lean proof covers that step.
+The recurrence follows from the Clebsch–Gordan rule for any rank that is invariant under isomorphism, additive, multiplicative and one on the unit; that step is proved in this generality.
 
-Given N46 the fibre has rank two ([rank two](#prop:transcription-fibre-rank-two)). [Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.
+[Fibre-rank naturality](#conj:fibre-rank-naturality) is an equivalent reading of the same fact at the classical point; N46 replaces it as the stated hypothesis.

@@ -1,29 +1,21 @@
-**Proof.** The program is a semidefinite program over the symmetric cone
-$\mathbb{S}_+^N$, $N = \dim_R H_n(R, q)$, and existence/attainment of
-the optimum is standard convex duality.
+**Proof.** The idea is that the extra constraints never bind, so the program is the simplest semidefinite program there is: spread a total weight $n_{\mathrm{target}}$ over the directions of $\mathbb{R}^N$ so as to make $\langle T, \Phi\rangle$ as small as possible. The cheapest direction is an eigenvector of $T$ for its least eigenvalue, so the optimum puts all the weight there and costs $n_{\mathrm{target}}$ times that eigenvalue. On the dual side, testing the dual matrix inequality on the same eigenvector shows that no dual point does better, which gives both optima, strong duality and complementary slackness at once.
 
-1. **The feasible set is a compact spectrahedron and the objective
-   is bounded below.** The normalisation $\mathrm{tr}(\Phi) = n_{\mathrm{target}}$
-   together with $\Phi \succeq 0$ confines $\Phi$ to a bounded slice of
-   the PSD cone, on which the linear objective $\langle T, \Phi\rangle$
-   attains its minimum $\Phi^\star \succeq 0$.
+1. **What the comparison uses.** The optimality comparison in step 3 uses only $\Phi \succeq 0$ and item 3 ($\mathrm{tr}\,\Phi = n_{\mathrm{target}}$); items 1 and 2 of a competing feasible point are never needed, so the comparison covers every point that is feasible for the full program.
 
-2. **The Lagrangian dual.** Attach $y_0 \in \mathbb{R}$ to the
-   normalisation, $y_\lambda \ge 0$ to item 1, $Z_i \succeq 0$ to item 2
-   and $S \succeq 0$ to $\Phi \succeq 0$. Using
-   $\langle Z_i, P_i^{\top}\Phi P_i\rangle = \langle P_i Z_i P_i^{\top}, \Phi\rangle$,
-   the Lagrangian is
-   $n_{\mathrm{target}} y_0 + \langle T - y_0 I - \sum_\lambda y_\lambda \pi_\lambda - \sum_i P_i Z_i P_i^{\top} - S, \Phi\rangle$,
-   which is bounded below in $\Phi$ exactly when the bracket vanishes;
-   eliminating $S \succeq 0$ gives the displayed dual. Item 2 is
-   redundant, since $P_i^{\top}\Phi P_i$ is a principal submatrix of
-   $\Phi \succeq 0$.
+2. **The eigenbasis of $T$.** $T$ is symmetric, so $\mathbb{R}^N$ has an orthonormal basis $b_1, \dots, b_N$ with $T b_i = \mu_i b_i$. Let $y_0^* = \min_i \mu_i$ and let $v$ be the basis vector that attains it, so $\|v\| = 1$ and $T v = y_0^* v$. Expanding in this basis gives the two identities used below: for every matrix $\Phi$, $\langle T, \Phi\rangle = \mathrm{tr}(T\Phi) = \sum_i b_i^{\top} T \Phi b_i = \sum_i \mu_i\, b_i^{\top}\Phi b_i$, since $b_i^{\top} T = \mu_i b_i^{\top}$; and for every vector $x$, $x^{\top} T x = \sum_i \mu_i\, (b_i^{\top} x)^2$.
 
-3. **Slater $\Rightarrow$ strong duality.** Under the strict-feasibility
-   hypothesis of the statement, the conic-duality theorem
-   gives strong duality — the dual SDP is solvable, $\mathrm{primal} =
-   \mathrm{dual}$, and the complementary-slackness identity
-   $\Phi^\star(T - y_0^\star I - \sum_\lambda y_\lambda^\star \pi_\lambda - \sum_i P_i Z_i^\star P_i^{\top}) = 0$
-   certifies optimality (\cite{boyd-vandenberghe-2004}, §5.9). The shadow prices
-   $y_\lambda^\star \ge 0$ are exactly the dual variables of the
-   per-block Frobenius-positivity constraints of the program above. $\square$
+3. **The primal optimum.** Put $\Phi^* = n_{\mathrm{target}}\, v v^{\top}$. It is positive semi-definite, $x^{\top}\Phi^* x = n_{\mathrm{target}} (v^{\top}x)^2 \ge 0$, and its trace is $n_{\mathrm{target}} \|v\|^2 = n_{\mathrm{target}}$. For any matrix $A$, $\langle A, \Phi^*\rangle = n_{\mathrm{target}}\, v^{\top} A v$; with $A = \pi_\lambda$ this is non-negative, which is item 1. For item 2, $u^{\top} P_i^{\top}\Phi^* P_i u = n_{\mathrm{target}}\,(v^{\top} P_i u)^2 \ge 0$ for every $u \in \mathbb{R}^2$, so each compression $P_i^{\top}\Phi^* P_i$ is positive semi-definite. Item 3 is the trace computed above. Its value is $\langle T, \Phi^*\rangle = n_{\mathrm{target}}\, v^{\top} T v = n_{\mathrm{target}}\, y_0^*$. Now let $\Phi \succeq 0$ be any matrix with $\mathrm{tr}\,\Phi = n_{\mathrm{target}}$. Each diagonal entry $b_i^{\top}\Phi b_i$ is non-negative and each $\mu_i \ge y_0^*$, so by step 2
+   $\langle T, \Phi\rangle = \sum_i \mu_i\, b_i^{\top}\Phi b_i \ge y_0^* \sum_i b_i^{\top}\Phi b_i = y_0^*\, \mathrm{tr}\,\Phi = n_{\mathrm{target}}\, y_0^*.$
+   So $\Phi^*$ is primal optimal.
+
+4. **The dual optimum.** The point $(y_0^*, y_\lambda = 0, Z_i = 0)$ is dual feasible: by step 2, $x^{\top}(T - y_0^* I) x = \sum_i (\mu_i - y_0^*)(b_i^{\top}x)^2 \ge 0$, so $T - y_0^* I \succeq 0$. Now let $(y_0, y_\lambda \ge 0, Z_i \succeq 0)$ be any dual-feasible point, so that $S = T - y_0 I - \sum_\lambda y_\lambda \pi_\lambda - \sum_i P_i Z_i P_i^{\top} \succeq 0$. Test $S$ on $v$:
+   $0 \le v^{\top} S v = y_0^* - y_0 - \sum_\lambda y_\lambda\, v^{\top}\pi_\lambda v - \sum_i (P_i^{\top} v)^{\top} Z_i (P_i^{\top} v).$
+   Both sums are non-negative, since $y_\lambda \ge 0$, $\pi_\lambda \succeq 0$ and $Z_i \succeq 0$. Hence $y_0 \le y_0^*$ and $n_{\mathrm{target}}\, y_0 \le n_{\mathrm{target}}\, y_0^*$: the point $(y_0^*, 0, 0)$ is dual optimal.
+
+5. **Strong duality.** Steps 3 and 4 give $\langle T, \Phi^*\rangle = n_{\mathrm{target}}\, y_0^*$, the common optimal value.
+
+6. **Complementary slackness.** With $y_\lambda^* = 0$ and $Z_i^* = 0$ the slack is $T - y_0^* I$. For every $x$, $\Phi^*(T - y_0^* I)x = n_{\mathrm{target}}\, \bigl(v^{\top}(T - y_0^* I)x\bigr)\, v$, and $v^{\top}(T - y_0^* I) = \bigl((T - y_0^* I)v\bigr)^{\top} = 0$ because $T$ is symmetric and $T v = y_0^* v$. So $\Phi^*(T - y_0^* I) = 0$. $\square$
+
+**Remarks (not part of the proof).** The argument is the semidefinite-programming duality of \cite{boyd-vandenberghe-2004} (§5.2 for Slater's condition and strong duality, §5.9 for conic constraints) in the one case where it can be done by hand: the optimal value is $n_{\mathrm{target}}\,\lambda_{\min}(T)$, and the separating hyperplane of the general theorem is the eigenvector $v$. Any $\Phi^*$ of trace $n_{\mathrm{target}}$ supported on the lowest eigenspace of $T$ is also optimal, which is what $\Phi^*(T - y_0^* I) = 0$ says. The shadow prices $y_\lambda^*$ of the per-block Frobenius-positivity constraints vanish because those constraints never bind. Nothing in steps 1 to 6 uses a coordinate basis beyond the eigenbasis of $T$, and the formal statement is accordingly about linear operators on an $N$-dimensional real inner-product space, with $\mathrm{tr}$ the trace of an operator and $P_i^{\top}$ the adjoint.
+
+Items 1 and 2 of the primal are implied by $\Phi \succeq 0$: the trace pairing of two positive semi-definite matrices is non-negative, and every compression $P_i^{\top}\Phi P_i$ of a positive semi-definite matrix is positive semi-definite. Dropping them would leave the primal optimum unchanged; the proof above does not use this.

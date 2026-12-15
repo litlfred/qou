@@ -59,6 +59,7 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 del _sys, _Path, _bridge
 
 import argparse  # noqa: E402
@@ -83,7 +84,7 @@ from q_parameter import Q_50_DIGIT_STR as Q_50_STR  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
-ISOTOPES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He")]
 ISO_4HE = ("4He", 2, 2)
 
 
@@ -341,7 +342,7 @@ def main() -> int:
             qbar["odd_frac_free"] = (abs(qbar["G_free_odd"] / qbar["G_free_even"])
                                      if qbar["G_free_even"] != 0.0 else None)
         # cross-check the linear trace against the 50-dps transfer engine
-        ta50, tf50, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta50, tf50, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         xa = abs(Ta - float(ta50)) / abs(float(ta50))
         xf = abs(Tf - float(tf50)) / abs(float(tf50))
         max_xcheck = max(max_xcheck, xa, xf)

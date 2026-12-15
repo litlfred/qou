@@ -11,6 +11,7 @@
   ],
   "physical_proton": [
     "dirac_point_probe",
+    "mtower_witness_emitter",
     "folded_yukawa_probe",
     "kruppa_radius_probe",
     "two_strand_range_probe",
@@ -1806,7 +1807,12 @@
     "nilsson_oddodd_qbeta_and_translead_qalpha_probe",
     "triton_axial_mec_and_zerofit_h2o_lvap_probe",
     "isobaric_qbeta_wigner_tfs_probe",
-    "organic_toolbox_95dps"
+    "organic_toolbox_95dps",
+    "shell_sign_test_probe",
+    "tensor_arm",
+    "deformation_arm",
+    "diatomic_re_conditional_rows_witness",
+    "coupled_qou_beyond_sm_predictive_probe"
   ],
   "ambiguous": [
     "cal4_disguise_hunt",

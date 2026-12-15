@@ -27,5 +27,6 @@ export default proposition({
       date: "2026-12-05",
       body: "Owner card 2026-12-05 (add a block in the Bring chapter). Lean: QOU/BringsSurface/KirillovOstrikADE.lean (twist test, E6/E8 local weights, Coxeter spectra, McKay, two-label S-positivity to level 120), HeckeTemperleyLieb/KirillovOstrikDEven.lean (D series), QOU/Transcendental/HeckeTemperleyLieb/KirillovOstrikSPositivityReal.lean (the one archimedean step). The classification itself and the E8 local-module list are cited. Audit: docs/audits/2026-12-04-kirillov-ostrik-ade.md.",
     },
+    { kind: "note", date: "2026-12-14", body: "The three further facts are proved by the same Lean library (moved from prose)." },
   ],
 });
