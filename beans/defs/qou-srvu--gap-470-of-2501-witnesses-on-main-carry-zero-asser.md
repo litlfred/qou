@@ -2,13 +2,13 @@
 # qou-srvu
 $schema: bean/1.0.0
 title: 'GAP: 470 of 2501 witnesses on main carry ZERO assertions and all report allPassed=true'
-status: in-progress
+status: todo
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-30T09:45:49Z
-updated_at: 2026-12-15T00:05:29Z
+updated_at: 2026-12-15T01:10:00Z
 parent: qou-5vkl
 ---
 
@@ -212,3 +212,7 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-15 — claimed (milestone drain qou-sfms, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 The ratchet `computations/audits/vacuous_green_witness_audit.py` was in no gate array. At main bef0c2941d it reads 395 live vacuous-green witnesses, 65 NEW against the 336 baseline, 6 drained. PR #14494 (issue #14491) runs it from scripts/precision-gates.sh as advisory. Draining the 65 waits for the ACCURACY rebuild.
+
+## 2026-12-15 — guard merged, drain waits
+
+PR #14494 merged (9ef680d40b623cae0eb9078b60074c65d54e482a): the ratchet now runs from scripts/precision-gates.sh. Draining the remaining witnesses moves numbers, so it waits for the ACCURACY rebuild (card W, option A). Released back to todo.
