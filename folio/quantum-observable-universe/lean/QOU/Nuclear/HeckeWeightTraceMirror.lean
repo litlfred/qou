@@ -19,7 +19,8 @@ permutation `F` give `Y = Δ⁻¹F`, which commutes with every generator and swa
 `m ↔ −m`. The local `Ř` has parameters `d₀` (the diagonal `q`) and `h` (`q − q⁻¹`). Its
 braid relation and invertibility (`JimboHecke`, Jimbo 1986) are proved here too
 (`jimboHecke_of`, from a window-locality lemma `opW_mul`, far commutation `opW_comm_far` and the
-three-site kernel identity `kernel3_braid`, which needs exactly `d₀ h = d₀² − 1`). So
+three-site kernel identity `kernel3_braid`, which holds when `d₀ h = d₀² − 1`: every
+entry of the defect is `±h(d₀² − d₀h − 1)`). So
 `jimbo_weight_trace_mirror_q` holds for every unit `q` of every commutative ring, roots of
 unity included, with no hypothesis left.
 Ring-first, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
@@ -418,10 +419,10 @@ section JimboMirror
 
 variable {R : Type*} [CommRing R]
 
-/-- **Cited input (Jimbo 1986; Kassel 1995, VIII.2).** The local matrices `gen h d₀ A i` with
-`d₀ = q`, `h = q − q⁻¹` are invertible and satisfy Artin's relations on `(R²)^{⊗A}`. Stated as a
-hypothesis in the pattern of `BridgeAAssembly.ArtinBraidRelations`; checked exactly for
-`A = 2..6` by `computations/probes/charge_symmetry_hecke_mirror/`. -/
+/-- **Jimbo's representation (Jimbo 1986; Kassel 1995, VIII.2).** The local matrices
+`gen h d₀ A i` are invertible and satisfy Artin's relations on `(R²)^{⊗A}`. Proved for
+`d₀` a unit with `d₀ h = d₀² − 1` by `jimboHecke_of` below; also checked exactly for `A = 2..6`
+by `computations/probes/charge_symmetry_hecke_mirror/`. -/
 structure JimboHecke (h d₀ : R) (A : ℕ) : Prop where
   braid : BraidRel (gen h d₀ A) (A - 1)
   unit : ∀ i, i < A - 1 → IsUnit (gen h d₀ A i)
