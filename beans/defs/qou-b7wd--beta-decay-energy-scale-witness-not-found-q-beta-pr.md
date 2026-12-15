@@ -2,7 +2,7 @@
 # qou-b7wd
 $schema: bean/1.0.0
 title: 'q_beta_predicted.py and five derived_masses functions cannot run: beta-decay-energy-scale.witness.json is only in the recycle bin'
-status: todo
+status: completed
 type: bug
 priority: high
 tags:
@@ -30,3 +30,7 @@ The witness was added at `computations/_deprecated/beta-decay-energy-scale.witne
 ## 2026-12-15 round-3 re-measure (milestone drain slice 03, session https://claude.ai/code/session_01Qmmkt79rT34hnuXQKJKy76)
 
 Category: witness. Verdict: open; card W (producer re-runs move digits). Re-measured on main 13a638a0c2: `python3 computations/q_beta_predicted.py` still fails with FileNotFoundError on computations/beta-decay-energy-scale.witness.json. Checked against origin/main 13a638a0c2. Ledger: /mnt/project-files/milestone-drain-2026-12-15/r3-slice-03-work/reconcile-new57.tsv.
+
+## 2026-12-15 — merged in PR #14865
+
+https://github.com/litlfred/qou/pull/14865 (issue #14864). q_beta_predicted.py and the five fitted beta-witness readers in derived_masses.py are in fsh-guts (retired-producers/beta-decay-readers-2026-12-15), per owner card W, option A. Done-when met: the readers are retired with a note.
