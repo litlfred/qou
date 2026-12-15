@@ -1159,3 +1159,6 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5: once IdealPoincarePolyhedron is discharged, the volume of the glued manifold is the sum of the chimney volumes, the input this bean decomposes. Close at P5 merge if H4-1..5 are then all met; otherwise narrow it.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) discharges `IdealPoincarePolyhedron`, so the glued-manifold volume is the sum of the chimney volumes with no hypothesis. Check H4-1..5 at merge; close or narrow.

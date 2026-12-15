@@ -178,3 +178,6 @@ Still named (not proved): Poincaré polyhedron theorem for the 4₁ domain (and 
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P1-P5: the library is this infrastructure (Poincare polyhedron theorem for ideal tetrahedra, discharging IdealPoincarePolyhedron). P1-P2 #14506, P3 #14569, P4 #14576 and #14587 (in progress). Close at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 delivered: `IdealPoincarePolyhedron` has an instance (PR #14934, stacked on P4h #14921). Close at merge of #14921 and #14934.

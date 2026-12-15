@@ -54,3 +54,6 @@ Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it.
 
 ## 2026-12-15 — Lean honesty re-check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 On main the carrier is `QOU/Transcendental/MassTheory/HyperbolicVolumeIndependence.lean`: the instance is `noncomputable instance [HyperbolicVolumeIndependenceAxiom] : HyperbolicVolumeIndependence`, so it fires only under an explicit axiom-class hypothesis, not globally. Nothing to change for honesty; the open conjecture stays open, so the bean stays todo.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+For reference: Vol(4_1) and Vol(5_2) are now unconditional Lean theorems (PR #14934, `quotientVolume_figureEight_proved`, `quotientVolume_fiveTwo_proved`). This bean (independence of the volumes) is not affected; stays open.

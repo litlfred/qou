@@ -80,3 +80,6 @@ Progress update (post-merge): Hurwitz 84(g-1) bound, Von Dyck triangle groups & 
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Partly folded: P4/P5 deliver the Poincare polyhedron part (ideal tetrahedral gluings, cusp completeness, fundamental domain). Triangle groups, Mostow rigidity and Ohtsuki asymptotics are out of the library plan. Stays open.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+Poincare-polyhedron part delivered: P4h #14921 (fundamental domain), P5 #14934 (instance). Triangle groups, Mostow rigidity and Ohtsuki asymptotics stay open.

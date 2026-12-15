@@ -60,3 +60,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — hyperbolic library map (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Library-adjacent, not a P milestone: the library works with the Poincare-distance form (Core/PoincareDistanceInvariant, #14576) and hypNbhd, not dH. Re-basing dH stays a separate item. Stays open.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 merged-pending (#14934) without dH; this bean stays open, unaffected.

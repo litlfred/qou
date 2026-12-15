@@ -247,3 +247,6 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5: P4h gives the tetrahedra as a fundamental domain (IsFundamentalDomain), which is how the manifold volume meets the triangulation volume. Close at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P4h (#14921) proves the placed tetrahedra are a fundamental domain (`placed_fundamental_domain`); P5 (#14934) installs the instance, so quotientVolume of the knot groups equals the triangulation volume with no hypothesis. Close at merge.

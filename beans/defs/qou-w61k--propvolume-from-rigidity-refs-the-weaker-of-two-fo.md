@@ -69,3 +69,6 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5: the rigidity route is replaced by the Poincare-polyhedron route for 4_1 and 5_2. Note the label is now su2-volume-from-rigidity. Revisit at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) gives Vol(4_1), Vol(5_2) via Poincare's polyhedron theorem, replacing the rigidity route for these knots. Revisit the label at merge.

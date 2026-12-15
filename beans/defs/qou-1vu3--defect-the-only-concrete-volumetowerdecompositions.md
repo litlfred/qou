@@ -30,3 +30,6 @@ Theme: hyperbolic volume and 3-manifold invariants: route to the hyperbolic 3-sp
 
 ## 2026-12-15 — hyperbolic library map, G3 hand-off (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
 Folded into P5 (partly): P5 makes Vol(4_1) and Vol(5_2) unconditional; the baseline tower decompositions themselves stay a separate defect. Revisit at P5 merge.
+
+## 2026-12-15 — P5 delivered (thread "Build a hyperbolic 3-space library in Lean", issue #14395)
+P5 (#14934) makes Vol(4_1) and Vol(5_2) unconditional. The baseline tower decompositions remain a separate defect; revisit after merge.
