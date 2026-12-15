@@ -135,3 +135,21 @@ The adiabatic, nonadiabatic and α² terms are expectation values and resolvent 
 5. **Second order (nonadiabatic W).** W is a resolvent expectation ⟨φ|(H − E)⁻¹|φ⟩ on the orthogonal complement. Bound it from both sides with a Ritz value of the response, plus a Temple-type bound for the inverse, using the gap β − E.
 
 Each step has an exact-rational certificate and a small Lean lemma, like C1–C3. Step 1 is the next piece of work.
+
+## C5.1 results: the Ritz electronic state is proved close to the exact one (2026-12-15)
+Owner, relayed 19:05Z: keep going on every open lead. Script [`certify_c5_residual.py`](../../../computations/probes/h2plus/certify_c5_residual.py) does the certificate, with the log integral enclosed by [`certified_logint.py`](../../../computations/probes/h2plus/certified_logint.py). The witness is `h2plus-certified-c5-residual.witness.json`. Everything is exact rationals, and nonexact-compute reports both files clean.
+
+The certificate has three steps.
+- **Residual.** For a rational trial ψ (basis ξ^i η^{2j} e^{−aξ}, i ≤ 13, j ≤ 6, 98 terms; its coefficients come from inverse iteration on rationals) the residual norm ‖(H_el − e)ψ‖² is enclosed rigorously.
+  - The η-integral of 1/(ξ² − η²) is done in closed form and leaves L(ξ)/ξ with L = ln((ξ+1)/(ξ−1)).
+  - The resulting one-dimensional integral is enclosed with validated Taylor models: rational interval coefficients and Cauchy remainders. The ln u singularity is integrated exactly, and e^y and ln y get series enclosures with remainders. A test against a 45-digit reference gives a width of about 10⁻²⁷.
+- **Gap.** No excited Σ_g level lies below β. A Σ_g level is a zero of f_ij(p) = μ_ξ^(i) + μ_η^(j). Each f_ij is non-increasing in p, by min–max with ξ² ≥ 1 ≥ η². So it is enough to prove f₁₀(p_β) < 0 and f₀₁(p_β) < 0, using the Schur-complement upper bounds with at most one positive pivot.
+- **Closeness.** The weight of ψ off the ground state is at most var/(β − η)². In Lean this is `weight_far_le_variance`.
+
+| R (a₀) | Rayleigh quotient (E_h) | proved variance ≤ | β | excited-state weight ≤ |
+|---|---|---|---|---|
+| 3/2 | −1.248989872121 | 1.23 × 10⁻¹¹ | −3/5 | 2.9 × 10⁻¹¹ |
+| 2 | −1.102634214495 | 7.95 × 10⁻¹³ | −2/5 | 1.6 × 10⁻¹² |
+| 3 | −0.910896197382 | 4.52 × 10⁻¹⁵ | −1/2 | 2.7 × 10⁻¹⁴ |
+
+So the trial state is within about 10⁻⁶ (in norm) of the exact electronic ground state at these R. This is the input that C5.2 needs: certified expectation values for the ∇² part of the adiabatic correction and for the α² terms. Next after that is C5.3, the response terms ∂_Rψ and W.
