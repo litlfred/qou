@@ -7,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-16T05:49:42Z
-updated_at: 2026-12-14T23:53:08Z
+updated_at: 2026-12-15T01:46:03Z
 parent: qou-v2om
 ---
 
@@ -38,3 +38,10 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8308, closed o
 
 ## 2026-12-14 — blocked-by qou-tjsm (milestone-backlog drain qou-sfms, batch A)
 This bean's own note says its numbers sit on the pre-2026-11-15 interface letters and the redo waits on a gamma-gamma-selected word per nucleus (PR #7876, which closed without merging). The bond-letter decision that would supply that word is qou-tjsm, That word is now ruled: the bond letter stays V(2)³ (owner-rulings.md 2026-12-03, cards 'Keep V(2)3, search 9-10 first' and 'Record the negative'), so this bean is NOT blocked; its redo can run on V(2)³. (A blocked-by link added earlier the same day was removed.)
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open: this bean is about the single-crossing interface letter that production binding still uses (pn_convention bring_color_weighted). Whether production switches to V(2)³ is undecided, so the question stands; if it switches, re-scope or scrap this bean.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

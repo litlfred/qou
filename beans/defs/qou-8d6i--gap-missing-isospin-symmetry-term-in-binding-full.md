@@ -1,6 +1,5 @@
 ---
 # qou-8d6i
-$schema: bean/1.0.0
 title: 'GAP: missing isospin symmetry term in binding, full status, tests and leads'
 status: todo
 type: task
@@ -9,7 +8,7 @@ tags:
     - binding
     - symmetry-energy
 created_at: 2026-12-06T19:24:56Z
-updated_at: 2026-12-10T19:30:00Z
+updated_at: 2026-12-15T01:45:58Z
 parent: qou-2tzh
 ---
 
@@ -182,3 +181,10 @@ Isospin curvature: A=10 11.09 (bond) + 8.02 = 19.11; A=14 16.50 + 8.02 = 24.52 M
 near A ≈ 10. Drives the ¹⁴C Q_β miss (+1503%; ΔB +1.725 vs −0.626 MeV). Bulk branch uses 2a_kin_fcc/(1+κ_ss A^(−1/3)).
 The density/kinetic-scale ruling here must also say: surface factor in the light branch, or no explicit kinetic term where
 the bond polynomial splits pn/like, or keep. Details: qou-sq2r; branch claude/qbeta-six-benchmarks-production-2026-12-11.
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open. V(2)³'s isospin split is order h³ (at most 0.0281 MeV with E₀ on the whole interval), so it cannot supply the missing symmetry-energy layer; the production-arm question in this bean stands.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

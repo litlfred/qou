@@ -1,6 +1,5 @@
 ---
 # qou-xwur
-$schema: bean/1.0.0
 title: Isospin lives in the two-row partition channel, not the bond channel
 status: todo
 type: task
@@ -8,7 +7,7 @@ priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T06:48:03Z
-updated_at: 2026-11-29T10:23:41Z
+updated_at: 2026-12-15T01:46:04Z
 parent: qou-v2om
 ---
 
@@ -161,3 +160,10 @@ cancelling; (3) the **parity separation** against this bean's multiplet channel.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open: its listed next steps (radical as a subspace/ideal, a space index for ³S₁–³D₁ mixing, the two-row channel) are not settled by the h³ result. Note that under V(2)³ the isospin dependence sits in the T-projected channel ratios, which both start at h³.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua

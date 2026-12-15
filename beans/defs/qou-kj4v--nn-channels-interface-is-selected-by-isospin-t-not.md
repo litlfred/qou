@@ -1,15 +1,13 @@
 ---
 # qou-kj4v
-$schema: bean/1.0.0
 title: 'NN channels: interface is selected by isospin T, not by nucleon content -- crossing-multiplicity route is REFUTED, not merely unfitted'
 status: todo
-pr: 8278
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-09T02:34:49Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-15T01:46:04Z
 parent: qou-v2om
 ---
 
@@ -182,3 +180,10 @@ the colour-weighted p-n factor `z − h(1/2 − δ/4)` is **bar-mixed** (`δ̄ =
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8278, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+
+
+## 2026-12-15 — re-checked against the V(2)³ bond ruling (milestone drain qou-sfms, batch A, theme card 'bond' option A)
+Still open: its listed next steps (radical as a subspace/ideal, a space index for ³S₁–³D₁ mixing, the two-row channel) are not settled by the h³ result. Note that under V(2)³ the isospin dependence sits in the T-projected channel ratios, which both start at h³.
+Context: owner ruling 2026-12-14 (V(2)³ is the bond letter, read on spin); PR https://github.com/litlfred/qou/pull/14511 (isospin gap is order h³: (16/9)h³ ≤ Δw ≤ 4h³ on (1, 111/100], leading term ε³ times the q = 1 exchange expectation of s₂₃). Status unchanged.
+Thread: session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua
