@@ -138,6 +138,24 @@
         "reviewed_sha": "6ec53c69e1b7d8f4f31b19ca2b746d1c8594d702",
         "severity": "minor",
         "evidence": "Independent review of PR 14704 at 6ec53c69e. Verified with an independent sympy model of H3 (T_w basis, Markov trace): Lean gramMatrix equals tr_M(b_i b_j); borromeanPow h 3 equals (s0(s1-h))^3; all six cleared channels, the B-P identity, the s=q^2-1 form, P(31/20)<0, P(311/200)>0, q=2 channels -1301/400 and -6091/800, and d(P/s^3)/ds>0 all check. Sibling lpStable_at_zD and exists_in_hecke compile; axioms propext, Classical.choice, Quot.sound only; hypotheses satisfiable (Q). Drift (statement says more than Lean): md:9 'LP-stable exactly for 1<q<=q*, where q*~1.5548 is the only root >1' needs existence of a real root (IVT), which no Lean declaration proves; the Lean only brackets the end in [31/20, 311/200), so the value 1.5548 is not formalised either. md:9 'at q=2 the channels of 1 and sigma_0 are negative': only the sigma_0 channel is in Lean (BorromeanLPStability.lean:50-55, h 1); the channel of 1 at q=2 is not. Fix: add a real-number lemma (exists q* in (31/20,311/200) with sigmaPoly q*=0 and stable iff q<=q*) via intermediate_value, and a channel-0 check at q=2, or narrow md:9 to the iff plus the bracket. Narrative proof is correct and explanatory. Neutron md:9 also asserts it is the same element as the proton, which exists_in_hecke backs (same word)."
+      },
+      {
+        "field_hash": {
+          "md": "495df9b427c8",
+          "ts": "b3cf70c6fa42",
+          "lean": "8a83be769403",
+          "lean_statement": "6ce9594a0f69"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-14704-r2-2026-12-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T15:15:25.974Z",
+        "reviewed_sha": "65b345f472935968a6a393d9cdfcde168862ed3d",
+        "severity": "minor",
+        "evidence": "r2 review of 65b345f47. Covered: well-definedness and two-sided inverse by CategoricalNeutron.exists_in_hecke; stable at 11/10 and for 1<q<=31/20, unstable for q>=311/200 (so not for every q>1), iff sigmaPoly<=0, root q* in (31/20,311/200) with stability exactly q<=q*, and uniqueness of the root (conjuncts 3+6) by CategoricalNeutron.lpStable_at_zD. All files compile (LEAN_NUM_THREADS=1); lpStable_at_zD and borromean_lpStable_zD_real use propext, Classical.choice, Quot.sound only; exists_in_hecke propext, Quot.sound. Decimal 1.5548 checked (root 1.554751), labelled numerically next to the proved bracket: acceptable. Proof narrative correct and explanatory; rank-5 singular Gram at z_D verified with sympy (simple det factor vanishes identically, 5-fold factor -(q^4+q^2+1)/(q^2+1)^2 nonzero); right-multiplication wording matches rs1/rs2inv. Defects (minor): (1) neutron-exists.md:9 'at q = 2 the sigma_0 channel of Gx is negative' is not in exists_in_hecke or lpStable_at_zD; only the imported borromean_not_lpStable_at_two (BorromeanLPStability.lean:50) proves it and the sibling does not restate it. Add it as a conjunct or say only 'at q = 2 it is not LP-stable'. (2) neutron-exists.ts 2026-08-08 caveat is not marked superseded and says stability is unstatable and blocked on the NF infrastructure, contradicting the statement. (3) Sibling .lean module header line 10 and CategoricalNeutron.exists docstring still claim unconditional LP/Frobenius stability."
       }
     ],
     "milnor-amalgamated-flow": [

@@ -7,7 +7,8 @@ import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 /-!
 # QOU.CategoricalProton.exists — existence of the categorical proton
 
-𝔭 = 𝓑₃(𝔲, 𝔲, 𝔡) is a well-defined element of H₃(q), LP-stable.
+𝔭 = 𝓑₃(𝔲, 𝔲, 𝔡) is a well-defined element of H₃(q) (`exists_in_hecke`). At
+`z = q³/(q²+1)` it is LP-stable exactly for `1 < q ≤ q*` (`lpStable_at_zD`).
 
 LaTeX: `\label{prop:categorical-proton-exists}`
 
@@ -35,9 +36,9 @@ structure CategoricalProton where
 
 /-- **Existence of the categorical proton.**
 
-    The Borromean braid B₃(u,u,d) + LP-optimal gluon L_- yields
-    a canonical `CategoricalProton` term with negative crossing
-    energy and Frobenius stability. -/
+    Inhabitation of the data structure only, by the zero witness. The Hecke element
+    is `CategoricalProton.exists_in_hecke`; its LP stability is
+    `CategoricalProton.lpStable_at_zD`. -/
 -- Ref: [jones1987]
 theorem CategoricalProton.exists : Nonempty CategoricalProton :=
   -- Trivial witness: skein_uu = skein_ud = 0 (degenerate proton with

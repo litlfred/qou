@@ -7,8 +7,8 @@ import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 /-!
 # QOU.CategoricalNeutron.exists — existence of the categorical neutron
 
-𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q), LP-stable with
-two gluons (L₊ → L₋).
+𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q) (`exists_in_hecke`). At
+`z = q³/(q²+1)` it is LP-stable exactly for `1 < q ≤ q*` (`lpStable_at_zD`).
 
 LaTeX: `\label{prop:categorical-neutron-exists}`
 
@@ -36,8 +36,9 @@ structure CategoricalNeutron where
 
 /-- **Existence of the categorical neutron.**
 
-    B₃(u,d,d) + two-gluon stabiliser yields a
-    `CategoricalNeutron` term with negative crossing energy. -/
+    Inhabitation of the data structure only, by the zero witness. The Hecke element
+    is `CategoricalNeutron.exists_in_hecke`; its LP stability is
+    `CategoricalNeutron.lpStable_at_zD`. -/
 -- Ref: [jones1987]
 theorem CategoricalNeutron.exists : Nonempty CategoricalNeutron :=
   -- Trivial witness: skein_ud = skein_dd = 0.

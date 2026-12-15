@@ -45,8 +45,8 @@ def Coord.toVec (v : Coord R) : Fin 6 → R := ![v.e, v.a, v.b, v.ab, v.ba, v.ab
 def BorromeanLPStableAt [LinearOrder R] (z h : R) : Prop :=
   ∀ i : Fin 6, 0 ≤ ∑ j, gramMatrix z h i j * (borromeanPow h 3).toVec j
 
-/-- **Refuted at `q = 2`.** With `z_D = 8/5` and `h = 3/2`, the identity and `σ₁` channels of
-    `G x` are negative (`−1301/400` and `−6091/800`). -/
+/-- **Refuted at `q = 2`.** With `z_D = 8/5` and `h = 3/2`, channel 1 of `G x` (the `σ₁`
+    coordinate here, `σ₀` in the paper) is `−6091/800 < 0`. -/
 theorem borromean_not_lpStable_at_two : ¬ BorromeanLPStableAt (8 / 5 : ℚ) (3 / 2) := by
   intro h
   have h1 := h 1
