@@ -14,6 +14,8 @@ $$
 
 where $V$ is the external potential (curvature of the $\mathrm{SU}(2)$ connection) and $Q_q = -(\hbar_q^2/2)\Delta_q\sqrt{\rho}/\sqrt{\rho}$ is the [Madelung quantum potential](#rem:madelung-fluid). This constitutes the Hamilton--Jacobi equation for a classical particle in the potential $V + Q_q$. The term $Q_q$ completely absorbs the quantum correction.
 
+**With a U(1) twist.** If the particle also carries a U(1) twist, a phase on each edge of the complex it moves on (never on strands), write $a$ for its potential, with charge and units absorbed. A gauge change $\psi \mapsto \exp(J\chi/\hbar_q)\,\psi$ shifts $S$ by $\chi$ and $a$ by $\nabla\chi$, so $\nabla_A S$ alone is not gauge invariant, but $\nabla_A S - a$ is. With the twist, $\nabla_A S - a$ takes the place of $\nabla_A S$ in the Hamilton–Jacobi equation, in the trajectories and in the fluid velocity: $v = \nabla_A S - a$. Around a closed loop, the circulation of $v$ is the winding of the phase minus the holonomy of $a$. On a loop that bounds no region the particle can enter, the holonomy is not fixed by the field, and it shows up as the shift of [the two-path phase difference](#prop:double-slit-aharonov-bohm).
+
 **Classical trajectories.**
 The characteristics of the Hamilton--Jacobi equation define the classical trajectories
 

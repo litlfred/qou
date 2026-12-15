@@ -1,0 +1,13 @@
+*Let $G$ be a commutative group, $V$ a set of vertices and $U : V \times V \to G$ an edge phase. For a path $a = v_0, v_1, \dots, v_k$ let $T(a; v_1, \dots, v_k) = U(v_0, v_1)\,U(v_1, v_2)\cdots U(v_{k-1}, v_k)$ be the transport along it. Then:*
+
+1. ***Gauge covariance.*** *For $g : V \to G$ and the gauge-transformed phase $U^g(x, y) = g(x)\,U(x, y)\,g(y)^{-1}$, transport along a path from $a$ to $z$ becomes $g(a)\,T\,g(z)^{-1}$.*
+2. ***Gauge invariance of the phase difference.*** *For two paths with the same ends, $T_1T_2^{-1}$ is the same for $U^g$ as for $U$.*
+3. ***The four-cycle.*** *On the vertices $0, 1, 2, 3$, let $U(0,1) = h$, $U(1,0) = h^{-1}$ and $U = 1$ on every other pair. Then for every gauge $g$ the paths $0 \to 1 \to 2$ and $0 \to 3 \to 2$ have the same ends and phase difference $T_1T_2^{-1} = h$.*
+
+**Reading (not part of the statement).** In the [double-slit phase](#def:double-slit-q-phase), the two slit paths $\gamma_1, \gamma_2$ run from the source to the same point of the screen. With a U(1) twist on the edges of the complex the particle moves on, item 2 says that the interference phase gains the holonomy of the closed loop $\gamma_1\gamma_2^{-1}$, which in the continuum is $\oint_{\gamma_1 - \gamma_2} A$, and that no choice of gauge can remove it. Item 3 is the Aharonov–Bohm situation \cite{aharonov-bohm1959}. The four-cycle has no face, so no curvature is defined on it and none can be asked to vanish, yet the phase difference is any $h$. If the loop bounds a face, [the twisted plaquette](#prop:twisted-plaquette-curvature) shows that zero curvature on that face forces the holonomy to be $1$. So a nonzero phase with zero field needs a loop around a region the particle cannot enter, as in the experiment, where the flux is confined to a solenoid.
+
+**Proof.** *Gauge covariance.* Along a path the factors $g(v_i)^{-1}g(v_i)$ of consecutive edges cancel, leaving $g$ at the two ends. Formally, induct on the length of the path. The empty path has transport $1$ on both sides, since $g(a)\,g(a)^{-1} = 1$. For a path that starts with the edge $a \to b$, the first factor $g(a)\,U(a,b)\,g(b)^{-1}$ meets the factor $g(b)$ at the start of the rest, which the induction hypothesis supplies, and the two cancel.
+
+*Gauge invariance.* By item 1, $T_1^g\,(T_2^g)^{-1} = g(a)\,T_1\,g(z)^{-1}\cdot g(z)\,T_2^{-1}\,g(a)^{-1}$. Since $G$ is commutative and both paths end at $z$, the factors $g(z)^{-1}g(z)$ and $g(a)\,g(a)^{-1}$ cancel, leaving $T_1T_2^{-1}$.
+
+*The four-cycle.* By item 2 it suffices to compute in the gauge $g = 1$. The first path crosses the edge $0 \to 1$ and then $1 \to 2$, so $T_1 = h \cdot 1 = h$. The second crosses $0 \to 3$ and $3 \to 2$, so $T_2 = 1$. Hence $T_1T_2^{-1} = h$. $\square$

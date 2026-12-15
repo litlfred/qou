@@ -1,0 +1,33 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-double-slit-aharonov-bohm",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:double-slit-aharonov-bohm",
+  "kind": "proposition",
+  "title": "The phase difference of two paths is a holonomy",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-double-slit-q-phase",
+    "papers/quantum-observable-universe/blocks/prop-twisted-plaquette-curvature"
+  ],
+  "cites": [
+    "references/aharonov-bohm1959"
+  ],
+  "tags": [
+    "double-slit",
+    "aharonov-bohm",
+    "holonomy",
+    "gauge-invariance",
+    "u1-twist"
+  ],
+  "leanRef": "qou:QOU.Observations.AharonovBohmHolonomy.aharonov_bohm_statement",
+  "text": "double-slit-aharonov-bohm.md",
+  "provenance": "authored"
+}
