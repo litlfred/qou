@@ -10,6 +10,7 @@ for p in ("tools/pyhecke/python","tools/qou-substrate/python","computations/subs
     sys.path.insert(0,str(ROOT/p))
 from flint import fmpq, fmpq_mat
 from q_parameter import Q_50_DIGIT_STR
+from qou_substrate.witness import atomic_write_json
 from hecke_characters import standard_young_tableaux
 from y_lambda_su_n import partitions_of, contents, hooks
 def dec2q(s):
@@ -92,7 +93,7 @@ for s in states:
 print("states",len(states),"characters exact",round(time.time()-t0),"s",flush=True)
 import pickle; pickle.dump({"blocks":blocks,"chi":{s:[str(v) for v in chi[s]] for s in states},"basis_tr":{k:str(v) for k,v in basis_tr.items()}},open(HERE/"chi_exact.pkl","wb"))
 # sample characters on three states, for cross-checks
-json.dump({str(s):[str(v) for v in chi[s]] for s in [(3,3,3,2,1),(3,3,3,1,2),(1,1,1,1,1)]},open(HERE/'chi_sample.json','w'))
+atomic_write_json(HERE/'chi_sample.json',{str(s):[str(v) for v in chi[s]] for s in [(3,3,3,2,1),(3,3,3,1,2),(1,1,1,1,1)]},ensure_ascii=True)
 # ---- exact simplex on: min sum p c  s.t.  sum p chi_i - r_i = 0,  sum p = 1, p,r >= 0
 nc=len(names); R=nc+1
 cols=[]; cvec=[]
@@ -140,7 +141,7 @@ for i in range(nc):
 print("primal support:",[(states[basis[r]] if basis[r]<len(states) else names[basis[r]-len(states)]+"-slack", n(xb[r,0])) for r in range(R) if xb[r,0]!=0])
 ilp=min(cost[s] for s in states if all(v>=0 for v in chi[s])); print("ILP (reading 3) =",ilp,"states", [s for s in states if all(v>=0 for v in chi[s]) and cost[s]==ilp])
 print("g* exact = %s / %s  (digits %d / %d)"%(str(gstar.p)[:30]+"...",str(gstar.q)[:30]+"...",len(str(gstar.p)),len(str(gstar.q))))
-json.dump({"basis":[basis[r] for r in range(R)],"g":str(gstar),"mu":[str(m_) for m_ in mu]},open(HERE/'lp_exact.json','w'))
+atomic_write_json(HERE/'lp_exact.json',{"basis":[basis[r] for r in range(R)],"g":str(gstar),"mu":[str(m_) for m_ in mu]},ensure_ascii=True)
 print("total",round(time.time()-t0),"s")
 
 ref=json.load(open(HERE/'reference_lp_exact_2026-11-29.json'))
