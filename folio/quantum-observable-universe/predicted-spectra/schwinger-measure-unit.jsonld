@@ -29,7 +29,7 @@
   "defines": [
     "schwinger-measure-unit"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.SchwingerMeasureUnit.density",
+  "leanRef": "qou:QOU.Archimedean.SchwingerMeasureUnit.density",
   "text": "schwinger-measure-unit.md",
   "leanSource": "schwinger-measure-unit.lean",
   "provenance": "authored"

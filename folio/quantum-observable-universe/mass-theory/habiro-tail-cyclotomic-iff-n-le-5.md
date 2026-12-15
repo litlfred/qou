@@ -2,8 +2,6 @@
 balanced quantum integers, and $D(n) = S(n) - S(n-1) - [n-1]_q\,S(n-2)$. For $2 \le n \le 9$,
 $D(n)$ is of the form $c\,q^j\prod_i\Phi_{k_i}(q)$ with $c \in \mathbb Z$ if and only if $n \le 5$.*
 
-The same dichotomy for every $n \ge 10$ is [the cyclotomic boundary conjecture](#conj:cyclotomic-boundary-at-keystone).
-
 *Proof.* Over a field with $q \neq 0$ and non-vanishing hook denominators, the hook-length formula
 gives, for each $2 \le n \le 9$, an explicit integer polynomial $P_n$ with $P_n(0) \neq 0$ and
 $q^{m_n} D(n) = P_n(q)$. In particular $D(2) = D(3) = 0$, and the factorisations

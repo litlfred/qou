@@ -15,6 +15,3 @@ $\pi_V = \varTheta_A \wedge \iota_\xi$ is idempotent on $\Omega^{k+1}(A)$, the
 [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv)
 $d_q \colon \Omega^k(A) \to \Omega^{k+1}(A)$ rescales the horizontal part of the de Rham differential by $q^{-1}$ and
 leaves its vertical part unchanged.
-
-That (1) and (2) determine $d_q$ is the
-[uniqueness of the categorical $q$-exterior derivative](#prop:categorical-q-ext-deriv-unique).

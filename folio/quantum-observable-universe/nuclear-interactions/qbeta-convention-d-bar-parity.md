@@ -1,6 +1,6 @@
 Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, and write $h := q - q^{-1}$ and $\hbar_q := 1 - q^{-1}$ ([quantum Planck constant](#def:quantum-planck-constant)). Under the :refterm[bar involution]{#bar-involution} $q \mapsto q^{-1}$, the Temperley--Lieb / Jones Markov parameter $z_D(q) := q^3/(q^2 + 1)$ ([$\mathfrak{Q}_\beta$ cos-resummation](#prop:q-beta-cos-resummation)) \cite{jones1985,wenzl1988} satisfies the following cleared-denominator identities over $R$:
 
-1. *Monomial $q^{-4}$ twist and bar-covariant normalized state.* Whereas the symmetric expression $z_C(s) := s/(1 + s^2)$ ($s^2 = q$) is bar-invariant ($z_C(s^{-1}) = z_C(s)$), the parameter $z_D$ transforms with the multiplicative twist and additive defect
+1. *Monomial $q^{-4}$ twist and bar-covariant normalized state.* Whereas the symmetric expression $z_{\mathrm{sym}}(s) := s/(1 + s^2)$ ($s^2 = q$) is bar-invariant ($z_{\mathrm{sym}}(s^{-1}) = z_{\mathrm{sym}}(s)$), the parameter $z_D$ transforms with the multiplicative twist and additive defect
    $$
    z_D(q^{-1}) = q^{-4}\,z_D(q) = z_D(q) - h.
    $$
@@ -24,4 +24,4 @@ Let $R$ be a commutative ring, let $q, q^{-1} \in R$ satisfy $q\,q^{-1} = 1$, an
    $$
    s^6(1 + s^2) - s(s^4 + 1) = s(s - 1)\bigl(s^6 + s^5 + 2s^4 + s^3 + s^2 + s + 1\bigr) > 0,
    $$
-   so $z_D(s^2) > z_C(s)$ throughout $s > 1$ and passing from $z_C$ to $z_D$ collapses the $H_3(q)$ Markov support from three Wedderburn blocks to the two-row Temperley--Lieb quotient.
+   so $z_D(s^2) > z_{\mathrm{sym}}(s)$ throughout $s > 1$ and passing from $z_{\mathrm{sym}}$ to $z_D$ collapses the $H_3(q)$ Markov support from three Wedderburn blocks to the two-row Temperley--Lieb quotient.

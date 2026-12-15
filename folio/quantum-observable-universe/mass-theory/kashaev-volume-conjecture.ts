@@ -23,6 +23,7 @@ export default conjecture({
     "open-problem",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): original wording: \"(both treated in [the volume conjecture for $4_1$ and the Borromean rings](#thm:volume-conjecture-figure-eight-borromean))\" The theorem refers back to this conjecture." },
     {
       kind: "note",
       date: "2026-11-28",

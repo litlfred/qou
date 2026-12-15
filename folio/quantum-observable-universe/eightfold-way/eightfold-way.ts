@@ -63,6 +63,20 @@ export default chapter({
       ],
     }),
 
+    // ── §3b. Color algebra from octonionic stabilization (placed before the baryon sections: reading order, #14471) ──
+    section({
+      title: "Color algebra from octonionic stabilization",
+      label: "sec:color-algebra",
+      blocks: [
+        "color-algebra-intro",
+        "octonion-algebra",
+        "color-su3-from-g2",
+        "color-su3-from-g2-proof",
+        "sl-n-color-framing",
+        "sl-n-color-frame-scope",
+      ],
+    }),
+
     // ── §4a. Quantum Schur–Weyl duality, Borromean decuplet, and baryon octet ──
     section({
       title: "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
@@ -97,20 +111,6 @@ export default chapter({
         "nonet-annular-singlet-and-borromean-discharge",
         "nonet-annular-singlet-and-borromean-discharge-proof",
         "nonet-annular-singlet-and-borromean-discharge-comparison",
-      ],
-    }),
-
-    // ── §5. Color algebra from octonionic stabilization ──────────
-    section({
-      title: "Color algebra from octonionic stabilization",
-      label: "sec:color-algebra",
-      blocks: [
-        "color-algebra-intro",
-        "octonion-algebra",
-        "color-su3-from-g2",
-        "color-su3-from-g2-proof",
-        "sl-n-color-framing",
-        "sl-n-color-frame-scope",
       ],
     }),
 

@@ -9,4 +9,4 @@ Then a morphism obeys the scaling law if and only if it equals $q^{-1}\nabla + (
 1. the scaling law has exactly one solution, so a $q$-connection morphism characterised by it is uniquely determined by $(\nabla, \iota_\xi\nabla, \theta_\nabla, q)$, and two $q$-connections so characterised on the same objects with the same such data are equal;
 2. the $q$-connection morphism $\nabla_q$ of every [categorical $q$-connection](#def:categorical-q-connection) obeys the scaling law, so the defining formula and the scaling law single out the same morphism.
 
-How $\nabla_q$ behaves when $\nabla$ is changed by a gauge translation is not part of this statement; it is the subject of the [gauge-inheritance conjecture](#conj:categorical-q-connection-gauge-inheritance).
+How $\nabla_q$ behaves when $\nabla$ is changed by a gauge translation is not part of this statement.
