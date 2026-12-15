@@ -24,6 +24,21 @@
           "agent_model": "claude-opus-5-5",
           "agent_date": "2026-12-15"
         }
+      },
+      {
+        "field_hash": {
+          "md": "f20ee0cc3fee",
+          "ts": "24f7f98ddbf7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14933",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:53:10.495Z",
+        "reviewed_sha": "afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88",
+        "evidence": "Statement (over a field K, e_{0123}, e_{0123}+e_{2345}, e_{0123}+e_{3456} in Lambda^4 K^8 have ranks 4, 6, 7) matches FothLeitner2003.RankCorrected.ranks_four_six_seven_occur: rankOf K (dec K) = 4, rankOf K (xi K) = 6, rankOf K (xi7 K) = 7 with dec, RankErratum.xi, xi7 exactly those 4-vectors (e i = Pi.single i 1) and rankOf = RankClassification.rank by rfl (rankOf_eq_rank), the same rank as prop:fl-rank-corrected. The quatrisson remark after the statement is outside the italic statement and is marked unformalised in the status note. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound."
       }
     ]
   }
