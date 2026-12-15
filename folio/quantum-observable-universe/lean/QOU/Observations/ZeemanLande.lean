@@ -110,6 +110,29 @@ theorem Qminus_idem (ℓ u β : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
   rw [Qminus_eq, blk_mul, blk_smul]
   congr 1 <;> first | ring1 | linear_combination hβ
 
+/-- `Q₋ Q₊ = 0`. -/
+theorem Qminus_Qplus (ℓ u β : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
+    Qminus U ℓ u β * Qplus U ℓ u β = 0 := by
+  rw [Qplus_eq, Qminus_eq, blk_mul, ← blk_zero U]
+  congr 1 <;> first | ring1 | linear_combination hβ
+
+/-- `Q₊ − Q₋ = (2ℓ + 1) I`. -/
+theorem Qplus_sub_Qminus (ℓ u β : K) :
+    Qplus U ℓ u β - Qminus U ℓ u β = (2 * ℓ + 1) • one2 U := by
+  simp only [Qplus, Qminus, one2, blk]; module
+
+/-- `D Q₊ = ℓ Q₊`. -/
+theorem spinOrbit_Qplus (ℓ u β : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
+    spinOrbit2 U u β * Qplus U ℓ u β = ℓ • Qplus U ℓ u β := by
+  rw [spinOrbit2, Qplus_eq, blk_mul, blk_smul]
+  congr 1 <;> first | ring1 | linear_combination hβ
+
+/-- `D Q₋ = −(ℓ + 1) Q₋`. -/
+theorem spinOrbit_Qminus (ℓ u β : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
+    spinOrbit2 U u β * Qminus U ℓ u β = (-(ℓ + 1)) • Qminus U ℓ u β := by
+  rw [spinOrbit2, Qminus_eq, blk_mul, blk_smul]
+  congr 1 <;> first | ring1 | linear_combination hβ
+
 /-- **Landé factor, `j = ℓ + 1/2`.**  `Q₊ (2μ_z) Q₊ = 2m (2ℓ g_ℓ + g_s) Q₊`, `2m = 2u + 1`. -/
 theorem lande_plus (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * (ℓ + u + 1)) :
     Qplus U ℓ u β * moment2 U u gl gs * Qplus U ℓ u β
@@ -166,6 +189,10 @@ theorem zeeman_lande_statement (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * 
     Qplus U ℓ u β * Qminus U ℓ u β = 0
       ∧ Qplus U ℓ u β * Qplus U ℓ u β = (2 * ℓ + 1) • Qplus U ℓ u β
       ∧ Qminus U ℓ u β * Qminus U ℓ u β = (-(2 * ℓ + 1)) • Qminus U ℓ u β
+      ∧ Qminus U ℓ u β * Qplus U ℓ u β = 0
+      ∧ Qplus U ℓ u β - Qminus U ℓ u β = (2 * ℓ + 1) • one2 U
+      ∧ spinOrbit2 U u β * Qplus U ℓ u β = ℓ • Qplus U ℓ u β
+      ∧ spinOrbit2 U u β * Qminus U ℓ u β = (-(ℓ + 1)) • Qminus U ℓ u β
       ∧ Qplus U ℓ u β * moment2 U u gl gs * Qplus U ℓ u β
           = ((2 * u + 1) * (2 * ℓ * gl + gs)) • Qplus U ℓ u β
       ∧ Qminus U ℓ u β * moment2 U u gl gs * Qminus U ℓ u β
@@ -180,6 +207,8 @@ theorem zeeman_lande_statement (ℓ u β gl gs : K) (hβ : β ^ 2 = (ℓ - u) * 
               + gs * ((2 * ℓ - 1) * ((2 * ℓ - 1) + 2) - 4 * ℓ * (ℓ + 1) + 3))
       ∧ moment2 U u gl gl = (gl * (2 * u + 1)) • one2 U :=
   ⟨spinOrbit_split U ℓ u β hβ, Qplus_idem U ℓ u β hβ, Qminus_idem U ℓ u β hβ,
+    Qminus_Qplus U ℓ u β hβ, Qplus_sub_Qminus U ℓ u β, spinOrbit_Qplus U ℓ u β hβ,
+    spinOrbit_Qminus U ℓ u β hβ,
     lande_plus U ℓ u β gl gs hβ, lande_minus U ℓ u β gl gs hβ,
     fun g hg => lande_formula_plus ℓ gl gs g hg, fun g hg => lande_formula_minus ℓ gl gs g hg,
     normal_zeeman U u gl⟩

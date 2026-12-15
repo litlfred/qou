@@ -8,7 +8,7 @@ export default corollary({
   label: "cor:bohr-model-physical-scale",
   title: "Hartree energy and Bohr radius under the scale hypotheses",
   lean: {
-    ref: "qou:QOU.Observations.BohrModel.bohr_physical_reading",
+    ref: "qou:QOU.Observations.BohrModel.bohr_physical_statement",
     validation: "not_checked",
   },
   uses: ["prop:bohr-model-from-scale-balance", "conj:bohr-model-closure"],
