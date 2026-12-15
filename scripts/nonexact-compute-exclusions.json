@@ -242,6 +242,15 @@
   },
   "computations/probes/fcc_site_sum_ball_limit/madelung_coefficient.py": {
    "*": "Numerical support for the conjectured A^(-2/3) coefficient (FCC Wigner-lattice Madelung constant, cited) in prop:fcc-site-sum-ball-limit; float64 lattice sums, no paper or Lean use of its numbers beyond the quoted table."
+  },
+  "computations/probes/fcc_wulff_stiffness/continuum_check.py": {
+   "*": "Checks the proved closed form of prop:fcc-missing-bond-quadrupole-stiffness (Lean stiffness_closed_form) by float64 surface quadrature; preregistered C1, no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/lattice_check.py": {
+   "*": "Checks the proved large-A limit of prop:fcc-missing-bond-quadrupole-stiffness by integer missing-bond counts on an offset grid (preregistered C2); no paper or Lean use of its numbers."
+  },
+  "computations/probes/fcc_wulff_stiffness/probe_window_fit.py": {
+   "*": "Reproduces PR 14459's own quadratic+cubic least-squares window on the proved continuum curve, to compare like with like; diagnostic, no paper or Lean use of its numbers."
   }
  },
  "rust": {

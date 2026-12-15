@@ -177,8 +177,8 @@ def figure8_shapes():
 def borromean_volume_canonical():
     """CANONICAL Vol(ℬ_3) = 8·G (Catalan's constant) = 7.32772..., the
     production substrate constant (derive_m_baryon_volume_form.py,
-    borromean-bloch-group-element.md: r_2[ℬ_3] = 8·Λ(π/3) = 8G via the
-    8·[e^{iπ/3}] Bloch class; the regular ideal octahedron has volume 4G,
+    borromean-bloch-group-element.md: r_2[ℬ_3] = 8·D(i) = 16·Λ(π/4) = 8G via the
+    8·[i] Bloch class; the regular ideal octahedron has volume 4G,
     and ℬ_3 = 2 regular ideal octahedra → 8G). Returned as the closed
     constant 8·G — the Bloch-Wigner regulator value of the COMPLEX shape
     class, NOT recomputed from a (guessed) tetrahedral subdivision.

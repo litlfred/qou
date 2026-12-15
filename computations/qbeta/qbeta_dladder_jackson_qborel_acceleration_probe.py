@@ -392,7 +392,7 @@ def main() -> int:
     verdict = (
         f"Acceleration family scan at k≤{KMAX}: (ARM1) fixed-base Jackson q-Borel "
         f"mismatches the D-ladder's exp(Bk+Ck·log k) class — Q>1 over-accelerates "
-        f"(entire transform: all tails → {min(arm1[t]['tail'] for t in ('substrate q0','Q=2','Q=3')):.2g}), "
+        f"(entire transform: all tails → {mp.nstr(min(arm1[t]['tail'] for t in ('substrate q0','Q=2','Q=3')), 2)}), "
         f"Q<1 does not accelerate (class unchanged); only the Q→1 Leroy boundary "
         f"matches (scope-(a), conditional on the triple-confirmed divergence class; "
         f"transform growth exact). (ARM2) the Leroy estimator gate "

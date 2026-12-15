@@ -201,7 +201,24 @@ document)
   # paper's page is en/<slug>/, so the base is one level up. Without the flag
   # every citation was plain author-year text (owner, 2026-11-29: "lots of
   # ugly unlinked citatiosn").
-  bun run "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN_INDEX[@]}" --out "$DIR"
+  # The back-matter indices, listed after the figures and tables in each
+  # paper's Contents card and in the left navbar (owner, 2026-12-15: "need
+  # indices like bibliography, glossary in the TOC and LHS nanvbar"). The
+  # bibliography is its own page; the glossary, the notation register and the
+  # index of definitions are sections of Annex F (notation/notation.ts), and a
+  # paper that holds no such section gets no row for it.
+  INDICES=(
+    --index "Bibliography=../folio-assistant-core/bibliography/references/"
+    --index "Glossary=#sec:glossary-monoidal"
+    --index "Notation register=#sec:notation-register-section"
+    --index "Index of definitions=#sec:definition-index"
+  )
+  # The platform renderer resolves `:val[…]` only through a value registry the
+  # content repository configures (scripts/preload-registry.ts). Without the
+  # preload every `:val` reached the page raw: italic letters inside math, or a
+  # red KaTeX error (owner, 2026-12-15: "need QA to check for these rendering
+  # errros"; QA criterion render-value-resolves).
+  bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/build-document-site.ts" --landing-layout default --document-layout default --downloads --lazy-chapters --bibliography-url ../folio-assistant-core/bibliography/references/ "${INDICES[@]}" "${LEAN_INDEX[@]}" --out "$DIR"
   ;;
 landing)
   python3 -I scripts/site-extras.py --landing-source "$DIR"
@@ -237,7 +254,7 @@ export)
     # The Word file is document-export's editing copy (`docx`; Track Changes on, one
     # bookmark per block). Its `release` review copy needs LibreOffice for its PDF,
     # which this paper does not use (the PDF is LaTeX).
-    if bun run "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
+    if bun run --preload ./scripts/preload-registry.ts "$PLAT/folio-assistant-core/scripts/document-export.ts" docx --document "$s" --repo "$ROOT" \
       --out "$PDFDIR/docx-$s" --allow-dirty >"$PDFDIR.$s.docx.log" 2>&1; then
       cp "$PDFDIR/docx-$s/$s-offline-latest.docx" "$out/$docx"
     else

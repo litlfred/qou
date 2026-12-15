@@ -65,7 +65,11 @@ def main() -> int:
     palindromic = coeffs == coeffs[::-1]
 
     j1 = sp.nsimplify(j.subs(s, 1))
-    q0 = mp.mpf("1.1099785955573347")
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was the retired muon pin A
+    # typed as a literal (beans qou-1c4y, qou-9ugp).
+    from q_parameter import q_at  # noqa: E402
+    q0 = q_at(mp.mp.dps)
     s0 = sp.sqrt(sp.Float(str(q0), 25))
     jq0 = mp.mpf(str(sp.N(j.subs(s, s0), 30)))
     phi_inv = (sp.sqrt(5) - 1) / 2                        # 1/φ
