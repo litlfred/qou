@@ -1,8 +1,8 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:28:09.616509+00:00",
-  "commitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
+  "computedAt": "2026-12-15T13:50:58.137127+00:00",
+  "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 10,
+  "durationMs": 269,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
   "scriptHash": "60b42527ad81",
-  "scriptCommitSha": "8c75c402c52e57dafceadb3e294689120ca93258",
+  "scriptCommitSha": "ab5376c290865d1245540feab2f9cb2e11dd79dd",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -31,8 +31,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
