@@ -65,3 +65,5 @@ RESCOPE. Item 3 names 'modular curve X₀(15)' and 'Jac(Bring) ~ E_15^4'. The he
 - Landed `QOU/BringsSurface/BringNewtonIdealAndConductor50Arithmetic.lean` (932 lines over `[CommRing R]`) via PR #10232 (`bc4e8af41fab4141edf45332e3494d0098d0bc78`).
 
 2026-12-15 (thread "Build Riemann-surface and Bring Lean layer", session_01Qmmkt6KbKDCAexMvPyNHc9): step 1 Siegel upper half-space PROVED in MathlibExt/SiegelUpperHalfSpace.lean (draft PR #14726, issue #14725, head 8c1c4eb00): siegel_identity in any ring, act_mem / act_one / act_mul for real symplectic M over a field with involution. Matrix-use ratchet NEW crossing (41) awaits the owner card. Theta characteristics, Bring period matrix, X0(15) remain. Keep open.
+
+2026-12-15 (same thread): owner card chose 'Restate over Module.End first'. PR #14726 now head 9187b99: basis-free over Module.End, zero Matrix uses, act_mem for Artinian V over a commutative ring; strangler clean, KG PASS; handed to merge steward.
