@@ -129,4 +129,31 @@ theorem helium_balance_of_moments (τ κ Z : K) (h2 : IsUnit (2 : K)) (hτ : IsU
       -(16 * Z - 5) ^ 2 * (κ ^ 2 * Ring.inverse (2 * τ)) :=
   helium_balance_hartree τ κ Z _ h2 hτ hκ (pairMoment_mul_eight M h2)
 
+/-- **It is the minimum.** Over an ordered ring, for every scale `s > 0`, the two-electron
+balance is at least `−(2Z − J)² κ² / (8τ)`, the value attained in `helium_balance_min`. -/
+theorem helium_balance_ge {K' : Type*} [CommRing K'] [LinearOrder K'] [IsStrictOrderedRing K']
+    (τ κ Z J s : K') (hτ : 0 < τ) (h8 : IsUnit (4 * (2 * τ))) (hs : IsUnit s) :
+    -((2 * Z - J) * κ) ^ 2 * Ring.inverse (4 * (2 * τ)) ≤ heliumEnergy τ κ Z J s :=
+  scaleEnergy_ge _ _ _ (by positivity) h8 hs
+
+/-- **Helium, bundled.** With the moments of `OneSMoments`: `8J = 5`, the balance is bounded
+below by its value at the critical scale for every `s > 0`, and that value is
+`−(16Z − 5)² E_h / 256`. -/
+theorem helium_scale_balance_statement {K' : Type*} [CommRing K'] [LinearOrder K']
+    [IsStrictOrderedRing K'] (M : OneSMoments K') (τ κ Z : K') (hτ : 0 < τ)
+    (hτu : IsUnit τ) (h2 : IsUnit (2 : K')) (hκ : IsUnit ((2 * Z - pairMoment M) * κ)) :
+    pairMoment M * 8 = 5 ∧
+    (∀ s : K', 0 < s → IsUnit s →
+      heliumEnergy τ κ Z (pairMoment M) (2 * (2 * τ) * Ring.inverse ((2 * Z - pairMoment M) * κ))
+        ≤ heliumEnergy τ κ Z (pairMoment M) s) ∧
+    256 * heliumEnergy τ κ Z (pairMoment M)
+        (2 * (2 * τ) * Ring.inverse ((2 * Z - pairMoment M) * κ)) =
+      -(16 * Z - 5) ^ 2 * (κ ^ 2 * Ring.inverse (2 * τ)) := by
+  have h4 : IsUnit (4 : K') := by
+    have := h2.mul h2; rwa [show (2 : K') * 2 = 4 by norm_num] at this
+  have h8 : IsUnit (4 * (2 * τ)) := h4.mul (h2.mul hτu)
+  refine ⟨pairMoment_mul_eight M h2, fun s _ hs => ?_, helium_balance_of_moments M τ κ Z h2 hτu hκ⟩
+  rw [helium_balance_min τ κ Z _ h2 hτu hκ]
+  exact helium_balance_ge τ κ Z _ s hτ h8 hs
+
 end QOU.Observations.HeliumScaleBalance

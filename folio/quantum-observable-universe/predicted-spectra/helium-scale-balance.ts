@@ -6,7 +6,7 @@ export default proposition({
   tags: ["helium", "two-electron", "scale-balance", "green-function", "virial", "ring-level"],
   cites: ["hylleraas1929"],
   lean: {
-    ref: "qou:QOU.Observations.HeliumScaleBalance.helium_balance_of_moments",
+    ref: "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
     validation: "not_checked",
   },
   uses: ["prop:rydberg-scale-balance", "prop:discrete-quantum-pressure"],

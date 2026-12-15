@@ -31,7 +31,7 @@
     "virial",
     "ring-level"
   ],
-  "leanRef": "qou:QOU.Observations.HeliumScaleBalance.helium_balance_of_moments",
+  "leanRef": "qou:QOU.Observations.HeliumScaleBalance.helium_scale_balance_statement",
   "text": "helium-scale-balance.md",
   "provenance": "authored"
 }
