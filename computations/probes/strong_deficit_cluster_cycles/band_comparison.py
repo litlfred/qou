@@ -13,6 +13,7 @@ route_average_coefficients.out.json gives the route-averaged rerun (not preregis
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import os
 import sys
 from statistics import median
@@ -91,4 +92,4 @@ for arm_name, cf in coef.items():
     for bk, v in out.items():
         f = lambda k: mp.nstr(mp.mpf(v[k]), 4)  # noqa: E731
         print(f"  {bk:8s} {v['n']:5d} {f('obs'):>9s} {f('pre0'):>12s} {f('pre4'):>10s} {f('tetcount'):>10s} {f('resolved'):>9s}")
-json.dump(res, open(os.path.join(HERE, OUT), "w"), indent=1)
+json.dump(res, open(os.path.join(HERE, OUT), "w"), indent=1, default=_mpf_strict_json_default)

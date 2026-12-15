@@ -1,5 +1,6 @@
 """T17 of PREREGISTRATION.md (Addendum 14): Raychev et al. (1998) eq. 48 at q0, kappa = (q0 - 1)/2; control without q-terms."""
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 from pathlib import Path
 import mpmath as mp
 import sys
@@ -41,5 +42,5 @@ res = {}
 for lab, qt in (("q0_raychev_eq48", True), ("control_no_q_terms", False)):
     top, hits = levels(Q0, kap, qt)
     res[lab] = {"kappa": mp.nstr(kap, 10), "top10": top, "magic_hits": hits}
-(H / "t17-q-spin-orbit.json").write_text(json.dumps(res, indent=1))
-print(json.dumps(res))
+(H / "t17-q-spin-orbit.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default))
+print(json.dumps(res, default=_mpf_strict_json_default))

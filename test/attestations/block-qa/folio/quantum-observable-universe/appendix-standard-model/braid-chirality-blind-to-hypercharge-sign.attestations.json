@@ -77,6 +77,22 @@
         "reviewed_at": "2026-12-14T17:03:50.500Z",
         "reviewed_sha": "7ed7dec62fe08a25b67f6479cd2de3ac39792807",
         "notes": "Re-review after PR #14284 (owner card 2026-12-07, 'Use all three rules'). The only change to this block's narrative is the wording of a sentence about a cited result, a modelling input, or a claim outside the proposition: 'not proved here' became 'pending' or 'cited; its Lean statement is pending'. Statement, hypotheses, proof steps, .ts and .lean are unchanged from the version whose agreement passed on main, and the reworded sentence keeps the same scope (it still marks that part as outside what the Lean proves). The earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "472a55309246",
+          "ts": "26e5f70410dd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14658",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:05:21.408Z",
+        "reviewed_sha": "ea9f551439799ea3647a2d9f714a4db7d84b61f3",
+        "evidence": "Lean ref no_equivariant_hypercharge_from_lift (QOU/StandardModel/BraidChiralityBlindToHyperchargeSign.lean), no sorry. The statement no longer takes the lift sign as input, and the Lean no longer needs it: fibre_factor proves A J = eps . J A from A At = 1 and At J A = eps J, by the same two steps as the narrative (multiply A^T J A = (det A) J on the left by A, then use (det A)^2 = 1); fibre_factor_unique gives \"by no other factor\"; lift_orientation_sign_of_area gives base eps times fibre eps = liftSign eps = 1. The conclusion matches: a rule h on the lift orientation cannot send the area-preserving A (orientation 1 . fA) to Y and the area-reversing B (orientation -1 . fB) to -Y (act (-1) 1 true Y, via minus_copy_c_flips). The narrative identity A^T J A = (det A) J for 2x2 matrices is elementary and is the Lean hypothesis hArea, with eps defined as the area factor. Non-blocking: the narrative calls the lift Jacobian diag(A, eps); in general charts it is block-triangular, with the same determinant.",
+        "notes": "Independent review, PR #14658 head ea9f551439799ea3647a2d9f714a4db7d84b61f3."
       }
     ],
     "proof-substantive": [

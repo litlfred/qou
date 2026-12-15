@@ -47,6 +47,14 @@ Companion: alpha_em_schwinger_ladder_probe.py, QOU/Archimedean/EmCouplingBringZe
 """
 from __future__ import annotations
 
+# One home for the fine-structure constant (owner tap 2026-12-15):
+# alpha_em^-1 is read from experimental_constants, not typed in.
+import sys as _sys_alpha_home  # noqa: E402
+from pathlib import Path as _Path_alpha_home  # noqa: E402
+_sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[0]))
+import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
+
 import sys
 from pathlib import Path
 
@@ -58,7 +66,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 
 set_compute_dps()
-CODATA = mp.mpf("137.035999084")
+CODATA = _ALPHA_EM_INV
 SIGMA_PPB = mp.mpf("0.15")
 PIN_PPB = mp.mpf("0.06")
 Q_P = mp.mpf("1.109978582751380808")
