@@ -1,5 +1,6 @@
 import QOU.MassTheory.AtomTraceFactorisation
 import Mathlib.RingTheory.Valuation.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The order of the atom trace at a place is exactly affine in `(Z, N)`
@@ -41,9 +42,9 @@ traces at `(Z, N) = (1,1), (2,1), (1,2), (2,2)` agree with `−(6Z + 10N + 7)`.
 
 ## What is not claimed
 
-* The values of the five numbers. They depend on the convention for `z`, on the
-  bond scalars `d` and on the nucleon words; they are finite computations in
-  `H_3(q)` and in the ground field, done outside this file.
+* A Lean computation of the five orders. The convention-D closed forms of the
+  factors are Lean theorems (here and in `NucleonWordTraceClosedForm`); reading
+  their orders at `q = 0` off those closed forms is done in the narrative proof.
 * That the production producer emits these letters (see `AtomTraceFactorisation`).
 
 Base ring: generic `[CommRing R]`, generic `R`-algebra `A`, any additive valuation
@@ -161,44 +162,52 @@ theorem v_tr_atomWord_canonical_succ_right (wp wn : List (ℕ × R × R))
 
 end Atom
 
-/-! ## Convention D: the three bond factors as rational functions of `q`
+/-! ## Convention D: the three bond factors, ring-first
 
-With `z = q³/(q²+1)`, `h = q − q⁻¹` and the colour-weighted p–n shift
-`d_pn = −h(1/2 − δ/4)`, `δ = (q−1)²(1−q⁻⁴)/3`, the bond factors are
+With `q` a unit, `z (q²+1) = q³`, `h = q − q⁻¹`, `3δ = (q−1)²(1−q⁻⁴)` and the
+colour-weighted p–n shift `12 d_pn = −h(6 − 3δ)` (that is `d_pn = −h(1/2 − δ/4)`),
+the bond factors satisfy
 
-    z + 0          = q³ / (q²+1),
-    z − h          = 1 / (q (q²+1)),
-    z + d_pn       = (q¹⁰ − 2q⁹ + 7q⁸ − 2q⁶ + 4q⁵ + 4q⁴ + q² − 2q + 1) / (12 q⁵ (q²+1)).
+    (z + 0)   (q²+1)        = q³,
+    (z − h)   q (q²+1)      = 1,
+    (z + d_pn) 12 q⁵ (q²+1) = q¹⁰ − 2q⁹ + 7q⁸ − 2q⁶ + 4q⁵ + 4q⁴ + q² − 2q + 1.
 
-Each is `q^e` times a quotient of polynomials with non-zero constant terms, so its
-order at `q = 0` is `3`, `−1` and `−5`. -/
+Each is therefore `q^e` times a quotient of polynomials with non-zero constant
+terms, so its order at `q = 0` is `3`, `−1` and `−5`. No division: `q` is a unit and
+the denominators are cleared. -/
 
 section ConventionD
 
-variable {K : Type*} [Field K] (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+variable {K : Type*} [CommRing K] (q : Kˣ) (z h : K)
+  (hz : z * ((q : K) ^ 2 + 1) = (q : K) ^ 3) (hh : h = (q : K) - (↑q⁻¹ : K))
 
-include hq hq2
+include hz hh
 
-/-- The n–n bond factor in convention D: `z − h = 1/(q(q²+1))`. -/
+/-- The n–n bond factor in convention D: `(z − h) · q (q²+1) = 1`. -/
 theorem bond_nn_conventionD :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) = 1 / (q * (q ^ 2 + 1)) := by
-  field_simp
-  ring
+    (z - h) * ((q : K) * ((q : K) ^ 2 + 1)) = 1 := by
+  have hq : (q : K) * (↑q⁻¹ : K) = 1 := Units.mul_inv q
+  calc (z - h) * ((q : K) * ((q : K) ^ 2 + 1))
+      = (q : K) * (z * ((q : K) ^ 2 + 1)) - h * ((q : K) * ((q : K) ^ 2 + 1)) := by ring
+    _ = (q : K) ^ 4 - ((q : K) ^ 2 - (q : K) * (↑q⁻¹ : K)) * ((q : K) ^ 2 + 1) := by
+        rw [hz, hh]; ring
+    _ = 1 := by rw [hq]; ring
 
 /-- The p–n bond factor in convention D, with the colour-weighted shift. -/
-theorem bond_pn_conventionD (h3 : (3 : K) ≠ 0) (h2 : (2 : K) ≠ 0) :
-    q ^ 3 / (q ^ 2 + 1) - (q - q⁻¹) * (1 / 2 - ((q - 1) ^ 2 * (1 - q⁻¹ ^ 4) / 3) / 4)
-      = (q ^ 10 - 2 * q ^ 9 + 7 * q ^ 8 - 2 * q ^ 6 + 4 * q ^ 5 + 4 * q ^ 4 + q ^ 2 - 2 * q + 1)
-        / (12 * q ^ 5 * (q ^ 2 + 1)) := by
-  have h12 : (12 : K) ≠ 0 := by
-    have : (12 : K) = 2 * 2 * 3 := by norm_num
-    rw [this]; exact mul_ne_zero (mul_ne_zero h2 h2) h3
-  have h4 : (4 : K) ≠ 0 := by
-    have : (4 : K) = 2 * 2 := by norm_num
-    rw [this]; exact mul_ne_zero h2 h2
-  field_simp
-  ring_nf
-
+theorem bond_pn_conventionD (δ d : K)
+    (hδ : 3 * δ = ((q : K) - 1) ^ 2 * (1 - (↑q⁻¹ : K) ^ 4))
+    (hd : 12 * d = -h * (6 - 3 * δ)) :
+    (z + d) * (12 * (q : K) ^ 5 * ((q : K) ^ 2 + 1))
+      = (q : K) ^ 10 - 2 * (q : K) ^ 9 + 7 * (q : K) ^ 8 - 2 * (q : K) ^ 6 + 4 * (q : K) ^ 5
+        + 4 * (q : K) ^ 4 + (q : K) ^ 2 - 2 * (q : K) + 1 := by
+  have hq : (q : K) * (↑q⁻¹ : K) = 1 := Units.mul_inv q
+  set x : K := (q : K)
+  set y : K := (↑q⁻¹ : K)
+  have e1 : (z + d) * (12 * x ^ 5 * (x ^ 2 + 1))
+      = 12 * x ^ 5 * (z * (x ^ 2 + 1)) + (12 * d) * (x ^ 5 * (x ^ 2 + 1)) := by ring
+  rw [e1, hz, hd, hh, hδ]
+  linear_combination
+    (-x^9*y^3 + x^8*y^4 + 2*x^8*y^3 - x^8*y^2 - x^8 - 2*x^7*y^4 - x^7*y^3 + 2*x^7*y^2 - x^7*y + 2*x^7 + 2*x^6*y^4 - x^6*y^2 + 2*x^6*y + 3*x^6 - 2*x^5*y^4 + x^5*y^3 - x^5*y + 4*x^5 + x^4*y^4 - 2*x^4*y^3 + x^4*y^2 + 4*x^4 + x^3*y^3 - 2*x^3*y^2 + x^3*y + x^2*y^2 - 2*x^2*y + x^2 + x*y - 2*x + 1) * hq
 end ConventionD
 
 end QOU.Mass.AtomTracePoleOrder

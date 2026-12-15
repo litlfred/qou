@@ -88,4 +88,4 @@ These orders are rigorously exact, as lower-order poles cannot cancel a strict m
 - [Atomic mass as Markov trace of the Gröbner–Shirshov normal form](atomic-mass-gb-nf.md): The master mass formula $\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M|$.
 - [Partition-sum form of $\mathrm{tr}_M$](q-hecke-seminormal-character-closure.md): Partition-sum and canonical-reducer agreement.
 - [Hecke branching trace decomposition](hecke-branching-trace-decomposition.md): Operator-valued Littlewood-Richardson block formula.
-- [Per-new-nucleon additive linearity: $\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering](../mass-theory/per-nucleon-shift-additive-linearity.md): the categorical verification.
+- [Per-nucleon additivity of the pole order of the atom trace](../mass-theory/per-nucleon-shift-additive-linearity.md): the pole order at $u = 0$ is $12Z + 20N + 14$.

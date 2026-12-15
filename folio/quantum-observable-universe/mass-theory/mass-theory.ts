@@ -552,8 +552,7 @@ export default chapter({
       blocks: [
         "spectral-sequence-chirality-confinement-per-nucleon-shift-intro",
         "per-nucleon-shift-additive-linearity",
-        "per-nucleon-shift-additive-linearity-table2-data",
-        "per-nucleon-shift-additive-linearity-table1-data",
+        "per-nucleon-shift-additive-linearity-proof",
         "confinement-nf-structure-forcing",
         "lp-duality-hypothesis-class",
         "confinement-nf-partial-proof",
