@@ -1,0 +1,73 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/fcc-gamow-teller-selection"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "308da8028bb6",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot04-fcc-gt-20261208",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:52:29.535Z",
+        "reviewed_sha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+        "notes": "Verified 1-to-1 item-by-item equivalence between prop:fcc-gamow-teller-selection, prf:fcc-gamow-teller-selection, and QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package."
+      },
+      {
+        "field_hash": {
+          "md": "308da8028bb6",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:slot04-fcc-gt-20261208",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T14:52:53.004Z",
+        "reviewed_sha": "7b3b3c30d684204a0b34895d40a5f487c9518911",
+        "notes": "Verified 1-to-1 item-by-item equivalence between prop:fcc-gamow-teller-selection, prf:fcc-gamow-teller-selection, and QOU.Nuclear.FccGamowTellerSelection.fcc_gamow_teller_selection_package."
+      },
+      {
+        "field_hash": {
+          "md": "37335f032b98",
+          "ts": "9e487ef2f0de"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "proof-narrative-lean-equivalence:slot14",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T14:00:37.664Z",
+        "reviewed_sha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
+        "notes": "Verified narrative-Lean equivalence preserved unchanged under explicit carrier-object typing and :refterm{#categorical-bra-ket} linkage."
+      },
+      {
+        "field_hash": {
+          "md": "65292198b254",
+          "ts": "d2c8fe2f87d6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:09.075Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) replaced the Lean constructor names in item 1 (fcc-gamow-teller-selection.md:7) with plain labels (superallowedMirror -> superallowed mirror, mirrorHalf -> mirror half, superallowed00 -> superallowed 0+->0+, allowedGT, allowedIntraShell, spinOrbitBeltCrossed, firstForbiddenUnique/NonUnique/ParityFlip -> their English labels), with the one-to-one map recorded in a .ts author note. Each label names exactly one constructor of BetaSelectionGrade / BetaSelectionSector (lean/QOU/Nuclear/FccGamowTellerSelection.lean:140 ff.), and every (Z,N,2Ji,2Jf) assignment, number and hypothesis is unchanged, so the statement still matches fcc_gamow_teller_selection_package (:504) item for item and the narrative proof is untouched. Lean file unchanged vs main."
+      }
+    ]
+  }
+}

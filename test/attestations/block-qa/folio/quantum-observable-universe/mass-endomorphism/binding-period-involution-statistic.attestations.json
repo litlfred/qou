@@ -1,0 +1,295 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/binding-period-involution-statistic"
+  },
+  "criteria": {
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163",
+          "lean": "9d8c7b7f8efe"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163",
+          "lean": "9d8c7b7f8efe"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.526Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "major",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.560Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "major",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.598Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "minor",
+        "evidence": "No dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.633Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "minor",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.667Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "major",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.700Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "major",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.736Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "major",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.772Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "minor",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.806Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "minor",
+        "evidence": "Full read of the 152-word proposition; the stated identity was recomputed exactly for n=1..8 by building q^{content(lam)}*ftilde_lam(q^2) with integer polynomial arithmetic."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "d605699bf3e9",
+          "ts": "6b57e9264163"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:r03",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-21T15:01:29.840Z",
+        "reviewed_sha": "ad7dc61dc75fd994ce7ffb8d6747212496335a17",
+        "severity": "minor",
+        "evidence": "Clean statement prose.",
+        "notes": "RIGOR (not a trap) -- MATH ERROR CONFIRMED: the closing clause 'the left side is a polynomial in q of degree n(n-1)' is wrong. Computed degrees are n=2:1, n=3:4, n=4:8, n=5:14, n=6:22, n=7:31, n=8:42 against the claimed 2,6,12,20,30,42,56. The true max degree is n(n-1) - min_{lam}(b(lam)+b(lam')), attained at the staircase; only n=1 gives n(n-1). The identity itself and the q=1 -> I(n) specialisation ARE correct (coefficient sums 2,4,10 = I(2),I(3),I(4)). Proposed: replace with 'of degree at most n(n-1)' or state the exact bound."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "11807e45ca2c",
+          "ts": "d1fdf614786a",
+          "lean": "0a8bfc7888dc",
+          "lean_statement": "4a53d4ab384d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:26.145Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "S↔L: .ts ref `binding_period_involution_statistic_four` (lean:151) is the n=4 instance only (n=3,5 siblings exist); md:3 says \"For n ≥ 1\"; lean:29-35 admits general n \"is NOT restated here\". Degree/H_min claims (md:26-43) unencoded. S↔P: proof (Steps 1-3) is correct (checked by hand: [k]=q^{-(k-1)}[k]_{q²}, Σh=b+b'+n, content=b'−b), but the statement's degree n²−H_min(n), the H_min closed form, its (2√2/3)n^{3/2} asymptotic and staircase attainment (md:26-43) are not proved anywhere in the prf. (I checked them exactly for n ≤ 8: deg 0,1,4,8,14,22,31,42 = n²−H_min, closed form matches, so they look true.)",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: lean"
+      },
+      {
+        "field_hash": {
+          "md": "4e77f7533d28",
+          "ts": "fe2d6023323a",
+          "lean": "893fe565b0fc",
+          "lean_statement": "4a53d4ab384d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:59:48.434Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Lean proves only n=3,4,5 instances (kernel-decided involution statistic vs expanded balanced sum). General n rests on Stanley's q-hook-maj formula and RSK/Schutzenberger descent preservation; degree and H_min closed form are not formalised."
+      },
+      {
+        "field_hash": {
+          "md": "8e03332870f4",
+          "ts": "0980cf6d28f7",
+          "lean": "7ceba62e9805",
+          "lean_statement": "a346cd3a2b73"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-2026-12-11-b8",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:11:37.092Z",
+        "reviewed_sha": "e48d33dc1507d1c1ab010c17d8e77f413c134b75",
+        "evidence": "Case (c), no lean.ref (binding-period-involution-statistic.ts:5-10 provedIn stanley1999 Ch.7, tracking qou-gdvu). Statement (.md) matches the cited inputs: Stanley EC2 Cor 7.21.5 q-hook formula sum_{SYT} q^maj = q^{b(lambda)}[n]!/prod[h] and RSK on involutions with Des(w)=Des(P(w)) (Sagan); the proof block's balanced rewriting (Step 1: [k]=q^{-(k-1)}[k]_{q^2}, sum h = b+b'+n, content=b'-b) is algebraically correct. Independently verified with sympy (own RSK, /tmp/revC/inv.py) for n=1..6: S^bal(n;q) q^{n(n-1)/2} equals the involution statistic sum exactly. Note: bean qou-gdvu is named but no qou-gdvu file exists on origin cat/cat-harness/beans (acc45b61) yet; create it."
+      }
+    ]
+  }
+}
