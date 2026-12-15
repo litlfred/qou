@@ -195,3 +195,43 @@ trace). Pairing, all in units of ħω at the shared Ā = A − 2:
 **Metrics.** As addendum 3. **Expectation.** The Z82 and N126 jumps shrink toward AME (pairing
 smears the occupations across the gap); the median improves on S2's 35 %. Whether it beats 18.44 %
 is open. The q-weighted row is not run again (it failed at both S1 and S2, every order).
+
+## Addendum 5: stage K, the α step as an exact q-weighted K₄ insertion (2026-12-15, owner card "Switch to K4 insertion"; owner: "some kind of exact algebraic or combinatorial formula"; before K runs)
+
+**Object.** C = the first A − 4 sites of the producer's FCC filling order (`build_fcc_shell_ordering`,
+radial, as `fcc_pts`). A placement T is a K₄ (four mutually nearest FCC sites, the α tetrahedron)
+disjoint from C with at least one edge to C. Its insertion energy is ε(T) = Y(C ∪ T) − Y(C), with Y the
+producer's simplex functional (TFCG edges with shares 1 or z q^{−k/2}, faces, tetrahedra, hinges,
+octahedral caps, caps 3/(Π eff)^{1/k}, eff = max(3, deg)) evaluated at isospin occupation p = ½ on
+every site (the α is two protons and two neutrons; ½ is its site average). Coefficients at p = ½:
+edge b_like + ½(b_pair − b_like), face ¾ w_face, tetrahedron ⅜ w_tet, hinge (10/64) w_hinge, octahedron w_oct.
+
+**Exact formula.** ε(T) = Σ_κ n_κ(T) u_κ, where κ runs over simplex classes (kind, sorted eff tuple,
+and for edges the share index), n_κ(T) ∈ ℤ is the change in the number of class-κ simplices, and
+u_κ is the class weight (an algebraic number times a producer weight). The q-weighted α step is
+
+ΔB_K(A; q) = Σ_κ N_κ(A; q) u_κ / Z_A(q),  Z_A(q) = Σ_T q^{k(T)},  N_κ(A; q) = Σ_T n_κ(T) q^{k(T)},
+
+with N_κ, Z_A ∈ ℤ[q] computed exactly in integers and k(T) the number of edges from T to C. Only at
+the end is it evaluated at q₀ with the producer's weights.
+
+**Weights and why.** Each nearest-neighbour slot of T that is not filled is one unpaired crossing;
+T has 36 external slots, so cost(T) = 36 − k(T), and the partition-function weight q^{−cost}
+(owner ruling 2026-12-04, Z(q₀) = Σ q₀^{−cost}; unsigned-holonomy ruling 2026-12-03, one step of q per
+crossing) is q^{k − 36}, i.e. q^{k} after normalisation. The trace word of the α itself is the
+same for every placement and cancels in the ratio. Under the 2026-12-04 ruling the ground state is
+the pick and the average is a labelled probe, so rows are:
+- K-gs: max_T ε(T) (ground-state placement);
+- K-q: ΔB_K(A; q₀) (q-weighted average, labelled probe);
+- K-1: q = 1 (uniform average, comparison);
+- K-fix: Y(C_A) − Y(C_{A−4}) on the same p = ½ functional (fixed filling order; control for the
+  p = ½ reading against the producer's star polynomial).
+
+**Scoring.** For emitters whose parent and daughter are both bulk, Q' = Q_pred + S_reg(A) − ΔB_row(A)
+(replace arm_4's smooth bulk step S_reg = 4 a_vol − a_surf(A^{2/3} − (A−4)^{2/3}) by the row's step).
+Report per row: the 1,051 median, band medians, the N126/Z82 jumps, and mean and sd of
+ΔB_row − S_reg over A. The exact Z_A and N_κ are written to `stage-k-exact.json`.
+
+**Expectation.** K-fix reproduces T1's ±13 MeV jitter. K-q and K-1 are smooth in A, and their mean
+sits below S_reg (a surface placement binds less than the average site). Whether the Q_α median
+improves is open.
