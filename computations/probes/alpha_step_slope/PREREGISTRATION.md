@@ -290,3 +290,26 @@ moves are recorded.
 **Expectation.** Relaxation raises Y by a few MeV per cluster and smooths S* relative to K-fix (sd
 below 5.6 MeV); R* is small (≤ 8). Neither variant is expected to beat 18.44 %; variant (b) tells how
 much of the α step's jitter is the filling order.
+
+## Addendum 8: stage W, the window step exactly, and with a proton–neutron pattern (2026-12-15, owner "Keep exploring"; before W runs)
+
+Stage L found windows (A = 156–176, 232–240, step 4) where the producer's radial clusters are local
+optima at both A and A − 4 and the α step is constant (45.2–45.5, 46.4–46.8 MeV at p = ½).
+
+**W1 (exact formula).** For every A ≡ 0 mod 4 in 148…268, the integer class-count change
+n_κ(A) = counts(C_A) − counts(C_{A−4}) (stage K's classes). Report whether n_κ is the same integer
+vector across each window; if so the window step is S_win = Σ_κ n_κ u_κ exactly, with u_κ the class
+weights (algebraic numbers times the producer's b, w), and the four added sites are described
+geometrically (shell radius, contacts).
+
+**W2 (proton–neutron pattern).** Replace p = ½ by the complex's own fixed sublattice assignment
+(`p_pref`: sites with (x, y, z) mod 2 ∈ {(0,0,0), (1,1,0)} are protons, the rest neutrons). Simplex
+weights are then evaluated at 0/1 occupations with the producer's formulas (edge b_like or b_pair;
+face weight 1 unless all three alike; tetrahedron weight 1 iff exactly two protons; hinge by the
+producer's three-term product). Report the W2 step per A, its constancy in the windows, and its
+offset from S_reg. Scoring (diagnostic): for emitters whose parent A lies in [156, 176] ∪ [232, 240]
+and both nuclei bulk, Q' = Q_pred + S_reg − S_win (W1 at p = ½, and W2), against arm_4's median on
+the same emitters.
+
+**Expectation.** W1: identical integer vectors inside each window. W2: raises the step toward S_reg
+(the stage-K control put p = ½ 9.7 MeV low), and may or may not stay constant.
