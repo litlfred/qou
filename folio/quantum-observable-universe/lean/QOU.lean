@@ -1623,6 +1623,7 @@ import QOU.MassTheory.BondWeightIsospinSplit
 import QOU.MassTheory.BorelProperTimeMoment
 import QOU.MassTheory.BorromeanA4TightSlice
 import QOU.MassTheory.BorromeanMagnitudeLift
+import QOU.MassTheory.BorromeanLPStability
 import QOU.MassTheory.BorromeanNormalForm
 import QOU.MassTheory.BorromeanQuark
 import QOU.MassTheory.BraidedStrands

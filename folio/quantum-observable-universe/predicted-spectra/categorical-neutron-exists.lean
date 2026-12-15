@@ -1,5 +1,6 @@
 import Mathlib.Data.Real.Basic
 import QOU.MassTheory.BorromeanNormalForm
+import QOU.MassTheory.BorromeanLPStability
 
 
 /-!
@@ -57,5 +58,15 @@ theorem CategoricalNeutron.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
       (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) * s2 = 1 ∧
       BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3 :=
   BorromeanNF.borromean_word_well_defined ((q : R) - ↑q⁻¹)
+
+/-- **LP stability at `z_D = q³/(q²+1)`, settled.** The neutron is the Borromean element, which
+    is not LP-stable for every `q > 1` (it fails at `q = 2`) and is LP-stable at `q = 11/10`.
+    See `QOU/MassTheory/BorromeanLPStability.lean`. -/
+theorem CategoricalNeutron.lpStable_at_zD :
+    (¬ ∀ q : ℚ, 1 < q →
+        BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
+      BorromeanNF.BorromeanLPStableAt (1331 / 2210 : ℚ) (21 / 110) :=
+  ⟨BorromeanNF.borromean_not_lpStable_at_zD_forall,
+    BorromeanNF.borromean_lpStable_at_eleven_tenths⟩
 
 end QOU
