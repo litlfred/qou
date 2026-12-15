@@ -23,3 +23,6 @@ Theme: Bring graph theory (card G1).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — S₅-typed spectrum computed (owner card "Open the probe PR"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Probe PR litlfred/qou#14877 (issue #14874), `computations/probes/bring_hodge_one_form_types/`, preregistered 4c37757733, exact. C¹ = sgn ⊕ 4 ⊕ 3·4′ ⊕ 2·5 ⊕ 3·5′ ⊕ 3·6; spec Δ₁ = 0⁸ 2¹¹ 4¹⁰ 5⁴ 6¹⁰ 7⁴ 10¹ (5±√5)⁶; harmonic space 4′ ⊕ 4′; 5±√5 entirely in type 6. Left open: a Lean statement of the typed decomposition (the "done when" asks for Lean).

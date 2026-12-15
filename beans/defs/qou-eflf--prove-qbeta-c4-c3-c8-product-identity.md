@@ -25,3 +25,6 @@ Theme: mass, binding and molecule conjectures (card G2).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — not a finite check (owner card "Both of those"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+Read for the "finite ones first" pass and found it is not finite as it stands: the statement rests on objects with no derivation on main (the coefficients are extracted or interpreted, not defined from the trace), so there is nothing exact to compute until those are defined. Left todo; no narrowing made without the owner.

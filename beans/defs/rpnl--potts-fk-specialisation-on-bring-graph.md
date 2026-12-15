@@ -2,7 +2,7 @@
 # rpnl
 $schema: bean/1.0.0
 title: 'Potts / Fortuin-Kasteleyn and Tutte specialisations on the Bring graph'
-status: todo
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T16:49:28Z
@@ -23,3 +23,11 @@ Theme: Bring graph theory (card G1).
 
 ## 2026-12-15 — round 3 re-check (milestone drain, slice 00; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Re-measured on main 13a638a0c2: still todo, no merged PR since round 2 names it. Its remaining work is mathematics or content, so it is grouped on the owner's slice-00 card in thread "Derive the binding slope across the α step" rather than done as a chore.
+
+## 2026-12-15 — completed with evidence (owner card "Both of those", thread "Derive the binding slope across the α step"; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
+"Done when" allows the needed specialisations instead of the full Tutte polynomial. Every one is on main 13a638a0c2:
+- U7 (Q → 0, spanning trees): `brings-surface/bring-tree-cotree.md` line 9, "τ(Γ) = (1/30) 2¹¹ 4⁵ 5⁴ 6⁵ 7⁴ = 2²⁵ 3⁴ 5³ 7⁴"; dual count `dual_tree_count_arith` in `BringDualLaplacianSpectrum.lean` (2²⁵ 3⁴ 5⁷), `decide +kernel`.
+- U7 (resistances): `bring_effRes_edge` in `BringElectricalNetwork.lean`, "effective resistance … equals 29/60 across every edge".
+- U9 (120 odd thetas ↔ 120 darts): REFUTED. `odd_orbit_partition_bdh` in `lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean` certifies by kernel `decide` that S₅ has odd orbits [20, 20, 20, 60] (Braden–Disney-Hogg 2024, Cor. 5.7), so S₅ does not act freely and transitively on the odd thetas and no equivariant bijection with the darts (a free transitive S₅-set) exists. Witness `computations/probes/batch8-bring-theta-and-hecke-mtc-audit.witness.json`, `odd_S5_orbits`.
+- U6 and U8 were "correct, standard" in the critique and need no computation.
+The full bivariate Tutte polynomial is not computed: the graph has treewidth ≤ 11 (min-fill-in heuristic, measured here), and nothing in the corpus needs more than the specialisations above. Reopen if a later result needs it.
