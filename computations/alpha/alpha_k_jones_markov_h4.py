@@ -46,6 +46,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import argparse
 import sys
 import warnings
 from pathlib import Path
@@ -60,8 +61,8 @@ from _precision import fmt, set_compute_dps  # noqa: E402
 DPS = 85
 set_compute_dps(DPS)
 
-from qou_substrate.witness import atomic_write_json  # noqa: E402
-from q_parameter import q_at  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import WitnessBuilder, atomic_write_json  # noqa: E402
 from hecke_characters import build_seminormal_matrices_mp, young_hooks  # noqa: E402
 from codata_constants import M_E_MEV as m_e  # noqa: E402, F401
 
@@ -129,7 +130,17 @@ def chi_braid_word(shape, sigmas_mp, word_sequence, h_val: mp.mpf) -> mp.mpf:
     return _trace_mp(M)
 
 
-def main():
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument(
+        "--out",
+        type=Path,
+        default=Path(__file__).resolve().parent / "alpha-k-jones-markov-h4.witness.json",
+        help="Output witness path",
+    )
+    args = ap.parse_args(argv)
+    set_compute_dps(DPS)
+
     print("=" * 80)
     print("Jones-Markov weights y_λ at H_4(q) — production extension")
     print("=" * 80)
@@ -307,18 +318,19 @@ def main():
             "knot-atlas-extension",
         ],
     }
-    out_path = Path(__file__).parent / "alpha-k-jones-markov-h4.witness.json"
-    import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
-    _d = _os.path.dirname(_os.path.abspath(__file__))
-    while _d != _os.path.dirname(_d) and not _os.path.isdir(_os.path.join(_d, "substrate")):
-        _d = _os.path.dirname(_d)
-    _sys.path.insert(0, _os.path.join(_d, "substrate"))
-    from witness_base import WitnessBuilder  # noqa: E402
-    WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
-    witness["scriptFile"] = _os.path.basename(__file__)
-    atomic_write_json(out_path, witness, indent=2)
+    out_path = args.out
+    WitnessBuilder.stamp_staleness_metadata(
+        witness,
+        script_path=__file__,
+        engine="mpmath",
+        q0_anchor="proton",
+        q0_value=_fmt(Q0),
+    )
+    witness["scriptFile"] = Path(__file__).name
+    atomic_write_json(out_path, witness, indent=2, ensure_ascii=False)
     print(f"  Witness: {out_path}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
