@@ -2116,10 +2116,6 @@
   "QOU/BringsSurface/DominationTowers.lean": {
    "field-class": 1
   },
-  "QOU/BringsSurface/DualFrameGaussianExponents.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "QOU/BringsSurface/MetallicHierarchy.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -2497,10 +2493,6 @@
   "QOU/FluidDynamics/low_mode_block_global.lean": {
    "field-class": 2
   },
-  "QOU/FluidDynamics/low_mode_block_uniformity.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/FluidDynamics/pair_phase1_riccati.lean": {
    "field-class": 1,
    "field-tactic": 7
@@ -2512,10 +2504,6 @@
   "QOU/FluidDynamics/physical_layer_leray.lean": {
    "field-class": 1,
    "field-tactic": 9
-  },
-  "QOU/FluidDynamics/q_ns_classical_bridge.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/FluidDynamics/q_ns_triad_core.lean": {
    "field-class": 2
@@ -2551,10 +2539,6 @@
   },
   "QOU/LiftingDescent/MassGap.lean": {
    "field-tactic": 1
-  },
-  "QOU/MassTheory/A3UnitsConsistency.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/MassTheory/AdditiveConnectionMixedResidueZero.lean": {
    "field-class": 1,
@@ -2695,9 +2679,6 @@
   "QOU/MassTheory/CanonicalTitsIso.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/ChainBindingNoSaturationPeak.lean": {
-   "field-tactic": 2
-  },
   "QOU/MassTheory/ChainTraceFactor.lean": {
    "field-class": 2,
    "field-tactic": 1
@@ -2837,9 +2818,6 @@
    "field-class": 1,
    "field-tactic": 2
   },
-  "QOU/MassTheory/GramChiralAntiShare.lean": {
-   "field-tactic": 1
-  },
   "QOU/MassTheory/GramDetRatioCongruence.lean": {
    "field-class": 2
   },
@@ -2951,10 +2929,6 @@
   "QOU/MassTheory/MobiusEnergy.lean": {
    "field-tactic": 3
   },
-  "QOU/MassTheory/Mu3BaselineFragility.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/NaStokesKeystone.lean": {
    "field-tactic": 4
   },
@@ -3034,9 +3008,6 @@
   },
   "QOU/MassTheory/PlancherelNormalisationAndScaleBounds.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/PnBalancePointSpectralGap.lean": {
-   "field-tactic": 3
   },
   "QOU/MassTheory/PnInterfaceBarStructure.lean": {
    "field-class": 1,
@@ -3227,10 +3198,6 @@
   },
   "QOU/MassTheory/UrsellPartitionFunctionB3.lean": {
    "field-class": 1
-  },
-  "QOU/MassTheory/VolTHe3RadialHandle.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/MassTheory/WStdSuperExponential.lean": {
    "field-tactic": 2
@@ -3532,10 +3499,6 @@
    "field-class": 4,
    "field-tactic": 3
   },
-  "QOU/Nuclear/NFCounitGapOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/NeutralExchangeSplit.lean": {
    "field-class": 1,
    "field-tactic": 2
@@ -3606,19 +3569,12 @@
    "field-class": 15,
    "field-tactic": 8
   },
-  "QOU/Nuclear/PhaseFailsLogFunctionalEquation.lean": {
-   "field-class": 2
-  },
   "QOU/Nuclear/PhibSaddleA1Formal.lean": {
    "field-class": 1,
    "field-tactic": 1
   },
   "QOU/Nuclear/PhotonVertexEigenphase.lean": {
    "field-class": 5
-  },
-  "QOU/Nuclear/QBesselBarCovariance.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/Nuclear/QBetaErrorBudget.lean": {
    "field-class": 2,
@@ -3730,9 +3686,6 @@
   },
   "QOU/Observations/Conjectures.lean": {
    "field-tactic": 3
-  },
-  "QOU/Observations/CrossingEnergyBarSplit.lean": {
-   "field-class": 1
   },
   "QOU/Observations/DyadicBirthdayHyperreal.lean": {
    "field-tactic": 1
