@@ -2,7 +2,7 @@
 # qou-swm2
 $schema: bean/1.0.0
 title: 'Swarm: disjoint strangler, companion-paper completeness & deformed-shell nuclear drain (2026-12-15)'
-status: completed
+status: in-progress
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-16T09:56:00Z
+updated_at: 2026-12-16T11:10:00Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -84,3 +84,8 @@ Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launc
 - `2026-12-16T08:05:00Z`: Heartbeat #32 (Merge Manager active, final 35m of standing grant until `~08:40Z`) — **`57` Ready PRs landed on `origin/main` @ `b0d235d5ba79`** (`MISSING: 0` on all 57, `0` 429s!), adding `#15142` (`vacuous-green-baseline.json` **`249 -> 172` [`-77`]**, `y-lambda-undeclared-column-baseline.json` **`10 -> 3` [`-7`]**, `raw-float64-baseline.json` **`767 -> 763` files / `-188` fields**, and `nonexact-compute-baseline.json` **`2,239 -> 2,237` files**, W7). `/` free disk `7.7 GB` at peak `_site` + `/tmp/qou-shared-cargo-target` staging (auto-reclaimed to `~16 GB` on `task-27210` exit), load avg `5.19`. `publish-main-local.sh --deploy` (`task-27210` on `28a54664e36b`) finished `jekyll build` AND all 22 Rust API docs (`qou_mesh_wasm` just finished under `rustc 1.96.1`) and is entering `site:simulations` -> `gh-pages` push now! Active final-tranche pair: `W5` (`transcendental-per-theorem` final gate sweep) and `W7` (`vacuous-green` Batch 4 `172 -> <=100`).
 - `2026-12-16T08:35:00Z`: Heartbeat #33 (Merge Manager closing check before `~08:40Z` standing grant expiry) — **`59` Ready PRs landed on `origin/main` @ `4963e88493d3`** (`MISSING: 0` on all 59, `0` open ready PRs remaining!), adding `#15145` (`vacuous-green-baseline.json` **`172 -> 47` [`-125`, down from `310` total!]** + `witness-value-copy` `16 -> 15`, W7) and `#15146` (clearing **all 24 `GREW 0 -> v` modules** + 2 baseline drops in `transcendental-per-theorem-baseline.json` **`4,897 -> 4,838`**, turning **`transcendental-per-theorem-audit.py --check` 100% GREEN [`exit 0`]** so **all 8 post-merge Lean ratchets AND all 19 non-fenced `compute-qa` gates are GREEN on `origin/main`!**, W5). First full `publish-main-local.sh --deploy` (`28a54664e36b`) succeeded (`pushed gh-pages (attempt 1)`, `219,279` files written, `22/22` Rust crate API docs, `/` free **`18–19 GB`**); final post-merge `publish-main-local.sh --deploy` (`task-27354` on `4963e88493d3`) is actively running `compute-qa` -> `lean-audits` -> `build-site.sh` -> `gh-pages` push (`/` free `16 GB`, load avg `2.60`, all local subagents idle).
 - `2026-12-16T09:56:00Z`: Closeout — Merge Steward standing grant (`20:39Z 2026-12-15 -> ~08:40Z 2026-12-16`) closed cleanly at `08:43Z` (`0` ready PRs left unmerged; watch cron `task-26297` cancelled) and final post-merge `publish-main-local.sh --deploy` (`task-27354`) on `origin/main` @ `4963e88493d326facef6c70e88d32f4f4fed25f4` exited `rc=0` (`qa-reports` + `gh-pages` pushed on attempt 1, `219,279` site files written, `0` malformed/raw Liquid placeholders across `531` computation refs, stored `lean/` sub-KGs rendered, `/` free disk **`19 GB`**).
+- `2026-12-16T11:10:00Z`: Heartbeat #34 (Resumed on owner directive `"work more beans milestonses epics /launch sibings"`, `/` free **`22 GB`**, load avg **`1.94`**) — Reconciled landed `qou-85aj` (`#13085 @ 75ddb1e509bc` -> `completed`), claimed `qou-srvu` & `qou-c8sz`, armed 25-min coordinator cron (`task-27426`), and dispatched **3 directory- & baseline-disjoint Wave-15 existing siblings** on `origin/main @ 4963e88493d3` across **5 Milestones & Epics**:
+  1. **W7 (`ws2-bridge-hecke`, `claude/vacuous-green-final-and-ylambda-zero-2026-12-16`):** Milestones `qou-5vkl` & `qou-10v9`, Beans `qou-srvu` (`vacuous-green-baseline.json` final `47 -> <=8/0`), `qou-za3q` (`y-lambda-undeclared-column-baseline.json` final `3 -> 0`), and `EPIC qou-1scg` (`mpf-json-encoder-baseline.json` `12 -> <=4`).
+  2. **W5 (`ws3-l2-physics`, `claude/local-classical-batch5-and-coev-routing-2026-12-16`):** Milestones `qou-ifwe` (`Epic qou-4ljd`, `local-classical-baseline.json` Batch 5 `446 -> <=424`) & `qou-tnz0` (`coev-routing-baseline.json` `23 -> <=16`), strictly fenced outside `QOU/MassTheory/` & `QOU/StandardModel/`.
+  3. **W1 (`ws12-pr9180`, `claude/matrix-to-end-and-base-ring-batch4-2026-12-16`):** Milestone `qou-5vkl` (`matrix-use-baseline.json` Batch 4 `1,354 -> <=1,342`) & `EPIC qou-c8sz` / `qou-ifwe` (`base-ring-baseline.json` Batch 4 `1,182 -> <=1,170`), strictly fenced inside `QOU/MassTheory/` & `QOU/StandardModel/`.
+  - **Wave-16 refill queue staged behind Wave 15:** `W2` (`qou-sdx0` `saddle-exactness` + `nonexact-compute`), `W3` (`EPIC qou-1scg` `qou-w3dm` / `qou-qrsp` + `f64-cast` + `codata-truncation`), `W6` (`qou-tnz0` `transcendental-per-theorem` Batch 3); **owner granted new 12-hour Merge Steward + platform-repin window (`2026-12-16T11:09:48Z -> ~23:10Z 2026-12-16`, verbatim: `"+12 hrs merge + reping window"`).**

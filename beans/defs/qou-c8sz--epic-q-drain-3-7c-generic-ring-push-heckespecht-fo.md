@@ -2,11 +2,11 @@
 # qou-c8sz
 $schema: bean/1.0.0
 title: 'EPIC [Q-Drain-3]: §7c Generic-Ring Push, Hecke/Specht Foundations & Nakayama/Frobenius Algebra'
-status: todo
+status: in-progress
 type: epic
 priority: high
 created_at: 2026-11-23T20:55:46Z
-updated_at: 2026-12-03T14:00:00Z
+updated_at: 2026-12-16T11:10:00Z
 parent: qou-5vkl
 blocking:
     - qou-xip2
