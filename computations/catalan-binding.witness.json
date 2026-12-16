@@ -1,15 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-16T03:39:07.204655+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T07:30:35.031311+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 3,
   "computation": "catalan-binding",
   "scriptFile": "catalan_binding.py",
-  "scriptHash": "79081d848e56",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "48be4990bf5f",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -34,7 +32,7 @@
     "reproduce": "python3 -u computations/catalan_binding.py"
   },
   "description": "Paper's literal binding formula using Catalan's constant G (= Vol(𝓑_3)/8, Borromean hyperbolic volume invariant).  Two formulas tested: (1) Wedderburn-aggregated log form B = -α·ΣΔln|V̂^full| with α = m_e·8G ≈ 3.7445 MeV; (2) per-block Φ_q tower form B = m_e·Σ_λ w_λ·ΣΔln|Φ_q(V̂^λ)|.  Neither formula has any free parameters — α is fixed by Catalan's constant (no fitting).  Validates the 'density (m_e) × volume (8G)' interpretation if numerically accurate.",
-  "timestamp": "2026-12-16T03:39:07.180647+00:00",
+  "timestamp": "2026-12-16T07:30:35.007252+00:00",
   "parameters": {
     "Catalan_G": "0.9159655941772190150546035149323841107741493742816721342664981196217630197762547694794",
     "Vol_Borromean": "7.32772475341775212043682811945907288619319499425337707413198",

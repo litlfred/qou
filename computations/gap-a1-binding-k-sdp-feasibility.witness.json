@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T00:12:59.897367+00:00",
-  "commitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "computedAt": "2026-12-16T07:31:25.865373+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "assertions": [
     {
       "name": "operator_selection_sdp_duality_gap",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 284,
+  "durationMs": 60,
   "computation": "gap-a1-binding-k-sdp-feasibility",
   "scriptFile": "gap_a1_binding_k_sdp_feasibility.py",
-  "scriptHash": "e62e93e945b5",
-  "scriptCommitSha": "61a93ef7711842255222b63ce26f61a6bd0dc897",
+  "scriptHash": "e130e19d1ac2",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -65,6 +65,7 @@
     "B_AME_D_MeV_residual_report_only": "2.2245662"
   },
   "data": {
+    "weight_family": "markov_y_lambda_convention_D",
     "per_lambda_chi_K": [
       {
         "lambda": [

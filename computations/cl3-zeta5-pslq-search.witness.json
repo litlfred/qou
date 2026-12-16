@@ -1,15 +1,24 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-22T10:54:54.673646+00:00",
-  "commitSha": "f4ca81d3199531d500d734dcddffbc7890bdb045",
-  "assertions": [],
+  "computedAt": "2026-12-16T07:30:36.087718+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "assertions": [
+    {
+      "name": "pslq_no_q_linear_relation_across_3_weight3_bases",
+      "computed": 0,
+      "expected": 0,
+      "passed": true,
+      "tolerance": 0,
+      "source": "PSLQ search up to integer coefficient norm 1e8 finds zero Q-linear relations for Cl_3(2pi/5) - Cl_3(4pi/5) across all 3 weight-3 candidate bases"
+    }
+  ],
   "allPassed": true,
-  "durationMs": 22,
+  "durationMs": 27,
   "computation": "cl3-zeta5-pslq-search",
   "scriptFile": "cl3_zeta5_pslq_search.py",
-  "scriptHash": "308faa365930",
-  "scriptCommitSha": "46bbdd3c97e24e76167a9414a530d4b536c3995a",
+  "scriptHash": "acd154f45762",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,12 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "cvxpy": "absent"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -31,7 +43,7 @@
     "reproduce": "python3 -u computations/cl3_zeta5_pslq_search.py"
   },
   "description": "PSLQ relation search at 70 decimal digits of mpmath precision for the antisymmetric depth-3 generator X = Cl_3(2π/5) - Cl_3(4π/5) against three candidate bases of weight-3 periods. PSLQ tolerance 1e-65, max integer coefficient norm 1e8. No relation found in any basis — certifies X is INDEPENDENT of standard depth-3 constants (ζ(3), π³, π·log²(φ), log³(φ), etc.) up to the search bound. Strong evidence that X is the genuinely-new depth-3 generator at ζ_5 over Q(ζ_5).",
-  "timestamp": "2026-11-22T10:54:54.643057+00:00",
+  "timestamp": "2026-12-16T07:30:36.063631+00:00",
   "precision_decimal_digits": 70,
   "pslq_tolerance": "1e-65",
   "max_coefficient_norm": "1e8",
