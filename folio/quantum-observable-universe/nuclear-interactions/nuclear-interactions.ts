@@ -68,6 +68,8 @@ export default chapter({
             "confinement-operator-selection-interpretation",
             "confinement-operator-selection-table2-data",
             "confinement-operator-selection-table1-data",
+            "gram-inverse-active-pairing-under-stationarity",
+            "gram-inverse-active-pairing-under-stationarity-proof",
             "confinement-frobenius-reciprocity",
             "confinement-frobenius-reciprocity-interpretation",
             "confinement-sdp-spectral-gap",

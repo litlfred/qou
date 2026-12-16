@@ -839,6 +839,8 @@ export default chapter({
         "phi-q-lepton-mass-tower-intro",
         "koide-fibre-generation-weight",
         "lepton-mass-tower-canonical",
+        "h3-character-sum-of-sigma-power",
+        "h3-character-sum-of-sigma-power-proof",
         "lepton-bring-surface-h3-3channel",
         "conj-lepton-tower-h-n-plus-1-branching",
         "conj-atom-braid-exterior-algebra",

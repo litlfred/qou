@@ -1,4 +1,4 @@
-*For any single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the two-strand lepton torus-knot tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ evaluates via the $H_3$ 3-channel Plancherel-weighted character sum:*
+*For a single-generator torus-knot candidate $K_\ell = \sigma_1^{2m+1}$ in the two-strand lepton torus-knot tower ($T(2,3), T(2,5), T(2,7)$, compared against the primary three-strand link ladder $2^2_1, 4^2_1, 5^2_1$), the additive Wedderburn volume $\hat V_\ell^{\mathrm{full}}$ is identified with the $H_3$ Plancherel-weighted character sum of $\sigma_1^{2m+1}$. By [the $H_3$ character proposition](#prop:h3-character-sum-of-sigma-power) that sum is*
 
 $$
   \hat V_\ell^{\mathrm{full}}
@@ -12,7 +12,7 @@ $$
 
 *where $W_\lambda$ are the $H_3$ Plancherel weights, $(a_{2m+1}, b_{2m+1})$ are the Hecke recursion coefficients of $\sigma_1^{2m+1} = a_{2m+1}\sigma_1 + b_{2m+1}$, and $h = q - q^{-1}$.*
 
-The three terms are the characters of $\sigma_1^{2m+1}$ on the three $H_3$ blocks. In Young's seminormal basis ([hoefsmit1974](#cite:hoefsmit1974)) $\sigma_1$ acts diagonally, by $q$ on a tableau with $1, 2$ in one row and by $-q^{-1}$ with $1, 2$ in one column; the block $(2,1)$ has one tableau of each kind, so its character is $q^{2m+1} + (-q^{-1})^{2m+1}$, and since both eigenvalues are roots of $x^2 = hx + 1$ this equals $a_{2m+1} h + 2 b_{2m+1}$ (Lean `chi_std_pow`).
+The right-hand side is proved; what is identified is the physical volume $\hat V_\ell^{\mathrm{full}}$ on the left, which no other block defines independently of this formula.
 
 The framework embeds nucleons on the Bring surface via 3 quark color tubes. The lepton embedding utilizes the 3 $H_3$ Wedderburn channels. Both configurations project 3-fold :refterm[aether]{#aether} representations into single observables. The $H_3$ evaluation satisfies the cohomological discipline linking 3 calibration inputs to 3 Wedderburn channels.
 
