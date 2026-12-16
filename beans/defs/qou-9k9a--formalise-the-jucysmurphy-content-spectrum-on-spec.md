@@ -2,7 +2,7 @@
 # qou-9k9a
 $schema: bean/1.0.0
 title: Formalise the Jucys–Murphy content spectrum on Specht modules in Lean (lem:piece-a-specht-character-trace, provedIn jucys1974)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:43Z
-updated_at: 2026-12-14T23:39:12Z
+updated_at: 2026-12-16T22:24:33Z
 parent: qou-pcit
 ---
 

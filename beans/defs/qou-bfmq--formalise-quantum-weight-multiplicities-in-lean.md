@@ -2,7 +2,7 @@
 # qou-bfmq
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:quantum-weight-multiplicities (provedIn chari1994guide)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-16T22:24:33Z
 ---
 
 Block `prop:quantum-weight-multiplicities` (folio/quantum-observable-universe/eightfold-way/quantum-weight-multiplicities.ts) is provedIn `chari1994guide` (Ch. 10, §10.1 (generic q; after Lusztig and Rosso 1988, Thm 2)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-bfmq"]`.

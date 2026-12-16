@@ -2,7 +2,7 @@
 # qou-hqpv
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:wedderburn-trace-identity (provedIn wenzl1988)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-16T22:24:33Z
 ---
 
 Block `prop:wedderburn-trace-identity` (folio/quantum-observable-universe/mass-theory/wedderburn-trace-identity.ts) is provedIn `wenzl1988` (§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-hqpv"]`.

@@ -2,7 +2,7 @@
 # qou-fou3
 $schema: bean/1.0.0
 title: Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:48Z
-updated_at: 2026-12-14T23:39:14Z
+updated_at: 2026-12-16T22:24:33Z
 parent: qou-pcit
 ---
 
