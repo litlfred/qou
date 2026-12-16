@@ -21,14 +21,25 @@ import json, time, math
 from pathlib import Path
 from mpmath import mp, mpf, fabs
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+from codata_constants import (
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+)
 
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
 
 m_e = mpf('0.51099895069')
-B_AME = {'D': _NI.AME2020_B_H2_MEV, 'T': _NI.AME2020_B_H3_MEV, '3He': AME_B_HE3_MEV_VALIDATION, '4He': AME_B_HE4_MEV_VALIDATION}
+B_AME = {
+    'D': AME_B_DEUTERON_MEV_VALIDATION,
+    'T': AME_B_TRITIUM_MEV_VALIDATION,
+    '3He': AME_B_HE3_MEV_VALIDATION,
+    '4He': AME_B_HE4_MEV_VALIDATION,
+}
+AME_SIG = {'D': 8, 'T': 8, '3He': 9, '4He': 9}
 
 def n_stat(lam):
     return sum(i * lam[i] for i in range(len(lam)))
@@ -104,25 +115,25 @@ for name, chi_file, y_dict, Z, N in atoms:
         term = y * chi * sgn * f
         total += term
 
-    B_pred = float(m_e * fabs(total))
+    B_pred_mp = m_e * fabs(total)
     B_ame = B_AME[name]
-    err = B_pred - B_ame
-    err_pct = err / B_ame * 100
+    err_mp = B_pred_mp - B_ame
+    err_pct_mp = err_mp / B_ame * 100
 
     results[name] = {
         'A': A, 'Z': Z, 'N': N,
-        'sum': float(total),
-        'B_pred_MeV': B_pred,
-        'B_AME_MeV': B_ame,
-        'err_MeV': err,
-        'err_pct': err_pct,
+        'sum': fmt(total),
+        'B_pred_MeV': fmt(B_pred_mp),
+        'B_AME_MeV': fmt_datum(B_ame, AME_SIG[name]),
+        'err_MeV': fmt(err_mp),
+        'err_pct': fmt(err_pct_mp),
     }
 
     print(f"\n── {name} (A={A}, Z={Z}, N={N}) ──")
     print(f"  Σ y·χ·sgn·f = {float(total):>12.6f}")
-    print(f"  B_pred = m_e × |Σ| = {B_pred:>10.4f} MeV")
-    print(f"  B_AME              = {B_ame:>10.4f} MeV")
-    print(f"  err = {err:>+10.4f} MeV ({err_pct:>+7.2f}%)")
+    print(f"  B_pred = m_e × |Σ| = {float(B_pred_mp):>10.4f} MeV")
+    print(f"  B_AME              = {float(B_ame):>10.4f} MeV")
+    print(f"  err = {float(err_mp):>+10.4f} MeV ({float(err_pct_mp):>+7.2f}%)")
 
 print("\n" + "=" * 72)
 print("SUMMARY TABLE")
@@ -130,11 +141,11 @@ print(f"{'Atom':>4s} {'B_pred':>10s} {'B_AME':>10s} {'err':>10s} {'err%':>8s}")
 print("-" * 45)
 for name in ['D', 'T', '3He', '4He']:
     r = results[name]
-    print(f"{name:>4s} {r['B_pred_MeV']:>10.4f} {r['B_AME_MeV']:>10.4f} {r['err_MeV']:>+10.4f} {r['err_pct']:>+7.2f}%")
+    print(f"{name:>4s} {float(mpf(r['B_pred_MeV'])):>10.4f} {float(mpf(r['B_AME_MeV'])):>10.4f} {float(mpf(r['err_MeV'])):>+10.4f} {float(mpf(r['err_pct'])):>+7.2f}%")
 
 # Witness
 witness = {
-    "engine": "python3/mpmath", "engineVersion": "50dps",
+    "engine": "python3/mpmath", "engineVersion": "85dps",
     "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     "computation": "delta-lambda-binding-full-evaluation",
     "scriptFile": "delta_lambda_binding_full_evaluation.py",

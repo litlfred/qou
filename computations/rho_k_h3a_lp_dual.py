@@ -65,7 +65,8 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 # Reuse the established Occam pipeline pieces verbatim — they're
 # the *correct* y_λ / χ^λ loaders. We just plug a different
 # Δ_λ selector in front of them.
@@ -82,8 +83,6 @@ from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
 from experimental_constants import m_n_derived_3input  # noqa: E402
 from q_parameter import Q_MP  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-
-set_compute_dps()
 
 
 # ── Categorical cost vectors ─────────────────────────────────────────
@@ -282,10 +281,10 @@ def main() -> int:
         y_chi_list.append(contribution)
         rows.append({
             "partition": list(lam),
-            "y_lambda_at_q0": str(y_q0),
-            "chi_lambda_beta_D_at_q0": str(chi_q0),
-            "y_chi_product": str(contribution),
-            "abs_y_chi": str(abs(contribution)),
+            "y_lambda_at_q0": fmt(y_q0),
+            "chi_lambda_beta_D_at_q0": fmt(chi_q0),
+            "y_chi_product": fmt(contribution),
+            "abs_y_chi": fmt(abs(contribution)),
         })
 
     # ── Step 4: Schur-Weyl identity sanity check ──────────────
@@ -356,11 +355,11 @@ def main() -> int:
         d_lp = mp.mpf(lp_primary["x_star"][i])
         cmp_rows.append({
             "partition": list(lam),
-            "Delta_occam_solo": str(d_occ),
+            "Delta_occam_solo": fmt(d_occ),
             # x_star is the closed-form LP optimum at the working precision
             # (exact_lp, bean qou-ysqm), no longer a float64 solve.
             "Delta_lp_dual": fmt(d_lp),
-            "abs_diff": str(abs(d_occ - d_lp)),
+            "abs_diff": fmt(abs(d_occ - d_lp)),
         })
         print(f"    {str(list(lam)):<24}{mp.nstr(d_occ, 8):>22}"
               f"{mp.nstr(d_lp, 8):>22}")
@@ -452,30 +451,30 @@ def main() -> int:
             # The helper tests each value against its own float64 and shortens
             # only those that hold nothing more, so a genuinely high-precision
             # value passing through is untouched.
-            "M_codata_MeV": str_at_true_precision(M_D_MEV),
-            "m_e_MeV": str_at_true_precision(M_E_MEV),
-            "m_p_MeV": str_at_true_precision(M_P_MEV),
-            "m_n_MeV": str_at_true_precision(m_n_derived_3input),
+            "M_codata_MeV": fmt_datum(M_D_MEV, 10),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(m_n_derived_3input, 11),
             "primary_cost_choice": args.cost,
             "cost_choices_supported": ["plancherel", "frobenius"],
         },
         "data": {
-            "abs_tr_M_at_q0_50dps": str(abs_tr_M),
-            "rho_K_LO": str(rho_K_LO),
-            "rho_K_codata": str(rho_K_codata),
-            "delta_rho_residual": str(delta_rho),
-            "target_yc_delta_sum": str(target),
+            "abs_tr_M_at_q0_50dps": fmt(abs_tr_M),
+            "rho_K_LO": fmt(rho_K_LO),
+            "rho_K_codata": fmt(rho_K_codata),
+            "delta_rho_residual": fmt(delta_rho),
+            "target_yc_delta_sum": fmt(target),
             "schur_weyl_check": {
-                "sum_y_chi": str(sw_sum),
-                "tr_M": str(tr_M),
-                "abs_residual": str(sw_err),
+                "sum_y_chi": fmt(sw_sum),
+                "tr_M": fmt(tr_M),
+                "abs_residual": fmt(sw_err),
                 "match_at_1e_40": bool(sw_match),
             },
             "per_lambda": [
                 {**rows[i],
                  "Delta_lambda_lp_primary": fmt(lp_vec[i]),
-                 "cost_plancherel": str(cost_planch[i]),
-                 "cost_frobenius": str(cost_frob[i])}
+                 "cost_plancherel": fmt(cost_planch[i]),
+                 "cost_frobenius": fmt(cost_frob[i])}
                 for i in range(len(parts))
             ],
             # ── Required LP-dual fields (per AGENTS.md / lp_dual_witness_validator) ──
@@ -535,10 +534,10 @@ def main() -> int:
                 ),
             },
             "closure_check": {
-                "M_pred_MeV": str(M_pred_lp),
-                "closure_err_MeV": str(closure_err_MeV),
-                "closure_err_ppm": str(closure_err_ppm),
-                "constraint_residual": str(closure_residual),
+                "M_pred_MeV": fmt(M_pred_lp),
+                "closure_err_MeV": fmt(closure_err_MeV),
+                "closure_err_ppm": fmt(closure_err_ppm),
+                "constraint_residual": fmt(closure_residual),
             },
         },
         "audit_reference": "AUDIT-DEEP-2026-05.md §7 P3' / Δ_λ derivation race",
