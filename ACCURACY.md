@@ -1071,7 +1071,7 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 | [`computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json`](computations/probes/alpha_decay_n126_and_derived_qalpha/alpha_decay_n126_qalpha_probe.witness.json) | `3173d7283665` | `allPassed: true` | §2, §3.5a–b |
 | [`computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json`](computations/probes/gg_deuteron_bond/gg-deuteron-bond.witness.json) | `91612fa13f61` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2 cross-check) |
 | [`computations/gg-hadron-datum-table.witness.json`](computations/gg-hadron-datum-table.witness.json) | `285fc1a5f20f` | `allPassed: true` | §3.2a (ruled trace-pipeline A=2..4 K_A rows) |
-| [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `0f1dd2800624` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels) |
+| [`computations/scorecard-epistemic-status.witness.json`](computations/scorecard-epistemic-status.witness.json) | `1d3655cff4c6` | `allPassed: true` | §2, §3.1a, §3.2a, §3.3a, §3.4a, §3.7a–c (row labels) |
 | [`computations/mtower-colour-fidelity.witness.json`](computations/mtower-colour-fidelity.witness.json) | `69690fa1c8d2` | `allPassed: true` | §3.2a (derived colour-fidelity tower, provisional) |
 | [`computations/binding-qhamiltonian-rotational-scale.witness.json`](computations/binding-qhamiltonian-rotational-scale.witness.json) | `506c726b1700` | `allPassed: true` | §3.2a (deuteron on the counit skein, conditional) |
 | [`computations/mtower-diagnostics.witness.json`](computations/mtower-diagnostics.witness.json) | `aacd0b0ca00d` | `allPassed: true` | §3.2a diagnostic routes (unscored) |
