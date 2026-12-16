@@ -2555,9 +2555,6 @@
   "QOU/LiftingDescent/MassGap.lean": {
    "field-tactic": 1
   },
-  "QOU/MassTheory/A3PrecisionOrderSeparation.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/A3UnitsConsistency.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -2619,13 +2616,6 @@
    "field-class": 1,
    "field-tactic": 2
   },
-  "QOU/MassTheory/BindingClassicalKernel.lean": {
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/BindingEigenfunctionTwoTier.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/MassTheory/BindingQBesselKernel.lean": {
    "field-class": 1
   },
@@ -2647,13 +2637,6 @@
    "field-tactic": 20
   },
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
-   "field-tactic": 3
-  },
-  "QOU/MassTheory/BlochRigidity/LinearSections.lean": {
-   "field-class": 1
-  },
-  "QOU/MassTheory/BodyOrderRecurrenceDepth.lean": {
-   "field-class": 1,
    "field-tactic": 3
   },
   "QOU/MassTheory/BondArcTheorems.lean": {
@@ -2779,9 +2762,6 @@
   "QOU/MassTheory/CyclotomicBoundaryKeystone.lean": {
    "field-tactic": 4
   },
-  "QOU/MassTheory/DeltaLambdaMirrorTransport.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/DeltaLambdaRStarOrderBounds.lean": {
    "field-class": 2
   },
@@ -2871,9 +2851,6 @@
   "QOU/MassTheory/GammaGammaWordSelection.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/GaugeGroupThreeScale.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/GermRootVectorGaugeFixing.lean": {
    "field-class": 1,
    "field-tactic": 5
@@ -2927,9 +2904,6 @@
    "field-class": 4,
    "field-tactic": 1
   },
-  "QOU/MassTheory/InvariantFormTransport.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/IrreducibleCubicNoQuadraticRoot.lean": {
    "field-class": 1
   },
@@ -2947,9 +2921,6 @@
   },
   "QOU/MassTheory/KohnoComparison.lean": {
    "field-class": 2
-  },
-  "QOU/MassTheory/LPActiveSetDimension.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/LagrangianKZIdentification.lean": {
    "field-class": 7,
@@ -3005,9 +2976,6 @@
   "QOU/MassTheory/MobiusEnergy.lean": {
    "field-tactic": 3
   },
-  "QOU/MassTheory/MoebiusThreePointRigidity.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/Mu3BaselineFragility.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -3026,13 +2994,6 @@
   "QOU/MassTheory/NeutronOwnIdentity.lean": {
    "field-class": 1,
    "field-tactic": 3
-  },
-  "QOU/MassTheory/NeutronSectorQTraceConstant.lean": {
-   "field-class": 2,
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/NormalisedStateScaleFree.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/NucleonDiracVanishesAtOne.lean": {
    "field-class": 1
@@ -3102,9 +3063,6 @@
   "QOU/MassTheory/PnBalancePointSpectralGap.lean": {
    "field-tactic": 3
   },
-  "QOU/MassTheory/PnBetweennessBlocksSignMixed.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/PnInterfaceBarStructure.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -3122,10 +3080,6 @@
   },
   "QOU/MassTheory/ProtonQ3SchurElement.lean": {
    "field-class": 7,
-   "field-tactic": 1
-  },
-  "QOU/MassTheory/ProtonReebKZWeight.lean": {
-   "field-class": 1,
    "field-tactic": 1
   },
   "QOU/MassTheory/ProtonTwelveOrigin.lean": {
@@ -3274,9 +3228,6 @@
   "QOU/MassTheory/TrefoilColoringBarEven.lean": {
    "field-class": 1,
    "field-tactic": 1
-  },
-  "QOU/MassTheory/TrivialBlockWrithe.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/TropicalClassTransport.lean": {
    "field-class": 1
