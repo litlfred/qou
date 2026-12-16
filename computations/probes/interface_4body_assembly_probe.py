@@ -57,7 +57,10 @@ Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
 
 # canonical cached nucleon H_3 trace (phase5l, q0)
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 # canonical cached atom traces (phase5q closed-form == empirical, chi_lambda_braid)
 TRM = {
     "D":   mp.mpf("0.7280918153466761555460727563"),

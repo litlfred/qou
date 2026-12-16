@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33360,
-  "literal": 1959
+  "type": 33312,
+  "literal": 1955
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -688,9 +688,6 @@
   },
   "lean/CompactQuantumMetrics/OqSU2HaarModularEntanglement.lean": {
    "type": 6
-  },
-  "lean/CompactQuantumMetrics/OqSU2ModularNakayama.lean": {
-   "type": 12
   },
   "lean/CompactQuantumMetrics/OqSU2OffDiagonal.lean": {
    "type": 15
@@ -1558,19 +1555,11 @@
   "lean/QOU/BraidsAndKnots/RationalAssociator/BaseChangeAction.lean": {
    "type": 3
   },
-  "lean/QOU/BraidsAndKnots/RationalAssociator/Friedrichs.lean": {
-   "type": 4,
-   "literal": 1
-  },
   "lean/QOU/BraidsAndKnots/RationalAssociator/FurushoHexagon.lean": {
    "type": 15
   },
   "lean/QOU/BraidsAndKnots/RationalAssociator/FurushoP5.lean": {
    "type": 1
-  },
-  "lean/QOU/BraidsAndKnots/RationalAssociator/GRTFlow.lean": {
-   "type": 5,
-   "literal": 1
   },
   "lean/QOU/BraidsAndKnots/RationalAssociator/GRTFlowExact.lean": {
    "type": 1
@@ -1586,10 +1575,6 @@
   },
   "lean/QOU/BraidsAndKnots/RationalAssociator/Prop57Cocycle.lean": {
    "type": 1
-  },
-  "lean/QOU/BraidsAndKnots/RationalAssociator/Prop57Link.lean": {
-   "type": 23,
-   "literal": 1
   },
   "lean/QOU/BraidsAndKnots/RationalAssociator/SlTwoInvariantThreeForm.lean": {
    "type": 12
@@ -2014,9 +1999,6 @@
   "lean/QOU/Core/FeffermanLorentzianHorizonEntropy.lean": {
    "type": 34,
    "literal": 3
-  },
-  "lean/QOU/Core/Fig8WeightTwoPrimitive.lean": {
-   "type": 2
   },
   "lean/QOU/Core/FlavouredQuantumObservableUniverse.lean": {
    "type": 1
@@ -4338,10 +4320,6 @@
   },
   "nuclear-interactions/q-beta-cos-resummation.lean": {
    "type": 4
-  },
-  "nuclear-interactions/q-beta-spectral-bridge.lean": {
-   "type": 2,
-   "literal": 1
   },
   "nuclear-interactions/qbeta-convention-d-bar-parity.lean": {
    "type": 10

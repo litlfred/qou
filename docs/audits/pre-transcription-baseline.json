@@ -253,9 +253,6 @@
   "QOU/BraidsAndKnots/LinkCarrierJones.lean": {
    "stage": 3
   },
-  "QOU/BraidsAndKnots/LongTranspositionTrace.lean": {
-   "stage": 3
-  },
   "QOU/BraidsAndKnots/LongestWordNotTwoPhoton.lean": {
    "stage": 4
   },
@@ -309,9 +306,6 @@
   },
   "QOU/BraidsAndKnots/MuonFigureEightFBorPoincareIdentities.lean": {
    "stage": 4
-  },
-  "QOU/BraidsAndKnots/NguyenTranLemma21.lean": {
-   "stage": 3
   },
   "QOU/BraidsAndKnots/NonResonantInt.lean": {
    "stage": 4
@@ -395,9 +389,6 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/RationalAssociator/AssociatorRealign.lean": {
-   "stage": 3
-  },
-  "QOU/BraidsAndKnots/RationalAssociator/AssociatorSet.lean": {
    "stage": 3
   },
   "QOU/BraidsAndKnots/RationalAssociator/AssociatorTower.lean": {
@@ -1574,7 +1565,7 @@
    "stage": 3
   },
   "QOU/Core/UnitSphereInversion.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/Core/UniversalRMatrixPentagonBridge.lean": {
    "stage": 4
@@ -2230,9 +2221,6 @@
   "QOU/MassTheory/BlochRigidity/ComplexAlgebra.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/BlochRigidity/IntegrationBridge.lean": {
-   "stage": 3
-  },
   "QOU/MassTheory/BlochRigidity/LinearSections.lean": {
    "stage": 4
   },
@@ -2416,9 +2404,6 @@
   "QOU/MassTheory/DeckRealityEquivariance.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/DeficitRecursionReduction.lean": {
-   "stage": 4
-  },
   "QOU/MassTheory/DeltaLambdaMirrorTransport.lean": {
    "stage": 4
   },
@@ -2526,9 +2511,6 @@
   },
   "QOU/MassTheory/GPMTThreeRowCumulantBridge.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/GammaGammaBondTraceDifference.lean": {
-   "stage": 3
   },
   "QOU/MassTheory/GammaGammaBondTraceOrder.lean": {
    "stage": 4
@@ -2766,9 +2748,6 @@
   },
   "QOU/MassTheory/MTower/TriangularStrip.lean": {
    "stage": 4
-  },
-  "QOU/MassTheory/MagnusCurvatureCommutator.lean": {
-   "stage": 3
   },
   "QOU/MassTheory/MagnusOmega2LocalDecomposition.lean": {
    "stage": 4
@@ -3082,9 +3061,6 @@
   "QOU/MassTheory/SelfMutualPartition.lean": {
    "stage": 4
   },
-  "QOU/MassTheory/ShiftedCoreMarkovFactor.lean": {
-   "stage": 3
-  },
   "QOU/MassTheory/SkewHoweProtonSchurNorm.lean": {
    "stage": 4
   },
@@ -3310,9 +3286,6 @@
   "QOU/Nuclear/BarInvolutionDomainObstruction.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/BetaAnalogIsospinSplit.lean": {
-   "stage": 3
-  },
   "QOU/Nuclear/BetaDecayConjectureAudit.lean": {
    "stage": 4
   },
@@ -3355,9 +3328,6 @@
   "QOU/Nuclear/C1RamifiedLeadingBlocks.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/CAL3AnchorStructure.lean": {
-   "stage": 4
-  },
   "QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "stage": 4
   },
@@ -3390,9 +3360,6 @@
   },
   "QOU/Nuclear/CoshHolonomyAndGPMTBaseBridge.lean": {
    "stage": 4
-  },
-  "QOU/Nuclear/CoulombCellPionEigenvalue.lean": {
-   "stage": 3
   },
   "QOU/Nuclear/CoulombCellVertexNorm.lean": {
    "stage": 4
@@ -3476,9 +3443,6 @@
    "stage": 4
   },
   "QOU/Nuclear/EntangledLeptonPairTrace.lean": {
-   "stage": 4
-  },
-  "QOU/Nuclear/EvenFaceMassShadow.lean": {
    "stage": 4
   },
   "QOU/Nuclear/ExchangeSignFromTensor.lean": {
@@ -3769,9 +3733,6 @@
   "QOU/Nuclear/PivotVertexCommutation.lean": {
    "stage": 4
   },
-  "QOU/Nuclear/PressureCoulombNoAmplification.lean": {
-   "stage": 3
-  },
   "QOU/Nuclear/PretzelLevelTwoOrthogonality.lean": {
    "stage": 4
   },
@@ -3800,9 +3761,6 @@
    "stage": 4
   },
   "QOU/Nuclear/QuarkWeightTrace.lean": {
-   "stage": 4
-  },
-  "QOU/Nuclear/RationalCoeffRecurrence.lean": {
    "stage": 4
   },
   "QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean": {
@@ -4306,19 +4264,10 @@
   "QOU/StandardModel/LeptonFramedGNSAndStrainOrder.lean": {
    "stage": 4
   },
-  "QOU/StandardModel/LeptonNumberGradingObstruction.lean": {
-   "stage": 3
-  },
-  "QOU/StandardModel/LeptonPhotonResponse.lean": {
-   "stage": 3
-  },
   "QOU/StandardModel/LowCrossingThreeBraidTauSelection.lean": {
    "stage": 4
   },
   "QOU/StandardModel/MatterPairChannelClasses.lean": {
-   "stage": 3
-  },
-  "QOU/StandardModel/MirrorInvariantNeutron.lean": {
    "stage": 3
   },
   "QOU/StandardModel/NeutralVLineSearch.lean": {

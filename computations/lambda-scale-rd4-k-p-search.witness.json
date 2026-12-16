@@ -33,7 +33,7 @@
     "reproduce": "python3 -u computations/lambda_scale_rd4_k_p_search.py"
   },
   "description": "R&D 4 exploration: search for a specific knot/link K_p with Vol(K_p) = m_p/m_e · ℏ_q² ≈ 18.03, eliminating the λ_scale fudge factor from the Borromean baryon mass formula.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80
   },

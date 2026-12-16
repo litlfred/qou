@@ -12,25 +12,49 @@ Arms: P (production as is), V1, V2, W (Wulff a_surf, addendum 2); O1, O1V1, O1V2
 Usage: score.py ARM
 """
 import json
+import os
 import sys
 from collections import defaultdict
 from pathlib import Path
+
+os.environ.setdefault("QOU_COMPUTE_DPS", "85")
+os.environ.setdefault("QOU_OUTPUT_DPS", "85")
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE
 HERE = HERE.parent / "bulk_coefficients_derived"
 COMP = HERE.parents[1]
+REPO = COMP.parent
+for _rel in (
+    "tools/qou-substrate/python",
+    "schemas/witness-schema/python",
+    "computations/substrate",
+    "computations",
+):
+    _p = str(REPO / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
 NUC = COMP / "nuclear"
 PROD = NUC / "lipkin_nogami_shared_core_qbeta_qalpha_probe.py"
 arm = sys.argv[1]
-assert arm in ("WX", "WXB0", "WXB2", "WXB3", "WXB3K"), arm
-D = json.loads((HERE / "derive.json").read_text())
+assert arm in ("WX", "WXB0", "WXB2", "WXB3", "WXB3K", "WXB0T", "WXB3T", "WXB3KT"), arm
+D = json.loads((HERE / "derive.json").read_text(encoding="utf-8"), parse_float=str)
 base = "O1" if arm.startswith("O1") else "production"
 V = arm[-2:] if arm.endswith(("V1", "V2")) else ("W" if arm.startswith("W") else None)
 SITE = arm.startswith("WX")
 BT = HERE.parent / "bulk_terms_site_geometry"
 
 import mpmath as mp  # noqa: E402
+
+_ATU_STR = "0"
+if arm.endswith("T"):
+    _TJSON = json.loads((HERE / "tensor.json").read_text(encoding="utf-8"), parse_float=str)
+    _ATU_STR = str(_TJSON["chiral_ope_derived"]["a_T_chiral_ope_U_R40_midpoint_85dps"])
 
 src = PROD.read_text(encoding="utf-8")
 edits = [
@@ -64,26 +88,33 @@ if arm == "WXF":
     edits.append((_qb, "            _ak = a_kin_fcc / (one + mp.mpf('" + _KK + "') * ua)\n"
                   "            d_sym = (-_ak * (mp.mpf(df * df - di * di) / am)) - (a_kin_fcc / (one + kappa_ss * ua))"
                   " * (mp.mpf(df * (df + 4) - di * (di + 4)) / am)\n"))
-if arm in ("WXB3", "WXB3K"):  # addendum 1: kinetic half a_kin D(D+2); potential c_B D^2 (B3) or c_B D(D+2) (B3K)
-    _CB = json.loads((OUT / "structure.json").read_text())["S3_c_B_MeV"]
-    _PS = "(d_iso * d_iso)" if arm == "WXB3" else "(d_iso * (d_iso + 2))"
+if arm in ("WXB3", "WXB3K", "WXB3T", "WXB3KT"):  # addendum 1 + addendum 2 ("T"): kinetic a_kin D(D+2); potential c_B D^2/D(D+2) + a_T^U D^2
+    _CB_LEGACY = json.loads((OUT / "structure.json").read_text(encoding="utf-8"), parse_float=str)["S3_c_B_MeV"]
+    _CB_EXPR = "(((one) / three) * (a_vol_tfcg + (mp.mpf(9) / five) * a_kin_fcc))" if arm.endswith("T") else ("mp.mpf('" + _CB_LEGACY + "')")
+    _IS_K = arm in ("WXB3K", "WXB3KT")
+    _PS = "(d_iso * (d_iso + 2))" if _IS_K else "(d_iso * d_iso)"
+    _AT_TERM = (" - (mp.mpf('" + _ATU_STR + "') / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am)") if arm.endswith("T") else ""
+    _AT_QB = (" - (mp.mpf('" + _ATU_STR + "') / (one + kappa_ss * ua)) * (mp.mpf(df * df - di * di) / am)") if arm.endswith("T") else ""
     _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
     edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)"
-                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf" + _PS + " / am)\n"))
-    _g = (lambda x: x + " * " + x) if arm == "WXB3" else (lambda x: x + " * (" + x + " + 2)")
+                  " - (" + _CB_EXPR + " / (one + kappa_ss * ua)) * (mp.mpf" + _PS + " / am)" + _AT_TERM + "\n"))
+    _g = (lambda x: x + " * (" + x + " + 2)") if _IS_K else (lambda x: x + " * " + x)
     _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
     edits.append((_qb, "            d_sym = (-(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(df * (df + 2) - di * (di + 2)) / am))"
-                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf(" + _g("df") + " - " + _g("di") + ") / am)\n"))
-if arm in ("WXB0", "WXB2"):
-    _CB = json.loads((OUT / "structure.json").read_text())["S3_c_B_MeV"]
-    _SH = "(d_iso * d_iso)" if arm == "WXB0" else "(d_iso * (d_iso + 8))"
+                  " - (" + _CB_EXPR + " / (one + kappa_ss * ua)) * (mp.mpf(" + _g("df") + " - " + _g("di") + ") / am)" + _AT_QB + "\n"))
+if arm in ("WXB0", "WXB2", "WXB0T"):
+    _CB_LEGACY = json.loads((OUT / "structure.json").read_text(encoding="utf-8"), parse_float=str)["S3_c_B_MeV"]
+    _CB_EXPR = "(((one) / three) * (a_vol_tfcg + (mp.mpf(9) / five) * a_kin_fcc))" if arm.endswith("T") else ("mp.mpf('" + _CB_LEGACY + "')")
+    _SH = "(d_iso * (d_iso + 8))" if arm == "WXB2" else "(d_iso * d_iso)"
+    _AT_TERM = (" - (mp.mpf('" + _ATU_STR + "') / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am)") if arm.endswith("T") else ""
+    _AT_QB = (" - (mp.mpf('" + _ATU_STR + "') / (one + kappa_ss * ua)) * (mp.mpf(df * df - di * di) / am)") if arm.endswith("T") else ""
     _es = "            e_sym_val = -((two * a_kin_fcc) / (one + kappa_ss * ua)) * (mp.mpf(d_iso * (d_iso + 2)) / am)\n"
     edits.append((_es, "            e_sym_val = -(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(d_iso * d_iso) / am)"
-                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf" + _SH + " / am)\n"))
-    _f = (lambda x: x + " * " + x) if arm == "WXB0" else (lambda x: x + " * (" + x + " + 8)")
+                  " - (" + _CB_EXPR + " / (one + kappa_ss * ua)) * (mp.mpf" + _SH + " / am)" + _AT_TERM + "\n"))
+    _f = (lambda x: x + " * (" + x + " + 8)") if arm == "WXB2" else (lambda x: x + " * " + x)
     _qb = "            d_sym = (-a_eff * (mp.mpf(df * (df + 2)) / am)) - (-a_eff * (mp.mpf(di * (di + 2)) / am))\n"
     edits.append((_qb, "            d_sym = (-(a_kin_fcc / (one + kappa_ss * ua)) * (mp.mpf(df * df - di * di) / am))"
-                  " - (mp.mpf('" + _CB + "') / (one + kappa_ss * ua)) * (mp.mpf(" + _f("df") + " - " + _f("di") + ") / am)\n"))
+                  " - (" + _CB_EXPR + " / (one + kappa_ss * ua)) * (mp.mpf(" + _f("df") + " - " + _f("di") + ") / am)" + _AT_QB + "\n"))
 if base == "O1":
     edits.append(("    w_oct = b_pair * (rho_q1 ** 4)\n", "    w_oct = b_pair * (rho_q1 ** 4)\n    w_oct = _NEFF * w_tet\n"))
 for a, b in edits:
@@ -122,16 +153,17 @@ acurv = mp.mpf(0)
 if V == "V1":
     avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V1"]["a_surf"])
 elif V == "W":  # addendum 2: a_surf from facet energies and the Wulff shape (wulff.json)
-    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(json.loads((HERE / "wulff.json").read_text())[base]["a_surf_W"])
+    avol, asurf = mp.mpf(B["a_vol_inf"]), mp.mpf(json.loads((HERE / "wulff.json").read_text(encoding="utf-8"), parse_float=str)[base]["a_surf_W"])
 elif V == "V2":
     avol, asurf, acurv = mp.mpf(B["a_vol_inf"]), mp.mpf(B["V2"]["a_surf"]), mp.mpf(B["V2"]["a_curv"])
 g = {"_wkb_or_nan": _wkb_or_nan, "__name__": "bulk_coeff_score", "__file__": str(PROD), "_H": {},
      "_AVOL": avol, "_ASURF": asurf, "_SITE": _site_ec, "_ACURV": acurv, "_NEFF": mp.mpf(D["n_eff_O1"])}
 exec(compile(src, str(PROD), "exec"), g)
 g["main"]()
+set_compute_dps(85)
 H = g["_H"]
 a4 = H["arms"]["arm_4_combined_ln_shared_hf_pauli_y1"]
-ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text())["entries"]}
+ame = {(e["Z"], e["N"]): e for e in json.loads((COMP / "data" / "ame2020.json").read_text(encoding="utf-8"), parse_float=str)["entries"]}
 rows = []
 for (z, n), (ec, es) in H["terms"].items():
     e = ame.get((z, n))
@@ -166,7 +198,8 @@ db = [d for _, d, _ in bulk]
 Xg = [[mp.mpf(a) for a, _, _ in bulk], [mp.mpf(a) ** (mp.mpf(2) / 3) for a, _, _ in bulk],
       [mp.mpf(a - 2 * z) ** 2 / a for a, _, z in bulk]]
 c, res3 = normal_solve(Xg, db)
-out = {"arm": arm, "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
+out = {"q0Anchor": "proton", "arm": arm, "a_T_U": mp.mpf(_ATU_STR) if arm.endswith("T") else None,
+       "a_vol": H["a_vol"], "a_surf": H["a_surf"], "a_curv": acurv,
        "binding_2548_median_pct": a4["binding_2548_median_pct"],
        "qalpha_1051_median_pct": a4["qalpha_1051_median_pct"],
        "qbeta_1009_canonical_median_pct": a4["qbeta_1009_canonical_median_pct"],
@@ -235,5 +268,17 @@ for b, (lo, hi) in bands.items():
     d2["step_residual"][b] = {"median": median(rs), "n_steps": len(rs)}
     d2["step_parts"][b] = {k: median(v) for k, v in parts.items()}
 out["D2"] = d2
-(OUT / f"score-{arm}.json").write_text(json.dumps(out, indent=1, default=lambda v: mp.nstr(v, 20)) + "\n")
-print(json.dumps({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, default=lambda v: mp.nstr(v, 10)))
+
+
+def _to_json_ready(obj, digits=85):
+    if isinstance(obj, mp.mpf):
+        return mp.nstr(obj, digits)
+    if isinstance(obj, dict):
+        return {k: _to_json_ready(v, digits) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_to_json_ready(v, digits) for v in obj]
+    return obj
+
+
+atomic_write_json(OUT / f"score-{arm}.json", _to_json_ready(out, 85))
+print(json.dumps(_to_json_ready({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, 10)))

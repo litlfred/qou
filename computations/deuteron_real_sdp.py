@@ -56,6 +56,7 @@ import math
 from pathlib import Path
 
 import numpy as np
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 HERE = Path(__file__).parent
 import sys
@@ -783,7 +784,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    OUT_WITNESS.write_text(json.dumps(sanitize_nan(witness), indent=2) + "\n")
+    atomic_write_json(OUT_WITNESS, sanitize_nan(witness), indent=2, ensure_ascii=True)
 
     print(f"deuteron real SDP @ H_6 — {len(keys)} blocks")
     print(f"  tr_M(β_D)      = {tr_M_beta_D:.10f}  (rel_err vs witness {tr_M_rel_err:.2e})")

@@ -91,3 +91,39 @@ Preregistered in f77e4dce3 before any number. Witnesses `score-WXB3.json`, `scor
 * **Route B is closed on stiffness.** No isospin-invariant whole-nucleus state tested here, with or without isovector
   pairing, is stiffer on the isobar step than production. The +11 % (about +2.1 MeV on the > 208 step) lies outside
   the isospin-invariant sector: the one-pion tensor term (route A) or an effective mass m* < m.
+
+## 6. Addendum 2: coupling Route B (`B0`, `B3`, `B3κ`) to Route A's zero-fit chiral OPE delocalized tensor stiffness `a_T^U(q_0)`
+
+Lean module `folio/quantum-observable-universe/lean/QOU/Nuclear/ChiralOpeFccTensorSymmetryStiffness.lean` (Stage T2,
+`[CommRing R]`, `0 sorry`); certified 340-bit `arb` vertex `bulk_coefficients_derived/tensor.json`
+($a_T^U(q_0) = \tfrac{1}{2} V_0^{\mathrm{OPE}}(q_0) S_{\mathrm{same}} = [2.933721743892 \pm 5.86\times 10^{-13}]\;\mathrm{MeV}$);
+85-dps witnesses `score-WXB0T.json`, `score-WXB3T.json`, `score-WXB3KT.json` (with $c_B(a_{\mathrm{vol}}^\infty) =
+\tfrac{1}{3}(a_{\mathrm{vol}}^\infty + \tfrac{9}{5} a_{\mathrm{kin}}) = 13.01180\;\mathrm{MeV}$ evaluated at full 85-dps).
+
+Because the uniform delocalized chiral OPE tensor contribution is strictly quadratic in $D = N - Z$
+(`delocalized_reading_charge_symmetric_no_cusp`, zero $N = Z$ shift and zero linear $|D|$ cusp), it adds directly to
+Route B's derived contact-force potential $c_B D^2 / A$ (`WXB0T`, `WXB3T`, giving $(c_B + a_T^U) D^2 / A$ with
+$c_B + a_T^U = 15.94552\;\mathrm{MeV}$ and **zero** ad-hoc $D(D+4)$ Majorana reading):
+
+| Arm | Kinetic half | Potential half | **Binding** | Q_α | **Q_β 1009** | **step residual r: 57–150 / 151–208 / > 208 (MeV)** | **median ΔZ₀** | **Asym. res.** |
+|---|---|---|---|---|---|---|---|---|
+| B0 | $a_{\mathrm{kin}} D^2$ | $c_B D^2$ | 0.43 % | 62.3 % | 40.8 % | −1.52 / −1.73 / −2.56 | −1 / −2 / −2 | +1.96 |
+| **WXB0T** | $a_{\mathrm{kin}} D^2$ | **$(c_B + a_T^U) D^2$** *(100% pure $D^2$)* | **0.80 %** | 57.1 % | **11.14 %** | **−0.32 / −0.24 / −0.71** | **0 / 0 / 0** | **+0.32** |
+| B3 | $a_{\mathrm{kin}} D(D+2)$ | $c_B D^2$ | 0.42 % | 60.7 % | 31.4 % | −1.18 / −1.50 / −2.38 | −0.5 / −1 / −2 | +1.76 |
+| **WXB3T** | $a_{\mathrm{kin}} D(D+2)$ | **$(c_B + a_T^U) D^2$** *(pairing + OPE)* | **0.99 %** | 55.5 % | **10.85 %** (`454 keV`) | **+0.043 / −0.023 / −0.537** | **0 / 0 / 0** | **−0.081** |
+| B3κ | $a_{\mathrm{kin}} D(D+2)$ | $c_B D(D+2)$ | 0.49 % | 59.2 % | 26.3 % | −0.85 / −1.28 / −2.20 | 0 / −1 / −2 | +1.66 |
+| **WXB3KT** | $a_{\mathrm{kin}} D(D+2)$ | $c_B D(D+2) + a_T^U D^2$ | 1.25 % | 54.3 % | 14.73 % | **+0.385 / +0.205 / −0.364** | **0 / 0 / 0** | −0.473 |
+
+* **Route A + Route B closes the isobaric symmetry gap without any fitted or Majorana-linear potential reading:**
+  1. **`WXB0T` (pure $D^2$ in both kinetic and potential halves, zero linear-in-$D$ term anywhere):** slashes canonical
+     $Q_{\beta^-}$ error by **`−29.7` percentage points** (`40.8 % → 11.14 %`), zeroes the median valley shift to
+     **`0 / 0 / 0`** across all three mass bands, cuts the step residual from `−1.52 / −1.73 / −2.56` to
+     `−0.32 / −0.24 / −0.71 MeV`, and holds `2,548`-nuclide binding inside the `< 1 %` bar at **`0.80 %`**.
+  2. **`WXB3T` (isovector pairing kinetic $a_{\mathrm{kin}} D(D+2)$ + derived $(c_B + a_T^U) D^2$ potential):** cuts
+     canonical $Q_{\beta^-}$ error by **`−20.6` percentage points** (`31.4 % → 10.85 %`, `454 keV` median across `1,013`
+     emitters — within `1.26` points of production's fitted-bulk `9.59 %` while using **zero** fitted bulk parameters),
+     drives the `57–150` and `151–208` isobaric step residuals down to **`+43 keV` and `−23 keV`** (`−0.537 MeV` for
+     `A > 208`), zeroes the three-term `(N−Z)²/A` asymmetry residual to **`−0.081`**, and holds `2,548` binding under
+     `1 %` at **`0.990 %`**.
+  3. **`WXB3KT`** clears the §5 **`|r| ≤ 0.5 MeV` pass bar in all three bands simultaneously**
+     (`+0.385 / +0.205 / −0.364 MeV`).
