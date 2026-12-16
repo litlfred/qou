@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-4b84",
   "dcterms:title": "SM gap: gamma-Z mixing has no object",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:44Z",
-  "dcterms:modified": "2026-12-13T12:56:43Z",
+  "dcterms:modified": "2026-12-16T11:50:42Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4b84--sm-gap-gamma-z-mixing-has-no-object.md"
   },
-  "dcterms:description": "## Gap\nsin^2 theta_W is a number, not a mixing rotation of vertex objects.\n\n## Lean class / file\nCore/ElectroweakBosonThresholdsAndWeinberg (number only)\n\n## What would discharge it\nConstruct the weak-mixing rotation on the photon and Z words. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14062 §3c. Epic qou-4iop, milestone qou-htfv.\n\n2026-12-13 (gauge self-coupling thread, #14090): waits on the Z vertex word (qou-faa1). Found: WWZ vanishes for a single-pair Z; the chirality sandwich gives a nonzero one. For 4b84: V is not parallel to the s0 Cartan, which looks like gamma-Z mixing; not computed further."
+  "dcterms:description": "## Gap\nsin^2 theta_W is a number, not a mixing rotation of vertex objects.\n\n## Lean class / file\nCore/ElectroweakBosonThresholdsAndWeinberg (number only)\n\n## What would discharge it\nConstruct the weak-mixing rotation on the photon and Z words. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14062 §3c. Epic qou-4iop, milestone qou-htfv.\n\n2026-12-13 (gauge self-coupling thread, #14090): waits on the Z vertex word (qou-faa1). Found: WWZ vanishes for a single-pair Z; the chirality sandwich gives a nonzero one. For 4b84: V is not parallel to the s0 Cartan, which looks like gamma-Z mixing; not computed further.\n\n### Update (2026-12-16T11:50:42Z)\nClaimed by W4 claude/sm-weinberg-gim-gap-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3)."
 }

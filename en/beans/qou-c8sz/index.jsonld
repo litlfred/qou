@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-c8sz",
   "dcterms:title": "EPIC [Q-Drain-3]: §7c Generic-Ring Push, Hecke/Specht Foundations & Nakayama/Frobenius Algebra",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-11-23T20:55:46Z",
-  "dcterms:modified": "2026-12-03T14:00:00Z",
+  "dcterms:modified": "2026-12-16T11:10:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-5vkl/",
     "dcterms:identifier": "qou-5vkl",

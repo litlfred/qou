@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/4963e88493d326facef6c70e88d32f4f4fed25f4",
-  "sourceCommitSha": "4963e88493d326facef6c70e88d32f4f4fed25f4",
-  "sourceTree": "f5ed90f44f1e1135126482c2ccea3c9621a807d5",
-  "sourceCommitAt": "2026-12-16T03:24:39-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/93febe4b38c415848133715464939f9fa0886cde",
+  "sourceCommitSha": "93febe4b38c415848133715464939f9fa0886cde",
+  "sourceTree": "dde5611086ad0b6a678f7c8eb78e1de6a4329e2b",
+  "sourceCommitAt": "2026-12-16T07:15:05-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 202,
     "GraphTypology": 24,
-    "QaAttestation": 4409,
+    "QaAttestation": 4411,
     "Subgraph": 27,
     "Asset": 14,
     "Tool": 358
@@ -27563,6 +27563,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power (folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace-proof",
@@ -34346,6 +34355,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/geom-universality (folio/quantum-observable-universe/nuclear-interactions/geom-universality), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/geom-universality.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity (folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -45764,7 +45782,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30800,
+      "fileCount": 30812,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45962,7 +45980,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4409,
+      "fileCount": 4411,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {

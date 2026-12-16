@@ -45459,8 +45459,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/confinement_frobenius_reciprocity.lean",
-          "bytes": 4876,
-          "size": "4.8 KB"
+          "bytes": 5041,
+          "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Confinement/confinement_operator_selection.lean",
@@ -51164,7 +51164,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/A3PrecisionOrderSeparation.lean",
-          "bytes": 2325,
+          "bytes": 2315,
           "size": "2.3 KB"
         },
         {
@@ -51229,7 +51229,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/AggregatorFamilyExclusions.lean",
-          "bytes": 6644,
+          "bytes": 6624,
           "size": "6.5 KB"
         },
         {
@@ -51744,13 +51744,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BindingClassicalKernel.lean",
-          "bytes": 4670,
-          "size": "4.6 KB"
+          "bytes": 4766,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BindingEigenfunctionTwoTier.lean",
-          "bytes": 7216,
-          "size": "7.0 KB"
+          "bytes": 7458,
+          "size": "7.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BindingGenfunQDifference.lean",
@@ -51839,8 +51839,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BlochRigidity/LinearSections.lean",
-          "bytes": 1165,
-          "size": "1.1 KB"
+          "bytes": 1185,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BlochRigidity/ReebPlane.lean",
@@ -51869,8 +51869,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BodyOrderRecurrenceDepth.lean",
-          "bytes": 9729,
-          "size": "9.5 KB"
+          "bytes": 9924,
+          "size": "9.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/BondArcTheorems.lean",
@@ -52224,8 +52224,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/CentreAveraging.lean",
-          "bytes": 5917,
-          "size": "5.8 KB"
+          "bytes": 6264,
+          "size": "6.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/CentreAveragingRing.lean",
@@ -52549,8 +52549,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DeckRealityEquivariance.lean",
-          "bytes": 4144,
-          "size": "4.0 KB"
+          "bytes": 4564,
+          "size": "4.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DeficitRecursionReduction.lean",
@@ -52564,8 +52564,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DeltaLambdaMirrorTransport.lean",
-          "bytes": 6832,
-          "size": "6.7 KB"
+          "bytes": 7912,
+          "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/DeltaLambdaRStarOrderBounds.lean",
@@ -53024,7 +53024,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/GaugeGroupThreeScale.lean",
-          "bytes": 7327,
+          "bytes": 7414,
           "size": "7.2 KB"
         },
         {
@@ -53224,8 +53224,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/InvariantFormTransport.lean",
-          "bytes": 3327,
-          "size": "3.2 KB"
+          "bytes": 3452,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/InvariantsBeyondMassTrace.lean",
@@ -53329,8 +53329,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LPActiveSetDimension.lean",
-          "bytes": 5662,
-          "size": "5.5 KB"
+          "bytes": 5757,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LabelledMassTrace.lean",
@@ -53549,8 +53549,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CentreChartVsTrace.lean",
-          "bytes": 6554,
-          "size": "6.4 KB"
+          "bytes": 8655,
+          "size": "8.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MTower/CentreTraceChart.lean",
@@ -54124,7 +54124,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MoebiusThreePointRigidity.lean",
-          "bytes": 9308,
+          "bytes": 9345,
           "size": "9.1 KB"
         },
         {
@@ -54264,8 +54264,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/NeutronSectorQTraceConstant.lean",
-          "bytes": 3908,
-          "size": "3.8 KB"
+          "bytes": 4368,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/NonAbelianLatticeStokes.lean",
@@ -54284,8 +54284,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/NormalisedStateScaleFree.lean",
-          "bytes": 2809,
-          "size": "2.7 KB"
+          "bytes": 2825,
+          "size": "2.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/NuclearGroebnerReduction.lean",
@@ -54664,8 +54664,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/PnBetweennessBlocksSignMixed.lean",
-          "bytes": 6387,
-          "size": "6.2 KB"
+          "bytes": 6782,
+          "size": "6.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/PnInterfaceBarStructure.lean",
@@ -54724,13 +54724,13 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ProtonReebKZWeight.lean",
-          "bytes": 7197,
-          "size": "7.0 KB"
+          "bytes": 7645,
+          "size": "7.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ProtonTwelveOrigin.lean",
-          "bytes": 8645,
-          "size": "8.4 KB"
+          "bytes": 8728,
+          "size": "8.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/ProtonTwoTwelveCounts.lean",
@@ -55239,7 +55239,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/TetrahedronDimerPacking.lean",
-          "bytes": 6343,
+          "bytes": 6299,
           "size": "6.2 KB"
         },
         {
@@ -55354,7 +55354,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/TrivialBlockWrithe.lean",
-          "bytes": 5869,
+          "bytes": 5813,
           "size": "5.7 KB"
         },
         {
@@ -60874,8 +60874,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutralVLineSearch.lean",
-          "bytes": 7680,
-          "size": "7.5 KB"
+          "bytes": 7617,
+          "size": "7.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutrinoUnknotSweedlerLift.lean",
@@ -61309,7 +61309,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/StokesMatrixDescent.lean",
-          "bytes": 4886,
+          "bytes": 4962,
           "size": "4.8 KB"
         },
         {
@@ -80384,7 +80384,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/TwistedFrobeniusHopf/frobenius_antipode_unifies.lean",
-          "bytes": 7158,
+          "bytes": 7164,
           "size": "7.0 KB"
         },
         {
@@ -92489,7 +92489,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-neutron-tower-closure.jsonld",
-          "bytes": 1042,
+          "bytes": 1044,
           "size": "1.0 KB"
         },
         {
@@ -92499,13 +92499,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-neutron-tower-closure.ts",
-          "bytes": 545,
-          "size": "545 B"
+          "bytes": 547,
+          "size": "547 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower-interpretation.jsonld",
-          "bytes": 1007,
-          "size": "1007 B"
+          "bytes": 1009,
+          "size": "1009 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower-interpretation.md",
@@ -92514,23 +92514,23 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower-interpretation.ts",
-          "bytes": 444,
-          "size": "444 B"
+          "bytes": 446,
+          "size": "446 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.jsonld",
-          "bytes": 1161,
+          "bytes": 1171,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.md",
-          "bytes": 801,
-          "size": "801 B"
+          "bytes": 1040,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.ts",
-          "bytes": 1944,
-          "size": "1.9 KB"
+          "bytes": 2468,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/frobenius-cocasimir-refuted-deuteron.jsonld",
@@ -93331,6 +93331,36 @@
           "path": "quantum-observable-universe/mass-theory/gs-spectral-sum-finite.ts",
           "bytes": 911,
           "size": "911 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power-proof.jsonld",
+          "bytes": 764,
+          "size": "764 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power-proof.md",
+          "bytes": 1710,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power-proof.ts",
+          "bytes": 404,
+          "size": "404 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power.jsonld",
+          "bytes": 1029,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power.md",
+          "bytes": 994,
+          "size": "994 B"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power.ts",
+          "bytes": 1238,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/h3-frobenius-casimir-markov-trace-proof.jsonld",
@@ -95159,7 +95189,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/kl-bar-hecke-anti-involution.ts",
-          "bytes": 1399,
+          "bytes": 1400,
           "size": "1.4 KB"
         },
         {
@@ -95179,7 +95209,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing.jsonld",
-          "bytes": 1302,
+          "bytes": 1303,
           "size": "1.3 KB"
         },
         {
@@ -95189,7 +95219,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing.ts",
-          "bytes": 2525,
+          "bytes": 2526,
           "size": "2.5 KB"
         },
         {
@@ -95604,18 +95634,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.jsonld",
-          "bytes": 1126,
+          "bytes": 1142,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.lean",
-          "bytes": 8617,
-          "size": "8.4 KB"
+          "bytes": 9815,
+          "size": "9.6 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.md",
-          "bytes": 1901,
-          "size": "1.9 KB"
+          "bytes": 1702,
+          "size": "1.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.qa.json",
@@ -95624,8 +95654,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.ts",
-          "bytes": 4374,
-          "size": "4.3 KB"
+          "bytes": 4846,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/lepton-mass-tower-canonical.jsonld",
@@ -96634,8 +96664,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-theory.ts",
-          "bytes": 61513,
-          "size": "60.1 KB"
+          "bytes": 61605,
+          "size": "60.2 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/mass-tower-coefficient-stratification-comparison.jsonld",
@@ -98174,7 +98204,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/per-braid-mass-tower.ts",
-          "bytes": 3224,
+          "bytes": 3225,
           "size": "3.1 KB"
         },
         {
@@ -101664,7 +101694,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-halves-structural-factor.lean",
-          "bytes": 9376,
+          "bytes": 9377,
           "size": "9.2 KB"
         },
         {
@@ -101674,7 +101704,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/three-halves-structural-factor.ts",
-          "bytes": 4149,
+          "bytes": 4151,
           "size": "4.1 KB"
         },
         {
@@ -106969,8 +106999,8 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 431753,
-          "size": "421.6 KB"
+          "bytes": 431403,
+          "size": "421.3 KB"
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.ts",
@@ -110599,33 +110629,33 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity-interpretation.jsonld",
-          "bytes": 1262,
+          "bytes": 1264,
           "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity-interpretation.md",
-          "bytes": 2570,
+          "bytes": 2583,
           "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity-interpretation.ts",
-          "bytes": 640,
-          "size": "640 B"
+          "bytes": 642,
+          "size": "642 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.jsonld",
-          "bytes": 1122,
+          "bytes": 1163,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.md",
-          "bytes": 2774,
-          "size": "2.7 KB"
+          "bytes": 2057,
+          "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.ts",
-          "bytes": 2529,
-          "size": "2.5 KB"
+          "bytes": 3081,
+          "size": "3.0 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-lp-dual.jsonld",
@@ -110969,7 +110999,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-selection-intro.md",
-          "bytes": 3966,
+          "bytes": 3967,
           "size": "3.9 KB"
         },
         {
@@ -110984,8 +111014,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-selection-lp-intro.md",
-          "bytes": 902,
-          "size": "902 B"
+          "bytes": 903,
+          "size": "903 B"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/confinement-selection-lp-intro.ts",
@@ -111961,6 +111991,36 @@
           "path": "quantum-observable-universe/nuclear-interactions/geom-universality.ts",
           "bytes": 1908,
           "size": "1.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity-proof.jsonld",
+          "bytes": 766,
+          "size": "766 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity-proof.md",
+          "bytes": 1205,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity-proof.ts",
+          "bytes": 412,
+          "size": "412 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity.jsonld",
+          "bytes": 1085,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity.md",
+          "bytes": 584,
+          "size": "584 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity.ts",
+          "bytes": 1401,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/gram-matrix-h3-symbolic-proof.jsonld",
@@ -113559,8 +113619,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 22875,
-          "size": "22.3 KB"
+          "bytes": 23005,
+          "size": "22.5 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
