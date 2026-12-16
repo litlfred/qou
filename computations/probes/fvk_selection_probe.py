@@ -759,7 +759,6 @@ def main() -> None:
                         "orthogonal, and the moment-blindness of the whole arc"),
         "auditOnly": "docs/audits/2026-08-01-fvk-selection-framing.md",
         "bean": "qou-f6sm",
-        "allPassed": True,
         "precisionMetadata": {"qd_dps": 400, "pin_qd_dps": 500,
                               "eigen_dps": 120, "continued_fraction_dps": 160,
                               "sw_monic_dps": 200},

@@ -21,6 +21,32 @@ no 7th ansatz proposed; this positions the per-braid kernel among the
 magnitude-side levers (z2bn/w5tg/thb7/PROBE-2) with a derive-or-refute signature.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -175,10 +201,10 @@ def main() -> int:
            "tower_net_over_target_spread": spread_t, "rows": rows,
            "edge_set_test": edge, "extensive_bulk": extensive}
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    p = WitnessBuilder.wrap_legacy(
+    p = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "delta-lambda-borromean-ascaling", out,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"\n  witness → {p.name}")
     return 0
 
