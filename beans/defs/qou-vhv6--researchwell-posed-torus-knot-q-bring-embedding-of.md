@@ -2,14 +2,14 @@
 # qou-vhv6
 $schema: bean/1.0.0
 title: 'Research(well-posed): torus-knot -> q-Bring embedding offset — track discriminant/branch-point roots of q-deformed color curve vs q, angle from zeta_5/zeta_3 equivariance'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-02T13:22:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 ---
 

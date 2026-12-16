@@ -2,7 +2,7 @@
 # qou-qneo
 $schema: bean/1.0.0
 title: 'GAP: m_s, m_c — (n,T₃) separates s/c; the mass needs the content→hyperbolic-braid map at H₃(q) (4-C)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:01Z
-updated_at: 2026-11-22T21:54:35Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 blocked_by:
     - qou-qpj9

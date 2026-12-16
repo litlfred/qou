@@ -2,7 +2,7 @@
 # qou-h0zz
 $schema: bean/1.0.0
 title: 'V6: braid words per chiral fermion -- the actual blocker for T(t)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-10T18:34:14Z
-updated_at: 2026-12-07T14:00:26Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 ---
 

@@ -2,7 +2,7 @@
 # qou-ha6c
 $schema: bean/1.0.0
 title: 'GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-mass
     - sm-26
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 blocked_by:
     - qou-bn8e

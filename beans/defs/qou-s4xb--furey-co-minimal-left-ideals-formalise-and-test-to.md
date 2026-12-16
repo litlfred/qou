@@ -2,11 +2,11 @@
 # qou-s4xb
 $schema: bean/1.0.0
 title: 'Furey C⊗O minimal left ideals: formalise and test tower flavour/chirality embedding'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T10:23:47Z
-updated_at: 2026-11-29T10:24:31Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 ---
 

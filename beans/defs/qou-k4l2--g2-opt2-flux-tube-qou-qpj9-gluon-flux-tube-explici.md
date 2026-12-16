@@ -2,14 +2,14 @@
 # qou-k4l2
 $schema: bean/1.0.0
 title: 'G2-opt2 (flux-tube qou-qpj9): gluon flux tube = explicit hyperbolic filling from the T(2,9) 3-colour-tube structure connecting q-bar,q.'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T20:19:13Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 ---
 

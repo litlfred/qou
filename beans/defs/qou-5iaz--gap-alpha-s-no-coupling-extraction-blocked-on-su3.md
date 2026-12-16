@@ -2,7 +2,7 @@
 # qou-5iaz
 $schema: bean/1.0.0
 title: 'GAP: alpha_s — no coupling extraction; blocked on SU(3) action (see qou-ni4b)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - sm-26
     - 8f-colour
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-12-13T12:28:26Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 blocked_by:
     - qou-ni4b

@@ -2,7 +2,7 @@
 # qou-d8de
 $schema: bean/1.0.0
 title: 'GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ'
-status: todo
+status: in-progress
 pr: 8200
 type: task
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - 8f-open
     - reorg-2026-10-04
 created_at: 2026-08-01T01:43:06Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 ---
 

@@ -2,7 +2,7 @@
 # qou-x4qm
 $schema: bean/1.0.0
 title: 'GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-12-11T15:30:00Z
+updated_at: 2026-12-16T21:53:29Z
 parent: qou-8lxd
 blocked_by:
     - qou-xtcl
