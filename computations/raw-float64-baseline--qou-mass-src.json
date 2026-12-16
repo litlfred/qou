@@ -2,17 +2,15 @@
   "note": "Witnesses known to carry raw float64, by count. The backlog is tolerated; it must only SHRINK. Regenerate ONLY when draining. Adding a file here to silence a failure defeats the gate \u2014 fix at the producer instead.",
   "enforced_rule": "AGENTS.md: NO-FLOAT64 means none may enter a witness.",
   "drain_owner": "whoever gated qou-mass/src \u2014 see the gate entry in scripts/precision-gates.sh",
-  "files_count": 1,
-  "fields_count": 276,
-  "files": {
-    "qou-mass/src/qou_mass/adjacent-vs-full-probe.witness.json": 276
-  },
+  "files_count": 0,
+  "fields_count": 0,
+  "files": {},
   "scriptFile": "witness_raw_float64_audit.py",
   "scriptHash": "c313e794515a",
   "scriptCommitSha": "01e7f19c09c9dce7c1ba78166feb7b98ef5ef1da",
-  "commitSha": "f55d2540d07f89b37bb5a2690e62441b89245029",
+  "commitSha": "2605f808bd14c24f3cb68721cc340f413ec8e91c",
   "engine": "python",
-  "computedAt": "2026-12-15T22:42:50.937106+00:00",
+  "computedAt": "2026-12-16T01:48:30.922352+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
