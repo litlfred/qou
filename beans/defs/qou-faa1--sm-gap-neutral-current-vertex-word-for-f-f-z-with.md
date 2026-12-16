@@ -2,14 +2,14 @@
 # qou-faa1
 $schema: bean/1.0.0
 title: 'SM gap: neutral-current vertex word for f f Z, with the vector/axial split'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:40Z
-updated_at: 2026-12-16T13:51:53Z
+updated_at: 2026-12-16T14:51:53Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -29,3 +29,4 @@ Construct the Z vertex word and its V/A decomposition from the weak triplet; pro
 
 ## Source
 PR 14062 §1a, §3a. Epic qou-4iop, milestone qou-htfv.
+- **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15194` (`1dc8769e51b`).

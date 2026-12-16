@@ -2,7 +2,7 @@
 # qou-ukqh
 $schema: bean/1.0.0
 title: 'GAP: categorical Higgs mechanism — Goldstone-eating linking, post-breaking Markov traces and the E_x·mu_0 scale are not derived (CategoricalHiggsMechanism has no instance)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - gap
     - 8f-ew
 created_at: 2026-09-03T09:08:31Z
-updated_at: 2026-12-04T16:30:00Z
+updated_at: 2026-12-16T14:51:53Z
 parent: qou-20sx
 ---
 
@@ -48,3 +48,4 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
 Still blocked on the lk inconsistency (CategoricalHiggsMechanism lk = 1 vs triplet T(2,4),T(2,6),T(2,8) lk 2,3,4) and the open Higgs-knot choice (4₁ vs T(2,8)). Needs a ruling before any instance.
+- **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15176` (`d6dcb984091`).

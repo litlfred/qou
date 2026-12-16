@@ -2,13 +2,13 @@
 # qou-gp0a
 $schema: bean/1.0.0
 title: 'SM gap (named choice N43): derive or justify "spin-orbit radial normalisation class"'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:56Z
-updated_at: 2026-12-16T13:51:53Z
+updated_at: 2026-12-16T14:51:53Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,4 @@ unowned
 
 ## Source
 PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
+- **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15185` (`8a915ac474a`).

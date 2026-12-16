@@ -2,13 +2,13 @@
 # qou-hkm8
 $schema: bean/1.0.0
 title: 'SM gap: electron-vertex tower-stability criterion C2 (g = 2 stable) (N-table F12)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:50Z
-updated_at: 2026-12-16T13:51:53Z
+updated_at: 2026-12-16T14:51:53Z
 parent: qou-4iop
 ---
 
@@ -35,3 +35,4 @@ Owner tapped "Add N54 after 14046 merges" (card cmsg_011bkBLBMGfXd4kzKFRJBWKuXWj
 
 ## 2026-12-13 12:53Z — number is N62
 The register thread allocated N62 (N55–N58 to PR #14089, N59–N61 to PR #14095). Use N62, not N55.
+- **Closed 2026-12-16T14:51:53Z:** Rebase-merged on `main` via PR `#15185` (`8a915ac474a`).
