@@ -175,6 +175,7 @@ def main() -> int:
         "listed in descending lexicographic partition order; the pairing is "
         "verified by tr(1) = Σ dim_λ y_λ = 1 before rewriting."
     )
+    doc["q0Anchor"] = "muon"
     doc["markov_convention"] = "D"
     doc["markov_parameter_symbolic"] = "q**3/(q**2 + 1)"
     doc["scriptFile"] = f"computations/{Path(__file__).name}"
