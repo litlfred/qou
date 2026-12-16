@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T16:19:27.210528+00:00",
-  "commitSha": "fc0460c77e425346f2aea81634dd2af4bbdcd6b1",
+  "computedAt": "2026-12-16T16:23:34.233050+00:00",
+  "commitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
   "assertions": [
     {
       "name": "n52_hbar_omega_cancellation_and_sixth_power_pairing_ratio_law",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 170,
+  "durationMs": 218,
   "computation": "ntable-ln-bring-bloch-borromean",
   "scriptFile": "ntable_ln_bring_bloch_borromean_probe.py",
   "scriptHash": "cfda533dddf1",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "1a2e31493d04121dc68d84e5527fb6210a285023",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
