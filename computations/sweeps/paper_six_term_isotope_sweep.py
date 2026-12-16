@@ -77,6 +77,9 @@ import numpy as np  # noqa: F401  (kept for downstream consumers)
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder, load_and_hash_upstream  # noqa: E402
 from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
 from hecke_core import (  # noqa: E402
@@ -84,7 +87,6 @@ from hecke_core import (  # noqa: E402
     Phi_q,
 )
 from experimental_constants import Q_NEUTRON_MEV, M_E_MEV  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
 
 HERE = Path(__file__).parent
 
@@ -102,7 +104,7 @@ HERE = Path(__file__).parent
 # were honestly float64. That is the blind spot never_raises_dps_audit.py exists
 # for (bean qou-j6gb). Idempotent, and at module scope so it also covers the
 # `mp.mpf(str(...))` constants immediately below.
-set_compute_dps()
+set_compute_dps(85)
 
 Q0 = Q_MP
 # `z_mark`, `h_val` are float64 in `hecke_core` (see `q_parameter.py`).
@@ -1063,7 +1065,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
         if iso in DEFERRED_INTRACTABLE_ATOMS:
             rows.append({
                 "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                "M_codata": M_codata,
+                "M_codata": M_codata_str,
                 "deferred": True,
                 "deferral_reason": (
                     f"Canonical |tr_M({iso})| at H_{(Z+N)*3} is intractable"
@@ -1124,7 +1126,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
                     upstream_coverage_hint = after.split(".", 1)[0].strip()
                 rows.append({
                     "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                    "M_codata": M_codata,
+                    "M_codata": M_codata_str,
                     "deferred": True,
                     "deferred_mode": tower_mode,
                     "upstream_witness": upstream_witness,
@@ -1146,7 +1148,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
             elif isinstance(exc, (ValueError, IndexError)):
                 error_kind = "compute_failure"
             rows.append({"isotope": iso, "Z": Z, "N": N, "A": Z + N,
-                         "M_codata": M_codata,
+                         "M_codata": M_codata_str,
                          "error": err_msg,
                          "error_kind": error_kind})
             if verbose:
@@ -1170,7 +1172,7 @@ def run_sweep_for_mode(tower_mode: str, isotopes: list, *, verbose: bool = True,
         # this sweep exists to report, and the L1 target is 1e-15.
         rows.append({
             "isotope": iso, "Z": Z, "N": N, "A": Z + N,
-            "M_codata": M_codata, "M_predicted": M_pred,
+            "M_codata": M_codata_str, "M_predicted": M_pred,
             "err_pct": err_pct,
             **terms,
         })
@@ -1475,7 +1477,7 @@ if __name__ == "__main__":
     # model. `mp.mpf("939.565")` is the decimal. The values are otherwise
     # unchanged: same digits, lifted losslessly instead of through f64.
     ISOTOPES = [
-        ("p",   1, 0, False,  str(M_P_MEV_VALIDATION)),
+        ("p",   1, 0, False,  fmt_datum(M_P_MEV_VALIDATION, 11)),
         ("n",   0, 1, False,  "939.565"),
         ("D",   1, 1, True,  "1876.124"),
         ("T",   1, 2, True,  "2809.432"),

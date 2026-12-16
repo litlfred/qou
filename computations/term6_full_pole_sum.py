@@ -85,7 +85,8 @@ import math
 import mpmath
 import sympy as sp
 
-from _precision import json_safe_float, set_compute_dps, fmt  # noqa: E402
+from _precision import json_safe_float, set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 
 
 def _json_safe(o):
@@ -102,8 +103,7 @@ def _json_safe(o):
     return o
 
 from experimental_constants import M_E_MEV
-from q_parameter import Q as Q_0
-from q_parameter import Q_50_DIGIT_STR as Q_0_STR
+from q_parameter import Q_MP
 from witness_base import WitnessBuilder
 from witness_polynomial import expose_polynomial
 
@@ -147,9 +147,7 @@ def _higher_order_q_residue_via_sqrt_sub(
     """
     integrand_sym = 2 * u_sym * (p_in_u / denom_in_u)
     f_lam = sp.lambdify(u_sym, integrand_sym, modules='mpmath')
-    saved_dps = mpmath.mp.dps
-    mpmath.mp.dps = max(saved_dps, 100)
-    try:
+    with mpmath.workdps(max(mpmath.mp.dps, 100)):
         zeta_mp = mpmath.mpc(complex(sp.N(zeta, 60)))
         u0 = mpmath.sqrt(zeta_mp)
         r = mpmath.mpf(str(radius))
@@ -160,8 +158,6 @@ def _higher_order_q_residue_via_sqrt_sub(
             u_pt = u0 + r * e_i_theta
             total += f_lam(u_pt) * e_i_theta
         return total * r / n_samples
-    finally:
-        mpmath.mp.dps = saved_dps
 
 
 def cyclotomic_residue(tr_M_expr, zeta, n: int):
@@ -368,7 +364,7 @@ def evaluate_atom_term6(atom_label: str, atom_data: dict, n_max: int = 6):
     #
     # Now: full-precision q_0 from `Q_50_DIGIT_STR`, Horner over the exact
     # polynomial coefficients at `mp.dps`, `fmt` on output.
-    q0_mpf = mpmath.mp.mpf(Q_0_STR)
+    q0_mpf = Q_MP
     u_0_mpf = mpmath.sqrt(q0_mpf)
     _p_val = _eval_poly_mpf(p_in_u, u, u_0_mpf)
     _d_val = _eval_poly_mpf(denom_in_u, u, u_0_mpf)
@@ -381,7 +377,7 @@ def evaluate_atom_term6(atom_label: str, atom_data: dict, n_max: int = 6):
 
     # Compute Term-6 sum
     total, per_n = mittag_leffler_term6(
-        tr_M_expr, Q_0, n_max=n_max,
+        tr_M_expr, float(Q_MP), n_max=n_max,
         sqrt_sub_fallback=(p_in_u, denom_in_u, u),
     )
     # Higher-order poles still flagged (and zeroed) only when the
@@ -413,7 +409,7 @@ def evaluate_atom_term6(atom_label: str, atom_data: dict, n_max: int = 6):
     else:
         status = "complete-simple-poles-only"
     print(f"    Term-6 Mittag-Leffler total (n≤{n_max}) = {total:.6e}")
-    print(f"    in MeV: {total * M_E_MEV:.6e}")
+    print(f"    in MeV: {float(total * M_E_MEV):.6e}")
     print(f"    status: {status}")
     for n_data in per_n:
         n = n_data["n"]
@@ -425,7 +421,7 @@ def evaluate_atom_term6(atom_label: str, atom_data: dict, n_max: int = 6):
     # None when there is no finite value to report — a divergent sum is not a
     # number in MeV, and `inf` there read like one.
     term6_value = (None if (higher_order_unresolved or not total_finite)
-                   else total * M_E_MEV)
+                   else fmt(mpmath.mp.mpf(str(total)) * M_E_MEV))
     # Expose tr_M(T_w, q) symbolically so downstream consumers can
     # re-evaluate at any q without re-running the script.
     try:
@@ -460,11 +456,11 @@ def main():
     # `_precision` does not raise mp.dps on import; without this the mpf
     # evaluation below runs at mpmath's default 15 and `fmt` pads a
     # float64-grade value out to full width (bean `qou-bm4i`).
-    set_compute_dps()
+    set_compute_dps(85)
     print("=" * 78)
     print("Term 6 — Mittag-Leffler full pole sum")
     print("=" * 78)
-    print(f"q_0 = {Q_0}")
+    print(f"q_0 = {mpmath.nstr(Q_MP, 17)}")
     print(f"m_e = {M_E_MEV} MeV")
     print()
 
@@ -492,7 +488,7 @@ def main():
         if r['term6_in_MeV'] is None:
             print(f"  {r['atom']:<25} Term-6 = INCOMPLETE ({r['status']})")
         else:
-            print(f"  {r['atom']:<25} Term-6 = {r['term6_in_MeV']:+.6f} MeV ({r['status']})")
+            print(f"  {r['atom']:<25} Term-6 = {float(mpmath.mp.mpf(r['term6_in_MeV'])):+.6f} MeV ({r['status']})")
     print()
     print("NOTE: upstream Habiro witness now has proton, neutron, deuteron.")
     print("To assess Term 6 for T, ³He, ⁴He, ⁶Li–¹⁶O (the A≥5 atoms")
@@ -526,8 +522,8 @@ def main():
         # round-trips bit-exactly. Non-finite values become markers rather than
         # bare JSON tokens — the deuteron's divergent sum is the one that
         # matters and it is a RESULT, not a failure.
-        .add_parameter("q_0", _json_safe(Q_0))
-        .add_parameter("m_e_MeV", _json_safe(M_E_MEV))
+        .add_parameter("q_0", fmt(Q_MP))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_max_cutoff", n_max)
         .add_data("atoms", _json_safe(out_atoms))
         .add_caveat(
