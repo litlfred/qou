@@ -2,13 +2,13 @@
 # qou-mp3m
 $schema: bean/1.0.0
 title: 'R3: prove (1)↔(3) Jones = Potts/Temperley-Lieb partition function (state-sum = vertex-model Z)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-12-16T15:14:18Z
+updated_at: 2026-12-16T16:29:01Z
 parent: qou-0cyu
 ---
 
@@ -27,3 +27,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ## 2026-12-15 — vertex model = Markov trace (issue #14663, branch claude/state-sum-markov-trace-c0sy35)
 `BraidKnotOctonion/StateSumMarkovTrace.lean`, sorry-free, axioms propext/Classical.choice/Quot.sound. `levelMat_sl2Model`: each letter's sl2 vertex-model level matrix is its R-matrix transport (relabel true->0, false->1). `value_sl2Model_braidClosure`: value(closure l) = q^{-(m+1)} Tr(diag(1,q^2)^{(m+1)} hol l). `massClass_eq_value_braidClosure`: the Markov-trace invariant of the braid class = vertex-model partition function of the closure, explicit scalars. This is the (1)<->(3) state-sum = vertex-model Z identity. Still open: the Potts reading (Baxter duality TL transfer matrix <-> Q-state Potts); TL state-sum form of the trace side already exists (`massClass_wordBraid_eq_tlStateSum`).
+
+
+- Closed via PR #14678 (`[CommRing R]` state-sum Markov trace equivalence) merged onto `origin/main @ c5b40b6d07e` (2026-12-16T16:29:01Z).
