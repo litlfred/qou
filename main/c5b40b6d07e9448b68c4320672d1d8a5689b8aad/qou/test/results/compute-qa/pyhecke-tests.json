@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "pyhecke-tests",
+  "node": "Task_LpDual",
+  "title": "Unit tests \u2014 provenance, the rescue, and every backend site",
+  "verdict": "fail",
+  "reason": "gate exited 2",
+  "mode": "strict",
+  "exit_codes": [
+    2
+  ],
+  "seconds": 1.9,
+  "output_sha256": "eebe8512d7352352291936693310d89e66c0489a64dab29634b47e979ec9440f",
+  "output_head": "\n==================================== ERRORS ====================================\n_____________ ERROR collecting tests/test_atom_volumes_fastpath.py _____________\ntools/pyhecke/tests/test_atom_volumes_fastpath.py:6: in <module>\n    from pyhecke import atom\n<frozen importlib._bootstrap>:1412: in _handle_fromlist\n    ???\ntools/pyhecke/python/pyhecke/__init__.py:122: in __getattr__\n    module = _importlib.import_module(f\"{__name__}.{name}\")\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n/Users/litlfred/miniforge3/lib/python3.13/importlib/__init__.py:88: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntools/pyhecke/python/pyhecke/atom.py:53: in <module>",
+  "counts": {
+    "fail": 1
+  }
+}

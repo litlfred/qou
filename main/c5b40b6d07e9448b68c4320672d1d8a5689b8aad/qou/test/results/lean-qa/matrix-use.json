@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "matrix-use",
+  "title": "Lean Matrix use only shrinks (restate over Module.End; see skills/local/matrix-to-end.md)",
+  "mode": "strict",
+  "because": "owner 2026-12-12: \"change all lean Matrix uses to End() uses where possible\", \"do properly, systematically; part of general strangulation guidance\"",
+  "command": "python3 scripts/matrix-use-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 18.2,
+  "output_sha256": "b4d945cfc2341b751b69af8b2c1900394a3d2f9c3c690487a345b9f68b9d54be",
+  "output_head": "NEW  lean/BraidKnotOctonion/StateSumMarkovTrace.lean  type: 0 -> 13  (restate over Module.End, see skills/local/matrix-to-end.md)\nmatrix uses: 35050 in 1329 files (baseline 35037 in 1328); new/grew 1, shrank 0",
+  "counts": {
+    "fail": 1
+  }
+}

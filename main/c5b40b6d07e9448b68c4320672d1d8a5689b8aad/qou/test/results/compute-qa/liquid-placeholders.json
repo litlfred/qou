@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "liquid-placeholders",
+  "node": "Task_Staleness",
+  "title": "Computed-value placeholders are well formed and resolve",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "seconds": 2.7,
+  "output_sha256": "a106dbea811d7dbda1029b724d3ad25bf4e484ebc54c12ec6035d7a4cb916c46",
+  "output_head": "SELFTEST PASS liquid-placeholders (10 cases)\nPASS liquid-placeholders: 0 malformed, 531 computation reference(s) resolve",
+  "counts": {
+    "pass": 1
+  }
+}

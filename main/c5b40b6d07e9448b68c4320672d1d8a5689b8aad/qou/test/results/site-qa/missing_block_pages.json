@@ -1,0 +1,38 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "6aa9e79b2c9ee67ac3a3079de68900cdc61782ef",
+  "written_at": "2026-12-16T17:20:16Z",
+  "count": 2,
+  "baseline": 1,
+  "state": "worse",
+  "counts": {
+    "warn": 2
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/sim-torus-at-q/",
+          "detail": "no page for folio/quantum-observable-universe/brings-surface/torus-at-q-sim.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "warn",
+      "findings": [
+        "rose 1 -> 2 (warn-only)"
+      ]
+    }
+  }
+}

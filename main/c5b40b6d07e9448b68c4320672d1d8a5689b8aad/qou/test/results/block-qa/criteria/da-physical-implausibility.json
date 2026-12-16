@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-physical-implausibility",
+ "family": "other",
+ "commit": "c5b40b6d07e9448b68c4320672d1d8a5689b8aad",
+ "counts": {
+  "pass": 178,
+  "warn": 3,
+  "fail": 1,
+  "unknown": 2432
+ },
+ "stale": 2432,
+ "by_reviewer": {
+  "agent:unknown": 2432,
+  "agent:pass": 178,
+  "agent:warn": 3,
+  "agent:n/a": 2,
+  "agent:fail": 1
+ }
+}

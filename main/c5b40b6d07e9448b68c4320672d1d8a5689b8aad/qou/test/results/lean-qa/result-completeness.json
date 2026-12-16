@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "result-completeness",
+  "title": "Every result is proved here (statement + narrative proof + resolving Lean, agreeing per its QA report), a tracked conjecture, or provedIn an external paper",
+  "mode": "strict",
+  "because": "owner 2026-12-07: \"commit check that a results schema has all of the narrative statement, the narrative proof and a lean proof and that they are consistent\"; issue #13032",
+  "command": "python3 scripts/result-completeness-ratchet.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 6.3,
+  "output_sha256": "7a69b414c126b5a208b048afdf9e18b31e84a1f9f8128fabb87ca648b83c076b",
+  "output_head": "NEW folio/quantum-observable-universe/mass-theory/gluing-certification-mechanical-reach.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/gluing-equations-do-not-detect-hyperbolicity.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-surreals/grothendieck-period-proton-pin-bridge.ts agreement:stale\nNEW folio/quantum-observable-universe/braids-and-knots/hoefsmit-ew-cell-content.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-surreals/homogeneous-lawvere-eudoxus-surreal-cuts.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/huygens-abel-catalan-period-bridge.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-surreals/hyperreal-limit-transfer.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/ideal-tetrahedron-law-of-sines.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/kummer-bloch-wigner-identity.ts agreement:stale\nNEW folio/quantum-observable-universe/nuclear-interactions/parity-regime-selection.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/rivin-concavity-one-tetrahedron.ts agreement:stale\nNEW folio/quantum-observable-universe/appendix-surreals/staged-surreal-lawvere-cuts.ts agreement:stale\nNEW folio/quantum-observable-universe/mass-theory/state-integral-residue-holomorphic-blocks.ts agreement:stale\n116 result block(s) are not complete and consistent. Each must be (a) statement + narrative proof + resolving lean.ref with a current agreeing QA verdict, (b) a conjecture with a bean / tracking[] or a citation, or (c) provedIn an external paper. Skill: skills/local/result-completeness.md",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-wired",
+  "node": "Task_LpDual",
+  "title": "Content-wired LP/SDP witnesses must report their duals",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 1.8,
+  "output_sha256": "5f911e81f778f1e2fda0dea12e93d4f5e03143903067846d8b4985d72ced4573",
+  "output_head": "Scanned 4548 witness files; 26 flagged as LP/SDP/operator-selection.\nWired LP/SDP flagged subset: 0 (from 223 total wired witnesses).\n\n\u2139 6 flagged witness(es) record no backend at all \u2014 produced before the field existed. Reported, not failed: the gate ratchets on NEW float64 solves.\n\nOK \u2014 all 0 flagged wired witnesses include LP dual.",
+  "counts": {
+    "pass": 1
+  }
+}

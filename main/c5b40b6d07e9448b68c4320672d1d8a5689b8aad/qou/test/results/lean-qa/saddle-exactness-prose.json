@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "saddle-exactness-prose",
+  "title": "Saddle locations in exact form: paper prose and compute (census ratchet)",
+  "mode": "warn",
+  "because": "milestone qou-sdx0",
+  "command": "python3 scripts/saddle-exactness-audit.py --check --scope paper,compute",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 3.5,
+  "output_sha256": "8201af767731c7466e5eb69afa3ef46a896d4fdab92e63df28b8d5dfc283a1a4",
+  "output_head": "[paper] drained: folio/quantum-observable-universe/mass-theory/q-beta-c3-continuum-geometry.ts  (1 -> 0); --rebaseline to lock in\n[paper] saddle-exactness gate RED: a saddle location in a non-exact form.\n  Give the closed form (or the Z-polynomial and a root selector) and prove the\n  critical equation there, or exclude the marker WITH a reason in\n  scripts/saddle-exactness-exclusions.json. Milestone qou-sdx0.\n  NEW   folio/quantum-observable-universe/observations/miyazawa-mec-twostage-mb-and-cat6-pion-scales-comparison.md  | 7 paper:numeric: - the sub-saddle ${}^1S_0$ virtual-state scattering length is $a_s \\approx -22.5244\\;\\math\n[compute] drained: computations/qbeta/qbeta_ohtsuki_kappa_vs_ck_direct_comparison.py  (2 -> 1); --rebaseline to lock in\n[compute] saddle-exactness gate RED: a saddle location in a non-exact form.\n  Give the closed form (or the Z-polynomial and a root selector) and prove the\n  critical equation there, or exclude the marker WITH a reason in\n  scripts/saddle-exactness-exclusions.json. Milestone qou-sdx0.\n  NEW   computations/exact_algebraic.py  | 6 compute:rootfinder: (``mp.findroot``, ``mp.polyroots``, ``np.roots``, ``sp.nsolve``) wherever the\n  NEW   computations/probes/qbeta_5two_legacy_provenance_narrowing_probe.py  | 68 compute:rootfinder: rts = mp.polyroots([1, -2, 3, -1], maxsteps=400, extraprec=400)\n  NEW   computations/qbeta/qbeta_c3_swing_selfdual_pole_vs_ladder_probe.py  | 109 compute:rootfinder: qstar = mp.findroot(S, (qp + qm) / 2)",
+  "counts": {
+    "warn": 1
+  }
+}

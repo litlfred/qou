@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-declared-producer",
+  "node": "Task_Staleness",
+  "title": "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+  "verdict": "fail",
+  "reason": "gate exited 1",
+  "mode": "strict",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 1.8,
+  "output_sha256": "ee739297c3849ea82060a0a7893528caac2710c83d3950eb8abf4eb31a00b6c9",
+  "output_head": "NEW computations/figures/torus_at_q/torus_at_q_snapshot.py  undeclared-q0-anchor\nq0-declared: 1625 undeclared, baseline 1624, 1 new, 0 drained\nDeclare each NEW producer: list its stem under physical_proton / ideal_muon in computations/q0_anchor_manifest.json (from the evidence of its witness), or stamp q0Anchor in its save(). Never grow the baseline. Bean qou-po7i.",
+  "counts": {
+    "fail": 1
+  }
+}

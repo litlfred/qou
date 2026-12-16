@@ -1,0 +1,30 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "hydration",
+  "subject": {
+    "kind": "site",
+    "id": "Pages that do not finish loading in a browser"
+  },
+  "ghPages": "6aa9e79b2c9ee67ac3a3079de68900cdc61782ef",
+  "written_at": "2026-12-16T17:20:16Z",
+  "count": null,
+  "baseline": 1,
+  "state": "unknown",
+  "counts": {
+    "unknown": 1
+  },
+  "criteria": {
+    "hydration": {
+      "result": "unknown",
+      "findings": []
+    },
+    "ratchet": {
+      "result": "unknown",
+      "findings": [
+        "node or Playwright is not installed where this ran, so no page was opened: unknown, not 0"
+      ]
+    }
+  },
+  "pagesOpened": 0
+}

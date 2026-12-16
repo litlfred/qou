@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-ai-slop",
+ "family": "one-voice",
+ "commit": "c5b40b6d07e9448b68c4320672d1d8a5689b8aad",
+ "counts": {
+  "pass": 2648,
+  "warn": 5
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 2648,
+  "agent:warn": 5
+ }
+}

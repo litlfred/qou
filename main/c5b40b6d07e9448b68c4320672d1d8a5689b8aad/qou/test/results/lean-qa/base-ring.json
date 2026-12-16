@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 17.4,
+  "output_sha256": "bb77ad989e24be7337b2457aeb8b5ff1aa3b1f80913937cb67accb0ba7404e41",
+  "output_head": "STALE MathlibExt/LinkDiagramSl2.lean  field-class: 1 -> 0  (run --shrink)\nSTALE MathlibExt/LinkDiagramSl2.lean  field-tactic: 4 -> 0  (run --shrink)\nalgebraic side: 1411 files (baseline 1127, field-bound exceptions 292); totals {'field-class': 2656, 'field-tactic': 2611}; grew 0, stale 2",
+  "counts": {
+    "fail": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 21.6,
+  "output_sha256": "6ccdc2fc11c85cb7615ca410fa0893a61e5c6f38555fa8c3acc32f17fca1276e",
+  "output_head": "DRAINED  QOU/Nuclear/FiveTwoCutAvoidance.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/Nuclear/GreedyLadderTermination.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/MonodromyTraceInvariance.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/Nuclear/NFCounitGapOrder.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/PhaseBlockResolution.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/PhaseFailsLogFunctionalEquation.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/QBesselBarCovariance.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean  stage: 4 -> 0  (run --shrink)\nDRAINED  QOU/Nuclear/SubstratePeriodsIndependent.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/Observations/CrossingEnergyBarSplit.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/Probes/FoldDilation.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/StandardModel/NeutralVLineSearch.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/StandardModel/StokesMatrixDescent.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=768 T1=14 T2=1867 T3=269 T4=1139 T5=3708; zone violations 0, new 0, grew 0, drained 67",
+  "counts": {
+    "pass": 1
+  }
+}
