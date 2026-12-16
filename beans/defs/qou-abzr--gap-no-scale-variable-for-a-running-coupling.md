@@ -2,11 +2,11 @@
 # qou-abzr
 $schema: bean/1.0.0
 title: 'GAP: no scale variable for a running coupling'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-22T16:16:13Z
-updated_at: 2026-11-29T10:24:39Z
+updated_at: 2026-12-16T16:51:13Z
 parent: qou-8lxd
 blocking:
     - qou-5iaz

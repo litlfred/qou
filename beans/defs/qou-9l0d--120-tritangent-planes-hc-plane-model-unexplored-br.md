@@ -2,14 +2,14 @@
 # qou-9l0d
 $schema: bean/1.0.0
 title: 120 tritangent planes + HC plane model — unexplored Bring structures from Braden-DH 2024
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-04T17:32:49Z
-updated_at: 2026-11-24T03:25:24Z
+updated_at: 2026-12-16T16:51:13Z
 parent: qou-8lxd
 ---
 

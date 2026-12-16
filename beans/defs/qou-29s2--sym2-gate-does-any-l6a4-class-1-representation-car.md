@@ -2,14 +2,14 @@
 # qou-29s2
 $schema: bean/1.0.0
 title: 'Sym2 gate: does any L6a4 class-1 representation carry the flavour triple'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-09-06T03:41:36Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T16:51:13Z
 parent: qou-8lxd
 ---
 
