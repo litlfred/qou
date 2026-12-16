@@ -25,6 +25,7 @@ export default definition({
     "prop:meson-scale-independence",
     "thm:markov-trace-ring-level",
     "def:categorical-action",
+    "rem:cal2-higgs-knot-coupling",
   ],
   cites: [
     "jones1985",
