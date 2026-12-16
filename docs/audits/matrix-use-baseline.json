@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33120,
+  "type": 33101,
   "literal": 1953
  },
  "files": {
@@ -136,9 +136,6 @@
   },
   "lean/BraidKnotOctonion/CoCasimirTau0NotDescend.lean": {
    "type": 1
-  },
-  "lean/BraidKnotOctonion/ColoredJonesRecurrence.lean": {
-   "type": 6
   },
   "lean/BraidKnotOctonion/ColourCubicDiscriminantValues.lean": {
    "type": 10,
@@ -3071,9 +3068,6 @@
    "type": 9,
    "literal": 4
   },
-  "lean/QOU/Nuclear/PhaseBlockResolution.lean": {
-   "type": 3
-  },
   "lean/QOU/Nuclear/PhotonVertexEigenphase.lean": {
    "type": 40
   },
@@ -3596,9 +3590,6 @@
   },
   "lean/QOU/Transcendental/BraidsAndKnots/KZIntertwine.lean": {
    "type": 47
-  },
-  "lean/QOU/Transcendental/BraidsAndKnots/YoungDiagramKernelA2MomentSkeleton.lean": {
-   "type": 10
   },
   "lean/QOU/Transcendental/BraidsAndKnots/ZigZag.lean": {
    "type": 35
