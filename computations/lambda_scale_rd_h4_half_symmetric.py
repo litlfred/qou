@@ -33,19 +33,20 @@ import sympy as sp
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from _precision import fmt, set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
+from q_parameter import Q_50_DIGIT_STR, q_at  # noqa: E402
 from experimental_constants import M_E_MEV, M_P_MEV  # noqa: E402
 from hoefsmit_symbolic import Q, chi_lambda_symbolic  # noqa: E402
 
-mp.mp.dps = 80
-Q_NUM = Q_MP
-H_NUM = Q_NUM - 1/Q_NUM
+set_compute_dps(85)
+Q_NUM = q_at(85)
+H_NUM = Q_NUM - 1 / Q_NUM
 HBAR_Q_NUM = (Q_NUM - 1) / Q_NUM
 G_NUM = mp.catalan
 VOL_B3 = 8 * mp.catalan  # = Vol(Borromean rings complement), 8·G via Adams 1985
-M_E = mp.mpf(M_E_MEV)
-M_P = mp.mpf(M_P_MEV)
+M_E = mp.mpf(str(M_E_MEV))
+M_P = mp.mpf(str(M_P_MEV))
 LAM_P_TARGET = (M_P / M_E) * HBAR_Q_NUM**2 / VOL_B3
 
 
@@ -146,37 +147,53 @@ def main() -> int:
         "h0": str(h0), "h2": str(h2), "h4": str(h4), "h6": str(h6),
     })
 
-    # Numerical comparison at q_0
-    Q0 = float(Q_NUM)
-    h0_num = float(h0) if h0.is_number else float(h0.subs(Q, Q0))
-    h2_num = float(h2) if h2.is_number else float(h2.subs(Q, Q0))
-    h4_num = float(h4) if h4.is_number else float(h4.subs(Q, Q0))
+    # Numerical comparison at q_0 (85-dps exact SymPy -> mpmath, 0 float64)
+    q0_sp = sp.Rational(str(Q_NUM))
+    h0_num = mp.mpf(str(sp.N(h0 if h0.is_number else h0.subs(Q, q0_sp), 85)))
+    h2_num = mp.mpf(str(sp.N(h2 if h2.is_number else h2.subs(Q, q0_sp), 85)))
+    h4_num = mp.mpf(str(sp.N(h4 if h4.is_number else h4.subs(Q, q0_sp), 85)))
     print(f"\nNumerical at q_0:")
-    print(f"  h^0 coefficient: {h0_num}")
-    print(f"  h^2 coefficient: {h2_num} (vs -G = {-float(G_NUM):.10f})")
-    print(f"  h^4 coefficient: {h4_num}")
+    print(f"  h^0 coefficient: {mp.nstr(h0_num, 16)}")
+    print(f"  h^2 coefficient: {mp.nstr(h2_num, 16)} (vs -G = {mp.nstr(-G_NUM, 11)})")
+    print(f"  h^4 coefficient: {mp.nstr(h4_num, 16)}")
 
-    pi_HS_at_q0 = float(pi_HS.subs(Q, Q0))
-    print(f"\nπ_HS(β_stab)|_{{q_0}} = {pi_HS_at_q0}")
-    print(f"λ_p_target            = {float(LAM_P_TARGET)}")
-    print(f"difference            = {pi_HS_at_q0 - float(LAM_P_TARGET):.6e}")
-    w.add_data("pi_HS_at_q0_numeric", pi_HS_at_q0)
-    w.add_data("lambda_p_target_numeric", float(LAM_P_TARGET))
+    pi_HS_at_q0 = mp.mpf(str(sp.N(pi_HS.subs(Q, q0_sp), 85)))
+    print(f"\nπ_HS(β_stab)|_{{q_0}} = {mp.nstr(pi_HS_at_q0, 16)}")
+    print(f"λ_p_target            = {mp.nstr(LAM_P_TARGET, 16)}")
+    print(f"difference            = {mp.nstr(pi_HS_at_q0 - LAM_P_TARGET, 7)}")
+    w.add_data("pi_HS_at_q0_numeric", fmt(pi_HS_at_q0))
+    w.add_data("lambda_p_target_numeric", fmt(LAM_P_TARGET))
 
     # Status
-    h0_match = (h0_num == 2.5) or abs(h0_num - 2.5) < 1e-10
-    h2_match_minus_G = abs(h2_num - (-float(G_NUM))) < 0.01
+    half_five = mp.mpf(5) / mp.mpf(2)
+    h0_match = abs(h0_num - half_five) < mp.mpf("1e-10")
+    h2_match_minus_G = abs(h2_num - (-G_NUM)) < mp.mpf("0.01")
 
     w.add_data("conjecture_validation", {
         "h0_equals_5_over_2": bool(h0_match),
         "h2_equals_minus_G_within_1pct": bool(h2_match_minus_G),
-        "h4_value_at_q0": h4_num,
+        "h4_value_at_q0": fmt(h4_num),
         "interpretation": (
             "If h0=5/2 AND h2=-G validate, the conjecture is structurally "
             "verified and h4 gives c_4 in closed q-rational form (extends "
             "automatically to all higher c_2k via the same series)."
         ),
     })
+
+    w.add_assertion(
+        "h4_stab_transposition_characters_at_q1",
+        computed=sum(int(sp.limit(chis[sh], Q, 1) == expected[sh]) for sh in shapes),
+        expected=len(shapes),
+        tolerance=0,
+        source="Exact q -> 1 limit of H_4 Hoefsmit characters on (s_1 s_2^-1)^3 s_3 -> transposition (34) in S_4",
+    )
+    w.add_assertion(
+        "pi_HS_vanishes_on_odd_transposition_at_q1",
+        computed=mp.mpf(str(sp.N(pi_HS_at_1, 85))),
+        expected=mp.mpf(0),
+        tolerance=mp.mpf("1e-50"),
+        source="Exact q -> 1 limit of half-symmetric projection (1/4) sum_lambda chi^lambda((34)) = (1+1+0-1-1)/4 = 0",
+    )
 
     import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
     _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",

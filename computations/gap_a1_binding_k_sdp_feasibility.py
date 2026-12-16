@@ -290,6 +290,7 @@ def main() -> int:
     w.add_parameter("K_word_substrate_only", K_WORD_SUBSTRATE)
     w.add_parameter("B_AME_D_MeV_residual_report_only", fmt_datum(B_AME_D_MEV, 8))
 
+    w.add_data("weight_family", "markov_y_lambda_convention_D")
     w.add_data("per_lambda_chi_K", per_lambda_out)
     w.add_data("dominant_lambda_K", dominant["lambda"])
     w.add_data("sum_y_lambda_chi_lambda", _fmt(sum_y_chi))
