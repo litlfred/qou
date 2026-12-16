@@ -338,10 +338,9 @@ theorem row_zero_in_window [inst : Recursion R M A B q I] (hq : q ≠ 0) (m : �
     This is the literal "`max{A,B}` independent integrals" bound of FW: `≥`
     is `row_zero_in_window` (every generator reduces into the window), `≤` is
     that each window element is itself a row-0 integral. -/
-theorem row_zero_fg_bound [Recursion R M A B q I] (hq : q ≠ 0) :
+theorem row_zero_fg_bound [DecidableEq M] [Recursion R M A B q I] (hq : q ≠ 0) :
     ∃ s : Finset M, s.card ≤ max A B ∧
       Submodule.span R (s : Set M) = Submodule.span R (Set.range (fun j : ℤ => I j 0)) := by
-  classical
   refine ⟨(Finset.range (max A B)).image (fun j : ℕ => I (j : ℤ) 0), ?_, ?_⟩
   · calc ((Finset.range (max A B)).image (fun j : ℕ => I (j : ℤ) 0)).card
         ≤ (Finset.range (max A B)).card := Finset.card_image_le
@@ -364,7 +363,7 @@ theorem row_zero_fg_bound [Recursion R M A B q I] (hq : q ≠ 0) :
 /-- **Row 0 is finitely generated.**  The submodule spanned by the entire
     two-sided row `ℓ = 0` is `Submodule.FG` (by `≤ max{A,B}` generators, via
     `row_zero_fg_bound`). -/
-theorem row_zero_span_fg [Recursion R M A B q I] (hq : q ≠ 0) :
+theorem row_zero_span_fg [DecidableEq M] [Recursion R M A B q I] (hq : q ≠ 0) :
     (Submodule.span R (Set.range (fun j : ℤ => I j 0))).FG := by
   obtain ⟨s, _, hs⟩ := row_zero_fg_bound (R := R) (M := M) (A := A) (B := B) (q := q) (I := I) hq
   exact ⟨s, hs⟩
@@ -374,7 +373,7 @@ theorem row_zero_span_fg [Recursion R M A B q I] (hq : q ≠ 0) :
     the submodule spanned by every `I_{m,ℓ}` with `ℓ ≥ 0` coincides with the
     row-0 submodule and is therefore `Submodule.FG` (by `≤ max{A,B}`
     generators). -/
-theorem lattice_span_fg [Recursion R M A B q I] (hq : q ≠ 0) :
+theorem lattice_span_fg [DecidableEq M] [Recursion R M A B q I] (hq : q ≠ 0) :
     (Submodule.span R (Set.range (fun p : ℤ × ℕ => I p.1 (p.2 : ℤ)))).FG := by
   have hEq : Submodule.span R (Set.range (fun p : ℤ × ℕ => I p.1 (p.2 : ℤ)))
       = Submodule.span R (Set.range (fun j : ℤ => I j 0)) := by
