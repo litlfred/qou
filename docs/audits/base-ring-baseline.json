@@ -2318,9 +2318,6 @@
    "field-class": 1,
    "field-tactic": 2
   },
-  "QOU/Confinement/qbeta_tower_bound.lean": {
-   "field-tactic": 1
-  },
   "QOU/Confinement/silver_ratio_beta_decay_null.lean": {
    "field-class": 1
   },
@@ -2623,9 +2620,6 @@
   "QOU/MassTheory/BindingTauAnchorClosure.lean": {
    "field-tactic": 1
   },
-  "QOU/MassTheory/BindingWeightMarkovPinning.lean": {
-   "field-class": 2
-  },
   "QOU/MassTheory/BlochRigidity/Algebra.lean": {
    "field-class": 1,
    "field-tactic": 20
@@ -2714,9 +2708,6 @@
   "QOU/MassTheory/ColorCubicIrreducible.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/ColorCubicNoBranch.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/ColorSpectralCubicGeometry.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -2792,9 +2783,6 @@
   },
   "QOU/MassTheory/EmMeasureGaussBonnet.lean": {
    "field-class": 1,
-   "field-tactic": 2
-  },
-  "QOU/MassTheory/ExtremalPrincipleDoesNotDetermine.lean": {
    "field-tactic": 2
   },
   "QOU/MassTheory/FibreMonodromyOrderTwo.lean": {
@@ -2955,9 +2943,6 @@
   },
   "QOU/MassTheory/MirrorBarCancellationAndTwoRowCapRatio.lean": {
    "field-tactic": 1
-  },
-  "QOU/MassTheory/MixedMultibondMuBarIntegrality.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/MixedSpectrumCharacterNotLetterMultiplicative.lean": {
    "field-class": 1,
@@ -3160,9 +3145,6 @@
   },
   "QOU/MassTheory/SaturationPeakStructure.lean": {
    "field-tactic": 1
-  },
-  "QOU/MassTheory/SelectionRuleQuantumIntegerForm.lean": {
-   "field-tactic": 3
   },
   "QOU/MassTheory/SelfConjugateStratumVanishes.lean": {
    "field-class": 1
@@ -3493,10 +3475,6 @@
    "field-class": 6,
    "field-tactic": 3
   },
-  "QOU/Nuclear/GreedyLadderTermination.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/Nuclear/HadronChargeLineCoulomb.lean": {
    "field-class": 1
   },
@@ -3661,9 +3639,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/Nuclear/SLeakMagnitudeTaylorRatio.lean": {
-   "field-tactic": 3
-  },
   "QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "field-class": 2,
    "field-tactic": 3
@@ -3691,9 +3666,6 @@
   "QOU/Nuclear/StrandWeightSplit.lean": {
    "field-class": 3,
    "field-tactic": 3
-  },
-  "QOU/Nuclear/SubstratePeriodsIndependent.lean": {
-   "field-tactic": 1
   },
   "QOU/Nuclear/SuperBerezinianA3Magnitude.lean": {
    "field-class": 8,
