@@ -54,7 +54,7 @@ abbrev Tensor (R : Type*) (d n : ℕ) := (Fin n → Fin d) → R
 
 /-- **The bridge** from coordinate arrays on the monomial basis to operators on the tensor space. -/
 noncomputable abbrev endOf (R : Type*) [CommRing R] (d n : ℕ) :=
-  (Matrix.toLinAlgEquiv' : _ ≃ₐ[R] Module.End R (Tensor R d n))
+  (LinearMap.toMatrixAlgEquiv' : Module.End R (Tensor R d n) ≃ₐ[R] _).symm
 
 /-! ### 1. The Jimbo action of presentation C over a ring -/
 
@@ -120,8 +120,13 @@ theorem weightEnd_apply (μ : Fin d → ℕ) (v : Tensor R d n) (a : Fin n → F
 /-- `P_μ` is the operator of the coordinate projector `QuantumGL.weightProj μ`. -/
 theorem endOf_weightProj (μ : Fin d → ℕ) :
     endOf R d n (weightProj μ) = weightEnd μ := by
-  refine LinearMap.ext fun v => funext fun a => ?_
-  simp [weightProj, weightEnd_apply, Matrix.mulVec_diagonal]
+  apply (LinearMap.toMatrixAlgEquiv' : Module.End R (Tensor R d n) ≃ₐ[R] _).injective
+  rw [AlgEquiv.apply_symm_apply]
+  ext a b
+  by_cases hab : a = b
+  · subst hab
+    by_cases hμ : content a = μ <;> simp [weightEnd_apply, weightProj, hμ]
+  · simp [weightEnd_apply, weightProj, hab]
 
 theorem weightEnd_mul_self (μ : Fin d → ℕ) :
     (weightEnd μ : Module.End R (Tensor R d n)) * weightEnd μ = weightEnd μ := by

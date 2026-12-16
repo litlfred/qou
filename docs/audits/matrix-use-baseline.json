@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33312,
+  "type": 33280,
   "literal": 1955
  },
  "files": {
@@ -593,9 +593,6 @@
   },
   "lean/BraidKnotOctonion/Topology/PL/BraidClosure.lean": {
    "type": 20
-  },
-  "lean/BraidKnotOctonion/Topology/PL/GeneralPosition.lean": {
-   "type": 2
   },
   "lean/BraidKnotOctonion/Topology/PL/HopfLink.lean": {
    "type": 5
@@ -1633,9 +1630,6 @@
    "type": 63,
    "literal": 5
   },
-  "lean/QOU/BraidsAndKnots/recursive_atom_knot_atlas.lean": {
-   "type": 1
-  },
   "lean/QOU/BringsSurface/BlockConeIdempotents.lean": {
    "type": 7
   },
@@ -2582,9 +2576,6 @@
    "type": 8,
    "literal": 1
   },
-  "lean/QOU/MassTheory/IdempotentTraceRigidity.lean": {
-   "type": 14
-  },
   "lean/QOU/MassTheory/InvariantFormTransport.lean": {
    "type": 6
   },
@@ -2595,9 +2586,6 @@
   "lean/QOU/MassTheory/IsospinBondCompositionOrientation.lean": {
    "type": 10,
    "literal": 5
-  },
-  "lean/QOU/MassTheory/IsospinMirrorInvariance.lean": {
-   "type": 4
   },
   "lean/QOU/MassTheory/KohnoComparison.lean": {
    "type": 49
@@ -3474,9 +3462,6 @@
   "lean/QOU/StandardModel/PhotonElectronTrace.lean": {
    "type": 3
   },
-  "lean/QOU/StandardModel/PhotonTangent.lean": {
-   "type": 5
-  },
   "lean/QOU/StandardModel/PhotonWeightsForced.lean": {
    "type": 5
   },
@@ -3737,9 +3722,6 @@
    "type": 2
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HasCompactSupportPushVF.lean": {
-   "type": 1
-  },
-  "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HasFDerivAtDot.lean": {
    "type": 1
   },
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean": {
@@ -4115,9 +4097,6 @@
   "lean/QOU/Transcendental/QBeta/EigenphaseAlgebraicNoGo.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean": {
-   "type": 2
-  },
   "lean/QOU/Transcendental/QCalculus/GaroufalidisWheelerFigureEight.lean": {
    "type": 24,
    "literal": 6
@@ -4195,23 +4174,14 @@
   "lean/QOU/Transcendental/ToricConicOpt/EDMultiplierReal/PeakMultiplierZero.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": {
-   "type": 1
-  },
   "lean/ToricConicOpt/BovierKramersResistanceAndCanonicalPenalty.lean": {
    "type": 1
   },
   "lean/ToricConicOpt/ConfinementLayerTower.lean": {
    "type": 90
   },
-  "lean/ToricConicOpt/EDMultiplier.lean": {
-   "type": 1
-  },
   "lean/ToricConicOpt/ElectricalCollisionSaddle.lean": {
    "type": 18
-  },
-  "lean/ToricConicOpt/LagrangianCollisionFlow.lean": {
-   "type": 1
   },
   "lean/ToricConicOpt/NuclearChamberGS.lean": {
    "type": 25
