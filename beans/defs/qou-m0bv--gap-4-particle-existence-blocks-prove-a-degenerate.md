@@ -2,13 +2,13 @@
 # qou-m0bv
 $schema: bean/1.0.0
 title: 'GAP: 4 particle-existence blocks prove a degenerate witness (zero-mass proton, two-unknot hadron)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-08-08T19:26:21Z
-updated_at: 2026-12-15T12:07:09Z
+updated_at: 2026-12-16T16:44:14Z
 parent: qou-wp3h
 ---
 
@@ -111,3 +111,6 @@ Still blocked by qou-tjsm. BipartitionTransseriesAndCubicDimensionKernelBrick.le
 - 2026-12-15 12:44Z (carriers thread, relayed by manager): PR #14652 (issue #14637) with the steward. hadron-exists, categorical-proton-exists and categorical-neutron-exists were already re-targeted to substantive theorems on main (12-07..12-11). quantum-characteristic-classes-exists: proved defect_coboundary_iff_lift (defect class vanishes iff the lift exists), wired into defect_is_band_cocycle. Open: proton/neutron LP stability (needs a z choice and a defined LP reduction); gerbes → Čech data. Audit: docs/audits/2026-12-15-particle-existence-witnesses.md. Close when #14652 merges.
 
 - 2026-12-15 14:57Z (carriers thread, relayed by manager): LP stability of the proton and neutron at z_D is fully proved in Lean: the element is stable exactly for 1 < q ≤ q*, q* the unique root > 1 of sigmaPoly, in (31/20, 311/200). PR #14704 (issue #14703), head 6ec53c69e, with the steward.
+
+
+- Closed via PR #14704 (`BorromeanLPStability.lean`) merged onto `origin/main @ dd64627155a` (2026-12-16T16:44:14Z).
