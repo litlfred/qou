@@ -29,6 +29,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
+import functools
 import json
 import sys
 from pathlib import Path
@@ -44,7 +45,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV, AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402
 from mass_at_3A_proper import dim_q, qfac  # noqa: E402
 from q_parameter import Q_MP as Q0  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+from qou_substrate.constants import q_at as _q_proton_at  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 
 
 B_AME = {
@@ -61,6 +62,7 @@ ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 # frozen at 53 bits with its last digit gone. Same 30 dps main() sets, and
 # set_compute_dps is idempotent.
 set_compute_dps(85)
+Q0_PROTON_MP = _q_proton_at(85)
 
 # Vol_hyp per atom (read live from PR #787 Phase 3 delta-lambda-jsj-phase3.witness.json).
 _JSJ_VOLS = json.loads(
@@ -176,13 +178,18 @@ def vanishing_threshold() -> mp.mpf:
     return mp.mpf(10) ** (5 - mp.mp.dps)
 
 
-def chi_lambda_braid_via_rust(shape, braid_word_signed, q_f64):
-    word = [(int(s), int(g)) for (s, g) in braid_word_signed]
-    return pyhecke_native.chi_lambda_braid(list(shape), word, float(q_f64))
+@functools.lru_cache(maxsize=None)
+def _chi_lambda_braid_mpfr_cached(shape_tup: tuple[int, ...], word_tup: tuple[tuple[int, int], ...], q_str: str) -> str:
+    return pyhecke_native.chi_lambda_braid_mpfr(list(shape_tup), list(word_tup), q_str, 85)
 
 
-def fr_pullback_weights_k3(by_partition, n_strands, q_f64):
-    qfact = qfac(n_strands, Q0_PROTON)
+def chi_lambda_braid_via_rust(shape, braid_word_signed, q_mp):
+    word = tuple((int(s), int(g)) for (s, g) in braid_word_signed)
+    return mp.mpf(_chi_lambda_braid_mpfr_cached(tuple(shape), word, str(q_mp)))
+
+
+def fr_pullback_weights_k3(by_partition, n_strands, q_mp):
+    qfact = mp.mpf(qfac(n_strands, Q0_PROTON_MP))
     eps = vanishing_threshold()
     weights = {}
     chi_at_3 = {}
@@ -191,28 +198,28 @@ def fr_pullback_weights_k3(by_partition, n_strands, q_f64):
     for p in by_partition:
         shape = tuple(p["partition"])
         depth = len(shape) - 1
-        dq = dim_q(shape, Q0_PROTON)
-        dq_sq = mp.mpf(str(dq * dq))
+        dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+        dq_sq = dq * dq
         if depth != 3:
             weights[shape] = dq_sq / qfact
             continue
         s_uniform += dq_sq / qfact
         try:
             chi_K = chi_lambda_braid_via_rust(list(shape),
-                                                K_3_STAR_4_1_WORD, q_f64)
+                                                K_3_STAR_4_1_WORD, q_mp)
         except (ValueError, RuntimeError, OverflowError):
-            chi_K = 0.0
+            chi_K = mp.mpf(0)
         chi_at_3[shape] = chi_K
-        z_norm += dq_sq * mp.mpf(f"{abs(float(chi_K)):.15g}")
+        z_norm += dq_sq * mp.fabs(chi_K)
     if z_norm < eps:
         for shape in chi_at_3:
-            dq = dim_q(shape, Q0_PROTON)
-            weights[shape] = mp.mpf(str(dq * dq)) / qfact
+            dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+            weights[shape] = (dq * dq) / qfact
     else:
         scale = s_uniform / z_norm
         for shape, chi_K in chi_at_3.items():
-            dq = dim_q(shape, Q0_PROTON)
-            weights[shape] = mp.mpf(str(dq * dq)) * mp.mpf(f"{abs(float(chi_K)):.15g}") * scale
+            dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
+            weights[shape] = (dq * dq) * mp.fabs(chi_K) * scale
     return weights
 
 
@@ -224,7 +231,7 @@ def phi_k_with_weights(by_partition, k, weights):
         if len(shape) - 1 != k:
             continue
         chi = mp.mpf(str(p["chi_lambda"]))
-        dq = dim_q(shape, Q0_PROTON)
+        dq = mp.mpf(dim_q(shape, Q0_PROTON_MP))
         magnitude = mp.fabs(chi) * dq
         if magnitude < eps:
             continue
@@ -252,10 +259,10 @@ def compute_B(atom: str, vol_hyp_normaliser: str = "none"):
     w = json.loads(w_path.read_text())
     atom_data = w["data"]["atom"]
     free_data = w["data"]["free"]
-    q_f64 = float(Q0)
+    q_mp = mp.mpf(str(Q0))
 
-    w_atom = fr_pullback_weights_k3(atom_data["by_partition"], n_strands, q_f64)
-    w_free = fr_pullback_weights_k3(free_data["by_partition"], n_strands, q_f64)
+    w_atom = fr_pullback_weights_k3(atom_data["by_partition"], n_strands, q_mp)
+    w_free = fr_pullback_weights_k3(free_data["by_partition"], n_strands, q_mp)
 
     B_dim = mp.mpf(0)
     for k in range(n_strands):

@@ -130,6 +130,8 @@ def main():
                                 "imag_max": mp.nstr(max(abs(a.imag), abs(U.imag)), 3)}
             row["conjugates"].append(rec)
         print(json.dumps(row, default=_mpf_strict_json_default), flush=True); res["rows"].append(row)
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "root-of-unity transfer-matrix unit-eigenvalue part; no real substrate q_0"
     atomic_write_json(HERE / f"unit-eigen-part-N{sys.argv[1]}-{sys.argv[2]}.result.json", res, indent=1, ensure_ascii=True)
 
 if __name__ == "__main__":

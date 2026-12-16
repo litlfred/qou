@@ -277,6 +277,8 @@ def main() -> int:
             print(f"{NAME[m]} N={N}: <K>_N via Habiro = {mp.nstr(tot.real, 20)}; negative terms at k = {negk}",
                   flush=True)
         out["knots"][NAME[m]] = rec
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "exact cyclotomic Habiro polynomial coefficients for weaving knots; no real substrate q_0"
     out["elapsed_s"] = round(time.time() - t0)
     atomic_write_json(HERE / "weaving-habiro.result.json", out, indent=1, ensure_ascii=True)
     return 0

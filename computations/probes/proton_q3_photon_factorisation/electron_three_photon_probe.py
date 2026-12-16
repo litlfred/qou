@@ -56,6 +56,8 @@ checks = {
 }
 out = {
     'question': 'is s0s1s0 a three-photon product (lam = 1)?',
+    'q0Anchor': 'independent',
+    'q0AnchorReason': 'evaluated at formal sample point q = 11/10, not a substrate q_0 anchor',
     'q_sample': '11/10 (formal variable sample, not an anchor)',
     'gamma3': [mp.nstr(v, 10) for v in g3],
     'gamma1': [mp.nstr(v, 40) for v in sol[0:3]],

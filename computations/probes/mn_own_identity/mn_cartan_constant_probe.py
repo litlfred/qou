@@ -123,6 +123,8 @@ out = {"probe": "mn_cartan_constant_probe", "preregistration": "PREREGISTRATION-
        "split_law": "m_n - m_p = -s (q - 1/q) * (sum of Cartan-weighted coefficients)",
        "K1_exact": str(K1), "K2_exact": str(K2),
        "values": rows, "literature_n_minus_p_MeV": LIT,
+       "q0Anchor": "comparison",
+       "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
        "note": "CODATA and literature in comparison fields only; m_mu/m_e (CAL-2) fixes the muon pin."}
 atomic_write_json(HERE / "mn_cartan_constant_probe.out.json", out, indent=1, ensure_ascii=False)
 sys.exit(0 if ok else 1)

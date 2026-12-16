@@ -26,6 +26,6 @@ for L in range(1,7):
         mins=min((lambdify(qs,c.as_expr(),'mpmath')(Q0),m,rr) for m in chi for rr,c in enumerate(chi[m]))
         p=perm(w); cl=6-len(p.full_cyclic_form)
         L2=-mp.log(lambdify(qs,(tr/trF).as_expr(),'mpmath')(Q0))
-        rec=dict(word=''.join(map(str,w)),len=L,cayley=cl,pass3=bool(mins[0]>=-mp.mpf(10)**-40),minchar=mp.nstr(mins[0],10),at=[mins[1],mins[2]],L2=mp.nstr(L2,12))
+        rec=dict(word=''.join(map(str,w)),len=L,cayley=cl,pass3=bool(mins[0]>=-mp.mpf(10)**-40),minchar=mp.nstr(mins[0],10),at=[mins[1],mins[2]],L2=mp.nstr(L2,12),**{"q0Anchor":"independent"})
         out.append(rec); print(rec,flush=True)
 atomic_write_json('gg_enum_q1.json', out, indent=1, ensure_ascii=True)

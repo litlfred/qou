@@ -107,6 +107,8 @@ def main() -> None:
         "scriptCommitSha": args.script_commit_sha,
         "scriptHash": script_sha256,
         "scriptSha256": script_sha256,
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure symmetric-group Specht/SYT combinatorics; no substrate q_0 dependence",
         "mpmathDps": int(mp.dps),
         "metrics": metrics,
     }

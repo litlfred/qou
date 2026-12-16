@@ -258,6 +258,8 @@ def main() -> None:
         "scriptHash": script_sha256,
         "scriptSha256": script_sha256,
         "dps": int(mp.dps),
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure topological/algebraic invariants (Bring genus, Rozansky/Ohtsuki, Hopf, Borel); no substrate q_0",
         "mpmathDps": int(mp.dps),
         "allPassed": all_passed,
         "results": results,

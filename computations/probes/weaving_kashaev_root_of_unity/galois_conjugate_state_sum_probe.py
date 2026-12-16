@@ -107,6 +107,8 @@ def main() -> int:
         atomic_write_json(outp, out, indent=1, ensure_ascii=True)
     negs = [(r["N"], r["a"], k) for r in out["rows"] for k in ("4_1", "8_18", "10_123")
             if r[k]["negative"]]
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "Kashaev state sum at roots of unity exp(2*pi*i*a/N); no real substrate q_0"
     out["negative"] = negs
     atomic_write_json(outp, out, indent=1, ensure_ascii=True)
     print("negative conjugates:", negs)

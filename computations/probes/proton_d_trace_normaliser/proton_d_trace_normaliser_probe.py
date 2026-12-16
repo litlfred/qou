@@ -76,5 +76,5 @@ gate_q = abs(mp.mpf(rows[0]["q0"]) - q_prod) < mp.mpf("1e-22")
 print("gate tr == registry D value:", gate_D, " gate A0 q0 == q_at:", gate_q)
 for r in rows:
     print(json.dumps(r, ensure_ascii=False, default=_mpf_strict_json_default))
-atomic_write_json(pathlib.Path(__file__).with_name("result.json"), {"gate_trace_is_D": gate_D, "gate_q0": gate_q, "rows": rows}, indent=1, ensure_ascii=False)
+atomic_write_json(pathlib.Path(__file__).with_name("result.json"), {"q0Anchor": "comparison", "q0AnchorReason": "evaluates convention-D proton normaliser against both proton and muon pins", "gate_trace_is_D": gate_D, "gate_q0": gate_q, "rows": rows}, indent=1, ensure_ascii=False)
 sys.exit(0 if (gate_D and gate_q) else 1)
