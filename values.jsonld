@@ -2665,8 +2665,8 @@
    "provenance": {
     "file": "computations/molecular-experimental-refs.witness.json",
     "path": "data.benzene_resonance_kcal",
-    "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-    "scriptHash": "77efe44c3bd3"
+    "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+    "scriptHash": "93f82812ea4b"
    }
   },
   {
@@ -2681,8 +2681,8 @@
    "provenance": {
     "file": "computations/molecular-experimental-refs.witness.json",
     "path": "data.bond_len_benzene_ang",
-    "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-    "scriptHash": "77efe44c3bd3"
+    "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+    "scriptHash": "93f82812ea4b"
    }
   },
   {
@@ -2697,8 +2697,8 @@
    "provenance": {
     "file": "computations/molecular-experimental-refs.witness.json",
     "path": "data.bond_len_cc_double_ang",
-    "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-    "scriptHash": "77efe44c3bd3"
+    "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+    "scriptHash": "93f82812ea4b"
    }
   },
   {
@@ -2713,8 +2713,8 @@
    "provenance": {
     "file": "computations/molecular-experimental-refs.witness.json",
     "path": "data.bond_len_cc_single_ang",
-    "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-    "scriptHash": "77efe44c3bd3"
+    "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+    "scriptHash": "93f82812ea4b"
    }
   },
   {
@@ -2730,8 +2730,8 @@
    "provenance": {
     "file": "computations/molecular-experimental-refs.witness.json",
     "path": "data.d0_co2_double_ev",
-    "commitSha": "09145f168191a3607c090e24b554eae32a30f4d9",
-    "scriptHash": "77efe44c3bd3"
+    "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+    "scriptHash": "93f82812ea4b"
    }
   },
   {

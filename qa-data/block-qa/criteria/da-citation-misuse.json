@@ -1,0 +1,20 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-citation-misuse",
+ "family": "other",
+ "commit": "4963e88493d326facef6c70e88d32f4f4fed25f4",
+ "counts": {
+  "pass": 182,
+  "warn": 5,
+  "fail": 1,
+  "unknown": 2426
+ },
+ "stale": 2426,
+ "by_reviewer": {
+  "agent:unknown": 2426,
+  "agent:pass": 182,
+  "agent:warn": 5,
+  "agent:n/a": 3,
+  "agent:fail": 1
+ }
+}
