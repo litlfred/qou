@@ -3,13 +3,8 @@
   "enforced_rule": "AGENTS.md: NO-FLOAT64. String-sourcing an mpf is necessary but not sufficient; the TIMING matters too \u2014 at import mp.dps is still 15.",
   "granularity": "per-file, with `literal` and `expr` counted separately: `literal` is statically proven lossy, `expr` is only position-risky. Summing them would let a proven defect hide behind an unproven one.",
   "drain_owner": "bean qou-j6gb (do the `literal` ones first)",
-  "files_count": 1,
+  "files_count": 0,
   "literal_count": 0,
-  "expr_count": 3,
-  "files": {
-    "computations/substrate/q_parameter.py": {
-      "literal": 0,
-      "expr": 3
-    }
-  }
+  "expr_count": 0,
+  "files": {}
 }
