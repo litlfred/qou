@@ -22,7 +22,12 @@ sys.path.insert(0, str(Path(__file__).parent / "../../tools/pyhecke/python"))
 import pyhecke
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q0
+from _precision import set_compute_dps, fmt
+from qou_substrate.precision import f64_repr_strings
+from q_parameter import Q_50_DIGIT_STR, q_at
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
 def trace_atom(Z, N, include_inter=True, m_pp=1, m_pn=1, m_nn=1,
@@ -120,10 +125,10 @@ if __name__ == "__main__":
         ],
         "timestamp": datetime.now(timezone.utc).isoformat(),
         "parameters": {
-            "q_0": float(Q0),
+            "q_0": fmt(Q0, strip_zeros=True),
             "precision": 30,
         },
-        "results": results,
+        "results": f64_repr_strings(results),
     }
     # Wrap legacy payload via WitnessBuilder.wrap_legacy for provenance
     # (engine, scriptFile, commitSha, scriptHash, computedAt) per the I14
