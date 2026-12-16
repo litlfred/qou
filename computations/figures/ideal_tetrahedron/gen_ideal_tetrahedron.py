@@ -27,7 +27,7 @@ fl=[P(-.25,-.2,0),P(1.3,-.2,0),P(1.3,1.1,0),P(-.25,1.1,0)]; ax.add_patch(mpa.Pol
 ax.text(*P(1.22,-.12,0), "$\\mathbb{C}$", fontsize=12, color=st.CONTEXT)
 arcs=[]
 for i in range(3):
-    p,q=np.array(V[i]),np.array(V[(i+1)%3]); t=np.linspace(0,1,80); Q=p+(q-p)*t[:,None]; zz=hgt(Q[:,0],Q[:,1]); arcs.append([P(x,y,w) for (x,y),w in zip(Q,zz)])
+    p,q=np.array(V[i]),np.array(V[(i+1)%3]); t=np.arange(80)/79.0; Q=p+(q-p)*t[:,None]; zz=hgt(Q[:,0],Q[:,1]); arcs.append([P(x,y,w) for (x,y),w in zip(Q,zz)])
 # back wall (side 1->z is at the back-right? draw walls over sides z->0 and 1->z first, front wall 0->1 last)
 from matplotlib.collections import PolyCollection
 def wall(i,alpha):
@@ -56,7 +56,7 @@ ax.set_aspect("equal"); ax.set_xlim(-.4,2.2); ax.set_ylim(-.3,1.95); ax.axis("of
 ax.set_title("A. The tetrahedron $0,1,z,\\infty$ in $\\mathbb{H}^3$", fontsize=12.5, loc="left")
 fig.text(.03,.04,"Floor: the plane $\\mathbb{C}$. Three walls rise to $\\infty$;\nthe fourth face is the hemisphere over $0,1,z$ (blue).", fontsize=10.5)
 # B
-b = fig.add_subplot(1,3,2); t = np.linspace(0,2*np.pi,300)
+b = fig.add_subplot(1,3,2); t = 2*np.pi*np.arange(300)/299.0
 b.plot(c[0]+r*np.cos(t), c[1]+r*np.sin(t), color=st.CONTEXT, lw=st.LW["context"])
 b.fill(*zip(*V), color=LINK_FILL, ec=st.ACCENT, lw=2.4, zorder=2)
 for (x,y),lab,off in zip(V,["$0$","$1$",r"$z=e^{i\pi/3}$"],[(-.09,-.08),(.03,-.08),(.05,.02)]):
