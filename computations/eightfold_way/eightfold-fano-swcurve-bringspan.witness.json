@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T20:34:36.053232+00:00",
-  "commitSha": "fe1afd21d348debcf35cd7f81c42f7e5ae63a6b0",
+  "computedAt": "2026-12-16T20:34:37.255012+00:00",
+  "commitSha": "c8d1767ef0710f9d871b28bcd376fd50dabc4d2c",
   "assertions": [
     {
       "name": "qou_ys29_fano_pg22_octonion_associator_dichotomy_and_alternativity_residual",
@@ -70,11 +70,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 58,
+  "durationMs": 59,
   "computation": "eightfold-fano-swcurve-bringspan",
   "scriptFile": "eightfold_fano_swcurve_bringspan_probe.py",
   "scriptHash": "e2b8e3666438",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "c8d1767ef0710f9d871b28bcd376fd50dabc4d2c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
