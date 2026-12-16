@@ -2,7 +2,7 @@
 # qou-dme6
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:closed-braid-connected-sum (provedIn birman1974)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-16T22:14:47Z
 ---
 
 Block `prop:closed-braid-connected-sum` (folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts) is provedIn `birman1974` (Ch. 2 (closed-braid connected sum along a shared strand)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-dme6"]`.

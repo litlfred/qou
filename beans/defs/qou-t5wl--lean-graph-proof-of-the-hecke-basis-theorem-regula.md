@@ -2,13 +2,13 @@
 # qou-t5wl
 $schema: bean/1.0.0
 title: 'Lean: graph proof of the Hecke basis theorem (regular representation + triangularity)'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - graph-theory
 created_at: 2026-11-29T17:10:48Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-16T22:14:47Z
 parent: qou-tpzf
 ---
 
