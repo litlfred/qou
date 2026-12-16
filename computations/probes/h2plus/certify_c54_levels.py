@@ -136,7 +136,7 @@ def assemble_corr(cells, N, rows, which):
     return H, S, len(keep), emap
 
 
-def quad(M, x):
+def qform(M, x):
     s = F(0)
     for i, row in enumerate(M):
         for j, v in row.items():
@@ -150,7 +150,7 @@ def upper(N, rows):
     ups = []
     for k, sh in enumerate(SHIFT[N]):
         x = C3L.inverse_iteration(H, S, n, F(sh))
-        rq = quad(H, x) / quad(S, x)
+        rq = qform(H, x) / qform(S, x)
         for marg in (F(1, 10 ** 13), F(1, 10 ** 11), F(1, 10 ** 9)):
             E = C3L.rup(rq + marg)
             c = C3.negatives(H, S, n, E)

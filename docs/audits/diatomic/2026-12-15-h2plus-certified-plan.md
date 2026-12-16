@@ -262,3 +262,25 @@ All cancellation now happens in exact rationals. Enclosure widths fall from abou
 - **Gap.** The one-shot gap certificate at (p(R₀), R₁) proves, in 0.2 s, that no excited Σ_g level lies below β = −1/2 anywhere in the cell. β = −2/5 is too close to the 2sσ_g level for a cell this wide.
 
 Next, step 2: the correction terms over a cell.
+
+## C5.4 results: certified corrected levels close the Born–Oppenheimer gap (2026-12-16)
+Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54_cell.py) and [`certify_c54_run.py`](../../../computations/probes/h2plus/certify_c54_run.py) for the cells, then [`certify_c54_levels.py`](../../../computations/probes/h2plus/certify_c54_levels.py) and [`certify_c54.py`](../../../computations/probes/h2plus/certify_c54.py) for the levels. The cell data is in `c54/cell-*.jsonl` (6,000+ C2 grid cells) and the witness is `h2plus-certified-c54.witness.json`. Everything is exact rationals.
+
+**Cells.** 20 cells cover R ∈ [1, 6.1]: 0.2 wide up to R = 4, then 0.4 to 0.5. On every C2 grid cell inside them, each correction term (E_ad, E_MV, E_D, W_∥, W_⊥/R²) is enclosed for every R in that grid cell. Near equilibrium the ΔU widths are 4–9 × 10⁻⁷ E_h. Below R = 1 the one-shot cell gap certificate does not close, because the 2sσ_g and 3dσ_g levels crowd β. So the model switches the corrections on from R = 1. The v ≤ 2 states have negligible weight below R = 1, but that is stated here, not certified.
+
+**Levels.** The effective Hamiltonian is H = −(d/dR)c(R)(d/dR) + U + ΔU + N(N+1)c_⊥(R)/R², with c = 1/(2μ) − W_∥/μ² and c_⊥ = 1/(2μ) − W_⊥/(μ²R²). It is the probes' preregistered model.
+- **Upper bounds.** C3 Ritz with each coefficient bounded above cell by cell, plus exact inertia.
+- **Lower bounds.** Kato–Temple for H′ ≤ H, where H′ uses a smooth polynomial minorant c̃ of c so that H′χ ∈ L². The gap comes from the C3 Morse potential rescaled to mass 1/(2c_min), and the Morse margin is still 2.6 × 10⁻⁵ E_h. Temple variances are 6 × 10⁻¹⁵ to 9 × 10⁻¹⁴.
+- **Sanity test.** With every correction set to zero, the code reproduces the C3 Born–Oppenheimer bounds.
+
+| observable (cm⁻¹) | Born–Oppenheimer (C3) | corrected (C5.4) | measured / exploratory |
+|---|---|---|---|
+| ΔG₁/₂ | [2192.0187, 2192.0239] | **[2190.9865, 2191.2657]** | 2191.126614(17) measured; 2191.1362 probe |
+| G₂ − G₀ | [4256.7073, 4256.7125] | [4254.8907, 4255.1890] | 4255.0592 probe |
+| N = 1 | [58.2625, 58.2679] | [58.1055, 58.3627] | 58.2341 probe |
+| N = 2 | [174.3283, 174.3336] | [174.1099, 174.3661] | 174.2380 probe |
+
+**Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.140, +0.139] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
+- The measured value enters only this comparison, never a proof.
+- QED (α³), relativistic recoil and the second-order nonadiabatic potential are outside the model. The probes estimate them at about 0.01 cm⁻¹, below the present width.
+- The width (about 0.28 cm⁻¹) comes almost entirely from the ΔU enclosures, mainly the weighted ‖|r|∇δ‖ term of the adiabatic derivative. A larger electronic basis is the direct way to tighten it.
