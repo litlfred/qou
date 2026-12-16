@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2184,
+      "count": 2182,
       "unit": "open beans"
     }
   },
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-15T23:16:00Z",
+      "updatedAt": "2026-12-16T00:34:00Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -90376,7 +90376,7 @@
     {
       "id": "qou-t29k",
       "title": "18 sites hand-assemble the grouped intra-nucleon word: a third mechanism, distinct from qou-cgyn and qou-y2o7",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-v2om",
@@ -95171,14 +95171,14 @@
     {
       "id": "qou-uimb",
       "title": "Site works on a phone: tap targets, rail, cards and math on Android",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-ufju",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T14:45:00Z",
-      "updatedAt": "2026-12-11T14:45:00Z",
+      "updatedAt": "2026-12-16T00:30:00Z",
       "preview": "Owner, 2026-12-11 14:25Z (card tap in project thread \"Plan the UI milestone\"): \"The qou site (all of it)\" on \"Which UI should the UI milestone cover?\". Survey of gh-pages and Actions at 14:30-14:45Z the same day.\n\nThe owner often reviews from an Android phone. Check the main site, the review page and the Lean viewer at phone width: rail opens and closes with one tap (only the [>] pin when shut, qo",
       "file": "beans/defs/qou-uimb--site-works-on-a-phone-tap-targets-rail-cards-and-m.md",
       "page": "qou-uimb/"
@@ -116661,13 +116661,13 @@
         "status": "in-progress",
         "epics": 27,
         "total": 989,
-        "closed": 458,
-        "open": 531,
+        "closed": 459,
+        "open": 530,
         "inProgress": 34,
-        "todo": 497,
+        "todo": 496,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.46309403437815977,
+        "share": 0.4641051567239636,
         "page": "qou-10v9/"
       },
       {
@@ -116917,19 +116917,19 @@
         "status": "in-progress",
         "epics": 0,
         "total": 23,
-        "closed": 15,
-        "open": 8,
+        "closed": 16,
+        "open": 7,
         "inProgress": 2,
-        "todo": 6,
+        "todo": 5,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.6521739130434783,
+        "share": 0.6956521739130435,
         "page": "qou-ufju/"
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2184,
-    "coveredOpen": 2056,
+    "openTotal": 2182,
+    "coveredOpen": 2054,
     "duplicateIds": 0
   }
 }

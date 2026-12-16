@@ -229,6 +229,7 @@
 .fa-doc .fa-blk:empty { min-height: 3rem; }
 .fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
 .fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+@media (pointer: coarse) { .fa-doc .fa-chap-open { min-height: 44px; padding-inline: .9rem; } }
 .fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
 .fa-doc .fa-blk-lost { padding: .75rem 0; opacity: .75; font-size: .9rem; }
 .fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
@@ -246,6 +247,10 @@
 .fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
 .fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
 .fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+@media (pointer: coarse) {
+.fa-doc .fa-contents summary { min-height: 44px; box-sizing: border-box; padding-block: .6rem; }
+.fa-doc .fa-contents summary.fa-contents-title { margin-block: 0; }
+}
 
 .fa-doc .pc-bar { position: static; background: none; }
 

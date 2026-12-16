@@ -229,6 +229,7 @@
 .fa-doc .fa-blk:empty { min-height: 3rem; }
 .fa-doc .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
 .fa-doc .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+@media (pointer: coarse) { .fa-doc .fa-chap-open { min-height: 44px; padding-inline: .9rem; } }
 .fa-doc .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; opacity: .6; font-size: .9rem; }
 .fa-doc .fa-blk-lost { padding: .75rem 0; opacity: .75; font-size: .9rem; }
 .fa-doc .fa-one-page { font-size: .85rem; opacity: .72; }
@@ -246,6 +247,10 @@
 .fa-doc .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
 .fa-doc .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
 .fa-doc .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+@media (pointer: coarse) {
+.fa-doc .fa-contents summary { min-height: 44px; box-sizing: border-box; padding-block: .6rem; }
+.fa-doc .fa-contents summary.fa-contents-title { margin-block: 0; }
+}
 
 .fa-doc .pc-bar { position: static; background: none; }
 
@@ -368,7 +373,7 @@ addEventListener("DOMContentLoaded", () => {
 <p class="fa-downloads">Download the current version: <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" download type="application/pdf">PDF</a> <a class="fa-pdf-view" href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.pdf" target="_blank" rel="noopener" type="application/pdf" title="View the PDF in your browser" aria-label="View the PDF in your browser (opens in a new tab)"><svg viewBox="0 0 24 24" width="1.1em" height="1.1em" aria-hidden="true" focusable="false" style="vertical-align:-.2em"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M1.5 12S5.5 4.5 12 4.5 22.5 12 22.5 12 18.5 19.5 12 19.5 1.5 12 1.5 12z"/><circle cx="12" cy="12" r="3.25" fill="none" stroke="currentColor" stroke-width="2"/></svg></a> · <a href="../../en/unital-groebner-bases/export/unital-groebner-bases-public-comment-latest.docx" download type="application/vnd.openxmlformats-officedocument.wordprocessingml.document">Word (.docx)</a> · <a href="../../en/unital-groebner-bases/export/">all formats</a> · <a href="https://github.com/litlfred/qou/tree/main/folio/unital-groebner-bases">Source</a></p>
 <div class="fa-front">
 <p class="fa-authors">Frederick Leitner, Robert Pawloski</p>
-<p class="fa-date">2026-12-15 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/80d03deff6b8a1d97691d02459f6f4b16927b6eb"><code>80d03deff6b</code></a>)</span></p>
+<p class="fa-date">2026-12-15 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/qou/commit/9d7af0b18897f5b9cea9a4d6c426919a9333cadd"><code>9d7af0b1889</code></a>)</span></p>
 </div>
 </div>
 <div class="fa-front-side">

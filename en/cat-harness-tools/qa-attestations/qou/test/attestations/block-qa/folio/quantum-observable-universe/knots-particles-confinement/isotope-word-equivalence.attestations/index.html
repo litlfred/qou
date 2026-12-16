@@ -350,6 +350,24 @@
       &quot;reviewed_at&quot;: &quot;2026-12-08T00:39:11.100Z&quot;,
       &quot;reviewed_sha&quot;: &quot;4610fb7932719b257d6993713be2a0f0b073f54b&quot;,
       &quot;evidence&quot;: &quot;lean.ref QOU.BraidsAndKnots.IsotopeKnot.equivalence (lean/QOU/BraidsAndKnots/IsotopeKnot/equivalence.lean:49) is &#39;Equivalence isIsotope ∧ ∀ Z : ℕ, Equivalence (fun K₁ K₂ : {K : AtomKnot // K.Z = Z} =&gt; K₁.1.protonBlock = K₂.1.protonBlock)&#39;, on the concrete QOU.BraidKnot.AtomKnot record (protonBlock field), with isIsotope K1 K2 := Z equal ∧ protonBlock equal. The second conjunct is exactly the .md (fixed Z, agreement of proton-quark blocks). The old EquivalenceContext stub with claim_* fields is gone; proof goes via isIsotope_iff_isoEquiv to the kernel-of-a-map equivalence, no assumed conclusion, no sorry; olean srcsha matches. Narrative proof (isotope-knot-equivalence-proof.md) gives the f(K1)=f(K2) mechanism for both forms, matching the Lean. The result is elementary but the statement claims nothing more.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;4b6ffea1614b&quot;,
+        &quot;ts&quot;: &quot;819be3c29507&quot;,
+        &quot;lean&quot;: &quot;06e9f44239f4&quot;,
+        &quot;lean_statement&quot;: &quot;6130b41bd449&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-15034&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T22:39:20.445Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f55d2540d07f89b37bb5a2690e62441b89245029&quot;,
+      &quot;evidence&quot;: &quot;Changes in #15034: block renamed prop:isotope-knot-equivalence -&gt; prop:isotope-word-equivalence; statement words atom-knots -&gt; atom words and def link def:isotope-knot -&gt; def:isotope-word; lean.ref and library module IsotopeKnot -&gt; IsotopeWord, AtomKnot -&gt; AtomWord, with identical types and proofs (checked by diff against the parent). Prior pass (kpc-rereview-R1) stands.&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #15034 (atom knot -&gt; atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

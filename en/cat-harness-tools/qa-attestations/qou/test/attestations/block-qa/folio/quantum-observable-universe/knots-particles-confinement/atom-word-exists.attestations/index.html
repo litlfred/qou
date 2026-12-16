@@ -357,6 +357,24 @@
       &quot;reviewed_sha&quot;: &quot;81bd5a45b1a084ee323b60033bdc69bd0363976a&quot;,
       &quot;evidence&quot;: &quot;lean.ref atom_knot_exists_borromean (atom-knot-exists.lean:404): for Z+N &gt;= 1 and every epsilon : N -&gt; Z, exists beta : BraidGroup (3M+2) with strandCount = 3(Z+N), &#39;beta = protonPart M Z borromean * neutronPart M Z N borromean * interPart M epsilon&#39; and &#39;heckeImage beta = blockEmbed (pureTensor (fun _ =&gt; heckeImage borromean)) * heckeImage (interPart M epsilon)&#39;, q*qi = 1 over a CommRing. borromean = (sigma0 sigma1^-1)^3. Substantive: braidShift/heckeShift are homs (relators checked), blockEmbed is an AlgHom from the tensor power via TensorProduct.lift + far commutation, heckeImage_braidShift intertwines. R1 issue fixed: interPart now takes a per-crossing exponent (connector M k (epsilon k)), so &#39;any choice of signs for the connector crossings&#39; is covered (Lean allows any integer exponent, a superset). .md statement matches; injectivity of iota is not asserted as a claim (.ts note says not formalised). Proof explains the window-shift mechanism and connects each step.&quot;,
       &quot;notes&quot;: &quot;Minor: the word &#39;inclusion&#39; for iota could suggest injectivity, which is not proved; consider &#39;block-diagonal map&#39; or a remark that injectivity is not claimed.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;239d097f2895&quot;,
+        &quot;ts&quot;: &quot;1d172728e018&quot;,
+        &quot;lean&quot;: &quot;ad5ffa632696&quot;,
+        &quot;lean_statement&quot;: &quot;9febb77711d9&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-rereview-15034&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T22:39:20.385Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;f55d2540d07f89b37bb5a2690e62441b89245029&quot;,
+      &quot;evidence&quot;: &quot;Changes in #15034: block renamed (prop:atom-knot-exists -&gt; prop:atom-word-exists), Lean names AtomKnot -&gt; AtomWord and atom_knot_exists* -&gt; atom_word_exists* with identical types and proofs, proof .md one word. The last sentence of the statement changed from &#39;The atom-knot of type (Z, N) is the closure beta-hat&#39; to &#39;For this choice of connector signs the closure beta-hat is a branch link of the atom word of type (Z, N)&#39;. That matches the Lean better than before: atom_word_exists_borromean takes the connector signs epsilon : N -&gt; Z as an argument and constructs beta for each choice. The existence and Hecke-image factorisation claims are unchanged and match the Lean; prior pass (kpc-rereview-R6) stands.&quot;,
+      &quot;notes&quot;: &quot;Re-review after PR #15034 (atom knot -&gt; atom word), merged as f55d2540d. Reviewer did not author #15034. Diff read with git diff f55d2540d^1..f55d2540d. Non-blocking: the Lean docstring of atom_word_exists still says &#39;The atom-word is the Markov closure of beta&#39;, which the new def:atom-word contradicts (the closure is a branch link); the library module QOU/Confinement/AtomWord.lean still titles itself &#39;atom as a closed braid&#39;.&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

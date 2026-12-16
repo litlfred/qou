@@ -119510,6 +119510,109 @@
       "exported": true
     },
     {
+      "id": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#IdentificationBlock",
+      "name": "IdentificationBlock",
+      "module": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts",
+      "kind": "interface",
+      "doc": "Identification — a reading that maps a proved, cited or defined algebraic",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "\"identification\"",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "reads",
+          "type": "string[]",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          },
+          "doc": "Labels of the proved, cited or defined blocks whose objects this block reads."
+        },
+        {
+          "name": "lean",
+          "type": "LeanRef",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "doc": "Optional Lean carrier (a named-hypothesis class for the reading)."
+        }
+      ],
+      "extendsNames": [
+        "BlockBase"
+      ],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "BlockBase",
+        "LeanRef"
+      ],
+      "source": "typescript",
+      "exported": true
+    },
+    {
+      "id": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#IdentificationSchema",
+      "name": "IdentificationSchema",
+      "module": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts",
+      "kind": "zod-object",
+      "fields": [
+        {
+          "name": "kind",
+          "type": "z.literal(\"identification\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "utype": "\"identification\""
+        },
+        {
+          "name": "label",
+          "type": "labelForKind(\"identification\")",
+          "optional": false,
+          "array": false,
+          "card": "1..1"
+        },
+        {
+          "name": "reads",
+          "type": "z.array(z.string().min(1)).optional()",
+          "optional": true,
+          "array": true,
+          "card": "0..*",
+          "utype": "string[]",
+          "links": {
+            "string": "https://zod.dev/api#strings"
+          }
+        },
+        {
+          "name": "lean",
+          "type": "LeanRefSchema.optional()",
+          "optional": true,
+          "array": false,
+          "card": "0..1",
+          "utype": "LeanRefSchema"
+        }
+      ],
+      "extendsNames": [
+        "BlockBaseSchema"
+      ],
+      "values": [],
+      "refs": [],
+      "unresolved": [],
+      "external": [
+        "BlockBaseSchema",
+        "LeanRefSchema",
+        "labelForKind",
+        "z"
+      ],
+      "source": "zod",
+      "exported": true
+    },
+    {
       "id": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts#LemmaBlock",
       "name": "LemmaBlock",
       "module": "folio-assistant-sci/schemas/mathpaper-vocabulary.ts",
@@ -120013,6 +120116,17 @@
           }
         },
         {
+          "name": "openConjectures",
+          "type": "number",
+          "optional": false,
+          "array": false,
+          "card": "1..1",
+          "links": {
+            "number": "https://zod.dev/api#numbers"
+          },
+          "doc": "Open hypotheses that are conjectures, not identifications."
+        },
+        {
           "name": "observationIsInput",
           "type": "boolean",
           "optional": false,
@@ -120222,11 +120336,11 @@
         },
         {
           "name": "derivation",
-          "type": "z .object({ status: z.enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** The stated, unproved hypotheses the…",
+          "type": "z .object({ status: z.enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** * The stated, unproved hypotheses t…",
           "optional": false,
           "array": false,
           "card": "1..1",
-          "utype": "z .object({ status: enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** The stated, unproved hypotheses the…"
+          "utype": "z .object({ status: enum(DERIVATION_STATUSES), basis: BasisSchema.optional(), /** * The stated, unproved hypotheses t…"
         },
         {
           "name": "agreement",
