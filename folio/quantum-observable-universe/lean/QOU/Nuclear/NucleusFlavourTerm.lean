@@ -210,7 +210,6 @@ end Mass
 /-- A one-neutron-to-proton flip raises the proton count by one. -/
 theorem protons_update {A : ℕ} (c : Fin A → Fin 2) (j : Fin A) (hj : c j = 1) :
     protons (Function.update c j 0) = protons c + 1 := by
-  classical
   unfold protons
   have : (univ.filter fun i => Function.update c j 0 i = 0)
       = insert j (univ.filter fun i => c i = 0) := by

@@ -56,7 +56,6 @@ namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List Complex
 open QOU.Machinery.HeckeGeneral
-open scoped Classical
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B}
   (cs : CoxeterSystem M W)
@@ -95,11 +94,9 @@ theorem monodromyN_equivariant_iff_descent_transport (φ : W →* W)
     rw [map_mul, hl]
   constructor
   · intro h u
-    have hne1 : φ u * σW l' ≠ φ u := by
-      intro hcontra
-      have h1 : φ u * σW l' = φ u * 1 := by rw [mul_one]; exact hcontra
-      exact simple_ne_one' cs l' (mul_left_cancel h1)
-    have hspec := h (fun x => if x = φ u then (1 : ℂ) else 0) u
+    have hne1 : cs.length (φ u * σW l') ≠ cs.length (φ u) := by
+      rcases cs.length_mul_simple (φ u) l' with h' | h' <;> omega
+    have hspec := h (fun x => if cs.length x = cs.length (φ u) then (1 : ℂ) else 0) u
     unfold monodromyN mulStep descentRight at hspec
     simp only [Pi.sub_apply, Pi.smul_apply, smul_eq_mul, ← ht,
       if_neg hne1, if_true, mul_one] at hspec

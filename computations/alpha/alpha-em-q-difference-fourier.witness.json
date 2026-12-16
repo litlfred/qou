@@ -1,8 +1,8 @@
 {
   "engine": "python+sympy",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T12:05:37.335339+00:00",
-  "commitSha": "088284e8f4716963ce8214800c9f26bd1f339bae",
+  "computedAt": "2026-12-15T20:57:01.555631+00:00",
+  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
   "assertions": [
     {
       "name": "alpha_em_habiro_is_bar_involution_fixed_point",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 476,
+  "durationMs": 498,
   "computation": "alpha-em-q-difference-fourier",
   "scriptFile": "alpha_em_q_difference_fourier.py",
-  "scriptHash": "7346b40be9e2",
-  "scriptCommitSha": "8096fe7e24151771ac3db98f12e10b49e865afc7",
+  "scriptHash": "455a1a81ee64",
+  "scriptCommitSha": "85be6bb661e7c7598b38b22b46118aaf9a07ea5b",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -35,7 +35,7 @@
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -118,5 +118,8 @@
       "open": "α_EM next-order derived form (alpha-em ledger) — modular target sharpened (H(ζ_4)=0 node), not closed",
       "no_fitted_form_proposed": true
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

@@ -145,6 +145,7 @@ export default chapter({
             "w-boson",
             "z-boson",
             "higgs-boson",
+            "higgs-field",
             "nuclide",
             "deuteron",
             "triton",
@@ -324,27 +325,27 @@ export default chapter({
       ],
     }),
 
-    // ── §10. Atom and isotope knots ────────────────────────────────
+    // ── §10. Atom and isotope words ────────────────────────────────
     section({
-      title: "Atom and isotope knots",
-      label: "sec:atom-isotope-knots",
+      title: "Atom and isotope words",
+      label: "sec:atom-isotope-words",
       blocks: [
-        "intro-atom-isotope-knots",
-        "atom-knot",
-        "atom-knot-remark",
-        "atom-knot-exists",
-        "atom-knot-exists-proof",
-        "atom-knot-unique",
-        "atom-knot-unique-proof",
-        "isotope-knot",
-        "isotope-knot-properties",
-        "isotope-knot-equivalence",
-        "isotope-knot-equivalence-proof",
+        "intro-atom-isotope-words",
+        "atom-word",
+        "atom-word-remark",
+        "atom-word-exists",
+        "atom-word-exists-proof",
+        "atom-word-unique",
+        "atom-word-unique-proof",
+        "isotope-word",
+        "isotope-word-properties",
+        "isotope-word-equivalence",
+        "isotope-word-equivalence-proof",
         // Relocated from braids-and-knots sec:knot-fundamental-groups
         // 2026-08-09 (decision 5), where it had landed as a 2026-07-12
         // Ledger §5 orphan integration. The conjecture is stated over
-        // isotopes (Z, N), so it belongs after the isotope-knot arc and
-        // before the stability arc; its dep def:atom-knot is at the head of
+        // isotopes (Z, N), so it belongs after the isotope-word arc and
+        // before the stability arc; its dep def:atom-word is at the head of
         // this section, so the edge is now backward and intra-chapter.
         "jsj-decomposition-linearity",
         "stable-atom",

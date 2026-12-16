@@ -5,8 +5,6 @@ quantization, and nonabelian multiplicative integration.
 
 ```tex
 \begin{table}[ht]
-\centering
-\small
 \begin{tabular}{p{4.2cm}p{4.8cm}p{4.5cm}}
 \hline
 \textbf{QOU concept} & \textbf{Yekutieli counterpart} & \textbf{Reference} \\

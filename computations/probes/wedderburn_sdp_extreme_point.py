@@ -40,26 +40,28 @@ PYHECKE = HERE.parent / "tools" / "pyhecke" / "python"
 for p in (str(HERE), str(HERE / "substrate"), str(PYHECKE)):
     sys.path.insert(0, p)
 
-try:
-    from q_parameter import Q as _Q
-    Q0 = float(_Q)
-except Exception:
-    Q0 = 1.10998                                         # canonical substrate q₀
+import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
 
 
-def qint(n: int, q: float) -> float:
+def qint(n: int, q: mp.mpf) -> mp.mpf:
     """Balanced q-integer [n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)."""
-    if q == 1:
-        return float(n)
-    return (q ** n - q ** (-n)) / (q - q ** (-1))
+    q_mp = mp.mpf(q)
+    if q_mp == 1:
+        return mp.mpf(n)
+    return (q_mp ** n - q_mp ** (-n)) / (q_mp - q_mp ** (-1))
 
 
-def mu_lambda(partition, q: float) -> float:
+def mu_lambda(partition, q: mp.mpf) -> mp.mpf:
     """q-Laplacian / content-Casimir eigenvalue μ_λ = Σ_cells [c]_q·[c+1]_q.
 
     Matches computations/sdp_cross_channel.py::mu_at (c = col − row).
     """
-    mu = 0.0
+    mu = mp.mpf(0)
     for i, row in enumerate(partition):
         for j in range(row):
             c = j - i
@@ -73,13 +75,13 @@ DIM = sum(d * d for _, d in BLOCKS)                       # 1 + 4 + 1 = 6
 TOL = 1e-5
 
 
-def build_cost_and_projectors(q: float):
+def build_cost_and_projectors(q: mp.mpf):
     """Diagonal cost T = ⊕_λ μ_λ·I_{d_λ²} and block projectors π_λ (6×6)."""
     diag = []
     pis = []
     offset = 0
     for lam, d in BLOCKS:
-        mu = mu_lambda(lam, q)
+        mu = float(mu_lambda(lam, q))
         width = d * d
         diag.extend([mu] * width)
         pi = np.zeros((DIM, DIM))
@@ -113,12 +115,12 @@ def main() -> int:
     print("=" * 78)
     print(" Dense Wedderburn-projector SDP on H_3(q₀) — redundancy / face control")
     print("=" * 78)
-    print(f" q₀ = {q:.6f}   dim H_3 = {DIM}  (blocks [3]⊕[2,1]⊕[1,1,1] = 1+4+1)")
+    print(f" q₀ = {float(q):.6f}   dim H_3 = {DIM}  (blocks [3]⊕[2,1]⊕[1,1,1] = 1+4+1)")
     print(" q-Laplacian cost per block  μ_λ:")
     for lam, _ in BLOCKS:
         flag = "  ← min" if lam in min_blocks else ""
-        print(f"   μ_{str(lam):<10} = {mus[lam]:.5f}{flag}")
-    print(f" min cost μ = {mu_min:.5f} attained by {len(min_blocks)} block(s):"
+        print(f"   μ_{str(lam):<10} = {float(mus[lam]):.5f}{flag}")
+    print(f" min cost μ = {float(mu_min):.5f} attained by {len(min_blocks)} block(s):"
           f" {[str(b) for b in min_blocks]}")
     print(f" ⇒ optimal-face dimension = {face_dim} of {DIM}"
           f" ({'DEGENERATE — non-unique selection' if len(min_blocks) > 1 else 'unique'})\n")

@@ -24,7 +24,7 @@ $n = 4$ the bookkeeping closes exactly: $24 - 14 = 10 = 3^{2} + 1^{2}$, the disc
 $(2,1,1)$ and $(1^{4})$ blocks, so the quotient is the direct sum of the three
 surviving matrix algebras and not a proper quotient of it.
 
-## Why the quotient is not an amputation
+**Why the quotient is not an amputation**
 
 The metric obstruction below asks for a quotient by the radical, and taken on its own
 that reads as an ad hoc repair. It is not. The radical is the Temperley--Lieb ideal,
@@ -35,7 +35,7 @@ well-studied algebra with a diagrammatic calculus and a standard bilinear form.
 Stated the other way: the degeneracy is not an accidental defect of the parameter $z = q^3/(q^2+1)$, it is
 what the two-row Schur--Weyl quotient means: the Markov trace factors through Temperley--Lieb throughout.
 
-## Lineage of the trace-radical quotient
+**Lineage of the trace-radical quotient**
 
 The algebraic ingredients assemble a well-documented lineage. Harold Neville Vazeille
 Temperley and Elliott H. Lieb \cite{temperley-lieb1971} introduced the planar diagram
@@ -55,7 +55,7 @@ quantum dimension, whereas here $q > 1$ is real and $U_q(\mathfrak{sl}_2)$ is
 semisimple, with the radical generated at every real $q$ by Michio Jimbo's two-row
 $\mathrm{SU}_q(2)$ Schur--Weyl rank cap \cite{jimbo1986}.
 
-## What is measured and what is proved
+**What is measured and what is proved**
 
 The dimension count above **was** a measurement rather than a theorem of this
 paper; it is now a theorem, at every $n$ (below). The
@@ -103,7 +103,7 @@ The trace radical is a two-sided ideal, which licenses passing to the quotient a
 algebra, and the trace at $z = q^3/(q^2+1)$ is the standard normalised
 Temperley--Lieb trace at loop parameter $\delta = [2]_q$.
 
-## A convention collision: rows versus columns
+**A convention collision: rows versus columns**
 
 The Temperley--Lieb stratification via Wenzl's Schur elements is naturally stated
 in the **conjugate** convention: at

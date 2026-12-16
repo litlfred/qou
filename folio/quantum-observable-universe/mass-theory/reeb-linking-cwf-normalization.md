@@ -22,14 +22,14 @@ conjecture asserts is the remaining physical identification: *the Reeb
 linking amplitude is the CWF functional evaluated on the channel-space
 direction*.
 
-## Consequence (proved conditional on this conjecture)
+**Consequence (proved conditional on this conjecture)**
 
 Given the class, the pn-bond magnitude satisfies the deformed-criticality
 equation of
 [the criticality proposition](reeb-pn-magnitude-criticality.md):
 $g^2\,(1 + [2]_v^2) = 1$, equivalently $g^2\,(5 + (v - v^{-1})^2) = 1$.
 
-## Scope of the conjecture
+**Scope of the conjecture**
 
 It does not supply the MeV unit for the deuteron binding law: the linear
 $B(^2\mathrm{H}) = 5g$ rule remains a near-match with its unit anchor open. No instance of the class is
