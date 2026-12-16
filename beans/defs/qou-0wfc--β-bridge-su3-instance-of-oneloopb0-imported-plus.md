@@ -2,7 +2,7 @@
 # qou-0wfc
 $schema: bean/1.0.0
 title: 'β₀ bridge: SU(3) instance of oneLoopB0 (IMPORTED) plus C_A from the N = 3 braid representation'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-22T16:16:14Z
 updated_at: 2026-12-16T11:50:42Z
@@ -13,3 +13,5 @@ ElectroweakVevGaps.lean oneLoopB0 takes C_A as input; SU(3) instance gives -7 at
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15173 (`CasimirBetaZeroAndFanoColourBridge.lean` + 85-dps witness): proved `N34` `Lambda^3 W = 1 => N = 3` Casimir-to-`beta_0` bridge and `EwVevGaps.oneLoopB0` weld.

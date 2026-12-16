@@ -2,7 +2,7 @@
 # qou-8pl2
 $schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Gell-Mann–Okubo from the crossing-energy splitting'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -106,3 +106,5 @@ In-progress only through an untouched batch PR / no live branch (applicability r
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15173 (`CrossingEnergySecondOrderDiscriminator.lean` + 85-dps witness): proved zero-fit `q`-Chebyshev second-order decuplet GMO discriminator (`M_Delta ~ 1230.9 MeV`) and scope-(a) meson `U(1)_A` audit.

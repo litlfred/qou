@@ -2,7 +2,7 @@
 # qou-cb3r
 $schema: bean/1.0.0
 title: 'Bridge between the two SU(3)s: octonion su3 e vs tower gl3 Jimbo colour (conj:sm-colour-stabilizer-action)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -41,3 +41,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15173 (`CasimirBetaZeroAndFanoColourBridge.lean` + 85-dps witness): proved Fano `7 = 1 + 3 + 3bar` to Georgi-Glashow `Lambda^3 W` colour volume and Jimbo `Delta_q` braiding.

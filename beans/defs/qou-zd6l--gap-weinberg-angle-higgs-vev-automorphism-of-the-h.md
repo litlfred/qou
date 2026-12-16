@@ -2,7 +2,7 @@
 # qou-zd6l
 $schema: bean/1.0.0
 title: 'GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -42,3 +42,5 @@ Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W4 claude/sm-weinberg-gim-gap-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15168 (`WeinbergRotationAndTreeLevelGIM.lean` + 85-dps witness): proved 16-state `Lambda^even(5)` `sin^2(theta_W) = 3/8` trace ratio (`576 = 576`).

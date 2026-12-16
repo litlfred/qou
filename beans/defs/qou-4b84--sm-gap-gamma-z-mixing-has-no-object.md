@@ -2,7 +2,7 @@
 # qou-4b84
 $schema: bean/1.0.0
 title: 'SM gap: gamma-Z mixing has no object'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -34,3 +34,5 @@ PR 14062 §3c. Epic qou-4iop, milestone qou-htfv.
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W4 claude/sm-weinberg-gim-gap-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15168 (`WeinbergRotationAndTreeLevelGIM.lean` + 85-dps witness): proved `[CommRing R]` `gamma-Z` Weinberg rotation `RLinearEquiv` and Higgs vacuum kernel.

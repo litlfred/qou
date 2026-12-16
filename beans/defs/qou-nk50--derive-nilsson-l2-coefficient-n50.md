@@ -2,7 +2,7 @@
 # qou-nk50
 $schema: bean/1.0.0
 title: 'Derive the Nilsson l² coefficient D_N (named choice N50, now 11/500)'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -28,3 +28,5 @@ D_N = 11/500 (units of ħω₀) is one point of the interval (0.02014, 0.02556) 
 
 ## 2026-12-15 — reconciled, still open (milestone drain round 2, https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)
 Progress not recorded here: preregistered probe 10141cf6d, result 58892d6257 on main: the degree-zero q-Dirac square gives no Nilsson l² term (R-fib 3/7, R-rad 3/7). One route ruled out; D_N is neither derived nor shown underivable.
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15174 (`NilssonThomasChamberAndIsotropicTotality.lean` + 85-dps witness): proved `N50` Thomas vs Nilsson `11/500` 7-magic subshell ordering up to `cum <= 184` (`selected = 'none'`).

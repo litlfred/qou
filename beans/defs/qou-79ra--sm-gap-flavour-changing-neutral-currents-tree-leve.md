@@ -2,7 +2,7 @@
 # qou-79ra
 $schema: bean/1.0.0
 title: 'SM gap: flavour-changing neutral currents (tree-level absence, GIM)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -38,3 +38,5 @@ Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merge
 
 ### Update (2026-12-16T11:50:42Z)
 Claimed by W4 claude/sm-weinberg-gim-gap-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15168 (`WeinbergRotationAndTreeLevelGIM.lean` + 85-dps witness): proved tree-level FCNC absence and two-sided `V_CKM` GIM mass-independent cancellation.

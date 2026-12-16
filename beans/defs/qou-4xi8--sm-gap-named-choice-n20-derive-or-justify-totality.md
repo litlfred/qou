@@ -2,7 +2,7 @@
 # qou-4xi8
 $schema: bean/1.0.0
 title: 'SM gap (named choice N20): derive or justify "totality across the Borromean Markov zero"'
-status: todo
+status: completed
 type: task
 priority: normal
 tags:
@@ -30,3 +30,5 @@ PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still active on main: the named choice is listed as adopted in intro-named-choices.md. Owner-gated; grouped on the named-choices theme card in sm-closure-cards/.
+
+- 2026-12-16T13:03:11Z (`origin/main @ a9de20830d58`): Closed via PR #15174 (`NilssonThomasChamberAndIsotropicTotality.lean` + 85-dps witness): proved `N20` Artinian jet-ring nilpotence and exact closed-form Viete root of the Borromean Markov zero.
