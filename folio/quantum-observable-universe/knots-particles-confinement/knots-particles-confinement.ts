@@ -126,6 +126,7 @@ export default chapter({
             "knot-particle-dictionary-table2-data",
             "knot-particle-dictionary-table3-data",
             "knot-particle-dictionary-table4-data",
+            "linking-number-ladder-figure",
             "antiparticle",
             "lepton",
             "muon",

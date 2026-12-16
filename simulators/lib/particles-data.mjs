@@ -41,6 +41,7 @@ export const PARTICLES = Object.freeze([
   "kind": "lepton",
   "leanRef": "qou:QOU.StandardModel.Particles.positronWord",
   "leanData": [
+   "qou:QOU.StandardModel.Particles.positronWord",
    "qou:QOU.StandardModel.Particles.electronTimeReversedWord",
    "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
   ],
@@ -89,7 +90,7 @@ export const PARTICLES = Object.freeze([
   "charge": null,
   "isospinWeight": null,
   "generation": 1,
-  "antiparticle": null,
+  "antiparticle": "antimuon",
   "content": [],
   "nuclide": null,
   "comparison": [
@@ -121,7 +122,7 @@ export const PARTICLES = Object.freeze([
   "charge": null,
   "isospinWeight": null,
   "generation": 2,
-  "antiparticle": null,
+  "antiparticle": "antitau",
   "content": [],
   "nuclide": null,
   "comparison": [
@@ -135,6 +136,7 @@ export const PARTICLES = Object.freeze([
   "kind": "lepton",
   "leanRef": "qou:QOU.StandardModel.Particles.neutrinoWord",
   "leanData": [
+   "qou:QOU.StandardModel.Particles.neutrinoWord",
    "qou:QOU.StandardModel.Particles.Lepton.word"
   ],
   "word": {
@@ -162,9 +164,15 @@ export const PARTICLES = Object.freeze([
   "kind": "lepton",
   "leanRef": "qou:QOU.StandardModel.Particles.antineutrinoWord",
   "leanData": [
+   "qou:QOU.StandardModel.Particles.antineutrinoWord",
    "qou:QOU.Archimedean.Antineutrino"
   ],
-  "word": null,
+  "word": {
+   "strands": 2,
+   "letters": [
+    -1
+   ]
+  },
   "element": null,
   "charge": null,
   "isospinWeight": null,
@@ -299,7 +307,7 @@ export const PARTICLES = Object.freeze([
   "charge": null,
   "isospinWeight": null,
   "generation": null,
-  "antiparticle": null,
+  "antiparticle": "w-minus",
   "content": [],
   "nuclide": null,
   "comparison": [
@@ -487,7 +495,7 @@ export const PARTICLES = Object.freeze([
   "charge": null,
   "isospinWeight": 1,
   "generation": null,
-  "antiparticle": null,
+  "antiparticle": "antiproton",
   "content": [
    "up-quark",
    "up-quark",
@@ -523,7 +531,7 @@ export const PARTICLES = Object.freeze([
   "charge": null,
   "isospinWeight": -1,
   "generation": null,
-  "antiparticle": null,
+  "antiparticle": "antineutron",
   "content": [
    "up-quark",
    "down-quark",
@@ -629,6 +637,213 @@ export const PARTICLES = Object.freeze([
   "comparison": [
    "qou.library.codata-2022.alpha-particle-mass-energy-equivalent-in-mev"
   ]
+ },
+ {
+  "id": "w-minus",
+  "label": "def:w-boson",
+  "symbol": "W⁻",
+  "kind": "gauge-boson",
+  "leanRef": "qou:QOU.StandardModel.Particles.wBosonWord",
+  "leanData": [],
+  "word": {
+   "strands": 2,
+   "letters": [
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": "w-boson",
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "antimuon",
+  "label": "def:antiparticle",
+  "symbol": "μ⁺",
+  "kind": "lepton",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
+  "leanData": [],
+  "word": {
+   "strands": 3,
+   "letters": [
+    -1,
+    -1,
+    -1,
+    -1,
+    2
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": "muon",
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "antitau",
+  "label": "def:antiparticle",
+  "symbol": "τ⁺",
+  "kind": "lepton",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
+  "leanData": [],
+  "word": {
+   "strands": 3,
+   "letters": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    2
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": "tau",
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "antiproton",
+  "label": "def:antiparticle",
+  "symbol": "p̄",
+  "kind": "baryon",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
+  "leanData": [],
+  "word": {
+   "strands": 3,
+   "letters": [
+    -1,
+    2,
+    -1,
+    2,
+    -1,
+    2
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": "proton",
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "antineutron",
+  "label": "def:antiparticle",
+  "symbol": "n̄",
+  "kind": "baryon",
+  "leanRef": "qou:QOU.StandardModel.Particles.antiparticleCP",
+  "leanData": [],
+  "word": {
+   "strands": 3,
+   "letters": [
+    -1,
+    2,
+    -1,
+    2,
+    -1,
+    2
+   ]
+  },
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": "neutron",
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "charm-quark",
+  "label": "def:quark",
+  "symbol": "c",
+  "kind": "quark",
+  "leanRef": "qou:QOU.StandardModel.Particles.Quark",
+  "leanData": [
+   "qou:QOU.StandardModel.Particles.charmQuark"
+  ],
+  "word": null,
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": 1,
+  "antiparticle": null,
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "bottom-quark",
+  "label": "def:quark",
+  "symbol": "b",
+  "kind": "quark",
+  "leanRef": "qou:QOU.StandardModel.Particles.Quark",
+  "leanData": [
+   "qou:QOU.StandardModel.Particles.bottomQuark"
+  ],
+  "word": null,
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": 2,
+  "antiparticle": null,
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "top-quark",
+  "label": "def:quark",
+  "symbol": "t",
+  "kind": "quark",
+  "leanRef": "qou:QOU.StandardModel.Particles.Quark",
+  "leanData": [
+   "qou:QOU.StandardModel.Particles.topQuark"
+  ],
+  "word": null,
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": 2,
+  "antiparticle": null,
+  "content": [],
+  "nuclide": null,
+  "comparison": []
+ },
+ {
+  "id": "graviton",
+  "label": "def:graviton",
+  "symbol": "G",
+  "kind": "gauge-boson",
+  "leanRef": "qou:QOU.StandardModel.Particles.IsGraviton",
+  "leanData": [],
+  "word": null,
+  "element": null,
+  "charge": null,
+  "isospinWeight": null,
+  "generation": null,
+  "antiparticle": null,
+  "content": [],
+  "nuclide": null,
+  "comparison": []
  }
 ]);
 

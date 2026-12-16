@@ -1,0 +1,31 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/dictionary-row.schema.json",
+ "id": "higgs-field",
+ "word": {
+  "strands": 3,
+  "letters": [
+   1,
+   -2,
+   1,
+   -2
+  ]
+ },
+ "dictionary": {
+  "tex": "\\Phi",
+  "name": "Higgs field",
+  "family": "scalar",
+  "rowKind": "word",
+  "closure": "4_1",
+  "components": 1,
+  "idStatus": "Open",
+  "ruling": {
+   "date": "2026-12-04",
+   "key": "Higgs"
+  },
+  "block": "rem:knot-particle-dictionary",
+  "order": 11,
+  "lean": [
+   "QOU.StandardModel.Particles.higgsFieldWord"
+  ]
+ }
+}
