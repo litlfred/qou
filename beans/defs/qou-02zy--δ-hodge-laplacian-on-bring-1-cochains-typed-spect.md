@@ -2,11 +2,11 @@
 # qou-02zy
 $schema: bean/1.0.0
 title: 'Δ₁ Hodge Laplacian on Bring 1-cochains: typed spectrum and Green function (60 = 29 + 23 + 8)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T17:29:31Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-16T22:00:35Z
 parent: qou-tpzf
 ---
 

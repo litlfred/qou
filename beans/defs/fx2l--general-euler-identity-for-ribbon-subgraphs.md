@@ -2,11 +2,11 @@
 # fx2l
 $schema: bean/1.0.0
 title: 'Lean: bc(F) = k(F) + n(F) − 2g(F) with 0 ≤ g(F) ≤ 4 for every edge subset'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T16:49:28Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-16T22:00:35Z
 parent: qou-tpzf
 ---
 

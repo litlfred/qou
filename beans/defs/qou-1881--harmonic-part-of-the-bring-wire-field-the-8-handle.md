@@ -2,11 +2,11 @@
 # qou-1881
 $schema: bean/1.0.0
 title: 'Harmonic part of the Bring wire field: the 8 handle fluxes (Aharonov–Bohm)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T17:29:31Z
-updated_at: 2026-12-15T12:40:00Z
+updated_at: 2026-12-16T22:00:35Z
 parent: qou-tpzf
 ---
 
