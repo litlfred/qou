@@ -49496,7 +49496,6 @@
   ],
   "refScan": {
     "unreadable": [
-      "computations/probes/adjacent-vs-full-probe.witness.json",
       "computations/probes/lattice_stiffness_fcc/stiffness-mp8.witness.json",
       "computations/probes/lattice_stiffness_fcc/stiffness.witness.json"
     ]
