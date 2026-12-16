@@ -25,7 +25,7 @@
 -/
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Push
 import Mathlib.Algebra.Order.Field.Power
@@ -55,8 +55,9 @@ theorem qint_reflect (n : ℕ) (q : ℝ) :
 theorem add_inv_ge_two {x : ℝ} (hx : 0 < x) : 2 ≤ x + x⁻¹ := by
   have h : 0 ≤ (x - 1) ^ 2 / x := by positivity
   have e : (x - 1) ^ 2 / x = x + x⁻¹ - 2 := by
-    field_simp
-    ring
+    have hx0 : x ≠ 0 := hx.ne'
+    rw [div_eq_iff hx0]
+    linear_combination -mul_inv_cancel₀ hx0
   linarith
 
 /-- **`n ≤ [n]_q`** for `q > 0`. -/
