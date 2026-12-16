@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "q0-declared-producer",
+  "node": "Task_Staleness",
+  "title": "Undeclared-q0-anchor producer ratchet (strict; qou-po7i)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 1.3,
+  "output_sha256": "03357c563a814fa2a7b3326518b8fa15f1b26be2f66aed039f8b14627ee202d2",
+  "output_head": "q0-declared: 1625 undeclared, baseline 1625, 0 new, 0 drained",
+  "counts": {
+    "pass": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "import-time-dps",
+  "node": "Task_Precision",
+  "title": "import-time dps ratchet",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "strict",
+  "exit_codes": [
+    0,
+    0
+  ],
+  "seconds": 35.3,
+  "output_sha256": "a87a0dee08ff614c65a1f96ace06e04ceae0549666e8f1e280bfcb336a7ecd41",
+  "output_head": "SELF-TEST PASSED \u2014 12 cases: lossy literals detected, exactly-representable ones not flagged.\nmodule-scope mpf built before precision is raised: 0  [witness-emitting scripts]\n   proven lossy (literal arg): 0\n   position-risky (expr arg, not statically provable): 0\nfiles affected: 0\n\n\nWrote mpf-import-time-dps-audit.witness.json\n<unknown>:4: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:56: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:6: SyntaxWarning: invalid escape sequence '\\*'\n<unknown>:49: SyntaxWarning: invalid escape sequence '\\s'\n<unknown>:56: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:3: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:58: SyntaxWarning: invalid escape sequence '\\c'\n<unknown>:49: SyntaxWarning: invalid escape sequence '\\c'",
+  "counts": {
+    "pass": 1
+  }
+}

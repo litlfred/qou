@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "da-arity-conflation",
+ "family": "other",
+ "commit": "28a54664e36b85ad8ff6253e04616aab2b6bb8e7",
+ "counts": {
+  "pass": 27
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:pass": 27,
+  "agent:n/a": 1
+ }
+}

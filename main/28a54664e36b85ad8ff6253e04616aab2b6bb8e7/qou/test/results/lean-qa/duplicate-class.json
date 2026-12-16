@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "duplicate-class",
+  "title": "One class name declared in several files",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/duplicate-class-declaration-census.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 20.6,
+  "output_sha256": "374b752b2becf089b4673000e011ea1cd89d7dfdbe47698d6133890f954190de",
+  "output_head": "scanned 10860 .lean under content/ (comment-stripped)\n  distinct declaration names               : 43122\n  declared in >1 FILE                      : 2885\n  ...with >1 file in the SAME namespace    : 320   <- can collide on import\nsame-namespace collisions, most declarations first:\n  R_q  (74 files)\n      QOU\n        braids-and-knots/so3-generators.lean\n        braids-and-knots/vertex-is-exceptional-divisor.lean\n        climax-volume-mass/non-self-intersection-proof.lean\n        knots-particles-confinement/hadron-fibre-embedding.lean\n        knots-particles-confinement/hadron.lean\n        lean/HeckeTemperleyLieb/CasimirShared.lean\n        lifting-and-descent/cosimplicial-crossed-groupoid.lean",
+  "counts": {
+    "warn": 1
+  }
+}
