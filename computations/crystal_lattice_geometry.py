@@ -55,6 +55,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Optional
 
+import mpmath as mp
 import numpy as np
 
 _HERE = Path(__file__).resolve().parent
@@ -66,39 +67,54 @@ for _p in (str(_HERE),
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
+DPS = 85
+
 try:
     import _path_bridge  # noqa: F401
-    from q_parameter import Q as _Q0
-    _SUBSTRATE_Q = float(_Q0)
+    from _precision import set_compute_dps
+    set_compute_dps(DPS)
+    from q_parameter import q_at
+    _SUBSTRATE_Q = q_at(DPS)
 except Exception:                       # standalone use: fall back to q₀ value
-    _SUBSTRATE_Q = _NI.Q0_PROTON_PIN_10DP
+    mp.mp.dps = DPS
+    _SUBSTRATE_Q = mp.mpf(str(_NI.Q0_PROTON_PIN_10DP))
 
-THETA_SP3 = float(np.degrees(np.arccos(-1.0 / 3.0)))   # 109.471°
-THETA_PURE_P = 90.0
-INV_SQRT5 = 1.0 / np.sqrt(5.0)                          # Bring / quintic constant
-_STERIC_BASE = {2: 180.0, 3: 120.0, 4: THETA_SP3, 5: 90.0, 6: 90.0}
+THETA_SP3 = mp.degrees(mp.acos(-mp.mpf(1) / 3))   # 109.47122...°
+THETA_PURE_P = mp.mpf(90)
+INV_SQRT5 = mp.mpf(1) / mp.sqrt(mp.mpf(5))        # Bring / quintic constant
+_STERIC_BASE = {
+    2: mp.mpf(180),
+    3: mp.mpf(120),
+    4: THETA_SP3,
+    5: mp.mpf(90),
+    6: mp.mpf(90),
+}
 
 
 @dataclass
 class BraidGeometry:
-    """Braid-weight geometry toolkit. `q` defaults to the substrate q₀."""
+    """Braid-weight geometry toolkit. `q` defaults to the 85-dps substrate q₀."""
 
-    q: float = _SUBSTRATE_Q
+    q: mp.mpf = _SUBSTRATE_Q
+
+    def __post_init__(self) -> None:
+        if not isinstance(self.q, mp.mpf):
+            self.q = mp.mpf(str(self.q))
 
     # ── weights (the q^ℓ rule) ──────────────────────────────────────
-    def domain_weight(self, braid_length: int) -> float:
+    def domain_weight(self, braid_length: int) -> mp.mpf:
         """Weight of a domain whose braid word has length ℓ: q**ℓ."""
         return self.q ** braid_length
 
-    def bond_weight(self, bond_order: int = 1) -> float:
+    def bond_weight(self, bond_order: int = 1) -> mp.mpf:
         """Bond of order k = k crossings σ^k → q**k (single q, double q², …)."""
         return self.q ** bond_order
 
-    def lone_weight(self) -> float:
+    def lone_weight(self) -> mp.mpf:
         """Lone pair e⁻ = σ₀σ₁σ₀ (ℓ=3) → q³."""
         return self.q ** 3
 
-    def lone_bond_ratio(self) -> float:
+    def lone_bond_ratio(self) -> mp.mpf:
         """Derived lone/bond weight ratio q³/q = q² (Lean-proved, no fit)."""
         return self.q ** 2
 
@@ -108,12 +124,12 @@ class BraidGeometry:
         """Signed Young content c_λ = Σ_{(i,j)∈λ}(j−i)."""
         return sum(j - i for i, row in enumerate(partition) for j in range(row))
 
-    def q_dirac_curvature(self, partition) -> float:
+    def q_dirac_curvature(self, partition) -> mp.mpf:
         """q-Dirac curvature D_q²(λ) = [c_λ]_q². Zero on chirality cells."""
         c = self.signed_content(partition)
         if c == 0:
-            return 0.0
-        return ((self.q ** c - self.q ** (-c)) / (self.q - 1.0 / self.q)) ** 2
+            return mp.mpf(0)
+        return ((self.q ** c - self.q ** (-c)) / (self.q - mp.mpf(1) / self.q)) ** 2
 
     def is_chirality_cell(self, partition) -> bool:
         """Chirality cell ⇔ c_λ = 0 ⇔ D_q² = 0 (q-Dirac kernel)."""
@@ -124,22 +140,22 @@ class BraidGeometry:
         """Row-2 (n=2) hybridises (s active); row ≥3 is pure-p (s inert)."""
         return shell_n <= 2
 
-    def hybridisation_base(self, n_bond: int, n_lone: int, shell_n: int) -> float:
+    def hybridisation_base(self, n_bond: int, n_lone: int, shell_n: int) -> mp.mpf:
         """Base angle θ₀: steric-number sp/sp²/sp³ if hybridised, else pure-p."""
         if self.hybridises(shell_n):
             return _STERIC_BASE.get(n_bond + n_lone, THETA_SP3)
         return THETA_PURE_P
 
-    def bring_residual_mixing(self, shell_n: int) -> float:
+    def bring_residual_mixing(self, shell_n: int) -> mp.mpf:
         """Residual s-character f_s = (1/√5)/(n−1)² (Bring constant; row ≥3)."""
         if self.hybridises(shell_n):
-            return 0.0
-        return INV_SQRT5 / (shell_n - 1) ** 2
+            return mp.mpf(0)
+        return INV_SQRT5 / mp.mpf((shell_n - 1) ** 2)
 
     # ── geometry ────────────────────────────────────────────────────
     def vsepr_angle(self, n_bond: int, n_lone: int,
-                    double_bonds: int = 0, kernel: float = 1.0,
-                    restarts: int = 24, seed: int = 0) -> float:
+                    double_bonds: int = 0, kernel: int = 1,
+                    restarts: int = 24, seed: int = 0) -> mp.mpf:
         """Weighted points-on-a-sphere bond–bond angle (Coulomb kernel).
 
         Bonds weigh q (or q^order for the `double_bonds` heavier ones); lone
@@ -149,8 +165,14 @@ class BraidGeometry:
                    + [self.q ** 3] * n_lone)
         N = len(weights)
         if N < 2:
-            return float("nan")
-        w = np.asarray(weights)
+            return mp.nan
+
+        exact = self._vsepr_exact(n_bond, n_lone, double_bonds, kernel)
+        if exact is not None:
+            return exact
+
+        w = np.asarray([float(v) for v in weights], dtype=float)
+        kf = float(kernel)
 
         def energy(x):
             p = x.reshape(-1, 3)
@@ -161,12 +183,8 @@ class BraidGeometry:
                     d = np.linalg.norm(p[i] - p[j])
                     if d < 1e-6:
                         return 1e9
-                    s += w[i] * w[j] / d ** kernel
+                    s += w[i] * w[j] / d ** kf
             return s
-
-        exact = self._vsepr_exact(n_bond, n_lone, double_bonds, kernel)
-        if exact is not None:
-            return exact
 
         from scipy.optimize import minimize
         rng = np.random.default_rng(seed)
@@ -179,15 +197,15 @@ class BraidGeometry:
         p = (best.x.reshape(-1, 3))
         p = p / np.maximum(np.linalg.norm(p, axis=1, keepdims=True), 1e-12)
         if n_bond < 2:
-            return float("nan")
+            return mp.nan
         # the X–A–X angle is between the two LIGHTEST (equivalent) bonds — for
         # symmetric cases any pair, for e.g. C₂H₄ the two single bonds (H–C–H)
         light = np.argsort(w[:n_bond])[:2]
         i, j = int(light[0]), int(light[1])
-        return float(np.degrees(np.arccos(np.clip(np.dot(p[i], p[j]), -1, 1))))
+        return mp.mpf(str(float(np.degrees(np.arccos(np.clip(np.dot(p[i], p[j]), -1, 1))))))
 
     def _vsepr_exact(self, n_bond: int, n_lone: int, double_bonds: int,
-                     kernel: float) -> Optional[float]:
+                     kernel: int) -> Optional[mp.mpf]:
         """Certified stationary angle for the symmetric domain sets (was the
         random-restart Nelder–Mead below; agrees with it to its xatol).
 
@@ -197,19 +215,16 @@ class BraidGeometry:
         from vsepr_c2v_stationary import (  # noqa: E402
             c2v_vsepr_bond_angle_deg, c3v_vsepr_bond_angle_deg,
             planar3_vsepr_bond_angle_deg, tetrahedral_angle_deg)
-        from mpmath import mp
-        q = mp.mpf(self.q)
+        q = self.q
         if (n_bond, n_lone, double_bonds) == (4, 0, 0):
-            th = tetrahedral_angle_deg()
-        elif (n_bond, n_lone, double_bonds) == (3, 1, 0):
-            th = c3v_vsepr_bond_angle_deg(q, q ** 3, kernel)
-        elif (n_bond, n_lone, double_bonds) == (2, 2, 0):
-            th = c2v_vsepr_bond_angle_deg(q, q ** 3, kernel)
-        elif (n_bond, n_lone, double_bonds) == (3, 0, 1):
-            th = planar3_vsepr_bond_angle_deg(q, q ** 2, kernel)
-        else:
-            return None
-        return float(th)  # float64-ok: BraidGeometry reports float64 degrees
+            return tetrahedral_angle_deg(dps=DPS)
+        if (n_bond, n_lone, double_bonds) == (3, 1, 0):
+            return c3v_vsepr_bond_angle_deg(q, q ** 3, kernel, dps=DPS)
+        if (n_bond, n_lone, double_bonds) == (2, 2, 0):
+            return c2v_vsepr_bond_angle_deg(q, q ** 3, kernel, dps=DPS)
+        if (n_bond, n_lone, double_bonds) == (3, 0, 1):
+            return planar3_vsepr_bond_angle_deg(q, q ** 2, kernel, dps=DPS)
+        return None
 
     def predict_angle(self, n_bond: int, n_lone: int, shell_n: int = 2,
                       double_bonds: int = 0) -> dict:
