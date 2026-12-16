@@ -1,12 +1,14 @@
 import Mathlib.Data.Real.Basic
 import QOU.MassTheory.BorromeanNormalForm
+import QOU.MassTheory.BorromeanLPStability
+import QOU.Transcendental.MassTheory.BorromeanLPStabilityReal
 
 
 /-!
 # QOU.CategoricalNeutron.exists — existence of the categorical neutron
 
-𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q), LP-stable with
-two gluons (L₊ → L₋).
+𝔫 = 𝓑₃(𝔲, 𝔡, 𝔡) is a well-defined element of H₃(q) (`exists_in_hecke`). At
+`z = q³/(q²+1)` it is LP-stable exactly for `1 < q ≤ q*` (`lpStable_at_zD`).
 
 LaTeX: `\label{prop:categorical-neutron-exists}`
 
@@ -34,13 +36,13 @@ structure CategoricalNeutron where
 
 /-- **Existence of the categorical neutron.**
 
-    B₃(u,d,d) + two-gluon stabiliser yields a
-    `CategoricalNeutron` term with negative crossing energy. -/
+    Inhabitation of the data structure only, by the zero witness. The Hecke element
+    is `CategoricalNeutron.exists_in_hecke`; its LP stability is
+    `CategoricalNeutron.lpStable_at_zD`. -/
 -- Ref: [jones1987]
 theorem CategoricalNeutron.exists : Nonempty CategoricalNeutron :=
   -- Trivial witness: skein_ud = skein_dd = 0.
-  -- The intended Borromean B₃(u,d,d) × (L_- ∘ L_-) witness is sharper
-  -- but requires the Hecke NF reduction infrastructure.
+  -- The Hecke element itself is `CategoricalNeutron.exists_in_hecke` below.
   -- Ref: [jones1987]
   ⟨{ skein_ud := 0, skein_dd := 0 }⟩
 
@@ -57,5 +59,32 @@ theorem CategoricalNeutron.exists_in_hecke {R : Type*} [CommRing R] (q : Rˣ) :
       (s2 - ((q : R) - ↑q⁻¹) • (1 : A)) * s2 = 1 ∧
       BorromeanNF.eval s1 s2 v = (s1 * (s2 - ((q : R) - ↑q⁻¹) • (1 : A))) ^ 3 :=
   BorromeanNF.borromean_word_well_defined ((q : R) - ↑q⁻¹)
+
+/-- **LP stability at `z_D = q³/(q²+1)`, settled for every `q > 1`.** The neutron is the Borromean
+    element. Over any ordered commutative ring (so over `ℝ`), with `q·qi = 1`, `z(q²+1) = q³` and
+    `h = q − qi`, it is LP-stable exactly when `sigmaPoly q ≤ 0`, the stable `q > 1` form an
+    initial segment, and `sigmaPoly` has at most one root `q > 1`; over `ℚ`, it is stable for
+    `1 < q ≤ 31/20` and unstable for `q ≥ 311/200`; over `ℝ`, the root
+    `q* ∈ (31/20, 311/200)` exists and stability for `q > 1` is exactly `q ≤ q*`. See `QOU/MassTheory/BorromeanLPStability.lean`. -/
+theorem CategoricalNeutron.lpStable_at_zD :
+    (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qi z : R),
+        1 < q → q * qi = 1 → z * (q ^ 2 + 1) = q ^ 3 →
+        (BorromeanNF.BorromeanLPStableAt z (q - qi) ↔ BorromeanNF.sigmaPoly q ≤ 0)) ∧
+      (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q q' : R),
+        1 < q' → q' ≤ q → BorromeanNF.sigmaPoly q ≤ 0 → BorromeanNF.sigmaPoly q' ≤ 0) ∧
+      (∀ {R : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q q' : R),
+        1 < q' → q' < q → BorromeanNF.sigmaPoly q ≤ 0 → BorromeanNF.sigmaPoly q' < 0) ∧
+      (∀ q : ℚ, 1 < q → q ≤ 31 / 20 →
+        BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
+      (∀ q : ℚ, 311 / 200 ≤ q →
+        ¬ BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹)) ∧
+      (∃ qs : ℝ, 31 / 20 < qs ∧ qs < 311 / 200 ∧ BorromeanNF.sigmaPoly qs = 0 ∧
+        ∀ q : ℝ, 1 < q → (BorromeanNF.BorromeanLPStableAt (q ^ 3 / (q ^ 2 + 1)) (q - q⁻¹) ↔
+          q ≤ qs)) :=
+  ⟨fun q qi z hq hqi hz => BorromeanNF.borromean_lpStable_zD_iff q qi z hq hqi hz,
+    fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_nonpos_of_le h1 h2 h3,
+    fun _ _ h1 h2 h3 => BorromeanNF.sigmaPoly_neg_of_lt h1 h2 h3,
+    BorromeanNF.borromean_lpStable_zD_range.1, BorromeanNF.borromean_lpStable_zD_range.2,
+    BorromeanNF.borromean_lpStable_zD_real⟩
 
 end QOU

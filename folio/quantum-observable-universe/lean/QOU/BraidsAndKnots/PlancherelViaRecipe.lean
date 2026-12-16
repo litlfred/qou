@@ -7,7 +7,7 @@ import Mathlib.Tactic.NormNum
 /-!
 # QOU.BraidsAndKnots.PlancherelViaRecipe — Markov-trace (Plancherel) normalization via the Wenzl–Schur recipe
 
-Content block: [`prop:wedderburn-trace-identity`](../../../quantum-observable-universe/mass-theory/wedderburn-trace-identity.md)
+**No longer the block's Lean (2026-12-15).** `plancherel_via_recipe` assumes the normalisation as a class field, so it says nothing about `H_n(q)`; `prop:wedderburn-trace-identity` now points at `QOU.SchurWeyl.sum_dim_weight_eq_one`. Formerly: content block [`prop:wedderburn-trace-identity`](../../../quantum-observable-universe/mass-theory/wedderburn-trace-identity.md)
 (`lean.ref = "qou:QOU.BraidsAndKnots.PlancherelViaRecipe.plancherel_via_recipe"`).
 
 ## Disposition of bean `qou-sz98`

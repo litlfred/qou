@@ -51,7 +51,7 @@ equals the tetrahedron count — that identification is asserted in
 [thurston-relaxation](#sec:thurston-relaxation) as the "GB-PL bijection" and
 is pending.
 
-## Relation to the structural form of Kashaev
+**Relation to the structural form of Kashaev**
 
 The conjecture is the **QOU-native, partial-product** form of the
 Kashaev–Murakami–Murakami theorem
@@ -73,7 +73,7 @@ volume are the same regulator
 $\Phi_n(x; q_0) \mapsto D(z(x))$ evaluated through two convergence
 schemes.
 
-## Conjectural standing
+**Conjectural standing**
 
 This result is downstream of
 ([Kashaev–Murakami–Murakami volume conjecture](#conj:kashaev-volume-conjecture)) and
@@ -102,7 +102,7 @@ conjecture rather than a weak form of it. The shape $z(x)$ is therefore taken
 in the upper half plane, so a degenerate shape is excluded, and $x$ keeps its
 own role as the $q$-Pochhammer state variable.
 
-## The bar-odd open item: argument identification to $S$
+**The bar-odd open item: argument identification to $S$**
 
 The equivalence above is the **bar-even** face of the correspondence:
 the asymptotic recovers the real volume $D(z) = \mathrm{Vol}_{\mathrm{hyp}}$,
@@ -149,7 +149,7 @@ hypothesis:
    $S$-channel with the resurgent monodromy datum $A_\omega$ has no
    literature support and is not derivable.)
 
-## The fibre branch ($\lvert q \rvert = 1$, real $b$) and construction status
+**The fibre branch ($\lvert q \rvert = 1$, real $b$) and construction status**
 
 The physical regime of the bar-odd face is the **fibre branch**: real
 $b$, where the modular parameter $q_b = e^{i\pi b^2}$ satisfies
@@ -180,7 +180,7 @@ equals the Faddeev contour integral — remains a numerical pin
 assumed nowhere above; the statement that the constructed integral extends
 to a full Faddeev $\Phi_b$ is open.
 
-## Binding channel: conditional only
+**Binding channel: conditional only**
 
 The identification of the bar-odd face with the decay observable
 $\mathfrak{Q}_\beta = \mathrm{Im}\,\mathfrak{V}$ — and with it any
@@ -196,7 +196,7 @@ equals the imaginary part of the deformed volume, equivalently a deformed
 Chern–Simons phase, and the sign flip of $S$ forces an aether point with
 vanishing deformed Chern–Simons part.
 
-## Numerical bracketing
+**Numerical bracketing**
 
 Two numerical evaluations bracket the matching, and neither is a SnapPy cusp solve
 driven from the algebraic seeds.

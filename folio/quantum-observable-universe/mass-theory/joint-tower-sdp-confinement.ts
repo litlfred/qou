@@ -8,7 +8,7 @@ export default conjecture({
     ref: "qou:QOU.BraidKnot.JointTowerSdp",
     validation: "not_checked",
   },
-  uses: ["conj:atom-knot-mass-derivation"],
+  uses: ["conj:atom-word-mass-derivation"],
   tags: [
     "sdp",
     "confinement",

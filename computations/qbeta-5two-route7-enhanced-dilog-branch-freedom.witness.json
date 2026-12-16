@@ -2,13 +2,13 @@
   "probe": "qbeta_5two_route7_enhanced_dilog_branch_freedom",
   "bean": "qou-r7ml",
   "parent_bean": "qou-0yqu",
-  "dps": 60,
+  "dps": 85,
   "reopens": "computations/qbeta-5two-enhanced-dilog.witness.json gate G3",
   "gates": [
     {
       "gate": "G0",
       "claim": "Re Dtilde(z,a,b) = Re L(z) - pi*b*arg(z) - pi*a*arg(1-z) - 2 pi^2 a b",
-      "worst_abs_error": "3.9827298e-59",
+      "worst_abs_error": "2.059023e-84",
       "note": "makes the branch sweep pure arithmetic after 3 polylog calls",
       "pass": true
     },
@@ -16,7 +16,7 @@
       "gate": "G1",
       "claim": "sum_j Re V_j == -3 pi^2/2 (control)",
       "sum_re_V": "-14.80440660163403792825174",
-      "residual": "0.0",
+      "residual": "1.2868894e-85",
       "pass": true
     },
     {
@@ -32,8 +32,8 @@
       "gate": "G3",
       "claim": "sum Re L = pi^2/2 - (2/3) pi theta  and  arg(1-y1) = (2/3)(theta-pi)",
       "theta": "1.030019489685363685987361",
-      "residual_sum_re_L": "9.3345229e-61",
-      "residual_arg": "-1.5557538e-61",
+      "residual_sum_re_L": "6.434447e-86",
+      "residual_arg": "-1.6086117e-86",
       "pass": true
     },
     {
@@ -196,5 +196,14 @@
     "route6_stated_reason": "INCOMPLETE -- G3 varied no branch integers for the sum; with a free, 3(b1-b2)+2(a1-a2)=-2 IS soluble and exact rationality IS reachable",
     "modulus_hypothesis": "WRONG -- C/2pi^2 Z vs C/(pi^2/2) Z is irrelevant: the branch shift contributes -2 pi^2 a_j b_j, a multiple of 2pi^2 and of pi^2/2 alike. The quarter-lattice coincidence -3pi^2/2 = -(3/4)(2pi^2) was not the mechanism.",
     "sum_rule_status": "verified to 80 dps, unproved -- UNCHANGED"
-  }
+  },
+  "scriptFile": "qbeta_5two_route7_enhanced_dilog_branch_freedom_probe.py",
+  "scriptHash": "d0880bb20611",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "engine": "python",
+  "computedAt": "2026-12-16T01:01:19.742816+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

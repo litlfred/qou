@@ -1,6 +1,6 @@
 The two tables below list mathematical results that stand on their own, apart from any comparison with experiment. Each row says what the standard treatment needs and what changes here. The first table holds known theorems with a new proof: shorter, finite, or valid over any commutative ring, so with no division, no square roots and no limits beyond the one named. The second holds results that are new. Every row is proved in full and links to its statement in the monograph.
 
-### Known theorems, new proofs
+**Known theorems, new proofs**
 
 | Result | Standard treatment | What changes here |
 |---|---|---|
@@ -14,7 +14,7 @@ The two tables below list mathematical results that stand on their own, apart fr
 | [Wenzl–Ocneanu two-row Markov trace](#lem:feynman-markov-identification), with [$H_3$ weights](#prop:h3-markov-wenzl-weights) and [Hoefsmit projectors](#thm:hoefsmit-ew-cell-content) | Formulas involve square roots of $q$-numbers | Everything stays rational, with no square-root extensions |
 | [Star-positivity from Wedderburn weights](#prop:markov-gram-star-positive) and [bar-involution folding](#thm:bar-involution-cosymmetry-folding) | Positivity from continuum path measures or $C^*$-algebra theory | Positivity from the involution of the :refterm[Hecke algebra]{#hecke-algebra} $T_w^* = T_{w^{-1}}$ and non-negative weights |
 
-### New results and counterexamples
+**New results and counterexamples**
 
 | Result | Before | What is new here |
 |---|---|---|

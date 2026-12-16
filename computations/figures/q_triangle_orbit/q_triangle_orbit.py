@@ -104,7 +104,8 @@ def main():
         print("page agrees with the exact mirror" if not bad else f"{bad} differences")
         sys.exit(1 if bad else 0)
     witness = {
-        "$schema": "qou-figure-witness/v1", "figure": "fig:q-triangle-orbit",
+        "$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "illustrative rational q in 1/phi < q < phi; q0 is not read", "figure": "fig:q-triangle-orbit",
         "generator": "computations/figures/q_triangle_orbit/q_triangle_orbit.py",
         "checks": {"V3_relation_in_H3_regular_rep": True, "A+B+C=1": True, "closes_at_3_only_at_q=1": True},
         "illustrative": "every q is an illustrative rational in 1/phi < q < phi; q0 is not used",

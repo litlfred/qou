@@ -51,19 +51,75 @@ section Cyclotomic
 
 open Polynomial
 
+/-- Constructive cyclotomic factorisation over any integral domain (`0` `DecidableEq R`):
+`X ^ N - 1 = ∏ i ∈ range N, (X - C (μ ^ i))` for a primitive `N`-th root of unity `μ` (`0 < N`). -/
+private lemma X_pow_sub_C_one_eq_prod_range {R : Type*} [CommRing R] [IsDomain R] {N : ℕ}
+    (hN : 0 < N) {μ : R} (hμ : IsPrimitiveRoot μ N) :
+    (X ^ N - C 1 : R[X]) = ∏ i ∈ range N, (X - C (μ ^ i)) := by
+  set P : R[X] := X ^ N - C 1
+  set Q : R[X] := ∏ i ∈ range N, (X - C (μ ^ i))
+  have hdvd : ∀ k ≤ N, (∏ i ∈ range k, (X - C (μ ^ i))) ∣ (P - Q) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      rw [prod_range_zero]
+      exact one_dvd _
+    | succ k ih =>
+      intro hk1
+      have hk : k < N := Nat.lt_of_succ_le hk1
+      obtain ⟨H, hH⟩ := ih (Nat.le_of_succ_le hk1)
+      have hP0 : eval (μ ^ k) P = 0 := by
+        simp only [P, eval_sub, eval_pow, eval_X, eval_C]
+        rw [← pow_mul, mul_comm k N, pow_mul, hμ.pow_eq_one, one_pow, sub_self]
+      have hQ0 : eval (μ ^ k) Q = 0 := by
+        rw [eval_prod]
+        exact prod_eq_zero (mem_range.mpr hk) (by simp)
+      have hGH0 : eval (μ ^ k) (∏ i ∈ range k, (X - C (μ ^ i))) * eval (μ ^ k) H = 0 := by
+        have h0 : eval (μ ^ k) (P - Q) = 0 := by rw [eval_sub, hP0, hQ0, sub_self]
+        rwa [hH, eval_mul] at h0
+      have hGne : eval (μ ^ k) (∏ i ∈ range k, (X - C (μ ^ i))) ≠ 0 := by
+        rw [eval_prod]
+        refine prod_ne_zero_iff.mpr fun i hi => ?_
+        simp only [eval_sub, eval_X, eval_C]
+        refine sub_ne_zero.mpr fun heq => ?_
+        have hik : i < k := mem_range.mp hi
+        exact (Nat.ne_of_lt hik) (hμ.pow_inj (lt_trans hik hk) hk heq.symm)
+      have hHroot : IsRoot H (μ ^ k) := (mul_eq_zero.mp hGH0).resolve_left hGne
+      obtain ⟨H', rfl⟩ := dvd_iff_isRoot.mpr hHroot
+      refine ⟨H', ?_⟩
+      rw [hH, prod_range_succ, mul_assoc]
+  have hPm : P.Monic := by
+    simpa only [P, C_1] using monic_X_pow_sub_C (1 : R) hN.ne'
+  have hPdeg : P.natDegree = N := by
+    simpa only [P, C_1] using natDegree_X_pow_sub_C (n := N) (r := (1 : R))
+  have hQm : Q.Monic := monic_prod_of_monic _ _ fun i _ => monic_X_sub_C _
+  have hQdeg : Q.natDegree = N := by
+    rw [natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, sum_const, card_range, smul_eq_mul, mul_one]
+  suffices hsub : P - Q = 0 from sub_eq_zero.mp hsub
+  by_contra hne
+  have hge : N ≤ (P - Q).natDegree := by
+    rw [← hQdeg]
+    exact natDegree_le_of_dvd (hdvd N le_rfl) hne
+  have hcoeff : ∀ m, N ≤ m → (P - Q).coeff m = 0 := by
+    intro m hm
+    rw [coeff_sub]
+    rcases eq_or_lt_of_le hm with rfl | hlt
+    · have hcP : P.coeff N = 1 := by rw [← hPdeg, ← leadingCoeff]; exact hPm
+      have hcQ : Q.coeff N = 1 := by rw [← hQdeg, ← leadingCoeff]; exact hQm
+      rw [hcP, hcQ, sub_self]
+    · rw [coeff_eq_zero_of_natDegree_lt (hPdeg ▸ hlt),
+        coeff_eq_zero_of_natDegree_lt (hQdeg ▸ hlt), sub_self]
+  exact leadingCoeff_ne_zero.mpr hne (hcoeff _ hge)
+
 /-- `∏_{k=1}^{n} (1 - μ^k) = n + 1` for a primitive `(n+1)`-th root of unity `μ`.
-This is Mathlib's `IsPrimitiveRoot.prod_one_sub_pow_eq_order`, reproved from
-`X_pow_sub_one_eq_prod` so as not to import `KummerExtension`. -/
+This is Mathlib's `IsPrimitiveRoot.prod_one_sub_pow_eq_order`, reproved constructively
+without `KummerExtension` or `DecidableEq R`. -/
 theorem prod_one_sub_pow {R : Type*} [CommRing R] [IsDomain R] {n : ℕ} {μ : R}
     (hμ : IsPrimitiveRoot μ (n + 1)) : ∏ k ∈ range n, (1 - μ ^ (k + 1)) = n + 1 := by
-  classical
-  have this : (X ^ (n + 1) - C 1 : R[X]) = ∏ i ∈ range (n + 1), (X - C (μ ^ i)) := by
-    rw [C_1, X_pow_sub_one_eq_prod n.succ_pos hμ, nthRootsFinset,
-      ← Multiset.toFinset_eq (IsPrimitiveRoot.nthRoots_one_nodup hμ)]
-    simp only [Finset.prod_mk]
-    rw [hμ.nthRoots_eq (one_pow (n + 1)), Multiset.map_map]
-    simp only [Function.comp_def, mul_one]
-    rfl
+  have this : (X ^ (n + 1) - C 1 : R[X]) = ∏ i ∈ range (n + 1), (X - C (μ ^ i)) :=
+    X_pow_sub_C_one_eq_prod_range n.succ_pos hμ
   rw [C_1, ← mul_geom_sum, prod_range_succ', pow_zero, mul_comm, eq_comm] at this
   replace this := mul_right_cancel₀ (Polynomial.X_sub_C_ne_zero 1) this
   apply_fun Polynomial.eval 1 at this

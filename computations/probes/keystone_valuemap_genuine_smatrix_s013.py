@@ -56,13 +56,13 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf, mpc, bernpoly, factorial  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 PVEC = (2, 3, 5)
 P = 30
 TWO_P = 60
@@ -70,7 +70,7 @@ TWO_P = 60
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 I = mpc(0, 1)
 
 # the two independent triples for (2,3,5) (Hikami §5: D(2,3,5)=2)
@@ -199,7 +199,7 @@ def cor12_residual(chi111, N, kmax=8):
 
 
 def run():
-    out = {"P": P, "pvec": list(PVEC), "q0": float(Q0)}
+    out = {"P": P, "pvec": list(PVEC), "q0": fmt(Q0)}
 
     # (χ) characters + round-2 cross-validation + D=2 colored-family identification
     chi111_tbl = chi_hikami((1, 1, 1))
@@ -217,19 +217,22 @@ def run():
 
     # (τ) φ(2,3,5) = 181/30
     phi = phi_235()
-    out["phi_235"] = float(phi)
+    out["phi_235"] = fmt(phi)
     out["phi_equals_181_over_30"] = bool(abs(phi - mpf(181) / 30) < mpf("1e-35"))
 
     # (T10) exact identity at several N
+    t10_raw = {}
     t10 = {}
     for N in (3, 5, 7, 11):
-        t10[str(N)] = float(theorem10_residual(chi111, N))
+        r10 = theorem10_residual(chi111, N)
+        t10_raw[str(N)] = r10
+        t10[str(N)] = mp.nstr(r10, 8)
     out["theorem10_residuals"] = t10
-    out["theorem10_exact"] = all(v < 1e-28 for v in t10.values())
+    out["theorem10_exact"] = all(v < mpf("1e-28") for v in t10_raw.values())
 
     # (S) S-matrix: involution + vacuum row vs Corollary 12 weights
     S = [[s_entry(a, b) for b in TRIPLES] for a in TRIPLES]
-    out["S_matrix"] = [[float(x) for x in row] for row in S]
+    out["S_matrix"] = [[fmt(x) for x in row] for row in S]
     s2 = [[mp.fsum(S[i][k] * S[k][j] for k in range(2)) for j in range(2)]
           for i in range(2)]
     out["S_squared_is_identity"] = bool(
@@ -239,28 +242,31 @@ def run():
     w2 = 2 / mp.sqrt(mpf(5)) * mp.sin(2 * mp.pi / 5)
     out["vacuum_row_matches_cor12_weights"] = bool(
         abs(S[0][0] - w1) < mpf("1e-35") and abs(S[0][1] - w2) < mpf("1e-35"))
-    out["cor12_weights"] = {"flat1": float(w1), "flat2": float(w2),
+    out["cor12_weights"] = {"flat1": fmt(w1), "flat2": fmt(w2),
                             "CS": ["-1/120", "-49/120"]}
-    out["vacuum_row_ratio"] = float(S[0][1] / S[0][0])
-    out["golden_ratio"] = float((1 + mp.sqrt(5)) / 2)
+    out["vacuum_row_ratio"] = fmt(S[0][1] / S[0][0])
+    out["golden_ratio"] = fmt((1 + mp.sqrt(5)) / 2)
     out["row_ratio_is_golden"] = bool(
         abs(S[0][1] / S[0][0] - (1 + mp.sqrt(5)) / 2) < mpf("1e-35"))
 
     # (C12) asymptotic residuals decrease in N
+    c12_raw = {}
     c12 = {}
     for N in (25, 51, 101):
-        c12[str(N)] = float(cor12_residual(chi111, N))
+        rc = cor12_residual(chi111, N)
+        c12_raw[str(N)] = rc
+        c12[str(N)] = fmt(rc)
     out["cor12_residuals"] = c12
-    out["cor12_residuals_decrease"] = c12["25"] > c12["51"] > c12["101"]
+    out["cor12_residuals_decrease"] = bool(c12_raw["25"] > c12_raw["51"] > c12_raw["101"])
 
     # verdict comparison vs bwS0
     dq = {"(5)": mpf(1), "(4,1)": qint(4), "(3,2)": qint(5),
           "(3,1,1)": qint(4) * qint(3) / qint(2)}
-    out["bwS0_class_ratios"] = {k: float(v) for k, v in dq.items()}
+    out["bwS0_class_ratios"] = {k: fmt(v) for k, v in dq.items()}
     out["verdict_type_mismatch"] = {"genuine_row_dim": 2, "bwS0_classes": 4}
     out["verdict_value_mismatch"] = {
         "genuine_row_ratio": out["vacuum_row_ratio"],
-        "bwS0_ratios": [float(v) for v in dq.values()],
+        "bwS0_ratios": [fmt(v) for v in dq.values()],
     }
     return out
 
@@ -281,11 +287,11 @@ def report(res):
           " '4↔4' E₈-dual-pair ↔ bwS0-class correspondence is support-level only.\n")
 
     print("## (τ/T10) Exact validation of the transcription chain\n")
-    print(f"- φ(2,3,5) from Dedekind sums = {res['phi_235']:.10f} = 181/30: "
+    print(f"- φ(2,3,5) from Dedekind sums = {mp.nstr(mpf(res['phi_235']), 11)} = 181/30: "
           f"**{res['phi_equals_181_over_30']}**")
     print("- Theorem 10 (EXACT finite-N identity, eq. 5.5) residuals:")
     for N, r in res["theorem10_residuals"].items():
-        print(f"    N={N}: |LHS−RHS| = {r:.2e}")
+        print(f"    N={N}: |LHS−RHS| = {r}")
     print(f"- **Theorem 10 exact: {res['theorem10_exact']}** — validates τ_N (2.11), χ (3.1),"
           f" Φ̃ (4.2) jointly.\n")
 
@@ -294,19 +300,19 @@ def report(res):
     print(f"- S² = 1 (involution): **{res['S_squared_is_identity']}**")
     print(f"- vacuum row = Corollary 12 flat-connection weights (2/√5)(sin π/5, sin 2π/5), "
           f"CS = (−1/120, −49/120): **{res['vacuum_row_matches_cor12_weights']}**")
-    print(f"- row ratio = {res['vacuum_row_ratio']:.10f} = golden ratio φ: "
+    print(f"- row ratio = {mp.nstr(mpf(res['vacuum_row_ratio']), 11)} = golden ratio φ: "
           f"**{res['row_ratio_is_golden']}** (icosahedral/Fibonacci pair; |amplitudes| = "
           f"√(Reidemeister torsion), Hikami Thm 14)")
     print("- Corollary 12 asymptotic residuals (validating weights+CS against exact τ_N):")
     for N, r in res["cor12_residuals"].items():
-        print(f"    N={N}: {r:.2e}")
+        print(f"    N={N}: {mp.nstr(mpf(r), 4)}")
     print(f"  decreasing: **{res['cor12_residuals_decrease']}**\n")
 
     print("## VERDICT — the s013 value step at the false-theta S-matrix level\n")
     print(f"- genuine vacuum row: **2-dimensional**, ratio φ ≈ "
-          f"{res['vacuum_row_ratio']:.4f}")
+          f"{mp.nstr(mpf(res['vacuum_row_ratio']), 5)}")
     print(f"- keystone target bwS0 = d_q/D at n=5: **4 classes**, ratios "
-          f"{[round(v, 3) for v in res['verdict_value_mismatch']['bwS0_ratios']]}")
+          f"{[mp.nstr(mpf(v), 4) for v in res['verdict_value_mismatch']['bwS0_ratios']]}")
     print("- **Type mismatch (2 ≠ 4) and value mismatch (φ ∉ targets): the identification")
     print("  'bwS0 = vacuum row of the Σ(2,3,5) false-theta S-matrix' is REFUTED** —")
     print("  scope (a): this specific geometric object (the D=2 modular family of Σ(2,3,5)),")

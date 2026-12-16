@@ -133,6 +133,9 @@ def main():
                   "B_AME_MeV": fmt(r["B_AME"], 12)} for r in rows],
         "wall_seconds": int(time.time() - t0),
     }
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at mtc.q_at, the proton default"})
     (HERE / "ground-state-readout.witness.json").write_text(json.dumps(out, indent=1) + "\n")
     print(f"done {time.time()-t0:.0f}s", flush=True)
 

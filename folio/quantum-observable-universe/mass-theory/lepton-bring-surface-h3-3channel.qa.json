@@ -1,0 +1,42 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "ea778daaf8fb",
+          "ts": "3bcb972d49c6",
+          "lean": "9e7618ca9d43",
+          "lean_statement": "6bf7afafb31f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-h",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:43:03.694Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "notes": "md formula (W_sym q^n + W_std (a_n h + 2 b_n) + W_alt (-q^-1)^n, n=2m+1) matches def lepton_V_hat_h3_3channel term by term (W_sym=W_alt=W_1D_irrep). chi_std_pow (q^n+(-q^-1)^n = a_n h + 2 b_n via q_root, neg_qinv_root, hecke_ab_correct) and lepton_V_hat_eq_character_sum state what md:15 says; std_term_vs_character_n1 and chi_std_electron check at n=1,3. Numerics at q0 = Q_50_DIGIT_STR = 1.10997858...: V_e = 0.524362 (md 0.524 correct), T(2,7) = 1.313676 (md 1.314 correct), T(2,5)=0.899. No measured value in an argument. Minor: the seminormal eigenvalue fact (sigma_1 acts by q / -q^-1) is cited to Hoefsmit in the Lean docstring but uncited in md:15. Lean not compiled here (no Mathlib cache in container)."
+      },
+      {
+        "field_hash": {
+          "md": "b96065ef638d",
+          "ts": "29dbedd494dc",
+          "lean": "9e7618ca9d43",
+          "lean_statement": "6bf7afafb31f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:thread-nuclear-pullbacks",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T19:44:00.365Z",
+        "reviewed_sha": "9628da335b435c7bdcc5ba3d3e227645a61524d9",
+        "notes": "Independent reviewer agent:independent-reviewer-h found no errors; its minor points (averaged shift a = -h/2 named in the statement, stale Lean scope comment, two loose JSJ phrases, Hoefsmit citation) are fixed in this state. Lean sorry-free, axioms propext/Classical.choice/Quot.sound."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T19:44:00.365Z"
+}

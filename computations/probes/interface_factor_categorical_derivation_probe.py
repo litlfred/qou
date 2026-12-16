@@ -44,14 +44,18 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
+if str(REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(REPO / "tools" / "qou-substrate" / "python"))
 
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
+Q0 = q_at(85)
 
 
 # ---- (H1)/(H2): exact symbolic identities from the Hecke relation -----------
@@ -190,9 +194,14 @@ def main():
                      computed=int(verdict == "DERIVED"), expected=1)
     # Preserve the legacy full-path scriptFile verbatim (build() would
     # otherwise replace it with the bare basename).
-    out = wb.save(extra={
-        "scriptFile":
-        "computations/probes/interface_factor_categorical_derivation_probe.py"})
+    _payload = wb.build()
+    _payload["scriptFile"] = "computations/probes/interface_factor_categorical_derivation_probe.py"
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(Q0)
+    out = atomic_write_json(
+        COMP / "interface-factor-categorical-derivation.witness.json",
+        _payload,
+    )
     print(f"\nwitness -> {out}")
     return 0
 

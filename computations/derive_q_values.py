@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""L5 Q-value derivation across the recursive atom-knot atlas.
+"""L5 Q-value derivation across the recursive atom-word atlas.
 
 For every (Z, N) in AME 2020, compute the β-decay Q-value via:
 
@@ -41,11 +41,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV_MP  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
-
-set_compute_dps()
 
 # NOT `float(_M_E_MEV_MP)`. It is already an `mpf`, and it is subtracted from
 # a mass difference that has itself already lost six digits to cancellation.
@@ -94,7 +94,7 @@ def derive_q_beta_minus(
 ) -> dict:
     """Compute Q_β⁻ across nuclear vs atomic mass conventions.
 
-    The recursive atom-knot atlas stores `composite_mass.M_pred_MeV`
+    The recursive atom-word atlas stores `composite_mass.M_pred_MeV`
     as the **nuclear** mass (N·m_n + Z·m_p − B) but
     `composite_mass.M_AME_MeV` is the **atomic** mass (atomic_mass_u
     × 931.494). The two conventions differ by Z·m_e (bound
@@ -242,7 +242,7 @@ def main() -> int:
         WitnessBuilder("q-values-derived", engine="python")
         .set_description(
             "L5 β-decay Q-value derivations across the recursive "
-            "atom-knot atlas. For every (Z, A) with a daughter "
+            "atom-word atlas. For every (Z, A) with a daughter "
             "(Z+1, A) in AME 2020, computes Q_β⁻(A, Z) = "
             "M_atom(A, Z) − M_atom(A, Z+1). Both framework "
             "prediction (via composite mass M_pred = N·m_n + "
@@ -252,17 +252,38 @@ def main() -> int:
             "Q_β value from beta_decay_energy_keV is also included "
             "for triangulation."
         )
-        .add_parameter("m_e_MeV", fmt(M_E_MEV))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_rows_total", len(shards))
         .add_parameter("n_ok", n_ok)
         .add_parameter("n_partial", n_partial)
         .add_parameter("n_no_daughter", n_no_daughter)
         .add_data("q_beta_minus", q_minus_results)
     )
-    out = builder.save()
+    out = _save_silent_witness(builder)
     print()
     print(f"  Witness: {out.name}")
     return 0
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

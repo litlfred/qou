@@ -172,14 +172,14 @@ theorem ckFromReduction_eq_c2 (q : ℝ) :
     ckFromReduction q 2 = (hoefsmitB_local q)^2 := rfl
 
 -- Ref: [leitner2026] rem:ck-extraction-from-algebraic-rules
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- `c_3 = -2 = J_Hopf(q=1)` (classical-limit Hopf-link Jones value
     at the 3-fold Markov closure, via KL decategorification). -/
 theorem ckFromReduction_eq_c3 (q : ℝ) :
     ckFromReduction q 3 = jonesHopfLocal := rfl
 
 -- Ref: [leitner2026] rem:ck-extraction-from-algebraic-rules
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 /-- `c_4 = b² + 1/2` (mixed intra/inter-block, Kashiwara `b²` plus
     Hopf-half rational offset). -/
 theorem ckFromReduction_eq_c4 (q : ℝ) :
@@ -295,7 +295,7 @@ theorem sigma0_hecke_quad_bottomright (q : ℝ) (hq : q ≠ 0) :
 
 -- Ref: [leitner2026] rem:ck-extraction-from-algebraic-rules §"synthesis"
 -- Ref: [kashiwara1990-duke] Duke Math. J. 71 (1993) 839–858 (DOI 10.1215/S0012-7094-93-07131-1 — distinct from kashiwara1990 = CMP BF02097367)
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 -- Ref: [hoefsmit1974] (Hoefsmit's PhD thesis, seminormal form)
 /-- **c_k extraction from algebraic rules (canonical export).**
 

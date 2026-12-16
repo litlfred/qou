@@ -51,7 +51,6 @@ except `1` itself, each counted once (the roots are distinct since `n ≠ 0` in
 theorem prod_one_sub_nthRoots_erase_one {n : ℕ} (hn : n ≠ 0) :
     (Multiset.map (fun a : ℂ => 1 - a)
         ((Polynomial.nthRoots n (1 : ℂ)).erase 1)).prod = (n : ℂ) := by
-  classical
   have hζ : IsPrimitiveRoot (Complex.exp (2 * (Real.pi : ℂ) * Complex.I / n)) n :=
     Complex.isPrimitiveRoot_exp n hn
   set p : ℂ[X] := X ^ n - C 1 with hp
@@ -79,7 +78,6 @@ any `f`, because multiset `erase` removes a single occurrence. -/
 theorem prod_one_sub_zeta_pow {n : ℕ} (hn : n ≠ 0) {ζ : ℂ}
     (hζ : IsPrimitiveRoot ζ n) :
     ∏ j ∈ Finset.Ico 1 n, (1 - ζ ^ j) = (n : ℂ) := by
-  classical
   have h := prod_one_sub_nthRoots_erase_one hn
   have hmap : Polynomial.nthRoots n (1 : ℂ)
       = Multiset.map (fun j => ζ ^ j) (Multiset.range n) := by
@@ -108,7 +106,6 @@ At `k = n-1` this is `s_{n-1} = -log n` for
 constant in the one-loop expansion of `QOU.Knot.kashaev`. -/
 theorem prod_two_sin_pi_div (n : ℕ) (hn : n ≠ 0) :
     ∏ j ∈ Finset.Ico 1 n, (2 * Real.sin ((j : ℝ) * Real.pi / n)) = (n : ℝ) := by
-  classical
   have hnR : (0 : ℝ) < n := by exact_mod_cast Nat.pos_of_ne_zero hn
   set ζ : ℂ := Complex.exp (2 * (Real.pi : ℂ) * Complex.I / n) with hζdef
   have hζ : IsPrimitiveRoot ζ n := Complex.isPrimitiveRoot_exp n hn

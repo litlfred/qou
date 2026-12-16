@@ -17,7 +17,7 @@ $$
 $\mathbb{Q}$, and neither $-23$ nor $(-7)(-23) = 161$ is a square in
 $\mathbb{Q}$.*
 
-## Why the identity is stated over a generic ring
+**Why the identity is stated over a generic ring**
 
 The discriminant identity is an algebraic consequence of the three symmetric
 functions and nothing else. It needs no ordering, no square root and no

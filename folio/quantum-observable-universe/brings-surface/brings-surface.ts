@@ -196,6 +196,7 @@ export default chapter({
         "photon-structure-ladder",
         "photon-filtration-depth-bounds",
         "photon-stopping-depth-upper-bound",
+        "electron-anomalous-moment-sum-rule",
       ],
     }),
     section({
@@ -304,7 +305,6 @@ export default chapter({
       label: "sec:orbital-symmetry-embedding",
       blocks: [
         "orbital-symmetry-embedding-intro",
-        "orbital-space-normal-bundle",
         "orbital-fourier-decomposition",
         "fivefold-symmetry",
         "fivefold-symmetry-table2-data",
@@ -339,6 +339,8 @@ export default chapter({
         "bring-fibres-charge-conjugation-intro",
         "bring-fibre-q0-figure",
         "bring-fibre-qhalf-figure",
+        "colour-weighted-channel-collapse",
+        "colour-weighted-channel-collapse-proof",
         "inter-nucleon-channel-color-tube",
         "c-from-color-flavor-swap",
         "outro-brings-surface",

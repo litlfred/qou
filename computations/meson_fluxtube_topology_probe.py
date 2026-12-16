@@ -17,6 +17,13 @@ MesonFluxTubeReduction.lean, not here.
 
 Engine: SnapPy (Culler–Dunfield–Goerner–Weeks).
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import hashlib
 import json
 import subprocess
@@ -142,7 +149,7 @@ def main():
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
     out.write_text(json.dumps(_ser(witness), indent=2) + "\n")
-    print(json.dumps(checks, indent=2))
+    print(json.dumps(checks, indent=2, default=_mpf_strict_json_default))
     print(f"all_checks_pass={witness['all_checks_pass']}  -> {out.name}")
     return 0 if witness["all_checks_pass"] else 1
 

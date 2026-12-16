@@ -15,7 +15,7 @@
   "title": "Chirality reversal requires infinite energy in the observable sector",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-pair-creation-energy",
-    "papers/quantum-observable-universe/blocks/conj-p-from-braid-mirror",
+    "papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror",
     "papers/quantum-observable-universe/blocks/prop-t-from-trace-cyclicity",
     "papers/quantum-observable-universe/blocks/def-antineutrino-knot",
     "papers/quantum-observable-universe/blocks/def-categorical-proton"

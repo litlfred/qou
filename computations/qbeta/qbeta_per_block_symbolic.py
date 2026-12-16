@@ -45,7 +45,7 @@ sys.path.insert(0, str(HERE.parent))
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 from mpmath import mp, mpf  # noqa: E402
 import sympy as sp  # noqa: E402
 import json  # noqa: E402
@@ -154,8 +154,9 @@ def main() -> None:
     taylor_data = {}
     for label in blocks:
         series = sp.series(chi_T[label].subs(q, 1 + eps), eps, 0, 8).removeO()
-        coeffs = [float(series.coeff(eps, k)) for k in range(8)]
-        taylor_data[label] = coeffs
+        exact_coeffs = [sp.nsimplify(series.coeff(eps, k)) for k in range(8)]
+        coeffs = [float(c) for c in exact_coeffs]
+        taylor_data[label] = [str(c.evalf(30)) for c in exact_coeffs]
         print(f"  χ_{label}(T_β)(1+ε):")
         for k, c in enumerate(coeffs):
             if abs(c) > 1e-15:
@@ -180,12 +181,18 @@ def main() -> None:
     tau_M_via_blocks = sum(
         y_lam[label] * chi_T[label].subs(q, q_0_val) for label in blocks
     )
+    _shape_collapse = json.loads(
+        _pb.witness_path("qbeta-habiro-f-from-shape-collapse.witness.json", HERE).read_text(
+            encoding="utf-8"
+        )
+    )["data"]["numerical_sanity_at_q0"]
+    _target_s_str = str(_shape_collapse["target_S_at_q0"])
     print("=" * 78)
     print("Verification at q_0: τ_M(T_β) = Σ y_λ · χ_λ(T_β)")
     print("=" * 78)
     print(f"Σ y_λ · χ_λ(T_β)(q_0) = {float(tau_M_via_blocks):.12f}")
-    print(f"target (= Q_β/E_0)    = 0.186893691885...")
-    print(f"diff:                   {float(tau_M_via_blocks - sp.Float('0.186893691885')):.2e}")
+    print(f"target (= Q_β/E_0)    = {_target_s_str}...")
+    print(f"diff:                   {float(tau_M_via_blocks - sp.Float(_target_s_str, 50)):.2e}")
 
     # Emit witness
     w = WitnessBuilder("qbeta-per-block-symbolic-decomposition", engine="python")
@@ -203,8 +210,8 @@ def main() -> None:
     w.add_data("symbolic_chi_V111", str(sp.simplify(chi_T["(1,1,1)"])))
     w.add_data("V21_structural_form", {
         "type": "linear in h",
-        "A_constant": float(coeff_const),
-        "B_coefficient_of_h": float(B_coef),
+        "A_constant": str(sp.simplify(coeff_const).evalf(30)),
+        "B_coefficient_of_h": str(sp.simplify(B_coef).evalf(30)),
         "formula": "χ_(2,1)(T_β)(q) = A + B·h(q)",
         "interpretation": (
             "The 2D V_(2,1) block's character is LINEAR in the Hecke "
@@ -216,9 +223,9 @@ def main() -> None:
     w.add_data("taylor_coeffs_around_q1", taylor_data)
     w.add_assertion(
         "tau_M_via_blocks_matches_target",
-        computed=abs(tau_M_via_blocks - sp.Float("0.18689369")),
-        expected=0,
-        tolerance=1e-7,
+        computed=str(abs(tau_M_via_blocks - sp.Float(_target_s_str, 50)).evalf(30)),
+        expected="0",
+        tolerance="1e-7",
         source="Σ y_λ · χ_λ(T_β) = τ_M(T_β) = Q_β/E_0 at q_0 (post-bug-fix)",
     )
     w.save()

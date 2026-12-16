@@ -41,7 +41,7 @@
     "reproduce": "python3 -u computations/lambda_scale_refinement_h4_correction_bring.py"
   },
   "description": "Refinement probe: Bring color-tube Φ_q pentagon `1/(1−h_q·q_0^10)` + α·h_q^4 correction, tested against the framework-correct λ target (m_p_CODATA back-solved through PR #942 flavor-split). Residual (m_avg target − Bring base) ≈ +1.011·h_q^4 — α ≈ 1 cleanly. Possible categorical origins: second-order Yekutieli per-cell (audit Step 4 R&D), Φ_q pentagon h^4 remainder, modular-dual instanton. Coefficient ≈ 1 (no internal q-deformation) most consistent with partition-algebra origin per audit hint.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "dps": 80
   },

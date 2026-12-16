@@ -17,18 +17,18 @@ msgstr "质量自同态"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "The mass identity"
-msgstr "质量恒等式"
+msgid "The Mass Endomorphism and the Categorical Mass Identity"
+msgstr "质量自同态与范畴质量恒等式"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Topological mass"
-msgstr "拓扑质量"
+msgid "Topological Mass Decomposition and Quantum Dilogarithm"
+msgstr "拓扑质量分解与量子双对数"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Spectral sequence and shell condensation"
-msgstr "谱序列与壳层凝聚"
+msgid "Spectral Sequence and Homological Shell Condensation"
+msgstr "谱序列与同调壳层凝聚"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -47,13 +47,8 @@ msgstr "复体积 $\\mathfrak{V}$：作为 $\\operatorname{Re}$/$\\operatorname{
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
-msgstr "赫克 $u$-坐标与 $\\chi$-特征标闭形式"
-
-#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
-msgctxt "title"
-msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
-msgstr "分圆 $\\chi$-特征标闭形式与渐近表示论"
+msgid "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms"
+msgstr "Hecke $u$-坐标与分圆 $\\chi$-特征标闭式"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -64,3 +59,38 @@ msgstr "逐块 $\\chi$ 闭形式、$\\Delta\\mathrm{tr}_M$ 机制与典范马尔
 msgctxt "title"
 msgid "Hecke-Baer-star foundation and chirality pairing"
 msgstr "赫克–贝尔星基础与手征配对"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$"
+msgstr "Задачи: $\\mathrm{SU}(2)$ 的质量恒等式与拓扑质量"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur l'identité de masse: Complements on the Mass Identity"
+msgstr "Compléments sur l'identité de masse: 关于质量恒等式的补充"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur le volume complexe: Complements on Complex Volume"
+msgstr "Compléments sur le volume complexe: 关于复体积的补充"
+
+#~ msgctxt "title"
+#~ msgid "The mass identity"
+#~ msgstr "质量恒等式"
+
+#~ msgctxt "title"
+#~ msgid "Topological mass"
+#~ msgstr "拓扑质量"
+
+#~ msgctxt "title"
+#~ msgid "Spectral sequence and shell condensation"
+#~ msgstr "谱序列与壳层凝聚"
+
+#~ msgctxt "title"
+#~ msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
+#~ msgstr "赫克 $u$-坐标与 $\\chi$-特征标闭形式"
+
+#~ msgctxt "title"
+#~ msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+#~ msgstr "分圆 $\\chi$-特征标闭形式与渐近表示论"

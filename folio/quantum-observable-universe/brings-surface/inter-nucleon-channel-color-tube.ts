@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Braid side proved as prop:colour-weighted-channel-collapse: any colour-weighted crossing with weights summing to 1 is σ − w·h, w = W₋ + W₀/2, and it is fixed by σ ↔ σ⁻¹ exactly when W₊ = W₋ (h not a zero divisor). Checked against the Casimir-connection definition of the colour-tube monodromy (PR #14962, open): that definition supplies a B₃ action on colour space, not the weights W_{c₁c₂}(F₁,F₂), and it is not yet known to commute with the strand braidings, so the weights stay undefined and the block stays a conjecture (tier T3). Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15)." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward link to a later chapter; the clause already gives the plain meaning (the trace-averaged weight of the pn crossing); original wording: \"([trace average](#lem:pn-crossing-trace-average))\"." },
     { kind: "status", date: "2026-11-28", body: "Conjecture audit 2026-11-28 (chunk P0, docs/audits/2026-11-28-conjecture-audit-P0.md). Verdict: NOT-A-CONJECTURE (ansatz with free weights). Class = any probability weight on 9 colour pairs; satisfied by uniform 1/9 (file says so). With 9 free weights per flavour pair, choosing W against binding data would be a fit.", see: "docs/audits/2026-11-28-conjecture-audit-P0.md" },
     { kind: "note", date: "2026-12-03", body: "Moved from the prose by the old-language sweep (#11104): The empirical match between the (now-purged) $\\lambda_{\\mathrm{scale}}$ literal $2.4599527869$ and the color-tube Faddeev resummation $1/(1 - h_q \\cdot q_0^{10}) \\approx 2.450$ provides independent evidence that 10-fold color-tube averaging is the categorical structure behind the historical numerology." },
@@ -21,7 +22,7 @@ export default conjecture({
         "`docs/canonical-derivation-cheat-sheet.md`. The supplier class " +
         "`conj:s5-so3-fiber-action` is PR #1081 Task 3.",
     },
-    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([Existence of the atom-knot for any (Z, N)](#prop:atom-knot-exists))" },
+    { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): ([Existence of the atom-word for any (Z, N)](#prop:atom-word-exists))" },
   ],
   label: "conj:inter-nucleon-channel-color-tube",
   title: "Inter-nucleon Hecke channel assignment from Bring color-tube weighting",
@@ -34,9 +35,10 @@ export default conjecture({
   // (an unresolved ref would fail validation). Add it here once the
   // block exists.
   uses: [
+    "prop:colour-weighted-channel-collapse",
     "def:color-tube-fibers",
     "def:hecke-normal-form",
-    "prop:atom-knot-exists",
+    "prop:atom-word-exists",
   ],
   cites: [
     "kashaev1997",

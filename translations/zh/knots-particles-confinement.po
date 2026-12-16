@@ -37,6 +37,16 @@ msgstr "斜结生成与粒子对应"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
+msgid "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence"
+msgstr "素纽结粒子词典与 Schur–Weyl 对应"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder"
+msgstr "电弱媒介子、轻重子复合态与轻子辫梯"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
 msgid "Borromean Baryons and Reidemeister Invariance"
 msgstr "博罗梅安重子与赖德迈斯特不变性"
 
@@ -52,18 +62,28 @@ msgstr "轻子–介子的结构平行"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
-msgstr "作为偶扭环面链环三重组的电弱与希格斯部分"
+msgid "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content"
+msgstr "自旋对合、远交换环面链环与 Hoefsmit 电弱内容"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Confined particles and shells"
-msgstr "禁闭粒子与壳层"
+msgid "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents"
+msgstr "电弱电荷–自旋指派、槽位阻碍与真空幂等元"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
-msgid "Atom and isotope knots"
-msgstr "原子与同位素纽结"
+msgid "Confined Particles, Collision Gaps, and Dirichlet Separation"
+msgstr "禁闭粒子、碰撞能隙与 Dirichlet 分离"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals"
+msgstr "禁闭范畴、壳层缀饰原子与光子对 $q$-法向量"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Atom and isotope words"
+msgstr "原子与同位素字"
 
 #: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
 msgctxt "title"
@@ -74,3 +94,25 @@ msgstr "幻数壳层与 $\\\\kappa$ 耦合"
 msgctxt "title"
 msgid "Categorical neutron and meson"
 msgstr "范畴中子与介子"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Задачи: Hecke elements and normal form of the proton and neutron"
+msgstr "Задачи: 质子与中子的 Hecke 元及范式"
+
+#: folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts
+msgctxt "title"
+msgid "Notes et remarques: quarks, hadrons and binding knots"
+msgstr "Notes et remarques: 夸克、强子与结合纽结"
+
+#~ msgctxt "title"
+#~ msgid "Electroweak and Higgs sector as an even-twist torus-link triplet"
+#~ msgstr "作为偶扭环面链环三重组的电弱与希格斯部分"
+
+#~ msgctxt "title"
+#~ msgid "Confined particles and shells"
+#~ msgstr "禁闭粒子与壳层"
+
+#~ msgctxt "title"
+#~ msgid "Atom and isotope knots"
+#~ msgstr "原子与同位素纽结"
