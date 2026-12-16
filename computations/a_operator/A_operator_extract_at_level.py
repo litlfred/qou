@@ -123,13 +123,16 @@ HERE = Path(__file__).resolve().parent
 if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt  # noqa: E402
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
-from q_parameter import Q as Q_FLOAT  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from canonical_braid_crossings import d_for_ctype  # noqa: E402
 
-Q0 = float(Q_FLOAT)
-H = Q0 - 1.0 / Q0   # h = q − q⁻¹ at q_0
+set_compute_dps(85)
+Q0_MP = q_at(85)
+Q0 = float(Q0_MP)
+H = float(Q0_MP - 1 / Q0_MP)   # h = q − q⁻¹ at q_0
 
 # Interface coefficients, DERIVED from the canonical classifier rather than
 # typed here. The comment above this table used to say it followed "the standard
@@ -465,7 +468,7 @@ def main() -> int:
         .add_parameter("K_inner", K_i)
         .add_parameter("K_block", K_b)
         .add_parameter("K_total", K_i * K_b)
-        .add_parameter("q_0", Q0)
+        .add_parameter("q_0", fmt(Q0_MP, strip_zeros=True))
         .add_data("n_partitions", len(parts_outer))
         .add_data("n_consistent", n_consistent)
         .add_data("n_underdetermined", n_underdet)

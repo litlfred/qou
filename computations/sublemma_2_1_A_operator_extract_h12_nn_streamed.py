@@ -52,9 +52,15 @@ HERE = Path(__file__).parent
 sys.path.insert(0, str(HERE))
 
 from char_fast import _compiled_sigmas, chi_lambda_fast  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings  # noqa: E402
 from lr_coefficients import get_lr_table, partitions_of  # noqa: E402
 from murnaghan_nakayama import dim_specht  # noqa: E402  # combinatorial d_λ
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
+H_MP = Q0 - 1 / Q0
 
 # Re-use the EXACT test-word sets + interface helper from the
 # non-streamed sibling so checkpoint / witness comparisons are valid
@@ -74,7 +80,7 @@ from sublemma_2_1_A_operator_extract_h12_nn import (  # noqa: E402
 from pyhecke.constants import pn_interface_offset_from_h as _pn_d  # noqa: E402
 
 
-H = float(Q0 - 1 / Q0)
+H = float(H_MP)
 
 INTERFACE_COEFS = {
     "pp": (1.0, 0.0),
@@ -523,9 +529,9 @@ def main() -> int:
             "docs/coordination/2026-05-20-lambda-p-followons-ledger.md"
         )
         .add_data("interface_type", interface)
-        .add_data("interface_coefs", list(INTERFACE_COEFS[interface]))
-        .add_data("q_0", float(Q0))
-        .add_data("h", H)
+        .add_data("interface_coefs", f64_repr_strings(list(INTERFACE_COEFS[interface])))
+        .add_data("q_0", fmt(Q0, strip_zeros=True))
+        .add_data("h", fmt(H_MP, strip_zeros=True))
         .add_data("K_9_h9_test_words", K_9)
         .add_data("K_3_h3_test_words", K_3)
         .add_data("n_test_pairs", K_9 * K_3)
@@ -537,7 +543,7 @@ def main() -> int:
         .add_data("n_error", n_error)
         .add_data("n_skipped", n_skipped)
         .add_data("max_lambda_dim_filter", args.max_lambda_dim)
-        .add_data("results_per_lambda", ckpt["results_per_lambda"])
+        .add_data("results_per_lambda", f64_repr_strings(ckpt["results_per_lambda"]))
         .add_data("streamed", True)
         .add_caveat(
             f"Phase 1 streamed run: K_9·K_3 = {K_9*K_3} equations is "
