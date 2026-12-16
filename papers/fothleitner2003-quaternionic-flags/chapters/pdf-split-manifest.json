@@ -1,13 +1,22 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 9,
+  "total_pages": 21,
   "outputs": [
+    {
+      "slug": "introduction",
+      "title": "Introduction",
+      "pages": [
+        3,
+        3
+      ],
+      "path": "introduction.pdf"
+    },
     {
       "slug": "quaternionic-matrices",
       "title": "Quaternionic matrices and flags",
       "pages": [
-        3,
-        3
+        4,
+        5
       ],
       "path": "quaternionic-matrices.pdf"
     },
@@ -15,17 +24,53 @@
       "slug": "quatrisson-structures",
       "title": "Quatrisson and tetraplectic structures",
       "pages": [
-        4,
-        6
+        6,
+        11
       ],
       "path": "quatrisson-structures.pdf"
+    },
+    {
+      "slug": "flag-manifolds",
+      "title": "Quatrisson structures on flag manifolds",
+      "pages": [
+        12,
+        14
+      ],
+      "path": "flag-manifolds.pdf"
+    },
+    {
+      "slug": "quatrisson-action",
+      "title": "Quatrisson action and intrinsic derivative",
+      "pages": [
+        15,
+        15
+      ],
+      "path": "quatrisson-action.pdf"
+    },
+    {
+      "slug": "dressing-action",
+      "title": "Dressing action",
+      "pages": [
+        16,
+        17
+      ],
+      "path": "dressing-action.pdf"
+    },
+    {
+      "slug": "further-remarks",
+      "title": "Further remarks",
+      "pages": [
+        18,
+        18
+      ],
+      "path": "further-remarks.pdf"
     },
     {
       "slug": "errata",
       "title": "Errata",
       "pages": [
-        7,
-        6
+        19,
+        18
       ],
       "path": "errata.pdf"
     },
@@ -33,8 +78,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        7,
-        9
+        19,
+        21
       ],
       "path": "glossary.pdf"
     },
@@ -46,10 +91,11 @@
       "page_segments": [
         [
           1,
-          2
+          3
         ]
       ],
       "bundled_chapters": [
+        "introduction",
         "glossary"
       ]
     }
