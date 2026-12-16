@@ -2,13 +2,13 @@
 # qou-cdjm
 $schema: bean/1.0.0
 title: 'SM gap (S10/E6): dynamical exclusion of mirror generations and vector-like 5 + 5bar'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:46Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-4iop
 ---
 

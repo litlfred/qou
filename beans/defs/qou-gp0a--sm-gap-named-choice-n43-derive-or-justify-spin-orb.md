@@ -2,13 +2,13 @@
 # qou-gp0a
 $schema: bean/1.0.0
 title: 'SM gap (named choice N43): derive or justify "spin-orbit radial normalisation class"'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:56Z
-updated_at: 2026-12-13T12:23:56Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-4iop
 ---
 

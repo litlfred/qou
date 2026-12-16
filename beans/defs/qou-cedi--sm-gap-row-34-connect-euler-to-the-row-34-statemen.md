@@ -2,13 +2,13 @@
 # qou-cedi
 $schema: bean/1.0.0
 title: 'SM gap (row 34): connect euler to the row-34 statement and give the quantum-pressure profile an instance'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:48Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-4iop
 ---
 

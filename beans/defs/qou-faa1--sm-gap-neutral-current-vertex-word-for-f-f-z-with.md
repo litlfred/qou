@@ -2,14 +2,14 @@
 # qou-faa1
 $schema: bean/1.0.0
 title: 'SM gap: neutral-current vertex word for f f Z, with the vector/axial split'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:40Z
-updated_at: 2026-12-13T12:23:40Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-4iop
 blocking:
     - qou-bukc

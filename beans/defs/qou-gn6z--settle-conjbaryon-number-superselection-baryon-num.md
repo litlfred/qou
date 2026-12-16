@@ -2,13 +2,13 @@
 # qou-gn6z
 $schema: bean/1.0.0
 title: 'Settle conj:baryon-number-superselection: Baryon number modulo three and the proton ground state'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
     - observations
 created_at: 2026-12-07T23:32:47Z
-updated_at: 2026-12-07T23:32:47Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-dtrs
 ---
 

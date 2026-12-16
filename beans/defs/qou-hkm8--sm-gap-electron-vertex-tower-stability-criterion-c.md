@@ -2,13 +2,13 @@
 # qou-hkm8
 $schema: bean/1.0.0
 title: 'SM gap: electron-vertex tower-stability criterion C2 (g = 2 stable) (N-table F12)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:50Z
-updated_at: 2026-12-13T12:50:00Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-4iop
 ---
 

@@ -2,7 +2,7 @@
 # qou-ibck
 $schema: bean/1.0.0
 title: 'GAP: Frobenius co-Casimir trace sum_lambda 1/dim_q(lambda) has no formalised closed form for n >= 6 (UnifiedKnotMass.coCasimirTrace unconstrained there)'
-status: todo
+status: in-progress
 pr: 8183
 type: task
 priority: normal
@@ -13,7 +13,7 @@ tags:
     - gap
     - 8f-open
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-8lxd
 ---
 

@@ -2,7 +2,7 @@
 # qou-8p1e
 $schema: bean/1.0.0
 title: 'qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?'
-status: todo
+status: in-progress
 pr: 8200
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-07T11:05:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T13:51:53Z
 parent: qou-8lxd
 ---
 
