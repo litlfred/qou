@@ -12,25 +12,33 @@
   ],
   "label": "def:aether-parameter",
   "kind": "definition",
-  "title": "Aether parameter",
+  "title": "The aether ring, the aether parameter, and aether algebras",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-categorical-trace",
+    "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2"
   ],
   "cites": [
-    "references/lusztig1993"
+    "references/lusztig1993",
+    "references/turaev1994"
   ],
   "tags": [
     "substrate",
+    "vacuum-ring",
+    "aether-ring",
     "deformation",
-    "fibre-coordinate"
+    "chirality"
   ],
   "defines": [
-    "aether-parameter"
+    "aether-parameter",
+    "aether-ring",
+    "aether-algebra"
   ],
-  "leanRef": "qou:QOU.AetherParameterRing.aether_parameter_ring",
+  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt",
   "text": "substrate-parameter.md",
   "leanSource": "substrate-parameter.lean",
   "provenance": "authored"

@@ -180,8 +180,6 @@ export default chapter({
         "torus-knot-generators-table-data",
         "torus-knot-generators-proof",
         "photon",
-        "hecke-relations-from-braiding",
-        "q-integers-over-vacuum-ring",
         "photon-cartan-split",
         "photon-cartan-split-proof",
         "photon-augmentation-jet",

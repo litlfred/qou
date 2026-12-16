@@ -61,6 +61,19 @@ export default chapter({
           ],
         }),
         section({
+          title: "The aether parameter",
+          label: "sec:aether-parameter",
+          renamedFrom: ["sec:substrate-parameter"],
+          blocks: [
+            "substrate-parameter",
+            "hecke-relations-from-braiding",
+            "q-integers-over-vacuum-ring",
+            "aether-horizontal-vertical-operator",
+            "aether-horizontal-vertical-operator-proof",
+            "vacuum-ring-sqrt-q",
+          ],
+        }),
+        section({
           title: "Spin labels",
           label: "sec:emergence-spin-labels",
           blocks: [
@@ -192,6 +205,10 @@ export default chapter({
       blocks: [
         "quantum-universe-explication",
         "quantum-gauge-group",
+        "quantum-gauge-group-maximal-torus",
+        "quantum-gauge-group-maximal-torus-proof",
+        "haar-modular-automorphism-pivotal",
+        "haar-modular-automorphism-pivotal-proof",
         "transcription-fibre-rank-two",
         "transcription-fibre-rank-two-proof",
         "fusion-rule-semisimple",

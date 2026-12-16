@@ -23,11 +23,6 @@ msgstr "Введение и жёсткие моноидальные катего
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "The aether parameter"
-msgstr "Параметр эфира"
-
-#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
-msgctxt "title"
 msgid "Closed diagrams, traces and observers"
 msgstr "Замкнутые диаграммы, следы и наблюдатели"
 
@@ -60,6 +55,10 @@ msgstr "Задачи: структуры квантовой вселенной �
 msgctxt "title"
 msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
 msgstr "Notes et remarques: аксиомы и двойственность Таннаки--Крейна"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "Параметр эфира"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

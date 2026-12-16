@@ -28,6 +28,11 @@ msgstr "Le volume par la rigidité"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
+msgid "The aether parameter"
+msgstr "Le paramètre d'éther"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
 msgid "Spin labels"
 msgstr "Étiquettes de spin"
 

@@ -1,0 +1,12 @@
+Let $k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})$ be the commutative [vacuum ring](#cor:vacuum-ring) of a preadditive rigid braided monoidal category $\mathbf{C}$, and let $\delta = \operatorname{tr}(\mathrm{id}_V) \in k$ be the [categorical dimension](#def:categorical-trace) (closed-loop value) of the fundamental object $V$ ([categorical $\mathrm{SU}(2)$ emergence](#thm:su2-emergence); compare the [universal Temperley--Lieb category](#ex:universal-temperley-lieb-vacuum-ring)).
+
+1. **Aether ring.** The **:defterm[aether ring]{#aether-ring}** of $(k, \delta)$ is the quadratic extension of the vacuum ring
+   $$
+     k_q \;:=\; k[x] / (x^2 - \delta x + 1).
+   $$
+2. **Aether parameter and chirality.** The **:defterm[aether parameter]{#aether-parameter}** is the chosen root $q := [x] \in k_q$ of $x^2 - \delta x + 1 = 0$. Since $q(\delta - q) = 1$ in $k_q$, $q$ is a unit of $k_q$ with inverse $q^{-1} = \delta - q$, satisfying
+   $$
+     q + q^{-1} = \delta, \qquad 1 + q^2 = q(q + q^{-1}) = q\delta.
+   $$
+   The $k$-algebra bar-involution $x \mapsto \delta - x$ exchanges the two roots $q \leftrightarrow q^{-1}$ while fixing $k$ pointwise; distinguishing $q$ from $q^{-1}$ is the categorical choice of chirality.
+3. **Aether algebras.** An **:defterm[aether algebra]{#aether-algebra}** over $(k, \delta)$ is a commutative $k_q$-algebra $R$, carrying the image of $q$ as a distinguished unit $q \in R^{\times}$ with $q + q^{-1} = \delta \cdot 1_R$ \cite{lusztig1993, turaev1994}. Over the universal loop ring $k_{\mathrm{univ}} = \mathbb{Z}[\delta]$, the universal aether ring $\mathbb{Z}[\delta, x]/(x^2 - \delta x + 1) \cong \mathbb{Z}[q, q^{-1}]$ is the Laurent polynomial ring: equipping an arbitrary commutative ring $R$ with a unit $q \in R^{\times}$ is canonically equivalent to giving a ring homomorphism $\mathbb{Z}[\delta, x]/(x^2 - \delta x + 1) \to R$, $\delta \mapsto q + q^{-1}$, $x \mapsto q$.

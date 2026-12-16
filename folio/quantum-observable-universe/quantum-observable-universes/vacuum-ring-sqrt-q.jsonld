@@ -12,14 +12,17 @@
   ],
   "label": "conj:vacuum-ring-sqrt-q",
   "kind": "conjecture",
-  "title": "The vacuum ring contains a unit square root of $q$",
+  "title": "Ribbon half-twist square root of $q$ over the aether ring",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "tags": [
     "vacuum-ring",
+    "aether-ring",
     "conjecture",
-    "inertia"
+    "inertia",
+    "ribbon"
   ],
   "leanRef": "qou:QOU.Observations.VacuumRingSqrtQ",
   "text": "vacuum-ring-sqrt-q.md",
