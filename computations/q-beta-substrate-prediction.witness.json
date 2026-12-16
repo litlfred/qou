@@ -1,19 +1,19 @@
 {
   "engine": "q_beta_substrate_prediction.py",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-02T11:08:23.181775+00:00",
-  "commitSha": "e60ef7ad144c1cd332073394b4ffcd397b4566f9",
+  "computedAt": "2026-12-16T00:55:20.201781+00:00",
+  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 6,
   "computation": "q-beta-substrate-prediction",
   "scriptFile": "q_beta_substrate_prediction.py",
-  "scriptHash": "28c25b05b2ba",
-  "scriptCommitSha": "1bc2558e4627e77333cf92b0e9db6e0abf7e26a9",
+  "scriptHash": "9bc35cdbec75",
+  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -25,7 +25,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -45,14 +45,14 @@
   },
   "data": {
     "q_zero": "1.1099785827513808075916690956107688798744991218736",
-    "m_e_MeV_input_CAL1": "0.510998950690000000000000000000000000000000000000000565443472",
-    "Q_beta_substrate_MeV": "0.783645827374621213074939751341396890525736441030294877296054",
-    "Q_beta_codata_MeV_CAL3": "0.782333559310000000000000000000000000000000000000000142468838",
-    "absolute_residual_MeV": "0.00131226806462121307493975134139689052573644103029473482721577",
-    "absolute_residual_keV": "1.31226806462121307493975134139689052573644103029473482721577",
-    "relative_residual": "0.00167737667521076685095188869125554798224783957631287592455800",
-    "relative_residual_ppm": "1677.37667521076685095188869125554798224783957631287592455800",
-    "relative_residual_percent": "0.167737667521076685095188869125554798224783957631287592455800",
+    "m_e_MeV_input_CAL1": "0.51099895069",
+    "Q_beta_substrate_MeV": "0.783645827374621213074939751341396890525736441030294010156470",
+    "Q_beta_codata_MeV_CAL3": "0.78233355931",
+    "absolute_residual_MeV": "0.00131226806462121307493975134139689052573644103029401015647007",
+    "absolute_residual_keV": "1.31226806462121307493975134139689052573644103029401015647007",
+    "relative_residual": "0.00167737667521076685095188869125554798224783957631194993619514",
+    "relative_residual_ppm": "1677.37667521076685095188869125554798224783957631194993619514",
+    "relative_residual_percent": "0.167737667521076685095188869125554798224783957631194993619514",
     "residual_attribution": "Brane-tower truncation at N=0. Exact tower-summed E_0 (Li_2^q form, Workplan 2 P2) is expected to close the residual to within 1ppb.",
     "downstream_consumers": [
       "L2 dashboard: per-observable-100x-status.witness.json (new row 'Q_beta-substrate-2CAL' for visibility)",
