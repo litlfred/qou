@@ -1,25 +1,6 @@
 {
  "boundary": "QOU/Transcendental/",
  "quantities": {
-  "BraidKnotOctonion/CechDominantCover.lean": {
-   "IsOpenCover": [
-    "limit-existence"
-   ]
-  },
-  "BraidKnotOctonion/CechNerveValues.lean": {
-   "nconstOneCochain": [
-    "classical-choice"
-   ],
-   "nval": [
-    "classical-choice"
-   ],
-   "nval1": [
-    "classical-choice"
-   ],
-   "ofNval": [
-    "classical-choice"
-   ]
-  },
   "BraidKnotOctonion/WhiteheadBraidVolumeConjecture.lean": {
    "BraidGeneric": [
     "classical-choice"
