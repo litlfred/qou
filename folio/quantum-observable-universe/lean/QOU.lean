@@ -1723,6 +1723,7 @@ import QOU.MassTheory.BridgeAAssembly
 import QOU.MassTheory.BridgeAAssemblyModel
 import QOU.MassTheory.BridgeAClusterFactorization
 import QOU.MassTheory.BridgeACupCapTL
+import QOU.MassTheory.BridgeACupCapTLInstance
 import QOU.MassTheory.BridgeADeligneGauge
 import QOU.MassTheory.BridgeAFusionFreeness
 import QOU.MassTheory.BridgeAFusionSemisimple
