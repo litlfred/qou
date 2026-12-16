@@ -85,7 +85,9 @@ requirement -- nothing here is fitted to it and nothing is wired to production.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
+import sys
 import time
 from pathlib import Path
 
@@ -93,9 +95,13 @@ import mpmath as mp
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json  # noqa: E402
 
-DPS = 30
-mp.mp.dps = DPS
+DPS = 85
+set_compute_dps(DPS)
 
 # External SEMF reference (Bethe-Weizsacker, standard fit): sizing only.
 A_C = mp.mpf("0.697")
@@ -251,7 +257,7 @@ def main() -> int:
     flat = [e/((Z - 1)/mp.mpf(A)**(mp.mpf(1)/3)) for (A, Z, e) in req]
     flat_span = max(flat)/min(flat)
     ok &= chk("and_the_required_growth_is_exactly_the_predicted_one",
-              flat_span < mp.mpf("1.0000000001"), True,
+              flat_span < mp.mpf(1) + mp.mpf("1e-10"), True,
               note=f"eps_req / ((Z-1)/A^(1/3)) has span {mp.nstr(flat_span, 12)} "
                    "-- constant to working precision, so the requirement is "
                    "linear in Z-1 and nothing else. That is the theorem's "
@@ -307,10 +313,14 @@ def main() -> int:
                  "pb208_coulomb_over_binding": mp.nstr(frac_pb, 10) if frac_pb else None},
         "provenance": {"headSha": _head_sha(),
                        "producer": "computations/qbeta/qbeta_bounded_degree_cannot_carry_coulomb_probe.py",
-                       "elapsed_s": round(time.monotonic() - t0, 3)},
+                       "elapsed_s": f"{time.monotonic() - t0:.3f}"},
     }
+    witness.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        witness, script_path=__file__, engine="mpmath", q0_anchor=False
+    )
     out = HERE / "qbeta-bounded-degree-cannot-carry-coulomb.witness.json"
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(out, witness)
     print(f"\nwitness -> {out.relative_to(ROOT)}")
     return 0 if ok else 1
 
