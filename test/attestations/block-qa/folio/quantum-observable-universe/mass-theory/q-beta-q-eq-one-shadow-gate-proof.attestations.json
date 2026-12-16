@@ -1,0 +1,773 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate-proof",
+    "path": "folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate-proof"
+  },
+  "criteria": {
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:57:25.399Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "proof:30-34 'The canonical N = 3 correction is anchored, per the registry anchoring … at the value level for q ≠ 1 the coefficient remains a near-match' — c_3 → −2 is assumed, not derived; proof:15-24 c_2 = −1 restates the assumed N=2 factor",
+        "notes": "Genuine side-by-side review (statement / narrative proof / Lean), main b2b349f36; findings in issue #8025. Route: binding"
+      },
+      {
+        "field_hash": {
+          "md": "12de497fb194",
+          "ts": "689434b24dce"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:15:56.577Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: 'We establish' reworded to 'The proof establishes'. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: proof:30-34 'The canonical N = 3 correction is anchored, per the registry anchoring … at the value level for q ≠ 1 the coefficient remains a near-match' — c_3 → −2 is assumed, not derived; proof:15-24 c_2 = −1 restates the assumed N=2 factor"
+      },
+      {
+        "field_hash": {
+          "md": "2ca6368455e8",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:57.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "The two assumed inputs the old verdict flagged (N=2 factor 1-b²ħ⁴; N=3 classical limit = J_Hopf(1)) are now named up front as hypotheses H2, H3 and the proof says it is conditional on them, matching the Lean class QOneShadowGateClass whose fields are exactly these anchors. Given H2/H3 each step follows: u² = b²ħ⁴ gives c2 ≡ -1; Jones skein at q=1 gives J_L(1) = (-2)^{n-1}; differing limits imply differing c_k, hence a different F. Statement still reads unconditionally: reported as statement change needed."
+      },
+      {
+        "field_hash": {
+          "md": "d211afcd604d",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:54:06.000Z",
+        "reviewed_sha": "cc75c6d587e451498ced5bf1b026909abf123dd6",
+        "evidence": "(H2) and (H3) are now hypotheses of the proposition itself (owner-approved), and the proof cites them: Step 1 reads c_2 = -1 off (H2) via u = bħ²; Step 2 reduces c_3 to J_Hopf(1) by (H3) and computes it from the skein relation at q=1 as (-2)^{n-1}; Step 3 refutes a candidate whose c_2 or c_3 limit differs since the c_k are determined by F."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No recent signature drift detected. Clean.",
+        "reviewed_at": "2026-07-07T23:34:28.975Z",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "warn",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block is quite long, consider breaking it up for clarity.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        },
+        "evidence": "Block is quite long, consider breaking it up for clarity."
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound conceptual formulation correctly verifying specific complex categorical configurations meticulously within distinct formal boundaries.",
+        "reviewed_at": "2026-07-08T18:17:51.000Z",
+        "reviewed_sha": "4700577e03372a99d588a4302e8cd6db927504e4",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "voice-editorializing": [
+      {
+        "field_hash": {
+          "md": "2ca6368455e8",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:16:57.000Z",
+        "reviewed_sha": "53e89c1208a9f57e193884ed65952ca08e2e845a",
+        "evidence": "Removed 'admits no experimental tolerance, agreement is exact or it is not' and the 'Taylor-exact ... independent of all experimental input' asides; the closing sentence states only what the test uses."
+      },
+      {
+        "field_hash": {
+          "md": "d211afcd604d",
+          "ts": "fe13c90d2854"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:narrative-proofs-B-2026-12-07",
+          "version": "v1",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-07"
+        },
+        "reviewed_at": "2026-12-07T14:54:06.000Z",
+        "reviewed_sha": "cc75c6d587e451498ced5bf1b026909abf123dd6",
+        "evidence": "Re-read after the opening paragraph was rewritten: no evaluative asides; the closing sentence states only that the test uses no q_0 value or measured input."
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, bean ids, PR/branch references, audit-doc pointers, or agent work-narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:19:18Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:03.868Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:03.914Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:03.960Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.003Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.045Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.118Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.161Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.209Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.248Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "e1a296d09495",
+          "ts": "689434b24dce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:f00",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T02:40:04.290Z",
+        "reviewed_sha": "c12101c0455c8a76d4dc1e334e627098a9fb0878",
+        "evidence": "Proof block, read in full (three steps). All ten categories clean. 'We establish the two anchor values, then the rejection' is an ordinary roadmap sentence; the negation in Step 3 ('agreement is exact or it is not') is the substantive tolerance claim. Two spaced em-dashes, both appositive. RIGOR PASS, and Step 2 is correct in full: with J_unknot = 1 and the skein J_{L+} - J_{L-} = (q - q^{-1})J_{L0}, the right-hand side vanishes at q = 1, so J(1) is crossing-change invariant; crossing changes unknot any diagram; the split-union loop value -(q^{1/2}+q^{-1/2}) is -2 at q = 1; hence J_L(1) = (-2)^{n-1}, giving -2 for the 2-component Hopf link. The stated consistency check is also right: the positive Hopf link has J = -q^{1/2} - q^{5/2}, which is -2 at q = 1. SS7a compliance is exact -- the skein is written in the mandated form, the generator is sigma_i, and the invariant is J_K(q) rather than V_K(t).",
+        "notes": "THREE NOTES, none an arithmetic error. (1) STEP 1 PRESENTS A RE-READING AS A DERIVATION. It writes '1 + c_2 u^2 = 1 - b(q)^2 hbar_q^4 = 1 - u^2, valid over any commutative ring. Hence c_2(q) = -1 identically in q -- a Taylor-exact constant.' Since u is DEFINED as b*hbar_q^2, the middle equality is a substitution and the conclusion is the ansatz read back; AGENTS.md's 2026-08-16 ruling says exactly this ('the Lean re-reads the N=2 factor rather than deriving it') and asks that the word 'structural' be used. (2) STEP 1 ALSO DROPS THE SERIES NAME. It says 'a Taylor-exact constant' flatly, where the parent proposition correctly qualifies 'Taylor-exact for the explicit-factor product' and records that the normalised series gives -9/8. The ruling's instruction is to say WHICH SERIES, never to delete the word, so the proof under-specifies where its own statement does not. (3) CONVENTION NOTE, resolved rather than flagged: Step 2's loop value -(q^{1/2}+q^{-1/2}) is the reciprocal of the excised convention-C Markov parameter z_C = 0.49932033, so the trace-to-Jones chain the ladder uses is C-frame. But the QUANTITY Step 2 establishes, J_Hopf(1) = -2, is a knot invariant and is convention-independent, so this step does not inherit the qou-cds1 scope. I checked rather than guessed."
+      }
+    ]
+  }
+}

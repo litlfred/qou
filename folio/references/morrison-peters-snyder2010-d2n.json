@@ -1,0 +1,31 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "morrison-peters-snyder2010-d2n",
+  "type": "article",
+  "title": "Skein theory for the D_{2n} planar algebras",
+  "author": [
+    {
+      "family": "Morrison",
+      "given": "Scott"
+    },
+    {
+      "family": "Peters",
+      "given": "Emily"
+    },
+    {
+      "family": "Snyder",
+      "given": "Noah"
+    }
+  ],
+  "container-title": "J. Pure Appl. Algebra (UNVERIFIED)",
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "number": "arXiv:0808.0764",
+  "URL": "https://arxiv.org/abs/0808.0764",
+  "note": "ACCESS: arXiv open page; licence of the arXiv copy not checked (arxiv.org blocked from this container; the uploaded copy prints none). Read 2026-12-13 from an owner-supplied copy, not placed in library/ or redistributed (light ingest, owner 2026-12-04). UNVERIFIED: journal venue, volume, pages, DOI (authors, title, year and arXiv number are from the PDF itself). Depth: abstract and introduction. Verdict: generators-and-relations skein theory for the D_{2n} subfactor planar algebras (a Z/2 orbifold of Temperley-Lieb at a root of unity, with a rotation eigenvalue i generator). Background for root-of-unity TL quotients; no open QOU item uses it."
+}

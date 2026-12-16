@@ -1,0 +1,6 @@
+N=8 q=2 monomials=285 dim=1
+N=8 q=3/2 monomials=285 dim=1
+N=8 q=7/5 monomials=285 dim=1
+N=10 q=2 monomials=506 dim=1
+N=10 q=3/2 monomials=506 dim=1
+N=10 q=7/5 monomials=506 dim=1

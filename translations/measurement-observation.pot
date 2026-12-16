@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.423Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,12 +21,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr ""
-
-#: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts
-msgctxt "title"
-msgid "Bundle Structure and Observation"
+msgid "State-bundle initial conditions and projective observation"
 msgstr ""
 
 #: folio/quantum-observable-universe/measurement-observation/measurement-observation.ts

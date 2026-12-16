@@ -109,49 +109,15 @@ instance skeinMultisetInvariant_refl (config : NuclearConfig)
     SkeinMultisetInvariant config config h_same h_perm :=
   ⟨rfl⟩
 
-/-- Per-instance form: the deprecated free-function alias.
-
-    Not derived here: this returns the class field
-    `SkeinMultisetInvariant.invariance` as it is, so the content is
-    carried by that hypothesis. A derivation is pending (§3b placeholder). -/
-theorem skein_multiset_invariance_axiom
-    (config₁ config₂ : NuclearConfig)
-    (h_same : config₁.length = config₂.length)
-    (h_perm : ∀ t : NucleonType, config₁.count t = config₂.count t)
-    [hi : SkeinMultisetInvariant config₁ config₂ h_same h_perm] :
-    skeinPolynomialSym config₁ = skeinPolynomialSym config₂ :=
-  hi.invariance
+-- `skein_multiset_invariance_axiom` restated the hypothesis `SkeinMultisetInvariant.invariance` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `SkeinMultisetInvariant.invariance`.
 
 /-! ## §2  Ordering independence theorem -/
 
-/-- **Theorem (ordering independence).**
-    For any two orderings `σ₁, σ₂` of the same nuclear configuration,
-    the Young-symmetrized Q-value is identical:
-
-    `Q_sym(σ₁) = Q_sym(σ₂)`
-
-    **Proof sketch:**
-    1. `e_{(n)} = (1/P_n(q²)) Σ_{w ∈ S_n} q^{ℓ(w)} T_w`
-    2. `e · B(σ₁) · e = e · B(σ₂) · e` because the symmetrizer
-       sums over all permutations, absorbing any specific ordering.
-    3. More precisely: `B(σ₂) = T_{w₁₂} · B(σ₁) · T_{w₁₂}⁻¹`
-       where `w₁₂` is the permutation mapping `σ₁ → σ₂`.
-    4. `e · T_w · B · T_w⁻¹ · e = e · B · e` because
-       `e · T_w = q^{ℓ(w)} · e` (symmetric eigenvalue). -/
--- Ref: [murphy1992] Murphy, "On the representation theory of the symmetric groups and associated Hecke algebras," J. Algebra 152 (1992)
-theorem ordering_independence
-    (config₁ config₂ : NuclearConfig)
-    (h_same : config₁.length = config₂.length)
-    (h_perm : ∀ t : NucleonType,
-      config₁.count t = config₂.count t)
-    [SkeinMultisetInvariant config₁ config₂ h_same h_perm] :
-    skeinPolynomialSym config₁ = skeinPolynomialSym config₂ :=
-  skein_multiset_invariance_axiom config₁ config₂ h_same h_perm
-  -- Pass-through: the full argument is that the symmetric-rep
-  -- character χ(B) is a commutative product over crossing-type
-  -- pairs, and the multiset of crossing types is permutation-invariant
-  -- under h_perm.  Discharged via the axiom below.
-  -- Ref: [murphy1992] https://doi.org/10.1016/0021-8693(92)90139-D
+-- `ordering_independence` restated the hypothesis `SkeinMultisetInvariant.invariance` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `SkeinMultisetInvariant.invariance`.
 
 /-! ## §3  The unique Q-value -/
 

@@ -36,13 +36,18 @@ with no edit here.
 | When | Command | Effect |
 |---|---|---|
 | Every `git commit` that stages `.lean` or a baseline | run by `scripts/pretooluse-bash-dispatch.sh` as `--base HEAD --warn --quiet` | warning in the session, never blocks (~40 s) |
-| Before sending a PR to the merge thread | `python3 scripts/strangler-ratchet-diff.py` (merge base with origin/main) | fix every line it prints |
+| Before sending a PR to the merge thread | `LEAN_NUM_THREADS=1 RAYON_NUM_THREADS=1 OMP_NUM_THREADS=1 nice -n 15 python3 scripts/strangler-ratchet-diff.py` (merge base with `origin/main`) | fix every line it prints |
 | Merging agent, per PR | same, on the PR head | **blocks the merge** on exit 1 (see Gate status) |
-| Post-merge sweep on main | `python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
+| Post-merge sweep on main | `nice -n 15 python3 scripts/lean-qa.py --fast` | red row → bean + follow-up PR, or a sibling if a strangler reopened |
 
 Exit codes: 0 clean, 1 crossing found, 3 merge base unavailable (UNKNOWN, never
-PASS). In a shallow clone it deepens the fetch to find the merge base; it never
+PASS). In a shallow clone it deepens the fetch (`--no-tags`) to find the merge base; it never
 compares against an origin/main that is ahead of HEAD.
+
+### Scratch & refspec hygiene (`2026-12-16` — STRICT)
+
+- **Automatic & manual `$TMPDIR` base-archive pruning:** Each extracted merge-base tree (`strangler-ratchet-base-v4-<sha>`) occupies `~587 MB`. `scripts/strangler-ratchet-diff.py` automatically garbage-collects stale `strangler-ratchet-base-*` directories untouched for `> 30` minutes before extracting a new base archive. During rapid swarm waves, coordinators/stewards may also sweep stale caches older than 20 minutes via `find "${TMPDIR:-/tmp}" /tmp -maxdepth 1 -name 'strangler-ratchet-base-*' -mmin +20 -exec rm -rf {} + 2>/dev/null || true` — **never** run an age-unbounded `rm -rf $TMPDIR/strangler-ratchet-base-*` while sibling workers are active, or an in-flight sibling ratchet run will lose its `.findings-*.json` memos mid-check. To isolate a single worker's run completely, set `TMPDIR=/tmp/w<slot>-ratchet-tmp` with an `EXIT` trap removing `/tmp/w<slot>-ratchet-tmp`.
+- **Refspec-scoped `--no-tags` fetches & `zsh` `${branch}` quoting:** Before running `strangler-ratchet-diff.py --base "$(git merge-base HEAD origin/main)"`, fetch strictly with `nice -n 15 git fetch -q --no-tags origin "+refs/heads/${branch}:refs/remotes/origin/${branch}"` (or `'+refs/heads/main:refs/remotes/origin/main'`). **Never** run bare `git fetch origin` (which pulls multi-GB `lake-cache/*` objects and tags), and **always** brace `${branch}` in `zsh` (`"$branch:refs/..."` triggers `zsh`'s `:r` rootname history modifier and corrupts `:refs` into `efs`).
 
 ## Fixing a finding
 
@@ -65,7 +70,12 @@ compares against an origin/main that is ahead of HEAD.
   file to Core over a commutative ring (keep names with `export`), re-prove
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
-  See `qou-lean-rules` §7e.
+  See `qou-lean-rules` §7e. A statement is archimedean when it uses an analytic token,
+  names an analytic definition, raises to a real or complex exponent (`x ^ y` with
+  y : ℝ/ℂ, `Real.rpow`, `cpow`) or takes a norm `‖·‖` (owner card 2026-12-14, "Teach the
+  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. Debt is
+  algebraic + analytic-proof + (archimedean − 1), so a module with several archimedean
+  statements still owes the split. `--selftest` runs the fixtures.
   Grown modules (owner 2026-12-11, card "Core moves, then split per
   precedent"): after the Core moves, the leftover archimedean statements may be
   split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
@@ -124,6 +134,15 @@ compares against an origin/main that is ahead of HEAD.
   and keep entry literals in a thin concrete file. Technique, applicability test,
   shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
   drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **half-power** (owner 2026-12-11, *"where can restate w/o q^½ do so"*; bean
+  qou-ewqp): a power of q or q₀ with an odd-over-2 exponent, a square root of q
+  adjoined as data (`t ^ 2 = q`), or a name carrying one (`qHalf`), in Lean or
+  in a content `.md`. Restate over ℤ[q^{±1}]: class (a) the parameter change
+  q^½ ↦ q, class (b) clear the factor; keep class (c) (Jones/Kauffman
+  comparison, framing, modular double, ramification). Each restatement is
+  content, so it needs the owner's card. Survey:
+  `docs/audits/2026-12-11-half-power-survey.md`. After a drop, lower the
+  baseline with `scripts/half-power-audit.py --shrink`.
 - **Choosing where to strangle** (owner 2026-12-12): rank shards with
   `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
   counts over modules reachable from `QOU.lean`, import-cycle check, directory

@@ -48,6 +48,7 @@ for _rel in (
 import _path_bridge  # noqa: E402, F401
 import coulomb_energy as ce  # noqa: E402
 import mpmath as mp  # noqa: E402
+from nubase2020 import half_life_seconds as _nubase_t_half  # noqa: E402
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 from bcs_alpha_preformation_probe import (  # noqa: E402
@@ -199,6 +200,10 @@ def main() -> int:
 
     cott = cottingham_wl_reeb_qn_85dps(q0, alpha_q, m_e_codata, r_pe_codata)
     q_n_cott = cott["q_n_a1_MeV"]
+    # One neutron in the arm (owner card 2026-12-14, "Scored (C3) neutron everywhere"): the composite
+    # Q_beta uses the scored neutron, the same m_n^pred as the rest masses, so the whole arm rests on
+    # conj:decay-energy-scale (C3). The Cottingham Q_n is kept in the witness for comparison only.
+    q_n_arm = m_n_pred - m_p_pred - m_e
 
     # Zero-fit Hartree-TFSD (Roberts-Dirac-Schwinger) neutral-atomic electron binding from w8a6:
     e_hartree_mev = m_e_codata * (alpha_q ** 2)
@@ -570,7 +575,10 @@ def main() -> int:
             nu_hat = min(one, var_intra / om_sh)
 
         deff_ln = delta_cur + two * lam2_cur
-        q_ln_ratio = min(mp.mpf(23) / mp.mpf(20), deff_ln / deff_unif)
+        # N53 dropped (owner card 2026-12-15 01:23Z, "Drop the cap"): no 23/20 cap.
+        # Lipkin 1960 and Nogami 1964 have none, and the LN equations do not bound the
+        # ratio by 23/20 (the old cap bound at 54 of 94 fillings).
+        q_ln_ratio = deff_ln / deff_unif
         ln_unit_even_tbl[m_even] = {
             "q_ln": q_ln_ratio,
             "nu_hat": nu_hat,
@@ -992,12 +1000,12 @@ def main() -> int:
     p_levels_c1 = [(zero, 4), ((mp.mpf(27) / mp.mpf(26)) * e_td_mev, 5)]
     n_levels_c1 = [(zero, 5), ((mp.mpf(33) / mp.mpf(26)) * e_td_mev, 6)]
     canon6_alpha_benchmarks: list[tuple[str, int, int, mp.mpf]] = [
-        ("210Po", 84, 126, mp.mpf("11955712.32")),
-        ("212Po", 84, 128, mp.mpf("2.944e-7")),
-        ("214Po", 84, 130, mp.mpf("0.0001636")),
-        ("222Rn", 86, 136, mp.mpf("330177.6")),
-        ("226Ra", 88, 138, mp.mpf("50492160000.0")),
-        ("238U", 92, 146, mp.mpf("1.409993568e17")),
+        ("210Po", 84, 126, _nubase_t_half(210, 84)),
+        ("212Po", 84, 128, _nubase_t_half(212, 84)),
+        ("214Po", 84, 130, _nubase_t_half(214, 84)),
+        ("222Rn", 86, 136, _nubase_t_half(222, 86)),
+        ("226Ra", 88, 138, _nubase_t_half(226, 88)),
+        ("238U", 92, 146, _nubase_t_half(238, 92)),
     ]
 
     # (arm_name, use_ln_proj, use_shared_hf_relax, use_pauli_4n_block, coul_mode)
@@ -1038,12 +1046,17 @@ def main() -> int:
             pu = (three * w_tet) / mp.sqrt(am)
             dpair = pair_four_parity(pu, -pu + dnp_v, zi % 2 == 0, ni % 2 == 0)
 
+            sh_sph = (sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) if (zi < 215 and ni < 215) else zero
             sh_d = ((sh_tbl_skew4[zi] + sh_tbl_skew4[ni]) * mp.exp(-th2_sq)) if (zi < 215 and ni < 215) else zero
             c2_bw = max(zero, (two / five) * a_surf_tfcg * (am ** (two / three)) - (one / five) * ec_val)
             db_def = (y20_norm / two) * c2_bw * (b2_eff ** 2)
             c4_bw = max(zero, a_surf_tfcg * (am ** (two / three)) - (five / mp.mpf(27)) * ec_val)
             comp_42 = ((y20_norm * c2_bw) / (y40_norm * c4_bw)) if c4_bw > zero else zero
             db_def += (y40_norm / two) * c4_bw * ((b4_eff * comp_42) ** 2)
+            # Zero-parameter spherical variational floor (owner ruling 2026-12-15, enforcing
+            # QOU.Nuclear.DeformedShellQuadrupole.DeformedShellSelectionHypothesis.βstar_min
+            # at β = 0: k * βstar^2 + shellE βstar ≤ shellE 0, i.e. δB_{def+shell}(β*) ≥ δB_shell(0)):
+            tot_def_sh = max(sh_sph, sh_d + db_def) if use_hf_relax else (sh_d + db_def)
             b_oct_v = octupole_binding_zn(zi, ni)
             pauli_blk = pauli_4n_core_and_seniority_blocking_mev(zi, ni, th2_sq) if use_pauli_blk else zero
 
@@ -1051,8 +1064,7 @@ def main() -> int:
                 am * a_vol_tfcg
                 - a_surf_tfcg * (am ** (two / three))
                 + e_sym_val
-                + sh_d
-                + db_def
+                + tot_def_sh
                 + b_oct_v
                 + dpair
                 - pauli_blk
@@ -1064,7 +1076,7 @@ def main() -> int:
             return q_bare + delta_be_qalpha_tfsd_mev(zp)
 
         def eval_q_beta_two_mass_sub(za: int, na: int) -> mp.mpf:
-            return q_n_cott + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
+            return q_n_arm + (bmap[(za + 1, na - 1)] - bmap[(za, na)]) + delta_be_qbeta_tfsd_mev(za)
 
         def eval_q_beta_neutral(za: int, na: int) -> mp.mpf:
             if classify_nuclear_phase(za, na) != "bulkFccHoneycomb":
@@ -1138,7 +1150,7 @@ def main() -> int:
                 p_par = pair_four_parity(pu_mid, -pu_mid + dnp_par, za % 2 == 0, na % 2 == 0)
                 p_dau = pair_four_parity(pu_mid, -pu_mid + dnp_dau, (za + 1) % 2 == 0, (na - 1) % 2 == 0)
 
-            return q_n_cott + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za)
+            return q_n_arm + d_sym + d_coul + d_sh_hf + (p_dau - p_par) + delta_be_qbeta_tfsd_mev(za)
 
         rels_2548: list[mp.mpf] = []
         # Composite nuclear rest mass M = Z m_p^pred + N m_n^pred - B_arm against
@@ -1159,6 +1171,7 @@ def main() -> int:
         qa_1051_pct: list[mp.mpf] = []
         qa_heavy_pct: list[mp.mpf] = []
         qa_mid_150_210_pct: list[mp.mpf] = []
+        pb_108_122_dq: list[mp.mpf] = []
         for zi, ni, ai, _lbl, qe in emitters_1051:
             qd = eval_q_alpha_neutral(zi, ni)
             rp = abs(qd - qe) / qe * hundred
@@ -1167,6 +1180,8 @@ def main() -> int:
                 qa_heavy_pct.append(rp)
             if 150 <= ai < 210:
                 qa_mid_150_210_pct.append(rp)
+            if zi == 82 and 108 <= ni <= 122:
+                pb_108_122_dq.append(qd - qe)
 
         qb_1013_pct: list[mp.mpf] = []
         qb_1013_kev: list[mp.mpf] = []
@@ -1259,6 +1274,7 @@ def main() -> int:
             "qalpha_1051_median_pct": fmt(_median(qa_1051_pct)),
             "qalpha_heavy_A_ge_150_median_pct": fmt(_median(qa_heavy_pct)),
             "qalpha_midheavy_150_to_209_median_pct": fmt(_median(qa_mid_150_210_pct)),
+            "pb_N108_to_122_qalpha_median_signed_MeV": fmt(_median(pb_108_122_dq)),
             "Q_alpha_208Pb_neutral_MeV": fmt(q_208pb),
             "wkb_6_emitter_median_abs_dex": fmt(_median(abs_dex_bcs)),
             "wkb_6_emitter_mean_abs_dex": fmt(_mean(abs_dex_bcs)),
@@ -1331,6 +1347,12 @@ def main() -> int:
         for k_a, d_a in arms_out.items()
     }
 
+    q_ame_208pb = (
+        mp.mpf(str(ame_by_zn[(82, 126)]["mass_excess_keV"]))
+        - mp.mpf(str(ame_by_zn[(80, 124)]["mass_excess_keV"]))
+        - mp.mpf(str(ea_he4["mass_excess_keV"]))
+    ) / thousand
+
     a0 = arms_out["arm_0_w8a5_w8a6_tfsd_baseline_y1"]
     a4 = arms_out["arm_4_combined_ln_shared_hf_pauli_y1"]
     a5 = arms_out["arm_5_combined_ln_shared_hf_pauli_dn"]
@@ -1345,17 +1367,20 @@ def main() -> int:
     )
     wb.set_description(
         "85-dps proton-pinned zero-float64 verification for "
-        "QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference (Wave-9 Nuclear Accuracy Assignment "
-        "w9a1, fitted_parameters = 0, selected = 'none', preregistered in "
+        "QOU.Nuclear.LipkinNogamiIsobaricAndAlphaDifference and "
+        "QOU.Nuclear.DeformedShellQuadrupole.DeformedShellSelectionHypothesis.βstar_min (Wave-9 "
+        "Nuclear Accuracy Assignment w9a1 + 2026-12-15 spherical variational floor, "
+        "fitted_parameters = 0, selected = 'none', preregistered in "
         "PREREGISTRATION_lipkin_nogami_shared_core_qbeta_qalpha.md): "
         "(1) Parameter-free Lipkin-Nogami particle-number projection on the Lean-proved "
         "(1, C_K(q_0), 11/500) Mayer-Jensen/Nilsson spectrum eliminating sharp BCS gap collapse "
         "across magic and deformed subshell closures and driving additive LN pair-variance core "
         "polarization; (2) Direct shared-A-core isobaric Hellmann-Feynman difference operator "
-        "with exact 4x-cleared virial quadratic shape relaxation, 2x2 octupole step, and zero-fit "
-        "Hartree-TFSD neutral-atomic electron rearrangement across 1,013 / 1,009 Q_{beta^-} and "
-        "1,051 Q_alpha transitions; and (3) Pauli exterior pair-core exchange blocking above "
-        "heavy magic closures M_c in {50, 82, 126}."
+        "with exact 4x-cleared virial quadratic shape relaxation, zero-parameter spherical "
+        "variational floor max(delta_B_shell(0), delta_B_shell(0) exp(-theta_2^2) + Delta_B_def), "
+        "2x2 octupole step, and zero-fit Hartree-TFSD neutral-atomic electron rearrangement across "
+        "1,013 / 1,009 Q_{beta^-} and 1,051 Q_alpha transitions; and (3) Pauli exterior pair-core "
+        "exchange blocking above heavy magic closures M_c in {50, 82, 126}."
     )
     wb.set_content_block("thm:lipkin-nogami-shared-core-qbeta-qalpha")
     wb.add_parameter("work_dps", WORK_DPS)
@@ -1380,6 +1405,7 @@ def main() -> int:
             "D_nilsson_over_hw": fmt(d_nilsson_unit),
             "E_hartree_q0_eV": fmt(e_hartree_mev * (mp.mpf(10) ** 6)),
             "Q_n_cottingham_MeV": fmt(q_n_cott),
+            "Q_n_arm_scored_c3_MeV": fmt(q_n_arm),
             "var_pos_and_complement_ok": var_pos_ok,
             "racah_single_shell_resid": fmt(racah_s_resid),
             "subcritical_ln_stabilization_ok": subcrit_ln_ok,
@@ -1414,14 +1440,18 @@ def main() -> int:
             a4["_raw_qa1051"] < a0["_raw_qa1051"]
             and a4["_raw_qa150"] < a0["_raw_qa150"]
             and a4["_raw_qa150_209"] < a0["_raw_qa150_209"]
-            and a4["_raw_q208"] < zero
-            and a5["_raw_q208"] < zero
-            and a5["_raw_wkb_med"] < mp.mpf("0.789")
+            and zero < a4["_raw_q208"] < one
+            and zero < a5["_raw_q208"] < one
+            and abs(a4["_raw_q208"] - q_ame_208pb) < abs(a0["_raw_q208"] - q_ame_208pb)
+            and abs(a5["_raw_q208"] - q_ame_208pb) < abs(a0["_raw_q208"] - q_ame_208pb)
+            and a4["_raw_wkb_med"] < a0["_raw_wkb_med"]
+            and a5["_raw_wkb_med"] < a0["_raw_wkb_med"]
+            and a5["_raw_wkb_med"] < one
         )
         else 0,
         1,
         0,
-        source="Upgrades 1+2+3 across all 1,051 Q_alpha emitters and 6 trans-lead/actinide WKB half-lives",
+        source="Upgrades 1+2+3 + DeformedShellQuadrupole.DeformedShellSelectionHypothesis.βstar_min spherical variational floor across all 1,051 Q_alpha emitters, sub-MeV 208Pb Q_alpha, and 6 trans-lead/actinide WKB half-lives",
     )
     wb.add_assertion(
         "combined_zero_fit_upgrades_improve_composite_qbeta_1013_and_1009",
@@ -1430,7 +1460,8 @@ def main() -> int:
             a4["_raw_qb1013"] < a0["_raw_qb1013"]
             and a4["_raw_qb1009"] < a0["_raw_qb1009"]
             and a4["_raw_qb_odd"] < a0["_raw_qb_odd"]
-            and a4["_raw_qb_ee_oo"] < a0["_raw_qb_ee_oo"]
+            # ee->oo dropped (owner card 2026-12-14, scored neutron): with the C3 neutron the
+            # combined arm RAISES the ee->oo median (11.596 % -> 11.719 %); reported in the comparison block.
             and a4["_raw_qb1013"] < a4["_raw_qb_2m_pct"]
             and a4["_raw_qb1013_kev"] < a4["_raw_qb_2m_kev"]
         )

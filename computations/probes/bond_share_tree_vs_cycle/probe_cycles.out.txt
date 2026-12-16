@@ -1,0 +1,12 @@
+k=3 D_k: ratio - z = -(-q + z)*(q*z + 1)/(q*z)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1));  (ratio-z)/z at q=2: 21/64 = 0.328125
+k=3 C_k: ratio - z = -(-q + z)*(q*z + 1)*(-q**2 + q*z + 1)/(q**2*z**2)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**7*(q**2 + 1));  (ratio-z)/z at q=2: 21/1024 = 0.0205078
+k=4 D_k: ratio - z = -(-q + z)*(q*z + 1)/(q*z)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1));  (ratio-z)/z at q=2: 21/64 = 0.328125
+k=4 C_k: ratio - z = -(-q + z)*(q*z + 1)*(-q**2 + q*z + 1)**2/(q**3*z**3)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**11*(q**2 + 1));  (ratio-z)/z at q=2: 21/16384 = 0.00128174
+k=5 D_k: ratio - z = -(-q + z)*(q*z + 1)/(q*z)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**3*(q**2 + 1));  (ratio-z)/z at q=2: 21/64 = 0.328125
+k=5 C_k: ratio - z = -(-q + z)*(q*z + 1)*(-q**2 + q*z + 1)**3/(q**4*z**4)
+   divisible by (z-q)(qz+1): True;  at corpus z: (q**2 - q + 1)*(q**2 + q + 1)/(q**15*(q**2 + 1));  (ratio-z)/z at q=2: 21/262144 = 8.01086e-05

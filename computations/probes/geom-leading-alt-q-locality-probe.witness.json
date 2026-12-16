@@ -1,37 +1,253 @@
 {
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
   "compute": "geom_leading_alt_q_locality_probe",
-  "computedAt": "2026-08-23T09:23:37.334879+00:00",
-  "description": "Alternative `Geom_leading` functional forms probed for q-locality, holding linking weight fixed at Family A (5/2 + 3h\u00b2/4). Tests whether the q-locality failure is architecturally robust or curable by a functional swap.",
-  "durationMs": 0,
-  "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "interpretation_note": "Per AGENTS.md three-calibration discipline, this probe does NOT propose production wiring of any variant. Even if a variant passed, it would need separate categorical justification before being eligible for canonical promotion.",
+  "description": "Alternative `Geom_leading` functional forms probed for q-locality, holding linking weight fixed at Family A (5/2 + 3h²/4). Tests whether the q-locality failure is architecturally robust or curable by a functional swap.",
   "parameters": {
-    "M_E_MEV": "0.5109989506900000000000000000000000000000000000000005654434719000544678",
-    "M_P_CODATA_MEV": "938.2720894299999999999999999999999999999999999999994592249096324098442",
-    "Q_0": "1.1099785827513808075916690956107688798744991218736",
-    "dps": 50,
     "precision": "mpfr",
+    "dps": 85,
+    "Q_0": "1.10997858275138080759166909561076887987449912187360000000000",
+    "M_E_MEV": "0.51099895069",
+    "M_P_CODATA_MEV": "938.27208943",
+    "tolerance_ppm_per_q": "1e5",
     "sweep_deltas": [
-      0.001,
-      0.01,
-      0.05
-    ],
-    "tolerance_ppm_per_q": 100000.0
+      "0.001",
+      "0.01",
+      "0.05"
+    ]
   },
-  "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
-  "scriptFile": "geom_leading_alt_q_locality_probe.py",
-  "scriptHash": "fdcd7808d78e",
-  "status": "exploratory",
+  "variants": [
+    {
+      "name": "v0_canonical",
+      "description": "Vol/ℏ_q²  (current production baseline)",
+      "geom_leading_at_q0": "746.418007597967138987935109264574814215124107541639089361050",
+      "lw_target_at_q0": "2.45995227170379036062482281467181463268422588277763702852891",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "29605.2023176693883956939211790043039846881037097470687721078",
+      "m_p_pred_MeV_with_family_a_lw": "966.049824466597535657977931039374097346676181794608916473623",
+      "relative_error_pct": "2.96052023176693883956939211790043039846881037097470687721078",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-15688021.9130624367681434492555865599769383500975258970479944",
+          "abs_slope_ppm_per_q": "15688021.9130624367681434492555865599769383500975258970479944",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-15677742.2294641630906552427437019363643890270508714012030743",
+          "abs_slope_ppm_per_q": "15677742.2294641630906552427437019363643890270508714012030743",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-15427458.9550345568779268623193175546530564871046538317246066",
+          "abs_slope_ppm_per_q": "15427458.9550345568779268623193175546530564871046538317246066",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "15688021.9130624367681434492555865599769383500975258970479944"
+    },
+    {
+      "name": "v1_linear_hbar",
+      "description": "Vol/ℏ_q   (first power, not squared)",
+      "geom_leading_at_q0": "73.9563770791429694831127078095160587187611287010640034888307",
+      "lw_target_at_q0": "24.8275097557349715811682168767816557032576368966772502929161",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-897984.949706269349959050046565407073702993930192430374383874",
+      "m_p_pred_MeV_with_family_a_lw": "95.7178743924051922435542278711367097981898778717407906570451",
+      "relative_error_pct": "-89.7984949706269349959050046565407073702993930192430374383874",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-80075295.7130371430118579907178450783704337314828153707892185",
+          "abs_slope_ppm_per_q": "80075295.7130371430118579907178450783704337314828153707892185",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-80081818.2134098987336999885314728281839499578484470831038012",
+          "abs_slope_ppm_per_q": "80081818.2134098987336999885314728281839499578484470831038012",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-80240262.5257253553806364284247006274117764932364934657569160",
+          "abs_slope_ppm_per_q": "80240262.5257253553806364284247006274117764932364934657569160",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "80240262.5257253553806364284247006274117764932364934657569160"
+    },
+    {
+      "name": "v2_h_squared",
+      "description": "Vol/h²    where h = q − q⁻¹",
+      "geom_leading_at_q0": "167.658669087371389380999932493237223828027269746085809017834",
+      "lw_target_at_q0": "10.9517311775531770932223200385298544851946382153518410156052",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-768732.484815678050107319345914416766640002414469561032335475",
+      "m_p_pred_MeV_with_family_a_lw": "216.991854689278007503617241572619246404860213955400105055686",
+      "relative_error_pct": "-76.8732484815678050107319345914416766640002414469561032335475",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-74716375.2620790207471573175317148608531744903979962275708064",
+          "abs_slope_ppm_per_q": "74716375.2620790207471573175317148608531744903979962275708064",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-74693189.7874187565852121568419614641779051689175584194277873",
+          "abs_slope_ppm_per_q": "74693189.7874187565852121568419614641779051689175584194277873",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-74129402.9639891205545252169566709801825756786826116410038060",
+          "abs_slope_ppm_per_q": "74129402.9639891205545252169566709801825756786826116410038060",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "74716375.2620790207471573175317148608531744903979962275708064"
+    },
+    {
+      "name": "v3_quantum_two",
+      "description": "Vol/[2]_q²  quantum-integer denominator",
+      "geom_leading_at_q0": "1.81213084619147301741021542444399902935273134776663293922251",
+      "lw_target_at_q0": "1013.25612181385775617877567711622628324701574501518800804606",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-997500.355929885335695985979059863405020415494457393925141193",
+      "m_p_pred_MeV_with_family_a_lw": "2.34534626449779549621027216351773592110040220871441774518421",
+      "relative_error_pct": "-99.7500355929885335695985979059863405020415494457393925141193",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-74716375.2620790207471573175317148608531744903979962275708064",
+          "abs_slope_ppm_per_q": "74716375.2620790207471573175317148608531744903979962275708064",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-74693189.7874187565852121568419614641779051689175584194277873",
+          "abs_slope_ppm_per_q": "74693189.7874187565852121568419614641779051689175584194277873",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-74129402.9639891205545252169566709801825756786826116410038060",
+          "abs_slope_ppm_per_q": "74129402.9639891205545252169566709801825756786826116410038060",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "74716375.2620790207471573175317148608531744903979962275708064"
+    },
+    {
+      "name": "v4_symmetric_q_over_qm1sq",
+      "description": "Vol·q/(q−1)²",
+      "geom_leading_at_q0": "672.461630518824169504822401455058755496362978840575085872219",
+      "lw_target_at_q0": "2.73049433618181287306136446380040803634767352735188819332283",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-72409.8479760612616452560322555886223123179660978225568440180",
+      "m_p_pred_MeV_with_family_a_lw": "870.331950074192343414423703168237387548486303922868125816578",
+      "relative_error_pct": "-7.24098479760612616452560322555886223123179660978225568440180",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-18409333.9957827465264765193146722248077142062695992088707004",
+          "abs_slope_ppm_per_q": "18409333.9957827465264765193146722248077142062695992088707004",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-18402950.7050935117638615629504312015585104342014476088871841",
+          "abs_slope_ppm_per_q": "18402950.7050935117638615629504312015585104342014476088871841",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-18247891.4684089385928394433827528985023400193007647825947854",
+          "abs_slope_ppm_per_q": "18247891.4684089385928394433827528985023400193007647825947854",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "18409333.9957827465264765193146722248077142062695992088707004"
+    },
+    {
+      "name": "v5_exp",
+      "description": "Vol·exp(−ℏ_q)",
+      "geom_leading_at_q0": "6.63649093186684723478546003200781383237436221088341686277322",
+      "lw_target_at_q0": "276.675232782202555353737270909653471121224232497598646106077",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-990845.658171386870216381636998003979947122970699769018965845",
+      "m_p_pred_MeV_with_family_a_lw": "8.58926343488928824120736523959901299555710936437905335653514",
+      "relative_error_pct": "-99.0845658171386870216381636998003979947122970699769018965845",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-88438967.8531395137249721635205760253579531609222370417570429",
+          "abs_slope_ppm_per_q": "88438967.8531395137249721635205760253579531609222370417570429",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-88440707.0564772255351920169288422352561187953993679298166323",
+          "abs_slope_ppm_per_q": "88440707.0564772255351920169288422352561187953993679298166323",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-88482837.2253597968684448959214797688413174312429026693372665",
+          "abs_slope_ppm_per_q": "88482837.2253597968684448959214797688413174312429026693372665",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "88482837.2253597968684448959214797688413174312429026693372665"
+    },
+    {
+      "name": "v6_log",
+      "description": "Vol/(−log(q))²",
+      "geom_leading_at_q0": "673.071941988342845734797102031181838070778926556874342839236",
+      "lw_target_at_q0": "2.72801844630010925213670271152346844202016638723420968721023",
+      "lw_family_a_at_q0": "2.53277965639939149205151450175804123232616047053514166218214",
+      "gap_target_minus_family_a_ppm_at_q0": "-71567.9874399352008258599303385325896885121674653516522347611",
+      "m_p_pred_MeV_with_family_a_lw": "871.121844318432002497313741584750779832810815764306438127988",
+      "relative_error_pct": "-7.15679874399352008258599303385325896885121674653516522347611",
+      "slopes": [
+        {
+          "delta": "0.001",
+          "slope_ppm_per_q": "-18375563.9428676931759351823215515421152784383015977440939950",
+          "abs_slope_ppm_per_q": "18375563.9428676931759351823215515421152784383015977440939950",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.01",
+          "slope_ppm_per_q": "-18368969.2856174380944141987243507133452926360064625234249325",
+          "abs_slope_ppm_per_q": "18368969.2856174380944141987243507133452926360064625234249325",
+          "pass_q_locality": false
+        },
+        {
+          "delta": "0.05",
+          "slope_ppm_per_q": "-18208824.6822756338910480456626197007363097971780108020216907",
+          "abs_slope_ppm_per_q": "18208824.6822756338910480456626197007363097971780108020216907",
+          "pass_q_locality": false
+        }
+      ],
+      "all_pass_q_locality": false,
+      "max_abs_slope_ppm_per_q": "18375563.9428676931759351823215515421152784383015977440939950"
+    }
+  ],
   "summary": {
-    "architectural_robustness": "Q-locality failure is robust to functional form changes of Geom_leading. Implication: the failure is a structural feature of the substrate q_0 (option C \u2014 physical meaning of q-locality at a non-derived substrate point), not a fixable defect of the mass formula's shape.",
-    "n_variants_passing_q_locality": 0,
     "n_variants_tested": 7,
-    "passing_variant_names": []
+    "n_variants_passing_q_locality": 0,
+    "passing_variant_names": [],
+    "architectural_robustness": "Q-locality failure is robust to functional form changes of Geom_leading. Implication: the failure is a structural feature of the substrate q_0 (option C — physical meaning of q-locality at a non-derived substrate point), not a fixable defect of the mass formula's shape."
   },
+  "interpretation_note": "Per AGENTS.md three-calibration discipline, this probe does NOT propose production wiring of any variant. Even if a variant passed, it would need separate categorical justification before being eligible for canonical promotion.",
+  "status": "exploratory",
   "tags": [
     "q-locality",
     "geom-leading-architecture",
@@ -39,230 +255,14 @@
     "borromean",
     "architectural-probe"
   ],
-  "variants": [
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol/\u210f_q\u00b2  (current production baseline)",
-      "gap_target_minus_family_a_ppm_at_q0": 29605.202317669387,
-      "geom_leading_at_q0": 746.4180075979672,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 2.4599522717037905,
-      "m_p_pred_MeV_with_family_a_lw": 966.0498244665976,
-      "max_abs_slope_ppm_per_q": 15688021.913062437,
-      "name": "v0_canonical",
-      "relative_error_pct": 2.960520231766939,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 15688021.913062437,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -15688021.913062437
-        },
-        {
-          "abs_slope_ppm_per_q": 15677742.229464164,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -15677742.229464164
-        },
-        {
-          "abs_slope_ppm_per_q": 15427458.955034558,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -15427458.955034558
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol/\u210f_q   (first power, not squared)",
-      "gap_target_minus_family_a_ppm_at_q0": -897984.9497062693,
-      "geom_leading_at_q0": 73.95637707914297,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 24.827509755734972,
-      "m_p_pred_MeV_with_family_a_lw": 95.7178743924052,
-      "max_abs_slope_ppm_per_q": 80240262.52572535,
-      "name": "v1_linear_hbar",
-      "relative_error_pct": -89.79849497062693,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 80075295.71303715,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -80075295.71303715
-        },
-        {
-          "abs_slope_ppm_per_q": 80081818.2134099,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -80081818.2134099
-        },
-        {
-          "abs_slope_ppm_per_q": 80240262.52572535,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -80240262.52572535
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol/h\u00b2    where h = q \u2212 q\u207b\u00b9",
-      "gap_target_minus_family_a_ppm_at_q0": -768732.4848156781,
-      "geom_leading_at_q0": 167.65866908737138,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 10.951731177553176,
-      "m_p_pred_MeV_with_family_a_lw": 216.991854689278,
-      "max_abs_slope_ppm_per_q": 74716375.26207902,
-      "name": "v2_h_squared",
-      "relative_error_pct": -76.8732484815678,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 74716375.26207902,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74716375.26207902
-        },
-        {
-          "abs_slope_ppm_per_q": 74693189.78741875,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74693189.78741875
-        },
-        {
-          "abs_slope_ppm_per_q": 74129402.96398912,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74129402.96398912
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol/[2]_q\u00b2  quantum-integer denominator",
-      "gap_target_minus_family_a_ppm_at_q0": -997500.3559298853,
-      "geom_leading_at_q0": 1.812130846191473,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 1013.2561218138577,
-      "m_p_pred_MeV_with_family_a_lw": 2.3453462644977954,
-      "max_abs_slope_ppm_per_q": 74716375.26207902,
-      "name": "v3_quantum_two",
-      "relative_error_pct": -99.75003559298854,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 74716375.26207902,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74716375.26207902
-        },
-        {
-          "abs_slope_ppm_per_q": 74693189.78741875,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74693189.78741875
-        },
-        {
-          "abs_slope_ppm_per_q": 74129402.96398912,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -74129402.96398912
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol\u00b7q/(q\u22121)\u00b2",
-      "gap_target_minus_family_a_ppm_at_q0": -72409.84797606127,
-      "geom_leading_at_q0": 672.4616305188242,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 2.730494336181813,
-      "m_p_pred_MeV_with_family_a_lw": 870.3319500741924,
-      "max_abs_slope_ppm_per_q": 18409333.995782748,
-      "name": "v4_symmetric_q_over_qm1sq",
-      "relative_error_pct": -7.240984797606126,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 18409333.995782748,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18409333.995782748
-        },
-        {
-          "abs_slope_ppm_per_q": 18402950.70509351,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18402950.70509351
-        },
-        {
-          "abs_slope_ppm_per_q": 18247891.46840894,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18247891.46840894
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol\u00b7exp(\u2212\u210f_q)",
-      "gap_target_minus_family_a_ppm_at_q0": -990845.6581713869,
-      "geom_leading_at_q0": 6.636490931866847,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 276.67523278220256,
-      "m_p_pred_MeV_with_family_a_lw": 8.589263434889288,
-      "max_abs_slope_ppm_per_q": 88482837.2253598,
-      "name": "v5_exp",
-      "relative_error_pct": -99.08456581713868,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 88438967.85313952,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -88438967.85313952
-        },
-        {
-          "abs_slope_ppm_per_q": 88440707.05647722,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -88440707.05647722
-        },
-        {
-          "abs_slope_ppm_per_q": 88482837.2253598,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -88482837.2253598
-        }
-      ]
-    },
-    {
-      "all_pass_q_locality": false,
-      "description": "Vol/(\u2212log(q))\u00b2",
-      "gap_target_minus_family_a_ppm_at_q0": -71567.9874399352,
-      "geom_leading_at_q0": 673.0719419883428,
-      "lw_family_a_at_q0": 2.5327796563993914,
-      "lw_target_at_q0": 2.7280184463001094,
-      "m_p_pred_MeV_with_family_a_lw": 871.121844318432,
-      "max_abs_slope_ppm_per_q": 18375563.942867693,
-      "name": "v6_log",
-      "relative_error_pct": -7.15679874399352,
-      "slopes": [
-        {
-          "abs_slope_ppm_per_q": 18375563.942867693,
-          "delta": 0.001,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18375563.942867693
-        },
-        {
-          "abs_slope_ppm_per_q": 18368969.285617437,
-          "delta": 0.01,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18368969.285617437
-        },
-        {
-          "abs_slope_ppm_per_q": 18208824.682275634,
-          "delta": 0.05,
-          "pass_q_locality": false,
-          "slope_ppm_per_q": -18208824.682275634
-        }
-      ]
-    }
-  ]
+  "scriptCommitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "scriptFile": "geom_leading_alt_q_locality_probe.py",
+  "scriptHash": "59ee0f020c5c",
+  "commitSha": "7303a16f8a3b870a39c6141bf629258453d3caa7",
+  "engine": "mpmath",
+  "computedAt": "2026-12-16T01:58:14.268402+00:00",
+  "durationMs": 0,
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

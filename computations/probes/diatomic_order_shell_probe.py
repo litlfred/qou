@@ -6,9 +6,10 @@ _J = lambda x: __import__("mpmath").nstr(x, 15)
 import sys, os
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'tools', 'qou-substrate', 'python'))
 from qou_substrate.precision import set_compute_dps
+from qou_substrate.codata import value_str as _codata_value  # CODATA 2022 table
 set_compute_dps()  # sets mp.dps from the precision module
 q = mp.mpf("1.1099785827513808075916690956107688798744991218736"); hb = 1-1/q
-alpha = 1/mp.mpf("137.035999177"); a0 = mp.mpf("0.529177210903"); rho0 = hb**2/alpha
+alpha = 1/mp.mpf("137.035999177"); a0 = (mp.mpf(_codata_value("Bohr radius")) * 10**10); rho0 = hb**2/alpha
 M = dict(H="1.00782503", N="14.0030740", C="12.0", O="15.9949146", F="18.99840316", Cl="34.96885268", Br="78.9183376", I="126.904473")
 M = {k: mp.mpf(v) for k, v in M.items()}; mu = lambda a, b: a*b/(a+b)
 amu, Eh = mp.mpf("1822.888486"), mp.mpf("219474.6313632")
@@ -18,7 +19,7 @@ S = {"H2": ("h2","H","H",1), "HCl": ("hydrogen-chloride","H","Cl",1), "N2": ("ni
      "Br2": ("bromine","Br","Br",1), "I2": ("iodine","I","I",1)}
 d = {}
 for m, (k, A, B, n) in S.items():
-    J = json.load(open(f"library/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
+    J = json.load(open(f"computations/data/nist-webbook-{k}/constants.json")); c = J.get("X_state") or J["X_1Sigma_g_plus"]
     d[m] = dict(n=mp.mpf(n), pb=mp.mpf(per[A]+per[B])/2, rho=mp.mpf(str(c["r_e"]))/a0, kap=mu(M[A], M[B])*amu*(mp.mpf(str(c["omega_e"]))/Eh)**2)
 k0 = d["H2"]["kap"]
 out = {"length": {}, "kappa": {}}

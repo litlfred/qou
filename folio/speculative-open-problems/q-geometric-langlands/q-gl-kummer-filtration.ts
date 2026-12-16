@@ -5,7 +5,7 @@ export default conjecture({
   lean: { ref: "qou:BraidKnotOctonion.q_gl_kummer_filtration", validation: "not_checked" },
   title: "Kummer filtration on $q$-local systems",
   uses: [
-    "prop:q-gl-obstruction-calc",
+    "conj:q-gl-obstruction-calc",
     "conj:q-geometric-langlands",
   ],
   cites: ["yekutieli2010"],

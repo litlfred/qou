@@ -50,6 +50,13 @@ Also measured: the per-Z constituent step
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import sys
@@ -60,6 +67,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 import mpmath as mp  # noqa: E402
 
@@ -80,7 +88,7 @@ H = Q - 1 / Q
 Z_D = Q ** 3 / (Q ** 2 + 1)
 T0 = time.time()
 
-ATOMS = [("D", 1, 1), ("T", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+ATOMS = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "T", "3He", "4He")]
 
 _Y_CACHE: dict = {}
 
@@ -264,7 +272,7 @@ def main() -> int:
     _WB.stamp_staleness_metadata(witness, script_path=__file__, engine=None,
                                  q0_anchor="proton")
     out = HERE / "interface-knot-markov-z-convention-d.witness.json"
-    out.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
+    out.write_text(json.dumps(witness, indent=2, sort_keys=True, default=_mpf_strict_json_default) + "\n")
     log(f"witness: {out.name}")
     return 0
 

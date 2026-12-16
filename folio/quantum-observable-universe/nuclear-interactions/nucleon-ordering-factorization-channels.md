@@ -1,4 +1,4 @@
-This remark supplies the data that [the nucleon ordering factorization](#prop:nucleon-ordering-factorization) leaves abstract. None of it is formalised.
+This remark supplies the data that [the nucleon ordering factorization](#prop:nucleon-ordering-factorization) leaves abstract.
 
 **The channel expansion.** On a semisimple algebra every trace, meaning every linear functional with $\mathrm{tr}(xy) = \mathrm{tr}(yx)$, is a linear combination of the irreducible characters. Applied to the [Markov trace](#thm:jones-markov-trace) on $H_3(q)$ this gives weights $W_{\mathrm{sym}}, W_{\mathrm{std}}, W_{\mathrm{alt}}$ with
 

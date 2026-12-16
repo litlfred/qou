@@ -141,6 +141,7 @@ def partition_counts(nmax):
 
 
 def qint(q, k):
+    """Classical (one-sided) q-integer [k]_q = 1 + q + ... + q^{k-1}."""
     return mp.fsum(q ** i for i in range(k))
 
 

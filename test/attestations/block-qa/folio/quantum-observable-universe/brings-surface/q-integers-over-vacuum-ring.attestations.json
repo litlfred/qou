@@ -1,0 +1,48 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring",
+    "path": "folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "851c42705da6",
+          "ts": "b64ff1ace423",
+          "lean": "6b25c061ccfa",
+          "lean_statement": "bd7d63fd1dd3"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:47:50.053Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "Items 1-5 match VacuumRingDescent.lean with the same hypotheses (q*q'=1, q+q'=algebraMap δ, K comm k-algebra): pow_add_pow_eq:103, pow_sub_pow_eq:116, qint_eq:129 (qint:71 Σ q^(n-1-i) q'^i = Σ q^(n-1-2i) since q'=q^-1), h_sq_eq:140, one_add_h_sq_eq:145, chebU_cassini:57 (no hypotheses, stronger), classical_point:164, vertex_cubic_vacuum:151 (HeckeH3Rel (q-q'), vertex = σ0σ1^-1). Proof narrative matches the Lean steps. Non-vacuous; lean-verify exit 0 sorry-free. WARN on closing paragraph (md:20): 'Every quantity ... written through q^n+q^-n, [n]_q or h^2 is a polynomial in δ' overclaims when quotients are allowed: -[3]_q/[2]_q^2 (photon-cartan-split item 4) is bar-fixed, written through [n]_q, and not a polynomial in δ (δ need not be a unit of k). Fix: 'written as a polynomial in q^n+q^-n, [n]_q and h^2'. 'Only odd powers of h, and q itself, need the quadratic extension' is unscoped and has no Lean; scope it to the quantities of items 1-2 (the Lean docstring line 22-23 does so)."
+      },
+      {
+        "field_hash": {
+          "md": "521ca110a387",
+          "ts": "b64ff1ace423",
+          "lean": "6b25c061ccfa",
+          "lean_statement": "bd7d63fd1dd3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:48:22.284Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "pow_add_pow_eq, pow_sub_pow_eq, qint_eq, h_sq_eq, one_add_h_sq_eq, chebU_cassini, classical_point, vertex_cubic_vacuum (VacuumRingDescent.lean). Closing paragraph now scoped to items 1-2 and to polynomial expressions; quotients need δ inverted.",
+        "notes": "Fix applied verbatim from agent:independent-reviewer-14267's suggestion; no other change."
+      }
+    ]
+  }
+}

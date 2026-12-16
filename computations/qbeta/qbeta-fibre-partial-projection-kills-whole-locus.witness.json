@@ -20,12 +20,12 @@
       "verdict": "h = q - 1/q = 0 \u2014 the substrate degenerates"
     },
     "pi/3": {
-      "|b^2|": "0.0",
+      "|b^2|": "3.2650715e-71",
       "|q^2+1| (denominator)": "1.0",
       "verdict": "primitive 6th root: q^6-1 = (q^2-1)(q^4+q^2+1) forces q^4+q^2+1 = 0, so Hoefsmit b^2 = 0 and V_(2,1) decouples"
     },
     "5pi/3": {
-      "|b^2|": "0.0",
+      "|b^2|": "8.9188096e-71",
       "|q^2+1| (denominator)": "1.0",
       "verdict": "primitive 6th root: q^6-1 = (q^2-1)(q^4+q^2+1) forces q^4+q^2+1 = 0, so Hoefsmit b^2 = 0 and V_(2,1) decouples"
     }
@@ -33,7 +33,7 @@
   "q0": "1.1099785827513808076",
   "q0_pin": "proton (q_at)",
   "q0Anchor": "proton",
-  "dps": 50,
+  "dps": 70,
   "assertions": [
     {
       "name": "reality_is_a_condition_on_the_WHOLE_locus_with_exactly_four_solutions",

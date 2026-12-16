@@ -55,7 +55,7 @@ $$
 
 Since $B_n$ has rational coefficients, $B_n(1/K)$ is rational, and both expressions are rational multiples of $\pi^n$, that is, Tate-rational.
 
-### Verification at low depths
+**Verification at low depths**
 
 **$n = 2$ (even, Re part):** $B_2(x) = x^2 - x + 1/6$.
 

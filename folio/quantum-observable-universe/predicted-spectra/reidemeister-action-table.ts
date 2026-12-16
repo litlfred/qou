@@ -20,7 +20,11 @@ export default remark({
     "invariant",
   ],
   lean: { ref: "qou:QOU.MassTheory.reidemeister_action_table",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["thm:markov-trace-factorization"],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/reidemeister-action-table-0.svg", blockIndex: 0, hash: "b06bb1f0b303" },
+  ],
+
 });

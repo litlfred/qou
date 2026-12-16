@@ -8,4 +8,7 @@ export default proof({
     "rem:shell-filling-rule-aufbau-hund",
   ],
   cites: ["bertsimas1997"],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward pointer inside the proof (reading order): \"; that reading is [Aufbau and Hund rules from the $\\Phi_1$ minimisation](#rem:shell-filling-rule-aufbau-hund)\"" },
+  ],
 });

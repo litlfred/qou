@@ -33,7 +33,7 @@ The repo uses a **single root Lake workspace** (`/lakefile.toml`,
 **Preferred build commands** (always run from repo root):
 
 ```bash
-lake build QOU UGB Leitner2005   # build every paper package
+lake build $(python3 scripts/lean-build-coverage.py --targets)   # every library of every paper package
 lake build QOU                # single paper library
 lake exe cache get            # fetch Mathlib cache for the workspace
 ```

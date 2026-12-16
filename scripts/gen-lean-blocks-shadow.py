@@ -26,7 +26,17 @@ Libraries (none is a default target, so a plain `lake build` is unchanged):
   QOUBlocks       folio/quantum-observable-universe/lean   chapters of the QOU paper
   UGBBlocks       folio/unital-groebner-bases/lean         chapters of the UGB paper
   Leitner2005Blocks  folio/leitner2005-formal-groups/lean        chapters of Leitner2005
+  <Paper>Blocks   ./ (the root package `folio`)            chapters of any other paper under folio/
+                                                           that holds Lean siblings: one with no Lean
+                                                           package of its own gets a library here,
+                                                           its modules prefixed by the paper's name
   QOUAudits       ./ (the root package `folio`)            docs/audits/**/*.lean
+
+Until 2026-12-14 only the first three papers were listed, so the siblings of
+`speculative-open-problems` (15) and `visualizer` (2) were in no library and no
+`lake build` could compile them. Papers are now discovered, not listed;
+`scripts/lean-build-coverage.py` fails when any tracked `.lean` file under
+`folio/` is in no library.
 
 Do NOT add an aggregator root module: siblings share declaration names, so
 importing them together fails with "already declared" (LEANNODES report §1.2).
@@ -55,10 +65,14 @@ END = "# END generated"
 class Lib:
     name: str
     package_dir: Path  # where the lakefile lives
-    shadow: Path  # the generated tree (srcDir)
+    srcdir: Path  # the generated tree Lake reads (srcDir)
     sources: dict[str, Path]  # module name -> real source file
     globs: list[str]
     undeclared: list[str]  # chapter dirs with Lean that the manifest does not declare
+    shadow: Path | None = None  # the part of srcdir this library owns and rewrites; default srcdir
+
+    def owned(self) -> Path:
+        return self.shadow or self.srcdir
 
 
 def camel(segment: str) -> str:
@@ -82,16 +96,23 @@ def module_of(rel_parts: list[str]) -> str:
     return ".".join(camel(p) for p in rel_parts)
 
 
+# Papers with a Lean package of their own, and the name of their sibling library.
+PACKAGE_LIBS = {
+    "quantum-observable-universe": "QOUBlocks",
+    "unital-groebner-bases": "UGBBlocks",
+    "leitner2005-formal-groups": "Leitner2005Blocks",
+}
+
+
 def build_libs() -> list[Lib]:
     files = tracked_lean()
+    papers = sorted(d.name for d in (ROOT / "folio").iterdir() if (d / f"{d.name}.ts").is_file())
     libs: list[Lib] = []
-    for paper, name in [
-        ("quantum-observable-universe", "QOUBlocks"),
-        ("unital-groebner-bases", "UGBBlocks"),
-        ("leitner2005-formal-groups", "Leitner2005Blocks"),
-    ]:
+    rooted: list[Lib] = []
+    for paper in papers:
         pre = f"folio/{paper}/"
-        pkg = ROOT / "folio" / paper / "lean"
+        own_pkg = (ROOT / "folio" / paper / "lean" / "lakefile.toml").is_file()
+        prefix = "" if own_pkg else camel(paper) + "."
         sources: dict[str, Path] = {}
         chapters: set[str] = set()
         for f in files:
@@ -101,13 +122,21 @@ def build_libs() -> list[Lib]:
             if len(rel) < 2:
                 continue  # a .lean at the paper root is not a chapter sibling
             chapters.add(rel[0])
-            mod = module_of(rel)
+            mod = prefix + module_of(rel)
             if mod in sources:
                 raise SystemExit(f"module-name collision: {mod} <- {sources[mod]} and {f}")
             sources[mod] = ROOT / f
+        if not sources:
+            continue
         declared = manifest_chapters(paper)
-        libs.append(Lib(name, pkg, pkg / "blocks-shadow", sources,
-                        sorted(f"{camel(c)}.+" for c in chapters), sorted(chapters - declared)))
+        undeclared = sorted(chapters - declared)
+        if own_pkg:
+            pkg = ROOT / "folio" / paper / "lean"
+            name = PACKAGE_LIBS.get(paper, camel(paper) + "Blocks")
+            libs.append(Lib(name, pkg, pkg / "blocks-shadow", sources, sorted(f"{camel(c)}.+" for c in chapters), undeclared))
+        else:
+            rooted.append(Lib(camel(paper) + "Blocks", ROOT, ROOT / "lean-shadow", sources, [f"{camel(paper)}.+"], undeclared,
+                              ROOT / "lean-shadow" / camel(paper)))
     # Root package: the refutation and vacuity probes recorded under docs/audits.
     sources = {}
     for f in files:
@@ -117,24 +146,26 @@ def build_libs() -> list[Lib]:
             if mod in sources:
                 raise SystemExit(f"module-name collision: {mod} <- {sources[mod]} and {f}")
             sources[mod] = ROOT / f
-    libs.append(Lib("QOUAudits", ROOT, ROOT / "lean-shadow", sources, ["Audits.+"], []))
-    return libs
+    libs.append(Lib("QOUAudits", ROOT, ROOT / "lean-shadow", sources, ["Audits.+"], [], ROOT / "lean-shadow" / "Audits"))
+    return libs + rooted
 
 
-def lib_block(lib: Lib) -> str:
-    srcdir = os.path.relpath(lib.shadow, lib.package_dir)
-    globs = ", ".join(f'"{g}"' for g in lib.globs)
-    return (
-        f"{BEGIN}\n"
-        f"# {len(lib.sources)} modules. srcDir is a gitignored shadow tree of identifier-safe symlinks\n"
-        f"# to the real sources; run `python3 scripts/gen-lean-blocks-shadow.py --write` first.\n"
-        f"[[lean_lib]]\n"
-        f'name = "{lib.name}"\n'
-        f'srcDir = "{srcdir}"\n'
-        f"globs = [{globs}]\n"
-        f'moreLeanArgs = ["-s", "65536"]\n'
-        f"{END}\n"
-    )
+def lib_block(libs: list[Lib]) -> str:
+    """The generated block of one lakefile: every library it holds, in order."""
+    out = [BEGIN]
+    for lib in libs:
+        srcdir = os.path.relpath(lib.srcdir, lib.package_dir)
+        globs = ", ".join(f'"{g}"' for g in lib.globs)
+        out += [
+            f"# {len(lib.sources)} modules. srcDir is a gitignored shadow tree of identifier-safe symlinks",
+            "# to the real sources; run `python3 scripts/gen-lean-blocks-shadow.py --write` first.",
+            "[[lean_lib]]",
+            f'name = "{lib.name}"',
+            f'srcDir = "{srcdir}"',
+            f"globs = [{globs}]",
+            'moreLeanArgs = ["-s", "65536"]',
+        ]
+    return "\n".join(out + [END]) + "\n"
 
 
 def lakefile_with(text: str, block: str) -> str:
@@ -144,10 +175,10 @@ def lakefile_with(text: str, block: str) -> str:
 
 
 def write_shadow(lib: Lib) -> None:
-    if lib.shadow.exists():
-        shutil.rmtree(lib.shadow)
+    if lib.owned().exists():
+        shutil.rmtree(lib.owned())
     for mod, src in lib.sources.items():
-        dst = lib.shadow / (mod.replace(".", "/") + ".lean")
+        dst = lib.srcdir / (mod.replace(".", "/") + ".lean")
         dst.parent.mkdir(parents=True, exist_ok=True)
         dst.symlink_to(os.path.relpath(src, dst.parent))
 
@@ -161,23 +192,29 @@ def main() -> int:
     a = ap.parse_args()
     libs = build_libs()
     bad = 0
-    for lib in libs:
-        lakefile = lib.package_dir / "lakefile.toml"
-        if a.list:
+    if a.list:
+        for lib in libs:
             for mod, src in sorted(lib.sources.items()):
                 print(f"{lib.name}\t{mod}\t{src.relative_to(ROOT)}")
-            continue
-        want = lakefile_with(lakefile.read_text(), lib_block(lib))
+        return 0
+    by_pkg: dict[Path, list[Lib]] = {}
+    for lib in libs:
+        by_pkg.setdefault(lib.package_dir, []).append(lib)
+    for pkg, group in by_pkg.items():
+        lakefile = pkg / "lakefile.toml"
+        want = lakefile_with(lakefile.read_text(), lib_block(group))
         if a.write:
             lakefile.write_text(want)
-            write_shadow(lib)
-            print(f"{lib.name}: {len(lib.sources)} modules, {len(lib.globs)} glob(s) -> {lib.shadow.relative_to(ROOT)}")
-        else:
-            ok = lakefile.read_text() == want
-            print(f"{'✓' if ok else '✗'} {lib.name}: {len(lib.sources)} modules, {len(lib.globs)} glob(s) in {lakefile.relative_to(ROOT)}")
-            bad += not ok
-        for c in lib.undeclared:
-            print(f"  finding: {lib.name}: chapter directory '{c}' holds Lean but is not a chapterRef in its manifest")
+        ok = lakefile.read_text() == want
+        for lib in group:
+            if a.write:
+                write_shadow(lib)
+                print(f"{lib.name}: {len(lib.sources)} modules, {len(lib.globs)} glob(s) -> {lib.owned().relative_to(ROOT)}")
+            else:
+                print(f"{'✓' if ok else '✗'} {lib.name}: {len(lib.sources)} modules, {len(lib.globs)} glob(s) in {lakefile.relative_to(ROOT)}")
+            for c in lib.undeclared:
+                print(f"  finding: {lib.name}: chapter directory '{c}' holds Lean but is not a chapterRef in its manifest")
+        bad += not ok
     return 1 if bad else 0
 
 

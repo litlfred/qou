@@ -151,6 +151,7 @@ BUILD_DATE=$(git -C "$ROOT" show -s --format=%cs HEAD)
 }
 \makeatother
 \usepackage{multicol}
+\usepackage{longtable}
 \DeclareUnicodeCharacter{201C}{``}
 \DeclareUnicodeCharacter{201D}{''}
 \DeclareUnicodeCharacter{FB01}{fi}
@@ -519,6 +520,36 @@ for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
         f.write_text(t, encoding="utf-8"); n += k
 print(f"==> {n} measured value(s) re-set as one formula")
 PY7
+
+# A generated table is one unbreakable box inside adjustbox. When its text
+# columns already wrap (every column p{...}) and it has many rows, it can be
+# taller than TeX's largest dimension, and pdflatex stops with "Dimension too
+# large" before the bibliography runs (the named-choices table in the
+# introduction, 2026-12-14). Set such a table as a longtable, which breaks
+# across pages; the column widths already fit, so adjustbox had nothing to
+# scale. Tables inside a float are left alone. A platform renderer limit
+# (cat-harness-tools render-latex.ts); this keeps the build whole.
+python3 -I - "$OUT/chapters" <<'PY8'
+import pathlib, re, sys
+pat = re.compile(r"\\begin\{adjustbox\}\{max width=\\linewidth\}\n\\begin\{tabular\}\{((?:>\{\\raggedright\\arraybackslash\}p\{[0-9.]+\\linewidth\})+)\}\n(.*?)\\end\{tabular\}\n\\end\{adjustbox\}", re.S)
+MIN_ROWS = 25
+n = 0
+for f in pathlib.Path(sys.argv[1]).glob("*.tex"):
+    s = f.read_text(encoding="utf-8")
+    def sub(m):
+        global n
+        before = s[:m.start()]
+        if before.rfind("\\begin{table") > before.rfind("\\end{table"):
+            return m.group(0)
+        if m.group(2).count("\\\\") < MIN_ROWS:
+            return m.group(0)
+        n += 1
+        return f"\\begin{{longtable}}{{{m.group(1)}}}\n{m.group(2)}\\end{{longtable}}"
+    t = pat.sub(sub, s)
+    if t != s:
+        f.write_text(t, encoding="utf-8")
+print(f"==> {n} tall table(s) set as longtable")
+PY8
 
 # A sentence that continues after display math ("... the composites $$...$$
 # and its mirror equal id") is written in markdown with a blank line after the

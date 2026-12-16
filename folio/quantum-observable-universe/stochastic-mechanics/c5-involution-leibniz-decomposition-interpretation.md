@@ -3,13 +3,13 @@
 
 > **Pentagon-reduction cross-link.** The Leibniz expansion uses the q-dilogarithm pentagon identity implicitly. The algebraic identity making this rigorous is a symbolic pentagon reduction for $\mathrm{Li}_2^q$, which makes the pentagon-coherence layer of $c_5$'s decomposition algebraic.
 
-## Categorical interpretation
+**Categorical interpretation**
 
 The $\mathfrak{Q}_\beta$ predictions live in two distinct categorical sectors. First, the pure-$\sigma$ sector ($c_3, c_4, c_6, c_7$): contributions from positions acting as pure Hecke generators or their inverses. This algebraically lives in the $\mathbb{Z}$-span of Hecke-quadratic eigenvalues. Second, the bar-invariant fixed-point sector ($c_5$): contributions from averaged-crossing positions. This algebraically lives in the bar-invariant subring (fixed by $\sigma \leftrightarrow \sigma^{-1}$).
 
 The two sectors are independent categorical inputs. Pure-$\sigma$ is the Hecke-generator action; bar-invariant fixed-point is the involution-projector action. Both reproduce $\mathfrak{Q}_\beta$ exactly via the precision ladder.
 
-## Falsifiable prediction
+**Falsifiable prediction**
 
 Any future rung $c_k$ at $k \geq 8$ whose order $\hbar_q^{2k}$ coincides with an averaging-resonance position will pick up similar $1/2$ fingerprints.
 
@@ -19,6 +19,6 @@ By combinatorial counting, the predicted averaging-resonance rungs are those $k$
 
 This is testable by extending SDP-$T_\beta$ extraction to $k \geq 8$ and checking whether $c_8$ has a $1/2$ fingerprint.
 
-## Discussion
+**Discussion**
 
 This decomposition is a structural identification, not a first-principles derivation. The $-b^2$ and $-1/2$ summands are identified categorically. The proof that the precision-ladder $c_5$ takes exactly this form requires computing the typed-$\mathbf{B}_3$ Markov-trace expansion at order $b^5 \hbar_q^{10}$, and separating pure-$\sigma$ contributions from averaged-position contributions. Both are concrete computations not yet executed. This proposition sets up the categorical grammar; its full proof requires the order-by-order Hecke expansion machinery.

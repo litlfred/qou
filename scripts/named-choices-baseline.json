@@ -1,7 +1,6 @@
 {
  "$comment": "Ratchet baseline for scripts/named-choices-ratchet.py --check (milestone: N-table to zero). Active named choices; drains only. Growth needs the owner's card and --admit.",
  "active": [
-  "N1",
   "N5",
   "N12",
   "N18",
@@ -18,6 +17,10 @@
   "N46",
   "N47",
   "N50",
-  "N51"
+  "N63",
+  "N64",
+  "N65",
+  "N66",
+  "N68"
  ]
 }

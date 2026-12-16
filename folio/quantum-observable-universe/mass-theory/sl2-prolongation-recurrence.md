@@ -2,7 +2,7 @@ Assume (P) that the prolonged Seiberg--Witten periods are the values
 $a_D^{(n)} = \varphi(B^n v_0)$ of a single $2\times 2$ prolongation operator $B$
 on the $W$-isotypic Hodge plane, for a fixed vector $v_0$ and period functional
 $\varphi$, over a range of $n$. (The $S_5$-Hodge count $H^1 = 2(W \otimes \mathrm{sgn})$,
-[sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading), makes this plane
+a sign-twisted module, makes this plane
 $2$-dimensional, and
 [A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)](#prop:prolonged-periods-fixed-depth)
 supplies (P) for $n \le 4$ only.) Then the kernel of the recurrence is
@@ -31,7 +31,7 @@ confirms the form: its recurrence is $x^2 - 2\cosh(2\eta_0)\,x + 1$, i.e.
 $\det = 1$ with $\tau = 2\cosh(2\eta_0)$. For the hyperbolic binding sector
 $\tau = 2\cosh\theta$ for a prolongation rapidity $\theta$.
 
-## Scope: exact for $n \le 4$, and it fails from $n = 5$
+**Scope: exact for $n \le 4$, and it fails from $n = 5$**
 
 The symplectic argument stands. $B \in \mathrm{Sp}(2)$ hence $\det B = 1$, and the
 formal consequence, $B^{2} = \tau B - 1$ propagating to

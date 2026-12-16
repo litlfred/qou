@@ -49,7 +49,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 import sympy as sp
 import mpmath as mp
 from _precision import set_compute_dps, fmt  # noqa: E402
-set_compute_dps()
+set_compute_dps(85)
 
 from witness_base import WitnessBuilder
 from q_parameter import Q as Q0_FLOAT, Q_MP
@@ -262,8 +262,9 @@ def main() -> int:
     # and assume the per-block ratios χ^λ(n)/χ^λ(p) are uniform (a
     # crude approximation; rigorous discharge requires the full neutron
     # symbolic chain).
+    _trm_census = json.loads((Path(__file__).resolve().parent / "probes" / "trm-proton-five-values-census.witness.json").read_text(encoding="utf-8"))
     tr_M_n_at_q0 = mp.mpf("1.2482482717548397202242497985371807788067261625718")
-    tr_M_p_at_q0 = mp.mpf("1.6331535640480814257473330892701240938276544598183")
+    tr_M_p_at_q0 = mp.mpf(str(_trm_census["data"]["claims"]["TR_M_AT_Q0_p"]["value"]))
     n_over_p_ratio = tr_M_n_at_q0 / tr_M_p_at_q0
     print(f"\n  Numerical ratio |tr_M(n)|/|tr_M(p)| at q_0 = {float(n_over_p_ratio):.6f}")
     print(f"  Naive scaling estimate: u^{{(ℓ)*}}(n) ≈ {float(n_over_p_ratio):.4f} · u^{{(ℓ)*}}(p)")

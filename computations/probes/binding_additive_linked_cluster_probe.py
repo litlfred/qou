@@ -25,6 +25,7 @@ Decisive observable: the convention-robust A-scaling B(4He)/B(D) = 12.72, plus
 the full per-atom error vs AME.  Parameter-free: tau_p, tau_n, E0, the per-bond
 factors are all canonical/derived; nothing is tuned to AME.
 """
+import json
 import sys
 from math import comb, log
 from pathlib import Path
@@ -37,34 +38,40 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 from _precision import set_compute_dps  # noqa: E402
 from _witness_q0_stamp import stamp_q0  # noqa: E402 — bean 1j39, bucket C
 
-set_compute_dps()
+set_compute_dps(85)
 REPO = Path(__file__).resolve().parents[2]
 COMP = REPO / "computations"
 sys.path.insert(0, str(COMP))
 import closed_form_tau_M as C  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    M_E_MEV,
 )
 
-Q0 = mp.mpf("1.10997858275138080759166909561076887987449912187357763605672")
-M_E = mp.mpf("0.51099895069")
+Q0 = q_at(85)
+M_E = M_E_MEV
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590)
 E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner ruling 2026-11-20, #8590)
 Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 TRM_D = mp.mpf("0.7280918153466761555460727563")
 TAU_N = TRM_D / (TAU_P * Z_MK)  # solved from canonical deuteron trace
 
 AME = {"D": AME_B_DEUTERON_MEV_VALIDATION, "T": AME_B_TRITIUM_MEV_VALIDATION,
        "3He": AME_B_HE3_MEV_VALIDATION, "4He": AME_B_HE4_MEV_VALIDATION}
-ATOMS = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ATOMS = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def pair_factor(kind):
@@ -164,6 +171,8 @@ def main():
     # Hand-rolled write: never reaches WitnessBuilder.build(), so it never
     # stamped q0Anchor and no re-run would add one (bean `1j39`, bucket C).
     stamp_q0(witness, __file__)
+    witness["q0Anchor"] = "proton"
+    witness["q0Value"] = str(Q0)
 
     out = COMP / "binding-additive-linked-cluster-scan.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
