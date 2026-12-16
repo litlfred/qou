@@ -169,4 +169,6 @@ if __name__ == "__main__":
                 continue
             print(json.dumps(r, default=_mpf_strict_json_default), flush=True); res["rows"].append(r); got += 1
             if got == 2: break
+    res["q0Anchor"] = "independent"
+    res["q0AnchorReason"] = "root-of-unity transfer-matrix Jordan block structure; no real substrate q_0"
     atomic_write_json(HERE / f"jordan-structure-N{sys.argv[1]}-{sys.argv[2]}.result.json", res, indent=1, ensure_ascii=True)

@@ -157,6 +157,8 @@ out = {
     "checks": {n: c for n, c in checks},
     "all_pass": ok,
     "values": rows,
+    "q0Anchor": "comparison",
+    "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
     "note": "CODATA m_p, m_n in comparison rows only; m_mu/m_e (CAL-2) fixes the muon pin.",
 }
 atomic_write_json(HERE / "mn_own_identity_probe.out.json", out, indent=1, ensure_ascii=False)

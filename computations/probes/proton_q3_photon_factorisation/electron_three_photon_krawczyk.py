@@ -73,6 +73,8 @@ for i in range(6):
 inside = all(K[i].a > Xbox[i].a and K[i].b < Xbox[i].b for i in range(6))
 out = {
     'claim': 'gamma1*gamma2*gamma(3/10,-7/10,9/20) = s0 s1 s0 has a unique exact solution in the box',
+    'q0Anchor': 'independent',
+    'q0AnchorReason': 'evaluated at formal sample point q = 11/10, not a substrate q_0 anchor',
     'q_sample': '11/10 (formal variable sample, not an anchor)',
     'box_radius': '1e-20',
     'center': [mp.nstr(v, 30) for v in x],

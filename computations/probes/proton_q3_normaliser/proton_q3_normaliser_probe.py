@@ -87,5 +87,5 @@ print("gate A0 q0 == q_at:", gate_q, " gate A0 Q_beta == 0.325433929:", gate_qb)
 for r in rows:
     print(json.dumps(r, ensure_ascii=False, default=_mpf_strict_json_default))
 out = pathlib.Path(__file__).with_name("result.json")
-atomic_write_json(out, {"gate_q0": gate_q, "gate_qbeta": gate_qb, "rows": rows}, indent=1, ensure_ascii=False)
+atomic_write_json(out, {"q0Anchor": "comparison", "q0AnchorReason": "evaluates alternative /q^3 normalisers against both proton and muon pins", "gate_q0": gate_q, "gate_qbeta": gate_qb, "rows": rows}, indent=1, ensure_ascii=False)
 sys.exit(0 if (gate_q and gate_qb) else 1)

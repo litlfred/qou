@@ -209,6 +209,8 @@ def main() -> None:
         "scriptHash": script_sha256,
         "dps": int(mp.dps),
         "mpmathDps": int(mp.dps),
+        "q0Anchor": "independent",
+        "q0AnchorReason": "pure dilogarithm/state-integral/Bring-homology identities; no substrate q_0",
         "precisionDps": int(mp.dps),
         "allPassed": all_passed,
         "allAssertionsPassed": all_passed,

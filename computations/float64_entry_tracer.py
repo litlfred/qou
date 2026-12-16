@@ -493,6 +493,8 @@ def main() -> int:
                 print(f"      sample {st['sample']} = {st['sample_exact']}…")
 
     if a.out:
+        out.setdefault("q0Anchor", "independent")
+        out.setdefault("q0AnchorReason", "runtime float64 entry tracer; no substrate q_0 dependence")
         atomic_write_json(Path(a.out), out, indent=1, ensure_ascii=True)
         if not a.quiet:
             print(f"\n-> {a.out}")

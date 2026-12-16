@@ -19,6 +19,12 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parent
 COMP = HERE.parents[1]
+for _rel in ("tools/qou-substrate/python", "computations/substrate", "computations"):
+    _p = str(COMP.parent / _rel)
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 MAGIC = [2, 8, 20, 28, 50, 82, 126]
 NN = [v for v in itertools.product((-1, 0, 1), repeat=3) if sum(abs(c) for c in v) == 2]
 assert len(NN) == 12

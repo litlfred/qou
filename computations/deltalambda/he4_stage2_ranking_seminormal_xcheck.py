@@ -148,7 +148,7 @@ def main() -> int:
     branch = {}
     for br in (1, -1):
         branch[br] = {tuple(lam): mp.mpf(chi) for lam, chi in
-                      pn.chi_lambda_all_partitions_f64(N, signed_letters(br),
+                      pn.chi_lambda_all_partitions_f64(N, signed_letters(br),  # float64-ok: deliberate seminormal-f64 ranking cross-check companion to 50-dps MPFR he4_binding_k_stage2_probe; chi_K and tr_M_K_f64 serialised at <=16 digits
                                                        float(q0))}
         print(f"  branch {br:+d} done at {time.time()-t0:.0f}s", flush=True)
     chi = {lam: scalar * (a_cw * branch[1][lam] + b_cw * branch[-1][lam])

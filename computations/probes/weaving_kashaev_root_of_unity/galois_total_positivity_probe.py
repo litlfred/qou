@@ -82,6 +82,8 @@ def main() -> int:
                   + (f"   NEGATIVE at a={neg}" if neg else ""), flush=True)
         out["knots"][name] = {"rows": rows,
                               "N_with_negative_conjugate": [r["N"] for r in rows if r["negative_at_a"]]}
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "root-of-unity Kashaev Galois conjugate positivity; no real substrate q_0"
     atomic_write_json(HERE / "galois-total-positivity.result.json", out, indent=1, ensure_ascii=True)
     for name, rec in out["knots"].items():
         print(name, "N with a negative conjugate:", rec["N_with_negative_conjugate"])

@@ -257,6 +257,8 @@ def main() -> int:
             print(f"Q3 N={N:2d} m={2*k} {NAME[2*k]:5s} terms={tw['n_terms']} neg={tw['n_negative_real']}"
                   f" nonreal={tw['n_nonreal']} rho=sum|T|/|sum T|={s(rho,8)}"
                   f" (1/N)log rho={rec['log_rho_over_N'][:10]}  [{time.time()-t0:.0f}s]", flush=True)
+    out["q0Anchor"] = "independent"
+    out["q0AnchorReason"] = "root-of-unity Kashaev invariant of weaving knots W(3,m); no real substrate q_0"
     out["Q0_all_ok"] = bool(q0_ok)
     out["elapsed_s"] = round(time.time() - t0)
     atomic_write_json(HERE / f"weaving-kashaev{tag}.result.json", out, indent=1, ensure_ascii=True)

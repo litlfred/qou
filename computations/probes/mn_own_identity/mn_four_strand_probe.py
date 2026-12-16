@@ -197,6 +197,8 @@ out = {"probe": "mn_four_strand_probe", "preregistration": "PREREGISTRATION-four
        "LA_two_term_raw": {k: str(v[0]) for k, v in conn.items()},
        "amp_P_s1s3inv_N": [[str(x) for x in row] for row in amp.tolist()],
        "values": rows,
+       "q0Anchor": "comparison",
+       "q0AnchorReason": "evaluates and compares both proton and CAL-2 muon q_0 pins",
        "note": "CODATA m_p, m_n in comparison rows only; m_mu/m_e (CAL-2) fixes the muon pin."}
 atomic_write_json(HERE / "mn_four_strand_probe.out.json", out, indent=1, ensure_ascii=False)
 sys.exit(0 if ok else 1)

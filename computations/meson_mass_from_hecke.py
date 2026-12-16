@@ -51,10 +51,10 @@ import json, time, math
 from pathlib import Path
 
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt, str_at_true_precision  # noqa: E402
 try:
     from mpmath import mp, mpf, fabs, sqrt, log, clsin, pi as mppi
-    set_compute_dps()
+    set_compute_dps(85)
     HAS_MP = True
 except ImportError:
     HAS_MP = False
@@ -66,7 +66,7 @@ HERE = Path(__file__).resolve().parent
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
+set_compute_dps(85)
 
 # CODATA-2022 / PDG constants — centralised in the registry
 # (computations/substrate/codata_constants.py) per the hidden-codata-
@@ -160,15 +160,15 @@ E_0 = _qbeta_e0.canonical(q=q0, m_e=m_e)  # tower-summed E_0, canonical (owner r
 # ══════════════════════════════════════════════════════════════════
 
 ratio_mu_e_predicted = VOL_4_1 / HBAR_Q_SQ
-err_mu_e_ppb = float(fabs(ratio_mu_e_predicted - MASS_RATIO_MU_E) / MASS_RATIO_MU_E * 1e9)
+err_mu_e_ppb = fabs(ratio_mu_e_predicted - MASS_RATIO_MU_E) / MASS_RATIO_MU_E * mpf("1e9")
 
 # ══════════════════════════════════════════════════════════════════
 #  INSTANCE 2 CHECK: Q_β = m_e · |q² - 2q - 1| · (q+1) / (2q³)
 # ══════════════════════════════════════════════════════════════════
 
-Q_BETA_CODATA = mpf(str(__import__("codata_constants").Q_BETA_MEV))
+Q_BETA_CODATA = __import__("codata_constants").Q_BETA_MEV
 Q_beta_pred = m_e * fabs(q0**2 - 2*q0 - 1) * (q0 + 1) / (2 * q0**3)
-err_Qbeta_ppm = float(fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * 1e6)
+err_Qbeta_ppm = fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * mpf("1e6")
 
 # ══════════════════════════════════════════════════════════════════
 #  INSTANCE 3: MESON MASSES — systematic probe
@@ -177,14 +177,14 @@ err_Qbeta_ppm = float(fabs(Q_beta_pred - Q_BETA_CODATA) / Q_BETA_CODATA * 1e6)
 # ── Strategy A: m(meson) = net(meson) · E_0 ─────────────────────
 # (Same as Q_β = |Δnet| · E_0 but using absolute net, not difference)
 m_pi_A = MESON_NET * E_0
-err_pi_A = float(fabs(m_pi_A - PDG_PI_PM) / PDG_PI_PM * 1e6)
+err_pi_A = fabs(m_pi_A - PDG_PI_PM) / PDG_PI_PM * mpf("1e6")
 
 # ── Strategy B: m(meson) = m_e · Geom(meson_braid, q_0) ────────
 # VolDensity for baryons = |tr_M(T_w)| × linking_weight
 # For mesons, try: Geom = net(M+) × Vol(transition_knot) / ℏ_q
 # where transition_knot connects the quark flavors
 m_pi_B = m_e * MESON_NET * VOL_4_1 / HBAR_Q
-err_pi_B = float(fabs(m_pi_B - PDG_PI_PM) / PDG_PI_PM * 1e6)
+err_pi_B = fabs(m_pi_B - PDG_PI_PM) / PDG_PI_PM * mpf("1e6")
 
 # ── Strategy C: Use the SAME closed-form pattern as Q_β ─────────
 # Q_β uses the algebraic expression |q² - 2q - 1|·(q+1)/(2q³)
@@ -194,7 +194,7 @@ err_pi_B = float(fabs(m_pi_B - PDG_PI_PM) / PDG_PI_PM * 1e6)
 # F_meson = net(M+) · (q+1)²/(2q) = the meson net times a normalisation
 F_meson_pi = MESON_NET * (q0 + 1)**2 / (2 * q0)
 m_pi_C = m_e * F_meson_pi
-err_pi_C = float(fabs(m_pi_C - PDG_PI_PM) / PDG_PI_PM * 1e6)
+err_pi_C = fabs(m_pi_C - PDG_PI_PM) / PDG_PI_PM * mpf("1e6")
 
 # ── Strategy D: Meson mass from H_3 Markov trace ────────────────
 # tr_M(M+) in H_3 with Markov parameter z = 1/([3]_q)
@@ -205,9 +205,9 @@ z3 = 1 / three_q
 # For the universal meson braid, NF is known. The Markov trace:
 # tr_M(x) = z^{exponent_sum} · NF-weighted trace
 # Simplified: tr_M(net) ≈ net · z3  (leading order)
-tr_M_meson = float(MESON_NET) * float(z3)
-m_pi_D = m_e * fabs(mpf(str(tr_M_meson))) * (q0 + 1/q0)**2 / 4
-err_pi_D = float(fabs(m_pi_D - PDG_PI_PM) / PDG_PI_PM * 1e6)
+tr_M_meson = MESON_NET * z3
+m_pi_D = m_e * fabs(tr_M_meson) * (q0 + 1/q0)**2 / 4
+err_pi_D = fabs(m_pi_D - PDG_PI_PM) / PDG_PI_PM * mpf("1e6")
 
 # ── Strategy E: Exact leptonic-tower transposition ───────────────
 # For leptons: m_μ/m_e = Vol(4_1)/ℏ_q². The figure-eight 4_1
@@ -222,33 +222,34 @@ err_pi_D = float(fabs(m_pi_D - PDG_PI_PM) / PDG_PI_PM * 1e6)
 # Try: m_K/m_π = Vol(4_1)/ℏ_q^{2·(strand_ratio)}
 # where strand_ratio = n_meson/n_lepton = 3/2
 
+actual_ratio_mp = PDG_K_PM / PDG_PI_PM
 m_K_over_m_pi_E1 = VOL_4_1 / HBAR_Q**(2 * mpf(3)/mpf(2))
-err_E1 = float(fabs(m_K_over_m_pi_E1 - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_E1 = fabs(m_K_over_m_pi_E1 - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ── Strategy F: h_q scaling with crossing difference ─────────────
 # The d→s transition adds 2 crossings (3→5).
 # Each crossing contributes h_q to the NF.
 # Try: m_K/m_π = (1 + h_q)^2 (two extra crossings, each contributing h_q)
 m_K_over_m_pi_F = (1 + h_q)**2
-err_F = float(fabs(m_K_over_m_pi_F - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_F = fabs(m_K_over_m_pi_F - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ── Strategy G: q^Δn where Δn = 5-3 = 2 (crossing difference) ───
 # For leptons: the mass ratio involves q^{large power} via Vol/ℏ_q²
 # For mesons: try q_0^(Δn) where Δn is the crossing count difference
 m_K_over_m_pi_G = q0**(5-3)  # = q_0²
-err_G = float(fabs(m_K_over_m_pi_G - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_G = fabs(m_K_over_m_pi_G - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ── Strategy H: [Δn]_q (quantum integer of crossing difference) ──
 # [2]_q = q + q⁻¹ ≈ 2.011
 delta_n = 5 - 3  # crossing count difference between s and d
 two_q = q0 + 1/q0
 m_K_over_m_pi_H = two_q**delta_n  # [2]_q² ≈ 4.04 — closest yet?
-err_H = float(fabs(m_K_over_m_pi_H - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_H = fabs(m_K_over_m_pi_H - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # Quantum integer [2]_q itself
 qi_2 = (q0**2 - 1/q0**2) / h_q  # [2]_q = (q²-q⁻²)/(q-q⁻¹) = q+q⁻¹
 m_K_over_m_pi_H2 = qi_2
-err_H2 = float(fabs(qi_2 - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_H2 = fabs(qi_2 - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ── Strategy I: Net ratio with E_0 correction ────────────────────
 # m_π = net(π_braid) · E_0, m_K = net(K_braid) · E_0
@@ -257,19 +258,19 @@ h_s = h * 5 / 3
 h_s2, h_s3 = h_s*h_s, h_s*h_s*h_s
 KAON_NET = h_s + (h_s2 + 1) + h_s2 + (h_s3 + h_s)  # same NF structure, enhanced h
 m_K_over_m_pi_I = KAON_NET / MESON_NET
-err_I = float(fabs(m_K_over_m_pi_I - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_I = fabs(m_K_over_m_pi_I - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ── Strategy J: Vol(4_1)^{1/3} / ℏ_q^{2/3} ─────────────────────
 # Dimensional analysis: mesons are qq-bar (2 body), baryons qqq (3 body)
 # Try fractional power of the lepton relation
 m_K_over_m_pi_J = (VOL_4_1 / HBAR_Q_SQ) ** (mpf(1)/mpf(3))
-err_J = float(fabs(m_K_over_m_pi_J - PDG_K_PM/PDG_PI_PM) / (PDG_K_PM/PDG_PI_PM) * 1e6)
+err_J = fabs(m_K_over_m_pi_J - actual_ratio_mp) / actual_ratio_mp * mpf("1e6")
 
 # ══════════════════════════════════════════════════════════════════
 #  RESULTS
 # ══════════════════════════════════════════════════════════════════
 
-actual_ratio = float(PDG_K_PM / PDG_PI_PM)
+actual_ratio = float(actual_ratio_mp)
 
 print("=" * 76)
 print("MESON MASS PREDICTIONS FROM HECKE H_3(q)")
@@ -284,7 +285,7 @@ print(f"║    m_μ/m_e = {float(ratio_mu_e_predicted):.4f}  (exact by construct
 print("║                                                                    ║")
 print("║  Instance 2 (hadronic, derived):                                   ║")
 print(f"║    Q_β = m_e·|q²-2q-1|·(q+1)/(2q³) = {float(Q_beta_pred):.6f} MeV              ║")
-print(f"║    vs CODATA {float(Q_BETA_CODATA):.8f} MeV  (err = {err_Qbeta_ppm:.0f} ppm)               ║")
+print(f"║    vs CODATA {float(Q_BETA_CODATA):.8f} MeV  (err = {float(err_Qbeta_ppm):.0f} ppm)               ║")
 print("║                                                                    ║")
 print("║  Instance 3 (mesonic, THIS PROBE):                                 ║")
 print("║    m_K/m_π = ???                                                    ║")
@@ -299,39 +300,39 @@ print()
 
 # Absolute pion mass candidates
 print("── Absolute m_π predictions ──")
-print(f"  A: net·E_0                   = {float(m_pi_A):>10.3f} MeV  (err {err_pi_A:>10.0f} ppm)")
-print(f"  B: m_e·net·Vol/ℏ_q           = {float(m_pi_B):>10.3f} MeV  (err {err_pi_B:>10.0f} ppm)")
-print(f"  C: m_e·net·(q+1)²/(2q)       = {float(m_pi_C):>10.3f} MeV  (err {err_pi_C:>10.0f} ppm)")
-print(f"  D: m_e·|tr_M|·[2]_q²/4       = {float(m_pi_D):>10.3f} MeV  (err {err_pi_D:>10.0f} ppm)")
+print(f"  A: net·E_0                   = {float(m_pi_A):>10.3f} MeV  (err {float(err_pi_A):>10.0f} ppm)")
+print(f"  B: m_e·net·Vol/ℏ_q           = {float(m_pi_B):>10.3f} MeV  (err {float(err_pi_B):>10.0f} ppm)")
+print(f"  C: m_e·net·(q+1)²/(2q)       = {float(m_pi_C):>10.3f} MeV  (err {float(err_pi_C):>10.0f} ppm)")
+print(f"  D: m_e·|tr_M|·[2]_q²/4       = {float(m_pi_D):>10.3f} MeV  (err {float(err_pi_D):>10.0f} ppm)")
 print()
 
 # Ratio m_K/m_π candidates
 print(f"── m_K/m_π ratio predictions (target = {actual_ratio:.6f}) ──")
-print(f"  E1: Vol(4_1)/ℏ_q³            = {float(m_K_over_m_pi_E1):>10.6f}  (err {err_E1:>10.0f} ppm)")
-print(f"  F: (1+h_q)²                  = {float(m_K_over_m_pi_F):>10.6f}  (err {err_F:>10.0f} ppm)")
-print(f"  G: q_0²                      = {float(m_K_over_m_pi_G):>10.6f}  (err {err_G:>10.0f} ppm)")
-print(f"  H: [2]_q² = (q+q⁻¹)²        = {float(m_K_over_m_pi_H):>10.6f}  (err {err_H:>10.0f} ppm)")
-print(f"  H2: [2]_q = q+q⁻¹            = {float(m_K_over_m_pi_H2):>10.6f}  (err {err_H2:>10.0f} ppm)")
-print(f"  I: net(K)/net(π) [h→5h/3]    = {float(m_K_over_m_pi_I):>10.6f}  (err {err_I:>10.0f} ppm)")
-print(f"  J: (m_μ/m_e)^{1/3}            = {float(m_K_over_m_pi_J):>10.6f}  (err {err_J:>10.0f} ppm)")
+print(f"  E1: Vol(4_1)/ℏ_q³            = {float(m_K_over_m_pi_E1):>10.6f}  (err {float(err_E1):>10.0f} ppm)")
+print(f"  F: (1+h_q)²                  = {float(m_K_over_m_pi_F):>10.6f}  (err {float(err_F):>10.0f} ppm)")
+print(f"  G: q_0²                      = {float(m_K_over_m_pi_G):>10.6f}  (err {float(err_G):>10.0f} ppm)")
+print(f"  H: [2]_q² = (q+q⁻¹)²        = {float(m_K_over_m_pi_H):>10.6f}  (err {float(err_H):>10.0f} ppm)")
+print(f"  H2: [2]_q = q+q⁻¹            = {float(m_K_over_m_pi_H2):>10.6f}  (err {float(err_H2):>10.0f} ppm)")
+print(f"  I: net(K)/net(π) [h→5h/3]    = {float(m_K_over_m_pi_I):>10.6f}  (err {float(err_I):>10.0f} ppm)")
+print(f"  J: (m_μ/m_e)^{1/3}            = {float(m_K_over_m_pi_J):>10.6f}  (err {float(err_J):>10.0f} ppm)")
 print()
 
 # Find best
 results = [
-    ("E1: Vol/ℏ_q³",           float(m_K_over_m_pi_E1), err_E1),
-    ("F: (1+h)²",              float(m_K_over_m_pi_F),  err_F),
-    ("G: q₀²",                 float(m_K_over_m_pi_G),  err_G),
-    ("H: [2]_q²",              float(m_K_over_m_pi_H),  err_H),
-    ("H2: [2]_q",              float(m_K_over_m_pi_H2), err_H2),
-    ("I: net_K/net_π",         float(m_K_over_m_pi_I),  err_I),
-    ("J: (m_μ/m_e)^{1/3}",    float(m_K_over_m_pi_J),  err_J),
+    ("E1: Vol/ℏ_q³",           m_K_over_m_pi_E1, err_E1),
+    ("F: (1+h)²",              m_K_over_m_pi_F,  err_F),
+    ("G: q₀²",                 m_K_over_m_pi_G,  err_G),
+    ("H: [2]_q²",              m_K_over_m_pi_H,  err_H),
+    ("H2: [2]_q",              m_K_over_m_pi_H2, err_H2),
+    ("I: net_K/net_π",         m_K_over_m_pi_I,  err_I),
+    ("J: (m_μ/m_e)^{1/3}",    m_K_over_m_pi_J,  err_J),
 ]
 results.sort(key=lambda x: x[2])
 
 print("── Ranked by closeness ──")
 for name, val, err in results:
     marker = " ← BEST" if err == results[0][2] else ""
-    print(f"  {name:30s}  {val:>10.6f}  err = {err:>10.0f} ppm{marker}")
+    print(f"  {name:30s}  {float(val):>10.6f}  err = {float(err):>10.0f} ppm{marker}")
 
 # ══════════════════════════════════════════════════════════════════
 #  WITNESS
@@ -339,7 +340,7 @@ for name, val, err in results:
 
 witness = {
     "engine": "python3/mpmath",
-    "engineVersion": "50dps",
+    "engineVersion": "85dps",
     "computedAt": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
     "computation": "meson-mass-from-hecke",
     "scriptFile": "meson_mass_from_hecke.py",
@@ -351,12 +352,12 @@ witness = {
     ),
     "contentBlock": "prop:meson-mass-hecke-prediction",
     "parameters": {
-        "q0": str(q0),
-        "h_q": str(h_q),
-        "Vol_4_1": str(VOL_4_1),
-        "m_e_MeV": str(m_e),
-        "meson_net": str(MESON_NET),
-        "E_0_MeV": str(E_0),
+        "q0": fmt(q0),
+        "h_q": fmt(h_q),
+        "Vol_4_1": fmt(VOL_4_1),
+        "m_e_MeV": str_at_true_precision(m_e),
+        "meson_net": fmt(MESON_NET),
+        "E_0_MeV": fmt(E_0),
     },
     "generic_structure": {
         "description": (
@@ -369,40 +370,40 @@ witness = {
             "transition_knot": "4_1 (figure-eight)",
             "transition_braid": "(σ_1 σ_2^{-1})^2 in B_3",
             "connects": "T_{2,3} (electron) → T_{2,5} (muon)",
-            "predicted": str(ratio_mu_e_predicted),
-            "observed": str(MASS_RATIO_MU_E),
-            "err_ppb": err_mu_e_ppb,
+            "predicted": fmt(ratio_mu_e_predicted),
+            "observed": str(_MU_E_STR),
+            "err_ppb": fmt(err_mu_e_ppb),
         },
         "instance_2_hadronic": {
             "formula": "Q_β = m_e · |q² - 2q - 1| · (q+1) / (2q³)",
             "transition": "proton → neutron flavor flip",
             "connects": "uud → udd (Borromean typed-crossing shift)",
-            "predicted_MeV": str(Q_beta_pred),
-            "observed_MeV": str(__import__("codata_constants").Q_BETA_MEV),
-            "err_ppm": err_Qbeta_ppm,
+            "predicted_MeV": fmt(Q_beta_pred),
+            "observed_MeV": str_at_true_precision(Q_BETA_CODATA),
+            "err_ppm": fmt(err_Qbeta_ppm),
         },
         "instance_3_mesonic": {
             "formula": "m_K/m_π = ??? (probing)",
             "transition": "pion (ud-bar) → kaon (us-bar)",
             "connects": "d = T_{2,3}^σ → s = T_{2,5}^σ (same pair as e→μ, mirrored)",
             "best_candidate": results[0][0],
-            "best_value": results[0][1],
-            "best_err_ppm": results[0][2],
+            "best_value": fmt(results[0][1]),
+            "best_err_ppm": fmt(results[0][2]),
             "all_candidates": [
-                {"name": n, "value": v, "err_ppm": e} for n, v, e in results
+                {"name": n, "value": fmt(v), "err_ppm": fmt(e)} for n, v, e in results
             ],
         },
     },
     "pion_absolute_mass": {
-        "strategy_A": {"formula": "net·E_0", "predicted_MeV": str(m_pi_A), "err_ppm": err_pi_A},
-        "strategy_B": {"formula": "m_e·net·Vol/ℏ_q", "predicted_MeV": str(m_pi_B), "err_ppm": err_pi_B},
-        "strategy_C": {"formula": "m_e·net·(q+1)²/(2q)", "predicted_MeV": str(m_pi_C), "err_ppm": err_pi_C},
-        "strategy_D": {"formula": "m_e·|tr_M|·[2]_q²/4", "predicted_MeV": str(m_pi_D), "err_ppm": err_pi_D},
+        "strategy_A": {"formula": "net·E_0", "predicted_MeV": fmt(m_pi_A), "err_ppm": fmt(err_pi_A)},
+        "strategy_B": {"formula": "m_e·net·Vol/ℏ_q", "predicted_MeV": fmt(m_pi_B), "err_ppm": fmt(err_pi_B)},
+        "strategy_C": {"formula": "m_e·net·(q+1)²/(2q)", "predicted_MeV": fmt(m_pi_C), "err_ppm": fmt(err_pi_C)},
+        "strategy_D": {"formula": "m_e·|tr_M|·[2]_q²/4", "predicted_MeV": fmt(m_pi_D), "err_ppm": fmt(err_pi_D)},
     },
     "assertions": [
-        {"label": "Instance 1 (CAL-2) exact by construction", "passed": err_mu_e_ppb < 1},
-        {"label": "Instance 2 (Q_β) within 2000 ppm", "passed": err_Qbeta_ppm < 2000},
-        {"label": "At least one meson ratio within 50%", "passed": results[0][2] < 500000},
+        {"label": "Instance 1 (CAL-2) exact by construction", "passed": bool(err_mu_e_ppb < 1)},
+        {"label": "Instance 2 (Q_β) within 2000 ppm", "passed": bool(err_Qbeta_ppm < 2000)},
+        {"label": "At least one meson ratio within 50%", "passed": bool(results[0][2] < 500000)},
     ],
 }
 witness["allPassed"] = all(a["passed"] for a in witness["assertions"])
@@ -448,10 +449,10 @@ witness["q0AnchorReason"] = (
     "still holds A, so a 'muon' stamp would read as a Q0_FLIP until #5500 "
     "lands. Revisit then; the correct label at that point is 'muon'."
 )
+from qou_substrate.witness import atomic_write_json as _atomic_write_json  # noqa: E402
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="python")
 witness["scriptFile"] = Path(__file__).name
 out_path = HERE / "meson-mass-from-hecke.witness.json"
-with open(out_path, "w") as f:
-    json.dump(witness, f, indent=2, default=str)
+_atomic_write_json(out_path, witness, indent=2)
 
 print(f"\nWitness: {out_path.name}")
