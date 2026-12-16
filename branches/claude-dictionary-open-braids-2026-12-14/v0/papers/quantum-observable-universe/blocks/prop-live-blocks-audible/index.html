@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:live-blocks-audible</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-live-blocks-audible",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:live-blocks-audible",
+  "kind": "proposition",
+  "title": "The live blocks are the audible blocks",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-confined-particle",
+    "papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection",
+    "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel"
+  ],
+  "cites": [
+    "references/wenzl1988",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "markov-trace",
+    "wedderburn-blocks",
+    "confinement",
+    "ilp",
+    "isospectral",
+    "vacuum-ring",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish",
+  "text": "live-blocks-audible.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-live-blocks-audible/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:live-blocks-audible</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-live-blocks-audible</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:live-blocks-audible">en/quantum-observable-universe/#prop:live-blocks-audible</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.4.139</span> <strong>The live blocks are the audible blocks.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> a ring with central elements <code class="language-math math-inline">e_\lambda</code>, indexed by a finite set <code class="language-math math-inline">\Lambda</code>, that are idempotent (<code class="language-math math-inline">e_\lambda^2 = e_\lambda</code>) and pairwise orthogonal (<code class="language-math math-inline">e_\lambda e_\mu = 0</code> for <code class="language-math math-inline">\lambda \neq \mu</code>). Give each block an additive character <code class="language-math math-inline">\chi_\lambda(w) = \tau_\lambda(e_\lambda w)</code> with values in <code class="language-math math-inline">R</code>, and weights <code class="language-math math-inline">y_\lambda \in R</code>, and let</em></p>
+<pre><code class="language-math math-display">  t(w) \;=\; \sum_{\lambda \in \Lambda} y_\lambda\, \chi_\lambda(w).</code></pre>
+<p><em>Call a block <strong>silent</strong> when <code class="language-math math-inline">y_\lambda = 0</code> and <strong>live</strong> when <code class="language-math math-inline">y_\lambda</code> is a non-zero-divisor, and call <code class="language-math math-inline">x</code> <strong>inaudible</strong> when <code class="language-math math-inline">t(xz) = 0</code> for every <code class="language-math math-inline">z \in A</code>. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">t(e_\mu w) = y_\mu\,\chi_\mu(w)</code>: the trace hears a block only through its own weight;</em></li>
+<li><em>every element <code class="language-math math-inline">e_\mu x</code> of a silent block is inaudible;</em></li>
+<li><em>if block <code class="language-math math-inline">\mu</code> is live and its character form is non-degenerate (if <code class="language-math math-inline">\chi_\mu(xz) = 0</code> for all <code class="language-math math-inline">z</code> then <code class="language-math math-inline">e_\mu x = 0</code>), every inaudible <code class="language-math math-inline">x</code> has <code class="language-math math-inline">e_\mu x = 0</code>;</em></li>
+<li><em>if every block is silent or live with non-degenerate character form and <code class="language-math math-inline">\sum_\lambda e_\lambda = 1</code>, then <code class="language-math math-inline">x</code> is inaudible exactly when <code class="language-math math-inline">e_\lambda x = 0</code> for every live <code class="language-math math-inline">\lambda</code>. The live blocks are the audible blocks;</em></li>
+<li><em>so for <code class="language-math math-inline">x</code> inaudible and <code class="language-math math-inline">\mu</code> live, <code class="language-math math-inline">\chi_\mu(w + x) = \chi_\mu(w)</code>. A condition on the live block characters, such as the <a href="../../../../../en/quantum-observable-universe/#def:confined-particle">confinement</a> constraints <code class="language-math math-inline">\chi_\lambda \ge 0</code> on the live blocks, is a condition on the class of <code class="language-math math-inline">w</code> modulo the inaudible elements.</em></li>
+</ol>
+<p><strong>Proof.</strong> Everything follows from one observation: multiplying by <code class="language-math math-inline">e_\mu</code> wipes out every other block. In <code class="language-math math-inline">t(e_\mu w) = \sum_\lambda y_\lambda \tau_\lambda(e_\lambda e_\mu w)</code> the terms with <code class="language-math math-inline">\lambda \neq \mu</code> vanish by orthogonality, and <code class="language-math math-inline">e_\mu^2 = e_\mu</code> leaves <code class="language-math math-inline">y_\mu \tau_\mu(e_\mu w)</code>, which is item 1. A silent block has <code class="language-math math-inline">y_\mu = 0</code>, so item 1 applied to <code class="language-math math-inline">w = xz</code> gives <code class="language-math math-inline">t(e_\mu x z) = 0</code>, which is item 2.</p>
+<p>Item 3 runs the same observation backwards. Test an inaudible <code class="language-math math-inline">x</code> against the elements <code class="language-math math-inline">e_\mu z</code> of block <code class="language-math math-inline">\mu</code>. Since <code class="language-math math-inline">e_\mu</code> is central, <code class="language-math math-inline">x e_\mu z = e_\mu x z</code>, so item 1 gives <code class="language-math math-inline">0 = t(x e_\mu z) = y_\mu\, \chi_\mu(xz)</code>. A live weight is a non-zero-divisor, so <code class="language-math math-inline">\chi_\mu(xz) = 0</code> for every <code class="language-math math-inline">z</code>, and non-degeneracy gives <code class="language-math math-inline">e_\mu x = 0</code>.</p>
+<p>For item 4, one direction is item 3. For the other, write <code class="language-math math-inline">xz = \sum_\lambda e_\lambda xz</code> using <code class="language-math math-inline">\sum_\lambda e_\lambda = 1</code>. Each term of <code class="language-math math-inline">t(xz)</code> then lies in a single block: on a live block <code class="language-math math-inline">e_\lambda x = 0</code> kills it, and on a silent block the weight does. Item 5 is item 3 again: <code class="language-math math-inline">\chi_\mu(w + x) = \tau_\mu(e_\mu w) + \tau_\mu(e_\mu x)</code>, and the second term is zero. <code class="language-math math-inline">\square</code></p>
+<p>The weighted form of <code class="language-math math-inline">t</code> is the block decomposition of the Markov trace on the Hecke algebra in the generic semisimple case, where the block characters are non-degenerate; this is cited <span class="cite" data-keys="wenzl1988 goodman-delaharpe-jones1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/wenzl1988/">Hecke algebras of type…</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>]</span>. At the two-row Markov parameter used in <a href="../../../../../en/quantum-observable-universe/#prop:gamma-gamma-endpoint-selection">endpoint confinement and two-photon selection</a>, the weights on <code class="language-math math-inline">H_3(q)</code> are <code class="language-math math-inline">y^{(3)} = \bigl((q^4 + 1)/(q^2 + 1)^2,\; q^2/(q^2 + 1)^2,\; 0\bigr)</code>. So <code class="language-math math-inline">(3)</code> and <code class="language-math math-inline">(2,1)</code> are live wherever <code class="language-math math-inline">q^4 + 1</code> and <code class="language-math math-inline">q</code> are non-zero-divisors, and <code class="language-math math-inline">(1,1,1)</code> is silent. The silent block is the line of the <code class="language-math math-inline">q</code>-antisymmetriser, which <a href="../../../../../en/quantum-observable-universe/#prop:photons-cannot-hear-tl-kernel">the photons cannot hear</a>, and the audible quotient is <code class="language-math math-inline">\mathrm{TL}_3</code>. The reading-3 integer program, least crossings subject to <code class="language-math math-inline">\chi_\lambda \ge 0</code> on every live block, therefore sees a candidate only through its audible class: two words that differ by an inaudible element are confined together or not at all.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/live-blocks-audible.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/knots-particles-confinement/live-blocks-audible.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:live-blocks-audible</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The live blocks are the audible blocks</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-confined-particle</li><li>papers/quantum-observable-universe/blocks/prop-gamma-gamma-endpoint-selection</li><li>papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/wenzl1988</li><li>references/goodman-delaharpe-jones1989</li></ul></dd>
+<dt>tags</dt><dd><ul><li>markov-trace</li><li>wedderburn-blocks</li><li>confinement</li><li>ilp</li><li>isospectral</li><li>vacuum-ring</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.LiveBlocksAudible.radical_iff_live_blocks_vanish</dd>
+<dt>text</dt><dd>live-blocks-audible.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

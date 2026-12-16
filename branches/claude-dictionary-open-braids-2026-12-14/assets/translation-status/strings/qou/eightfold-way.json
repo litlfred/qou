@@ -1,0 +1,336 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "eightfold-way",
+ "hashes": {
+  "ar": "630de120e59a602c",
+  "es": "d65e6d6fa7857de7",
+  "fr": "201f78078460bdcf",
+  "ru": "91da6a64232529b4",
+  "zh": "65035153fd9aa97f"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "The Eightfold Way and Flavor Structure",
+   "hash": "9d52cf4b928e0d17",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطريقة الثمانية وبنية النكهة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La vía óctuple y la estructura de sabor",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La voie octuple et la structure de saveur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Восьмеричный путь и ароматовая структура",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "八重法与味结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $A_2$ root system from three-strand braiding",
+   "hash": "6305b636b9b5b8bb",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نظام الجذور $A_2$ انطلاقًا من الضفر ثلاثي الخيوط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El sistema de raíces $A_2$ a partir del trenzado de tres hebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le système de racines $A_2$ issu du tressage à trois brins",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Система корней $A_2$ из трёхнитевого сплетения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由三股辫结得到的 $A_2$ 根系",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Deformed Weight Lattice and Flavor Charge Assignments",
+   "hash": "7f3c43090dd91828",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شبكة الأوزان المشوَّهة بـ $q$ وإسنادات شحنة النكهة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Retículo de pesos $q$-deformado y asignaciones de cargas de sabor",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réseau des poids $q$-déformé et attributions des charges de saveur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-деформированная решётка весов и распределение ароматовых зарядов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-形变权格与味荷指派",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The meson octet via tensor decomposition",
+   "hash": "b7e4e7928f3aed6e",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثُماني الميزونات عبر التفكيك الموتري",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El octete mesónico mediante descomposición tensorial",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'octet des mésons par décomposition tensorielle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мезонный октет через тензорное разложение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "经由张量分解的介子八重态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Color algebra from octonionic stabilization",
+   "hash": "e7d8dca897ac59f2",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جبر اللون انطلاقًا من الاستقرار الأوكتونيوني",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Álgebra de color a partir de la estabilización octoniónica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Algèbre de couleur issue de la stabilisation octonionique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Алгебра цвета из октонионной стабилизации",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由八元数稳定化得到的色代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
+   "hash": "43b31b8feffd793e",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثنوية شور–فايل الكمومية، والعُشاري البورومي، وثُماني الباريونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dualidad cuántica de Schur–Weyl, el decuplete borromeo y el octete bariónico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dualité de Schur–Weyl quantique, décuplet borroméen et octet baryonique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子 Schur–Weyl 对偶、Borromean 十重态与重子八重态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing",
+   "hash": "736cab1d59fa782c",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "العزوم المغناطيسية المكوِّنة، والاقتران المحوري، ومزج التساعي الحلقي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Momentos magnéticos constituyentes, acoplamiento axial y mezcla anular del nonete",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Moments magnétiques constituants, couplage axial et mélange annulaire du nonet",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Конституэнтные магнитные моменты, аксиальная константа связи и смешивание в кольцевом нонете",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "组元磁矩、轴矢耦合与环面九重态混合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems",
+   "hash": "47f37d5b98186c96",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قاموس النكهة–القوة، وإغلاق الاستقطابية، والمسائل البنيوية المفتوحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Diccionario sabor–fuerza, cierre de polarizabilidad y problemas estructurales abiertos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dictionnaire saveur–interaction, clôture de polarisabilité et problèmes structurels ouverts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Словарь «аромат–взаимодействие», замыкание поляризуемости и открытые структурные задачи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "味–力词典、极化率闭合与未决结构问题",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

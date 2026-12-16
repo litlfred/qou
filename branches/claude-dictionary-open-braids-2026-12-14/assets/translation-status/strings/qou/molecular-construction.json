@@ -1,0 +1,536 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "molecular-construction",
+ "hashes": {
+  "ar": "38d900c27f6f0d00",
+  "es": "f1d4ca2a71eb8e29",
+  "fr": "7ef33a6fbdcc81ba",
+  "ru": "f9ce57db0d8815d4",
+  "zh": "bafacbe1bb0ebdd2"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Molecular Construction from Nucleon Braids",
+   "hash": "32759695ba3e6a44",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البناء الجزيئي من ضفائر النويات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Construcción molecular a partir de trenzas de nucleones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Construction moléculaire à partir de tresses de nucléons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Построение молекул из нуклонных кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由核子辫构造分子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The molecular Hecke algebra",
+   "hash": "38870b5e5631cc4d",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جبر هيكه الجزيئي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El álgebra de Hecke molecular",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'algèbre de Hecke moléculaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Молекулярная алгебра Гекке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分子赫克代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Assembly projectors from symmetry",
+   "hash": "be3868403a82192c",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسقطات التجميع انطلاقًا من التناظر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Proyectores de ensamblaje a partir de la simetría",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Projecteurs d'assemblage issus de la symétrie",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Проекторы сборки из симметрии",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由对称性得到的组装投影子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling",
+   "hash": "1d506825fd56cd03",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أغلفة الإلكترون، وسعة التربيع الذاتي $2n^2$، وملء الأغلفة $\\Phi_1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Capas de electrones, capacidad autocuadrática $2n^2$ y llenado de capas $\\Phi_1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Couches électroniques, capacité d'auto-carré $2n^2$ et remplissage des couches $\\Phi_1$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Электронные оболочки, ёмкость самоквадрата $2n^2$ и $\\Phi_1$-заполнение оболочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电子壳层、自平方 $2n^2$ 容量与 $\\Phi_1$ 壳层填充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quotient-atom Hecke normal forms and Bruhat palindromicity",
+   "hash": "d0d76d8013e4ad71",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغ الطبيعية لهيكه لذرات خارج القسمة والتناظر القرائي لبروهات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Formas normales de Hecke de átomos cociente y palindromicidad de Bruhat",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Formes normales de Hecke des atomes quotients et palindromicité de Bruhat",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нормальные формы Гекке факторатомов и палиндромность Брюа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "商原子 Hecke 范式与 Bruhat 回文性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hydrogen molecule $H_2$: the covalent bond prototype",
+   "hash": "7d2721d42ffa3d94",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جزيء الهيدروجين $H_2$: النموذج الأوّلي للرابطة التساهمية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La molécula de hidrógeno $H_2$: el prototipo del enlace covalente",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Molécule d'hydrogène $H_2$ : le prototype de la liaison covalente",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Молекула водорода $H_2$: прототип ковалентной связи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "氢分子 $H_2$：共价键的原型",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Carbon monoxide: heteronuclear bonding",
+   "hash": "530261b2e6e42ef4",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أول أكسيد الكربون: الترابط غير المتجانس النوى",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Monóxido de carbono: enlace heteronuclear",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Monoxyde de carbone : liaison hétéronucléaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Монооксид углерода: гетероядерная связь",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "一氧化碳：异核成键",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Carbon dioxide: linear triatomic molecule",
+   "hash": "d45308f18e490a1b",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثاني أكسيد الكربون: جزيء ثلاثي الذرات خطي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dióxido de carbono: molécula triatómica lineal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dioxyde de carbone : molécule triatomique linéaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Диоксид углерода: линейная трёхатомная молекула",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "二氧化碳：线形三原子分子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Methane: tetrahedral bonding from braid optimization",
+   "hash": "68d46f19541df87a",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الميثان: الترابط الرباعي الأوجه انطلاقًا من تحسين الضفائر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Metano: enlace tetraédrico a partir de la optimización de trenzas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Méthane : liaison tétraédrique issue de l'optimisation des tresses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Метан: тетраэдрическая связь из оптимизации кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "甲烷：由辫优化得到的四面体成键",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions",
+   "hash": "326b33da171b47a4",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الماء: الهندسة المنحنية $C_{2v}$ واتجاهات الروابط الهيدروجينية رباعية الوجوه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Agua: geometría angular $C_{2v}$ y direcciones tetraédricas de puentes de hidrógeno",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'eau : géométrie coudée $C_{2v}$ et directions tétraédriques des liaisons hydrogène",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вода: изогнутая геометрия $C_{2v}$ и тетраэдральные направления водородных связей",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "水分子：$C_{2v}$ 弯曲几何与四面体氢键方向",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy",
+   "hash": "a2cf12faea1d76b6",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زوايا VSEPR الموزونة بالمجالات، وإعادة تهجين كوتسلنيغ، وإنتروبيا الجليد لباولينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ángulos VSEPR ponderados por dominios, rehibridación de Kutzelnigg y entropía del hielo de Pauling",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Angles VSEPR pondérés par domaines, réhybridation de Kutzelnigg et entropie de la glace de Pauling",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Взвешенные по доменам углы ОЭПВО, регибридизация Кутцельнигга и энтропия льда Полинга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "域加权 VSEPR 键角、Kutzelnigg 重杂化与 Pauling 冰熵",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Benzene: delocalization from threading links",
+   "hash": "6f792ea0e85a2acc",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنزين: انعدام التموضع انطلاقًا من الوصلات النافذة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Benceno: deslocalización a partir de enlaces enhebrados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Benzène : délocalisation par entrelacs enfilés",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бензол: делокализация из продетых зацеплений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "苯：由穿插链环产生的离域",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Iterated confinement layers and toric chemical stoichiometry",
+   "hash": "8e367b798a9cc415",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طبقات الحبس المتكررة والقياس التكافئي الكيميائي الطوقي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Capas de confinamiento iteradas y estequiometría química tórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Strates de confinement itérées et stœchiométrie chimique torique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Итерированные слои конфайнмента и торическая химическая стехиометрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "迭代禁闭层与环面化学计量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

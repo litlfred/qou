@@ -1,0 +1,216 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "organic-chemistry",
+ "hashes": {
+  "ar": "ff72ec7307f8351f",
+  "es": "ddb88389294970fb",
+  "fr": "45fff70f420891c4",
+  "ru": "6b4b0b9952ff8f09",
+  "zh": "0fd45393612cb18c"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Organic Chemistry from Hopf Chains",
+   "hash": "ec0161caa60b389f",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكيمياء العضوية من سلاسل هوبف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Química orgánica a partir de cadenas de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chimie organique à partir de chaînes de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Органическая химия из цепочек Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由霍普夫链得到的有机化学",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Covalent bonding as shared sub-Hopf links",
+   "hash": "e6604191310bf2fe",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الترابط التساهمي بوصفه وصلات هوبف فرعية مشتركة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El enlace covalente como enlaces sub-Hopf compartidos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La liaison covalente comme entrelacs sous-Hopf partagés",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ковалентная связь как общие подзацепления Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为共享子霍普夫链环的共价键",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Molecular Hopf chains and rings",
+   "hash": "d5bd9a454eca2808",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سلاسل هوبف الجزيئية وحلقاتها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cadenas y anillos moleculares de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaînes et anneaux de Hopf moléculaires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Молекулярные цепочки и кольца Хопфа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分子霍普夫链与环",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Linear $\\mathrm{C}_6$, benzene, and the cyclisation barrier",
+   "hash": "6e94c2d5c2bcdf98",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "السلسلة الخطية $\\mathrm{C}_6$، والبنزين، وحاجز التحلّق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$\\mathrm{C}_6$ lineal, benceno y la barrera de ciclación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le $\\mathrm{C}_6$ linéaire, le benzène et la barrière de cyclisation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Линейный $\\mathrm{C}_6$, бензол и барьер циклизации",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "直链 $\\mathrm{C}_6$、苯与成环势垒",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Organic chain taxonomy and the four-strand confinement toolbox",
+   "hash": "b1a97c4a3e00c29c",
+   "sources": [
+    "folio/quantum-observable-universe/organic-chemistry/organic-chemistry.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تصنيف السلاسل العضوية وعدّة الحصر رباعية الخيوط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Taxonomía de cadenas orgánicas y el instrumental de confinamiento de cuatro hebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Taxonomie des chaînes organiques et boîte à outils du confinement à quatre brins",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Таксономия органических цепей и четырёхнитевой инструментарий конфайнмента",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有机链分类学与四股禁闭工具箱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

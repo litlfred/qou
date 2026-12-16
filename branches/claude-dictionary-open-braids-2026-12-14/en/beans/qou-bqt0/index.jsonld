@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-bqt0",
+  "dcterms:title": "Formalise Descartes inputs: Aut(S5) inner, Bring uniqueness among genus-4 S5-curves",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:low",
+  "dcterms:created": "2026-12-11T21:10:52Z",
+  "dcterms:modified": "2026-12-14T23:39:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rtxm/",
+    "dcterms:identifier": "qou-rtxm",
+    "dcterms:title": "Lean / Mathlib foundations"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-bqt0--formalise-descartes-inputs-auts5-inner-bring-uniqu.md"
+  },
+  "dcterms:description": "Owner ruling 2026-12-11 (Formalise now). QOU/BringsSurface/DescartesRigidity.lean proves the equivariant rigidity and terminality argument of thm:descartes. Hypotheses still cited: (a) every automorphism of S5 is inner (Hoelder; provable in Lean via transpositions mapping to transpositions by centraliser order); (b) a genus-4 curve with faithful S5-action is Bring's curve with Aut = S5 (edge1978, weber2005); (c) Riemann-Hurwitz and cyclic point stabilisers. Block: brings-surface/descartes.\n\n2026-12-15 (thread \"Build Riemann-surface and Bring Lean layer\", session_01Qmmkt6KbKDCAexMvPyNHc9): item (a) PROVED. MathlibExt/PermFiveAutInner.lean `PermFiveAut.mulAut_eq_conj` / `conj_surjective`: every automorphism of S5 is inner. Sorry-free, standard axioms. PR #14642 (issue #14641), head b3613007c. Items (b) Bring uniqueness and (c) Riemann-Hurwitz with cyclic stabilisers remain; keep open."
+}

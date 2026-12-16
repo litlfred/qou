@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-e86p",
+  "dcterms:title": "B3.3: left-Riemann-sum error bound |Σ h(qᵏ)(qᵏ−qᵏ⁺¹) − ∫_{qⁿ}^1 h| ≤ (1−q)(h(1)−h(qⁿ)) ≤ (1−q)(−log(1−x)) via monotonicity telescoping",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:36:06Z",
+  "dcterms:modified": "2026-11-15T13:50:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-r9ih/",
+    "dcterms:identifier": "qou-r9ih",
+    "dcterms:title": "Dilog conjecture: cusp closure + Part B toolkit + Part A convergence"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-e86p--b33-left-riemann-sum-error-bound-%CF%83-hq%E1%B5%8Fq%E1%B5%8Fq%E1%B5%8F.md"
+  },
+  "dcterms:description": "## 2026-11-15 — closed (branch `claude/volume-dilog-bricks-2026-11-15`)\n\nAlready on main: `riemann_error_bound` in `QOU/Archimedean/DilogPartAConvergence.lean`. Bean-form corollaries `riemann_error_abs_le`, `riemann_error_rhs_le`, `riemann_error_abs_le_log` added in `QOU/Archimedean/DilogPartBRiemannTail.lean` (sorry-free)."
+}

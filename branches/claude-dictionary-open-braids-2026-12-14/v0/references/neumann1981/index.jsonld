@@ -1,0 +1,28 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@id": "https://litlfred.github.io/qou/v0/references/neumann1981",
+  "@type": [
+    "fabio:Work",
+    "bibo:AcademicArticle"
+  ],
+  "dcterms:title": "A calculus for plumbing applied to the topology of complex surface singularities and degenerating complex curves",
+  "dcterms:creator": [
+    "Neumann, Walter D."
+  ],
+  "dcterms:issued": "1981",
+  "dcterms:isPartOf": "Transactions of the American Mathematical Society",
+  "bibo:volume": "268",
+  "bibo:issue": "2",
+  "bibo:pages": "299-344",
+  "bibo:doi": "10.1090/S0002-9947-1981-0632532-8"
+}

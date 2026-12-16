@@ -1,0 +1,132 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0922",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "The headline nuclear rows (binding, composite Q_β⁻, derived Q_α) report one combined arm, #13354 `arm_4_combined_ln_shared_hf_pauli_y1` (Lipkin–Nogami projection + shared-A-core…",
+  "decides": "What should the headline report?",
+  "statement": "The headline nuclear rows (binding, composite Q_β⁻, derived Q_α) report one combined arm, #13354 `arm_4_combined_ln_shared_hf_pauli_y1` (Lipkin–Nogami projection + shared-A-core shape relaxation + Pauli 4N blocking, single-Yukawa Coulomb, 0 fit), declared the production arm: 0.556 % / 9.63 % / 18.4 % median. It switches on every pre-registered mechanism and is the best arm on none of the three rows, so it is not a selection by score; the witness keeps `selected = \"none\"`.",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "One combined arm (Recommended)",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L29",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L29",
+      "quote": "One combined arm (Recommended) … #13354 arm_4: 0.556% / 9.63% / 18.4%; declare it production"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#13354",
+      "url": "https://github.com/litlfred/qou/pull/13354"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13364",
+      "url": "https://github.com/litlfred/qou/pull/13364"
+    },
+    {
+      "kind": "file",
+      "ref": "`scripts/generate-accuracy-scorecard.py` (`PRODUCTION_NUCLEAR_ARM`, `_KEY_AGG`); ACCURACY.md Key results and Tables 3.2b, 3.4b, 3.5b; PR #13364"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 29"
+    }
+  ],
+  "summary": "The headline nuclear rows (binding, composite Q_β⁻, derived Q_α) report one combined arm, #13354 `arm_4_combined_ln_shared_hf_pauli_y1` (Lipkin–Nogami projection + shared-A-core…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L29",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13354",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13364",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

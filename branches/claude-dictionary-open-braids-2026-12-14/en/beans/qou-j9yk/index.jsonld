@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-j9yk",
+  "dcterms:title": "WitnessBuilder.wrap_legacy destroys a payload 'computation' method-description (same bug already fixed one key over for assertions)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-21T15:58:35Z",
+  "dcterms:modified": "2026-11-29T10:14:59Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-j9yk--witnessbuilderwrap-legacy-destroys-a-payload-compu.md"
+  },
+  "dcterms:description": "## The defect\n\n`WitnessBuilder.wrap_legacy` (`tools/qou-substrate/python/qou_substrate/witness.py:1069`)\nskips a payload `computation` key:\n\n```python\nelif key == \"computation\":\n    # Filename already encodes this; skip to avoid duplicate\n    continue\n```\n\n`build()` then sets `\"computation\": self.name`. So a payload whose\n`computation` field holds a **method description** rather than a name has that\ntext **silently destroyed** — the key survives, only the value is replaced, so\na key-set diff shows zero loss. Measured on\n`theta_jet_gb_grading_probe.witness.json`:\n\n- OLD: `\"mpmath dps=60; C1 recurrence [m+2]_q b_{m+2}=b_{m+1}+b_m seeded b_0=b_1=1; theta_m=-log_q|b_m|; ... flatness via window means/drift.\"`\n- NEW: `\"theta_jet_gb_grading_probe\"`\n\n## It is the same bug already fixed one key over\n\nThe comment immediately below that branch documents the identical defect for\n`assertions`/`allPassed` — they were in `_RESERVED_LEGACY_KEYS` and fell\nthrough the same `continue`, which \"silently DISCARDED them\" for a producer\nwriting checks as a payload literal. That was fixed by ADOPTING the value.\n`computation` was not.\n\n## Blast radius — why it was not fixed in PR #5373\n\n`tools/qou-substrate/` has 309 in-repo importers, and changing this branch\nchanges what **every existing wrap_legacy witness** emits for `computation`.\nThat is a corpus-wide witness move, not a provenance fix, and does not belong\non a PR whose subject is the completeness audit.\n\n## Worked around locally in #5373\n\nThe three `computations/probes/` producers migrated there rename the payload\nkey to `computation_method` so the author's text survives the wrap. Safe there\nbecause nothing reads them (1 py mention each, 0 content refs). That workaround\nis per-producer and does **not** generalise — the fix belongs in `witness.py`.\n\n## Suggested fix\n\nAdopt rather than skip, mirroring the `assertions` fix: keep the payload value\nwhen it is not equal to the witness stem, and only fall back to the stem when\nthe payload has no `computation`. Then audit whether any already-wrapped\nwitness lost text this way (grep for witnesses whose `computation` equals their\nown filename stem *and* whose producer's pre-wrap payload said otherwise).\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Fixed in tools/qou-substrate/python/qou_substrate/witness.py:1838-1870: the wrap_legacy 'computation' branch now ADOPTS a value that is not the witness name/script stem and skips only the redundant case, with the measured rationale (188 keys: 146 name, 32 stem, 7 structured dicts) and a reference to the matching assertions fix (qou-l5zi).\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

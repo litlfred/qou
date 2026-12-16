@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "4nse",
+  "dcterms:title": "Gen-3 mesons eta/phi: compute chi^(2,1)(sigma_1^7)*Seifert^2 (parallel proved kaon 290ppm)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T20:35:58Z",
+  "dcterms:modified": "2026-06-30T21:05:09Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/4nse--gen-3-mesons-etaphi-compute-chi21sigma-17seifert2.md"
+  },
+  "dcterms:description": ""
+}

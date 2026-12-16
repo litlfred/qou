@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-6vh3",
+  "dcterms:title": "SM gap: q-order of dimension-6 and higher operators",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-13T12:23:50Z",
+  "dcterms:modified": "2026-12-16T16:28:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-4iop/",
+    "dcterms:identifier": "qou-4iop",
+    "dcterms:title": "EPIC: SM closure, every gap derived, instantiated or named"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-6vh3--sm-gap-q-order-of-dimension-6-and-higher-operators.md"
+  },
+  "dcterms:description": "## Gap\nWhich q-order each d >= 6 operator class enters at, and whether the 59 Warsaw-basis classes map onto catalogue rows.\n\n## Lean class / file\nnone yet\n\n## What would discharge it\nPreregistered computation of the q-order per class; record mismatches. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Assess q-order of dimension 6+ operators (Opus)](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKuJwBAdq5jH8L4xG812sQBng)\n\n## Source\ncoordinator brief; PR 14055 §0. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.\n\n\n- Closed via PR #15225 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z)."
+}

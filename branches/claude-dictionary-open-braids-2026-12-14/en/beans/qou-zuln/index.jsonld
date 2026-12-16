@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zuln",
+  "dcterms:title": "Forked producer scripts: 4 pairs diverged across the reorg, each writing its own witness copy",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T23:17:41Z",
+  "dcterms:modified": "2026-11-28T15:11:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zuln--forked-producer-scripts-4-pairs-diverged-across-th.md"
+  },
+  "dcterms:description": "## Found while closing qou-zdz5 (PR #5170)\n\n#5170 fixed `computations/knot-volumes.py`, whose witness was frozen because\nthe producer wrote beside itself while consumers cited a different directory.\nFixed with the `output_dir=` argument `WitnessBuilder.wrap_legacy` already\nhad. I then swept the other 24 duplicate-basename witnesses for the same\nshape and found something different — and worse.\n\n## The measurement\n\n**4 producer scripts exist in two directories each, and ALL FOUR have\ndiverged.** (`__init__.py` also appears 12 times; those legitimately differ\nper package and are excluded.)\n\n| script | locations | note |\n|---|---|---|\n| `qbeta_phib_2loop_bdictionary_probe.py` | `computations/probes/` + `computations/qbeta/` | **560-line diff** |\n| `probe_qbeta_form.py` | `computations/` + `computations/probes/` | |\n| `witness_provenance_audit.py` | `computations/` + `computations/audits/` | an AUDIT script — two versions of a checker |\n| `mn_dpn_xq_habiro_element_probe.py` | `computations/` + `computations/probes/` | |\n\nIdentical copies: **0**. Every pair has drifted.\n\nEach writes its witness beside itself (`caller_file.parent`), so each fork\nmaintains a SEPARATE witness copy, and consumers cite one or the other.\nMeasured on the qbeta pair: the cited copy\n(`computations/probes/qbeta-phib-2loop-bdictionary.witness.json`,\n`computedAt 2026-07-18T14:10`) is the newer one, produced by the `probes/`\nfork; the `qbeta/` fork's copy sits at `2026-07-17T22:06`.\n\n## Why this is not the knot-volumes bug\n\nknot-volumes had ONE producer whose output path drifted away from its\nconsumers. These have TWO producers. The cited witness is being maintained —\njust by only one of the two forks, while the other drifts unobserved. So\nthere is no frozen-witness symptom to notice, which is why it survived.\n\nThe `habiro-coefficients-extended` pair is a third shape again: both\nproducers (`habiro_coefficients_extended.py` and `..._parallel.py`) live in\n`computations/habiro/`, yet the cited copy is at top level and is NEWER than\nthe one in `habiro/`. Worth understanding before touching it.\n\n## Why I did not fix it\n\nChoosing which fork survives is a per-script judgement, not mechanical:\n- a 560-line divergence is a different program, not a stale copy;\n- `witness_provenance_audit.py` is a CHECKER — two versions means the repo\n  may be auditing itself with either, and they disagree;\n- deleting the losing fork changes which witness is canonical, which moves\n  `raw-float64-baseline.json` keys.\n\nNeeds an owner per pair. The `probe_*` naming suggests `probes/` is the\nintended home for three of them, but that is a guess, not evidence.\n\n## Reproduce\n\n```python\n# script basenames in >1 directory under computations/, hashed\nimport os, collections, hashlib\npy = collections.defaultdict(list)\nfor dp, _, fns in os.walk(\"computations\"):\n    if \"_deprecated\" in dp or \"__pycache__\" in dp: continue\n    for fn in fns:\n        if fn.endswith(\".py\"): py[fn].append(os.path.join(dp, fn))\nfor n, paths in ((n, p) for n, p in py.items() if len(p) > 1):\n    hs = {hashlib.sha256(open(p, \"rb\").read()).hexdigest() for p in paths}\n    print(\"DIVERGED\" if len(hs) > 1 else \"identical\", n, paths)\n```\n\n- **2026-11-28 (merge-steward)**: Landed PR `#10039` (`claude/drain-zzhw-pentagon-uv-and-zuln-46ke-20261128` @ `76620063e877`) onto `origin/main` at `a5ab6bcab40795fc95bf31d1769c43497e3c939c` (`MISSING: 0`). Marked `completed`."
+}

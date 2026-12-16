@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/conj-root-of-unity-truncation",
+  "@type": [
+    "folio-assistant-sci:Conjecture",
+    "doco:Section"
+  ],
+  "label": "conj:root-of-unity-truncation",
+  "kind": "conjecture",
+  "title": "Representation-theoretic truncation at roots of unity and the $q = 1$ accumulation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/conj-vorticity-lower-bound",
+    "papers/quantum-observable-universe/blocks/prop-q-laplacian-spectral-tower"
+  ],
+  "cites": [
+    "references/verlinde1988"
+  ],
+  "tags": [
+    "root-of-unity",
+    "truncation",
+    "verlinde",
+    "modular-tensor-category",
+    "regularity",
+    "accumulation-point"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.root_of_unity_truncation_conditional",
+  "text": "root-of-unity-truncation.md",
+  "leanSource": "root-of-unity-truncation.lean",
+  "provenance": "authored"
+}

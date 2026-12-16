@@ -1,0 +1,709 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1703.01995v3",
+  "blocks": [
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 2,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "arXiv:1703.01995v3  [math.LO]  5 Oct 2017\nTRANSSERIES AS GERMS OF SURREAL FUNCTIONS\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\nAbstract. We show that Écalle’s transseries and their variants (LE and EL-\nseries) can be interpreted as functions from positive inﬁnite surreal numbers\nto surreal numbers. The same holds for a much larger class of formal series,\nhere called omega-series. Omega-series are the smallest subﬁeld of the surreal\nnumbers containing the reals, the ordinal omega, and closed under the exp\nand log functions and all possible inﬁnite sums. They form a proper class,\ncan be composed",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Introduction",
+      "pageStart": 2,
+      "pageEnd": 5,
+      "target": "../sections/sec-000-1-introduction.md",
+      "narrative": null,
+      "content": "1. Introduction\nFields of transseries are an important tool in asymptotic analysis and played a\ncrucial role in Écalle’s approach to the problem of Dulac [Dul23, É92]. They ap-\npear in various versions, see for instance [DG87, DMM97, Hoe97, Kuh00, DMM01,\nSch01, KS05, Hoe06, Hoe09] and the bibliography therein. In [BM] we proved that\nConway’s ﬁeld No of surreal numbers [Con76] admits the structure of a ﬁeld of\ntransseries (in the sense of [Sch01]) and a compatible derivation (in fact more than\none). We also proved the existence of “integrals”, in the sense of anti-derivatives,\nfor the “simplest",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Preliminaries",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/sec-001-2-preliminaries.md",
+      "narrative": null,
+      "content": "2. Preliminaries\nIn this section, we recall a few well known constructions and facts regarding\nordered ﬁelds and surreal numbers, and above all, we shall establish some of the\nnotations that will be used throughout the rest of the paper. Since surreal numbers\nform a proper class, we implicitly work in a set theoretic framework which allows\nto talk about classes as ﬁrst class objects, such as NBG. Therefore, in the following\ndeﬁnitions all objects are allowed to be proper classes, unless speciﬁed otherwise.\nGiven a class C, we shall say that C is small if it is a set and not a proper class.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hahn fields",
+      "pageStart": 5,
+      "pageEnd": 6,
+      "target": "../sections/sec-002-21-hahn-fields.md",
+      "narrative": null,
+      "content": "Deﬁnition 2.1. Let K be an ordered ﬁeld, R ⊆K a subﬁeld, and f, g ∈K. We\nlet:\n(1) f ⪯R g, or f ∈OR(g), if there is c ∈R such that |f| ≤c|g|, and we say\nthat f is R-dominated by g;\n(2) f ≺R g, or f ∈oR(g), if c|f| < |g| for every c ∈R, and we say that f is\nR-strictly dominated by g;\n(3) f is R-ﬁnite (or R-bounded) if f ⪯R 1;\n(4) f is R-inﬁnitesimal if f ≺R 1;\n(5) f ≍R g if f ⪯R g and g ⪯R f, namely f/g is R-ﬁnite and not R-\ninﬁnitesimal, and we say that f is R-comparable to g;\n(6) f ∼R g if f −g ≺R g, and we say that f is R-asymptotic to g.\nWhen R ⊆R we suppress the “R”. For instance we write f",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Surreal numbers",
+      "pageStart": 6,
+      "pageEnd": 8,
+      "target": "../sections/sec-003-22-surreal-numbers.md",
+      "narrative": null,
+      "content": "[Con76, Gon86]. A minimal introduction to No, containing all the prerequisites\nfor this paper, is contained in [BM]. However, there is no need to assume a prior\nknowledge of the surreal numbers (the deﬁnition itself will not be needed), if one is\nwilling to take for granted the following fact.\nFact 2.7. We have:\n(1) No is an ordered real closed ﬁeld equipped with an exponential function\nexp : No →No, x 7→ex := exp(x), making it into an elementary extension\nof (R, <, +, ·, exp) [DE01a]; in particular, exp : No →No is an increasing\nisomorphism from the additive to the positive multiplicative gro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Summability",
+      "pageStart": 8,
+      "pageEnd": 8,
+      "target": "../sections/sec-004-23-summability.md",
+      "narrative": null,
+      "content": "a natural notion of inﬁnite sum, as follows.\nDeﬁnition 2.14. Let I be a set (not a proper class) and (xi : i ∈I) be an indexed\nfamily of elements of No.\nWe say that (xi : i ∈I) is summable if S\ni∈I Supp(xi) is reverse well-ordered\nand for each m ∈S\ni∈I Supp(xi), there are only ﬁnitely many i ∈I such that m ∈\nSupp(xi). In this case, the sum P\ni∈I xi is the unique surreal number y = P\nm ymm\nsuch that Supp(y) ⊆S\ni∈I Supp(xi) and, for every m ∈M, ym = P\ni∈I(xi)m (note\nthat there are ﬁnitely many i ∈I with xi̸ = 0 by the hypothesis of summability).\nSimilar deﬁnitions apply replacing No with any ﬁel",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Hahn fields embedded in No",
+      "pageStart": 8,
+      "pageEnd": 9,
+      "target": "../sections/sec-005-24-hahn-fields-embedded-in-no.md",
+      "narrative": null,
+      "content": "tive subgroup Γ of the monomials M = eJ, we will sometimes be interested in\nthe class of all surreal numbers that can be written as a sum P rmm for rm ∈R\nand m ∈Γ. Under suitable assumptions on R and Γ, this subclass of No can be\nidentiﬁed with the Hahn ﬁeld R((Γ)).\nProposition 2.16. Let Γ be a small multiplicative subgroup of M = eJ and R be\na truncation closed subﬁeld of No. If R < Γ>1, there is a unique ﬁeld embedding\nR((Γ)) →No sending rm (as an element of R((Γ))) to rm (as an element of No)\nand preserving inﬁnite sums.\nProof. Suppose that R < Γ>1.\nIt suﬃces to check that the embedding exi",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Surreal analytic functions",
+      "pageStart": 9,
+      "pageEnd": 10,
+      "target": "../sections/sec-006-3-surreal-analytic-functions.md",
+      "narrative": null,
+      "content": "A real function is analytic at a point in its domain if there is a neighborhood of\nthe point in which it coincides with the limit of a power series. Such notion does not\ngeneralize directly to surreal numbers, as No does not have a good notion of limit\nfor series. However, we can replace the limit with the natural notion of inﬁnite\nsum from Deﬁnition 2.14.\nThis leads to a theory of “surreal analytic function”\ndeveloped in [All87]. In this section we isolate and extend some of those results in\na form suitable for our goals.\nInﬁnite sum bears some resemblance with the usual notion of absolute co",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Products and powers of summable families",
+      "pageStart": 10,
+      "pageEnd": 11,
+      "target": "../sections/sec-007-31-products-and-powers-of-summable-families.md",
+      "narrative": null,
+      "content": "Remark 3.4. If (xi)i∈I and (yj)i∈J are summable, then so is (xiyj : (i, j) ∈I × J).\nIts sum P\n(i,j)∈I×J xiyj coincides with the product (P\ni∈I xi)(P\nj∈J yj).\nUsing Remark 3.4, one can easily express the n-th power of a sum as follows.\nProposition 3.5. Let (xi)i∈I be a summable family of surreal numbers and let\nn ∈N. Then the family\n\u0000Q\nm<n xτ(m) : τ : n →I\n\u0001\nis summable and\n X\ni∈I\nxi\n!n\n=\nX\nτ:n→I\nY\nm<n\nxτ(m).\nProof. By induction on n ∈N based on Remark 3.4.\n□\nCorollary 3.6. If (aiεi)i∈N is summable, then for every n ∈N,\n X\ni∈N\naiεi\n!n\n=\nX\nk∈N\n \nX\ni1+...+in=k\nai1ai2 . . . ain\n!\nεk.\nProof. By Pro",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Sums of power series",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-008-32-sums-of-power-series.md",
+      "narrative": null,
+      "content": "3.2. Sums of power series. We shall now deﬁne how to evaluate a surreal power\nseries on a surreal number, and the corresponding notion of surreal analytic func-\ntion. This is similar to how real analytic functions are extended to No, with the\ndiﬀerence that we now allow power series to have surreal coeﬃcients.\nDeﬁnition 3.7. Given a surreal power series P(X) = P∞\ni=0 aiXi ∈No[[X]], we\ndeﬁne\nP(ε) :=\nX\ni∈N\naiεi\nfor any ε ∈No such that the sum on the right hand side exists.\nGiven a function f : U →No from an open subset U of No, we say that f is\nsurreal analytic at x if there are a neighborhood V",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Composition of power series",
+      "pageStart": 13,
+      "pageEnd": 14,
+      "target": "../sections/sec-009-33-composition-of-power-series.md",
+      "narrative": null,
+      "content": "No[[X]] to germs at zero of surreal functions deﬁned by evaluating a formal power\nseries P(x) = P\ni∈N aiXi ∈No[[X]] at X = ε for any suﬃciently small ε ∈No.\nAs for traditional power series, we can show that this morphism behaves well with\nrespect to composition of power series.\nDeﬁnition 3.14. Let R be a subﬁeld of No.\nGiven two formal power series\nP(X) := P∞\nn=0 anXn and Q(X) := P∞\nm=1 bmXm in R[[X]], where Q(X) has\nno constant term, their composition (P ◦Q)(X) is deﬁned as the power series\nP\nk∈N ckXk ∈R[[X]] where c0 = a0 and, for k > 0,\nck =\nk\nX\nn=1\nan\nX\nm1+...+mn=k\nbm1 · · · bmn.\nLemma 3.1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Transseries",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../sections/sec-010-4-transseries.md",
+      "narrative": null,
+      "content": "With the help of the surreal numbers we shall attempt a general deﬁnition of\n“ﬁeld of transseries”.\nDeﬁnition 4.1. We say that T is a transserial subﬁeld of No if T is a truncation\nclosed subﬁeld of No (Deﬁnition 2.11) containing R and such that log(T >0) ⊆T .\nMore generally, let F be an ordered logarithmic ﬁeld (not necessarily included\nin No) containing R and endowed with a partial operator P from small indexed\nfamilies of elements of F to F. We say that F is a ﬁeld of transseries if it is\nisomorphic to a transserial subﬁeld T of No through a ﬁeld isomorphism f : F →T\npreserving R, log and P",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Log-atomic numbers",
+      "pageStart": 14,
+      "pageEnd": 15,
+      "target": "../sections/sec-011-41-log-atomic-numbers.md",
+      "narrative": null,
+      "content": "namely log0(x) = x, logn+1(x) = log(logn(x)). Likewise, we write exp0(x) = x,\nexpn+1(x) = exp(expn(x)).\nDeﬁnition 4.2. A positive inﬁnite surreal number x ∈No is log-atomic if for\nevery n ∈N, logn(x) is an inﬁnite monomial. We call L the class of all log-atomic\nnumbers. Note that log(L) = exp(L) = L.\nA subclass of the log-atomic numbers, the so called κ-numbers, was isolated by\n[KM15]. The ordinal ω is a κ-number, hence in particular it is log-atomic. In [BM]\nwe gave a parametrization {λx : x ∈No} of L and we proved that there is exactly\none log-atomic numbers in each “level” of No.\nDeﬁnition",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Omega-series, LE-series, EL-series",
+      "pageStart": 15,
+      "pageEnd": 16,
+      "target": "../sections/sec-012-42-omega-series-le-series-el-series.md",
+      "narrative": null,
+      "content": "three subﬁelds R((ω))LE ⊂R((ω))EL ⊂R⟪ω⟫of No. We shall see that ﬁrst two\nare naturally isomorphic to the exponential ﬁelds of respectively the LE-series of\n[DMM97, DMM01] and the EL-series generated by logarithmic words of [Kuh00,\nKT12], while the third one is a very big ﬁeld properly containing both (the ordinal\nω plays the role of a formal variable > R).\nDeﬁnition 4.6. Given a subclass X of No, we write P X for the family of all\nsurreal numbers x ∈No which can be written in the form x = P\ni∈I yi for some\nsummable family (yi)i∈I of elements of X indexed by a set I. Note that P is a\nclosure op",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isomorphism with classical LE-series",
+      "pageStart": 16,
+      "pageEnd": 18,
+      "target": "../sections/sec-013-43-isomorphism-with-classical-le-series.md",
+      "narrative": null,
+      "content": "unique embedding of the ﬁeld of LE-series into No sending x to ω 1, R to R, and\npreserving exp and inﬁnite sums (see [ADH]). This subsection will be devoted to\nthe long, but straightforward proof that R((ω))LE is naturally isomorphic to the\nﬁeld of LE-series, so in particular it is the image of such embedding. This provides\na simple characterization of the LE-series, which should be compared with the\noriginal deﬁnition.\nTheorem 4.11. R((ω))LE is a ﬁeld of transseries and it is isomorphic to the ﬁeld\nof logarithmic-exponential series R((x))LE of [DMM97, DMM01]; the isomorphism\nsending ω to x is",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Adding more log-atomic numbers",
+      "pageStart": 18,
+      "pageEnd": 19,
+      "target": "../sections/sec-014-44-adding-more-log-atomic-numbers.md",
+      "narrative": null,
+      "content": "Deﬁnition 4.21. Consider the class L ⊆No of log-atomic numbers and let R⟪L⟫\nbe the smallest subﬁeld of No containing R ∪L and closed under exp, log and P\n(in the sense of Deﬁnition 4.6).\nIn [BM, Thm. 8.6] we showed that R⟪L⟫is the largest subﬁeld of transseries\nsatisfying axiom ELT4 of [KM15, Def. 5.1]. We also showed that No itself does not\nsatisfy ELT4, hence R⟪L⟫̸ = No [BM, Thm. 8.7]. The derivative ∂: No →No\nintroduced in [BM, Def. 6.21] can be restricted to R⟪L⟫and remains surjective on\nthis subﬁeld. We thus have the inclusions\nR((ω))LE ⊂R((ω))EL ⊂R⟪ω⟫⊂R⟪L⟫⊂No\nwith R((ω))LE, R⟪L⟫and No ha",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Inductive generation of transseries fields and associated ranks",
+      "pageStart": 19,
+      "pageEnd": 20,
+      "target": "../sections/sec-015-45-inductive-generation-of-transseries-fields-an.md",
+      "narrative": null,
+      "content": "4.5. Inductive generation of transseries ﬁelds and associated ranks. For\nthe purposes of Section 5, it is useful to inductively construct R⟪ω⟫and other\nsubﬁelds of R⟪L⟫with a limited use of the log function, and to introduce a rank\nfunction reﬂecting the stages of the inductive construction. We need the following\ndeﬁnition.\nDeﬁnition 4.22. Let ∆⊆L be a subclass with log(∆) ⊆∆and let R⟪∆⟫be the\nsmallest subﬁeld of No containing R ∪∆and closed under P, exp and log.\nAs we shall see Corollary 4.30, R⟪∆⟫coincides with the smallest subclass of No\ncontaining R ∪∆and closed under P and exp (or even ju",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Substitutions",
+      "pageStart": 20,
+      "pageEnd": 21,
+      "target": "../sections/sec-016-5-substitutions.md",
+      "narrative": null,
+      "content": "Before deﬁning the full notion of composition, we ﬁrst deﬁne substitutions (also\ncalled right-compositions in [Sch01]).\nDeﬁnition 5.1. Let T be a ﬁeld of transseries.\nWe say that f : T →No is\nstrongly additive if for every summable sequence (xi : i ∈I) in T , the sequence\n(f(xi) : i ∈I) in No is summable and f(P\ni∈I xi) = P\ni∈I f(xi).\nTRANSSERIES AS GERMS OF SURREAL FUNCTIONS\n21\nDeﬁnition 5.2. Let T a ﬁeld of transseries.\nA substitution c : T →No is\na strongly additive map which is the identity on R and preserves log, namely\nc(log(x)) = log(c(x)) for all x ∈T .\nIt is fairly easy to check that",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pre-substitutions",
+      "pageStart": 21,
+      "pageEnd": 22,
+      "target": "../sections/sec-017-51-pre-substitutions.md",
+      "narrative": null,
+      "content": "assignment of values to each element of ∆satisfying some suitable compatibility\nconditions. We call such assignment a pre-substitution.\nDeﬁnition 5.4. A map c0 : ∆→No is a pre-substitution if\n(1) the domain ∆is a subclass of L closed under log;\n(2) c0(λ) > 0 and c0(log(λ)) = log(c0(λ)) for all λ ∈∆;\n(3) for any decreasing sequence (λi ∈∆)i∈N, the family (c0(λi))i∈N is summa-\nble;\n(4) for any increasing sequence (λi ∈∆)i∈N, the family\n\u0000c0(λi)−1\u0001\ni∈N is sum-\nmable;\n(5) for all λ, µ ∈∆, if λ < µ, then c0(λ) ≺c0(µ).\nRemark 5.5. By (1) and (2) it follows by induction on n ∈N that c0(λ) > expn(0)\nfo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Trees",
+      "pageStart": 22,
+      "pageEnd": 23,
+      "target": "../sections/sec-018-52-trees.md",
+      "narrative": null,
+      "content": "substitution c : R⟪∆⟫→No. For this, we introduce the notion of tree, whose\naim is to keep track of the monomials that may appear in the support of c(x) by\nexpressing c(x) in terms of the values of c0. To justify the deﬁnition of tree, consider\nthe following heuristic argument.\nSuppose we wish to calculate c(x) for some x ∈R⟪∆⟫. If ER∆(x) = 0, then we\nsimply use the equations c(λ) = c0(λ) = P\nt∈Term(c0(λ)) t and c(0) = 0. Now assume\nER∆(x) > 0 and write x = P\ni<α rieγi in normal form. First, we observe that we\nmust have c(x) = P\ni<α c(rieγi), so our problem reduces to calculating c(rieγi) for\ne",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Extending pre-substitutions to substitutions",
+      "pageStart": 23,
+      "pageEnd": 27,
+      "target": "../sections/sec-019-53-extending-pre-substitutions-to-substitutions.md",
+      "narrative": null,
+      "content": "∆→No. We shall now deﬁne a substitution c : R⟪∆⟫→No extending the given\nσ(0) = (λ, 0, t0)\n. . .\nσ(m −1) = (λ, 0, tm−1)\nτ(0) = (seλ, m, σ)\nT = (reγ, n, τ)\nτ(1) = . . .\n. . .\n. . .\n. . .\nFigure 5.1. An example of tree with root R(T ) = reγ, where seλ\nis a term of γ, λ ∈∆, t0, . . . , tm−1 are terms of c0(λ), and the\ncontribution c(T ) of T is\nc(T ) = rec(γ)↑= 1\nn!c(τ(0))c(τ(1)) . . .\n= rec(γ)↑= 1\nn!sec0(λ)↑= 1\nm!c(σ(0)) . . . c(σ(m −1))c(τ(1)) . . .\n= rec(γ)↑= 1\nn!sec0(λ)↑= 1\nm!t0 . . . tm−1c(τ(1)) . . .\n24\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\npre-substitution c0. To this aim, we shall deﬁ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Composition",
+      "pageStart": 27,
+      "pageEnd": 28,
+      "target": "../sections/sec-020-6-composition.md",
+      "narrative": null,
+      "content": "We prove that omega-series can be composed in a meaningful way. Intuitively,\nfor f, g ∈R⟪ω⟫, with g > R, f ◦g is the result of substituting g for ω in f. For\ninstance, we will have\n X\ni∈N\nlogi(ω)\n!\n◦\n X\ni∈N\nlogi(ω)\n!\n=\nX\ni∈N\nlogi\n\nX\nj∈N\nlogj(ω)\n\n.\nNote that the right-hand side exists in No by the results in Section 5 and it is in\nfact an element of R⟪ω⟫.\nDeﬁnition 6.1. Let T ⊆No be a transserial subﬁeld containing ω. A composi-\ntion on T is a function ◦: T × No>R →No which satisﬁes the following axioms:\n(1) for all x ∈No>R, the map f 7→f ◦x is a substitution, namely:\n(a) for any summable (",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Taylor expansions",
+      "pageStart": 28,
+      "pageEnd": 28,
+      "target": "../sections/sec-021-7-taylor-expansions.md",
+      "narrative": null,
+      "content": "In this section, let ◦be the unique composition on R⟪ω⟫. We shall now prove\nthat for every f ∈R⟪ω⟫, the function x 7→f ◦x is surreal analytic in the sense of\nDeﬁnition 3.7. Moreover, the coeﬃcients will coincide with the iterated derivatives\nof f divided by n!, when using the unique surreal derivation on R⟪ω⟫.",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Transserial derivations",
+      "pageStart": 28,
+      "pageEnd": 29,
+      "target": "../sections/sec-022-71-transserial-derivations.md",
+      "narrative": null,
+      "content": "Deﬁnition 7.1. Given a ﬁeld T , we recall that a map ∂: T →T is a derivation if\nit is additive (∂(x+y) = ∂x+∂y) and satisﬁes the Leibniz rule (∂(xy) = x·∂y+∂x·y).\nIf T is a ﬁeld of transseries we say that ∂: T →T is a transserial derivation if\nit is a derivation satisfying the following additional properties:\n(1) ∂is strongly additive;\n(2) ∂ex = ex · ∂x;\n(3) ∂ω = 1;\nTRANSSERIES AS GERMS OF SURREAL FUNCTIONS\n29\n(4) ∂r = 0 if r ∈R.\nAs in [BM], we call surreal derivation a transserial derivation with ker ∂= R.\nIn [BM], the authors proved that there exist surreal derivations on No, and in\nfact sev",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-023",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A Taylor theorem",
+      "pageStart": 29,
+      "pageEnd": 31,
+      "target": "../sections/sec-023-72-a-taylor-theorem.md",
+      "narrative": null,
+      "content": "transserial derivation on R⟪ω⟫.\nRecall that for any x ≺1 we have exp(x) =\nP\nn∈N\nxn\nn! . When x ≻1, the equality does not hold, as the right hand side clearly\ndoes not exist. However, we can still approximate exp(x) with Taylor polynomials.\nIn particular we have the following:\nProposition 7.4. Given x ∈No, there are A ∈No and ε0 ∈No>0 (depending\non x) such that, for every ε ∈No smaller in modulus than ε0, we have\nexp(x + ε) = exp(x) + exp′(x)ε + O(Aε2)\nwhere exp′(x) := exp(x) and O(Aε2) is a surreal number ⪯Aε2. Similarly, we can\nwrite\nlog(x + ε) = log(x) + log′(x)ε + O(Aε2)\nwhere log′(x) := 1",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-024",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Surreal analyticity",
+      "pageStart": 31,
+      "pageEnd": 33,
+      "target": "../sections/sec-024-73-surreal-analyticity.md",
+      "narrative": null,
+      "content": "analyticity of Deﬁnition 3.7 to the numbers in R⟪ω⟫.\nDeﬁnition 7.8. Let f ∈R⟪ω⟫. We say that f is surreal analytic at x ∈No>R\nif the function y 7→f ◦y is surreal analytic in a neighborhood of x is the sense of\nDeﬁnition 3.7. We say that f is surreal analytic if y 7→f ◦y is surreal analytic\nat every x ∈No>R.\nFor instance, exp(ω) and log(ω) are surreal analytic.\nProposition 7.9. Let x ∈No>R. Then for every ε ≺1 we have exp(x + ε) =\nP∞\ni=0\nex\ni! εi. In particular, exp(ω) is surreal analytic.\nProof. Indeed, exp(x + ε) = exp(x) · exp(ε) = exp(x) · P∞\ni=0\nεi\ni! .\n□\nProposition 7.10. Let x ∈No>R. The",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-025",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A negative result",
+      "pageStart": 33,
+      "pageEnd": 35,
+      "target": "../sections/sec-025-8-a-negative-result.md",
+      "narrative": null,
+      "content": "The interaction between the unique composition ◦on R⟪ω⟫and the unique\ntransserial derivation on R⟪ω⟫suggests looking for compositions that are compat-\nible with a transserial derivation.\nDeﬁnition 8.1. Given a transserial subﬁeld T ⊆No, a transserial derivation\n∂: T →T , and a composition ◦: T × No>R →No, we say that ∂and ◦are\ncompatible if the following holds:\n(1) if ∂f = 0, then f ◦x = f for every x;\n(2) ∂f > 0 =⇒f ◦x < f ◦y whenever x < y;\n(3) ∂(f ◦g) = (∂f ◦g) · ∂g.\nTheorem 8.2. The unique surreal derivation ∂on R⟪ω⟫is compatible with the\nunique composition on R⟪ω⟫.\nProof. Condition (1) fo",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-026",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Proof of the summability lemma (Lemma 5.21)",
+      "pageStart": 35,
+      "pageEnd": 35,
+      "target": "../sections/sec-026-9-proof-of-the-summability-lemma-lemma-521.md",
+      "narrative": null,
+      "content": "9. Proof of the summability lemma (Lemma 5.21)\nWe will now give a proof of Lemma 5.21. We work under the notations of Section\n5. Suppose that c0 : ∆→No is a given pre-substitution. Then we wish to prove\nthe following:\nLemma 5.21. Assume I(α). Then (c(T ) : T ∈A(x)) is summable for all x ∈\n∆α+1 \\ ∆α. In particular, I(α) implies I(α + 1).\nFor the rest of this section, let c0 : ∆→No be a pre-substitution, and assume\nthat the inductive hypothesis I(α) holds. Then c : ∆α →No is well deﬁned, and\nthe objects A(x), c(T ) and A◦(x) are clearly well deﬁned for all x ∈∆α+1 and all\nT ∈A(x). Moreover, reca",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-027",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "A property of pre-substitutions",
+      "pageStart": 35,
+      "pageEnd": 36,
+      "target": "../sections/sec-027-91-a-property-of-pre-substitutions.md",
+      "narrative": null,
+      "content": "but crucial fact on pre-substitutions.\nLemma 9.1. Let x ∈No and m be the leading monomial of x. Then\nSupp(x) ⊆\n∞\n[\nn=0\nmn+1 · Supp(x−1)n.\nProof. Let t = rm be the leading term of x. Write x−1 = t−1(1 + ε), where ε ≺1.\nThen\nx =\nt\n(1 + ε) = t ·\n∞\nX\nn=0\n(−1)nεn,\nhence every element in the support of x has the form m · n1 · . . . · nn with n ≥0 and\nni ∈Supp(ε). On the other hand, since ε = tx−1 −1 = rmx−1 −1 and ε ≺1, we\nhave Supp(ε) ⊆m · Supp(x−1), and the conclusion follows.\n□\nLemma 9.2. Let c0 : ∆→No be a pre-substitution. Let (λi)i∈N, (mi)i∈N be two\nsequences such that λi ∈∆and mi ∈Supp(c0(λi)",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-028",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Further properties of the extensions",
+      "pageStart": 36,
+      "pageEnd": 37,
+      "target": "../sections/sec-028-92-further-properties-of-the-extensions.md",
+      "narrative": null,
+      "content": "∆α →No is a substitution when α ≥3 (Corollary 5.20). In particular, c preserves\nthe ordering and the dominance relation ≺by Proposition 5.3. We observe that\nI(α) implies similar monotonicity properties for α < 3, and also for terms in ∆α+1.\nProposition 9.3. For all x, y ∈∆α, and for all x, y ∈∆α+1 ∩R∗M, we have\nx < y →c(x) < c(y) and x ≺y →c(x) ≺c(y).\nTRANSSERIES AS GERMS OF SURREAL FUNCTIONS\n37\nProof. If α is 0 or 1, then for all x, y ∈∆α we have x < y →c(x) < c(y) and\nx ≺y →c(x) ≺c(y) by deﬁnition of pre-substitution.\nThe same conclusion\nholds for α ≥3 by Corollary 5.19 and Proposition 5.3.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-029",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Bad sequences",
+      "pageStart": 37,
+      "pageEnd": 39,
+      "target": "../sections/sec-029-93-bad-sequences.md",
+      "narrative": null,
+      "content": "summable for any x ∈∆α+1, by Remark 2.15, one could try to verify that there\nis no injective sequence (Ti)i∈N of trees in A(x) such that c(Ti) ⪯c(Ti+1) for all\ni ∈N. However, we will actually prove the stronger statement that there are no\nbad sequences, which are deﬁned as follows:\nDeﬁnition 9.5. Let x ∈∆α+1 and let (Ti)i∈N be a sequence of trees in A(x). We\nsay that the sequence is bad if it is injective, R(Ti) ⪰R(Ti+1) for each i ∈N, and\n\u0012 c(Ti)\nc(Ti+1)\n\u0013n\n⪯\nc(R(Ti))\nc(R(Ti+1))\n38\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\nfor all i, n ∈N.\nFor instance, Lemma 9.2(1) and (3) immediately imply",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-030",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Two types of sequences of trees",
+      "pageStart": 39,
+      "pageEnd": 39,
+      "target": "../sections/sec-030-94-two-types-of-sequences-of-trees.md",
+      "narrative": null,
+      "content": "9.4. Two types of sequences of trees. We now distinguish two special types of\nsequences of trees, and verify that every injective sequences of trees in some given\nA(x) has at least one subsequence of one of the two types.\nDeﬁnition 9.10. Let x ∈∆α+1 and let Ti = ⟨rieγi, ni, τi⟩∈A(x) be distinct trees\nfor i ∈N such that (γi)i∈N is weakly decreasing.\nWe say that the sequence (Ti)i∈N has type:\n(A) if R(τi(j)) ≻γ0 −γi for all i ∈N, j < ni;\n(B) if n0 ≥1 and for all i ∈N>0 there is k < ni such that R(τi(k)) ⪯γi−1 −γi.\nNote that a sequence (Ti)i∈N may be of neither type. A sequence with ni = 0\nfor al",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-031",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "No bad sequences of type (A)",
+      "pageStart": 39,
+      "pageEnd": 40,
+      "target": "../sections/sec-031-95-no-bad-sequences-of-type-a.md",
+      "narrative": null,
+      "content": "sequences of type (A) do not exist.\nProposition 9.13. Let x ∈∆α+1. Then A(x) contains no bad sequences of type\n(A).\nProof. For a contradiction let (Ti)i∈N be a bad sequence in A(x) of type (A). By\nProposition 9.9 the sequence of terms (R(Ti) : i ∈N) cannot be constant, so by\n40\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\ntaking a subsequence we can assume that the terms R(Ti) are distinct, and since\nthey are all terms of x, we may also assume (taking another subsequence) that\nR(T0) ≻R(T1) ≻R(T2) ≻. . .. By Proposition 9.3 it then follows that c(R(Tn)) ≻\nc(R(Tn+1)) for every n ∈N.\nLet i ∈N and w",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-032",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Pruning trees",
+      "pageStart": 40,
+      "pageEnd": 42,
+      "target": "../sections/sec-032-96-pruning-trees.md",
+      "narrative": null,
+      "content": "We establish a procedure to “prune” a tree T , that is, to remove some descendants,\nin such a way that its contribution c(T ) changes only by a small amount.\nDeﬁnition 9.14. Let T = ⟨reγ, n, τ⟩be an admissible tree (i.e. T ∈A(reγ)), U be\na child of T (necessarily admissible), and U ′ be an admissible tree with the same\nroot as U. Let j be the minimum integer such that τ(j) = U.\n(1) We deﬁne T [U ′/U] as T with U replaced by U ′. More precisely,\nT [U ′/U] := ⟨reγ, n, τ ∗⟩\nwhere τ ∗(i) := τ(i) for i̸ = j and τ ∗(j) := U ′. Note that if c(U ′) ≺1, then\nT [U ′/U] is again an admissible tree.\n(2) W",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-033",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "No bad sequences",
+      "pageStart": 42,
+      "pageEnd": 43,
+      "target": "../sections/sec-033-97-no-bad-sequences.md",
+      "narrative": null,
+      "content": "all in any A(x).\nProposition 9.21. Let x ∈∆α+1. If (Ti)i∈N is a bad sequence in A(x), then there\nare a bad sequence (Sj)j∈N in A(x) and some k ∈N such that size(S0) < size(Tk),\nR(S0) = R(Tk) and c(S0) ≻c(Tk).\nProof. By Proposition 9.12 and Proposition 9.13, there is a subsequence (Pj)j∈N of\n(Ti)i∈N of type (B). Recall that by deﬁnition of type (B), size(Pj) > 0 for all j ∈N.\nWrite Pj = ⟨rjeγj, nj, τj⟩. Let L0 be a leaf of P0. For j ≥1, let Uj be a child\nof Pj with R(Uj) ⪯γj−1 −γj, which exists by deﬁnition of type (B), and let Lj\nbe a leaf of Uj. We may then assume that Uj is the minimal child",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-034",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Acknowledgments",
+      "pageStart": 43,
+      "pageEnd": 43,
+      "target": "../sections/sec-034-acknowledgments.md",
+      "narrative": null,
+      "content": "",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "empty"
+      }
+    },
+    {
+      "id": "library/arxiv-1703.01995v3/blocks/prose-sec-035",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 43,
+      "pageEnd": 45,
+      "target": "../sections/sec-035-references.md",
+      "narrative": null,
+      "content": "[AD02]\nMatthias Aschenbrenner and Lou van den Dries. H-ﬁelds and their Liouville extensions.\nMathematische Zeitschrift, 242(3):543–588, 2002. doi:10.1007/s002090000358.\n[ADH]\nMatthias Aschenbrenner, Lou van den Dries, and Joris van der Hoeven. The surreal\nnumbers as a universal H-ﬁeld. Journal of the European Mathematical Society. To\nappear. arXiv:1512.02267.\n44\nALESSANDRO BERARDUCCI AND VINCENZO MANTOVA\n[ADH17]\nMatthias Aschenbrenner, Lou van den Dries, and Joris van der Hoeven. Asymptotic\nDiﬀerential Algebra and Model Theory of Transseries. Annals of Mathematics Studies.\nPrinceton University",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

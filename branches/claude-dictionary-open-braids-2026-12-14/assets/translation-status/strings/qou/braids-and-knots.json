@@ -1,0 +1,1793 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "braids-and-knots",
+ "hashes": {
+  "ar": "a82d2eef8af3d876",
+  "es": "5b08957464d25036",
+  "fr": "bc3841d84c480c63",
+  "ru": "a87819ffd23f9ab0",
+  "zh": "517d6cdcb4a3aaf2"
+ },
+ "strings": [
+  {
+   "msgid": "a consequence of the Riemann--Roch theorem on $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). Comparing root sets on both sides, the involution $\\alpha \\mapsto q/\\alpha$ permutes the multiset $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Applying Step 4 to the eigenvalue $q/\\alpha_i$ gives $|q/\\alpha_i|^2 \\leq q$, i.e. $|\\alpha_i|^2 \\geq q$. Combined with Step 4 itself,",
+   "hash": "cc4fb80a64791539",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وهي نتيجة لمبرهنة ريمان–روخ على $\\mathcal{B}$ \\cite{rosen2002} (الفصل 5، المبرهنة 5.9). وبمقارنة مجموعتي الجذور في كلا الطرفين، يبدّل الالتفاف التبديلي $\\alpha \\mapsto q/\\alpha$ المجموعة المتعددة $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. وبتطبيق الخطوة 4 على القيمة الذاتية $q/\\alpha_i$ نحصل على $|q/\\alpha_i|^2 \\leq q$، أي $|\\alpha_i|^2 \\geq q$. وبالجمع مع الخطوة 4 ذاتها،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "consecuencia del teorema de Riemann--Roch sobre $\\mathcal{B}$ \\cite{rosen2002} (Cap. 5, Teor. 5.9). Comparando los conjuntos de raíces en ambos miembros, la involución $\\alpha \\mapsto q/\\alpha$ permuta el multiconjunto $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Aplicar el Paso 4 al autovalor $q/\\alpha_i$ da $|q/\\alpha_i|^2 \\leq q$, es decir, $|\\alpha_i|^2 \\geq q$. Combinado con el propio Paso 4,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "conséquence du théorème de Riemann--Roch sur $\\mathcal{B}$ \\cite{rosen2002} (Ch. 5, Thm. 5.9). En comparant les ensembles de racines des deux membres, l'involution $\\alpha \\mapsto q/\\alpha$ permute le multi-ensemble $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Appliquer l'Étape 4 à la valeur propre $q/\\alpha_i$ donne $|q/\\alpha_i|^2 \\leq q$, c'est-à-dire $|\\alpha_i|^2 \\geq q$. Joint à l'Étape 4 elle-même, cela donne",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "вытекающему из теоремы Римана--Роха на кривой $\\mathcal{B}$ \\cite{rosen2002} (гл. 5, теорема 5.9). Сравнение множеств корней обеих частей показывает, что инволюция $\\alpha \\mapsto q/\\alpha$ переставляет мультимножество $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$. Применение шага 4 к собственному значению $q/\\alpha_i$ даёт $|q/\\alpha_i|^2 \\leq q$, то есть $|\\alpha_i|^2 \\geq q$. В сочетании с самим шагом 4 получаем",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这是 $\\mathcal{B}$ 上 Riemann–Roch 定理的推论 \\cite{rosen2002}（第 5 章，定理 5.9）。比较两端的根集可知，对合 $\\alpha \\mapsto q/\\alpha$ 置换多重集 $\\{\\alpha_1, \\ldots, \\alpha_{2g}\\}$。对特征值 $q/\\alpha_i$ 应用步骤 4 可得 $|q/\\alpha_i|^2 \\leq q$，即 $|\\alpha_i|^2 \\geq q$。与步骤 4 本身结合即得",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "and the inequality $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ becomes, after expanding the right side as $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ and cancelling,",
+   "hash": "15a75ceb96332cad",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وتصبح المتباينة $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$، بعد نشر الطرف الأيمن على الصورة $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ والاختزال،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "y la desigualdad $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ se convierte, tras desarrollar el miembro derecho como $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ y simplificar,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "et l'inégalité $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ s'écrit, après développement du membre de droite en $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ et simplification,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "и неравенство $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ после раскрытия правой части в виде $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ и приведения подобных членов принимает вид",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "而不等式 $D^2 \\leq 2(D \\cdot h)(D \\cdot v)$ 在将右端展开为 $2r^2 + 2rs(1 + q^n) + 2s^2 q^n$ 并消去相同项后化为",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Choosing the sign of $rs$ to match the sign of $N_n - (q^n+1)$ gives $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Both sides are homogeneous of degree $2$ in $(r,s)$ and depend only on $|r|$ and $|s|$, so the inequality extends from integers to all positive rational ratios $x = |r/s|$ and, by continuity, to all real $x > 0$:",
+   "hash": "d07b1d7403621044",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وباختيار إشارة $rs$ لتطابق إشارة $N_n - (q^n+1)$ نحصل على $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. وكلا الطرفين متجانس من الدرجة $2$ في $(r,s)$ ولا يعتمد إلا على $|r|$ و $|s|$، فتمتد المتباينة من الأعداد الصحيحة إلى جميع النسب الكسرية الموجبة $x = |r/s|$، وبالاتصال إلى جميع الأعداد الحقيقية $x > 0$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Eligiendo el signo de $rs$ para que coincida con el signo de $N_n - (q^n+1)$ se obtiene $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Ambos miembros son homogéneos de grado $2$ en $(r,s)$ y dependen únicamente de $|r|$ y $|s|$, por lo que la desigualdad se extiende de los enteros a todos los cocientes racionales positivos $x = |r/s|$ y, por continuidad, a todo real $x > 0$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "En choisissant le signe de $rs$ égal à celui de $N_n - (q^n+1)$, on obtient $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Les deux membres étant homogènes de degré $2$ en $(r,s)$ et ne dépendant que de $|r|$ et $|s|$, l'inégalité s'étend des entiers à tous les rapports rationnels positifs $x = |r/s|$ puis, par continuité, à tout réel $x > 0$ :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Выбирая знак произведения $rs$ совпадающим со знаком разности $N_n - (q^n+1)$, получаем $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$. Обе части однородны степени $2$ по $(r,s)$ и зависят лишь от $|r|$ и $|s|$, поэтому неравенство продолжается с целых чисел на все положительные рациональные отношения $x = |r/s|$, а по непрерывности — и на все вещественные $x > 0$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "选取 $rs$ 的符号使其与 $N_n - (q^n+1)$ 的符号一致，可得 $|rs| \\cdot |N_n - (q^n+1)| \\leq g\\,(r^2 + s^2 q^n)$。两端均为 $2$ 次齐次式（关于 $(r,s)$），且仅依赖于 $|r|$ 与 $|s|$，因此该不等式从整数延拓至所有正有理比值 $x = |r/s|$，再由连续性延拓至所有实数 $x > 0$：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Conditional on the Weil datum. Let $Z$ be the local $q$-zeta function of a smooth projective geometrically irreducible curve over $\\mathbb{F}_q$ --- concretely, assume the functional equation pairs each Frobenius eigenvalue $\\alpha_i$ with $q/\\alpha_i$, and that the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$ gives $|\\alpha_i|^2 \\le q$. Then the eight fundamental eigenvalues of the Frobenius endomorphism satisfy",
+   "hash": "62869b7f90cc73d1",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مشروط بمعطى فايل. لتكن $Z$ هي دالة $q$-زيتا المحلية لمنحنٍ إسقاطي أملس غير قابل للاختزال هندسياً على $\\mathbb{F}_q$ — وتحديداً، افترض أن المعادلة الدالية تقرن كل قيمة ذاتية لفروبينيوس $\\alpha_i$ بالقيمة $q/\\alpha_i$، وأن متباينة كاستيلنوفو–سيفيري على $\\mathcal{B} \\times \\mathcal{B}$ تعطي $|\\alpha_i|^2 \\le q$. عندئذٍ تحقق القيم الذاتية الأساسية الثماني لتشاكل فروبينيوس الداخلي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Condicional al dato de Weil. Sea $Z$ la función $q$-zeta local de una curva proyectiva lisa geométricamente irreducible sobre $\\mathbb{F}_q$ --- concretamente, supóngase que la ecuación funcional empareja cada autovalor de Frobenius $\\alpha_i$ con $q/\\alpha_i$, y que la desigualdad de Castelnuovo--Severi sobre $\\mathcal{B} \\times \\mathcal{B}$ da $|\\alpha_i|^2 \\le q$. Entonces los ocho autovalores fundamentales del endomorfismo de Frobenius satisfacen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Conditionnel à la donnée de Weil. Soit $Z$ la fonction $q$-zêta locale d'une courbe projective lisse géométriquement irréductible sur $\\mathbb{F}_q$ — concrètement, supposons que l'équation fonctionnelle apparie chaque valeur propre de Frobenius $\\alpha_i$ à $q/\\alpha_i$, et que l'inégalité de Castelnuovo--Severi sur $\\mathcal{B} \\times \\mathcal{B}$ fournisse $|\\alpha_i|^2 \\le q$. Alors les huit valeurs propres fondamentales de l'endomorphisme de Frobenius vérifient",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условно относительно данных Вейля. Пусть $Z$ — локальная $q$-дзета-функция гладкой проективной геометрически неприводимой кривой над $\\mathbb{F}_q$; конкретно, предположим, что функциональное уравнение спаривает каждое собственное значение Фробениуса $\\alpha_i$ с $q/\\alpha_i$, а неравенство Кастельнуово--Севери на $\\mathcal{B} \\times \\mathcal{B}$ даёт оценку $|\\alpha_i|^2 \\le q$. Тогда восемь фундаментальных собственных значений эндоморфизма Фробениуса удовлетворяют равенству",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件于 Weil 数据。设 $Z$ 为局部 $q$-zeta 函数（对应于 $\\mathbb{F}_q$ 上的光滑射影几何不可约曲线）——具体而言，假设函数方程将每个 Frobenius 特征值 $\\alpha_i$ 与 $q/\\alpha_i$ 配对，且 $\\mathcal{B} \\times \\mathcal{B}$ 上的 Castelnuovo–Severi 不等式给出 $|\\alpha_i|^2 \\le q$。则 Frobenius 自同态的八个基本特征值满足",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Finally, $\\Delta \\cdot \\Gamma_n$ counts the fixed points of $\\mathrm{Fr}_q^n$, which are exactly the $\\mathbb{F}_{q^n}$-rational points. Every such fixed point is transverse: the differential of Frobenius vanishes identically, so $1$ is not an eigenvalue of $d(\\mathrm{Fr}_q^n)$ at any fixed point and each fixed point carries intersection multiplicity one. Hence",
+   "hash": "dd7eda2e7efcb228",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وأخيراً، يعدّ $\\Delta \\cdot \\Gamma_n$ النقاط الثابتة للتطبيق $\\mathrm{Fr}_q^n$، وهي بالضبط النقاط الكسرية المعرَّفة على $\\mathbb{F}_{q^n}$. وكل نقطة ثابتة كهذه مستعرضة: إذ ينعدم تفاضل فروبينيوس بصفة متطابقة، فلا يكون $1$ قيمة ذاتية للتفاضل $d(\\mathrm{Fr}_q^n)$ عند أي نقطة ثابتة، وتحمل كل نقطة ثابتة تعددية تقاطع تساوي الواحد. ومن ثم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Finalmente, $\\Delta \\cdot \\Gamma_n$ cuenta los puntos fijos de $\\mathrm{Fr}_q^n$, que son exactamente los puntos $\\mathbb{F}_{q^n}$-racionales. Todo punto fijo de este tipo es transversal: la diferencial de Frobenius se anula idénticamente, por lo que $1$ no es autovalor de $d(\\mathrm{Fr}_q^n)$ en ningún punto fijo y cada punto fijo tiene multiplicidad de intersección uno. Por consiguiente,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Enfin, $\\Delta \\cdot \\Gamma_n$ dénombre les points fixes de $\\mathrm{Fr}_q^n$, qui sont exactement les points $\\mathbb{F}_{q^n}$-rationnels. Tout point fixe de ce type est transverse : la différentielle du morphisme de Frobenius est identiquement nulle, de sorte que $1$ n'est valeur propre de $d(\\mathrm{Fr}_q^n)$ en aucun point fixe et que chaque point fixe a pour multiplicité d'intersection un. Par conséquent,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Наконец, индекс $\\Delta \\cdot \\Gamma_n$ подсчитывает неподвижные точки морфизма $\\mathrm{Fr}_q^n$, которые в точности совпадают с $\\mathbb{F}_{q^n}$-рациональными точками. Каждая такая неподвижная точка трансверсальна: дифференциал морфизма Фробениуса тождественно равен нулю, поэтому $1$ не является собственным значением отображения $d(\\mathrm{Fr}_q^n)$ ни в одной неподвижной точке, и каждая неподвижная точка входит с кратностью пересечения единица. Следовательно,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "最后，$\\Delta \\cdot \\Gamma_n$ 统计 $\\mathrm{Fr}_q^n$ 的不动点个数，而这些不动点恰为 $\\mathbb{F}_{q^n}$-有理点。每个此类不动点都是横截的：Frobenius 的微分恒为零，因此 $1$ 在任何不动点处都不是 $d(\\mathrm{Fr}_q^n)$ 的特征值，每个不动点的相交重数均为一。故",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "In particular $D'$ is orthogonal to the ample class $h + v$, so the Hodge index theorem on the surface $S$ gives $D'^2 \\leq 0$. Expanding $D = d_v h + d_h v + D'$ and using $h^2 = v^2 = 0$, $h \\cdot v = 1$:",
+   "hash": "a939c830e5f99b9a",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وعلى وجه الخصوص يكون $D'$ متعامداً مع الصنف الوافر $h + v$، فتعطي مبرهنة مؤشر هودج على السطح $S$ المتباينة $D'^2 \\leq 0$. وبنشر $D = d_v h + d_h v + D'$ واستعمال $h^2 = v^2 = 0$ و $h \\cdot v = 1$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En particular, $D'$ es ortogonal a la clase amplia $h + v$, por lo que el teorema del índice de Hodge sobre la superficie $S$ arroja $D'^2 \\leq 0$. Expandiendo $D = d_v h + d_h v + D'$ y usando $h^2 = v^2 = 0$, $h \\cdot v = 1$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "En particulier, $D'$ est orthogonale à la classe ample $h + v$, de sorte que le théorème de l'indice de Hodge sur la surface $S$ donne $D'^2 \\leq 0$. En développant $D = d_v h + d_h v + D'$ et en utilisant $h^2 = v^2 = 0$, $h \\cdot v = 1$ :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В частности, класс $D'$ ортогонален обильному классу $h + v$, поэтому теорема Ходжа об индексе на поверхности $S$ даёт $D'^2 \\leq 0$. Подставляя разложение $D = d_v h + d_h v + D'$ и пользуясь соотношениями $h^2 = v^2 = 0$, $h \\cdot v = 1$, получаем:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "特别地，$D'$ 与丰富类 $h + v$ 正交，故曲面 $S$ 上的 Hodge 指标定理给出 $D'^2 \\leq 0$。展开 $D = d_v h + d_h v + D'$ 并利用 $h^2 = v^2 = 0$、$h \\cdot v = 1$：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Let $\\Delta \\subset S$ be the diagonal and $\\Gamma_n \\subset S$ the graph of the $n$-th power Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Their intersection numbers with the fibre classes are",
+   "hash": "f5e865660568d272",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ليكن $\\Delta \\subset S$ هو القطر وليكن $\\Gamma_n \\subset S$ بيان فروبينيوس المرفوع إلى القوة $n$ أي $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. إن أعداد تقاطعهما مع صنفي الليف هي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Sean $\\Delta \\subset S$ la diagonal y $\\Gamma_n \\subset S$ el grafo de la $n$-ésima potencia de Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Sus números de intersección con las clases de fibra son",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Soient $\\Delta \\subset S$ la diagonale et $\\Gamma_n \\subset S$ le graphe de la puissance $n$-ième du morphisme de Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Leurs nombres d'intersection avec les classes de fibres valent",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пусть $\\Delta \\subset S$ — диагональ, а $\\Gamma_n \\subset S$ — график $n$-й степени морфизма Фробениуса $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$. Их индексы пересечения с классами слоёв равны",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "设 $\\Delta \\subset S$ 为对角线，$\\Gamma_n \\subset S$ 为 $n$ 次幂 Frobenius $\\mathrm{Fr}_q^n : \\mathcal{B} \\to \\mathcal{B}$ 的图像。它们与各纤维类的相交数分别为",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "obtained by taking the logarithmic derivative of $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ and comparing coefficients. The proof bounds $N_n - (q^n + 1)$ by intersection theory on the self-product and then converts the point-count bound into the eigenvalue bound; this is Weil's argument \\cite{weil1948}, in the form given by \\cite{rosen2002} (Ch. 5) and \\cite{milne2013} (§27).",
+   "hash": "5a19a7c70b4f1ee5",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المحصَّلة بأخذ المشتق اللوغاريتمي للدالة $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ ومقارنة المعاملات. يحدّ البرهان المقدار $N_n - (q^n + 1)$ بنظرية التقاطع على الجداء الذاتي ثم يحوّل حدّ عدد النقاط إلى حدّ القيم الذاتية؛ وهذه هي حجة فايل \\cite{weil1948}، بالصيغة الواردة في \\cite{rosen2002} (الفصل 5) و \\cite{milne2013} (§27).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "obtenida tomando la derivada logarítmica de $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ y comparando coeficientes. La demostración acota $N_n - (q^n + 1)$ mediante teoría de intersección sobre el autoproducto y luego convierte la cota del recuento de puntos en la cota de los autovalores; este es el argumento de Weil \\cite{weil1948}, en la forma dada por \\cite{rosen2002} (Cap. 5) y \\cite{milne2013} (§27).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "relation obtenue en prenant la dérivée logarithmique de $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ et en identifiant les coefficients. La démonstration borne $N_n - (q^n + 1)$ par la théorie de l'intersection sur le carré cartésien de la courbe, puis convertit cette borne sur le nombre de points en la borne sur les valeurs propres ; c'est l'argument de Weil \\cite{weil1948}, sous la forme exposée dans \\cite{rosen2002} (Ch. 5) et \\cite{milne2013} (§27).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "получаемого логарифмическим дифференцированием равенства $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ и сравнением коэффициентов. Доказательство оценивает разность $N_n - (q^n + 1)$ методами теории пересечений на прямом квадрате кривой, а затем переводит оценку на число точек в оценку на собственные значения; это классическое рассуждение Вейля \\cite{weil1948} в изложении \\cite{rosen2002} (гл. 5) и \\cite{milne2013} (§27).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "此式可由对 $Z(\\mathcal{B}, t) = P(t)/\\bigl((1-t)(1-qt)\\bigr)$ 取对数导数并比较系数而得。本证明通过自乘积上的相交理论给出 $N_n - (q^n + 1)$ 的上界，再将点计数界转化为特征值界；这是 Weil 的论证 \\cite{weil1948}，采用 \\cite{rosen2002}（第 5 章）与 \\cite{milne2013}（§27）所给出的形式。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "since $\\Gamma_n$ meets a vertical fibre $\\{x\\} \\times \\mathcal{B}$ in the single reduced point $(x, \\mathrm{Fr}_q^n x)$, while its scheme-theoretic intersection with a horizontal fibre $\\mathcal{B} \\times \\{c\\}$ is the fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, of degree $q^n$. The self-intersections are the standard graph formulas: the diagonal has $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, and for a morphism $f : \\mathcal{B} \\to \\mathcal{B}$ of degree $\\deg f$ the graph satisfies $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, so",
+   "hash": "6b064d010c6b0c21",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نظراً لأن $\\Gamma_n$ يلقى ليفاً عمودياً $\\{x\\} \\times \\mathcal{B}$ في النقطة المختزلة الوحيدة $(x, \\mathrm{Fr}_q^n x)$، في حين أن تقاطعه بمفهوم المخططات مع ليف أفقي $\\mathcal{B} \\times \\{c\\}$ هو الليف $(\\mathrm{Fr}_q^n)^{-1}(c)$، ذو الدرجة $q^n$. أما التقاطعات الذاتية فتُعطى بصيغ البيانات القياسية: للقطر $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$، ولأي تشاكل $f : \\mathcal{B} \\to \\mathcal{B}$ من الدرجة $\\deg f$ يحقق البيان $\\Gamma_f^2 = (\\deg f)(2 - 2g)$، ومن ثم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "puesto que $\\Gamma_n$ corta cada fibra vertical $\\{x\\} \\times \\mathcal{B}$ en el único punto reducido $(x, \\mathrm{Fr}_q^n x)$, mientras que su intersección en el sentido de esquemas con una fibra horizontal $\\mathcal{B} \\times \\{c\\}$ es la fibra $(\\mathrm{Fr}_q^n)^{-1}(c)$, de grado $q^n$. Las autointersecciones vienen dadas por las fórmulas estándar de grafos: la diagonal tiene $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, y para un morfismo $f : \\mathcal{B} \\to \\mathcal{B}$ de grado $\\deg f$ el grafo satisface $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, de modo que",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "puisque $\\Gamma_n$ coupe une fibre verticale $\\{x\\} \\times \\mathcal{B}$ en l'unique point réduit $(x, \\mathrm{Fr}_q^n x)$, tandis que son intersection schématique avec une fibre horizontale $\\mathcal{B} \\times \\{c\\}$ est la fibre $(\\mathrm{Fr}_q^n)^{-1}(c)$, de degré $q^n$. Les auto-intersections sont données par les formules usuelles pour les graphes : la diagonale vérifie $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, et pour un morphisme $f : \\mathcal{B} \\to \\mathcal{B}$ de degré $\\deg f$ le graphe vérifie $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, d'où",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "поскольку $\\Gamma_n$ пересекает вертикальный слой $\\{x\\} \\times \\mathcal{B}$ в единственной приведённой точке $(x, \\mathrm{Fr}_q^n x)$, тогда как его схемное пересечение с горизонтальным слоем $\\mathcal{B} \\times \\{c\\}$ представляет собой слой $(\\mathrm{Fr}_q^n)^{-1}(c)$ степени $q^n$. Индексы самопересечения даются стандартными формулами для графиков: для диагонали $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$, а для морфизма $f : \\mathcal{B} \\to \\mathcal{B}$ степени $\\deg f$ его график удовлетворяет равенству $\\Gamma_f^2 = (\\deg f)(2 - 2g)$, откуда",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "因为 $\\Gamma_n$ 与垂直纤维 $\\{x\\} \\times \\mathcal{B}$ 仅相交于单个约化点 $(x, \\mathrm{Fr}_q^n x)$，而它与水平纤维 $\\mathcal{B} \\times \\{c\\}$ 的概形论交则是纤维 $(\\mathrm{Fr}_q^n)^{-1}(c)$，其次数为 $q^n$。自相交数由标准图像公式给出：对角线满足 $\\Delta^2 = \\deg T_{\\mathcal{B}} = 2 - 2g$，且对态射 $f : \\mathcal{B} \\to \\mathcal{B}$（次数为 $\\deg f$），其图像满足 $\\Gamma_f^2 = (\\deg f)(2 - 2g)$，因此",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Since $g = 4$ for Bring's curve, this is the asserted bound on all eight fundamental eigenvalues. $\\square$",
+   "hash": "8d4afeab8e387ac9",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وبما أن $g = 4$ لمنحني برينغ، فهذا هو الحدّ المطلوب على جميع القيم الذاتية الأساسية الثماني. $\\square$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puesto que $g = 4$ para la curva de Bring, esta es la cota afirmada sobre los ocho autovalores fundamentales. $\\square$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Comme $g = 4$ pour la courbe de Bring, on obtient bien la borne annoncée sur les huit valeurs propres fondamentales. $\\square$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поскольку для кривой Бринга $g = 4$, это и есть требуемая оценка для всех восьми фундаментальных собственных значений. $\\square$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由于 Bring 曲面的亏格为 $g = 4$，这便是关于全部八个基本特征值所断言的界。$\\square$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Step 1: Intersection numbers on $\\mathcal{B} \\times \\mathcal{B}$. Work on the smooth projective surface $S = \\mathcal{B} \\times \\mathcal{B}$. Let $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ and $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ be the horizontal and vertical fibre classes, so that",
+   "hash": "99a93d33615acc63",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الخطوة 1: أعداد التقاطع على $\\mathcal{B} \\times \\mathcal{B}$. نعمل على السطح الإسقاطي الأملس $S = \\mathcal{B} \\times \\mathcal{B}$. ليكن $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ و $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ صنفي الليف الأفقي والعمودي، بحيث يكون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paso 1: Números de intersección en $\\mathcal{B} \\times \\mathcal{B}$. Trabajamos en la superficie proyectiva lisa $S = \\mathcal{B} \\times \\mathcal{B}$. Sean $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ y $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ las clases de fibra horizontal y vertical, de modo que",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étape 1 : nombres d'intersection sur $\\mathcal{B} \\times \\mathcal{B}$. Travaillons sur la surface projective lisse $S = \\mathcal{B} \\times \\mathcal{B}$. Soient $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ et $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ les classes des fibres horizontale et verticale, de sorte que",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шаг 1: Индексы пересечения на $\\mathcal{B} \\times \\mathcal{B}$. Будем работать на гладкой проективной поверхности $S = \\mathcal{B} \\times \\mathcal{B}$. Пусть $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ и $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ — классы горизонтального и вертикального слоёв, так что",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "步骤 1：$\\mathcal{B} \\times \\mathcal{B}$ 上的相交数。在光滑射影曲面 $S = \\mathcal{B} \\times \\mathcal{B}$ 上进行讨论。设 $h = \\mathcal{B} \\times \\{\\mathrm{pt}\\}$ 与 $v = \\{\\mathrm{pt}\\} \\times \\mathcal{B}$ 分别为水平纤维类与垂直纤维类，从而",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Step 2: The Castelnuovo--Severi inequality from the Hodge index theorem. Let $D$ be any divisor class on $S$ and set $d_h = D \\cdot h$, $d_v = D \\cdot v$. The class $D' = D - d_v h - d_h v$ is orthogonal to both $h$ and $v$:",
+   "hash": "07100a4bd726e5ec",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الخطوة 2: متباينة كاستيلنوفو–سيفيري من مبرهنة مؤشر هودج. ليكن $D$ أي صنف قاسم على $S$ ولنضع $d_h = D \\cdot h$ و $d_v = D \\cdot v$. يكون الصنف $D' = D - d_v h - d_h v$ متعامداً مع كل من $h$ و $v$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paso 2: La desigualdad de Castelnuovo--Severi a partir del teorema del índice de Hodge. Sea $D$ cualquier clase de divisores en $S$ y pongamos $d_h = D \\cdot h$, $d_v = D \\cdot v$. La clase $D' = D - d_v h - d_h v$ es ortogonal tanto a $h$ como a $v$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étape 2 : l'inégalité de Castelnuovo--Severi déduite du théorème de l'indice de Hodge. Soit $D$ une classe de diviseurs quelconque sur $S$ et posons $d_h = D \\cdot h$, $d_v = D \\cdot v$. La classe $D' = D - d_v h - d_h v$ est orthogonale à la fois à $h$ et à $v$ :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шаг 2: Неравенство Кастельнуово--Севери из теоремы Ходжа об индексе. Пусть $D$ — произвольный класс дивизоров на поверхности $S$; положим $d_h = D \\cdot h$ и $d_v = D \\cdot v$. Класс $D' = D - d_v h - d_h v$ ортогонален как $h$, так и $v$:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "步骤 2：由 Hodge 指标定理导出 Castelnuovo–Severi 不等式。设 $D$ 为 $S$ 上的任意除子类，并令 $d_h = D \\cdot h$，$d_v = D \\cdot v$。除子类 $D' = D - d_v h - d_h v$ 同时与 $h$ 和 $v$ 正交：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Step 3: The point-count bound. Fix $n \\geq 1$ and apply Step 2 to $D = r\\Delta + s\\Gamma_n$ for arbitrary integers $r, s$. From Step 1,",
+   "hash": "06a274f4ec3adca9",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الخطوة 3: حدّ عدد النقاط. ثبِّت $n \\geq 1$ وطبِّق الخطوة 2 على $D = r\\Delta + s\\Gamma_n$ لعددين صحيحين كيفيين $r, s$. من الخطوة 1،",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paso 3: La cota del recuento de puntos. Fíjese $n \\geq 1$ y aplíquese el Paso 2 a $D = r\\Delta + s\\Gamma_n$ para enteros arbitrarios $r, s$. Por el Paso 1,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étape 3 : la borne sur le nombre de points. Fixons $n \\geq 1$ et appliquons l'Étape 2 à $D = r\\Delta + s\\Gamma_n$ pour des entiers arbitraires $r, s$. D'après l'Étape 1,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шаг 3: Оценка числа точек. Зафиксируем $n \\geq 1$ и применим шаг 2 к дивизору $D = r\\Delta + s\\Gamma_n$ при произвольных целых $r, s$. Из шага 1 имеем",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "步骤 3：点计数界。固定 $n \\geq 1$，并对 $D = r\\Delta + s\\Gamma_n$（其中 $r, s$ 为任意整数）应用步骤 2。由步骤 1，",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Step 4: From the point-count bound to $|\\alpha_i|^2 \\leq q$. By the trace formula stated at the outset, the bound of Step 3 reads $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ for all $n \\geq 1$. Consider the rational function",
+   "hash": "a40219cc972c2ee6",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الخطوة 4: من حدّ عدد النقاط إلى $|\\alpha_i|^2 \\leq q$. بموجب صيغة الأثر المذكورة في البداية، يُقرأ حدّ الخطوة 3 على النحو $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ لكل $n \\geq 1$. لنعتبر الدالة الكسرية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paso 4: De la cota del recuento de puntos a $|\\alpha_i|^2 \\leq q$. Por la fórmula de traza enunciada al comienzo, la cota del Paso 3 se escribe $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ para todo $n \\geq 1$. Considérese la función racional",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étape 4 : de la borne sur le nombre de points à $|\\alpha_i|^2 \\leq q$. D'après la formule des traces énoncée au début, la borne de l'Étape 3 s'écrit $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ pour tout $n \\geq 1$. Considérons la fraction rationnelle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шаг 4: От оценки числа точек к неравенству $|\\alpha_i|^2 \\leq q$. В силу формулы следа, приведённой в начале доказательства, оценка шага 3 записывается в виде $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$ для всех $n \\geq 1$. Рассмотрим рациональную функцию",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "步骤 4：从点计数界到 $|\\alpha_i|^2 \\leq q$。根据开头陈述的迹公式，步骤 3 的上界可写为 $\\bigl|\\sum_{i=1}^{2g} \\alpha_i^n\\bigr|^2 \\leq 4g^2 q^n$（对所有 $n \\geq 1$）。考虑有理函数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Step 5: The functional equation forces equality. The zeta function of a smooth projective curve satisfies the functional equation",
+   "hash": "cd0e17834820216e",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الخطوة 5: المعادلة الدالية تفرض المساواة. تحقق دالة زيتا لمنحنٍ إسقاطي أملس المعادلة الدالية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paso 5: La ecuación funcional fuerza la igualdad. La función zeta de una curva proyectiva lisa satisface la ecuación funcional",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Étape 5 : l'équation fonctionnelle impose l'égalité. La fonction zêta d'une courbe projective lisse vérifie l'équation fonctionnelle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шаг 5: Функциональное уравнение вынуждает равенство. Дзета-функция гладкой проективной кривой удовлетворяет функциональному уравнению",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "步骤 5：函数方程迫使等号成立。光滑射影曲线的 zeta 函数满足函数方程",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The :defterm[local $q$-zeta function]{#local-q-zeta-function} of Bring's curve $\\mathcal{B}$ is the generating function for point counts over finite extensions:",
+   "hash": "f92f298098a5be0f",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إن :defterm[دالة $q$-زيتا المحلية]{#local-q-zeta-function} لمنحني برينغ $\\mathcal{B}$ هي الدالة المولدة لأعداد النقاط على التوسعات المنتهية:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La :defterm[función $q$-zeta local]{#local-q-zeta-function} de la curva de Bring $\\mathcal{B}$ es la función generatriz de los recuentos de puntos sobre extensiones finitas:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La :defterm[fonction $q$-zêta locale]{#local-q-zeta-function} de la courbe de Bring $\\mathcal{B}$ est la série génératrice des nombres de points sur les extensions finies :",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": ":defterm[Локальная $q$-дзета-функция]{#local-q-zeta-function} кривой Бринга $\\mathcal{B}$ определяется как производящая функция числа точек над конечными расширениями:",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":defterm[局部 $q$-zeta 函数]{#local-q-zeta-function}（对应于 Bring 曲线 $\\mathcal{B}$）是有限扩张上点计数的生成函数：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The coefficient bound forces the power series to converge absolutely on the open disc $|t|^2 < q^{-1}$, so $f$ is holomorphic there. Grouping equal eigenvalues, each distinct value $\\alpha$ among the $\\alpha_i$, occurring with multiplicity $m_\\alpha \\geq 1$, contributes a simple pole of $f$ at $t = 1/\\alpha$ with residue $-m_\\alpha/\\alpha \\neq 0$; poles at distinct locations cannot cancel. Hence no $1/\\alpha_i$ lies in the disc $|t|^2 < q^{-1}$, i.e.",
+   "hash": "cdd5c8ecc703aab1",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يفرض حدّ المعاملات تقارب متسلسلة القوى تقارباً مطلقاً على القرص المفتوح $|t|^2 < q^{-1}$، فتكون $f$ هولومورفية هناك. وبتجميع القيم الذاتية المتساوية، تسهم كل قيمة متمايزة $\\alpha$ من بين القيم $\\alpha_i$، المتكررة بتعددية $m_\\alpha \\geq 1$، بقطب بسيط للدالة $f$ عند $t = 1/\\alpha$ باقيه $-m_\\alpha/\\alpha \\neq 0$؛ ولا يمكن للأقطاب الواقعة في مواضع متمايزة أن يلغي بعضها بعضاً. ومن ثم لا تقع أي قيمة $1/\\alpha_i$ في القرص $|t|^2 < q^{-1}$، أي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La cota sobre los coeficientes fuerza a la serie de potencias a converger absolutamente en el disco abierto $|t|^2 < q^{-1}$, de modo que $f$ es holomorfa allí. Agrupando autovalores iguales, cada valor distinto $\\alpha$ entre los $\\alpha_i$, que aparece con multiplicidad $m_\\alpha \\geq 1$, aporta un polo simple de $f$ en $t = 1/\\alpha$ con residuo $-m_\\alpha/\\alpha \\neq 0$; los polos en posiciones distintas no pueden cancelarse. Por consiguiente, ningún $1/\\alpha_i$ pertenece al disco $|t|^2 < q^{-1}$, es decir,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La borne sur les coefficients impose la convergence absolue de la série entière sur le disque ouvert $|t|^2 < q^{-1}$, de sorte que $f$ y est holomorphe. En regroupant les valeurs propres égales, chaque valeur distincte $\\alpha$ parmi les $\\alpha_i$, apparaissant avec multiplicité $m_\\alpha \\geq 1$, apporte à $f$ un pôle simple en $t = 1/\\alpha$ de résidu $-m_\\alpha/\\alpha \\neq 0$ ; des pôles situés en des points distincts ne peuvent se compenser. Aucun $1/\\alpha_i$ n'appartient donc au disque $|t|^2 < q^{-1}$, c'est-à-dire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Оценка на коэффициенты обеспечивает абсолютную сходимость этого степенного ряда в открытом круге $|t|^2 < q^{-1}$, так что функция $f$ голоморфна в нём. При группировке совпадающих собственных значений каждое различное значение $\\alpha$ среди $\\alpha_i$, входящее с кратностью $m_\\alpha \\geq 1$, даёт простой полюс функции $f$ в точке $t = 1/\\alpha$ с вычетом $-m_\\alpha/\\alpha \\neq 0$; полюсы в различных точках не могут взаимно уничтожиться. Значит, ни одна из точек $1/\\alpha_i$ не лежит в круге $|t|^2 < q^{-1}$, то есть",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "系数上界迫使该幂级数在开圆盘 $|t|^2 < q^{-1}$ 上绝对收敛，故 $f$ 在该处全纯。合并相等的特征值后，每个互异值 $\\alpha$（取自诸 $\\alpha_i$ 之中，设其重数为 $m_\\alpha \\geq 1$）都为 $f$ 在 $t = 1/\\alpha$ 处贡献一个留数为 $-m_\\alpha/\\alpha \\neq 0$ 的单极点；不同位置处的极点无法相互抵消。因此没有任何 $1/\\alpha_i$ 位于圆盘 $|t|^2 < q^{-1}$ 内，即",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The right side is minimized at $x^2 = q^n$, where its square equals $4g^2 q^n$. Therefore",
+   "hash": "e1c170c6f970728e",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ويبلغ الطرف الأيمن قيمته الصغرى عند $x^2 = q^n$، حيث يساوي مربعه $4g^2 q^n$. ولذلك",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El miembro derecho alcanza su mínimo en $x^2 = q^n$, donde su cuadrado es igual a $4g^2 q^n$. Por lo tanto,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le membre de droite atteint son minimum en $x^2 = q^n$, où son carré vaut $4g^2 q^n$. Par conséquent,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Правая часть достигает минимума при $x^2 = q^n$, где её квадрат равен $4g^2 q^n$. Следовательно,",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "右端在 $x^2 = q^n$ 处取最小值，该处其平方等于 $4g^2 q^n$。因此",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The two hypotheses are the classical theorems of Weil; what is derived here is that together they force equality rather than the inequality $|\\alpha_i|^2 \\le q$ alone. They are hypotheses rather than properties of the zeta datum as such: <a0>the local $q$-zeta function</a0> records the shape of a zeta function --- a field size, eight nonvanishing eigenvalues, and a degree-$8$ characteristic polynomial factoring over them --- and that shape alone does not determine that the data arise from a curve.",
+   "hash": "041201485822fa6d",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الفرضيتان هما المبرهنتان الكلاسيكيتان لفايل؛ وما يُشتق هنا هو أنهما معاً تفرضان المساواة بدلاً من المتباينة $|\\alpha_i|^2 \\le q$ وحدها. وهما فرضيتان وليستا خاصيتين لمعطى زيتا في حدّ ذاته: إذ تسجّل <a0>دالة $q$-زيتا المحلية</a0> شكل دالة زيتا — حجم حقل، وثماني قيم ذاتية غير منعدمة، وكثيرة حدود مميزة من الدرجة $8$ تتحلل إلى عوامل عليها — وهذا الشكل وحده لا يحدّد كون المعطيات ناشئة من منحنٍ.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Las dos hipótesis son los teoremas clásicos de Weil; lo que se deduce aquí es que juntas fuerzan la igualdad en lugar de la sola desigualdad $|\\alpha_i|^2 \\le q$. Son hipótesis antes que propiedades del dato zeta como tal: <a0>la función $q$-zeta local</a0> registra la forma de una función zeta --- el tamaño de un cuerpo, ocho autovalores no nulos y un polinomio característico de grado $8$ que factoriza sobre ellos --- y esa sola forma no determina que los datos provengan de una curva.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Ces deux hypothèses sont les théorèmes classiques de Weil ; ce qui est dérivé ici est que, prises ensemble, elles imposent l'égalité et non pas seulement l'inégalité $|\\alpha_i|^2 \\le q$. Il s'agit d'hypothèses plutôt que de propriétés intrinsèques de la donnée zêta : <a0>la fonction $q$-zêta locale</a0> consigne la forme d'une fonction zêta — le cardinal d'un corps, huit valeurs propres non nulles et un polynôme caractéristique de degré $8$ se factorisant sur elles — et cette seule forme ne détermine pas que ces données proviennent d'une courbe.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обе посылки представляют собой классические теоремы Вейля; здесь из них выводится, что в совокупности они вынуждают точное равенство, а не одно лишь неравенство $|\\alpha_i|^2 \\le q$. Они входят именно как посылки, а не как автоматические свойства самого дзета-набора: определение <a0>локальной $q$-дзета-функции</a0> фиксирует лишь формальный вид дзета-функции — размер поля, восемь ненулевых собственных значений и разлагающийся по ним характеристический многочлен степени $8$, — а один этот вид ещё не гарантирует происхождения данных от алгебраической кривой.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这两项假设是 Weil 的经典定理；此处推导的是它们合在一起迫使等号成立，而非仅有不等式 $|\\alpha_i|^2 \\le q$。它们是假设，而非 zeta 数据本身固有的性质：<a0>局部 $q$-zeta 函数</a0>仅记录了 zeta 函数的形式——一个域大小、八个非零特征值，以及在它们之上分解的 $8$ 次特征多项式——而单凭这一形式并不能决定该数据源自一条曲线。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "This is the Castelnuovo--Severi inequality on $\\mathcal{B} \\times \\mathcal{B}$.",
+   "hash": "8bf81472d7c28545",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وهذه هي متباينة كاستيلنوفو–سيفيري على $\\mathcal{B} \\times \\mathcal{B}$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Esta es la desigualdad de Castelnuovo--Severi sobre $\\mathcal{B} \\times \\mathcal{B}$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "C'est l'inégalité de Castelnuovo--Severi sur $\\mathcal{B} \\times \\mathcal{B}$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Это и есть неравенство Кастельнуово--Севери на поверхности $\\mathcal{B} \\times \\mathcal{B}$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这便是 $\\mathcal{B} \\times \\mathcal{B}$ 上的 Castelnuovo–Severi 不等式。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$\\mathrm{SU}(2)$ and $\\mathrm{SO}(3)$ framework",
+   "hash": "7ad2038cc75e8690",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إطار $\\mathrm{SU}(2)$ و$\\mathrm{SO}(3)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Marco de $\\mathrm{SU}(2)$ y $\\mathrm{SO}(3)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cadre $\\mathrm{SU}(2)$ et $\\mathrm{SO}(3)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Аппарат $\\mathrm{SU}(2)$ и $\\mathrm{SO}(3)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\mathrm{SU}(2)$ 与 $\\mathrm{SO}(3)$ 框架",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Amphichiral cusp parity, meridian boosts, and meson fusion",
+   "hash": "5c8c3961854488ca",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زوجية الشرفات ثنائية اليدوية، وتعزيزات خط الزوال، واندماج الميزونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paridad de cúspide anfiquiral, impulsos meridianos y fusión de mesones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Parité cuspidale amphichirale, poussées méridiennes et fusion des mésons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Амфихиральная чётность каспа, меридиональные бусты и слияние мезонов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双手征尖点宇称、经线助推与介子融合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Arithmetic of the braid towers",
+   "hash": "7c1455acfcf88cf9",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حسابيات أبراج الضفائر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Aritmética de las torres de trenzas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Arithmétique des tours de tresses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Арифметика башен кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫塔的算术",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braid group and symmetric group",
+   "hash": "8a44588089e19131",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زمرة الضفائر والزمرة التناظرية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Grupo de trenzas y grupo simétrico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Groupe des tresses et groupe symétrique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Группа кос и симметрическая группа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫群与对称群",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braid involutions and holonomy",
+   "hash": "d800cfc71575d55e",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الالتفافات التبديلية للضفائر والهولونومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Involuciones de trenzas y holonomía",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Involutions de tresses et holonomie",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Инволюции кос и голономия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫对合与和乐",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braids and Knots",
+   "hash": "10b63083a1fdc04c",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الضفائر والعقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Trenzas y nudos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tresses et nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Косы и узлы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫与纽结",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical braiding: Hecke quotient and knot eigenbasis",
+   "hash": "7cf17da5325e450e",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الضفر الفئوي: خارج قسمة هيكه والقاعدة الذاتية للعقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Trenzado categórico: cociente de Hecke y autobase de nudos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tressage catégorique : quotient de Hecke et base propre des nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорное сплетение: фактор Гекке и собственный базис узлов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴辫结：赫克商与纽结本征基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical origin of braiding: the braid action",
+   "hash": "ea41842c6d1fc4ce",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأصل الفئوي للضفر: فعل الضفائر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Origen categórico del trenzado: la acción de trenzas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Origine catégorique du tressage : l'action des tresses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорное происхождение сплетения: действие кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫结的范畴起源：辫作用",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Colour-tower recurrences, Kenyon chains, and Coxeter duality",
+   "hash": "75991d6cf7e45b13",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "علاقات التراجع لبرج اللون، وسلاسل كينيون، وثنوية كوكستر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Recurrencias de la torre de color, cadenas de Kenyon y dualidad de Coxeter",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Récurrences des tours de couleurs, chaînes de Kenyon et dualité de Coxeter",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Рекуррентности цветовой башни, цепи Кеньона и двойственность Коксетера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "色塔递推、Kenyon 链与 Coxeter 对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra",
+   "hash": "6daedee508b04e3c",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'algèbre de Hecke: متممات حول جبر هيكه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'algèbre de Hecke: Complementos sobre el álgebra de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'algèbre de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'algèbre de Hecke: Дополнения об алгебре Гекке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'algèbre de Hecke: 关于 Hecke 代数的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la trace de Markov: Complements on the Markov Trace",
+   "hash": "fa7317c477a2b220",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la trace de Markov: متممات حول أثر ماركوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la trace de Markov: Complementos sobre la traza de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la trace de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la trace de Markov: Дополнения о следе Маркова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la trace de Markov: 关于 Markov 迹的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les groupes quantiques: Complements on Quantum Groups",
+   "hash": "38d97606053ebbb5",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les groupes quantiques: متممات حول الزمر الكمومية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les groupes quantiques: Complementos sobre grupos cuánticos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les groupes quantiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les groupes quantiques: Дополнения о квантовых группах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les groupes quantiques: 关于量子群的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Frobenius eigenvalues of Bring's curve",
+   "hash": "64db4bdd9e3f5f19",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القيم الذاتية لفروبينيوس لمنحني برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Autovalores de Frobenius de la curva de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Valeurs propres de Frobenius de la courbe de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Собственные значения Фробениуса кривой Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Bring 曲面的 Frobenius 特征值",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Habiro bar-invariance and figure-eight Reeb rotation",
+   "hash": "dbe565059155dde2",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثبات الشريط لهابيرو ودوران ريب لعقدة الرقم ثمانية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia barra de Habiro y rotación de Reeb del nudo en forma de ocho",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance barre de Habiro et rotation de Reeb du nœud en huit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бар-инвариантность Хабиро и рибовский поворот узла «восьмёрка»",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Habiro 杠不变性与八字结 Reeb 旋转",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hasse--Weil bound for the fundamental eigenvalues",
+   "hash": "6457165ccb490e4b",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدّ هاسه–فايل للقيم الذاتية الأساسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cota de Hasse--Weil para los autovalores fundamentales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Borne de Hasse--Weil pour les valeurs propres fondamentales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Оценка Хассе--Вейля для фундаментальных собственных значений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "基本特征值的 Hasse–Weil 界",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Leptons, mesons, and the Hoefsmit Frobenius bridge",
+   "hash": "3c8e5e4d40a683da",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اللبتونات، والميزونات، وجسر فروبينيوس لهوفسميت",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Leptones, mesones y el puente de Frobenius de Hoefsmit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Leptons, mésons et le pont de Frobenius de Hoefsmit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Лептоны, мезоны и фробениусов мост Хёфсмита",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "轻子、介子与 Hoefsmit Frobenius 桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Local $q$-zeta function of Bring's curve",
+   "hash": "465c3517f109f64a",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "دالة $q$-زيتا المحلية لمنحني برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Función $q$-zeta local de la curva de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fonction $q$-zêta locale de la courbe de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Локальная $q$-дзета-функция кривой Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Bring 曲面的局部 $q$-zeta 函数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Proof of Hasse--Weil bound for the fundamental eigenvalues",
+   "hash": "56928f3b30365941",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "برهان حدّ هاسه–فايل للقيم الذاتية الأساسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Demostración de la cota de Hasse--Weil para los autovalores fundamentales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Démonstration de la borne de Hasse--Weil pour les valeurs propres fondamentales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Доказательство оценки Хассе--Вейля для фундаментальных собственных значений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "基本特征值的 Hasse–Weil 界的证明",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
+   "hash": "7b47d1e6f2b1127c",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجبر الغلافي المُكمَّم، وكازيمير-$q$، والمصفوفة-$R$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Álgebra envolvente cuantizada, el $q$-Casimir y la matriz $R$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Algèbre enveloppante quantifiée, $q$-Casimir et $R$-matrice",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантованная обёртывающая алгебра, $q$-элемент Казимира и $R$-матрица",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量化包络代数、$q$-Casimir 元与 $R$-矩阵",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Structural Mechanics",
+   "hash": "c03610c1d3ad401d",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الميكانيكا البنيوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Mecánica estructural",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mécanique structurelle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Структурная механика",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "结构力学",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Trefoil representations, root-of-unity factorisation, and closed-braid geometry",
+   "hash": "3a67eaf11a54e25b",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تمثيلات العقدة الثلاثية، والتفكيك عند جذور الوحدة، وهندسة الضفائر المغلقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Representaciones del trébol, factorización en raíces de la unidad y geometría de trenzas cerradas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Représentations du trèfle, factorisation aux racines de l'unité et géométrie des tresses fermées",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Представления трилистника, факторизация в корнях из единицы и геометрия замкнутых кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "三叶结表示、单位根分解与闭辫几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: the braid group action and the trefoil operator algebra",
+   "hash": "b193aa107bbe0a55",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: فعل زمرة الضفائر وجبر مؤثرات العقدة الثلاثية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: la acción del grupo de trenzas y el álgebra de operadores del trébol",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : l'action du groupe des tresses et l'algèbre d'opérateurs du trèfle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: действие группы кос и операторная алгебра трилистника",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 辫群作用与三叶结算子代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Weil's finite-field bound constrains the absolute values of the Frobenius eigenvalues of Bring's curve; the <a0>local $q$-zeta function</a0> packages those eigenvalues as a single generating function. Because $g = 4$ for Bring's curve, the polynomial $P(t)$ has degree $2g = 8$. The roots $\\alpha_1, \\ldots, \\alpha_8$ are the fundamental eigenvalues of the Frobenius action on the first étale cohomology. The denominator factors $(1-t)$ and $(1-qt)$ correspond to $H^0$ and $H^2$ respectively.",
+   "hash": "0e6dc74f36970102",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يقيّد حدّ فايل للحقول المنتهية القيمَ المطلقة للقيم الذاتية لفروبينيوس لمنحني برينغ؛ وتُجمِّع <a0>دالة $q$-زيتا المحلية</a0> تلك القيم الذاتية في دالة مولدة واحدة. ونظراً لأن $g = 4$ لمنحني برينغ، فإن لكثيرة الحدود $P(t)$ الدرجة $2g = 8$. والجذور $\\alpha_1, \\ldots, \\alpha_8$ هي القيم الذاتية الأساسية لفعل فروبينيوس على التماثل المضاد الإيتالي الأول. ويقابل عاملا المقام $(1-t)$ و $(1-qt)$ الفضاءين $H^0$ و $H^2$ على الترتيب.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La cota de Weil sobre cuerpos finitos restringe los valores absolutos de los autovalores de Frobenius de la curva de Bring; la <a0>función $q$-zeta local</a0> empaqueta dichos autovalores en una sola función generatriz. Puesto que $g = 4$ para la curva de Bring, el polinomio $P(t)$ tiene grado $2g = 8$. Las raíces $\\alpha_1, \\ldots, \\alpha_8$ son los autovalores fundamentales de la acción de Frobenius sobre la primera cohomología étale. Los factores del denominador $(1-t)$ y $(1-qt)$ corresponden a $H^0$ y $H^2$ respectivamente.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La borne de Weil sur les corps finis contraint les modules des valeurs propres de Frobenius de la courbe de Bring ; la <a0>fonction $q$-zêta locale</a0> rassemble ces valeurs propres en une unique fonction génératrice. Comme $g = 4$ pour la courbe de Bring, le polynôme $P(t)$ est de degré $2g = 8$. Les racines $\\alpha_1, \\ldots, \\alpha_8$ sont les valeurs propres fondamentales de l'action de Frobenius sur le premier groupe de cohomologie étale. Les facteurs $(1-t)$ et $(1-qt)$ du dénominateur correspondent respectivement à $H^0$ et $H^2$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Оценка Вейля над конечными полями ограничивает модули собственных значений Фробениуса кривой Бринга; <a0>локальная $q$-дзета-функция</a0> объединяет эти собственные значения в единую производящую функцию. Поскольку род кривой Бринга равен $g = 4$, многочлен $P(t)$ имеет степень $2g = 8$. Обратные корни $\\alpha_1, \\ldots, \\alpha_8$ суть фундаментальные собственные значения действия Фробениуса на первых этальных когомологиях. Множители знаменателя $(1-t)$ и $(1-qt)$ отвечают группам $H^0$ и $H^2$ соответственно.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Weil 有限域界约束了 Bring 曲面的 Frobenius 特征值的绝对值；<a0>局部 $q$-zeta 函数</a0>将这些特征值封装为单个生成函数。由于 Bring 曲面的亏格为 $g = 4$，多项式 $P(t)$ 的次数为 $2g = 8$。各根 $\\alpha_1, \\ldots, \\alpha_8$ 是 Frobenius 在一阶平展上同调上作用的基本特征值。分母因子 $(1-t)$ 与 $(1-qt)$ 分别对应于 $H^0$ 与 $H^2$。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "where $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ is the characteristic polynomial of the Frobenius endomorphism $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
+   "hash": "d3941eaaa768d1a8",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حيث $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ هي كثيرة الحدود المميزة لتشاكل فروبينيوس الداخلي $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "donde $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ es el polinomio característico del endomorfismo de Frobenius $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "où $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ est le polynôme caractéristique de l'endomorphisme de Frobenius $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "где $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ — характеристический многочлен эндоморфизма Фробениуса $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "其中 $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ 是 Frobenius 自同态 $\\mathrm{Fr}_q : H^1(\\mathcal{B}) \\to H^1(\\mathcal{B})$ 的特征多项式。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Write $\\mathcal{B}$ for Bring's curve over $\\mathbb{F}_q$, of genus $g = 4$, and let $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ denote the point count over the degree-$n$ extension. By the definition of the <a0>local $q$-zeta function</a0>, the numerator $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encodes the point counts through",
+   "hash": "004f7b9221cc3bfb",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نكتب $\\mathcal{B}$ لمنحني برينغ على $\\mathbb{F}_q$، ذي الجنس $g = 4$، وليكن $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ عدد النقاط على التوسع من الدرجة $n$. وبموجب تعريف <a0>دالة $q$-زيتا المحلية</a0>، يُرمِّز البسط $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ أعداد النقاط من خلال",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Escríbase $\\mathcal{B}$ para la curva de Bring sobre $\\mathbb{F}_q$, de género $g = 4$, y denótese por $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ el recuento de puntos sobre la extensión de grado $n$. Por la definición de la <a0>función $q$-zeta local</a0>, el numerador $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ codifica los recuentos de puntos mediante",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notons $\\mathcal{B}$ la courbe de Bring sur $\\mathbb{F}_q$, de genre $g = 4$, et soit $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ le nombre de points sur l'extension de degré $n$. Par définition de la <a0>fonction $q$-zêta locale</a0>, le numérateur $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ encode les nombres de points au moyen de",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обозначим через $\\mathcal{B}$ кривую Бринга над полем $\\mathbb{F}_q$ рода $g = 4$, а через $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ — число её точек над расширением степени $n$. По определению <a0>локальной $q$-дзета-функции</a0> числитель $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ кодирует числа точек посредством соотношения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "记 $\\mathcal{B}$ 为定义在 $\\mathbb{F}_q$ 上的 Bring 曲面，其亏格为 $g = 4$，并设 $N_n = |\\mathcal{B}(\\mathbb{F}_{q^n})|$ 表示 $n$ 次扩张上的点计数。由<a0>局部 $q$-zeta 函数</a0>的定义，分子 $P(t) = \\prod_{i=1}^{2g}(1 - \\alpha_i t)$ 通过下式编码各点计数：",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

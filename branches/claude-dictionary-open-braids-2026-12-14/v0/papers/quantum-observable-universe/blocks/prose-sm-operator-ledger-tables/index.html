@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:sm-operator-ledger-tables</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prose-sm-operator-ledger-tables",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:sm-operator-ledger-tables",
+  "kind": "prose",
+  "title": "Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters",
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification",
+    "papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator",
+    "papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding",
+    "papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge",
+    "papers/quantum-observable-universe/blocks/prop-even-strand-generation",
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic",
+    "papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp",
+    "papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis"
+  ],
+  "cites": [
+    "references/madelung1927",
+    "references/bohm1952",
+    "references/reshetikhin-turaev1990",
+    "references/lohitsiri-tong2020-hypercharge-flt",
+    "references/babu-leung-pantaleone1993"
+  ],
+  "tags": [
+    "appendix",
+    "standard-model",
+    "operator-completeness",
+    "transfer-matrix",
+    "quantum-pressure"
+  ],
+  "defines": [
+    "gqou-index-ym",
+    "gqou-index-psi",
+    "gqou-index-j",
+    "gqou-index-h",
+    "gqou-index-y",
+    "gqou-index-k",
+    "gqou-index-d",
+    "gqou-index-z",
+    "chiral-torsion-energy",
+    "chiral-torsion-coupling",
+    "neutral-kron-schur-coupling",
+    "colour-weak-kron-schur-coupling",
+    "quantum-star-mesh-coupling",
+    "q-tetrahedral-packing-energy",
+    "quantum-pressure-gradient",
+    "chiral-quantum-pressure",
+    "balanced-writhe-knot-energy"
+  ],
+  "text": "sm-operator-ledger-tables.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prose-sm-operator-ledger-tables/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:sm-operator-ledger-tables</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-sm-operator-ledger-tables</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:sm-operator-ledger-tables">en/quantum-observable-universe/#prose:sm-operator-ledger-tables</a>.</p>
+<section class="fa-node-text">
+<p><strong>Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36.</strong></p>
+<p><strong>Operator multi-indices and the three structural laws</strong></p>
+<p>This block holds the detailed ledger behind <a href="../../../../../en/quantum-observable-universe/#prose:intro-sm-completeness-synopsis">the introduction's comparison with the Standard Model</a>.</p>
+<p>A sharp structural question accompanies the <a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">27-term Standard Model parameter ledger</a>: when symmetry-admissible operators are enumerated strictly inside <code class="language-math math-inline">(H_n(R, q), \mathrm{tr}_M, \Sigma_4, \Lambda_{\mathrm{FCC}})</code> without importing textbook particle lists, does the Physics Standard Model contain every resulting term, or does the full mathematical catalog <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> contain additional active operators? Every operator class in <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code> carries a unique <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-gqou-operator-multi-index">operator multi-index</a> under the local symmetry product</p>
+<pre><code class="language-math math-display">  G_{\mathrm{QOU}}^{\mathrm{local}}
+  \;=\;
+  (S_3 \times S_2) \;\times\; W(A_3) \;\times\; \mathbb{Z}_2^{\mathrm{bar}},</code></pre>
+<p>combining the <code class="language-math math-inline">(3, 2)</code> Levi split <code class="language-math math-inline">K^5 = W \oplus V</code> on genus-<code class="language-math math-inline">4</code> <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-brings-surface">Bring's surface</a>, the simplicial tetrahedral Weyl group <code class="language-math math-inline">W(A_3) \cong S_4</code> of the face-centred cubic cell, and the Hecke bar involution <code class="language-math math-inline">q \leftrightarrow q^{-1}</code> (multi-index, transfer-matrix, and quantum-pressure unification). The multi-index of an operator class lies in one of eight families: the <dfn class="defterm" id="term-gqou-index-ym">gauge-curvature index</dfn> <code class="language-math math-inline">\mathrm{YM}[k]</code> of a Levi gauge factor <code class="language-math math-inline">k \in \{1, 2, 3\}</code>, together with the Pontryagin class <code class="language-math math-inline">\mathrm{YM}[3, \theta]</code>; the <dfn class="defterm" id="term-gqou-index-psi">Künneth kinetic index</dfn> <code class="language-math math-inline">\psi[p, r]</code> of an even exterior bidegree <code class="language-math math-inline">(p, r)</code> of <code class="language-math math-inline">\Lambda^p W \otimes \Lambda^r V</code>; the <dfn class="defterm" id="term-gqou-index-j">Levi incidence index</dfn> <code class="language-math math-inline">J[k; p, r]</code> of a gauge factor <code class="language-math math-inline">k</code> acting non-trivially on <code class="language-math math-inline">\psi[p, r]</code>; the <dfn class="defterm" id="term-gqou-index-h">Hecke-idempotent scalar index</dfn> <code class="language-math math-inline">H[\lambda; m]</code> of a three-strand partition <code class="language-math math-inline">\lambda \in \{(3), (2,1)\}</code> with degree or mixing label <code class="language-math math-inline">m</code>; the <dfn class="defterm" id="term-gqou-index-y">Yukawa singlet index</dfn> <code class="language-math math-inline">Y[p_R, r_R]</code> of an <code class="language-math math-inline">\mathrm{SU}(2)_L</code>-singlet target bidegree <code class="language-math math-inline">r_R \in \{0, 2\}</code>; the <dfn class="defterm" id="term-gqou-index-k">Kron--Schur cumulant index</dfn> <code class="language-math math-inline">K[r; \gamma]</code> of arity <code class="language-math math-inline">r</code> on the eliminated sector <code class="language-math math-inline">\gamma</code>; the <dfn class="defterm" id="term-gqou-index-d">jet-differential index</dfn> <code class="language-math math-inline">D[\deg, \pm; \cdot]</code> of jet degree <code class="language-math math-inline">\deg</code> and bar parity <code class="language-math math-inline">\pm</code>; and the <dfn class="defterm" id="term-gqou-index-z">gauge-kernel index</dfn> <code class="language-math math-inline">Z[\ker G_{\mathrm{SM}}]</code> of the kernel <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code> of the Standard Model gauge representation. Three structural laws organise the catalog:</p>
+<ol>
+<li><em>Künneth--Levi handle exhaustion (Rows 1--27).</em> Across the <code class="language-math math-inline">4 \times 3 = 12</code> exterior bidegrees <code class="language-math math-inline">(p, r) \in \{0, 1, 2, 3\} \times \{0, 1, 2\}</code> of <code class="language-math math-inline">\Lambda^p W \otimes \Lambda^r V \subset \Lambda K^5</code>, the even-strand condition <code class="language-math math-inline">p + r \equiv 0 \pmod 2</code> selects six Weyl multiplets <code class="language-math math-inline">\psi[p, r]</code> of total dimension <code class="language-math math-inline">\binom{5}{0} + \binom{5}{2} + \binom{5}{4} = 1 + 10 + 5 = 16</code> (<a href="../../../../../en/quantum-observable-universe/#prop:even-strand-generation">even-strand generation</a>) whose integer-cleared hypercharges satisfy all four anomaly equations identically <span class="cite" data-keys="lohitsiri-tong2020-hypercharge-flt">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lohitsiri-tong2020-hypercharge-flt/">Lohitsiri and Tong 2020</a>]</span> (<a href="../../../../../en/quantum-observable-universe/#prop:hypercharge-fermat-cubic">Fermat-cubic hypercharge cancellation</a>). Non-trivial Levi gauge actions <code class="language-math math-inline">J[k; p, r]</code> (<code class="language-math math-inline">k \in \{3, 2, 1\}</code>) yield <code class="language-math math-inline">3 + 2 + 5 = 10</code> gauge-current vertices; even-sum <code class="language-math math-inline">\mathrm{SU}(2)_L</code>-singlet targets <code class="language-math math-inline">r_R \in \{0, 2\}</code> yield <code class="language-math math-inline">4</code> Yukawa/seesaw couplings <code class="language-math math-inline">Y[p_R, r_R]</code>; and finite decidable classification over all <code class="language-math math-inline">12 \times 36 = 432</code> unconjugated chiral matter--Higgs monomials without <code class="language-math math-inline">\nu_R</code> through <code class="language-math math-inline">d = 5</code> leaves only the <code class="language-math math-inline">3</code> symmetric <code class="language-math math-inline">(3)</code>-idempotent Higgs terms <code class="language-math math-inline">H[(3); 2m]</code> and <code class="language-math math-inline">3</code> charged-fermion Yukawas at <code class="language-math math-inline">d \le 4</code> (<code class="language-math math-inline">4 + 6 + 10 + 3 + 4 = 27</code>), while isolating <code class="language-math math-inline">(L_L H)^2</code> as the unique <code class="language-math math-inline">\Delta L \neq 0</code> singlet at <code class="language-math math-inline">d = 5</code> <span class="cite" data-keys="babu-leung-pantaleone1993">[<a href="../../../../../en/folio-assistant-core/bibliography/references/babu-leung-pantaleone1993/">Babu et al. 1993</a>]</span> (flat <code class="language-math math-inline">d \le 4</code> operator exhaustion).</li>
+<li><em>Rank-<code class="language-math math-inline">4</code> <code class="language-math math-inline">2 \times 2</code> transfer-matrix and Kron--Schur completeness.</em> Every two-port step operator <code class="language-math math-inline">M = (m_{11}, m_{12}, m_{21}, m_{22}) \in R^4</code> decomposes uniquely (<code class="language-math math-inline">2\times</code>-cleared over any commutative ring, exact over ordered rings) into four basis channels: (i) unfolded propagation backbone <code class="language-math math-inline">U(M) = m_{22}</code> (<code class="language-math math-inline">= d</code> on the canonical crossing transfer matrix <code class="language-math math-inline">T(c, d) = \bigl(\begin{smallmatrix} c h_q + d &#x26; c \\ c &#x26; d \end{smallmatrix}\bigr)</code>, <a href="../../../../../en/quantum-observable-universe/#prop:transfer-matrix-identities">transfer-matrix identities</a>); (ii) reversible Kirchhoff strand-hop conductance <code class="language-math math-inline">H_{\mathrm{sym}}(M) = m_{12} + m_{21}</code> (<code class="language-math math-inline">= 2c</code>); (iii) Hecke skein-fold impedance excess <code class="language-math math-inline">Z_{\mathrm{skein}}(M) = m_{11} - m_{22}</code> (<code class="language-math math-inline">= c h_q</code>); and (iv) non-reciprocal Tellegen gyrator skew <code class="language-math math-inline">G_{\mathrm{skew}}(M) = m_{12} - m_{21}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:kirchhoff-tellegen-ckm-light-binding">Kirchhoff--Tellegen light binding</a>). Although <code class="language-math math-inline">G_{\mathrm{skew}}(T(c, d)) = 0</code> on a single symmetric crossing, multiplying two symmetric steps <code class="language-math math-inline">M_1 = (a_1, c_1, c_1, d_1)</code> and <code class="language-math math-inline">M_2 = (a_2, c_2, c_2, d_2)</code> yields <code class="language-math math-inline">G_{\mathrm{skew}}(M_1 M_2) = (a_1 - d_1) c_2 - c_1 (a_2 - d_2)</code>, populating the fourth channel on non-proportional multi-strand steps (the channel read here as carrying <code class="language-math math-inline">H[(2,1); \ast]</code> and <code class="language-math math-inline">K[3; A_3]</code>, <a href="../../../../../en/quantum-observable-universe/#prop:q-tetrahedron-algebra-leonard-hinge-bridge">Leonard-hinge <code class="language-math math-inline">q</code>-tetrahedron bridge</a>; <a href="../../../../../en/quantum-observable-universe/#prop:jucys-murphy-four-row-wigner-cusp">four-row Jucys--Murphy Wigner cusp</a>). Eliminating internal vertices via <a href="../../../../../en/quantum-observable-universe/#prop:kron-reduction">star--mesh Kron--Schur reduction</a> <code class="language-math math-inline">D_{\mathrm{int}} A_0 - b_L b_R</code> shifts the boundary coupling by <code class="language-math math-inline">-b_L b_R</code>, read as the arity-<code class="language-math math-inline">2</code> contact terms <code class="language-math math-inline">K[2; \ast]</code> when <code class="language-math math-inline">b_L, b_R \neq 0</code>, and produces zero boundary gauge shift (<code class="language-math math-inline">b_L = b_R = 0</code>) on closed neutral loops <code class="language-math math-inline">Z[\ker G_{\mathrm{SM}}]</code>. Because <code class="language-math math-inline">\dim_R R^4 = 4</code>, no fifth <code class="language-math math-inline">2 \times 2</code> transfer-matrix channel exists.</li>
+<li><em>Madelung quantum-pressure unification of Rows 33, 34, and 35.</em> Let <code class="language-math math-inline">Q_{\mathrm{bulk}}(q) := 2 - (q + q^{-1})</code> denote the bulk <a href="../../../../../en/quantum-observable-universe/#prop:discrete-quantum-pressure">discrete quantum pressure</a> of Madelung <span class="cite" data-keys="madelung1927">[<a href="../../../../../en/folio-assistant-core/bibliography/references/madelung1927/">Madelung 1927</a>]</span> and Bohm <span class="cite" data-keys="bohm1952">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bohm1952/">Bohm 1952</a>]</span>, and let <code class="language-math math-inline">\hbar_q := 1 - q^{-1}</code> and <code class="language-math math-inline">\overline{\hbar_q} := 1 - q</code> denote the forward and bar-conjugate Reeb chiral factors. Three polynomial identities over <code class="language-math math-inline">R[q, q^{-1}]</code> unite the three local-<code class="language-math math-inline">q</code> differential operators:</li>
+</ol>
+<pre><code class="language-math math-display">  \hbar_q\,\overline{\hbar_q} \;=\; Q_{\mathrm{bulk}}(q) \;=\; -q\,\hbar_q^2
+  \;\;(\text{Row }35),\qquad
+  \mathcal{E}_q\bigl(-Q_{\mathrm{bulk}}(q)\bigr) \;=\; q - q^{-1} \;=\; h_q
+  \;\;(\text{Row }34),\qquad
+  -\frac{Q_{\mathrm{bulk}}(q)}{q^2} \;=\; \frac{(q - 1)^2}{q^3} \;=\; S_{\mathrm{cell}}(q)
+  \;\;(\text{Row }33),</code></pre>
+<p>where <code class="language-math math-inline">\mathcal{E}_q = q\,\partial_q</code> is the Euler logarithmic derivative (<code class="language-math math-inline">\mathcal{E}_q(h_q) = q + q^{-1} = d_q</code> <span class="cite" data-keys="reshetikhin-turaev1990">[<a href="../../../../../en/folio-assistant-core/bibliography/references/reshetikhin-turaev1990/">Reshetikhin and Turaev 1990</a>]</span>). Row 35 (<code class="language-math math-inline">D[1, -; \hbar_q]</code>) is the bar-odd <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-chiral-quantum-pressure">chiral quantum pressure</a> root <code class="language-math math-inline">\hbar_q</code> whose forward-by-backward product equals <code class="language-math math-inline">Q_{\mathrm{bulk}}(q)</code>; Row 34 (<code class="language-math math-inline">D[1, +; h_q]</code>) is the spatial <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-quantum-pressure-gradient">quantum-pressure gradient</a> <code class="language-math math-inline">-\nabla Q_{\mathrm{bulk}} = h_q\,\nabla\ln q</code>; and because linear drift cancels over the four bonds of the tetrahedral cell while the second moment stays isotropic (tetrahedral drift cancellation), normalizing <code class="language-math math-inline">-Q_{\mathrm{bulk}}(q)</code> by the <code class="language-math math-inline">2\mathrm{D}</code> cell metric determinant <code class="language-math math-inline">\det G_q = q^2</code> yields the density <code class="language-math math-inline">S_{\mathrm{cell}}(q)</code> of the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-q-tetrahedral-packing-energy"><code class="language-math math-inline">q</code>-tetrahedral packing energy</a> of Row 33, read physically as gravitational (<code class="language-math math-inline">D[2, +; A_3]</code>).</p>
+<p>Directly continuing Rows 1--27 of the <a href="../../../../../en/quantum-observable-universe/#tbl:intro-sm-26-parameters">27-term Standard Model parameter ledger</a>, Rows 28--36 record both the algebraic <code class="language-math math-inline">[\mathrm{CommRing}\ R]</code> classification and the unified network / quantum-pressure / <code class="language-math math-inline">q</code>-tetrahedral physical classification (with traditional particle-physics translations in parentheses) for every beyond-Standard-Model sector of <code class="language-math math-inline">\mathcal{O}_{\mathrm{QOU}}</code>. The nine rows carry defined names, each attached to its index: <dfn class="defterm" id="term-chiral-torsion-energy">chiral-torsion energy</dfn> (<code class="language-math math-inline">H[(2,1); 0]</code>, the kinetic and threshold term of the <code class="language-math math-inline">(2,1)</code>-hook second scalar doublet); <dfn class="defterm" id="term-chiral-torsion-coupling">chiral-torsion coupling</dfn> (<code class="language-math math-inline">H[(2,1); \mathrm{mix}]</code>, the <code class="language-math math-inline">(3) \leftrightarrow (2,1)</code> equipartition portal between the two doublets); <dfn class="defterm" id="term-neutral-kron-schur-coupling">neutral Kron--Schur coupling</dfn> (<code class="language-math math-inline">K[2; (0,0)]</code>, the Schur complement across the sterile <code class="language-math math-inline">(0,0)</code> sector, classically the Weinberg <code class="language-math math-inline">d = 5</code> operator); <dfn class="defterm" id="term-colour-weak-kron-schur-coupling">colour--weak Kron--Schur coupling</dfn> (<code class="language-math math-inline">K[2; (3,2)]</code>, the Schur complement across the colour--weak <code class="language-math math-inline">(3,2)</code> sector, classically the Pati--Salam <code class="language-math math-inline">d = 6</code> contact); <dfn class="defterm" id="term-quantum-star-mesh-coupling">quantum star--mesh coupling</dfn> (<code class="language-math math-inline">K[3; A_3]</code>, the arity-<code class="language-math math-inline">3</code> Möbius cumulant on the tetrahedral cell <code class="language-math math-inline">K_4</code>, classically the three-nucleon force with Miyazawa <code class="language-math math-inline">2\pi</code> exchange); <dfn class="defterm" id="term-q-tetrahedral-packing-energy"><code class="language-math math-inline">q</code>-tetrahedral packing energy</dfn> (<code class="language-math math-inline">D[2, +; A_3]</code>, the hinge deficit of the tetrahedral mesh weighted by <code class="language-math math-inline">S_{\mathrm{cell}}(q) = -Q_{\mathrm{bulk}}(q)/q^2</code>, classically the Regge action); <dfn class="defterm" id="term-quantum-pressure-gradient">quantum-pressure gradient</dfn> (<code class="language-math math-inline">D[1, +; h_q]</code>, the bar-even first-order term <code class="language-math math-inline">-\nabla Q_{\mathrm{bulk}} = h_q\,\nabla\ln q</code> in a varying <code class="language-math math-inline">q(x)</code>); <dfn class="defterm" id="term-chiral-quantum-pressure">chiral quantum pressure</dfn> (<code class="language-math math-inline">D[1, -; \hbar_q]</code>, the bar-odd factor <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> whose product with its bar conjugate is <code class="language-math math-inline">Q_{\mathrm{bulk}}(q)</code>); and <dfn class="defterm" id="term-balanced-writhe-knot-energy">balanced-writhe knot energy</dfn> (<code class="language-math math-inline">Z[\ker G_{\mathrm{SM}}]</code>, closed braids of zero net writhe in <code class="language-math math-inline">\ker\rho_{G_{\mathrm{SM}}}</code>, invisible to the Standard Model gauge ports).</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-operator-ledger-tables.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/appendix-standard-model/sm-operator-ledger-tables.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:sm-operator-ledger-tables</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Operator ledger: multi-indices, the three structural laws, and the named terms of Rows 28--36</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/tbl-intro-sm-26-parameters</li><li>papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion</li><li>papers/quantum-observable-universe/blocks/thm-gqou-multiindex-transfer-and-quantum-pressure-unification</li><li>papers/quantum-observable-universe/blocks/prop-tetrahedral-drift-sweedler-mean-and-euler-operator</li><li>papers/quantum-observable-universe/blocks/prop-discrete-quantum-pressure</li><li>papers/quantum-observable-universe/blocks/prop-transfer-matrix-identities</li><li>papers/quantum-observable-universe/blocks/prop-kron-reduction</li><li>papers/quantum-observable-universe/blocks/prop-kirchhoff-tellegen-ckm-light-binding</li><li>papers/quantum-observable-universe/blocks/prop-q-tetrahedron-algebra-leonard-hinge-bridge</li><li>papers/quantum-observable-universe/blocks/prop-even-strand-generation</li><li>papers/quantum-observable-universe/blocks/prop-hypercharge-fermat-cubic</li><li>papers/quantum-observable-universe/blocks/prop-jucys-murphy-four-row-wigner-cusp</li><li>papers/quantum-observable-universe/blocks/prose-intro-sm-completeness-synopsis</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/madelung1927</li><li>references/bohm1952</li><li>references/reshetikhin-turaev1990</li><li>references/lohitsiri-tong2020-hypercharge-flt</li><li>references/babu-leung-pantaleone1993</li></ul></dd>
+<dt>tags</dt><dd><ul><li>appendix</li><li>standard-model</li><li>operator-completeness</li><li>transfer-matrix</li><li>quantum-pressure</li></ul></dd>
+<dt>defines</dt><dd><ul><li>gqou-index-ym</li><li>gqou-index-psi</li><li>gqou-index-j</li><li>gqou-index-h</li><li>gqou-index-y</li><li>gqou-index-k</li><li>gqou-index-d</li><li>gqou-index-z</li><li>chiral-torsion-energy</li><li>chiral-torsion-coupling</li><li>neutral-kron-schur-coupling</li><li>colour-weak-kron-schur-coupling</li><li>quantum-star-mesh-coupling</li><li>q-tetrahedral-packing-energy</li><li>quantum-pressure-gradient</li><li>chiral-quantum-pressure</li><li>balanced-writhe-knot-energy</li></ul></dd>
+<dt>text</dt><dd>sm-operator-ledger-tables.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

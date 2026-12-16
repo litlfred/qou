@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected.attestations — qa-attestations</title>
+<style>
+  :root { color-scheme: light dark; --fg:#1b1b1b; --bg:#fdfdfb; --muted:#5b5b5b; --line:#d6d6d0; --link:#0b5cad; --panel:#f3f4f2; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; } }
+  :root[data-fa-scheme="dark"] { --fg:#e8e8e6; --bg:#161616; --muted:#a8a8a4; --line:#3a3a38; --link:#7db4ff; --panel:#1f2124; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin:0; font:1rem/1.5 system-ui,sans-serif; color:var(--fg); background:var(--bg); }
+  main { max-width:80rem; margin:0 auto; padding:1.5rem 1.5rem 4rem; min-width:0; overflow-wrap:anywhere; }
+  h1 { font-size:1.35rem; margin:0 0 .25rem; } h2 { font-size:1.05rem; margin:1.5rem 0 .5rem; }
+  a { color:var(--link); } a:focus-visible, select:focus-visible { outline:3px solid var(--link); outline-offset:2px; }
+  .m { color:var(--muted); font-size:.9rem; }
+  .tiles { display:flex; flex-wrap:wrap; gap:.5rem; margin:.5rem 0; padding:0; list-style:none; }
+  .tiles li { border:1px solid var(--line); border-radius:.4rem; padding:.35rem .7rem; }
+  .tiles b { font-size:1.2rem; margin-right:.3rem; }
+  .clip { width:100%; overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; }
+  th, td { text-align:left; vertical-align:top; padding:.35rem .5rem; border-bottom:1px solid var(--line); }
+  th { background:var(--panel); white-space:nowrap; }
+  /* Only the node's path and long text may break mid-word; a status or a date
+     broken across lines ("in_pr ogres s") is unreadable. */
+  td { overflow-wrap:normal; } td.p, td.t { overflow-wrap:anywhere; } td.s { white-space:nowrap; }
+  dl { display:grid; grid-template-columns:minmax(8rem,14rem) 1fr; gap:.25rem 1rem; }
+  dt { font-weight:600; } dd { margin:0; }
+  pre { background:var(--panel); padding:.75rem; overflow-x:auto; font-size:.85rem; }
+  label { margin-right:1rem; }
+  @media (max-width:40rem) { dl { grid-template-columns:1fr; } }
+</style>
+<link rel="stylesheet" href="../../../../../../../../../../../assets/css/navbar.css"><script src="../../../../../../../../../../../assets/navbar/rail-x8e0n3y7cr.js" defer></script><script src="../../../../../../../../../../../assets/js/navbar.js" defer></script><style data-folio-narrow-viewport>
+/* Narrow viewports: nothing may widen the PAGE — bean `2r2n`.
+ *
+ * At 390 px, 105 of 249 built pages scrolled sideways (measured 2026-09-24).
+ * The rule here is the bean's: wide content scrolls INSIDE ITS OWN BOX with a
+ * visible cue, and the page itself never pans.
+ *
+ * ONE FILE, TWO WAYS IN. Themed pages link it from `_includes/head_custom.html`.
+ * The standalone viewer pages carry no theme stylesheet at all, so
+ * `withViewerNav` in `scripts/viewer-page.ts` inlines this same file when it
+ * adds the rail. A copy of these rules in each place would be two answers to
+ * "what does a table do at 390 px", free to drift apart.
+ *
+ * Every selector here is written to be safe on both kinds of page: no
+ * `.main-content` scope (a standalone page has none), the navbar excluded by
+ * name, and the theme's own `.table-wrapper` left alone, since it already does
+ * this job for Markdown tables. */
+
+@media (max-width: 799.98px) {
+  /* A table the theme did not wrap: raw HTML from a generator, or one built at
+   * runtime. `display: block` makes the table its own scroll box. Its cells
+   * still lay out as a table inside the anonymous table box. */
+  table:not(.table-wrapper > table):not(.fa-nav table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* THE CUE: the edge that has more content past it fades out. The fade is a
+   * MASK over the table's own pixels, driven by its own scroll position, so
+   * it needs no knowledge of the page's background. A painted cover (the
+   * usual `background-attachment: local` trick) does: the first version used
+   * `Canvas`, and on a page that is dark under a LIGHT scheme it laid a white
+   * band over the first column.
+   *
+   * A table that does not overflow has an inactive scroll timeline, so the
+   * animation has no effect and both fades stay at their initial 0: no cue
+   * where there is nothing to scroll to. A browser without scroll-driven
+   * animations shows no fade, and the table still scrolls. */
+  @supports (animation-timeline: scroll()) {
+    table:not(.table-wrapper > table):not(.fa-nav table) {
+      mask-image: linear-gradient(to right,
+        transparent 0, #000 var(--fa-cue-l),
+        #000 calc(100% - var(--fa-cue-r)), transparent 100%);
+      animation: fa-scroll-cue linear both;
+      animation-timeline: scroll(self inline);
+    }
+  }
+
+  /* A code block scrolls in its own box, which is what `pre` is for. Mermaid
+   * SOURCE sits in a `pre` until the renderer replaces it, and at 390 px a
+   * diagram's source line is longer than the screen. */
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  /* Prose that has no break opportunity: a long path in inline code, or a
+   * glossary definition naming one. Breaking the string is better than
+   * widening the page it sits on. */
+  :not(pre) > code,
+  dd {
+    overflow-wrap: anywhere;
+  }
+}
+
+@property --fa-cue-l { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fa-cue-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+
+@keyframes fa-scroll-cue {
+  0%   { --fa-cue-l: 0px;    --fa-cue-r: 2.5rem; }
+  12%  { --fa-cue-l: 2.5rem; }
+  88%  { --fa-cue-r: 2.5rem; }
+  100% { --fa-cue-l: 2.5rem; --fa-cue-r: 0px; }
+}
+
+</style>
+</head>
+<body data-fa-node-kind-page><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="../../../../../../../../../../.." data-fa-to-root="../../../../../../../../../../..">{"data":"rail-x8e0n3y7cr","here":"/en/cat-harness-tools/qa-attestations/qou/test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected.attestations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../../../../../../../">folio-assistant</a></nav>
+<main>
+<h1 id="nk-title">test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected.attestations</h1>
+<p class="m">A <a href="../../../../../../../../">qa-attestations</a> node held by <a href="../../../../../../../">qou</a>, at <code>test/attestations/block-qa/folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected.attestations.json</code>.</p>
+
+<h2 id="fields">Fields</h2>
+<dl>
+<dt>$schema</dt><dd>qa-attestations/v1</dd>
+<dt>family</dt><dd>block-qa</dd>
+<dt>subject</dt><dd><pre>{
+  &quot;kind&quot;: &quot;block&quot;,
+  &quot;id&quot;: &quot;folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected&quot;,
+  &quot;path&quot;: &quot;folio/fothleitner2003-quaternionic-flags/quatrisson-structures/fl-rank-corrected&quot;
+}</pre></dd>
+<dt>criteria</dt><dd><pre>{
+  &quot;proof-narrative-lean-equiv&quot;: [
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;069c4662a347&quot;,
+        &quot;ts&quot;: &quot;1713fd2b5212&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;notes&quot;: &quot;DISAGREE (scope). The statement&#39;s main content is the classification: for nonzero xi in Lambda^4 V over any field, W is the smallest carrier of xi, r=4 iff xi decomposable, otherwise r&gt;=6 (never 1,2,3,5). The narrative proof of all of this is correct (checked: smallest-carrier step via dual-basis contraction, r&gt;=4 from Lambda^4 W != 0, r=5 excluded via the kernel of w|-&gt;w^xi into the line Lambda^5 W, rank-7 contractions e^{123},e^{023},e^{013},e^{012},e^{356},e^{346},e^{345}). lean.ref ranks_four_six_seven_occur proves only the closing example sentence (ranks 4, 6, 7 occur on K^8 for three specific 4-vectors); it says nothing about the smallest-carrier claim, item 1 (decomposable iff r=4) or item 2 (r&gt;=6), and the .ts status note admits the general bound is not in Lean. The Lean is non-vacuous and sound for what it states, but it is not the human statement. Fix: either formalise the classification (smallest carrier, r&gt;=4, r!=5, rank-4 iff decomposable) against rankOf, or move this lean.ref to a narrower block stating only that ranks 4, 6, 7 occur and track the classification&#39;s Lean with a bean. Never weaken the Lean to pass.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T17:39:16.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;50a36d12cd9d841b4098ad85e8e558e2ade525d9&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;51698362ec84&quot;,
+        &quot;ts&quot;: &quot;22fc24baa081&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;notes&quot;: &quot;PASS (supersedes the 2026-12-15 disagree). lean.ref is now RankClassification.lemma_3_6_corrected: for V finite-dimensional over any Field K and xi in Lambda^4 V nonzero, (xi in Carried 4 (contrSpan xi) and forall U, xi in Carried 4 U -&gt; contrSpan xi &lt;= U) and (rank xi = 4 &lt;-&gt; IsDecomposable xi) and (not IsDecomposable xi -&gt; 6 &lt;= rank xi); rank_ne_one_two_three_five gives the &#39;in particular&#39;. Carried 4 U = span of products of 4 vectors of U = image of Lambda^4 U; contrSpan = span of all triple contractions = image of Lambda^3 V* -&gt; V; IsDecomposable = exists v, xi = v1^v2^v3^v4. Same hypotheses and generality as the statement. Narrative proof rewritten to follow the Lean route (splitting identity, Q_j projections, non-degeneracy, carrier, r&gt;=4, r=4 iff dec via det, r!=5 via kernel of w|-&gt;w^xi). No sorry; axioms propext, Classical.choice, Quot.sound. Disclosure: this reviewer also wrote the Lean.&quot;,
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:12:43.000Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;5c6345d1ff6ee50c4e98880b57d630df2aaa20c1&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_skill&quot;: &quot;local/proof-narrative-lean-equivalence&quot;,
+        &quot;agent_model&quot;: &quot;claude-opus-5-5&quot;,
+        &quot;agent_date&quot;: &quot;2026-12-15&quot;
+      }
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;51698362ec84&quot;,
+        &quot;ts&quot;: &quot;22fc24baa081&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:agreement-review-14933&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T18:53:10.470Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;afc8f8797b18b3ef1e5f1cb8929962d91a2f3a88&quot;,
+      &quot;evidence&quot;: &quot;Statement (V finite-dimensional over a field K, xi in Lambda^4 V nonzero, r = dim W, W the image of contraction Lambda^3 V* -&gt; V; W is the smallest U with xi in Lambda^4 U; r = 4 iff xi decomposable; otherwise r &gt;= 6; so r is never 1,2,3,5) matches FothLeitner2003.RankClassification.lemma_3_6_corrected: [Field K] [FiniteDimensional K V], hxi : xi in Lambda^4 V, h0 : xi != 0; conclusion (xi in Carried 4 (contrSpan xi) and minimality over all U) and (rank xi = 4 &lt;-&gt; IsDecomposable xi) and (not decomposable -&gt; 6 &lt;= rank xi). contrSpan is the span of all triple contractions, which is the image of Lambda^3 V* -&gt; V; Carried 4 U is the span of products of 4 vectors of U, i.e. Lambda^4 U inside Lambda^4 V. \&quot;In particular\&quot; follows from the two items and is also rank_ne_one_two_three_five. Rebuilt by the reviewer: lean exit 0, sorry-free, #print axioms propext, Classical.choice, Quot.sound.&quot;,
+      &quot;notes&quot;: &quot;Non-blocking: the module docstring of RankCorrected.lean still says the general bound (no rank 1, 2, 3, 5) \&quot;is proved in the narrative and is not yet in Lean\&quot;; RankClassification.lean now proves it.&quot;
+    }
+  ]
+}</pre></dd>
+</dl>
+</main>
+</body>
+</html>

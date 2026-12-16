@@ -1,0 +1,1176 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "observations",
+ "hashes": {
+  "ar": "02142dfb79b697b7",
+  "es": "181fd9ab1c714e21",
+  "fr": "617583bb7bca1f83",
+  "ru": "7698c507915214f8",
+  "zh": "c46725d3e51083d5"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Physical Observations",
+   "hash": "772246900f540d7e",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأرصاد الفيزيائية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Observaciones físicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Observations physiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физические наблюдения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Aether Consistency Window",
+   "hash": "0b44f24c00fa0754",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نافذة اتساق الأثير",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La ventana de consistencia del éter",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La fenêtre de cohérence de l'éther",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Окно согласованности эфира",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太一致性窗口",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Particle Identification Conjectures",
+   "hash": "38ebaec77ade878b",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدسيات تعيين هوية الجسيمات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Conjeturas de identificación de partículas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Conjectures d'identification des particules",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гипотезы об идентификации частиц",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "粒子识别猜想",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Double-slit experiment",
+   "hash": "dbfeef6aebba2646",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تجربة الشقّين",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Experimento de la doble rendija",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Expérience des fentes de Young",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Опыт с двумя щелями",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双缝实验",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether Parameter from Lepton Masses",
+   "hash": "31d1990ff230ae54",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسيط الأثير من كتل اللبتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El parámetro del éter a partir de las masas leptónicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le paramètre d'éther à partir des masses des leptons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Параметр эфира из масс лептонов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由轻子质量确定以太参数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mass predictions: methodology and validation",
+   "hash": "3841d5131ddc9a5f",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تنبؤات الكتلة: المنهجية والتحقّق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Predicciones de masa: metodología y validación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prédictions de masses : méthodologie et validation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Предсказания масс: методология и проверка",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量预言：方法与验证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry",
+   "hash": "62d038c56c895f73",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: سلّم طيّات باولي وهندسة كولوم المكعّبة متمركزة الوجوه (FCC)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: escalera de pliegues de Pauli y geometría de Coulomb FCC",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : échelle de plis de Pauli et géométrie coulombienne CFC",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: складчатая лестница Паули и кулоновская ГЦК-геометрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：Pauli 折叠梯与 FCC 库仑几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles",
+   "hash": "6d444d4b6c34abca",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: النقاط الثابتة الكهروضعيفة وسروج التخليق النووي الابتدائي (BBN) تساعية الخيوط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: puntos fijos electrodébiles y puntos de silla de BBN de nueve hebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : points fixes électrofaibles et cols de nucléosynthèse primordiale à neuf brins",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: электрослабые неподвижные точки и девятинитевые сёдла первичного нуклеосинтеза",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：电弱不动点与九股 BBN 鞍点",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+   "hash": "af6159a0550340af",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: ميزانيات المنافذ، والدالّيات الضعيفة $\\beta$، وعلاقات اللبتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: presupuestos de puertos, funcionales $\\beta$ débiles y relaciones leptónicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : budgets de ports, fonctionnelles $\\beta$ faibles et relations leptoniques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: портовые бюджеты, слабые $\\beta$-функционалы и лептонные соотношения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：端口预算、弱 $\\beta$-泛函与轻子关系",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts",
+   "hash": "1ec9da26080cd78f",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: انشطار اللفّ النظائري للنوكليون، وروابط الديوترون، والإزاحات الإشعاعية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: desdoblamiento de isoespín del nucleón, enlaces del deuterón y desplazamientos radiativos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : scission d'isospin des nucléons, liaisons du deutéron et déplacements radiatifs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: изоспиновое расщепление нуклонов, связи дейтрона и радиационные сдвиги",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：核子同位旋劈裂、氘核键与辐射位移",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mass predictions vs Feynman amplitudes",
+   "hash": "b993937c5d7ba6e0",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تنبؤات الكتلة مقابل سعات فاينمان",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Predicciones de masa frente a amplitudes de Feynman",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prédictions de masses face aux amplitudes de Feynman",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Предсказания масс в сравнении с фейнмановскими амплитудами",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量预言与费曼振幅",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mass predictions: per-particle derivations",
+   "hash": "994b70054e2b7e09",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تنبؤات الكتلة: اشتقاقات لكل جسيم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Predicciones de masa: derivaciones por partícula",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prédictions de masses : dérivations particule par particule",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Предсказания масс: выводы для отдельных частиц",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量预言：逐粒子推导",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Terminal resolution",
+   "hash": "c0ffbcffad44b307",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التحليل النهائي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resolución terminal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Résolution terminale",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Терминальное разрешение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "终结消解",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Beta decay as $\\operatorname{Im}\\mathfrak{V}$: $Q$-values, half-life, and tritium",
+   "hash": "a3a2179588791d62",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اضمحلال بيتا بوصفه $\\operatorname{Im}\\mathfrak{V}$: قيم $Q$، وعمر النصف، والتريتيوم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La desintegración beta como $\\operatorname{Im}\\mathfrak{V}$: valores $Q$, semivida y tritio",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La désintégration bêta comme $\\operatorname{Im}\\mathfrak{V}$ : valeurs $Q$, demi-vie et tritium",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бета-распад как $\\operatorname{Im}\\mathfrak{V}$: $Q$-значения, период полураспада и тритий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为 $\\operatorname{Im}\\mathfrak{V}$ 的 β 衰变：$Q$ 值、半衰期与氚",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Half-life regimes and the $N_V$ tower",
+   "hash": "2f7e31cc8364204f",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أنظمة عمر النصف وبرج $N_V$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Regímenes de semivida y la torre $N_V$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Régimes de demi-vie et tour $N_V$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Режимы периода полураспада и башня $N_V$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "半衰期区间与 $N_V$ 塔",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Beta decay: magic-shell structure and complex-volume consequences",
+   "hash": "373a6a2a1890008a",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اضمحلال بيتا: بنية القشرات السحرية وعواقب الحجم العقدي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Desintegración beta: estructura de capas mágicas y consecuencias del volumen complejo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Désintégration bêta : structure en couches magiques et conséquences du volume complexe",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бета-распад: структура магических оболочек и следствия комплексного объёма",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "β 衰变：幻数壳层结构与复体积推论",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Magic numbers and the $k=12$ barrier",
+   "hash": "def1d295f31cf5d9",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأعداد السحرية وحاجز $k=12$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Números mágicos y la barrera $k=12$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Nombres magiques et barrière $k=12$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Магические числа и барьер $k=12$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "幻数与 $k=12$ 壁垒",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Large-Scale Observations",
+   "hash": "6d0ded375b0e4e3d",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأرصاد الواسعة النطاق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Observaciones a gran escala",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Observations à grande échelle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Крупномасштабные наблюдения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "大尺度观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Nuclear Stability",
+   "hash": "36a2fa6369f19c0e",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الاستقرار النووي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estabilidad nuclear",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Stabilité nucléaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ядерная устойчивость",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "核稳定性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Strangelet crossing energy and Hopf-diquark deconfinement",
+   "hash": "01b8de3bfcb9d1a6",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة التقاطع للغريبات الصغيرة وفكّ حصر ثنائي الكوارك لهوبف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Energía de cruce de strangelets y desconfinamiento de diquarks de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Énergie de croisement des strangelets et déconfinement des diquarks de Hopf",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Энергия пересечения страпельки и деконфайнмент хопфовых дикварков",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "奇异滴交叉能量与 Hopf 双夸克解禁闭",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Colour-flavour-locked equation of state and neutron-star signatures",
+   "hash": "055fe852c976fcd9",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "معادلة الحالة مقفلة اللون–النكهة وبصمات النجوم النيوترونية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ecuación de estado con bloqueo color-sabor y firmas en estrellas de neutrones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Équation d'état à verrouillage couleur–saveur et signatures des étoiles à neutrons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уравнение состояния с зацеплением цвета и аромата и наблюдаемые признаки нейтронных звёзд",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "色–味锁定物态方程与中子星特征信号",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Precision Tests",
+   "hash": "b2608f506a2f934c",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اختبارات الدقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pruebas de precisión",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tests de précision",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Прецизионные проверки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "精度检验",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Proton Radius, Gravity Tests and the $W$-Boson Mass",
+   "hash": "b1249681d91c6cfc",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نصف قطر البروتون، واختبارات الجاذبية، وكتلة البوزون $W$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Radio del protón, pruebas de la gravedad y la masa del bosón $W$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rayon du proton, tests de la gravitation et masse du boson $W$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Радиус протона, проверки гравитации и масса $W$-бозона",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质子半径、引力检验与 $W$ 玻色子质量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Crystal Resonance Experiments",
+   "hash": "3f733dcb4b955c1a",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تجارب الرنين البلّوري",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Experimentos de resonancia cristalina",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Expériences de résonance cristalline",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эксперименты по кристаллическому резонансу",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "晶体共振实验",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Breit--Wheeler Pair Creation",
+   "hash": "4899c2568b1557e4",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إنتاج الأزواج وفق برايت–ويلر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Creación de pares de Breit--Wheeler",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Création de paires de Breit–Wheeler",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Рождение пар Брейта--Уилера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布赖特–惠勒对产生",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Complexity and Interpretation",
+   "hash": "458564bed47b722d",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التعقيد والتفسير",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Complejidad e interpretación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Complexité et interprétation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сложность и интерпретация",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "复杂性与诠释",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-trace GNS subfactor and centred Hecke variance",
+   "hash": "3cf3f47765355a01",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "العامل الجزئي لـ GNS لأثر ماركوف وتباين هيكه المتمركز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Subfactor GNS de la traza de Markov y varianza centrada de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sous-facteur GNS de la trace de Markov et variance de Hecke centrée",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "ГНС-подфактор следа Маркова и центрированная дисперсия Гекке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 迹 GNS 子因子与中心化 Hecke 方差",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures",
+   "hash": "d8a186d04710733d",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطمس الغاوسي العياني، واضمحلال برج الأغشية، وبصمات التسامي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Atenuación gaussiana macroscópica, decaimiento de la torre de branas y firmas de trascendencia",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Effacement gaussien macroscopique, décroissance de la tour de branes et signatures de transcendance",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Макроскопическое гауссово размывание, затухание башни бран и признаки трансцендентности",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "宏观高斯抹平、膜塔衰减与超越性特征",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Interactive Simulations",
+   "hash": "f42cab60b6764e1c",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المحاكاة التفاعلية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Simulaciones interactivas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Simulations interactives",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Интерактивные симуляции",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "交互式模拟",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

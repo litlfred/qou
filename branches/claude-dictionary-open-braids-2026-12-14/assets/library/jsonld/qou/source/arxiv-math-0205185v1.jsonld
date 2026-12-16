@@ -1,0 +1,73 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/arxiv-math-0205185v1",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "arxiv-math-0205185v1",
+  "contains": [
+    "library/arxiv-math-0205185v1/sections/page-001",
+    "library/arxiv-math-0205185v1/sections/page-002",
+    "library/arxiv-math-0205185v1/sections/page-003",
+    "library/arxiv-math-0205185v1/sections/page-004",
+    "library/arxiv-math-0205185v1/sections/page-005",
+    "library/arxiv-math-0205185v1/sections/page-006",
+    "library/arxiv-math-0205185v1/sections/page-007",
+    "library/arxiv-math-0205185v1/sections/page-008",
+    "library/arxiv-math-0205185v1/sections/page-009",
+    "library/arxiv-math-0205185v1/sections/page-010",
+    "library/arxiv-math-0205185v1/sections/page-011",
+    "library/arxiv-math-0205185v1/sections/page-012",
+    "library/arxiv-math-0205185v1/sections/page-013",
+    "library/arxiv-math-0205185v1/sections/page-014",
+    "library/arxiv-math-0205185v1/sections/page-015",
+    "library/arxiv-math-0205185v1/sections/page-016",
+    "library/arxiv-math-0205185v1/sections/page-017",
+    "library/arxiv-math-0205185v1/sections/page-018",
+    "library/arxiv-math-0205185v1/sections/page-019",
+    "library/arxiv-math-0205185v1/sections/page-020"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "arXiv:math/0205185v1 [math.QA] 16 May 2002 — We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan\n\n**arXiv:math/0205185v1 [math.QA] 16 May 2002**\n\n*VALERIO TOLEDANO LAREDO*\n\n20 pp, 20 sections.\n\n**Abstract.** We review the Kohno–Drinfeld theorem and a conjectural analogue relating quantum Weyl groups to the monodromy of a ﬂat connection ∇C on the Cartan subalgebra of a complex, semi-simple Lie algebra g with poles on the root hyperplanes and values in any g-module V . We sketch our proof of this conjecture when g = sln and when g is arbitrary and V is a vector, spin or adjoint representation. We also es- tablish a precise link between the connection ∇C and Cherednik’s gener- alisation of the Knizhnik–Zamolodchikov connection to ﬁnite reﬂection groups.\n\n**Outline.** Page 1; Page 2; Page 3; Page 4; Page 5; Page 6; Page 7; Page 8; Page 9; Page 10; Page 11; Page 12; Page 13; Page 14; Page 15; Page 16; Page 17; Page 18\n\n**Extracted claims (proposals, not verified).**\n- Theorem 4.1: For any choice of weights kα ∈C satisfying kwα = kα,\n- Theorem 5.1: For any h ∈C, the Casimir connection\n- Theorem 6.2: The elements S1, . . . , Sr\n- Theorem 7.1: The monodromy representation of the KZ\n- Theorem 8.1: The monodromy conjecture holds for the following\n- Theorem 8.3: The monodromy conjecture holds for all representa-",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-12-01"
+    }
+  ],
+  "inSubgraph": "https://litlfred.github.io/qou/directory/library",
+  "license": "http://arxiv.org/licenses/assumed-1991-2003/",
+  "licenceRecord": {
+    "status": "stated",
+    "id": "http://arxiv.org/licenses/assumed-1991-2003/",
+    "basis": "arXiv abstract page (https://export.arxiv.org/abs/math/0205185v1), license link, read 2026-12-01. PDF fetched from https://export.arxiv.org/pdf/math/0205185v1 for ingestion and not committed anywhere (owner ruling 2026-11-25 \"pdfs stay in qou-private, derived KG is fair use\"); it is re-fetchable by its arXiv id.",
+    "written_by": "F12e ingest (session_01EucfRqbTahMRmJVKhaFcEe)"
+  },
+  "meta": {
+    "doc_id": "arxiv-math-0205185v1",
+    "title_source": "slug",
+    "source_file": "math-0205185v1.pdf",
+    "source_sha256": "6cd59a6b0e542ac158a2a2e4980b98ff043ad56bb84936105164711f2d9dc52b",
+    "pages": 20,
+    "arxiv": {
+      "id": "math/0205185",
+      "version": "1",
+      "primary_class": null,
+      "stamp_date": "16 May 2002"
+    },
+    "doi": null,
+    "document_class": "math",
+    "extractor_validated": true,
+    "disposition": "proposals only — promote via document-intake Stage 4; nothing here is folio content and nothing here creates Lean"
+  }
+}

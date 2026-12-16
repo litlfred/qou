@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-b1je",
+  "dcterms:title": "EPIC: P≠NP-in-QOU — conditional reframing + chip gaps to paper standard",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-24T16:00:13Z",
+  "dcterms:modified": "2026-11-22T21:58:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../b9cj/",
+    "dcterms:identifier": "b9cj",
+    "dcterms:title": "Open conjectures (formal mathematics)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-b1je--epic-pnp-in-qou-conditional-reframing-chip-gaps-to.md"
+  },
+  "dcterms:description": "P≠NP-in-QOU program. Owner directive: state everything CONDITIONAL on the QOU\n(\"Given a QOU, then P≠NP-in-QOU\"), never bare P≠NP; chip gaps to paper standard;\nslowly, honestly.\n\nDONE (verified sorry-free via lean-direct, restored oleans):\n- qou-9yv4: WenzlSchurElement capstone — substrate_avoids_tl_locus /\n  substrate_not_tl_degenerate: TL walls X=Q^{-N}>0 disjoint from substrate X≤0.\n- qou-ytmz: CONDITIONAL reframing of the carrier. New opaque PNeqNPInQOU:Prop\n  (QOU-scoped, NOT general P/NP). chiResidual=-6 + chiResidual_ne_zero (derived\n  non-vanishing, sorry-free). class QouPNeqNp(residual):Prop now carries the\n  FAITHFULNESS implication (was degenerate — only \"∃ nonzero real\"). Theorem\n  qou_implies_p_neq_np [QouPNeqNp r] (hr:r≠0) : PNeqNPInQOU = \"given a QOU, P≠NP\n  in that QOU\". Sole sorry confined to instance's `faithful`. .md headline\n  reframed. (PR #4141.)\n\nREMAINING = two NAMED external gaps, both honest WALLS (scope-(a): \"blocked on\nX\", not \"impossible\"). Not quick sorry-free chips; do NOT fabricate to close:\n- qou-aja6 (faithfulness leg, res≠0⇒P≠NP-in-QOU): needs a counting→decision\n  transfer no known result supplies (#P-hardness of one invariant ⇏ P≠NP). This\n  IS the conjecture. Wall = complexity theory (no P/NP in Mathlib).\n- qou-5hul (Wenzl stage 2): genericity⇒semisimple = Hecke radical / Schur-element\n  theory absent from Mathlib. Wall = Mathlib gap (keystone epic 08a2 territory).\n- qou-qua1 (unify WenzlCriterion vs SchurElementCriterion): the bridge between\n  the two cited forms IS the Geck-Pfeiffer/Wenzl semisimplicity equivalence —\n  same Mathlib gap as 5hul. Chippable only after 5hul infra lands.\nChippable kernel is now exhausted; further progress needs one of the two walls.\n\n\n\n## Reorganisation 2026-10-04\n\nNow the epic for P2.PNP under UMBRELLA: open conjectures (formal mathematics only).\n\n## Claim reset 2026-11-15\n\nWas in-progress with no bean update since October 2026. Reset to todo by the owner-approved bean triage (same rule as the 2026-10-04 reset). Nothing in the work was judged. Re-claim it if you pick it up.\n\n## 2026-11-22T21:58:00Z: applicability review — APPLIES\n\nOwner instruction 2026-11-22 (\"reviewed for applicability ... critical analysis\"). Checked against docs/coordination/owner-rulings.md on origin/main, git log since the bean's last update, and the state of every PR it cites. Epic; children open, no retired premise."
+}

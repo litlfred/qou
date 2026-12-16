@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-5o1v",
+  "dcterms:title": "Constructive 2: mass valued in Q(q); norm and log only at comparison",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-27T14:50:12Z",
+  "dcterms:modified": "2026-11-27T23:53:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dk7p/",
+    "dcterms:identifier": "qou-dk7p",
+    "dcterms:title": "Analytic / transcendental stratification"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-5o1v--constructive-2-mass-valued-in-qq-norm-and-log-only.md"
+  },
+  "dcterms:description": "Doc item 2. def:mass-identity uses a norm; binding uses B = alpha ln tr_M (qou-2pnv). Options 2.1 value in Q(q) (recommended); 2.2 algebraic order on Q(q); 2.3 keep. Awaiting owner pick.\n\n## 2026-11-27T23:59Z — owner picked 2.1 (15:18Z); implemented in PR #9840\n- def:mass-identity, rem:mass-identity-exists, prop:mass-identity-unique (+proof) restated in R; no norm.\n- Lean: BraidKnotOctonion/MassClassRingHom.lean `map_massClass` (braid-class mass natural under ring homs); QOU/Transcendental/MassTheory/MassComparison.lean (comparedMass |φ m|, comparedBinding −α log|φ b|, log product→sum). Sibling frobeniusMass/scalarMass removed.\n- Proton ring mass already on main (QOU/Core/MassInRing.lean).\n- Remaining: migrate other mass-theory binding prose block by block. Close when #9840 merges.\n\n## 2026-11-27T23:57Z — completed\n#9840 and #9845 merged. 9 binding blocks state the ring element and read −α log|φ(·)| as comparison. Left by design: volume/dilog/Bloch–Wigner logs (transcendental) and prop:tower-binding-energy (analytic continuation of Φ_q, not a ring element)."
+}

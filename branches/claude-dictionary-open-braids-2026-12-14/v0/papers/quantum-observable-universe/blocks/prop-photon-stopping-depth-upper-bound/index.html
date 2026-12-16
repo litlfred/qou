@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:photon-stopping-depth-upper-bound</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photon-stopping-depth-upper-bound",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photon-stopping-depth-upper-bound",
+  "kind": "proposition",
+  "title": "The staircase upper bound $L(n) \\le \\lfloor n^2/4 \\rfloor$ on the photon stopping depth",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds",
+    "papers/quantum-observable-universe/blocks/def-photon"
+  ],
+  "cites": [
+    "references/jones1987"
+  ],
+  "tags": [
+    "photon",
+    "hecke-algebra",
+    "filtration",
+    "sliding-photon"
+  ],
+  "leanRef": "qou:QOU.PhotonStoppingDepth.photonSpace_pow_eq_top",
+  "text": "photon-stopping-depth-upper-bound.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-photon-stopping-depth-upper-bound/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:photon-stopping-depth-upper-bound</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-photon-stopping-depth-upper-bound</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:photon-stopping-depth-upper-bound">en/quantum-observable-universe/#prop:photon-stopping-depth-upper-bound</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.3.71</span> <strong>The staircase upper bound <code class="language-math math-inline">L(n) \le \lfloor n^2/4 \rfloor</code> on the photon stopping depth.</strong> <em>Let <code class="language-math math-inline">n \ge 1</code>, let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">q \in R</code> a unit. In the Iwahori–Hecke algebra <code class="language-math math-inline">H_n(q)</code> over <code class="language-math math-inline">R</code>, let <code class="language-math math-inline">F_1</code> be the <code class="language-math math-inline">R</code>-span of <code class="language-math math-inline">1</code>, the generators <code class="language-math math-inline">\sigma_i</code> and the vertices <code class="language-math math-inline">\sigma_i\sigma_{i+1}^{-1}</code>, the terms of the sliding <a href="../../../../../en/quantum-observable-universe/#def:photon">photons</a>. Then</em></p>
+<pre><code class="language-math math-display">  F_1^{\lfloor n^2/4 \rfloor} \;=\; H_n(q),</code></pre>
+<p><em>so the photon stopping depth of <a href="../../../../../en/quantum-observable-universe/#prop:photon-filtration-depth-bounds">the bounds proposition</a> satisfies <code class="language-math math-inline">L(n) \le \lfloor n^2/4 \rfloor</code>.</em></p>
+<p><strong>Proof.</strong> The proof has one idea. A vertex is almost an increasing pair of crossings, and the correction is a single crossing, which is itself a photon term. In the skein normalisation <code class="language-math math-inline">\sigma^2 = (q-q^{-1})\sigma + 1</code> the inverse is <code class="language-math math-inline">\sigma_{i+1}^{-1} = \sigma_{i+1} - (q-q^{-1})</code>, so</p>
+<pre><code class="language-math math-display">  \sigma_i\sigma_{i+1} \;=\; \sigma_i\sigma_{i+1}^{-1} + (q-q^{-1})\,\sigma_i \;\in\; F_1 .</code></pre>
+<p>Rescaling the generators by units changes no span, so the same holds in every normalisation.</p>
+<p>So two adjacent crossings taken in increasing order cost one photon, not two. An increasing run <code class="language-math math-inline">\sigma_k\sigma_{k+1}\cdots\sigma_{k+r-1}</code> splits into <code class="language-math math-inline">\lfloor r/2\rfloor</code> such pairs and at most one single <code class="language-math math-inline">\sigma</code>, so it lies in <code class="language-math math-inline">F_1^{\lceil r/2\rceil}</code>. This is an exact identity, not an identity up to shorter terms.</p>
+<p>It remains to write every element of <code class="language-math math-inline">H_n(q)</code> with increasing runs. Jones's normal form <span class="cite" data-keys="jones1987">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1987/">Jones 1987</a>]</span> does this, read in the reversed index. Relabel the generators as <code class="language-math math-inline">s_i = \sigma_{n-2-i}</code>. The <code class="language-math math-inline">s_i</code> satisfy the same quadratic, braid and far-commutation relations, so the normal form for the <code class="language-math math-inline">s_i</code> holds: <code class="language-math math-inline">H_n(q)</code> is spanned by products <code class="language-math math-inline">D_0 D_1 \cdots D_{n-2}</code>, where <code class="language-math math-inline">D_\ell = s_\ell s_{\ell-1}\cdots s_j</code> is a descending run at level <code class="language-math math-inline">\ell</code> of length at most <code class="language-math math-inline">\ell+1</code> (possibly empty). In the original generators each <code class="language-math math-inline">D_\ell</code> is an increasing run of the same length. So each spanning word lies in <code class="language-math math-inline">F_1^{c}</code> with</p>
+<pre><code class="language-math math-display">  c \;=\; \sum_{\ell=0}^{n-2} \Bigl\lceil \tfrac{\ell+1}{2} \Bigr\rceil \;=\; \sum_{r=1}^{n-1}\Bigl\lceil \tfrac{r}{2}\Bigr\rceil \;=\; \Bigl\lfloor \tfrac{n^2}{4} \Bigr\rfloor ,</code></pre>
+<p>where the last equality is the staircase count: the terms pair up as <code class="language-math math-inline">1, 1, 2, 2, 3, 3, \dots</code>. Because <code class="language-math math-inline">1 \in F_1</code>, the powers increase, <code class="language-math math-inline">F_1^{a} \subseteq F_1^{b}</code> for <code class="language-math math-inline">a \le b</code>, so shorter runs fit in the same power. <code class="language-math math-inline">F_1^{\lfloor n^2/4\rfloor}</code> is a submodule that contains a spanning set, so it is all of <code class="language-math math-inline">H_n(q)</code>. <code class="language-math math-inline">\square</code></p>
+<p>The argument uses no field, no basis theorem and no condition on <code class="language-math math-inline">q</code> beyond invertibility. Spanning by the normal-form words is all it needs. The lower bound of <a href="../../../../../en/quantum-observable-universe/#prop:photon-filtration-depth-bounds">the bounds proposition</a> is <code class="language-math math-inline">\lceil n(n-1)/4\rceil</code>, so <a href="../../../../../en/quantum-observable-universe/#conj:photon-stopping-depth">the stopping-depth conjecture</a> is now the statement that no smaller power fills <code class="language-math math-inline">H_n(q)</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photon-stopping-depth-upper-bound.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:photon-stopping-depth-upper-bound</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The staircase upper bound $L(n) \le \lfloor n^2/4 \rfloor$ on the photon stopping depth</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-photon-filtration-depth-bounds</li><li>papers/quantum-observable-universe/blocks/def-photon</li></ul></dd>
+<dt>cites</dt><dd>references/jones1987</dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>hecke-algebra</li><li>filtration</li><li>sliding-photon</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PhotonStoppingDepth.photonSpace_pow_eq_top</dd>
+<dt>text</dt><dd>photon-stopping-depth-upper-bound.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

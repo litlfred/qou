@@ -1,0 +1,21 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-reeb-pn-magnitude-criticality",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:reeb-pn-magnitude-criticality",
+  "kind": "proof",
+  "title": "Proof of the deformed exchange criticality of the pn-bond magnitude",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-reeb-pn-magnitude-criticality"
+  ],
+  "text": "reeb-pn-magnitude-criticality-proof.md",
+  "provenance": "authored"
+}

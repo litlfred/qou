@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-wucl",
+  "dcterms:title": "Cross-check 2209.06973v1.pdf at computations/habiro_borromean_colored_jones.py",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-08T23:36:50Z",
+  "dcterms:modified": "2026-10-04T15:18:20Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mukd/",
+    "dcterms:identifier": "qou-mukd",
+    "dcterms:title": "Cross-check queue (P5.CITE)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-wucl--cross-check-220906973v1pdf-at-computationshabiro-b.md"
+  },
+  "dcterms:description": "Evaluate the arc-graph state-sum on (sigma_1 sigma_2^{-1})^3 and compare against the corpus's Borromean colored-Jones coefficients. This is a verification of an existing witness, not an adoption of an external number; a disagreement would be the finding.\n\n**From the source**\n- Sec. 9 (3-braid words), building on Thm 6.2 and Thm 7.1 — For a 3-braid word the crossing permutation sigma and the jump map tau of the arc-graph state-sum are determined explicitly from the braid word by a finite case analysis, making the colored-Jones state-sum directly evaluable for any 3-braid closure.\n  Use here: An independent second method for the colored Jones of exactly the corpus's canonical braid class, usable as a cross-check on the Borromean colored-Jones producers rather than as a new input.\n\nSource: `library/arxiv-2209.06973v1/2209.06973v1.pdf` — no `references.ts` entry yet\nRelevance: **supporting** — agent assessment, not yet adjudicated.\n\nRaised by `local/paper-relevance-triage`; the ledger row is in `content/bib-qa-verifications.json`.\n\nSTALE LINE 2026-08-21 (bean qou-kqbk, PR #5384). The body above says 'no `references.ts` entry yet'. There is one:\n\n  library/arxiv-2209.06973v1/  ->  [arxiv-2209.06973v1]\n  On the geometry of two state models for the colored Jones polynomial\n\nThe library registration backlog is drained to zero. NOT closing this bean — the entry existing is necessary for the task in the title and not sufficient. Use [arxiv-2209.06973v1] as the citation key when you do it."
+}

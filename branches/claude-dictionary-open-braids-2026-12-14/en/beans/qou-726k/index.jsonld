@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-726k",
+  "dcterms:title": "Checkpoint 4: Frobenius-Hopf Aether + Kelvin/Tait/Einstein Sweep & Chapter 1 Axioms",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-19T12:46:12Z",
+  "dcterms:modified": "2026-11-19T12:46:12Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-726k--checkpoint-4-frobenius-hopf-aether-kelvintaiteinst.md"
+  },
+  "dcterms:description": "Completed Frobenius-Hopf aether & Kelvin/Tait/Einstein historical & categorical motivation sweep across `quantum-universes/` (`frobenius-hopf-substrate`, `quantum-universe-axiom-motivation`, `axiom-independence`, `quantum-universe-intro`, `outro-quantum-universes`) with new bibliography entries (`thomson1867.json`, `tait1877.json`, `einstein1920.json`) and `0` reading-order / fourth-wall audit failures."
+}

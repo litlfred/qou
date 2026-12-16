@@ -1,0 +1,496 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "notation",
+ "hashes": {
+  "ar": "c1d879677d03a9b2",
+  "es": "d31ba190b1d4a69d",
+  "fr": "faacb9ffb2440c86",
+  "ru": "1815cbea2d03cb06",
+  "zh": "4c94bdaefba0c651"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of geometric, information-theoretic, and homological notions",
+   "hash": "19cda189761d9648",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المفاهيم الهندسية والمعلوماتية والهومولوجية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de nociones geométricas, de teoría de la información y homológicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des notions géométriques, informationnelles et homologiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий геометрических, теоретико-информационных и гомологических понятий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "几何、信息论与同调概念术语表",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of monoidal, rigid, and enriched categorical notions",
+   "hash": "9b204e1fbcc582c7",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المفاهيم الفئوية الأحادية الشكل والصلبة والمُغناة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de nociones categóricas monoidales, rígidas y enriquecidas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des notions catégoriques monoïdales, rigides et enrichies",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий моноидальных, жёстких и обогащённых категорных понятий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "幺半、刚性与充实范畴概念术语表",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: categories and homological algebra",
+   "hash": "26dab8fa75584f50",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: الفئات والجبر الهومولوجي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: categorías y álgebra homológica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : catégories et algèbre homologique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: категории и гомологическая алгебра",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：范畴与同调代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: combinatorics and number theory",
+   "hash": "226c539839d39bba",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: التوافقيات ونظرية الأعداد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: combinatoria y teoría de números",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : combinatoire et théorie des nombres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: комбинаторика и теория чисел",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：组合数学与数论",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: groups, monoids and actions",
+   "hash": "424677b8610bf840",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: الزمر والمونويدات والأفعال",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: grupos, monoides y acciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : groupes, monoïdes et actions",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: группы, моноиды и действия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：群、幺半群与作用",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: linear algebra and representations",
+   "hash": "b1afcccebd467b24",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: الجبر الخطي والتمثيلات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: álgebra lineal y representaciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : algèbre linéaire et représentations",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: линейная алгебра и представления",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：线性代数与表示",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: polynomials, series and algebras",
+   "hash": "904e19ede294e0ac",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: كثيرات الحدود والمتسلسلات والجبريات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: polinomios, series y álgebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : polynômes, séries et algèbres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: многочлены, ряды и алгебры",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：多项式、级数与代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: rings, ideals and valuations",
+   "hash": "72db46d783a5c511",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: الحلقات والمثاليات والتقييمات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: anillos, ideales y valuaciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : anneaux, idéaux et valuations",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: кольца, идеалы и нормирования",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：环、理想与赋值",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Glossary of standard terms: topology, geometry, probability and knots",
+   "hash": "9842f8966b3769d9",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسرد المصطلحات القياسية: الطوبولوجيا والهندسة والاحتمالات والعقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Glosario de términos estándar: topología, geometría, probabilidad y nudos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Glossaire des termes usuels : topologie, géométrie, probabilités et nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глоссарий стандартных терминов: топология, геометрия, вероятность и узлы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准术语表：拓扑、几何、概率与纽结",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Index of definitions, theorems, and per-volume notation indices",
+   "hash": "d3e42b5883e68030",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فهرس التعريفات والمبرهنات وفهارس الرموز لكل مجلد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Índice de definiciones, teoremas e índices de notación por volumen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Index des définitions, théorèmes et index des notations par volume",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Указатель определений, теорем и указатели обозначений по томам",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "定义、定理索引及分卷记号索引",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notation Register, Categorical Glossary, and Index of Definitions",
+   "hash": "209bbcedfb18c216",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سجل الرموز، والمسرد الفئوي، وفهرس التعريفات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Registro de notación, glosario categórico e índice de definiciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Registre des notations, glossaire catégorique et index des définitions",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реестр обозначений, категорный глоссарий и указатель определений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "记号登记册、范畴术语表与定义索引",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Symbol register and key collision avoidances",
+   "hash": "489a74a0e4b85c76",
+   "sources": [
+    "folio/quantum-observable-universe/notation/notation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سجل الرموز وأهم ما يُتجنَّب من تصادماتها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Registro de símbolos y colisiones clave evitadas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Registre des symboles et principales collisions évitées",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реестр символов и устранение основных коллизий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "符号登记册与主要冲突规避",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-sgx8",
+  "dcterms:title": "Extend the Otsuka spin-isospin tensor monopole (#13335) from A <= 56 to heavy closures Z = 64, N = 82 and N = 126",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-10T15:00:00Z",
+  "dcterms:modified": "2026-12-10T15:00:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-10v9/",
+    "dcterms:identifier": "qou-10v9",
+    "dcterms:title": "Compute & accuracy"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-sgx8--extend-the-otsuka-spin-isospin-tensor-monopole-133.md"
+  },
+  "dcterms:description": "Opened 2026-12-10 by the accuracy-headline rewire thread (branch `claude/accuracy-headline-rewire-2026-12-10`) from the owner's 2026-12-09 discussion (\"anything outstaning on accuract? Q_alpha bad still\") and the 2026-12-10 instruction to analyse that discussion and pick up the work. Tracking only: no thread is working this yet. Zero-fit rule applies (NO FITTING, EXCEPT CAL-1/2/3; pre-register arms; `selected = \"none\"`).\n\n**Gap.** prop:otsuka-monopole-tensor-iron-peak (#13335) closed the A = 17..56 iron peak (56Fe -3.48 % -> +0.27 %) but is not applied to the 1h11/2(p) - 1h9/2(n) / 2f7/2(n) spin-orbit partner attraction across the rare-earth alpha island (148Sm, 152Gd, 154Dy) or at N = 126. There Q_alpha ~ 2.2 MeV turns a ~350 keV subshell-gap error into ~16 %.\n\n**Done when.** The same zero-fit monopole law (no new constant) is evaluated on the heavy subshell pairs and re-scored as an ablation arm on 1,051 Q_alpha and 2,548 B."
+}

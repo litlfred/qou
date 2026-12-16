@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-tx4q",
+  "dcterms:title": "Gap 4 Backup (Option 4B): Purely algebraic O_q(SU(2)) Haar entanglement first law across N_Sigma braided boundary strands",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-11-24T01:19:58Z",
+  "dcterms:modified": "2026-11-24T08:06:21Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-tx4q--gap-4-backup-option-4b-purely-algebraic-o-qsu2-haa.md"
+  },
+  "dcterms:description": "Owner selected Option 4B as backup behind Option 4A for a_0: test discrete Woronowicz Haar modular entanglement entropy vs Casimir area.\n\nActivated into ws2-bridge-hecke (Worker 48) to complete Option 4B discrete O_q(SU(2)) Haar modular entanglement first law alongside completed Option 4A (dc9894be61b).\n\nCompleted on origin/claude/gap4b-oqsu2-haar-entanglement-first-law-20261123 (34443a1cfa0): OqSU2HaarModularEntanglement.lean (793 lines, 0 sorry) + 80-dps 5/5 witness proving exact Blanco-Casini-Hung-Myers first law, UV-regulated real-q_0 magnetic edge ceiling 2.56876, and confirming across all 21 discrete Casimir area candidates (min miss -30.90%) that 1/4 = (2*pi)/(8*pi) strictly requires Option 4A's Fefferman 4D Lorentzian bridge (dc9894be61b)."
+}

@@ -1,0 +1,416 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-standard-model",
+ "hashes": {
+  "ar": "211505c0a0d0e33e",
+  "es": "61b207fa3f0545a7",
+  "fr": "c06338d54d7d167f",
+  "ru": "6eb13d0f6a7293b6",
+  "zh": "b9b16ae01b63bb22"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger",
+   "hash": "cb1df26083ab5604",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "واجهة النموذج المعياري، وشذوذات المعايرة، ودفتر الوسطاء الـ 26",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Interfaz con el Modelo Estándar, anomalías de gauge y registro de los 26 parámetros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Interface avec le Modèle standard, anomalies de jauge et registre des 26 paramètres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сопряжение со Стандартной моделью, калибровочные аномалии и реестр 26 параметров",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准模型接口、规范反常与 26 参数总账",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Scope and categorical gauge symmetry",
+   "hash": "a0e29a01d50f763f",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النطاق والتناظر المعياري الفئوي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Alcance y simetría de gauge categórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Portée et symétrie de jauge catégorique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Рамки и категорная калибровочная симметрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范围与范畴规范对称性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke realization and hypercharge invariant",
+   "hash": "3b65f4fe0ccdc6e0",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحقيق هيكه ولا متغير الشحنة الفائقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realización de Hecke e invariante de hipercarga",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réalisation de Hecke et invariant d'hypercharge",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Реализация Гекке и инвариант гиперзаряда",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "赫克实现与超荷不变量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean truncation, Fermi sign channel, and five-strand Bring count",
+   "hash": "32f32dcaa70ab545",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البتر الأرخميدي، وقناة إشارة فيرمي، وعدّ برينغ خماسي الخيوط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Truncamiento arquimediano, canal de signo de Fermi y recuento de Bring de cinco hebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Troncature archimédienne, canal de signe de Fermi et décompte de Bring à cinq brins",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедово усечение, знаковый канал Ферми и пятинитевой подсчёт на поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德截断、Fermi 符号通道与五股 Bring 计数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hypercharge Witt glue, Bring elliptic quotients, and Pendleton--Ross heavy-quark focusing",
+   "hash": "87ae02d915a4c40d",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لصق فيت للشحنة الفائقة، وخوارج القسمة الإهليلجية لبرينغ، وتبئير بندلتون–روس للكواركات الثقيلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pegado de Witt de hipercarga, cocientes elípticos de Bring y focalización de quarks pesados de Pendleton--Ross",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Recollement de Witt de l'hypercharge, quotients elliptiques de Bring et focalisation des quarks lourds de Pendleton–Ross",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гиперзарядовая склейка Витта, эллиптические факторы Бринга и фокусировка тяжёлых кварков Пендлтона--Росса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "超荷 Witt 粘合、Bring 椭圆商与 Pendleton–Ross 重夸克聚焦",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Chirality--hypercharge alignment, Bring-$A_4$ Type-I seesaw PMNS mixing, and $A_5$ orbital gates",
+   "hash": "37d3e701559b599d",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "محاذاة الكيرالية–الشحنة الفائقة، ومزج PMNS لآلية الأرجوحة من النمط الأول لبرينغ-$A_4$، والبوابات المدارية لـ $A_5$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Alineamiento quiralidad--hipercarga, mezcla PMNS de balancín de tipo I en Bring-$A_4$ y compuertas orbitales $A_5$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Alignement chiralité–hypercharge, mélange PMNS à bascule de type I sur Bring–$A_4$ et portes orbitales $A_5$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Согласование киральности и гиперзаряда, PMNS-смешивание качелей типа I на поверхности Бринга с симметрией $A_4$ и орбитальные затворы $A_5$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "手征–超荷对齐、Bring-$A_4$ I 型跷跷板 PMNS 混合与 $A_5$ 轨道门",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The 26 parameters of the Standard Model: fermion masses and skew-Cayley CKM mixing",
+   "hash": "c8332c51dfb7b45d",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسطاء النموذج المعياري الـ 26: كتل الفرميونات ومزج CKM المتخالف لكايلي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los 26 parámetros del Modelo Estándar: masas fermiónicas y mezcla CKM de Cayley antisimétrica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les 26 paramètres du Modèle standard : masses des fermions et mélange CKM de Cayley gauche",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "26 параметров Стандартной модели: массы фермионов и косокэлиево CKM-смешивание",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标准模型的 26 个参数：费米子质量与斜 Cayley CKM 混合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Electroweak gauge couplings, Left--Right chiral thresholds, and one-loop running",
+   "hash": "4dd067dd7680e8e1",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اقترانات المعايرة الكهروضعيفة، والعتبات الكيرالية اليسرى–اليمنى، والجريان أحادي الحلقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Acoplamientos de gauge electrodébiles, umbrales quirales izquierda--derecha y evolución a un lazo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Couplages de jauge électrofaibles, seuils chiraux gauche–droite et évolution à une boucle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Электрослабые калибровочные константы связи, лево--правые киральные пороги и однопетлевой бег",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电弱规范耦合、左–右手征阈值与单圈跑动",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Strong-CP skew-Cayley factorization, Weinberg-operator neutrinos, and Plancherel Higgs lock",
+   "hash": "e1c12d606b9148c4",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفكيك المتخالف لكايلي لخرق CP القوي، ونيوترينوات مؤثر فاينبرغ، وقفل بلانشيريل لهيغز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de Cayley antisimétrica de CP fuerte, neutrinos del operador de Weinberg y bloqueo de Higgs de Plancherel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation de Cayley gauche de CP fort, neutrinos de l'opérateur de Weinberg et verrouillage de Plancherel du Higgs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Косокэлиева факторизация сильного CP-нарушения, нейтрино оператора Вайнберга и планшерелевская фиксация массы Хиггса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "强 CP 斜 Cayley 分解、Weinberg 算子中微子与 Plancherel Higgs 锁定",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Results surface, gating objects, and open problems",
+   "hash": "ab7422855b390da3",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-standard-model/appendix-standard-model.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سطح النتائج، وكائنات البوّابات، والمسائل المفتوحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Superficie de resultados, objetos de control y problemas abiertos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Surface des résultats, objets de contrôle et problèmes ouverts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поверхность результатов, шлюзовые объекты и открытые проблемы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "结果面、关卡对象与未决问题",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

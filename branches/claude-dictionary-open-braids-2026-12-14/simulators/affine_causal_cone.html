@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal cone of the f_q iteration</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* def:information-speed-of-light: each f_q step advances the Reeb phase by ħ_q = 1 − q⁻¹ and couples
+   neighbouring fibres at weight q⁻¹, so c_q = q⁻¹/ħ_q = 1/(q − 1). The cone |x| ≤ c_q · t in the
+   (fibre, Reeb time) chart, with t counted in ticks. Every value here is an exact rational. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--acc:var(--qf-accent);--fill:var(--qf-fill-a)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--acc:#7da2e0;--fill:#1d2a3d}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:820px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl input[type=text]{font:inherit;width:10em;padding:4px 6px;min-height:36px}
+.ctl button{font:inherit;padding:6px 12px;min-height:40px;min-width:44px;cursor:pointer}
+#fig{width:100%;max-width:1000px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/affine_causal_cone.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1 data-qou-chrome>Causal cone of the <i>f<sub>q</sub></i> iteration</h1>
+<p class="sub" data-qou-chrome>Each step of <i>f<sub>q</sub></i> advances the Reeb phase by ħ<sub><i>q</i></sub> = 1 − <i>q</i>⁻¹ and couples neighbouring fibres at weight <i>q</i>⁻¹, so information spreads <i>c<sub>q</sub></i> = <i>q</i>⁻¹/ħ<sub><i>q</i></sub> = 1/(<i>q</i> − 1) fibres per tick.
+The cone widens as <i>q</i> → 1⁺ (heat death) and narrows as <i>q</i> → ∞ (Big Bang). Every <i>q</i> here is illustrative.</p>
+<div class="ctl" data-qou-chrome>
+  <label>q values <input id="qs" type="text" value="3/2, 2, 3" aria-label="q values greater than 1"></label>
+  <button id="go" type="button">Draw</button>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const { Q } = QouExact;
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { qs: (P.qs || "3/2,2,3").split(",").map((s) => Q.parse(s)), xr: parseInt(P.fibres || "8", 10), T: parseInt(P.ticks || "6", 10) };
+
+function exact(q) {
+  if (q.cmp(1) <= 0) throw new RangeError(`q = ${q} must be > 1`);
+  const qi = q.inv(), hb = new Q(1).sub(qi), c = qi.div(hb);
+  if (!c.eq(new Q(1).div(q.sub(1)))) throw new Error("c_q != 1/(q-1)");
+  return { qi, hb, c };
+}
+/** Fibres x with |x| ≤ c·t, exact (|x| as a rational compared with c·t). */
+function reach(c, t, xr) { const out = []; for (let x = -xr; x <= xr; x++) if (new Q(Math.abs(x)).cmp(c.mul(t)) <= 0) out.push(x); return out; }
+
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+
+let data = null;
+function draw() {
+  const svg = document.getElementById("fig");
+  [...svg.querySelectorAll(":scope > :not(title)")].forEach((n) => n.remove());
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), ACC = css("--acc"), FILL = css("--fill");
+  const n = st.qs.length, W = 300, H0 = 300, s = 15, xr = st.xr, T = st.T;
+  const width = W * n, height = H0;
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  el("rect", { width, height, fill: css("--bg") }, svg);
+  data = { fibres: xr, ticks: T, panels: [] };
+  st.qs.forEach((q, i) => {
+    const ex = exact(q), c = ex.c.toNumber();
+    const cx = W * i + W / 2, base = 176;
+    const X = (x) => cx + s * x, Y = (t) => base - s * 3 * t / 2 * (6 / T);
+    const g = el("g", { "data-q": q.toString() }, svg);
+    // cone region, clipped to the lattice box
+    const top = T, lx = Math.min(xr, c * top);
+    el("polygon", { points: [[X(0), Y(0)], [X(-lx), Y(lx / c)], [X(-lx), Y(top)], [X(lx), Y(top)], [X(lx), Y(lx / c)]].map((p) => p.map(fmt).join(",")).join(" "), fill: FILL, stroke: "none" }, g);
+    el("line", { x1: X(0), y1: Y(0), x2: fmt(X(-lx)), y2: fmt(Y(lx / c)), stroke: ACC, "stroke-width": 1.8 }, g);
+    el("line", { x1: X(0), y1: Y(0), x2: fmt(X(lx)), y2: fmt(Y(lx / c)), stroke: ACC, "stroke-width": 1.8 }, g);
+    const counts = [];
+    for (let t = 0; t <= T; t++) {
+      const r = reach(ex.c, t, xr); counts.push(r.length);
+      for (let x = -xr; x <= xr; x++) el("circle", { cx: fmt(X(x)), cy: fmt(Y(t)), r: r.includes(x) ? 2.6 : 1.6, fill: r.includes(x) ? ACC : GHOST }, g);
+    }
+    el("line", { x1: X(-xr) - 6, y1: Y(0) + 10, x2: X(xr) + 6, y2: Y(0) + 10, stroke: DIM, "stroke-width": 0.8 }, g);
+    el("text", { x: X(xr) + 6, y: Y(0) + 24, "font-size": 10, "text-anchor": "end", class: "dim" }, g, "fibre x");
+    el("text", { x: X(-xr) - 6, y: Y(T) - 12, "font-size": 10, class: "dim" }, g, `↑ tick t (Reeb phase t ħ)`);
+    el("text", { x: cx, y: 216, "font-size": 13, "text-anchor": "middle" }, g).innerHTML = `<tspan font-style="italic">q</tspan> = ${q.label()}`;
+    el("text", { x: cx, y: 234, "font-size": 11, "text-anchor": "middle", class: "dim" }, g).innerHTML =
+      `ħ<tspan font-size="8" dy="2">q</tspan><tspan dy="-2"> = ${ex.hb.label()}, coupling q⁻¹ = ${ex.qi.label()}</tspan>`;
+    el("text", { x: cx, y: 252, "font-size": 12, "text-anchor": "middle" }, g).innerHTML = `<tspan font-style="italic">c<tspan font-size="9" dy="2">q</tspan></tspan><tspan dy="-2"> = 1/(q − 1) = ${ex.c.label()}</tspan>`;
+    data.panels.push({ q: q.toString(), hbar: ex.hb.toString(), coupling: ex.qi.toString(), c: ex.c.toString(), reachedPerTick: counts });
+  });
+  // q-direction (owner ruling 2026-11-28): q → 1⁺ heat death, q → ∞ Big Bang.
+  const y = H0 - 14, ax = el("g", {}, svg);
+  el("line", { x1: 40, y1: y, x2: width - 40, y2: y, stroke: DIM, "stroke-width": 1 }, ax);
+  el("polygon", { points: `${width - 40},${y} ${width - 48},${y - 4} ${width - 48},${y + 4}`, fill: DIM }, ax);
+  el("text", { x: 40, y: y - 6, "font-size": 10, class: "dim" }, ax, "q → 1⁺: heat death, c → ∞");
+  el("text", { x: width - 40, y: y - 6, "font-size": 10, "text-anchor": "end", class: "dim" }, ax, "q → ∞: Big Bang, c → 0");
+  el("text", { x: width / 2, y: y - 6, "font-size": 10, "text-anchor": "middle", class: "dim" }, ax, "increasing q (illustrative values)");
+  document.getElementById("fig-alt").textContent = "Lattice of fibres against ticks for q = " + st.qs.map(String).join(", ") +
+    ". The fibres reachable after t ticks form a cone of slope c_q = 1/(q − 1): " + data.panels.map((p) => p.c).join(", ") + " fibres per tick.";
+}
+document.getElementById("qs").value = st.qs.map(String).join(", ");
+document.getElementById("go").addEventListener("click", () => { st.qs = document.getElementById("qs").value.split(",").map((s) => Q.parse(s)); draw(); });
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:affine-causal-cone", title: "Causal cone of the f_q iteration", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt rationals, lib/qou-exact.js)",
+    empiricalInputs: false,
+    uses: ["def:information-speed-of-light", "ex:q-connection"],
+    mirrors: ["computations/figures/affine_causal_cone/affine_causal_cone.py"],
+    getParams: () => ({ qs: st.qs.map(String).join(","), fibres: st.xr, ticks: st.T }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

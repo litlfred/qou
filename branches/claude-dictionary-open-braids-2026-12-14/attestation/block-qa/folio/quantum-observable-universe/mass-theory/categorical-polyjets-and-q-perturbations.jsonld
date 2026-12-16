@@ -1,0 +1,22 @@
+{
+  "@context": "https://litlfred.github.io/qou/qou.context.jsonld",
+  "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.jsonld",
+  "partOf": "https://litlfred.github.io/qou/qou.jsonld",
+  "staging": {
+    "branch": "claude/dictionary-open-braids-2026-12-14",
+    "sha": "1962b07385430b53ec501a20d720283f35659941",
+    "pr": "claude/dictionary-open-braids-2026-12-14",
+    "run": "49857252504"
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations (folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/categorical-polyjets-and-q-perturbations.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    }
+  ]
+}

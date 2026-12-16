@@ -1,0 +1,3216 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "mass-theory",
+ "hashes": {
+  "ar": "526c702b77ae43b8",
+  "es": "bff9a24e3dd22f6a",
+  "fr": "b5603726d5dc30c3",
+  "ru": "35a4100aa176da3a",
+  "zh": "aec73fb6617d8d2d"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Mass Analysis",
+   "hash": "b7d3e596e8d1c666",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحليل الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Análisis de masas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Analyse des masses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Анализ масс",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量分析",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Transfer Matrix and Topological Mass",
+   "hash": "5ed2b39fbd950b4b",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مصفوفة النقل والكتلة الطوبولوجية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Matriz de transferencia y masa topológica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Matrice de transfert et masse topologique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Трансфер-матрица и топологическая масса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "转移矩阵与拓扑质量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke Mass Normal Form and the Three-Calibration Wedderburn Count",
+   "hash": "bbb21305a647ac31",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغة الطبيعية لكتلة هيكه وعدّ ويدربيرن ذو المعايرات الثلاث",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Forma normal de masa de Hecke y el recuento de Wedderburn de tres calibraciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Forme normale de masse de Hecke et décompte de Wedderburn à trois calibrations",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нормальная форма массы в алгебре Гекке и трёхкалибровочный подсчёт Веддербёрна",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hecke 质量范式与三标定 Wedderburn 计数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-Trace Normalization, Staircase Hooks, and Error Amplification",
+   "hash": "64eeea9ae33a4a43",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تطبيع أثر ماركوف، وخطاطيف السلّم، وتضخيم الخطأ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Normalización de la traza de Markov, ganchos en escalera y amplificación de errores",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Normalisation de la trace de Markov, équerres en escalier et amplification d'erreur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нормировка следа Маркова, лестничные крюки и усиление погрешности",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 迹归一化、阶梯钩与误差放大",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula",
+   "hash": "e08a8483fe6c2d86",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفكيك الطاقة وفق زوجية الشريط وصيغة الكتلة ذات اللامتغيرات الثلاثة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Descomposición energética por paridad barra y la fórmula de masa de tres invariantes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Décomposition de l'énergie suivant la parité barre et formule de masse à trois invariants",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Разложение энергии по бар-чётности и трёхинвариантная формула массы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "杠宇称能量分解与三不变量质量公式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Chirality Vanishing, Hoefsmit Seminormal Form, and Light-Isotope Branching",
+   "hash": "cfdddcf277e7365d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انعدام اليدوانية، وصيغة هوفسميت شبه الناظمية، وتفرّع النظائر الخفيفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Anulación de la quiralidad, forma seminormal de Hoefsmit y ramificación de isótopos ligeros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Annulation de la chiralité, forme semi-normale de Hoefsmit et branchement des isotopes légers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обращение киральности в нуль, полунормальная форма Хуфсмита и ветвление лёгких изотопов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "手征性消失、Hoefsmit 半正规形与轻同位素分支",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Transfer-Matrix Factorization, Photon Vertices, and Drinfeld–Kohno Flatness",
+   "hash": "4c8c90c4ff2d1077",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفكيك مصفوفة النقل، ورؤوس الفوتون، وتسطّح درينفلد–كونو",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de la matriz de transferencia, vértices de fotón y planitud de Drinfeld–Kohno",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation par matrices de transfert, sommets de photon et platitude de Drinfeld–Kohno",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Факторизация трансфер-матрицы, фотонные вершины и плоскостность Дринфельда–Коно",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "转移矩阵分解、光子顶点与 Drinfeld–Kohno 平坦性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Transfer-Matrix Identities, Ground-State Multisets, and Skein Linking",
+   "hash": "1e8c402592c79ff0",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "متطابقات مصفوفة النقل، والمجموعات المتعددة للحالة الأرضية، وربط الخصل",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Identidades de la matriz de transferencia, multiconjuntos del estado fundamental y enlazamiento de madejas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Identités de matrices de transfert, multi-ensembles de l'état fondamental et enlacement d'écheveau",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тождества трансфер-матриц, мультимножества основного состояния и скейн-зацепление",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "转移矩阵恒等式、基态多重集与绞接环绕",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial",
+   "hash": "37b964014e8c592a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طوبولوجيا النوكليون البورومية وكثيرة حدود انشطار النكهة في الأثير",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Topología borromea del nucleón y el polinomio del éter de desdoblamiento de sabor",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Topologie borroméenne des nucléons et polynôme d'éther de scission des saveurs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Борромеева топология нуклонов и эфирный многочлен ароматового расщепления",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Borromean 核子拓扑与以太味劈裂多项式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace",
+   "hash": "338abf8ecf94eb7d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثنوية غرام–فروبينيوس، والتمام الطيفي، والأثر البورومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dualidad de Gram de Frobenius, completitud espectral y la traza borromea",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dualité de Gram–Frobenius, complétude spectrale et trace borroméenne",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Двойственность Фробениуса–Грама, спектральная полнота и борромеев след",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Frobenius Gram 对偶、谱完备性与 Borromean 迹",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical",
+   "hash": "ac29f7c46e850d0d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أوزان فينزل ذات الصيغة المغلقة وجذر الأثر لتمبرلي–ليب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pesos de Wenzl en forma cerrada y el radical de traza de Temperley–Lieb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Poids de Wenzl en forme close et radical de trace de Temperley–Lieb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Замкнутые формулы для весов Венцля и радикал следа Темперли–Либа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "闭式 Wenzl 权与 Temperley–Lieb 迹根基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov–Gram Star Positivity and the Connes Kernel Obstruction",
+   "hash": "01d2ec1431477b1f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إيجابية النجمة لماركوف–غرام وعائق نواة كون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Positividad estrella de Markov–Gram y la obstrucción del núcleo de Connes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Positivité étoile de Markov–Gram et obstruction du noyau de Connes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Звёздная положительность Маркова–Грама и препятствие ядра Конна",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov–Gram 星正性与 Connes 核阻碍",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Exceptional Divisor, Reeb Bundle, and Vertex Operators",
+   "hash": "998e1662c1ded83d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القاسم الاستثنائي، وحزمة ريب، ومؤثرات الرؤوس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Divisor excepcional, fibrado de Reeb y operadores de vértice",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Diviseur exceptionnel, fibré de Reeb et opérateurs de vertex",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Исключительный дивизор, расслоение Риба и вершинные операторы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "例外除子、里布丛与顶点算子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Vertex Factorisation and the Markov Trace",
+   "hash": "e442ef88e6bc3c39",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحليل الرؤوس وأثر ماركوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de vértices y la traza de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation aux sommets et trace de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вершинная факторизация и след Маркова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "顶点分解与马尔可夫迹",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Vertex Factorisation and Feynman Amplitude Identifications",
+   "hash": "e93bd6d52a757d71",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تحليل الرؤوس ومطابقات سعات فاينمان",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de vértices e identificaciones con amplitudes de Feynman",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation aux sommets et identifications aux amplitudes de Feynman",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вершинная факторизация и отождествления с фейнмановскими амплитудами",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "顶点分解与费曼振幅的认同",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank",
+   "hash": "39fcba68e4bc0471",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفافات الشريط، وترشيح العمق الخلوي، ورتبة انحناء هيكه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Involuciones barra, filtración celular por profundidad y rango de curvatura de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Involutions barre, filtration de profondeur cellulaire et rang de courbure de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бар-инволюции, фильтрация по клеточной глубине и ранг кривизны Гекке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "杠对合、胞腔深度滤过与 Hecke 曲率秩",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-Indexed Bi-Filtration and the Adelic Base Ring",
+   "hash": "32ea2d8965c0a67d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الترشيح الثنائي المفهرس بالعقد وحلقة الأساس الأديلية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Bifiltración indizada por nudos y el anillo base adélico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bifiltration indexée par les nœuds et anneau de base adélique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Индексированная узлами бифильтрация и аделическое базовое кольцо",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "纽结标引双滤过与阿代尔基环",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hoefsmit Convergence and the $z$-Habiro Completion",
+   "hash": "1ad2c9834cb27df8",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقارب هوفسميت وإتمام هابيرو $z$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Convergencia de Hoefsmit y la compleción de $z$-Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Convergence de Hoefsmit et complétion de $z$-Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сходимость Хуфсмита и $z$-пополнение Хабиро",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hoefsmit 收敛与 $z$-叶广完备化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Per-Partition Brane-Tower Convergence",
+   "hash": "9e13211bd4230820",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقارب برج الأغشية لكل تجزئة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Convergencia de la torre de branas por partición",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Convergence de la tour de branes partition par partition",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сходимость башни бран по разбиениям",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "逐分拆的膜塔收敛",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Gröbner–Shirshov Axiomatic Backing",
+   "hash": "9ac4e5fd2d616639",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "السند المسلّماتي لغروبنر–شيرشوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Respaldo axiomático de Gröbner–Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Assise axiomatique de Gröbner–Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Аксиоматическое обоснование по Грёбнеру–Ширшову",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "格罗布纳–希尔绍夫公理支撑",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection",
+   "hash": "d4cfa1c286c44be7",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هيمنة ويدربيرن ثنائية الصفوف وانتقاء فروبينيوس بأثر ماركوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dominancia de Wedderburn de dos filas y selección de Frobenius por traza de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dominance de Wedderburn à deux lignes et sélection de Frobenius par la trace de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Двухстрочное доминирование Веддербёрна и фробениусов отбор следа Маркова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双行 Wedderburn 主导性与 Markov 迹 Frobenius 选择",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Minimum-Frobenius-Norm Collapse and the Bring Resolvent",
+   "hash": "21b2858cce938594",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انهيار معيار فروبينيوس الأصغري ومحلِّل برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Colapso de norma de Frobenius mínima y la resolvente de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Effondrement à norme de Frobenius minimale et résolvante de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Схлопывание к минимальной норме Фробениуса и резольвента Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "最小 Frobenius 范数坍缩与 Bring 预解式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence",
+   "hash": "0b3a33b402a71c72",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ترشيح الارتباط برتبة النفث وعلاقة التراجع الفوق-متسامية لفروق-$q$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Filtración de ligadura por orden de jet y recurrencia hipertrascendente en $q$-diferencias",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Filtration de liaison par l'ordre des jets et récurrence hypertranscendante aux $q$-différences",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрация связи по порядку струй и гипертрансцендентная $q$-разностная рекуррентность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流阶结合滤过与超超越 $q$-差分递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth",
+   "hash": "a883ec9cb151a534",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدّ الذيل الدويري المحوري والنموّ الشمولي لبرج الأغشية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Frontera de la cola ciclotómica clave y crecimiento extensivo de la torre de branas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bord de queue cyclotomique clé de voûte et croissance extensive de la tour de branes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Замковая круговая хвостовая граница и экстенсивный рост башни бран",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拱顶石分圆尾边界与广延膜塔增长",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Linear-Chain Bond Multiplicity and Palindromic Content Closure",
+   "hash": "8c2eabe1628f1e9e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تعدّدية الروابط للسلاسل الخطية وإغلاق المحتوى المتناظر قرائياً",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Multiplicidad de enlace en cadenas lineales y cierre palindrómico del contenido",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Multiplicité de liaison des chaînes linéaires et clôture palindromique des contenus",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Кратность связей линейной цепочки и палиндромное замыкание содержания",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "线性链键重数与回文内容闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods",
+   "hash": "b2271a63c453e068",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إطالة نواة فروق-$q$ وأدوار $\\mathfrak{sl}_2$ المحفوظة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Prolongación del núcleo en $q$-diferencias y períodos de $\\mathfrak{sl}_2$ conservados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prolongement du noyau aux $q$-différences et périodes conservées de $\\mathfrak{sl}_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Продолжение $q$-разностного ядра и сохраняющиеся $\\mathfrak{sl}_2$-периоды",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$q$-差分核延拓与守恒 $\\mathfrak{sl}_2$ 周期",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether Cohomology and Three-Parameter Hodge Moduli",
+   "hash": "d4d9e47065eb092e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كوهومولوجيا الأثير وفضاءات معلمات هودج ثلاثية الوسطاء",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cohomología del éter y módulos de Hodge de tres parámetros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cohomologie de l'éther et modules de Hodge à trois paramètres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Когомологии эфира и трёхпараметрические модули Ходжа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太上同调与三参数 Hodge 模空间",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$",
+   "hash": "f47d8bf393f3c788",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "سلّم دقة الحجم العقدي: $\\operatorname{Re}(\\mathfrak{V})$ و$\\operatorname{Im}(\\mathfrak{V})$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Escalera de precisión del volumen complejo: $\\operatorname{Re}(\\mathfrak{V})$ y $\\operatorname{Im}(\\mathfrak{V})$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Échelle de précision du volume complexe : $\\operatorname{Re}(\\mathfrak{V})$ et $\\operatorname{Im}(\\mathfrak{V})$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Лестница точности комплексного объёма: $\\operatorname{Re}(\\mathfrak{V})$ и $\\operatorname{Im}(\\mathfrak{V})$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "复体积精度阶梯：$\\operatorname{Re}(\\mathfrak{V})$ 与 $\\operatorname{Im}(\\mathfrak{V})$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion",
+   "hash": "b509476c77e598fb",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التوافقيات الطورية، وتلاشي الظل الكلاسيكي، والتراجع الهولونومي بـ $q$ للمتتالية $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Armónicos toroidales, anulación de la sombra clásica y recursión $q$-holonómica de $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Harmoniques toroïdales, annulation de l'ombre classique et récurrence $q$-holonome des $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тороидальные гармоники, обращение в нуль классической тени и $q$-голономная рекурсия для $c_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "环面调和函数、经典影子消没与 $q$-全纯 $c_k$ 递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness",
+   "hash": "9e09a41af5a31315",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تجاور دوال بيسل-$q$ لجاكسون ووحدانية الثنائي النمطي $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Contigüidad $q$-Bessel de Jackson y unicidad del doble modular $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Contiguïté des fonctions $q$-Bessel de Jackson et unicité de $\\Phi_b$ pour le double modulaire",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Смежность $q$-функций Бесселя Джексона и единственность модулярного дубля $\\Phi_b$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Jackson $q$-Bessel 邻接关系与模双 $\\Phi_b$ 唯一性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bar-Even Kernel Invariance, Shadow Gates, and Magnitude Screens",
+   "hash": "78725c09cf4a385d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثبات النواة زوجية الشريط، وبوابات الظل، ومصافي المقدار",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia del núcleo par bajo barra, compuertas de sombra y cribas de magnitud",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance du noyau pair sous l'involution barre, portes d'ombre et cribles de grandeur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Инвариантность бар-чётного ядра, теневые затворы и амплитудные экраны",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "杠偶核不变性、影子门与量级筛选",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm",
+   "hash": "fae12d61ab984996",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر البلّورة لكاشيوارا–جونز واللوغاريتم الثنائي الكمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puente cristalino de Kashiwara–Jones y el dilogaritmo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pont cristallin de Kashiwara–Jones et dilogarithme quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Кристаллический мост Кашивары–Джонса и квантовый дилогарифм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "柏原–琼斯晶体桥与量子双对数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectral Sequence, Chirality, and Confinement Normal-Form Structure",
+   "hash": "825bd54d5a6e2fe5",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المتتالية الطيفية، واليدوانية، وبنية الصيغة الناظمية للحبس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Sucesión espectral, quiralidad y estructura de la forma normal de confinamiento",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Suite spectrale, chiralité et structure en forme normale du confinement",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральная последовательность, киральность и структура нормальной формы конфайнмента",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱序列、手征性与禁闭正规形结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Confinement Normal-Form Forcing and the Per-Nucleon Shift",
+   "hash": "a0482adbbf0113b4",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرض الصيغة الناظمية للحبس والإزاحة لكل نوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Forzamiento de la forma normal de confinamiento y el desplazamiento por nucleón",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Forçage de la forme normale de confinement et décalage par nucléon",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вынуждение нормальной формы конфайнмента и сдвиг на нуклон",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "禁闭正规形强制与每核子偏移",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Plancherel Measure Boundedness and Spectral-Sequence Collapse",
+   "hash": "3a5339eb7943d977",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "محدودية قياس بلانشيريل وانهيار المتتالية الطيفية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Acotación de la medida de Plancherel y colapso de la sucesión espectral",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bornitude de la mesure de Plancherel et dégénérescence de la suite spectrale",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ограниченность меры Планшереля и вырождение спектральной последовательности",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Plancherel 测度有界性与谱序列坍缩",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection",
+   "hash": "ed10a17a47d0df26",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طبقات هوخشيلد $E_\\infty$، ويدوية الأشرطة، وانتقاء الحصر بالبرمجة الخطية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estratos $E_\\infty$ de Hochschild, quiralidad de cinta y selección del confinamiento por programación lineal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Strates $E_\\infty$ de Hochschild, chiralité en ruban et sélection LP de confinement",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$E_\\infty$-страты Хохшильда, ленточная киральность и ЛП-отбор конфайнмента",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hochschild $E_\\infty$ 层、带手征性与禁闭 LP 选择",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume",
+   "hash": "6ffc2cd9bc74f646",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التحقيق الأرخميدي ($\\tau_{\\mathrm{arch}}$) والحجم الزائدي لكاشاييف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realización arquimediana ($\\tau_{\\mathrm{arch}}$) y volumen hiperbólico de Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réalisation archimédienne ($\\tau_{\\mathrm{arch}}$) et volume hyperbolique de Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедова реализация ($\\tau_{\\mathrm{arch}}$) и гиперболический объём Кашаева",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德实现（$\\tau_{\\mathrm{arch}}$）与卡沙耶夫双曲体积",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses",
+   "hash": "804bf3cf3270b752",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تفكيك الأدوار عبر $\\tau_{\\mathrm{arch}}$ والشواهد المطبَّقة بالعمق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factorización de períodos a través de $\\tau_{\\mathrm{arch}}$ y testigos estratificados por profundidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Factorisation des périodes par $\\tau_{\\mathrm{arch}}$ et témoins stratifiés en profondeur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Факторизация периодов через $\\tau_{\\mathrm{arch}}$ и стратифицированные по глубине свидетели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "经由 $\\tau_{\\mathrm{arch}}$ 的周期分解与深度分层见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities",
+   "hash": "ba25dbe09c479e43",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نِسَب مواضع برج ماركوف، ولوغاريتمات أثر جاكسون، ومتطابقات روته الثنائية الجانب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes de ranura en la torre de Markov, logaritmos de trazas de Jackson e identidades de Rothe bilaterales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rapports de créneaux de la tour de Markov, logarithmes de trace de Jackson et identités de Rothe bilatérales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слотовые отношения башни Маркова, логарифмы следа Джексона и двусторонние тождества Роте",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 塔槽位比、Jackson 迹对数与双边 Rothe 恒等式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Framed Colour-Tower Invariance and $K_0$-Valued Mass States",
+   "hash": "78240e09377c5bdd",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثبات برج اللون المؤطَّر وحالات الكتلة ذات القيم في $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia de la torre de color enmarcada y estados de masa con valores en $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance de la tour de couleurs encadrée et états de masse à valeurs dans $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Оснащённая инвариантность цветовой башни и состояния массы со значениями в $K_0$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "标架色塔不变性与 $K_0$-值质量态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity",
+   "hash": "559bda19884bd71b",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لصق رباعيات الوجوه المثالية، وحقول الشكل، وتقعّر ريفين",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pegado de tetraedros ideales, cuerpos de formas y concavidad de Rivin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Recollement de tétraèdres idéaux, corps de modules de forme et concavité de Rivin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Склейка идеальных тетраэдров, поля форм и вогнутость по Ривину",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "理想四面体粘合、形状域与 Rivin 凹性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Ideal Law of Sines, Figure-Eight Triangulation, and the $5_2$ Saddle Collision",
+   "hash": "342a08ee376d6b04",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قانون الجيوب المثالي، وتثليث عقدة الرقم ثمانية، وتصادم السرج للعقدة $5_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ley de los senos ideal, triangulación del nudo en forma de ocho y la colisión de silla de $5_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Loi des sinus idéale, triangulation du nœud en huit et collision de cols du nœud $5_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Идеальная теорема синусов, триангуляция узла «восьмёрка» и столкновение сёдел для узла $5_2$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "理想正弦定理、八字结三角剖分与 $5_2$ 鞍点碰撞",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets",
+   "hash": "5e21eb5eec2570ff",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "متطابقات روجرز–آبل خماسية الحدود، ورواسب تكامل الحالة، والنفثات المتعددة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Identidades de cinco términos de Rogers–Abel, residuos de integrales de estados y poli-jets",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Identités à cinq termes de Rogers–Abel, résidus d'intégrales d'états et poly-jets",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пятичленные тождества Роджерса–Абеля, вычеты интеграла состояний и полиструи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Rogers–Abel 五项恒等式、态积分留数与多重喷流",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent",
+   "hash": "1f0ca95b56d432a2",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حجم متمّم ريب، والنشر المدرَّج بالتقاطع، والنزول إلى المركز المصاحب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Volumen del complemento de Reeb, desarrollo graduado por cruces y descenso al cocentro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Volume du complémentaire de Reeb, développement gradué par les croisements et descente au cocentre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Объём дополнения Риба, градуированное по пересечениям разложение и спуск на коцентр",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Reeb 补体积、交叉分次展开与余中心下降",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals",
+   "hash": "a6da933212d67192",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حدود الذيل لبرج النفث، وتبادل الأزواج المقتفاة، والبواقي المنتظمة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cotas de cola de la torre de jets, conmutación de pares trazados y residuos uniformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Bornes de queue de la tour de jets, commutation en trace des paires et résidus uniformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Хвостовые оценки башни струй, коммутирование прослеженных пар и равномерные остатки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流塔尾界、迹对交换与一致残差",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion",
+   "hash": "ccb0e1e05f2e1cc7",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شبكة الالتفاف المفهرسة بالعقد وعكس فورييه غير الإبدالي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Rejilla de convolución indizada por nudos e inversión de Fourier no conmutativa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Grille de convolution indexée par les nœuds et inversion de Fourier non commutative",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Индексированная узлами решётка свёртки и некоммутативное обращение Фурье",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "纽结标引卷积网格与非交换 Fourier 反演",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure",
+   "hash": "6478bdffba4286d2",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إزاحات الفوتون لبييري، ونهايات ثنائي اللوغاريتم، وإغلاق بلوخ البورومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Desplazamientos fotónicos de Pieri, límites dilogarítmicos y cierre de Bloch borromeo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Décalages de photons de Pieri, limites dilogarithmiques et clôture de Bloch borroméenne",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фотонные сдвиги Пьери, дилогарифмические пределы и борромеево замыкание Блоха",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Pieri 光子位移、双对数极限与 Borromean Bloch 闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Markov-Trace Ratio Resummation and Recursive Ascent",
+   "hash": "224c4954498e799a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعادة جمع نِسَب أثر ماركوف والصعود العودي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resumación de cocientes de trazas de Markov y ascenso recursivo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Resommation des rapports de traces de Markov et montée récursive",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пересуммирование отношений следов Маркова и рекурсивный подъём",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Markov 迹比值重求和与递归上升",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity",
+   "hash": "a50c41e54d3a4fcf",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أوزان ألياف كويدي، وبرج كتل اللبتونات، وزوجية دونالدسون–توماس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Pesos de fibra de Koide, la torre de masas leptónicas y paridad de Donaldson–Thomas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Poids de fibre de Koide, tour de masse des leptons et parité de Donaldson–Thomas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слоевые веса Коидэ, башня масс лептонов и чётность Дональдсона–Томаса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Koide 纤维权、轻子质量塔与 Donaldson–Thomas 宇称",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums",
+   "hash": "8706af2c69df9315",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إيجابية الكتلة لشور–فايل ومجاميع الرواسب الدويرية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Positividad de masas de Schur–Weyl y sumas de residuos ciclotómicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Positivité de masse de Schur–Weyl et sommes de résidus cyclotomiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Положительность масс по Шуру–Вейлю и круговые суммы вычетов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Schur–Weyl 质量正性与分圆留数和",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits",
+   "hash": "c6839a201dcb5d85",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعادة جمع $\\varphi_q$، وبنية الأقطاب المُزالة، وانشطارات الرواسب المدرَّجة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resumación de $\\varphi_q$, estructura de polos despejados y descomposiciones graduadas de residuos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Resommation de $\\varphi_q$, structure des pôles effacés et scissions graduées de résidus",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Пересуммирование $\\varphi_q$, очищенная структура полюсов и градуированные расщепления вычетов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\varphi_q$ 重求和、清极点结构与分次留数分裂",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges",
+   "hash": "4b9115866955aa7e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تكافؤ هابيرو–الرواسب، والتفكيك البورومي من الرتبة $h^4$، وجسور بوخهامر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Equivalencia entre Habiro y residuos, factorización borromea en $h^4$ y puentes de Pochhammer",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Équivalence Habiro–résidus, factorisation borroméenne en $h^4$ et ponts de Pochhammer",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эквивалентность Хабиро и вычетов, борромеева $h^4$-факторизация и мосты Похгаммера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Habiro–留数等价、Borromean $h^4$ 分解与 Pochhammer 桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums",
+   "hash": "6caf33f6ab8c4112",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأجزاء التخيلية لثلاثي اللوغاريتم الدويري ومجاميع مدارات كلاوزن",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Partes imaginarias del trilogaritmo ciclotómico y sumas orbitales de Clausen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Parties imaginaires du trilogarithme cyclotomique et sommes d'orbites de Clausen",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мнимые части кругового трилогарифма и орбитальные суммы Клаузена",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分圆三对数虚部与 Clausen 轨道和",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis",
+   "hash": "c5aafecbb59e1659",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نسبية تايت لجونكيير وتركيب الأبعاد الدويرية لكلّ الأعماق",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Racionalidad de Tate–Jonquière y síntesis de dimensiones ciclotómicas a toda profundidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rationalité de Tate–Jonquière et synthèse des dimensions cyclotomiques en toute profondeur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тейтова рациональность Жонкьера и синтез круговых размерностей на всех глубинах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Jonquière Tate 有理性与全深度分圆维数综合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$",
+   "hash": "d9169ccea5d29f9e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مضاعفة الخيوط الدويرية وشاهد فيرلينده من المستوى الثاني عند $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Duplicación ciclotómica de hebras y el testigo de Verlinde de nivel dos en $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Doublement cyclotomique des brins et témoin de Verlinde de niveau deux en $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Круговое удвоение нитей и свидетель Верлинде уровня два в точке $\\zeta_8$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分圆股倍增与 $\\zeta_8$ 处的二阶 Verlinde 见证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures",
+   "hash": "9510f521bcfd3d07",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إعداد الارتباط في الأثير، وإدراج العقدة الثلاثية، والإغلاقات القانونية للسلاسل الطورية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Configuración de ligadura en el éter, inserción del trébol y cierres canónicos de cadenas tóricas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cadre de liaison dans l'éther, insertion du trèfle et fermetures canoniques de chaînes toriques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Постановка эфирной связи, вставка трилистника и канонические замыкания торических цепочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太结合设定、三叶结插入与典范环面链闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons",
+   "hash": "2ab795a2ce2e00f2",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عوامل العقد المرشَّحة بالنفث، واقتران فيغنر، ومقارنات كتل النظائر الخفيفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factores de nudo filtrados por jets, apareamiento de Wigner y comparaciones de masas de isótopos ligeros",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Facteurs de nœuds filtrés par les jets, appariement de Wigner et comparaisons de masses des isotopes légers",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрованные по струям узловые множители, спаривание Вигнера и сравнение масс лёгких изотопов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流滤过纽结因子、Wigner 配对与轻同位素质量比较",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Deformed Exchange Criticality, Wigner Factorials, and Frobenius LP-Dual Extraction",
+   "hash": "f140e2dfd5b9756e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حرجيّة التبادل المشوَّه، ومضاريب فيغنر، واستخراج ثنوي البرمجة الخطية لفروبينيوس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Criticidad de intercambio deformada, factoriales de Wigner y extracción del dual de programación lineal de Frobenius",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Criticité d'échange déformée, factorielles de Wigner et extraction du dual LP de Frobenius",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Деформированная обменная критичность, факториалы Вигнера и фробениусово извлечение двойственных переменных ЛП",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "形变交换临界性、Wigner 阶乘与 Frobenius LP 对偶提取",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Canonical Link Closures and Subset Cumulant Recursion",
+   "hash": "32491511f3ce60f1",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الإغلاقات القانونية للروابط والتراجع التراكمي للمجموعات الجزئية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cierres canónicos de enlaces y recursión de cumulantes por subconjuntos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fermetures canoniques d'entrelacs et récurrence des cumulants par sous-ensembles",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Канонические замыкания зацеплений и кумулянтная рекурсия по подмножествам",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "典范链环闭合与子集累积量递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "LP-Dual Invariance and Jucys–Murphy Central Elements",
+   "hash": "7ddba4baf607a6f6",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "لا تغيّر الثنوية في البرمجة الخطية والعناصر المركزية ليوتسيس–مورفي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia del dual de PL y elementos centrales de Jucys–Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance par dualité LP et éléments centraux de Jucys–Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "LP-двойственная инвариантность и центральные элементы Юциса–Мёрфи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "LP 对偶不变性与尤奇斯–墨菲中心元",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Plancherel Knot-Factor and Mass-Tower Closure",
+   "hash": "39af232d1b6a656f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عامل العقدة لبلانشريل وانغلاق برج الكتل",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Factor de nudo de Plancherel y clausura de la torre de masas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Facteur de nœud de Plancherel et clôture de la tour des masses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Узловой множитель Планшереля и замыкание башни масс",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "普朗歇尔纽结因子与质量塔闭合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $\\alpha_k$ Derivation Procedure",
+   "hash": "4743d3763cbd227f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إجراء اشتقاق $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El procedimiento de derivación de $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La procédure de dérivation des $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Процедура вывода $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\alpha_k$ 推导程序",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Joint-Tower SDP and Closed-Form Wenzl Weights",
+   "hash": "2c2a7c6ec3c8ae5a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "برنامج SDP للبرج المشترك وأوزان فنتسل ذات الصيغة المغلقة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "SDP de torre conjunta y pesos de Wenzl en forma cerrada",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "SDP à tour conjointe et poids de Wenzl en forme close",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "SDP совместной башни и веса Венцля в замкнутой форме",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "联合塔 SDP 与闭形式文茨尔权重",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Wenzl Bridge, Cyclotomic Factorisation, and Explicit $\\alpha_k$",
+   "hash": "e3515e225903527c",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر فنتسل، والتحليل الدائري، و$\\alpha_k$ الصريحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Puente de Wenzl, factorización ciclotómica y $\\alpha_k$ explícito",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pont de Wenzl, factorisation cyclotomique et $\\alpha_k$ explicites",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мост Венцля, круговая факторизация и явные $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "文茨尔桥、分圆分解与显式 $\\alpha_k$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Littlewood–Richardson Tensor Character Bridge",
+   "hash": "b29f2c6e9378f921",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جسر المميِّز الموتري لليتلوود–ريتشاردسون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El puente de caracteres tensoriales de Littlewood–Richardson",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le pont de Littlewood–Richardson entre caractères tensoriels",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мост Литтлвуда–Ричардсона для тензорных характеров",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "利特尔伍德–理查森张量特征标桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Pre-Archimedean Mass and Binding Derivation Synthesis",
+   "hash": "705d2e781176179d",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "توليف اشتقاق الكتلة والربط قبل الأرخميدي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Síntesis prearquimediana de la derivación de la masa y del enlace",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Synthèse préarchimédienne de la dérivation des masses et des liaisons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Синтез доархимедова вывода масс и энергии связи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "前阿基米德质量与结合推导综合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Parity Classification, Atomic Atlas, and Discrepancy Resolution",
+   "hash": "202123ffbedaf84a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تصنيف الزوجية، والأطلس الذري، وحلّ التباينات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Clasificación por paridad, atlas atómico y resolución de discrepancias",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Classification par parité, atlas atomique et résolution des écarts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Классификация по чётности, атомный атлас и устранение расхождений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "宇称分类、原子图集与偏差消解",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Partition-Sum Proton Residual and Pair-Graph Regimes",
+   "hash": "4ea65767de3c5d5f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "باقي البروتون وفق مجموع التجزئات وأنظمة رسم الأزواج",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El residuo protónico de la suma sobre particiones y los regímenes de grafos de pares",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le résidu du proton par somme sur les partitions et les régimes des graphes de paires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Протонная невязка суммы по разбиениям и режимы парных графов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "分拆和质子残差与对图区间",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality",
+   "hash": "59b1e6a39ef75ff9",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "صيغة الكتلة سداسية الحدود، واللفّ النظائري البلوري، وثنوية الضديد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fórmula de masa de seis términos, isoespín cristalino y dualidad de antípoda",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Formule de masse à six termes, isospin cristallin et dualité de l'antipode",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Шестичленная формула массы, кристаллический изоспин и антиподная двойственность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "六项质量公式、晶体同位旋与对极对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Physical Spectrum: Hadron Masses, Binding ($\\operatorname{Re}\\mathfrak{V}$), and Decay ($\\operatorname{Im}\\mathfrak{V}$)",
+   "hash": "bab3f575dacc53e9",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الطيف الفيزيائي: كتل الهادرونات، والربط ($\\operatorname{Re}\\mathfrak{V}$)، والاضمحلال ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Espectro físico: masas hadrónicas, enlace ($\\operatorname{Re}\\mathfrak{V}$) y desintegración ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Spectre physique : masses des hadrons, liaison ($\\operatorname{Re}\\mathfrak{V}$) et désintégration ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физический спектр: массы адронов, связь ($\\operatorname{Re}\\mathfrak{V}$) и распад ($\\operatorname{Im}\\mathfrak{V}$)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理谱：强子质量、结合（$\\operatorname{Re}\\mathfrak{V}$）与衰变（$\\operatorname{Im}\\mathfrak{V}$）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector",
+   "hash": "6278bcf2d09ff91a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نِسَب الميزونات لهيكه–سايفرت ورابط الميون–الإلكترون لآرتين $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes mesónicos de Hecke–Seifert y el conector muon–electrón en $B_3$ de Artin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Rapports mésoniques de Hecke–Seifert et connecteur muon–électron dans le groupe d'Artin $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мезонные отношения Гекке–Зейферта и мюон–электронная связка Артина в $B_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hecke–Seifert 介子比与 Artin $B_3$ μ 子–电子连接子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas",
+   "hash": "ffd88f7b493064a5",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ارتباط برج الأغشية ثلاثي القنوات وأطلس الكتلة للنطاق $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ligadura de tres canales en la torre de branas y el atlas de masas para $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Liaison à trois canaux de la tour de branes et atlas des masses pour $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Трёхканальная связь башни бран и атлас масс для $Z = 1$–$20$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "三通道膜塔结合与 $Z = 1$–$20$ 质量图谱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Open Problems: Mass-Tower Structure and Crystal Basis",
+   "hash": "1dc1a18e2c165e26",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مسائل مفتوحة: بنية برج الكتل وقاعدة البلّورة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Problemas abiertos: estructura de la torre de masas y base cristalina",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Problèmes ouverts : structure de la tour des masses et base cristalline",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Открытые проблемы: структура башни масс и кристаллический базис",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "未决问题：质量塔结构与晶体基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les matrices de transfert: Complements on Mass Traces",
+   "hash": "d7bb42bdf6cea561",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les matrices de transfert: متممات حول آثار الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les matrices de transfert: Complementos sobre trazas de masa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les matrices de transfert",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les matrices de transfert: Дополнения о следах массы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les matrices de transfert: 关于质量迹的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring",
+   "hash": "f04125b7339efcdb",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'anneau de Habiro: متممات حول حلقة هابيرو",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'anneau de Habiro: Complementos sobre el anillo de Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'anneau de Habiro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'anneau de Habiro: Дополнения о кольце Хабиро",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'anneau de Habiro: 关于 Habiro 环的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms",
+   "hash": "d83bddf9e8c7f4a0",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les pièces du dilogarithme: متممات حول ثنائيات اللوغاريتم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les pièces du dilogarithme: Complementos sobre dilogaritmos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les pièces du dilogarithme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les pièces du dilogarithme: Дополнения о дилогарифмах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les pièces du dilogarithme: 关于双对数的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la filtration de Vassiliev: Complements on Mass Towers",
+   "hash": "1359152f0789f3ae",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la filtration de Vassiliev: متممات حول أبراج الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la filtration de Vassiliev: Complementos sobre torres de masa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la filtration de Vassiliev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la filtration de Vassiliev: Дополнения о башнях масс",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la filtration de Vassiliev: 关于质量塔的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals",
+   "hash": "6e575a3b126115e7",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: متممات حول ثنويات البرمجة الخطية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: Complementos sobre duales de programación lineal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les éléments de Jucys-Murphy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: Дополнения о двойственных задачах линейного программирования",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les éléments de Jucys-Murphy: 关于 LP 对偶的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds",
+   "hash": "01b182729cb53538",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la mesure de Plancherel: متممات حول الحدود الطيفية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la mesure de Plancherel: Complementos sobre cotas espectrales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la mesure de Plancherel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la mesure de Plancherel: Дополнения о спектральных оценках",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la mesure de Plancherel: 关于谱界的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les bases cristallines: Complements on Crystal Bases",
+   "hash": "fe91df1c8211823e",
+   "sources": [
+    "folio/quantum-observable-universe/mass-theory/mass-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les bases cristallines: متممات حول القواعد البلورية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les bases cristallines: Complementos sobre bases cristalinas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les bases cristallines",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les bases cristallines: Дополнения о кристаллических базисах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les bases cristallines: 关于晶体基的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A knot in the exceptional divisor</title>
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
+<script src="lib/qou-exact.js"></script>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<style>
+/* The three moments of sec:approach-to-exceptional-divisor: two vortex cores approach p on the
+   base M, the base pinches, and the cores become the strands of one braid whose closure sits
+   round S_p = P^1. The base is schematic (the paper defines no exact base metric). The braid is
+   sigma_0^n in B_2, n = 2 by default (the electron word, owner ruling 2026-12-13); its closure
+   invariants (components, writhe, linking number, Kauffman bracket, Jones polynomial) are exact
+   BigInt Laurent polynomials. Coordinates for drawing are floating point. */
+:root{--bg:#ffffff;--ink:var(--qf-ink);--dim:var(--qf-context);--ghost:var(--qf-ghost);--fa:var(--qf-fill-a);--s0:var(--qf-c1);--s1:var(--qf-c2)}
+:root[data-theme="dark"]{--bg:#12151a;--ink:#e6e8eb;--dim:#9aa0a8;--ghost:#3a3f46;--fa:#1d2a3d;--s0:#7da2e0;--s1:#f0a03a}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--qf-serif);padding:16px}
+h1{font-size:1.25rem;font-weight:normal;margin:0 0 4px}
+.sub{color:var(--dim);max-width:860px;line-height:1.45;margin:0 0 10px;font-size:.92rem}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:.9rem;margin:0 0 10px}
+.ctl button{font:inherit;padding:6px 12px;min-height:40px;min-width:56px;cursor:pointer}
+.ctl button[aria-pressed=true]{outline:2px solid var(--s0)}
+#fig{width:100%;max-width:1080px;height:auto;display:block}
+#fig text{font-family:var(--qf-serif);fill:var(--ink)}
+#fig .dim{fill:var(--dim)}
+</style>
+<link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../assets/js/navbar.js" defer></script><script src="../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../assets/css/navbar-row.css"><script src="../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root=".." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-2dtsu7qepqi","here":"/simulators/knot_exceptional_divisor.html"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1 data-qou-chrome>A knot in the exceptional divisor</h1>
+<p class="sub" data-qou-chrome>Two vortex cores approach a brane point <i>p</i> on the base <i>M</i>; the base pinches where <i>z</i> reaches a zero of the discriminant; blowing up replaces <i>p</i> by 𝒮<sub><i>p</i></sub> ≅ ℙ¹, and the two cores become the strands of one braid whose closure is a link round 𝒮<sub><i>p</i></sub>. The base is drawn schematically. The braid is σ₀<sup><i>n</i></sup> ∈ <i>B</i>₂; <i>n</i> = 2 is the electron word, whose closure is the Hopf link.</p>
+<div class="ctl" data-qou-chrome role="group" aria-label="braid exponent n">
+  <span>braid σ₀<sup><i>n</i></sup>, <i>n</i> =</span>
+  <button type="button" data-n="2">2</button><button type="button" data-n="3">3</button><button type="button" data-n="4">4</button><button type="button" data-n="5">5</button>
+</div>
+<svg id="fig" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fig-alt"><title id="fig-alt"></title></svg>
+<script>
+(function () {
+"use strict";
+const SVGNS = "http://www.w3.org/2000/svg";
+const P = (window.QouSim && QouSim.params) || {};
+const st = { n: Math.max(1, Math.min(9, parseInt(P.n || "2", 10) || 2)) };
+
+/* ---------- exact: Laurent polynomials in A with BigInt coefficients ---------- */
+const L = {
+  of: (pairs) => { const m = new Map(); for (const [e, c] of pairs) L.put(m, e, BigInt(c)); return m; },
+  put: (m, e, c) => { const v = (m.get(e) || 0n) + c; if (v === 0n) m.delete(e); else m.set(e, v); },
+  add: (a, b) => { const m = new Map(a); for (const [e, c] of b) L.put(m, e, c); return m; },
+  mul: (a, b) => { const m = new Map(); for (const [e1, c1] of a) for (const [e2, c2] of b) L.put(m, e1 + e2, c1 * c2); return m; },
+  str: (a, v = "A", div = 1) => {
+    const ts = [...a.entries()].sort((x, y) => y[0] - x[0]);
+    if (!ts.length) return "0";
+    return ts.map(([e, c], i) => {
+      const s = c < 0n ? "−" : i ? "+" : "", k = c < 0n ? -c : c;
+      const gg = (x, y) => (y ? gg(y, x % y) : Math.abs(x)), g0 = gg(e, div), ex = e % div === 0 ? String(e / div) : `${e / g0}/${div / g0}`;
+      const mon = e === 0 ? "" : ex === "1" ? v : `${v}^${ex}`;
+      return (i ? ` ${s} ` : s) + (k === 1n && mon ? "" : String(k)) + mon;
+    }).join("");
+  },
+  pairs: (a) => [...a.entries()].sort((x, y) => x[0] - y[0]).map(([e, c]) => [e, String(c)]),
+};
+function invariants(n) {
+  // Temperley-Lieb on 2 strands: sigma = A.1 + A^-1.e, e^2 = d.e, d = -A^2 - A^-2.
+  const d = L.of([[2, -1], [-2, -1]]), A = L.of([[1, 1]]), Ai = L.of([[-1, 1]]);
+  let a = L.of([[0, 1]]), b = new Map();
+  for (let i = 0; i < n; i++) { const na = L.mul(a, A), nb = L.add(L.add(L.mul(a, Ai), L.mul(b, A)), L.mul(L.mul(b, Ai), d)); a = na; b = nb; }
+  // Closure: tr(1) = d (two circles, one normalised away), tr(e) = 1.
+  const bracket = L.add(L.mul(a, d), b);
+  const writhe = n, comps = n % 2 === 0 ? 2 : 1;
+  // f = (-A^3)^(-w) <K>; Jones V(t) at A = t^(-1/4): exponent e of A -> -e/4 of t.
+  const f = L.mul(L.of([[-3 * writhe, n % 2 === 0 ? 1 : -1]]), bracket);
+  const jones = new Map([...f.entries()].map(([e, c]) => [-e, c])); // exponents in quarter-powers of t
+  return { n, permutation: n % 2 === 0 ? "identity" : "(0 1)", components: comps, writhe,
+    linkingNumber: comps === 2 ? n / 2 : null, bracket, f, jones };
+}
+
+/* ---------- drawing ---------- */
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(SVGNS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text !== undefined) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+const fmt = (x) => (Math.round(x * 100) / 100).toString();
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const poly = (ps) => ps.map(([x, y]) => `${fmt(x)},${fmt(y)}`).join(" ");
+let data = null;
+
+/** Draw 3D strand pieces with over/under by depth: [{pts:[[x,y,depth]...], col}] */
+function strands3d(g, pieces, BG, w = 3) {
+  // Short polyline chunks sorted by depth: a nearer chunk is drawn later, over a halo.
+  const chunks = [], K = 6;
+  pieces.forEach(({ pts, col }) => { for (let i = 0; i + 1 < pts.length; i += K) { const c = pts.slice(i, Math.min(pts.length, i + K + 1)); chunks.push({ c, z: c.reduce((s, q) => s + q[2], 0) / c.length, col }); } });
+  chunks.sort((s, t) => s.z - t.z);
+  chunks.forEach(({ c, col }) => {
+    const pts = c.map((q) => `${fmt(q[0])},${fmt(q[1])}`).join(" ");
+    el("polyline", { points: pts, fill: "none", stroke: BG, "stroke-width": w + 4, "stroke-linecap": "butt" }, g);
+    el("polyline", { points: pts, fill: "none", stroke: col, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  });
+}
+
+function draw() {
+  const inv = invariants(st.n), n = st.n;
+  const INK = css("--ink"), DIM = css("--dim"), GHOST = css("--ghost"), FA = css("--fa"), BG = css("--bg") || "#ffffff";
+  const COL = [css("--s0"), css("--s1")];
+  const width = 1080, height = 492;
+  const svg = document.getElementById("fig");
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  while (svg.lastChild && svg.lastChild.tagName !== "title") svg.removeChild(svg.lastChild);
+  el("defs", {}, svg).innerHTML = `<marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="10" markerHeight="10" markerUnits="userSpaceOnUse" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${INK}"/></marker>`;
+  const lab = (x, y, html, size = 13, anchor = "start", cls) => { const e = el("text", { x, y, "font-size": size, "text-anchor": anchor }, svg); if (cls) e.setAttribute("class", cls); e.innerHTML = html; return e; };
+  const I = (s) => `<tspan font-style="italic">${s}</tspan>`;
+  const Sp = `𝒮<tspan baseline-shift="sub" font-size="9" font-style="italic">p</tspan>`;
+
+  // Base sheet in perspective: plane coords (u, v) in [-1, 1]^2, height h (down = positive).
+  const sheet = (ox) => (u, v, h = 0) => [ox + 170 + u * 120 + v * 42, 330 - v * 46 + h];
+  const panelW = 360;
+  const titles = [`1  Approach on the base ${I("M")}`, `2  Pinch: ${I("z")} reaches a zero of Δ`, `3  The braid closes round ${Sp} ≅ ℙ¹`];
+  for (let k = 0; k < 3; k++) {
+    const ox = k * panelW, S = sheet(ox), g = el("g", {}, svg);
+    lab(ox + 20, 28, titles[k], 14);
+    const funnel = k === 1 ? (u, v) => 60 / (1 + (u * u + v * v) / 0.03) : () => 0;
+    // sheet fill and grid
+    const rim = [];
+    for (let i = 0; i <= 20; i++) rim.push(S(-1 + i / 10, -1)); for (let i = 0; i <= 20; i++) rim.push(S(1, -1 + i / 10));
+    for (let i = 0; i <= 20; i++) rim.push(S(1 - i / 10, 1)); for (let i = 0; i <= 20; i++) rim.push(S(-1, 1 - i / 10));
+    el("polygon", { points: poly(rim), fill: FA, stroke: DIM, "stroke-width": 0.8 }, g);
+    for (let j = -4; j <= 4; j++) {
+      const a = [], b = [];
+      for (let i = 0; i <= 80; i++) { const u = -1 + i / 40; a.push(S(u, j / 4, funnel(u, j / 4))); b.push(S(j / 4, u, funnel(j / 4, u))); }
+      el("polyline", { points: poly(a), fill: "none", stroke: GHOST, "stroke-width": 0.8 }, g);
+      el("polyline", { points: poly(b), fill: "none", stroke: GHOST, "stroke-width": 0.8 }, g);
+    }
+    const pp = S(0, 0, funnel(0, 0));
+    if (k === 0) {
+      // two cores approaching p along the sheet
+      const pieces = [0, 1].map((s) => {
+        const pts = [];
+        for (let i = 0; i <= 40; i++) { const u = -0.95 + (0.85 * i) / 40, v = (s ? -1 : 1) * 0.6 * Math.pow(Math.max(0, (-u - 0.06) / 0.89), 1.3); const [x, y] = S(u, v); pts.push([x, y, 0]); }
+        return { pts, col: COL[s] };
+      });
+      strands3d(g, pieces, FA);
+      pieces.forEach(({ pts, col }) => { const [a, b] = [pts[pts.length - 2], pts[pts.length - 1]]; el("line", { x1: fmt(a[0]), y1: fmt(a[1]), x2: fmt(b[0] + (b[0] - a[0]) * 0.8), y2: fmt(b[1] + (b[1] - a[1]) * 0.8), stroke: col, "stroke-width": 3, "marker-end": "url(#ah)" }, g); });
+      el("circle", { cx: fmt(pp[0]), cy: fmt(pp[1]), r: 4.5, fill: INK }, g);
+      lab(pp[0] + 9, pp[1] + 18, I("p"), 15);
+      lab(ox + 30, 400, "two vortex cores, one strand colour each", 12, "start", "dim");
+    } else if (k === 1) {
+      // strands slide into the throat and twist: sigma_0^n, n half-twists
+      const pieces = [0, 1].map((s) => {
+        const pts = [];
+        for (let i = 0; i <= 30; i++) { const u = -0.95 + (0.8 * i) / 30, v = (s ? -1 : 1) * 0.5 * Math.pow(Math.max(0, (-u - 0.15) / 0.8), 1.2); const [x, y] = S(u, v, funnel(u, v)); pts.push([x, y, 0]); }
+        const [x0, y0] = pts[pts.length - 1], top = S(0, 0)[1] - 6, bot = S(0, 0)[1] + 66, cx = S(0, 0)[0], amp = 22;
+        for (let i = 0; i <= 120; i++) {
+          const t = i / 120, ang = Math.PI * n * t + (s ? Math.PI : 0) + Math.PI / 2;
+          const x = cx + amp * (1 - 0.35 * t) * Math.cos(ang), y = top + (bot - top) * t, z = Math.sin(ang);
+          if (i === 0) pts.push([(x0 + x) / 2, (y0 + y) / 2, 0]);
+          pts.push([x, y, z]);
+        }
+        return { pts, col: COL[s] };
+      });
+      strands3d(g, pieces, FA);
+      lab(ox + 30, 425, `the cores twist into σ₀${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]}: ${n} crossing${n === 1 ? "" : "s"}`, 12, "start", "dim");
+      lab(ox + 30, 441, "base drawn schematically (no metric)", 12, "start", "dim");
+    } else {
+      // blow-up: S_p over p, the closed braid as a torus link T(2, n) round it
+      el("circle", { cx: fmt(pp[0]), cy: fmt(pp[1]), r: 4.5, fill: "none", stroke: INK, "stroke-width": 1.2 }, g);
+      lab(pp[0] + 9, pp[1] + 18, I("p"), 15);
+      const C = [pp[0], 160], Rs = 56;
+      el("line", { x1: fmt(pp[0]), y1: fmt(pp[1] - 6), x2: fmt(C[0]), y2: fmt(C[1] + Rs + 30), stroke: INK, "stroke-width": 1, "stroke-dasharray": "4 3" }, g);
+      const tilt = (70 * Math.PI) / 180, R = 100, r = 15;
+      const proj = (th, ph) => { const x = (R + r * Math.cos(ph)) * Math.cos(th), y = (R + r * Math.cos(ph)) * Math.sin(th), zz = r * Math.sin(ph);
+        const yy = y * Math.cos(tilt) - zz * Math.sin(tilt), dep = y * Math.sin(tilt) + zz * Math.cos(tilt); return [C[0] + x, C[1] - yy * 0.9, -dep]; };
+      // Closed braid: two strands round S_p, the n half-twists of sigma_0^n gathered at the front.
+      const W = 0.75, th0 = -Math.PI / 2 - W, ramp = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x)), pieces = [];
+      for (let c = 0; c < 2; c++) {
+        const pts = [];
+        for (let i = 0; i <= 240; i++) { const th = th0 + (2 * Math.PI * i) / 240; pts.push(proj(th, Math.PI * n * ramp((th - th0) / (2 * W)) + Math.PI * c + Math.PI / 2)); }
+        pieces.push({ pts, col: COL[c] });
+      }
+      const back = pieces.map(({ pts, col }) => ({ pts: pts.filter((q) => q[2] < 0), col }));
+      // back halves, then the sphere, then the front halves: the link wraps round S_p
+      const gl = el("g", {}, g);
+      const segs = (pc, side) => pc.flatMap(({ pts, col }) => { const out = []; let cur = []; pts.forEach((q) => { if ((q[2] < 0) === side) cur.push(q); else { if (cur.length > 1) out.push({ pts: cur, col }); cur = []; } }); if (cur.length > 1) out.push({ pts: cur, col }); return out; });
+      strands3d(gl, segs(pieces, true), BG, 2.6);
+      el("circle", { cx: fmt(C[0]), cy: fmt(C[1]), r: Rs, fill: BG, "fill-opacity": 0.86, stroke: INK, "stroke-width": 1.2 }, g);
+      el("ellipse", { cx: fmt(C[0]), cy: fmt(C[1]), rx: Rs, ry: fmt(Rs * Math.cos(tilt) * 0.9), fill: "none", stroke: DIM, "stroke-width": 0.8, "stroke-dasharray": "3 3" }, g);
+      lab(C[0] + Rs * 0.15, C[1] - Rs * 0.35, `${Sp} ≅ ℙ¹`, 14);
+      strands3d(el("g", {}, g), segs(pieces, false), BG, 2.6);
+      void back;
+      lab(ox + 30, 425, `closure of σ₀${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]}: ${n === 2 ? "the Hopf link" : inv.components === 2 ? "the torus link T(2," + n + ")" : "the torus knot T(2," + n + ")"}`, 12, "start", "dim");
+      lab(ox + 30, 441, "drawn on a torus round " + "𝒮", 12, "start", "dim").innerHTML = `drawn on a torus round ${Sp}; colours follow the strands`;
+    }
+  }
+  // arrows between panels
+  [345, 705].forEach((x) => el("line", { x1: x, y1: 250, x2: x + 22, y2: 250, stroke: INK, "stroke-width": 1.4, "marker-end": "url(#ah)" }, svg));
+
+  // exact invariants
+  const jonesStr = L.str(inv.jones, "t", 4).replace(/\^(-?\d+\/?\d*)/g, (m, e) => `<tspan baseline-shift="super" font-size="9">${e}</tspan>`);
+  const brStr = L.str(inv.bracket, "A").replace(/\^(-?\d+)/g, (m, e) => `<tspan baseline-shift="super" font-size="9">${e}</tspan>`);
+  lab(20, 480, `Exact: β = σ₀${"⁰¹²³⁴⁵⁶⁷⁸⁹"[n]} ∈ ${I("B")}₂, permutation ${inv.permutation}, ${inv.components} component${inv.components > 1 ? "s" : ""}, writhe ${inv.writhe}` +
+    (inv.linkingNumber !== null ? `, linking number ${inv.linkingNumber}` : "") + `;  ⟨β̂⟩ = ${brStr};  ${I("V")}(${I("t")}) = ${jonesStr}`, 12);
+
+  document.getElementById("fig-alt").textContent = `Three panels. Two coloured vortex cores approach a point p on a schematic base sheet; the sheet pinches into a funnel and the cores twist into the braid sigma_0^${n}; p is blown up into the sphere S_p and the closed braid is drawn as a ${inv.components === 2 ? "two-component torus link" : "torus knot"} wrapped round it.`;
+  data = { n, word: `s0^${n}`, permutation: inv.permutation, components: inv.components, writhe: inv.writhe, linkingNumber: inv.linkingNumber,
+    bracket: L.pairs(inv.bracket), jonesQuarterPowers: L.pairs(inv.jones), baseSchematic: true };
+  document.querySelectorAll(".ctl button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.n === n)));
+}
+document.querySelectorAll(".ctl button").forEach((b) => b.addEventListener("click", () => { st.n = +b.dataset.n; draw(); }));
+draw();
+if (window.QouSim) {
+  QouSim.register({
+    ref: "sim:knot-exceptional-divisor", title: "A knot in the exceptional divisor", figure: "#fig",
+    engine: "JavaScript in the page (exact BigInt Laurent polynomials for the closure invariants)",
+    empiricalInputs: false,
+    uses: ["sec:approach-to-exceptional-divisor", "def:exceptional-divisor"],
+    mirrors: ["computations/figures/knot_exceptional_divisor/knot_exceptional_divisor.py"],
+    getParams: () => ({ n: String(st.n) }),
+    getData: () => data,
+  });
+  QouSim.ready();
+}
+})();
+</script>
+</body>
+</html>

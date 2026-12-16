@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-k49o",
+  "dcterms:title": "Session: Whitehead 4G third instance — vdV/Habiro sources landed (commit 8ffce0a1)",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-07-27T02:53:04Z",
+  "dcterms:modified": "2026-08-02T10:30:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-k49o--session-whitehead-4g-third-instance-vdvhabiro-sour.md"
+  },
+  "dcterms:description": "MILESTONE COMPLETE (PR #4400): W1 transcription (4 anchors), W2 route decision, W3-W4 carrier+deviation, W5 squeeze. tendsto_log_whiteheadKashaev_vol sorry-free -> 4G. Third instance after 4_1 and Borromean."
+}

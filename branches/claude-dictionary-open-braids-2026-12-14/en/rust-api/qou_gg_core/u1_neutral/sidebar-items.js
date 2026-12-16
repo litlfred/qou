@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"fn":["closure_components","component_pair_count","is_linking_neutral","is_u1_neutral","pairwise_linkings_twice","self_writhes","writhe"]};

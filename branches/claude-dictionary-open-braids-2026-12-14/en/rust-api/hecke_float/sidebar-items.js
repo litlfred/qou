@@ -1,0 +1,1 @@
+window.SIDEBAR_ITEMS = {"constant":["GENS_PER_CHUNK","MAX_CHUNKS","MAX_WORD_LEN"],"fn":["is_palindromic","main","nucleus_name"],"struct":["Engine","HeckeElem","PauliAcc","TreeWord"],"type":["FxHashMap"]};

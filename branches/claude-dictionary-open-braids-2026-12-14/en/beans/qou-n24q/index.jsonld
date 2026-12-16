@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n24q",
+  "dcterms:title": "EPIC: Hypercharge bit: discharge the ribbon hypercharge hypothesis",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-04T15:55:00Z",
+  "dcterms:modified": "2026-12-04T15:55:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n24q--epic-hypercharge-bit-discharge-the-ribbon-hypercha.md"
+  },
+  "dcterms:description": "Open item from the SM / eightfold-way hub thread \"Run the stability epic on SM and 8-fold gaps\" (Carl, 2026-12-04: \"make sure each is epic under milestone and siblings attacking\").\n\n**Owner thread:** S4 Derive electroweak hypercharge and Higgs.\n\nAnomaly uniqueness proved (qou-qvpl). Open: CategoricalRibbonHyperchargeDerivationHypothesis and the chirality/orientation bit fixing the sign of Y (Gm orientation, #9944).\n\n**Related beans:** qou-qvpl, qou-j3w6, qou-wkcd.\n\nRules: no empirical values in formal proofs; no fitting; literature first; axiom / core-definition / master-parameter changes need Carl's own tap. Cross-front map: project file stability-sm-8fold-2026-12-04/gap-map.md."
+}

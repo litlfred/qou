@@ -1,0 +1,44 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "https://litlfred.github.io/folio-assistant/assets/library/jsonld/qou/source/chen-1977-iterated-path-integrals",
+  "@type": [
+    "cat-harness:SourceDocument"
+  ],
+  "title": "chen-1977-iterated-path-integrals",
+  "contains": [
+    "library/chen-1977-iterated-path-integrals/sections/sec-front-matter",
+    "library/chen-1977-iterated-path-integrals/sections/sec-000",
+    "library/chen-1977-iterated-path-integrals/sections/sec-001",
+    "library/chen-1977-iterated-path-integrals/sections/sec-002",
+    "library/chen-1977-iterated-path-integrals/sections/sec-003",
+    "library/chen-1977-iterated-path-integrals/sections/sec-004",
+    "library/chen-1977-iterated-path-integrals/sections/sec-005",
+    "library/chen-1977-iterated-path-integrals/sections/sec-006",
+    "library/chen-1977-iterated-path-integrals/sections/sec-007"
+  ],
+  "provenance": "ingested",
+  "narrative": [
+    {
+      "text": "Iterated path integrals — 9 sections: Front matter; Integration and chain complexes.; (K'-w'HK'-4\n\n**Iterated path integrals**\n\n*ITERATED PATH INTEGRALS1*\n\n49 pp, 9 sections.\n\n**Outline.** Front matter; 1.3 Integration and chain complexes.; (K'-w'HK'-4; 2.1.1 The differential graded map A ~-> A' giv; W),c(3r r-Vi'; 0 Then there is an isomorphism of cochain comp; <K0 = (l - x(ö*KÖ + x(£)*o; J-\"1) - W - i G 1 , • • -> & • • -«\"\"'KO); H F{C)®ZC-*C*{PM)\n\n**Extracted claims (proposals, not verified).**\n- Theorem 2.3.1: asserts that, under reasonable conditions, H(A'X^ is the real\n- Theorem: s 3.4.1 and 3.3.3 constitute the basis for this method.\n- Theorem: A4.1 is an adaptation of a theorem of Adams [1] that, for a",
+      "lang": "en",
+      "state": "draft",
+      "drafted_by": {
+        "kind": "script",
+        "id": "scripts/summarize-library.py"
+      },
+      "drafted_at": "2026-11-28"
+    }
+  ],
+  "meta": {
+    "doc_id": "chen-1977-iterated-path-integrals",
+    "source_file": "chen-1977-iterated-path-integrals.pdf",
+    "source_sha256": "762365a91217091b543a2b3a26a19b8643b2d7e55f6145a084db26d376ab6938",
+    "granularity": null,
+    "disposition": "ingested source material — attributed to its document, not folio content"
+  }
+}

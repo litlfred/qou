@@ -1,0 +1,101 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-0706.3077v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-0706.3077v2/blocks/prose-page-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 1",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../sections/page-001.md",
+      "narrative": null,
+      "content": "arXiv:0706.3077v2  [cond-mat.stat-mech]  10 Jul 2007\nExact solution of the Faddeev-Volkov model\nVladimir V. Bazhanov, Vladimir V. Mangazeev, and Sergey M. Sergeev\nDepartment of Theoretical Physics,\nResearch School of Physical Sciences and Engineering,\nAustralian National University,\nCanberra, ACT 0200, Australia.\nThe Faddeev-Volkov model is an Ising-type lattice model wit h positive Boltzmann weights where\nthe spin variables take continuous values on the real line. I t serves as a lattice analog of the sinh-\nGordon and Liouville models and intimately connected with t he modular double of the q",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.3077v2/blocks/prose-page-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 2",
+      "pageStart": 2,
+      "pageEnd": 2,
+      "target": "../sections/page-002.md",
+      "narrative": null,
+      "content": "The main physical regimes of the model\n(i) b> 0, and (ii) |b| = 1, Im(b2)> 0. (3)\ncorrespond to real values of η. For the regime (i) it is\nenough to consider the range 0 < b ≤ 1 (due to the\nsymmetry b ↔ b− 1).\nIntroduce the non-compact quantum dilogarithm [3],\nϕ (z) = exp\n( 1\n4\n∫\nR+i0\ne− 2izw\nsinh(wb)sinh(w/ b)\ndw\nw\n)\n= (−qe2πz b ; q2)∞\n(−˜qe2πz b− 1\n; ˜q 2)∞\n, (4)\nwhere (x, q)∞ =\n∏ ∞\nk=0\n(1 − qkx). The product represen-\ntation above is valid for Im( b2)> 0.\nThe Boltzmann weights Wθ (s) and Wθ (s) are deﬁned\nas\nWθ (s) = 1\nFθ\ne2ηθs ϕ (s + iηθ/π )\nϕ (s − iηθ/π ) , Wθ (s) = Wπ − θ (s),\n(5)\nwhereθ",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.3077v2/blocks/prose-page-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 3",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/page-003.md",
+      "narrative": null,
+      "content": "is simply related to the Euler dilogarithm. The station-\nary point of the integral (1) is determined by the classical\nequation of motion\nfθ(ρW −ρ)fπ − θ(ρN −ρ)fθ(ρE −ρ)fπ − θ(ρS −ρ) = 1, (15)\nconnecting ﬁve neighboring spins ρW,ρ N,ρ E,ρ S and ρ,\narranged as in Fig.4 This non-linear diﬀerence equation\nρ S\nρ\nρ Eρ W\nρ N\nψ N W ψ N E\nψ SW ψ SE\nFIG. 4: Arrangement of the ρ- and ψ -variables around\na four-edge star.\nis a particular (square lattice) case of the “cross-ratio\nequations” [20, 21]. The latter can be viewed as discrete\nanalogues of the Cauchy-Riemann conditions for analytic\nfunctions. In",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.3077v2/blocks/prose-page-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 4",
+      "pageStart": 4,
+      "pageEnd": 4,
+      "target": "../sections/page-004.md",
+      "narrative": null,
+      "content": "where the function,\nVθ (n,x ) = 1\n(2π )\nθ\nπ\nΓ( 1+θ/π\n2 )Γ( 1− n− θ/π +ix\n2 )Γ( 1− n− θ/π − ix\n2 )\nΓ( 1− θ/π\n2 )Γ( 1− n+θ/π +ix\n2 )Γ( 1− n+θ/π − ix\n2 )\n(21)\nis real and positive for n ∈ Z and x ∈ R. This func-\ntion deﬁnes Boltzmann weights for a new model where\neach lattice site i is assigned with a pair of ﬂuctuating\nvariables (ni,x i), where ni ∈ Z take integer values and\nxi ∈ R take continuous values on the real line. Its parti-\ntion function is deﬁned by (1) where Wθ (σi −σj) replaced\nbyVθ (ni −nj,x i −xj) (and similarly for W ) and every in-\ntegral overσi is replaced by a sum over ni and a",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-0706.3077v2/blocks/prose-page-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Page 5",
+      "pageStart": 5,
+      "pageEnd": 5,
+      "target": "../sections/page-005.md",
+      "narrative": null,
+      "content": "(1979) 165–178.\n[19] Baxter, R. J. The inversion relation method for some two -\ndimensional exactly solved models in lattice statistics. J .\nStatist. Phys. 28 (1982) 1–41.\n[20] Bobenko, A. I. and Suris, Y. B. Integrable systems on\nquad-graphs. Int. Math. Res. Not. (2002) 573–611.\n[21] Nijhoﬀ, F. and Capel, H. The discrete Korteweg-de Vries\nequation. Acta Appl. Math. 39 (1995) 133–158. KdV ’95\n(Amsterdam, 1995).\n[22] Schramm, O. Circle patterns with the combinatorics of\nthe square grid. Duke Math. J. 86 (1997) 347389.\n[23] Hirota, R. Nonlinear partial diﬀerence equations. III .\nDiscrete sine-Go",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    }
+  ]
+}

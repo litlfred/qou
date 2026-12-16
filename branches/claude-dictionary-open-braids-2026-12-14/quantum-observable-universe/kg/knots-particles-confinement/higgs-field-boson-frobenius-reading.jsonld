@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-higgs-field-boson-frobenius-reading",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:higgs-field-boson-frobenius-reading",
+  "kind": "remark",
+  "title": "Reading: Higgs field, Higgs boson and eaten Goldstones in the Frobenius algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-higgs-frobenius-nakayama",
+    "papers/quantum-observable-universe/blocks/prop-higgs-singlet-adjoint-channels",
+    "papers/quantum-observable-universe/blocks/prop-higgs-chiral-difference",
+    "papers/quantum-observable-universe/blocks/prop-self-dual-higgs-real-volume",
+    "papers/quantum-observable-universe/blocks/def-higgs-boson"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-higgs-frobenius-nakayama",
+  "tags": [
+    "categorical-higgs",
+    "interpretation",
+    "goldstone",
+    "frobenius"
+  ],
+  "text": "higgs-field-boson-frobenius-reading.md",
+  "provenance": "authored"
+}

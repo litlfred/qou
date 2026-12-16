@@ -1,0 +1,681 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "authors-note",
+ "hashes": {
+  "ar": "626d60d954a376ea",
+  "es": "8c87152a1faf0db4",
+  "fr": "7b7f141e7d177269",
+  "ru": "072a2db6802f0f02",
+  "zh": "55a5e5d97b026bd5"
+ },
+ "strings": [
+  {
+   "msgid": "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+   "hash": "a8b7d2dedc8ebf2c",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-authoring.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "— غيورغ كانتور، أطروحة الدكتوراه (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "— Georg Cantor, tesis doctoral (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "— Georg Cantor, thèse de doctorat (1867) : In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "— Георг Кантор, докторская диссертация (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "——格奥尔格·康托尔（Georg Cantor），博士论文（1867）：In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Corrections and contributions are welcome through <a0>the repository</a0>. To keep reports checkable, an issue must carry a Lean counterexample, a failing Python test, or a citation that names a theorem or equation and a page; the policy is set out in the repository's <a1>contributing guide</a1>. A contributor whose pull request is merged into the paper's source is listed among its authors.",
+   "hash": "1b51eeaa3c4d8c38",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-contributions.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التصويبات والمساهمات مرحَّب بها عبر <a0>المستودع</a0>. وحرصًا على أن تبقى البلاغات قابلة للتحقق، يجب أن يتضمن كل بلاغ مثالًا مضادًا في Lean، أو اختبارًا فاشلًا في Python، أو استشهادًا يسمّي مبرهنة أو معادلة وصفحة؛ والسياسة مبيَّنة في <a1>دليل المساهمة</a1> الخاص بالمستودع. ويُدرَج ضمن مؤلفي الورقة كلُّ مساهم يُدمَج طلب السحب الخاص به في مصدرها.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Las correcciones y contribuciones son bienvenidas a través del <a0>repositorio</a0>. Para que los informes sean verificables, una incidencia debe aportar un contraejemplo en Lean, una prueba de Python que falle o una cita que indique un teorema o una ecuación y una página; la política se expone en la <a1>guía de contribución</a1> del repositorio. Quien contribuya con una solicitud de incorporación (pull request) que se fusione en la fuente del artículo figura entre sus autores.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les corrections et contributions sont les bienvenues par l'intermédiaire du <a0>dépôt</a0>. Afin que les signalements restent vérifiables, un ticket doit comporter un contre-exemple en Lean, un test Python en échec, ou une citation désignant un théorème ou une équation ainsi qu'une page ; la politique correspondante est exposée dans le <a1>guide de contribution</a1> du dépôt. Tout contributeur dont la demande de fusion (pull request) est intégrée à la source de l'article figure parmi ses auteurs.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Исправления и дополнения принимаются через <a0>репозиторий</a0>. Чтобы сообщения можно было проверить, обращение (issue) должно содержать контрпример на Lean, падающий тест на Python или ссылку с указанием теоремы или уравнения и страницы; эта политика изложена в <a1>руководстве для участников</a1> репозитория. Участник, чей запрос на слияние (pull request) принят в исходный текст статьи, включается в число её авторов.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "欢迎通过<a0>代码仓库</a0>提交更正与贡献。为使报告可供核查，每个议题（issue）必须附有一个 Lean 反例、一个失败的 Python 测试，或一条注明定理或方程编号及页码的引文；相关政策载于代码仓库的<a1>贡献指南</a1>。其拉取请求（pull request）被合并入本文源文件的贡献者，将列为本文作者之一。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Every numerical value carries a witness: a record of the script that produced it, its inputs, and its precision, so that a figure in the text can be traced to a computation and recomputed. Mathematics and measurement are kept apart: quantities inside the model are mathematical objects, and the empirical claims of the paper are located only at the points where a model quantity is compared with a measured one, against three declared calibration inputs.",
+   "hash": "e0fbf4a235e1b39f",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-authoring.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تقترن كل قيمة عددية بشاهد: سجلّ للنص البرمجي الذي أنتجها، ومدخلاته، ودقته، بحيث يمكن تتبّع أي رقم في النص إلى حساب وإعادة حسابه. ويُفصَل بين الرياضيات والقياس: فالكميات داخل النموذج كائنات رياضية، والادعاءات التجريبية للورقة لا تقع إلا في المواضع التي تُقارَن فيها كمية من النموذج بكمية مقيسة، وذلك بالنسبة إلى ثلاثة مدخلات معايرة مصرَّح بها.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Todo valor numérico lleva un testigo: un registro del script que lo produjo, de sus entradas y de su precisión, de modo que una cifra del texto pueda rastrearse hasta un cálculo y recalcularse. Matemáticas y medición se mantienen separadas: las magnitudes internas al modelo son objetos matemáticos, y las afirmaciones empíricas del artículo se sitúan únicamente en los puntos donde una magnitud del modelo se compara con una medida, frente a tres entradas de calibración declaradas.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaque valeur numérique est accompagnée d'un témoin : un enregistrement du script qui l'a produite, de ses données d'entrée et de sa précision, de sorte qu'un nombre figurant dans le texte puisse être rattaché à un calcul et recalculé. Mathématiques et mesure sont tenues séparées : les grandeurs internes au modèle sont des objets mathématiques, et les affirmations empiriques de l'article ne se situent qu'aux points où une grandeur du modèle est comparée à une grandeur mesurée, au regard de trois données d'étalonnage déclarées.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Каждое численное значение сопровождается свидетельством (witness): записью о скрипте, который его получил, о его входных данных и точности, так что любую величину в тексте можно проследить до вычисления и вычислить заново. Математика и измерение разделены: величины внутри модели являются математическими объектами, а эмпирические утверждения статьи сосредоточены только в тех точках, где величина модели сопоставляется с измеренной, при трёх объявленных калибровочных входных данных.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "每个数值都附带一份见证（witness）：记录产生它的脚本、其输入及其精度，使正文中的任一数字都能追溯到一次计算并可重新计算。数学与测量被严格区分：模型内部的量是数学对象，本文的经验性断言仅位于模型量与测量量相比较之处，并以三个已声明的标定输入为准。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Every proof in this paper is accompanied by a formal, machine-verified counterpart in Lean 4, except where a large prior result is cited from the literature; the extent of that verification, and the conditional form in which open conjectures are carried, are recorded in the <a0>formalisation notes</a0>. The Lean library is rendered to HTML, with every declaration and its source, by the Lean documentation pipeline of <a1>folio-assistant-sci</a1>, and is published with the paper's site under the route <a2>{code0}</a2>. All computations (braid-word reductions, Gröbner–Shirshov normal forms, linear and semidefinite programs, hyperbolic volumes) execute symbolically in the aether parameter $q$, or in arbitrary-precision arithmetic, and attach as witnesses to the statements they support.",
+   "hash": "fa2b16f35a093346",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-verification.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يرافق كلَّ برهان في هذه الورقة نظيرٌ صوري متحقَّق منه آليًا في Lean 4، إلا حيث تُستشهَد نتيجة سابقة كبيرة من الأدبيات؛ ومدى هذا التحقق، والصيغة الشرطية التي تُحمَل بها الحدسيات المفتوحة، مدوَّنان في <a0>ملاحظات الصياغة الصورية</a0>. وتُعرَض مكتبة Lean بصيغة HTML، مع كل تصريح ومصدره، بواسطة مسار توثيق Lean في <a1>folio-assistant-sci</a1>، وتُنشَر مع موقع الورقة تحت المسار <a2>{code0}</a2>. وتُنفَّذ جميع الحسابات (اختزالات كلمات الضفائر، والصيغ الناظمية لغروبنر–شيرشوف، والبرامج الخطية وشبه المحددة، والحجوم الزائدية) رمزيًا في وسيط الأثير $q$، أو بحساب ذي دقة اعتباطية، وتُلحَق بوصفها شواهد بالعبارات التي تدعمها.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Toda demostración de este artículo va acompañada de una contrapartida formal, verificada por máquina, en Lean 4, salvo cuando se cita de la literatura un resultado previo extenso; el alcance de esa verificación y la forma condicional en que se tratan las conjeturas abiertas se recogen en las <a0>notas de formalización</a0>. La biblioteca de Lean se genera en HTML, con cada declaración y su fuente, mediante la cadena de documentación de Lean de <a1>folio-assistant-sci</a1>, y se publica con el sitio del artículo bajo la ruta <a2>{code0}</a2>. Todos los cálculos (reducciones de palabras de trenzas, formas normales de Gröbner–Shirshov, programas lineales y semidefinidos, volúmenes hiperbólicos) se ejecutan simbólicamente en el parámetro del éter $q$, o en aritmética de precisión arbitraria, y se adjuntan como testigos a los enunciados que sustentan.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chaque démonstration de cet article est accompagnée d'une contrepartie formelle, vérifiée par machine, en Lean 4, sauf lorsqu'un résultat antérieur d'envergure est cité d'après la littérature ; l'étendue de cette vérification, ainsi que la forme conditionnelle sous laquelle les conjectures ouvertes sont portées, sont consignées dans les <a0>notes de formalisation</a0>. La bibliothèque Lean est rendue en HTML, avec chaque déclaration et sa source, par la chaîne de documentation Lean de <a1>folio-assistant-sci</a1>, et elle est publiée avec le site de l'article sous la route <a2>{code0}</a2>. Tous les calculs (réductions de mots de tresses, formes normales de Gröbner–Shirshov, programmes linéaires et semi-définis, volumes hyperboliques) s'exécutent symboliquement dans le paramètre d'éther $q$, ou en arithmétique de précision arbitraire, et sont rattachés en tant que témoins aux énoncés qu'ils étayent.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Каждое доказательство в этой статье сопровождается формальным, проверенным машиной аналогом на Lean 4, за исключением случаев, когда крупный известный результат цитируется по литературе; объём этой проверки и условная форма, в которой представлены открытые гипотезы, зафиксированы в <a0>заметках о формализации</a0>. Библиотека Lean преобразуется в HTML, с каждым объявлением и его исходным кодом, конвейером документации Lean из <a1>folio-assistant-sci</a1> и публикуется вместе с сайтом статьи по маршруту <a2>{code0}</a2>. Все вычисления (редукции слов в группе кос, нормальные формы Грёбнера–Ширшова, задачи линейного и полуопределённого программирования, гиперболические объёмы) выполняются символьно по параметру эфира $q$ или в арифметике произвольной точности и прилагаются в качестве свидетельств к утверждениям, которые они подтверждают.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文中的每一个证明都配有一个在 Lean 4 中经机器验证的形式化对应证明，引用文献中某一大型已有结果之处除外；这种验证的范围，以及未决猜想以何种条件形式被承载，均记录于<a0>形式化说明</a0>中。Lean 库由 <a1>folio-assistant-sci</a1> 的 Lean 文档流程渲染为 HTML，含每个声明及其源代码，并随本文网站一同发布于路由 <a2>{code0}</a2> 之下。所有计算（辫字约化、格罗布纳–希尔绍夫正规形、线性规划与半定规划、双曲体积）均以以太参数 $q$ 符号化地执行，或以任意精度算术执行，并作为见证附于其所支持的命题之上。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Expensive results are cached in the repository. Numerical witnesses are committed alongside the scripts that produce them, and prebuilt Lean libraries are kept on dedicated branches of the repository, so that the formalisation can be checked without rebuilding its dependencies from source.",
+   "hash": "da61dc74fd09febd",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-compute.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تُخزَّن النتائج المكلفة حسابيًا مؤقتًا في المستودع. فالشواهد العددية تُلتزَم إلى جانب النصوص البرمجية التي تنتجها، والمكتبات المبنية مسبقًا لـ Lean تُحفَظ على فروع مخصصة من المستودع، بحيث يمكن فحص الصياغة الصورية دون إعادة بناء تبعياتها من المصدر.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los resultados costosos se almacenan en caché en el repositorio. Los testigos numéricos se consignan junto a los scripts que los producen, y las bibliotecas de Lean precompiladas se guardan en ramas dedicadas del repositorio, de modo que la formalización pueda comprobarse sin recompilar sus dependencias desde la fuente.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les résultats coûteux sont mis en cache dans le dépôt. Les témoins numériques sont versés à côté des scripts qui les produisent, et des bibliothèques Lean précompilées sont conservées sur des branches dédiées du dépôt, de sorte que la formalisation puisse être vérifiée sans recompiler ses dépendances à partir des sources.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Ресурсоёмкие результаты кэшируются в репозитории. Численные свидетельства хранятся вместе с порождающими их скриптами, а предварительно собранные библиотеки Lean держатся в отдельных ветках репозитория, так что формализацию можно проверить, не пересобирая её зависимости из исходного кода.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "代价高昂的结果缓存于代码仓库中。数值见证与生成它们的脚本一同提交，预构建的 Lean 库保存在代码仓库的专用分支上，因而无需从源代码重新构建其依赖即可检验形式化。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "In mathematics the art of proposing a question must be held of higher value than solving it.",
+   "hash": "df8e44fdf63b62a8",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-authoring.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "في الرياضيات، ينبغي أن يُعَدّ فنُّ طرح السؤال أعلى قيمةً من حلّه.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En matemáticas, el arte de plantear una pregunta debe tenerse en mayor estima que el de resolverla.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "En mathématiques, l'art de poser une question doit être tenu en plus haute estime que celui de la résoudre.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В математике искусство постановки вопроса следует ценить выше, чем искусство его решения.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "在数学中，提出问题的艺术应比解决问题更受重视。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)",
+   "hash": "f6ac5a531087f4e1",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-verification.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — بليز باسكال، Lettres provinciales (XVI، 1657)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Блез Паскаль, «Письма к провинциалу» (Lettres provinciales, XVI, 1657)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. ——布莱兹·帕斯卡（Blaise Pascal），《致外省人信札》（Lettres provinciales，XVI，1657）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Large language models assisted the drafting and the formal verification, necessitated by a physical disability preventing sustained typing. This effort differs from the current practice of pointing an agent at a hard problem and asking it to verify a formal proof. The process was driven by the author: the approach, the strategy and the ideas are the author's, and the language models were used to formalise them. Because the approach is the author's, the result is a proof that a human can follow and understand, not only a formal verification of a statement. Human adjudication remains incomplete. Both the mathematics and the computational infrastructure rest on open mathematics, open science, open source software and open access publication. The author is profoundly grateful for these contributions, and apologises for any omissions in the prior art.",
+   "hash": "df8c062f972d8636",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-verification.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أسهمت النماذج اللغوية الكبيرة في الصياغة وفي التحقق الصوري، وقد اقتضى ذلك عجزٌ جسدي يحول دون الكتابة المتواصلة. ويختلف هذا الجهد عن الممارسة السائدة حاليًا المتمثلة في توجيه وكيل إلى مسألة صعبة ومطالبته بالتحقق من برهان صوري. فقد قاد المؤلف هذه العملية: فالمنهج والاستراتيجية والأفكار هي للمؤلف، وقد استُخدمت النماذج اللغوية لصياغتها صوريًا. ولأن المنهج هو منهج المؤلف، فإن النتيجة برهانٌ يستطيع الإنسان متابعته وفهمه، لا مجرد تحقق صوري من قضية. ولا يزال التحكيم البشري غير مكتمل. وتقوم كلٌّ من الرياضيات والبنية التحتية الحاسوبية على الرياضيات المفتوحة، والعلم المفتوح، والبرمجيات مفتوحة المصدر، والنشر مفتوح الوصول. ويعرب المؤلف عن امتنانه العميق لهذه المساهمات، ويعتذر عن أي إغفال في الأعمال السابقة.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Grandes modelos de lenguaje asistieron en la redacción y en la verificación formal, hecho que obedece a una discapacidad física que impide escribir de forma sostenida. Este esfuerzo difiere de la práctica actual de dirigir un agente hacia un problema difícil y pedirle que verifique una demostración formal. El proceso fue dirigido por el autor: el enfoque, la estrategia y las ideas son del autor, y los modelos de lenguaje se emplearon para formalizarlos. Como el enfoque es del autor, el resultado es una demostración que un ser humano puede seguir y comprender, y no solo la verificación formal de un enunciado. La adjudicación humana sigue siendo incompleta. Tanto las matemáticas como la infraestructura computacional descansan sobre las matemáticas abiertas, la ciencia abierta, el software de código abierto y la publicación de acceso abierto. El autor agradece profundamente estas contribuciones y pide disculpas por cualquier omisión en los antecedentes.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Des grands modèles de langage ont assisté la rédaction et la vérification formelle, ce qu'a rendu nécessaire un handicap physique empêchant une saisie prolongée. Cette démarche diffère de la pratique actuelle consistant à orienter un agent vers un problème difficile et à lui demander de vérifier une démonstration formelle. Le processus a été conduit par l'auteur : l'approche, la stratégie et les idées sont celles de l'auteur, et les modèles de langage ont servi à les formaliser. Parce que l'approche est celle de l'auteur, le résultat est une démonstration qu'un être humain peut suivre et comprendre, et non la seule vérification formelle d'un énoncé. L'arbitrage humain demeure incomplet. Tant les mathématiques que l'infrastructure informatique reposent sur les mathématiques ouvertes, la science ouverte, les logiciels à code source ouvert et la publication en libre accès. L'auteur exprime sa profonde gratitude pour ces contributions et présente ses excuses pour toute omission dans les travaux antérieurs.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Большие языковые модели помогали при подготовке текста и формальной верификации, что было вызвано физической инвалидностью, не позволяющей подолгу печатать. Эта работа отличается от нынешней практики, когда агента направляют на трудную задачу и просят проверить формальное доказательство. Процессом руководил автор: подход, стратегия и идеи принадлежат автору, а языковые модели использовались для их формализации. Поскольку подход принадлежит автору, результатом служит доказательство, которое человек может проследить и понять, а не только формальная верификация утверждения. Экспертная проверка человеком пока не завершена. Как математическая часть, так и вычислительная инфраструктура опираются на открытую математику, открытую науку, программное обеспечение с открытым исходным кодом и публикации открытого доступа. Автор глубоко признателен за этот вклад и приносит извинения за возможные упущения при упоминании предшествующих работ.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "大型语言模型协助了本文的起草与形式化验证，此举系因身体残疾致使无法持续打字所需。这一工作不同于当前将智能体指向一道难题并要求其验证形式化证明的通行做法。整个过程由作者主导：方法、策略与思想均出自作者，语言模型则用于将它们形式化。正因为方法出自作者，所得结果是人类能够跟进并理解的证明，而不仅仅是对命题的形式化验证。人工审定尚未完成。本文的数学内容与计算基础设施均建立在开放数学、开放科学、开源软件与开放获取出版之上。作者对这些贡献深表感激，并对前人工作引述中的任何疏漏致以歉意。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Open-access articles and books cited by the paper are ingested into a library that forms part of the same knowledge graph. The library is used to verify that a citation says what the paper claims it says, and to extract the statements of prior results so that they can be formalised in Lean and cross-referenced.",
+   "hash": "44d779003b374eff",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-authoring.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تُضَمّ المقالات والكتب مفتوحة الوصول التي تستشهد بها الورقة إلى مكتبة تشكّل جزءًا من الرسم البياني المعرفي نفسه. وتُستخدَم المكتبة للتحقق من أن المرجع المستشهَد به يقول ما تدّعي الورقة أنه يقوله، ولاستخراج عبارات النتائج السابقة بحيث يمكن صياغتها صوريًا في Lean وإحالتها تقاطعيًا.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los artículos y libros de acceso abierto citados por el artículo se incorporan a una biblioteca que forma parte del mismo grafo de conocimiento. La biblioteca sirve para verificar que una cita dice lo que el artículo afirma que dice, y para extraer los enunciados de resultados previos de modo que puedan formalizarse en Lean y referenciarse de forma cruzada.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les articles et ouvrages en libre accès cités par l'article sont versés dans une bibliothèque qui fait partie du même graphe de connaissances. Cette bibliothèque sert à vérifier qu'une citation dit bien ce que l'article lui fait dire, et à extraire les énoncés des résultats antérieurs afin qu'ils puissent être formalisés en Lean et faire l'objet de renvois croisés.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Цитируемые в статье статьи и книги открытого доступа загружаются в библиотеку, которая входит в тот же граф знаний. Библиотека используется для проверки того, что источник действительно утверждает то, что ему приписывает статья, и для извлечения формулировок известных результатов, чтобы их можно было формализовать на Lean и снабдить перекрёстными ссылками.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文所引用的开放获取论文与书籍被收入一个文献库，该文献库是同一知识图谱的组成部分。文献库用于核实一条引文确实陈述了本文所称的内容，并用于提取既有结果的陈述，以便将其在 Lean 中形式化并加以交叉引用。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The computations rest on a purpose-built stack. The core is a Rust library for Hecke algebras (Gröbner–Shirshov reduction to normal form, seminormal representations, Markov traces), with bindings to Python and WebAssembly. Semidefinite and linear programs are solved with <a0>a fork of the Clarabel interior-point solver</a0> extended to higher-precision arithmetic, so that the dual variables, which carry structural information here, are certified rather than read from double-precision output. Markov traces of long braid words are computed by peeling: the word is multiplied into the Hecke algebra one crossing at a time, reduced to Gröbner–Shirshov normal form after each step so the number of terms stays bounded, and the top generator is then removed with the Markov property, recursing down the tower $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, so no matrix representation of the algebra is ever built. The confinement structure of the bound states restricts the remaining work to the blocks it leaves active. The Markov property and normal-form reduction are standard, and these are engineering choices: no claim of novelty is made for them relative to the computer-algebra literature.",
+   "hash": "7b399aafa4a04fd8",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-compute.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تستند الحسابات إلى منظومة برمجية بُنيت لهذا الغرض. ونواتها مكتبة مكتوبة بلغة Rust لجبور هيكه (اختزال غروبنر–شيرشوف إلى الصيغة الناظمية، والتمثيلات شبه الناظمية، وآثار ماركوف)، مع واجهات ربط بلغة Python وبـ WebAssembly. وتُحَلّ البرامج شبه المحددة والخطية باستخدام <a0>تفرّع من حلّال النقطة الداخلية Clarabel</a0> موسَّع إلى حساب أعلى دقة، بحيث تكون المتغيرات الثنوية، التي تحمل هنا معلومات بنيوية، موثَّقة بدلًا من أن تُقرأ من مخرجات الدقة المضاعفة. وتُحسَب آثار ماركوف لكلمات الضفائر الطويلة بالتقشير: إذ تُضرَب الكلمة في جبر هيكه تقاطعًا واحدًا في كل مرة، وتُختزَل إلى صيغة غروبنر–شيرشوف الناظمية بعد كل خطوة كي يبقى عدد الحدود محدودًا، ثم يُزال المولِّد الأعلى باستخدام خاصية ماركوف، مع النزول تعاوديًا عبر البرج $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$، فلا يُبنى أي تمثيل مصفوفي للجبر قط. وتقصر بنيةُ الحبس للحالات المرتبطة العملَ المتبقي على الكتل التي تتركها فعّالة. وخاصية ماركوف والاختزال إلى الصيغة الناظمية معياريان، وهذه خيارات هندسية: لا يُدَّعى لها أي جِدّة بالنسبة إلى أدبيات الجبر الحاسوبي.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Los cálculos descansan en una infraestructura construida a medida. El núcleo es una biblioteca en Rust para álgebras de Hecke (reducción de Gröbner–Shirshov a forma normal, representaciones seminormales, trazas de Markov), con interfaces para Python y WebAssembly. Los programas semidefinidos y lineales se resuelven con <a0>una bifurcación del solucionador de punto interior Clarabel</a0> ampliada a aritmética de mayor precisión, de modo que las variables duales, que aquí transportan información estructural, quedan certificadas en lugar de leerse de una salida en doble precisión. Las trazas de Markov de palabras de trenzas largas se calculan por pelado: la palabra se multiplica en el álgebra de Hecke cruce a cruce, se reduce a la forma normal de Gröbner–Shirshov tras cada paso para que el número de términos permanezca acotado, y a continuación se elimina el generador superior mediante la propiedad de Markov, descendiendo recursivamente por la torre $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, de modo que nunca se construye una representación matricial del álgebra. La estructura de confinamiento de los estados ligados restringe el trabajo restante a los bloques que deja activos. La propiedad de Markov y la reducción a forma normal son estándar, y se trata de decisiones de ingeniería: no se reivindica para ellas ninguna novedad respecto de la literatura de álgebra computacional.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Les calculs reposent sur une pile logicielle conçue à cet effet. Son noyau est une bibliothèque Rust pour les algèbres de Hecke (réduction de Gröbner–Shirshov en forme normale, représentations semi-normales, traces de Markov), dotée de liaisons vers Python et WebAssembly. Les programmes semi-définis et linéaires sont résolus avec <a0>une branche dérivée du solveur à points intérieurs Clarabel</a0> étendue à l'arithmétique de précision supérieure, de sorte que les variables duales, qui portent ici une information structurelle, soient certifiées plutôt que lues dans une sortie en double précision. Les traces de Markov de longs mots de tresses sont calculées par épluchage : le mot est multiplié dans l'algèbre de Hecke un croisement à la fois, réduit en forme normale de Gröbner–Shirshov après chaque étape afin que le nombre de termes reste borné, puis le générateur supérieur est retiré au moyen de la propriété de Markov, en descendant récursivement la tour $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, si bien qu'aucune représentation matricielle de l'algèbre n'est jamais construite. La structure de confinement des états liés restreint le travail restant aux blocs qu'elle laisse actifs. La propriété de Markov et la réduction en forme normale sont classiques, et il s'agit là de choix d'ingénierie : aucune nouveauté n'est revendiquée à leur sujet par rapport à la littérature du calcul formel.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Вычисления опираются на специально созданный программный стек. Его ядро — библиотека на Rust для алгебр Гекке (редукция Грёбнера–Ширшова к нормальной форме, полунормальные представления, следы Маркова) с привязками к Python и WebAssembly. Задачи полуопределённого и линейного программирования решаются с помощью <a0>ответвления (форка) решателя внутренней точки Clarabel</a0>, расширенного на арифметику повышенной точности, так что двойственные переменные, несущие здесь структурную информацию, сертифицируются, а не считываются из вывода двойной точности. Следы Маркова длинных слов в группе кос вычисляются «отслаиванием»: слово умножается в алгебре Гекке по одному пересечению за раз, после каждого шага приводится к нормальной форме Грёбнера–Ширшова, чтобы число членов оставалось ограниченным, а затем старший образующий удаляется с помощью свойства Маркова, с рекурсивным спуском по башне $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$, так что матричное представление алгебры никогда не строится. Структура конфайнмента связанных состояний ограничивает оставшуюся работу теми блоками, которые она оставляет активными. Свойство Маркова и редукция к нормальной форме стандартны, и это инженерные решения: никакой новизны по сравнению с литературой по компьютерной алгебре для них не заявляется.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这些计算依托于一套专门构建的软件栈。其核心是一个用于赫克代数的 Rust 库（格罗布纳–希尔绍夫约化至正规形、半正规表示、马尔可夫迹），并带有 Python 与 WebAssembly 绑定。半定规划与线性规划借助<a0>Clarabel 内点法求解器的一个分支版本</a0>求解，该版本已扩展至更高精度的算术，从而使在此承载结构信息的对偶变量得到认证，而非从双精度输出中读取。长辫字的马尔可夫迹通过“剥离”计算：将辫字逐个交叉地乘入赫克代数，每一步后约化至格罗布纳–希尔绍夫正规形以使项数保持有界，然后利用马尔可夫性质去掉最高的生成元，沿塔 $H_n(q) \\supset H_{n-1}(q) \\supset \\cdots \\supset H_1(q)$ 向下递归，因此从不构造该代数的任何矩阵表示。束缚态的禁闭结构将其余的计算限制在它所保留为活跃的那些块上。马尔可夫性质与正规形约化均属标准方法，这些是工程上的选择：相对于计算机代数文献，本文不就它们主张任何新颖性。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The current comparison with experiment is in the <a0>accuracy dashboard</a0>.",
+   "hash": "49afc01c053a4291",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المقارنة الحالية مع التجربة موجودة في <a0>لوحة الدقة</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La comparación actual con el experimento se encuentra en el <a0>panel de precisión</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La comparaison actuelle avec l'expérience figure dans le <a0>tableau de bord de précision</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Текущее сравнение с экспериментом приведено в <a0>сводке точности</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "当前与实验的比较见<a0>精度仪表盘</a0>。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The paper was written with <a0>folio-assistant-sci</a0>, the scientific-publication layer of the Folio Assistant platform, whose knowledge-graph tooling and validation rules are documented at <a1>folio-assistant-core</a1>. The paper is held as a knowledge graph of atomic blocks (definitions, propositions, proofs, remarks) joined by explicit dependency edges, from which the typeset text is generated. Each mathematical result is a triple: a narrative statement, a narrative proof, and a Lean declaration with its proof. Mechanical validators check the structure of the graph, the references, the rendering, and that the Lean compiles without unproved steps; separate language-model reviewers, each blind to the others' conclusions, check in both directions that the narrative statement and the Lean statement say the same thing and that the proof proves it.",
+   "hash": "b004a3f064c3237d",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-authoring.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كُتبت الورقة باستخدام <a0>folio-assistant-sci</a0>، وهي طبقة النشر العلمي في منصة Folio Assistant، وأدواتها الخاصة بالرسم البياني المعرفي وقواعد التحقق فيها موثَّقة في <a1>folio-assistant-core</a1>. وتُحفَظ الورقة بوصفها رسمًا بيانيًا معرفيًا من كتل ذرية (تعريفات، وقضايا، وبراهين، وملاحظات) تربط بينها حواف اعتماد صريحة، ومنه يُولَّد النص المنضَّد. وكل نتيجة رياضية ثلاثية: عبارة سردية، وبرهان سردي، وتصريح في Lean مع برهانه. وتفحص أدوات تحقق آلية بنيةَ الرسم البياني، والمراجع، والإخراج، وأن شيفرة Lean تُترجَم دون خطوات غير مبرهنة؛ كما يتحقق مراجعون منفصلون من النماذج اللغوية، لا يطّلع أيٌّ منهم على استنتاجات الآخرين، في الاتجاهين، من أن العبارة السردية وعبارة Lean تقولان الشيء نفسه وأن البرهان يبرهنها.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El artículo se escribió con <a0>folio-assistant-sci</a0>, la capa de publicación científica de la plataforma Folio Assistant, cuyas herramientas de grafo de conocimiento y reglas de validación están documentadas en <a1>folio-assistant-core</a1>. El artículo se mantiene como un grafo de conocimiento de bloques atómicos (definiciones, proposiciones, demostraciones, observaciones) unidos por aristas de dependencia explícitas, a partir del cual se genera el texto compuesto. Cada resultado matemático es una terna: un enunciado narrativo, una demostración narrativa y una declaración en Lean con su demostración. Validadores mecánicos comprueban la estructura del grafo, las referencias, la composición tipográfica y que el código Lean compile sin pasos no demostrados; revisores independientes basados en modelos de lenguaje, cada uno ajeno a las conclusiones de los demás, comprueban en ambos sentidos que el enunciado narrativo y el enunciado en Lean dicen lo mismo y que la demostración lo demuestra.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'article a été rédigé avec <a0>folio-assistant-sci</a0>, la couche de publication scientifique de la plateforme Folio Assistant, dont les outils de graphe de connaissances et les règles de validation sont documentés dans <a1>folio-assistant-core</a1>. L'article est conservé sous la forme d'un graphe de connaissances de blocs atomiques (définitions, propositions, démonstrations, remarques) reliés par des arêtes de dépendance explicites, à partir duquel le texte composé est engendré. Chaque résultat mathématique est un triplet : un énoncé rédigé, une démonstration rédigée, et une déclaration Lean accompagnée de sa démonstration. Des validateurs mécaniques vérifient la structure du graphe, les références, le rendu, ainsi que la compilation du code Lean sans étape non démontrée ; des relecteurs distincts fondés sur des modèles de langage, chacun ignorant les conclusions des autres, vérifient dans les deux sens que l'énoncé rédigé et l'énoncé Lean disent la même chose et que la démonstration le démontre.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Статья написана с помощью <a0>folio-assistant-sci</a0> — слоя научных публикаций платформы Folio Assistant, инструменты графа знаний и правила валидации которой описаны в <a1>folio-assistant-core</a1>. Статья хранится в виде графа знаний из атомарных блоков (определений, утверждений, доказательств, замечаний), соединённых явными рёбрами зависимостей, и из него порождается свёрстанный текст. Каждый математический результат представляет собой тройку: повествовательная формулировка, повествовательное доказательство и объявление на Lean с его доказательством. Механические валидаторы проверяют структуру графа, ссылки, отображение и то, что код на Lean компилируется без недоказанных шагов; отдельные рецензенты — языковые модели, каждая из которых не видит выводов остальных, — проверяют в обоих направлениях, что повествовательная формулировка и формулировка на Lean утверждают одно и то же и что доказательство действительно это доказывает.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文借助 <a0>folio-assistant-sci</a0> 撰写，它是 Folio Assistant 平台的科学出版层，其知识图谱工具与验证规则的文档见 <a1>folio-assistant-core</a1>。本文以一个由原子块（定义、命题、证明、注记）构成、并以显式依赖边相连的知识图谱的形式保存，排版文本即由此生成。每个数学结果都是一个三元组：一段叙述性陈述、一段叙述性证明，以及一个附带其证明的 Lean 声明。机械化的验证器检查图谱的结构、引用、渲染，以及 Lean 是否在无未证明步骤的情况下通过编译；另有若干彼此看不到对方结论的语言模型审阅者，从两个方向检查叙述性陈述与 Lean 陈述是否表达同一内容，以及证明是否确实证明了它。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The source of this paper, the formal proofs, and the Rust and Python implementations reside at <a0>https://github.com/litlfred/qou</a0>, released under the Creative Commons Attribution 4.0 International License.",
+   "hash": "a021bca4f1ccf026",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-verification.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يوجد مصدر هذه الورقة، والبراهين الصورية، وتطبيقات Rust وPython في <a0>https://github.com/litlfred/qou</a0>، وهي منشورة بموجب رخصة المشاع الإبداعي نَسب المصنَّف 4.0 الدولية.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La fuente de este artículo, las demostraciones formales y las implementaciones en Rust y Python se encuentran en <a0>https://github.com/litlfred/qou</a0>, publicadas bajo la licencia Creative Commons Atribución 4.0 Internacional.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La source de cet article, les démonstrations formelles et les implémentations en Rust et en Python se trouvent à l'adresse <a0>https://github.com/litlfred/qou</a0>, et sont publiées sous la licence Creative Commons Attribution 4.0 International.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Исходный текст этой статьи, формальные доказательства и реализации на Rust и Python находятся по адресу <a0>https://github.com/litlfred/qou</a0> и распространяются на условиях международной лицензии Creative Commons Attribution 4.0.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文的源文件、形式化证明以及 Rust 与 Python 实现均位于 <a0>https://github.com/litlfred/qou</a0>，以知识共享署名 4.0 国际许可协议（Creative Commons Attribution 4.0 International License）发布。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "This monograph is a work in progress. Many of its results are proved, some are conditional on stated conjectures, and several of its comparisons with experiment are far from closed. It is released so that others can check it, correct it and build on it. Meaningful contributions are welcome. The contribution policy is in <a0>Contributions and authorship</a0>.",
+   "hash": "880fe057990d6e4d",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هذه الدراسة عمل قيد الإنجاز. كثير من نتائجها مبرهَن، وبعضها مشروط بحدسيات مصرَّح بها، وعدد من مقارناتها مع التجربة بعيد عن الحسم. وهي تُنشَر كي يتمكن الآخرون من فحصها وتصويبها والبناء عليها. والمساهمات ذات المعنى مرحَّب بها. وسياسة المساهمة مبيَّنة في <a0>المساهمات والتأليف</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Esta monografía es un trabajo en curso. Muchos de sus resultados están demostrados, algunos son condicionales a conjeturas enunciadas y varias de sus comparaciones con el experimento distan de estar cerradas. Se publica para que otros puedan comprobarla, corregirla y construir sobre ella. Las contribuciones significativas son bienvenidas. La política de contribución se encuentra en <a0>Contribuciones y autoría</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Cette monographie est un travail en cours. Nombre de ses résultats sont démontrés, certains sont conditionnels à des conjectures énoncées, et plusieurs de ses comparaisons avec l'expérience sont loin d'être abouties. Elle est diffusée afin que d'autres puissent la vérifier, la corriger et s'en servir comme point de départ. Les contributions substantielles sont les bienvenues. La politique de contribution figure dans <a0>Contributions et qualité d'auteur</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эта монография — незавершённая работа. Многие её результаты доказаны, некоторые обусловлены сформулированными гипотезами, а ряд сопоставлений с экспериментом далёк от завершения. Она публикуется для того, чтобы другие могли её проверить, исправить и развить. Содержательный вклад приветствуется. Правила участия изложены в разделе <a0>Вклад и авторство</a0>.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本专著仍在撰写之中。其中许多结果已获证明，有些以已声明的猜想为条件，而若干与实验的比较还远未完成。发布本书是为了让他人能够检验、更正并在其基础上继续工作。欢迎有意义的贡献。贡献政策见<a0>贡献与作者身份</a0>。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Author's Note",
+   "hash": "4a197972c96537c8",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ملاحظة المؤلف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Nota del autor",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Note de l'auteur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Примечание автора",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作者说明",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Status, machine verification, compute stack, and contributions",
+   "hash": "271833726deffe79",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حالة العمل، والتحقق الآلي، ومكدس الحوسبة، والمساهمات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estado, verificación por máquina, pila de cómputo y contribuciones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Statut, vérification par machine, pile de calcul et contributions",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Статус, машинная верификация, вычислительный стек и вклад",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "工作现状、机器验证、计算技术栈与贡献",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line.",
+   "hash": "b6d563dfc940706f",
+   "sources": [
+    "folio/quantum-observable-universe/authors-note/authors-note-status.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أين تقع الثغرات. جُمعت المسائل المفتوحة حيث تنشأ. وأهم مجموعتين منها هما <a0>المسائل المفتوحة في نظرية الكتلة</a0> و<a1>المسائل المفتوحة في ملحق النموذج القياسي</a1>. كما يَسِم كل فصل حدسياته بوصفها حدسيات، وكل مبرهنة تعتمد على إحداها تصرّح بهذا الاعتماد في سطرها الأول.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Dónde están las lagunas. Los problemas abiertos se recogen allí donde surgen. Las dos colecciones principales son los <a0>problemas abiertos de la teoría de la masa</a0> y los <a1>problemas abiertos del apéndice del Modelo Estándar</a1>. Cada capítulo marca además sus conjeturas como conjeturas, y un teorema que depende de una de ellas declara esa dependencia en su primera línea.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Où se trouvent les lacunes. Les problèmes ouverts sont rassemblés là où ils se posent. Les deux principaux recueils sont les <a0>problèmes ouverts de la théorie des masses</a0> et les <a1>problèmes ouverts de l'annexe sur le Modèle standard</a1>. Chaque chapitre signale en outre ses conjectures comme telles, et tout théorème qui dépend de l'une d'elles énonce cette dépendance dès sa première ligne.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "缺口所在。未决问题均在其出现之处汇集。两个主要的汇集处是<a0>质量理论的未决问题</a0>与<a1>标准模型附录的未决问题</a1>。每一章也将其猜想明确标注为猜想，而依赖某一猜想的定理会在其首行声明这一依赖。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

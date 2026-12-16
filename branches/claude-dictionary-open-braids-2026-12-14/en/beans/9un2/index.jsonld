@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "9un2",
+  "dcterms:title": "alpha_EM O(alpha^2) closed form — Goncharov weight-3 regulator / RT 2-loop",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:deferred",
+  "dcterms:created": "2026-07-06T04:11:12Z",
+  "dcterms:modified": "2026-07-06T11:37:15Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/9un2--alpha-em-oalpha2-closed-form-goncharov-weight-3-re.md"
+  },
+  "dcterms:description": "OPEN. B3-on-2-surface ill-posed (weight-2 wall). L3(1/phi^2)=(4/5)zeta3 found. Leads: aux hyperbolic 3-manifold or evaluate residue lambda_SW^(2). docs 2026-07-05-alpha4pi-*."
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-2o72",
+  "dcterms:title": "Integrability: kernel tail IntegrableOn Ioi 1 sorry-free; def-contour identity stays honest pin",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-13T15:12:15Z",
+  "dcterms:modified": "2026-07-13T15:54:06Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-2o72--integrability-kernel-tail-integrableon-ioi-1-sorry.md"
+  },
+  "dcterms:description": ""
+}

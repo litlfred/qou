@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "8p7b",
+  "dcterms:title": "Symbolic probe: α_k assignment + many-body series at A=2",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-03T19:21:17Z",
+  "dcterms:modified": "2026-07-03T22:42:30Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/8p7b--symbolic-probe-%CE%B1-k-assignment-many-body-series-at.md"
+  },
+  "dcterms:description": ""
+}

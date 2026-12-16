@@ -1,0 +1,96 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "quantum-observable-universe",
+ "hashes": {
+  "ar": "82c8b5d1a60ccf18",
+  "es": "c3ace6db056d628c",
+  "fr": "894c0ea70e6cc39d",
+  "ru": "97861967a3fbc63f",
+  "zh": "b2849841c952c2fc"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "The Mechanics and Elements of Quantum Observable Universes",
+   "hash": "fe2887fc18a5bb0b",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universe.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ميكانيكا وعناصر الأكوان الكمومية المرصودة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La mecánica y los elementos de los universos observables cuánticos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La mécanique et les éléments des univers observables quantiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Механика и элементы квантовых наблюдаемых вселенных",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子可观测宇宙的力学与原本",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "abstract",
+   "msgid": "This is a $\\textcolor{b3261e}{\\textbf{work in progress}}$ (see the <a0>work plan</a0>), with its <a1>source on GitHub</a1>.  $\\textbf{All definitions are provisional}$, and $\\textbf{the material is in a state of flux}$: results, conventions and status labels may change between versions, and open questions and known inconsistencies are flagged in the text.  Meaningful contributions are welcome: see the Authors' Note for the contribution policy, the open problems, and a summary of how the model's mass, charge, $\\beta$-decay and binding values compare with experiment.\n\nThis monograph asks whether matter and its interactions can be rebuilt from how processes fit together, one after another and side by side, once ordinary symmetry is bent by a single number, the aether parameter $q$.  A quantum observable universe is a rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius--Hopf object $A \\in \\mathbf{C}$ (the aether, shared by every observer), and a transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that writes processes down over any commutative ring $R$.  The dynamics is one endomorphism of $A$, the categorical Lagrangian $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, built from the categorical Dirac operator $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$.  Particles are braids on the genus-four Bring surface, and a mass is the Jones--Markov trace of a braid in the Iwahori--Hecke algebra $H_n(q)$, computed exactly over $\\mathbb{Q}(q)$ and set beside experiment only at the end.  The shape of the Standard Model follows from five strands: colour on three and the weak force on two, one generation as the sixteen even states, hypercharges forced by anomaly cancellation, and $27$ interaction terms matching the Standard Model with massive neutrinos; the inputs these steps rest on are named in the text.  With three measured calibrations and no fitted constants, the tau-to-electron mass ratio is derived within its experimental error bar; the fine-structure constant, the electroweak scale and nuclear binding energies across the chart of nuclides follow conditionally on named premises.  Every agreement and every gap is reported as calculated, and the results are formalised in Lean 4 alongside the text.",
+   "hash": "301a0b7fc5d04fcb",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universe.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هذا $\\textcolor{b3261e}{\\textbf{عمل قيد الإنجاز}}$ (انظر <a0>خطة العمل</a0>)، و<a1>مصدره على GitHub</a1>. $\\textbf{جميع التعريفات مؤقتة}$، و$\\textbf{المادة في حالة تغيّر مستمر}$: فقد تتغيّر النتائج والاصطلاحات ووسوم الحالة بين الإصدارات، كما يُشار في المتن إلى المسائل المفتوحة ومواضع عدم الاتساق المعروفة. نرحّب بالمساهمات البنّاءة: راجع «ملاحظة المؤلفين» للاطّلاع على سياسة المساهمة، والمسائل المفتوحة، وملخّصٍ لكيفية مقارنة قيم الكتلة والشحنة واضمحلال $\\beta$ والارتباط في النموذج بالتجربة.\n\nتتساءل هذه الدراسة عمّا إذا كان بالإمكان إعادة بناء المادة وتفاعلاتها انطلاقاً من كيفية التئام العمليات بعضها مع بعض، الواحدة تلو الأخرى وجنباً إلى جنب، متى انحنى التناظر المألوف بعددٍ واحد هو وسيط الأثير $q$. فالكون الكمومي المرصود هو فئة أحادية مضفورة صلبة $\\mathbf{C}$ من العمليات، وكائن فروبينيوس–هوبف $A \\in \\mathbf{C}$ (وهو الأثير المشترك بين جميع الراصدين)، ودالّ تدوين $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ يدوّن العمليات فوق أيّ حلقة إبدالية $R$. وتتمثّل الديناميكا في تشاكل داخلي واحد للكائن $A$، هو اللاغرانجي الفئوي $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$، المبنيّ من مؤثر ديراك الفئوي $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ وحالة $\\psi \\colon \\mathbf{1} \\to A$؛ أمّا الفعل فهو أثره $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$. الجسيمات هي ضفائر على سطح برينغ ذي الجنس الرابع، والكتلة هي أثر جونز–ماركوف لضفيرة في جبر إيواهوري–هيكه $H_n(q)$، تُحسَب بصورة مضبوطة فوق $\\mathbb{Q}(q)$ ولا توضع إلى جانب التجربة إلّا في النهاية. وينبثق شكل النموذج المعياري من خمسة خيوط: اللون على ثلاثة والقوة الضعيفة على اثنين، وجيل واحد بوصفه الحالات الزوجية الستّ عشرة، وشحنات فائقة يفرضها إلغاء الشذوذ، ومعها $27$ حدَّ تفاعل تطابق النموذج المعياري مع نيوترينوات ذات كتلة؛ وقد سُمّيت في المتن المدخلات التي تستند إليها هذه الخطوات. وبثلاث معايرات مقيسة ودون أيّ ثوابت مُوائَمة، تُشتقّ نسبة كتلة التاو إلى الإلكترون ضمن هامش خطئها التجريبي؛ ويتبع من ذلك على نحوٍ مشروط بمقدّمات مُسمّاة كلٌّ من ثابت البنية الدقيقة، والسُلّم الكهروضعيف، وطاقات الارتباط النووي عبر مخطّط النويدات. ويُورَد كلّ توافق وكلّ فجوة كما حُسِبا، وتُصاغ النتائج رسميّاً في Lean 4 جنباً إلى جنب مع المتن.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Este documento es un $\\textcolor{b3261e}{\\textbf{trabajo en curso}}$ (véase el <a0>plan de trabajo</a0>), con su <a1>código fuente en GitHub</a1>.  $\\textbf{Todas las definiciones son provisionales}$ y $\\textbf{el material se encuentra en evolución constante}$: los resultados, las convenciones y las etiquetas de estado pueden cambiar de una versión a otra, y las cuestiones abiertas y las inconsistencias conocidas se señalan en el texto.  Se agradecen las contribuciones sustantivas: véase la Nota de los autores para consultar la política de contribución, los problemas abiertos y un resumen de cómo se comparan con el experimento los valores de masa, carga, desintegración $\\beta$ y energía de enlace del modelo.\n\nEsta monografía se pregunta si la materia y sus interacciones pueden reconstruirse a partir del modo en que los procesos encajan entre sí, uno tras otro y uno junto a otro, una vez que la simetría ordinaria queda curvada por un único número, el parámetro del éter $q$.  Un universo observable cuántico es una categoría monoidal trenzada rígida $\\mathbf{C}$ de procesos, un objeto de Frobenius--Hopf $A \\in \\mathbf{C}$ (el éter, compartido por todo observador) y un funtor de transcripción $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ que expresa los procesos sobre cualquier anillo conmutativo $R$.  La dinámica es un único endomorfismo de $A$, el lagrangiano categórico $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, construido a partir del operador de Dirac categórico $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ y de un estado $\\psi \\colon \\mathbf{1} \\to A$; la acción es su traza $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$.  Las partículas son trenzas sobre la superficie de Bring de género cuatro, y una masa es la traza de Jones--Markov de una trenza en el álgebra de Iwahori--Hecke $H_n(q)$, calculada de forma exacta sobre $\\mathbb{Q}(q)$ y confrontada con el experimento únicamente al final.  La estructura del Modelo Estándar se sigue de cinco hebras: el color sobre tres y la interacción débil sobre dos, una generación como los dieciséis estados pares, las hipercargas forzadas por la cancelación de anomalías y $27$ términos de interacción que coinciden con el Modelo Estándar con neutrinos masivos; los datos de partida sobre los que descansan estos pasos se nombran explícitamente en el texto.  Con tres calibraciones medidas y sin constantes ajustadas, el cociente de masas entre el tau y el electrón se deriva dentro de su barra de error experimental; la constante de estructura fina, la escala electrodébil y las energías de enlace nuclear a lo largo de la carta de núclidos se siguen condicionalmente a partir de premisas con nombre.  Toda concordancia y toda discrepancia se consignan tal como se calculan, y los resultados están formalizados en Lean 4 junto al texto.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Ceci est un $\\textcolor{b3261e}{\\textbf{travail en cours}}$ (voir le <a0>plan de travail</a0>), dont le <a1>code source est sur GitHub</a1>. $\\textbf{Toutes les définitions sont provisoires}$ et $\\textbf{le contenu est en évolution constante}$ : les résultats, les conventions et les étiquettes de statut peuvent évoluer d'une version à l'autre, et les questions ouvertes ainsi que les incohérences connues sont signalées dans le texte. Les contributions substantielles sont les bienvenues : voir la Note des auteurs pour la politique de contribution, les problèmes ouverts et un résumé de la comparaison avec l'expérience des valeurs de masse, de charge, de désintégration $\\beta$ et d'énergie de liaison du modèle.\n\nCette monographie examine si la matière et ses interactions peuvent être reconstruites à partir de la manière dont les processus s'agencent, les uns à la suite des autres et côte à côte, dès lors que la symétrie ordinaire est infléchie par un unique nombre, le paramètre d'éther $q$. Un univers observable quantique est constitué d'une catégorie monoïdale tressée rigide $\\mathbf{C}$ de processus, d'un objet de Frobenius–Hopf $A \\in \\mathbf{C}$ (l'éther, partagé par tout observateur) et d'un foncteur de transcription $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ qui transcrit les processus sur tout anneau commutatif $R$. La dynamique est gouvernée par un seul endomorphisme de $A$, le lagrangien catégorique $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, construit à partir de l'opérateur de Dirac catégorique $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ et d'un état $\\psi \\colon \\mathbf{1} \\to A$ ; l'action en est la trace $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$. Les particules sont des tresses sur la surface de Bring de genre quatre, et une masse est la trace de Jones–Markov d'une tresse dans l'algèbre d'Iwahori–Hecke $H_n(q)$, calculée exactement sur $\\mathbb{Q}(q)$ et confrontée à l'expérience seulement à la fin. L'architecture du Modèle standard découle de cinq brins : la couleur sur trois brins et l'interaction faible sur deux, une génération représentée par les seize états pairs, les hypercharges imposées par l'annulation des anomalies, et $27$ termes d'interaction correspondant au Modèle standard avec neutrinos massifs ; les hypothèses sur lesquelles reposent ces étapes sont explicitement nommées dans le texte. Avec trois calibrations mesurées et aucune constante ajustée, le rapport de masse du tau à l'électron est dérivé à l'intérieur de sa barre d'erreur expérimentale ; la constante de structure fine, l'échelle électrofaible et les énergies de liaison nucléaire à travers la carte des nucléides s'en déduisent conditionnellement à des prémisses nommées. Chaque accord et chaque écart est rapporté tel que calculé, et les résultats sont formalisés en Lean 4 parallèlement au texte.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Настоящая монография — $\\textcolor{b3261e}{\\textbf{работа в процессе}}$ (см. <a0>план работ</a0>) с <a1>исходным кодом на GitHub</a1>. $\\textbf{Все определения предварительны}$, а $\\textbf{материал находится в состоянии постоянного обновления}$: результаты, соглашения и метки статуса могут меняться от версии к версии, а открытые вопросы и известные несогласованности явно отмечены в тексте. Содержательный вклад приветствуется: в «Замечании от авторов» изложены правила участия, список открытых задач и сводка того, как модельные значения масс, зарядов, $\\beta$-распадов и энергий связи соотносятся с экспериментом.\n\nВ этой монографии ставится вопрос: можно ли заново построить материю и её взаимодействия исходя лишь из того, как процессы соединяются друг за другом и бок о бок, если обычная симметрия изогнута одним-единственным числом — параметром эфира $q$. Квантовая наблюдаемая вселенная — это жёсткая сплетённая моноидальная категория процессов $\\mathbf{C}$, объект Фробениуса--Хопфа $A \\in \\mathbf{C}$ (эфир, общий для всех наблюдателей) и функтор транскрипции $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$, записывающий процессы над произвольным коммутативным кольцом $R$. Динамика задаётся одним эндоморфизмом объекта $A$ — категорным лагранжианом $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, построенным из категорного оператора Дирака $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ и состояния $\\psi \\colon \\mathbf{1} \\to A$; действием служит его след $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$. Частицы представляют собой косы на поверхности Бринга рода четыре, а масса есть след Джонса--Маркова косы в алгебре Ивахори--Гекке $H_n(q)$, вычисляемый точно над $\\mathbb{Q}(q)$ и сопоставляемый с экспериментом лишь в самом конце. Очертания Стандартной модели вытекают из пяти нитей: цвет на трёх нитях и слабое взаимодействие на двух, одно поколение как шестнадцать чётных состояний, гиперзаряды, вынуждаемые сокращением аномалий, и $27$ членов взаимодействия, совпадающих со Стандартной моделью с массивными нейтрино; посылки, на которые опираются эти шаги, явно названы в тексте. При трёх измеренных калибровках и без подгоночных констант отношение масс тау-лептона и электрона выводится в пределах экспериментальной погрешности; постоянная тонкой структуры, электрослабый масштаб и энергии связи ядер по всей карте нуклидов следуют условно при явно указанных посылках. Каждое совпадение и каждое расхождение приводятся так, как они вычислены, а результаты формализованы в Lean 4 параллельно с текстом.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "这是一项 $\\textcolor{b3261e}{\\textbf{进行中的工作}}$（见<a0>工作计划</a0>），其<a1>源码托管于 GitHub</a1>。$\\textbf{所有定义均为暂定}$，且 $\\textbf{内容仍处于不断演进之中}$：结论、约定与状态标签在不同版本之间可能会调整，未决问题与已知的不一致之处均在正文中标出。欢迎有实质意义的贡献：贡献政策、未决问题以及模型的质量、电荷、$\\beta$-衰变与结合能数值同实验比较的综述，均见《作者说明》。\n\n本专著探讨：一旦寻常的对称性被单一数值——以太参数 $q$——所弯曲，物质及其相互作用能否仅由过程如何先后衔接与并列组合而重建。一个量子可观测宇宙由过程的刚性辫幺半范畴 $\\mathbf{C}$、Frobenius–Hopf 对象 $A \\in \\mathbf{C}$（所有观测者共享的以太）以及转录函子 $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$（在任意交换环 $R$ 上将过程记录下来）所构成。动力学是 $A$ 的一个自同态，即范畴拉格朗日量 $\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$，由范畴 Dirac 算子 $\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ 与态 $\\psi \\colon \\mathbf{1} \\to A$ 构造而成；作用量则是其迹 $\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$。粒子是亏格四 Bring 曲面上的辫，质量则是 Iwahori–Hecke 代数 $H_n(q)$ 中辫的 Jones–Markov 迹，在 $\\mathbb{Q}(q)$ 上精确计算，仅在最后才与实验并列比较。标准模型的结构源自五股辫：三股承载色荷、两股承载弱力，十六个偶态构成一代费米子，超荷由反常相消所迫使，另有 $27$ 个相互作用项与含大质量中微子的标准模型相吻合；上述各步所依赖的输入均在正文中具名列出。仅凭三项实测标定而无任何拟合常数，τ 子与电子的质量比在实验误差棒内导出；精细结构常数、电弱标度以及核素图上的核结合能则在具名前提下有条件地导出。每一处吻合与每一处偏差均按计算结果如实报告，各项结论亦随正文同步在 Lean 4 中形式化。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

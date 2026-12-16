@@ -1,0 +1,1176 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "predicted-spectra",
+ "hashes": {
+  "ar": "bbb25c9a77440255",
+  "es": "295069c36fe9460e",
+  "fr": "dd90633a51466464",
+  "ru": "ee97168c853699c5",
+  "zh": "033470a9ea63b6cb"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Physical Realization",
+   "hash": "3f1839f735722dba",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التحقيق الفيزيائي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realización física",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réalisation physique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Физическая реализация",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "物理实现",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Predicted Particle Spectra",
+   "hash": "0b381520ed1a9732",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أطياف الجسيمات المتنبَّأ بها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Espectros de partículas predichos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Spectres de particules prédits",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Предсказанные спектры частиц",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "预言的粒子谱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Fundamental fermions",
+   "hash": "846a5f58efbe5ae5",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الفرميونات الأساسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fermiones fundamentales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fermions fondamentaux",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фундаментальные фермионы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "基本费米子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Pair production and knot-operator selection",
+   "hash": "defd0fca108d5876",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إنتاج الأزواج وانتقاء مؤثرات العقد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Producción de pares y selección de operadores de nudo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Création de paires et sélection des opérateurs de nœuds",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Рождение пар и выбор узловых операторов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "对产生与纽结算子选择",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Mesons and nucleons",
+   "hash": "6217a67c5bb9c36d",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الميزونات والنويات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Mesones y nucleones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mésons et nucléons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Мезоны и нуклоны",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "介子与核子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical proton and neutron",
+   "hash": "0fc61436cd6fdea9",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البروتون والنيوترون الفئويان",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Protón y neutrón categóricos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Proton et neutron catégoriques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорные протон и нейтрон",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴质子与中子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Stable nucleus and torus knots",
+   "hash": "0187c42c6ab8739b",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النواة المستقرة والعقد الطوقية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Núcleo estable y nudos tóricos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Noyau stable et nœuds toriques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Устойчивое ядро и торические узлы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "稳定核与环面纽结",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Gauge-coupling uniqueness and Chern--Simons Gram projection",
+   "hash": "e8ddf7141c2b7cf5",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وحدانية اقتران المعايرة وإسقاط غرام لتشيرن–سايمونز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Unicidad del acoplamiento de gauge y proyección de Gram de Chern--Simons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Unicité des couplages de jauge et projection de Gram de Chern–Simons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Единственность калибровочной константы связи и проекция Грама--Черна--Саймонса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "规范耦合唯一性与 Chern–Simons Gram 投影",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bring infrared zero-mode and the self-consistent $\\alpha_{\\mathrm{EM}}$ fixed point",
+   "hash": "1d87a67a39aba371",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النمط الصفري تحت الأحمر لبرينغ والنقطة الثابتة المتسقة ذاتياً لـ $\\alpha_{\\mathrm{EM}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Modo cero infrarrojo de Bring y el punto fijo autoconsistente de $\\alpha_{\\mathrm{EM}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mode zéro infrarouge de Bring et point fixe autocohérent de $\\alpha_{\\mathrm{EM}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Инфракрасная нулевая мода Бринга и самосогласованная неподвижная точка для $\\alpha_{\\mathrm{EM}}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Bring 红外零模与自洽 $\\alpha_{\\mathrm{EM}}$ 不动点",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical Hartree energy and Bohr radius",
+   "hash": "7833c89a2dd79eba",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "طاقة هارتري الفئوية ونصف قطر بور",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Energía de Hartree categórica y radio de Bohr",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Énergie de Hartree catégorique et rayon de Bohr",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорная энергия Хартри и боровский радиус",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴哈特里能量与玻尔半径",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Archimedean Hartree and crystal basis",
+   "hash": "92160cf9e02f5e4a",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هارتري الأرخميدي وقاعدة البلّورة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hartree arquimediano y base cristalina",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hartree archimédien et base cristalline",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архимедова энергия Хартри и кристаллический базис",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "阿基米德哈特里能量与晶体基",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Bloch group and the Faddeev–Kashaev pentagon",
+   "hash": "eccd419e828b2dd3",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زمرة بلوخ وخماسي فادييف–كاشاييف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Grupo de Bloch y el pentágono de Faddeev–Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Groupe de Bloch et pentagone de Faddeev–Kashaev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Группа Блоха и пятиугольник Фаддеева–Кашаева",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布洛赫群与法捷耶夫–卡沙耶夫五边形",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical fine-structure and color falsifiability",
+   "hash": "2f5e4e9e12f3f635",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنية الدقيقة الفئوية وقابلية دحض اللون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructura fina categórica y falsabilidad del color",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structure fine catégorique et réfutabilité de la couleur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорная тонкая структура и фальсифицируемость цвета",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴精细结构与色的可证伪性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Integer stability and the Diophantine valley",
+   "hash": "45877069e991e3c7",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "استقرار الأعداد الصحيحة والوادي الديوفانتي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estabilidad entera y el valle diofántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Stabilité entière et vallée diophantienne",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Целочисленная устойчивость и диофантова долина",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "整数稳定性与丢番图谷",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Beta-decay skein surgery and the lepton continuant tower",
+   "hash": "6912c39311894160",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جراحة الخصل لاضمحلال بيتا وبرج المحدِّدات المستمرة للبتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cirugía de madejas de la desintegración beta y la torre de continuantes leptónicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Chirurgie d'écheveau de la désintégration bêta et tour de continuants des leptons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Скейн-хирургия бета-распада и лептонная башня континуант",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "β 衰变绞接手术与轻子连分式行列式塔",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Tau-leptonic universality, chiral parity non-conservation, and spin parity",
+   "hash": "3265fd9a457cdb57",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كونية التاو اللبتونية، وعدم انحفاظ الزوجية الكيرالية، وزوجية اللف المغزلي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Universalidad tau-leptónica, no conservación de la paridad quiral y paridad de espín",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Universalité tau-leptonique, non-conservation de la parité chirale et parité de spin",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Тау-лептонная универсальность, несохранение киральной чётности и спиновая чётность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "τ 轻子普适性、手征宇称不守恒与自旋宇称",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hadron half-life, KMS passivity, and linking-density self-deformation",
+   "hash": "db4fb6634ec69f75",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نصف عمر الهادرون، وسلبية KMS، والتشوّه الذاتي لكثافة التشابك",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Semivida hadrónica, pasividad KMS y autodeformación de la densidad de enlace",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Demi-vie des hadrons, passivité KMS et autodéformation de la densité d'enlacement",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Период полураспада адронов, KMS-пассивность и самодеформация плотности зацепления",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "强子半衰期、KMS 被动性与环绕密度自形变",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Skein--Coulomb enhancement and Gröbner--Shirshov normal-form reduction",
+   "hash": "5ed47a0a94cca54c",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تعزيز الخصل–كولوم والاختزال إلى الصيغة الطبيعية لغروبنر–شيرشوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Realce de madejas--Coulomb y reducción a forma normal de Gröbner--Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Renforcement écheveau–Coulomb et réduction en forme normale de Gröbner–Shirshov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Скейн--кулоновское усиление и редукция к нормальной форме Грёбнера--Ширшова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "绞接–库仑增强与 Gröbner–Shirshov 范式约化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume",
+   "hash": "a951075ec7bcb12b",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القيم الذاتية للأغلفة الذرية، وتدريج ريدبرغ، وحجم ثنائي اللوغاريتم الكمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Valores propios de capas atómicas, escalamiento de Rydberg y volumen del dilogaritmo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Valeurs propres des couches atomiques, loi d'échelle de Rydberg et volume du dilogarithme quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Собственные значения атомных оболочек, ридберговское масштабирование и объём квантового дилогарифма",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "原子壳层本征值、Rydberg 标度与量子双对数体积",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Reidemeister move accounting and sequential nuclear normal forms",
+   "hash": "0caa5bd4ed0baffd",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "محاسبة حركات رايدمايستر والصيغ الطبيعية النووية المتتابعة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Contabilidad de movimientos de Reidemeister y formas normales nucleares secuenciales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Comptabilité des mouvements de Reidemeister et formes normales nucléaires séquentielles",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Учёт движений Рейдемейстера и последовательные ядерные нормальные формы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Reidemeister 移动计数与序贯核范式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quotient ideals $I_8, I_9$ and palindromic valley histograms",
+   "hash": "bf7bc5bbc4516aff",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مثاليا خارج القسمة $I_8, I_9$ والمدرّجات التكرارية للوديان المتناظرة قرائياً",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ideales cociente $I_8, I_9$ e histogramas de valles palindrómicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Idéaux quotients $I_8, I_9$ et histogrammes de vallées palindromiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Факторидеалы $I_8, I_9$ и палиндромные гистограммы долины устойчивости",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "商理想 $I_8, I_9$ 与回文谷直方图",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Chebyshev crossing coefficients and inter-shell torus operators",
+   "hash": "35579e3d9a5f0bbf",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "معاملات التقاطع لتشيبيشيف ومؤثرات الطور بين الأغلفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Coeficientes de cruce de Chebyshev y operadores tóricos entre capas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Coefficients de croisement de Tchebychev et opérateurs toriques inter-couches",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Чебышёвские коэффициенты пересечений и межоболочечные торические операторы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Chebyshev 交叉系数与壳层间环面算子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Skein polynomial zeros and nuclear-chart finiteness",
+   "hash": "5d5a82e70d291a11",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أصفار كثيرات حدود الخصل وتناهي مخطّط النويدات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ceros de polinomios de madejas y finitud de la carta nuclear",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Zéros des polynômes d'écheveau et finitude de la carte des nucléides",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нули скейн-многочленов и конечность карты нуклидов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "绞接多项式零点与核素图有限性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectral $\\mathcal{Q}_q$-value decomposition and shell construction rules",
+   "hash": "5399c939149261c4",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفكيك الطيفي لقيمة-$\\mathcal{Q}_q$ وقواعد بناء الأغلفة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Descomposición espectral de valores $\\mathcal{Q}_q$ y reglas de construcción de capas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Décomposition spectrale des valeurs $\\mathcal{Q}_q$ et règles de construction des couches",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральное разложение $\\mathcal{Q}_q$-значений и правила построения оболочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱 $\\mathcal{Q}_q$-值分解与壳层构造规则",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Atomic shells: per-element instances",
+   "hash": "238c1bce6a34f290",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القشرات الذرية: حالات لكل عنصر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Capas atómicas: casos por elemento",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Couches atomiques : instances par élément",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Атомные оболочки: примеры по элементам",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "原子壳层：逐元素实例",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Topological mass and volume-tower transcendence",
+   "hash": "8bf2031b691088e2",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكتلة الطوبولوجية وتسامي برج الحجوم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Masa topológica y trascendencia de la torre de volúmenes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Masse topologique et transcendance de la tour des volumes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Топологическая масса и трансцендентность башни объёмов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拓扑质量与体积塔超越性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Topological mass: Galois orbit and baryon periods",
+   "hash": "3b63b4574151bbf9",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكتلة الطوبولوجية: مدار غالوا ودورات الباريونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Masa topológica: órbita de Galois y periodos bariónicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Masse topologique : orbite de Galois et périodes des baryons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Топологическая масса: орбита Галуа и барионные периоды",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拓扑质量：伽罗瓦轨道与重子周期",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Topological mass: PL-SW algebraic-geometric duality",
+   "hash": "a12c8ee09ff2a0ac",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكتلة الطوبولوجية: الثنوية الجبرية-الهندسية PL-SW",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Masa topológica: dualidad algebro-geométrica PL-SW",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Masse topologique : dualité algébro-géométrique PL-SW",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Топологическая масса: алгебро-геометрическая двойственность PL-SW",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拓扑质量：PL-SW 代数几何对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectrahedral Phase Collapse, Tilting Rigidity, and Conformal Invariance",
+   "hash": "3bceafbef55291b1",
+   "sources": [
+    "folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انهيار الطور الطيفي المجسَّم، وصلابة الإمالة، واللا تغيّر التطابقي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Colapso de fase espectraédrico, rigidez de inclinación (tilting) e invariancia conforme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Effondrement de phase spectraédrique, rigidité basculante et invariance conforme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектраэдральный фазовый коллапс, тилтинг-жёсткость и конформная инвариантность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱面体相坍缩、倾斜刚性与共形不变性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

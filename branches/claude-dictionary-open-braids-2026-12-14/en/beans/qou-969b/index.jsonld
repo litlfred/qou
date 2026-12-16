@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-969b",
+  "dcterms:title": "folio-assistant: two content audits are unrunnable against a multi-paper folio",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-02T21:49:25Z",
+  "dcterms:modified": "2026-11-29T10:08:25Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-5vkl/",
+    "dcterms:identifier": "qou-5vkl",
+    "dcterms:title": "Stability"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-969b--folio-assistant-two-content-audits-are-unrunnable.md"
+  },
+  "dcterms:description": "## What\n\n`folio-assistant/content/pipeline/conjectural-propagation-audit.ts` (line 41) and\n`conditional-class-banner-audit.ts` (line 42) both do\n\n    const ROOT = join(REPO_ROOT, \"content\", requirePaper());\n\n— calling `requirePaper()` with **no explicit argument**. `repo-root.ts:112` then returns the\nfolio's paper only when there is exactly one, and otherwise throws:\n\n    error: 5 papers found (bach2013-double-slit, fred2005-formal-groups,\n    quantum-observable-universe, unital-groebner-bases, visualizer) — name one explicitly.\n\n## Why it matters\n\nThese are the two checkers that adjudicate **§3b epistemic status** — whether a provable block\ndownstream of a conjecture is a propagation violation, and whether a conditional-class block\ncarries its banner. In a folio with more than one paper they cannot run at all, so those\nverdicts are silently unavailable rather than green.\n\nFound while adopting Route A on `wsxl` (PR #6363), where a block moves\n`conjecture` → `proposition` and another drops its conditional banner — precisely the change\nthese two audits exist to check. Both had to be reported as UNKNOWN.\n\n## Neither takes a paper argument\n\n`argv[2]` is the witness output path in both scripts, and `repo-root.ts` reads no environment\nvariable. So there is no invocation that works; it is not a matter of finding the right flag.\n\n## Fix (platform-side, litlfred/folio-assistant)\n\nAccept a paper name — a `--paper` flag, or an env var read inside `requirePaper` — and thread it\ninto the `requirePaper()` calls. The error message already knows the paper list, so the\nplumbing is one argument deep.\n\n## Scope\n\nNOT fixable in qou: the code is in the platform repo, reachable here only through the\n`folio-assistant/` symlink that `scripts/setup-folio-assistant.sh` creates. Recorded so the\nverdicts are known-missing rather than assumed-clean.\n\n\n## NARROWED 2026-09-02 — the criteria DO run; only the two standalone scripts do not\n\nMy original framing said the verdicts of these two audits are unavailable. **That over-stated\nit.** The *criteria* they correspond to run fine under `qa-sweep` (which takes an explicit path\nand so never calls `requirePaper`), and both PASS on the two blocks in question:\n\n    proof-conditional-class-banner        pass   (qa-checkers-extended.ts)\n    proof-no-conj-propagation-violation   pass   (qa-checkers-extended.ts)\n\nSo the §3b epistemic-status axis IS checked and green. What is genuinely unavailable is only the\ntwo **standalone, witness-emitting** scripts — `conjectural-propagation-audit.ts` and\n`conditional-class-banner-audit.ts` — which produce corpus-wide audit witnesses\n(`docs/audits/2026-05-01-p3-1-conjectural-propagation.witness.json` and its banner twin) rather\nthan per-block sidecar entries. Those witnesses cannot be regenerated from a multi-paper folio.\n\nThe bug and its one-argument fix are unchanged. Only the impact claim shrinks: it costs the\ncorpus-wide witnesses, not the per-block verdicts.\n\nIn-progress in Round 98 PR litlfred/qou#8442.\n\n\n\n## 2026-11-29 — closed by the Stability drain (landed)\nEvidence (checked on main 84c93f9fc): Both scripts now take --paper: folio-assistant-sci/pipeline/conjectural-propagation-audit.ts:44-59 (requirePaper(_paperArg)) and conditional-class-banner-audit.ts:45-46.\nSession: https://claude.ai/code/session_01Qmmkt8PtLJPsYmWHkqQQp4"
+}

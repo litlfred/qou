@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>fig:bring-tessellation-at-branch-point</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/fig-bring-tessellation-at-branch-point",
+  "@type": [
+    "folio-assistant-core:Diagram",
+    "doco:Figure"
+  ],
+  "label": "fig:bring-tessellation-at-branch-point",
+  "kind": "diagram",
+  "title": "Bring's {5,4} tessellation centred at a branch point of z = x0/x1 (an edge midpoint), with the double cover z - z_c ~ delta^2",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-brings-smoothness",
+    "papers/quantum-observable-universe/blocks/def-brings-surface"
+  ],
+  "tags": [
+    "brings-surface",
+    "branch-point",
+    "hyperbolic-tiling",
+    "figure",
+    "generated-figure"
+  ],
+  "text": "bring-tessellation-at-branch-point-figure.md",
+  "meta": {
+    "file": "figures/bring-tessellation-at-branch-point.pdf",
+    "altFile": "figures/bring-tessellation-at-branch-point.svg",
+    "generator": "simulators/bring_branch_point.html",
+    "provenance": "figures/bring-tessellation-at-branch-point.provenance.json",
+    "lean": []
+  },
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/fig-bring-tessellation-at-branch-point/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>fig:bring-tessellation-at-branch-point</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/fig-bring-tessellation-at-branch-point</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#fig:bring-tessellation-at-branch-point">en/quantum-observable-universe/#fig:bring-tessellation-at-branch-point</a>.</p>
+<section class="fa-node-text">
+<div class="fa-numbered fa-numbered-diagram" markdown="1">
+<p><strong>Figure (Bring's tessellation at a branch point).</strong> The figure shows where the branch points of the projection <code class="language-math math-inline">z = x_0/x_1</code> sit on the regular map <code class="language-math math-inline">\{5,4\}</code> of Bring's surface. The projection ramifies where two colour coordinates meet; for <code class="language-math math-inline">x_2 = x_3</code> this happens over the six roots of <code class="language-math math-inline">16z^6 + 24z^5 + 35z^4 + 50z^3 + 35z^2 + 24z + 16</code>, the discriminant of the colour cubic up to sign. A point with <code class="language-math math-inline">x_2 = x_3</code> is fixed by the colour transposition <code class="language-math math-inline">(2\,3)</code>. A vertex of the map is fixed only by double transpositions, because its stabiliser is generated by a <code class="language-math math-inline">4</code>-cycle, so the fixed points of a transposition are edge midpoints: the ten transpositions fix six each, one for every one of the <code class="language-math math-inline">60</code> edges. The tiling is drawn with such a midpoint <code class="language-math math-inline">p</code> at the centre, and the inset shows the local picture of <a href="../../../../../en/quantum-observable-universe/#rem:brings-smoothness">the smoothness remark</a>: <code class="language-math math-inline">\delta = x_2 - x_3</code> is a coordinate on the surface at <code class="language-math math-inline">p</code>, and <code class="language-math math-inline">z - z_c \sim \delta^2</code>. The drawing was produced by the <a href="../../../../../en/quantum-observable-universe/#sim:bring-branch-point">branch-point simulator</a>, whose provenance record names the page, its commit, the parameters and the hash of the output.</p>
+<p><em>Bring's <code class="language-math math-inline">\{5,4\}</code> tessellation in the Poincaré disk, centred at a branch point <code class="language-math math-inline">p</code> of <code class="language-math math-inline">z = x_0/x_1</code>: <code class="language-math math-inline">p</code> has <code class="language-math math-inline">x_2 = x_3</code>, is fixed by the colour transposition <code class="language-math math-inline">(2\,3)</code>, and is the midpoint of an edge, where two pentagons meet. Shaded: the four <code class="language-math math-inline">(2,4,5)</code> triangles at <code class="language-math math-inline">p</code>, swapped in pairs by the half-turn <code class="language-math math-inline">\delta \mapsto -\delta</code>. Inset: the double cover <code class="language-math math-inline">z - z_c \sim \delta^2</code>. Generated with: Bring's tessellation at a branch point (sim:bring-branch-point), view default, tri = 1; simulators/bring_branch_point.html at 1c2e22e (JavaScript in the page (exact BigInt rationals and Q(√5) for algebraic values, lib/qou-exact.js)); no random seed; output sha256 ea525b150363; 2026-12-15.</em></p>
+<p><strong>Figure 4.</strong> <em>Bring's {5,4} tessellation centred at a branch point of z = x0/x1 (an edge midpoint), with the double cover z - z_c ~ delta^2</em> <a href="../../../../../en/quantum-observable-universe/#fig:bring-tessellation-at-branch-point" class="block-anchor" aria-label="Link to Figure 4" title="Link to Figure 4"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+</div>
+<div class="fa-block fa-block-lemma" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-tessellation-at-branch-point-figure.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/bring-tessellation-at-branch-point-figure.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Diagram</code> <code>doco:Figure</code></p>
+<dl>
+<dt>label</dt><dd>fig:bring-tessellation-at-branch-point</dd>
+<dt>kind</dt><dd>diagram</dd>
+<dt>title</dt><dd>Bring's {5,4} tessellation centred at a branch point of z = x0/x1 (an edge midpoint), with the double cover z - z_c ~ delta^2</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-brings-smoothness</li><li>papers/quantum-observable-universe/blocks/def-brings-surface</li></ul></dd>
+<dt>tags</dt><dd><ul><li>brings-surface</li><li>branch-point</li><li>hyperbolic-tiling</li><li>figure</li><li>generated-figure</li></ul></dd>
+<dt>text</dt><dd>bring-tessellation-at-branch-point-figure.md</dd>
+<dt>meta</dt><dd><code>{&quot;file&quot;:&quot;figures/bring-tessellation-at-branch-point.pdf&quot;,&quot;altFile&quot;:&quot;figures/bring-tessellation-at-branch-point.svg&quot;,&quot;generator&quot;:&quot;simulators/bring_branch_point.html&quot;,&quot;provenance&quot;:&quot;figures/bring-tessellation-at-branch-point.provenance.json&quot;,&quot;lean&quot;:[]}</code></dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

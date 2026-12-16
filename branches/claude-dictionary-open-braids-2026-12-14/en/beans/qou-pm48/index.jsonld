@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-pm48",
+  "dcterms:title": "prepare-merge + merge PRs #4873 (uniform spread) and #4876 (Wedderburn algebra rung)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "dcterms:created": "2026-08-10T02:20:00Z",
+  "dcterms:modified": "2026-08-10T02:20:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-pm48--prepare-merge-and-merge-4873-4876.md"
+  },
+  "dcterms:description": "Owner granted explicit merge permission (\"merge 4873/4876 after prepare\").\n\nScope: run the /prepare-merge pipeline on both PRs (verify each Lean diff\nagainst current `origin/main`, request Copilot review, dispose of comments),\nthen rebase-merge each per AGENTS.md rule 8.\n\nBoth PRs are Lean-only, so the content/witness/precision steps of the\npipeline are no-ops; the gate is `lean`-direct exit 0 on each changed\nfile's real import cone plus `#print axioms` showing no `sorryAx`.\n\nFollow-on (owner picked option 3): attack residual item 1 of #4876 — the\ndivision-ring collapse `𝔇 i ≃ R` for `k[S_n]` in char 0."
+}

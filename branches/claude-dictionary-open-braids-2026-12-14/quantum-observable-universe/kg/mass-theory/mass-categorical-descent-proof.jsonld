@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-mass-categorical-descent",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:mass-categorical-descent",
+  "kind": "proof",
+  "title": "Proof that trace readouts descend to the cocentre",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-mass-categorical-descent",
+    "papers/quantum-observable-universe/blocks/thm-centre-cocentre-descent",
+    "papers/quantum-observable-universe/blocks/thm-wedderburn-mass-formula"
+  ],
+  "cites": [
+    "references/dipper-james1986",
+    "references/geckpfeiffer2000"
+  ],
+  "leanRef": "qou:QOU.MassTheory.DescentReadout.Markov.atomReadout_cocentre",
+  "text": "mass-categorical-descent-proof.md",
+  "provenance": "authored"
+}

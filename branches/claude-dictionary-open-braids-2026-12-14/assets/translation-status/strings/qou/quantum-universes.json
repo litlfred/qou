@@ -1,0 +1,456 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "quantum-universes",
+ "hashes": {
+  "ar": "ddf5b3faf415d09a",
+  "es": "170c09bf05cbb8a6",
+  "fr": "9345fdff973e68f1",
+  "ru": "860929fb23c15ebb",
+  "zh": "3d48b379424d8270"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Foundations",
+   "hash": "9069e3b50761080c",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأسس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fundamentos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fondements",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Основания",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "基础",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum Universes",
+   "hash": "4b378386adf9beda",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأكوان الكمومية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Universos cuánticos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Univers quantiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовые вселенные",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子宇宙",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Introduction and rigid monoidal categories",
+   "hash": "071890d86ebe6402",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مقدمة والفئات الأحادية الصلبة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Introducción y categorías monoidales rígidas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Introduction et catégories monoïdales rigides",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Введение и жёсткие моноидальные категории",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "引言与刚性幺半范畴",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The aether parameter",
+   "hash": "a179c1506c375d2a",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وسيط الأثير",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El parámetro del éter",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le paramètre d'éther",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Параметр эфира",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "以太参数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Closed diagrams, traces and observers",
+   "hash": "01f398922fea9168",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المخططات المغلقة والآثار والراصدون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Diagramas cerrados, trazas y observadores",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Diagrammes fermés, traces et observateurs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Замкнутые диаграммы, следы и наблюдатели",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "闭合图、迹与观测者",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Quantum Universe",
+   "hash": "4bc693d6a15b0895",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الكون الكمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El universo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'univers quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовая вселенная",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子宇宙",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Uniqueness and the $\\mathrm{SU}(2)$ realisation",
+   "hash": "807ae02638f2cf77",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الوحدانية وتحقيق $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Unicidad y la realización $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Unicité et réalisation $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Единственность и реализация $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "唯一性与 $\\mathrm{SU}(2)$ 实现",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Consequences of the QU axioms",
+   "hash": "215a4b40d5e35531",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تبعات مسلّمات QU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Consecuencias de los axiomas del QU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Conséquences des axiomes des QU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Следствия аксиом QU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "QU 公理的推论",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Structures on a Quantum Universe",
+   "hash": "686cd25adfadfad6",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنى على كون كمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Estructuras sobre un universo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Structures sur un univers quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Структуры на квантовой вселенной",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子宇宙上的结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
+   "hash": "475421aa3d8eb38f",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: بنى الكون الكمومي على $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: las estructuras de un universo cuántico sobre $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : les structures d'univers quantique sur $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: структуры квантовой вселенной на $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ 上量子宇宙的结构",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: the axioms and Tannaka--Krein duality",
+   "hash": "0143f560308e5dd5",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: الموضوعات وثنوية تاناكا–كراين",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: los axiomas y la dualidad de Tannaka--Krein",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : les axiomes et la dualité de Tannaka–Krein",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: аксиомы и двойственность Таннаки--Крейна",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 公理体系与 Tannaka–Krein 对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

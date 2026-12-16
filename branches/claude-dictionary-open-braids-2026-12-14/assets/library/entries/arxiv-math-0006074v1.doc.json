@@ -1,0 +1,951 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-math-0006074v1",
+  "title": "arxiv-math-0006074v1",
+  "variant": "pdf",
+  "pages": 18,
+  "tocSource": "undetermined",
+  "tocMethod": "regex",
+  "toc": [],
+  "sections": [
+    {
+      "id": "page-001",
+      "number": null,
+      "title": "Page 1",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 308,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite jet",
+          "heading": false
+        },
+        {
+          "term": "jet manifolds",
+          "heading": false
+        },
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "jet space",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "graded diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "ﬁber bundle",
+          "heading": false
+        }
+      ],
+      "extract": "arXiv:math/0006074v1 [math.DG] 9 Jun 2000 Cohomology of the variational bicomplex on the inﬁnite order jet space GIOV ANNI GIACHETTA, LUIGI MANGIAROTTI, AND GENNADI SARDANASHVILY Abstract. We obtain the cohomology of the variational bicomplex on the inﬁnite order jet space of a smooth ﬁber bundle in the class of exterior forms of ﬁnite jet order. This provides a solution of the global inverse problem of the calculus",
+      "extractCut": true
+    },
+    {
+      "id": "page-002",
+      "number": null,
+      "title": "Page 2",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 2,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 457,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "order variational",
+          "heading": false
+        },
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "variational sequence",
+          "heading": false
+        },
+        {
+          "term": "ﬁnite order",
+          "heading": false
+        },
+        {
+          "term": "ﬁber bundle",
+          "heading": false
+        },
+        {
+          "term": "mplex",
+          "heading": false
+        },
+        {
+          "term": "δ-cohomology",
+          "heading": false
+        }
+      ],
+      "extract": "algebraO∗ ∞ has the same dH- and δ-cohomology as Q∗ ∞ (see Theorem 18 below). This provides a solution of the global inverse problem of the calculus of va riations in the class of exterior forms of ﬁnite jet order. Note that the local exactness of the calculus of variations has bee n proved in the class of exterior forms of ﬁnite order by use of homotopy operators wh ich do not minimize the order of Lagrangians",
+      "extractCut": true
+    },
+    {
+      "id": "page-003",
+      "number": null,
+      "title": "Page 3",
+      "level": 1,
+      "pageStart": 3,
+      "pageEnd": 3,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 354,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jet manifolds",
+          "heading": false
+        },
+        {
+          "term": "order jet",
+          "heading": false
+        },
+        {
+          "term": "rham cohomology",
+          "heading": false
+        },
+        {
+          "term": "graded diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "coordinate atlas",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        }
+      ],
+      "extract": "as a projective limit ( J ∞Y,π ∞ r ) of the inverse system X π←−Y π 1 0 ←−···←− J r−1Y π r r− 1 ←−J rY←−···(1) of ﬁnite order jet manifolds J rY of Y → X, where π r r−1 are aﬃne bundles. Bearing in mind Borel’s theorem, one can say that J ∞Y consists of the equivalence classes of sections of Y →X identiﬁed by their Taylor series at points of X. Endowed with the projective limit topology, J ∞Y is a paracompact Fr´",
+      "extractCut": true
+    },
+    {
+      "id": "page-004",
+      "number": null,
+      "title": "Page 4",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 4,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 450,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "canonical presheaf",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential calculus",
+          "heading": false
+        },
+        {
+          "term": "jet manifold",
+          "heading": false
+        },
+        {
+          "term": "sheaf",
+          "heading": false
+        },
+        {
+          "term": "presheaves",
+          "heading": false
+        },
+        {
+          "term": "pull-back",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        }
+      ],
+      "extract": "To solve this problem, let us enlarge O0 ∞ to the R-ringQ0 ∞ of continuous real functions on J ∞Y such that, given f∈Q 0 ∞ and any point q∈ J ∞Y , there exists a neighborhood of q where f coincides with the pull-back of a smooth function on some ﬁnite order jet manifold. The reason lies in the fact that the paracompact space J ∞Y admits a partition of unity by elements of the ring Q0 ∞ [16]. Therefore, sheaves of Q0",
+      "extractCut": true
+    },
+    {
+      "id": "page-005",
+      "number": null,
+      "title": "Page 5",
+      "level": 1,
+      "pageStart": 5,
+      "pageEnd": 5,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 237,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "sheaf",
+          "heading": false
+        },
+        {
+          "term": "dxλ",
+          "heading": false
+        }
+      ],
+      "extract": "Accordingly, the exterior diﬀerential on Q∗ ∞ is decomposed into the sum d =dH +dV of horizontal and vertical diﬀerentials such that dH◦hk =hk◦d◦hk, d H(φ) = dxλ∧dλ (φ), φ ∈Q ∗ ∞, dV◦hs =hs◦d◦hs, d V (φ) = θi Λ∧∂i Λφ. 3. The variational bicomplex Being nilpotent, the diﬀerentials dV and dH provide the natural bicomplex {Qk,m ∞ } of the sheaf Q∗ ∞ on J ∞Y . To complete it to the variational bicomplex, one deﬁnes the",
+      "extractCut": true
+    },
+    {
+      "id": "page-006",
+      "number": null,
+      "title": "Page 6",
+      "level": 1,
+      "pageStart": 6,
+      "pageEnd": 6,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 355,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational bicomplex",
+          "heading": false
+        },
+        {
+          "term": "ﬁber bundle",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        },
+        {
+          "term": "ﬁne",
+          "heading": false
+        },
+        {
+          "term": "bicomplexes",
+          "heading": false
+        }
+      ],
+      "extract": "of sheaves of diﬀerential forms on J ∞Y : dV ✻ dV ✻ dV ✻ dV ✻ −δ ✻ 0→ Qk, 0 ∞ dH −→ Qk, 1 ∞ dH −→··· Qk,m ∞ dH −→··· Qk,n ∞ τ−→ Ek→ 0 ... ... ... ... ... dV ✻ dV ✻ dV ✻ dV ✻ −δ ✻ 0→ Q1, 0 ∞ dH −→ Q1, 1 ∞ dH −→··· Q1,m ∞ dH −→··· Q1,n ∞ τ−→ E1→ 0 dV ✻ dV ✻ dV ✻ dV ✻ −δ ✻ 0→ R→ Q0 ∞ dH −→ Q0, 1 ∞ dH −→··· Q0,m ∞ dH −→··· Q0,n ∞ ≡ Q0,n ∞ π ∞∗ ✻ π ∞∗ ✻ π ∞∗ ✻ π ∞∗ ✻ 0→ R→ O0 X d−→ O1 X d−→··· Om X d−→··· On X d−→ 0 ✻ ✻",
+      "extractCut": true
+    },
+    {
+      "id": "page-007",
+      "number": null,
+      "title": "Page 7",
+      "level": 1,
+      "pageStart": 7,
+      "pageEnd": 7,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 347,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "bicomplex",
+          "heading": false
+        },
+        {
+          "term": "δ-cohomology",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "cochain complex",
+          "heading": false
+        },
+        {
+          "term": "ﬁne",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        }
+      ],
+      "extract": "hi(ϕ ) = fiϕ . Then, {hi} provide a family of endomorphisms of the sheaf Qk,n ∞ , required for Qk,n ∞ to be ﬁne. Endomorphisms hi of Qk,n ∞ also yield the R-module endomorphisms hi =τ◦hi : Ek in−→Qk,n ∞ hi −→Qk,n ∞ τ−→Ek of the sheaves Ek. They possess the properties required for Ek to be a ﬁne sheaf. Indeed, for each i∈I, there is a closed set supp fi⊂Ui such that hi is zero outside this set, while the sum ∑ i∈I hi",
+      "extractCut": true
+    },
+    {
+      "id": "page-008",
+      "number": null,
+      "title": "Page 8",
+      "level": 1,
+      "pageStart": 8,
+      "pageEnd": 8,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 443,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rham cohomology",
+          "heading": false
+        },
+        {
+          "term": "deformation retract",
+          "heading": false
+        },
+        {
+          "term": "bicomplex",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        },
+        {
+          "term": "strong deformation",
+          "heading": false
+        },
+        {
+          "term": "sheaf",
+          "heading": false
+        },
+        {
+          "term": "acyclic",
+          "heading": false
+        }
+      ],
+      "extract": "Lemma 5. There is an isomorphism H ∗(J ∞Y, R) = H ∗(Y, R) = H ∗(Y )(8) between cohomology H ∗(J ∞Y, R) of J ∞Y with coeﬃcients in the constant sheaf R, that H ∗(Y, R) of Y , and de Rham cohomology H ∗(Y ) of Y . Proof. A ﬁber bundle Y is a strong deformation retract of J ∞Y . Then, the ﬁrst isomor- phism in (8) follows from the Vietoris–Begle theorem ([4], Theorem 11.4 ; [9], Corollary 2.7.7), while the second one",
+      "extractCut": true
+    },
+    {
+      "id": "page-009",
+      "number": null,
+      "title": "Page 9",
+      "level": 1,
+      "pageStart": 9,
+      "pageEnd": 9,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 253,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "rham cohomology",
+          "heading": false
+        },
+        {
+          "term": "ﬁber bundle",
+          "heading": false
+        },
+        {
+          "term": "graded diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "lgebras",
+          "heading": false
+        }
+      ],
+      "extract": "on J ∞Y and the de Rham complex of their structure algebras 0→ R→Q 0 ∞ d−→Q1 ∞ d−→··· .(11) Proposition 8. There is an isomorphism H ∗(Q∗ ∞) = H ∗(Y ) of de Rham cohomology H ∗(Q∗ ∞) of the graded diﬀerential algebra Q∗ ∞ to that H ∗(Y ) of the ﬁber bundle Y . Proof. The proof is obvious. The complex (10) is exact due to the Poincar´ e lemma, and is a resolution of the constant sheaf R on J ∞Y since Q∗ ∞ are sheaves",
+      "extractCut": true
+    },
+    {
+      "id": "page-010",
+      "number": null,
+      "title": "Page 10",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 10,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 262,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "pull-back sheaf",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "ﬁne",
+          "heading": false
+        },
+        {
+          "term": "ﬁber",
+          "heading": false
+        }
+      ],
+      "extract": "of the cohomology groups H ∗(m,d V ) of the complex (15) to the cohomology groups H ∗(Y,π ∗Om X ) of Y with coeﬃcients in the pull-back sheaf π ∗Om X on Y . Proof. The exact sequence (14) is a resolution of the pull-back sheaf π ∞∗Om X on J ∞Y . Then, by virtue of Theorem 4, we have a cohomology isomorphism H ∗(m,d V ) = H ∗(J ∞Y,π ∞∗Om X ). Lemma 6 completes the proof. ✷ Corollary 10. Cohomology groups H >dim Y",
+      "extractCut": true
+    },
+    {
+      "id": "page-011",
+      "number": null,
+      "title": "Page 11",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 11,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 218,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "dhh",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "h0ϕ",
+          "heading": false
+        },
+        {
+          "term": "sheaves",
+          "heading": false
+        }
+      ],
+      "extract": "then φ =dHξ, ξ ∈Q k,n −1 ∞ . Since τ is a projection operator, there is the R-module decomposition Qk,n ∞ =Ek⊕dH(Qk,n −1 ∞ ).(18) Remark 12 . One can derive Proposition 11 from Theorem 4, without appealing to that sheaves Ek are acyclic. Let us consider the exact sequence of sheaves 0→ R→ Q0 ∞ dH −→Q0, 1 ∞ dH −→··· dH −→Q0,n ∞ where all sheaves except R are ﬁne. Then, from Theorem 4 and Lemma 5, we state the",
+      "extractCut": true
+    },
+    {
+      "id": "page-012",
+      "number": null,
+      "title": "Page 12",
+      "level": 1,
+      "pageStart": 12,
+      "pageEnd": 12,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 319,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "variational complex",
+          "heading": false
+        },
+        {
+          "term": "cohomology groups",
+          "heading": false
+        },
+        {
+          "term": "var",
+          "heading": false
+        },
+        {
+          "term": "accordance",
+          "heading": false
+        },
+        {
+          "term": "rham",
+          "heading": false
+        },
+        {
+          "term": "homomorphism",
+          "heading": false
+        }
+      ],
+      "extract": "of cohomology groups of these complexes. Proposition 8 and Propo sition 13 show that, forr<n , the homomorphism (23) is an isomorphism (see the relation (29) belo w for the case r =n). It follows that a horizontal form ψ∈Q 0,<n is dH-closed (resp. dH-exact) if and only if ψ =h0φ where φ is a closed (resp. exact) form. The decomposition (12) and Proposition 11 complete the proof. ✷ Proposition 15. Ifφ∈Q 0,<n is",
+      "extractCut": true
+    },
+    {
+      "id": "page-013",
+      "number": null,
+      "title": "Page 13",
+      "level": 1,
+      "pageStart": 13,
+      "pageEnd": 13,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 411,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁnite exactness",
+          "heading": false
+        },
+        {
+          "term": "d-exact",
+          "heading": false
+        },
+        {
+          "term": "graded diﬀerential",
+          "heading": false
+        },
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "ﬁber bundle",
+          "heading": false
+        },
+        {
+          "term": "open subset",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential algebra",
+          "heading": false
+        },
+        {
+          "term": "place",
+          "heading": false
+        }
+      ],
+      "extract": "Proposition 17. Anyδ-closed form σ∈Q k,n ∞ , k≥ 0, is represented by the sum σ =h0ϕ +dHh0ξ, k = 0,(26) σ =τ(ϕ ) +δ(ξ), k > 0,(27) where ϕ is a closed (n +k)-form on Y and ξ∈Q ∗ ∞. 5. Cohomology of O∗ ∞ Thus, we have the whole cohomology of the graded diﬀerential algeb raQ∗ ∞. The following theorem provide us with dH- andδ-cohomology of the graded diﬀerential algebra O∗ ∞. Theorem 18. Graded diﬀerential algebra O∗ ∞",
+      "extractCut": true
+    },
+    {
+      "id": "page-014",
+      "number": null,
+      "title": "Page 14",
+      "level": 1,
+      "pageStart": 14,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 519,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁnite jet",
+          "heading": false
+        },
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "d-exact form",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "neighborhood",
+          "heading": false
+        },
+        {
+          "term": "diﬀerence",
+          "heading": false
+        },
+        {
+          "term": "smooth",
+          "heading": false
+        }
+      ],
+      "extract": "Proof of (i) . Let φ =Dϕ∈O ∗ ∞ be a D-exact form on J ∞Y . By assumption, it can be brought into the form Dϕ U on (π ∞ 0 )−1(U) and Dϕ V on (π ∞ 0 )−1(V ), where ϕ U andϕ V are exterior forms of ﬁnite jet order. Due to the decompositions (20) , (26) and (27), one can choose the forms ϕ U , ϕ V such that ϕ−ϕ U on (π ∞ 0 )−1(U) and ϕ−ϕ V on (π ∞ 0 )−1(V ) are D-exact forms. Let us consider the diﬀerence ϕ U−ϕ V on (π",
+      "extractCut": true
+    },
+    {
+      "id": "page-015",
+      "number": null,
+      "title": "Page 15",
+      "level": 1,
+      "pageStart": 15,
+      "pageEnd": 15,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 305,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "ﬁnite jet",
+          "heading": false
+        },
+        {
+          "term": "euler lagrange",
+          "heading": false
+        },
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "variational",
+          "heading": false
+        },
+        {
+          "term": "global inverse",
+          "heading": false
+        }
+      ],
+      "extract": "to (π ∞ 0 )−1(V ). Then, σ =σU +σV is a desired decomposition because σU and σV are of ﬁnite jet order which does not exceed that of σ. ✷ It is readily observed that Theorem 18 can be applied to de Rham coho mology ofO∗ ∞ whose isomorphism (13) to that of Q∗ ∞ has been stated. 6. The global inverse problem The variational complex (24) provides the algebraic approach to th e calculus of varia- tions on ﬁber bundles",
+      "extractCut": true
+    },
+    {
+      "id": "page-016",
+      "number": null,
+      "title": "Page 16",
+      "level": 1,
+      "pageStart": 16,
+      "pageEnd": 16,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 316,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "jet order",
+          "heading": false
+        },
+        {
+          "term": "exterior forms",
+          "heading": false
+        },
+        {
+          "term": "euler lagrange",
+          "heading": false
+        },
+        {
+          "term": "global inverse",
+          "heading": false
+        },
+        {
+          "term": "variational",
+          "heading": false
+        },
+        {
+          "term": "diﬀerential geometry",
+          "heading": false
+        },
+        {
+          "term": "variations",
+          "heading": false
+        },
+        {
+          "term": "anderson",
+          "heading": false
+        }
+      ],
+      "extract": "Remark 22 . As a consequence of Theorem 20, one obtains that the cohomolog y group H n(dH) of the complex (22) obeys the relation H n(dH)/H n(Y ) = δ(Q0,n ∞ ),(29) where δ(Q0,n ∞ ) is the R-module of Euler–Lagrange forms on J ∞Y . Theorem 18 provides the similar solution of the global inverse problem in the class of exterior forms of ﬁnite jet order. The theses of Theorem 20 and T heorem 21 remain true if all",
+      "extractCut": true
+    },
+    {
+      "id": "page-017",
+      "number": null,
+      "title": "Page 17",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 266,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "mangiarotti",
+          "heading": false
+        },
+        {
+          "term": "hadronic press",
+          "heading": false
+        },
+        {
+          "term": "world scientiﬁc",
+          "heading": false
+        },
+        {
+          "term": "krupka",
+          "heading": false
+        },
+        {
+          "term": "berlin",
+          "heading": false
+        },
+        {
+          "term": "springer-verlag",
+          "heading": false
+        },
+        {
+          "term": "jet",
+          "heading": false
+        }
+      ],
+      "extract": "[5] , Topology and Geometry , Graduate Texts in Mathematics 139, Springer- Verlag, Berlin, 1997. MR 2000b:55001 [6] F. Hirzebruch , Topological Methods in Algebraic Geometry , Springer-Verlag, Berlin, 1966. MR 34:2573 [7] G. Giachetta, L. Mangiarotti and G. Sardanashvily , New Lagrangian and Hamiltonian Methods in Field Theory , World Scientiﬁc, Singapore, 1997. [8] R. Godement , Th´ eorie des faisceaux, Hermann,",
+      "extractCut": true
+    },
+    {
+      "id": "page-018",
+      "number": null,
+      "title": "Page 18",
+      "level": 1,
+      "pageStart": 18,
+      "pageEnd": 18,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 129,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "e-mail address",
+          "heading": false
+        },
+        {
+          "term": "camerino",
+          "heading": false
+        },
+        {
+          "term": "moscow",
+          "heading": false
+        },
+        {
+          "term": "giachetta",
+          "heading": false
+        }
+      ],
+      "extract": "[17] W. Tulczyjew , The Euler–Lagrange resolution, in Diﬀerential Geometric Methods in Mathematical Physics ,(P. Garc ´ ıa, A. P´ erez-Rend´ on and J.Souriau, eds) 22-48, Lect. Notes in Mathematics 836, Springer-Verlag, Berlin, 1980. MR 82j:58034 [18] A. Vinogradov TheC-spectral sequence, Lagrangian formalism, and conserva- tion laws. II. The nonlinear theory., J. Math. Anal. Appl., 100 (1984), 41-129. MR 85j:58150b",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "variational bicomplex",
+      "heading": false
+    },
+    {
+      "term": "ﬁnite jet",
+      "heading": false
+    },
+    {
+      "term": "order variational",
+      "heading": false
+    },
+    {
+      "term": "variational complex",
+      "heading": false
+    },
+    {
+      "term": "rham cohomology",
+      "heading": false
+    },
+    {
+      "term": "exterior forms",
+      "heading": false
+    },
+    {
+      "term": "jet manifolds",
+      "heading": false
+    },
+    {
+      "term": "variational sequence",
+      "heading": false
+    },
+    {
+      "term": "variational operator",
+      "heading": false
+    },
+    {
+      "term": "ﬁxed jet",
+      "heading": false
+    },
+    {
+      "term": "diﬀerential calculus",
+      "heading": false
+    },
+    {
+      "term": "ﬁber bundle",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 6,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 7,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 8,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 9,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 10,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 11,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 15,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 16,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 17,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 18,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "not-extracted",
+      "note": "split one section per page; no contents was trusted"
+    },
+    {
+      "kind": "sections",
+      "state": "partial",
+      "count": 18,
+      "note": "one per page, not by heading"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p16); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 18 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-math-0006074v1"
+  }
+}

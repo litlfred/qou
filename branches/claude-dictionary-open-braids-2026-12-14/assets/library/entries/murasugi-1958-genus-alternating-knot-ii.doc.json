@@ -1,0 +1,251 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "murasugi-1958-genus-alternating-knot-ii",
+  "title": "murasugi-1958-genus-alternating-knot-ii",
+  "variant": "pdf",
+  "pages": 14,
+  "tocSource": "none",
+  "tocMethod": "font",
+  "toc": [],
+  "sections": [
+    {
+      "id": "sec-000-document",
+      "number": null,
+      "title": "Document",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 14,
+      "labelStart": null,
+      "labelEnd": null,
+      "words": 5765,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "white regions",
+          "heading": false
+        },
+        {
+          "term": "black regions",
+          "heading": false
+        },
+        {
+          "term": "regions contained",
+          "heading": false
+        },
+        {
+          "term": "adjacent white",
+          "heading": false
+        },
+        {
+          "term": "say white",
+          "heading": false
+        },
+        {
+          "term": "contain black",
+          "heading": false
+        },
+        {
+          "term": "alternating knot",
+          "heading": false
+        },
+        {
+          "term": "disjoint loops",
+          "heading": false
+        }
+      ],
+      "extract": "Journal of the Mathematical Society of Japan Vol. 10, No. 3, July, 1958 On the genus of the alternating knot II. By Kunio MURASUGI (Received Oct. 25, 1957) (Revised May 12, 1958) Let k be a knot and let G(k) be the genus of k as defined by Seif ert [6]. Let 4(x)=ao+alx+a2x2+•\"+a2tx2t be the Alexander polynomial of k. Then Seifert has proved in [6] that we have always tsG(k). (1) In a previous paper [3], we proved",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "white regions",
+      "heading": false
+    },
+    {
+      "term": "black regions",
+      "heading": false
+    },
+    {
+      "term": "regions contained",
+      "heading": false
+    },
+    {
+      "term": "adjacent white",
+      "heading": false
+    },
+    {
+      "term": "say white",
+      "heading": false
+    },
+    {
+      "term": "contain black",
+      "heading": false
+    },
+    {
+      "term": "alternating knot",
+      "heading": false
+    },
+    {
+      "term": "disjoint loops",
+      "heading": false
+    },
+    {
+      "term": "crossing points",
+      "heading": false
+    },
+    {
+      "term": "seif ert",
+      "heading": false
+    },
+    {
+      "term": "undotted",
+      "heading": false
+    },
+    {
+      "term": "corresponding crossing",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 2,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 3,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 4,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 5,
+      "label": "239",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "240",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 7,
+      "label": "241",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "242",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 9,
+      "label": "243",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "244",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 11,
+      "label": "245",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 13,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    },
+    {
+      "physical": 14,
+      "label": null,
+      "source": null,
+      "confidence": 0
+    }
+  ],
+  "figures": [],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "none",
+      "note": "no outline in the PDF and none inferred"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 1,
+      "note": "one level"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p1); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 1 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/murasugi-1958-genus-alternating-knot-ii"
+  }
+}

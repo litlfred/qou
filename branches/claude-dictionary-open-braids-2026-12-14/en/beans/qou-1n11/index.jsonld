@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-1n11",
+  "dcterms:title": "LAND: /tmp/tl_strat/TLContentStratification.lean — HasContentCell existential -> shape statistic (lambda_1 <= N), verified sorry-free",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-15T21:31:23Z",
+  "dcterms:modified": "2026-08-15T23:04:03Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-1n11--land-tmptl-strattlcontentstratificationlean-hascon.md"
+  },
+  "dcterms:description": ""
+}

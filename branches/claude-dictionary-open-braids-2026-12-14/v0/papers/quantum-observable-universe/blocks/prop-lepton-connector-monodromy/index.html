@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:lepton-connector-monodromy</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:lepton-connector-monodromy",
+  "kind": "proposition",
+  "title": "The lepton connectors share one conjugator; the tau connector is conjugate to R³L",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-muon",
+    "papers/quantum-observable-universe/blocks/def-tau-lepton",
+    "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lepton-connector-monodromy"
+  ],
+  "tags": [
+    "muon",
+    "tau",
+    "punctured-torus-bundle",
+    "braid-group",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Observations.TauConnectorMonodromy.rho_tauR_einv_isConj_R3L",
+  "text": "lepton-connector-monodromy.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:lepton-connector-monodromy</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-lepton-connector-monodromy</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:lepton-connector-monodromy">en/quantum-observable-universe/#prop:lepton-connector-monodromy</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition III.2.78</span> <strong>The lepton connectors share one conjugator; the tau connector is conjugate to R³L.</strong> Let <code class="language-math math-inline">e = \sigma_0\sigma_1\sigma_0</code> be the electron word in <code class="language-math math-inline">B_3</code>, and let <code class="language-math math-inline">\rho \colon B_3 \to \mathrm{SL}_2(\mathbb{Z})</code> send <code class="language-math math-inline">\sigma_0 \mapsto R = \begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}</code> and <code class="language-math math-inline">\sigma_1 \mapsto L^{-1}</code>, <code class="language-math math-inline">L = \begin{pmatrix} 1 &#x26; 0 \\ 1 &#x26; 1 \end{pmatrix}</code>, the map used for the <a href="../../../../../en/quantum-observable-universe/#rem:vol41-from-connector">connector of the figure-eight knot</a>. The <a href="../../../../../en/quantum-observable-universe/#def:muon">muon</a> <code class="language-math math-inline">\sigma_0^4\sigma_1^{-1}</code> and the <a href="../../../../../en/quantum-observable-universe/#def:tau-lepton">tau lepton</a> <code class="language-math math-inline">\sigma_0^6\sigma_1^{-1}</code> are both words of the form <code class="language-math math-inline">\sigma_0^n\sigma_1^{-1}</code>. Then:</p>
+<ol>
+<li><em>One conjugator.</em> For every integer <code class="language-math math-inline">n</code>, <code class="language-math math-inline">\;\sigma_0^{-2}\,\bigl(\sigma_0^n\sigma_1^{-1}e^{-1}\bigr)\,\sigma_0^{2} = \sigma_0^{\,n-3}\sigma_1^{-1}</code> in <code class="language-math math-inline">B_3</code>.</li>
+<li><em>Images.</em> For every <code class="language-math math-inline">k \ge 0</code>, <code class="language-math math-inline">\rho(\sigma_0^k\sigma_1^{-1}) = R^kL</code>.</li>
+<li><em>The two connectors.</em> <code class="language-math math-inline">\rho(\mu e^{-1}) = R^2\,(RL)\,R^{-2}</code>, conjugate to the cat map <code class="language-math math-inline">RL</code>, and <code class="language-math math-inline">\rho(\tau e^{-1}) = R^2\,(R^3L)\,R^{-2}</code>, conjugate to <code class="language-math math-inline">R^3L</code>, a word of length <code class="language-math math-inline">4</code> in <code class="language-math math-inline">R</code> and <code class="language-math math-inline">L</code>.</li>
+<li><em>Tau over muon.</em> <code class="language-math math-inline">\tau\mu^{-1} = \sigma_0^2</code>, whose image is the unipotent <code class="language-math math-inline">R^2</code>.</li>
+<li><em>Four layers.</em> The Floyd–Hatcher layering of the word <code class="language-math math-inline">LLLR</code>, built as for the <a href="../../../../../en/quantum-observable-universe/#rem:vol41-from-connector">figure-eight connector</a>, has four tetrahedra and closing map exactly <code class="language-math math-inline">R^3L = \begin{pmatrix} 4 &#x26; 3 \\ 1 &#x26; 1 \end{pmatrix}</code>, of trace <code class="language-math math-inline">5</code>; every edge of every tetrahedron is assigned to an edge of the complex, and the face pairings match.</li>
+<li><em>Every generation.</em> Put <code class="language-math math-inline">\ell_g = \sigma_0^{2g}\sigma_1^{-1}</code>, so <code class="language-math math-inline">\ell_2 = \mu</code> and <code class="language-math math-inline">\ell_3 = \tau</code>. Then <code class="language-math math-inline">\ell_{g+1} = \sigma_0^2\,\ell_g</code>, and for every <code class="language-math math-inline">g \ge 0</code> the connector <code class="language-math math-inline">\ell_{g+2}e^{-1}</code> is conjugate by <code class="language-math math-inline">\sigma_0^2</code> to <code class="language-math math-inline">\sigma_0^{2g+1}\sigma_1^{-1}</code>, with image <code class="language-math math-inline">R^2\,(R^{2g+1}L)\,R^{-2}</code>.</li>
+<li><em>Layers per generation.</em> The layering of any word has one tetrahedron per letter, so the connector of <code class="language-math math-inline">\ell_{g+2}</code>, the word <code class="language-math math-inline">L^{2g+1}R</code>, has <code class="language-math math-inline">2g + 2</code> tetrahedra. For <code class="language-math math-inline">g = 2, 3</code> (the words <code class="language-math math-inline">L^5R</code>, <code class="language-math math-inline">L^7R</code>) the closing maps are <code class="language-math math-inline">\begin{pmatrix} 6 &#x26; 5 \\ 1 &#x26; 1 \end{pmatrix}</code> and <code class="language-math math-inline">\begin{pmatrix} 8 &#x26; 7 \\ 1 &#x26; 1 \end{pmatrix}</code>, and for <code class="language-math math-inline">L^5R</code> every edge is assigned and every face pairing matches.</li>
+</ol>
+<p>The cat map has trace <code class="language-math math-inline">3</code> and <code class="language-math math-inline">R^3L</code> has trace <code class="language-math math-inline">5</code>, both of absolute value greater than <code class="language-math math-inline">2</code>, so both mapping tori are hyperbolic once-punctured torus bundles <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>. The muon's is the figure-eight complement (one letter each of <code class="language-math math-inline">R</code> and <code class="language-math math-inline">L</code>, two tetrahedra). By item 5 and the fact that the layered complex triangulates the bundle <span class="cite" data-keys="gueritaud2006">[<a href="../../../../../en/folio-assistant-core/bibliography/references/gueritaud2006/">Guéritaud 2006</a>]</span>, the tau's bundle has an ideal triangulation by four tetrahedra, so, since each ideal tetrahedron of a hyperbolic manifold straightens to one of volume at most that of the regular one <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>, its volume is at most four times the volume of the regular ideal tetrahedron. The connector from the muon to the tau is a pure twist, whose mapping torus is not hyperbolic <span class="cite" data-keys="thurston1978">[<a href="../../../../../en/folio-assistant-core/bibliography/references/thurston1978/">Thurston 1978</a>]</span>. Consequently, if one rule <code class="language-math math-inline">\hbar_q^2\,m_x = m_e \operatorname{Vol}(x e^{-1})</code> held for both leptons with the same <code class="language-math math-inline">\hbar_q^2 > 0</code> and <code class="language-math math-inline">m_e \ge 0</code>, the figure-eight's two regular tetrahedra against the tau's at most four would force <code class="language-math math-inline">m_\tau \le 2\,m_\mu</code>, whatever <code class="language-math math-inline">q</code> is.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/lepton-connector-monodromy.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/observations/lepton-connector-monodromy.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:lepton-connector-monodromy</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The lepton connectors share one conjugator; the tau connector is conjugate to R³L</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-muon</li><li>papers/quantum-observable-universe/blocks/def-tau-lepton</li><li>papers/quantum-observable-universe/blocks/rem-vol41-from-connector</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-lepton-connector-monodromy</dd>
+<dt>tags</dt><dd><ul><li>muon</li><li>tau</li><li>punctured-torus-bundle</li><li>braid-group</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Observations.TauConnectorMonodromy.rho_tauR_einv_isConj_R3L</dd>
+<dt>text</dt><dd>lepton-connector-monodromy.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

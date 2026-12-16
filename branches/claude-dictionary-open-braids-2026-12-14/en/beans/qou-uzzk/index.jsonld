@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-uzzk",
+  "dcterms:title": "CITE: [ohtsuki2016-52] is a dangling Ref key for the held ohtsuki2016 — M — FiveTwoOhtsukiBridge.lean:161",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-04T09:05:25Z",
+  "dcterms:modified": "2026-11-15T14:40:00Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-mub3/",
+    "dcterms:identifier": "qou-mub3",
+    "dcterms:title": "Exposition drain and chapter work"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-uzzk--cite-ohtsuki2016-52-is-a-dangling-ref-key-for-the.md"
+  },
+  "dcterms:description": "**Class M — a one-character-class fix: a `-- Ref:` key with a suffix the registry\ndoes not have, over a source that IS held.**\n\n`folio/quantum-observable-universe/lean/QOU/Archimedean/FiveTwoOhtsukiBridge.lean:161`:\n\n```\n-- Ref: [ohtsuki2016-52] doi:10.4171/QT/83\n```\n\n**`ohtsuki2016-52` is not in `references.ts`.** The registered key is\n**`ohtsuki2016`** (`references.ts:10003`), and it is **held** — `library.docId =\n104171-qt-83`, i.e. exactly the DOI `10.4171/QT/83` the dangling line quotes. So\nthis is the *same paper*, reached by a key that does not exist.\n\nThe suffix `-52` presumably marks *\"the 5₂ result\"*, which is what the file is\nabout. That is a locator, not a key: it belongs after the bracket\n(`-- Ref: [ohtsuki2016] §… (5₂)`), not inside it.\n\n`ohtsuki2016` is currently cited in only **3** files, so this dangling site is a\nmeaningful fraction of its citation surface.\n\n**Fix:** rewrite the line as\n`-- Ref: [ohtsuki2016] doi:10.4171/QT/83 — the 5₂ asymptotic expansion`,\nwith the section locator if one is to hand. No registry change needed.\n\nFound alongside `[hatcher2002]` in a 70-key sweep of `-- Ref:` keys across\n`Eightfold/`, `QuantumObservableUniverse/`, `BringsSurface/` and `Archimedean/`\n(4 unresolved); see `docs/audits/2026-09-04-citation-gap-inventory.md`.\n\nDONE 2026-11-15: already fixed on main e67273779. The string ohtsuki2016-52 no longer occurs in folio/."
+}

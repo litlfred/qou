@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+  "kind": "proof",
+  "title": "Proof of full-tower incompleteness of the $27$-term Physics Standard Model and algebraic exclusion of fourth-generation and tree-level $\\bar\\theta_{\\mathrm{QCD}} \\neq 0$ freedoms",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qou-full-tower-uv-and-curved-incompleteness-of-sm27",
+    "papers/quantum-observable-universe/blocks/prop-qou-flat-d4-operator-exhaustion",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/thm-two-stage-weinberg-chiral-threshold-rg",
+    "papers/quantum-observable-universe/blocks/thm-nearest-neighbor-complex-cayley-su3"
+  ],
+  "leanRef": "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_full_tower_incompleteness_and_restrictions_package",
+  "text": "qou-full-tower-uv-and-curved-incompleteness-of-sm27-proof.md",
+  "provenance": "authored"
+}

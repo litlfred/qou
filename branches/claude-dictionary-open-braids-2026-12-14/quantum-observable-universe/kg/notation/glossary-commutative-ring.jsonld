@@ -1,0 +1,25 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-commutative-ring",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-commutative-ring",
+  "kind": "remark",
+  "title": "Commutative ring",
+  "tags": [
+    "glossary",
+    "algebra"
+  ],
+  "defines": [
+    "commutative-ring"
+  ],
+  "text": "glossary-commutative-ring.md",
+  "provenance": "authored"
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-t3wz",
+  "dcterms:title": "Formalise the cited haploid-aether Q-system result and decide the Reeb identification",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-15T19:00:00Z",
+  "dcterms:modified": "2026-12-15T19:00:00Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-t3wz--formalise-haploid-aether-q-system-cggh.md"
+  },
+  "dcterms:description": "prop:haploid-aether-q-system cites Carpi-Gaudio-Giorgetti-Hillier 2023, Theorem 3.2 (a haploid algebra in a C*-tensor category with simple unit is rigid iff it is equivalent to a Q-system) and Remark 3.3 (rigid iff a Frobenius structure exists), applied in Rep SU_q(2) at real q > 0 (Woronowicz 1988).\n\nAlso: whether Giorgetti-Yuan-Zhao 2024 (separable algebras in multitensor C*-categories are unitarizable) covers Rep SU_q(2), which would replace haploidy by separability.\n\nDone when: (1) the statement is a Lean theorem with the CGGH result as a named hypothesis class, or the missing Mathlib piece (C*-tensor categories) is named; (2) whether the aether is haploid at q0 is decided or recorded as the open input; (3) whether the transported Q-system form agrees with the Reeb-reflection form of conj:os-reflection-positivity-from-reeb is decided or recorded open.\n\nIssue #14939; owner card tap 17:27:31Z 2026-12-15 (card 19, \"Cite unitarizability\")."
+}

@@ -1,0 +1,32 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "bibo": "http://purl.org/ontology/bibo/",
+    "fabio": "http://purl.org/spar/fabio/",
+    "dcterms:source": {
+      "@type": "@id"
+    },
+    "dcterms:hasVersion": {
+      "@type": "@id"
+    }
+  },
+  "@graph": [
+    {
+      "@id": "https://litlfred.github.io/qou/v0/references/arxiv-1805.06739v2",
+      "@type": [
+        "fabio:Work",
+        "bibo:AcademicArticle"
+      ],
+      "dcterms:title": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics 1",
+      "dcterms:creator": [
+        "Todorov, Ivan",
+        "Drenska, Svetla"
+      ],
+      "dcterms:issued": "D:20180928",
+      "dcterms:identifier": "https://arxiv.org/abs/1805.06739",
+      "dcterms:abstract": "Normed division rings are reviewed in the more general framework of composition algebras that include the split (indeﬁnite metric) case. The Jordan - von Neumann - Wigner classiﬁcation of ﬁnite euclidean Jordan algebras is outlined with special attention to the 27 dimensional exceptional Jordan algebra J . The automorphism group F4 of J and its maximal Borel - de Siebenthal subgroups SU(3)×SU(3) Z3 and Spin(9) are studied in detail and applied to the classiﬁcation of fundamental fermions and gauge bosons. Their intersection in F4 is demonstrated to coincide with the gauge group of the Standard Model of particle physics. The ﬁrst generation’s fundamental fermions form a basis of primitive idempotents in the euclidean extension of the Jordan subal- gebra J8 2 of J .",
+      "dcterms:source": "https://litlfred.github.io/qou/v0/library/arxiv-1805.06739v2/manifest.jsonld",
+      "dcterms:hasVersion": "https://litlfred.github.io/qou/v0/library/arxiv-1805.06739v2"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "h2q2",
+  "dcterms:title": "Run L1/L2 dashboards post-wiring; report deltas (author request: show impact once wired)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-06-30T18:27:40Z",
+  "dcterms:modified": "2026-07-06T17:14:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/h2q2--run-l1l2-dashboards-post-wiring-report-deltas-auth.md"
+  },
+  "dcterms:description": ""
+}

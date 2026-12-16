@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-29i6",
+  "dcterms:title": "harness.json and harness.config.json assert platform-main behaviour as present-tense fact",
+  "schema:additionalType": "bug",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-26T10:32:57Z",
+  "dcterms:modified": "2026-10-04T15:15:43Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ty42/",
+    "dcterms:identifier": "qou-ty42",
+    "dcterms:title": "EPIC: platform-split migration — stopped at harness.config.json by owner ruling (pin stays df28d02)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-29i6--harnessjson-and-harnessconfigjson-assert-platform.md"
+  },
+  "dcterms:description": "**Measured 2026-09-26. This is a documentation-integrity bean, and it is the one\nmost likely to cost a future agent a session.**\n\n## The claim\n\n`harness.json` and `harness.config.json` describe **platform main** in the\npresent tense, while this repo pins `df28d02`. Both files read as statements\nabout the running system. Neither is.\n\nTwo examples, quoted from the files:\n\n- `harness.json`: *\"Omitting it is not a warning — `readDeclaration` THROWS, so\n  every call through folioDir() dies, which is every pipeline entry point.\"*\n- `harness.config.json`: *\"the platform stopped reading the old name on\n  2026-09-18 and it is NOT a fallback — `resolveHarnessConfigPath` in\n  folio-assistant's schemas/harness-config.ts reads `harness.config.json` and\n  nothing else, so a folio still carrying the old name is UNCONFIGURED rather\n  than half-configured.\"*\n\n## Both are false of the pinned platform\n\nMeasured at `df28d02`:\n\n| symbol | occurrences at the pin | at platform main `e53bba80284` |\n|---|---|---|\n| `readDeclaration` | **0** | 101 files |\n| `harness.json` (in `*.ts`) | **0** | — |\n| `resolveHarnessConfigPath` | **0** | present |\n| `schemas/harness-config.ts` | **does not exist** | exists (under `cat-harness/`) |\n\nAnd `src/index.ts:94` at the pin reads `folio.config.json`. So a folio carrying\nthe old name is not \"UNCONFIGURED\" here — it is **the only configured one**.\n\n## Why this matters more than a stale comment usually does\n\nAn agent that reads `harness.config.json` concludes the folio is configured and\nthat the six wall criteria are the live problem. Measured, the opposite holds:\n`folio.config.json` is what configures this repo, and it carries a genuinely\nbroken `feedbackDir` (`qou-sm2c`) that `harness.config.json`'s own comment\ncorrectly diagnoses — and then fixes in a file nothing reads. **The accurate\ndiagnosis and the inert location together produce a false all-clear.**\n\nThis is the `vbase` failure class one level up: `.folio-assistant-pin` exists so\nthat every count this repo quotes names its platform, and these two files quote\nplatform behaviour with no platform named.\n\n## The fix\n\nCheap and non-behavioural: scope each present-tense assertion to the platform it\nis about — \"on platform main (not the pinned `df28d02`), `readDeclaration`\nthrows…\". No JSON values change; only `_comment` strings. Under the\nASK-THE-OWNER rule this is exemption 2 (the corpus, i.e. the platform source and\nthe pin file, decides it) and a reviewer can check it by opening the platform at\nthe pin.\n\n**Default if nobody acts:** both files keep reading as current, and the next\nagent to touch the instance config starts from a false model of which file is\nlive. `qou-ty42` already carries the true state, but nothing points from these\ntwo files to it.\n\n\n\n## Summary of Changes\n\nClosed 2026-10-04 in the work-plan reorganisation: the work has landed on main. Evidence: [M] harness.json/harness.config.json no longer exist (renamed qou.json/qou.config.json)"
+}

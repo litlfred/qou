@@ -1,0 +1,136 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "measurement-observation",
+ "hashes": {
+  "ar": "5e765dc84adf23b2",
+  "es": "3e5626d8dcb6bebc",
+  "fr": "6225df0ccea6454f",
+  "ru": "4c78652f9160821e",
+  "zh": "f495ac3e33b250d8"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Measurement and Observation",
+   "hash": "e348e1a0585242de",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القياس والرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Medición y observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mesure et observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Измерение и наблюдение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "测量与观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "State-bundle initial conditions and projective observation",
+   "hash": "d1f994d49f326f51",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الشروط الابتدائية لحزمة الحالات والرصد الإسقاطي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Condiciones iniciales del fibrado de estados y observación proyectiva",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Conditions initiales du fibré d'états et observation projective",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Начальные условия расслоения состояний и проективное наблюдение",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "态丛初值条件与射影观测",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Intention and the Energetic Cost of Observation",
+   "hash": "9164244ebaf04463",
+   "sources": [
+    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "القصد والكلفة الطاقية للرصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La intención y el coste energético de la observación",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Intention et coût énergétique de l'observation",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Намерение и энергетическая цена наблюдения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "意图与观测的能量代价",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

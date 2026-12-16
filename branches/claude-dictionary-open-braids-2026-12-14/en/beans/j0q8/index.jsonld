@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "j0q8",
+  "dcterms:title": "T1: is C(y)=y^3-4y^2+3y-2 / R_12 a knot invariant of the net braid",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-04T18:51:03Z",
+  "dcterms:modified": "2026-07-04T18:56:50Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/j0q8--t1-is-cyy3-4y23y-2-r-12-a-knot-invariant-of-the-ne.md"
+  },
+  "dcterms:description": ""
+}

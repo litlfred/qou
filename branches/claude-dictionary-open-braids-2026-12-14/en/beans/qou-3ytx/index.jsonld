@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-3ytx",
+  "dcterms:title": "Conjecture carrier: QAubinLions — fabricated trivial-zero instance, asserts nothing",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T19:46:33Z",
+  "dcterms:modified": "2026-08-30T07:22:32Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-rq9n/",
+    "dcterms:identifier": "qou-rq9n",
+    "dcterms:title": "Five q-NS conjecture carriers carry a FABRICATED trivial-zero instance"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-3ytx--conjecture-carrier-qaubinlions-fabricated-trivial.md"
+  },
+  "dcterms:description": "Carrier at lean/QOU/AlgebraicSubstrate/ConditionalClasses.lean:43; instance `qAubinLions_canonical` at :103.\nField: `exists_compactness_constant : forall (E : R), 0 <= E -> exists K : R, 0 <= K /\\ K <= 2 * E`.\nDischarged `<0, le_refl 0, by linarith>`.\n\nDOCSTRING OVER-CLAIM (this is the sharp one): the class doc says\n*\"Concrete content: K scales linearly with the energy bound (the Aubin-Lions\nembedding constant).\"* The field says only that SOME non-negative K under 2E\nexists, which 0 satisfies. Linear scaling is not encoded anywhere. This is\nprecisely what `proof-claims-unencoded` exists to catch and does not.\n\nBound as `[QAubinLions]` in 5 files. Ledger entries: 0.\nFix is authorial: encode the q-Aubin-Lions compactness statement.\nParent: qou-rq9n."
+}

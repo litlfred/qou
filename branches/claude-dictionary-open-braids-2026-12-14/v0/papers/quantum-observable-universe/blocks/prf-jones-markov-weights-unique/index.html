@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:jones-markov-weights-unique</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:jones-markov-weights-unique",
+  "kind": "proof",
+  "title": "Proof that the Jones--Markov weights are unique",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique",
+    "papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form"
+  ],
+  "cites": [
+    "references/geckpfeiffer2000",
+    "references/ram1991",
+    "references/hoefsmit1974"
+  ],
+  "text": "jones-markov-weights-unique-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:jones-markov-weights-unique</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-jones-markov-weights-unique</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:jones-markov-weights-unique">en/quantum-observable-universe/#prf:jones-markov-weights-unique</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Proof that the Jones--Markov weights are unique.</strong> <strong>Idea.</strong> The weights solve a square linear system whose matrix is the character table on the cycle-type words, so they are unique exactly when that table is invertible. For small <code class="language-math math-inline">n</code> the table is computed, and an explicit table of polynomials inverts it up to the scalar <code class="language-math math-inline">[2]_Q \cdots [n]_Q</code>. For general <code class="language-math math-inline">n</code> the invertibility is a theorem about Hecke algebras: the cycle-type words detect every trace function, and the irreducible characters are a basis of the trace functions.</p>
+<p><strong>Step 1: clearing <code class="language-math math-inline">q^{-1}</code>.</strong> The word <code class="language-math math-inline">w_\mu</code> has length <code class="language-math math-inline">n - \mathrm{len}\,\mu</code>. Multiplying row <code class="language-math math-inline">\mu</code> by <code class="language-math math-inline">q^{\,n - \mathrm{len}\,\mu}</code> replaces each generator <code class="language-math math-inline">\sigma</code> by <code class="language-math math-inline">q\sigma</code>, which satisfies <code class="language-math math-inline">(q\sigma - Q)(q\sigma + 1) = 0</code>. The resulting entries are polynomials in <code class="language-math math-inline">Q</code> with integer coefficients. The scaled system <code class="language-math math-inline">B\,y = b'</code>, with <code class="language-math math-inline">b'_\mu = q^{\,n - \mathrm{len}\,\mu} z^{\,n - \mathrm{len}\,\mu}</code>, has the same solutions as the original one.</p>
+<p><strong>Step 2: <code class="language-math math-inline">3 \le n \le 5</code>.</strong> The entries of <code class="language-math math-inline">B</code> are computed from the traces of products of Hoefsmit's seminormal matrices <span class="cite" data-keys="hoefsmit1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hoefsmit1974/">Hoefsmit 1974</a>]</span> (see <a href="../../../../../en/quantum-observable-universe/#prop:hoefsmit-seminormal-form">the seminormal form</a>), in exact arithmetic over <code class="language-math math-inline">\mathbb{Q}(q)</code>. The tables are data: the Lean checks the identities below for them, not that they are the characters. For <code class="language-math math-inline">n = 4</code> and <code class="language-math math-inline">n = 5</code> let <code class="language-math math-inline">N</code> be the adjugate of <code class="language-math math-inline">B</code> divided by the greatest common divisor of its entries; its entries are again integer polynomials in <code class="language-math math-inline">Q</code>. Multiplying out gives</p>
+<pre><code class="language-math math-display">N B = B N = d_n \cdot \mathrm{id}, \qquad d_4 = [2]_Q[3]_Q[4]_Q, \qquad d_5 = -[2]_Q[3]_Q[4]_Q[5]_Q.</code></pre>
+<p>If <code class="language-math math-inline">d_n</code> is a unit, then <code class="language-math math-inline">y = d_n^{-1} N b'</code> solves <code class="language-math math-inline">B y = b'</code> by the second identity, and any solution equals it by the first. The case <code class="language-math math-inline">n = 3</code> is the existing <code class="language-math math-inline">3 \times 3</code> computation, with determinant <code class="language-math math-inline">-[2]_q[3]_q</code> in the symmetric <code class="language-math math-inline">q</code>-integers. Over a field, <code class="language-math math-inline">d_n \neq 0</code> is the semisimplicity condition for <code class="language-math math-inline">H_n(q)</code>.</p>
+<p><strong>Step 3: every <code class="language-math math-inline">n</code>.</strong> Over <code class="language-math math-inline">\mathbb{Q}(q)</code> the algebra <code class="language-math math-inline">H_n(q)</code> is split semisimple. Every trace function on it is determined by its values on the elements <code class="language-math math-inline">T_{w}</code> for <code class="language-math math-inline">w</code> of minimal length in its conjugacy class, and <code class="language-math math-inline">w_\mu</code> is such an element <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>. The irreducible characters form a basis of the trace functions, and their number equals the number of classes <span class="cite" data-keys="geckpfeiffer2000">[<a href="../../../../../en/folio-assistant-core/bibliography/references/geckpfeiffer2000/">Geck and Pfeiffer 2000</a>]</span>. So the square matrix <code class="language-math math-inline">A</code> pairs a basis of the trace functions with a set of points that detects them, and it is invertible. Ram's Frobenius formula <span class="cite" data-keys="ram1991">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ram1991/">Ram 1991</a>]</span> gives the same table in the power-sum basis. The Lean checks the case <code class="language-math math-inline">n = 3</code> by its determinant and the cases <code class="language-math math-inline">n = 4, 5</code> by the identities above. For general <code class="language-math math-inline">n</code> this step is cited, not formalised. <code class="language-math math-inline">\square</code></p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/mass-theory/jones-markov-weights-unique-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:jones-markov-weights-unique</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Proof that the Jones--Markov weights are unique</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-jones-markov-weights-unique</li><li>papers/quantum-observable-universe/blocks/prop-hoefsmit-seminormal-form</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/geckpfeiffer2000</li><li>references/ram1991</li><li>references/hoefsmit1974</li></ul></dd>
+<dt>text</dt><dd>jones-markov-weights-unique-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

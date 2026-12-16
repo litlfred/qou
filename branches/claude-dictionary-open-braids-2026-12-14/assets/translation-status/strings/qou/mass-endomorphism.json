@@ -1,0 +1,536 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "mass-endomorphism",
+ "hashes": {
+  "ar": "9db02789b720f96a",
+  "es": "f076be4a42bb70e2",
+  "fr": "aaad9f95c1c87c50",
+  "ru": "716a8ea9fad814db",
+  "zh": "474d4f9f329f4596"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "The Mass Endomorphism",
+   "hash": "84681b10b9d102aa",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تشاكل الكتلة الذاتي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El endomorfismo de masa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'endomorphisme de masse",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эндоморфизм массы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量自同态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Mass Endomorphism and the Categorical Mass Identity",
+   "hash": "2a17d9b76c9caf65",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التشاكل الداخلي للكتلة ومتطابقة الكتلة الفئوية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El endomorfismo de masa y la identidad de masa categórica",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'endomorphisme de masse et l'identité catégorique de masse",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Эндоморфизм массы и категорное тождество массы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "质量自同态与范畴质量恒等式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Topological Mass Decomposition and Quantum Dilogarithm",
+   "hash": "4d8aaea572bfde69",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التفكيك الطوبولوجي للكتلة وثنائي اللوغاريتم الكمومي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Descomposición topológica de la masa y dilogaritmo cuántico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Décomposition topologique de la masse et dilogarithme quantique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Топологическое разложение массы и квантовый дилогарифм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "拓扑质量分解与量子双对数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Spectral Sequence and Homological Shell Condensation",
+   "hash": "303e180a26d2b0be",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المتتالية الطيفية وتكاثف الأغلفة الهومولوجي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Sucesión espectral y condensación homológica de capas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Suite spectrale et condensation homologique des couches",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральная последовательность и гомологическая конденсация оболочек",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "谱序列与同调壳层凝聚",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical mass foundations: eigenspace decompositions",
+   "hash": "29251ec89f7025a3",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أسس الكتلة الفئوية: تفكيكات الفضاءات الذاتية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fundamentos categóricos de la masa: descomposiciones en autoespacios",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fondements catégoriques de la masse : décompositions en sous-espaces propres",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорные основы массы: разложения на собственные подпространства",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴质量基础：本征空间分解",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Categorical mass foundations: Markov trace and endomorphism",
+   "hash": "38847f2adbb7dfbc",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أسس الكتلة الفئوية: أثر ماركوف والتشاكل الذاتي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fundamentos categóricos de la masa: traza de Markov y endomorfismo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fondements catégoriques de la masse : trace de Markov et endomorphisme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категорные основы массы: след Маркова и эндоморфизм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "范畴质量基础：马尔可夫迹与自同态",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The complex volume $\\mathfrak{V}$: binding and decay as $\\operatorname{Re}$/$\\operatorname{Im}$",
+   "hash": "bd4fe3ee74c36934",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحجم العقدي $\\mathfrak{V}$: الربط والاضمحلال بوصفهما $\\operatorname{Re}$/$\\operatorname{Im}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El volumen complejo $\\mathfrak{V}$: enlace y desintegración como $\\operatorname{Re}$/$\\operatorname{Im}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le volume complexe $\\mathfrak{V}$ : liaison et désintégration comme $\\operatorname{Re}$/$\\operatorname{Im}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Комплексный объём $\\mathfrak{V}$: связь и распад как $\\operatorname{Re}$/$\\operatorname{Im}$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "复体积 $\\mathfrak{V}$：作为 $\\operatorname{Re}$/$\\operatorname{Im}$ 的结合与衰变",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms",
+   "hash": "e71529056d32ea6f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغ المغلقة لإحداثي-$u$ لهيكه وللشاخص الدويري $\\chi$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Coordenada $u$ de Hecke y formas cerradas de caracteres $\\chi$ ciclotómicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Coordonnée $u$ de Hecke et formes closes des caractères cyclotomiques $\\chi$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Замкнутые формулы для $u$-координаты Гекке и кругового $\\chi$-характера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hecke $u$-坐标与分圆 $\\chi$-特征标闭式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Per-block $\\chi$ closed forms, $\\Delta\\mathrm{tr}_M$ machinery, and canonical Markov weights",
+   "hash": "9564d2fba764c7a3",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغ المغلقة لـ $\\chi$ لكل كتلة، وآليات $\\Delta\\mathrm{tr}_M$، وأوزان ماركوف القانونية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Formas cerradas de $\\chi$ por bloque, maquinaria de $\\Delta\\mathrm{tr}_M$ y pesos de Markov canónicos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Formes closes de $\\chi$ par bloc, machinerie $\\Delta\\mathrm{tr}_M$ et poids de Markov canoniques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Поблочные замкнутые формы $\\chi$, аппарат $\\Delta\\mathrm{tr}_M$ и канонические марковские веса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "逐块 $\\chi$ 闭形式、$\\Delta\\mathrm{tr}_M$ 机制与典范马尔可夫权重",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke-Baer-star foundation and chirality pairing",
+   "hash": "c0b1893eb88d4643",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أساس هيكه–بير-النجمي وإقران اليدوانية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fundamento de Hecke-Baer-estrella y emparejamiento de quiralidad",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fondement Hecke-Baer-étoile et appariement de chiralité",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Основание Гекке–Бэра со звёздной структурой и спаривание киральностей",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "赫克–贝尔星基础与手征配对",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$",
+   "hash": "a1ffc4adfdfd0a7f",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: متطابقة الكتلة والكتلة الطوبولوجية لـ $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: la identidad de masa y la masa topológica para $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : l'identité de masse et la masse topologique pour $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: тождество массы и топологическая масса для $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ 的质量恒等式与拓扑质量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'identité de masse: Complements on the Mass Identity",
+   "hash": "5f4a3e800e32618a",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'identité de masse: متممات حول متطابقة الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'identité de masse: Complementos sobre la identidad de masa",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'identité de masse",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'identité de masse: Дополнения о тождестве массы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'identité de masse: 关于质量恒等式的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur le volume complexe: Complements on Complex Volume",
+   "hash": "42987cdb604605aa",
+   "sources": [
+    "folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur le volume complexe: متممات حول الحجم المركّب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur le volume complexe: Complementos sobre el volumen complejo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur le volume complexe",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur le volume complexe: Дополнения о комплексном объёме",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur le volume complexe: 关于复体积的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

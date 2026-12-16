@@ -1,0 +1,23 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-o69o",
+  "dcterms:title": "RC drain: mass-states-classification (agreement unreviewed)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "dcterms:created": "2026-12-07T23:30:47Z",
+  "dcterms:modified": "2026-12-07T23:30:47Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-hitc/",
+    "dcterms:identifier": "qou-hitc",
+    "dcterms:title": "Drain mass-theory result-completeness, blocks i–p"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o69o--rc-drain-mass-states-classification-agreement-unre.md"
+  },
+  "dcterms:description": "folio/quantum-observable-universe/mass-theory/mass-states-classification.ts — result-completeness finding `agreement|unreviewed` on main a30b40654. Claimed by thread \"Drain mass-theory proofs, blocks i–p\".\n\n## Done when\nThe block leaves the result-completeness findings (baseline entry drained), via an independent agreement review, a tracking bean, a provedIn citation, or an owner-approved restatement."
+}

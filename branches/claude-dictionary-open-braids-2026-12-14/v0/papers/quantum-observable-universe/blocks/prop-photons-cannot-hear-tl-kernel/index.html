@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:photons-cannot-hear-tl-kernel</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:photons-cannot-hear-tl-kernel",
+  "kind": "proposition",
+  "title": "Under convention D the photons cannot hear the Temperley–Lieb kernel",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
+    "papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring"
+  ],
+  "cites": [
+    "references/jones1985",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "photon",
+    "markov-trace",
+    "convention-d",
+    "temperley-lieb",
+    "isospectral",
+    "vacuum-ring",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.PhotonInaudibleTL.trace_factors_through_TL",
+  "text": "photons-cannot-hear-tl-kernel.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:photons-cannot-hear-tl-kernel</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-photons-cannot-hear-tl-kernel</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:photons-cannot-hear-tl-kernel">en/quantum-observable-universe/#prop:photons-cannot-hear-tl-kernel</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition II.3.67</span> <strong>Under convention D the photons cannot hear the Temperley–Lieb kernel.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and <code class="language-math math-inline">A</code> an <code class="language-math math-inline">R</code>-algebra containing <code class="language-math math-inline">\sigma_0, \sigma_1</code> with the Hecke relations <code class="language-math math-inline">\sigma_i^2 = h\sigma_i + 1</code> and <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0 = \sigma_1\sigma_0\sigma_1</code>, where <code class="language-math math-inline">h = q - q^{-1}</code> for a unit <code class="language-math math-inline">q</code> with <code class="language-math math-inline">\delta = q + q^{-1}</code>. Let</em></p>
+<pre><code class="language-math math-display">  e = 1 - q^{-1}(\sigma_0 + \sigma_1) + q^{-2}(\sigma_0\sigma_1 + \sigma_1\sigma_0) - q^{-3}\sigma_0\sigma_1\sigma_0</code></pre>
+<p><em>be the <code class="language-math math-inline">q</code>-antisymmetriser. Let <code class="language-math math-inline">t \colon A \to R</code> be <code class="language-math math-inline">R</code>-linear with the Markov values of convention D: <code class="language-math math-inline">t(1) = 1</code>, <code class="language-math math-inline">t(\sigma_i) = z</code>, <code class="language-math math-inline">t(\sigma_0\sigma_1) = t(\sigma_1\sigma_0) = z^2</code>, <code class="language-math math-inline">t(\sigma_0\sigma_1\sigma_0) = (hz + 1)z</code>, and <code class="language-math math-inline">z\delta = q^2</code>. Then:</em></p>
+<ol>
+<li><em><code class="language-math math-inline">\sigma_i e = -q^{-1} e</code>, so every <code class="language-math math-inline">y</code> generated by <code class="language-math math-inline">\sigma_0, \sigma_1</code> has <code class="language-math math-inline">y e \in R\,e</code>;</em></li>
+<li><em><code class="language-math math-inline">t(e) = 0</code>, so every photon response <code class="language-math math-inline">t(y e)</code> vanishes: the photons cannot hear the line <code class="language-math math-inline">R e</code>;</em></li>
+<li><em>if <code class="language-math math-inline">t</code> is a trace, <code class="language-math math-inline">t(u v) = t(v u)</code>, then <code class="language-math math-inline">t(x e y) = 0</code> for all <code class="language-math math-inline">x, y</code> generated by <code class="language-math math-inline">\sigma_0, \sigma_1</code>. So <code class="language-math math-inline">t</code> vanishes on the two-sided ideal generated by <code class="language-math math-inline">e</code> and factors through <code class="language-math math-inline">H_3(q)/(e)</code>. That quotient is the Temperley–Lieb algebra <code class="language-math math-inline">\mathrm{TL}_3</code> with loop <code class="language-math math-inline">\delta</code>; this identification is cited <span class="cite" data-keys="jones1985 goodman-delaharpe-jones1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1985/">Jones 1985</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>]</span>.</em></li>
+</ol>
+<p><strong>Proof.</strong> The antisymmetriser is built so that each generator acts on it by its second eigenvalue. Multiplying <code class="language-math math-inline">e</code> by <code class="language-math math-inline">\sigma_0</code> and reducing with <code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + 1</code>, each term of <code class="language-math math-inline">e</code> is carried to the term one letter longer, and the coefficients line up because <code class="language-math math-inline">1 - q^{-1}h = q^{-2}</code>. For <code class="language-math math-inline">\sigma_1</code> the same happens once the braid relation turns <code class="language-math math-inline">\sigma_1\sigma_0\sigma_1</code> into <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0</code>, and <code class="language-math math-inline">\sigma_0^2 = h\sigma_0 + 1</code> reduces the resulting <code class="language-math math-inline">\sigma_0\sigma_1\sigma_0\sigma_0</code>. Products of the generators therefore act on <code class="language-math math-inline">e</code> by scalars, and so do sums of products. That gives item 1.</p>
+<p>For item 2, the Markov values give <code class="language-math math-inline">t(e) = 1 - 2q^{-1}z + 2q^{-2}z^2 - q^{-3}(hz + 1)z</code>. Substituting <code class="language-math math-inline">z\delta = q^2</code> and <code class="language-math math-inline">qq^{-1} = 1</code> makes this vanish: the convention-D relation <code class="language-math math-inline">z\,[2]_q = q^2</code> is exactly where the trace forgets the antisymmetric direction. Then <code class="language-math math-inline">t(ye) = c\,t(e) = 0</code> by item 1. For item 3, cyclicity moves <code class="language-math math-inline">y</code> to the front, <code class="language-math math-inline">t(xey) = t(yxe)</code>, and <code class="language-math math-inline">yx</code> is again generated by <code class="language-math math-inline">\sigma_0, \sigma_1</code>. <code class="language-math math-inline">\square</code></p>
+<p>The converse is cited: when <code class="language-math math-inline">[2]_q</code>, <code class="language-math math-inline">[3]_q</code> and <code class="language-math math-inline">[4]_q</code> are units, the trace form of the Jones trace on <code class="language-math math-inline">\mathrm{TL}_3</code> is non-degenerate <span class="cite" data-keys="jones1985 goodman-delaharpe-jones1989">[<a href="../../../../../en/folio-assistant-core/bibliography/references/jones1985/">Jones 1985</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goodman-delaharpe-jones1989/">Goodman et al. 1989</a>]</span>. So under convention D the photons hear exactly the Temperley–Lieb quotient. The exceptional value <code class="language-math math-inline">[4]_q = 0</code> is the same one at which <a href="../../../../../en/quantum-observable-universe/#prop:photon-response-determines-q">the one-photon response</a> stops determining <code class="language-math math-inline">q</code>.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photons-cannot-hear-tl-kernel.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/brings-surface/photons-cannot-hear-tl-kernel.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:photons-cannot-hear-tl-kernel</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>Under convention D the photons cannot hear the Temperley–Lieb kernel</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-photon</li><li>papers/quantum-observable-universe/blocks/prop-photon-response-determines-q</li><li>papers/quantum-observable-universe/blocks/prop-q-integers-over-vacuum-ring</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/jones1985</li><li>references/goodman-delaharpe-jones1989</li></ul></dd>
+<dt>tags</dt><dd><ul><li>photon</li><li>markov-trace</li><li>convention-d</li><li>temperley-lieb</li><li>isospectral</li><li>vacuum-ring</li><li>ring-first</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.PhotonInaudibleTL.trace_factors_through_TL</dd>
+<dt>text</dt><dd>photons-cannot-hear-tl-kernel.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

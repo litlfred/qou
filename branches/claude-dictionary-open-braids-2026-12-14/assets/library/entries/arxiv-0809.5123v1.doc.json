@@ -1,0 +1,858 @@
+{
+  "$schema": "folio-library-document/v1",
+  "id": "arxiv-0809.5123v1",
+  "title": "arxiv-0809.5123v1",
+  "variant": "pdf",
+  "pages": 17,
+  "tocSource": "outline",
+  "tocMethod": null,
+  "toc": [
+    {
+      "level": 1,
+      "title": "Introduction",
+      "number": "1",
+      "page": 1,
+      "pageLabel": "1",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-000-1-introduction"
+    },
+    {
+      "level": 1,
+      "title": "Finding growth series from unimodular triangulations",
+      "number": "2",
+      "page": 2,
+      "pageLabel": "2",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-001-2-finding-growth-series-from-unimodular-triangul"
+    },
+    {
+      "level": 1,
+      "title": "The Lattice An",
+      "number": "3",
+      "page": 4,
+      "pageLabel": "4",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-002-3-the-lattice-an"
+    },
+    {
+      "level": 1,
+      "title": "The Lattice Cn",
+      "number": "4",
+      "page": 10,
+      "pageLabel": "10",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-003-4-the-lattice-cn"
+    },
+    {
+      "level": 1,
+      "title": "The lattice Dn",
+      "number": "5",
+      "page": 11,
+      "pageLabel": "11",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-004-5-the-lattice-dn"
+    },
+    {
+      "level": 2,
+      "title": "Triangulating the cross-polytope facets",
+      "number": "5.1",
+      "page": 12,
+      "pageLabel": "12",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-005-51-triangulating-the-cross-polytope-facets"
+    },
+    {
+      "level": 2,
+      "title": "Triangulating the hypersimplex facets",
+      "number": "5.2",
+      "page": 13,
+      "pageLabel": "13",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-006-52-triangulating-the-hypersimplex-facets"
+    },
+    {
+      "level": 2,
+      "title": "The total generating function",
+      "number": "5.3",
+      "page": 15,
+      "pageLabel": "15",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-007-53-the-total-generating-function"
+    },
+    {
+      "level": 2,
+      "title": "The growth series of Cn: reprise",
+      "number": "5.4",
+      "page": 16,
+      "pageLabel": "16",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-008-54-the-growth-series-of-cn-reprise"
+    },
+    {
+      "level": 1,
+      "title": "References",
+      "number": null,
+      "page": 17,
+      "pageLabel": "17",
+      "confidence": null,
+      "evidence": null,
+      "source": "outline",
+      "section": "sec-009-references"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sec-front-matter",
+      "number": null,
+      "title": "Front matter",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 1,
+      "labelStart": "1",
+      "labelEnd": "1",
+      "words": 93,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "root polytopes",
+          "heading": false
+        },
+        {
+          "term": "root lattices",
+          "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": false
+        }
+      ],
+      "extract": "ROOT POLYTOPES AND GROWTH SERIES OF ROOT LATTICES FEDERICO ARDILA, MATTHIAS BECK, SERKAN HOS ¸TEN, JULIAN PFEIFLE, AND KIM SEASHORE Abstract. The convex hull of the roots of a classical root lattice is called a root polytope. We determine explicit unimodular triangulations of the boundaries of the root polytopes associated to the root lattices An, Cn and Dn, and compute their f-and h-vectors. This leads us to",
+      "extractCut": true
+    },
+    {
+      "id": "sec-000-1-introduction",
+      "number": "1",
+      "title": "Introduction",
+      "level": 1,
+      "pageStart": 1,
+      "pageEnd": 2,
+      "labelStart": "1",
+      "labelEnd": "2",
+      "words": 770,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "coordinator polynomial",
+          "heading": false
+        },
+        {
+          "term": "root polytope",
+          "heading": false
+        },
+        {
+          "term": "root lattices",
+          "heading": false
+        },
+        {
+          "term": "unimodular triangulation",
+          "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": false
+        },
+        {
+          "term": "classical root",
+          "heading": false
+        },
+        {
+          "term": "palindromic",
+          "heading": false
+        },
+        {
+          "term": "mdn",
+          "heading": false
+        }
+      ],
+      "extract": "A latticeL is a discrete subgroup of Rn for some n∈ Z>0. The rank of a lattice is the dimension of the subspace spanned by the lattice. We say that a lattice L is generated as a monoid by a ﬁnite collection of vectors M ={a1,..., ar} if each u∈L is a nonnegative integer combination of the vectors in M. For convenience, we often write the vectors from M as columns of a matrix M ∈ Rn×r, and to make the connection",
+      "extractCut": true
+    },
+    {
+      "id": "sec-001-2-finding-growth-series-from-unimodular-triangul",
+      "number": "2",
+      "title": "Finding growth series from unimodular triangulations",
+      "level": 1,
+      "pageStart": 2,
+      "pageEnd": 4,
+      "labelStart": "2",
+      "labelEnd": "4",
+      "words": 842,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "unimodular",
+          "heading": true
+        },
+        {
+          "term": "h-polynomial",
+          "heading": false
+        },
+        {
+          "term": "unimodular triangulation",
+          "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": true
+        },
+        {
+          "term": "coordinator polynomial",
+          "heading": false
+        },
+        {
+          "term": "monoid algebras",
+          "heading": false
+        },
+        {
+          "term": "d-dimensional lattice",
+          "heading": false
+        },
+        {
+          "term": "toric ideal",
+          "heading": false
+        }
+      ],
+      "extract": "Our proof of Theorem 1 is combinatorial, and now we show how to deduce Theorem 2 from it. First we need some deﬁnitions. The h∗-polynomial of a d-dimensional lattice polytope P in a latticeL is deﬁned by 1 + ∑ r>0 |rP∩L| tr = h∗ P (t) (1−t)d+1. 1Some authors use a slightly diﬀerent deﬁnition. ROOT POLYTOPES AND GROWTH SERIES OF ROOT LATTICES 3 Theorem 3. [5, 15] IfP is a d-dimensional lattice point conﬁguration and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-002-3-the-lattice-an",
+      "number": "3",
+      "title": "The Lattice An",
+      "level": 1,
+      "pageStart": 4,
+      "pageEnd": 10,
+      "labelStart": "4",
+      "labelEnd": "10",
+      "words": 2098,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "staircase triangulation",
+          "heading": false
+        },
+        {
+          "term": "partial staircase",
+          "heading": false
+        },
+        {
+          "term": "root polytope",
+          "heading": false
+        },
+        {
+          "term": "federico ardila",
+          "heading": false
+        },
+        {
+          "term": "julian pfeifle",
+          "heading": false
+        },
+        {
+          "term": "serkan hos",
+          "heading": false
+        },
+        {
+          "term": "vij",
+          "heading": false
+        },
+        {
+          "term": "pulling triangulation",
+          "heading": false
+        }
+      ],
+      "extract": "We now take a closer look at the root lattice An; it is the subgroup of Zn+1 given by An = { x∈ Zn+1|∑n i=0xi = 0 } . Proposition 7. The lattice An is generated as a monoid by the root system of the Coxeter groupAn; that is, the set of vectors MAn ={ei− ej : 0≤i⁄=j≤n + 1}. Proof. Deﬁne|x| =∑|xi|. Any x∈ An with|x| > 0 must have a positive entry xi and a negative entryxj. Subtracting ei−ej from x gives the vector y =",
+      "extractCut": true
+    },
+    {
+      "id": "sec-003-4-the-lattice-cn",
+      "number": "4",
+      "title": "The Lattice Cn",
+      "level": 1,
+      "pageStart": 10,
+      "pageEnd": 11,
+      "labelStart": "10",
+      "labelEnd": "11",
+      "words": 642,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "polytope pcn",
+          "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
+        },
+        {
+          "term": "root polytope",
+          "heading": false
+        },
+        {
+          "term": "cross polytope",
+          "heading": false
+        },
+        {
+          "term": "unimodular triangulation",
+          "heading": false
+        },
+        {
+          "term": "coordinator polynomial",
+          "heading": false
+        },
+        {
+          "term": "lattice points",
+          "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": false
+        }
+      ],
+      "extract": "The root lattice Cn⊂ Rn is deﬁned by Cn :={x∈ Zn :∑ ixi is even}. Proposition 14. The root lattice Cn is a rank n lattice generated as a monoid by the set MCn ={±2ei : 1≤i≤n ;±ei± ej : 1≤i⁄=j≤n}. Proof. Consider any x∈ Cn. By subtracting from it the appropriate nonnegative multiples of 2 ei or−2ei, we obtain a vector y∈ Cn where each yi equals 0 or 1. The number of coordinates of y equal to 1 is even, so y is a sum",
+      "extractCut": true
+    },
+    {
+      "id": "sec-004-5-the-lattice-dn",
+      "number": "5",
+      "title": "The lattice Dn",
+      "level": 1,
+      "pageStart": 11,
+      "pageEnd": 12,
+      "labelStart": "11",
+      "labelEnd": "12",
+      "words": 377,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "facets ofpdn",
+          "heading": false
+        },
+        {
+          "term": "triang pdn",
+          "heading": false
+        },
+        {
+          "term": "cross-polytope",
+          "heading": false
+        },
+        {
+          "term": "hypersimplex",
+          "heading": false
+        },
+        {
+          "term": "lattice",
+          "heading": true
+        },
+        {
+          "term": "root lattice",
+          "heading": false
+        },
+        {
+          "term": "subgraphs",
+          "heading": false
+        },
+        {
+          "term": "vertices",
+          "heading": false
+        }
+      ],
+      "extract": "The root lattice Dn is deﬁned by Dn :={x∈ Z n :∑ ixi is even}. Note that this lattice is the same as Cn. The only diﬀerence is in the set of generators. Proposition 17. The root lattice Dn is generated byMDn ={±ei± ej : 1≤i⁄=j≤n} as a monoid. □ Proof. Observe that 2ei = (ei + ej) + (ei− ej) and invoke Proposition 14. □ Let ∆2,n = conv{ei + ej : 1≤i⁄=j≤n} be the (n− 1)-dimensional second hypersimplex in R n.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-005-51-triangulating-the-cross-polytope-facets",
+      "number": "5.1",
+      "title": "Triangulating the cross-polytope facets",
+      "level": 2,
+      "pageStart": 12,
+      "pageEnd": 13,
+      "labelStart": "12",
+      "labelEnd": "13",
+      "words": 413,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "cross-polytope facets",
+          "heading": true
+        },
+        {
+          "term": "hypersimplex facets",
+          "heading": false
+        },
+        {
+          "term": "interior faces",
+          "heading": false
+        },
+        {
+          "term": "v2m",
+          "heading": false
+        },
+        {
+          "term": "fint",
+          "heading": false
+        },
+        {
+          "term": "total int",
+          "heading": false
+        },
+        {
+          "term": "assemble",
+          "heading": false
+        },
+        {
+          "term": "generating function",
+          "heading": false
+        }
+      ],
+      "extract": "cross-polytopes are simplicial, the way in which we choose to triangulate them will not aﬀect the triangulations of the hypersimplex facets, and the entire boundary of the cross-polytope will be contained in the triangulation. More precisely, there are ( m k+1 ) 2k+1 faces of dimen- sion k in the boundary complex of an m-dimensional cross-polytope; we include the empty face by allowing k =−1. These numbers assemble",
+      "extractCut": true
+    },
+    {
+      "id": "sec-006-52-triangulating-the-hypersimplex-facets",
+      "number": "5.2",
+      "title": "Triangulating the hypersimplex facets",
+      "level": 2,
+      "pageStart": 13,
+      "pageEnd": 15,
+      "labelStart": "13",
+      "labelEnd": "15",
+      "words": 869,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "hypersimplex facets",
+          "heading": true
+        },
+        {
+          "term": "dimensional hypersimplex",
+          "heading": false
+        },
+        {
+          "term": "facets ofpdn",
+          "heading": false
+        },
+        {
+          "term": "unimodular triangulation",
+          "heading": false
+        },
+        {
+          "term": "fdn",
+          "heading": false
+        },
+        {
+          "term": "empty face",
+          "heading": false
+        },
+        {
+          "term": "lam",
+          "heading": false
+        },
+        {
+          "term": "postnikov",
+          "heading": false
+        }
+      ],
+      "extract": "fk(Dn, total ∆2,n) of k-dimensional faces of a unimodular triangulation of the hypersimplex facets ofPDn. The unimodular triangulation of the hypersimplex ∆ 2,n that we will use has an interesting history. Two such triangulations were constructed independently by Stanley [14] in 1977 and by Sturmfels [16] in 1996. However, in 2006, Lam and Postnikov [12] showed that these triangulations are in fact the same, and",
+      "extractCut": true
+    },
+    {
+      "id": "sec-007-53-the-total-generating-function",
+      "number": "5.3",
+      "title": "The total generating function",
+      "level": 2,
+      "pageStart": 15,
+      "pageEnd": 16,
+      "labelStart": "15",
+      "labelEnd": "16",
+      "words": 347,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "triang pdn",
+          "heading": false
+        },
+        {
+          "term": "h-polynomials",
+          "heading": false
+        },
+        {
+          "term": "generating function",
+          "heading": true
+        },
+        {
+          "term": "h-vector",
+          "heading": false
+        },
+        {
+          "term": "f-vector",
+          "heading": false
+        },
+        {
+          "term": "fdn",
+          "heading": false
+        }
+      ],
+      "extract": "functions: Ftriang∂PDn(z,x ) = FDn,total int♦n−1(z,x ) +FDn,total ∆2,n(z,x ) + 1 x ∑ n≥2 zn, where the last term corresponds to a count for the empty face in each dimension. We could now extract the f-vector via a routine calculation; however, it will be easier to do this with the h-vector in hand. For this, we form a unimodular triangulation ∆ of the interior of PDn by coning over triang∂PDn from the origin.",
+      "extractCut": true
+    },
+    {
+      "id": "sec-008-54-the-growth-series-of-cn-reprise",
+      "number": "5.4",
+      "title": "The growth series of Cn: reprise",
+      "level": 2,
+      "pageStart": 16,
+      "pageEnd": 17,
+      "labelStart": "16",
+      "labelEnd": "17",
+      "words": 322,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "growth series",
+          "heading": true
+        },
+        {
+          "term": "unimodular triangulation",
+          "heading": false
+        },
+        {
+          "term": "fcn",
+          "heading": false
+        },
+        {
+          "term": "pdn",
+          "heading": false
+        },
+        {
+          "term": "coning",
+          "heading": false
+        }
+      ],
+      "extract": "theoretic derivation of the growth series of Cn. For this, notice from the description in Section 4 that the lattice points in PCn are the vertices of PDn, together with the vertices of 2♦n. We can therefore build a unimodular triangulation of the boundary ofPCn by starting from our unimodular triangulation of PDn. However, instead of triangulating the 2 n cross- polytope facets, we cone over each such facet F from",
+      "extractCut": true
+    },
+    {
+      "id": "sec-009-references",
+      "number": null,
+      "title": "References",
+      "level": 1,
+      "pageStart": 17,
+      "pageEnd": 17,
+      "labelStart": "17",
+      "labelEnd": "17",
+      "words": 382,
+      "summary": null,
+      "keywords": [
+        {
+          "term": "convex polytopes",
+          "heading": false
+        },
+        {
+          "term": "coordination sequences",
+          "heading": false
+        },
+        {
+          "term": "root lattices",
+          "heading": false
+        },
+        {
+          "term": "graduate texts",
+          "heading": false
+        },
+        {
+          "term": "e-mail address",
+          "heading": false
+        },
+        {
+          "term": "growth series",
+          "heading": false
+        },
+        {
+          "term": "francisco state",
+          "heading": false
+        },
+        {
+          "term": "serkan",
+          "heading": false
+        }
+      ],
+      "extract": "1. M. Baake and U. Grimm, Coordination sequences for root lattices and related graphs, Z. Krist. 212 (1997), no. 4, 253–256. 2. Roland Bacher, Pierre de la Harpe, and Boris Venkov, S´ eries de croissance et s´ eries d’Ehrhart associ´ ees aux r´ eseaux de racines, C. R. Acad. Sci. Paris S´ er. I Math.325 (1997), no. 11, 1137–1142. 3. Matthias Beck and Serkan Ho¸ sten, Cyclotomic polytopes and growth series of",
+      "extractCut": true
+    }
+  ],
+  "checks": {
+    "figureSequenceGaps": [],
+    "pageLabelConflicts": {
+      "count": 0,
+      "items": []
+    }
+  },
+  "withheld": false,
+  "keywords": [
+    {
+      "term": "unimodular triangulation",
+      "heading": false
+    },
+    {
+      "term": "root polytopes",
+      "heading": false
+    },
+    {
+      "term": "hypersimplex facets",
+      "heading": true
+    },
+    {
+      "term": "root lattices",
+      "heading": false
+    },
+    {
+      "term": "julian pfeifle",
+      "heading": false
+    },
+    {
+      "term": "federico ardila",
+      "heading": false
+    },
+    {
+      "term": "cross-polytope facets",
+      "heading": true
+    },
+    {
+      "term": "serkan hos",
+      "heading": false
+    },
+    {
+      "term": "matthias beck",
+      "heading": false
+    },
+    {
+      "term": "facets ofpdn",
+      "heading": false
+    },
+    {
+      "term": "polytope pcn",
+      "heading": false
+    },
+    {
+      "term": "triang pdn",
+      "heading": false
+    }
+  ],
+  "pageLabels": [
+    {
+      "physical": 1,
+      "label": "1",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 2,
+      "label": "2",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 3,
+      "label": "3",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 4,
+      "label": "4",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 5,
+      "label": "5",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 6,
+      "label": "6",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 7,
+      "label": "7",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 8,
+      "label": "8",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 9,
+      "label": "9",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 10,
+      "label": "10",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 11,
+      "label": "11",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 12,
+      "label": "12",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 13,
+      "label": "13",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 14,
+      "label": "14",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 15,
+      "label": "15",
+      "source": "printed",
+      "confidence": 0.7
+    },
+    {
+      "physical": 16,
+      "label": "16",
+      "source": "interpolated",
+      "confidence": 0.5
+    },
+    {
+      "physical": 17,
+      "label": "17",
+      "source": "printed",
+      "confidence": 0.7
+    }
+  ],
+  "figures": [
+    {
+      "kind": "figure",
+      "number": "1",
+      "title": "The root polytope PA3",
+      "page": 5,
+      "pageLabel": "5",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "2",
+      "title": "The staircase triangulation of the root polytope PA3",
+      "page": 8,
+      "pageLabel": "8",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    },
+    {
+      "kind": "figure",
+      "number": "3",
+      "title": "Going from the label of a cell of ∂Γ to a path in a rectangle with steps (1, 0), (0, −1) and (1, −1)",
+      "page": 9,
+      "pageLabel": "9",
+      "confidence": 0.8,
+      "evidence": [
+        "referenced",
+        "in-sequence"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "kind": "contents",
+      "state": "found",
+      "count": 10,
+      "note": "outline"
+    },
+    {
+      "kind": "sections",
+      "state": "found",
+      "count": 11,
+      "note": "2 levels"
+    },
+    {
+      "kind": "figures",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "tables",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "references",
+      "state": "not-extracted",
+      "note": "a references section is in the text (p17); its entries are not extracted"
+    },
+    {
+      "kind": "glossary",
+      "state": "none",
+      "note": "no such heading in the text"
+    },
+    {
+      "kind": "footnotes",
+      "state": "not-extracted"
+    },
+    {
+      "kind": "summaries",
+      "state": "not-extracted",
+      "count": 0,
+      "note": "0 of 11 sections"
+    }
+  ],
+  "links": {
+    "repo": "litlfred/qou",
+    "branch": "main",
+    "dir": "library/arxiv-0809.5123v1"
+  }
+}

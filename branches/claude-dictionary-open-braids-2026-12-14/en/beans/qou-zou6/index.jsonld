@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zou6",
+  "dcterms:title": "Detector over-matching: the false-COVERED grep class (taxonomy row 36)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-09-13T11:56:17Z",
+  "dcterms:modified": "2026-09-13T12:41:39Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zou6--detector-over-matching-the-false-covered-grep-clas.md"
+  },
+  "dcterms:description": ""
+}

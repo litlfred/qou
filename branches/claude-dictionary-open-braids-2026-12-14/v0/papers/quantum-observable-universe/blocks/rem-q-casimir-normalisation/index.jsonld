@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-q-casimir-normalisation",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:q-casimir-normalisation",
+  "kind": "remark",
+  "title": "The centre and the normalisation of the $q$-Casimir",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-unique",
+    "papers/quantum-observable-universe/blocks/prop-q-casimir-exists"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-q-casimir-unique",
+  "cites": [
+    "references/kassel1995"
+  ],
+  "tags": [
+    "casimir",
+    "centre",
+    "normalisation"
+  ],
+  "text": "q-casimir-normalisation.md",
+  "provenance": "authored"
+}

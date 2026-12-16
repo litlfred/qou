@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:fcc-missing-bond-quadrupole-stiffness</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fcc-missing-bond-quadrupole-stiffness",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-missing-bond-quadrupole-stiffness",
+  "kind": "proof",
+  "title": "Shadow areas over great circles, summed over the six nearest-neighbour axes",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-fcc-missing-bond-quadrupole-stiffness",
+    "papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors"
+  ],
+  "leanRef": "qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form",
+  "text": "fcc-missing-bond-quadrupole-stiffness-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-fcc-missing-bond-quadrupole-stiffness/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:fcc-missing-bond-quadrupole-stiffness</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-fcc-missing-bond-quadrupole-stiffness</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:fcc-missing-bond-quadrupole-stiffness">en/quantum-observable-universe/#prf:fcc-missing-bond-quadrupole-stiffness</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Shadow areas over great circles, summed over the six nearest-neighbour axes.</strong> The idea is that the missing-bond count only sees shadows. A bond along <code class="language-math math-inline">e</code> is cut by the surface exactly where the body, slid by <code class="language-math math-inline">e</code>, no longer covers itself, and for a large body that sliver has volume <code class="language-math math-inline">|e|</code> times the shadow of the body seen along <code class="language-math math-inline">e</code>. So the count is a sum of six shadow areas, and the shadow of a slightly deformed ball is an integral over a great circle of a polynomial in <code class="language-math math-inline">\cos\theta</code>. Everything after that is algebra in the axis <code class="language-math math-inline">u</code>, and the cubic symmetry of the six axes decides which terms survive.</p>
+<p><strong>Shadows of the deformed drop.</strong> Set <code class="language-math math-inline">R = 1</code> and <code class="language-math math-inline">b = \alpha/2</code>, so the drop is <code class="language-math math-inline">1 + c\,b^2 + b\,P + b^2E</code> with <code class="language-math math-inline">P(t) = 3t^2 - 1 = 2P_2(t)</code>, <code class="language-math math-inline">c = -\tfrac45</code>, and <code class="language-math math-inline">E</code> the second-order content. Fix an axis <code class="language-math math-inline">d</code> and parametrise the great circle orthogonal to it by <code class="language-math math-inline">\theta</code>, starting at the direction of <code class="language-math math-inline">u</code> projected into <code class="language-math math-inline">d^{\perp}</code>. Write <code class="language-math math-inline">\gamma = (u\cdot d)^2</code> and <code class="language-math math-inline">\sigma = 1 - \gamma</code>, so <code class="language-math math-inline">u\cdot\nu = \sqrt{\sigma}\cos\theta</code> on the circle. By (iii), <code class="language-math math-inline">h^2 - h_\theta^2 = (1 + \varphi)^2 + \psi^2</code> to second order, where <code class="language-math math-inline">\psi</code> is the derivative of <code class="language-math math-inline">\varphi</code> normal to the circle: the tangential part of <code class="language-math math-inline">|\nabla\varphi|^2</code> cancels against <code class="language-math math-inline">h_\theta^2</code>. Here <code class="language-math math-inline">\psi = 6b\,(u\cdot\nu)(u\cdot d)</code>, so <code class="language-math math-inline">\psi^2 = 36\,b^2\sigma\gamma\cos^2\theta</code>. Modulo <code class="language-math math-inline">b^3</code>,</p>
+<pre><code class="language-math math-display">(1 + \varphi)^2 + \psi^2 = 1 + 2b\,P + b^2\bigl(2c + 2E + P^2 + 36\sigma\gamma\cos^2\theta\bigr),</code></pre>
+<p>and every coefficient is an even quartic <code class="language-math math-inline">a_0 + a_2 C^2 + a_4 C^4</code> in <code class="language-math math-inline">C = \cos\theta</code>. Its mean over the circle is fixed by the moments <code class="language-math math-inline">1, \tfrac12, \tfrac38</code> of <code class="language-math math-inline">1, C^2, C^4</code>: eight times the mean is <code class="language-math math-inline">8a_0 + 4a_2 + 3a_4</code>. This is the only point where real analysis enters.</p>
+<p><strong>Per axis.</strong> The constant term gives the disc, area <code class="language-math math-inline">\pi</code>. The linear term <code class="language-math math-inline">2P</code> has mean <code class="language-math math-inline">1 - 3\gamma</code> times two, that is <code class="language-math math-inline">-2P_2(u\cdot d)</code>. The quadratic term with <code class="language-math math-inline">E = 0</code> is <code class="language-math math-inline">(2c + 1) + (36\sigma\gamma - 6\sigma)C^2 + 9\sigma^2C^4</code>; at <code class="language-math math-inline">c = -\tfrac45</code> and <code class="language-math math-inline">\sigma = 1 - \gamma</code> forty times its mean is <code class="language-math math-inline">-3(195\gamma^2 - 190\gamma + 3)</code>. A content <code class="language-math math-inline">E = e\cdot 8P_4(u\cdot x)</code> contributes forty times <code class="language-math math-inline">30e(35\gamma^2 - 30\gamma + 3)</code>, which is <code class="language-math math-inline">240e\,P_4(u\cdot d)</code>: the Funk--Hecke factor <code class="language-math math-inline">P_4(0) = \tfrac38</code> of the circle average. A content <code class="language-math math-inline">e_2 P</code> only repeats the first-order profile <code class="language-math math-inline">1 - 3\gamma</code>.</p>
+<p><strong>Summing over the six axes.</strong> Write <code class="language-math math-inline">u = (x, y, z)</code>, not necessarily of unit length, <code class="language-math math-inline">n = |u|^2</code> and <code class="language-math math-inline">S = x^4 + y^4 + z^4</code>. Then <code class="language-math math-inline">2n\gamma_d = w_d</code> with <code class="language-math math-inline">w_d = (x \pm y)^2, (x \pm z)^2, (y \pm z)^2</code>, and everything becomes a homogeneous polynomial identity. The six <code class="language-math math-inline">w_d</code> sum to <code class="language-math math-inline">4n</code>, so <code class="language-math math-inline">\sum_d (8n - 12w_d) = 0</code>: the first-order term vanishes for every axis, and so does any second-order content <code class="language-math math-inline">e_2 P</code>. This is the statement that the six axes form a spherical 2-design. The quadratic sums are</p>
+<pre><code class="language-math math-display">\sum_d \bigl(-585w_d^2 + 1140\,n\,w_d - 36n^2\bigr) = 834n^2 + 1170S, \qquad \sum_d\bigl(35w_d^2 - 60\,n\,w_d + 12n^2\bigr) = -70\bigl(S - \tfrac35 n^2\bigr).</code></pre>
+<p>Only the cubic harmonic <code class="language-math math-inline">K_4</code> survives in the second, because the six axes are not a 4-design. Since <code class="language-math math-inline">F = F_0(1 + b^2\sum_d m_2(d)/6)</code> with <code class="language-math math-inline">m_2(d)</code> the per-axis <code class="language-math math-inline">b^2</code> coefficient and <code class="language-math math-inline">\alpha = 2b</code>, the stiffness is <code class="language-math math-inline">\kappa = \sum_d m_2(d)/12</code>, and the two sums give <code class="language-math math-inline">1920\,n^2\kappa = 834n^2 + 1170S + e(1260n^2 - 2100S)</code>. With <code class="language-math math-inline">n = 1</code> and <code class="language-math math-inline">e_4 = 2e</code> this is item 1.</p>
+<p><strong>The two families.</strong> At <code class="language-math math-inline">e_4 = 0</code> the axes <code class="language-math math-inline">(0,0,1)</code>, <code class="language-math math-inline">(1,1,0)</code>, <code class="language-math math-inline">(1,1,1)</code> have <code class="language-math math-inline">(n, S) = (1, 1), (2, 2), (3, 3)</code>, giving <code class="language-math math-inline">1920\kappa = 2004</code>, <code class="language-math math-inline">1419</code>, <code class="language-math math-inline">1224</code>, that is <code class="language-math math-inline">\tfrac{167}{160}</code>, <code class="language-math math-inline">\tfrac{473}{640}</code>, <code class="language-math math-inline">\tfrac{51}{80}</code>. For the Lebedev-26 weights <code class="language-math math-inline">240</code>, <code class="language-math math-inline">384</code>, <code class="language-math math-inline">216</code> (per class, cleared by <code class="language-math math-inline">840</code>) the check is <code class="language-math math-inline">240\cdot 2004 + 384\cdot 1419 + 216\cdot 1224 = 840\cdot 1536</code>; the <code class="language-math math-inline">e_4</code> term contributes <code class="language-math math-inline">e\,(1260 n^2 - 2100 S)/n^2</code>, and the same weights send it to <code class="language-math math-inline">240\cdot(-840)\cdot 36 + 384\cdot 840\cdot 9 + 216\cdot 5040\cdot 4 = 0</code> (cleared by <code class="language-math math-inline">36</code>), so the average is <code class="language-math math-inline">\tfrac45</code> for every <code class="language-math math-inline">e_4</code>. The spheroid with semi-axes <code class="language-math math-inline">e^{\alpha}</code> and <code class="language-math math-inline">e^{-\alpha/2}</code> has radius <code class="language-math math-inline">1 + \alpha P_2 + \alpha^2\bigl(\tfrac32 P_2^2 - \tfrac14(1 + 3\mu^2)\bigr)</code>, and <code class="language-math math-inline">P_2^2 = \tfrac{18}{35}P_4 + \tfrac27 P_2 + \tfrac15</code> gives <code class="language-math math-inline">e_4 = \tfrac{27}{35}</code>, hence <code class="language-math math-inline">\tfrac{39 - 27}{64} = \tfrac{3}{16}</code>. This proves item 2. The reason the shape family matters at all is that the ball is not a critical point of <code class="language-math math-inline">F</code> at fixed volume: <code class="language-math math-inline">F</code> is anisotropic, so its first variation at the ball has a <code class="language-math math-inline">P_4</code> part, and a second-order <code class="language-math math-inline">P_4</code> content of the shape enters <code class="language-math math-inline">F</code> already at order <code class="language-math math-inline">\alpha^2</code>.</p>
+<p><strong>The Wulff shape.</strong> The support function <code class="language-math math-inline">h</code> is a sum of segment support functions, so by (iv) the Wulff shape is the zonotope <code class="language-math math-inline">W = \sum_d[-d, d]</code>, the truncated octahedron, and its shadow, a planar zonotope, has area the sum of <code class="language-math math-inline">|\det|</code> over pairs of generators. So with integer generators <code class="language-math math-inline">g_i</code> (the axes scaled by <code class="language-math math-inline">\sqrt2</code>) and <code class="language-math math-inline">\det T = 1</code>, <code class="language-math math-inline">P(TW, d) \propto \sum_{i&#x3C;j}|\det(g_i, g_j, T^{-1}g_d)|</code>. To first order <code class="language-math math-inline">T_\alpha^{-1}g_d = g_d + \tfrac{\alpha}{2n}M g_d</code> with <code class="language-math math-inline">M v = n v - 3(u\cdot v)u</code>. Each term <code class="language-math math-inline">|\det(g_i, g_j, g_d) + \tfrac{\alpha}{2n}\det(g_i, g_j, Mg_d)|</code> is smooth in <code class="language-math math-inline">\alpha</code> when its value at <code class="language-math math-inline">\alpha = 0</code> is non-zero, and by (v) has slope <code class="language-math math-inline">\tfrac{1}{2n}|\det(g_i, g_j, Mg_d)|</code> on each side when it vanishes. Over the <code class="language-math math-inline">6 \times 15</code> triples, the values at <code class="language-math math-inline">\alpha = 0</code> sum to <code class="language-math math-inline">96</code>; the signed first-order changes on the non-vanishing triples sum to <code class="language-math math-inline">0</code>, which is the stationarity of the Wulff shape; and the 42 vanishing triples leave <code class="language-math math-inline">\sum|\det(g_i, g_j, Mg_d)| = 72, 96, 144</code> along the three axes. Dividing by <code class="language-math math-inline">2n \cdot 96</code> with <code class="language-math math-inline">n = 1, 2, 3</code> gives <code class="language-math math-inline">s = \tfrac38, \tfrac14, \tfrac14</code>, which is item 3. A faceted body pays for a small stretch at first order, because a stretch tilts facets that are parallel to a bond axis and so opens bonds that were exactly tangent.</p>
+</div>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/fcc-missing-bond-quadrupole-stiffness-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:fcc-missing-bond-quadrupole-stiffness</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Shadow areas over great circles, summed over the six nearest-neighbour axes</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-fcc-missing-bond-quadrupole-stiffness</li><li>papers/quantum-observable-universe/blocks/prop-bohr-wheeler-quadrupole-shape-factors</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.Nuclear.FCCMissingBondStiffness.stiffness_closed_form</dd>
+<dt>text</dt><dd>fcc-missing-bond-quadrupole-stiffness-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

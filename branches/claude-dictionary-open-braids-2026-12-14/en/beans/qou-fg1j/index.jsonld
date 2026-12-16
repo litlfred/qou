@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fg1j",
+  "dcterms:title": "GAP: u1_hypercharge_assignment.py consumes def:coulomb-charge Q as the ELECTRIC charge and cites the removed coulombCorrection term",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-29T07:10:45Z",
+  "dcterms:modified": "2026-08-29T08:39:23Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fg1j--gap-u1-hypercharge-assignmentpy-consumes-defcoulom.md"
+  },
+  "dcterms:description": "## RESOLVED 2026-08-29 — nomenclature and provenance, ZERO numeric change\n\nThe producer's arithmetic is untouched and its conclusion survives intact. What\nwas wrong was three descriptive claims.\n\n### What the producer actually does\n\n`u1_hypercharge_assignment.py` asks whether the per-crossing coupling `c` in the\nframing phase `q^{w.c}` is structurally fixed or free, and answers `c = 1/2`\nfrom `def:coulomb-charge` (`Q(H) = (1/2)(n_+ - n_-) = w/2`). It then tests the\nwrithe ladder against `(Q, I_3, Y)` scale-free. Its verdict:\n\n    writhe ladder match: Q=False  I3=True  Y=False\n\nSo it already concludes the writhe is NOT the hypercharge and NOT the electric\ncharge -- it tracks `I_3`.\n\n### The three defects, all descriptive\n\n1. It called `Q` \"the framework's ELECTRIC / Coulomb charge\". PR #5956\n   established `Q` is the halved WRITHE and the coefficient of the SYMMETRIC\n   (strong) channel; the antisymmetric coefficient is `(1/2)(n_+ + n_-)`.\n2. It cited \"the coulombCorrection term `Q(H)*(q - q^{-1})`\". That term was the\n   swapped assignment and #5956 removed it. `Q` multiplies `(q + q^{-1})`.\n3. Stale path: it cited `content/.../climax-volume-mass/coulomb-charge.lean`.\n   The block lives in `knots-particles-confinement/`.\n\n### Why `c = 1/2` survives\n\n`c` is the HALVING of the writhe. That is independent of which channel `Q`\nweights, so the correction cannot move it. `C_COULOMB = Fraction(1, 2)` is\nunchanged.\n\n### The correction STRENGTHENS the producer's own finding\n\nA quantity that weights the STRONG channel is expected to track a\nstrong-interaction quantum number, and Q2 finds exactly that: the writhe ladder\nmatches `I_3` and is falsified as a hypercharge map by the proton/neutron\nsame-Y test. Under the old \"electric charge\" label that match read as a\nsurprise; under the corrected label it reads as the expected outcome.\n\n### Verification\n\nProducer re-run: 10 assertions, all passed. Witness diffed key-by-key against\nthe pre-edit copy with volatile fields masked -- **0 numeric changes**; the only\nmovement is the caveat text I edited plus `computedAt` / `invocation` /\n`environment`.\n\nprecision-gates: 7 REDs, and the SAME 7 reproduce on pristine main at\n`0a45500968` -- all inherited, my file named nowhere in the log. Note the\ninherited count moved 5 -> 7 because MAIN changed, not because of this edit; the\n\"5 REDs\" figure recorded earlier in this session is stale as of this main."
+}

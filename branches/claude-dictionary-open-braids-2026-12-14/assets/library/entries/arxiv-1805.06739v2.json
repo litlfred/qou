@@ -1,0 +1,649 @@
+{
+  "$schema": "folio-library-entry/v1",
+  "id": "arxiv-1805.06739v2",
+  "blocks": [
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-front-matter",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Front matter",
+      "pageStart": 1,
+      "pageEnd": 3,
+      "target": "../sections/sec-front-matter.md",
+      "narrative": null,
+      "content": "Octonions, exceptional Jordan algebra, and the\nrole of the group F4 in particle physics1\nIvan Todorov and Svetla Drenska\nInstitute for Nuclear Research and Nuclear Energy\nBulgarian Academy of Sciences\nTsarigradsko Chaussee 72, BG-1784 Soﬁa, Bulgaria\ne-mail: ivbortodorov@gmail.com,\nsdren@abv.bg\nAbstract\nNormed division rings are reviewed in the more general framework\nof composition algebras that include the split (indeﬁnite metric) case.\nThe Jordan - von Neumann - Wigner classiﬁcation of ﬁnite euclidean\nJordan algebras is outlined with special attention to the 27 dimensional\nexceptional Jordan",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/table-001",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 1,
+      "pageEnd": 1,
+      "target": "../tables/table-1.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-000",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Composition and Clifford algebras",
+      "pageStart": 3,
+      "pageEnd": 3,
+      "target": "../sections/sec-000-1-composition-and-clifford-algebras.md",
+      "narrative": null,
+      "content": "Composition and Cliﬀord algebras\n1.1",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-001",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Normed alternative algebras (R08 Sect.1)",
+      "pageStart": 3,
+      "pageEnd": 7,
+      "target": "../sections/sec-001-11-normed-alternative-algebras-r08-sect1.md",
+      "narrative": null,
+      "content": "A composition (or Hurwitz) algebra A is a vector space over a ﬁeld K =\n(R, C, . . . ) equipped with a bilinear (not necessarily associative) product xy\nwith a unit 1 (1x = x1 = x) and a nondegenarate quadratic form N(x), the\n2For related attempts to provide an algebraic counterpart of the Standard Model of\nparticle physics see [D04, D10, D14, CGKK, F16, S18, F18] and references therein.\n2\nnorm, satisfying\nN(xy) = N(x)N(y),\nN(λx) = λ2N(x) for x ∈A, λ ∈K.\n(1.1)\nThe norm allows to deﬁne by polarization a symmetric bilinear form < x, y >\nsetting:\n2 < x, y >= N(x + y) −N(x) −N(y)(= 2 < y, x >).\n(1.",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-002",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Relation to Clifford algebras. Classification.",
+      "pageStart": 7,
+      "pageEnd": 9,
+      "target": "../sections/sec-002-12-relation-to-clifford-algebras-classification.md",
+      "narrative": null,
+      "content": "Relation to Cliﬀord algebras. Classiﬁcation.\nGiven a composition algebra A we deﬁne subspace A0 ⊂A of pure imaginary\nelements with respect to the Cayley conjugation (1.6):\nA0 = {y ∈A; y∗= −y}.\n(1.21)\nIt is a subspace of co-dimension one, orthogonal to the unit 1 of A . For any\nx ∈A we deﬁne its imaginary part as\nx0 = 1\n2(x −x∗) = x−< x, 1 >⇛< x0, 1 >= 0.\n(1.22)\nFrom the expression N(x) = xx∗(1.8) and from the deﬁning property (1.21)\nof imaginary elements it follows that\nx0 ∈A0 ⇒x2\n0 = −N(x0).\n(1.23)\nIn other words, if the composition algebra A is n-dimensional then its (n−1)-\ndimensional subal",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-003",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Historical note",
+      "pageStart": 9,
+      "pageEnd": 11,
+      "target": "../sections/sec-003-13-historical-note.md",
+      "narrative": null,
+      "content": "Historical note\nThe simplest relation of type (1.1), the one applicable to the absolute value\nsquare of a product of complex numbers\n(xu −yv)2 + (xv + yu)2 = (x2 + y2)(u2 + v2)\n8\n(x, y, u, v ∈R), was found by Diophantus of Alexandria around 250. A more\ngeneral relation of this type,\n(xu + Dyv)2 −D(xv + yu)2 = (x2 −Dy2)(u2 −Dv2)\noccurs for special values of D in Indian mathematics (Brahmegupta 598) -\nsee [B61] Sect.2. For D positive it applies to the split complex numbers. The\ngeometric interpretation by Gauss comes much later. (The fact that complex\nnumbers are useful and should be taken serio",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-004",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Octonions. Isometries and automorphisms",
+      "pageStart": 11,
+      "pageEnd": 11,
+      "target": "../sections/sec-004-2-octonions-isometries-and-automorphisms.md",
+      "narrative": null,
+      "content": "Octonions. Isometries and automorphisms",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-005",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Eight dimensional alternative algebras",
+      "pageStart": 11,
+      "pageEnd": 13,
+      "target": "../sections/sec-005-21-eight-dimensional-alternative-algebras.md",
+      "narrative": null,
+      "content": "Eight dimensional alternative algebras\nThe multiplication table of the imaginary octonions (see Appendix A) can\nbe introduced by ﬁrst selecting a quaternion subalgebra\nejek = ϵjklel −δjk,\nj, k, l = 1, 2, 4,\nϵ124 = 1 = ϵ412 = ϵ241 = 1 = −ϵ214 = . . . .\n(2.1)\nThe somewhat exotic labeling of the units (jumping over 3) is justiﬁed by\nthe following memorable multiplication rules mod7:\neiej = ek ⇒ei+1ej+1 = ek+1,\ne2ie2j = e2k ≡e2k(mod7)\ne7ej = e3j(mod7),\nfor j = 1, 2, 4 (e7e4 = e5).\n(2.2)\nA convenient complex isotropic basis for the vector representation of the\nisometry Lie algebra so(8) of O (which",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-006",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Isometry group of the (split) octonions. Triality",
+      "pageStart": 13,
+      "pageEnd": 17,
+      "target": "../sections/sec-006-22-isometry-group-of-the-split-octonions-trialit.md",
+      "narrative": null,
+      "content": "Isometry group of the (split) octonions. Triality\nThe norm N(x) (1.17) and the associated scalar product of the (split) octo-\nnions,\nN(s)(x) =\n7\nX\na=0\nη(s)\na x2\na,\nηa = 1\nfor all\na,\nfor\nx ∈O\nηs\n0 = ηs\n1 = ηs\n2 = ηs\n4 = 1 = −ηs\n7 = −ηs\n3 = −ηs\n6 = −ηs\n5,\nfor\nx ∈Os (2.12)\nis the (compact) orthogonal group O(8) (respectively, the split orthogonal\ngroup O(4, 4)). As stressed in [B], while invariant quadratic forms are com-\nmon, trilinear forms are rare. It is, therefore, noteworthy, that the trilinear\nform t(xyz) (1.10) is invariant under the 2-fold cover Spin(8) (respectively\nSpin(4, 4)) of the c",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p014-1",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 14,
+      "pageEnd": 14,
+      "target": "../images/img-p014-1.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-007",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Automorphism group G2 of the octonions.",
+      "pageStart": 17,
+      "pageEnd": 19,
+      "target": "../sections/sec-007-23-automorphism-group-g2-of-the-octonions.md",
+      "narrative": null,
+      "content": "Automorphism group G2 of the octonions.\nAs proven by ´Elie Cartan in 1914, the automorphism group of the octonions\nis the rank 2 exceptional Lie group G2 which can thus be deﬁned by\nG2 = {g ∈L(O, R)|(gx)(gy) = g(xy), x, y ∈O}\n(2.27)\nwhere L(O, R) is the group of non-singular linear transformations of the 8-\ndimensional real vector space O. It follows from e2\n0 = e0 = 1 and e∗\nk = −ek\nfor k > 0 that G2 preserves the octonion unit and the Cayley conjugation\nand hence the norm N(x):\ng1 = 1,\n(gx)∗= g(x∗),\nN(gx) = N(x).\n(2.28)\nThus G2 is a subgroup of the isometry (orthogonal) group O(O) = O(8) of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-008",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Roots and weights of g2B3 D4",
+      "pageStart": 19,
+      "pageEnd": 22,
+      "target": "../sections/sec-008-24-roots-and-weights-of-g2b3-d4.md",
+      "narrative": null,
+      "content": "It is convenient (in particular, for the study of the Jordan algebra JSpin9\nin Sect. 3.3 below to view the Lie algebra D4 as embedded into the Cliﬀord\nalgebra Cℓ8). Indeed, its 16×16 matrix-generators ˆP, a = 0, 1, . . . , 7, satisfy\nthe same anticommutation relations as the 2×2 hermitian octonionic matrices\nˆea =\n\u0012 0\nea\ne∗\na\n0\n\u0013\n, i.e. ˆe0 =\n\u0012 0\ne0\ne0\n0\n\u0013\n, (e0 = 1), ˆek =\n\u0012\n0\nek\n−ek\n0\n\u0013\n,(2.34)\nk = 1, . . . , 7; we have\n[ˆea, ˆeb]+ = 2δab1I2\n↔\nh\nˆPa, ˆPb\ni\n+ = 2δab1I16,\na, b = 0, 1, . . . , 7.(2.35)\n(The symbol 1n, the n × n unit matrix, will henceforth be omitted wherever\nthis would not giv",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-009",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Jordan algrbras and related groups",
+      "pageStart": 22,
+      "pageEnd": 22,
+      "target": "../sections/sec-009-3-jordan-algrbras-and-related-groups.md",
+      "narrative": null,
+      "content": "Jordan algrbras and related groups",
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-010",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Classification of finite dimensional Jordan algebras",
+      "pageStart": 22,
+      "pageEnd": 25,
+      "target": "../sections/sec-010-31-classification-of-finite-dimensional-jordan-a.md",
+      "narrative": null,
+      "content": "Classiﬁcation of ﬁnite dimensional Jordan algebras\nPascual Jordan (1902-1980) the \"unsung hero among the creators of quantum\ntheory\" (in the words of Schweber, 1994) asked himself in 1932 a question\nyou would expect of an idle mathematician: Can one construct an algebra\nof (hermitian) observables without introducing an auxiliary associative prod-\nuct? He arrived, after some experimenting with the special Jordan product\nA ◦B = 1\n2(AB + BA) (= B ◦A),\n(3.1)\nat two axioms (Jordan, 1933)\n(i) : A ◦B = B ◦A; (ii) : A2 ◦(B ◦A) = (A2 ◦B) ◦A,\n(3.2)\nwhere A2 := (A ◦A). They imply, in particular, power as",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-011",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Tits-Kantor-Koecher (TKK) construction",
+      "pageStart": 25,
+      "pageEnd": 27,
+      "target": "../sections/sec-011-32-the-tits-kantor-koecher-tkk-construction.md",
+      "narrative": null,
+      "content": "The Tits-Kantor-Koecher (TKK) construction\nThe symmetrized product u ◦x (3.1) is not the only way to construct a\nhermitean operator out of two such operators u and x. The quadratic in u\nbinary operation Pux = uxu also gives a hermitean result whenever u and x\nare hermitean. Its expression in terms of the Jordan product looks somewhat\nclumsy:\nPu = 2L2\nu −Lu2,\n−i.e.\nPux = u ◦(u ◦x) −u2 ◦x\n(3.16)\nbut, as emphasized by McCrimmon [McC], it can be advantageously taken\nas a basic notion deﬁned axiomatically. Introduce ﬁrst the polarized form of\nP:\nSuvw = 1\n2(Pu+w−Pu−Pw)v = {uvw} := u◦(v◦w)+w◦(v◦u)−(u",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-012",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups",
+      "pageStart": 27,
+      "pageEnd": 31,
+      "target": "../sections/sec-012-33-automorphism-groups-of-the-exceptional-jordan.md",
+      "narrative": null,
+      "content": "Automorphism groups of the exceptional Jordan\nalgebras H3(O(s)) and their maximal subgroups\nClassical Lie groups appear as symmetries of classical symmetric spaces. For\nquite some time there was no such interpretation for the exceptional Lie\ngroups. The situation only changed with the discovery of the exceptional\nJordan algebra H3(O) and its split octonions’ cousin H3(Os).\nThe automorphism group of H3(O) is the rank four compact simple Lie\ngroup 6 F4. It leaves the unit element E invariant and is proven to preserve\nthe trace (3.12) (see Lemma 2.2.1 in [Y]).\nThe stabilizer of E1 in F4 is\nthe do",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-013",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "F4 as a grand unified symmetry of the standard model",
+      "pageStart": 31,
+      "pageEnd": 31,
+      "target": "../sections/sec-013-4-f4-as-a-grand-unified-symmetry-of-the-standard.md",
+      "narrative": null,
+      "content": "of the standard model\nThis chapter provides a tentative application of the exceptional Jordan al-\ngebra to the standard model (SM) of particle physics. We ﬁrst study, in\nSect. 4.1, the special Jordan subalgebra JSpin9 of J and its automorphism\ngroup Spin(9) ⊂F4 singling out the 16-dimensiional spinor representation\nof Spin(9) and interpret it in terms of the fundamental fermionic doublets of\nthe SM. Then, in Sect.4.2, we examine the full 26-dimensional representation\n26 of F4, considering its restriction to both its maximal rank subgroups that\ncontain the colour SU(3)c as subgroup. We demonstr",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-014",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The Jordan subalgebra JSpin9 of H3(O)",
+      "pageStart": 31,
+      "pageEnd": 35,
+      "target": "../sections/sec-014-41-the-jordan-subalgebra-jspin9-of-h3o.md",
+      "narrative": null,
+      "content": "The Jordan subalgebra JSpin9 of H3(O)\nThe ten dimensional Jordan algebra JSpin9 can be identiﬁed with the algebra\nof 2 × 2 hermitian octonionic matrices H2(O) equipped with the Jordan\n30\nmatrix product. It is generated by the 9-dimensional vector subspace sH2(O)\nof traceless matrices of H2(O) whose square is, in fact, a positive real scalar:\nX =\n\u0012 ξ\nx\nx∗\n−ξ\n\u0013\n⇒X2 = (ξ2 + x∗x)1,\nx ∈O, ξ ∈R.\n(4.1)\nJSpin9 is a (special) Jordan subalgebra of the (associative) matrix algebra\nR[24] that provides an irreducible representation of Cℓ9.\nClearly, it is a\nsubalgebra of H3(O)-consisting of 3×3 matrices wit",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-015",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The representation 26 of F4",
+      "pageStart": 35,
+      "pageEnd": 38,
+      "target": "../sections/sec-015-42-the-representation-26-of-f4.md",
+      "narrative": null,
+      "content": "of F4\nAs the automorphism group F4 of J = H3(O) preserves the unit element\nand the trace of J it acts faithfully and irreducibly on the 26-dimensional\nsubspace J0 = sH3(O) ⊂J of traceless 3 × 3 hermitian octonionic matrices.\nIn fact, 26 is the lowest nontrivial (fundamental) representation (of highest\nweight Λ0) of F4. Restricted to the maximal subgroup Spin(9) of F4 it splits\ninto three irreducible components:\n26 = 16 + 9 + 1.\n(4.14)\nWe have identiﬁed in the preceding Sect. 4.1 the spinor representation as\nfour isospin chiral doublets of quarks and leptons and their antiparicles. The\n9-vector",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-016",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "The symmetry group of the standard model",
+      "pageStart": 38,
+      "pageEnd": 39,
+      "target": "../sections/sec-016-43-the-symmetry-group-of-the-standard-model.md",
+      "narrative": null,
+      "content": "The symmetry group of the standard model\nIt has been observed by Baez and Huerta [BH] that the gauge group of the\nSM,\nGSM = S(U(2) × U(3)) = SU(2) × SU(3) × U(1)\nZ6\n(4.26)\ncan be obtained as the intersection of the Georgi-Glashow and Pati-Salam\ngrand uniﬁed theory groups SU(5) and (SU(4) × SU(2) × SU(2))/Z2 viewed\n7The element X(ξ, 0) = ξ1Λ3 carries total isospin I = 1 while ξ2Λ8 corresponds to\nI = 0, both having I3 = 0.\n37\nas subgroups of Spin(10). Here we elaborate on the suggestion of [TD] that\none can deduce the symmetry of the SM by applying the Borel - de Siebenthal\ntheory to admissible",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-017",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+      "pageStart": 39,
+      "pageEnd": 40,
+      "target": "../sections/sec-017-5-extended-euclidean-jordan-algebra-the-32-primi.md",
+      "narrative": null,
+      "content": "primitive idempotents of the fermion states\nThe purpose of this section is to relate our treatment of fundamental fermions\nin Sect. 4 with the recent realization [D-V.T] that a natural euclidean exten-\nsion of the special Jordan algebra J8\n2 = JSpin9 plays the role of the quantum\nobservable algebra of the ﬁrst generation of the SM. We shall proceed in three\nsteps. First, we recall the notion of an euclidean extension of a special Jordan\nalgebra [D-V.T] as applied to J8\n2. Secondly, we provide a fermion Fock space\nconstruction of the complexiﬁed associative envelope Cℓ9 of J8\n2, inspired by a\ns",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-018",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Euclidean extension of J82. Fermion Fock space",
+      "pageStart": 40,
+      "pageEnd": 41,
+      "target": "../sections/sec-018-51-euclidean-extension-of-j82-fermion-fock-space.md",
+      "narrative": null,
+      "content": "2. Fermion Fock space\nThe associative envelope of the spin factor J8\n2 is given by the real Cliﬀord\nalgebra Cℓ9 = R[16] ⊕R[16] which is again a Jordan algebra (under an-\nticommutation) but is not euclidean. As observed in [D-V.T] the Jordan\nsubalgebra of hermitian matrices H16(C) ⊕H16(C) of the complexiﬁed Clif-\nford algebra Cℓ9(C) is euclidean (and has the same real dimension 2×162, as\nthe above real associative envelope). It provides a canonical euclidean exten-\nsion of the 10-dimensional Jordan algebra J8\n2. The splitting of Cℓ9 into two\nreal matrix algebras corresponds to the splitting of",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-019",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Fermion state space in terms of primitive idempotents",
+      "pageStart": 41,
+      "pageEnd": 42,
+      "target": "../sections/sec-019-52-fermion-state-space-in-terms-of-primitive-ide.md",
+      "narrative": null,
+      "content": "idempotents\nThe states of an euclidean Jordan algebra are given by idempotents - (hermi-\ntian) projection operators. The fermion creation and annihilation operators\n(5.1) allow to deﬁne ﬁve pairs of commuting idempotents\nπµ = aµa∗\nµ,\nπµ = a∗\nµaµ,\nπµ + πµ = 1,\nµ = 0, 1, 2, 4, 8.\n(5.4)\nThe canonical anticommutation relations imply the deﬁning relation for idem-\npotents:\nπ2\nµ = πµ,\n(π2\nµ = πµ).\n(5.5)\nThe products of πµ are again idempotents. An idempotent is called primitive\nif it cannot be decomposed into a sum of (nonzero) mutually orthogonal\nidempotents. Any product of less than all ﬁve πµ’s i",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-020",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Nonabelian superselection sectors",
+      "pageStart": 42,
+      "pageEnd": 44,
+      "target": "../sections/sec-020-53-nonabelian-superselection-sectors.md",
+      "narrative": null,
+      "content": "Nonabelian superselection sectors\nThe leptons are given by conventional (1-dimensional) pure states charac-\nterized by the eigenvalues of the superselected charges (in the terminology\nintroduced in [WWW]) (Q, Y, B −L) (5.3). We have:\n(Q, Y, B −L)Ω\n=\n(0, 0, −1)Ω⇒Ω= |νR >< νR|\n(Q, Y, B −L)Ω\n=\n(0, 0, 1)Ω⇒Ω= |νL >< νL|;\n(5.9)\nsimilarly\na∗\n0Ωa0\n=\n|νL >< νL| ⇔(0, −1, −1)\na∗\n8Ωa8\n=\n|e−\nL >< e−\nL| ⇔(−1, −1, −1)\na∗\n0a∗\n8Ωa8a0\n=\n|e−\nR >< e−\nR| = a1a2a4Ωa∗\n4a∗\n2a∗\n1 ⇔(−1, −2, −1)\na0Ωa∗\n0\n=\n|νR >< νR| ⇔(0, 1, 1),\na8Ωa∗\n8\n=\n|e+\nR >< e+\nR| ⇔(1, 1, 1)\na∗\n1a∗\n2a∗\n4Ωa4a2a1\n=\n|e+\nL >< e+\nL| = a0a8Ωa∗\n8a∗\n0 ⇔(1,",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-021",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "Concluding remarks",
+      "pageStart": 44,
+      "pageEnd": 49,
+      "target": "../sections/sec-021-6-concluding-remarks.md",
+      "narrative": null,
+      "content": "Concluding remarks\nThe idea that exceptional structures in mathematics should characterize the\nfundamental constituents of matter has been with us since the Ancient Greeks\nﬁrst contemplated the Platonic solids8. The octonions, the elements of the\nultimate division algebra, have been linked to the Standard Model of par-\nticle physics starting with the paper of G¨unaydin and G¨ursey [GG] which\nrelated them to the coloured quarks. Vigorous attempts to implement them\nin superstring theory [GNORS, CH] remained inconclusive. When the idea\nof a ﬁnite quantum geometry emerged [DKM, CL] (see also the r",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-1",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-1.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-2",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-2.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-3",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-3.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-4",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-4.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-5",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-5.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-6",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-6.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/figure-img-p046-7",
+      "types": [
+        "folio-assistant-core:Figure",
+        "doco:Figure"
+      ],
+      "kind": "figure",
+      "title": "",
+      "pageStart": 46,
+      "pageEnd": 46,
+      "target": "../images/img-p046-7.png",
+      "narrative": "not-authored",
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/table-002",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 48,
+      "pageEnd": 48,
+      "target": "../tables/table-2.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/prose-sec-022",
+      "types": [
+        "folio-assistant-core:Prose",
+        "doco:Section"
+      ],
+      "kind": "prose",
+      "title": "References",
+      "pageStart": 49,
+      "pageEnd": 53,
+      "target": "../sections/sec-022-references.md",
+      "narrative": null,
+      "content": "[A]\nJ.F.Adams, Lectures on Exceptional Lie Groups, eds. Z. Mahmud,\nM. Mimira, Univ. Chicago Press, 1996.\n[ABS] M.F. Atiyah, R. Bott, A. Shapiro, Cliﬀord modules, Topology 3,\nSuppl. 1 (1964) 3-38.\n[A95] R.Ablamowicz, Construction of spinors via Witt decomposition and\nprimitive idempotents: a review, Cliﬀord algebras and spinor struc-\ntures. Kluwer Academic Publishers, 1995.\n[B]\nJ. Baez, The octonions, Bull. Amer. Math. Soc. 39:2 (2002) 145-205,\nErrata, ibid. 42 (2005) 213; math/0105155v4 [math.RA].\n[B12] J.C. Baez, Division algebras and quantum theory, Found. Phys. 42\n(2012) 819-855; arXiv:1101",
+      "truncated": true,
+      "provenance": "ingested",
+      "summary": {
+        "status": "not-summarised"
+      }
+    },
+    {
+      "id": "library/arxiv-1805.06739v2/blocks/table-003",
+      "types": [
+        "folio-assistant-core:Table",
+        "doco:Table"
+      ],
+      "kind": "table",
+      "title": "",
+      "pageStart": 52,
+      "pageEnd": 52,
+      "target": "../tables/table-3.csv",
+      "narrative": null,
+      "content": null,
+      "truncated": false,
+      "provenance": "ingested",
+      "summary": null
+    }
+  ]
+}

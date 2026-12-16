@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-zvtr",
+  "dcterms:title": "m_tau k=2 census sweep: search knots/links with Vol in [30,40] against the untested target 34.137 (needs SnapPy census k15-k17 or link tables; report survivors in full, no fit) — continuation of rem:m-tau-knot-prediction re-scope",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-08-01T10:35:59Z",
+  "dcterms:modified": "2026-08-01T20:19:31Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-zvtr--m-tau-k2-census-sweep-search-knotslinks-with-vol-i.md"
+  },
+  "dcterms:description": ""
+}

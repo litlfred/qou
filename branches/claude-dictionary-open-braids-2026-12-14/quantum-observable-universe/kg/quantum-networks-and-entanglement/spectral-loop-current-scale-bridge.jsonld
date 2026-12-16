@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-spectral-loop-current-scale-bridge",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:spectral-loop-current-scale-bridge",
+  "kind": "proposition",
+  "title": "Byers--Yang holonomy current, activated cubic spectral-pole summation, and Rayleigh rerouting ratios",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-electrical-network",
+    "papers/quantum-observable-universe/blocks/prop-kron-reduction",
+    "papers/quantum-observable-universe/blocks/prop-electrical-collision-rewrite-bridge"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-spectral-loop-current-scale-bridge"
+  ],
+  "cites": [
+    "references/weyl1923",
+    "references/lyons-peres2016",
+    "references/dorfler-bullo2013"
+  ],
+  "tags": [
+    "electrical-network",
+    "loop-current",
+    "spectral-resolvent",
+    "activated-eigenvalues",
+    "byers-yang",
+    "current-rerouting"
+  ],
+  "leanRef": "qou:QOU.QuantumNetworks.spectral_loop_current_scale_bridge",
+  "text": "spectral-loop-current-scale-bridge.md",
+  "leanSource": "spectral-loop-current-scale-bridge.lean",
+  "provenance": "authored"
+}

@@ -1,0 +1,18 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-4dm5",
+  "dcterms:title": "Lean: one Markov factor z per inter-block connector (connected-sum multiplicativity of the Ocneanu trace)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "dcterms:created": "2026-12-15T17:46:21Z",
+  "dcterms:modified": "2026-12-15T17:46:21Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-4dm5--lean-one-markov-factor-z-per-inter-block-connector.md"
+  },
+  "dcterms:description": "Follow-up to qou-gcmn / PR #14947. Prove ring-first that for blocks on disjoint strand sets joined by one connector crossing the MarkovTraceFamily trace picks up exactly one factor z, so S_off/S_on = z^-(A-1). HeckeTemperleyLieb/MarkovTraceUnique.lean has the last-generator axiom but no block-shift/tensor API; build that first. Cited: Jones 1987 Ann. Math. 126."
+}

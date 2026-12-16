@@ -1,0 +1,19 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-p70q",
+  "dcterms:title": "Parabolic transversal: derive Dihedral/Commuting coset data from CoxeterSystem (mod cell-reducedness)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-07-19T17:38:34Z",
+  "dcterms:modified": "2026-07-19T18:07:54Z",
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-p70q--parabolic-transversal-derive-dihedralcommuting-cos.md"
+  },
+  "dcterms:description": ""
+}

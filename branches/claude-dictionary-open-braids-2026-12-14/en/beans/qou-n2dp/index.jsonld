@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-n2dp",
+  "dcterms:title": "Five content blocks cite computation scripts that are not in the tree",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "completed",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-11-21T00:00:00Z",
+  "dcterms:modified": "2026-11-24T11:41:05Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-s028/",
+    "dcterms:identifier": "qou-s028",
+    "dcterms:title": "Stability: Swarm & Merge-Manager Continuity Handover"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-n2dp--five-blocks-cite-computation-scripts-that-are-not-in-t.md"
+  },
+  "dcterms:description": "Found during epic N2 (Lean foundations), session https://claude.ai/code/session_01Qmmkt6y3aQRP3f1SXsiZqC, on main 313bff6.\n\nEach block's `computation.script` names a file that does not exist under\n`computations/` or `fsh-guts/` (checked with `find`). The deletion commit is\nnot in this container's shallow history, so when and why they went is not\nestablished here.\n\n| block | missing script |\n|---|---|\n| stochastic-mechanics/q-beta-gamma-gamma-canonical-derivation | computations/probe_q_beta_high_precision_ck.py |\n| stochastic-mechanics/F3-eps6-leading-eq-neg-2b-cubed | computations/probe_q_beta_cat_per_factor_decomposition.py |\n| mass-theory/multi-link-jones-q1-extension | computations/probe_q_beta_c5_c6_multilink.py |\n| mass-theory/tau-M-asymptotic-rep-theory | computations/probe_q_beta_operator_valued_N2.py |\n| mass-endomorphism/chi-per-irrep-cyclotomic-closed-forms | computations/probe_per_wedderburn_block_ck.py |\n\n(`braids-and-knots/chi-sym-alt-closed-form` was checked too; its script exists.)\n\n## Check against owner rulings before acting\n\nFour of the five are Q_β `c_k`-ladder probes. The ladder is convention-C-frame\nand its Form A base is the retired z = 1 cell; Q_β is now derived from γγ\n(ruling 2026-11-20) and every β-decay route uses the two-term trace\n(2026-11-21). So do NOT re-create these probes on the old basis. For each\nblock decide: point it at a live producer on the current basis, or mark the\nblock's numbers as historical / superseded with this evidence.\n\nOwner decision needed for any block whose kind or claims change.\n\n## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)\n\nParent set to `qou-trd0`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.\n\nClosed post-merge: landed on origin/main in PR #9327 (30a2089744e)."
+}

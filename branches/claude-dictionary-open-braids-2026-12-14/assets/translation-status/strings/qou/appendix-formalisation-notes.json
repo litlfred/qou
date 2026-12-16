@@ -1,0 +1,256 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-formalisation-notes",
+ "hashes": {
+  "ar": "e7da7ee79e4b30f1",
+  "es": "5d520ca9d17d0b14",
+  "fr": "78916b2b1d7ea360",
+  "ru": "fce0f3a1affddcb3",
+  "zh": "d4d2a221fd9fd57b"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs",
+   "hash": "035f6068afc6b2fd",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "خوارج قسمة زمرة بلوخ، وتوافقيات البلّورة، والرسوم الفرعية الفئوية في MathlibExt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cocientes del grupo de Bloch, combinatoria cristalina y subgrafos categóricos de MathlibExt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Quotients du groupe de Bloch, combinatoire cristalline et sous-graphes catégoriques de MathlibExt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "布洛赫群商、晶体组合学与 MathlibExt 范畴子图",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Clausen and Bloch--Wigner dilogarithm infrastructure",
+   "hash": "d131d8f82c0e0d31",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "البنية التحتية للوغاريتم الثنائي لكلاوزن وبلوخ–فيغنر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Infraestructura de dilogaritmos de Clausen y de Bloch--Wigner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Infrastructure des dilogarithmes de Clausen et de Bloch–Wigner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Аппарат дилогарифмов Клаузена и Блоха--Вигнера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "克劳森与布洛赫–维格纳双对数基础设施",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Formal Verification Architecture, MathlibExt, and Reservoir Libraries",
+   "hash": "4d26439c89bbab17",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "بنية التحقق الصوري، وMathlibExt، ومكتبات Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Arquitectura de verificación formal, MathlibExt y bibliotecas de Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Architecture de vérification formelle, MathlibExt et bibliothèques Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Архитектура формальной верификации, MathlibExt и библиотеки Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "形式化验证架构、MathlibExt 与 Reservoir 库",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary",
+   "hash": "53c10f68de5138ea",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مخطط DAG رباعي المستويات لرسم المعرفة، والتنضيد البنائي للحلقات، وحدّ الثقة في النواة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "DAG del grafo de conocimiento en cuatro niveles, estratificación constructivista de anillos y frontera de confianza del núcleo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "DAG du graphe de connaissances à quatre niveaux, stratification constructiviste des anneaux et frontière de confiance du noyau",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "四层知识图谱 DAG、构造主义环分层与内核信任边界",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Tier-A MathlibExt core upstreaming subgraphs",
+   "hash": "1a4e104b76985bb1",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "رسوم فرعية لرفع نواة MathlibExt من المستوى A إلى المصدر الأعلى",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Nivel A: subgrafos del núcleo de MathlibExt para su incorporación upstream",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sous-graphes de niveau A du cœur MathlibExt à intégrer en amont",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "A 层：MathlibExt 核心上游化子图",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Tier-B: Six standalone Lean 4 Reservoir community libraries",
+   "hash": "e3ed5032d7e20956",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "المستوى B: ست مكتبات مجتمعية مستقلة في Lean 4 Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Nivel B: seis bibliotecas comunitarias independientes de Lean 4 en Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Niveau B : six bibliothèques communautaires autonomes du Reservoir Lean 4",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "B 层：六个独立的 Lean 4 Reservoir 社区库",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}
