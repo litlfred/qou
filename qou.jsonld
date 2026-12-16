@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/c6544004a0dc496768f5848d617bd10b74508342",
-  "sourceCommitSha": "c6544004a0dc496768f5848d617bd10b74508342",
-  "sourceTree": "6b6512d46106103ef74cb5661a7e38672c38cff4",
-  "sourceCommitAt": "2026-12-15T16:14:01-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/80d03deff6b8a1d97691d02459f6f4b16927b6eb",
+  "sourceCommitSha": "80d03deff6b8a1d97691d02459f6f4b16927b6eb",
+  "sourceTree": "585d1a99c49b0960a9a6799a5b93f4b4546637c5",
+  "sourceCommitAt": "2026-12-15T17:47:13-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -380,9 +380,9 @@
     "Lane": 11,
     "ProcessNode": 63,
     "TranslationSource": 202,
-    "GraphTypology": 23,
+    "GraphTypology": 24,
     "QaAttestation": 4409,
-    "Subgraph": 26,
+    "Subgraph": 27,
     "Asset": 14,
     "Tool": 358
   },
@@ -5980,6 +5980,13 @@
       "summary": "L1 source content — one `<bib-slug>/` per ingested document, holding `sections/*.md`, `structure.json` and, where the source was scanned, `ocr/page-NNN.txt`. Every knowledge-graph reference to a source resolves through here, never to a loose path or a bare URL."
     },
     {
+      "@id": "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/basic-cdn-site",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/GraphTypology",
+      "name": "basic-cdn-site",
+      "renderable": false,
+      "summary": "A published static site on a CDN that serves files by path only (GitHub Pages): its routes, the commit it was built from, and its files as archive entries. Built from the renderable graphs its directory names, and deployed by the Tool its storage names."
+    },
+    {
       "@id": "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/GraphTypology",
       "name": "translation-sources",
@@ -11266,12 +11273,30 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -11284,30 +11309,12 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-sdp-uniqueness-wiring",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-sdp-uniqueness-wiring",
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-sdp-uniqueness-wiring (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-sdp-uniqueness-wiring), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-sdp-uniqueness-wiring.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas (folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -20329,48 +20336,48 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof (folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof (folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists (folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists (folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-exists.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-exists.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof (folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof (folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique (folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique (folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot-unique.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word-unique.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-knot",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-knot (folio/quantum-observable-universe/knots-particles-confinement/atom-knot), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/atom-word",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/atom-word (folio/quantum-observable-universe/knots-particles-confinement/atom-word), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-knot.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/atom-word.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -21256,12 +21263,12 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots (folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words (folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -21292,39 +21299,39 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof (folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof (folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence (folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence (folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-properties",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-properties",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-properties",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-properties (folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-properties), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-properties",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-word-properties (folio/quantum-observable-universe/knots-particles-confinement/isotope-word-properties), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot-properties.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word-properties.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-knot (folio/quantum-observable-universe/knots-particles-confinement/isotope-knot), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/knots-particles-confinement/isotope-word",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/knots-particles-confinement/isotope-word (folio/quantum-observable-universe/knots-particles-confinement/isotope-word), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-knot.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/knots-particles-confinement/isotope-word.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -24955,12 +24962,12 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro (folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro (folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -25072,48 +25079,48 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof (folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data (folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data (folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data (folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation (folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation (folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -29230,21 +29237,21 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-knot-classification-proof",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-word-classification-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/nuclear-knot-classification-proof",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/nuclear-knot-classification-proof (folio/quantum-observable-universe/mass-theory/nuclear-knot-classification-proof), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/nuclear-word-classification-proof",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/nuclear-word-classification-proof (folio/quantum-observable-universe/mass-theory/nuclear-word-classification-proof), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-knot-classification-proof.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-word-classification-proof.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-knot-classification",
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-word-classification",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/nuclear-knot-classification",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/nuclear-knot-classification (folio/quantum-observable-universe/mass-theory/nuclear-knot-classification), each pinned to the hash it attested.",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/mass-theory/nuclear-word-classification",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/mass-theory/nuclear-word-classification (folio/quantum-observable-universe/mass-theory/nuclear-word-classification), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.attestations.json",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/mass-theory/nuclear-word-classification.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -45757,7 +45764,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30735,
+      "fileCount": 30764,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46098,6 +46105,25 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-docs"
     },
     {
+      "@id": "https://litlfred.github.io/qou/directory/search-index",
+      "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
+      "name": "search-index",
+      "path": "search-index/",
+      "contentSource": {
+        "@id": "https://github.com/litlfred/qou/tree/cat/qou/search-index",
+        "kind": "branch",
+        "branch": "cat/qou/search-index",
+        "keyedBy": "route",
+        "declaredIn": "storage"
+      },
+      "holdsGraph": [
+        "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/basic-cdn-site"
+      ],
+      "description": "The site's search indexes, kept off gh-pages (owner, 2026-12-15: \"search-data should be [off the site] ... have site pull from repo branch (via raw GitHub?)\", then \"use existing infra\"). A root publish runs cat-harness-tools' search-offload after the split: the whole index, every scope and every prebuilt index move here, are written wholesale to cat/qou/search-index by publishRoute, and the site's manifest (assets/js/search/manifest.json, which stays on gh-pages) names them by `base`, the raw GitHub URL of this directory at the pushed commit. Nothing is committed to main but a .gitkeep, which keeps the declared directory present so it resolves; the rest is gitignored. Only English is indexed.",
+      "fileCount": 1,
+      "inSubgraph": "https://litlfred.github.io/qou/directory/search-index"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/directory/lean",
       "@type": "https://litlfred.github.io/bootstrap/v0/ns/Subgraph",
       "name": "lean",
@@ -46110,7 +46136,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9712,
+      "fileCount": 9740,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -49399,7 +49425,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-d-from-scratch",
       "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`, `computations/unified-low-isotope-predictor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.ts`, `folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`, `computations/unified-low-isotope-predictor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation.ts`, `folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },
@@ -55638,7 +55664,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-q-pinning-50-digit",
       "title": "Produce 122 witnesses",
-      "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `## Per-element coverage`, `computations/canonical-isotope-witness-Z00.witness.json`, `computations/canonical-isotope-witness-Z01.witness.json`, `computations/canonical-isotope-witness-Z02.witness.json`, `computations/canonical-isotope-witness-Z03.witness.json`, `computations/canonical-isotope-witness-Z04.witness.json`, `computations/canonical-isotope-witness-Z05.witness.json`, `computations/canonical-isotope-witness-Z06.witness.json`, `computations/canonical-isotope-witness-Z07.witness.json`, `computations/canonical-isotope-witness-Z08.witness.json`, `computations/canonical-isotope-witness-Z09.witness.json`, `computations/canonical-isotope-witness-Z10.witness.json`, `computations/canonical-isotope-witness-Z100.witness.json`, `computations/canonical-isotope-witness-Z101.witness.json`, `computations/canonical-isotope-witness-Z102.witness.json`, `computations/canonical-isotope-witness-Z103.witness.json`, `computations/canonical-isotope-witness-Z104.witness.json`, `computations/canonical-isotope-witness-Z105.witness.json`, `computations/canonical-isotope-witness-Z106.witness.json`, `computations/canonical-isotope-witness-Z107.witness.json`, `computations/canonical-isotope-witness-Z108.witness.json`, `computations/canonical-isotope-witness-Z109.witness.json`, `computations/canonical-isotope-witness-Z11.witness.json`, `computations/canonical-isotope-witness-Z110.witness.json`, `computations/canonical-isotope-witness-Z111.witness.json`, `computations/canonical-isotope-witness-Z112.witness.json`, `computations/canonical-isotope-witness-Z113.witness.json`, `computations/canonical-isotope-witness-Z114.witness.json`, `computations/canonical-isotope-witness-Z115.witness.json`, `computations/canonical-isotope-witness-Z116.witness.json`, `computations/canonical-isotope-witness-Z117.witness.json`, `computations/canonical-isotope-witness-Z118.witness.json`, `computations/canonical-isotope-witness-Z12.witness.json`, `computations/canonical-isotope-witness-Z13.witness.json`, `computations/canonical-isotope-witness-Z14.witness.json`, `computations/canonical-isotope-witness-Z15.witness.json`, `computations/canonical-isotope-witness-Z16.witness.json`, `computations/canonical-isotope-witness-Z17.witness.json`, `computations/canonical-isotope-witness-Z18.witness.json`, `computations/canonical-isotope-witness-Z19.witness.json`, `computations/canonical-isotope-witness-Z20.witness.json`, `computations/canonical-isotope-witness-Z21.witness.json`, `computations/canonical-isotope-witness-Z22.witness.json`, `computations/canonical-isotope-witness-Z23.witness.json`, `computations/canonical-isotope-witness-Z24.witness.json`, `computations/canonical-isotope-witness-Z25.witness.json`, `computations/canonical-isotope-witness-Z26.witness.json`, `computations/canonical-isotope-witness-Z27.witness.json`, `computations/canonical-isotope-witness-Z28.witness.json`, `computations/canonical-isotope-witness-Z29.witness.json`, `computations/canonical-isotope-witness-Z30.witness.json`, `computations/canonical-isotope-witness-Z31.witness.json`, `computations/canonical-isotope-witness-Z32.witness.json`, `computations/canonical-isotope-witness-Z33.witness.json`, `computations/canonical-isotope-witness-Z34.witness.json`, `computations/canonical-isotope-witness-Z35.witness.json`, `computations/canonical-isotope-witness-Z36.witness.json`, `computations/canonical-isotope-witness-Z37.witness.json`, `computations/canonical-isotope-witness-Z38.witness.json`, `computations/canonical-isotope-witness-Z39.witness.json`, `computations/canonical-isotope-witness-Z40.witness.json`, `computations/canonical-isotope-witness-Z41.witness.json`, `computations/canonical-isotope-witness-Z42.witness.json`, `computations/canonical-isotope-witness-Z43.witness.json`, `computations/canonical-isotope-witness-Z44.witness.json`, `computations/canonical-isotope-witness-Z45.witness.json`, `computations/canonical-isotope-witness-Z46.witness.json`, `computations/canonical-isotope-witness-Z47.witness.json`, `computations/canonical-isotope-witness-Z48.witness.json`, `computations/canonical-isotope-witness-Z49.witness.json`, `computations/canonical-isotope-witness-Z50.witness.json`, `computations/canonical-isotope-witness-Z51.witness.json`, `computations/canonical-isotope-witness-Z52.witness.json`, `computations/canonical-isotope-witness-Z53.witness.json`, `computations/canonical-isotope-witness-Z54.witness.json`, `computations/canonical-isotope-witness-Z55.witness.json`, `computations/canonical-isotope-witness-Z56.witness.json`, `computations/canonical-isotope-witness-Z57.witness.json`, `computations/canonical-isotope-witness-Z58.witness.json`, `computations/canonical-isotope-witness-Z59.witness.json`, `computations/canonical-isotope-witness-Z60.witness.json`, `computations/canonical-isotope-witness-Z61.witness.json`, `computations/canonical-isotope-witness-Z62.witness.json`, `computations/canonical-isotope-witness-Z63.witness.json`, `computations/canonical-isotope-witness-Z64.witness.json`, `computations/canonical-isotope-witness-Z65.witness.json`, `computations/canonical-isotope-witness-Z66.witness.json`, `computations/canonical-isotope-witness-Z67.witness.json`, `computations/canonical-isotope-witness-Z68.witness.json`, `computations/canonical-isotope-witness-Z69.witness.json`, `computations/canonical-isotope-witness-Z70.witness.json`, `computations/canonical-isotope-witness-Z71.witness.json`, `computations/canonical-isotope-witness-Z72.witness.json`, `computations/canonical-isotope-witness-Z73.witness.json`, `computations/canonical-isotope-witness-Z74.witness.json`, `computations/canonical-isotope-witness-Z75.witness.json`, `computations/canonical-isotope-witness-Z76.witness.json`, `computations/canonical-isotope-witness-Z77.witness.json`, `computations/canonical-isotope-witness-Z78.witness.json`, `computations/canonical-isotope-witness-Z79.witness.json`, `computations/canonical-isotope-witness-Z80.witness.json`, `computations/canonical-isotope-witness-Z81.witness.json`, `computations/canonical-isotope-witness-Z82.witness.json`, `computations/canonical-isotope-witness-Z83.witness.json`, `computations/canonical-isotope-witness-Z84.witness.json`, `computations/canonical-isotope-witness-Z85.witness.json`, `computations/canonical-isotope-witness-Z86.witness.json`, `computations/canonical-isotope-witness-Z87.witness.json`, `computations/canonical-isotope-witness-Z88.witness.json`, `computations/canonical-isotope-witness-Z89.witness.json`, `computations/canonical-isotope-witness-Z90.witness.json`, `computations/canonical-isotope-witness-Z91.witness.json`, `computations/canonical-isotope-witness-Z92.witness.json`, `computations/canonical-isotope-witness-Z93.witness.json`, `computations/canonical-isotope-witness-Z94.witness.json`, `computations/canonical-isotope-witness-Z95.witness.json`, `computations/canonical-isotope-witness-Z96.witness.json`, `computations/canonical-isotope-witness-Z97.witness.json`, `computations/canonical-isotope-witness-Z98.witness.json`, `computations/canonical-isotope-witness-Z99.witness.json`, `computations/codata-masses.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 13 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-theory/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/observations/local-substrate-q.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/q_pinning_50_digit.py`, which writes `## Per-element coverage`, `computations/canonical-isotope-witness-Z00.witness.json`, `computations/canonical-isotope-witness-Z01.witness.json`, `computations/canonical-isotope-witness-Z02.witness.json`, `computations/canonical-isotope-witness-Z03.witness.json`, `computations/canonical-isotope-witness-Z04.witness.json`, `computations/canonical-isotope-witness-Z05.witness.json`, `computations/canonical-isotope-witness-Z06.witness.json`, `computations/canonical-isotope-witness-Z07.witness.json`, `computations/canonical-isotope-witness-Z08.witness.json`, `computations/canonical-isotope-witness-Z09.witness.json`, `computations/canonical-isotope-witness-Z10.witness.json`, `computations/canonical-isotope-witness-Z100.witness.json`, `computations/canonical-isotope-witness-Z101.witness.json`, `computations/canonical-isotope-witness-Z102.witness.json`, `computations/canonical-isotope-witness-Z103.witness.json`, `computations/canonical-isotope-witness-Z104.witness.json`, `computations/canonical-isotope-witness-Z105.witness.json`, `computations/canonical-isotope-witness-Z106.witness.json`, `computations/canonical-isotope-witness-Z107.witness.json`, `computations/canonical-isotope-witness-Z108.witness.json`, `computations/canonical-isotope-witness-Z109.witness.json`, `computations/canonical-isotope-witness-Z11.witness.json`, `computations/canonical-isotope-witness-Z110.witness.json`, `computations/canonical-isotope-witness-Z111.witness.json`, `computations/canonical-isotope-witness-Z112.witness.json`, `computations/canonical-isotope-witness-Z113.witness.json`, `computations/canonical-isotope-witness-Z114.witness.json`, `computations/canonical-isotope-witness-Z115.witness.json`, `computations/canonical-isotope-witness-Z116.witness.json`, `computations/canonical-isotope-witness-Z117.witness.json`, `computations/canonical-isotope-witness-Z118.witness.json`, `computations/canonical-isotope-witness-Z12.witness.json`, `computations/canonical-isotope-witness-Z13.witness.json`, `computations/canonical-isotope-witness-Z14.witness.json`, `computations/canonical-isotope-witness-Z15.witness.json`, `computations/canonical-isotope-witness-Z16.witness.json`, `computations/canonical-isotope-witness-Z17.witness.json`, `computations/canonical-isotope-witness-Z18.witness.json`, `computations/canonical-isotope-witness-Z19.witness.json`, `computations/canonical-isotope-witness-Z20.witness.json`, `computations/canonical-isotope-witness-Z21.witness.json`, `computations/canonical-isotope-witness-Z22.witness.json`, `computations/canonical-isotope-witness-Z23.witness.json`, `computations/canonical-isotope-witness-Z24.witness.json`, `computations/canonical-isotope-witness-Z25.witness.json`, `computations/canonical-isotope-witness-Z26.witness.json`, `computations/canonical-isotope-witness-Z27.witness.json`, `computations/canonical-isotope-witness-Z28.witness.json`, `computations/canonical-isotope-witness-Z29.witness.json`, `computations/canonical-isotope-witness-Z30.witness.json`, `computations/canonical-isotope-witness-Z31.witness.json`, `computations/canonical-isotope-witness-Z32.witness.json`, `computations/canonical-isotope-witness-Z33.witness.json`, `computations/canonical-isotope-witness-Z34.witness.json`, `computations/canonical-isotope-witness-Z35.witness.json`, `computations/canonical-isotope-witness-Z36.witness.json`, `computations/canonical-isotope-witness-Z37.witness.json`, `computations/canonical-isotope-witness-Z38.witness.json`, `computations/canonical-isotope-witness-Z39.witness.json`, `computations/canonical-isotope-witness-Z40.witness.json`, `computations/canonical-isotope-witness-Z41.witness.json`, `computations/canonical-isotope-witness-Z42.witness.json`, `computations/canonical-isotope-witness-Z43.witness.json`, `computations/canonical-isotope-witness-Z44.witness.json`, `computations/canonical-isotope-witness-Z45.witness.json`, `computations/canonical-isotope-witness-Z46.witness.json`, `computations/canonical-isotope-witness-Z47.witness.json`, `computations/canonical-isotope-witness-Z48.witness.json`, `computations/canonical-isotope-witness-Z49.witness.json`, `computations/canonical-isotope-witness-Z50.witness.json`, `computations/canonical-isotope-witness-Z51.witness.json`, `computations/canonical-isotope-witness-Z52.witness.json`, `computations/canonical-isotope-witness-Z53.witness.json`, `computations/canonical-isotope-witness-Z54.witness.json`, `computations/canonical-isotope-witness-Z55.witness.json`, `computations/canonical-isotope-witness-Z56.witness.json`, `computations/canonical-isotope-witness-Z57.witness.json`, `computations/canonical-isotope-witness-Z58.witness.json`, `computations/canonical-isotope-witness-Z59.witness.json`, `computations/canonical-isotope-witness-Z60.witness.json`, `computations/canonical-isotope-witness-Z61.witness.json`, `computations/canonical-isotope-witness-Z62.witness.json`, `computations/canonical-isotope-witness-Z63.witness.json`, `computations/canonical-isotope-witness-Z64.witness.json`, `computations/canonical-isotope-witness-Z65.witness.json`, `computations/canonical-isotope-witness-Z66.witness.json`, `computations/canonical-isotope-witness-Z67.witness.json`, `computations/canonical-isotope-witness-Z68.witness.json`, `computations/canonical-isotope-witness-Z69.witness.json`, `computations/canonical-isotope-witness-Z70.witness.json`, `computations/canonical-isotope-witness-Z71.witness.json`, `computations/canonical-isotope-witness-Z72.witness.json`, `computations/canonical-isotope-witness-Z73.witness.json`, `computations/canonical-isotope-witness-Z74.witness.json`, `computations/canonical-isotope-witness-Z75.witness.json`, `computations/canonical-isotope-witness-Z76.witness.json`, `computations/canonical-isotope-witness-Z77.witness.json`, `computations/canonical-isotope-witness-Z78.witness.json`, `computations/canonical-isotope-witness-Z79.witness.json`, `computations/canonical-isotope-witness-Z80.witness.json`, `computations/canonical-isotope-witness-Z81.witness.json`, `computations/canonical-isotope-witness-Z82.witness.json`, `computations/canonical-isotope-witness-Z83.witness.json`, `computations/canonical-isotope-witness-Z84.witness.json`, `computations/canonical-isotope-witness-Z85.witness.json`, `computations/canonical-isotope-witness-Z86.witness.json`, `computations/canonical-isotope-witness-Z87.witness.json`, `computations/canonical-isotope-witness-Z88.witness.json`, `computations/canonical-isotope-witness-Z89.witness.json`, `computations/canonical-isotope-witness-Z90.witness.json`, `computations/canonical-isotope-witness-Z91.witness.json`, `computations/canonical-isotope-witness-Z92.witness.json`, `computations/canonical-isotope-witness-Z93.witness.json`, `computations/canonical-isotope-witness-Z94.witness.json`, `computations/canonical-isotope-witness-Z95.witness.json`, `computations/canonical-isotope-witness-Z96.witness.json`, `computations/canonical-isotope-witness-Z97.witness.json`, `computations/canonical-isotope-witness-Z98.witness.json`, `computations/canonical-isotope-witness-Z99.witness.json`, `computations/codata-masses.witness.json`, `computations/q-pinning-50-digit.witness.json`. Wired from 13 content block(s): `folio/quantum-observable-universe/appendix-formalisation-notes/clausen-function-mathlib-filler.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts`, `folio/quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts`, `folio/quantum-observable-universe/braids-and-knots/feynman-eigenbasis.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness-context.ts`, `folio/quantum-observable-universe/mass-theory/archimedean-functor-uniqueness.ts`, `folio/quantum-observable-universe/mass-theory/figure-8-archimedean-illustration.ts`, `folio/quantum-observable-universe/mass-theory/mass-from-generators.ts`, `folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts`, `folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts`, `folio/quantum-observable-universe/observations/local-substrate-q.ts`, `folio/quantum-observable-universe/observations/skein-mass-relation.ts`, `folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

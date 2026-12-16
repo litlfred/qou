@@ -25,7 +25,7 @@
   "title": "The $\\mathfrak{p}\\mathfrak{n}$ weight is the trace average of one crossing",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-atomic-braid",
-    "papers/quantum-observable-universe/blocks/def-atom-knot"
+    "papers/quantum-observable-universe/blocks/def-atom-word"
   ],
   "cites": [
     "references/jones1987"
@@ -77,7 +77,7 @@ addEventListener("DOMContentLoaded", () => {
 <pre><code class="language-math math-display">  2\,\mathrm{tr}(\beta\, m_k\, \beta')
   \;=\;
   \mathrm{tr}(\beta\, \sigma_k\, \beta') + \mathrm{tr}(\beta\, \sigma_k^{-1}\, \beta').</code></pre>
-<p>In the <a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a> a <code class="language-math math-inline">\mathfrak{p}\mathfrak{n}</code> pair is one crossing <code class="language-math math-inline">\sigma_k^{\pm 1}</code>, so the atom, the closure of the atomic braid, is a closed braid. The lemma says that the Table 1 entry <code class="language-math math-inline">\tfrac{1}{2}(\sigma + \sigma^{-1})</code> is the weight of that crossing in any trace-derived quantity: the value computed with it is the mean of the values on the two closed braids with <code class="language-math math-inline">\sigma_k</code> and with <code class="language-math math-inline">\sigma_k^{-1}</code> at that crossing.</p>
+<p>In the <a href="../../../../../en/quantum-observable-universe/#def:atomic-braid">atomic braid</a> a <code class="language-math math-inline">\mathfrak{p}\mathfrak{n}</code> pair is one crossing whose sign is averaged, so the atom is an <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-atom-word">atom word</a>, the mean of its <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-branch-link">branch links</a>, not a single closed braid. The lemma says that the Table 1 entry <code class="language-math math-inline">\tfrac{1}{2}(\sigma + \sigma^{-1})</code> is the weight of that crossing in any trace-derived quantity: the value computed with it is the mean of the values on the two closed braids with <code class="language-math math-inline">\sigma_k</code> and with <code class="language-math math-inline">\sigma_k^{-1}</code> at that crossing.</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -88,7 +88,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>lem:pn-crossing-trace-average</dd>
 <dt>kind</dt><dd>lemma</dd>
 <dt>title</dt><dd>The $\mathfrak{p}\mathfrak{n}$ weight is the trace average of one crossing</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/def-atom-knot</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-atomic-braid</li><li>papers/quantum-observable-universe/blocks/def-atom-word</li></ul></dd>
 <dt>cites</dt><dd>references/jones1987</dd>
 <dt>tags</dt><dd><ul><li>atomic-braid</li><li>markov-trace</li><li>pn-crossing</li><li>linearity</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Confinement.PnCrossing.pn_trace_average</dd>

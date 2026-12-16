@@ -3974,7 +3974,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts",
-          "bytes": 2777,
+          "bytes": 2762,
           "size": "2.7 KB"
         },
         {
@@ -4354,7 +4354,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-knot-periodic-table/knot-periodic-table.ts",
-          "bytes": 2042,
+          "bytes": 2037,
           "size": "2.0 KB"
         },
         {
@@ -4493,53 +4493,53 @@
           "size": "2.8 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation.jsonld",
-          "bytes": 1030,
-          "size": "1.0 KB"
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation.jsonld",
+          "bytes": 1005,
+          "size": "1005 B"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation.md",
-          "bytes": 2395,
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation.md",
+          "bytes": 2390,
           "size": "2.3 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-interpretation.ts",
-          "bytes": 1573,
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-interpretation.ts",
+          "bytes": 1553,
           "size": "1.5 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.jsonld",
-          "bytes": 1284,
-          "size": "1.3 KB"
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.jsonld",
+          "bytes": 1259,
+          "size": "1.2 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md",
-          "bytes": 492964,
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.md",
+          "bytes": 492953,
           "size": "481.4 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.ts",
-          "bytes": 12141,
-          "size": "11.9 KB"
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas-registry.ts",
+          "bytes": 12126,
+          "size": "11.8 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.jsonld",
-          "bytes": 1280,
-          "size": "1.3 KB"
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.jsonld",
+          "bytes": 1251,
+          "size": "1.2 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.lean",
-          "bytes": 11099,
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.lean",
+          "bytes": 11025,
           "size": "10.8 KB"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.md",
-          "bytes": 937,
-          "size": "937 B"
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.md",
+          "bytes": 932,
+          "size": "932 B"
         },
         {
-          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-knot-atlas.ts",
-          "bytes": 2584,
+          "path": "quantum-observable-universe/appendix-knot-periodic-table/recursive-atom-atlas.ts",
+          "bytes": 2565,
           "size": "2.5 KB"
         },
         {
@@ -5059,17 +5059,17 @@
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.jsonld",
-          "bytes": 1534,
+          "bytes": 1529,
           "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.md",
-          "bytes": 5063,
+          "bytes": 5058,
           "size": "4.9 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-mass-binding-algorithms/tetrahedral-simplicial-nuclear-binding.ts",
-          "bytes": 1953,
+          "bytes": 1948,
           "size": "1.9 KB"
         },
         {
@@ -23454,7 +23454,7 @@
         },
         {
           "path": "quantum-observable-universe/foreshadows.json",
-          "bytes": 98535,
+          "bytes": 98520,
           "size": "96.2 KB"
         },
         {
@@ -23464,8 +23464,8 @@
         },
         {
           "path": "quantum-observable-universe/glossary.json",
-          "bytes": 195661,
-          "size": "191.1 KB"
+          "bytes": 195772,
+          "size": "191.2 KB"
         },
         {
           "path": "quantum-observable-universe/gravity-spacetime/cr-structure-lorentzian-lift.jsonld",
@@ -27533,109 +27533,109 @@
           "size": "1.3 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof.jsonld",
-          "bytes": 641,
-          "size": "641 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof.jsonld",
+          "bytes": 659,
+          "size": "659 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof.md",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof.md",
           "bytes": 2663,
           "size": "2.6 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists-proof.ts",
-          "bytes": 286,
-          "size": "286 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists-proof.ts",
+          "bytes": 304,
+          "size": "304 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists.jsonld",
-          "bytes": 876,
-          "size": "876 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists.jsonld",
+          "bytes": 909,
+          "size": "909 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists.lean",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists.lean",
           "bytes": 21457,
           "size": "21.0 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists.md",
-          "bytes": 725,
-          "size": "725 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists.md",
+          "bytes": 801,
+          "size": "801 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-exists.ts",
-          "bytes": 1429,
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-exists.ts",
+          "bytes": 1462,
           "size": "1.4 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-remark.jsonld",
-          "bytes": 656,
-          "size": "656 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-remark.jsonld",
+          "bytes": 689,
+          "size": "689 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-remark.md",
-          "bytes": 606,
-          "size": "606 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-remark.md",
+          "bytes": 758,
+          "size": "758 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-remark.ts",
-          "bytes": 253,
-          "size": "253 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-remark.ts",
+          "bytes": 286,
+          "size": "286 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof.jsonld",
-          "bytes": 649,
-          "size": "649 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof.jsonld",
+          "bytes": 652,
+          "size": "652 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof.md",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof.md",
           "bytes": 2025,
           "size": "2.0 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique-proof.ts",
-          "bytes": 294,
-          "size": "294 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique-proof.ts",
+          "bytes": 297,
+          "size": "297 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique.jsonld",
-          "bytes": 838,
-          "size": "838 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique.jsonld",
+          "bytes": 839,
+          "size": "839 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique.lean",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique.lean",
           "bytes": 8983,
           "size": "8.8 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique.md",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique.md",
           "bytes": 641,
           "size": "641 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot-unique.ts",
-          "bytes": 1069,
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word-unique.ts",
+          "bytes": 1070,
           "size": "1.0 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot.jsonld",
-          "bytes": 776,
-          "size": "776 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word.jsonld",
+          "bytes": 916,
+          "size": "916 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot.lean",
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word.lean",
           "bytes": 274,
           "size": "274 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot.md",
-          "bytes": 1537,
-          "size": "1.5 KB"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word.md",
+          "bytes": 2253,
+          "size": "2.2 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/atom-knot.ts",
-          "bytes": 434,
-          "size": "434 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/atom-word.ts",
+          "bytes": 524,
+          "size": "524 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/atomic-braid-table1-data.jsonld",
@@ -27664,8 +27664,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/atomic-braid.md",
-          "bytes": 3018,
-          "size": "2.9 KB"
+          "bytes": 3132,
+          "size": "3.1 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/atomic-braid.ts",
@@ -29873,17 +29873,17 @@
           "size": "120 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.jsonld",
+          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words.jsonld",
           "bytes": 436,
           "size": "436 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.md",
-          "bytes": 587,
-          "size": "587 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words.md",
+          "bytes": 606,
+          "size": "606 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-knots.ts",
+          "path": "quantum-observable-universe/knots-particles-confinement/intro-atom-isotope-words.ts",
           "bytes": 118,
           "size": "118 B"
         },
@@ -29933,84 +29933,84 @@
           "size": "112 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof.jsonld",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof.jsonld",
           "bytes": 625,
           "size": "625 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof.md",
-          "bytes": 1420,
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof.md",
+          "bytes": 1431,
           "size": "1.4 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence-proof.ts",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence-proof.ts",
           "bytes": 250,
           "size": "250 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence.jsonld",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence.jsonld",
           "bytes": 777,
           "size": "777 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence.lean",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence.lean",
           "bytes": 1612,
           "size": "1.6 KB"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence.md",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence.md",
           "bytes": 196,
           "size": "196 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-equivalence.ts",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-equivalence.ts",
           "bytes": 378,
           "size": "378 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-properties.jsonld",
-          "bytes": 829,
-          "size": "829 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-properties.jsonld",
+          "bytes": 831,
+          "size": "831 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-properties.md",
-          "bytes": 1019,
-          "size": "1019 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-properties.md",
+          "bytes": 999,
+          "size": "999 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot-properties.ts",
-          "bytes": 530,
-          "size": "530 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word-properties.ts",
+          "bytes": 532,
+          "size": "532 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot.jsonld",
-          "bytes": 776,
-          "size": "776 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word.jsonld",
+          "bytes": 775,
+          "size": "775 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot.lean",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word.lean",
           "bytes": 499,
           "size": "499 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot.md",
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word.md",
           "bytes": 411,
           "size": "411 B"
         },
         {
-          "path": "quantum-observable-universe/knots-particles-confinement/isotope-knot.ts",
-          "bytes": 438,
-          "size": "438 B"
+          "path": "quantum-observable-universe/knots-particles-confinement/isotope-word.ts",
+          "bytes": 437,
+          "size": "437 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.jsonld",
-          "bytes": 989,
-          "size": "989 B"
+          "bytes": 987,
+          "size": "987 B"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.md",
-          "bytes": 2480,
-          "size": "2.4 KB"
+          "bytes": 2585,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.qa.json",
@@ -30019,7 +30019,7 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/jsj-decomposition-linearity.ts",
-          "bytes": 5277,
+          "bytes": 5307,
           "size": "5.2 KB"
         },
         {
@@ -30864,8 +30864,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/pn-crossing-trace-average.md",
-          "bytes": 982,
-          "size": "982 B"
+          "bytes": 1053,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/pn-crossing-trace-average.ts",
@@ -41424,8 +41424,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 199358,
-          "size": "194.7 KB"
+          "bytes": 200714,
+          "size": "196.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -42383,19 +42383,19 @@
           "size": "12.8 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeKnot.lean",
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeRecord.lean",
+          "bytes": 5327,
+          "size": "5.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeWord.lean",
           "bytes": 2351,
           "size": "2.3 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeKnot/equivalence.lean",
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeWord/equivalence.lean",
           "bytes": 3251,
           "size": "3.2 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/IsotopeRecord.lean",
-          "bytes": 5327,
-          "size": "5.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/JHopfQOneProvenance.lean",
@@ -42634,8 +42634,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LinearJSJVolume.lean",
-          "bytes": 6789,
-          "size": "6.6 KB"
+          "bytes": 6970,
+          "size": "6.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/LinkCarrier.lean",
@@ -43833,8 +43833,8 @@
           "size": "4.8 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/recursive_atom_knot_atlas.lean",
-          "bytes": 5089,
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/recursive_atom_atlas.lean",
+          "bytes": 5074,
           "size": "5.0 KB"
         },
         {
@@ -44783,7 +44783,7 @@
           "size": "16.5 KB"
         },
         {
-          "path": "quantum-observable-universe/lean/QOU/Confinement/AtomKnot.lean",
+          "path": "quantum-observable-universe/lean/QOU/Confinement/AtomWord.lean",
           "bytes": 1045,
           "size": "1.0 KB"
         },
@@ -46668,6 +46668,16 @@
           "size": "5.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Core/FccRadialFaulhaber.lean",
+          "bytes": 1425,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Core/FccRadialProfileSum.lean",
+          "bytes": 5582,
+          "size": "5.5 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Core/FccSiteDensity.lean",
           "bytes": 4878,
           "size": "4.8 KB"
@@ -47664,7 +47674,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/MassComputationChainRoadmap.lean",
-          "bytes": 25285,
+          "bytes": 25265,
           "size": "24.7 KB"
         },
         {
@@ -65793,6 +65803,11 @@
           "size": "11.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/ExpSum/EulerMaclaurinTwo.lean",
+          "bytes": 10025,
+          "size": "9.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/ExpSum/RowEquidistribution.lean",
           "bytes": 9505,
           "size": "9.3 KB"
@@ -65811,6 +65826,66 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/ExpSum/VanDerCorput.lean",
           "bytes": 19618,
           "size": "19.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/BulkTail.lean",
+          "bytes": 21821,
+          "size": "21.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/CloudMeanDistance.lean",
+          "bytes": 7875,
+          "size": "7.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/CrossFirstMoment.lean",
+          "bytes": 21719,
+          "size": "21.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingCardBracket.lean",
+          "bytes": 4627,
+          "size": "4.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingCount.lean",
+          "bytes": 2817,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingFirstMoment.lean",
+          "bytes": 7623,
+          "size": "7.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingInvSum.lean",
+          "bytes": 13416,
+          "size": "13.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingPartialCount.lean",
+          "bytes": 5162,
+          "size": "5.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/FillingRadius.lean",
+          "bytes": 3813,
+          "size": "3.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/MadelungAssembly.lean",
+          "bytes": 67112,
+          "size": "65.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/SurfaceFarField.lean",
+          "bytes": 10946,
+          "size": "10.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/FccMadelung/SurfaceNearField.lean",
+          "bytes": 25816,
+          "size": "25.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FieldWithOneElement/ProjectiveLineZeta.lean",
@@ -72044,7 +72119,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/MassComputationChainRoadmap.lean",
-          "bytes": 2770,
+          "bytes": 2765,
           "size": "2.7 KB"
         },
         {
@@ -78433,6 +78508,71 @@
           "size": "2.1 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/BallCountLittleO.lean",
+          "bytes": 6712,
+          "size": "6.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/PositivePart.lean",
+          "bytes": 2636,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RadialBound.lean",
+          "bytes": 11382,
+          "size": "11.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RadialBoundBox.lean",
+          "bytes": 11163,
+          "size": "10.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RadialExplicit.lean",
+          "bytes": 3253,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RadialLittleO.lean",
+          "bytes": 3376,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RadialLittleOBox.lean",
+          "bytes": 3185,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RowBoundary.lean",
+          "bytes": 22178,
+          "size": "21.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RowBox.lean",
+          "bytes": 3899,
+          "size": "3.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/RowLemmaTwo.lean",
+          "bytes": 10292,
+          "size": "10.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/StepA.lean",
+          "bytes": 26833,
+          "size": "26.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/StepB.lean",
+          "bytes": 11481,
+          "size": "11.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/Radial/ThetaIter.lean",
+          "bytes": 9154,
+          "size": "8.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Realisation/AgreeRealisation.lean",
           "bytes": 2135,
           "size": "2.1 KB"
@@ -82984,7 +83124,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/bring-embeddable-knots.ts",
-          "bytes": 1446,
+          "bytes": 1441,
           "size": "1.4 KB"
         },
         {
@@ -86119,13 +86259,13 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md",
-          "bytes": 7905,
+          "bytes": 7891,
           "size": "7.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.ts",
-          "bytes": 3721,
-          "size": "3.6 KB"
+          "bytes": 3834,
+          "size": "3.7 KB"
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/rendered/conj-qbeta-c-k-closed-forms-derivation-0.svg",
@@ -87223,17 +87363,17 @@
           "size": "2.4 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.jsonld",
+          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro.jsonld",
           "bytes": 480,
           "size": "480 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.md",
+          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro.md",
           "bytes": 760,
           "size": "760 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-knot-mass-intro.ts",
+          "path": "quantum-observable-universe/mass-theory/alpha-k-procedure-atom-word-mass-intro.ts",
           "bytes": 130,
           "size": "130 B"
         },
@@ -87483,88 +87623,88 @@
           "size": "671 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.jsonld",
-          "bytes": 1207,
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.jsonld",
+          "bytes": 1203,
           "size": "1.2 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.lean",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.lean",
           "bytes": 5601,
           "size": "5.5 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.md",
-          "bytes": 6465,
-          "size": "6.3 KB"
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.md",
+          "bytes": 6817,
+          "size": "6.7 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-proof.ts",
-          "bytes": 2055,
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-proof.ts",
+          "bytes": 2031,
           "size": "2.0 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data.jsonld",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data.jsonld",
           "bytes": 716,
           "size": "716 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data.md",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data.md",
           "bytes": 909,
           "size": "909 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table1-data.ts",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table1-data.ts",
           "bytes": 311,
           "size": "311 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data.jsonld",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data.jsonld",
           "bytes": 687,
           "size": "687 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data.md",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data.md",
           "bytes": 1557,
           "size": "1.5 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table2-data.ts",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table2-data.ts",
           "bytes": 282,
           "size": "282 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data.jsonld",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data.jsonld",
           "bytes": 717,
           "size": "717 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data.md",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data.md",
           "bytes": 737,
           "size": "737 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation-table3-data.ts",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation-table3-data.ts",
           "bytes": 312,
           "size": "312 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation.jsonld",
-          "bytes": 1215,
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation.jsonld",
+          "bytes": 1191,
           "size": "1.2 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation.lean",
-          "bytes": 27230,
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation.lean",
+          "bytes": 27225,
           "size": "26.6 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation.md",
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation.md",
           "bytes": 1760,
           "size": "1.7 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/atom-knot-mass-derivation.ts",
-          "bytes": 4040,
+          "path": "quantum-observable-universe/mass-theory/atom-word-mass-derivation.ts",
+          "bytes": 4016,
           "size": "3.9 KB"
         },
         {
@@ -89644,13 +89784,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/confinement-nf-partial-proof.md",
-          "bytes": 4497,
-          "size": "4.4 KB"
+          "bytes": 4151,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/mass-theory/confinement-nf-partial-proof.qa.json",
+          "bytes": 1479,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/confinement-nf-partial-proof.ts",
-          "bytes": 10541,
-          "size": "10.3 KB"
+          "bytes": 10654,
+          "size": "10.4 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/confinement-nf-structure-forcing.jsonld",
@@ -89964,18 +90109,18 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a-table2-data.jsonld",
-          "bytes": 714,
-          "size": "714 B"
+          "bytes": 766,
+          "size": "766 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a-table2-data.md",
-          "bytes": 554,
-          "size": "554 B"
+          "bytes": 526,
+          "size": "526 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a-table2-data.ts",
-          "bytes": 310,
-          "size": "310 B"
+          "bytes": 316,
+          "size": "316 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a-table3-data.jsonld",
@@ -89994,17 +90139,17 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a.jsonld",
-          "bytes": 1155,
+          "bytes": 1113,
           "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a.md",
-          "bytes": 756,
-          "size": "756 B"
+          "bytes": 889,
+          "size": "889 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/crystal-bases-path-a.ts",
-          "bytes": 2001,
+          "bytes": 2072,
           "size": "2.0 KB"
         },
         {
@@ -94744,8 +94889,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.md",
-          "bytes": 8591,
-          "size": "8.4 KB"
+          "bytes": 8741,
+          "size": "8.5 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/kashaev-density-equals-sdp-multiplicity.ts",
@@ -97293,37 +97438,37 @@
           "size": "404 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification-proof.jsonld",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification-proof.jsonld",
           "bytes": 732,
           "size": "732 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification-proof.md",
-          "bytes": 2030,
-          "size": "2.0 KB"
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification-proof.md",
+          "bytes": 2120,
+          "size": "2.1 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification-proof.ts",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification-proof.ts",
           "bytes": 509,
           "size": "509 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification.jsonld",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification.jsonld",
           "bytes": 860,
           "size": "860 B"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification.lean",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification.lean",
           "bytes": 3260,
           "size": "3.2 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification.md",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification.md",
           "bytes": 1997,
           "size": "2.0 KB"
         },
         {
-          "path": "quantum-observable-universe/mass-theory/nuclear-knot-classification.ts",
+          "path": "quantum-observable-universe/mass-theory/nuclear-word-classification.ts",
           "bytes": 1570,
           "size": "1.5 KB"
         },
@@ -99164,8 +99309,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.md",
-          "bytes": 3765,
-          "size": "3.7 KB"
+          "bytes": 3962,
+          "size": "3.9 KB"
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-clt-jsj-mass-scaling.ts",
@@ -103454,8 +103599,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/z-eq-n-rho-correction.md",
-          "bytes": 840,
-          "size": "840 B"
+          "bytes": 1016,
+          "size": "1016 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/z-eq-n-rho-correction.ts",
@@ -106644,7 +106789,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/definition-index.md",
-          "bytes": 431728,
+          "bytes": 431739,
           "size": "421.6 KB"
         },
         {
@@ -108794,7 +108939,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-collisions.md",
-          "bytes": 69773,
+          "bytes": 69768,
           "size": "68.1 KB"
         },
         {
@@ -108989,7 +109134,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/notation-sources.md",
-          "bytes": 5009,
+          "bytes": 4999,
           "size": "4.9 KB"
         },
         {
@@ -109064,7 +109209,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-i.md",
-          "bytes": 29471,
+          "bytes": 29473,
           "size": "28.8 KB"
         },
         {
@@ -109079,7 +109224,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-ii.md",
-          "bytes": 9689,
+          "bytes": 9691,
           "size": "9.5 KB"
         },
         {
@@ -109094,7 +109239,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-iii.md",
-          "bytes": 5301,
+          "bytes": 5303,
           "size": "5.2 KB"
         },
         {
@@ -109109,7 +109254,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-iv.md",
-          "bytes": 33646,
+          "bytes": 33664,
           "size": "32.9 KB"
         },
         {
@@ -109124,7 +109269,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-v.md",
-          "bytes": 10675,
+          "bytes": 10645,
           "size": "10.4 KB"
         },
         {
@@ -109139,7 +109284,7 @@
         },
         {
           "path": "quantum-observable-universe/notation/volume-index-vi.md",
-          "bytes": 10659,
+          "bytes": 10661,
           "size": "10.4 KB"
         },
         {
@@ -116549,7 +116694,7 @@
         },
         {
           "path": "quantum-observable-universe/observations/diagrammatic-double-magic-lr-fusion-context.md",
-          "bytes": 5774,
+          "bytes": 5769,
           "size": "5.6 KB"
         },
         {
@@ -122034,12 +122179,12 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.lean",
-          "bytes": 16210,
+          "bytes": 16205,
           "size": "15.8 KB"
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.md",
-          "bytes": 14025,
+          "bytes": 14005,
           "size": "13.7 KB"
         },
         {

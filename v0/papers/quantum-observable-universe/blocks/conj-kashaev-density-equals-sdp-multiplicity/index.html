@@ -25,7 +25,7 @@
   "title": "Kashaev density prefactor equals joint-tower SDP Wedderburn multiplicity ($\\rho_F = \\nu_{\\mathrm{SDP}}$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization",
-    "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation",
+    "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation",
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [
@@ -88,8 +88,9 @@ addEventListener("DOMContentLoaded", () => {
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Conjecture II.8.416</span> <strong>Kashaev density prefactor equals joint-tower SDP Wedderburn multiplicity (<code class="language-math math-inline">\rho_F = \nu_{\mathrm{SDP}}</code>).</strong> <strong>(Conditional.)</strong>
 Under the <a href="../../../../../en/quantum-observable-universe/#conj:kashaev-volume-conjecture">Kashaev–Murakami–Murakami volume conjecture</a>
-applied to an atomic Hecke element <code class="language-math math-inline">T_w</code> with <code>Markov closure</code> knot/link
-<code class="language-math math-inline">K_w</code>, the multiplicative density prefactor
+applied to a <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-branch-link">branch link</a> <code class="language-math math-inline">K_w</code> of an atomic Hecke element <code class="language-math math-inline">T_w</code>
+(the atom word <code class="language-math math-inline">T_w</code> itself has no complement and no volume, so which branch,
+or which mean over branches, enters is part of the conjecture), the multiplicative density prefactor
 <code class="language-math math-inline">\rho_F \in \mathbb{Z}_{>0}</code> in the binding-energy formula</p>
 <pre><code class="language-math math-display">  B_{\mathrm{pred}}(K_w)
   \;=\;
@@ -98,13 +99,13 @@ applied to an atomic Hecke element <code class="language-math math-inline">T_w</
 of the canonical Hecke element <code class="language-math math-inline">T_w</code>'s saturating SDP solution in the
 <code class="language-math math-inline">H_{n}(q)</code> Wedderburn decomposition:</p>
 <pre><code class="language-math math-display">  \rho_F  \;=\;  \nu_{\mathrm{SDP}}(K_w)</code></pre>
-<p>per <a href="../../../../../en/quantum-observable-universe/#conj:atom-knot-mass-derivation"><code>atom-knot-mass-derivation</code></a>
+<p>per <a href="../../../../../en/quantum-observable-universe/#conj:atom-word-mass-derivation"><code>atom-word-mass-derivation</code></a>
 §Algorithm step 3 (the joint-tower SDP solve that produces
 <code class="language-math math-inline">\nu_{\mathrm{SDP}}</code> as a non-negative integer multiplicity).</p>
 <p><strong>Evidence (two confirmed atoms)</strong></p>
 <p>The identity is exact on the SDP-confirmed
 hyperbolic atoms (per
-<a href="../../../../../en/quantum-observable-universe/#conj:atom-knot-mass-derivation"><code>atom-knot-mass-derivation</code></a> line 265):</p>
+<a href="../../../../../en/quantum-observable-universe/#conj:atom-word-mass-derivation"><code>atom-word-mass-derivation</code></a> line 265):</p>
 <table>
 <thead>
 <tr>
@@ -207,7 +208,7 @@ binding formula it feeds, and nothing more.</p>
 <p><strong>Notation hazard resolved</strong></p>
 <p>Before the present convention, three distinct quantities used the symbol <code class="language-math math-inline">\rho</code>
 in QOU compute and content (per
-<a href="../../../../../en/quantum-observable-universe/#conj:atom-knot-mass-derivation"><code>atom-knot-mass-derivation</code></a> §Notation):</p>
+<a href="../../../../../en/quantum-observable-universe/#conj:atom-word-mass-derivation"><code>atom-word-mass-derivation</code></a> §Notation):</p>
 <ul>
 <li><code class="language-math math-inline">\nu_{\mathrm{SDP}}</code> — integer Wedderburn multiplicity (this conjecture)</li>
 <li><code class="language-math math-inline">\rho_K</code> — CODATA-fit <span class="cite" data-keys="codata2022">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>]</span> density per knot</li>
@@ -219,7 +220,7 @@ removing the third unnamed <code class="language-math math-inline">\rho</code>.<
 <ul>
 <li>the atom assignment of the binding computation, which reads
 <code class="language-math math-inline">\nu_{\mathrm{SDP}}</code> and emits <code class="language-math math-inline">B_{\mathrm{pred}} = \nu_{\mathrm{SDP}} \cdot m_e \cdot \mathrm{Vol}(K)</code></li>
-<li><a href="../../../../../en/quantum-observable-universe/#conj:atom-knot-mass-derivation"><code>atom-knot-mass-derivation</code></a>
+<li><a href="../../../../../en/quantum-observable-universe/#conj:atom-word-mass-derivation"><code>atom-word-mass-derivation</code></a>
 §Algorithm step 3 — supplies <code class="language-math math-inline">\nu_{\mathrm{SDP}}</code> via joint-tower SDP</li>
 </ul>
 <p><strong>What remains open</strong></p>
@@ -246,7 +247,7 @@ the inheritance step.</li>
 <li>Underlying Kashaev–Murakami–Murakami volume conjecture:
 <a href="../../../../../en/quantum-observable-universe/kashaev-volume-conjecture.md"><code>kashaev-volume-conjecture</code></a></li>
 <li><code class="language-math math-inline">\nu_{\mathrm{SDP}}</code> algorithmic definition:
-<a href="../../../../../en/quantum-observable-universe/atom-knot-mass-derivation.md"><code>atom-knot-mass-derivation</code></a>
+<a href="../../../../../en/quantum-observable-universe/atom-word-mass-derivation.md"><code>atom-word-mass-derivation</code></a>
 §Algorithm step 3</li>
 </ul>
 </div>
@@ -258,7 +259,7 @@ the inheritance step.</li>
 <dt>label</dt><dd>conj:kashaev-density-equals-sdp-multiplicity</dd>
 <dt>kind</dt><dd>conjecture</dd>
 <dt>title</dt><dd>Kashaev density prefactor equals joint-tower SDP Wedderburn multiplicity ($\rho_F = \nu_{\mathrm{SDP}}$)</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization</li><li>papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation</li><li>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</li></ul></dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-kashaev-as-archimedean-realization</li><li>papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation</li><li>papers/quantum-observable-universe/blocks/def-archimedean-realization-functor</li></ul></dd>
 <dt>cites</dt><dd><ul><li>references/kashaev1997</li><li>references/murakami-murakami2001</li><li>references/iwahori1964</li><li>references/wenzl1988</li><li>references/garoufalidis-loebl2005</li><li>references/codata2022</li><li>references/ame2020</li></ul></dd>
 <dt>tags</dt><dd><ul><li>tier:E</li><li>kashaev</li><li>density</li><li>sdp-multiplicity</li><li>wedderburn</li><li>rule-14-conditional</li><li>macmahon-partition-algebra</li><li>axiom-class</li><li>open-problem</li><li>conditional-on-class</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Kashaev.KashaevDensityEqualsSdpMultiplicity</dd>

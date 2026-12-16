@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 99163,
+ "pages": 101025,
  "unresolved": [
   {
    "page": "ar/speculative-open-problems/index.html",
@@ -204,11 +204,11 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bring-hyperbolic-knot-bloch-decomposition/index.html",
-   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas.md"
+   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-atlas.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bring-hyperbolic-knot-bloch-decomposition/index.html",
-   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas.md"
+   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-atlas.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-bring-hyperbolic-knot-bloch-decomposition/index.html",
@@ -276,7 +276,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-kashaev-density-equals-sdp-multiplicity/index.html",
-   "href": "../../../../../en/quantum-observable-universe/atom-knot-mass-derivation.md"
+   "href": "../../../../../en/quantum-observable-universe/atom-word-mass-derivation.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-kashaev-density-equals-sdp-multiplicity/index.html",
@@ -936,7 +936,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
-   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas-registry.md"
+   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-atlas-registry.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/prose-notation-collisions/index.html",
@@ -1055,7 +1055,7 @@
    "href": "../../../../../en/quantum-universes/tau-notation.md"
   },
   {
-   "page": "v0/papers/quantum-observable-universe/blocks/rem-atom-knot-mass-derivation-proof-sketch/index.html",
+   "page": "v0/papers/quantum-observable-universe/blocks/rem-atom-word-mass-derivation-proof-sketch/index.html",
    "href": "../../../../../en/mass-endomorphism/atomic-mass-gb-nf.md"
   },
   {
@@ -1148,7 +1148,7 @@
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-diagrammatic-double-magic-lr-fusion-context/index.html",
-   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-knot-atlas.md"
+   "href": "../../../../../en/appendix-knot-periodic-table/recursive-atom-atlas.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/rem-diagrammatic-double-magic-lr-fusion-context/index.html",

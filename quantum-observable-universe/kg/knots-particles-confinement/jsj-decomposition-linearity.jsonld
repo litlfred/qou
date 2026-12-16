@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "JSJ additivity of nucleon braids",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-atom-knot",
+    "papers/quantum-observable-universe/blocks/def-atom-word",
     "papers/quantum-observable-universe/blocks/prop-thurston-volume-additivity",
     "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
   ],
@@ -24,7 +24,7 @@
   "tags": [
     "jsj-decomposition",
     "hyperbolic-volume",
-    "atomic-knot",
+    "atom-word",
     "volume-additivity",
     "open-conjecture"
   ],

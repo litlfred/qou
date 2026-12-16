@@ -367,7 +367,7 @@
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/Tool",
       "name": "produce-d-from-scratch",
       "title": "Produce 2 witnesses",
-      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`, `computations/unified-low-isotope-predictor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/atom-knot-mass-derivation.ts`, `folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
+      "description": "Run the computation `computations/d_from_scratch.py`, which writes `computations/d-from-scratch.witness.json`, `computations/unified-low-isotope-predictor.witness.json`. Wired from 2 content block(s): `folio/quantum-observable-universe/mass-theory/atom-word-mass-derivation.ts`, `folio/quantum-observable-universe/mass-theory/joint-tower-sdp-confinement.ts`. Declared from the block manifests by scripts/gen-producer-tools.ts; check that a run reproduces the committed witness with the platform's `witness-parity` Tool.",
       "install": {
         "none": true
       },

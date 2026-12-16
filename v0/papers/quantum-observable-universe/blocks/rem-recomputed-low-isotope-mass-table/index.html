@@ -117,10 +117,11 @@ addEventListener("DOMContentLoaded", () => {
 <p>The canonical values are rigorously evaluated via formal trace definitions.</p>
 <p><strong>Performance summary</strong></p>
 <p>See <a href="../../../../../en/quantum-observable-universe/#tbl:recomputed-low-isotope-mass-table-table4-data">Table 4</a>.</p>
-<p><strong>Categorical verification of the proton pole order</strong></p>
-<pre><code class="language-math math-display">  \mathrm{ord}_{u=0}\bigl(\mathrm{tr}_M(\mathcal{B}_p)\bigr) = 19 = 18 Z + 21 N + 1 \quad \text{at } (Z, N) = (1, 0).</code></pre>
-<pre><code class="language-math math-display">  \mathrm{ord}_{u=0}\bigl(\mathrm{tr}_M(\beta_D)\bigr) = 40 = 18 (1) + 21 (1) + 1.</code></pre>
-<p>These orders are rigorously exact, as lower-order poles cannot cancel a strict maximum. This closes the multi-nucleon case. The coefficient 18 is the per-proton additive contribution to the summed <code class="language-math math-inline">u</code>-pole order. It is not the <code class="language-math math-inline">q</code>-pole order of any individual representation (the maximum per-irrep order at <code class="language-math math-inline">H_3</code> is 11 for <code class="language-math math-inline">\lambda = (2, 1)</code>).</p>
+<p><strong>Pole order of the proton and the deuteron</strong></p>
+<pre><code class="language-math math-display">  \mathrm{ord}^{\mathrm{pole}}_{u=0}\bigl(\mathrm{tr}_M(\mathcal{B}_p)\bigr) = 18,
+  \qquad
+  \mathrm{ord}^{\mathrm{pole}}_{u=0}\bigl(\mathrm{tr}_M(\beta_D)\bigr) = 46 = 12 + 20 + 14 .</code></pre>
+<p>The proton trace is <code class="language-math math-inline">q^{-9}</code> times a quotient of polynomials with non-zero constant terms, which gives <code class="language-math math-inline">18</code> in <code class="language-math math-inline">u</code>, where <code class="language-math math-inline">q = u^2</code>. For two or more nucleons the trace is a product over nucleons and bonds, so the pole order is additive: <code class="language-math math-inline">12Z + 20N + 14</code> for <code class="language-math math-inline">Z, N \ge 1</code> (<a href="../../../../../en/quantum-observable-universe/#prop:per-nucleon-shift-additive-linearity">per-nucleon additivity of the pole order</a>).</p>
 <p><strong>Cross-references</strong></p>
 <ul>
 <li><a href="../../../../../en/quantum-observable-universe/atomic-mass-gb-nf.md">Atomic mass as Markov trace of the Gröbner–Shirshov normal form</a>: The master mass formula <code class="language-math math-inline">\mathfrak{m}(K) = \rho_K m_e |\mathrm{tr}_M|</code>.</li>

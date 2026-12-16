@@ -22,9 +22,10 @@
   ],
   "label": "tbl:crystal-bases-path-a-table2-data",
   "kind": "table",
-  "title": "Verification of normal-form pole orders $\\mathrm{shift}_{\\mathrm{NF}}(\\beta_K) = 18Z + 21N + 1$ via crystal bases",
+  "title": "Pole orders at $u = 0$ of the atom trace: closed form against the exact trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a"
+    "papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a",
+    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
   ],
   "tags": [
     "extracted-table"
@@ -65,16 +66,15 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#tbl:crystal-bases-path-a-table2-data">en/quantum-observable-universe/#tbl:crystal-bases-path-a-table2-data</a>.</p>
 <section class="fa-node-text">
 <div class="fa-numbered fa-numbered-table" markdown="1">
-<p><strong>Table 160.</strong> <em>Verification of normal-form pole orders <code class="language-math math-inline">\mathrm{shift}_{\mathrm{NF}}(\beta_K) = 18Z + 21N + 1</code> via crystal bases</em> <a href="../../../../../en/quantum-observable-universe/#tbl:crystal-bases-path-a-table2-data" class="block-anchor" aria-label="Link to Table 160" title="Link to Table 160"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
+<p><strong>Table 160.</strong> <em>Pole orders at <code class="language-math math-inline">u = 0</code> of the atom trace: closed form against the exact trace</em> <a href="../../../../../en/quantum-observable-universe/#tbl:crystal-bases-path-a-table2-data" class="block-anchor" aria-label="Link to Table 160" title="Link to Table 160"><svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true"><use xlink:href="#svg-link"></use></svg></a></p>
 <table>
 <thead>
 <tr>
 <th>atom</th>
 <th><code class="language-math math-inline">(Z, N)</code></th>
 <th><code class="language-math math-inline">n</code></th>
-<th align="right">predicted shift</th>
-<th align="right">crystal-Path-A</th>
-<th align="center">match</th>
+<th align="right">proved pole order</th>
+<th align="right">exact trace</th>
 </tr>
 </thead>
 <tbody>
@@ -82,25 +82,29 @@ addEventListener("DOMContentLoaded", () => {
 <td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-proton">proton</a></td>
 <td><code class="language-math math-inline">(1, 0)</code></td>
 <td>3</td>
-<td align="right"><code class="language-math math-inline">19</code></td>
-<td align="right"><code class="language-math math-inline">19</code></td>
-<td align="center">✓</td>
+<td align="right"><code class="language-math math-inline">18</code></td>
+<td align="right"><code class="language-math math-inline">18</code></td>
+</tr>
+<tr>
+<td><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a></td>
+<td><code class="language-math math-inline">(0, 1)</code></td>
+<td>3</td>
+<td align="right"><code class="language-math math-inline">18</code></td>
+<td align="right"><code class="language-math math-inline">18</code></td>
 </tr>
 <tr>
 <td>deuteron</td>
 <td><code class="language-math math-inline">(1, 1)</code></td>
 <td>6</td>
-<td align="right"><code class="language-math math-inline">40</code></td>
-<td align="right"><code class="language-math math-inline">40</code></td>
-<td align="center">✓</td>
+<td align="right"><code class="language-math math-inline">46</code></td>
+<td align="right"><code class="language-math math-inline">46</code></td>
 </tr>
 <tr>
 <td>tritium</td>
 <td><code class="language-math math-inline">(1, 2)</code></td>
 <td>9</td>
-<td align="right"><code class="language-math math-inline">61</code></td>
-<td align="right"><code class="language-math math-inline">61</code></td>
-<td align="center">✓</td>
+<td align="right"><code class="language-math math-inline">66</code></td>
+<td align="right"><code class="language-math math-inline">66</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^3\mathrm{He}</code></td>
@@ -108,31 +112,27 @@ addEventListener("DOMContentLoaded", () => {
 <td>9</td>
 <td align="right"><code class="language-math math-inline">58</code></td>
 <td align="right"><code class="language-math math-inline">58</code></td>
-<td align="center">✓</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^4\mathrm{He}</code></td>
 <td><code class="language-math math-inline">(2, 2)</code></td>
 <td>12</td>
-<td align="right"><code class="language-math math-inline">79</code></td>
-<td align="right"><code class="language-math math-inline">79</code></td>
-<td align="center">✓</td>
+<td align="right"><code class="language-math math-inline">78</code></td>
+<td align="right">—</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^5\mathrm{Li}</code></td>
 <td><code class="language-math math-inline">(3, 2)</code></td>
 <td>15</td>
-<td align="right"><code class="language-math math-inline">97</code></td>
-<td align="right"><em>(open)</em></td>
-<td align="center"><em>pending</em></td>
+<td align="right"><code class="language-math math-inline">90</code></td>
+<td align="right">—</td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">{}^6\mathrm{Li}</code></td>
 <td><code class="language-math math-inline">(3, 3)</code></td>
 <td>18</td>
-<td align="right"><code class="language-math math-inline">118</code></td>
-<td align="right"><em>(open)</em></td>
-<td align="center"><em>pending</em></td>
+<td align="right"><code class="language-math math-inline">110</code></td>
+<td align="right">—</td>
 </tr>
 </tbody>
 </table>
@@ -144,8 +144,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>tbl:crystal-bases-path-a-table2-data</dd>
 <dt>kind</dt><dd>table</dd>
-<dt>title</dt><dd>Verification of normal-form pole orders $\mathrm{shift}_{\mathrm{NF}}(\beta_K) = 18Z + 21N + 1$ via crystal bases</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a</dd>
+<dt>title</dt><dd>Pole orders at $u = 0$ of the atom trace: closed form against the exact trace</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a</li><li>papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity</li></ul></dd>
 <dt>tags</dt><dd>extracted-table</dd>
 <dt>text</dt><dd>crystal-bases-path-a-table2-data.md</dd>
 <dt>provenance</dt><dd>authored</dd>
