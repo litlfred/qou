@@ -18,11 +18,6 @@ msgstr "Trenzas y nudos"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Introducción"
-
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
 msgid "Categorical origin of braiding: the braid action"
 msgstr "Origen categórico del trenzado: la acción de trenzas"
 
@@ -33,13 +28,23 @@ msgstr "Trenzado categórico: cociente de Hecke y autobase de nudos"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The Hecke quotient"
-msgstr "El cociente de Hecke"
+msgid "Markov trace axioms and the bar involution"
+msgstr "Axiomas de la traza de Markov y la involución barra"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Markov trace and normal form"
-msgstr "Traza de Markov y forma normal"
+msgid "Coxeter exchange and folded-walk jet bounds"
+msgstr "Intercambio de Coxeter y cotas de jets de paseos plegados"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Inductive Markov trace and Borromean character fibres"
+msgstr "Traza de Markov inductiva y fibras de caracteres borromeas"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
+msgstr "Forma normal de Hecke, cierre de trenzas y anisotropía de Temperley--Lieb"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
@@ -63,20 +68,83 @@ msgstr "Involuciones de trenzas y holonomía"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The trefoil knot"
-msgstr "El nudo de trébol"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
+msgstr "Representaciones del trébol, factorización en raíces de la unidad y geometría de trenzas cerradas"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Knot fundamental groups"
-msgstr "Grupos fundamentales de nudos"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
+msgstr "Álgebra envolvente cuantizada, el $q$-Casimir y la matriz $R$"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
-msgstr "Álgebras envolventes universales y grupos cuánticos"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
+msgstr "Recurrencias de la torre de color, cadenas de Kenyon y dualidad de Coxeter"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
-msgstr "Leptones, mesones y el puente de Frobenius"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr "Leptones, mesones y el puente de Frobenius de Hoefsmit"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr "Paridad de cúspide anfiquiral, impulsos meridianos y fusión de mesones"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr "Invariancia barra de Habiro y rotación de Reeb del nudo en forma de ocho"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr "Aritmética de las torres de trenzas"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr "Задачи: la acción del grupo de trenzas y el álgebra de operadores del trébol"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr "Compléments sur l'algèbre de Hecke: Complementos sobre el álgebra de Hecke"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr "Compléments sur la trace de Markov: Complementos sobre la traza de Markov"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
+msgstr "Compléments sur les groupes quantiques: Complementos sobre grupos cuánticos"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Introducción"
+
+#~ msgctxt "title"
+#~ msgid "The Hecke quotient"
+#~ msgstr "El cociente de Hecke"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace and normal form"
+#~ msgstr "Traza de Markov y forma normal"
+
+#~ msgctxt "title"
+#~ msgid "The trefoil knot"
+#~ msgstr "El nudo de trébol"
+
+#~ msgctxt "title"
+#~ msgid "Knot fundamental groups"
+#~ msgstr "Grupos fundamentales de nudos"
+
+#~ msgctxt "title"
+#~ msgid "Universal enveloping algebras and quantum groups"
+#~ msgstr "Álgebras envolventes universales y grupos cuánticos"
+
+#~ msgctxt "title"
+#~ msgid "Leptons, mesons, and the Frobenius bridge"
+#~ msgstr "Leptones, mesones y el puente de Frobenius"

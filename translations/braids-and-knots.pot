@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.352Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -26,11 +26,6 @@ msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr ""
-
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
 msgid "Categorical origin of braiding: the braid action"
 msgstr ""
 
@@ -41,12 +36,22 @@ msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The Hecke quotient"
+msgid "Markov trace axioms and the bar involution"
 msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Markov trace and normal form"
+msgid "Coxeter exchange and folded-walk jet bounds"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Inductive Markov trace and Borromean character fibres"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
 msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
@@ -71,20 +76,55 @@ msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The trefoil knot"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
 msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Knot fundamental groups"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
 msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
 msgstr ""
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr ""
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
 msgstr ""
