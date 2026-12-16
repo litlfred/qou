@@ -124,7 +124,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                     "equipartition 3 delta_k = -tr_{M,4}(P_1)(8G), and Euler double-pole promotion E_q(hbar_q^-1) = hbar_q^-2 "
                     "move proton-pinned m_mu from +211.206 ppb to -1.0250 ppb (-0.0471 sigma vs CODATA 2022 m_mu)"),
     "m_tau_over_m_e": ("Derived", KOIDE_FIBRE_PROP, "canonical module trace",
-                       "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
+                       "derived given calibration inputs 1 and 2 and N46 (canonical layer; two-rule lepton reading, owner card 2026-12-15); at the proton pin it consumes the Conditional m_mu (MuonLeptonRelation). Derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical "
                        "post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational "
                        "emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at "
                        "proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)"),
