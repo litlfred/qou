@@ -47,18 +47,13 @@ def phi(ordering, q):
 
 
 def _canonical_q0() -> float:
-    """Canonical engine q₀ = Q_RAT_NUM/Q_RAT_DEN, so this probe stays synced
-    with the pin if it changes. Falls back to the documented literal when run
-    outside the repo (e.g. no `computations/` on path)."""
+    """Canonical engine q₀ = Q_RAT_NUM/Q_RAT_DEN from q_parameter."""
     import os
     import sys
     sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-    try:
-        import _path_bridge  # noqa: F401
-        from q_parameter import Q_RAT_DEN, Q_RAT_NUM
-        return Q_RAT_NUM / Q_RAT_DEN
-    except Exception:
-        return 1.1099786  # documented fallback (engine rational pin)
+    import _path_bridge  # noqa: F401
+    from q_parameter import Q_RAT_DEN, Q_RAT_NUM
+    return Q_RAT_NUM / Q_RAT_DEN
 
 
 def main() -> None:
