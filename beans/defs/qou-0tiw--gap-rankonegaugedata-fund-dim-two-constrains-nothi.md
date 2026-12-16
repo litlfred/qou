@@ -2,7 +2,7 @@
 # qou-0tiw
 $schema: bean/1.0.0
 title: 'GAP: RankOneGaugeData fund_dim_two constrains nothing -- circular with SpinDecomposition'
-status: todo
+status: in-progress
 pr: 8209
 type: task
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-17T22:44:34Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

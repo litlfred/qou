@@ -2,7 +2,7 @@
 # qou-nk52
 $schema: bean/1.0.0
 title: 'Remove the reference mass number A_ref = 150 of the LN table (named choice N52)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -13,7 +13,7 @@ tags:
 parent: qou-nt00
 related: [qou-dn2m]
 created_at: 2026-12-11T14:45:00Z
-updated_at: 2026-12-11T14:45:00Z
+updated_at: 2026-12-16T16:23:12Z
 ---
 
 Opened 2026-12-11 on the owner card (verbatim) *"Named choices, no number change"* and the owner's words in thread "Audit the production nuclear constants": *"try derive fitted"*, *"make sure tracked"*. Audit: docs/audits/2026-12-11-production-nuclear-constants.md (PR #13437). Producer: computations/nuclear/lipkin_nogami_shared_core_qbeta_qalpha_probe.py (#13354 arm_4).

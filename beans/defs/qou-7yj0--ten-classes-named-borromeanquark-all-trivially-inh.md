@@ -2,13 +2,13 @@
 # qou-7yj0
 $schema: bean/1.0.0
 title: 'Ten classes named BorromeanQuark, all trivially inhabited: conditional-on-conjecture is decorative'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:32:32Z
-updated_at: 2026-12-15T11:56:10Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-5p7n
 ---
 

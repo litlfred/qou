@@ -2,14 +2,14 @@
 # qou-qpj9
 $schema: bean/1.0.0
 title: 'GAP: define canonical meson flux-tube threading braid (J/ψ underived)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-11-29T10:24:23Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

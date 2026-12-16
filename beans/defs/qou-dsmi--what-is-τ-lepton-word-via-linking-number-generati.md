@@ -2,11 +2,11 @@
 # qou-dsmi
 $schema: bean/1.0.0
 title: 'What is τ: lepton word via linking-number generation grading'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-11-29T14:37:00Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

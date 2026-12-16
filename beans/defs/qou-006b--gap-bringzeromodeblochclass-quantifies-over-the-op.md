@@ -2,7 +2,7 @@
 # qou-006b
 $schema: bean/1.0.0
 title: 'GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring''s surface is not identified'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - 8f-open
     - lean
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 pr: 8221
 ---

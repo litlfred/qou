@@ -2,14 +2,14 @@
 # qou-37y0
 $schema: bean/1.0.0
 title: 'GAP: m_d - m_u extraction claimed ''no new inputs'' — needs the underived EM coupling k, and does not cite the existing substrate split'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-08-08T08:11:57Z
-updated_at: 2026-11-29T10:23:28Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

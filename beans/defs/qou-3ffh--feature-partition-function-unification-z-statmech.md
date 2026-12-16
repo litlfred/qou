@@ -2,14 +2,14 @@
 # qou-3ffh
 $schema: bean/1.0.0
 title: 'FEATURE: partition-function unification — Z_statmech = Σ_λ Frobenius = J_K state-sum are one tr_M (β=ln q)'
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

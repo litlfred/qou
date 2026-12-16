@@ -2,12 +2,12 @@
 # qou-aivs
 $schema: bean/1.0.0
 title: def:hadron stability condition fails for the Borromean nucleons
-status: todo
+status: in-progress
 type: task
 tags:
     - narrative-proof
 created_at: 2026-11-29T16:46:38Z
-updated_at: 2026-11-29T16:46:38Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-uisz
 ---
 

@@ -2,10 +2,10 @@
 # qou-1jqd
 $schema: bean/1.0.0
 title: 'GAP: no Wilson-loop / area-law object (string tension)'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-22T16:16:14Z
-updated_at: 2026-11-22T16:16:14Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 

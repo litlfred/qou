@@ -2,14 +2,14 @@
 # qou-8p1h
 $schema: bean/1.0.0
 title: 'qou-8p1x/h: Bruhat / GL_n(F_q) realisation of H_n(q) as a native route to PSL(2,7)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-07T12:40:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T16:23:12Z
 parent: qou-8lxd
 ---
 
