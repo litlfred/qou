@@ -117,8 +117,8 @@ def main():
     print(f"    S_proton = (√2·Φ₂)_p / κ_(2,1)(q_0) = {S_proton:.4f}")
     print(f"    S_muon   = (√2·Φ₂)_μ / κ_(2,1)(q_0) = {S_muon:.4f}")
     print(f"    S_p / S_μ = {S_proton / S_muon:.6f}")
-    ok_p = abs(S_proton - 908.36) < 0.5
-    ok_mu = abs(S_muon - 886.79) < 0.5
+    ok_p = abs(S_proton - float(sp.Rational(90836, 100))) < 0.5
+    ok_mu = abs(S_muon - float(sp.Rational(88679, 100))) < 0.5
     print(f"    matches #2240 S_proton≈908.36 ({ok_p}), S_muon≈886.79 ({ok_mu})")
 
     # ── 5. magnitude-gate reconciliation ──

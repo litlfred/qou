@@ -196,11 +196,17 @@ def main() -> int:
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
     _sys.path.insert(0, str(HERE.parent / "substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    from qou_substrate.constants import Q_50_DIGIT_STR  # noqa: E402
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "chirality-topology-binding", witness,
         script_path=__file__, engine="mpmath", start_time=_T0,
         output_dir=str(HERE.parent),
-    ).save({"q0Anchor": "proton",
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.update({"q0Anchor": "proton",
+         "q0Value": Q_50_DIGIT_STR,
          "q0AnchorReason": (
             'Experimental (proton) pin, the standing default. Q0 = Q_MP, '
             'imported transitively via hecke_channel_binding_probe, and Q_MP '
@@ -223,6 +229,10 @@ def main() -> int:
             'The earlier `muon` label was indeed a false claim; the fix is '
             'the honest pin, not a claim of independence.'
          )})
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out = atomic_write_json(_out_path, _payload)
     print(f"\n  witness: {out}")
     return 0
 

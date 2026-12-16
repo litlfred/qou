@@ -289,7 +289,6 @@ def main() -> None:
                         "class is exact algebra on moment ratios, dissolving the "
                         "perturbation lemma"),
         "auditOnly": "docs/audits/2026-08-01-ksel2id-tropical-transport.md",
-        "allPassed": True,
         "precisionMetadata": {"compute_dps": mp.dps, "symbolic": "sympy exact"},
         "data": results,
     }
