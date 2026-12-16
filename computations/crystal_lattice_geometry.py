@@ -76,12 +76,13 @@ try:
     from q_parameter import q_at
     _SUBSTRATE_Q = q_at(DPS)
 except Exception:                       # standalone use: fall back to q₀ value
-    mp.mp.dps = DPS
-    _SUBSTRATE_Q = mp.mpf(str(_NI.Q0_PROTON_PIN_10DP))
+    with mp.workdps(DPS):
+        _SUBSTRATE_Q = +mp.mpf(str(_NI.Q0_PROTON_PIN_10DP))
 
-THETA_SP3 = mp.degrees(mp.acos(-mp.mpf(1) / 3))   # 109.47122...°
-THETA_PURE_P = mp.mpf(90)
-INV_SQRT5 = mp.mpf(1) / mp.sqrt(mp.mpf(5))        # Bring / quintic constant
+with mp.workdps(DPS):
+    THETA_SP3 = +mp.degrees(mp.acos(-mp.mpf(1) / 3))   # 109.47122...°
+    THETA_PURE_P = mp.mpf(90)
+    INV_SQRT5 = +(mp.mpf(1) / mp.sqrt(mp.mpf(5)))      # Bring / quintic constant
 _STERIC_BASE = {
     2: mp.mpf(180),
     3: mp.mpf(120),
