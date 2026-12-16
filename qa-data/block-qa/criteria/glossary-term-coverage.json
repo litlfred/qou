@@ -1,0 +1,15 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "glossary-term-coverage",
+ "family": "glossary",
+ "commit": "28a54664e36b85ad8ff6253e04616aab2b6bb8e7",
+ "counts": {
+  "pass": 1808,
+  "warn": 1641
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "script:warn": 1641,
+  "script:pass": 1808
+ }
+}

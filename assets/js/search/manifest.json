@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "377b311163894efb6b578f4ce13cb65fca1b2a19d62c9ef12c827c38956ef551",
-    "entries": 12567,
-    "bytes": 39138075
+    "sha256": "07d6ea9963a03557a9bc57b75a8701d95b9de45449156b06ef8f0ab70f507137",
+    "entries": 18401,
+    "bytes": 51690225
   },
   "scopes": [
     {
@@ -18,12 +18,19 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 9589,
-      "bytes": 23937475,
+      "entries": 14972,
+      "bytes": 34926055,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 65436793
+        "bytes": 99157194
       }
+    },
+    {
+      "id": "cat-harness-tools",
+      "kind": "instance",
+      "path": "assets/js/search/cat-harness-tools.json",
+      "entries": 15,
+      "bytes": 6726
     },
     {
       "id": "doc-en-fothleitner2003-quaternionic-flags",
@@ -75,19 +82,19 @@
       "id": "folio-assistant-core",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
-      "entries": 2466,
-      "bytes": 3052820,
+      "entries": 2897,
+      "bytes": 4649141,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9393578
+        "bytes": 14086548
       }
     },
     {
       "id": "folio-assistant-sci",
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-sci.json",
-      "entries": 2,
-      "bytes": 477
+      "entries": 7,
+      "bytes": 2623
     }
   ],
   "layers": [
@@ -106,6 +113,5 @@
     "ru",
     "zh"
   ],
-  "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/2f98ce6195fcd3473eb38cb2b0f55ed250d137db/search-index/"
+  "sourcePrefixed": true
 }
