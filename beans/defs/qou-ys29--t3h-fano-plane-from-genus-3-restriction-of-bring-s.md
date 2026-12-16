@@ -2,14 +2,14 @@
 # qou-ys29
 $schema: bean/1.0.0
 title: 'T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry'
-status: todo
+status: in-progress
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-04T10:18:37Z
-updated_at: 2026-11-22T21:45:00Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 ---
 

@@ -2,14 +2,14 @@
 # qou-ni4b
 $schema: bean/1.0.0
 title: 'GAP: SU(3) colour action on the QOU three-strand Hecke state space — abstract module exists, framework-native action open'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-12-12T21:24:44Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 ---
 

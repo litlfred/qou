@@ -2,14 +2,14 @@
 # qou-pa2f
 $schema: bean/1.0.0
 title: 'Assess: is the QCD claim SU(3) gauge theory or a 3-label colour index'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-decide
     - reorg-2026-10-04
 created_at: 2026-09-14T18:08:47Z
-updated_at: 2026-11-29T10:25:06Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 ---
 

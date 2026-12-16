@@ -2,13 +2,13 @@
 # qou-pu2x
 $schema: bean/1.0.0
 title: 'GAP: Bring-link chirality — which object are the states, and does Γ₄ span M₂(ℝ) (Borel density)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-open
 created_at: 2026-11-15T12:00:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 pr: 8221
 ---

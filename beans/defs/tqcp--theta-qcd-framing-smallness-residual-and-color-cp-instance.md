@@ -2,7 +2,7 @@
 # tqcp
 $schema: bean/1.0.0
 title: 'GAP: θ_QCD framing route — <10⁻¹⁰ smallness residual + ColorSectorCPEven instance (needs SU(3) 3×3 writhe cancellation)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-12-04T16:40:00Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 blocked_by:
     - qou-ni4b

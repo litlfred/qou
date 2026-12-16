@@ -2,14 +2,14 @@
 # qou-swqq
 $schema: bean/1.0.0
 title: 'SW = E_q: is the colour elliptic curve a Seiberg-Witten curve? (NOT new — the 2026-06-08 audit already names it; disc(E_q) is degree 12, irreducible, 0 real roots)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-30T02:45:00Z
-updated_at: 2026-11-22T21:54:32Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 ---
 

@@ -2,7 +2,7 @@
 # qou-lxh5
 $schema: bean/1.0.0
 title: Build the level-3 (SU(3)) channel and test it against a colour observable
-status: todo
+status: in-progress
 pr: 8192
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-16T12:55:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:49:09Z
 parent: qou-8lxd
 ---
 
