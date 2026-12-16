@@ -32,7 +32,10 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from q_parameter import Q_MP as Q_ZERO, Q_50_DIGIT_STR  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
@@ -49,9 +52,10 @@ def q_beta_substrate(q_0: mp.mpf, m_e_mev: mp.mpf) -> mp.mpf:
 
 
 def main() -> int:
-    set_compute_dps()
-    q_beta_pred = q_beta_substrate(Q_ZERO, M_E_MEV)
-    q_beta_codata = Q_BETA_MEV
+    set_compute_dps(85)
+    m_e_85 = mp.mpf(fmt_datum(M_E_MEV, 11))
+    q_beta_codata = mp.mpf(fmt_datum(Q_BETA_MEV, 11))
+    q_beta_pred = q_beta_substrate(Q_ZERO, m_e_85)
     abs_residual_mev = q_beta_pred - q_beta_codata
     rel_residual = abs_residual_mev / q_beta_codata
     rel_residual_ppm = rel_residual * mp.mpf("1e6")
@@ -99,9 +103,9 @@ def main() -> int:
     w.add_parameter("units", "MeV")
 
     w.add_data("q_zero", Q_50_DIGIT_STR)
-    w.add_data("m_e_MeV_input_CAL1", fmt(M_E_MEV))
+    w.add_data("m_e_MeV_input_CAL1", fmt_datum(m_e_85, 11))
     w.add_data("Q_beta_substrate_MeV", fmt(q_beta_pred))
-    w.add_data("Q_beta_codata_MeV_CAL3", fmt(q_beta_codata))
+    w.add_data("Q_beta_codata_MeV_CAL3", fmt_datum(q_beta_codata, 11))
     w.add_data("absolute_residual_MeV", fmt(abs_residual_mev))
     w.add_data("absolute_residual_keV", fmt(abs_residual_mev * mp.mpf(1000)))
     w.add_data("relative_residual", fmt(rel_residual))
