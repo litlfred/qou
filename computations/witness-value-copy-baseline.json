@@ -14,7 +14,6 @@
     "computations/probes/qbeta_multiblock_ck_lambda_probe.py::0.782334410277840137760143636388": 1,
     "computations/probes/the_qbeta_bridge_table_and_its_witness_compute_different_z_probe.py::0.04370621823290131": 1,
     "computations/qbeta/qbeta_delta_net_four_values_probe.py::0.0445860283330804029291040528152801211016800484547": 1,
-    "computations/qbeta/qbeta_residue_followup_pslq_periods.py::2.11794472225": 1,
     "computations/witness_raw_float64_audit.py::128.04411076744893": 1,
     "computations/witness_raw_float64_audit.py::4.203895392974451": 1
   }
