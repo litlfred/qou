@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-68ys",
   "dcterms:title": "SM gap (named choice N18): derive or justify \"extensivity\"",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:54Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

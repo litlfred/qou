@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-cdjm",
   "dcterms:title": "SM gap (S10/E6): dynamical exclusion of mirror generations and vector-like 5 + 5bar",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:46Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

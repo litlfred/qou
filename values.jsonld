@@ -826,8 +826,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.0.peel_cross_check.abs_diff_vs_bridge",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -842,8 +842,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.0.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -858,8 +858,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.0.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -874,8 +874,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.1.peel_cross_check.abs_diff_vs_bridge",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -890,8 +890,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.1.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -906,8 +906,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.1.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -922,8 +922,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.2.peel_cross_check.abs_diff_vs_bridge",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -938,8 +938,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.2.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -954,8 +954,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.2.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -970,8 +970,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.3.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {
@@ -986,8 +986,8 @@
    "provenance": {
     "file": "computations/atomic-tr-m-mpfr-50dps-proton.witness.json",
     "path": "results.4.tr_M_at_q0_50dps",
-    "commitSha": "b458c7fccae16f821169d3a510cc76e2d737df39",
-    "scriptHash": "7804975edc0d"
+    "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+    "scriptHash": "488b5bf40c6c"
    }
   },
   {

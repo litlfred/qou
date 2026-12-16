@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-gn6z",
   "dcterms:title": "Settle conj:baryon-number-superselection: Baryon number modulo three and the proton ground state",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:32:47Z",
-  "dcterms:modified": "2026-12-07T23:32:47Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dtrs/",
     "dcterms:identifier": "qou-dtrs",

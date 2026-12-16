@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2179,
+      "count": 2165,
       "unit": "open beans"
     }
   },
@@ -8775,7 +8775,7 @@
     {
       "id": "qou-051k",
       "title": "SM gap (named choice N32): derive or justify \"antiparticles at q^-1\"",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -10107,7 +10107,7 @@
     {
       "id": "qou-0qdl",
       "title": "SM gap (rows 2, 3, 5-10, 33): 4D continuum limit of the gauge and fermion kinetic actions",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -10559,7 +10559,7 @@
     {
       "id": "qou-0wfc",
       "title": "β₀ bridge: SU(3) instance of oneLoopB0 (IMPORTED) plus C_A from the N = 3 braid representation",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "",
       "parent": "qou-8lxd",
@@ -18749,7 +18749,7 @@
     {
       "id": "qou-4b84",
       "title": "SM gap: gamma-Z mixing has no object",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -19596,7 +19596,7 @@
     {
       "id": "qou-4mo9",
       "title": "SM gap (named choice N44): derive or justify \"few-cell bond edge-share crossover\"",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-4iop",
@@ -20442,7 +20442,7 @@
     {
       "id": "qou-4xi8",
       "title": "SM gap (named choice N20): derive or justify \"totality across the Borromean Markov zero\"",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -24102,14 +24102,14 @@
     {
       "id": "qou-68ys",
       "title": "SM gap (named choice N18): derive or justify \"extensivity\"",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:54Z",
-      "updatedAt": "2026-12-15T12:30:00Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nN18 is an active named choice in intro-named-choices.md: adopted, not derived. No derivation has retired it.\n\n## Lean class / file\nintro-named-choices.md row N18\n\n## What would discharge it\nDerive it from the axioms (then retire the row), prove it necessary, or cite it as published mathematics. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named",
       "file": "beans/defs/qou-68ys--sm-gap-named-choice-n18-derive-or-justify-extensiv.md",
       "page": "qou-68ys/"
@@ -26491,7 +26491,7 @@
     {
       "id": "qou-79ra",
       "title": "SM gap: flavour-changing neutral currents (tree-level absence, GIM)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -30327,7 +30327,7 @@
     {
       "id": "qou-8p1e",
       "title": "qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
@@ -30336,7 +30336,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-08-07T11:05:00Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "Parent: `qou-8pl1`. Successor to `qou-8p1b`, which closed with a **scope-(b)\nstructural exclusion**: under the chapter's own three premises the\nBring -> Klein degeneration cannot happen, because `S_4` has no orbit of size\n`<= 2` on `P^2` and the pinch necessarily supplies an `S_4`-stable pair of\nmarked points (`s4_marked_pair_obstruction.py`).\n\nRepairing the *argument* is no longer enough. The col",
       "file": "beans/defs/qou-8p1e--eightfold-colour-route-surviving-escapes.md",
       "page": "qou-8p1e/"
@@ -30496,7 +30496,7 @@
     {
       "id": "qou-8pl2",
       "title": "PLAUSIBLE-NOT-PROVED: Gell-Mann–Okubo from the crossing-energy splitting",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
@@ -41655,7 +41655,7 @@
     {
       "id": "qou-cb3r",
       "title": "Bridge between the two SU(3)s: octonion su3 e vs tower gl3 Jimbo colour (conj:sm-colour-stabilizer-action)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
@@ -41918,14 +41918,14 @@
     {
       "id": "qou-cdjm",
       "title": "SM gap (S10/E6): dynamical exclusion of mirror generations and vector-like 5 + 5bar",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:46Z",
-      "updatedAt": "2026-12-15T12:30:00Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nThe hypercharge assignment is Derived given N12, N34, N37, but nothing excludes mirror generations or a vector-like 5 + 5bar.\n\n## Lean class / file\nnone (qou-8lxd epic only)\n\n## What would discharge it\nProve an exclusion from the fibre content (anomaly, chirality bit), or name the premise. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named prem",
       "file": "beans/defs/qou-cdjm--sm-gap-s10e6-dynamical-exclusion-of-mirror-generat.md",
       "page": "qou-cdjm/"
@@ -42197,14 +42197,14 @@
     {
       "id": "qou-cedi",
       "title": "SM gap (row 34): connect euler to the row-34 statement and give the quantum-pressure profile an instance",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:48Z",
-      "updatedAt": "2026-12-15T12:30:00Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nThe real operator euler lives in TransferChannelAndQuantumPressureCalculus.lean, which the completeness file does not import; the profile is Conditional.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/StandardModel/TransferChannelAndQuantumPressureCalculus.lean\n\n## What would discharge it\nImport and restate row 34 on euler; instantiate the profile. Derived only with compil",
       "file": "beans/defs/qou-cedi--sm-gap-row-34-connect-euler-to-the-row-34-statemen.md",
       "page": "qou-cedi/"
@@ -44046,7 +44046,7 @@
     {
       "id": "qou-cyna",
       "title": "SM gap: neutrino neutral current nu nu Z",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-4iop",
@@ -50115,7 +50115,7 @@
     {
       "id": "qou-faa1",
       "title": "SM gap: neutral-current vertex word for f f Z, with the vector/axial split",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-4iop",
@@ -50124,7 +50124,7 @@
       ],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:40Z",
-      "updatedAt": "2026-12-13T12:23:40Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nZ = T(2,6) exists as a knot; no vertex word and no V/A split exist. FCNC absence and nu nu Z cannot be stated without it.\n\n## Lean class / file\nnone (only zBosonWord in Particles/Words)\n\n## What would discharge it\nConstruct the Z vertex word and its V/A decomposition from the weak triplet; prove it in Lean. Derived only with compiled, sorry-free Lean and no measured value in the proof; othe",
       "file": "beans/defs/qou-faa1--sm-gap-neutral-current-vertex-word-for-f-f-z-with.md",
       "page": "qou-faa1/"
@@ -53946,14 +53946,14 @@
     {
       "id": "qou-gn6z",
       "title": "Settle conj:baryon-number-superselection: Baryon number modulo three and the proton ground state",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "",
       "parent": "qou-dtrs",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-07T23:32:47Z",
-      "updatedAt": "2026-12-07T23:32:47Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "Tracking bean for the conjecture block `folio/quantum-observable-universe/observations/baryon-number-superselection.ts` (conj:baryon-number-superselection, \"Baryon number modulo three and the proton ground state\"). Lean carrier: `QOU.StandardModel.BaryonSector.BaryonNumberModSuperselection`.\n\n## Done when\nEither (a) the carrier is proved from the QOU axioms with no measured input and the block is ",
       "file": "beans/defs/qou-gn6z--settle-conjbaryon-number-superselection-baryon-num.md",
       "page": "qou-gn6z/"
@@ -54036,14 +54036,14 @@
     {
       "id": "qou-gp0a",
       "title": "SM gap (named choice N43): derive or justify \"spin-orbit radial normalisation class\"",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "low",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:56Z",
-      "updatedAt": "2026-12-13T12:23:56Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nN43 is an active named choice in intro-named-choices.md: adopted, not derived. No derivation has retired it.\n\n## Lean class / file\nintro-named-choices.md row N43\n\n## What would discharge it\nDerive it from the axioms (then retire the row), prove it necessary, or cite it as published mathematics. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named",
       "file": "beans/defs/qou-gp0a--sm-gap-named-choice-n43-derive-or-justify-spin-orb.md",
       "page": "qou-gp0a/"
@@ -56295,14 +56295,14 @@
     {
       "id": "qou-hkm8",
       "title": "SM gap: electron-vertex tower-stability criterion C2 (g = 2 stable) (N-table F12)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T12:23:50Z",
-      "updatedAt": "2026-12-13T12:50:00Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "## Gap\nThe criterion selecting the stable vertex is chosen, not derived.\n\n## Lean class / file\nPR 14046\n\n## What would discharge it\nDerive C2 or name it. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\nunowned\n\n## Source\nPR 14071 F12. Epic qou-4iop, milestone qou-htfv.\n\n## 2026",
       "file": "beans/defs/qou-hkm8--sm-gap-electron-vertex-tower-stability-criterion-c.md",
       "page": "qou-hkm8/"
@@ -58500,14 +58500,14 @@
     {
       "id": "qou-ibck",
       "title": "GAP: Frobenius co-Casimir trace sum_lambda 1/dim_q(lambda) has no formalised closed form for n >= 6 (UnifiedKnotMass.coCasimirTrace unconstrained there)",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-8lxd",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-09-03T09:08:30Z",
-      "updatedAt": "2026-11-20T16:06:50Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "Class B (open Lean work) gap (SM-surface Lean sweep, bean qou-08zf, 2026-09-03). mass-theory/knot-mass-formula-unified.lean now defines partitionInverseDimSum q n as the sum of 1/dim_q over explicit q-hook dimensions (qHookDims, labelled by partition) and PROVES the closed forms for n = 2, 3, 4, 5 (previously match-arms read back by rfl — \"an axiom relocated, not discharged\", audit docs/audits/202",
       "file": "beans/defs/qou-ibck--gap-frobenius-co-casimir-trace-sum-lambda-1dim-qla.md",
       "page": "qou-ibck/"
@@ -64316,7 +64316,7 @@
     {
       "id": "qou-kewy",
       "title": "SM gap (named choice N50): derive or justify \"Nilsson D_N = 11/500 (rounded literature fit)\"",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-4iop",
@@ -72985,7 +72985,7 @@
     {
       "id": "qou-nk50",
       "title": "Derive the Nilsson l² coefficient D_N (named choice N50, now 11/500)",
-      "status": "todo",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-nr46",
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-16T12:17:43Z",
+      "updatedAt": "2026-12-16T13:51:53Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -94039,7 +94039,7 @@
     {
       "id": "qou-u5ud",
       "title": "SM gap (named choice N24): derive or justify \"attractive tower term (one sign bit)\"",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-4iop",
@@ -108915,7 +108915,7 @@
     {
       "id": "qou-zd6l",
       "title": "GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-20sx",
@@ -116010,12 +116010,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-4b84",
-      "blocks": "qou-bukc",
-      "detail": "blocks `qou-bukc` and states no expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-4f8t",
       "blocks": "qou-s028",
       "detail": "blocks `qou-s028` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -116040,12 +116034,6 @@
     },
     {
       "kind": "blocked-without-expiry",
-      "bean": "qou-79ra",
-      "blocks": "qou-bukc",
-      "detail": "blocks `qou-bukc` and states no expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
       "bean": "qou-7kxf",
       "blocks": "qou-4iop",
       "detail": "blocks `qou-4iop` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
@@ -116053,12 +116041,6 @@
     {
       "kind": "blocked-without-expiry",
       "bean": "qou-8p1x",
-      "blocks": "qou-4iop",
-      "detail": "blocks `qou-4iop` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-8pl2",
       "blocks": "qou-4iop",
       "detail": "blocks `qou-4iop` (declared by its blocked_by:), and neither states an expiry, so the block cannot be told from abandoned work"
     },
@@ -116173,12 +116155,6 @@
     {
       "kind": "blocked-without-expiry",
       "bean": "qou-cr2v",
-      "blocks": "qou-bukc",
-      "detail": "blocks `qou-bukc` and states no expiry, so the block cannot be told from abandoned work"
-    },
-    {
-      "kind": "blocked-without-expiry",
-      "bean": "qou-cyna",
       "blocks": "qou-bukc",
       "detail": "blocks `qou-bukc` and states no expiry, so the block cannot be told from abandoned work"
     },
@@ -116436,6 +116412,12 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-4b84",
+      "blocks": "qou-bukc",
+      "detail": "is completed but still blocks `qou-bukc`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-4un2",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
@@ -116454,9 +116436,21 @@
     },
     {
       "kind": "blocker-closed",
+      "bean": "qou-79ra",
+      "blocks": "qou-bukc",
+      "detail": "is completed but still blocks `qou-bukc`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
       "bean": "qou-79vu",
       "blocks": "qou-pdrm",
       "detail": "is completed but still blocks `qou-pdrm`, which is todo"
+    },
+    {
+      "kind": "blocker-closed",
+      "bean": "qou-8pl2",
+      "blocks": "qou-4iop",
+      "detail": "is completed but still blocks `qou-4iop`, which is todo"
     },
     {
       "kind": "blocker-closed",
@@ -116481,6 +116475,12 @@
       "bean": "qou-cfwx",
       "blocks": "qou-s028",
       "detail": "is completed but still blocks `qou-s028`, which is in-progress"
+    },
+    {
+      "kind": "blocker-closed",
+      "bean": "qou-cyna",
+      "blocks": "qou-bukc",
+      "detail": "is completed but still blocks `qou-bukc`, which is todo"
     },
     {
       "kind": "blocker-closed",
@@ -116695,8 +116695,8 @@
         "total": 882,
         "closed": 558,
         "open": 324,
-        "inProgress": 83,
-        "todo": 241,
+        "inProgress": 84,
+        "todo": 240,
         "draft": 0,
         "unclassified": 0,
         "share": 0.6326530612244898,
@@ -116773,13 +116773,13 @@
         "status": "todo",
         "epics": 13,
         "total": 25,
-        "closed": 6,
-        "open": 19,
+        "closed": 7,
+        "open": 18,
         "inProgress": 1,
-        "todo": 18,
+        "todo": 17,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.24,
+        "share": 0.28,
         "page": "qou-nt00/"
       },
       {
@@ -116837,13 +116837,13 @@
         "status": "in-progress",
         "epics": 14,
         "total": 329,
-        "closed": 144,
-        "open": 185,
-        "inProgress": 17,
-        "todo": 168,
+        "closed": 148,
+        "open": 181,
+        "inProgress": 15,
+        "todo": 166,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.4376899696048632,
+        "share": 0.44984802431610943,
         "page": "qou-0uga/"
       },
       {
@@ -116869,13 +116869,13 @@
         "status": "todo",
         "epics": 1,
         "total": 64,
-        "closed": 23,
-        "open": 41,
+        "closed": 32,
+        "open": 32,
         "inProgress": 22,
-        "todo": 19,
+        "todo": 10,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.359375,
+        "share": 0.5,
         "page": "qou-htfv/"
       },
       {
@@ -116928,8 +116928,8 @@
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2179,
-    "coveredOpen": 2051,
+    "openTotal": 2165,
+    "coveredOpen": 2037,
     "duplicateIds": 0
   }
 }

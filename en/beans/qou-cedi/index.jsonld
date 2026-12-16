@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-cedi",
   "dcterms:title": "SM gap (row 34): connect euler to the row-34 statement and give the quantum-pressure profile an instance",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:48Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

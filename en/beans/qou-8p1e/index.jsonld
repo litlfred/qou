@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-8p1e",
   "dcterms:title": "qou-8pl1/e: the colour route after the marked-pair exclusion — which premise gets dropped?",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-07T11:05:00Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

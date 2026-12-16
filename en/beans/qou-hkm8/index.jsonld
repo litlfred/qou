@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-hkm8",
   "dcterms:title": "SM gap: electron-vertex tower-stability criterion C2 (g = 2 stable) (N-table F12)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:50Z",
-  "dcterms:modified": "2026-12-13T12:50:00Z",
+  "dcterms:modified": "2026-12-16T13:51:53Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
