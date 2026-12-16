@@ -42,10 +42,10 @@ SEQ = [(_lab, *_nuclide(_lab).zn) for _lab in ("D", "3He", "4He", "6Li", "7Li", 
 
 
 def _sub(q):
-    trp = mp.mpf(tr_m_atom_zn(1, 0, q=q)[0])
-    trn = mp.mpf(tr_m_atom_zn(0, 1, q=q)[0])
+    trp = mp.mpf(tr_m_atom_zn(1, 0, q=q, max_rows=2)[0])
+    trn = mp.mpf(tr_m_atom_zn(0, 1, q=q, max_rows=2)[0])
     def L(Z, N):
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, q=q, max_rows=2)
         return mp.log(mp.mpf(tf) / mp.mpf(ta))
     return trp, trn, {"pp": L(2, 0), "pn": L(1, 1), "nn": L(0, 2)}
 

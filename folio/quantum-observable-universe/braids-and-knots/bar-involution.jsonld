@@ -31,7 +31,7 @@
   "defines": [
     "bar-involution"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.BraidKnot.BarInvolution",
+  "leanRef": "qou:QOU.BraidKnot.BarInvolutionDef.BarInvolution",
   "text": "bar-involution.md",
   "leanSource": "bar-involution.lean",
   "provenance": "authored"

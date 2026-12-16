@@ -1,4 +1,4 @@
-# Per-Wedderburn-block leading-order pattern: dimension-scaled Hopf-Jones absorption
+**Per-Wedderburn-block leading-order pattern: dimension-scaled Hopf-Jones absorption**
 
 Expanding the per-block character closed forms (from [All three $V_\lambda$ per-irrep character difference closed forms with **cyclotomic factor pattern**](#rem:chi-per-irrep-cyclotomic-closed-forms)) around $q = 1$ in $\varepsilon = q - 1$ exposes a structural pattern in the $\varepsilon^1$ leading-order coefficients.
 
@@ -8,7 +8,7 @@ Expanding the per-block character closed forms (from [All three $V_\lambda$ per-
 | $V_{(2,1)}$ | $-\dfrac{(q^4+1)(q^2-1)}{4q^3}$ | $-1$ | Half ($= J_{\text{Hopf}}(q{=}1)/2$) |
 | $V_{(1,1,1)}$ | $-\dfrac{(q^2+1)^2(q^2-1)}{4q^5}$ | $\mathbf{-2}$ | Full ($= J_{\text{Hopf}}(q{=}1)$) |
 
-## Structural interpretation
+**Structural interpretation**
 
 Each block is linear in $\hbar_q = (q-1)/q$ at leading order. Factoring out the common $(q^2-1) = q(q+1)\hbar_q$ gives:
 
@@ -28,7 +28,7 @@ One extracts the leading-order $\varepsilon^1 = 2\hbar_q\big|_{q=1}$ coefficient
 
 The one-dimensional representations ($V_{(3)}$ trivial, $V_{(1,1,1)}$ sign) absorb the full Hopf-Jones value $-2$. The two-dimensional standard representation $V_{(2,1)}$ absorbs half, $-1$. The character-formula scaling by $\dim(V_\lambda)$ accounts for this halving.
 
-## Connection to $c_3 = -2$
+**Connection to $c_3 = -2$**
 
 Both one-dimensional representations absorb $-2$ in full. The two-dimensional representation absorbs $-1$, but carries a character-formula multiplicity $\dim V_{(2,1)} = 2$ in the Wedderburn sum. The dimension-weighted sum reproduces the global $c_3$ before Wenzl-bridge re-weighting via $y_\lambda$:
 
@@ -46,6 +46,6 @@ $$
 
 This provides the Markov-trace leading-order coefficient $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -\tfrac{5}{4}\varepsilon + O(\varepsilon^2)$. At the aether parameter $q_0$, the $y_\lambda$ values constitute $q$-dependent rational functions rather than a probability measure. A direct computation gives $\mathrm{tr}_M(\mathcal{B}_n - \mathcal{B}_p) \approx -0.142$, consistent with the $y_\lambda(q_0) \chi_\lambda(q_0)$ sum.
 
-## Significance
+**Significance**
 
 This per-block absorption pattern establishes the foundation for extending the coefficient sequence beyond $c_3$. Higher precision-ladder coefficients $c_k$ for $k \geq 4$ arise from products of the per-block linear-in-$\hbar_q$ factors, producing $\hbar_q^k$ at order $k$. Each block's contribution carries the leading-order Hopf-Jones absorption, modulated by the block's cyclotomic-factor structure ($\Phi_4^2$ for one-dimensional representations; $\Phi_8$ for two-dimensional representations).

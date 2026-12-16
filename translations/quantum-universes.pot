@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.334Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -26,12 +26,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Introduction"
+msgid "Introduction and rigid monoidal categories"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Preliminary: rigid monoidal categories"
+msgid "The aether parameter"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Closed diagrams, traces and observers"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
@@ -52,4 +57,14 @@ msgstr ""
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
 msgstr ""

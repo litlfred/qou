@@ -32,13 +32,13 @@ from kl_betti_smoothness_pruned import (
     partitions, dim_sn, canonical_Q, syt_shape, inverse_rsk,
 )
 import _path_bridge  # noqa: F401, E402 — flat-namespace bridge
-from _precision import set_compute_dps  # noqa: E402
-from codata_constants import AME_B_HE4_MEV_VALIDATION
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+from codata_constants import AME_B_HE4_MEV_VALIDATION, M_E_MEV
 
-set_compute_dps()
 HERE = Path(__file__).resolve().parent
 N = 12
-m_e = mpf("0.51099895069")
+m_e = M_E_MEV
 AME_HE4 = AME_B_HE4_MEV_VALIDATION
 BETTI_WALL_BUDGET_S = 25.0    # cap the Rust Betti loop; rest fall back to f^λ
 NMAX_BETTI = 1                # only n(λ) ≤ this (instant cells). EMPIRICAL: even
@@ -141,7 +141,8 @@ def main():
         if lam in betti:
             covered_w += w
     B_b = m_e * fabs(sum_b)
-    cov = float(covered_w / total_w * 100) if total_w > 0 else 0.0
+    cov_mp = (covered_w / total_w * 100) if total_w > 0 else mpf(0)
+    cov = float(cov_mp)
 
     print(f"\n[Betti] computed real B_λ for {len(betti)}/77 shapes "
           f"(covering {cov:.1f}% of |Σ_f| weight; rest use f^λ fallback)")
@@ -155,7 +156,7 @@ def main():
     print("\nVERDICT: full A=4 signed sum; compare to deuteron (×2.0, not closing).")
 
     witness = {
-        "engine": "python3/mpmath + pyhecke_native(rust)", "engineVersion": "50dps",
+        "engine": "python3/mpmath + pyhecke_native(rust)", "engineVersion": "85dps",
         "computation": "option-e-a4-full-reconciliation",
         "scriptFile": "option_e_a4_full_reconciliation.py",
         "description": (
@@ -167,17 +168,17 @@ def main():
         ),
         "data": {
             "nucleus": "4He (H_12/S_12)",
-            "sum_f_lambda": str(sum_f),
-            "B_he4_f_lambda_MeV": str(B_f),
-            "B_he4_f_err_pct": float((B_f - AME_HE4) / AME_HE4 * 100),
-            "sum_betti_partial": str(sum_b),
-            "B_he4_betti_partial_MeV": str(B_b),
-            "B_he4_betti_err_pct": float((B_b - AME_HE4) / AME_HE4 * 100),
+            "sum_f_lambda": fmt(sum_f),
+            "B_he4_f_lambda_MeV": fmt(B_f),
+            "B_he4_f_err_pct": fmt((B_f - AME_HE4) / AME_HE4 * 100),
+            "sum_betti_partial": fmt(sum_b),
+            "B_he4_betti_partial_MeV": fmt(B_b),
+            "B_he4_betti_err_pct": fmt((B_b - AME_HE4) / AME_HE4 * 100),
             "betti_shapes_computed": len(betti),
-            "betti_weight_coverage_pct": cov,
+            "betti_weight_coverage_pct": fmt(cov_mp),
             "B_lambda_computed": {",".join(map(str, k)): v for k, v in betti.items()},
-            "AME_he4_MeV": str(AME_HE4),
-            "factor_needed_close": float(AME_HE4 / B_f) if B_f > 0 else None,
+            "AME_he4_MeV": fmt_datum(AME_HE4, 9),
+            "factor_needed_close": fmt(AME_HE4 / B_f) if B_f > 0 else None,
         },
         "assertions": [{"label": "chi 77/77", "passed": len(chi) == 77}],
         "allPassed": len(chi) == 77,
@@ -186,13 +187,12 @@ def main():
     # witness directly, so nothing else records which script made
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     import os as _os  # noqa: E402 -- provenance stamp
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    (HERE / "option-e-a4-full-reconciliation.witness.json").write_text(
-        json.dumps(witness, indent=2, default=str), encoding="utf-8")
+    atomic_write_json(HERE / "option-e-a4-full-reconciliation.witness.json", witness, indent=2)
     print("Witness: option-e-a4-full-reconciliation.witness.json")
 
 

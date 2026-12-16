@@ -57,8 +57,23 @@ msgstr "微分结构：纤维伴随对合"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
-msgstr "以太参数与形变"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr "辫本征值与以太参数"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr "计数环转录与参数唯一性"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr "量子规范群、$q$-步进与例外除子"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
+msgstr "辫结构、Jones–Markov 迹与顶点算子"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -102,8 +117,13 @@ msgstr "变分方程与波前"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
-msgstr "粒子类型与观测"
+msgid "Harmonic particle states and categorical points"
+msgstr "调和粒子态与范畴点"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
+msgstr "观测曲率与观测者余端余极限"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -164,3 +184,36 @@ msgstr "$d_q^2$ 的非零性与 $q$-雅可比子"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "物理阐发"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr "Задачи: 作为 QOU 的 $\\mathrm{SU}(2)$ 与 Bring 曲面"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr "Compléments sur le flot de Reeb: 关于 Reeb 流的补充"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr "Compléments sur l'opérateur de Dirac: 关于 Dirac 算子的补充"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr "Compléments sur les transformations: 关于积分变换的补充"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
+msgstr "Compléments sur le dilogarithme: 关于 q-双对数的补充"
+
+#~ msgctxt "title"
+#~ msgid "Aether parameter and deformation"
+#~ msgstr "以太参数与形变"
+
+#~ msgctxt "title"
+#~ msgid "Particle types and observation"
+#~ msgstr "粒子类型与观测"

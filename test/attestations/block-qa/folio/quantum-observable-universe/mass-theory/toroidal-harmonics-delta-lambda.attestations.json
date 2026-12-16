@@ -226,6 +226,43 @@
         "evidence": "Prose is speakable.",
         "notes": "CONVENTION FLAG for the report, and the dependence IS determinable here. The block writes the Markov parameter as z(q) = sqrt(q)/(1+q), the EXCISED convention C, and its whole bridge turns on the identity w = z^2 = 1/(2(cosh eta + 1)). I verified that identity holds for C to 1e-31 and FAILS for the canonical convention D (z = q^3/(q^2+1)): z_D^2 = 0.3753866 against 1/(2(cosh eta+1)) = 0.2493208, a 51 pct gap. So the toroidal-harmonic change of variables, the JSJ reading, and the c_lambda evaluation all depend on convention C and do not survive a substitution of z_D. SYMBOL COLLISION: 'The Markov parameter recursion c_k' collides with the Q_beta precision-ladder c_k, and c_lambda is a third c in the same block."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "16b40aef1849",
+          "ts": "2509cec373d1",
+          "lean": "343ce402b804",
+          "lean_statement": "6a73cc869086"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:25.694Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "QOU.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_harmonics_delta_lambda proves, for a derivation D with D w = 1, that E = -2w^2 D satisfies E x = 1 at x = 1/(2w)-1 and carries the half-integer toroidal Legendre operator (times 4) to 4w^2(4w-1)f''+16w^2 f'+(4n^2-1)f; plus z_- = 1/(q(q^2+1)), z(1/q) = z_-, z z_- = 1/[2]_q^2 and 1/(2 z z_-) - 1 = (q^2+q^-2)/2 (= cosh 2eta, separate real lemma). Open identifications are not claimed."
+      },
+      {
+        "field_hash": {
+          "md": "16b40aef1849",
+          "ts": "2509cec373d1",
+          "lean": "dbf00ff99376",
+          "lean_statement": "345ead8c1ab6"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T20:10:26.772Z",
+        "reviewed_sha": "010913ccc5ed27f4c9d0a050eb83f04bbff7b8d0",
+        "evidence": "toroidal_harmonics_delta_lambda, over commutative rings with unit hypotheses (no field, no fractions): for D w = 1 and 2w·u = 1, E = -2w²D gives E(u-1) = 1 and 4[(1-x²)E²f - 2xEf] + (4n²-1)f = 4w²(4w-1)D²f + 16w²Df + (4n²-1)f; for q, q²+1 units, z = q³(q²+1)⁻¹: q(q²+1)z₋ = 1, z(q⁻¹) = z₋, (q+q⁻¹)²zz₋ = 1, and 2zz₋(x+1) = 1 implies 2x = q²+q⁻². The cosh 2η reading over ℝ is the separate archimedean step QOU.Transcendental.MassTheory.Backing.ToroidalHarmonicsDeltaLambda.toroidal_coordinate_cosh."
+      }
     ]
   }
 }

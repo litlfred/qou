@@ -202,6 +202,25 @@
         "evidence": "Independent re-derivation of both reduced inequalities and both thresholds at 40 dps.",
         "notes": "MATH FINDING (report, not fixed) - ONE WRONG REDUCTION AND ONE WRONG THRESHOLD, IN AN OTHERWISE EXEMPLARY BLOCK; THE VERDICT SURVIVES AND IMPROVES. The LOWER separation is right: (z-h)(q+q^-1) = q^-2 identically under convention D, so mu_- < z-h reduces to q/(q^2+1) < 1/q^2, i.e. q^3 < q^2 + 1, whose root is 1.465571232 - exactly the block's 1.465571. The UPPER separation is NOT what the block says. Under convention D, z(q+q^-1) = q^2 identically, so z < mu_+ reduces to q^2 < z + q^-1, i.e. q^5 - q^4 + q^3 - q^2 - 1 < 0, with threshold 1.249851589. The block states it is 'equivalent to q^5 < q^2+1 and therefore holds for q < 1.193859'; 1.193859111 is indeed the root of q^5 = q^2+1, but that is a different criterion. They disagree on a real interval: at q = 1.21 and q = 1.24, z < mu_+ is TRUE while q^5 < q^2+1 is FALSE (checked by direct evaluation; at q = 1.26 both are false). CONSEQUENCES: the margin quoted as '7.56% on the tighter of the two' is computed against the wrong threshold - it is 7.557% against 1.193859 but 12.601% against the true 1.249852; and 'moving q upward past 1.193859 closes the upper separation' names a q at which the separation in fact still holds. WHAT DOES NOT CHANGE: both separations still hold comfortably at q_0, the upper is still the tighter of the two, and the corrected margin is LARGER, so the block's conclusion is strengthened rather than weakened. Only the reduced polynomial, the threshold 1.193859 -> 1.249852, and the margin 7.56% -> 12.60% need correcting. ONE STRUCTURAL OBSERVATION, offered as a possible simplification: mu_- + mu_+ = 1 exactly (both reduce over the common denominator q + q^-1 to numerators q - z and z + q^-1, which sum to q + q^-1), verified to 40 dps. The block never says this, and it makes the two separations manifestly a single statement about where the band sits in [0,1]."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "3729f431c8f9",
+          "ts": "07701ff79044",
+          "lean": "309ae81bccf7",
+          "lean_statement": "49e5c2023b19"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b1",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:15.777Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "evidence": "lean/QOU/Nuclear/GramSignature.lean:696 band_strictly_between takes exactly the two reduced inequalities and d in [-h,0] and concludes mu_- < z+d < mu_+ over an ordered field, for general z (statement's z=q^3/(q^2+1) is a special case); proof's floor/ceiling steps match. Findings: the q-polynomial reductions (q^3<q^2+1, q^5-q^4+q^3-q^2-1<0) in the proof are unformalised; the statement prose cites the empirical B_AME(2H) point (.md:40) - measured values should not sit in a proposition."
+      }
     ]
   }
 }

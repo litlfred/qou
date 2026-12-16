@@ -152,6 +152,21 @@
         "notes": "Lean proof contains compilation errors.",
         "evidence": "folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1 — folio/quantum-observable-universe/mass-theory/frobenius-codim-universal.lean:1:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/RepresentationTheory/FDRep.olean' of module Mathlib.RepresentationTheory.FDRep does not exist",
         "severity": "minor"
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "3a05ef689aa7",
+          "lean": "801f2361f332"
+        },
+        "result": "n/a",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/reaudit-da-compile-claims"
+        },
+        "reviewed_at": "2026-11-28T15:20:45.309243+00:00",
+        "reviewed_sha": "e8c9a97154c2256e71fa925f668e7aa5b99d5c17",
+        "notes": "Invalidated: the prior 'fail' verdict is grounded on 'frobenius-codim-universal.lean fails to compile', and it does. Compiled lean-direct against a built import cone: exit 0. "
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -257,6 +272,24 @@
         "reviewed_sha": "d788dd98ba93ce6ab8553a903510dece6ef922e1",
         "severity": "minor",
         "evidence": "Re-review 2026-11-21 on PR #8945 head d788dd98 (a new authorNotes entry in the .ts invalidated the prior entry; md, lean and lean.ref unchanged). The statement-vs-Lean finding carries over unchanged: lean.ref QOU.BraidKnot.frobenius_codim_universal is the scalar identity sum (1/(d_q tau_p)) tau_p = sum 1/d_q over a generic R, which states neither centrality nor the convention-D scope; CoCasimirSurviving.tr_coCasimirSurv_of_forall_ne_zero and CoCasimirHecke.tr_cHecke match the md better (retarget suggested, not done). The new authorNote was checked against the tree: every Lean name it cites exists with the stated content (CoCasimirDimQTraces.qFact_mul_symTrace_primIdem_eq_dimQ and quantumDim_primIdem_twoRow, CoCasimirTau0NotDescend.symTrace_not_descend with hn : 2 <= n i.e. n+1 >= 3, CoCasimirMarkovDescentForcesZD.markov_descends_iff_zD stated on H_3 only, cHecke built from wD = ocneanuWeight at z_D). It keeps the Markov-only scope of #8935 ('A non-Markov trace of the surviving-block algebra can still carry hook weights'), so it does not repeat the 'any trace on the surviving blocks' overclaim. Two normalisations are elided in the note, not in the Lean: the hook dim_q equals the tau_0 weight up to q^{-kappa} AND the factor [n+1]_q! (the Lean states [n+1]_q! * tau_0(e) = q^{-kappa} * dimQ), and the two-row Markov weight is [m-k+1]_q only after multiplying by [2]_q^{n+1}. The sl2-minus-production values quoted (-1.757 ... +0.007, A = 1..8) reproduce on a re-run of computations/term4_two_arm_dimq_probe.py. No ruling conflicts; convention D throughout."
+      },
+      {
+        "field_hash": {
+          "md": "b4c39214568c",
+          "ts": "88565009746a",
+          "lean": "406982342e70",
+          "lean_statement": "95e2b4fe2ab8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-b2-indep-review-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T01:16:39.618Z",
+        "reviewed_sha": "9806a6c5c4a13af76b6c01acbf53655c8cf989b3",
+        "evidence": "frobenius_codim_central_trace: for central p_lam in an R-algebra A, R-linear tau, c_lam inverse to d_lam*tau(p_lam) and u_lam inverse to d_lam, sum c_lam p_lam is in the centre and tau of it equals sum u_lam; compiles, axioms propext/Quot.sound",
+        "notes": "Fraction-free restatement is equivalent under the hypothesis tau(p_lam) != 0 (and dim_q invertible); narrative is the same linearity argument."
       }
     ],
     "proof-rater-strategy-clarity": [

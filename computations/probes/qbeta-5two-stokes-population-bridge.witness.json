@@ -1,13 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-03T23:21:15.932155+00:00",
-  "commitSha": "2cd62ed2eb1567d5a412fe894fa96dc444dff66d",
+  "computedAt": "2026-12-16T02:36:23.724450+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "sigma3_series_real",
-      "computed": 0.0,
-      "expected": 0.0,
+      "computed": "0.0",
+      "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
       "source": "the real-saddle φ_σ3 series is real at ±x₀"
@@ -32,23 +32,24 @@
   "durationMs": 0,
   "computation": "qbeta-5two-stokes-population-bridge",
   "scriptFile": "qbeta_5two_stokes_population_bridge_probe.py",
-  "scriptHash": "b7b7c970455e",
-  "scriptCommitSha": "c9c12648e419c9d4b2e75b4a6fbce9cb0471dda0",
+  "scriptHash": "301f8fa1c218",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "5df83fbc24b06f8a"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -110,6 +111,14 @@
     },
     "verdict": "NO parameter-free assembly matches at 1e-6 (all near-misses recorded). The derived content stands: the σ-pair population is FORCED ZERO on the real-q ray (T1) — O_φ and D_odd are NOT directly bridged by a small-integer σ₃ assembly in the pre-registered family; the bridge needs the trivial-sector/block-level pairing (GK bilinear structure), named as the wall. auditOnly.",
     "upstream_witness_hashes": [
+      {
+        "path": "qbeta-5two-odd-two-route-confrontation.witness.json",
+        "sha256": "8a2acbbb6bca1dfa8dd3e6c0359b0a6068b5e088f301f45b64c0f718709402ce",
+        "size_bytes": 5594,
+        "commitSha": "f827bd67d6ef392f264c6d201ecfe7ef72aa0b2e",
+        "scriptCommitSha": "820230f04daccea1088cfaf5025bd624ec287a6c",
+        "computedAt": "2026-08-29T11:28:27.061629+00:00"
+      },
       {
         "path": "qbeta-5two-phi-series-engine.witness.json",
         "sha256": "f4531337dafa8574bab3dac83440a1a11433a3b1ea5c8b09c662239aff2b67d2",

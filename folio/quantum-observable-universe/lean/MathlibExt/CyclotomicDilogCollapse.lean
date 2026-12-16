@@ -27,6 +27,68 @@ namespace CyclotomicDilogCollapse
 
 open Polynomial Finset
 
+/-- Constructive cyclotomic factorisation over any integral domain (`0` `DecidableEq R`):
+`X ^ N - 1 = ∏ k ∈ range N, (X - C (ζ ^ k))` for a primitive `N`-th root of unity `ζ` (`0 < N`). -/
+private lemma X_pow_sub_one_eq_prod_range {R : Type*} [CommRing R] [IsDomain R] {N : ℕ}
+    (hN : 0 < N) {ζ : R} (hζ : IsPrimitiveRoot ζ N) :
+    (X ^ N - 1 : R[X]) = ∏ k ∈ Finset.range N, (X - C (ζ ^ k)) := by
+  set P : R[X] := X ^ N - 1
+  set Q : R[X] := ∏ i ∈ Finset.range N, (X - C (ζ ^ i))
+  have hdvd : ∀ k ≤ N, (∏ i ∈ Finset.range k, (X - C (ζ ^ i))) ∣ (P - Q) := by
+    intro k
+    induction k with
+    | zero =>
+      intro _
+      rw [Finset.prod_range_zero]
+      exact one_dvd _
+    | succ k ih =>
+      intro hk1
+      have hk : k < N := Nat.lt_of_succ_le hk1
+      obtain ⟨H, hH⟩ := ih (Nat.le_of_succ_le hk1)
+      have hP0 : eval (ζ ^ k) P = 0 := by
+        simp only [P, eval_sub, eval_pow, eval_X, eval_one]
+        rw [← pow_mul, mul_comm k N, pow_mul, hζ.pow_eq_one, one_pow, sub_self]
+      have hQ0 : eval (ζ ^ k) Q = 0 := by
+        rw [eval_prod]
+        exact Finset.prod_eq_zero (Finset.mem_range.mpr hk) (by simp)
+      have hGH0 : eval (ζ ^ k) (∏ i ∈ Finset.range k, (X - C (ζ ^ i))) * eval (ζ ^ k) H = 0 := by
+        have h0 : eval (ζ ^ k) (P - Q) = 0 := by rw [eval_sub, hP0, hQ0, sub_self]
+        rwa [hH, eval_mul] at h0
+      have hGne : eval (ζ ^ k) (∏ i ∈ Finset.range k, (X - C (ζ ^ i))) ≠ 0 := by
+        rw [eval_prod]
+        refine Finset.prod_ne_zero_iff.mpr fun i hi => ?_
+        simp only [eval_sub, eval_X, eval_C]
+        refine sub_ne_zero.mpr fun heq => ?_
+        have hik : i < k := Finset.mem_range.mp hi
+        exact (Nat.ne_of_lt hik) (hζ.pow_inj (lt_trans hik hk) hk heq.symm)
+      have hHroot : IsRoot H (ζ ^ k) := (mul_eq_zero.mp hGH0).resolve_left hGne
+      obtain ⟨H', rfl⟩ := dvd_iff_isRoot.mpr hHroot
+      refine ⟨H', ?_⟩
+      rw [hH, Finset.prod_range_succ, mul_assoc]
+  have hPm : P.Monic := by
+    simpa only [P, C_1] using monic_X_pow_sub_C (1 : R) hN.ne'
+  have hPdeg : P.natDegree = N := by
+    simpa only [P, C_1] using natDegree_X_pow_sub_C (n := N) (r := (1 : R))
+  have hQm : Q.Monic := monic_prod_of_monic _ _ fun i _ => monic_X_sub_C _
+  have hQdeg : Q.natDegree = N := by
+    rw [natDegree_prod_of_monic _ _ fun i _ => monic_X_sub_C _]
+    simp only [natDegree_X_sub_C, Finset.sum_const, Finset.card_range, smul_eq_mul, mul_one]
+  suffices hsub : P - Q = 0 from sub_eq_zero.mp hsub
+  by_contra hne
+  have hge : N ≤ (P - Q).natDegree := by
+    rw [← hQdeg]
+    exact natDegree_le_of_dvd (hdvd N le_rfl) hne
+  have hcoeff : ∀ m, N ≤ m → (P - Q).coeff m = 0 := by
+    intro m hm
+    rw [coeff_sub]
+    rcases eq_or_lt_of_le hm with rfl | hlt
+    · have hcP : P.coeff N = 1 := by rw [← hPdeg, ← leadingCoeff]; exact hPm
+      have hcQ : Q.coeff N = 1 := by rw [← hQdeg, ← leadingCoeff]; exact hQm
+      rw [hcP, hcQ, sub_self]
+    · rw [coeff_eq_zero_of_natDegree_lt (hPdeg ▸ hlt),
+        coeff_eq_zero_of_natDegree_lt (hQdeg ▸ hlt), sub_self]
+  exact leadingCoeff_ne_zero.mpr hne (hcoeff _ hge)
+
 /-- **Cyclotomic collapse.** Over a field `K`, if `ζ` is a primitive `N`-th
 root of unity (`N > 0`), then for every `x : K`,
 `∏_{k=0}^{N-1} (1 - x·ζ^k) = 1 - x^N`.
@@ -37,25 +99,10 @@ theorem cyclotomic_collapse
     {K : Type*} [Field K] {ζ : K} {N : ℕ} (hN : 0 < N)
     (hζ : IsPrimitiveRoot ζ N) (x : K) :
     ∏ k ∈ Finset.range N, (1 - x * ζ ^ k) = 1 - x ^ N := by
-  classical
-  -- The map `k ↦ ζ^k` sends `range N` bijectively onto the N-th roots of unity.
-  have hInjOn : Set.InjOn (fun i => ζ ^ i) (Finset.range N : Finset ℕ) := by
-    intro i hi j hj h
-    exact hζ.pow_inj (by simpa using hi) (by simpa using hj) h
-  have himg : (Finset.range N).image (fun i => ζ ^ i) = nthRootsFinset N (1 : K) := by
-    apply Finset.eq_of_subset_of_card_le
-    · intro y hy
-      simp only [Finset.mem_image, Finset.mem_range] at hy
-      obtain ⟨i, _, rfl⟩ := hy
-      rw [mem_nthRootsFinset hN]
-      rw [← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow]
-    · rw [hζ.card_nthRootsFinset, Finset.card_image_of_injOn hInjOn, Finset.card_range]
   -- Cyclotomic factorisation, evaluated at `x⁻¹`.
-  have hpoly := X_pow_sub_one_eq_prod hN hζ
+  have hpoly := X_pow_sub_one_eq_prod_range hN hζ
   have heval := congrArg (Polynomial.eval x⁻¹) hpoly
   simp only [eval_sub, eval_pow, eval_X, eval_one, eval_prod, eval_C] at heval
-  -- Reindex the root product `∏ ω` as `∏ k∈range N` via the bijection.
-  rw [← himg, Finset.prod_image hInjOn] at heval
   -- Now `heval : x⁻¹ ^ N - 1 = ∏ k ∈ range N, (x⁻¹ - ζ ^ k)`.
   by_cases hx : x = 0
   · subst hx

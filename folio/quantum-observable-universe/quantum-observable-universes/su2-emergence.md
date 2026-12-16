@@ -1,10 +1,10 @@
-**Theorem (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality)).** The rank conclusion $N = 2$ below rests on the classical count of the antisymmetric channel; the subgroup conclusion does not.
+**Theorem (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)).** The rank conclusion $N = 2$ below rests on the classical count of the antisymmetric channel; the subgroup conclusion does not.
 
 Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}, and let $V$ denote the :refterm[fundamental object]{#fundamental-object} of its fibre, of dimension $N$. Suppose
 
 1. **(volume)** the volume form is non-degenerate in the strong sense $\Lambda^2 V \cong \mathbb{1}$, equivalently $\dim \Lambda^2 V = 1$;
 2. **(realisation)** the gauge group $G = \mathrm{Aut}^{\otimes}(\tau)$ acts on $\tau(V) \cong \mathbb{C}^N$ by matrices, each preserving the volume form ($\det g = 1$) and the Frobenius dagger ($g\,g^{\dagger} = 1$); and
-3. **(rank naturality)** the ranks $s$ and $r$ of the symmetric and antisymmetric channels of the braiding on $\tau(V) \otimes \tau(V)$, where $r = \dim \Lambda^2 V$, are those of the flip on $\mathbb{C}^N$: $s + r = N^2$ and $s - r = N$. This is the hypothesis carried by [`conj:fibre-rank-naturality`](#conj:fibre-rank-naturality).
+3. **(rank naturality)** the ranks $s$ and $r$ of the symmetric and antisymmetric channels of the braiding on $\tau(V) \otimes \tau(V)$, where $r = \dim \Lambda^2 V$, are those of the flip on $\mathbb{C}^N$: $s + r = N^2$ and $s - r = N$. This is the hypothesis carried by [the rank-naturality conjecture](#conj:fibre-rank-naturality).
 
 Then
 

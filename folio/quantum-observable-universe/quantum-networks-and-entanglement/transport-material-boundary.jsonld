@@ -12,7 +12,7 @@
   ],
   "label": "rem:transport-material-boundary",
   "kind": "remark",
-  "title": "Where transport stops being universal",
+  "title": "The boundary of universal transport",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-incoherent-transmission-composition",
     "papers/quantum-observable-universe/blocks/rem-incoherent-transmission-premise"

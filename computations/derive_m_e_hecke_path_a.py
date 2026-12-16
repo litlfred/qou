@@ -198,10 +198,10 @@ def main() -> int:
 
     # Migrated to WitnessBuilder.wrap_legacy (#637 deferred Tier-2,
     # adopted in PR #639) — adds scriptHash + staleness metadata.
-    saved = WitnessBuilder.wrap_legacy(
+    saved = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "electron-m_e-derivation", out,
         script_path=__file__, engine="mpmath",
-    ).save()
+    ))
     print(f"\n  Wrote {saved.name}")
     return 0
 
@@ -215,6 +215,27 @@ def m_e_hecke_path_a_cat_units_at_q0() -> mp.mpf:
 def m_e_hecke_path_a_MeV_at_q0() -> mp.mpf:
     """Returns m_e_Hecke in MeV (T1+T4 partial Path A). No fitting."""
     return mp.mpf(derive_m_e_hecke()["m_e_hecke_partial"]["MeV"])
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

@@ -47,7 +47,7 @@
     "groupCell": "",
     "group": "Retired",
     "idCell": ":defterm[N15]{#named-choice-n15}",
-    "statementCell": "Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square $S^3_q$ average $2/([2]_q\\sqrt{2})$, uniquely fixing the electroweak dressing factor $[2]_q/2$ on the [electroweak triplet](#conj:electroweak-higgs-torus-link-triplet).",
+    "statementCell": "Derived: the Peter–Weyl Haar functional on $\\mathcal O_q(\\mathrm{SU}(2))$ has squared fundamental matrix-element norm $h(|u_{ij}|^2) = [2]_q/(2[2]_{q^2})$ and root-mean-square $S^3_q$ average $2/([2]_q\\sqrt{2})$, uniquely fixing the electroweak dressing factor $[2]_q/2$ on the [electroweak triplet](#ident:electroweak-higgs-torus-link-triplet).",
     "restsOnCell": ":refterm[N12]{#named-choice-n12}, :refterm[N46]{#named-choice-n46}",
     "ids": [
       "N15"

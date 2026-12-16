@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse-general",
-    "path": "folio/quantum-observable-universe/mass-theory/t-beta-markov-frobenius-collapse-general"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-general",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-general"
   },
   "criteria": {
     "milnor-amalgamated-flow": [
@@ -72,6 +72,24 @@
         "reviewed_sha": "677b0a1284456bd582792110bdc22f48ab47322d",
         "severity": "major",
         "evidence": "Re-read 2026-11-17. markov_frobenius_min_norm_lift returns ctx.holds, which is the inequality itself, so the Lean is self-assuming. The md claim is true and short: tau((X-S)^2) = tau(X^2) - 2S^2 + S^2 >= 0. The equality case under non-degeneracy is not encoded. Fix: prove it from the PSD hypothesis instead of assuming it."
+      },
+      {
+        "field_hash": {
+          "md": "c75b9b04e195",
+          "ts": "54fc6e9c0a34",
+          "lean": "085133a8f6c5",
+          "lean_statement": "2763a1f3219d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:39:24.531Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "Sibling theorem t_beta_markov_frobenius_collapse_general proves S^2 <= tau(X X^dagger) under tau(X)=S and positivity of the twisted form, and, given non-degeneracy, equality iff X = S.1, for a normalized cyclic trace on a unital algebra over an ordered field and an R-linear anti-multiplicative dagger with 1^dagger=1, tau o dagger = tau."
       }
     ],
     "proof-statement-integrity": [

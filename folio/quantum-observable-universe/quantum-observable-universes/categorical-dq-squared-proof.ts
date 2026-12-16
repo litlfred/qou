@@ -43,6 +43,7 @@ export default proof({
         "cleared the marker without removing the inverse.",
       see: "folio/quantum-observable-universe/lean/QOU/CategoricalDqSquared.lean",
     },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"Expressing that component through the Lie derivative along $\\xi$, and combining the two surviving terms into a single curvature term, are the subjects of the [horizontal-form conjecture](#conj:categorical-dq-squared-horizontal) and the [curvature conjecture](#conj:categorical-dq-squared-curvature).\" (forward links; both conjectures, next in reading order, link back to prop:categorical-dq-squared.)" },
   ],
   label: "prf:categorical-dq-squared",
   title: "Proof of The square of $d_q$ and its vanishing cases",
