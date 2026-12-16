@@ -37,7 +37,6 @@ theorem aeval_sub_eq_zero_of_commute {ι : Type*} [Fintype ι] (a : ι → K) (x
     (hxy : Commute x y) (hx : aeval x (∏ i, (X - C (a i))) = 0)
     (hy : aeval y (∏ i, (X - C (a i))) = 0) :
     aeval (x - y) (∏ j, ∏ i, (X - C (a i - a j))) = 0 := by
-  classical
   let s : Set E := {x, y}
   have hs : ∀ u ∈ s, ∀ v ∈ s, u * v = v * u := by
     intro u hu v hv
@@ -58,9 +57,8 @@ theorem aeval_sub_eq_zero_of_commute {ι : Type*} [Fintype ι] (a : ι → K) (x
   have hY' : aeval Y' p = 0 := Subtype.ext (by rw [aeval_subalgebra_coe]; exact hy)
   set P := p.map (algebraMap K (Algebra.adjoin K s))
   have hPX : P.eval X' = 0 := by rw [← ev]; exact hX'
-  -- for each `j`, `P(X' − Y' + a_j) = (Y' − a_j) * g_j`
-  have key : ∀ j, ∃ g : Algebra.adjoin K s,
-      P.eval (X' - Y' + algebraMap K _ (a j)) = (Y' - algebraMap K _ (a j)) * g := by
+  -- for each `j`, `(Y' − a_j)` divides `P(X' − Y' + a_j)`
+  have key : ∀ j, (Y' - algebraMap K _ (a j)) ∣ P.eval (X' - Y' + algebraMap K _ (a j)) := by
     intro j
     obtain ⟨g, hg⟩ := sub_dvd_eval_sub X' (X' - Y' + algebraMap K _ (a j)) P
     refine ⟨-g, ?_⟩
@@ -69,7 +67,15 @@ theorem aeval_sub_eq_zero_of_commute {ι : Type*} [Fintype ι] (a : ι → K) (x
       rw [hg]; congr 1; abel
     rw [hPX, zero_sub] at this
     rw [mul_neg, ← this, neg_neg]
-  choose g hg using key
+  have hdvd_prod : ∀ u : Finset ι,
+      (∏ j ∈ u, (Y' - algebraMap K _ (a j))) ∣
+        (∏ j ∈ u, P.eval (X' - Y' + algebraMap K _ (a j))) := by
+    intro u
+    induction u using Finset.cons_induction with
+    | empty => simp
+    | cons j u hj ih =>
+      rw [Finset.prod_cons, Finset.prod_cons]
+      exact mul_dvd_mul (key j) ih
   have hprod : eval (X' - Y') ((∏ j, ∏ i, (X - C (a i - a j)) : K[X]).map
       (algebraMap K (Algebra.adjoin K s))) = ∏ j, P.eval (X' - Y' + algebraMap K _ (a j)) := by
     simp only [P, p, Polynomial.map_prod, eval_prod, Polynomial.map_sub, map_X, map_C, eval_sub,
@@ -78,8 +84,11 @@ theorem aeval_sub_eq_zero_of_commute {ι : Type*} [Fintype ι] (a : ι → K) (x
   have hY'' : ∏ j, (Y' - algebraMap K _ (a j)) = 0 := by
     rw [← hY', ev]
     simp [p, Polynomial.map_prod, eval_prod]
+  have hP0 : ∏ j, P.eval (X' - Y' + algebraMap K _ (a j)) = 0 := by
+    have hd := hdvd_prod Finset.univ
+    rwa [hY'', zero_dvd_iff] at hd
   have : aeval (X' - Y') (∏ j, ∏ i, (X - C (a i - a j))) = 0 := by
-    rw [ev, hprod, Finset.prod_congr rfl fun j _ => hg j, Finset.prod_mul_distrib, hY'', zero_mul]
+    rw [ev, hprod, hP0]
   have h2 := congrArg Subtype.val this
   rw [aeval_subalgebra_coe] at h2
   exact h2
