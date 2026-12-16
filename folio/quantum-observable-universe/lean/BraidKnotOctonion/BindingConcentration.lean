@@ -87,7 +87,6 @@ theorem lp_binding_sparse (n : ℕ) (y_chi : Fin n → ℝ) (target : ℝ)
       (∃ i₀ : Fin n, ∀ i, i ≠ i₀ → Δ i = 0) ∧
       (∀ Δ' : Fin n → ℝ, (∑ i, y_chi i * Δ' i = target) →
         (∑ i, cost i * |Δ i|) ≤ ∑ i, cost i * |Δ' i|) := by
-  classical
   -- The support set `S = {i : y_chi i ≠ 0}` is nonempty by feasibility.
   set S : Finset (Fin n) := Finset.univ.filter (fun i => y_chi i ≠ 0) with hS
   have hSne : S.Nonempty := by
