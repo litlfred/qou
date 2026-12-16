@@ -25,6 +25,7 @@
     "categorical"
   ],
   "defines": [
+    "neutron",
     "categorical-neutron"
   ],
   "leanRef": "qou:QOU.StandardModel.Particles.neutronContent",
