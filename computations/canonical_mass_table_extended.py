@@ -35,6 +35,13 @@ The witness output filename is fixed by WitnessBuilder
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -363,7 +370,7 @@ def compute_tr_m_canonical(
     t0 = time.time()
     result = subprocess.run(
         [str(bin_path), "--dps", str(rust_dps)],
-        input=json.dumps(spec), capture_output=True, text=True,
+        input=json.dumps(spec, default=_mpf_strict_json_default), capture_output=True, text=True,
         timeout=timeout_sec,
     )
     wall = time.time() - t0

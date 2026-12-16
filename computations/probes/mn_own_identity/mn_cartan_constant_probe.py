@@ -10,6 +10,13 @@ CODATA and literature values appear in comparison fields only.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -110,12 +117,12 @@ for pin, qq in (("muon", q_mu), ("proton", q_p)):
 ok = all(cc for _, cc in checks)
 for nm, cc in checks:
     print(("PASS " if cc else "FAIL ") + nm)
-print(json.dumps(rows, indent=1, ensure_ascii=False))
+print(json.dumps(rows, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
 out = {"probe": "mn_cartan_constant_probe", "preregistration": "PREREGISTRATION-cartan-constant.md",
        "checks": {n: cc for n, cc in checks}, "all_pass": ok,
        "split_law": "m_n - m_p = -s (q - 1/q) * (sum of Cartan-weighted coefficients)",
        "K1_exact": str(K1), "K2_exact": str(K2),
        "values": rows, "literature_n_minus_p_MeV": LIT,
        "note": "CODATA and literature in comparison fields only; m_mu/m_e (CAL-2) fixes the muon pin."}
-(HERE / "mn_cartan_constant_probe.out.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+atomic_write_json(HERE / "mn_cartan_constant_probe.out.json", out, indent=1, ensure_ascii=False)
 sys.exit(0 if ok else 1)

@@ -30,7 +30,7 @@ for _rel in (
         sys.path.insert(0, _p)
 
 from _precision import set_compute_dps  # noqa: E402
-from qou_substrate.witness import atomic_write_json  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 
 set_compute_dps(85)
 NUC = COMP / "nuclear"
@@ -287,4 +287,4 @@ def _to_json_ready(obj, digits=85):
 
 
 atomic_write_json(HERE / f"score-{arm}.json", _to_json_ready(out, 85))
-print(json.dumps(_to_json_ready({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, 10)))
+print(json.dumps(_to_json_ready({k: v for k, v in out.items() if k != "B_model_MeV_by_Z_N"}, 10), default=_mpf_strict_json_default))

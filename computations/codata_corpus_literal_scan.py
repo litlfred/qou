@@ -49,6 +49,13 @@ Run:  python3 -u computations/codata_corpus_literal_scan.py
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import re
@@ -928,7 +935,7 @@ def main() -> int:
             # cannot import it must still produce its witness rather than
             # crash -- the gate itself runs with --no-witness and is unaffected
             # either way.
-            out.write_text(json.dumps(payload, indent=1) + "\n")
+            atomic_write_json(out, payload, indent=1, ensure_ascii=True)
             print("  (qou_substrate unavailable — wrote without provenance)")
         print(f"wrote {out.relative_to(REPO)}")
 
