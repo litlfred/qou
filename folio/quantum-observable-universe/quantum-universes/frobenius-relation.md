@@ -14,7 +14,7 @@ Let $(\mathbf{C}, A, \tau)$ be a [quantum universe](#def:quantum-universe). Let 
   & A \otimes A
 \end{tikzcd}
 \\[-0.5em]
-\text{\small Frobenius relation: } (\mu \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \Delta_\mu) = \Delta_\mu \circ \mu
+\text{Frobenius relation: } (\mu \otimes \mathrm{id}) \circ (\mathrm{id} \otimes \Delta_\mu) = \Delta_\mu \circ \mu
 \end{gathered}
 \end{equation}
 ```

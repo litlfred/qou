@@ -85,43 +85,51 @@ sys.path.insert(0, str(HERE))
 
 from pyhecke_jones_markov_atlas import (  # noqa: E402
     solve_jones_markov_h_n,
+    tr_M_via_atlas,
     cycle_type_braid,
     partitions_of_descending,
+    Q0_STR,
+    DPS,
 )
 
-Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
-# This producer never raised working precision, so every mpmath value in
-# it was built at mpmath's default 15 dps and the numbers it emits are
-# HONESTLY float64 — no fake precision to detect, no constant built too
-# early, so the padding / raw-float64 / import-time gates all pass it.
-# Gate: never_raises_dps_audit.py (bean qou-j6gb). Idempotent.
 set_compute_dps()
 
-Q0_F64 = float(mp.mpf(json.load(Q_PIN.open())["derived_50_digit"]["q"]))
+# Exact-arithmetic port (issue #14781). q0 is the proton pin (owner ruling
+# 2026-11-28) through q_parameter, via the atlas module; QOU_Q0_ANCHOR=muon
+# switches it. Every value below is an mpf from the closed-form weights and
+# the MPFR character kernel; matrices are dtype=object arrays of mpf. A
+# float64 q is refused by the atlas (`_q_string`).
 
 
-def trace_weights_n(n: int, q: float = Q0_F64) -> list[float]:
+def _obj_zeros(P: int) -> np.ndarray:
+    G = np.empty((P, P), dtype=object)
+    G[:, :] = mp.mpf(0)
+    return G
+
+
+def _rank(G: np.ndarray) -> int:
+    """Numerical rank at working precision (singular values > 10^-(DPS-10))."""
+    S = mp.svd_r(mp.matrix(G.tolist()), compute_uv=False)
+    tol = mp.mpf(10) ** (-(DPS - 10)) * max(max(S), 1)
+    return sum(1 for x in S if x > tol)
+
+
+def trace_weights_n(n: int, q=None) -> list:
     """Jones-Markov weights y_λ on H_n(q), one per partition λ ⊢ n.
 
     n-generic replacement for `pyhecke_native.trace_weights(q)` (which
-    is length-6 hardcoded for H_3 only).
+    is length-6 hardcoded for H_3 only). Closed form (Wenzl, convention D)
+    at the compute precision, via `solve_jones_markov_h_n`; the float64
+    Rust `pn.trace_weights_n` is no longer used.
 
-    Now delegates to the Rust upstream `pn.trace_weights_n(n, q)`
-    landed in pyhecke-native 0.9.0+ (2026-05-25). Falls back to the
-    Python atlas if the Rust function is unavailable.
-
-    Returns y_λ in the order produced by `partitions_of_descending(n)`.
-    Satisfies the Markov normalization: Σ_λ y_λ · dim_λ = 1 exactly.
+    Returns y_λ (mpf) in the order produced by `partitions_of_descending(n)`.
+    Satisfies the Markov normalization: Σ_λ y_λ · dim_λ = 1.
     """
-    if hasattr(pn, "trace_weights_n"):
-        return pn.trace_weights_n(n, q)
-    # Python fallback (cycle-type Schur orthogonality LP)
-    atlas = solve_jones_markov_h_n(n, q=q)
-    return atlas["y_lambda"]
+    return solve_jones_markov_h_n(n, q=q)["y_lambda"]
 
 
-def gram_matrix_n(n: int, q: float = Q0_F64, basis: str = "partition") -> np.ndarray:
-    """Gram matrix on H_n(q).
+def gram_matrix_n(n: int, q=None, basis: str = "partition") -> np.ndarray:
+    """Gram matrix on H_n(q), as a dtype=object array of mpf.
 
     n-generic replacement for `pyhecke_native.gram_matrix(q)` (which is
     6×6 hardcoded for H_3 only).
@@ -144,7 +152,7 @@ def gram_matrix_n(n: int, q: float = Q0_F64, basis: str = "partition") -> np.nda
         atlas = solve_jones_markov_h_n(n, q=q)
         y = atlas["y_lambda"]
         dims = atlas["dims_classical"]
-        G = np.zeros((P, P), dtype=np.float64)
+        G = _obj_zeros(P)
         for i in range(P):
             G[i, i] = y[i] * dims[i]
         return G
@@ -152,23 +160,18 @@ def gram_matrix_n(n: int, q: float = Q0_F64, basis: str = "partition") -> np.nda
     elif basis == "cycle_type":
         # G[i, j] = tr_M(rep_i · rep_j) via Markov pairing
         atlas = solve_jones_markov_h_n(n, q=q)
-        y = atlas["y_lambda"]
         rep_words = [cycle_type_braid(sh) for sh in shapes]
-        # Compute composite words rep_i ⊕ rep_j (concatenation) and apply atlas
-        # tr_M(w_i · w_j) = Σ_λ y_λ · χ_λ(w_i · w_j)
-        G = np.zeros((P, P), dtype=np.float64)
+        G = _obj_zeros(P)
         for i in range(P):
             for j in range(P):
-                composite = rep_words[i] + rep_words[j]
-                chi_vals = pn.chi_lambdas_braid(shapes, composite, q)
-                G[i, j] = sum(y[k] * chi_vals[k] for k in range(P))
+                G[i, j] = tr_M_via_atlas(atlas, rep_words[i] + rep_words[j])
         return G
 
     else:
         raise ValueError(f"basis must be 'partition' or 'cycle_type', got {basis!r}")
 
 
-def gram_inverse_n(n: int, q: float = Q0_F64, basis: str = "partition") -> np.ndarray:
+def gram_inverse_n(n: int, q=None, basis: str = "partition") -> np.ndarray:
     """Gram inverse on H_n(q) — REFUSES under convention D, where G is singular.
 
     🛑 This is the general-n successor to `pyhecke.gram.gram_inverse`, which was
@@ -198,37 +201,39 @@ def gram_inverse_n(n: int, q: float = Q0_F64, basis: str = "partition") -> np.nd
     is tracked under `qou-8iru`; this function does not do it.
     """
     G = gram_matrix_n(n, q, basis=basis)
-    rank = int(np.linalg.matrix_rank(G))
+    rank = _rank(G)
     if rank < G.shape[0]:
         raise NotImplementedError(
             f"gram_inverse_n(n={n}): the convention-D Markov-Gram form is "
             f"SINGULAR — rank {rank} of {G.shape[0]} (corank "
-            f"{G.shape[0] - rank}), cond {np.linalg.cond(G):.2e}. numpy would "
+            f"{G.shape[0] - rank}). numpy would "
             f"return entries of order 1e16 WITHOUT raising, and ||G.G^-1 - I|| "
             f"rounds to ~0, so the residual check does not catch it. The "
             f"inverse exists on the TL_n quotient (bean qou-8iru); use that, or "
             f"a rank-guarded pseudo-inverse if a least-squares solution is what "
             f"you actually want."
         )
-    return np.linalg.inv(G)
+    Gi = mp.inverse(mp.matrix(G.tolist()))
+    out = np.empty(G.shape, dtype=object)
+    for i in range(G.shape[0]):
+        for j in range(G.shape[1]):
+            out[i, j] = Gi[i, j]
+    return out
 
 
 def markov_pairing_n(
     n: int,
     word_a: list[tuple[int, int]],
     word_b: list[tuple[int, int]],
-    q: float = Q0_F64,
-) -> float:
+    q=None,
+) -> mp.mpf:
     """⟨word_a | word_b⟩_M = tr_M(word_a · word_b) on H_n(q).
 
     n-generic replacement for the (implicit) Markov pairing in
     `pn.nf_tr` / `pn.hm` (n=3 only).
     """
     atlas = solve_jones_markov_h_n(n, q=q)
-    composite = word_a + word_b
-    shapes = atlas["partitions"]
-    chi_vals = pn.chi_lambdas_braid(shapes, composite, q)
-    return float(sum(atlas["y_lambda"][i] * chi_vals[i] for i in range(len(shapes))))
+    return tr_M_via_atlas(atlas, word_a + word_b)
 
 
 # ---- demo + cross-check vs hardcoded H_3 ABI ----
@@ -238,33 +243,29 @@ if __name__ == "__main__":
     print("=" * 80)
     print()
 
-    print("§1. trace_weights at H_3 — cross-check vs hardcoded pn.trace_weights")
+    print("§1. trace_weights at H_3 (closed form, convention D)")
     y3 = trace_weights_n(3)
-    y3_pn = pn.trace_weights(Q0_F64)
     shapes3 = partitions_of_descending(3)
     print(f"  n-generic y_λ for H_3 (3 partitions):")
     for sh, yv in zip(shapes3, y3):
-        print(f"    λ={tuple(sh)}: y = {yv:+.10f}")
-    print(f"  hardcoded pn.trace_weights (length-6 NF basis): {y3_pn[:3]} (first 3)")
-    print(f"  NOTE: my y_λ is partition basis (3 values); pn is NF basis (6 values)")
-    print(f"  Σ y_λ · dim_λ (my) = {sum(y3[i] * (1, 2, 1)[i] for i in range(3)):.10f}")
+        print(f"    λ={tuple(sh)}: y = {mp.nstr(yv, 15)}")
+    print(f"  Σ y_λ · dim_λ = {mp.nstr(mp.fsum(y3[i] * (1, 2, 1)[i] for i in range(3)), 20)}")
     print()
 
     print("§2. gram_matrix_n(n=3) — partition basis")
     G3 = gram_matrix_n(3)
     print(f"  Shape: {G3.shape}")
-    print(f"  Diagonal: {[G3[i, i] for i in range(3)]}")
+    print(f"  Diagonal: {[mp.nstr(G3[i, i], 15) for i in range(3)]}")
     print()
 
     print("§3. trace_weights at H_6 (deuteron) — sizes 11 partitions")
-    y6 = trace_weights_n(6)
-    shapes6 = partitions_of_descending(6)
+    atlas6 = solve_jones_markov_h_n(6)
+    y6, shapes6, dims6 = atlas6["y_lambda"], atlas6["partitions"], atlas6["dims_classical"]
     print(f"  y_λ for H_6 ({len(shapes6)} partitions):")
     for sh, yv in zip(shapes6[:5], y6[:5]):
-        print(f"    λ={tuple(sh)}: y = {yv:+.10f}")
+        print(f"    λ={tuple(sh)}: y = {mp.nstr(yv, 15)}")
     print(f"    ... ({len(shapes6)-5} more)")
-    dims6 = [int(pn.chi_lambda_braid(sh, [], Q0_F64) + 0.5) for sh in shapes6]
-    print(f"  Σ y_λ · dim_λ = {sum(y6[i] * dims6[i] for i in range(11)):.10f}")
+    print(f"  Σ y_λ · dim_λ = {mp.nstr(mp.fsum(y6[i] * dims6[i] for i in range(11)), 20)}")
     print()
 
     print("§4. Demonstrating the fix — what production scripts gain")

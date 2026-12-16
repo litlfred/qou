@@ -1,4 +1,4 @@
-**Proposition.** *Let $\mathbf{C}$ be a monoidal preadditive category, $X$ an object and $c\colon X\otimes X\to X\otimes X$ a crossing. Write $X^{\otimes n}$ for the right-nested tensor power and $\sigma_i$ for $c$ placed on strands $i, i+1$ of $X^{\otimes(n+2)}$ (strands numbered from $0$, so $0\le i\le n$). Let $P, l, r\colon X\to X$, and define the iterated coproduct of the skew-primitive $P$, with $\Delta P = P\otimes r + l\otimes P$, by*
+*Let $\mathbf{C}$ be a monoidal preadditive category, $X$ an object and $c\colon X\otimes X\to X\otimes X$ a crossing. Write $X^{\otimes n}$ for the right-nested tensor power and $\sigma_i$ for $c$ placed on strands $i, i+1$ of $X^{\otimes(n+2)}$ (strands numbered from $0$, so $0\le i\le n$). Let $P, l, r\colon X\to X$, and define the iterated coproduct of the skew-primitive $P$, with $\Delta P = P\otimes r + l\otimes P$, by*
 
 $$
   X^{\otimes 0} = \mathbb{1}, \qquad \Delta^{(0)}P = 0, \qquad \Delta^{(m+1)}P = P\otimes r^{\otimes m} + l\otimes \Delta^{(m)}P ,

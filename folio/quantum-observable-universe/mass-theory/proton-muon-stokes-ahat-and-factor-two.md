@@ -105,7 +105,7 @@ algebraic identities that require no analytic completion.
    $P_{(1^3)}^{\mathrm{quad}}(1) = 1/\bigl((1+1)(1+1+1)\bigr)$,
    $1/[3]_1!$, and $P_{(3)}^{\mathrm{Iw}}(1)$ equal $1/|S_3| = 1/6$.
 
-## Comparison with experiment
+**Comparison with experiment**
 
 Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 \cite{codata2022} mass ratios and
 nuclear bond counts are compared with AME2020 \cite{ame2020} binding energies, with no

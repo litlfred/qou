@@ -1,4 +1,4 @@
-import QOU.Confinement.AtomKnot
+import QOU.Confinement.AtomWord
 import QOU.BraidsAndKnots.ConfinementLevel
 import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Algebra.Order.Ring.Rat
@@ -11,7 +11,7 @@ import Mathlib.Order.Interval.Finset.Nat
 
 LaTeX: `\label{prop:stable-atom-decidable}`
 
-The data of an atom-knot `K` at a fixed parameter `q`, as the narrative proof uses them:
+The data of an atom-word `K` at a fixed parameter `q`, as the narrative proof uses them:
 
 * `nf : σ → R` — the coefficients of the Hecke normal form `T_w = Σ_v a_v T_v` in the standard
   basis (`σ` is the finite index set, `S_{n(K)}`); this is the output of step 1;
@@ -54,10 +54,10 @@ set_option linter.unusedSectionVars false
 
 universe u v w
 
-/-- The data of an atom-knot at a fixed parameter `q` (see the module docstring). -/
+/-- The data of an atom-word at a fixed parameter `q` (see the module docstring). -/
 structure StabilityDatum (R : Type u) (ι : Type v) (σ : Type w) where
-  /-- The atom-knot. -/
-  knot : AtomKnot
+  /-- The atom-word. -/
+  knot : AtomWord
   /-- The parameter `q`. -/
   q : R
   /-- Hecke normal-form coefficients in the standard basis `{T_v}`. -/

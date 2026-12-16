@@ -1,4 +1,4 @@
-**Proof.** The idea is that the multiplication $m\colon S \otimes S \to S$ already contains everything: its kernel $I$ is what the jet object keeps to first order, and $m$ itself is the map that forgets it. Everything below is a consequence of $m$ being a ring map with a section.
+The idea is that the multiplication $m\colon S \otimes S \to S$ already contains everything: its kernel $I$ is what the jet object keeps to first order, and $m$ itself is the map that forgets it. Everything below is a consequence of $m$ being a ring map with a section.
 
 *The two maps.* Since $S$ is commutative, $m$ is an $R$-algebra map, so $I = \ker m$ is an ideal and $I^2 \subseteq I$. A map that kills $I$ kills $I^2$, so $m$ factors through the quotient $(S \otimes S)/I^2$; the induced map is $r$, and it is an $R$-algebra map because $m$ is. The section $\ell$ is the algebra map $a \mapsto a \otimes 1$ followed by the quotient map, so it is an $R$-algebra map as well. Composing, $r(\ell(a)) = m(a \otimes 1) = a$, which is $r \circ \ell = \mathrm{id}_S$.
 

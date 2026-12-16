@@ -1,0 +1,32 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/sec-ym-continuum-walls-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:ym-continuum-walls-intro",
+  "kind": "prose",
+  "title": "The four continuum bridge walls between local $q(x) > 1$ quantum pressure and Clay's $q \\equiv 1$ theorem",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-ym-quantum-pressure-and-bogomolny",
+    "papers/speculative-open-problems/blocks/conj-yang-mills-mass-gap"
+  ],
+  "tags": [
+    "yang-mills",
+    "continuum-limit",
+    "coamenability",
+    "fermion-doubling",
+    "rung-3a"
+  ],
+  "text": "ym-continuum-walls-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

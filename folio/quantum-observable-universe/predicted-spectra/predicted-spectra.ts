@@ -136,8 +136,6 @@ export default chapter({
         "em-coupling-projection-interpretation",
         "em-coupling-chern-simons",
         "cs-gram-determinant-ratio",
-        "gram-determinant-plancherel-ratio",
-        "gram-kappa-spectral-interpretation",
         "chern-simons-as-knot-invariant",
       ],
     }),

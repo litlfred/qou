@@ -35,7 +35,8 @@ def main():
         bad = sum(1 for a, b in zip(panels, page["panels"]) if a != b)
         print("page agrees with the exact mirror" if not bad else f"{bad} panels differ")
         sys.exit(1 if bad else 0)
-    w = {"$schema": "qou-figure-witness/v1", "figure": "fig:affine-causal-cone",
+    w = {"$schema": "qou-figure-witness/v1", "q0Anchor": "independent",
+         "q0AnchorReason": "illustrative q = 3/2, 2, 3 only; q0 is not read", "figure": "fig:affine-causal-cone",
          "generator": "computations/figures/affine_causal_cone/affine_causal_cone.py",
          "illustrative": "q = 3/2, 2, 3 are illustrative; q0 is not used", "panels": panels}
     (HERE / "affine-causal-cone.witness.json").write_text(json.dumps(w, indent=1, ensure_ascii=False) + "\n")

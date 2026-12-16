@@ -1,6 +1,6 @@
-## Discussion
+**Discussion**
 
-This conjecture, if it holds, provides the master formula for computing numerical predictions about a confined bound state of $H_n(q)$. It governs binding energies, form factors, axial couplings, and magnetic moments.
+This identification, granted stationarity, provides the master formula for computing numerical predictions about a confined bound state of $H_n(q)$. It governs binding energies, form factors, axial couplings, and magnetic moments.
 
 **Three distinct ingredients are required.**
 
@@ -8,12 +8,12 @@ This conjecture, if it holds, provides the master formula for computing numerica
 2. **The LP-active set $A^*(T)$.** Most of the $d = n!$ NF basis elements have zero shadow price ($y_i^* = 0$). Including them in the dual pairing pollutes the observable with off-shell contributions. Only the active channels carry physical weight.
 3. **The shadow prices $u_i^* = y_i^*$.** By LP duality, the shadow price on channel $i$ is the marginal cost of saturating the Frobenius positivity constraint. These prices are exactly the weights that make $\langle O\rangle_T$ coincide with the physical expectation.
 
-## Corollaries
+**Corollaries**
 
 - **Corollary (g_A as an instance).** The axial coupling $g_A = \langle \sigma_A\rangle_{\mathfrak{p}} / \langle \sigma_V\rangle_{\mathfrak{p}}$ of the proton bound state is the ratio of two instances of the master formula at the LP-active set $A^*(\mathcal{B}_3)$.
 - **Corollary (raw conjugation traces are zero-information).** The pattern $\mathrm{tr}_M(\beta \cdot X \cdot \beta^{-1})$ is cyclically equal to $\mathrm{tr}_M(X)$ and independent of $\beta$. The conjugation pattern must be replaced with the master formula.
 
-## Evaluation Protocol
+**Evaluation Protocol**
 
 The rigorous evaluation of the master formula requires:
 

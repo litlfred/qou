@@ -44,4 +44,5 @@ out = {"trk_sum": mp.nstr(trk, 30), "dipole_sum_rule": mp.nstr(den, 30),
        "ln_k0_1s_Ry": mp.nstr(lnk0, 25), "literature": "2.984128555765 (Drake-Swainson 1990)"}
 for k, v in out.items():
     print(f"{k}: {v}")
+out.update({"q0Anchor": "independent", "q0AnchorReason": "Coulomb problem in atomic units only; no q0"})
 atomic_write_json(Path(__file__).with_name("bethe-log-exact.witness.json"), out)

@@ -31,7 +31,7 @@
     "octonion",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourBridgeQ",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourCrossingGaugeAction",
   "text": "sm-colour-stabilizer-action.md",
   "provenance": "authored"
 }

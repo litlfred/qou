@@ -8,9 +8,9 @@ $$
   \mu_{\mathfrak{d}} - \mu_{\mathfrak{u}} \;\approx\; 1.271\,\text{MeV}.
 $$
 
-The splitting comes from $M_N$ and $q_0$ through the convention-D [pair Skein mass formula](#lem:pair-skein-mass-formula). The mean is fixed by taking $M_N$ as an input. The resulting $m_n - m_p \approx 1.2917\,\text{MeV}$ sits at $-0.128\%$ from the CODATA \cite{codata2022} value $1.2933\,\text{MeV}$. This is the comparison already recorded for [the conjectured mass split](#conj:flavor-split-aether-mass), not an independent one.
+The splitting comes from $M_N$ and $q_0$ through the convention-D [pair Skein mass formula](#lem:pair-skein-mass-formula). The mean is fixed by taking $M_N$ as an input. The resulting $m_n - m_p \approx 1.2917\,\text{MeV}$ sits at $-0.128\%$ from the CODATA \cite{codata2022} value $1.2933\,\text{MeV}$. This is the comparison already recorded for [the identified mass split](#ident:flavor-split-aether-mass), not an independent one.
 
-## The mean dressed mass
+**The mean dressed mass**
 
 Under the pair Skein formula with crossing weights $w_+ = q^3/(q^2+1)$ and $w_- = q^{-1}/(q^2+1)$, the nucleon sum is
 
@@ -24,10 +24,10 @@ $$
 
 With equal dressings this is $6\kappa\,\bar\mu$, where $\kappa = w_+ + w_- = (q^4+1)/\bigl(q(q^2+1)\bigr) \approx 1.0163$ at $q_0$. So the mean dressed mass is $\bar\mu \approx M_N/(3\kappa) \approx 307.95\,\text{MeV}$, below the naive $M_N/3 \approx 312.97\,\text{MeV}$. The unequal weights $w_+ \neq w_-$ move the mean of the two values above to $308.04\,\text{MeV}$.
 
-## Distance from the aether bound
+**Distance from the aether bound**
 
 [Two-sided aether bound on the dressed-quark splitting](../mass-theory/flavor-mass-splitting-bound.md) gives an upper bound of $\approx 3.875\,\text{MeV}$ and a sharper bound of a third of that, $\approx 1.292\,\text{MeV}$. The realised value $1.271\,\text{MeV}$ is $32.8\%$ of the upper bound. The ratio is exactly $\tfrac13\,q(q^2+1)/(q^4+1)$.
 
-## Heavier flavors
+**Heavier flavors**
 
 The aether flavor-split derivation is specific to the nucleon doublet topology. Extensions to heavier flavors remain unconstrained.

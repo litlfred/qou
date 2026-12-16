@@ -20,10 +20,10 @@ $$
 *A closed braid $K$ with :refterm[Hecke normal form]{#hecke-normal-form} $T_w \in H_n(R, q)$ is **confined at level $\ell$ at $q$** if and only if $\ell$ is the smallest integer with $T_w \in J^\ell(q)$. One writes $\ell(K, q) := \min\{\ell : T_w \in J^\ell(q)\}$.*
 
 **Per-atom truncation $k_{\max}(K, q)$.**
-*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-knot $K$ at $q$. It is the smallest $k$ such that the NF $T_w$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
+*The truncation $k_{\max}$ is not a global parameter. The interaction-strand requirement determines it per atom-word $K$ at $q$. It is the smallest $k$ such that the NF $T_w$ of $K$ requires no partition of size $> k$ to express its operator content. Concretely:*
 
 1. *Compute the NF $T_w \in H_{n(K)}(q)$.*
 2. *Determine the maximal $k \leq n(K)$ such that the operator $T_w$ has a nonzero projection on some Wedderburn block $\lambda \vdash k$ with $d_\lambda \geq 2$.*
 3. *Set $k_{\max}(K, q)$ to this value.*
 
-*Non-magic atoms typically have small $k_{\max}$. Magic configurations have larger $k_{\max}$ because shell closure forces additional operator content. One computes this once per atom-knot and witnesses it as part of $K$'s NF data.*
+*Non-magic atoms typically have small $k_{\max}$. Magic configurations have larger $k_{\max}$ because shell closure forces additional operator content. One computes this once per atom-word and witnesses it as part of $K$'s NF data.*

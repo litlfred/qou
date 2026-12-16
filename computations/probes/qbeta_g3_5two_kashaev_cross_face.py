@@ -61,8 +61,25 @@ set_compute_dps()
 VOL41 = 2 * mp.im(mp.polylog(2, mp.e ** (mp.mpc(0, 1) * mp.pi / 3)))
 
 
+def _exact_52_cubic_roots():
+    """Exact Cardano closed-form roots (real, Im > 0, Im < 0) of x³−2x²+3x−1 = 0."""
+    wdps = max(int(mp.mp.dps), 85)
+    with mp.workdps(wdps + 20):
+        third = mp.mpf(1) / 3
+        s69 = mp.sqrt(mp.mpf(69)) / 18
+        up = (-mp.mpf(11) / 54 + s69) ** third
+        um = -((mp.mpf(11) / 54 + s69) ** third)
+        om = mp.mpc(-1, mp.sqrt(mp.mpf(3))) / 2
+        r0 = mp.mpf(2) * third + up + um
+        r1 = mp.mpf(2) * third + om * up + mp.conj(om) * um
+        r2 = mp.conj(r1)
+        for r in (r0, r1, r2):
+            assert abs(r ** 3 - 2 * r ** 2 + 3 * r - 1) < mp.mpf("1e-70")
+    return [+mp.mpf(r0), +mp.mpc(mp.re(r1), mp.im(r1)), +mp.mpc(mp.re(r2), mp.im(r2))]
+
+
 def vol52():
-    xi = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=60)
+    xi = _exact_52_cubic_roots()
     r = max(xi, key=lambda z: mp.im(z))
     # Vol = Im V at the geometric saddle of the u=0 potential
     # (3 dilogs at ξ + (log)²-term; use the certified _st frame value)
@@ -145,7 +162,7 @@ def main() -> int:
 
     # K2: 5₂ — 2-loop match + geometric-root identification
     sol2, held2 = window_fit("52", Ns)
-    xi = mp.polyroots([1, -2, 3, -1], maxsteps=200, extraprec=60)
+    xi = _exact_52_cubic_roots()
     cands = []
     for r in xi:
         c1 = (mp.mpf(-454) + 209 * r - 242 * r ** 2) / 2116

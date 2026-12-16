@@ -18,13 +18,18 @@ msgstr "Квантовые вселенные"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Введение"
+msgid "Introduction and rigid monoidal categories"
+msgstr "Введение и жёсткие моноидальные категории"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "Preliminary: rigid monoidal categories"
-msgstr "Предварительные сведения: жёсткие моноидальные категории"
+msgid "The aether parameter"
+msgstr "Параметр эфира"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Closed diagrams, traces and observers"
+msgstr "Замкнутые диаграммы, следы и наблюдатели"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
@@ -45,3 +50,21 @@ msgstr "Следствия аксиом QU"
 msgctxt "title"
 msgid "Structures on a Quantum Universe"
 msgstr "Структуры на квантовой вселенной"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$"
+msgstr "Задачи: структуры квантовой вселенной на $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
+msgctxt "title"
+msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
+msgstr "Notes et remarques: аксиомы и двойственность Таннаки--Крейна"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Введение"
+
+#~ msgctxt "title"
+#~ msgid "Preliminary: rigid monoidal categories"
+#~ msgstr "Предварительные сведения: жёсткие моноидальные категории"

@@ -1,6 +1,6 @@
 The tau lepton decays leptonically via the $T_{3,5}$ weak vertex. The factorized model sets the squared matrix element to $|\mathcal{M}|^2 = |\mathrm{tr}_{\mathrm{Markov}}(T_{3,5})|^2$. This amplitude is independent of the daughter lepton, so lepton universality is an assumption of the factorised model rather than an output of it.
 
-## Statement
+**Statement**
 
 Let $T_{3,5} = (\sigma_0 \sigma_1)^5$ be the weak vertex in $H_3(q)$. Let $f(x)$ denote the phase-space factor for $\tau \to \ell \bar\nu_\ell \nu_\tau$. Here $x = (m_\ell / m_\tau)^2$:
 
@@ -37,6 +37,6 @@ $$
   \frac{f(m_e^2 / m_\tau^2)}{f(m_\mu^2 / m_\tau^2)}.
 $$
 
-## Physical significance
+**Physical significance**
 
 Lepton universality is the statement that the weak interaction couples equally to all lepton generations. In the factorised model it is built in: the amplitude is taken to be the Markov trace of the $T_{3,5}$ braid, the cross-family mediator on the Bring surface. That trace $\mathcal{W}(q) = \mathrm{tr}_{\mathrm{Markov}}((\sigma_0 \sigma_1)^5)$ is a property of the weak vertex alone, not the daughter channel. Universality is broken only by kinematics. The daughter mass enters through the phase-space integral, not the vertex operator.

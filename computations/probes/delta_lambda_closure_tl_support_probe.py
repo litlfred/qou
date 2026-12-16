@@ -122,7 +122,7 @@ def syt_count(lam: tuple[int, ...]) -> int:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     w = json.loads((REPO / SOURCE).read_text(encoding="utf-8"))
     mp.dps = max(mp.dps, int(w.get("dps") or 50))
 
@@ -202,6 +202,7 @@ def main() -> int:
         "cancellation_ratio": str(abs_sum / abs(total)),
         "largest_term_pct_of_total": str(
             max(abs(t) for _l, _y, t in terms) / abs(total) * 100),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": [
             {"partition": list(lam), "rows": len(lam), "y_lambda": str(y),
              "signed_contribution": str(t), "contributes": y != 0}

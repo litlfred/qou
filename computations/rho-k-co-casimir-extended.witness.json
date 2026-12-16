@@ -1,38 +1,44 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-10-05T14:29:30.944480+00:00",
-  "commitSha": "21ddc42fa77458b1226f3fcd08020dcdccc58bd4",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 7286,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T11:59:59.702375+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 189,
   "computation": "rho-k-co-casimir-extended",
   "scriptFile": "rho_k_co_casimir_extended.py",
-  "scriptHash": "8e4de27ec5a0",
-  "scriptCommitSha": "aa4eb8832c9f4ca76c10d202762433fb28fba7cb",
+  "scriptHash": "e565728bee85",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
-      "computations/rho_k_co_casimir_extended.py"
+      "computations/rho_k_co_casimir_extended.py",
+      "--atoms",
+      "proton,neutron",
+      "--workers",
+      "1"
     ],
-    "reproduce": "python3 -u computations/rho_k_co_casimir_extended.py"
+    "reproduce": "python3 -u computations/rho_k_co_casimir_extended.py --atoms proton,neutron --workers 1"
   },
   "description": "Substrate-derived ρ_K^pred via the Frobenius co-Casimir Option B (Δ_λ := 1/dim_q(λ), forced by thm:frobenius-codim-universal — zero free parameters, τ-invariant). Loads y_λ from EITHER the symbolic Wenzl-bridge witness (n=2..12, sp.Expr in q) OR the numeric Wenzl witness (n=2..30, mp.mpf at q_0) — picks whichever covers the requested n. Per repo-owner directive 2026-05-19 'all nucleotides', DEFAULT_ATOMS extended to A ≤ 10 (5Li, 6Li, 7Li, 7Be, 8Be, 9Be, 10B); gate via --max-A (default 4). Generalises rho_k_h3a_co_casimir.py from D-only. Witness MeV scaling: rows use m_e (CAL-1) as the natural scale for ρ_K^LO and the co-Casimir correction; per-atom 'M_pred_MeV' = ρ_K_pred · m_e · |tr_M|. Note: binding-via-interface-knot.witness.json uses E_0 = Q_β(n) instead — different scale by ~m_e/E_0 ≈ 0.65×.",
   "parameters": {
-    "q_0": "1.1099785827513808075916690956107688798744991218736",
-    "m_e_MeV": "0.510998950690000000000000000000000000000000000000000565443472",
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "m_e_MeV": "0.51099895069",
     "atoms_attempted": [
       "proton",
       "neutron",
@@ -52,14 +58,14 @@
         "A": 1,
         "n_strands": 3,
         "abs_tr_M_at_q0": "0.629328402202921918165345746778485927600219400634369117488163",
-        "rho_K_LO": "2917.63833795504362002462094999142611112201878432183482379684",
-        "constituent_sum_MeV": "938.27208942999999999999999999999999999999999999999945922491",
+        "rho_K_LO": "2917.63833795504362002462094999142611112201878432183973388273",
+        "constituent_sum_MeV": "938.27208943",
         "delta_rho_pred_co_casimir": "1.05542905844077087951634170791576846000490764614940811807666",
-        "rho_K_pred_co_casimir": "2918.69376701348439090413729169934187958202369196798423191492",
-        "M_pred_MeV": "938.611500800842638817004488745715113751828891515758764430018",
-        "M_codata_MeV": "938.27208942999999999999999999999999999999999999999945922491",
-        "err_MeV": "0.339411370842638817004488745715113751828891515759305205107542",
-        "err_ppm": "361.740879502054801950530131219096506029265481184660118157468",
+        "rho_K_pred_co_casimir": "2918.69376701348439090413729169934187958202369196798914200081",
+        "M_pred_MeV": "938.611500800842638817004488745715113751828891515759304829533",
+        "M_codata_MeV": "938.27208943",
+        "err_MeV": "0.339411370842638817004488745715113751828891515759304829533471",
+        "err_ppm": "361.740879502054801950530131219096506029265481184659509384668",
         "n_partitions": 3,
         "per_lambda": [
           {
@@ -67,8 +73,8 @@
               3
             ],
             "self_dual": false,
-            "dim_q_at_q0": "1.0",
-            "Delta_lambda_co_casimir": "1.0",
+            "dim_q_at_q0": "1.00000000000000000000000000000000000000000000000000000000000",
+            "Delta_lambda_co_casimir": "1.00000000000000000000000000000000000000000000000000000000000",
             "y_lambda_at_q0": "0.505404226503930803187558703240472275660351197749811332764632",
             "chi_lambda_at_q0": "1.3824944633925962",
             "y_chi_product_signed": "0.698718544916901954121695704509545810434456600360763296103256",
@@ -94,15 +100,15 @@
               1
             ],
             "self_dual": false,
-            "dim_q_at_q0": "1.0",
-            "Delta_lambda_co_casimir": "1.0",
+            "dim_q_at_q0": "1.00000000000000000000000000000000000000000000000000000000000",
+            "Delta_lambda_co_casimir": "1.00000000000000000000000000000000000000000000000000000000000",
             "y_lambda_at_q0": "0.0",
             "chi_lambda_at_q0": "-0.7392235707764776",
             "y_chi_product_signed": "0.0",
             "contribution_y_chi_Delta": "0.0"
           }
         ],
-        "compute_wall_sec": "0.05",
+        "compute_wall_sec": "0.03",
         "status": "ok"
       },
       {
@@ -112,14 +118,14 @@
         "A": 1,
         "n_strands": 3,
         "abs_tr_M_at_q0": "0.475133517155682212506090232675005799558407634708723835430579",
-        "rho_K_LO": "3869.82520833514645889517379158917182778270056822877644432634",
-        "constituent_sum_MeV": "939.565421939999999999999999999999999999999999999999573525322",
+        "rho_K_LO": "3869.82520833514645889517379158917182778270056822878248300122",
+        "constituent_sum_MeV": "939.56542194",
         "delta_rho_pred_co_casimir": "1.09732260797104031049163335210826090852078933115439049479667",
-        "rho_K_pred_co_casimir": "3870.92253094311749920566542494128008869122135755993083482114",
-        "M_pred_MeV": "939.831843890258100991580204575173632845460651483075587820161",
-        "M_codata_MeV": "939.565421939999999999999999999999999999999999999999573525322",
-        "err_MeV": "0.266421950258100991580204575173632845460651483076014294839403",
-        "err_ppm": "283.558700689513575587475578373169825063061625292334473849495",
+        "rho_K_pred_co_casimir": "3870.92253094311749920566542494128008869122135755993687349602",
+        "M_pred_MeV": "939.831843890258100991580204575173632845460651483076014000031",
+        "M_codata_MeV": "939.56542194",
+        "err_MeV": "0.266421950258100991580204575173632845460651483076014000031442",
+        "err_ppm": "283.558700689513575587475578373169825063061625292334031369858",
         "n_partitions": 3,
         "per_lambda": [
           {
@@ -127,8 +133,8 @@
               3
             ],
             "self_dual": false,
-            "dim_q_at_q0": "1.0",
-            "Delta_lambda_co_casimir": "1.0",
+            "dim_q_at_q0": "1.00000000000000000000000000000000000000000000000000000000000",
+            "Delta_lambda_co_casimir": "1.00000000000000000000000000000000000000000000000000000000000",
             "y_lambda_at_q0": "0.505404226503930803187558703240472275660351197749811332764632",
             "chi_lambda_at_q0": "1.1221068216024748",
             "y_chi_product_signed": "0.567117530226783032079907599729129873967603578423961127862886",
@@ -154,15 +160,15 @@
               1
             ],
             "self_dual": false,
-            "dim_q_at_q0": "1.0",
-            "Delta_lambda_co_casimir": "1.0",
+            "dim_q_at_q0": "1.00000000000000000000000000000000000000000000000000000000000",
+            "Delta_lambda_co_casimir": "1.00000000000000000000000000000000000000000000000000000000000",
             "y_lambda_at_q0": "0.0",
             "chi_lambda_at_q0": "-0.9107622145530779",
             "y_chi_product_signed": "0.0",
             "contribution_y_chi_Delta": "0.0"
           }
         ],
-        "compute_wall_sec": "0.03",
+        "compute_wall_sec": "0.00",
         "status": "ok"
       },
       {
@@ -2574,11 +2580,11 @@
     "upstream_witness_hashes": [
       {
         "path": "canonical-mass-table-extended.witness.json",
-        "sha256": "bf10997ca20d2ed66e917b7f63960b0460ae1e48c442be381fe3de414a24430c",
-        "size_bytes": 73169,
-        "commitSha": "e8f196a688d9c442a6888073a6b006eacd3adeea",
-        "scriptCommitSha": "465a555201c31a610fd4a554a9da7117a54b5309",
-        "computedAt": "2026-09-07T06:43:25.567149+00:00"
+        "sha256": "d7513f86abb9f7ca2588df372eea1569989549c1079ae7ca914581fa60a92eaf",
+        "size_bytes": 77061,
+        "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+        "computedAt": "2026-12-16T11:56:03.307368+00:00"
       },
       {
         "path": "y-lambda-wenzl-bridge-symbolic-witness.json",
@@ -2590,19 +2596,19 @@
       },
       {
         "path": "rho-k-h3a-refinement.witness.json",
-        "sha256": "7475a459671f4ea136032e6c912f7e19d02cebf406e2e4e8204be948ebd3633d",
-        "size_bytes": 11525,
-        "commitSha": "21ddc42fa77458b1226f3fcd08020dcdccc58bd4",
-        "scriptCommitSha": "ee58818fc19645d46b3d27f4ad3bd80c0983730f",
-        "computedAt": "2026-10-05T14:29:09.103822+00:00"
+        "sha256": "bac0fcb4e86b34fabe9dc678a7c90b1d6907179e819858a612fe5ed2fbd28a66",
+        "size_bytes": 11518,
+        "commitSha": "81deecf7aadf89d43e20b121b4d40780b89f482d",
+        "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+        "computedAt": "2026-12-15T21:09:49.177255+00:00"
       },
       {
         "path": "rho-k-h3a-co-casimir.witness.json",
-        "sha256": "2676b9f4cc1f21fcd9af36412dc727df0189ce2a81280433529bb1b2dce6aff2",
-        "size_bytes": 14540,
-        "commitSha": "21ddc42fa77458b1226f3fcd08020dcdccc58bd4",
-        "scriptCommitSha": "615b5553363a7e159ec40fa99bb156e48be9b1c6",
-        "computedAt": "2026-10-05T14:29:10.182175+00:00"
+        "sha256": "4f5b69535c443c1acaef1b4b857dc10031fb370a96b3a1905c7c82026f9d8afc",
+        "size_bytes": 14342,
+        "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+        "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+        "computedAt": "2026-12-16T03:39:06.221882+00:00"
       }
     ]
   },

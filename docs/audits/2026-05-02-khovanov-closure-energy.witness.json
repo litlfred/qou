@@ -1,7 +1,7 @@
 {
   "computation": "khovanov-closure-energy-probe",
-  "computedAt": "2026-05-02T23:38:17.876832+00:00",
-  "q0": 1.1099785955541805,
+  "computedAt": "2026-12-15T23:32:25.815989+00:00",
+  "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
   "atoms": [
     {
       "atom": "D",
@@ -10,9 +10,9 @@
       "A": 2,
       "knot": "unknot",
       "kh1_total_dim": 2,
-      "kh2_q_graded": 2.010896869118482,
-      "kh3_hom_weighted": 2.010896869118482,
-      "binding_per_nucleon": 0.4655287150000049
+      "kh2_q_graded": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "kh3_hom_weighted": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "binding_per_nucleon": "1.1122831"
     },
     {
       "atom": "3He",
@@ -21,9 +21,9 @@
       "A": 3,
       "knot": "trefoil_3_1",
       "kh1_total_dim": 4,
-      "kh2_q_graded": 6.720019186356654,
-      "kh3_hom_weighted": 3.678560630966417,
-      "binding_per_nucleon": 2.141506243333424
+      "kh2_q_graded": "6.720018763562584798228304948836091637787214740787072625022316611107585546631131594862",
+      "kh3_hom_weighted": "3.678560472077405722899113524626998365616121087440144973124347828984138929917775191550",
+      "binding_per_nucleon": "2.57268044"
     },
     {
       "atom": "3H",
@@ -32,9 +32,9 @@
       "A": 3,
       "knot": "trefoil_3_1",
       "kh1_total_dim": 4,
-      "kh2_q_graded": 6.720019186356654,
-      "kh3_hom_weighted": 3.678560630966417,
-      "binding_per_nucleon": 1.9649556733334066
+      "kh2_q_graded": "6.720018763562584798228304948836091637787214740787072625022316611107585546631131594862",
+      "kh3_hom_weighted": "3.678560472077405722899113524626998365616121087440144973124347828984138929917775191550",
+      "binding_per_nucleon": "2.8272654"
     },
     {
       "atom": "4He",
@@ -43,9 +43,9 @@
       "A": 4,
       "knot": "trefoil_3_1",
       "kh1_total_dim": 4,
-      "kh2_q_graded": 6.720019186356654,
-      "kh3_hom_weighted": 3.678560630966417,
-      "binding_per_nucleon": 6.427226477500085
+      "kh2_q_graded": "6.720018763562584798228304948836091637787214740787072625022316611107585546631131594862",
+      "kh3_hom_weighted": "3.678560472077405722899113524626998365616121087440144973124347828984138929917775191550",
+      "binding_per_nucleon": "7.0739156"
     },
     {
       "atom": "6Li",
@@ -54,9 +54,9 @@
       "A": 6,
       "knot": "figure_eight_4_1",
       "kh1_total_dim": 6,
-      "kh2_q_graded": 6.300197982146274,
-      "kh3_hom_weighted": 3.775813384980826,
-      "binding_per_nucleon": 4.430030000000102
+      "kh2_q_graded": "6.300197914381755522607670345737318109030056670790112236603284330006660426748283559122",
+      "kh3_hom_weighted": "3.775813360383187090662966763655658382917719514000148176171038464922738499108357969630",
+      "binding_per_nucleon": "5.3323312"
     },
     {
       "atom": "7Li",
@@ -65,9 +65,9 @@
       "A": 7,
       "knot": "cinquefoil_5_1",
       "kh1_total_dim": 6,
-      "kh2_q_graded": 14.719316138105663,
-      "kh3_hom_weighted": 6.003617681674389,
-      "binding_per_nucleon": 4.648324285714239
+      "kh2_q_graded": "14.71931457857244938381155827810305677499478589698944031379570208194828669065672429267",
+      "kh3_hom_weighted": "6.003617196427107933048127804300231252342451426002533068533697290685469097405322866796",
+      "binding_per_nucleon": "5.6064401"
     },
     {
       "atom": "9Be",
@@ -76,9 +76,9 @@
       "A": 9,
       "knot": "cinquefoil_5_1",
       "kh1_total_dim": 6,
-      "kh2_q_graded": 14.719316138105663,
-      "kh3_hom_weighted": 6.003617681674389,
-      "binding_per_nucleon": 5.744320000000016
+      "kh2_q_graded": "14.71931457857244938381155827810305677499478589698944031379570208194828669065672429267",
+      "kh3_hom_weighted": "6.003617196427107933048127804300231252342451426002533068533697290685469097405322866796",
+      "binding_per_nucleon": "6.4626693"
     },
     {
       "atom": "12C",
@@ -87,9 +87,9 @@
       "A": 12,
       "knot": "T_2_6_solomon",
       "kh1_total_dim": 7,
-      "kh2_q_graded": 12.84790620315453,
-      "kh3_hom_weighted": 5.773776992262168,
-      "binding_per_nucleon": 6.777900000000045
+      "kh2_q_graded": "12.84790522334470591280232004547388368830882472201519298588505787695103391497301731830",
+      "kh3_hom_weighted": "5.773776721210630400916867193494005827417001887054411914281313105011453120160521239075",
+      "binding_per_nucleon": "7.6801446"
     },
     {
       "atom": "16O",
@@ -98,15 +98,24 @@
       "A": 16,
       "knot": "T_2_6_solomon",
       "kh1_total_dim": 7,
-      "kh2_q_graded": 12.84790620315453,
-      "kh3_hom_weighted": 5.773776992262168,
-      "binding_per_nucleon": 7.0739825000000565
+      "kh2_q_graded": "12.84790522334470591280232004547388368830882472201519298588505787695103391497301731830",
+      "kh3_hom_weighted": "5.773776721210630400916867193494005827417001887054411914281313105011453120160521239075",
+      "binding_per_nucleon": "7.9762072"
     }
   ],
   "correlations": {
-    "kh1_total_dim": 0.813337061182116,
-    "kh2_q_graded": 0.715264088012553,
-    "kh3_hom_weighted": 0.7603633618561366
+    "kh1_total_dim": "0.8329734228573417800782706414658313284872331068932357492349877981513313898566997163049",
+    "kh2_q_graded": "0.7269943894802986904829782322986169848620436866447186633548060841568184123239490745104",
+    "kh3_hom_weighted": "0.7730726248073600348972085785972537917831260140046046690084594818154641750616100461775"
   },
-  "interpretation": "Tests Khovanov homology as alternative closure-energy invariant after the Jones polynomial gave -0.61. Three Kh-derived invariants probed: total dim, q-graded sum, homology-weighted sum. Correlations should be compared with prior probes."
+  "interpretation": "Tests Khovanov homology as alternative closure-energy invariant in 85-dps mpmath after the Jones polynomial gave negative correlation. Three Kh-derived invariants probed against single-source AME2020 B/A: total dim, q-graded sum, and homology-weighted sum.",
+  "scriptFile": "audit_2026_05_02_khovanov_closure_energy.py",
+  "durationMs": 0,
+  "scriptHash": "7cfa045d9fcb",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

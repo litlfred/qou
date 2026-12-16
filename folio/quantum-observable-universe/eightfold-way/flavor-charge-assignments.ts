@@ -23,7 +23,7 @@ export default remark({
     "prop:a2-from-three-strands",
     "def:coulomb-charge",
     "conj:sm-hypercharge-invariant",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
   ],
   cites: [
     "bilson-thompson2005",
