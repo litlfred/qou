@@ -2,8 +2,8 @@ import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.Data.Matrix.Basis
+import Mathlib.LinearAlgebra.Trace
+import Mathlib.Algebra.Module.Pi
 
 /-!
 # The production chart `E_Z` against the Markov trace: the exact gap
@@ -109,19 +109,61 @@ theorem chart_minimal [DecidableEq ι] (s : Finset ι) (l : ι) (hl : l ∈ s) (
   linear_combination -(w l * w l) * hd
 
 
+/-- Standard rank-one basis endomorphism `E_{ij}(v) = v_j e_i` on `Fin 2 → ℤ`. -/
+def basisEnd (i j : Fin 2) : Module.End ℤ (Fin 2 → ℤ) where
+  toFun v := Pi.single i (v j)
+  map_add' v w := by simp [Pi.single_add]
+  map_smul' c v := by funext k; simp [Pi.single_apply, mul_ite]
+
+private theorem basisEnd_mul_same (i j k : Fin 2) :
+    basisEnd i j * basisEnd j k = basisEnd i k := by
+  ext v m
+  simp [basisEnd]
+
+private theorem basisEnd_mul_ne (i j j' k : Fin 2) (h : j ≠ j') :
+    basisEnd i j * basisEnd j' k = 0 := by
+  ext v m
+  simp [basisEnd, Pi.single_eq_of_ne h]
+
 /-- **The scalar cut fails for a mixed shape.** In a block of dimension `2` (the shape `(2,1)`), a
 minimal idempotent `P = E₁₁` does not satisfy `tr(a P b) tr(P) = tr(a P) tr(P b)`: take
 `a = E₂₁`, `b = E₁₂`. So the colour cut extends to a mixed shape only as a `d_λ × d_λ`
 transfer-matrix law, not as the scalar law of the one-row and one-column cables. -/
 theorem scalar_cut_fails_mixed :
-    let P : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 0 0 1
-    let a : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 1 0 1
-    let b : Matrix (Fin 2) (Fin 2) ℤ := Matrix.single 0 1 1
-    (a * P * b).trace * P.trace ≠ (a * P).trace * (P * b).trace := by
+    let P : Module.End ℤ (Fin 2 → ℤ) := basisEnd 0 0
+    let a : Module.End ℤ (Fin 2 → ℤ) := basisEnd 1 0
+    let b : Module.End ℤ (Fin 2 → ℤ) := basisEnd 0 1
+    LinearMap.trace ℤ (Fin 2 → ℤ) (a * P * b) * LinearMap.trace ℤ (Fin 2 → ℤ) P ≠
+      LinearMap.trace ℤ (Fin 2 → ℤ) (a * P) * LinearMap.trace ℤ (Fin 2 → ℤ) (P * b) := by
   intro P a b
-  simp only [P, a, b, Matrix.single_mul_single_same, Matrix.trace_single_eq_same,
-    Matrix.trace_single_eq_of_ne _ _ _ (by decide : (1 : Fin 2) ≠ 0),
-    Matrix.trace_single_eq_of_ne _ _ _ (by decide : (0 : Fin 2) ≠ 1), mul_one]
+  have haP : a * P = a := basisEnd_mul_same 1 0 0
+  have hPb : P * b = b := basisEnd_mul_same 0 0 1
+  have haPb : a * P * b = basisEnd 1 1 := by
+    rw [haP]; exact basisEnd_mul_same 1 0 1
+  have hPa : P * a = 0 := basisEnd_mul_ne 0 0 1 0 (by decide)
+  have hbP : b * P = 0 := basisEnd_mul_ne 0 1 0 0 (by decide)
+  have htra : LinearMap.trace ℤ (Fin 2 → ℤ) a = 0 := by
+    have hc : a * P - P * a = a := by rw [haP, hPa, sub_zero]
+    rw [← hc, map_sub, LinearMap.trace_mul_comm, sub_self]
+  have htrb : LinearMap.trace ℤ (Fin 2 → ℤ) b = 0 := by
+    have hc : P * b - b * P = b := by rw [hPb, hbP, sub_zero]
+    rw [← hc, map_sub, LinearMap.trace_mul_comm, sub_self]
+  let S : (Fin 2 → ℤ) ≃ₗ[ℤ] (Fin 2 → ℤ) :=
+    LinearEquiv.funCongrLeft ℤ ℤ (Equiv.swap (0 : Fin 2) 1)
+  have hconj : S.conj P = basisEnd 1 1 := by
+    apply LinearMap.ext; intro v; funext k
+    fin_cases k <;> simp [S, P, basisEnd, LinearEquiv.conj_apply, Pi.single_apply]
+  have htr11 : LinearMap.trace ℤ (Fin 2 → ℤ) (basisEnd 1 1) = LinearMap.trace ℤ (Fin 2 → ℤ) P := by
+    rw [← hconj, LinearMap.trace_conj']
+  have hsum : P + basisEnd 1 1 = (1 : Module.End ℤ (Fin 2 → ℤ)) := by
+    apply LinearMap.ext; intro v; funext k
+    fin_cases k <;> simp [P, basisEnd]
+  have htr2 : 2 * LinearMap.trace ℤ (Fin 2 → ℤ) P = 2 := by
+    have := congrArg (LinearMap.trace ℤ (Fin 2 → ℤ)) hsum
+    rw [map_add, htr11, Module.End.one_eq_id, LinearMap.trace_id, Module.finrank_fin_fun] at this
+    omega
+  have htrP : LinearMap.trace ℤ (Fin 2 → ℤ) P = 1 := by omega
+  rw [haPb, haP, hPb, htr11, htrP, htra, htrb]
   norm_num
 
 end QOU.MassTheory.MTower.CentreChartVsTrace

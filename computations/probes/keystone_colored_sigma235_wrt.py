@@ -65,12 +65,12 @@ from _precision import str_at_true_precision  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
-set_compute_dps()
-# Experimental (proton) pin — the default for all compute per the 2026-08-07 owner directive.
-# This file previously carried the muon pin 1.1099785955541805 (−11.5 ppb); it was moved here
-# rather than left straddling, since the whole quantity must sit on one layer.
-Q0 = mpf("1.1099785827513808")
+set_compute_dps(80)
+# Experimental (proton) pin — the default for all compute per the 2026-08-07 owner directive,
+# read at full working precision from the registry rather than typed at 17 digits.
+Q0 = q_at(80)
 INV = 1 / Q0  # bar image, inside the unit disk where the false theta converges
 
 P = 30  # = p1*p2*p3 = 2*3*5 = Coxeter number of E8 AND of H4 (600-cell)

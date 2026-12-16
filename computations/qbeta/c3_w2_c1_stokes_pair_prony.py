@@ -85,9 +85,16 @@ from __future__ import annotations
 import hashlib
 import json
 import subprocess
+import sys
 import time
 from pathlib import Path
-import mpmath as mp
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge as _bridge  # noqa: E402, F401
+import mpmath as mp  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 DPS = 600
 N = 1200
@@ -117,8 +124,8 @@ def _prony2(c, m):
 
 def main() -> None:
     _t0 = time.perf_counter()
-    mp.mp.dps = DPS
-    q = mp.mpf("1.1099785827513808075916690956")
+    set_compute_dps(DPS)
+    q = q_at(DPS)
     lq = mp.log(q)
 
     print("=" * 70)
@@ -275,7 +282,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=1) + "\n")
+    atomic_write_json(out, witness, indent=1)
     n_pass = sum(1 for a in witness["assertions"] if a["passed"])
     print(f"\n  Witness: {out.name}  ({n_pass}/{len(witness['assertions'])} assertions passed)")
 

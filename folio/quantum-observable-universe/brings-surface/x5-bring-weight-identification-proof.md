@@ -1,4 +1,4 @@
-**Proof.** The map is built from one coincidence, that $x$ and $w_1$ have the same $\mathbb{Z}_5$-weight, and the rest is that powers of a single non-constant function are linearly independent. Throughout, $\mathcal{O}(\mathcal{X}_5)$ is the coordinate ring of the affine curve $y^2=x^5-1$, and the left action on functions is $\sigma\cdot f=f\circ\sigma^{-1}$.
+The map is built from one coincidence, that $x$ and $w_1$ have the same $\mathbb{Z}_5$-weight, and the rest is that powers of a single non-constant function are linearly independent. Throughout, $\mathcal{O}(\mathcal{X}_5)$ is the coordinate ring of the affine curve $y^2=x^5-1$, and the left action on functions is $\sigma\cdot f=f\circ\sigma^{-1}$.
 
 *Weight of $x$.* On $\mathcal{X}_5$ the generator acts by $\phi_5(x,y)=(\zeta_5x,y)$ ([the $\mathbb{Z}_5$ automorphism](#prop:x5-z5-automorphism)); it preserves the curve because $(\zeta_5x)^5=x^5$. Its inverse multiplies $x$ by $\zeta_5^{-1}$, so $\sigma\cdot x=x\circ\phi_5^{-1}=\zeta_5^{-1}x$.
 

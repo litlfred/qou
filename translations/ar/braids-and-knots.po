@@ -18,11 +18,6 @@ msgstr "الضفائر والعقد"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "مقدمة"
-
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
 msgid "Categorical origin of braiding: the braid action"
 msgstr "الأصل الفئوي للضفر: فعل الضفائر"
 
@@ -33,13 +28,23 @@ msgstr "الضفر الفئوي: خارج قسمة هيكه والقاعدة ا�
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The Hecke quotient"
-msgstr "خارج قسمة هيكه"
+msgid "Markov trace axioms and the bar involution"
+msgstr "موضوعات أثر ماركوف والتفاف الشريط"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Markov trace and normal form"
-msgstr "أثر ماركوف والصيغة الناظمية"
+msgid "Coxeter exchange and folded-walk jet bounds"
+msgstr "تبادل كوكستر وحدود النفث للمسير المطوي"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Inductive Markov trace and Borromean character fibres"
+msgstr "أثر ماركوف الاستقرائي وألياف الشواخص البورومية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
+msgstr "الصيغة الطبيعية لهيكه، وإغلاق الضفائر، وتباين الخواص لتمبرلي–ليب"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
@@ -63,20 +68,83 @@ msgstr "الالتفافات التبديلية للضفائر والهولون�
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The trefoil knot"
-msgstr "العقدة ثلاثية الفصوص"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
+msgstr "تمثيلات العقدة الثلاثية، والتفكيك عند جذور الوحدة، وهندسة الضفائر المغلقة"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Knot fundamental groups"
-msgstr "الزمر الأساسية للعقد"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
+msgstr "الجبر الغلافي المُكمَّم، وكازيمير-$q$، والمصفوفة-$R$"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
-msgstr "الجبور المغلِّفة الشاملة والزمر الكمومية"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
+msgstr "علاقات التراجع لبرج اللون، وسلاسل كينيون، وثنوية كوكستر"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
-msgstr "اللبتونات والميزونات وجسر فروبينيوس"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr "اللبتونات، والميزونات، وجسر فروبينيوس لهوفسميت"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr "زوجية الشرفات ثنائية اليدوية، وتعزيزات خط الزوال، واندماج الميزونات"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr "ثبات الشريط لهابيرو ودوران ريب لعقدة الرقم ثمانية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr "حسابيات أبراج الضفائر"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr "Задачи: فعل زمرة الضفائر وجبر مؤثرات العقدة الثلاثية"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr "Compléments sur l'algèbre de Hecke: متممات حول جبر هيكه"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr "Compléments sur la trace de Markov: متممات حول أثر ماركوف"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
+msgstr "Compléments sur les groupes quantiques: متممات حول الزمر الكمومية"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "مقدمة"
+
+#~ msgctxt "title"
+#~ msgid "The Hecke quotient"
+#~ msgstr "خارج قسمة هيكه"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace and normal form"
+#~ msgstr "أثر ماركوف والصيغة الناظمية"
+
+#~ msgctxt "title"
+#~ msgid "The trefoil knot"
+#~ msgstr "العقدة ثلاثية الفصوص"
+
+#~ msgctxt "title"
+#~ msgid "Knot fundamental groups"
+#~ msgstr "الزمر الأساسية للعقد"
+
+#~ msgctxt "title"
+#~ msgid "Universal enveloping algebras and quantum groups"
+#~ msgstr "الجبور المغلِّفة الشاملة والزمر الكمومية"
+
+#~ msgctxt "title"
+#~ msgid "Leptons, mesons, and the Frobenius bridge"
+#~ msgstr "اللبتونات والميزونات وجسر فروبينيوس"

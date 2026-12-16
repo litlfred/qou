@@ -54,8 +54,13 @@ def ratchets() -> dict:
             if g["mode"] == "strict" and g["cmd"][-1] == "--check" and g["cmd"][0] == "python3"}
 
 
-# Paths a ratchet reads. Only these are extracted for the merge base.
-TREE = ["folio/quantum-observable-universe/lean", "scripts", "docs/audits"]
+# Paths a ratchet reads. Only these are extracted for the merge base. The base
+# must hold everything a ratchet reads at head, or the ratchet sees an empty
+# base and every finding main already has reads as new on every PR: the
+# result-completeness ratchet reads every folio block (.ts/.md/.lean/.qa.json)
+# and the block-QA attestation store (2026-12-15).
+TREE = ["folio", "scripts", "docs/audits", "test/results/block-qa",
+        "test/attestations/block-qa"]
 
 FINDING = re.compile(r"^(NEW|GREW)\s+(\S+)\s*(.*)$")
 COUNT = re.compile(r"^(?:(?P<cls>[\w-]+):\s*)?\(?(?P<old>\d+)\s*->\s*(?P<new>\d+)\)?")
@@ -106,10 +111,12 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
 
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v3-{sha[:12]}"
+    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v4-{sha[:12]}"
     if (cache / ".done").exists():
         return cache
-    r = subprocess.run(["git", "archive", "--format=tar", sha, *TREE], cwd=ROOT,
+    # git archive fails on a path the commit does not have: pass only those it has.
+    tree = [p for p in TREE if git("cat-file", "-e", f"{sha}:{p}").returncode == 0]
+    r = subprocess.run(["git", "archive", "--format=tar", sha, *tree], cwd=ROOT,
                        capture_output=True)
     if r.returncode != 0:
         return None
@@ -125,7 +132,45 @@ def base_tree(sha: str) -> Path | None:
     return cache
 
 
-def baseline_growth(base_root: Path, rel: str) -> list[str]:
+def _baseline_key_candidates(k: str) -> list[str]:
+    if k.startswith("QOU/"):
+        return [f"folio/quantum-observable-universe/lean/{k}", k]
+    if k.startswith("lean/"):
+        return [f"folio/quantum-observable-universe/{k}", k]
+    return [k]
+
+
+def _git_renamed_from(k: str, dropped: set[str]) -> str | None:
+    """If baseline key `k` corresponds to a tracked file renamed in git history
+    from a dropped baseline key `old_k in dropped`, return `old_k`."""
+    if not dropped:
+        return None
+    for cand in _baseline_key_candidates(k):
+        if not (ROOT / cand).exists():
+            continue
+        r = git("log", "--follow", "--diff-filter=R", "--name-status", "-n", "5", "--", cand)
+        if r.returncode != 0:
+            continue
+        for line in r.stdout.splitlines():
+            parts = line.strip().split("\t")
+            if len(parts) == 3 and parts[0].startswith("R") and parts[2] == cand:
+                old_full = parts[1]
+                for old_k in sorted(dropped):
+                    if old_full in _baseline_key_candidates(old_k):
+                        return old_k
+    return None
+
+
+def _entry_growth(rel: str, k: str, hv, bv) -> list[str]:
+    if isinstance(hv, dict) and isinstance(bv, dict):
+        return [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
+                for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+    if isinstance(hv, int) and isinstance(bv, int) and hv > bv:
+        return [f"{rel}: {k} raised {bv} -> {hv}"]
+    return []
+
+
+def baseline_growth(base_root: Path, rel: str, rename_lookup=_git_renamed_from) -> list[str]:
     head, base = ROOT / rel, base_root / rel
     if not head.exists() or not base.exists():
         return []
@@ -140,12 +185,17 @@ def baseline_growth(base_root: Path, rel: str) -> list[str]:
 
     he, be = entries(h), entries(b)
     if isinstance(he, dict) and isinstance(be, dict):
-        out = [f"{rel}: baseline gained {k}" for k in sorted(set(he) - set(be))]
+        out = []
+        dropped = set(be) - set(he)
+        for k in sorted(set(he) - set(be)):
+            old_k = rename_lookup(k, dropped)
+            if old_k is not None:
+                dropped.remove(old_k)
+                out += _entry_growth(rel, k, he[k], be[old_k])
+            else:
+                out.append(f"{rel}: baseline gained {k}")
         for k in sorted(set(he) & set(be)):
-            hv, bv = he[k], be[k]
-            if isinstance(hv, dict) and isinstance(bv, dict):
-                out += [f"{rel}: {k} {c} raised {bv.get(c, 0)} -> {n}"
-                        for c, n in hv.items() if isinstance(n, int) and n > bv.get(c, 0)]
+            out += _entry_growth(rel, k, he[k], be[k])
         return out
     if isinstance(he, list) and isinstance(be, list):
         return [f"{rel}: baseline gained {k}" for k in sorted(set(map(str, he)) - set(map(str, be)))]
@@ -178,6 +228,10 @@ def selftest() -> int:
     assert dp == {("a/Z.lean", ""): 1, ("a/T.lean", "count"): 11}, dp
     sp = parse("NEW  QOU/M.lean  post-transcription: T3\n")
     assert sp == {("QOU/M.lean", "post-transcription"): 3}, sp
+    assert _entry_growth("b.json", "QOU/N.lean", {"stage": 4}, {"stage": 4}) == []
+    assert _entry_growth("b.json", "QOU/N.lean", {"stage": 4}, {"stage": 3}) == [
+        "b.json: QOU/N.lean stage raised 3 -> 4"
+    ]
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
     print("selftest ok")

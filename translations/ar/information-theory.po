@@ -13,38 +13,28 @@ msgstr "منظورات نظرية المعلومات"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Emergent Gravity and Information Geometry"
-msgstr "الجاذبية المنبثقة وهندسة المعلومات"
+msgid "Causal acyclicity and graded Gödel completeness"
+msgstr "اللادورية السببية وتمام غودل المدرَّج"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Time and Computation"
-msgstr "الزمن والحوسبة"
+msgid "Discrete Reeb clock and Planck bandwidth"
+msgstr "ساعة ريب المتقطعة وعرض نطاق بلانك"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
-msgstr "النسبة الذهبية، ومجموعات جوليا، والديناميكا المتقطعة"
+msgid "Toffoli cone stability and contact Reeb computation"
+msgstr "استقرار مخروط توفولي وحساب ريب التماسي"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Speed of Light and Mass--Energy Equivalence"
-msgstr "سرعة الضوء وتكافؤ الكتلة والطاقة"
+msgid "Block rigidity and root-of-unity quantum universality"
+msgstr "صلابة الكتل والكونية الكمومية عند جذور الوحدة"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Optical Fibres and 1D Quantum Channels"
-msgstr "الألياف البصرية والقنوات الكمومية الأحادية البعد"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Computation at Planck Time Lengths"
-msgstr "الحوسبة عند أطوال زمن بلانك"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
-msgstr "تقييم أثر السكين، وحدود عرض النطاق، وصلابة الكتل"
+msgid "Skein trace complexity and the Hochschild obstruction hierarchy"
+msgstr "تعقيد أثر الخصل والهرمية التراتبية لعوائق هوخشيلد"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -53,8 +43,13 @@ msgstr "نواة الحرارة $q$ والتحليل الطيفي"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Statistical Mechanics"
-msgstr "الميكانيكا الإحصائية"
+msgid "Thermodynamic quantum entropy and Landauer--KMS passivity"
+msgstr "الإنتروبيا الكمومية الديناميكية الحرارية وسلبية لانداور–KMS"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Braid-partition ideal gas law and atomic partition sums"
+msgstr "قانون الغاز المثالي لتجزئة الضفائر ومجاميع التجزئة الذرية"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -63,20 +58,80 @@ msgstr "انتقالات الطور والتسامي"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Incompleteness and the Horizon"
-msgstr "عدم الاكتمال والأفق"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgstr "النسبة الذهبية، ومجموعات جوليا، والديناميكا المتقطعة"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Horizons and Aeons"
-msgstr "الآفاق والدهور"
+msgid "Legendre mass--energy equivalence and photon threading"
+msgstr "تكافؤ الكتلة–الطاقة للوجاندر ونظم الفوتونات"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Connections to the Swampland Program"
-msgstr "الصلات ببرنامج المستنقع (Swampland)"
+msgid "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension"
+msgstr "الاقتران الثقالي الهندسي-المعلوماتي وبُعد هاوسدورف لمجموعة جوليا لريب"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Quantum Geometry Variants"
-msgstr "تنويعات الهندسة الكمومية"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr "الألياف البصرية والقنوات الكمومية الأحادية البعد"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Jet horizons and aeon adjacency"
+msgstr "آفاق النفث وتجاور الدهور"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizon functors and conformal cyclic boundaries"
+msgstr "دوالّ الأفق والحدود الدورية الامتثالية"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Swampland correspondences and alternative Euler-characteristic geometries"
+msgstr "مراسلات المستنقع (Swampland) والهندسات البديلة لمميّزة أويلر"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Notes et remarques: Planck time and the computational horizon"
+msgstr "Notes et remarques: زمن بلانك والأفق الحسابي"
+
+#~ msgctxt "title"
+#~ msgid "Emergent Gravity and Information Geometry"
+#~ msgstr "الجاذبية المنبثقة وهندسة المعلومات"
+
+#~ msgctxt "title"
+#~ msgid "Time and Computation"
+#~ msgstr "الزمن والحوسبة"
+
+#~ msgctxt "title"
+#~ msgid "Speed of Light and Mass--Energy Equivalence"
+#~ msgstr "سرعة الضوء وتكافؤ الكتلة والطاقة"
+
+#~ msgctxt "title"
+#~ msgid "Computation at Planck Time Lengths"
+#~ msgstr "الحوسبة عند أطوال زمن بلانك"
+
+#~ msgctxt "title"
+#~ msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+#~ msgstr "تقييم أثر السكين، وحدود عرض النطاق، وصلابة الكتل"
+
+#~ msgctxt "title"
+#~ msgid "Statistical Mechanics"
+#~ msgstr "الميكانيكا الإحصائية"
+
+#~ msgctxt "title"
+#~ msgid "Incompleteness and the Horizon"
+#~ msgstr "عدم الاكتمال والأفق"
+
+#~ msgctxt "title"
+#~ msgid "Horizons and Aeons"
+#~ msgstr "الآفاق والدهور"
+
+#~ msgctxt "title"
+#~ msgid "Connections to the Swampland Program"
+#~ msgstr "الصلات ببرنامج المستنقع (Swampland)"
+
+#~ msgctxt "title"
+#~ msgid "Quantum Geometry Variants"
+#~ msgstr "تنويعات الهندسة الكمومية"

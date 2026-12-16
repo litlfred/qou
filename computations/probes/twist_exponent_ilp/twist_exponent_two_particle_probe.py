@@ -21,7 +21,8 @@ import mpmath as mp  # noqa: E402
 import chain_reaction_cascade_probe as P  # noqa: E402
 from y_lambda_su_n import y_lambda_su_n  # noqa: E402
 
-TOL = mp.mpf("1e-30")
+with mp.workdps(max(80, mp.mp.dps)):
+    TOL = mp.mpf("1e-30")
 
 
 def contents(lam):

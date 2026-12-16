@@ -1,4 +1,4 @@
-**Conjecture.** Let an edge of the tetrahedral complex lie in $t_e$ completed tetrahedra, and let $z_D = q^3/(q^2+1)$ be the Markov weight. The edge carries the share
+Let an edge of the tetrahedral complex lie in $t_e$ completed tetrahedra, and let $z_D = q^3/(q^2+1)$ be the Markov weight. The edge carries the share
 $$s \;=\; \begin{cases} z_D, & t_e \le 1,\\[2pt] \tfrac12, & t_e \ge 2,\end{cases}$$
 of its pair weight.
 

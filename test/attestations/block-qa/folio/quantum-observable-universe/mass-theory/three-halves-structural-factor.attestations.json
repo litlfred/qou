@@ -72,6 +72,42 @@
         "reviewed_at": "2026-12-07T23:36:43.123Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Agree. The five identities are proved over a CommRing with q : R units, by linear_combination against q*q^-1 = 1, exactly as the narrative proof argues (balanced trinomials q^2 + c + q^-2, difference of squares): three_plus_h_sq_eq_bracket3, two_plus_h_sq_times_bracket2_eq_bracket4, three_halves_factor_cross_mul, bracket6_eq_bracket2_bracket3_times_one_plus_h_sq, bracket5_bracket3_cross_mul. The two quotient presentations (field, nonzero denominators) are three_halves_factor_eq_q_brackets (the lean.ref) and bracket5_bracket3_div_bracket6 via div_eq_div_iff, matching the proof's 'over a field ... dividing'. Bracket definitions match [n]_q. No sorry. Note for the author: the statement's 'Role in the framework' prose quotes CODATA percentages; they are not used in the proof."
+      },
+      {
+        "field_hash": {
+          "md": "500d869cef32",
+          "ts": "be268614ed18",
+          "lean": "4092edcc6bc1",
+          "lean_statement": "08197018c87a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T20:49:29.081Z",
+        "reviewed_sha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
+        "evidence": "Only change in #15037: three prose link anchors #conj:lepton-tower-h-n-plus-1-branching -> #ident:lepton-tower-h-n-plus-1-branching, and the same id in three Lean comments (module-doc Ref line and two docstrings; no declaration, hypothesis or proof term changed). Statement, proof and Lean statements unchanged; prior pass stands.",
+        "notes": "Re-review after PR #15037 (Identification relabel). Reviewer did not author #15037. Diff read from the PR's file list."
+      },
+      {
+        "field_hash": {
+          "md": "8b821c02155f",
+          "ts": "be268614ed18",
+          "lean": "4092edcc6bc1",
+          "lean_statement": "08197018c87a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15037",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T21:01:24.968Z",
+        "reviewed_sha": "c2d2299f269eae19063a19d2184e2782c41c0862",
+        "evidence": "Only change in #15037 commit c2d2299f2 for this block: the link text word 'conjecture' became 'identification' in 3 link(s) whose anchor is #ident:lepton-tower-h-n-plus-1-branching. No other word, statement, proof or Lean change; prior pass stands.",
+        "notes": "Second re-review after PR #15037 link-text fix. Reviewer did not author #15037. Checked with git word-diff c9b8857cd..c2d2299f2."
       }
     ],
     "proof-statement-integrity": [

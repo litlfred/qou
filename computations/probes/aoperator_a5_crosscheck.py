@@ -43,6 +43,13 @@ Run: `python3 -u aoperator_a5_crosscheck.py 2>&1 | tee /tmp/a5.log`  (minutes).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import json
 import pickle
@@ -326,7 +333,7 @@ def main() -> int:
             el = time.time() - t0
             eta = el / done * (len(lams) - done) if done else 0
             print(f"   λ {done}/{len(lams)}  elapsed {float(el):.0f}s  ETA {float(eta):.0f}s", flush=True)
-            CHI_CKPT.write_text(json.dumps({str(k): v for k, v in chi_comb.items()}))
+            atomic_write_json(CHI_CKPT, {str(k): v for k, v in chi_comb.items()}, indent=2, ensure_ascii=True)
     comb_secs = time.time() - t0
     print(f"[A5] combiner all-λ χ (float64): {float(comb_secs):.0f}s", flush=True)
 
@@ -456,7 +463,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=None)
-    Path(wpath).write_text(json.dumps(witness, indent=2))
+    atomic_write_json(Path(wpath), witness, indent=2, ensure_ascii=True)
     print(f"[A5] witness → {wpath}  allPassed={witness['allPassed']}", flush=True)
     return 0
 

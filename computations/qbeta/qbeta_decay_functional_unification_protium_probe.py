@@ -93,6 +93,7 @@ values. The `Delta_S` closed forms are the corpus's, valid for the SHORT model
 Anchor: the experimental (proton) pin, per the 2026-08-07 owner directive.
 """
 
+import json
 import os
 import subprocess
 import sys
@@ -135,7 +136,17 @@ T_ATOMIC = QB                    # n -> 1H + nubar :  Q_beta = m_n - m(1H)
 T_NUCLEAR = MN_V - MP_V          # bare nucleon difference, electron NOT in the daughter
 
 # The decay channel's data/theory ratio, from the 2026-08-29 witness.
-F_REQUIRED_TRM = mp.mpf("1.75923699054610623")
+_ADMISSIBLE_BASE_W = json.loads(
+    (HERE / "qbeta-d-frame-admissible-base-correction-search.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+_REQ_MARKOV_W = json.loads(
+    (HERE / "qbeta-d-frame-required-markov-parameter.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+F_REQUIRED_TRM = mp.mpf(str(_ADMISSIBLE_BASE_W["data"]["F_required_trM"]))
 
 # TR_M on the NF basis is [1, z, z, z^2, z^2, h*z^2 + z] (pyhecke.gram; the Rust
 # mirror's `trace_weights` ends `h*z^2 + z`), so the trace is a QUADRATIC in z.
@@ -232,7 +243,7 @@ def main() -> int:
                         zs_b_atomic.append(r)
                     print(f"    Delta_b vs {tname:8s} z = {mp.nstr(r, 10):>14s}   "
                           f"|z - z_D| = {mp.nstr(mp.fabs(r - Z_D), 6)}")
-    z_tr_corpus = mp.mpf("0.998500302563013")
+    z_tr_corpus = mp.mpf(str(_REQ_MARKOV_W["data"]["required"]["tr_M base"]["z_required"]))
     closest_b = min(mp.fabs(z - Z_D) for z in zs_b)
     closest_b_phys = min(mp.fabs(z - Z_D) for z in zs_b_atomic)
     d_corpus = mp.fabs(z_tr_corpus - Z_D)

@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-rank-corrected",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:fl-rank-corrected",
+  "kind": "proposition",
+  "title": "Lemma 3.6, corrected (the possible ranks)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/rank-of-quatrisson"
+  ],
+  "proofs": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-rank-corrected"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "leanRef": "fothleitner2003:FothLeitner2003.RankClassification.lemma_3_6_corrected",
+  "text": "fl-rank-corrected.md",
+  "provenance": "authored"
+}

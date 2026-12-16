@@ -1,15 +1,13 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:19:34.895001+00:00",
-  "commitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
-  "assertions": [],
-  "allPassed": true,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:30:40.264232+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 6,
   "computation": "habiro-exact-mass-endomorphism",
   "scriptFile": "habiro_exact_mass_endomorphism.py",
-  "scriptHash": "5fbd143b173a",
-  "scriptCommitSha": "235ae1e38ae465d1eb26a3c6fa775cca7ebcbed3",
+  "scriptHash": "777d2392e8dd",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,15 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,7 +32,7 @@
     "reproduce": "python3 -u computations/habiro/habiro_exact_mass_endomorphism.py"
   },
   "description": "Habiro-everywhere mass-endomorphism: mpmath at 50 dps throughout (q_0, V̂_i Hecke recursion, Φ_q infinite product, Wedderburn weights). Eliminates f64 numerical noise from the baseline f64 pipeline. Quantifies how much of the m_p/m_e residual is f64 vs structural. At one pin the two routes agree to the f64 floor on a 407% residual, so essentially NONE of it is precision -- it is structural. The block previously compared against a hardcoded 1.84% that mass_endomorphism does not produce, and reported 405.218.",
-  "contentBlock": "conj:mass-endomorphism-tower",
+  "contentBlock": "ident:mass-endomorphism-tower",
   "parameters": {
     "q_0_mpf50": "1.1099785827513808075916690956107688798744991218736",
     "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000",

@@ -13,38 +13,28 @@ msgstr "Perspectives issues de la théorie de l'information"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Emergent Gravity and Information Geometry"
-msgstr "Gravitation émergente et géométrie de l'information"
+msgid "Causal acyclicity and graded Gödel completeness"
+msgstr "Acyclicité causale et complétude de Gödel graduée"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Time and Computation"
-msgstr "Temps et calcul"
+msgid "Discrete Reeb clock and Planck bandwidth"
+msgstr "Horloge de Reeb discrète et bande passante de Planck"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
-msgstr "Nombre d'or, ensembles de Julia et dynamique discrète"
+msgid "Toffoli cone stability and contact Reeb computation"
+msgstr "Stabilité du cône de Toffoli et calcul de contact de Reeb"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Speed of Light and Mass--Energy Equivalence"
-msgstr "Vitesse de la lumière et équivalence masse–énergie"
+msgid "Block rigidity and root-of-unity quantum universality"
+msgstr "Rigidité par blocs et universalité quantique aux racines de l'unité"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Optical Fibres and 1D Quantum Channels"
-msgstr "Fibres optiques et canaux quantiques 1D"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Computation at Planck Time Lengths"
-msgstr "Calcul à l'échelle des durées de Planck"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
-msgstr "Évaluation des traces d'écheveaux, bornes de largeur de bande et rigidité des blocs"
+msgid "Skein trace complexity and the Hochschild obstruction hierarchy"
+msgstr "Complexité des traces d'écheveau et hiérarchie d'obstructions de Hochschild"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -53,8 +43,13 @@ msgstr "$q$-noyau de la chaleur et analyse spectrale"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Statistical Mechanics"
-msgstr "Mécanique statistique"
+msgid "Thermodynamic quantum entropy and Landauer--KMS passivity"
+msgstr "Entropie quantique thermodynamique et passivité de Landauer–KMS"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Braid-partition ideal gas law and atomic partition sums"
+msgstr "Loi des gaz parfaits par partitions de tresses et sommes de partition atomiques"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -63,20 +58,80 @@ msgstr "Transitions de phase et sublimation"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Incompleteness and the Horizon"
-msgstr "Incomplétude et horizon"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgstr "Nombre d'or, ensembles de Julia et dynamique discrète"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Horizons and Aeons"
-msgstr "Horizons et éons"
+msgid "Legendre mass--energy equivalence and photon threading"
+msgstr "Équivalence masse–énergie de Legendre et enfilage de photons"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Connections to the Swampland Program"
-msgstr "Liens avec le programme du Swampland"
+msgid "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension"
+msgstr "Couplage gravitationnel en géométrie de l'information et dimension de Hausdorff de l'ensemble de Julia de Reeb"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Quantum Geometry Variants"
-msgstr "Variantes de géométrie quantique"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr "Fibres optiques et canaux quantiques 1D"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Jet horizons and aeon adjacency"
+msgstr "Horizons de jets et adjacence d'éons"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizon functors and conformal cyclic boundaries"
+msgstr "Foncteurs d'horizon et bords cycliques conformes"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Swampland correspondences and alternative Euler-characteristic geometries"
+msgstr "Correspondances du Swampland et géométries alternatives de caractéristique d'Euler"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Notes et remarques: Planck time and the computational horizon"
+msgstr "Notes et remarques : temps de Planck et horizon computationnel"
+
+#~ msgctxt "title"
+#~ msgid "Emergent Gravity and Information Geometry"
+#~ msgstr "Gravitation émergente et géométrie de l'information"
+
+#~ msgctxt "title"
+#~ msgid "Time and Computation"
+#~ msgstr "Temps et calcul"
+
+#~ msgctxt "title"
+#~ msgid "Speed of Light and Mass--Energy Equivalence"
+#~ msgstr "Vitesse de la lumière et équivalence masse–énergie"
+
+#~ msgctxt "title"
+#~ msgid "Computation at Planck Time Lengths"
+#~ msgstr "Calcul à l'échelle des durées de Planck"
+
+#~ msgctxt "title"
+#~ msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+#~ msgstr "Évaluation des traces d'écheveaux, bornes de largeur de bande et rigidité des blocs"
+
+#~ msgctxt "title"
+#~ msgid "Statistical Mechanics"
+#~ msgstr "Mécanique statistique"
+
+#~ msgctxt "title"
+#~ msgid "Incompleteness and the Horizon"
+#~ msgstr "Incomplétude et horizon"
+
+#~ msgctxt "title"
+#~ msgid "Horizons and Aeons"
+#~ msgstr "Horizons et éons"
+
+#~ msgctxt "title"
+#~ msgid "Connections to the Swampland Program"
+#~ msgstr "Liens avec le programme du Swampland"
+
+#~ msgctxt "title"
+#~ msgid "Quantum Geometry Variants"
+#~ msgstr "Variantes de géométrie quantique"

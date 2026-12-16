@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
 /**
  * Conditional physical-bridge hypothesis for Wave-4 Phase 1A (qou-w4e2):
@@ -6,8 +6,8 @@ import { conjecture } from "../../schema/builders";
  * and self-contained two-coupling projective Georgi-Quinn-Weinberg running.
  * Formalised as `ElectroweakTriangleAndWeinbergRGClass` with zero global instances.
  */
-export default conjecture({
-  label: "conj:electroweak-unitarity-triangle-and-weinberg-rg",
+export default identification({
+  label: "ident:electroweak-unitarity-triangle-and-weinberg-rg",
   title:
     "Nearest-neighbor $3 \\times 3$ skew-Cayley CKM generator hierarchy, correlated $(\\mathcal{F}t^\\star, \\tau_n^\\star)$ weak rates, and projective two-coupling Weinberg running",
   lean: {
@@ -16,7 +16,7 @@ export default conjecture({
   uses: [
     "thm:electroweak-unitarity-triangle-and-weinberg-rg",
     "conj:alpha-em-two-loop-bloch-schwinger",
-    "conj:electroweak-vev-fixed-point",
+    "ident:electroweak-vev-fixed-point",
   ],
   cites: [
     "kobayashi-maskawa1973",

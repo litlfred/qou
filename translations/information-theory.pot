@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.422Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,37 +21,27 @@ msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Emergent Gravity and Information Geometry"
+msgid "Causal acyclicity and graded Gödel completeness"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Time and Computation"
+msgid "Discrete Reeb clock and Planck bandwidth"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgid "Toffoli cone stability and contact Reeb computation"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Speed of Light and Mass--Energy Equivalence"
+msgid "Block rigidity and root-of-unity quantum universality"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Optical Fibres and 1D Quantum Channels"
-msgstr ""
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Computation at Planck Time Lengths"
-msgstr ""
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+msgid "Skein trace complexity and the Hochschild obstruction hierarchy"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
@@ -61,7 +51,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Statistical Mechanics"
+msgid "Thermodynamic quantum entropy and Landauer--KMS passivity"
+msgstr ""
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Braid-partition ideal gas law and atomic partition sums"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
@@ -71,20 +66,40 @@ msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Incompleteness and the Horizon"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Horizons and Aeons"
+msgid "Legendre mass--energy equivalence and photon threading"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Connections to the Swampland Program"
+msgid "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension"
 msgstr ""
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Quantum Geometry Variants"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr ""
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Jet horizons and aeon adjacency"
+msgstr ""
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizon functors and conformal cyclic boundaries"
+msgstr ""
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Swampland correspondences and alternative Euler-characteristic geometries"
+msgstr ""
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Notes et remarques: Planck time and the computational horizon"
 msgstr ""

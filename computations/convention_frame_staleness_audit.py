@@ -52,11 +52,14 @@ import sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-for _p in (HERE, HERE / "substrate", HERE / "hecke"):
+ROOT = HERE.parent
+for _p in (HERE, HERE / "substrate", HERE / "hecke", ROOT / "tools" / "qou-substrate" / "python"):
     if str(_p) not in sys.path:
         sys.path.insert(0, str(_p))
 
-ROOT = HERE.parent
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 #: The owner ruling making convention D canonical is 2026-08-15; the producer
 #: layer flipped on 2026-08-10 (PR #4899). The earlier date is the right cut:
@@ -171,7 +174,18 @@ def main() -> int:
     w.add_data("candidates", [
         {"witness": r["witness"], "producer": r["producer"],
          "computedAt": r["computedAt"]} for r in suspect])
-    out = w.save()
+    _payload = w.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = (
+        "Static regex and SHA-256 provenance scan over computations/*.py and "
+        "*.witness.json; evaluates no q_0 value."
+    )
+    out = atomic_write_json(
+        HERE / "convention-frame-staleness-audit.witness.json",
+        _payload,
+    )
     print(f"\nWrote: {out}")
     return 0
 

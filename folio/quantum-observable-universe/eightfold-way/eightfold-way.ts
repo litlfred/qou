@@ -104,6 +104,8 @@ export default chapter({
       blocks: [
         "baryon-magnetic-moments-annular-nonet-intro",
         "constituent-magnetic-moment",
+        "nucleon-q-tensor-element",
+        "nucleon-q-tensor-element-proof",
         "shared-spin-isospin-element",
         "shared-g-within-large-nc-band",
         "magnetic-axial-joint-closure",

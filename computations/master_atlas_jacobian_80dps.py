@@ -11,7 +11,7 @@
 #   - tbl:master-atlas-decays
 #   - tbl:master-atlas-nuclides-summary
 #   - tbl:master-atlas-molecules
-#   - rem:recursive-atom-knot-atlas-registry
+#   - rem:recursive-atom-atlas-registry
 
 Evaluates every post-Archimedean benchmark observable O(m_e, q_0, m_pi) across
 Annex A's five Master Reference Tables (Tables A.1--A.5) at 95 guard-digit
@@ -1249,12 +1249,12 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
 
 
 def scrub_registry_markdown(res: dict[str, Any]) -> None:
-    """Update recursive-atom-knot-atlas-registry.md to remove CAL-1/2/3 prose leaks,
+    """Update recursive-atom-atlas-registry.md to remove CAL-1/2/3 prose leaks,
     replace CAL-3 Bound headers with 80-dps (m_e, D_beta) Frechet-Jacobian sigma_pred,
     fix the +-0.00 proton floor, and quarantine circular census binding rows."""
     set_compute_dps(WORK_DPS)
     with mp.workdps(WORK_DPS):
-        reg_path = ANNEX_A_DIR / "recursive-atom-knot-atlas-registry.md"
+        reg_path = ANNEX_A_DIR / "recursive-atom-atlas-registry.md"
         txt = reg_path.read_text(encoding="utf-8")
 
         # 1. Scrub prose CAL-1/2/3 tokens & fix chiral photon word in gallery/atlas

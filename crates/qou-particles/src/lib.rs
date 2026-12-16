@@ -167,7 +167,7 @@ impl Nuclide {
     pub fn weight(&self) -> i64 {
         self.z as i64 - self.n as i64
     }
-    /// Same `Z` (the `(Z, N)` reading; `def:isotope-knot` adds a condition on the proton block).
+    /// Same `Z` (the `(Z, N)` reading; `def:isotope-word` adds a condition on the proton block).
     pub fn is_isotope_of(&self, other: &Nuclide) -> bool {
         self.z == other.z
     }
