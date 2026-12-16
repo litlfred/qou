@@ -1,31 +1,31 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T08:18:10.942957+00:00",
-  "commitSha": "bb74b000edb913689389e3e66bea468bc83ff3c2",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T03:39:21.677678+00:00",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "assertions": [],
   "allPassed": true,
-  "durationMs": 17,
+  "durationMs": 15,
   "computation": "d-from-scratch",
   "scriptFile": "d_from_scratch.py",
-  "scriptHash": "247ead11c637",
-  "scriptCommitSha": "091f8fd1ec7bf560b4c119c9f7937d8a8eb766ab",
+  "scriptHash": "dcad24708dca",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "f78d45e8bc0b9ef6"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,19 +34,19 @@
     "reproduce": "python3 -u computations/d_from_scratch.py"
   },
   "description": "Deuteron binding from scratch using full canonical infra at 50 dps mpmath. Every trace in Term 1 (tr_M(p), tr_M(n), tr_M(D_atom), tr_M(D_free)) is the convention-D Markov trace on the ruled borromean words at the proton pin, read from atomic-tr-m-mpfr-50dps-proton and binding-canonical (since 2026-11-15; previously a float64 Plancherel character sum was subtracted from a convention-C Habiro trace). NO Vol_hyp, NO BW (invalid at A=2), NO census.",
-  "contentBlock": "prop:atom-knot-mass-derivation",
+  "contentBlock": "prop:atom-word-mass-derivation",
   "parameters": {
-    "q_0_mpf50": "1.1099785827513808075916690956107688798744991218736",
-    "m_e_MeV": "0.5109989506900000000000000000000000000000000000000005654434719000544678",
-    "Q_beta_n_MeV": "0.7823334093100000000000000000000000000000000000000326173041633116137717",
-    "E_0_MeV_per_cat": "5.07366641293141138916423447700994656596239981233495166707181"
+    "q_0_mpf50": "1.10997858275138080759166909561076887987449912187357873607281",
+    "m_e_MeV": "0.51099895069",
+    "Q_beta_n_MeV": "0.78233340931",
+    "E_0_MeV_per_cat": "5.07366641293141138916423447700994656596239981233474013408774"
   },
   "data": {
     "tr_M_canonical_50dps": {
-      "proton": "0.62932840220292191816534574677848592760021940063436",
-      "neutron": "0.47513351715568221250609023267500579955840763470875",
-      "D_atom": "0.15196833920423160759266569775106614127124096465526",
-      "D_free": "0.29901501718464007670216042677098383227494947439702"
+      "proton": "0.629328402202921918165345746778485927600219400634359762811677",
+      "neutron": "0.475133517155682212506090232675005799558407634708751231268857",
+      "D_atom": "0.151968339204231607592665697751066141271240964655261151310301",
+      "D_free": "0.299015017184640076702160426770983832274949474397010000000000"
     },
     "tr_M_source": {
       "functional": "convention-D Markov trace, borromean word, proton pin",
@@ -54,13 +54,13 @@
       "D_free": "binding-canonical.witness.json (checked == tr_M(p)·tr_M(n) to 1e-40)"
     },
     "terms_50dps": {
-      "Term_1_descended_MeV": "0.746065791202339394370901058174",
-      "Term_4_frobenius_MeV": "1.63628711459308391713466039464",
-      "delta_m_shell_MeV": "0.0298797144710417575991926697404",
-      "B_pred_MeV": "2.41223262026646506910475412255",
+      "Term_1_descended_MeV": "0.746065791202339394370901058174198557147382997970905936009178",
+      "Term_4_frobenius_MeV": "1.63628711459308391713466039463805312652173816024795480666124",
+      "delta_m_shell_MeV": "0.0298797144710417575991926697403795290775481818772062555639063",
+      "B_pred_MeV": "2.41223262026646506910475412255263121274666934009606699823433",
       "B_AME_MeV": "2.2245662",
-      "err_pct": "8.43609060797853842716634472611474600066607773219564519065231",
-      "err_ppb": "84360906.0797853842716634472611474600066607773219564519065231"
+      "err_pct": "8.43609060797853842716634472611474600066607773219187625139347",
+      "err_ppb": "84360906.0797853842716634472611474600066607773219187625139347"
     }
   },
   "caveats": [
