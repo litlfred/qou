@@ -40,7 +40,6 @@
   "QOU/Transcendental/BraidKnotOctonion/FigureEightKashaevHabiroReading.lean": 2,
   "QOU/Transcendental/BraidKnotOctonion/FigureEightQuarticCoefficient.lean": 8,
   "QOU/Transcendental/BraidKnotOctonion/FigureEightTriangulation.lean": 4,
-  "QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeLiterature.lean": 1,
   "QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSaddle.lean": 10,
   "QOU/Transcendental/BraidKnotOctonion/FigureEightVolumeSqueeze.lean": 6,
   "QOU/Transcendental/BraidKnotOctonion/FiveTwoAngleSum.lean": 4,
@@ -647,7 +646,6 @@
   "QOU/Transcendental/StandardModel/Su3Su2U1Z6ComplexGroupIso.lean": 16,
   "QOU/Transcendental/StieltjesCompactDeterminacy.lean": 8,
   "QOU/Transcendental/StochasticMechanics/MacroscopicStabilityEquivalence.lean": 2,
-  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2,
-  "QOU/Transcendental/Zeta/MertensForm.lean": 1
+  "QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean": 2
  }
 }
