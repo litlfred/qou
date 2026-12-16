@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "99d5a358e7853b0578519dccfd92436e8a85f376105f76f742a73d60267379d6",
-    "entries": 12567,
-    "bytes": 39142799
+    "sha256": "d3d500ea6ee2bee37593ba4aa0ccaef8cb17c4e2ea47f36e2cafe2dddf4d8566",
+    "entries": 12610,
+    "bytes": 39303818
   },
   "scopes": [
     {
@@ -18,11 +18,11 @@
       "id": "cat-harness",
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
-      "entries": 9589,
-      "bytes": 23938294,
+      "entries": 9625,
+      "bytes": 23956703,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 65495917
+        "bytes": 65561224
       }
     },
     {
@@ -44,18 +44,18 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 415,
-      "bytes": 11607399,
+      "bytes": 11637457,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 34163643
+        "bytes": 34274575
       }
     },
     {
       "id": "doc-en-speculative-open-problems",
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
-      "entries": 20,
-      "bytes": 269404
+      "entries": 27,
+      "bytes": 357402
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -76,10 +76,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2466,
-      "bytes": 3052814,
+      "bytes": 3077669,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9390970
+        "bytes": 9487069
       }
     },
     {
@@ -107,5 +107,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/0df9baa71801ee3cc5511a3a5413b42a7805e79d/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/3b7ff4fa9c971c6cc6180b778db74c047779326b/search-index/"
 }

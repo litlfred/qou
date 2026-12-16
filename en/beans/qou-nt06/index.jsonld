@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-nt06",
   "dcterms:title": "N-table F: Mass tower (N16–N21, N23–N25)",
   "schema:additionalType": "epic",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-04T16:00:00Z",
-  "dcterms:modified": "2026-12-04T16:00:00Z",
+  "dcterms:modified": "2026-12-16T15:14:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-nt00/",
     "dcterms:identifier": "qou-nt00",

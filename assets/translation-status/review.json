@@ -49,31 +49,33 @@
    ],
    "rows": [
     {
-     "catalogue": "appendix-formalisation-notes",
+     "catalogue": "appendix-classical-results",
      "sources": [
-      "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+      "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+      "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md",
+      "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts"
      ],
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 9,
+       "translated": 9,
        "fuzzy": 0,
-       "hash": "9ad1349a116b7e25"
+       "hash": "b17232e336c4addd"
       },
       "es": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 9,
+       "translated": 9,
        "fuzzy": 0,
-       "hash": "78e6daca0bf8845f"
+       "hash": "55de1cf16018a25f"
       },
       "fr": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 9,
+       "translated": 9,
        "fuzzy": 0,
-       "hash": "0cc07bb76f38339d"
+       "hash": "de4850ba6cf7080e"
       },
       "qa": {
        "state": "none",
@@ -83,17 +85,67 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 9,
+       "translated": 9,
        "fuzzy": 0,
-       "hash": "f368f6d3b231b556"
+       "hash": "530b48b913a82b8d"
       },
       "zh": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 9,
+       "translated": 9,
        "fuzzy": 0,
-       "hash": "881b61b315a29e58"
+       "hash": "3b787cd011353fa4"
+      }
+     },
+     "strings": "qou/appendix-classical-results.json"
+    },
+    {
+     "catalogue": "appendix-formalisation-notes",
+     "sources": [
+      "folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts"
+     ],
+     "cells": {
+      "ar": {
+       "state": "machine",
+       "entries": 6,
+       "translated": 6,
+       "fuzzy": 0,
+       "hash": "e7da7ee79e4b30f1"
+      },
+      "es": {
+       "state": "machine",
+       "entries": 6,
+       "translated": 6,
+       "fuzzy": 0,
+       "hash": "5d520ca9d17d0b14"
+      },
+      "fr": {
+       "state": "machine",
+       "entries": 6,
+       "translated": 6,
+       "fuzzy": 0,
+       "hash": "78916b2b1d7ea360"
+      },
+      "qa": {
+       "state": "none",
+       "entries": 0,
+       "translated": 0,
+       "fuzzy": 0
+      },
+      "ru": {
+       "state": "machine",
+       "entries": 6,
+       "translated": 6,
+       "fuzzy": 0,
+       "hash": "fce0f3a1affddcb3"
+      },
+      "zh": {
+       "state": "machine",
+       "entries": 6,
+       "translated": 6,
+       "fuzzy": 0,
+       "hash": "d4d2a221fd9fd57b"
       }
      },
      "strings": "qou/appendix-formalisation-notes.json"
@@ -301,8 +353,6 @@
     {
      "catalogue": "authors-note",
      "sources": [
-      "folio/quantum-observable-universe/authors-note/accuracy-dashboard.md",
-      "folio/quantum-observable-universe/authors-note/accuracy-dashboard.ts",
       "folio/quantum-observable-universe/authors-note/authors-note-authoring.md",
       "folio/quantum-observable-universe/authors-note/authors-note-compute.md",
       "folio/quantum-observable-universe/authors-note/authors-note-contributions.md",
@@ -313,24 +363,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 58,
-       "translated": 58,
+       "entries": 17,
+       "translated": 17,
        "fuzzy": 0,
-       "hash": "000b164ef3cc32c5"
+       "hash": "626d60d954a376ea"
       },
       "es": {
        "state": "machine",
-       "entries": 58,
-       "translated": 58,
+       "entries": 17,
+       "translated": 17,
        "fuzzy": 0,
-       "hash": "08651e5efd8ceda2"
+       "hash": "8c87152a1faf0db4"
       },
       "fr": {
        "state": "machine",
-       "entries": 58,
-       "translated": 58,
+       "entries": 17,
+       "translated": 17,
        "fuzzy": 0,
-       "hash": "73ca86ad42b515c6"
+       "hash": "7b7f141e7d177269"
       },
       "qa": {
        "state": "none",
@@ -340,17 +390,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 58,
-       "translated": 58,
+       "entries": 17,
+       "translated": 17,
        "fuzzy": 0,
-       "hash": "6ab5d818a204587d"
+       "hash": "072a2db6802f0f02"
       },
       "zh": {
        "state": "machine",
-       "entries": 58,
-       "translated": 58,
+       "entries": 17,
+       "translated": 17,
        "fuzzy": 0,
-       "hash": "e062321e7d41840b"
+       "hash": "55a5e5d97b026bd5"
       }
      },
      "strings": "qou/authors-note.json"
@@ -1237,24 +1287,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 12,
+       "translated": 12,
        "fuzzy": 0,
-       "hash": "64d5ba52ceffaa9e"
+       "hash": "c1d879677d03a9b2"
       },
       "es": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 12,
+       "translated": 12,
        "fuzzy": 0,
-       "hash": "5629d562c5cd1905"
+       "hash": "d31ba190b1d4a69d"
       },
       "fr": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 12,
+       "translated": 12,
        "fuzzy": 0,
-       "hash": "3c75c407e51c44bc"
+       "hash": "faacb9ffb2440c86"
       },
       "qa": {
        "state": "none",
@@ -1264,17 +1314,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 12,
+       "translated": 12,
        "fuzzy": 0,
-       "hash": "138d140a8b11fd3a"
+       "hash": "1815cbea2d03cb06"
       },
       "zh": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 12,
+       "translated": 12,
        "fuzzy": 0,
-       "hash": "ef9ce6243f38dac0"
+       "hash": "4c94bdaefba0c651"
       }
      },
      "strings": "qou/notation.json"

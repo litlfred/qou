@@ -24,8 +24,10 @@
   "kind": "proposition",
   "title": "Discrete iterations per Reeb circuit",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-planck-time",
-    "papers/quantum-observable-universe/blocks/rem-discrete-planck-step"
+    "papers/quantum-observable-universe/blocks/def-planck-time"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-operations-per-planck"
   ],
   "tags": [
     "planck-time",
@@ -70,9 +72,11 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-reeb-operations-per-planck</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:reeb-operations-per-planck">en/quantum-observable-universe/#prop:reeb-operations-per-planck</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition IV.3.3</span> <strong>Discrete iterations per Reeb circuit.</strong> <em>Let <code class="language-math math-inline">q \in k^\times \setminus \{1\}</code>. Let <code class="language-math math-inline">t_P(q) = q/(q-1)</code> be the Planck time (<a href="../../../../../en/quantum-observable-universe/#def:planck-time">Planck time</a>). The number of discrete <code class="language-math math-inline">f_q</code>-iterations (evaluations of <code class="language-math math-inline">f_q(z) = z^2 + c(q)</code> on the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-exceptional-divisor">exceptional divisor</a>) comprising one Reeb circuit is</em></p>
-<pre><code class="language-math math-display">  n_R(q) =  t_P(q) =  \frac{q}{q - 1} =  \frac{1}{\hbar_q}.</code></pre>
-<p><em>Each iteration executes one braiding evaluation (a single <code class="language-math math-inline">R</code>-matrix application) and one jet prolongation step. Together, these advance the phase by exactly the fraction <code class="language-math math-inline">\hbar_q</code> of a full circuit.</em></p>
+<p><span class="fa-block-kind">Proposition IV.3.7</span> <strong>Discrete iterations per Reeb circuit.</strong> <em>Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">q \in R^\times</code> be a unit such that <code class="language-math math-inline">q - 1 \in R^\times</code>, with reduced Planck step <code class="language-math math-inline">\hbar_q = (q - 1)q^{-1}</code> and <a href="../../../../../en/quantum-observable-universe/#def:planck-time">Planck time</a> <code class="language-math math-inline">t_P(q) = q(q - 1)^{-1}</code>. Under the discrete Reeb-circuit relation <code class="language-math math-inline">n_R \cdot \hbar_q = 1</code> (one phase increment <code class="language-math math-inline">\hbar_q</code> per <code class="language-math math-inline">f_q</code>-iteration across a unit Reeb circuit), <code class="language-math math-inline">\hbar_q</code> is a unit of <code class="language-math math-inline">R</code> and the circuit step count satisfies</em></p>
+<pre><code class="language-math math-display">  n_R(q)\,(q - 1) = q,
+  \qquad
+  n_R(q) = q(q - 1)^{-1} = \hbar_q^{-1} = t_P(q).</code></pre>
+<p><em>Over any strict ordered field (in particular for real <code class="language-math math-inline">q > 1</code>), the per-step phase fraction and circuit count satisfy <code class="language-math math-inline">0 &#x3C; \hbar_q &#x3C; 1 &#x3C; n_R(q)</code>, with each iteration executing one braiding evaluation (a single <code class="language-math math-inline">R</code>-matrix application) and one jet-prolongation step.</em></p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -83,7 +87,8 @@ addEventListener("DOMContentLoaded", () => {
 <dt>label</dt><dd>prop:reeb-operations-per-planck</dd>
 <dt>kind</dt><dd>proposition</dd>
 <dt>title</dt><dd>Discrete iterations per Reeb circuit</dd>
-<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-planck-time</li><li>papers/quantum-observable-universe/blocks/rem-discrete-planck-step</li></ul></dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-planck-time</dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-reeb-operations-per-planck</dd>
 <dt>tags</dt><dd><ul><li>planck-time</li><li>reeb-flow</li><li>julia-set</li><li>discrete-time</li><li>information-theory</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Information.reeb_operations_per_planck_count</dd>
 <dt>text</dt><dd>reeb-operations-per-planck.md</dd>

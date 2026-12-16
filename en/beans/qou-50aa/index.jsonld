@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-50aa",
   "dcterms:title": "SM gap (rows 31, 32, 35): scale origins of the Pati-Salam d=6 contact, the 3N cumulant, and an observable for the chiral pressure",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-12-13T12:23:49Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T15:14:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

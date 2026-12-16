@@ -8289,7 +8289,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/categorical-mordell-weil.jsonld",
-          "bytes": 1114,
+          "bytes": 1119,
           "size": "1.1 KB"
         },
         {
@@ -8299,13 +8299,13 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/categorical-mordell-weil.md",
-          "bytes": 2547,
-          "size": "2.5 KB"
+          "bytes": 2505,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/categorical-mordell-weil.ts",
-          "bytes": 691,
-          "size": "691 B"
+          "bytes": 640,
+          "size": "640 B"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/categorical-sha-local-global.jsonld",
@@ -9234,7 +9234,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/os-reflection-positivity-from-reeb.jsonld",
-          "bytes": 1885,
+          "bytes": 1883,
           "size": "1.8 KB"
         },
         {
@@ -9244,12 +9244,12 @@
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/os-reflection-positivity-from-reeb.md",
-          "bytes": 10267,
-          "size": "10.0 KB"
+          "bytes": 10355,
+          "size": "10.1 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-surreals/os-reflection-positivity-from-reeb.ts",
-          "bytes": 2080,
+          "bytes": 2050,
           "size": "2.0 KB"
         },
         {
@@ -10704,8 +10704,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 15462,
-          "size": "15.1 KB"
+          "bytes": 15597,
+          "size": "15.2 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces-proof.jsonld",
@@ -10724,8 +10724,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces.jsonld",
-          "bytes": 914,
-          "size": "914 B"
+          "bytes": 918,
+          "size": "918 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces.lean",
@@ -10739,8 +10739,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces.ts",
-          "bytes": 1028,
-          "size": "1.0 KB"
+          "bytes": 976,
+          "size": "976 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/burau-invariant-form-prior-art.jsonld",
@@ -11818,6 +11818,41 @@
           "size": "712 B"
         },
         {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.jsonld",
+          "bytes": 572,
+          "size": "572 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md",
+          "bytes": 5932,
+          "size": "5.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts",
+          "bytes": 310,
+          "size": "310 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound.jsonld",
+          "bytes": 907,
+          "size": "907 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound.lean",
+          "bytes": 21255,
+          "size": "20.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound.md",
+          "bytes": 1033,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts",
+          "bytes": 1813,
+          "size": "1.8 KB"
+        },
+        {
           "path": "quantum-observable-universe/braids-and-knots/hecke-algebra-from-braiding.jsonld",
           "bytes": 895,
           "size": "895 B"
@@ -12541,6 +12576,36 @@
           "path": "quantum-observable-universe/braids-and-knots/lepton-meson-parallel-intro.ts",
           "bytes": 116,
           "size": "116 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.jsonld",
+          "bytes": 677,
+          "size": "677 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md",
+          "bytes": 516,
+          "size": "516 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts",
+          "bytes": 334,
+          "size": "334 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function.jsonld",
+          "bytes": 894,
+          "size": "894 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function.md",
+          "bytes": 470,
+          "size": "470 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts",
+          "bytes": 584,
+          "size": "584 B"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/markov-disambiguation.jsonld",
@@ -18614,8 +18679,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/terminal-morphism-brings.jsonld",
-          "bytes": 967,
-          "size": "967 B"
+          "bytes": 980,
+          "size": "980 B"
         },
         {
           "path": "quantum-observable-universe/brings-surface/terminal-morphism-brings.md",
@@ -18624,7 +18689,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/terminal-morphism-brings.ts",
-          "bytes": 1454,
+          "bytes": 1439,
           "size": "1.4 KB"
         },
         {
@@ -22689,18 +22754,18 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.jsonld",
-          "bytes": 1079,
-          "size": "1.1 KB"
+          "bytes": 1374,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.md",
-          "bytes": 3130,
-          "size": "3.1 KB"
+          "bytes": 4545,
+          "size": "4.4 KB"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-research-programme.ts",
-          "bytes": 507,
-          "size": "507 B"
+          "bytes": 634,
+          "size": "634 B"
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.jsonld",
@@ -23604,17 +23669,17 @@
         },
         {
           "path": "quantum-observable-universe/gravity-spacetime/lqg-adm-ashtekar-comparison.jsonld",
-          "bytes": 2039,
+          "bytes": 2037,
           "size": "2.0 KB"
         },
         {
           "path": "quantum-observable-universe/gravity-spacetime/lqg-adm-ashtekar-comparison.md",
-          "bytes": 5534,
-          "size": "5.4 KB"
+          "bytes": 5635,
+          "size": "5.5 KB"
         },
         {
           "path": "quantum-observable-universe/gravity-spacetime/lqg-adm-ashtekar-comparison.ts",
-          "bytes": 1108,
+          "bytes": 1078,
           "size": "1.1 KB"
         },
         {
@@ -24133,6 +24198,46 @@
           "size": "484 B"
         },
         {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall-proof.jsonld",
+          "bytes": 897,
+          "size": "897 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall-proof.md",
+          "bytes": 3147,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall-proof.ts",
+          "bytes": 465,
+          "size": "465 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.jsonld",
+          "bytes": 1359,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.lean",
+          "bytes": 2988,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.md",
+          "bytes": 2444,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.qa.json",
+          "bytes": 1331,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.ts",
+          "bytes": 1255,
+          "size": "1.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/information-theory/composite-crossing-parity.jsonld",
           "bytes": 1019,
           "size": "1019 B"
@@ -24239,7 +24344,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/computational-spacetime-observer.jsonld",
-          "bytes": 1179,
+          "bytes": 1257,
           "size": "1.2 KB"
         },
         {
@@ -24249,12 +24354,12 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/computational-spacetime-observer.md",
-          "bytes": 5528,
-          "size": "5.4 KB"
+          "bytes": 5723,
+          "size": "5.6 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/computational-spacetime-observer.ts",
-          "bytes": 2448,
+          "bytes": 2484,
           "size": "2.4 KB"
         },
         {
@@ -24376,6 +24481,21 @@
           "path": "quantum-observable-universe/information-theory/fibre-channel-capacity.ts",
           "bytes": 395,
           "size": "395 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/flw-jones-wenzl-density.jsonld",
+          "bytes": 884,
+          "size": "884 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/flw-jones-wenzl-density.md",
+          "bytes": 2682,
+          "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/flw-jones-wenzl-density.ts",
+          "bytes": 1180,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/g-q-closed-form.jsonld",
@@ -24504,8 +24624,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness-proof.md",
-          "bytes": 5006,
-          "size": "4.9 KB"
+          "bytes": 4868,
+          "size": "4.8 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness-proof.ts",
@@ -24524,8 +24644,13 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.md",
-          "bytes": 4346,
-          "size": "4.2 KB"
+          "bytes": 4166,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/graded-observational-completeness.qa.json",
+          "bytes": 690,
+          "size": "690 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/graded-observational-completeness.ts",
@@ -24809,8 +24934,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/horizon-functors-graded-completeness-intro.md",
-          "bytes": 899,
-          "size": "899 B"
+          "bytes": 649,
+          "size": "649 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/horizon-functors-graded-completeness-intro.ts",
@@ -24854,18 +24979,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon-intro.jsonld",
-          "bytes": 444,
-          "size": "444 B"
+          "bytes": 782,
+          "size": "782 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon-intro.md",
-          "bytes": 1199,
-          "size": "1.2 KB"
+          "bytes": 1667,
+          "size": "1.6 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon-intro.ts",
-          "bytes": 117,
-          "size": "117 B"
+          "bytes": 317,
+          "size": "317 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon-nontriviality.jsonld",
@@ -24884,18 +25009,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon.jsonld",
-          "bytes": 1228,
-          "size": "1.2 KB"
+          "bytes": 1539,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon.md",
-          "bytes": 5233,
-          "size": "5.1 KB"
+          "bytes": 4790,
+          "size": "4.7 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-horizon.ts",
-          "bytes": 665,
-          "size": "665 B"
+          "bytes": 812,
+          "size": "812 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon-proof.jsonld",
@@ -24904,8 +25029,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon-proof.md",
-          "bytes": 2510,
-          "size": "2.5 KB"
+          "bytes": 2338,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon-proof.ts",
@@ -24926,6 +25051,11 @@
           "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon.md",
           "bytes": 683,
           "size": "683 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon.qa.json",
+          "bytes": 734,
+          "size": "734 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/incompleteness-implies-horizon.ts",
@@ -24974,8 +25104,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-bandwidth.md",
-          "bytes": 416,
-          "size": "416 B"
+          "bytes": 417,
+          "size": "417 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/information-bandwidth.ts",
@@ -25114,8 +25244,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.md",
-          "bytes": 1674,
-          "size": "1.6 KB"
+          "bytes": 2174,
+          "size": "2.1 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory-intro.ts",
@@ -25124,8 +25254,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/information-theory.ts",
-          "bytes": 11915,
-          "size": "11.6 KB"
+          "bytes": 13190,
+          "size": "12.9 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/jet-horizon-remark.jsonld",
@@ -25321,6 +25451,21 @@
           "path": "quantum-observable-universe/information-theory/jvw-tractable-orders.ts",
           "bytes": 1275,
           "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.jsonld",
+          "bytes": 1496,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.md",
+          "bytes": 3150,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.ts",
+          "bytes": 1478,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/mass-energy-electron-check.jsonld",
@@ -26259,23 +26404,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-computational-universality.jsonld",
-          "bytes": 1276,
+          "bytes": 1240,
           "size": "1.2 KB"
         },
         {
-          "path": "quantum-observable-universe/information-theory/quantum-computational-universality.lean",
-          "bytes": 5150,
-          "size": "5.0 KB"
-        },
-        {
           "path": "quantum-observable-universe/information-theory/quantum-computational-universality.md",
-          "bytes": 3471,
-          "size": "3.4 KB"
+          "bytes": 2743,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-computational-universality.ts",
-          "bytes": 1980,
-          "size": "1.9 KB"
+          "bytes": 2564,
+          "size": "2.5 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/quantum-entropy.jsonld",
@@ -26489,7 +26629,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/reeb-operations-per-planck-proof.md",
-          "bytes": 1488,
+          "bytes": 1565,
           "size": "1.5 KB"
         },
         {
@@ -26499,18 +26639,23 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/reeb-operations-per-planck.jsonld",
-          "bytes": 842,
-          "size": "842 B"
+          "bytes": 866,
+          "size": "866 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/reeb-operations-per-planck.md",
-          "bytes": 556,
-          "size": "556 B"
+          "bytes": 778,
+          "size": "778 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/reeb-operations-per-planck.qa.json",
+          "bytes": 1331,
+          "size": "1.3 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/reeb-operations-per-planck.ts",
-          "bytes": 2405,
-          "size": "2.3 KB"
+          "bytes": 2419,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/reeb-turing-completeness-classical-proof.jsonld",
@@ -26599,13 +26744,53 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-trace-bandwidth-intro.md",
-          "bytes": 650,
-          "size": "650 B"
+          "bytes": 1242,
+          "size": "1.2 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-trace-bandwidth-intro.ts",
           "bytes": 164,
           "size": "164 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.jsonld",
+          "bytes": 1216,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.md",
+          "bytes": 4079,
+          "size": "4.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.ts",
+          "bytes": 682,
+          "size": "682 B"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.jsonld",
+          "bytes": 1756,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.lean",
+          "bytes": 3358,
+          "size": "3.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
+          "bytes": 3434,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.qa.json",
+          "bytes": 1331,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.ts",
+          "bytes": 1522,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/skein-turing-machine.jsonld",
@@ -26644,8 +26829,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/speed-of-light-intro.md",
-          "bytes": 1601,
-          "size": "1.6 KB"
+          "bytes": 735,
+          "size": "735 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/speed-of-light-intro.ts",
@@ -26744,18 +26929,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/substrate-computation.jsonld",
-          "bytes": 832,
-          "size": "832 B"
+          "bytes": 1065,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/substrate-computation.md",
-          "bytes": 2273,
-          "size": "2.2 KB"
+          "bytes": 3479,
+          "size": "3.4 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/substrate-computation.ts",
-          "bytes": 451,
-          "size": "451 B"
+          "bytes": 567,
+          "size": "567 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/swampland-connections-intro.jsonld",
@@ -26854,8 +27039,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/time-reeb-planck-dynamics-intro.md",
-          "bytes": 721,
-          "size": "721 B"
+          "bytes": 785,
+          "size": "785 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/time-reeb-planck-dynamics-intro.ts",
@@ -26864,18 +27049,18 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-automata-reeb-turing-intro.jsonld",
-          "bytes": 557,
-          "size": "557 B"
+          "bytes": 715,
+          "size": "715 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-automata-reeb-turing-intro.md",
-          "bytes": 818,
-          "size": "818 B"
+          "bytes": 1108,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-automata-reeb-turing-intro.ts",
-          "bytes": 167,
-          "size": "167 B"
+          "bytes": 250,
+          "size": "250 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-hadamard-universality.jsonld",
@@ -26899,8 +27084,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability-comparison.md",
-          "bytes": 440,
-          "size": "440 B"
+          "bytes": 543,
+          "size": "543 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability-comparison.ts",
@@ -31704,7 +31889,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/BindingConcentration.lean",
-          "bytes": 9294,
+          "bytes": 9282,
           "size": "9.1 KB"
         },
         {
@@ -34869,7 +35054,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/StructuralRank.lean",
-          "bytes": 17291,
+          "bytes": 17279,
           "size": "16.9 KB"
         },
         {
@@ -35619,8 +35804,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/Bicommutant.lean",
-          "bytes": 5888,
-          "size": "5.8 KB"
+          "bytes": 5876,
+          "size": "5.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/CompactQuantumMetrics/BlockSDPNondegeneracy.lean",
@@ -35984,7 +36169,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/CasimirBasisIndependence.lean",
-          "bytes": 3393,
+          "bytes": 3381,
           "size": "3.3 KB"
         },
         {
@@ -36054,7 +36239,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/Common.lean",
-          "bytes": 10979,
+          "bytes": 10967,
           "size": "10.7 KB"
         },
         {
@@ -36429,7 +36614,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeCoset.lean",
-          "bytes": 25508,
+          "bytes": 25529,
           "size": "24.9 KB"
         },
         {
@@ -36469,7 +36654,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/HeckeEigenSplit.lean",
-          "bytes": 4694,
+          "bytes": 4698,
           "size": "4.6 KB"
         },
         {
@@ -37494,7 +37679,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/OcneanuWeight.lean",
-          "bytes": 28975,
+          "bytes": 29014,
           "size": "28.3 KB"
         },
         {
@@ -37529,7 +37714,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/OcneanuWeightTwoRowNonzero.lean",
-          "bytes": 5556,
+          "bytes": 5544,
           "size": "5.4 KB"
         },
         {
@@ -37574,8 +37759,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/PairProductSplit.lean",
-          "bytes": 3958,
-          "size": "3.9 KB"
+          "bytes": 3934,
+          "size": "3.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/ParabolicPairing.lean",
@@ -38649,7 +38834,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/HeckeTemperleyLieb/TwBasis.lean",
-          "bytes": 5507,
+          "bytes": 5492,
           "size": "5.4 KB"
         },
         {
@@ -39469,8 +39654,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/Kron.lean",
-          "bytes": 16041,
-          "size": "15.7 KB"
+          "bytes": 16023,
+          "size": "15.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/Electrical/KronGroebnerElimination.lean",
@@ -39599,7 +39784,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/EndBaseChange.lean",
-          "bytes": 4536,
+          "bytes": 4524,
           "size": "4.4 KB"
         },
         {
@@ -39634,8 +39819,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/FinitelyGeneratedConeClosed.lean",
-          "bytes": 29445,
-          "size": "28.8 KB"
+          "bytes": 29381,
+          "size": "28.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/FiveTwoFiveTermArguments.lean",
@@ -40149,8 +40334,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/MvGenWronskian.lean",
-          "bytes": 33177,
-          "size": "32.4 KB"
+          "bytes": 33091,
+          "size": "32.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/MvPolynomialHeight.lean",
@@ -40824,8 +41009,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TateLocalFiniteFourier.lean",
-          "bytes": 14024,
-          "size": "13.7 KB"
+          "bytes": 14173,
+          "size": "13.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TauRhoHodgeLiftInterface.lean",
@@ -40904,7 +41089,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/TracePi.lean",
-          "bytes": 3703,
+          "bytes": 3691,
           "size": "3.6 KB"
         },
         {
@@ -43789,8 +43974,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/hoefsmit_seminormal_form.lean",
-          "bytes": 4131,
-          "size": "4.0 KB"
+          "bytes": 4286,
+          "size": "4.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/joint_tower_sdp_confinement.lean",
@@ -44049,7 +44234,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringJacobianSmooth.lean",
-          "bytes": 6150,
+          "bytes": 6170,
           "size": "6.0 KB"
         },
         {
@@ -44164,7 +44349,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringSchurNoGo.lean",
-          "bytes": 8946,
+          "bytes": 8934,
           "size": "8.7 KB"
         },
         {
@@ -46924,7 +47109,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/FreeFinRigid.lean",
-          "bytes": 7497,
+          "bytes": 7473,
           "size": "7.3 KB"
         },
         {
@@ -48629,7 +48814,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/StagedSurrealLawvereCut.lean",
-          "bytes": 50384,
+          "bytes": 50348,
           "size": "49.2 KB"
         },
         {
@@ -50218,6 +50403,11 @@
           "size": "5.3 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/GaugeGroups/TwoStrandQuantumPressureMassGap.lean",
+          "bytes": 25792,
+          "size": "25.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/GaussManin/HeckeBurauCusp.lean",
           "bytes": 4501,
           "size": "4.4 KB"
@@ -50644,8 +50834,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/QuantumComputationalUniversality.lean",
-          "bytes": 4398,
-          "size": "4.3 KB"
+          "bytes": 4677,
+          "size": "4.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/ReebTuringClassical.lean",
@@ -50756,11 +50946,6 @@
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/reeb_operations_per_planck.lean",
           "bytes": 8111,
           "size": "7.9 KB"
-        },
-        {
-          "path": "quantum-observable-universe/lean/QOU/InformationTheory/toffoli_transfer_matrix.lean",
-          "bytes": 7672,
-          "size": "7.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Interactions.lean",
@@ -55559,8 +55744,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/YLambdaSignThreshold.lean",
-          "bytes": 13470,
-          "size": "13.2 KB"
+          "bytes": 13434,
+          "size": "13.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/YangMillsVacuumFlat.lean",
@@ -59184,8 +59369,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/GonshorConvergence.lean",
-          "bytes": 31171,
-          "size": "30.4 KB"
+          "bytes": 30846,
+          "size": "30.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Observations/GrowingWidthCutMeasuredSpread.lean",
@@ -60019,7 +60204,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/QuantumGroup/CayleyArgWrap.lean",
-          "bytes": 18722,
+          "bytes": 18710,
           "size": "18.3 KB"
         },
         {
@@ -65304,7 +65489,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/BringsSurface/LogUniquenessNeedsRegularity.lean",
-          "bytes": 3167,
+          "bytes": 3151,
           "size": "3.1 KB"
         },
         {
@@ -98474,7 +98659,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-wkb-greens-function.jsonld",
-          "bytes": 1883,
+          "bytes": 1807,
           "size": "1.8 KB"
         },
         {
@@ -98489,7 +98674,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/phi-q-wkb-greens-function.ts",
-          "bytes": 1445,
+          "bytes": 1383,
           "size": "1.4 KB"
         },
         {
@@ -139099,8 +139284,8 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.md",
-          "bytes": 4300,
-          "size": "4.2 KB"
+          "bytes": 4226,
+          "size": "4.1 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification-details.ts",
@@ -139109,7 +139294,7 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.jsonld",
-          "bytes": 1432,
+          "bytes": 1444,
           "size": "1.4 KB"
         },
         {
@@ -139119,12 +139304,12 @@
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.md",
-          "bytes": 2892,
-          "size": "2.8 KB"
+          "bytes": 2754,
+          "size": "2.7 KB"
         },
         {
           "path": "quantum-observable-universe/stochastic-mechanics/phi-q-aj-machinery-identification.ts",
-          "bytes": 1379,
+          "bytes": 1363,
           "size": "1.3 KB"
         },
         {
@@ -151194,23 +151379,53 @@
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/birch-swinnerton-dyer-framing.ts",
-          "bytes": 545,
-          "size": "545 B"
+          "bytes": 683,
+          "size": "683 B"
         },
         {
-          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-framing-intro.jsonld",
-          "bytes": 483,
-          "size": "483 B"
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-bring-h1-and-kummer-torsion-wall.jsonld",
+          "bytes": 1139,
+          "size": "1.1 KB"
         },
         {
-          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-framing-intro.md",
-          "bytes": 2021,
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-bring-h1-and-kummer-torsion-wall.md",
+          "bytes": 2093,
           "size": "2.0 KB"
         },
         {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-bring-h1-and-kummer-torsion-wall.ts",
+          "bytes": 1135,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-fibre-rank-identification.jsonld",
+          "bytes": 985,
+          "size": "985 B"
+        },
+        {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-fibre-rank-identification.md",
+          "bytes": 1474,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-fibre-rank-identification.ts",
+          "bytes": 870,
+          "size": "870 B"
+        },
+        {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-framing-intro.jsonld",
+          "bytes": 1033,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-framing-intro.md",
+          "bytes": 3098,
+          "size": "3.0 KB"
+        },
+        {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-framing-intro.ts",
-          "bytes": 147,
-          "size": "147 B"
+          "bytes": 523,
+          "size": "523 B"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/bsd-surreal-bound.jsonld",
@@ -151229,18 +151444,18 @@
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/q-birch-swinnerton-dyer.jsonld",
-          "bytes": 832,
-          "size": "832 B"
+          "bytes": 1003,
+          "size": "1003 B"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/q-birch-swinnerton-dyer.md",
-          "bytes": 1557,
-          "size": "1.5 KB"
+          "bytes": 1866,
+          "size": "1.8 KB"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/q-birch-swinnerton-dyer.ts",
-          "bytes": 516,
-          "size": "516 B"
+          "bytes": 635,
+          "size": "635 B"
         },
         {
           "path": "speculative-open-problems/birch-swinnerton-dyer-framing/q-bsd-classical-limit.jsonld",
@@ -151274,8 +151489,8 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.jsonld",
-          "bytes": 824,
-          "size": "824 B"
+          "bytes": 815,
+          "size": "815 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.md",
@@ -151284,8 +151499,8 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-contact-boundary-defn.ts",
-          "bytes": 469,
-          "size": "469 B"
+          "bytes": 455,
+          "size": "455 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-contact-boundary.jsonld",
@@ -151303,9 +151518,24 @@
           "size": "566 B"
         },
         {
+          "path": "speculative-open-problems/collatz-framing/collatz-eisenstein-backward-tree.jsonld",
+          "bytes": 962,
+          "size": "962 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-eisenstein-backward-tree.md",
+          "bytes": 2219,
+          "size": "2.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-eisenstein-backward-tree.ts",
+          "bytes": 904,
+          "size": "904 B"
+        },
+        {
           "path": "speculative-open-problems/collatz-framing/collatz-framing.ts",
-          "bytes": 755,
-          "size": "755 B"
+          "bytes": 1200,
+          "size": "1.2 KB"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-hausdorff-comparison-table-data.jsonld",
@@ -151344,8 +151574,8 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-open-problems.md",
-          "bytes": 2219,
-          "size": "2.2 KB"
+          "bytes": 2332,
+          "size": "2.3 KB"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-open-problems.ts",
@@ -151368,19 +151598,49 @@
           "size": "471 B"
         },
         {
+          "path": "speculative-open-problems/collatz-framing/collatz-q-steiner-and-height-wall.jsonld",
+          "bytes": 1107,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-q-steiner-and-height-wall.md",
+          "bytes": 2052,
+          "size": "2.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-q-steiner-and-height-wall.ts",
+          "bytes": 1108,
+          "size": "1.1 KB"
+        },
+        {
           "path": "speculative-open-problems/collatz-framing/collatz-section-intro.jsonld",
-          "bytes": 560,
-          "size": "560 B"
+          "bytes": 1019,
+          "size": "1019 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-section-intro.md",
-          "bytes": 3034,
-          "size": "3.0 KB"
+          "bytes": 3500,
+          "size": "3.4 KB"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-section-intro.ts",
-          "bytes": 194,
-          "size": "194 B"
+          "bytes": 519,
+          "size": "519 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-substrate-and-kummer-clearance.jsonld",
+          "bytes": 992,
+          "size": "992 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-substrate-and-kummer-clearance.md",
+          "bytes": 1574,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-substrate-and-kummer-clearance.ts",
+          "bytes": 955,
+          "size": "955 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-surreal-bound.jsonld",
@@ -151404,8 +151664,8 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-three-forms.md",
-          "bytes": 955,
-          "size": "955 B"
+          "bytes": 1023,
+          "size": "1023 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/collatz-three-forms.ts",
@@ -151413,8 +151673,38 @@
           "size": "389 B"
         },
         {
+          "path": "speculative-open-problems/collatz-framing/collatz-vtwo-dinf-refutation.jsonld",
+          "bytes": 987,
+          "size": "987 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-vtwo-dinf-refutation.md",
+          "bytes": 1807,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-vtwo-dinf-refutation.ts",
+          "bytes": 972,
+          "size": "972 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-walls-intro.jsonld",
+          "bytes": 913,
+          "size": "913 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-walls-intro.md",
+          "bytes": 617,
+          "size": "617 B"
+        },
+        {
+          "path": "speculative-open-problems/collatz-framing/collatz-walls-intro.ts",
+          "bytes": 457,
+          "size": "457 B"
+        },
+        {
           "path": "speculative-open-problems/collatz-framing/q-collatz-conjecture.jsonld",
-          "bytes": 1291,
+          "bytes": 1359,
           "size": "1.3 KB"
         },
         {
@@ -151424,8 +151714,8 @@
         },
         {
           "path": "speculative-open-problems/collatz-framing/q-collatz-conjecture.ts",
-          "bytes": 840,
-          "size": "840 B"
+          "bytes": 925,
+          "size": "925 B"
         },
         {
           "path": "speculative-open-problems/collatz-framing/q-collatz-interpretation.jsonld",
@@ -151459,8 +151749,8 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/cross-problem-unification.ts",
-          "bytes": 944,
-          "size": "944 B"
+          "bytes": 1386,
+          "size": "1.4 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-bounds-via-surreals-intro.jsonld",
@@ -151469,8 +151759,8 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-bounds-via-surreals-intro.md",
-          "bytes": 2558,
-          "size": "2.5 KB"
+          "bytes": 2382,
+          "size": "2.3 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-bounds-via-surreals-intro.ts",
@@ -151499,8 +151789,8 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-unification.md",
-          "bytes": 3390,
-          "size": "3.3 KB"
+          "bytes": 3054,
+          "size": "3.0 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/millennium-unification.ts",
@@ -151508,19 +151798,34 @@
           "size": "926 B"
         },
         {
+          "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.jsonld",
+          "bytes": 1372,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.md",
+          "bytes": 2825,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/navier-stokes-continuum-and-tower-bridge.ts",
+          "bytes": 1317,
+          "size": "1.3 KB"
+        },
+        {
           "path": "speculative-open-problems/cross-problem-unification/open-problems-liouville-dichotomies.jsonld",
-          "bytes": 1070,
-          "size": "1.0 KB"
+          "bytes": 1153,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/open-problems-liouville-dichotomies.md",
-          "bytes": 6023,
-          "size": "5.9 KB"
+          "bytes": 4280,
+          "size": "4.2 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/open-problems-liouville-dichotomies.ts",
-          "bytes": 1366,
-          "size": "1.3 KB"
+          "bytes": 1409,
+          "size": "1.4 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.jsonld",
@@ -151529,7 +151834,7 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/q-redei-triple-symbol.md",
-          "bytes": 2488,
+          "bytes": 2489,
           "size": "2.4 KB"
         },
         {
@@ -151539,23 +151844,68 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.jsonld",
-          "bytes": 920,
-          "size": "920 B"
+          "bytes": 1114,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.md",
-          "bytes": 1346,
-          "size": "1.3 KB"
+          "bytes": 1612,
+          "size": "1.6 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/qou-obstruction-millennium-specializations.ts",
-          "bytes": 449,
-          "size": "449 B"
+          "bytes": 640,
+          "size": "640 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/relational-hierarchy-intro.jsonld",
+          "bytes": 1281,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/relational-hierarchy-intro.md",
+          "bytes": 797,
+          "size": "797 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/relational-hierarchy-intro.ts",
+          "bytes": 625,
+          "size": "625 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-hierarchy-diagram.jsonld",
+          "bytes": 798,
+          "size": "798 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-hierarchy-diagram.md",
+          "bytes": 3116,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-hierarchy-diagram.ts",
+          "bytes": 373,
+          "size": "373 B"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.jsonld",
+          "bytes": 2415,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.md",
+          "bytes": 4150,
+          "size": "4.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/cross-problem-unification/six-rung-obstruction-hierarchy.ts",
+          "bytes": 2173,
+          "size": "2.1 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/skein-filtration-trichotomy.jsonld",
-          "bytes": 1027,
-          "size": "1.0 KB"
+          "bytes": 1092,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/skein-filtration-trichotomy.md",
@@ -151564,8 +151914,8 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/skein-filtration-trichotomy.ts",
-          "bytes": 502,
-          "size": "502 B"
+          "bytes": 604,
+          "size": "604 B"
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/surreal-bounds-graded-mikusinski.jsonld",
@@ -151589,7 +151939,7 @@
         },
         {
           "path": "speculative-open-problems/cross-problem-unification/two-bridge-shell-volume.md",
-          "bytes": 2066,
+          "bytes": 2067,
           "size": "2.0 KB"
         },
         {
@@ -151604,8 +151954,8 @@
         },
         {
           "path": "speculative-open-problems/introduction/aether-parameter-conventions.md",
-          "bytes": 1099,
-          "size": "1.1 KB"
+          "bytes": 1686,
+          "size": "1.6 KB"
         },
         {
           "path": "speculative-open-problems/introduction/aether-parameter-conventions.ts",
@@ -151613,9 +151963,69 @@
           "size": "120 B"
         },
         {
+          "path": "speculative-open-problems/introduction/causal-writhe-and-tarski-decidability.jsonld",
+          "bytes": 1099,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/causal-writhe-and-tarski-decidability.md",
+          "bytes": 1956,
+          "size": "1.9 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/causal-writhe-and-tarski-decidability.ts",
+          "bytes": 1205,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/graded-godel-consistency-reflection.jsonld",
+          "bytes": 1343,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/graded-godel-consistency-reflection.md",
+          "bytes": 2943,
+          "size": "2.9 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/graded-godel-consistency-reflection.ts",
+          "bytes": 1438,
+          "size": "1.4 KB"
+        },
+        {
           "path": "speculative-open-problems/introduction/introduction.ts",
-          "bytes": 576,
-          "size": "576 B"
+          "bytes": 1031,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/lacunary-qseries-logical-bridge.jsonld",
+          "bytes": 874,
+          "size": "874 B"
+        },
+        {
+          "path": "speculative-open-problems/introduction/lacunary-qseries-logical-bridge.md",
+          "bytes": 1805,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/lacunary-qseries-logical-bridge.ts",
+          "bytes": 848,
+          "size": "848 B"
+        },
+        {
+          "path": "speculative-open-problems/introduction/logical-horizon-root-intro.jsonld",
+          "bytes": 1052,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/introduction/logical-horizon-root-intro.md",
+          "bytes": 696,
+          "size": "696 B"
+        },
+        {
+          "path": "speculative-open-problems/introduction/logical-horizon-root-intro.ts",
+          "bytes": 620,
+          "size": "620 B"
         },
         {
           "path": "speculative-open-problems/introduction/speculative-purpose.jsonld",
@@ -151624,8 +152034,8 @@
         },
         {
           "path": "speculative-open-problems/introduction/speculative-purpose.md",
-          "bytes": 4700,
-          "size": "4.6 KB"
+          "bytes": 3545,
+          "size": "3.5 KB"
         },
         {
           "path": "speculative-open-problems/introduction/speculative-purpose.ts",
@@ -151639,8 +152049,8 @@
         },
         {
           "path": "speculative-open-problems/introduction/speculative-scope-intro.md",
-          "bytes": 3823,
-          "size": "3.7 KB"
+          "bytes": 7010,
+          "size": "6.8 KB"
         },
         {
           "path": "speculative-open-problems/introduction/speculative-scope-intro.ts",
@@ -151769,23 +152179,23 @@
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-framing-intro.jsonld",
-          "bytes": 677,
-          "size": "677 B"
+          "bytes": 1453,
+          "size": "1.4 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-framing-intro.md",
-          "bytes": 3280,
-          "size": "3.2 KB"
+          "bytes": 4354,
+          "size": "4.3 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-framing-intro.ts",
-          "bytes": 290,
-          "size": "290 B"
+          "bytes": 824,
+          "size": "824 B"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-framing.ts",
-          "bytes": 772,
-          "size": "772 B"
+          "bytes": 1221,
+          "size": "1.2 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-open-problems.jsonld",
@@ -151794,8 +152204,8 @@
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-open-problems.md",
-          "bytes": 3122,
-          "size": "3.0 KB"
+          "bytes": 3242,
+          "size": "3.2 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/p-vs-np-open-problems.ts",
@@ -151818,9 +152228,84 @@
           "size": "724 B"
         },
         {
-          "path": "speculative-open-problems/p-vs-np-framing/qou-p-neq-np.jsonld",
-          "bytes": 1154,
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.jsonld",
+          "bytes": 1222,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.md",
+          "bytes": 1555,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-cost-model-identification.ts",
+          "bytes": 1058,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-barriers-intro.jsonld",
+          "bytes": 932,
+          "size": "932 B"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-barriers-intro.md",
+          "bytes": 751,
+          "size": "751 B"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-barriers-intro.ts",
+          "bytes": 482,
+          "size": "482 B"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-two-axis-split.jsonld",
+          "bytes": 1147,
           "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-two-axis-split.md",
+          "bytes": 2605,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-hochschild-two-axis-split.ts",
+          "bytes": 1347,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-toda-valiant-counting-barriers.jsonld",
+          "bytes": 1241,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-toda-valiant-counting-barriers.md",
+          "bytes": 2500,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-toda-valiant-counting-barriers.ts",
+          "bytes": 1278,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-transseries-grade-vs-cancelled-surreal.jsonld",
+          "bytes": 1249,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-transseries-grade-vs-cancelled-surreal.md",
+          "bytes": 1779,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/pnp-transseries-grade-vs-cancelled-surreal.ts",
+          "bytes": 1264,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "speculative-open-problems/p-vs-np-framing/qou-p-neq-np.jsonld",
+          "bytes": 1404,
+          "size": "1.4 KB"
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/qou-p-neq-np.md",
@@ -151829,8 +152314,8 @@
         },
         {
           "path": "speculative-open-problems/p-vs-np-framing/qou-p-neq-np.ts",
-          "bytes": 736,
-          "size": "736 B"
+          "bytes": 920,
+          "size": "920 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/bring-factorization-homology-s5-action.jsonld",
@@ -151854,7 +152339,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition-details.md",
-          "bytes": 3050,
+          "bytes": 3052,
           "size": "3.0 KB"
         },
         {
@@ -151869,7 +152354,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/cyclotomic-l-value-decomposition.md",
-          "bytes": 3269,
+          "bytes": 3270,
           "size": "3.2 KB"
         },
         {
@@ -151899,8 +152384,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/geometric-rh-exposition.jsonld",
-          "bytes": 909,
-          "size": "909 B"
+          "bytes": 981,
+          "size": "981 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/geometric-rh-exposition.md",
@@ -151909,43 +152394,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/geometric-rh-exposition.ts",
-          "bytes": 447,
-          "size": "447 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound-proof.jsonld",
-          "bytes": 568,
-          "size": "568 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound-proof.md",
-          "bytes": 5951,
-          "size": "5.8 KB"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound-proof.ts",
-          "bytes": 213,
-          "size": "213 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound.jsonld",
-          "bytes": 903,
-          "size": "903 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound.lean",
-          "bytes": 21255,
-          "size": "20.8 KB"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound.md",
-          "bytes": 1037,
-          "size": "1.0 KB"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/hasse-weil-bound.ts",
-          "bytes": 1693,
-          "size": "1.7 KB"
+          "bytes": 527,
+          "size": "527 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.jsonld",
@@ -151959,7 +152409,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/higher-rank-ptolemy-and-quantum-teichmuller-gluing.md",
-          "bytes": 9165,
+          "bytes": 9174,
           "size": "9.0 KB"
         },
         {
@@ -151974,8 +152424,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/intro-orphan-reconnect.md",
-          "bytes": 587,
-          "size": "587 B"
+          "bytes": 588,
+          "size": "588 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/intro-orphan-reconnect.ts",
@@ -151983,38 +152433,8 @@
           "size": "116 B"
         },
         {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function-remark.jsonld",
-          "bytes": 671,
-          "size": "671 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function-remark.md",
-          "bytes": 516,
-          "size": "516 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function-remark.ts",
-          "bytes": 255,
-          "size": "255 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function.jsonld",
-          "bytes": 892,
-          "size": "892 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function.md",
-          "bytes": 470,
-          "size": "470 B"
-        },
-        {
-          "path": "speculative-open-problems/q-geometric-langlands/local-q-zeta-function.ts",
-          "bytes": 568,
-          "size": "568 B"
-        },
-        {
           "path": "speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.jsonld",
-          "bytes": 1191,
+          "bytes": 1271,
           "size": "1.2 KB"
         },
         {
@@ -152024,18 +152444,18 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.md",
-          "bytes": 5785,
-          "size": "5.6 KB"
+          "bytes": 5817,
+          "size": "5.7 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/mirror-3d-3d-correspondence.ts",
-          "bytes": 1033,
-          "size": "1.0 KB"
+          "bytes": 1108,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.jsonld",
-          "bytes": 1261,
-          "size": "1.2 KB"
+          "bytes": 1504,
+          "size": "1.5 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.lean",
@@ -152044,13 +152464,13 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.md",
-          "bytes": 7254,
+          "bytes": 7291,
           "size": "7.1 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/modular-s-transform-q-q-tilde.ts",
-          "bytes": 838,
-          "size": "838 B"
+          "bytes": 1039,
+          "size": "1.0 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/mutant-jones-bloch-group-intro.jsonld",
@@ -152059,8 +152479,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/mutant-jones-bloch-group-intro.md",
-          "bytes": 724,
-          "size": "724 B"
+          "bytes": 725,
+          "size": "725 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/mutant-jones-bloch-group-intro.ts",
@@ -152074,7 +152494,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/outro-q-geometric-langlands.md",
-          "bytes": 1127,
+          "bytes": 1128,
           "size": "1.1 KB"
         },
         {
@@ -152089,8 +152509,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-chebyshev-function-remark.md",
-          "bytes": 633,
-          "size": "633 B"
+          "bytes": 635,
+          "size": "635 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-chebyshev-function-remark.ts",
@@ -152154,8 +152574,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-geometric-langlands.ts",
-          "bytes": 6453,
-          "size": "6.3 KB"
+          "bytes": 6318,
+          "size": "6.2 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-automorphic-observability.jsonld",
@@ -152164,7 +152584,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-automorphic-observability.md",
-          "bytes": 1794,
+          "bytes": 1798,
           "size": "1.8 KB"
         },
         {
@@ -152209,7 +152629,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-classical-limit.md",
-          "bytes": 1332,
+          "bytes": 1334,
           "size": "1.3 KB"
         },
         {
@@ -152224,7 +152644,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-conjecture-intro.md",
-          "bytes": 1870,
+          "bytes": 1872,
           "size": "1.8 KB"
         },
         {
@@ -152239,7 +152659,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-conjecture.md",
-          "bytes": 5020,
+          "bytes": 5028,
           "size": "4.9 KB"
         },
         {
@@ -152254,7 +152674,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor-proof.md",
-          "bytes": 2048,
+          "bytes": 2049,
           "size": "2.0 KB"
         },
         {
@@ -152269,7 +152689,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-fiber-functor.md",
-          "bytes": 1346,
+          "bytes": 1348,
           "size": "1.3 KB"
         },
         {
@@ -152284,7 +152704,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-intro.md",
-          "bytes": 2928,
+          "bytes": 2936,
           "size": "2.9 KB"
         },
         {
@@ -152299,7 +152719,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-kummer-filtration.md",
-          "bytes": 2188,
+          "bytes": 2190,
           "size": "2.1 KB"
         },
         {
@@ -152309,33 +152729,33 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.jsonld",
-          "bytes": 571,
-          "size": "571 B"
+          "bytes": 745,
+          "size": "745 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.md",
-          "bytes": 1853,
+          "bytes": 1855,
           "size": "1.8 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc-proof.ts",
-          "bytes": 206,
-          "size": "206 B"
+          "bytes": 362,
+          "size": "362 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.jsonld",
-          "bytes": 795,
-          "size": "795 B"
+          "bytes": 781,
+          "size": "781 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.md",
-          "bytes": 2563,
+          "bytes": 2566,
           "size": "2.5 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-calc.ts",
-          "bytes": 1593,
-          "size": "1.6 KB"
+          "bytes": 1889,
+          "size": "1.8 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-classical-compatibility.jsonld",
@@ -152344,7 +152764,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-obstruction-classical-compatibility.md",
-          "bytes": 1979,
+          "bytes": 1980,
           "size": "1.9 KB"
         },
         {
@@ -152359,7 +152779,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-gl-physical-interpretation.md",
-          "bytes": 1462,
+          "bytes": 1464,
           "size": "1.4 KB"
         },
         {
@@ -152404,33 +152824,33 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.jsonld",
-          "bytes": 562,
-          "size": "562 B"
+          "bytes": 733,
+          "size": "733 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.md",
-          "bytes": 1202,
+          "bytes": 1204,
           "size": "1.2 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue-proof.ts",
-          "bytes": 203,
-          "size": "203 B"
+          "bytes": 353,
+          "size": "353 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.jsonld",
-          "bytes": 882,
-          "size": "882 B"
+          "bytes": 839,
+          "size": "839 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.md",
-          "bytes": 1012,
-          "size": "1012 B"
+          "bytes": 1015,
+          "size": "1015 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-eigenvalue.ts",
-          "bytes": 2306,
-          "size": "2.3 KB"
+          "bytes": 2000,
+          "size": "2.0 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-operator-remark.jsonld",
@@ -152439,8 +152859,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-operator-remark.md",
-          "bytes": 864,
-          "size": "864 B"
+          "bytes": 865,
+          "size": "865 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-operator-remark.ts",
@@ -152459,7 +152879,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-hecke-operator.md",
-          "bytes": 1153,
+          "bytes": 1156,
           "size": "1.1 KB"
         },
         {
@@ -152474,7 +152894,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-langlands-dual-remark.md",
-          "bytes": 1500,
+          "bytes": 1501,
           "size": "1.5 KB"
         },
         {
@@ -152494,8 +152914,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-langlands-dual.md",
-          "bytes": 383,
-          "size": "383 B"
+          "bytes": 385,
+          "size": "385 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-langlands-dual.ts",
@@ -152529,7 +152949,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-local-system.md",
-          "bytes": 1369,
+          "bytes": 1370,
           "size": "1.3 KB"
         },
         {
@@ -152589,8 +153009,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-oper-remark.md",
-          "bytes": 593,
-          "size": "593 B"
+          "bytes": 594,
+          "size": "594 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-oper-remark.ts",
@@ -152644,7 +153064,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/q-von-mangoldt-function.md",
-          "bytes": 1118,
+          "bytes": 1120,
           "size": "1.1 KB"
         },
         {
@@ -152659,7 +153079,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/quantum-langlands-dual.md",
-          "bytes": 2290,
+          "bytes": 2291,
           "size": "2.2 KB"
         },
         {
@@ -152669,8 +153089,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/spectral-half-line.jsonld",
-          "bytes": 846,
-          "size": "846 B"
+          "bytes": 848,
+          "size": "848 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/spectral-half-line.lean",
@@ -152679,13 +153099,13 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/spectral-half-line.md",
-          "bytes": 1957,
-          "size": "1.9 KB"
+          "bytes": 2006,
+          "size": "2.0 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/spectral-half-line.ts",
-          "bytes": 674,
-          "size": "674 B"
+          "bytes": 702,
+          "size": "702 B"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/spectral-trace-intro.jsonld",
@@ -152714,7 +153134,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.md",
-          "bytes": 2084,
+          "bytes": 2086,
           "size": "2.0 KB"
         },
         {
@@ -152729,7 +153149,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/tannaka-krein-su2.md",
-          "bytes": 2866,
+          "bytes": 2869,
           "size": "2.8 KB"
         },
         {
@@ -152744,7 +153164,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/unitary-stability.md",
-          "bytes": 1060,
+          "bytes": 1061,
           "size": "1.0 KB"
         },
         {
@@ -152759,8 +153179,8 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/weil-bound-intro.md",
-          "bytes": 1713,
-          "size": "1.7 KB"
+          "bytes": 1905,
+          "size": "1.9 KB"
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/weil-bound-intro.ts",
@@ -152774,7 +153194,7 @@
         },
         {
           "path": "speculative-open-problems/q-geometric-langlands/yekutieli-quantum-li.md",
-          "bytes": 2164,
+          "bytes": 2165,
           "size": "2.1 KB"
         },
         {
@@ -152784,8 +153204,8 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/adelic-critical-line-persistence.jsonld",
-          "bytes": 1071,
-          "size": "1.0 KB"
+          "bytes": 1080,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/adelic-critical-line-persistence.md",
@@ -152794,8 +153214,8 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/adelic-critical-line-persistence.ts",
-          "bytes": 596,
-          "size": "596 B"
+          "bytes": 657,
+          "size": "657 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/classical-riemann-hypothesis.jsonld",
@@ -152829,18 +153249,18 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-adelic-split.jsonld",
-          "bytes": 1009,
-          "size": "1009 B"
+          "bytes": 1096,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-adelic-split.md",
-          "bytes": 4334,
-          "size": "4.2 KB"
+          "bytes": 3935,
+          "size": "3.8 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-adelic-split.ts",
-          "bytes": 498,
-          "size": "498 B"
+          "bytes": 1148,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-associator-gamma-relations.jsonld",
@@ -152849,7 +153269,7 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-associator-gamma-relations.md",
-          "bytes": 2148,
+          "bytes": 2144,
           "size": "2.1 KB"
         },
         {
@@ -152864,8 +153284,8 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-braid-functional-equations.md",
-          "bytes": 3733,
-          "size": "3.6 KB"
+          "bytes": 3477,
+          "size": "3.4 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-braid-functional-equations.ts",
@@ -152919,33 +153339,33 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-fibre-functor-polarisation.jsonld",
-          "bytes": 1516,
+          "bytes": 1586,
           "size": "1.5 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-fibre-functor-polarisation.md",
-          "bytes": 5704,
-          "size": "5.6 KB"
+          "bytes": 4284,
+          "size": "4.2 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-fibre-functor-polarisation.ts",
-          "bytes": 1566,
-          "size": "1.5 KB"
+          "bytes": 1622,
+          "size": "1.6 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-kummer-padic-lim1.jsonld",
-          "bytes": 864,
-          "size": "864 B"
+          "bytes": 952,
+          "size": "952 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-kummer-padic-lim1.md",
-          "bytes": 4512,
-          "size": "4.4 KB"
+          "bytes": 3142,
+          "size": "3.1 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-kummer-padic-lim1.ts",
-          "bytes": 391,
-          "size": "391 B"
+          "bytes": 1148,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-mertens-convolution-form.jsonld",
@@ -152969,13 +153389,43 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-period-spectral-duality.md",
-          "bytes": 5065,
-          "size": "4.9 KB"
+          "bytes": 5069,
+          "size": "5.0 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-period-spectral-duality.ts",
           "bytes": 1399,
           "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-periods-polarisation-intro.jsonld",
+          "bytes": 880,
+          "size": "880 B"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-periods-polarisation-intro.md",
+          "bytes": 837,
+          "size": "837 B"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-periods-polarisation-intro.ts",
+          "bytes": 405,
+          "size": "405 B"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-profinite-modular-intro.jsonld",
+          "bytes": 787,
+          "size": "787 B"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-profinite-modular-intro.md",
+          "bytes": 946,
+          "size": "946 B"
+        },
+        {
+          "path": "speculative-open-problems/riemann-hypothesis-framing/rh-profinite-modular-intro.ts",
+          "bytes": 362,
+          "size": "362 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-quantum-modular-continuation.jsonld",
@@ -152994,7 +153444,7 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-reeb-spectral-dictionary.jsonld",
-          "bytes": 1275,
+          "bytes": 1216,
           "size": "1.2 KB"
         },
         {
@@ -153004,8 +153454,8 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-reeb-spectral-dictionary.ts",
-          "bytes": 612,
-          "size": "612 B"
+          "bytes": 645,
+          "size": "645 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-sl2-hat-divided-powers.jsonld",
@@ -153014,7 +153464,7 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-sl2-hat-divided-powers.md",
-          "bytes": 4752,
+          "bytes": 4679,
           "size": "4.6 KB"
         },
         {
@@ -153029,13 +153479,13 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-spectral-dual-dictionary.md",
-          "bytes": 5985,
-          "size": "5.8 KB"
+          "bytes": 4799,
+          "size": "4.7 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-spectral-dual-dictionary.ts",
-          "bytes": 1530,
-          "size": "1.5 KB"
+          "bytes": 1945,
+          "size": "1.9 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-surreal-bound.jsonld",
@@ -153054,18 +153504,18 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-tate-local-factors.jsonld",
-          "bytes": 934,
-          "size": "934 B"
+          "bytes": 1018,
+          "size": "1018 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-tate-local-factors.md",
-          "bytes": 2047,
-          "size": "2.0 KB"
+          "bytes": 1949,
+          "size": "1.9 KB"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-tate-local-factors.ts",
-          "bytes": 484,
-          "size": "484 B"
+          "bytes": 925,
+          "size": "925 B"
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/rh-where-analysis-enters.jsonld",
@@ -153099,13 +153549,13 @@
         },
         {
           "path": "speculative-open-problems/riemann-hypothesis-framing/riemann-hypothesis-framing.ts",
-          "bytes": 823,
-          "size": "823 B"
+          "bytes": 1662,
+          "size": "1.6 KB"
         },
         {
           "path": "speculative-open-problems/speculative-open-problems.ts",
-          "bytes": 2926,
-          "size": "2.9 KB"
+          "bytes": 3594,
+          "size": "3.5 KB"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-circle-tetrahedron-ladder.jsonld",
@@ -153189,7 +153639,7 @@
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-qdifference-hypertranscendence-note.md",
-          "bytes": 2536,
+          "bytes": 2537,
           "size": "2.5 KB"
         },
         {
@@ -153214,18 +153664,18 @@
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing-intro.jsonld",
-          "bytes": 601,
-          "size": "601 B"
+          "bytes": 983,
+          "size": "983 B"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing-intro.md",
-          "bytes": 1507,
-          "size": "1.5 KB"
+          "bytes": 1976,
+          "size": "1.9 KB"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing-intro.ts",
-          "bytes": 211,
-          "size": "211 B"
+          "bytes": 473,
+          "size": "473 B"
         },
         {
           "path": "speculative-open-problems/vol41-transcendence-framing/vol41-transcendence-framing.ts",
@@ -153249,23 +153699,23 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-framing-intro.jsonld",
-          "bytes": 505,
-          "size": "505 B"
+          "bytes": 1015,
+          "size": "1015 B"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-framing-intro.md",
-          "bytes": 2080,
-          "size": "2.0 KB"
+          "bytes": 3622,
+          "size": "3.5 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-framing-intro.ts",
-          "bytes": 155,
-          "size": "155 B"
+          "bytes": 557,
+          "size": "557 B"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-framing.ts",
-          "bytes": 487,
-          "size": "487 B"
+          "bytes": 1108,
+          "size": "1.1 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-mass-gap-table-data.jsonld",
@@ -153284,18 +153734,18 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.jsonld",
-          "bytes": 1192,
-          "size": "1.2 KB"
+          "bytes": 1373,
+          "size": "1.3 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.md",
-          "bytes": 2196,
-          "size": "2.1 KB"
+          "bytes": 2507,
+          "size": "2.4 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-mass-gap.ts",
-          "bytes": 1541,
-          "size": "1.5 KB"
+          "bytes": 1692,
+          "size": "1.7 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.jsonld",
@@ -153304,13 +153754,133 @@
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.md",
-          "bytes": 1955,
-          "size": "1.9 KB"
+          "bytes": 2469,
+          "size": "2.4 KB"
         },
         {
           "path": "speculative-open-problems/yang-mills-framing/yang-mills-surreal-bound.ts",
           "bytes": 823,
           "size": "823 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-categorical-dictionary-identification.jsonld",
+          "bytes": 1005,
+          "size": "1005 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-categorical-dictionary-identification.md",
+          "bytes": 1442,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-categorical-dictionary-identification.ts",
+          "bytes": 927,
+          "size": "927 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.jsonld",
+          "bytes": 1302,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.md",
+          "bytes": 3178,
+          "size": "3.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-coamenability-and-continuum-walls.ts",
+          "bytes": 1409,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-continuum-walls-intro.jsonld",
+          "bytes": 884,
+          "size": "884 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-continuum-walls-intro.md",
+          "bytes": 727,
+          "size": "727 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-continuum-walls-intro.ts",
+          "bytes": 432,
+          "size": "432 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-ns-gm-torsion-coupling.jsonld",
+          "bytes": 1060,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-ns-gm-torsion-coupling.md",
+          "bytes": 1610,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-ns-gm-torsion-coupling.ts",
+          "bytes": 983,
+          "size": "983 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-open-bridge-problems.jsonld",
+          "bytes": 1085,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-open-bridge-problems.md",
+          "bytes": 1449,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-open-bridge-problems.ts",
+          "bytes": 525,
+          "size": "525 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-quantum-pressure-and-bogomolny.jsonld",
+          "bytes": 1457,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-quantum-pressure-and-bogomolny.md",
+          "bytes": 2465,
+          "size": "2.4 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-quantum-pressure-and-bogomolny.ts",
+          "bytes": 1513,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap-proof.jsonld",
+          "bytes": 786,
+          "size": "786 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap-proof.md",
+          "bytes": 1735,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap-proof.ts",
+          "bytes": 455,
+          "size": "455 B"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap.jsonld",
+          "bytes": 1287,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap.md",
+          "bytes": 1129,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap.ts",
+          "bytes": 1202,
+          "size": "1.2 KB"
         },
         {
           "path": "tsconfig.json",

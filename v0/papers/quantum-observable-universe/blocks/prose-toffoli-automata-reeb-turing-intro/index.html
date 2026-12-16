@@ -23,7 +23,9 @@
   "label": "prose:toffoli-automata-reeb-turing-intro",
   "kind": "prose",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability"
+    "papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability",
+    "papers/quantum-observable-universe/blocks/prop-q-game-of-life",
+    "papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical"
   ],
   "text": "toffoli-automata-reeb-turing-intro.md",
   "provenance": "authored"
@@ -60,8 +62,8 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prose-toffoli-automata-reeb-turing-intro</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prose:toffoli-automata-reeb-turing-intro">en/quantum-observable-universe/#prose:toffoli-automata-reeb-turing-intro</a>.</p>
 <section class="fa-node-text">
-<p>Cone stability of <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-lp-stability">the deformed Toffoli braid above the golden-ratio threshold</a> guarantees that elementary reversible logic gates propagate with strictly positive dual weights on a single Planck step. Coupling that three-strand Toffoli gate with single-qubit Hadamard rotations generates a dense universal gate set and embeds reversible cellular automata directly into the transfer-matrix tower.</p>
-<p>On the smooth contact-geometric side, steady Beltrami--Reeb vector fields on three-dimensional manifolds independently simulate arbitrary Turing machines by encoding tape transitions into Poincaré return maps. Specialising the deformed braid representation to roots of unity connects discrete skein path sums to both universal quantum circuits and three-dimensional contact-flow computation.</p>
+<p>For real <code class="language-math math-inline">q > 0</code> with <code class="language-math math-inline">q \neq 1</code>, <a href="../../../../../en/quantum-observable-universe/#prop:toffoli-lp-stability">Toffoli cone stability</a> and <a href="../../../../../en/quantum-observable-universe/#prop:q-game-of-life">the <code class="language-math math-inline">q</code>-Game of Life</a> yield algebraically invertible gate schedules, while <code class="language-math math-inline">q = 1</code> recovers classical reversible Toffoli circuits and three-dimensional contact Reeb Turing machines (<a href="../../../../../en/quantum-observable-universe/#prop:reeb-turing-completeness-classical">classical Reeb Turing completeness</a>). Reaching unitary quantum universality requires passing from the positive real half-line to the unit circle <code class="language-math math-inline">|q| = 1</code>, while respecting the Wedderburn block decomposition of the Iwahori--Hecke algebra <code class="language-math math-inline">H_n(q)</code>: derivations annihilate central idempotents, inner automorphisms fix the centre pointwise, and the braiding representation commutes with <code class="language-math math-inline">U_q(\mathfrak{sl}_2)</code>.</p>
+<p>Consequently, unitary braid images at roots of unity <code class="language-math math-inline">q^2 = e^{2\pi i / r}</code> are never dense in <code class="language-math math-inline">\mathrm{SU}(2^n)</code> on the full tensor power <code class="language-math math-inline">V^{\otimes n}</code>, but instead achieve special-unitary density sector by sector on irreducible Jones--Wenzl summands <code class="language-math math-inline">W_\lambda</code>, pairing classical Toffoli--Hadamard circuit universality with topological braid compilation.</p>
 <div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
@@ -70,7 +72,7 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>prose:toffoli-automata-reeb-turing-intro</dd>
 <dt>kind</dt><dd>prose</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/prop-toffoli-lp-stability</li><li>papers/quantum-observable-universe/blocks/prop-q-game-of-life</li><li>papers/quantum-observable-universe/blocks/prop-reeb-turing-completeness-classical</li></ul></dd>
 <dt>text</dt><dd>toffoli-automata-reeb-turing-intro.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/a9de20830d58d834befa501f9ec031e9e4d8deb9",
-  "sourceCommitSha": "a9de20830d58d834befa501f9ec031e9e4d8deb9",
-  "sourceTree": "9cd01b5fe3c7ac032b55d6dbdb04fe85cc745a07",
-  "sourceCommitAt": "2026-12-16T08:03:04-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/46972c18a64aa551c899c559bf0423a1213b6339",
+  "sourceCommitSha": "46972c18a64aa551c899c559bf0423a1213b6339",
+  "sourceTree": "78514a335b3c80bf459f4066616e40bef6e70b23",
+  "sourceCommitAt": "2026-12-16T09:15:29-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -379,9 +379,9 @@
     "SequenceFlow": 65,
     "Lane": 11,
     "ProcessNode": 63,
-    "TranslationSource": 202,
+    "TranslationSource": 208,
     "GraphTypology": 24,
-    "QaAttestation": 4411,
+    "QaAttestation": 4412,
     "Subgraph": 27,
     "Asset": 14,
     "Tool": 358
@@ -4085,6 +4085,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/processes"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/appendix-classical-results.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (template)",
+      "description": "The shared gettext template of the strings appendix-classical-results holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/appendix-classical-results.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/appendix-formalisation-notes.pot",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (template)",
@@ -4127,6 +4136,15 @@
       "description": "The shared gettext template of the strings appendix-surreals holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/appendix-surreals.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/appendix-classical-results.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (ar)",
+      "description": "The ar gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/appendix-classical-results.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -4481,6 +4499,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-classical-results.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (es)",
+      "description": "The es gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/appendix-classical-results.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (es)",
@@ -4793,6 +4820,15 @@
       "description": "The shared gettext template of the strings fluid-dynamics holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/fluid-dynamics.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/appendix-classical-results.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (fr)",
+      "description": "The fr gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/appendix-classical-results.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5282,6 +5318,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-classical-results.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (ru)",
+      "description": "The ru gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/appendix-classical-results.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ru/appendix-formalisation-notes.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "appendix-formalisation-notes (ru)",
@@ -5594,6 +5639,15 @@
       "description": "The shared gettext template of the strings stochastic-mechanics holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/stochastic-mechanics.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/appendix-classical-results.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "appendix-classical-results (zh)",
+      "description": "The zh gettext catalogue of the strings appendix-classical-results holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/appendix-classical-results.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -45554,6 +45608,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap",
+      "description": "The block-qa judgements recorded for block folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap (folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/unital-groebner-bases/introduction/ugb-example-pbw",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/unital-groebner-bases/introduction/ugb-example-pbw",
@@ -45782,7 +45845,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30817,
+      "fileCount": 30931,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45848,7 +45911,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16025,
+      "fileCount": 16027,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -45980,7 +46043,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4411,
+      "fileCount": 4412,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -46218,7 +46281,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 218,
+      "fileCount": 229,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-6tx5",
   "dcterms:title": "SM gap (rows 5-20): Lean operator definitions for the fermion kinetic and gauge-current rows",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:47Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T15:14:18Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

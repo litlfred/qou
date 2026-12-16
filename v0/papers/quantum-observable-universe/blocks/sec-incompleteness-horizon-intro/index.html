@@ -22,6 +22,17 @@
   ],
   "label": "sec:incompleteness-horizon-intro",
   "kind": "prose",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-crossing-application-chains",
+    "papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains"
+  ],
+  "cites": [
+    "references/goedel1930",
+    "references/goedel1931",
+    "references/turing1936",
+    "references/lawvere1969",
+    "references/lawvere1973"
+  ],
   "text": "incompleteness-horizon-intro.md",
   "provenance": "authored"
 }
@@ -57,8 +68,9 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/sec-incompleteness-horizon-intro</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#sec:incompleteness-horizon-intro">en/quantum-observable-universe/#sec:incompleteness-horizon-intro</a>.</p>
 <section class="fa-node-text">
-<p>The phase-transition boundary of the previous section constitutes a specific degree-<code class="language-math math-inline">0</code> opacity. One now establishes that Goedel's diagonal argument, applied to the Skein Turing machine, forces any such opacity. The Proposition: Turing completeness with <code class="language-math math-inline">\mathbb{N}</code>-embedding implies non-empty <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-computational-horizon">computational horizon</a> constructs a non-computable function <code class="language-math math-inline">d(n) = \mathrm{eval}(e(n))(n) + 1</code> over the Skein resolution system. This witnesses a section of <code class="language-math math-inline">A_0</code> outside the reach of any finite braid. Remark: Incompleteness as degree-<code class="language-math math-inline">0</code> opacity: the Turing--Goedel--horizon triangle interprets the diagonal as a degree-<code class="language-math math-inline">0</code> vanishing locus. Remark: Statistical mechanics as the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-polynomial-observable-subcategory">polynomial observable subcategory</a> confines the framework to the polynomial-bandwidth observables of <code class="language-math math-inline">\S 1</code>. Remark: The information paradox as a theorem of arithmetic concludes by equating the black-hole information paradox with Goedel incompleteness operating on Hawking quanta. The next section, <strong>Horizons and Aeons</strong>, adopts the computational horizon as the prototype for every <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-jet-horizon">jet horizon</a> in the descended universe.</p>
-<div class="fa-block fa-block-proposition" markdown="1">
+<p>When one tick is one crossing application, any state monoid equipped with a writhe homomorphism to <code class="language-math math-inline">\mathbb{Z}</code>—in particular the braid group <code class="language-math math-inline">B_n</code>—is well-founded and admits no closed causal chains (<a href="../../../../../en/quantum-observable-universe/#lem:crossing-application-chains">crossing-application chains</a>, <a href="../../../../../en/quantum-observable-universe/#rem:no-goedel-closed-chains">no closed causal chains</a>). Causal well-foundedness forbids self-referential Gödelian or liar feedback loops within a single fixed accuracy stage: whenever an embedded inner observer both predicts and actuates a fixed-point-free counter-action on its own stage, Lawvere's diagonal theorem <span class="cite" data-keys="lawvere1969">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lawvere1969/">Lawvere 1969</a>]</span> obstructs surjectivity, whereas delaying feedback by one causal tick along a projective tower of observational stages <code class="language-math math-inline">\pi_N \colon \mathrm{Stage}_{N+1} \twoheadrightarrow \mathrm{Stage}_N</code> produces a unique contradiction-free guarded jet fixed point and lifts consistency verification <code class="language-math math-inline">\mathrm{Con}_N</code> from stage <code class="language-math math-inline">N</code> to stage <code class="language-math math-inline">N + 1</code> <span class="cite" data-keys="goedel1930 goedel1931">[<a href="../../../../../en/folio-assistant-core/bibliography/references/goedel1930/">Gödel 1930</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/goedel1931/">Gödel 1931</a>]</span>.</p>
+<p>This stratification separates two distinct regimes of decidability across the monograph. On the continuous real-algebraic side, finite-stage polynomial sign conditions over ordered rings are decidable at finite dyadic birthday via rational Bernstein certificates and constructively located Lawvere cuts <span class="cite" data-keys="lawvere1973">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lawvere1973/">Lawvere 1973</a>]</span>, as established in the non-Archimedean annex on Tarski sign-decision depth and staged rational Lawvere cuts. On the discrete arithmetic side, as soon as countable braid programs encode <code class="language-math math-inline">\mathbb{N}</code>, diagonalisation produces total functions outside the computable fragment <span class="cite" data-keys="turing1936">[<a href="../../../../../en/folio-assistant-core/bibliography/references/turing1936/">Turing 1936</a>]</span>, populating a non-empty computational horizon of inaccessible degree-<code class="language-math math-inline">0</code> truths.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
 
 </section>
 <p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/incompleteness-horizon-intro.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/information-theory/incompleteness-horizon-intro.md</a>.</p>
@@ -66,6 +78,8 @@ addEventListener("DOMContentLoaded", () => {
 <dl>
 <dt>label</dt><dd>sec:incompleteness-horizon-intro</dd>
 <dt>kind</dt><dd>prose</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/lem-crossing-application-chains</li><li>papers/quantum-observable-universe/blocks/rem-no-goedel-closed-chains</li></ul></dd>
+<dt>cites</dt><dd><ul><li>references/goedel1930</li><li>references/goedel1931</li><li>references/turing1936</li><li>references/lawvere1969</li><li>references/lawvere1973</li></ul></dd>
 <dt>text</dt><dd>incompleteness-horizon-intro.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

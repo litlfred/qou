@@ -1,23 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 101034,
+ "pages": 101090,
  "unresolved": [
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "ar/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
    "href": "q"
@@ -83,76 +67,12 @@
    "href": "qou_ring_mesh.html"
   },
   {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "../brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "../mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "../mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "en/speculative-open-problems/index.html",
-   "href": "../mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "es/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "fr/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
-  },
-  {
    "page": "index.html",
    "href": "branches/"
   },
   {
    "page": "index.html",
    "href": "decisions/"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "ru/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -333,10 +253,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-pentagon-uv-commutation/index.html",
    "href": "../../../../../en/lifting-and-descent/recursive-brane-tower.md"
-  },
-  {
-   "page": "v0/papers/quantum-observable-universe/blocks/conj-phi-q-aj-machinery-identification/index.html",
-   "href": "../../../../../en/mass-theory/dim-master-pentagon.md"
   },
   {
    "page": "v0/papers/quantum-observable-universe/blocks/conj-plancherel-term-7-formulation/index.html",
@@ -1589,22 +1505,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/brings-surface/descartes-elliptic-curve.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/borromean-bloch-group-element.md"
-  },
-  {
-   "page": "zh/speculative-open-problems/index.html",
-   "href": "../../en/mass-theory/kashaev-volume-conjecture.md"
   }
  ],
  "selfAddress": [

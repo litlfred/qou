@@ -1,0 +1,370 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "appendix-classical-results",
+ "hashes": {
+  "ar": "b17232e336c4addd",
+  "es": "55de1cf16018a25f",
+  "fr": "de4850ba6cf7080e",
+  "ru": "530b48b913a82b8d",
+  "zh": "3b787cd011353fa4"
+ },
+ "strings": [
+  {
+   "msgid": "Hyperbolisation and rigidity. A hyperbolic knot complement carries a unique complete hyperbolic structure, so its volume is a topological invariant \\cite{thurston1978, mostow1968, prasad1973}. The paper uses this whenever a hyperbolic volume is treated as an invariant of the knot rather than of a chosen geometry, for instance near the exceptional divisor (<a0>approach to the exceptional divisor</a0>) and in the depth-$\\omega$ obstruction (<a1>perpetual obstruction</a1>).",
+   "hash": "c3a1f715bf6959c9",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إضفاء البنية الزائدية والصلابة. يحمل متمِّم العقدة الزائدية بنيةً زائديةً تامةً وحيدة، ومن ثمَّ فإن حجمه لامتغيِّر طوبولوجي \\cite{thurston1978, mostow1968, prasad1973}. ويستخدم البحث هذه الحقيقة كلما عومل الحجم الزائدي بوصفه لامتغيِّرًا للعقدة لا لهندسة مختارة، على سبيل المثال بالقرب من القاسم الاستثنائي (<a0>الاقتراب من القاسم الاستثنائي</a0>) وفي عائق العمق $\\omega$ (<a1>العائق الدائم</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hiperbolización y rigidez. El complemento de un nudo hiperbólico admite una única estructura hiperbólica completa, por lo que su volumen es un invariante topológico \\cite{thurston1978, mostow1968, prasad1973}. El artículo utiliza este hecho siempre que un volumen hiperbólico se trata como un invariante del nudo y no de una geometría elegida, por ejemplo cerca del divisor excepcional (<a0>aproximación al divisor excepcional</a0>) y en la obstrucción de profundidad $\\omega$ (<a1>obstrucción perpetua</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hyperbolisation et rigidité. Le complémentaire d'un nœud hyperbolique porte une unique structure hyperbolique complète, de sorte que son volume est un invariant topologique \\cite{thurston1978, mostow1968, prasad1973}. L'article s'en sert chaque fois qu'un volume hyperbolique est traité comme un invariant du nœud plutôt que d'une géométrie choisie, par exemple au voisinage du diviseur exceptionnel (<a0>approche du diviseur exceptionnel</a0>) et dans l'obstruction de profondeur $\\omega$ (<a1>obstruction perpétuelle</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гиперболизация и жёсткость. Дополнение гиперболического узла несёт единственную полную гиперболическую структуру, поэтому его объём является топологическим инвариантом \\cite{thurston1978, mostow1968, prasad1973}. В статье это используется всякий раз, когда гиперболический объём рассматривается как инвариант самого узла, а не выбранной геометрии, например вблизи исключительного дивизора (<a0>подход к исключительному дивизору</a0>) и в препятствии глубины $\\omega$ (<a1>вечное препятствие</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双曲化与刚性。双曲纽结补空间带有唯一的完备双曲结构，因此其体积是拓扑不变量 \\cite{thurston1978, mostow1968, prasad1973}。每当本文将双曲体积视为纽结本身的不变量而非所选几何的不变量时，便用到这一事实，例如在例外除子附近（<a0>趋近例外除子</a0>）以及深度 $\\omega$ 障碍（<a1>永久障碍</a1>）中。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Kazhdan–Lusztig theory. The Kazhdan–Lusztig basis and bar involution of the Hecke algebra, and the positivity of its structure constants \\cite{kazhdan-lusztig1979}, are used for the Borromean observable (<a0>Borromean observable</a0>) and in the modular and positivity conjectures (<a1>p-modular Hecke</a1>, <a2>Wenzl positivity</a2>).",
+   "hash": "acacb7156b98c93a",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نظرية كاجدان–لوستيغ. تُستخدَم قاعدة كاجدان–لوستيغ والالتفاف الشريطي لجبر هِكّه، وموجبية ثوابت بنيته \\cite{kazhdan-lusztig1979}، في المرصود البوروميّ (<a0>المرصود البوروميّ</a0>) وفي حدسيات المقاس والموجبية (<a1>هِكّه المقاسي لـ p</a1>، <a2>موجبية فنتسل</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Teoría de Kazhdan–Lusztig. La base de Kazhdan–Lusztig y la involución barra del álgebra de Hecke, así como la positividad de sus constantes de estructura \\cite{kazhdan-lusztig1979}, se emplean para el observable borromeo (<a0>observable borromeo</a0>) y en las conjeturas modulares y de positividad (<a1>Hecke p-modular</a1>, <a2>positividad de Wenzl</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Théorie de Kazhdan–Lusztig. La base de Kazhdan–Lusztig et l'involution barre de l'algèbre de Hecke, ainsi que la positivité de ses constantes de structure \\cite{kazhdan-lusztig1979}, sont utilisées pour l'observable borroméenne (<a0>observable borroméenne</a0>) et dans les conjectures modulaires et de positivité (<a1>Hecke p-modulaire</a1>, <a2>positivité de Wenzl</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Теория Каждана–Люстига. Базис Каждана–Люстига и бар-инволюция алгебры Гекке, а также положительность её структурных констант \\cite{kazhdan-lusztig1979} используются для борромеевой наблюдаемой (<a0>борромеева наблюдаемая</a0>) и в модулярных гипотезах и гипотезах положительности (<a1>p-модулярная алгебра Гекке</a1>, <a2>положительность Венцля</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "卡日丹–卢斯蒂格理论。赫克代数的卡日丹–卢斯蒂格基与杠对合及其结构常数的正性 \\cite{kazhdan-lusztig1979}，用于博罗梅安可观测量（<a0>博罗梅安可观测量</a0>）以及模猜想与正性猜想（<a1>p-模赫克</a1>、<a2>文茨尔正性</a2>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Kirchhoff's matrix-tree theorem. The number of spanning trees of a graph is any cofactor of its Laplacian, and the weighted version expresses effective conductances through spanning-tree sums \\cite{biggs1993}. It is used for the electrical network (<a0>electrical network</a0>), the tree–cotree split on Bring's surface (<a1>tree and cotree</a1>) and the log-determinant of the colour ladder (<a2>ladder log-determinant</a2>).",
+   "hash": "74d8b095980e6d12",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مبرهنة المصفوفة–الشجرة لكيرشوف. إن عدد الأشجار الممتدة لبيان يساوي أي عامل مرافق لمصفوفة لابلاس الخاصة به، وتعبِّر الصيغة الموزونة عن المواصلات الفعّالة بدلالة مجاميع الأشجار الممتدة \\cite{biggs1993}. وتُستخدَم في الشبكة الكهربائية (<a0>الشبكة الكهربائية</a0>)، وتفكيك الشجرة–الشجرة المتمِّمة على سطح برينغ (<a1>الشجرة والشجرة المتمِّمة</a1>)، ولوغاريتم المحدِّد لسُلَّم اللون (<a2>لوغاريتم محدِّد السُلَّم</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El teorema matriz-árbol de Kirchhoff. El número de árboles generadores de un grafo es cualquier cofactor de su laplaciano, y la versión ponderada expresa las conductancias efectivas mediante sumas sobre árboles generadores \\cite{biggs1993}. Se utiliza para la red eléctrica (<a0>red eléctrica</a0>), la descomposición árbol–coárbol en la superficie de Bring (<a1>árbol y coárbol</a1>) y el log-determinante de la escalera de color (<a2>log-determinante de la escalera</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le théorème matrice-arbre de Kirchhoff. Le nombre d'arbres couvrants d'un graphe est égal à tout cofacteur de son laplacien, et la version pondérée exprime les conductances effectives par des sommes sur les arbres couvrants \\cite{biggs1993}. Il est utilisé pour le réseau électrique (<a0>réseau électrique</a0>), la décomposition arbre–coarbre sur la surface de Bring (<a1>arbre et coarbre</a1>) et le log-déterminant de l'échelle de couleur (<a2>log-déterminant de l'échelle</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Матричная теорема Кирхгофа о деревьях. Число остовных деревьев графа равно любому алгебраическому дополнению его лапласиана, а взвешенная версия выражает эффективные проводимости через суммы по остовным деревьям \\cite{biggs1993}. Она используется для электрической сети (<a0>электрическая сеть</a0>), разбиения на дерево и кодерево на поверхности Бринга (<a1>дерево и кодерево</a1>) и логарифма определителя цветовой лестницы (<a2>логарифм определителя лестницы</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "基尔霍夫矩阵树定理。图的生成树数目等于其拉普拉斯矩阵的任一代数余子式，而加权版本通过生成树求和表达有效电导 \\cite{biggs1993}。它用于电网络（<a0>电网络</a0>）、布林曲面上的树–余树分解（<a1>树与余树</a1>）以及色梯的对数行列式（<a2>梯对数行列式</a2>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The Cauchy–Schwarz inequality. For a positive state, $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. It is used in the GNS embedding (<a0>GNS embedding</a0>) and in the Sobolev estimates of the fluid chapter (<a1>spectral Sobolev</a1>, <a2>proof details</a2>).",
+   "hash": "ea2449c7d1f312f9",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "متباينة كوشي–شفارتس. من أجل حالة موجبة، يتحقق $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. وتُستخدَم في غمر GNS (<a0>غمر GNS</a0>) وفي تقديرات سوبوليف في فصل الموائع (<a1>سوبوليف الطيفي</a1>، <a2>تفاصيل البرهان</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La desigualdad de Cauchy–Schwarz. Para un estado positivo, $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. Se utiliza en la inmersión GNS (<a0>inmersión GNS</a0>) y en las estimaciones de Sobolev del capítulo de fluidos (<a1>Sobolev espectral</a1>, <a2>detalles de la demostración</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "L'inégalité de Cauchy–Schwarz. Pour un état positif, $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. Elle est utilisée dans le plongement GNS (<a0>plongement GNS</a0>) et dans les estimations de Sobolev du chapitre sur les fluides (<a1>Sobolev spectral</a1>, <a2>détails de la démonstration</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Неравенство Коши–Шварца. Для положительного состояния выполняется $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}. Оно используется во вложении GNS (<a0>вложение GNS</a0>) и в оценках Соболева главы о жидкостях (<a1>спектральный Соболев</a1>, <a2>детали доказательства</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "柯西–施瓦茨不等式。对任意正态，有 $|\\omega(a^*b)|^2 \\le \\omega(a^*a)\\,\\omega(b^*b)$ \\cite{horn-johnson-2013}。它用于 GNS 嵌入（<a0>GNS 嵌入</a0>）以及流体一章的索伯列夫估计（<a1>谱索伯列夫</a1>、<a2>证明细节</a2>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The Littlewood–Richardson rule. Tensor products of irreducible representations decompose with Littlewood–Richardson multiplicities \\cite{macdonald1995}. The fusion process uses the rule in this form (<a0>fusion process</a0>, <a1>double-magic fusion</a1>).",
+   "hash": "5e8a2aae4f4d6877",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قاعدة ليتلوود–ريتشاردسون. تتفكك الجداءات الموترية للتمثيلات غير القابلة للاختزال وفق تعدديات ليتلوود–ريتشاردسون \\cite{macdonald1995}. وتستخدم عملية الاندماج هذه القاعدة بهذه الصيغة (<a0>عملية الاندماج</a0>، <a1>الاندماج المزدوج السحري</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La regla de Littlewood–Richardson. Los productos tensoriales de representaciones irreducibles se descomponen con multiplicidades de Littlewood–Richardson \\cite{macdonald1995}. El proceso de fusión emplea la regla en esta forma (<a0>proceso de fusión</a0>, <a1>fusión doblemente mágica</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La règle de Littlewood–Richardson. Les produits tensoriels de représentations irréductibles se décomposent selon les multiplicités de Littlewood–Richardson \\cite{macdonald1995}. Le processus de fusion utilise la règle sous cette forme (<a0>processus de fusion</a0>, <a1>fusion doublement magique</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Правило Литтлвуда–Ричардсона. Тензорные произведения неприводимых представлений раскладываются с кратностями Литтлвуда–Ричардсона \\cite{macdonald1995}. Процесс слияния использует правило в этой форме (<a0>процесс слияния</a0>, <a1>дважды магическое слияние</a1>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "利特尔伍德–理查森法则。不可约表示的张量积按利特尔伍德–理查森重数分解 \\cite{macdonald1995}。融合过程采用该法则的这一形式（<a0>融合过程</a0>、<a1>双幻数融合</a1>）。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "The Perron–Frobenius theorem. A nonnegative irreducible matrix has a simple positive eigenvalue of largest modulus with a positive eigenvector \\cite{horn-johnson-2013}. It underlies the numerical fallback for the heat kernel (<a0>computational fallback</a0>), the Gaussian obstruction at $q_0$ (<a1>Gaussian obstruction</a1>) and the fluctuation analysis of the Markov chain (<a2>Markov fluctuations</a2>).",
+   "hash": "49476309e373ae8f",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مبرهنة بيرون–فروبينيوس. لكل مصفوفة غير سالبة وغير قابلة للاختزال قيمةٌ ذاتية موجبة بسيطة ذات أكبر معيار مع متجه ذاتي موجب \\cite{horn-johnson-2013}. وعليها يقوم البديل العددي الاحتياطي لنواة الحرارة (<a0>البديل الحاسوبي الاحتياطي</a0>)، والعائق الغاوسي عند $q_0$ (<a1>العائق الغاوسي</a1>)، وتحليل التقلبات لسلسلة ماركوف (<a2>تقلبات ماركوف</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El teorema de Perron–Frobenius. Toda matriz irreducible no negativa posee un valor propio positivo simple de módulo máximo con un vector propio positivo \\cite{horn-johnson-2013}. Sustenta el respaldo numérico para el núcleo del calor (<a0>respaldo computacional</a0>), la obstrucción gaussiana en $q_0$ (<a1>obstrucción gaussiana</a1>) y el análisis de fluctuaciones de la cadena de Márkov (<a2>fluctuaciones de Márkov</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le théorème de Perron–Frobenius. Une matrice irréductible à coefficients positifs ou nuls possède une valeur propre strictement positive simple de plus grand module, associée à un vecteur propre strictement positif \\cite{horn-johnson-2013}. Il sous-tend le repli numérique pour le noyau de la chaleur (<a0>repli calculatoire</a0>), l'obstruction gaussienne en $q_0$ (<a1>obstruction gaussienne</a1>) et l'analyse des fluctuations de la chaîne de Markov (<a2>fluctuations de Markov</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Теорема Перрона–Фробениуса. Неотрицательная неприводимая матрица имеет простое положительное собственное значение наибольшего модуля с положительным собственным вектором \\cite{horn-johnson-2013}. На ней основаны численный резервный метод для теплового ядра (<a0>вычислительный резервный метод</a0>), гауссово препятствие в точке $q_0$ (<a1>гауссово препятствие</a1>) и анализ флуктуаций цепи Маркова (<a2>флуктуации Маркова</a2>).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "佩龙–弗罗贝尼乌斯定理。非负不可约矩阵具有模最大的单正特征值及相应的正特征向量 \\cite{horn-johnson-2013}。它是热核数值备选方案（<a0>计算备选方案</a0>）、$q_0$ 处的高斯障碍（<a1>高斯障碍</a1>）以及马尔可夫链涨落分析（<a2>马尔可夫涨落</a2>）的基础。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Background theorems cited, not restated",
+   "hash": "d1c55fa9f6c6220b",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts",
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مبرهنات خلفية مستشهد بها دون إعادة صياغتها",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Teoremas de trasfondo citados, no reenunciados",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Théorèmes d'arrière-plan cités, non réénoncés",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Базовые теоремы, цитируемые без переформулировки",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "仅予引用而不重述的背景定理",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Classical Results Used by Reference",
+   "hash": "005a10f2927acd91",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/appendix-classical-results.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "النتائج الكلاسيكية المستخدمة بالإحالة المرجعية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Resultados clásicos utilizados por referencia",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Résultats classiques utilisés par référence",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Классические результаты, используемые по ссылке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "按文献引用的经典结果",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Two kinds of classical mathematics appear in this paper. Results that a derivation of the framework rests on are stated in the body as propositions and proved where they enter. The results collected here are of the other kind: standard background that the text uses in passing, where restating a proof would add length without adding to the argument. Each entry names the result, a standard source, and where the paper uses it.",
+   "hash": "5bc1c4eda8abca7d",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-classical-results/classical-results-background.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "يظهر في هذا البحث نوعان من الرياضيات الكلاسيكية. فالنتائج التي يستند إليها اشتقاقٌ داخل الإطار تُصاغ في المتن على هيئة قضايا وتُبرهَن حيثما ترد. أمّا النتائج المجمعة هنا فهي من النوع الآخر: خلفية قياسية يستخدمها النص عَرَضًا، حيث إن إعادة عرض البرهان تطيل النص من دون أن تضيف شيئًا إلى الحجة. ويسمّي كل بندٍ النتيجةَ، ومصدرًا قياسيًا لها، والموضع الذي يستخدمها فيه البحث.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En este artículo aparecen dos tipos de matemáticas clásicas. Los resultados sobre los que descansa una derivación del marco se enuncian en el cuerpo del texto como proposiciones y se demuestran allí donde intervienen. Los resultados reunidos aquí son del otro tipo: conocimientos estándar de trasfondo que el texto utiliza de pasada, donde repetir una demostración añadiría extensión sin aportar nada al argumento. Cada entrada indica el resultado, una fuente estándar y el lugar donde el artículo lo emplea.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Deux sortes de mathématiques classiques apparaissent dans cet article. Les résultats sur lesquels repose une dérivation du cadre sont énoncés dans le corps du texte sous forme de propositions et démontrés là où ils interviennent. Les résultats rassemblés ici sont de l'autre sorte : des acquis classiques que le texte utilise en passant, pour lesquels reproduire une démonstration allongerait l'exposé sans rien ajouter à l'argument. Chaque entrée indique le résultat, une référence classique et l'endroit où l'article l'utilise.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В этой работе встречаются классические математические результаты двух родов. Результаты, на которые опирается вывод в рамках теории, формулируются в основном тексте в виде предложений и доказываются там, где они вступают в силу. Собранные здесь результаты относятся ко второму роду: это стандартные базовые сведения, которые текст использует попутно и повторное доказательство которых лишь увеличило бы объём, ничего не добавляя к рассуждению. В каждой записи указаны сам результат, стандартный источник и место в работе, где он применяется.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "本文中出现两类经典数学结果。框架推导所依赖的结果在正文中以命题形式陈述，并在其登场处给出证明。此处汇集的结果则属于另一类：行文中顺带使用的标准背景知识，重述其证明只会增加篇幅而无助于论证。每个条目均列出结果名称、标准文献来源以及本文使用它的位置。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}
