@@ -29,6 +29,7 @@ for _p in (
         sys.path.insert(0, _ps)
 
 import _path_bridge  # noqa: F401,E402
+import flint  # noqa: E402
 import mpmath as mp  # noqa: E402
 import codata_2022_source as CS  # noqa: E402
 import qou_substrate.constants as C  # noqa: E402
@@ -36,7 +37,14 @@ from qou_substrate.particles import Nuclide  # noqa: E402
 from qou_substrate.precision import fmt, set_compute_dps  # noqa: E402
 from _phi_q_util import phi_q  # noqa: E402
 from crt_markov import _build_crossings  # noqa: E402
-from schur_weyl_mpmath import markov_trace_mpmath  # noqa: E402
+from hoefsmit_mpmath import BlockCacheMP, _arb_to_mpf_checked, _mpf_to_arb  # noqa: E402
+from murnaghan_nakayama import atomic_braid_word, dim_specht, partitions_of  # noqa: E402
+from schur_weyl_mpmath import (  # noqa: E402
+    length_le_2_partitions_of,
+    markov_trace_mpmath,
+    q_factorial_mp,
+    schur_weyl_weight_mp,
+)
 
 WORK_DPS = 95
 OUT_DPS = 85
@@ -395,3 +403,414 @@ def all_partitions_tuple(n: int) -> list[tuple[int, ...]]:
 
     _gen(n, n, [])
     return out
+
+
+def eval_sympy_rational_at_mp(expr, q_sym, q_mp: mp.mpf) -> mp.mpf:
+    """Evaluate a rational expression in q_sym with integer coefficients at 95-dps q_mp."""
+    import sympy as sp
+
+    cancelled = sp.cancel(expr)
+    numer, denom = sp.fraction(cancelled)
+
+    def _poly_eval(p_expr) -> mp.mpf:
+        poly = sp.Poly(p_expr, q_sym)
+        acc = mp.mpf(0)
+        for (deg,), coeff in poly.terms():
+            acc += mp.mpf(int(coeff)) * (q_mp ** int(deg))
+        return acc
+
+    return _poly_eval(numer) / _poly_eval(denom)
+
+
+def syt_tuples_and_contents(shape: Sequence[int]) -> tuple[list[tuple[int, ...]], list[int]]:
+    """Generate all SYT of `shape` as cell-index tuples for entries 1..n, plus cell contents."""
+    cells = [(r, c) for r, rl in enumerate(shape) for c in range(rl)]
+    n = len(cells)
+    if n == 0:
+        return [()], []
+    contents = [c - r for r, c in cells]
+    c_idx = {(r, c): idx for idx, (r, c) in enumerate(cells)}
+    k_rows = len(shape)
+    out: list[tuple[int, ...]] = []
+    cur = [0] * n
+    rc_arr = [0] * k_rows
+
+    def _rec(entry_idx: int) -> None:
+        if entry_idx == n:
+            out.append(tuple(cur))
+            return
+        for r in range(k_rows):
+            rc = rc_arr[r]
+            if rc < shape[r] and (r == 0 or rc < rc_arr[r - 1]):
+                cur[entry_idx] = c_idx[(r, rc)]
+                rc_arr[r] = rc + 1
+                _rec(entry_idx + 1)
+                rc_arr[r] = rc
+
+    _rec(0)
+    return out, contents
+
+
+def collapse_same_generator_crossings_95(
+    raw_crossings: Iterable[tuple[mp.mpf, mp.mpf, int]],
+    h_q: mp.mpf,
+) -> list[tuple[mp.mpf, mp.mpf, int]]:
+    """Collapse consecutive Hecke factors (c*sigma_g + d*I) on identical generator g via sigma_g^2 = h_q*sigma_g + I."""
+    reduced: list[tuple[mp.mpf, mp.mpf, int]] = []
+    for c_val, d_val, g_idx in raw_crossings:
+        if reduced and reduced[-1][2] == g_idx:
+            a_prev, b_prev, _ = reduced[-1]
+            a_new = a_prev * c_val * h_q + a_prev * d_val + b_prev * c_val
+            b_new = a_prev * c_val + b_prev * d_val
+            reduced[-1] = (a_new, b_new, g_idx)
+        else:
+            reduced.append((c_val, d_val, g_idx))
+    return reduced
+
+
+def build_reduced_atomic_crossings_95(
+    Z: int,
+    N: int,
+    h_q: mp.mpf,
+    *,
+    include_inter: bool = True,
+) -> list[tuple[mp.mpf, mp.mpf, int]]:
+    """Build exact 95-dps per-crossing (c, d, g) atomic Hecke word reduced per generator."""
+    one = mp.mpf(1)
+    zero = mp.mpf(0)
+    neg_h = -h_q
+    half_neg_h = -h_q / mp.mpf(2)
+
+    raw: list[tuple[mp.mpf, mp.mpf, int]] = []
+    ntypes = ["p"] * Z + ["n"] * N
+    for k, nt in enumerate(ntypes):
+        if nt == "p":
+            g0_seq = [(one, zero)] * 3 + [(one, zero), (one, half_neg_h)] + [(one, zero)] * 2
+        else:
+            g0_seq = [(one, zero)] * 3 + [(one, neg_h), (one, half_neg_h)] + [(one, zero)] * 2
+        g1_seq = [(one, neg_h)] * 3 + [(one, half_neg_h)]
+        for c_v, d_v in g0_seq:
+            raw.append((c_v, d_v, 3 * k))
+        for c_v, d_v in g1_seq:
+            raw.append((c_v, d_v, 3 * k + 1))
+
+    if include_inter:
+        for k in range(Z + N - 1):
+            pair = (ntypes[k], ntypes[k + 1])
+            if pair == ("p", "p"):
+                raw.append((one, zero, 3 * k + 2))
+            elif pair == ("n", "n"):
+                raw.append((one, neg_h, 3 * k + 2))
+            else:
+                raw.append((one, half_neg_h, 3 * k + 2))
+
+    return collapse_same_generator_crossings_95(raw, h_q)
+
+
+def build_signed_braid_crossings_95(
+    Z: int,
+    N: int,
+    h_q: mp.mpf,
+    *,
+    include_inter: bool = True,
+) -> tuple[list[tuple[mp.mpf, mp.mpf, int]], int]:
+    """Convert signed atomic braid word (sigma_g^{+1} vs sigma_g^{-1} = sigma_g - h_q*I) to reduced 95-dps crossings."""
+    one = mp.mpf(1)
+    zero = mp.mpf(0)
+    neg_h = -h_q
+    word = atomic_braid_word(Z, N, include_inter=include_inter)
+    raw = [(one, zero if sign > 0 else neg_h, int(g_idx)) for g_idx, sign in word]
+    return collapse_same_generator_crossings_95(raw, h_q), len(word)
+
+
+def hoefsmit_trace_sparse_arb_95(
+    shape: Sequence[int],
+    crossings: Sequence[tuple[mp.mpf, mp.mpf, int]],
+    q0: mp.mpf,
+    qi0: mp.mpf,
+    block_cache: BlockCacheMP,
+    *,
+    target_dps: int = WORK_DPS,
+) -> mp.mpf:
+    """Certified 95-dps q-Hecke character tr_lambda(prod (c_k*sigma_{g_k} + d_k*I)) via symmetric meet-in-the-middle flint.arb."""
+    if not shape:
+        return mp.mpf(1)
+    if len(shape) == 1:
+        prod = mp.mpf(1)
+        for c_mp, d_mp, _g in crossings:
+            prod *= c_mp * q0 + d_mp
+        return prod
+    if all(p == 1 for p in shape):
+        prod = mp.mpf(1)
+        for c_mp, d_mp, _g in crossings:
+            prod *= -c_mp * qi0 + d_mp
+        return prod
+
+    syt_tuples, contents = syt_tuples_and_contents(shape)
+    dim = len(syt_tuples)
+    if dim == 0:
+        return mp.mpf(0)
+    syt_to_idx = {t: i for i, t in enumerate(syt_tuples)}
+
+    old_dps = flint.ctx.dps
+    guard = max(target_dps + 35, 130)
+    try:
+        for _attempt in range(3):
+            flint.ctx.dps = guard
+            arb_rho: dict[int, tuple] = {}
+
+            def _get_arb_rho(rho: int):
+                res = arb_rho.get(rho)
+                if res is None:
+                    a_m, ap_m, b_m = block_cache.get(rho)
+                    res = (_mpf_to_arb(a_m), _mpf_to_arb(ap_m), _mpf_to_arb(b_m))
+                    arb_rho[rho] = res
+                return res
+
+            steps = []
+            gen_struct: dict[int, tuple] = {}
+            for c_mp, d_mp, g in crossings:
+                c_arb = _mpf_to_arb(c_mp)
+                d_arb = _mpf_to_arb(d_mp)
+                st = gen_struct.get(g)
+                if st is None:
+                    k = g + 1
+                    diag_a = [None] * dim
+                    part_j = [-1] * dim
+                    off_b = [None] * dim
+                    for i in range(dim):
+                        if diag_a[i] is not None:
+                            continue
+                        t = syt_tuples[i]
+                        ci_k, ci_k1 = t[k - 1], t[k]
+                        a_arb, ap_arb, b_arb = _get_arb_rho(contents[ci_k1] - contents[ci_k])
+                        t_swapped = t[:k - 1] + (ci_k1, ci_k) + t[k + 1:]
+                        j = syt_to_idx.get(t_swapped)
+                        if j is None or j == i:
+                            diag_a[i] = a_arb
+                        else:
+                            diag_a[i] = a_arb
+                            diag_a[j] = ap_arb
+                            part_j[i] = j
+                            part_j[j] = i
+                            off_b[i] = b_arb
+                            off_b[j] = b_arb
+                    st = (diag_a, part_j, off_b)
+                    gen_struct[g] = st
+                diag_a, part_j, off_b = st
+                d_vec = [c_arb * diag_a[i] + d_arb for i in range(dim)]
+                o_vec = [c_arb * off_b[i] if part_j[i] != -1 else None for i in range(dim)]
+                steps.append((d_vec, part_j, o_vec))
+
+            mid = len(steps) // 2
+            left_steps = steps[:mid]
+            right_steps_rev = list(reversed(steps[mid:]))
+
+            tr_arb = flint.arb(0)
+            one_arb = flint.arb(1)
+            for start in range(dim):
+                vl = {start: one_arb}
+                for d_vec, part_j, o_vec in left_steps:
+                    nvl = {}
+                    for idx, val in vl.items():
+                        dv = val * d_vec[idx]
+                        nvl[idx] = nvl[idx] + dv if idx in nvl else dv
+                        pj = part_j[idx]
+                        if pj != -1:
+                            ov = val * o_vec[idx]
+                            nvl[pj] = nvl[pj] + ov if pj in nvl else ov
+                    vl = nvl
+
+                vr = {start: one_arb}
+                for d_vec, part_j, o_vec in right_steps_rev:
+                    nvr = {}
+                    for idx, val in vr.items():
+                        dv = val * d_vec[idx]
+                        nvr[idx] = nvr[idx] + dv if idx in nvr else dv
+                        pj = part_j[idx]
+                        if pj != -1:
+                            ov = val * o_vec[idx]
+                            nvr[pj] = nvr[pj] + ov if pj in nvr else ov
+                    vr = nvr
+
+                if len(vl) <= len(vr):
+                    for k_idx, vlk in vl.items():
+                        vrk = vr.get(k_idx)
+                        if vrk is not None:
+                            tr_arb = tr_arb + vlk * vrk
+                else:
+                    for k_idx, vrk in vr.items():
+                        vlk = vl.get(k_idx)
+                        if vlk is not None:
+                            tr_arb = tr_arb + vlk * vrk
+
+            tol_arb = flint.arb(10) ** (-(target_dps + 5))
+            res = _arb_to_mpf_checked(tr_arb, target_dps, tol_arb)
+            if res is not None:
+                return res
+            guard *= 2
+        raise RuntimeError(f"Certified flint.arb trace radius exceeded tolerance for shape={shape}")
+    finally:
+        flint.ctx.dps = old_dps
+
+
+def markov_trace_q_hecke_atomic_95(
+    Z: int,
+    N: int,
+    q0: mp.mpf,
+    qi0: mp.mpf,
+    block_cache: BlockCacheMP,
+    *,
+    include_inter: bool = True,
+    dim_cap: int | None = None,
+    weight_kind: str = "schur_weyl",
+) -> tuple[mp.mpf, list[dict]]:
+    """tr_M(W_atomic) via length-<=2 weights ('schur_weyl' or 'plancherel') and 95-dps Hoefsmit characters."""
+    h_q = q0 - qi0
+    crossings = build_reduced_atomic_crossings_95(Z, N, h_q, include_inter=include_inter)
+    n_strands = 3 * (Z + N)
+    nfac = q_fact_95(n_strands, q0) if weight_kind == "plancherel" else mp.mpf(1)
+    total = mp.mpf(0)
+    parts_used: list[dict] = []
+    for lam in length_le_2_partitions_of(n_strands):
+        d_classical = int(dim_specht(lam))
+        if dim_cap is not None and d_classical > dim_cap:
+            continue
+        if weight_kind == "plancherel":
+            dq = q_dim_95(lam, q0)
+            w_mp = (dq * dq) / nfac
+        else:
+            w_mp = schur_weyl_weight_mp(lam, q0)
+        if w_mp == 0:
+            continue
+        chi_mp = hoefsmit_trace_sparse_arb_95(lam, crossings, q0, qi0, block_cache)
+        if chi_mp == 0:
+            continue
+        contrib = w_mp * chi_mp / mp.mpf(d_classical)
+        total += contrib
+        parts_used.append({
+            "partition": list(lam),
+            "w_lambda_q": fmt85(w_mp),
+            "chi_q": fmt85(chi_mp),
+            "dim_lambda": d_classical,
+            "contribution": fmt85(contrib),
+        })
+    return total, parts_used
+
+
+def markov_trace_full_plancherel_q_hecke_95(
+    Z: int,
+    N: int,
+    q0: mp.mpf,
+    qi0: mp.mpf,
+    block_cache: BlockCacheMP,
+    *,
+    include_inter: bool = True,
+    dim_cap: int | None = 10000,
+) -> tuple[mp.mpf, list[dict], list[dict]]:
+    """Full Plancherel Markov sum over ALL partitions of 3A with 95-dps Hoefsmit characters."""
+    h_q = q0 - qi0
+    crossings = build_reduced_atomic_crossings_95(Z, N, h_q, include_inter=include_inter)
+    n_strands = 3 * (Z + N)
+    nfac = q_factorial_mp(n_strands, q0)
+    total = mp.mpf(0)
+    used: list[dict] = []
+    skipped: list[dict] = []
+    for lam in partitions_of(n_strands):
+        d_classical = int(dim_specht(lam))
+        if dim_cap is not None and d_classical > dim_cap:
+            skipped.append({"partition": list(lam), "dim": d_classical})
+            continue
+        dq = q_dim_95(lam, q0)
+        w_mp = (dq * dq) / nfac
+        if w_mp == 0:
+            continue
+        chi_mp = hoefsmit_trace_sparse_arb_95(lam, crossings, q0, qi0, block_cache)
+        if chi_mp == 0:
+            continue
+        contrib = w_mp * chi_mp / mp.mpf(d_classical)
+        total += contrib
+        used.append({
+            "partition": list(lam),
+            "dim_classical": d_classical,
+            "weight_plancherel": fmt85(w_mp),
+            "chi_q": fmt85(chi_mp),
+            "contribution": fmt85(contrib),
+        })
+    return total, used, skipped
+
+
+def per_braid_mass_hybrid_95(
+    Z: int,
+    N: int,
+    q0: mp.mpf,
+    qi0: mp.mpf,
+    z_d: mp.mpf,
+    block_cache: BlockCacheMP,
+    sub_q1_cache: dict[tuple[int, int, bool], mp.mpf],
+    pair_qh_cache: dict[tuple[int, int], mp.mpf],
+    desc_qh_cache: dict[tuple[int, int], mp.mpf],
+) -> dict[str, mp.mpf]:
+    """95-dps hybrid per-braid tower: q-Hecke descended + q=1 MN singletons + q-Hecke pairs."""
+    def _sub_q1(zs: int, ns: int, inter: bool) -> mp.mpf:
+        key = (zs, ns, inter)
+        if key not in sub_q1_cache:
+            v, _, _ = markov_trace_mpmath(zs, ns, q_val=q0, precision=OUT_DPS, include_inter=inter)
+            sub_q1_cache[key] = mp.fabs(v)
+        return sub_q1_cache[key]
+
+    def _pair_qh(zs: int, ns: int) -> mp.mpf:
+        key = (zs, ns)
+        if key not in pair_qh_cache:
+            v, _ = markov_trace_q_hecke_atomic_95(
+                zs, ns, q0, qi0, block_cache, include_inter=True, dim_cap=5000
+            )
+            pair_qh_cache[key] = mp.fabs(v)
+        return pair_qh_cache[key]
+
+    dkey = (Z, N)
+    if dkey not in desc_qh_cache:
+        dv, _ = markov_trace_q_hecke_atomic_95(
+            Z, N, q0, qi0, block_cache, include_inter=True, dim_cap=5000
+        )
+        desc_qh_cache[dkey] = mp.fabs(dv)
+    desc = desc_qh_cache[dkey]
+
+    tr_p = _sub_q1(1, 0, False) if Z > 0 else mp.mpf(0)
+    tr_n = _sub_q1(0, 1, False) if N > 0 else mp.mpf(0)
+    single = mp.mpf(0)
+    if Z > 0 and tr_p > 0:
+        single += mp.mpf(Z) * phi_q_95(tr_p, q0, qi0)
+    if N > 0 and tr_n > 0:
+        single += mp.mpf(N) * phi_q_95(tr_n, q0, qi0)
+
+    n_pp = Z * (Z - 1) // 2
+    n_nn = N * (N - 1) // 2
+    n_pn = Z * N
+
+    cross_qh = mp.mpf(0)
+    if n_pp > 0:
+        cross_qh += mp.mpf(n_pp) * phi_q_95(_pair_qh(2, 0), q0, qi0)
+    if n_nn > 0:
+        cross_qh += mp.mpf(n_nn) * phi_q_95(_pair_qh(0, 2), q0, qi0)
+    if n_pn > 0:
+        cross_qh += mp.mpf(n_pn) * phi_q_95(_pair_qh(1, 1), q0, qi0)
+    cross_qh *= z_d * z_d
+
+    cross_q1 = mp.mpf(0)
+    if n_pp > 0:
+        cross_q1 += mp.mpf(n_pp) * phi_q_95(_sub_q1(2, 0, True), q0, qi0)
+    if n_nn > 0:
+        cross_q1 += mp.mpf(n_nn) * phi_q_95(_sub_q1(0, 2, True), q0, qi0)
+    if n_pn > 0:
+        cross_q1 += mp.mpf(n_pn) * phi_q_95(_sub_q1(1, 1, True), q0, qi0)
+    cross_q1 *= z_d * z_d
+
+    return {
+        "desc_q_hecke": desc,
+        "single": single,
+        "cross": cross_qh,
+        "cross_q1_mn": cross_q1,
+        "total": desc + single + cross_qh,
+        "total_q1_mn": desc + single + cross_q1,
+    }
