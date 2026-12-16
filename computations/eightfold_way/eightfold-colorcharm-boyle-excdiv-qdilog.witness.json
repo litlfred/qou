@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T21:30:34.109092+00:00",
-  "commitSha": "ece875474019d671b5b13ee0f91fab765d14ad27",
+  "computedAt": "2026-12-16T21:32:57.241730+00:00",
+  "commitSha": "4d52197b3c453aec29851dc40276eba83b3a2278",
   "assertions": [
     {
       "name": "qou_q6lw_cleared_colour_avg_hecke_and_line_collapse_85dps_check",
@@ -54,11 +54,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 13,
   "computation": "eightfold-colorcharm-boyle-excdiv-qdilog",
   "scriptFile": "eightfold_colorcharm_boyle_excdiv_qdilog_probe.py",
   "scriptHash": "a7f17c3d169d",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "4d52197b3c453aec29851dc40276eba83b3a2278",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
