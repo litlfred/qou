@@ -1379,14 +1379,21 @@ import QOU.EightfoldWay.AmbientInvolutionDoesNotDecideType
 import QOU.EightfoldWay.AmphichiralHolonomyIsSelfDual
 import QOU.EightfoldWay.AnsatzContentDichotomy
 import QOU.EightfoldWay.BaryonOctetDiquarkGmoDerivation
+import QOU.EightfoldWay.BaryonTrialitySuperselectionAndN6CoCasimir
 import QOU.EightfoldWay.BraidAbelianGradings
+import QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell
+import QOU.EightfoldWay.BringKleinDegenerationYJunctionAndL6a4Sym2
+import QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge
+import QOU.EightfoldWay.CasimirBetaZeroAndFanoColourBridge
 import QOU.EightfoldWay.ChiralitySignIsHyperchargeSign
 import QOU.EightfoldWay.CircleBundleBettiObstruction
 import QOU.EightfoldWay.ColourSingletSelectionRule
+import QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre
 import QOU.EightfoldWay.CommutativeImageDegeneration
 import QOU.EightfoldWay.ConnectedSumAnnihilator
 import QOU.EightfoldWay.ContactDistributionRank
 import QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin
+import QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator
 import QOU.EightfoldWay.DecupletEqualSpacing
 import QOU.EightfoldWay.DiquarkQuadrupoleIsobaricIdentity
 import QOU.EightfoldWay.DualityIntertwinerIsHermitianForm
@@ -1395,10 +1402,14 @@ import QOU.EightfoldWay.FibreFunctorDimensionNotCategorical
 import QOU.EightfoldWay.FiniteFlavourCandidates
 import QOU.EightfoldWay.FlavourColourDiscriminator
 import QOU.EightfoldWay.FlavourFundamentalMultiplets
+import QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan
 import QOU.EightfoldWay.GaloisOrbitTransport
+import QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow
 import QOU.EightfoldWay.GaugeAnsatzNesting
+import QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents
 import QOU.EightfoldWay.GellMannOkuboIdentity
 import QOU.EightfoldWay.GellMannOkuboSecondOrder
+import QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3
 import QOU.EightfoldWay.HeckeMarkovWenzlConjectureBridges
 import QOU.EightfoldWay.HeckeSignChannelIsFermi
 import QOU.EightfoldWay.HyperbolicMesonClaspAndDiquarkSplit
@@ -1408,6 +1419,7 @@ import QOU.EightfoldWay.IndecomposableQuotientPrune
 import QOU.EightfoldWay.IntertwinerFromGenerators
 import QOU.EightfoldWay.KaonChannelRangeFromStrands
 import QOU.EightfoldWay.LambdaSigmaTwoChannelBracketAndUSpinSynthesis
+import QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27
 import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonCableAverageReadings
@@ -1438,7 +1450,9 @@ import QOU.EightfoldWay.PointwiseAgreementOnReduced
 import QOU.EightfoldWay.PtolemyTwist
 import QOU.EightfoldWay.SelfDualSectorConfinement
 import QOU.EightfoldWay.SlotFromEvenShape
+import QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting
 import QOU.EightfoldWay.SpinMultiplicityThreeUnique
+import QOU.EightfoldWay.StateSumLatticeGaugeFrobeniusAndBringWeierstrass
 import QOU.EightfoldWay.StrandSlotSeparatesGen1
 import QOU.EightfoldWay.StrangeDownRatioAnyWord
 import QOU.EightfoldWay.StrangeDownRatioFromGenerationWords
@@ -1455,6 +1469,7 @@ import QOU.EightfoldWay.TraceSplitting
 import QOU.EightfoldWay.USpinColemanGlashowLambdaSigma
 import QOU.EightfoldWay.WebTrialityFlux
 import QOU.EightfoldWay.WeylInvarianceQDeformation
+import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.EightfoldWay.beta4_hook
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
@@ -2553,6 +2568,7 @@ import QOU.StandardModel.BringTwistFlipsHypercharge
 import QOU.StandardModel.CSGramKappaAlgebraic
 import QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment
 import QOU.StandardModel.CharacterCompletenessTable
+import QOU.StandardModel.ChargedCurrentVertexFermionRowsAndBsmScales
 import QOU.StandardModel.ChiralFermionBraidWords
 import QOU.StandardModel.CliffordTraces
 import QOU.StandardModel.ColourBridge
@@ -2570,6 +2586,7 @@ import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
 import QOU.StandardModel.ComplexVolumeSignPlacement
 import QOU.StandardModel.ComptonHelicityTrace
+import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
 import QOU.StandardModel.CoupledBeyondSmPredictiveSystem
 import QOU.StandardModel.CubeRootFrobeniusSwap
 import QOU.StandardModel.DrinfeldKohnoAlgebra
@@ -2584,6 +2601,7 @@ import QOU.StandardModel.ElectroweakVacuumHom
 import QOU.StandardModel.ElectroweakVevFixedPointDecomposition
 import QOU.StandardModel.ElectroweakVevGaps
 import QOU.StandardModel.EvenLeptonLadderS5Equivariance
+import QOU.StandardModel.ExtensivitySpinOrbitClassAndDiracG2
 import QOU.StandardModel.FeynmanPathIntegrals
 import QOU.StandardModel.FormLadderAnchorDominance
 import QOU.StandardModel.FormLadderAnchorDominanceChecks
@@ -2593,6 +2611,7 @@ import QOU.StandardModel.FreezeOutMuegerCentre
 import QOU.StandardModel.GaugeHeckeCanonicalFaithfulness
 import QOU.StandardModel.GaugeHeckeHookExteriorBurau
 import QOU.StandardModel.Gen1QuarkRays
+import QOU.StandardModel.HadronBondMassTowerAndDiracSquareBridges
 import QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 import QOU.StandardModel.HeckeRelationsFromBraiding
 import QOU.StandardModel.HeckeTypeColourExclusion
@@ -2621,10 +2640,15 @@ import QOU.StandardModel.LeptonNumberBraidLevel
 import QOU.StandardModel.LeptonNumberCarrierChirality
 import QOU.StandardModel.LeptonNumberGradingObstruction
 import QOU.StandardModel.LeptonPhotonResponse
+import QOU.StandardModel.LongWavelengthEffectiveActionSu2AndFluxTube
 import QOU.StandardModel.MatterHalfFromParity
 import QOU.StandardModel.MatterPairChannelClasses
 import QOU.StandardModel.MirrorInvariantNeutron
 import QOU.StandardModel.MiyazawaMagneticMecAndTwoStageBottomRG
+import QOU.StandardModel.MolienWeylSeriesKaonChannelAndDim6QOrder
+import QOU.StandardModel.NegativeKinkAndNTableDerivations
+import QOU.StandardModel.NeutralCurrentVertexRow34EulerAndMirrorExclusion
+import QOU.StandardModel.NeutralLeptonAndElectroweakPremiseBridges
 import QOU.StandardModel.NeutralLineNotHecke
 import QOU.StandardModel.NeutralLineRibbonTwist
 import QOU.StandardModel.NeutralLineWindingCentreBlind
@@ -2632,6 +2656,8 @@ import QOU.StandardModel.NeutralVLineCoev
 import QOU.StandardModel.NeutralVLineSearch
 import QOU.StandardModel.NeutrinoUnknotSweedlerMassLift
 import QOU.StandardModel.NeutronInnerCharges
+import QOU.StandardModel.NilssonScalingBringBlochAndBorromeanStability
+import QOU.StandardModel.NilssonThomasChamberAndIsotropicTotality
 import QOU.StandardModel.OctonionColourTripletComplexType
 import QOU.StandardModel.OctonionColourTripletSplitting
 import QOU.StandardModel.OctonionCubeRootPhase
@@ -2670,6 +2696,7 @@ import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
 import QOU.StandardModel.RealStructureCannotPickSignL
 import QOU.StandardModel.Resurgence
+import QOU.StandardModel.Row36DichotomyThetaBarLoopAndN47Range
 import QOU.StandardModel.S3CirculantKoideTraceIdentity
 import QOU.StandardModel.SchurWeylCommutantJimbo
 import QOU.StandardModel.SchurWeylCommutantQ
@@ -2708,6 +2735,8 @@ import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
+import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
+import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
 import QOU.StandardModel.WritheIndependenceCriterion
 import QOU.StandardModel.WritheLevelParity
