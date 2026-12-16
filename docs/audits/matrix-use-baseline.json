@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33085,
-  "literal": 1952
+  "type": 33041,
+  "literal": 1948
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1962,10 +1962,6 @@
   "lean/QOU/Core/CausalGlideAndSpiroidOpening.lean": {
    "type": 22
   },
-  "lean/QOU/Core/ChargeCartanCommutant.lean": {
-   "type": 7,
-   "literal": 3
-  },
   "lean/QOU/Core/CrossNucleonPairWedderburnZRemoval.lean": {
    "type": 4
   },
@@ -2514,9 +2510,6 @@
   "lean/QOU/MassTheory/GramChiralAntiShare.lean": {
    "type": 10
   },
-  "lean/QOU/MassTheory/GramDetRatioCongruence.lean": {
-   "type": 7
-  },
   "lean/QOU/MassTheory/HeckeH3.lean": {
    "type": 11,
    "literal": 2
@@ -2629,9 +2622,6 @@
   },
   "lean/QOU/MassTheory/MassGapGm.lean": {
    "type": 6
-  },
-  "lean/QOU/MassTheory/MatterTraceWeightVector.lean": {
-   "type": 21
   },
   "lean/QOU/MassTheory/MultiGeneratorSpectrum.lean": {
    "type": 1
@@ -2900,10 +2890,6 @@
   "lean/QOU/Nuclear/E0WeightCandidates.lean": {
    "type": 9,
    "literal": 2
-  },
-  "lean/QOU/Nuclear/E0WeightOneSided.lean": {
-   "type": 9,
-   "literal": 1
   },
   "lean/QOU/Nuclear/EMInsertionNeutronMass.lean": {
    "type": 11
