@@ -60,8 +60,8 @@ def main() -> None:
     q0 = _canonical_q0()
     uud, udd = [1, 1, 0], [1, 0, 0]
     print(f"q₀ = {q0},  z = {Z},  h = q−1/q = {q0 - 1/q0:.6f}\n")
-    for name, ordv, lit in [("uud (proton)", uud, -0.878526),
-                            ("udd (neutron)", udd, -1.226119)]:
+    for name, ordv, lit in [("uud (proton)", uud, -878526 / 1000000),
+                            ("udd (neutron)", udd, -1226119 / 1000000)]:
         v = phi(ordv, q0)
         print(f"  Φ({name:>14s}) = Σ log|V̂ᵢ| = {v:+.6f}   literal {lit:+.6f}   Δ={abs(v-lit):.1e}")
     print(f"\n  |ΔΦ| = {abs(phi(udd, q0) - phi(uud, q0)):.6f}   (literal 0.347593)")

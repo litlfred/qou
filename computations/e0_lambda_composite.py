@@ -275,8 +275,6 @@ def main() -> dict:
             "dim_q exponent is a modeling choice → latent-fit risk."
             if pn_collapse else "see residuals"
         ),
-        "assertions": [],
-        "allPassed": True,
     }
     out = HERE / "e0-lambda-composite.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)

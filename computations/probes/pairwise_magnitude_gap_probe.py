@@ -119,6 +119,8 @@ def main():
         engine="mpmath", output_dir=str(REPO / "computations")).build()
     _payload["q0Anchor"] = "proton"
     _payload["q0Value"] = str(q0)
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
     out = atomic_write_json(
         REPO / "computations" / "pairwise-magnitude-gap-decomposition.witness.json",
         _payload,
