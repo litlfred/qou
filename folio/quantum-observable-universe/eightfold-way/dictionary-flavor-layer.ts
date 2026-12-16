@@ -32,7 +32,7 @@ export default remark({
     },
   ],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "b6bc5e2172be" },
+    { mime: "image/svg+xml", url: "rendered/dictionary-flavor-layer-0.svg", blockIndex: 0, hash: "23e461b5ae60" },
   ],
 
 });

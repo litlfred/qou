@@ -32,4 +32,7 @@ export default prose({
         "`cleared_trace_sigma_fourth_conventionD`, `cleared_jones_solomon_link_conventionD`).",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/intro-worked-miniature-0.svg", blockIndex: 0, hash: "18e6f8ca6529" },
+  ],
 });
