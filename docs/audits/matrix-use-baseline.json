@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33101,
-  "literal": 1953
+  "type": 33094,
+  "literal": 1952
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -119,7 +119,7 @@
    "type": 6
   },
   "lean/BraidKnotOctonion/CharacterBound.lean": {
-   "type": 21
+   "type": 16
   },
   "lean/BraidKnotOctonion/Chi21GarsideZero.lean": {
    "type": 7,
@@ -2264,10 +2264,6 @@
   "lean/QOU/GaussManin/HeckeBurauCusp.lean": {
    "type": 8,
    "literal": 2
-  },
-  "lean/QOU/GaussManin/WeierstrassConnection.lean": {
-   "type": 2,
-   "literal": 1
   },
   "lean/QOU/GrobnerShirshov/FlagPanelQuadratic.lean": {
    "type": 7,
