@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "base-ring",
+  "title": "Generic base ring, not ℝ, on the algebraic side (AGENTS.md §7c)",
+  "mode": "strict",
+  "because": "",
+  "command": "python3 scripts/base-ring-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 11.5,
+  "output_sha256": "70ebb4013ea422e5ca9ebc7e52ebd59d85dcef4a937366cb737f45e734de6543",
+  "output_head": "algebraic side: 1452 files (baseline 1167, field-bound exceptions 292); totals {'field-class': 2690, 'field-tactic': 2661}; grew 0, stale 0",
+  "counts": {
+    "pass": 1
+  }
+}

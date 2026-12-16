@@ -1,0 +1,830 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "dead_internal_links",
+  "subject": {
+    "kind": "site",
+    "id": "Links inside the site that lead nowhere"
+  },
+  "ghPages": "ee72734207dff643f9503677df88333403363232",
+  "written_at": "2026-12-16T13:21:24Z",
+  "count": 2573,
+  "baseline": 2573,
+  "state": "same",
+  "counts": {
+    "warn": 2573
+  },
+  "criteria": {
+    "dead_internal_links": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "ar/folio-assistant-core/glossary/index.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "unital-groebner-bases:cor:pbw"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:quantum-langlands-dual"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:modular-s-transform-q-q-tilde"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:tannaka-krein-isomorphism"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:q-gl-kummer-filtration"
+        },
+        {
+          "where": "ar/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:q-oper"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:commring-constructivist-trust-boundary"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:thm:staged-surreal-lawvere-cuts"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:aether-parameter"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-observable-universe"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:categorical-dq-squared"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-characteristic-classes"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-brane"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:kummer-filtration-obstruction"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:fibre-functor-rigidity"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-gauge-group"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:braid-action-tensor"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-su2"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-aether"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:frobenius-pairing"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-limit-functor"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:yekutieli-lifting-condition"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-hom-set"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-flatness"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-planck-constant"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:maximal-ideal-defect"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-monoidal-category"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:archimedean-condition"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-riemann-zeta"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/borromean-bloch-group-element.md"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/kashaev-volume-conjecture.md"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:bar-involution"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:kashaev-volume-conjecture"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-zero-complex-extension"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:lusztig-vs-hermitian-bar"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "../../en/brings-surface/descartes-elliptic-curve.md"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-bloch-group"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:braid-group"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:a2-from-three-strands"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:sl-n-color-framing"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-difference-rational-obstruction-and-hypertranscendence"
+        },
+        {
+          "where": "ar/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:stern-brocot-lawvere-cuts"
+        },
+        {
+          "where": "cat-harness-tools/README.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/bib-qa.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/glossary-curator.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/index.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "cat-harness-tools/source-relevance.html",
+          "detail": "../assets/navbar/rail-a6zsmzf0uk.js"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "unital-groebner-bases:cor:pbw"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:quantum-langlands-dual"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:modular-s-transform-q-q-tilde"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:tannaka-krein-isomorphism"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:q-gl-kummer-filtration"
+        },
+        {
+          "where": "en/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:q-oper"
+        },
+        {
+          "where": "en/rust-api/borromean_recurrence_crt/index.html",
+          "detail": "q"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+          "detail": "../../../computations/gb_filtration_jet_tracker.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/gb_nf_reducer/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+          "detail": "../../../computations/gb_filtration_jet_tracker.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/joint_tower_sdp_certificate/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../../folio-assistant/schemas/precision-scalar.ts"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../../computations/precision_scalar.py"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/precision_scalar/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/rational_round/index.html",
+          "detail": "../../docs/audits/exact-sdp-feasibility.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/rational_round/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/sturm_psd/index.html",
+          "detail": "../../docs/audits/exact-sdp-feasibility.md"
+        },
+        {
+          "where": "en/rust-api/hecke_engine/sturm_psd/index.html",
+          "detail": "../CLARABEL_PRECISION_PLAN.md"
+        },
+        {
+          "where": "en/rust-api/joint_tower_sdp/index.html",
+          "detail": "../../RUST_INTEGRATION.md"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/figure-provenance.js"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "lib/qou-sim.js"
+        },
+        {
+          "where": "en/simulations/photon-double-slit/index.html",
+          "detail": "qou_ring_mesh.html"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:commring-constructivist-trust-boundary"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:thm:staged-surreal-lawvere-cuts"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:aether-parameter"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-observable-universe"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:categorical-dq-squared"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-characteristic-classes"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-brane"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:kummer-filtration-obstruction"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:fibre-functor-rigidity"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-gauge-group"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:braid-action-tensor"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-su2"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-aether"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:frobenius-pairing"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-limit-functor"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:yekutieli-lifting-condition"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-hom-set"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-flatness"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-planck-constant"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:maximal-ideal-defect"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-monoidal-category"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:archimedean-condition"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-riemann-zeta"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "../mass-theory/borromean-bloch-group-element.md"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "../mass-theory/kashaev-volume-conjecture.md"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:bar-involution"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:kashaev-volume-conjecture"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-zero-complex-extension"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:lusztig-vs-hermitian-bar"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "../brings-surface/descartes-elliptic-curve.md"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-bloch-group"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:braid-group"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:a2-from-three-strands"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:sl-n-color-framing"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-difference-rational-obstruction-and-hypertranscendence"
+        },
+        {
+          "where": "en/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:stern-brocot-lawvere-cuts"
+        },
+        {
+          "where": "es/folio-assistant-core/glossary/index.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "unital-groebner-bases:cor:pbw"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:quantum-langlands-dual"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:modular-s-transform-q-q-tilde"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:tannaka-krein-isomorphism"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:q-gl-kummer-filtration"
+        },
+        {
+          "where": "es/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:q-oper"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:commring-constructivist-trust-boundary"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:thm:staged-surreal-lawvere-cuts"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:aether-parameter"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-observable-universe"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:categorical-dq-squared"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-characteristic-classes"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-brane"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:kummer-filtration-obstruction"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:fibre-functor-rigidity"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-gauge-group"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:braid-action-tensor"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-su2"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-aether"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:frobenius-pairing"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-limit-functor"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:yekutieli-lifting-condition"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-hom-set"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-flatness"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-planck-constant"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:maximal-ideal-defect"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-monoidal-category"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:archimedean-condition"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-riemann-zeta"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/borromean-bloch-group-element.md"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/kashaev-volume-conjecture.md"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:bar-involution"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:kashaev-volume-conjecture"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-zero-complex-extension"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:lusztig-vs-hermitian-bar"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "../../en/brings-surface/descartes-elliptic-curve.md"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-bloch-group"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:braid-group"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:a2-from-three-strands"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:sl-n-color-framing"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-difference-rational-obstruction-and-hypertranscendence"
+        },
+        {
+          "where": "es/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:stern-brocot-lawvere-cuts"
+        },
+        {
+          "where": "fr/folio-assistant-core/glossary/index.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "unital-groebner-bases:cor:pbw"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:quantum-langlands-dual"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:modular-s-transform-q-q-tilde"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:tannaka-krein-isomorphism"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:local-q-zeta-function"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:conj:q-gl-kummer-filtration"
+        },
+        {
+          "where": "fr/quantum-observable-universe/index.hydrated.html",
+          "detail": "speculative-open-problems:def:q-oper"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:commring-constructivist-trust-boundary"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:thm:staged-surreal-lawvere-cuts"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:aether-parameter"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-observable-universe"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:categorical-dq-squared"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-characteristic-classes"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-brane"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:kummer-filtration-obstruction"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:fibre-functor-rigidity"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-gauge-group"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:braid-action-tensor"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-su2"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-aether"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:frobenius-pairing"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-limit-functor"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:yekutieli-lifting-condition"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-hom-set"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-flatness"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-planck-constant"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:maximal-ideal-defect"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:rem:glossary-monoidal-category"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:archimedean-condition"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:classical-riemann-zeta"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/borromean-bloch-group-element.md"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "../../en/mass-theory/kashaev-volume-conjecture.md"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:bar-involution"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:conj:kashaev-volume-conjecture"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:q-zero-complex-extension"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:prop:lusztig-vs-hermitian-bar"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "../../en/brings-surface/descartes-elliptic-curve.md"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:quantum-bloch-group"
+        },
+        {
+          "where": "fr/speculative-open-problems/index.html",
+          "detail": "quantum-observable-universe:def:braid-group"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "pass",
+      "findings": [
+        "2573, baseline 2573"
+      ]
+    }
+  }
+}

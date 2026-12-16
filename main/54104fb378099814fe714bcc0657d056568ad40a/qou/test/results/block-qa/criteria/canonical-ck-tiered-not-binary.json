@@ -1,0 +1,13 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "canonical-ck-tiered-not-binary",
+ "family": "other",
+ "commit": "54104fb378099814fe714bcc0657d056568ad40a",
+ "counts": {
+  "warn": 1
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:warn": 1
+ }
+}

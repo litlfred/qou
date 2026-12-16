@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "deprecated",
+ "family": "other",
+ "commit": "54104fb378099814fe714bcc0657d056568ad40a",
+ "counts": {
+  "pass": 4
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 23,
+  "agent:pass": 4
+ }
+}

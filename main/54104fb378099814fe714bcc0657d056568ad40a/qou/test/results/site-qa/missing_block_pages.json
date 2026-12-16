@@ -1,0 +1,62 @@
+{
+  "$schema": "qou-site-render-qa/v1",
+  "axis": "site-build",
+  "check": "missing_block_pages",
+  "subject": {
+    "kind": "site",
+    "id": "Blocks with no page at their IRI"
+  },
+  "ghPages": "ee72734207dff643f9503677df88333403363232",
+  "written_at": "2026-12-16T13:21:24Z",
+  "count": 8,
+  "baseline": 1,
+  "state": "worse",
+  "counts": {
+    "warn": 8
+  },
+  "criteria": {
+    "missing_block_pages": {
+      "result": "warn",
+      "findings": [
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/ident-frobenius-antipode-unifies-chirality-and-tower/",
+          "detail": "no page for folio/quantum-observable-universe/mass-theory/frobenius-antipode-unifies-chirality-and-tower.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-h3-character-sum-of-sigma-power/",
+          "detail": "no page for folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-h3-character-sum-of-sigma-power/",
+          "detail": "no page for folio/quantum-observable-universe/mass-theory/h3-character-sum-of-sigma-power.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/ident-lepton-bring-surface-h3-3channel/",
+          "detail": "no page for folio/quantum-observable-universe/mass-theory/lepton-bring-surface-h3-3channel.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/rem-wigner-su4-alpha-cluster-probe/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/audit/wigner-su4-alpha-cluster-probe.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/ident-confinement-frobenius-reciprocity/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/confinement-frobenius-reciprocity.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prf-gram-inverse-active-pairing-under-stationarity/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity-proof.jsonld"
+        },
+        {
+          "where": "v0/papers/quantum-observable-universe/blocks/prop-gram-inverse-active-pairing-under-stationarity/",
+          "detail": "no page for folio/quantum-observable-universe/nuclear-interactions/gram-inverse-active-pairing-under-stationarity.jsonld"
+        }
+      ]
+    },
+    "ratchet": {
+      "result": "warn",
+      "findings": [
+        "rose 1 -> 8 (warn-only)"
+      ]
+    }
+  }
+}

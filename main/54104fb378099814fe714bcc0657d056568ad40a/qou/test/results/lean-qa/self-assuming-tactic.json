@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "self-assuming-tactic",
+  "title": "Self-assuming projections in tactic mode",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-self-assuming-tactic-mode-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 3.0,
+  "output_sha256": "9154ac4e05d2f75e4bb34f1657afad9941b852a139fc7beed013c4690af16010",
+  "output_head": "tactic-mode self-assuming CANDIDATES: 49\n  q_beta_cos_resummation\n    folio/quantum-observable-universe/nuclear-interactions/q-beta-cos-resummation.lean:513  [ctx: h]\n  qbeta_is_trace_mass_difference\n    folio/quantum-observable-universe/nuclear-interactions/qbeta-trace-counit-convergence.lean:52  [ctx: h]\n  fullTwist_commutes\n    folio/quantum-observable-universe/mass-endomorphism/categorical-neutrality-saturated-shells.lean:96  [ctx: c]\n  MassCoefficientShadowPrice.shadow_price_weight_form\n    folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.lean:124  [ctx: c]\n  WedderburnWeightCanonical.beta_mul_h_eq_neg_C\n    folio/quantum-observable-universe/mass-theory/wedderburn-weight-canonical.lean:148  [ctx: c]\n  dominant_ne_trivial_rep\n    folio/quantum-observable-universe/mass-theory/he4-two-row-dominance.lean:177  [ctx: h]\n  magic_A_binding_formula",
+  "counts": {
+    "warn": 1
+  }
+}

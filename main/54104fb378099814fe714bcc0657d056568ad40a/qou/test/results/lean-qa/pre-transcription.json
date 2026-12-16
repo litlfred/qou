@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "pre-transcription",
+  "title": "Pre-transcription functor boundaries (Bruguières–Bressler T0..T4 zones and stage non-regression)",
+  "mode": "strict",
+  "because": "owner 2026-12-08: stability milestone qou-5vkl / qou-pt00 functor-boundary strangulation (Bruguières-Bressler T0..T4 + T5 Archimedean)",
+  "command": "python3 scripts/pre-transcription-audit.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 12.6,
+  "output_sha256": "deaf4a6f09744fc233e09f8bd3dd4fe694ba64577054aa52fb68c1eb6713fc94",
+  "output_head": "DRAINED  QOU/MassTheory/DeltaLambdaMirrorTransport.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/GaugeGroupThreeScale.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/InvariantFormTransport.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/LPActiveSetDimension.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/MTower/CentreChartVsTrace.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/MoebiusThreePointRigidity.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/MassTheory/NormalisedStateScaleFree.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/MassTheory/PnBetweennessBlocksSignMixed.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/MassTheory/ProtonReebKZWeight.lean  stage: 4 -> 3  (run --shrink)\nDRAINED  QOU/MassTheory/TetrahedronDimerPacking.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/MassTheory/TrivialBlockWrithe.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/StandardModel/NeutralVLineSearch.lean  stage: 4 -> 2  (run --shrink)\nDRAINED  QOU/StandardModel/StokesMatrixDescent.lean  stage: 4 -> 3  (run --shrink)\npre-transcription: T0=760 T1=14 T2=1816 T3=263 T4=1185 T5=3708; zone violations 0, new 0, grew 0, drained 21",
+  "counts": {
+    "pass": 1
+  }
+}
