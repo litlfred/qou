@@ -181,9 +181,11 @@ from fivetwo_saddle_values import saddle_roots  # noqa: E402
 # import time mp.dps is still mpmath's default 15 (~binary64), and a
 # literal rounded there cannot be recovered by raising dps afterwards.
 # Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+set_compute_dps(85)
 
+# witness-copy-intentional: unexplained historical corpus saddle literal whose provenance this probe forensically tests against GGM conventions
 LEGACY_IM_V1 = mp.mpf("1.3790860299")
+# witness-copy-intentional: unexplained historical corpus saddle literal whose provenance this probe forensically tests against GGM conventions
 LEGACY_V3 = mp.mpf("-2.7580990292")
 
 EXACT_TOL = mp.mpf("1e-35")     # identity gates, at 50 dps
@@ -196,7 +198,7 @@ def saddle_V(y, branch):
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     y1, y2, y3 = saddle_roots()
     V1, V2, V3 = saddle_V(y1, -1), saddle_V(y2, +1), saddle_V(y3, +1)
     shift = mp.pi ** 2 / 2

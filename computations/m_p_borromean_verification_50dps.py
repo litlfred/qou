@@ -280,7 +280,9 @@ with _warnings.catch_warnings():
 # DO NOT use as production inputs.  Pre-PR #1080 framing: these were
 # fitted values of a hypothetical separate λ_scale; post-#1080 they
 # are simply audit-only constants with no production role.
+# witness-copy-intentional: excised historical CAL-4 fit literal (owner ruling 2026-06-24) retained solely as the audited reference subject
 LINKING_WEIGHT_PROTON_FITTED_FROM_CODATA_AUDIT_ONLY = mp.mpf("2.4599527869")
+# witness-copy-intentional: excised historical CAL-4 fit literal (owner ruling 2026-06-24) retained solely as the audited reference subject
 LINKING_WEIGHT_NEUTRON_FITTED_FROM_CODATA_AUDIT_ONLY = mp.mpf("2.4633436333")
 
 

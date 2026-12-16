@@ -59,6 +59,7 @@ _HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(_HERE))
 sys.path.insert(0, str(_HERE.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
@@ -70,7 +71,7 @@ _UPSTREAM_RECORDS: list = []
 from qbeta_5two_phi_series_engine_probe import (  # noqa: E402
     build_vertex_tower, phi_series_at, OMAX)
 
-mp.mp.dps = 60
+set_compute_dps(85)
 
 # q0 read BY NAME from `q_parameter` (bean qou-9ugp, 2026-09-03). It was the
 # literal 1.1099785955573... -- the RETIRED self-certified muon pin A,
@@ -90,7 +91,10 @@ Q0_MUON = Q_MP
 from fivetwo_saddle_values import saddle_values  # noqa: E402
 V1, V2, V3 = saddle_values("ggm")
 D_ODD = mp.mpf("-0.007579403739")          # g3 median (proton); muon −2.2e-9
-O_PHI = mp.mpf("0.0109089607387")          # A6.2 σ-pair projection
+_CONFRONT = record_upstream(
+    _HERE / "qbeta-5two-odd-two-route-confrontation.witness.json", _UPSTREAM_RECORDS
+)
+O_PHI = mp.mpf(str(_CONFRONT["data"]["sigma_pair"]["O_phi_trunc"]))  # A6.2 σ-pair projection
 GATE = mp.mpf("1e-6")                      # pin-band-limited match gate
 T0 = time.monotonic()
 
@@ -249,7 +253,7 @@ def main() -> int:
     wb.set_content_block("prop:phi-b-unitary-bar-odd")
 
     wb.add_assertion("sigma3_series_real",
-                     computed=float(reality3), expected=0.0, tolerance=1e-40,
+                     computed=mp.nstr(reality3, 12), expected="0", tolerance="1e-40",
                      source="the real-saddle φ_σ3 series is real at ±x₀")
     # Was `computed=float(overshoot), expected=float(overshoot)` with
     # `tolerance = overshoot/2 if g_t1 else 0.0` — and that tolerance dance is
