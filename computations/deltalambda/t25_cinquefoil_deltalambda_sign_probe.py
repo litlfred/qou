@@ -31,6 +31,13 @@ FAIL  = mismatch -> scope-(a): the raw T(2,5) character is NOT the Δ_λ sign so
 
 Either outcome is a real, parameter-free, formalize-first result.  NOTHING wired.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import datetime
 import hashlib
 import itertools
@@ -379,8 +386,7 @@ def main():
                                      engine="mpmath")
     except Exception as _exc:  # noqa: BLE001
         print(f"  [warn] could not stamp staleness/q0 metadata: {_exc!r}")
-    with open(out, "w") as f:
-        json.dump(witness, f, indent=2)
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
     print("witness ->", out)
     return 0 if reps_valid else 1
 

@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.342Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -61,7 +61,22 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
@@ -106,7 +121,12 @@ msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
+msgid "Harmonic particle states and categorical points"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
 msgstr ""
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
@@ -167,4 +187,29 @@ msgstr ""
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
 msgid "Physical elaborations"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr ""
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
 msgstr ""

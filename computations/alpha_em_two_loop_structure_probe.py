@@ -63,13 +63,14 @@ import mpmath as mp
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 CODATA = _ALPHA_EM_INV
 SIGMA_PPB = mp.mpf("0.15")
 PIN_PPB = mp.mpf("0.06")
-Q_P = mp.mpf("1.109978582751380808")
+Q_P = q_at(85)
 
 
 def qb(n, q):
@@ -77,7 +78,7 @@ def qb(n, q):
 
 
 def ppb(v):
-    return float((v - CODATA) / CODATA * 1e9)
+    return (v - CODATA) / CODATA * mp.mpf("1e9")
 
 
 def main() -> int:
@@ -119,10 +120,10 @@ def main() -> int:
     for name, f in forms.items():
         r = ppb(solve(f))
         resids[name] = r
-        print(f"    {name:30s} resid = {r:+.3f} ppb")
+        print(f"    {name:30s} resid = {float(r):+.3f} ppb")
     lin = resids["f=1-h2*a (linear, derived)"]
     exp_ = resids["f=exp(-h2*a) (resummed)"]
-    print(f"\n  [1] resummation shift (exp vs linear): {exp_-lin:+.4f} ppb  => NEGLIGIBLE")
+    print(f"\n  [1] resummation shift (exp vs linear): {float(exp_-lin):+.4f} ppb  => NEGLIGIBLE")
     print("      => 2-loop is NOT a Schwinger resummation; it is a NEW EmFermionLoop term.")
 
     # entropy analysis for c2
@@ -131,11 +132,11 @@ def main() -> int:
     abs_resid = inv_alpha - CODATA                            # absolute residual in 1/α
     c2_coeff = abs_resid / alpha ** 2                         # 2-loop coeff ≈ 8e-4
     resid_ppb = abs(ppb(inv_alpha))                           # ≈ 0.313 ppb
-    unc_ppb = float(SIGMA_PPB + PIN_PPB)                      # ≈ 0.21 ppb
-    sig_figs = float(mp.log10(resid_ppb / unc_ppb)) if resid_ppb > unc_ppb else 0.0
+    unc_ppb = SIGMA_PPB + PIN_PPB                             # ≈ 0.21 ppb
+    sig_figs = mp.log10(resid_ppb / unc_ppb) if resid_ppb > unc_ppb else mp.mpf(0)
     print(f"\n  [2] c₂ = residual/α² ≈ {mp.nstr(c2_coeff, 4)}")
-    print(f"      residual = {resid_ppb:.3f} ppb; uncertainty = σ_α + pin ≈ {unc_ppb} ppb")
-    print(f"      => c₂ known to ~{max(0.0, sig_figs):.1f} significant figures — PSLQ ENTROPY-BLOCKED.")
+    print(f"      residual = {float(resid_ppb):.3f} ppb; uncertainty = σ_α + pin ≈ {float(unc_ppb)} ppb")
+    print(f"      => c₂ known to ~{max(0.0, float(sig_figs)):.1f} significant figures — PSLQ ENTROPY-BLOCKED.")
     print("      => no numerical identification; needs the structural EmFermionLoop derivation.")
 
     print("\n  REMAINING CONJECTURE (value + anchor now settled):")
@@ -145,22 +146,22 @@ def main() -> int:
     print("        genus-determined zero-mode. The physics claim that a₁ IS the α_EM IR")
     print("        shift is the conjecture. Both research-frontier; not session-closable.")
 
-    resum_negligible = abs(exp_ - lin) < 0.01
-    entropy_blocked = float(sig_figs) < 2.0
+    resum_negligible = abs(exp_ - lin) < mp.mpf("0.01")
+    entropy_blocked = sig_figs < mp.mpf("2")
 
-    wb.add_data("resummation_test", {k: v for k, v in resids.items()})
-    wb.add_data("resummation_shift_ppb", float(exp_ - lin))
-    wb.add_data("c2", {"value": mp.nstr(c2_coeff, 6), "sig_figs_known": max(0.0, float(sig_figs)),
+    wb.add_data("resummation_test", {k: fmt(v) for k, v in resids.items()})
+    wb.add_data("resummation_shift_ppb", fmt(exp_ - lin))
+    wb.add_data("c2", {"value": fmt(c2_coeff), "sig_figs_known": fmt(max(mp.mpf(0), sig_figs)),
                        "pslq": "entropy-blocked (~1 sig fig)"})
     wb.add_data("remaining_conjecture", {
         "two_loop": "structural EmFermionLoop (RT phase-2), not a fit",
         "coupling": "heat-kernel/conformal-anomaly a1 ~ Gauss-Bonnet 4pi(g-1) => dim H1/Area",
         "status": "research-frontier; value + anchor settled, coupling + 2-loop open"})
     wb.add_assertion("two_loop_not_resummation",
-                     computed=float(resum_negligible), expected=1.0, tolerance=0.5,
+                     computed="1" if resum_negligible else "0", expected="1", tolerance="0.5",
                      source="exp/linear Schwinger resid differ by <0.01 ppb (h4a2~1e-7 negligible)")
     wb.add_assertion("c2_entropy_blocked",
-                     computed=float(entropy_blocked), expected=1.0, tolerance=0.5,
+                     computed="1" if entropy_blocked else "0", expected="1", tolerance="0.5",
                      source="c2 known to ~1 sig fig (residual pin+sigma limited) => PSLQ hopeless")
     wb.save()
 

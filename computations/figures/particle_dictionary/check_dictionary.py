@@ -1,16 +1,18 @@
-"""Check every claim of particle-dictionary.json; exit 1 on any mismatch. Writes dictionary.witness.json.
+"""Check every dictionary claim of crates/qou-particles/catalogue.json; exit 1 on any mismatch. Writes dictionary.witness.json.
 Checked: word letters in range; components; every pairwise linking number; writhe = framing for one-strand-touch
 words; closure name by Jones match to the canonical word (and SnapPy identification for 4_1 and Borromean);
 generation = lk; markov_of shares closure Jones and lk; antiparticle_of = mirror word with negated lk;
 lean names exist in the Lean tree; block labels exist; ruling date + key occur in one owner-rulings row."""
 import json, os, re, sys, subprocess
-from qou_substrate.witness import q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
+from qou_substrate.witness import atomic_write_json, q0_stamped  # noqa: E402  (q0-anchor refill ratchet)
 QOU = os.environ.get('QOU', os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')))
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(QOU, 'computations/figures/braid_closures'))
 import braidlib as B, sympy as sp
 FOLIO = os.path.join(QOU, 'folio/quantum-observable-universe')
-d = json.load(open(os.path.join(HERE, 'particle-dictionary.json')))
+sys.path.insert(0, HERE)
+from catalogue_source import load  # the one source: crates/qou-particles/catalogue.json
+d = load()
 rulings = open(os.path.join(QOU, 'docs/coordination/owner-rulings.md'), encoding='utf-8').read().splitlines()
 agents = open(os.path.join(QOU, 'AGENTS.md'), encoding='utf-8').read()
 s = sp.symbols('s')
@@ -90,7 +92,7 @@ for r in rows:
         o = byid[r['antiparticle_of']]
         if [[i, -e] for i, e in o['word']] != r['word']: bad.append((rid, 'not the mirror word of', o['id']))
         if 'lk' in o and r.get('lk') != -o['lk']: bad.append((rid, 'antiparticle lk sign'))
-json.dump(q0_stamped(wit, "independent", 'producer reads no q0: braid-closure and knot-invariant data only'), open(os.path.join(HERE, 'dictionary.witness.json'), 'w'), indent=1, ensure_ascii=False)
+atomic_write_json(os.path.join(HERE, 'dictionary.witness.json'), q0_stamped(wit, "independent", 'producer reads no q0: braid-closure and knot-invariant data only'), indent=1)
 if bad:
     for b in bad: print('MISMATCH', b)
     sys.exit(1)

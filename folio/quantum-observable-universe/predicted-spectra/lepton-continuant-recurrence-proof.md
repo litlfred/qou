@@ -11,6 +11,6 @@ $$
 
 Extracting the coefficients gives $a_{n+1} = b_n$ and $b_{n+1} = a_n + h b_n = b_{n-1} + h b_n$. The initial conditions $a_0 = 1, b_0 = 0$ represent the identity. The initial conditions $a_1 = 0, b_1 = 1$ represent the single generator. This completes the induction.
 
-## Structural content
+**Structural content**
 
 Each additional factor of $\sigma_0^2$ in $T_{2,n+2}$ applies the Hecke relation once. This adds exactly $(q - q^{-1}) b_n$ to the $\sigma_0$ coefficient and shifts the identity coefficient by $b_n$. The braid powers $\sigma_0^n$ with odd $n$ form a discrete tower. This tower indexes the lepton generations only in the backup trefoil reading: the [electron](#def:electron-knot) is $\sigma_0\sigma_1\sigma_0 \in B_3$, while the primary muon and tau carriers lie in $B_3$ rather than $B_2$. The inter-generation spacing is controlled by $h = q - q^{-1}$.

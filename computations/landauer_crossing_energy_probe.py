@@ -26,23 +26,32 @@ import _path_bridge  # noqa: F401, E402
 import sys
 import time
 from datetime import datetime, timezone
+from pathlib import Path
+
+_REPO = Path(__file__).resolve().parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
+
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
 import mpmath as mp
 
-from q_parameter import Q_MP as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from canonical_mass import proton_mass_mev, neutron_mass_mev  # noqa: E402
 from codata_constants import M_E_MEV  # noqa: E402
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-COMPUTE_DPS = 70
+COMPUTE_DPS = 85
 DPS = 50
 BORROMEAN_CROSSINGS = 6  # standard 6-crossing B_3 diagram (sigma1 sigma2^-1)^3
 
 
 def main() -> int:
     start = time.monotonic()
-    mp.mp.dps = COMPUTE_DPS
-    q0 = mp.mpf(str(Q0))
+    set_compute_dps(COMPUTE_DPS)
+    q0 = q_at(COMPUTE_DPS)
     hbar_q = 1 - 1 / q0
     cq2 = 1 / hbar_q**2
     eta_q = (2 * q0 - 1) / q0**3
@@ -66,7 +75,7 @@ def main() -> int:
         e_h = m_h * cq2
         kt_eff = e_h / info_qbits
         ratios_raw = {k: kt_eff / v for k, v in scales.items()}
-        ratios = {k: mp.nstr(r, mp.mp.dps) for k, r in ratios_raw.items()}
+        ratios = {k: mp.nstr(r, DPS) for k, r in ratios_raw.items()}
         rows[name] = {
             "m_H_MeV": mp.nstr(m_h, DPS), "E_H_MeV": mp.nstr(e_h, DPS),
             "info_qbits": mp.nstr(info_qbits, DPS),
@@ -78,7 +87,7 @@ def main() -> int:
         for k, r in ratios.items():
             print(f"      kT_eff / {k:16s} = {r}")
         near[name] = {k: ratios[k] for k, r in ratios_raw.items()
-                      if abs(r - 1) < mp.mpf("0.05")}
+                      if abs(r - 1) < mp.mpf(5) / mp.mpf(100)}
 
     print(f"\n  near-matches (|ratio-1| < 5%): {near}")
 
@@ -98,10 +107,18 @@ def main() -> int:
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
     }
     from witness_base import WitnessBuilder  # noqa: E402
-    out = WitnessBuilder.wrap_legacy(
+    _payload = WitnessBuilder.wrap_legacy(
         "landauer-crossing-energy-probe", witness,
         script_path=__file__, engine="mpmath", start_time=start,
-    ).save()
+    ).build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out = atomic_write_json(
+        Path(__file__).with_name("landauer-crossing-energy-probe.witness.json"),
+        _payload,
+    )
     print(f"\n  Witness: {out}")
     return 0
 

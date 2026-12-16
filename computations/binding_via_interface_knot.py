@@ -17,7 +17,7 @@ existing canonical generator `atom_braid_word_3A(Z, N, include_inter=
 True/False)` provides exactly the toggle: `True` yields β_K, `False`
 yields T_constit^K (disjoint Hecke product, no interface crossings).
 
-Mass-endomorphism conditions (`conj:mass-endomorphism-tower`)
+Mass-endomorphism conditions (`ident:mass-endomorphism-tower`)
 satisfied by construction for the same-Hecke-algebra subtraction:
 
   - Markov-invariance term-by-term (Li_2^q tower preserves it)
@@ -49,7 +49,7 @@ regularization.  This script:
      divergent pairs with a structural justification.
 
 Ref: prop:unified-curvature-rank-mass-formula
-Ref: conj:mass-endomorphism-tower
+Ref: ident:mass-endomorphism-tower
 Ref: def:ew-interface-knot
 Ref: prop:atomic-mass-gb-nf
 """
@@ -66,17 +66,20 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 
-from witness_base import WitnessBuilder
-from codata_constants import (
+set_compute_dps(85)
+
+from witness_base import WitnessBuilder  # noqa: E402
+from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
     AME_B_HE4_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
     M_E_MEV,
 )
-from mass_at_3A_proper import per_generator_V_hat_3A, E_0_CALIBRATION_MEV
-from _li_2_q_util import load_q_50dps, li_2_q
+from mass_at_3A_proper import per_generator_V_hat_3A, E_0_CALIBRATION_MEV  # noqa: E402
+from _li_2_q_util import load_q_50dps, li_2_q  # noqa: E402
 # Pentagon-reduced Li_2^q (with POST-τ Rogers log² correction).
 # Per docs/audits/2026-05-19-pentagon-reduction-li2q.md: bare pentagon
 # (P) holds pre-τ as the Hopf-algebraic characterisation; post-τ
@@ -84,15 +87,14 @@ from _li_2_q_util import load_q_50dps, li_2_q
 # reduction routes pair-product arguments |V_i V_j| > q_0 (outside
 # the Li_2^q series radius) through a recursive identity using
 # convergent sub-arguments.
-from pentagon_reduction_li2q import li_2_q_pentagon
-from _precision import set_compute_dps, fmt  # noqa: E402
+from pentagon_reduction_li2q import li_2_q_pentagon  # noqa: E402
 
-
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 B_AME = {
-    "D":   AME_B_DEUTERON_MEV_VALIDATION,
-    "T":   AME_B_TRITIUM_MEV_VALIDATION,
-    "3He": AME_B_HE3_MEV_VALIDATION,
-    "4He": AME_B_HE4_MEV_VALIDATION,
+    "D":   mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)),
+    "T":   mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+    "3He": mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+    "4He": mp.mpf(fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
 }
 
 ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
@@ -163,14 +165,14 @@ def mass_tower_first_order(
         "m_with_t3": t1 + t2 + t3,       # T1+T2+T3 — new full first-order
         "max_pair_product": max_pair,
         "t3_divergent_pairs": div_pairs,
-        "t3_imag_residue": t3_imag_residue,
+        "t3_imag_residue": fmt(mp.im(t3)) if isinstance(t3, mp.mpc) else fmt(mp.mpf(t3_imag_residue)),
         "n_generators": n,
-        "vols_full": [str(v) for v in flat],
+        "vols_full": [fmt(v) for v in flat],
     }
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-via-interface-knot")
     builder.set_description(
         "Categorical binding energy via interface-knot Δ_I^K + Hecke-"
@@ -179,8 +181,8 @@ def main() -> int:
         "convergence diagnosed but deferred (pair products exceed "
         "q_0 ≈ 1.1097 for some H_{3A>3} pairs)."
     )
-    builder.add_parameter("Q_beta_CAL3_MeV", str(E_0_CALIBRATION_MEV))
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
+    builder.add_parameter("Q_beta_CAL3_MeV", fmt_datum(E_0_CALIBRATION_MEV, 11))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
     # MeV-scale provenance (Copilot review #5 on PR #822): the
     # per-atom B_MeV_first_order / B_MeV_with_t3 fields below use
     # E_0 = Q_β as the dimensionful conversion (binding-energy
@@ -199,8 +201,8 @@ def main() -> int:
     )
 
     q, q_inv, z = load_q_50dps()
-    builder.add_parameter("q0_50dps", str(q))
-    builder.add_parameter("z_markov_50dps", str(z))
+    builder.add_parameter("q0_50dps", fmt(q, dps=50))
+    builder.add_parameter("z_markov_50dps", fmt(z, dps=50))
     print(f"q_0 = {float(q):.6f},  z_M = {float(z):.6f}")
     print(f"{'atom':<6} {'A':>2} {'T1_a':>10} {'T2_a':>10} {'m_a':>10} "
           f"{'T1_f':>10} {'T2_f':>10} {'m_f':>10} {'B_dim^(1)':>10} "
@@ -264,8 +266,8 @@ def main() -> int:
             "atom_config": ra, "free_config": rf,
             # Backward-compat: T1+T2-only fields kept for downstream
             # consumers that diff'd against PR #801 baseline.
-            "B_dim_first_order": str(B_dim1),
-            "B_MeV_first_order": str(B_MeV1),
+            "B_dim_first_order": fmt(B_dim1),
+            "B_MeV_first_order": fmt(B_MeV1),
             # fmt(), not float(). ratio_old is B_MeV1 / B_emp, both mpf, and
             # float() truncated an mpf to 53 bits on the way into the witness.
             # These are RATIOS, not counts, so the fix is to carry the mpf and
@@ -277,23 +279,23 @@ def main() -> int:
             # docs/audits/2026-05-19-pentagon-reduction-li2q.md the
             # T3 contribution closes most of the magnitude gap on D
             # and substantially improves T, ³He.
-            "B_dim_with_t3": str(B_dim_full),
-            "B_MeV_with_t3": str(B_MeV_full),
+            "B_dim_with_t3": fmt(B_dim_full),
+            "B_MeV_with_t3": fmt(B_MeV_full),
             "ratio_with_t3_over_AME": fmt(ratio_full),
-            "T3_atom_contribution": str(ra["t3"]),
-            "T3_free_contribution": str(rf["t3"]),
+            "T3_atom_contribution": fmt(ra["t3"]),
+            "T3_free_contribution": fmt(rf["t3"]),
             "T3_imag_residue_atom": ra.get("t3_imag_residue"),
             "T3_imag_residue_free": rf.get("t3_imag_residue"),
-            "B_AME_MeV": str(B_emp),
+            "B_AME_MeV": fmt_datum(B_emp, AME_SIG[atom]),
             "B_pred_sign": "+" if B_MeV_full > 0 else "-",
             "canonical_status": "canonical-with-empirical-assignment",
             "T3_deferred": False,
             "T3_method": "pentagon-reduction-with-log2-correction",
         }
-        # mpf→str→repr for the diagnostics fields
-        for k in ("t1", "t2", "m_first_order", "max_pair_product"):
+        # mpf→fmt for the diagnostics fields
+        for k in ("t1", "t2", "t3", "m_first_order", "m_with_t3", "max_pair_product"):
             for sub in (ra, rf):
-                sub[k] = str(sub[k])
+                sub[k] = fmt(sub[k])
         print(f"  {atom:<6} {Z+N:>2} "
               f"T1+T2 atom={float(ra['m_first_order']):>8.4f} "
               f"T3={float(ra['t3']):>+8.4f} "
@@ -332,7 +334,7 @@ def main() -> int:
         # mpf text rather than a float64 literal. It is a RECORDED reference
         # value, not a recomputed one -- flagged so a later reader does not
         # mistake it for something this producer derives.
-        "tensor_product_max_over_min": fmt(mp.mpf("3.96")),
+        "tensor_product_max_over_min": fmt_datum("3.96", 3),
         "tensor_product_sign_correct": False,
         "tensor_product_failure_modes": [
             "T/³He predicted UNBOUND (wrong sign)",
@@ -370,9 +372,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=fmt(B_AME["D"]),
-        expected=fmt(AME_B_DEUTERON_MEV_VALIDATION),
-        tolerance=fmt(mp.mpf("1e-10")),
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )

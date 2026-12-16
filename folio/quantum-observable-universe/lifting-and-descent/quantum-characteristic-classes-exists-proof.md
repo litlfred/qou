@@ -1,4 +1,4 @@
-**Proof.** The class exists for the same reason any central extension produces a degree-$2$ obstruction: local lifts always exist, but on triple overlaps they fail to compose by an element of the kernel, and centrality makes that failure a cocycle. Degree $2$ appears because the thing being lifted is an object, glued by isomorphisms on double overlaps, so the first place the gluing can fail is on triple overlaps.
+The class exists for the same reason any central extension produces a degree-$2$ obstruction: local lifts always exist, but on triple overlaps they fail to compose by an element of the kernel, and centrality makes that failure a cocycle. Degree $2$ appears because the thing being lifted is an object, glued by isomorphisms on double overlaps, so the first place the gluing can fail is on triple overlaps.
 
 *The setting.* The [jet prolongation](#prop:jet-prolongation) produces a central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ of gerbes, with $\mathcal{B}$ the sheaf of units. The extension is given; what is to be lifted is a global object $g$ of $\mathfrak{G}_n$, the Frobenius–Hopf object of level $n$.
 

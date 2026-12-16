@@ -1,6 +1,6 @@
 Compute the branching $\mathcal{Q}_q$-value by summing over all $4^A$ channel configurations.
 
-## Statement
+**Statement**
 
 *For $\beta^-$ decay of a nucleus $(Z, N)$ with $A = Z + N$:*
 

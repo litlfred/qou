@@ -1,4 +1,4 @@
-**Proposition.** Let $\operatorname{cl}(n)$ be the number of sites in the first $n$ tetrahedral fold layers, where layer $n$ holds $2n(n+1)$ sites. Then:
+Let $\operatorname{cl}(n)$ be the number of sites in the first $n$ tetrahedral fold layers, where layer $n$ holds $2n(n+1)$ sites. Then:
 
 1. $3\operatorname{cl}(n) = 2n(n+1)(n+2)$, so the closures are $4, 16, 40, 80, 140$ for $n = 1,\dots,5$.
 2. Take $n(n+1)$ states per species in layer $n$ and a spacing $\omega$ between layers, so that the level spacing at the layer is $d_n = \omega/(n(n+1))$. Then $\operatorname{cl}(n)\, d_n = \tfrac{2}{3}(n+2)\,\omega$ for $n \ge 1$. At fixed $\omega$ this grows like $n$, that is like $A^{1/3}$. If $\omega\,(n+2)$ is a constant $c$, then $\operatorname{cl}(n)\, d_n = \tfrac{2}{3}c$ is constant.

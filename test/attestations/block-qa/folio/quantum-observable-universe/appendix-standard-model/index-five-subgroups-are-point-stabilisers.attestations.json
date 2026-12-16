@@ -41,6 +41,24 @@
         "reviewed_at": "2026-12-07T23:36:08.446Z",
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "notes": "Exposition: ok. l.123-124 `(H : Subgroup (Perm (Fin 5))) (h : H.index = 5) : ∃ i, ∀ g, g ∈ H ↔ g ∈ stab i` is exactly md:1. Proof (fixes_point_of_card l.51) follows the narrative step for step: orbit-stabiliser |O|∣24, H preserves O, setStab_card_two_three (=12) contradiction, setStab_fixes_point for |O|∈{1,4}, then card equality with stab_card (=24, StrandsAreBringEllipticQuotients.lean:52). stab is the honest filter g i = i. No sorry/axiom."
+      },
+      {
+        "field_hash": {
+          "md": "e7b0172ff4a9",
+          "ts": "d7c5a9798408",
+          "lean": "22f03ed740e6",
+          "lean_statement": "20a5dc142111"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14915",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:36:01.076Z",
+        "reviewed_sha": "f4fe6a9e6e6f6aafd88fa1916bd7220c26f89d15",
+        "evidence": "Only change in #14915: the leading bold run-in label (\"Proposition.\" / \"Theorem.\" / \"Proof.\") is removed, since the renderer prints it from the block kind. No word of the statement or proof changed.",
+        "notes": "Re-review after PR #14915 (render markup sweep). Statement, hypotheses and proof steps unchanged from the version whose agreement passed; the .lean is untouched. The earlier pass carries over."
       }
     ]
   }

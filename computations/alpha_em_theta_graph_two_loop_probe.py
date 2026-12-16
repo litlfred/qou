@@ -154,10 +154,10 @@ def main() -> int:
         Ta = qa * qba(9) * qba(10) + mp.mpf(8) / (12 * mp.pi)
         L1a = qba(2) / (8 * mp.pi)
         L2a = qba(3) / (8 * mp.pi) ** 2
-        # 1 = T·α + L1·α² − L2·α³  ⇒  −L2 α³ + L1 α² + T α − 1 = 0
-        roots = mp.polyroots([-L2a, L1a, Ta, -1])
-        aa = min([mp.re(r) for r in roots if abs(mp.im(r)) < mp.mpf("1e-30") and mp.re(r) > 0],
-                 key=lambda r: abs(r - mp.mpf("0.0073")))
+        # 1 = T·α + L1·α² − L2·α³ = T·α + α·L1·(1 − (L2/L1)·α)
+        from exact_algebraic import schwinger_branch
+        aa = schwinger_branch(Ta, L1a, L2a / L1a)
+        assert abs(((-L2a * aa + L1a) * aa + Ta) * aa - mp.mpf(1)) < mp.mpf("1e-60")
         res_ppb = (1 / aa - inva_c) / inva_c * mp.mpf(10) ** 9   # mpf, never float64
         lad[aname] = res_ppb
         print(f"    {aname:7s}: 1/α = {mp.nstr(1/aa, 15)}   residual = {mp.nstr(res_ppb, 5)} ppb "

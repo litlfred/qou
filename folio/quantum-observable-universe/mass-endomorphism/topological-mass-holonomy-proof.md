@@ -1,4 +1,4 @@
-**Proof.** The idea is that the descended part only sees level $n$, where the blow-ups have not yet happened, so it only sees the unknot core. Hypotheses (a) and (b) strip the exceptional discs out of the integral; what remains is an integral over the disc $\Sigma_0$, which Stokes' theorem turns into a holonomy around its boundary.
+The idea is that the descended part only sees level $n$, where the blow-ups have not yet happened, so it only sees the unknot core. Hypotheses (a) and (b) strip the exceptional discs out of the integral; what remains is an integral over the disc $\Sigma_0$, which Stokes' theorem turns into a holonomy around its boundary.
 
 First reduce from $\Sigma$ to $\Sigma_0$. By (a) the integral over $\Sigma$ is the ordered product of the integral over $\Sigma_0$ and the integrals over the $D_i$. By (b) each factor from a $D_i$ is the identity of the structure group, and the identity can be removed from an ordered product without regard to where it sits, so
 

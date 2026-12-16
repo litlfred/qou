@@ -1,4 +1,4 @@
-| $Z$ range | Stable :refterm[isotopes]{#isotope-knot} | With certificate | Coverage |
+| $Z$ range | Stable :refterm[isotopes]{#isotope-word} | With certificate | Coverage |
 |:----------|----------------:|-----------------:|---------:|
 | 1--5 | 7 | 7 | 100% |
 | 6--10 | 10 | 7 | 70% |

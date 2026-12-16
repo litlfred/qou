@@ -6,7 +6,7 @@ export default remark({
   title: "Telling the muon and tau from the W and Z on the same torus links",
   uses: [
     "def:annular-particle-label",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
     "prop:three-generations-even-ladder",
   ],
   tags: ["lepton", "electroweak", "annulus", "named-choice", "conditional"],

@@ -1,0 +1,281 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T15:16:21.861218+00:00",
+  "commitSha": "084e21531da329de9fcade415c41d501e2a4647f",
+  "assertions": [
+    {
+      "name": "qou_nt04_n9_n4_det5_strand_charges_and_borromean_zero_linking",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n4_baryon_meson_and_diquark_charge_characterization"
+    },
+    {
+      "name": "qou_nt04_n11_h2_cupcap_unique_fermi_eigenword_95dps",
+      "computed": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n11_cupcap_unique_fermi_eigenword"
+    },
+    {
+      "name": "qou_nt04_n11_four_bond_candidates_conventionD_reading3_95dps",
+      "computed": "1.404502906407659498146754824157602970974507001638254994901146636158114983002199894846e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n11_four_bond_candidates_reading3_discrimination"
+    },
+    {
+      "name": "qou_nt06_n16_wenzl_chebyshev_and_level_shift_mismatch_95dps",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n16_wenzl_chebyshev_and_level_shift_mismatch"
+    },
+    {
+      "name": "qou_nt06_n17_formal_group_log_uniqueness_and_slot_additivity_95dps",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n17_hazewinkel_factorial_cleared_induction"
+    },
+    {
+      "name": "qou_nt06_n19_cluster_locality_from_n18_canonical_pieces_95dps",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n19_cluster_from_n18_canonical_pieces"
+    },
+    {
+      "name": "qou_nt06_n21_energy_unit_factorizations_and_ratio_invariance_95dps",
+      "computed": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n21_energy_unit_factorizations_and_ratio_invariance"
+    },
+    {
+      "name": "qou_nt06_n23_matrix_free_block_averaging_uniqueness_exact",
+      "computed": "1",
+      "expected": "1",
+      "passed": true,
+      "tolerance": "0",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n23_matrix_free_block_averaging_uniqueness"
+    },
+    {
+      "name": "qou_nt06_n25_four_cell_totality_across_borromean_root_and_q0_95dps",
+      "computed": "6.142359377356164205228474430982583659728510620497968511034347955464822858996287540126e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.n25_four_cell_totality_unique_survivor"
+    },
+    {
+      "name": "qou_nt07_nt08_bare_dirac_sq_linearity_95dps",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.d2_split_bare_dirac_frob_independence_and_linearity"
+    },
+    {
+      "name": "qou_nt07_nt09_quillen_bismut_even_bivector_curvature_supertrace_95dps",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.quillen_bismut_bivector_even_curvature_supertrace"
+    },
+    {
+      "name": "qou_nt07_n28_macdowell_mansouri_palatini_and_cartan_solder_95dps",
+      "computed": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1e-80",
+      "source": "HadronBondMassTowerAndDiracSquareBridges.macdowell_mansouri_quadratic_palatini_and_cartan_solder_equivalence"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 17,
+  "computation": "ntable-hadron-tower-gravity",
+  "scriptFile": "ntable_hadron_tower_gravity_probe.py",
+  "scriptHash": "314e77649061",
+  "scriptCommitSha": "084e21531da329de9fcade415c41d501e2a4647f",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_hadron_tower_gravity_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_hadron_tower_gravity_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Milestone qou-nt00 Wave-5 Stage-T2 reductions across qou-nt04 (N4, N9, N11 hadron typing & H_2 cup-cap Fermi bond selection), qou-nt06 (N16, N17, N19, N21, N23, N25 mass-tower premise bridges), and qou-nt07 (N28, qou-cm42 MacDowell-Mansouri Cartan soldering equivalence, and qou-nt08/nt09 Quillen-Bismut bivector-curvature D^2 split).",
+  "auditOnly": "docs/audits/2026-12-16-ntable-d-f-g-drain.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "milestone": "qou-nt00",
+    "epics_addressed": [
+      "qou-nt04",
+      "qou-nt06",
+      "qou-nt07"
+    ],
+    "tasks_addressed": [
+      "qou-cm42",
+      "qou-nt08",
+      "qou-nt09"
+    ],
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/HadronBondMassTowerAndDiracSquareBridges.lean",
+    "audit_report": "docs/audits/2026-12-16-ntable-d-f-g-drain.md",
+    "anti_fit_declaration": {
+      "policy": "NO FITTING, EXCEPT CAL-1/2/3",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "local_q_patch_note": "q(x) > 1 varies locally across spacetime patches; q_0 = q_at(95) is evaluated strictly as our local proton-pinned ambient patch benchmark."
+    },
+    "substrate_benchmark_q0": {
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "qi0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "h0_step_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "d0_loop_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "hbar0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959"
+    },
+    "part1_qou_nt04_hadron_words_and_n11_bond": {
+      "three_Y_W_tensor_V": 1,
+      "six_Q_up_down_electron": [
+        4,
+        -2,
+        -6
+      ],
+      "borromean_V3_perm_and_pairwise_2lk": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "hopf_meson_perm_and_pairwise_2lk": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          2,
+          0,
+          0
+        ]
+      ],
+      "proton_uud_unique_solution": [
+        2,
+        1
+      ],
+      "neutron_udd_unique_solution": [
+        1,
+        2
+      ],
+      "meson_six_Q_spectrum": [
+        -6,
+        0,
+        6
+      ],
+      "diquark_six_Q_nonintegral_spectrum": [
+        -4,
+        2,
+        8
+      ],
+      "n11_conventionD_traces_at_q0": {
+        "tau_D_id_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "tau_D_sigma_merges_strands_85dps": "0.6126880371464652515958298639458992480263083915450647597242866851041911482847875878482",
+        "tau_D_cupcap_e_85dps": "0.4972905456049155559958392316648696318481907303285139763485275550776078152896954332890",
+        "tau_D_fermi_projector_e_over_d_85dps": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+        "tau_D_hopf_clasp_Tz_exceeds_one_85dps": "1.128088744114353785593151654999246049283482818755208765636198359511145775263856757075"
+      }
+    },
+    "part2_qou_nt06_mass_tower_premise_bridges": {
+      "selected": "none",
+      "n16_wenzl_one_row_weights_q0": {
+        "w_0": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "w_1": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "w_2": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+        "w_3": "0.5054042265039308031875587032404722756603511977498093626520563142046495939809624130633",
+        "w_4": "0.3192625845459399510223284864611940730632399305199579874430645396357832998618182412388",
+        "w_5": "0.1942771873779928450980887012824015300388417971853505556990528333957259146330486910581"
+      },
+      "n16_two_row_level_shift_factor_d0_sq_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "n21_dimensionless_energy_units_over_me": {
+        "f_U_q0_85dps": "0.1135449181481855955545657719537994656661181821973207432084800399933647362476530002840",
+        "u_carrier_E0_over_U_85dps": "0.9301328517863098331985903406176253168454342745891254352607421054507336237616110175203",
+        "U_over_me_ruled_85dps": "8.807087241851868103556716543411361966687115795549564948517954736779485230903116820169",
+        "E0_over_me_backup_tick_85dps": "8.191761172194503898943147473176288627700404742057348084108787115126534202318629518780",
+        "U_eff_over_me_hbar_dressed_85dps": "8.894405276854638195327203709087220066628986594380603555267629522160181072116058150191"
+      },
+      "n25_borromean_totality_and_fidelity": {
+        "viete_y_zero_85dps": "2.114907541476755798515614060708543968123756263387176208658987111839571202959207342942",
+        "viete_q_zero_85dps": "1.658753978836889654858336336104758296924521804465814901088363745925141834051974719186",
+        "p12_at_q_zero_residual_85dps": "6.142359377356164205228474430982583659728510620497968511034347955464822858996287540126e-94",
+        "borromean_omega_at_q_zero_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+        "borromean_second_moment_E_at_q_zero_85dps": "1.557453770738377899257807030354271984061878131693588104329493555919785601479603671471",
+        "borromean_fidelity_x1_at_q_zero_85dps": "2.251684784679580301444089035536238914410234120007465621113809184703344420170490714065e-192",
+        "borromean_fidelity_x1_at_q0_85dps": "0.9999978813650094188691839712748865962429002544193626202975930351617673784926206711647"
+      }
+    },
+    "part3_qou_nt07_gravity_d2_split_and_macdowell_mansouri": {
+      "so5_cartan_dimension_split": {
+        "dim_so5": 10,
+        "dim_so4": 6,
+        "cartan_coframe_translations": 4
+      },
+      "bare_dirac_sq_linearity_residual_85dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "quillen_bismut_even_bivector_supertrace_residual_85dps": "0.0",
+      "quillen_bismut_str_Aq_sq_real_85dps": "-0.9110646336782681010478755471560061950548374191817881460195918185095526633131874525054",
+      "macdowell_mansouri_general_coframe_test": {
+        "det_coframe_int": 25,
+        "pfaffian_24_det_int": 600,
+        "euler_gauss_bonnet_int": -104,
+        "palatini_four_form_int": 172,
+        "mm_chiral_expansion_residual_at_h0sq_85dps": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94"
+      },
+      "cartan_solder_witnesses": {
+        "solderedUnitTetrad_det": 1,
+        "solderedUnitTetrad_palatini": 24,
+        "unsolderedZeroCoframe_det": 0,
+        "unsolderedZeroCoframe_palatini": 0
+      }
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
