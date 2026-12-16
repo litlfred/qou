@@ -133,13 +133,12 @@ theorem norm_smul (h : G) (x : R) : h • norm (G := G) x = norm (G := G) x := b
 /-- Finite products of order-`n` errors have order `n · (number of factors)`. -/
 theorem prod_mem {ι : Type*} (s : Finset ι) (f : ι → R) {n : ℕ}
     (hf : ∀ i ∈ s, f i ∈ E.F n) : ∏ i ∈ s, f i ∈ E.F (n * s.card) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simp [E.zero_top]
-  | insert i s hi ih =>
-    rw [Finset.prod_insert hi, Finset.card_insert_of_notMem hi, Nat.mul_succ, add_comm]
-    exact E.mul_mem (hf i (Finset.mem_insert_self _ _))
-      (ih fun j hj => hf j (Finset.mem_insert_of_mem hj))
+  | cons i s hi ih =>
+    rw [Finset.prod_cons, Finset.card_cons, Nat.mul_succ, add_comm]
+    exact E.mul_mem (hf i (Finset.mem_cons_self _ _))
+      (ih fun j hj => hf j (Finset.mem_cons_of_mem hj))
 
 /-- **Norm of an order-`n` error.** It is invariant and of order `n · |G|`. -/
 theorem norm_mem (hS : E.Stable (G := G)) {n : ℕ} {x : R} (hx : x ∈ E.F n) :
