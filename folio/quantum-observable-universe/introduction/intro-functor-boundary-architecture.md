@@ -1,18 +1,26 @@
 Transcribing a categorical [quantum universe](#def:quantum-universe) into an [observable universe](#def:quantum-observable-universe) and ultimately comparing model cuts with experiment is not a single jump from abstract morphisms to real numbers. Rather, additional algebraic and analytical structure enters only across five explicit functor boundaries separating six stages $T_0 \to T_1 \to T_2 \to T_3 \to T_4 \to T_5$:
 
-$$
+```tex
+\begin{tikzcd}[row sep=3.0em, column sep=2.8em]
   (\mathbf{C}, \mathcal{A})
-  \;\xrightarrow{\;\pi_\tau\;}\;
-  \mathbf{C}_\tau
-  \;\xrightarrow{\;\bar{\tau}\;}\;
-  \mathbf{D}_R
-  \;\xrightarrow{\;\omega\;}\;
-  R\text{-}\mathbf{Mod}
-  \;\xrightarrow{\;\text{basis}\;}\;
-  \mathrm{Mat}_n(R)
-  \;\xrightarrow{\;\text{cut}\;}\;
-  \mathrm{Cut}(\mathbb{Q}).
-$$
+    \arrow[r, "\pi_\tau", two heads]
+    \arrow[rr, bend left=28, "\tau = \bar{\tau} \circ \pi_\tau"]
+    \arrow[drr, bend right=22, "\omega \circ \tau = \omega \circ \bar{\tau} \circ \pi_\tau"']
+  & \mathbf{C}_\tau
+    \arrow[r, "\bar{\tau}", hook]
+    \arrow[dr, "\omega \circ \bar{\tau}", hook]
+  & \mathbf{D}_R
+    \arrow[d, "\omega"]
+  & & \\
+  & & R\text{-}\mathbf{Mod}
+    \arrow[r, "\text{basis}"]
+  & \mathrm{Mat}_n(R)
+    \arrow[r, "\text{cut}"]
+  & \mathrm{Cut}(\mathbb{Q})
+\end{tikzcd}
+```
+
+In this commutative diagram, the pre-fibre transcription functor $\tau \colon (\mathbf{C}, \mathcal{A}) \to \mathbf{D}_R$ factors canonically through the observable quotient $\pi_\tau \colon (\mathbf{C}, \mathcal{A}) \twoheadrightarrow \mathbf{C}_\tau$ and the faithful braided embedding $\bar{\tau} \colon \mathbf{C}_\tau \hookrightarrow \mathbf{D}_R$, so that $\tau = \bar{\tau} \circ \pi_\tau$. Composing with the faithful $R$-linear monoidal fibre functor $\omega \colon \mathbf{D}_R \to R\text{-}\mathbf{Mod}$ yields the module-valued transcription composite $\omega \circ \tau = (\omega \circ \bar{\tau}) \circ \pi_\tau$ prior to coordinate selection ($\text{basis}$) and archimedean evaluation ($\text{cut}$).
 
 Each stage retains strictly the structure required by its theorems and withholds structure belonging to later stages ([constructivist transcription boundary](#rem:commring-constructivist-trust-boundary)).
 
