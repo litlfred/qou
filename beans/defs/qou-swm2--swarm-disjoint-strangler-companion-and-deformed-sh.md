@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-16T14:31:08Z
+updated_at: 2026-12-16T14:57:52Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -109,3 +109,5 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Heartbeat #39 (2026-12-16T13:51:53Z, `session_92bff8c9`):** `origin/main @ f35ca5026f8a` (77 PRs merged; `#15177` 2-strand quantum-pressure YM mass gap & `#15179` Ch 21 Gödel-Lawvere-Turing-Hochschild spine landed; `litlfred/folio-assistant-sci#317` merged + site published `gh-pages @ 6d074096788a`). All 7 siblings (`W1..W7`) active: `W6` finalizing `speculative-open-problems/` 6-Rung hierarchy, `W1`+`W5`+`W7` refreshing Abstract & Vol 0 translations (`ar,es,fr,ru,zh`) + strangler drain (`qou-4ljd`, `qou-tnz0`), and `W2`+`W3`+`W4` draining Wave-3 SM/8-fold/N-table beans (qou-68ys, qou-gp0a, qou-hkm8, qou-gn6z, qou-ibck, qou-8p1e, qou-faa1, qou-cedi, qou-cdjm).
 
 - **Heartbeat #40 (2026-12-16T14:31:08Z, `session_92bff8c9`):** `origin/main @ 46972c18a64` (80 PRs merged: `#15186` Vol 0 Slice B translations, `#15187` 6-Rung Relational Hierarchy, `#15193` `local-classical` `420->395`). Wave-2/Wave-3 Draft math PRs `#15176`, `#15185`, `#15189`, `#15194` complete & queued for owner approval; all 8 workers (`W1..W8`) active (`W2` N26/N46/N67, `W3` qou-wyy9/qou-5rnm, `W4` Sec 0.4 Solomon-link miniature, `W5` qou-gen3/qou-y0mq, `W6` base-ring/matrix strangler, `W7` classical/coev Wave 3 + W1 blind back-translator, `W8` folio-assistant-sci tutorials).
+
+- **Heartbeat #41 (2026-12-16T14:57:52Z, `session_92bff8c9`):** `qou` `origin/main @ 1dc8769e51b`, `folio-assistant-sci` `origin/main @ c135a59b1528` (87 PRs merged; 26 SM/8-fold/N-table beans closed today). Wave-4 Draft PRs `#15203` (`N26/N46/N67`) and `#15205` (`qou-gen3/qou-y0mq`) open; all 8 workers (`W1..W8`) active (`17G` free on `/`, load `6.04`).

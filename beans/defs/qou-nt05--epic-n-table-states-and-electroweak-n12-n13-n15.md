@@ -2,14 +2,14 @@
 # qou-nt05
 $schema: bean/1.0.0
 title: 'N-table E: States and electroweak (N12, N13, N15)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-04T16:00:00Z
+updated_at: 2026-12-16T14:57:52Z
 parent: qou-nt00
 ---
 
