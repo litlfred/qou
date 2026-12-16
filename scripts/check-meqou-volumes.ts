@@ -6,8 +6,10 @@
  *   bun scripts/check-meqou-volumes.ts --strict   # also fail on forward edges
  *
  * 1. Coverage (always blocking): every chapter in the paper manifest is in
- *    exactly one volume or annex, and the map names no chapter the manifest
- *    lacks.
+ *    exactly one volume or in the Appendices part, and the map names no
+ *    chapter the manifest lacks.
+ * 1b. Order (always blocking): the manifest lists the volumes' chapters in
+ *    map order, then the appendices, so the PDF Parts and the map agree.
  * 2. Forward dependencies across volumes (report; blocking with --strict): a
  *    block whose `uses[]` names a block in a LATER volume. These are what stop
  *    a volume from being built on its own.
@@ -15,13 +17,13 @@
  *    comparison chapter whose `uses[]` names a block inside one.
  *
  * Labels and `uses[]` are read from each block's `.ts` manifest by regex, the
- * same way the platform's readme-toc reads chapter lists. Annex chapters are
- * not scanned for edges.
+ * same way the platform's readme-toc reads chapter lists. Appendix chapters
+ * are not scanned for edges.
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import manifest from "../folio/quantum-observable-universe/quantum-observable-universe";
-import { meqouVolumes, annexes } from "../folio/quantum-observable-universe/meqou-volumes";
+import { meqouVolumes, appendices } from "../folio/quantum-observable-universe/meqou-volumes";
 
 const paperDir = join(import.meta.dir, "..", "folio", "quantum-observable-universe");
 const strict = process.argv.includes("--strict");
@@ -38,12 +40,12 @@ for (const v of meqouVolumes)
     }
     seen.set(d, v.number);
   }
-for (const d of Object.keys(annexes)) {
+for (const d of appendices) {
   if (seen.has(d)) {
-    console.error(`coverage: ${d} is both an annex and in volume ${seen.get(d)}`);
+    console.error(`coverage: ${d} is both an appendix and in ${seen.get(d)}`);
     failed = true;
   }
-  seen.set(d, `annex(${annexes[d]})`);
+  seen.set(d, "Appendices");
 }
 for (const d of manifestDirs)
   if (!seen.has(d)) {
@@ -56,6 +58,16 @@ for (const d of seen.keys())
     failed = true;
   }
 console.log(`coverage: ${manifestDirs.length} manifest chapters, ${seen.size} mapped`);
+
+// 1b. Order
+const mapOrder = [...meqouVolumes.flatMap((v) => v.chapters), ...appendices];
+const inManifest = manifestDirs.filter((d) => mapOrder.includes(d));
+const inMap = mapOrder.filter((d) => manifestDirs.includes(d));
+const at = inManifest.findIndex((d, i) => d !== inMap[i]);
+if (at >= 0) {
+  console.error(`order: manifest has ${inManifest[at]} where the map has ${inMap[at]}`);
+  failed = true;
+}
 
 // 2 + 3. Edges
 const volIndex = new Map<string, number>();
@@ -89,6 +101,7 @@ for (const d of volIndex.keys()) {
 }
 
 const forward = new Map<string, number>();
+const byVolume = new Map<string, number>();
 let forwardTotal = 0;
 let forwardProvable = 0;
 let quarantine = 0;
@@ -103,6 +116,8 @@ for (const [label, uses] of usesOf) {
       if (provable.test(label)) forwardProvable++;
       const k = `${from} -> ${to}`;
       forward.set(k, (forward.get(k) ?? 0) + 1);
+      const vk = `${meqouVolumes[volIndex.get(from)!].number} -> ${meqouVolumes[volIndex.get(to)!].number}`;
+      byVolume.set(vk, (byVolume.get(vk) ?? 0) + 1);
     }
     if (comparison.has(to) && !comparison.has(from)) quarantine++;
   }
@@ -111,6 +126,9 @@ for (const [label, uses] of usesOf) {
 console.log(
   `forward edges across volumes: ${forwardTotal} (${forwardProvable} from definition or provable blocks)`,
 );
+for (const [k, n] of [...byVolume].sort((a, b) => b[1] - a[1]))
+  console.log(`  ${String(n).padStart(4)}  volume ${k}`);
+console.log("worst chapter pairs:");
 for (const [k, n] of [...forward].sort((a, b) => b[1] - a[1]).slice(0, 10))
   console.log(`  ${String(n).padStart(4)}  ${k}`);
 console.log(`edges into a comparison chapter from outside it: ${quarantine}`);

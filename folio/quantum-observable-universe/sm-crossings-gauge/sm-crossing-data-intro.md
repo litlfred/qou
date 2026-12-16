@@ -1,0 +1,1 @@
+Every interaction decomposes into two-strand crossings; the half-writhe and the crossing energy are additive over them, and Gröbner--Shirshov reduction gives each word a unique normal form on which they are read.
