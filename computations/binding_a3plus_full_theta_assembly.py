@@ -65,7 +65,7 @@ import mpmath as mp  # noqa: E402
 
 # Canonical registries (NOT hard-coded literals; per Copilot review on
 # PR #1726 to satisfy the hardcoded-literal audit).
-from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps, str_at_true_precision  # noqa: E402
 set_compute_dps(85)
 
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
@@ -202,6 +202,7 @@ for atom_key, atom_data in per_atom.items():
         "sum_y_dim_abs_dtheta": str(sum_full),
         "sum_rotation_only": str(sum_rotation_only),
         "sum_growth_only": str(sum_growth_only),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": rows,
     }
 
@@ -328,7 +329,7 @@ wb.add_data("inputs", {
     "chi_per_atom_witnesses": list(chi_witness_for_atom.values()),
 })
 wb.add_data("substrate_constants", {
-    "q_0": fmt(q_0),
+    "q_0": str_at_true_precision(q_0),
     "hbar_q": fmt(hbar_q),
     "m_e_MeV": fmt_datum(M_E_MEV, 11),
     "mu_0_MeV": fmt(mu_0),

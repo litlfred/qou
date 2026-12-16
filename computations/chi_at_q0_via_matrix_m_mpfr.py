@@ -49,7 +49,7 @@ on `μ_p`-block-restricted matrices (max size ≤ 4 for deuteron, ≤
 
 ## NO f64 in compute path
 
-`mpmath.mpf` at the canonical `set_compute_dps()` precision (default
+`mpmath.mpf` at the canonical `set_compute_dps(85)` precision (default
 50 dps from `_precision`). Substrate q_0 as
 `mpmath.mpf(Q_50_DIGIT_STR)`. Same discipline as PR #1993/#2000.
 
@@ -76,12 +76,12 @@ import _path_bridge  # noqa: E402, F401
 
 from _precision import set_compute_dps  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 from per_irrep_pole_atom import ATOMS, ATOM_ALIASES, parts_of  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR  # noqa: E402
 from tr_m_wenzl_bridge_mpfr import _load_y_lambda  # noqa: E402
-from witness_base import WitnessBuilder  # noqa: E402
+from witness_base import WitnessBuilder, atomic_write_json  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 from derived_chi_catalogue_matrix_m_mpfr import (  # noqa: E402
@@ -98,9 +98,7 @@ from chi_via_rust_lossless import PN_SPLIT_NOTE  # noqa: E402
 
 def _save_partial(out_path: Path, payload: dict) -> None:
     """Atomic incremental save (per the hoefsmit producer convention)."""
-    tmp = out_path.with_suffix(out_path.suffix + ".partial")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
-    tmp.replace(out_path)
+    atomic_write_json(out_path, payload, ensure_ascii=False)
 
 
 def _split_atom_braid(Z: int, N: int) -> tuple[
@@ -332,6 +330,7 @@ def build_chi_cache_at_q0_matrix_m(
                 "partial": resume_partial,
                 "compute_time_sec_so_far": f"{time.time() - t0:.2f}",
                 "tr_M_at_q0": str(running_total),
+                "weight_family": "markov_y_lambda_convention_D",
                 "by_partition": per_partition,
             }
 
@@ -371,8 +370,16 @@ def build_chi_cache_at_q0_matrix_m(
         "partial": False,
         "compute_time_sec": f"{elapsed:.2f}",
         "tr_M_at_q0": str(running_total),
+        "weight_family": "markov_y_lambda_convention_D",
         "by_partition": per_partition,
     }
+    WitnessBuilder.stamp_staleness_metadata(
+        final,
+        script_path=__file__,
+        engine="mpmath",
+        q0_anchor="proton",
+        q0_value=str(q),
+    )
     _save_partial(out_path, final)
     return {
         "atom": atom_name,
@@ -473,7 +480,7 @@ def main() -> int:
     else:
         atoms = [ATOM_ALIASES.get(a, a) for a in args.atoms]
 
-    mp.mp.dps = args.dps
+    set_compute_dps(max(args.dps, 85))
     q_str = Q_50_DIGIT_STR
     print("=" * 80)
     print(" Building numerical χ^λ caches at q_0 via matrix-M mpfr backend")
