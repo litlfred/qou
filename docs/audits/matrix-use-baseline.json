@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33094,
+  "type": 33085,
   "literal": 1952
  },
  "files": {
@@ -3268,9 +3268,6 @@
   "lean/QOU/Observations/SternBrocotLawvereCuts.lean": {
    "type": 5
   },
-  "lean/QOU/Probes/FoldDilation.lean": {
-   "type": 6
-  },
   "lean/QOU/QLanglands/QDifferenceConnection.lean": {
    "type": 5
   },
@@ -3678,9 +3675,6 @@
   "lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/PushVFDotPullPot.lean": {
    "type": 1
   },
-  "lean/QOU/Transcendental/FluidDynamics/LogMeanChainRule.lean": {
-   "type": 2
-  },
   "lean/QOU/Transcendental/FluidDynamics/q_ns_dec_refinement.lean": {
    "type": 1
   },
@@ -3976,9 +3970,6 @@
   },
   "lean/QOU/Transcendental/MathlibExt/ConstructiveRRAndHodgeRealisations.lean": {
    "type": 4
-  },
-  "lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean": {
-   "type": 1
   },
   "lean/QOU/Transcendental/MathlibExt/RothAuxiliary.lean": {
    "type": 5
