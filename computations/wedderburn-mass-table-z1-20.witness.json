@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-15T18:16:40.612229+00:00",
-  "commitSha": "12c35f258c58df6e43d438b43284356551a66c72",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T02:09:04.573321+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "coefficient_lock_holds",
-      "computed": "2.17336e-70",
+      "computed": "1.28689e-85",
       "expected": "0.0",
       "passed": true,
       "tolerance": "1e-40",
@@ -23,23 +23,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "wedderburn-mass-table-z1-20",
   "scriptFile": "wedderburn_mass_table_z1_20.py",
-  "scriptHash": "2e28d4d84e91",
-  "scriptCommitSha": "ba640e162abb1f347f7ce5446df014668d4bc32c",
+  "scriptHash": "67bc00013843",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -312,7 +316,7 @@
     },
     "coefficient_lock": {
       "identity": "[3]_q - 3 == (q - 1/q)^2, hence beta2 == -6 - 2*h_A^2",
-      "residual": "2.17336e-70",
+      "residual": "1.28689e-85",
       "superseded_beta3": "0.0499",
       "beta2_that_0.0499_would_force": "-6.09980000000",
       "beta2_recorded_by_producer": "-6.087415",
