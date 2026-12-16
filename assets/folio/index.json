@@ -34141,8 +34141,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumGLWeightsRing.lean",
-          "bytes": 10607,
-          "size": "10.4 KB"
+          "bytes": 10800,
+          "size": "10.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/QuantumSl2Belt.lean",
@@ -35011,8 +35011,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/GeneralPosition.lean",
-          "bytes": 20021,
-          "size": "19.6 KB"
+          "bytes": 19978,
+          "size": "19.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/BraidKnotOctonion/Topology/PL/HopfLink.lean",
@@ -43851,8 +43851,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/recursive_atom_atlas.lean",
-          "bytes": 5074,
-          "size": "5.0 KB"
+          "bytes": 5403,
+          "size": "5.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/skein_crossing_asymmetry.lean",
@@ -52931,7 +52931,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/GPMTThreeRowCumulantBridge.lean",
-          "bytes": 18303,
+          "bytes": 18317,
           "size": "17.9 KB"
         },
         {
@@ -53196,8 +53196,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/IdempotentTraceRigidity.lean",
-          "bytes": 5836,
-          "size": "5.7 KB"
+          "bytes": 6718,
+          "size": "6.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/InfinitesimalPureBraid.lean",
@@ -53261,8 +53261,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/IsospinMirrorInvariance.lean",
-          "bytes": 3113,
-          "size": "3.0 KB"
+          "bytes": 3534,
+          "size": "3.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/JMClassSums.lean",
@@ -53331,8 +53331,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/KohnoComparison.lean",
-          "bytes": 14631,
-          "size": "14.3 KB"
+          "bytes": 15691,
+          "size": "15.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LPActiveSetDimension.lean",
@@ -61106,8 +61106,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonTangent.lean",
-          "bytes": 6102,
-          "size": "6.0 KB"
+          "bytes": 6269,
+          "size": "6.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/PhotonThreading.lean",
@@ -66086,8 +66086,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HasFDerivAtDot.lean",
-          "bytes": 1495,
-          "size": "1.5 KB"
+          "bytes": 1482,
+          "size": "1.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/FluidDynamics/KhesinHelicityR3/HelicityPushVFPullPot.lean",
@@ -77796,8 +77796,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon.lean",
-          "bytes": 32335,
-          "size": "31.6 KB"
+          "bytes": 32536,
+          "size": "31.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/QCalculus/FiveTwoComplexPentagon/BranchReal.lean",
@@ -79036,7 +79036,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/ToricConicOpt/LagrangianCollisionFlowReal.lean",
-          "bytes": 1957,
+          "bytes": 1944,
           "size": "1.9 KB"
         },
         {
@@ -80076,7 +80076,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/ToricConicOpt/EDMultiplier.lean",
-          "bytes": 8292,
+          "bytes": 8280,
           "size": "8.1 KB"
         },
         {
@@ -80116,8 +80116,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/ToricConicOpt/LagrangianCollisionFlow.lean",
-          "bytes": 6510,
-          "size": "6.4 KB"
+          "bytes": 6497,
+          "size": "6.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/ToricConicOpt/LpDualityHypothesisClass.lean",
