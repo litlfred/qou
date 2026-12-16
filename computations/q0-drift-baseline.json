@@ -1,19 +1,13 @@
 {
   "note": "Known-stale q0 fields. Regenerate ONLY when draining; the count must go DOWN. Not a way to silence a new failure.",
-  "count": 5,
-  "stale_keys": [
-    "computations/alpha-k-jones-markov-h4.witness.json::substrate.q_0",
-    "computations/audits/delta-n2-placeholder-audit.witness.json::parameters.q_0",
-    "computations/audits/term5-aK-audit.witness.json::parameters.q0",
-    "computations/build-six-term-substrate-model-b.witness.json::parameters.q_0",
-    "computations/qbeta/qbeta-h4-route-a-gate.witness.json::parameters.q0"
-  ],
+  "count": 0,
+  "stale_keys": [],
   "scriptFile": "q0_value_drift_audit.py",
   "scriptHash": "37db3c7ebc85",
   "scriptCommitSha": "17f014416ed50e1f8ac66c2cc90226366e0b2ebb",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "commitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
   "engine": "python",
-  "computedAt": "2026-12-15T23:20:59.598503+00:00",
+  "computedAt": "2026-12-16T04:23:31.231872+00:00",
   "durationMs": 0,
   "q0Anchor": "independent",
   "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
