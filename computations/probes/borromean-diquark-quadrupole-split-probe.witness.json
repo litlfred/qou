@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-08T22:20:14.929900+00:00",
-  "commitSha": "b4dd7019aecf1a2653360d1488c4cd024dfee1b1",
+  "computedAt": "2026-12-16T00:22:49.060829+00:00",
+  "commitSha": "96748d13be9f931b70f266b82d8647df01be94f2",
   "assertions": [
     {
       "name": "stage_t2_h3a_central_proj_and_quadrupole_symbolic_exact",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 25,
   "computation": "borromean-diquark-quadrupole-split-probe",
   "scriptFile": "borromean_diquark_quadrupole_split_probe.py",
-  "scriptHash": "2ff243721698",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c4ef437285b3",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
