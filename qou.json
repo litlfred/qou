@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/46972c18a64aa551c899c559bf0423a1213b6339",
-  "sourceCommitSha": "46972c18a64aa551c899c559bf0423a1213b6339",
-  "sourceTree": "78514a335b3c80bf459f4066616e40bef6e70b23",
-  "sourceCommitAt": "2026-12-16T09:15:29-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/af984c67bf756b7b7b7c8c21cd80c15fcf7763ce",
+  "sourceCommitSha": "af984c67bf756b7b7b7c8c21cd80c15fcf7763ce",
+  "sourceTree": "a719307c3009d4520530dd770be9379f3c6870c5",
+  "sourceCommitAt": "2026-12-16T10:12:44-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -379,7 +379,7 @@
     "SequenceFlow": 65,
     "Lane": 11,
     "ProcessNode": 63,
-    "TranslationSource": 208,
+    "TranslationSource": 214,
     "GraphTypology": 24,
     "QaAttestation": 4412,
     "Subgraph": 27,
@@ -4418,6 +4418,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/ar/quantum-networks-and-entanglement.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (ar)",
+      "description": "The ar gettext catalogue of the strings quantum-networks-and-entanglement holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ar/quantum-networks-and-entanglement.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/ar/quantum-observable-universe.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "quantum-observable-universe (ar)",
@@ -4778,6 +4787,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/es/quantum-networks-and-entanglement.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (es)",
+      "description": "The es gettext catalogue of the strings quantum-networks-and-entanglement holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/es/quantum-networks-and-entanglement.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/es/quantum-observable-universe.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "quantum-observable-universe (es)",
@@ -5102,6 +5120,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
+      "@id": "https://litlfred.github.io/qou/translationSource/fr/quantum-networks-and-entanglement.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (fr)",
+      "description": "The fr gettext catalogue of the strings quantum-networks-and-entanglement holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/fr/quantum-networks-and-entanglement.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/translationSource/fr/quantum-observable-universe.po",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
       "title": "quantum-observable-universe (fr)",
@@ -5288,6 +5315,15 @@
       "description": "The shared gettext template of the strings q-geometric-langlands holds: what every locale can translate.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/q-geometric-langlands.pot",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/quantum-networks-and-entanglement.pot",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (template)",
+      "description": "The shared gettext template of the strings quantum-networks-and-entanglement holds: what every locale can translate.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/quantum-networks-and-entanglement.pot",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5594,6 +5630,15 @@
       "description": "The ru gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/ru/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/ru/quantum-networks-and-entanglement.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (ru)",
+      "description": "The ru gettext catalogue of the strings quantum-networks-and-entanglement holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/ru/quantum-networks-and-entanglement.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -5918,6 +5963,15 @@
       "description": "The zh gettext catalogue of the strings q-geometric-langlands holds: what has been translated, and what is fuzzy.",
       "sourceKind": "translation-sources",
       "sourcePath": "translations/zh/q-geometric-langlands.po",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/translationSource/zh/quantum-networks-and-entanglement.po",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/TranslationSource",
+      "title": "quantum-networks-and-entanglement (zh)",
+      "description": "The zh gettext catalogue of the strings quantum-networks-and-entanglement holds: what has been translated, and what is fuzzy.",
+      "sourceKind": "translation-sources",
+      "sourcePath": "translations/zh/quantum-networks-and-entanglement.po",
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {
@@ -45845,7 +45899,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30931,
+      "fileCount": 30938,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45911,7 +45965,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16027,
+      "fileCount": 16041,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -46217,7 +46271,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9781,
+      "fileCount": 9788,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -46281,7 +46335,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 229,
+      "fileCount": 240,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

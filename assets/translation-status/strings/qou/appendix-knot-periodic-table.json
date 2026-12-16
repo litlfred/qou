@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-knot-periodic-table",
  "hashes": {
-  "ar": "3142d2288ae675dc",
-  "es": "1bb2d35fc8e8ce73",
-  "fr": "47fdc3457059e677",
-  "ru": "a76efd746be1d8d7",
-  "zh": "5a6752a68b497ba0"
+  "ar": "a28c2af297a3416d",
+  "es": "021eaa368755c0fa",
+  "fr": "fec619d809db95ae",
+  "ru": "ea7a26c41ffcec0a",
+  "zh": "8590bce2fe115727"
  },
  "strings": [
   {
@@ -134,38 +134,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams",
-   "hash": "63c02716e7f8b809",
+   "msgid": "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams",
+   "hash": "cdfc84b475977ec2",
    "sources": [
     "folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts"
    ],
    "locales": {
     "ar": {
-     "text": "سجل النويدات ($Z = 0\\ldots 118$) ومخططات عقد الذرات الخفيفة",
+     "text": "سجلّ النويدات ($Z = 0\\ldots 118$) ومخططات كلمات الذرات الخفيفة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de nudos de átomos ligeros",
+     "text": "Registro de núclidos ($Z = 0\\ldots 118$) y diagramas de palabras de átomos ligeros",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de nœuds des atomes légers",
+     "text": "Registre des nucléides ($Z = 0\\ldots 118$) et diagrammes de mots des atomes légers",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Реестр нуклидов ($Z = 0\\ldots 118$) и узловые диаграммы лёгких атомов",
+     "text": "Реестр нуклидов ($Z = 0\\ldots 118$) и словесные диаграммы лёгких атомов",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "核素登记表（$Z = 0\\ldots 118$）与轻原子纽结图",
+     "text": "核素登记册（$Z = 0\\ldots 118$）与轻原子字图",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-a43z",
   "dcterms:title": "SM gap (row 36): instance or refutation of PhysicsSmCompletenessAgainstQouQuestion",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:47Z",
-  "dcterms:modified": "2026-12-13T12:23:47Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

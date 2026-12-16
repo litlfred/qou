@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "quantum-observable-universes",
  "hashes": {
-  "ar": "dc4220b60ce7e7c5",
-  "es": "523d765d4e0692ca",
-  "fr": "823d3dc6a17ee49e",
-  "ru": "e2e8274dd8b6c6ac",
-  "zh": "a655a2c9085b9636"
+  "ar": "f0166028ad32196b",
+  "es": "5f3c4eb1a1f0842b",
+  "fr": "6397863ac795eebd",
+  "ru": "937af95609b74130",
+  "zh": "00e6c6dab7e2275b"
  },
  "strings": [
   {
@@ -374,38 +374,158 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Aether parameter and deformation",
-   "hash": "b6c6604ca8e7bb21",
+   "msgid": "Braiding eigenvalues and the aether parameter",
+   "hash": "9475aa4dfc89da91",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
    ],
    "locales": {
     "ar": {
-     "text": "وسيط الأثير والتشويه",
+     "text": "القيم الذاتية للتضفير ووسيط الأثير",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Parámetro del éter y deformación",
+     "text": "Valores propios del trenzado y el parámetro del éter",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Paramètre d'éther et déformation",
+     "text": "Valeurs propres du tressage et paramètre d'éther",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Параметр эфира и деформация",
+     "text": "Собственные значения сплетения и параметр эфира",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "以太参数与形变",
+     "text": "辫本征值与以太参数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Counting-ring transcription and parameter uniqueness",
+   "hash": "0480484ddf3c58c3",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التدوين في حلقة العدّ ووحدانية الوسيط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Transcripción al anillo de conteo y unicidad del parámetro",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Transcription dans les anneaux de comptage et unicité du paramètre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Транскрипция в счётное кольцо и единственность параметра",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "计数环转录与参数唯一性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum gauge group, $q$-steps, and the exceptional divisor",
+   "hash": "f681c61ef5d356b9",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زمرة المعايرة الكمومية، وخطوات-$q$، والقاسم الاستثنائي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Grupo de gauge cuántico, $q$-pasos y el divisor excepcional",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Groupe de jauge quantique, $q$-pas et diviseur exceptionnel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовая калибровочная группа, $q$-шаги и исключительный дивизор",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子规范群、$q$-步进与例外除子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braiding, the Jones--Markov trace and the vertex operator",
+   "hash": "b0ae0f8fcff6cea8",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "التضفير وأثر جونز–ماركوف ومؤثر الرأس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Trenzado, la traza de Jones--Markov y el operador de vértice",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Tressage, trace de Jones–Markov et opérateur de sommet",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Сплетение, след Джонса--Маркова и вершинный оператор",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫结构、Jones–Markov 迹与顶点算子",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -734,38 +854,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Particle types and observation",
-   "hash": "0a4199187d152f06",
+   "msgid": "Harmonic particle states and categorical points",
+   "hash": "0d20c454bcbb43c4",
    "sources": [
     "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
    ],
    "locales": {
     "ar": {
-     "text": "أنواع الجسيمات والرصد",
+     "text": "الحالات التوافقية للجسيمات والنقاط الفئوية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Tipos de partículas y observación",
+     "text": "Estados armónicos de partícula y puntos categóricos",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Types de particules et observation",
+     "text": "États harmoniques de particules et points catégoriques",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Типы частиц и наблюдение",
+     "text": "Гармонические состояния частиц и категорные точки",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "粒子类型与观测",
+     "text": "调和粒子态与范畴点",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Observation curvature and the observer coend colimit",
+   "hash": "85b3b59fdcccac83",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انحناء الرصد والنهاية المصاحبة للطرف المصاحب للراصد",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Curvatura de observación y el colímite cofinal del observador",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Courbure d'observation et colimite en cofin des observateurs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Кривизна наблюдения и копредел коконца наблюдателей",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "观测曲率与观测者余端余极限",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -1246,6 +1406,206 @@
     },
     "zh": {
      "text": "物理阐发",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs",
+   "hash": "66eb8a0651f7c66c",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ وسطح برينغ بوصفهما كونَين كموميَّين مرصودَين (QOUs)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ y la superficie de Bring como QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : $\\mathrm{SU}(2)$ et la surface de Bring en tant que QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ и поверхность Бринга как QOU",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 作为 QOU 的 $\\mathrm{SU}(2)$ 与 Bring 曲面",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur le flot de Reeb: Complements on the Reeb Flow",
+   "hash": "ab3d0cf4e81a96d3",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur le flot de Reeb: متممات حول جريان ريب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur le flot de Reeb: Complementos sobre el flujo de Reeb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur le flot de Reeb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur le flot de Reeb: Дополнения о потоке Риба",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur le flot de Reeb: 关于 Reeb 流的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator",
+   "hash": "c627c8ded1f67cb1",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'opérateur de Dirac: متممات حول مؤثر ديراك",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'opérateur de Dirac: Complementos sobre el operador de Dirac",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'opérateur de Dirac",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'opérateur de Dirac: Дополнения об операторе Дирака",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'opérateur de Dirac: 关于 Dirac 算子的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les transformations: Complements on Integral Transforms",
+   "hash": "8713933d96b55ad3",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les transformations: متممات حول التحويلات التكاملية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les transformations: Complementos sobre transformadas integrales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les transformations intégrales",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les transformations: Дополнения об интегральных преобразованиях",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les transformations: 关于积分变换的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur le dilogarithme: Complements on the q-Dilogarithm",
+   "hash": "50c8666cc6e27bfa",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur le dilogarithme: متممات حول ثنائي اللوغاريتم من النمط q",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur le dilogarithme: Complementos sobre el q-dilogaritmo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur le q-dilogarithme",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur le dilogarithme: Дополнения о q-дилогарифме",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur le dilogarithme: 关于 q-双对数的补充",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

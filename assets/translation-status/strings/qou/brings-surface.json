@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "brings-surface",
  "hashes": {
-  "ar": "ffe52a31deddc30a",
-  "es": "082c17940db8fa6b",
-  "fr": "9650e1d7412603f5",
-  "ru": "f95274715e3b0be1",
-  "zh": "54c5ed6a60c3096f"
+  "ar": "86ed1350c14948f2",
+  "es": "a6894c0c16895bd4",
+  "fr": "f3bc8bb6213a13d0",
+  "ru": "51fd4b58743e4cc9",
+  "zh": "d04f07b6f6967f37"
  },
  "strings": [
   {
@@ -54,118 +54,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Why this universe",
-   "hash": "e2414756ae07aa37",
+   "msgid": "Bring's surface from symmetry constraints and algebraic substructure",
+   "hash": "913b81946b1e810d",
    "sources": [
     "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "لماذا هذا الكون",
+     "text": "سطح برينغ من قيود التناظر والبنية الجبرية الجزئية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Por qué este universo",
+     "text": "La superficie de Bring a partir de restricciones de simetría y subestructura algebraica",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Pourquoi cet univers",
+     "text": "La surface de Bring issue des contraintes de symétrie et de sa sous-structure algébrique",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Почему именно эта вселенная",
+     "text": "Поверхность Бринга из ограничений симметрии и алгебраической подструктуры",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "为何是这个宇宙",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Physical regimes and limiting context",
-   "hash": "89dac1162fb9de8c",
-   "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الأنظمة الفيزيائية والسياق الحدّي",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Regímenes físicos y contexto límite",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Régimes physiques et contexte limite",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Физические режимы и предельный контекст",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "物理区间与极限背景",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Bring's surface algebraic substructure",
-   "hash": "797ebfda6af356ca",
-   "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "البنية الجبرية التحتية لسطح برينغ",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Subestructura algebraica de la superficie de Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Sous-structure algébrique de la surface de Bring",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Алгебраическая подструктура поверхности Бринга",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "布林曲面的代数子结构",
+     "text": "由对称性约束与代数子结构导出的 Bring 曲面",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,78 +134,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Color tube coordinates",
-   "hash": "f58e1f6633d41e47",
+   "msgid": "Color tube coordinates and elliptic fibration",
+   "hash": "85c9e8da0e1b6f34",
    "sources": [
     "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "إحداثيات أنبوب اللون",
+     "text": "إحداثيات أنبوب اللون والتلييف الإهليلجي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Coordenadas del tubo de color",
+     "text": "Coordenadas del tubo de color y fibración elíptica",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Coordonnées des tubes de couleur",
+     "text": "Coordonnées du tube de couleur et fibration elliptique",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Координаты цветовой трубки",
+     "text": "Координаты цветовой трубки и эллиптическое расслоение",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "颜色管坐标",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Color fibration and elliptic curves",
-   "hash": "b291d1a0803d07f1",
-   "sources": [
-    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تليف اللون والمنحنيات الإهليلجية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Fibración de color y curvas elípticas",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Fibration de couleur et courbes elliptiques",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Цветовое расслоение и эллиптические кривые",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "色纤维化与椭圆曲线",
+     "text": "色管坐标与椭圆纤维化",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -334,38 +214,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Spectral resolvents and gauge structures",
-   "hash": "87f91be56b94268f",
+   "msgid": "Quaternionic spectral resolvents and tetraplectic abelianisation",
+   "hash": "af8449e6a7cd2e13",
    "sources": [
     "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "المحلِّلات الطيفية والبنى المعيارية",
+     "text": "المحلِّلات الطيفية الرباعية والإبدالنة رباعية التماسك",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Resolventes espectrales y estructuras de gauge",
+     "text": "Resolventes espectrales cuaterniónicas y abelianización tetrapléctica",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Résolvantes spectrales et structures de jauge",
+     "text": "Résolvantes spectrales quaternioniques et abélianisation tétraplectique",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Спектральные резольвенты и калибровочные структуры",
+     "text": "Кватернионные спектральные резольвенты и тетраплектическая абелианизация",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "谱预解式与规范结构",
+     "text": "四元数谱预解式与四辛阿贝尔化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Seiberg--Witten residue periods and the Descartes elliptic curve",
+   "hash": "96c56a362dac4acc",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أدوار الرواسب لسايبرغ–ويتن ومنحني ديكارت الإهليلجي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Períodos de residuos de Seiberg--Witten y la curva elíptica de Descartes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Périodes de résidus de Seiberg–Witten et courbe elliptique de Descartes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Периоды вычетов Зайберга--Виттена и эллиптическая кривая Декарта",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Seiberg–Witten 留数周期与笛卡儿椭圆曲线",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -454,38 +374,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Descartes condition: torus-knot generators and genus completeness",
-   "hash": "631a531fcfc54dd3",
+   "msgid": "Torus-knot generators and the Hecke photon vertex",
+   "hash": "0accde12f46ab905",
    "sources": [
     "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "شرط ديكارت: مولِّدات العقد الطوقية واكتمال الجنس",
+     "text": "مولِّدات العقد الطورية ورأس الفوتون لهيكه",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Condición de Descartes: generadores de nudos tóricos y completitud del género",
+     "text": "Generadores de nudos tóricos y el vértice fotónico de Hecke",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Condition de Descartes : générateurs en nœuds toriques et complétude du genre",
+     "text": "Générateurs de nœuds toriques et sommet de photon de Hecke",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Условие Декарта: образующие торических узлов и полнота по роду",
+     "text": "Образующие торических узлов и фотонная вершина Гекке",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "笛卡儿条件：环面纽结生成元与亏格完备性",
+     "text": "环面纽结生成元与 Hecke 光子顶点",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Harmonic types, spectral sunsets, and orbifold quotients on Bring",
+   "hash": "f52be1d94526c631",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأنماط التوافقية، ومخططات الغروب الطيفية، وخوارج القسمة المدارية على سطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Tipos armónicos, diagramas espectrales de puesta de sol y cocientes orbifold sobre Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Types harmoniques, diagrammes « sunset » spectraux et quotients orbifolds sur Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Гармонические типы, спектральные диаграммы «закат» и орбифолдные факторпространства на поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Bring 曲面上的调和型、谱日落图与轨形商",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Photon stopping depth, cohomological embedding, and Chebyshev genus",
+   "hash": "aef4f8684ff257a2",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عمق إيقاف الفوتون، والغمر الكوهومولوجي، وجنس تشيبيشيف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Profundidad de frenado del fotón, inmersión cohomológica y género de Chebyshev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Profondeur d'arrêt des photons, plongement cohomologique et genre de Tchebychev",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Глубина торможения фотона, когомологическое вложение и род Чебышёва",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "光子阻止深度、上同调嵌入与 Chebyshev 亏格",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -614,38 +614,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Orbital Symmetry and Cohomological Embedding",
-   "hash": "c3429862ee6d08a2",
+   "msgid": "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks",
+   "hash": "0f40a333edd93668",
    "sources": [
     "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
    ],
    "locales": {
     "ar": {
-     "text": "التناظر المداري والتضمين الكوهومولوجي",
+     "text": "توافقيات الحزمة الناظمية المدارية، وتصنيف ADE عشروني الوجوه، ومسيرات أسهم هورفيتس",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Simetría orbital e inmersión cohomológica",
+     "text": "Armónicos orbitales del fibrado normal, clasificación ADE icosaédrica y paseos de dardos de Hurwitz",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Symétrie orbitale et plongement cohomologique",
+     "text": "Harmoniques du fibré normal orbital, correspondance ADE icosaédrique et marches de fléchettes de Hurwitz",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Орбитальная симметрия и когомологическое вложение",
+     "text": "Гармоники орбитального нормального расслоения, икосаэдральная классификация ADE и дротиковые блуждания Гурвица",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "轨道对称性与上同调嵌入",
+     "text": "轨道法丛调和函数、二十面体 ADE 与 Hurwitz 半边游走",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Two-photon Hecke normal-form channels and colour content",
+   "hash": "bf4528ab3ef23302",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قنوات الصيغة الطبيعية لهيكه ثنائية الفوتون والمحتوى اللوني",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Canales en forma normal de Hecke de dos fotones y contenido de color",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Canaux en forme normale de Hecke à deux photons et contenu de couleur",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Двухфотонные каналы нормальной формы Гекке и цветовое содержание",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双光子 Hecke 范式通道与色荷内容",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -686,6 +726,166 @@
     },
     "zh": {
      "text": "布林纤维、核子间通道与电荷共轭",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: Bring's surface as a concrete genus-4 curve",
+   "hash": "81eee7bd0c2be783",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: سطح برينغ بوصفه منحنيَ جنس-4 ملموساً",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: la superficie de Bring como curva concreta de género 4",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : la surface de Bring comme courbe concrète de genre 4",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: поверхность Бринга как конкретная кривая рода 4",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 作为具体亏格 4 曲线的 Bring 曲面",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la surface de Bring: Complements on Bring's Surface",
+   "hash": "e0ac8d2b3c2e16ab",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la surface de Bring: متممات حول سطح برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la surface de Bring: Complementos sobre la superficie de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la surface de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la surface de Bring: Дополнения о поверхности Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la surface de Bring: 关于 Bring 曲面的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur le cône tétraplectique: Complements on Bring's Cone",
+   "hash": "13264d01129d2e13",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur le cône tétraplectique: متممات حول مخروط برينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur le cône tétraplectique: Complementos sobre el cono de Bring",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur le cône tétraplectique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur le cône tétraplectique: Дополнения о конусе Бринга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur le cône tétraplectique: 关于 Bring 锥的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la filtration de genre: Complements on Genus Filtration",
+   "hash": "67da4047cdc1f642",
+   "sources": [
+    "folio/quantum-observable-universe/brings-surface/brings-surface.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la filtration de genre: متممات حول ترشيح الجنس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la filtration de genre: Complementos sobre la filtración por género",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la filtration de genre",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la filtration de genre: Дополнения о фильтрации по роду",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la filtration de genre: 关于亏格滤过的补充",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

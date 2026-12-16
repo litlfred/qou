@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "lifting-and-descent",
  "hashes": {
-  "ar": "aab88b2c21a29bef",
-  "es": "450b36ec9d7f7d80",
-  "fr": "89695eb84a41c8f9",
-  "ru": "5d28c774098f1acd",
-  "zh": "4fc5498ffccdfa05"
+  "ar": "b6be4634af791fb5",
+  "es": "f9617308441ecd80",
+  "fr": "18b50ad5340a0ef0",
+  "ru": "8cf79189882c1fcc",
+  "zh": "24bb0c1bb1031be3"
  },
  "strings": [
   {
@@ -454,38 +454,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Localized Knots",
-   "hash": "7eaeb8d404df9bb2",
+   "msgid": "Localized knots and Archimedean specialisations",
+   "hash": "9a217c81a2eb0d90",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts"
    ],
    "locales": {
     "ar": {
-     "text": "العقد المتموضعة",
+     "text": "العقد الموضعية والتخصيصات الأرخميدية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Nudos localizados",
+     "text": "Nudos localizados y especializaciones arquimedianas",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Nœuds localisés",
+     "text": "Nœuds localisés et spécialisations archimédiennes",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Локализованные узлы",
+     "text": "Локализованные узлы и архимедовы специализации",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "局域化纽结",
+     "text": "局部化纽结与阿基米德特化",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -494,38 +494,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Archimedean specialisations: foundations",
-   "hash": "501fb87cf548df31",
+   "msgid": "The causal cone and the energy--momentum relation",
+   "hash": "7bcf20be4d306855",
    "sources": [
     "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts"
    ],
    "locales": {
     "ar": {
-     "text": "التخصيصات الأرخميدية: الأسس",
+     "text": "المخروط السببي وعلاقة الطاقة–الزخم",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Especializaciones arquimedianas: fundamentos",
+     "text": "El cono causal y la relación energía--momento",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Spécialisations archimédiennes : fondements",
+     "text": "Le cône causal et la relation énergie–impulsion",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Архимедовы специализации: основания",
+     "text": "Причинный конус и соотношение энергии--импульса",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "阿基米德特化：基础",
+     "text": "因果锥与能量–动量关系",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: descent and lifting for $\\mathrm{SU}(2)$",
+   "hash": "c5f13948d1d8a9f7",
+   "sources": [
+    "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: النزول والرفع لزمرة $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: descenso y levantamiento para $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : descente et relèvement pour $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: спуск и подъём для $\\mathrm{SU}(2)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: $\\mathrm{SU}(2)$ 的下降与提升",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: the brane tower and the direct limit algebra",
+   "hash": "5326ca9081db2376",
+   "sources": [
+    "folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: برج الأغشية وجبر النهاية المباشرة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: la torre de branas y el álgebra límite directo",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : la tour de branes et l'algèbre limite directe",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: башня бран и алгебра прямого предела",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 膜塔与正向极限代数",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

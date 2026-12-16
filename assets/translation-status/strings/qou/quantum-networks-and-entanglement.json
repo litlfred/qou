@@ -1,0 +1,296 @@
+{
+ "$schema": "folio-translation-strings/v1",
+ "layer": "qou",
+ "repository": "litlfred/qou",
+ "translations": "translations",
+ "catalogue": "quantum-networks-and-entanglement",
+ "hashes": {
+  "ar": "2d05a03ad74d54fa",
+  "es": "a68e0d25d2463307",
+  "fr": "3e43bf5fb32197d2",
+  "ru": "fce379c880ab9c42",
+  "zh": "adbe70a43c0172e6"
+ },
+ "strings": [
+  {
+   "msgctxt": "title",
+   "msgid": "Quantum Networks and Entanglement",
+   "hash": "ee417105e4e4125f",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الشبكات الكمومية والتشابك",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Redes cuánticas y entrelazamiento",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réseaux quantiques et intrication",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Квантовые сети и запутанность",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "量子网络与纠缠",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Electrical networks and Kron reduction",
+   "hash": "b27de5418b889bae",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الشبكات الكهربائية واختزال كرون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Redes eléctricas y reducción de Kron",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réseaux électriques et réduction de Kron",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Электрические цепи и редукция Крона",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电网络与 Kron 约化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "$\\mathrm{SU}_q(2)$ circuit laws, gyrator inductance, and Gröbner elimination",
+   "hash": "bc7ecec89d0149ba",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قوانين الدارات لـ $\\mathrm{SU}_q(2)$، ومحاثة المدوِّر، وحذف غروبنر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Leyes de circuitos de $\\mathrm{SU}_q(2)$, inductancia de girador y eliminación de Gröbner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Lois des circuits $\\mathrm{SU}_q(2)$, inductance de gyrateur et élimination de Gröbner",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Законы цепей $\\mathrm{SU}_q(2)$, индуктивность гиратора и исключение Грёбнера",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\mathrm{SU}_q(2)$ 电路定律、回转器电感与 Gröbner 消元",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Network collisions, rebound forces, and current rerouting",
+   "hash": "2fcd6969f40df99c",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "تصادمات الشبكات، وقوى الارتداد، وإعادة توجيه التيار",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Colisiones en redes, fuerzas de rebote y reencaminamiento de corrientes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Collisions de réseaux, forces de rebond et réacheminement des courants",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Столкновения в сетях, силы отскока и перенаправление токов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "网络碰撞、回弹力与电流重路由",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Electroweak Cartan projection, continuum Maxwell limit, and constructive base-ring strata",
+   "hash": "3c4bb3833223bf45",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "إسقاط كارتان الكهروضعيف، ونهاية ماكسويل المتصلة، وطبقات حلقة الأساس البنائية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Proyección de Cartan electrodébil, límite continuo de Maxwell y estratos constructivos del anillo base",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Projection de Cartan électrofaible, limite de Maxwell continue et strates constructives de l'anneau de base",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Электрослабая проекция Картана, континуальный предел Максвелла и конструктивные страты базового кольца",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电弱 Cartan 投影、连续统 Maxwell 极限与构造性基环层",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Huygens $q$-geodesics and tetrahedral belt folding",
+   "hash": "e8c7329b8233c7b1",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "جيوديسيات-$q$ لهويغنز وطيّ الحزام رباعي الوجوه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "$q$-geodésicas de Huygens y plegamiento de cinturones tetraédricos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "$q$-géodésiques de Huygens et pliage tétraédrique de ceinture",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "$q$-геодезические Гюйгенса и складывание тетраэдрального пояса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Huygens $q$-测地线与四面体带折叠",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: Kron reductions and Huygens $q$-geodesics",
+   "hash": "e6200ac1a633eac5",
+   "sources": [
+    "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: اختزالات كرون وجيوديسيات-$q$ لهويغنز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: reducciones de Kron y $q$-geodésicas de Huygens",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : réductions de Kron et $q$-géodésiques de Huygens",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: редукции Крона и $q$-геодезические Гюйгенса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: Kron 约化与 Huygens $q$-测地线",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  }
+ ]
+}

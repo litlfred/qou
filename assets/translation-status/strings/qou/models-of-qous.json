@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "models-of-qous",
  "hashes": {
-  "ar": "1342504595bbd4fc",
-  "es": "20a29608bd991053",
-  "fr": "17d54494e5695b35",
-  "ru": "f2fecf02f3c9f9db",
-  "zh": "9964d7077837bc8e"
+  "ar": "a22815d763d4ee69",
+  "es": "e6ab80f7fe5c2dda",
+  "fr": "1da3370e875a393d",
+  "ru": "0c7a0d52ca2f1943",
+  "zh": "b6707c5157436114"
  },
  "strings": [
   {
@@ -294,38 +294,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Non-Archimedean models",
-   "hash": "5eb1e674f8d03bd2",
+   "msgid": "Non-Archimedean models, formal groups, and Witt-vector lifting",
+   "hash": "7bc404a9803f51b4",
    "sources": [
     "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
    ],
    "locales": {
     "ar": {
-     "text": "النماذج غير الأرخميدية",
+     "text": "النماذج غير الأرخميدية، والزمر الصورية، ورفع متجهات فيت",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Modelos no arquimedianos",
+     "text": "Modelos no arquimedianos, grupos formales y levantamiento por vectores de Witt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Modèles non archimédiens",
+     "text": "Modèles non archimédiens, groupes formels et relèvement par vecteurs de Witt",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Неархимедовы модели",
+     "text": "Неархимедовы модели, формальные группы и подъём векторов Витта",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "非阿基米德模型",
+     "text": "非阿基米德模型、形式群与 Witt 向量提升",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -334,38 +334,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Lifting via Formal Groups and Witt Vectors",
-   "hash": "b0e2d8f2e756ed93",
+   "msgid": "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall",
+   "hash": "bf3aedc822737b2d",
    "sources": [
     "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الرفع عبر الزمر الصورية ومتجهات فيت",
+     "text": "لامتغيرات جونز على الحقول المنتهية، وحصر موستو، والجدار الأرخميدي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Levantamiento mediante grupos formales y vectores de Witt",
+     "text": "Invariantes de Jones sobre cuerpos finitos, confinamiento de Mostow y el muro arquimediano",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Relèvement par les groupes formels et les vecteurs de Witt",
+     "text": "Invariants de Jones sur les corps finis, confinement de Mostow et mur archimédien",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Подъём через формальные группы и векторы Витта",
+     "text": "Инварианты Джонса над конечными полями, конфайнмент Мостова и архимедова стена",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "经由形式群与维特向量的提升",
+     "text": "有限域 Jones 不变量、Mostow 禁闭与阿基米德壁",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -374,38 +374,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Finite fields and Jones polynomials",
-   "hash": "3b55c0440f4a0b38",
+   "msgid": "Задачи: geometric, $p$-adic and finite-field realisations",
+   "hash": "f79286a137e4d43e",
    "sources": [
     "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الحقول المنتهية وكثيرات حدود جونز",
+     "text": "Задачи: التحقيقات الهندسية و$p$-الأديكية وعلى الحقول المنتهية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Cuerpos finitos y polinomios de Jones",
+     "text": "Задачи: realizaciones geométricas, $p$-ádicas y sobre cuerpos finitos",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Corps finis et polynômes de Jones",
+     "text": "Задачи : réalisations géométriques, $p$-adiques et sur les corps finis",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Конечные поля и многочлены Джонса",
+     "text": "Задачи: геометрические, $p$-адические и конечнопольные реализации",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "有限域与琼斯多项式",
+     "text": "Задачи: 几何、$p$-进与有限域实现",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -414,38 +414,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Mostow confinement and the Archimedean wall",
-   "hash": "dab4241496b8c572",
+   "msgid": "Notes et remarques: aether geometry and the spatial realisation",
+   "hash": "36041609f6f95438",
    "sources": [
     "folio/quantum-observable-universe/models-of-qous/models-of-qous.ts"
    ],
    "locales": {
     "ar": {
-     "text": "حبس موستو والجدار الأرخميدي",
+     "text": "Notes et remarques: هندسة الأثير والتحقيق المكاني",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Confinamiento de Mostow y la pared arquimediana",
+     "text": "Notes et remarques: geometría del éter y la realización espacial",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Confinement de Mostow et mur archimédien",
+     "text": "Notes et remarques : géométrie de l'éther et réalisation spatiale",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Конфайнмент Мостова и архимедова стена",
+     "text": "Notes et remarques: геометрия эфира и пространственная реализация",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "莫斯托禁闭与阿基米德壁",
+     "text": "Notes et remarques: 以太几何与空间实现",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-esvm",
   "dcterms:title": "SM gap (L1): graded Molien/Hilbert series with Weyl integration for SU(2), SU(3)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:49Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

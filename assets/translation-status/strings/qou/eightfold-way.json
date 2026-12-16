@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "eightfold-way",
  "hashes": {
-  "ar": "a5f763fef6a6daf4",
-  "es": "3ae13c1aef9b317b",
-  "fr": "8cd760dedbd8296e",
-  "ru": "5cbd874f3b013fa0",
-  "zh": "51ff64221d314fce"
+  "ar": "630de120e59a602c",
+  "es": "d65e6d6fa7857de7",
+  "fr": "201f78078460bdcf",
+  "ru": "91da6a64232529b4",
+  "zh": "65035153fd9aa97f"
  },
  "strings": [
   {
@@ -94,78 +94,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "$q$-Deformation and the hyperbolic weight lattice",
-   "hash": "952e633daa87d2f7",
+   "msgid": "$q$-Deformed Weight Lattice and Flavor Charge Assignments",
+   "hash": "7f3c43090dd91828",
    "sources": [
     "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
    ],
    "locales": {
     "ar": {
-     "text": "التشويه $q$ وشبكة الأوزان الزائدية",
+     "text": "شبكة الأوزان المشوَّهة بـ $q$ وإسنادات شحنة النكهة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "$q$-deformación y el retículo de pesos hiperbólico",
+     "text": "Retículo de pesos $q$-deformado y asignaciones de cargas de sabor",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "$q$-déformation et réseau hyperbolique des poids",
+     "text": "Réseau des poids $q$-déformé et attributions des charges de saveur",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "$q$-деформация и гиперболическая решётка весов",
+     "text": "$q$-деформированная решётка весов и распределение ароматовых зарядов",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "$q$-形变与双曲权格",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Flavor representations and charge assignments",
-   "hash": "906766ce874d94f0",
-   "sources": [
-    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تمثيلات النكهة وإسناد الشحنات",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Representaciones de sabor y asignaciones de carga",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Représentations de saveur et attribution des charges",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Ароматовые представления и назначение зарядов",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "味表示与电荷指派",
+     "text": "$q$-形变权格与味荷指派",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,46 +174,6 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Baryon multiplets and the Borromean decuplet",
-   "hash": "99191f63a084747a",
-   "sources": [
-    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مضاعفات الباريونات والعشاري البوروميّ",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Multipletes bariónicos y el decuplete borromeo",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Multiplets de baryons et décuplet borroméen",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Барионные мультиплеты и борромеев декуплет",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "重子多重态与博罗梅安十重态",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
    "msgid": "Color algebra from octonionic stabilization",
    "hash": "e7d8dca897ac59f2",
    "sources": [
@@ -294,38 +214,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "The knot–particle–force dictionary",
-   "hash": "00ca92464c69da44",
+   "msgid": "Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet",
+   "hash": "43b31b8feffd793e",
    "sources": [
     "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
    ],
    "locales": {
     "ar": {
-     "text": "قاموس العقدة–الجسيم–القوة",
+     "text": "ثنوية شور–فايل الكمومية، والعُشاري البورومي، وثُماني الباريونات",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El diccionario nudo–partícula–fuerza",
+     "text": "Dualidad cuántica de Schur–Weyl, el decuplete borromeo y el octete bariónico",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le dictionnaire nœuds–particules–forces",
+     "text": "Dualité de Schur–Weyl quantique, décuplet borroméen et octet baryonique",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Словарь «узел — частица — сила»",
+     "text": "Квантовая двойственность Шура–Вейля, борромеев декуплет и барионный октет",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "纽结–粒子–力词典",
+     "text": "量子 Schur–Weyl 对偶、Borromean 十重态与重子八重态",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -334,38 +254,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Open problems in flavor and gauge structure",
-   "hash": "d7371fbb08fee7fd",
+   "msgid": "Constituent Magnetic Moments, Axial Coupling, and Annular Nonet Mixing",
+   "hash": "736cab1d59fa782c",
    "sources": [
     "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
    ],
    "locales": {
     "ar": {
-     "text": "مسائل مفتوحة في بنية النكهة والبنية المعيارية",
+     "text": "العزوم المغناطيسية المكوِّنة، والاقتران المحوري، ومزج التساعي الحلقي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Problemas abiertos en la estructura de sabor y de gauge",
+     "text": "Momentos magnéticos constituyentes, acoplamiento axial y mezcla anular del nonete",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Problèmes ouverts sur la structure de saveur et de jauge",
+     "text": "Moments magnétiques constituants, couplage axial et mélange annulaire du nonet",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Открытые проблемы ароматовой и калибровочной структуры",
+     "text": "Конституэнтные магнитные моменты, аксиальная константа связи и смешивание в кольцевом нонете",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "味结构与规范结构中的未决问题",
+     "text": "组元磁矩、轴矢耦合与环面九重态混合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems",
+   "hash": "47f37d5b98186c96",
+   "sources": [
+    "folio/quantum-observable-universe/eightfold-way/eightfold-way.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قاموس النكهة–القوة، وإغلاق الاستقطابية، والمسائل البنيوية المفتوحة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Diccionario sabor–fuerza, cierre de polarizabilidad y problemas estructurales abiertos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dictionnaire saveur–interaction, clôture de polarisabilité et problèmes structurels ouverts",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Словарь «аромат–взаимодействие», замыкание поляризуемости и открытые структурные задачи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "味–力词典、极化率闭合与未决结构问题",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

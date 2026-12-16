@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "information-theory",
  "hashes": {
-  "ar": "978b068971308a40",
-  "es": "0a21ada9231e446c",
-  "fr": "485943fb62c5e20c",
-  "ru": "d09f659be00e9c1c",
-  "zh": "17dceb8579ff97b7"
+  "ar": "255709fedaf172f1",
+  "es": "2623815b8fe475fb",
+  "fr": "7afadca4ff8b7170",
+  "ru": "d79f4239625714e9",
+  "zh": "f9020383a9b3a671"
  },
  "strings": [
   {
@@ -54,38 +54,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Emergent Gravity and Information Geometry",
-   "hash": "87d23d3db835a5b5",
+   "msgid": "Causal acyclicity and graded Gödel completeness",
+   "hash": "d45bbcdf633ec4da",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الجاذبية المنبثقة وهندسة المعلومات",
+     "text": "اللادورية السببية وتمام غودل المدرَّج",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Gravedad emergente y geometría de la información",
+     "text": "Aciclicidad causal y completitud de Gödel graduada",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Gravitation émergente et géométrie de l'information",
+     "text": "Acyclicité causale et complétude de Gödel graduée",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Эмерджентная гравитация и информационная геометрия",
+     "text": "Причинная ацикличность и градуированная полнота Гёделя",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "涌现引力与信息几何",
+     "text": "因果无环性与分次 Gödel 完备性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -94,38 +94,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Time and Computation",
-   "hash": "75bc9d9ca55b5c2e",
+   "msgid": "Discrete Reeb clock and Planck bandwidth",
+   "hash": "6ca9c3f08a5c4624",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الزمن والحوسبة",
+     "text": "ساعة ريب المتقطعة وعرض نطاق بلانك",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Tiempo y computación",
+     "text": "Reloj discreto de Reeb y ancho de banda de Planck",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Temps et calcul",
+     "text": "Horloge de Reeb discrète et bande passante de Planck",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Время и вычисление",
+     "text": "Дискретные часы Риба и планковская полоса пропускания",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "时间与计算",
+     "text": "离散 Reeb 时钟与普朗克带宽",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -134,38 +134,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Golden Ratio, Julia Sets, and Discrete Dynamics",
-   "hash": "957844a06f613b93",
+   "msgid": "Toffoli cone stability and contact Reeb computation",
+   "hash": "2bbb92123628900f",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "النسبة الذهبية، ومجموعات جوليا، والديناميكا المتقطعة",
+     "text": "استقرار مخروط توفولي وحساب ريب التماسي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Razón áurea, conjuntos de Julia y dinámica discreta",
+     "text": "Estabilidad de conos de Toffoli y computación de Reeb de contacto",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Nombre d'or, ensembles de Julia et dynamique discrète",
+     "text": "Stabilité du cône de Toffoli et calcul de contact de Reeb",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Золотое сечение, множества Жюлиа и дискретная динамика",
+     "text": "Устойчивость конуса Тоффоли и контактные вычисления Риба",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "黄金比、茹利亚集与离散动力学",
+     "text": "Toffoli 锥稳定性与接触 Reeb 计算",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -174,38 +174,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Speed of Light and Mass--Energy Equivalence",
-   "hash": "5a1cd0803cc19214",
+   "msgid": "Block rigidity and root-of-unity quantum universality",
+   "hash": "c595c3ccd36b873c",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "سرعة الضوء وتكافؤ الكتلة والطاقة",
+     "text": "صلابة الكتل والكونية الكمومية عند جذور الوحدة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Velocidad de la luz y equivalencia masa--energía",
+     "text": "Rigidez por bloques y universalidad cuántica en raíces de la unidad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Vitesse de la lumière et équivalence masse–énergie",
+     "text": "Rigidité par blocs et universalité quantique aux racines de l'unité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Скорость света и эквивалентность массы и энергии",
+     "text": "Блочная жёсткость и квантовая универсальность в корнях из единицы",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "光速与质能等价",
+     "text": "块刚性与单位根量子普适性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,118 +214,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Optical Fibres and 1D Quantum Channels",
-   "hash": "73bc8dd768e52c55",
+   "msgid": "Skein trace complexity and the Hochschild obstruction hierarchy",
+   "hash": "52ce724687a3a90e",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الألياف البصرية والقنوات الكمومية الأحادية البعد",
+     "text": "تعقيد أثر الخصل والهرمية التراتبية لعوائق هوخشيلد",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Fibras ópticas y canales cuánticos 1D",
+     "text": "Complejidad de trazas de madejas y la jerarquía de obstrucciones de Hochschild",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Fibres optiques et canaux quantiques 1D",
+     "text": "Complexité des traces d'écheveau et hiérarchie d'obstructions de Hochschild",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Оптические волокна и одномерные квантовые каналы",
+     "text": "Сложность скейн-следа и иерархия препятствий Хохшильда",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "光纤与一维量子信道",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Computation at Planck Time Lengths",
-   "hash": "2d0588d0a8b575bc",
-   "sources": [
-    "folio/quantum-observable-universe/information-theory/information-theory.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الحوسبة عند أطوال زمن بلانك",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Computación en intervalos del tiempo de Planck",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Calcul à l'échelle des durées de Planck",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Вычисление на планковских промежутках времени",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "普朗克时间尺度上的计算",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity",
-   "hash": "9b9b8e7c2bc5add9",
-   "sources": [
-    "folio/quantum-observable-universe/information-theory/information-theory.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تقييم أثر السكين، وحدود عرض النطاق، وصلابة الكتل",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Evaluación de la traza de madeja, cotas de ancho de banda y rigidez de bloques",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Évaluation des traces d'écheveaux, bornes de largeur de bande et rigidité des blocs",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Вычисление скейн-следа, оценки ширины полосы и блочная жёсткость",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "斜结迹求值、带宽界与块刚性",
+     "text": "绞接迹复杂度与 Hochschild 阻碍层级",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -374,38 +294,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Statistical Mechanics",
-   "hash": "f352f783738db10d",
+   "msgid": "Thermodynamic quantum entropy and Landauer--KMS passivity",
+   "hash": "eeda76e5b74fcf42",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الميكانيكا الإحصائية",
+     "text": "الإنتروبيا الكمومية الديناميكية الحرارية وسلبية لانداور–KMS",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Mecánica estadística",
+     "text": "Entropía cuántica termodinámica y pasividad de Landauer--KMS",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Mécanique statistique",
+     "text": "Entropie quantique thermodynamique et passivité de Landauer–KMS",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Статистическая механика",
+     "text": "Термодинамическая квантовая энтропия и пассивность Ландауэра--KMS",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "统计力学",
+     "text": "热力学量子熵与 Landauer–KMS 被动性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Braid-partition ideal gas law and atomic partition sums",
+   "hash": "df3871d3f216d2d7",
+   "sources": [
+    "folio/quantum-observable-universe/information-theory/information-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قانون الغاز المثالي لتجزئة الضفائر ومجاميع التجزئة الذرية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ley de los gases ideales por partición de trenzas y sumas de partición atómicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Loi des gaz parfaits par partitions de tresses et sommes de partition atomiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уравнение состояния идеального газа по разбиениям кос и атомные статистические суммы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫配分理想气体定律与原子配分和",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -454,38 +414,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Incompleteness and the Horizon",
-   "hash": "265f0c72ba89adc2",
+   "msgid": "Golden Ratio, Julia Sets, and Discrete Dynamics",
+   "hash": "957844a06f613b93",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "عدم الاكتمال والأفق",
+     "text": "النسبة الذهبية، ومجموعات جوليا، والديناميكا المتقطعة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Incompletitud y el horizonte",
+     "text": "Razón áurea, conjuntos de Julia y dinámica discreta",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Incomplétude et horizon",
+     "text": "Nombre d'or, ensembles de Julia et dynamique discrète",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Неполнота и горизонт",
+     "text": "Золотое сечение, множества Жюлиа и дискретная динамика",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "不完备性与视界",
+     "text": "黄金比、茹利亚集与离散动力学",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -494,38 +454,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Horizons and Aeons",
-   "hash": "9f988ffc054fdf33",
+   "msgid": "Legendre mass--energy equivalence and photon threading",
+   "hash": "3d3829d36ed0ed84",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الآفاق والدهور",
+     "text": "تكافؤ الكتلة–الطاقة للوجاندر ونظم الفوتونات",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Horizontes y eones",
+     "text": "Equivalencia masa--energía de Legendre y enhebrado de fotones",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Horizons et éons",
+     "text": "Équivalence masse–énergie de Legendre et enfilage de photons",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Горизонты и эоны",
+     "text": "Лежандрова эквивалентность массы и энергии и прошивание фотонами",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "视界与永世",
+     "text": "Legendre 质能等价与光子穿引",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -534,38 +494,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Connections to the Swampland Program",
-   "hash": "b03ec6ebe9188983",
+   "msgid": "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension",
+   "hash": "733276d82c46e94e",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الصلات ببرنامج المستنقع (Swampland)",
+     "text": "الاقتران الثقالي الهندسي-المعلوماتي وبُعد هاوسدورف لمجموعة جوليا لريب",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Conexiones con el programa del Swampland",
+     "text": "Acoplamiento gravitatorio de geometría de la información y dimensión de Hausdorff de Julia de Reeb",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Liens avec le programme du Swampland",
+     "text": "Couplage gravitationnel en géométrie de l'information et dimension de Hausdorff de l'ensemble de Julia de Reeb",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Связи с программой «болота» (swampland)",
+     "text": "Информационно-геометрическая гравитационная связь и хаусдорфова размерность множества Жюлиа потока Риба",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "与沼泽地纲领的联系",
+     "text": "信息几何引力耦合与 Reeb Julia 集 Hausdorff 维数",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -574,38 +534,198 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Quantum Geometry Variants",
-   "hash": "9e0505adb428ea98",
+   "msgid": "Optical Fibres and 1D Quantum Channels",
+   "hash": "73bc8dd768e52c55",
    "sources": [
     "folio/quantum-observable-universe/information-theory/information-theory.ts"
    ],
    "locales": {
     "ar": {
-     "text": "تنويعات الهندسة الكمومية",
+     "text": "الألياف البصرية والقنوات الكمومية الأحادية البعد",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Variantes de geometría cuántica",
+     "text": "Fibras ópticas y canales cuánticos 1D",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Variantes de géométrie quantique",
+     "text": "Fibres optiques et canaux quantiques 1D",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Варианты квантовой геометрии",
+     "text": "Оптические волокна и одномерные квантовые каналы",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "量子几何变体",
+     "text": "光纤与一维量子信道",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Jet horizons and aeon adjacency",
+   "hash": "4ef4e5908e9eafee",
+   "sources": [
+    "folio/quantum-observable-universe/information-theory/information-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "آفاق النفث وتجاور الدهور",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Horizontes de jets y adyacencia de eones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Horizons de jets et adjacence d'éons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Горизонты струй и смежность эонов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "喷流视界与纪元邻接",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Horizon functors and conformal cyclic boundaries",
+   "hash": "1a4a459def15c312",
+   "sources": [
+    "folio/quantum-observable-universe/information-theory/information-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "دوالّ الأفق والحدود الدورية الامتثالية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Funtores de horizonte y fronteras cíclicas conformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Foncteurs d'horizon et bords cycliques conformes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Функторы горизонта и конформные циклические границы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "视界函子与共形循环边界",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Swampland correspondences and alternative Euler-characteristic geometries",
+   "hash": "afc614ad84e5d411",
+   "sources": [
+    "folio/quantum-observable-universe/information-theory/information-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مراسلات المستنقع (Swampland) والهندسات البديلة لمميّزة أويلر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Correspondencias del pantano y geometrías alternativas de característica de Euler",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Correspondances du Swampland et géométries alternatives de caractéristique d'Euler",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Соответствия с гипотезами «болота» и геометрии с альтернативной эйлеровой характеристикой",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "沼泽地对应与替代 Euler 示性数几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: Planck time and the computational horizon",
+   "hash": "00cb0c71dfc6b991",
+   "sources": [
+    "folio/quantum-observable-universe/information-theory/information-theory.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: زمن بلانك والأفق الحسابي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: el tiempo de Planck y el horizonte computacional",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : temps de Planck et horizon computationnel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: планковское время и вычислительный горизонт",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 普朗克时间与计算视界",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

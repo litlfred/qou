@@ -161,21 +161,21 @@
        "entries": 5,
        "translated": 5,
        "fuzzy": 0,
-       "hash": "3142d2288ae675dc"
+       "hash": "a28c2af297a3416d"
       },
       "es": {
        "state": "machine",
        "entries": 5,
        "translated": 5,
        "fuzzy": 0,
-       "hash": "1bb2d35fc8e8ce73"
+       "hash": "021eaa368755c0fa"
       },
       "fr": {
        "state": "machine",
        "entries": 5,
        "translated": 5,
        "fuzzy": 0,
-       "hash": "47fdc3457059e677"
+       "hash": "fec619d809db95ae"
       },
       "qa": {
        "state": "none",
@@ -188,14 +188,14 @@
        "entries": 5,
        "translated": 5,
        "fuzzy": 0,
-       "hash": "a76efd746be1d8d7"
+       "hash": "ea7a26c41ffcec0a"
       },
       "zh": {
        "state": "machine",
        "entries": 5,
        "translated": 5,
        "fuzzy": 0,
-       "hash": "5a6752a68b497ba0"
+       "hash": "8590bce2fe115727"
       }
      },
      "strings": "qou/appendix-knot-periodic-table.json"
@@ -208,24 +208,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "541226c3967c230c"
+       "hash": "4a88666916dd5771"
       },
       "es": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "ba58d89e09fb7d18"
+       "hash": "22ff60e5f210fe70"
       },
       "fr": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "81a3ccb66384292c"
+       "hash": "07e00b493639c827"
       },
       "qa": {
        "state": "none",
@@ -235,17 +235,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "19ead7bd2079bdbb"
+       "hash": "f184b7150eda093f"
       },
       "zh": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "417f23486b6e729f"
+       "hash": "cc2ed80ddb4248bb"
       }
      },
      "strings": "qou/appendix-mass-binding-algorithms.json"
@@ -258,24 +258,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "a227dec10cb73745"
+       "hash": "211505c0a0d0e33e"
       },
       "es": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "27ada4eb5f81e718"
+       "hash": "61b207fa3f0545a7"
       },
       "fr": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "df084ca9f7f7a0ec"
+       "hash": "c06338d54d7d167f"
       },
       "qa": {
        "state": "none",
@@ -285,17 +285,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "1e49d0a544773dd3"
+       "hash": "6eb13d0f6a7293b6"
       },
       "zh": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "4d7e732fb52f22ea"
+       "hash": "b9b16ae01b63bb22"
       }
      },
      "strings": "qou/appendix-standard-model.json"
@@ -311,21 +311,21 @@
        "entries": 18,
        "translated": 18,
        "fuzzy": 0,
-       "hash": "08f896be93e52c1d"
+       "hash": "838f6ee84af3efb9"
       },
       "es": {
        "state": "machine",
        "entries": 18,
        "translated": 18,
        "fuzzy": 0,
-       "hash": "bc818843ba074304"
+       "hash": "e486a1ae3e73cca7"
       },
       "fr": {
        "state": "machine",
        "entries": 18,
        "translated": 18,
        "fuzzy": 0,
-       "hash": "71a001a29b1095e0"
+       "hash": "0a34af16ff2a5e05"
       },
       "qa": {
        "state": "none",
@@ -338,14 +338,14 @@
        "entries": 18,
        "translated": 18,
        "fuzzy": 0,
-       "hash": "0287f6cf757aae04"
+       "hash": "4ff3272b38d310f7"
       },
       "zh": {
        "state": "machine",
        "entries": 18,
        "translated": 18,
        "fuzzy": 0,
-       "hash": "dfcc166ef16042bf"
+       "hash": "5690dbeccafc2295"
       }
      },
      "strings": "qou/appendix-surreals.json"
@@ -413,24 +413,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 23,
+       "translated": 23,
        "fuzzy": 0,
-       "hash": "b94971279327e404"
+       "hash": "f9c8af676c984c07"
       },
       "es": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 23,
+       "translated": 23,
        "fuzzy": 0,
-       "hash": "a034567c6c462a80"
+       "hash": "584968ea67742539"
       },
       "fr": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 23,
+       "translated": 23,
        "fuzzy": 0,
-       "hash": "ae35258b9b742fb0"
+       "hash": "e3e3c64fb8f782e6"
       },
       "qa": {
        "state": "none",
@@ -440,17 +440,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 23,
+       "translated": 23,
        "fuzzy": 0,
-       "hash": "027bed8ab1d6ed9a"
+       "hash": "f7185d67c94aab89"
       },
       "zh": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 23,
+       "translated": 23,
        "fuzzy": 0,
-       "hash": "728079b32bb66707"
+       "hash": "0c45a13186a37f90"
       }
      },
      "strings": "qou/braids-and-knots.json"
@@ -463,24 +463,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 17,
-       "translated": 17,
+       "entries": 22,
+       "translated": 22,
        "fuzzy": 0,
-       "hash": "ffe52a31deddc30a"
+       "hash": "86ed1350c14948f2"
       },
       "es": {
        "state": "machine",
-       "entries": 17,
-       "translated": 17,
+       "entries": 22,
+       "translated": 22,
        "fuzzy": 0,
-       "hash": "082c17940db8fa6b"
+       "hash": "a6894c0c16895bd4"
       },
       "fr": {
        "state": "machine",
-       "entries": 17,
-       "translated": 17,
+       "entries": 22,
+       "translated": 22,
        "fuzzy": 0,
-       "hash": "9650e1d7412603f5"
+       "hash": "f3bc8bb6213a13d0"
       },
       "qa": {
        "state": "none",
@@ -490,17 +490,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 17,
-       "translated": 17,
+       "entries": 22,
+       "translated": 22,
        "fuzzy": 0,
-       "hash": "f95274715e3b0be1"
+       "hash": "51fd4b58743e4cc9"
       },
       "zh": {
        "state": "machine",
-       "entries": 17,
-       "translated": 17,
+       "entries": 22,
+       "translated": 22,
        "fuzzy": 0,
-       "hash": "54c5ed6a60c3096f"
+       "hash": "d04f07b6f6967f37"
       }
      },
      "strings": "qou/brings-surface.json"
@@ -513,24 +513,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "c2d1235591dc6ec8"
+       "hash": "7dd516b4f6af182a"
       },
       "es": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "04ef3e97b1af7447"
+       "hash": "cea6ff4ab3181e1b"
       },
       "fr": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "4742c1863f8d30bf"
+       "hash": "efe7c840da3cfbda"
       },
       "qa": {
        "state": "none",
@@ -540,17 +540,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "e83f3b954d2ca5fc"
+       "hash": "e294aaba2b45524c"
       },
       "zh": {
        "state": "machine",
-       "entries": 6,
-       "translated": 6,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "94f9ee37410d310b"
+       "hash": "22da48ca1fa4498d"
       }
      },
      "strings": "qou/climax-volume-mass.json"
@@ -563,24 +563,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "a5f763fef6a6daf4"
+       "hash": "630de120e59a602c"
       },
       "es": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "3ae13c1aef9b317b"
+       "hash": "d65e6d6fa7857de7"
       },
       "fr": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "8cd760dedbd8296e"
+       "hash": "201f78078460bdcf"
       },
       "qa": {
        "state": "none",
@@ -590,17 +590,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "5cbd874f3b013fa0"
+       "hash": "91da6a64232529b4"
       },
       "zh": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 8,
+       "translated": 8,
        "fuzzy": 0,
-       "hash": "51ff64221d314fce"
+       "hash": "65035153fd9aa97f"
       }
      },
      "strings": "qou/eightfold-way.json"
@@ -613,24 +613,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 14,
+       "translated": 14,
        "fuzzy": 0,
-       "hash": "5c969cf7b0054330"
+       "hash": "843ccc3d89ff646a"
       },
       "es": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 14,
+       "translated": 14,
        "fuzzy": 0,
-       "hash": "ed8f84680e93ce2d"
+       "hash": "a6229b734b5ae5f5"
       },
       "fr": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 14,
+       "translated": 14,
        "fuzzy": 0,
-       "hash": "0ad47210ed0f73ec"
+       "hash": "925025ec328332ee"
       },
       "qa": {
        "state": "none",
@@ -640,17 +640,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 14,
+       "translated": 14,
        "fuzzy": 0,
-       "hash": "c1056444714849ae"
+       "hash": "2be9d16ed75199c2"
       },
       "zh": {
        "state": "machine",
-       "entries": 9,
-       "translated": 9,
+       "entries": 14,
+       "translated": 14,
        "fuzzy": 0,
-       "hash": "ea77d8be61087d31"
+       "hash": "e770c412b4fd49a4"
       }
      },
      "strings": "qou/fluid-dynamics.json"
@@ -716,21 +716,21 @@
        "entries": 3,
        "translated": 3,
        "fuzzy": 0,
-       "hash": "f97a4d26f11f8256"
+       "hash": "cf752adcb66309d1"
       },
       "es": {
        "state": "machine",
        "entries": 3,
        "translated": 3,
        "fuzzy": 0,
-       "hash": "8a04884540703e99"
+       "hash": "8b6100420fde29d6"
       },
       "fr": {
        "state": "machine",
        "entries": 3,
        "translated": 3,
        "fuzzy": 0,
-       "hash": "077f7d862e38254e"
+       "hash": "99f210bb9319ec5d"
       },
       "qa": {
        "state": "none",
@@ -743,14 +743,14 @@
        "entries": 3,
        "translated": 3,
        "fuzzy": 0,
-       "hash": "3bb8e07348b91ac8"
+       "hash": "487e295f0b8cde25"
       },
       "zh": {
        "state": "machine",
        "entries": 3,
        "translated": 3,
        "fuzzy": 0,
-       "hash": "5bf14550ac8fc3c8"
+       "hash": "de8bd8be39deb991"
       }
      },
      "strings": "qou/gravity-spacetime.json"
@@ -763,24 +763,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 18,
+       "translated": 18,
        "fuzzy": 0,
-       "hash": "978b068971308a40"
+       "hash": "255709fedaf172f1"
       },
       "es": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 18,
+       "translated": 18,
        "fuzzy": 0,
-       "hash": "0a21ada9231e446c"
+       "hash": "2623815b8fe475fb"
       },
       "fr": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 18,
+       "translated": 18,
        "fuzzy": 0,
-       "hash": "485943fb62c5e20c"
+       "hash": "7afadca4ff8b7170"
       },
       "qa": {
        "state": "none",
@@ -790,17 +790,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 18,
+       "translated": 18,
        "fuzzy": 0,
-       "hash": "d09f659be00e9c1c"
+       "hash": "d79f4239625714e9"
       },
       "zh": {
        "state": "machine",
-       "entries": 15,
-       "translated": 15,
+       "entries": 18,
+       "translated": 18,
        "fuzzy": 0,
-       "hash": "17dceb8579ff97b7"
+       "hash": "f9020383a9b3a671"
       }
      },
      "strings": "qou/information-theory.json"
@@ -808,55 +808,70 @@
     {
      "catalogue": "introduction",
      "sources": [
+      "folio/quantum-observable-universe/introduction/accuracy-dashboard.md",
+      "folio/quantum-observable-universe/introduction/accuracy-dashboard.ts",
       "folio/quantum-observable-universe/introduction/chapter-overview.md",
       "folio/quantum-observable-universe/introduction/intro-classification.md",
       "folio/quantum-observable-universe/introduction/intro-classification.ts",
       "folio/quantum-observable-universe/introduction/intro-eightfold-status.md",
       "folio/quantum-observable-universe/introduction/intro-eightfold-status.ts",
+      "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md",
+      "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts",
       "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md",
       "folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts",
       "folio/quantum-observable-universe/introduction/intro-key-results.md",
+      "folio/quantum-observable-universe/introduction/intro-math-highlights.md",
+      "folio/quantum-observable-universe/introduction/intro-math-highlights.ts",
       "folio/quantum-observable-universe/introduction/intro-model-and-measurement.md",
       "folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts",
       "folio/quantum-observable-universe/introduction/intro-named-choices.md",
       "folio/quantum-observable-universe/introduction/intro-named-choices.ts",
+      "folio/quantum-observable-universe/introduction/intro-observation-as-cut.md",
+      "folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts",
       "folio/quantum-observable-universe/introduction/intro-opening.md",
       "folio/quantum-observable-universe/introduction/intro-particles-as-knots.md",
       "folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts",
-      "folio/quantum-observable-universe/introduction/intro-reference-assets.md",
-      "folio/quantum-observable-universe/introduction/intro-reference-assets.ts",
+      "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md",
+      "folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts",
       "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md",
       "folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts",
+      "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md",
+      "folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts",
       "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md",
       "folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts",
       "folio/quantum-observable-universe/introduction/intro-substrate-parameter.md",
       "folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts",
       "folio/quantum-observable-universe/introduction/intro-why-not-the-reals.md",
       "folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts",
+      "folio/quantum-observable-universe/introduction/intro-worked-miniature.md",
+      "folio/quantum-observable-universe/introduction/intro-worked-miniature.ts",
       "folio/quantum-observable-universe/introduction/intro.md",
-      "folio/quantum-observable-universe/introduction/introduction.ts"
+      "folio/quantum-observable-universe/introduction/introduction.ts",
+      "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine-proof.md",
+      "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.md",
+      "folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts"
      ],
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 316,
-       "translated": 316,
+       "entries": 988,
+       "translated": 988,
        "fuzzy": 0,
-       "hash": "7a7f8eb002b8fae5"
+       "hash": "bdb063ea2d21e4f4"
       },
       "es": {
        "state": "machine",
-       "entries": 316,
-       "translated": 316,
+       "entries": 988,
+       "translated": 988,
        "fuzzy": 0,
-       "hash": "62e1358415a61fec"
+       "hash": "2b49d641400d4b48"
       },
       "fr": {
        "state": "machine",
-       "entries": 316,
-       "translated": 316,
+       "entries": 988,
+       "translated": 988,
        "fuzzy": 0,
-       "hash": "577b04c2ddf05441"
+       "hash": "446c9f20990ae165"
       },
       "qa": {
        "state": "none",
@@ -866,17 +881,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 316,
-       "translated": 316,
+       "entries": 988,
+       "translated": 988,
        "fuzzy": 0,
-       "hash": "75ed2cc9f9658922"
+       "hash": "06243bd6a2d33728"
       },
       "zh": {
        "state": "machine",
-       "entries": 316,
-       "translated": 316,
+       "entries": 988,
+       "translated": 988,
        "fuzzy": 0,
-       "hash": "e5d0dca60be7a562"
+       "hash": "4fc1f5b6afdf4983"
       }
      },
      "strings": "qou/introduction.json"
@@ -889,24 +904,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 19,
+       "translated": 19,
        "fuzzy": 0,
-       "hash": "f1d9938757963a22"
+       "hash": "5bcab41fd5182d3c"
       },
       "es": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 19,
+       "translated": 19,
        "fuzzy": 0,
-       "hash": "7a9a3e82e3af3782"
+       "hash": "7e43661edfb332c4"
       },
       "fr": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 19,
+       "translated": 19,
        "fuzzy": 0,
-       "hash": "416ea679b5434cd8"
+       "hash": "dd81894779474d97"
       },
       "qa": {
        "state": "none",
@@ -916,17 +931,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 19,
+       "translated": 19,
        "fuzzy": 0,
-       "hash": "9de87cafe705874d"
+       "hash": "4f7041a500335ecc"
       },
       "zh": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 19,
+       "translated": 19,
        "fuzzy": 0,
-       "hash": "75160db5ef8ebc85"
+       "hash": "6e8ad58a7b708ca0"
       }
      },
      "strings": "qou/knots-particles-confinement.json"
@@ -939,24 +954,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 15,
+       "translated": 15,
        "fuzzy": 0,
-       "hash": "aab88b2c21a29bef"
+       "hash": "b6be4634af791fb5"
       },
       "es": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 15,
+       "translated": 15,
        "fuzzy": 0,
-       "hash": "450b36ec9d7f7d80"
+       "hash": "f9617308441ecd80"
       },
       "fr": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 15,
+       "translated": 15,
        "fuzzy": 0,
-       "hash": "89695eb84a41c8f9"
+       "hash": "18b50ad5340a0ef0"
       },
       "qa": {
        "state": "none",
@@ -966,17 +981,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 15,
+       "translated": 15,
        "fuzzy": 0,
-       "hash": "5d28c774098f1acd"
+       "hash": "8cf79189882c1fcc"
       },
       "zh": {
        "state": "machine",
-       "entries": 13,
-       "translated": 13,
+       "entries": 15,
+       "translated": 15,
        "fuzzy": 0,
-       "hash": "4fc5498ffccdfa05"
+       "hash": "24bb0c1bb1031be3"
       }
      },
      "strings": "qou/lifting-and-descent.json"
@@ -989,24 +1004,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "8217d6cd53bc76dc"
+       "hash": "9db02789b720f96a"
       },
       "es": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "f3f0dea786024981"
+       "hash": "f076be4a42bb70e2"
       },
       "fr": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "ca01375036505de4"
+       "hash": "aaad9f95c1c87c50"
       },
       "qa": {
        "state": "none",
@@ -1016,17 +1031,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "2c08f72de1c86fe5"
+       "hash": "716a8ea9fad814db"
       },
       "zh": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "94a939a119c2bb96"
+       "hash": "474d4f9f329f4596"
       }
      },
      "strings": "qou/mass-endomorphism.json"
@@ -1039,24 +1054,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 49,
-       "translated": 49,
+       "entries": 80,
+       "translated": 80,
        "fuzzy": 0,
-       "hash": "281ffcfa6dd23dda"
+       "hash": "526c702b77ae43b8"
       },
       "es": {
        "state": "machine",
-       "entries": 49,
-       "translated": 49,
+       "entries": 80,
+       "translated": 80,
        "fuzzy": 0,
-       "hash": "6137933b285d50d2"
+       "hash": "bff9a24e3dd22f6a"
       },
       "fr": {
        "state": "machine",
-       "entries": 49,
-       "translated": 49,
+       "entries": 80,
+       "translated": 80,
        "fuzzy": 0,
-       "hash": "e6a75eaf654a269d"
+       "hash": "b5603726d5dc30c3"
       },
       "qa": {
        "state": "none",
@@ -1066,17 +1081,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 49,
-       "translated": 49,
+       "entries": 80,
+       "translated": 80,
        "fuzzy": 0,
-       "hash": "4fd2508cb13ef044"
+       "hash": "35a4100aa176da3a"
       },
       "zh": {
        "state": "machine",
-       "entries": 49,
-       "translated": 49,
+       "entries": 80,
+       "translated": 80,
        "fuzzy": 0,
-       "hash": "46238dda0efa93bb"
+       "hash": "aec73fb6617d8d2d"
       }
      },
      "strings": "qou/mass-theory.json"
@@ -1089,24 +1104,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 3,
+       "translated": 3,
        "fuzzy": 0,
-       "hash": "992fa49d30ac7625"
+       "hash": "5e765dc84adf23b2"
       },
       "es": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 3,
+       "translated": 3,
        "fuzzy": 0,
-       "hash": "452a7d121735ec86"
+       "hash": "3e5626d8dcb6bebc"
       },
       "fr": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 3,
+       "translated": 3,
        "fuzzy": 0,
-       "hash": "2628b4b8e2602b9c"
+       "hash": "6225df0ccea6454f"
       },
       "qa": {
        "state": "none",
@@ -1116,17 +1131,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 3,
+       "translated": 3,
        "fuzzy": 0,
-       "hash": "7b172e83f45a3c33"
+       "hash": "4c78652f9160821e"
       },
       "zh": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 3,
+       "translated": 3,
        "fuzzy": 0,
-       "hash": "67020f92a5cc478d"
+       "hash": "f495ac3e33b250d8"
       }
      },
      "strings": "qou/measurement-observation.json"
@@ -1142,21 +1157,21 @@
        "entries": 11,
        "translated": 11,
        "fuzzy": 0,
-       "hash": "1342504595bbd4fc"
+       "hash": "a22815d763d4ee69"
       },
       "es": {
        "state": "machine",
        "entries": 11,
        "translated": 11,
        "fuzzy": 0,
-       "hash": "20a29608bd991053"
+       "hash": "e6ab80f7fe5c2dda"
       },
       "fr": {
        "state": "machine",
        "entries": 11,
        "translated": 11,
        "fuzzy": 0,
-       "hash": "17d54494e5695b35"
+       "hash": "1da3370e875a393d"
       },
       "qa": {
        "state": "none",
@@ -1169,14 +1184,14 @@
        "entries": 11,
        "translated": 11,
        "fuzzy": 0,
-       "hash": "f2fecf02f3c9f9db"
+       "hash": "0c7a0d52ca2f1943"
       },
       "zh": {
        "state": "machine",
        "entries": 11,
        "translated": 11,
        "fuzzy": 0,
-       "hash": "9964d7077837bc8e"
+       "hash": "b6707c5157436114"
       }
      },
      "strings": "qou/models-of-qous.json"
@@ -1189,24 +1204,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "7c9b2b3189232be0"
+       "hash": "38d900c27f6f0d00"
       },
       "es": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "1cee3765539cad7b"
+       "hash": "f1d4ca2a71eb8e29"
       },
       "fr": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "e57a2f6f8036d62d"
+       "hash": "7ef33a6fbdcc81ba"
       },
       "qa": {
        "state": "none",
@@ -1216,17 +1231,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "419600bd852b103e"
+       "hash": "f9ce57db0d8815d4"
       },
       "zh": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 13,
+       "translated": 13,
        "fuzzy": 0,
-       "hash": "a1e9190b7c01a9ea"
+       "hash": "bafacbe1bb0ebdd2"
       }
      },
      "strings": "qou/molecular-construction.json"
@@ -1337,24 +1352,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 16,
-       "translated": 16,
+       "entries": 27,
+       "translated": 27,
        "fuzzy": 0,
-       "hash": "9318366c0d3786bf"
+       "hash": "2ab91924e09711eb"
       },
       "es": {
        "state": "machine",
-       "entries": 16,
-       "translated": 16,
+       "entries": 27,
+       "translated": 27,
        "fuzzy": 0,
-       "hash": "b5f93d9ca7d9499d"
+       "hash": "b3c9923d74bdbb29"
       },
       "fr": {
        "state": "machine",
-       "entries": 16,
-       "translated": 16,
+       "entries": 27,
+       "translated": 27,
        "fuzzy": 0,
-       "hash": "1c91b70a96016512"
+       "hash": "45960f42029ab05d"
       },
       "qa": {
        "state": "none",
@@ -1364,17 +1379,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 16,
-       "translated": 16,
+       "entries": 27,
+       "translated": 27,
        "fuzzy": 0,
-       "hash": "c5e283fa31165228"
+       "hash": "956ba787d392d250"
       },
       "zh": {
        "state": "machine",
-       "entries": 16,
-       "translated": 16,
+       "entries": 27,
+       "translated": 27,
        "fuzzy": 0,
-       "hash": "4582499109636ca5"
+       "hash": "28ce73348317e571"
       }
      },
      "strings": "qou/nuclear-interactions.json"
@@ -1387,24 +1402,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 24,
-       "translated": 24,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "5032fbc3e3174825"
+       "hash": "02142dfb79b697b7"
       },
       "es": {
        "state": "machine",
-       "entries": 24,
-       "translated": 24,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "c2a2b7c350424cc4"
+       "hash": "181fd9ab1c714e21"
       },
       "fr": {
        "state": "machine",
-       "entries": 24,
-       "translated": 24,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "b7011606921988fc"
+       "hash": "617583bb7bca1f83"
       },
       "qa": {
        "state": "none",
@@ -1414,17 +1429,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 24,
-       "translated": 24,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "243c41f45da89043"
+       "hash": "7698c507915214f8"
       },
       "zh": {
        "state": "machine",
-       "entries": 24,
-       "translated": 24,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "63cc54e9c54c51f9"
+       "hash": "c46725d3e51083d5"
       }
      },
      "strings": "qou/observations.json"
@@ -1437,24 +1452,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 5,
+       "translated": 5,
        "fuzzy": 0,
-       "hash": "4eafbe0de9748cd3"
+       "hash": "ff72ec7307f8351f"
       },
       "es": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 5,
+       "translated": 5,
        "fuzzy": 0,
-       "hash": "f32555bf7c29377b"
+       "hash": "ddb88389294970fb"
       },
       "fr": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 5,
+       "translated": 5,
        "fuzzy": 0,
-       "hash": "b6b5a397deacfcff"
+       "hash": "45fff70f420891c4"
       },
       "qa": {
        "state": "none",
@@ -1464,17 +1479,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 5,
+       "translated": 5,
        "fuzzy": 0,
-       "hash": "ac6a70bb40d7ca36"
+       "hash": "6b4b0b9952ff8f09"
       },
       "zh": {
        "state": "machine",
-       "entries": 4,
-       "translated": 4,
+       "entries": 5,
+       "translated": 5,
        "fuzzy": 0,
-       "hash": "46580881963eae1b"
+       "hash": "0fd45393612cb18c"
       }
      },
      "strings": "qou/organic-chemistry.json"
@@ -1487,24 +1502,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 22,
-       "translated": 22,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "558cc8761aa184c8"
+       "hash": "bbb25c9a77440255"
       },
       "es": {
        "state": "machine",
-       "entries": 22,
-       "translated": 22,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "791943ed0009ee5d"
+       "hash": "295069c36fe9460e"
       },
       "fr": {
        "state": "machine",
-       "entries": 22,
-       "translated": 22,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "892e0681ec196c6f"
+       "hash": "dd90633a51466464"
       },
       "qa": {
        "state": "none",
@@ -1514,17 +1529,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 22,
-       "translated": 22,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "ee71598bd67a20cd"
+       "hash": "ee97168c853699c5"
       },
       "zh": {
        "state": "machine",
-       "entries": 22,
-       "translated": 22,
+       "entries": 29,
+       "translated": 29,
        "fuzzy": 0,
-       "hash": "3466b1ccf8f27beb"
+       "hash": "033470a9ea63b6cb"
       }
      },
      "strings": "qou/predicted-spectra.json"
@@ -1580,29 +1595,31 @@
      "strings": "qou/q-geometric-langlands.json"
     },
     {
-     "catalogue": "quantum-observable-universe",
-     "sources": [],
+     "catalogue": "quantum-networks-and-entanglement",
+     "sources": [
+      "folio/quantum-observable-universe/quantum-networks-and-entanglement/quantum-networks-and-entanglement.ts"
+     ],
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 1,
-       "translated": 1,
+       "entries": 7,
+       "translated": 7,
        "fuzzy": 0,
-       "hash": "56fe076ded758b09"
+       "hash": "2d05a03ad74d54fa"
       },
       "es": {
        "state": "machine",
-       "entries": 1,
-       "translated": 1,
+       "entries": 7,
+       "translated": 7,
        "fuzzy": 0,
-       "hash": "db6a6b3fd28f554e"
+       "hash": "a68e0d25d2463307"
       },
       "fr": {
        "state": "machine",
-       "entries": 1,
-       "translated": 1,
+       "entries": 7,
+       "translated": 7,
        "fuzzy": 0,
-       "hash": "f5565aa3e50ce8e1"
+       "hash": "3e43bf5fb32197d2"
       },
       "qa": {
        "state": "none",
@@ -1612,17 +1629,67 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 1,
-       "translated": 1,
+       "entries": 7,
+       "translated": 7,
        "fuzzy": 0,
-       "hash": "1c022aeded450300"
+       "hash": "fce379c880ab9c42"
       },
       "zh": {
        "state": "machine",
-       "entries": 1,
-       "translated": 1,
+       "entries": 7,
+       "translated": 7,
        "fuzzy": 0,
-       "hash": "4673033c17bda979"
+       "hash": "adbe70a43c0172e6"
+      }
+     },
+     "strings": "qou/quantum-networks-and-entanglement.json"
+    },
+    {
+     "catalogue": "quantum-observable-universe",
+     "sources": [
+      "folio/quantum-observable-universe/quantum-observable-universe.ts"
+     ],
+     "cells": {
+      "ar": {
+       "state": "machine",
+       "entries": 2,
+       "translated": 2,
+       "fuzzy": 0,
+       "hash": "82c8b5d1a60ccf18"
+      },
+      "es": {
+       "state": "machine",
+       "entries": 2,
+       "translated": 2,
+       "fuzzy": 0,
+       "hash": "c3ace6db056d628c"
+      },
+      "fr": {
+       "state": "machine",
+       "entries": 2,
+       "translated": 2,
+       "fuzzy": 0,
+       "hash": "894c0ea70e6cc39d"
+      },
+      "qa": {
+       "state": "none",
+       "entries": 0,
+       "translated": 0,
+       "fuzzy": 0
+      },
+      "ru": {
+       "state": "machine",
+       "entries": 2,
+       "translated": 2,
+       "fuzzy": 0,
+       "hash": "97861967a3fbc63f"
+      },
+      "zh": {
+       "state": "machine",
+       "entries": 2,
+       "translated": 2,
+       "fuzzy": 0,
+       "hash": "b2849841c952c2fc"
       }
      },
      "strings": "qou/quantum-observable-universe.json"
@@ -1635,24 +1702,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 31,
-       "translated": 31,
+       "entries": 40,
+       "translated": 40,
        "fuzzy": 0,
-       "hash": "dc4220b60ce7e7c5"
+       "hash": "f0166028ad32196b"
       },
       "es": {
        "state": "machine",
-       "entries": 31,
-       "translated": 31,
+       "entries": 40,
+       "translated": 40,
        "fuzzy": 0,
-       "hash": "523d765d4e0692ca"
+       "hash": "5f3c4eb1a1f0842b"
       },
       "fr": {
        "state": "machine",
-       "entries": 31,
-       "translated": 31,
+       "entries": 40,
+       "translated": 40,
        "fuzzy": 0,
-       "hash": "823d3dc6a17ee49e"
+       "hash": "6397863ac795eebd"
       },
       "qa": {
        "state": "none",
@@ -1662,17 +1729,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 31,
-       "translated": 31,
+       "entries": 40,
+       "translated": 40,
        "fuzzy": 0,
-       "hash": "e2e8274dd8b6c6ac"
+       "hash": "937af95609b74130"
       },
       "zh": {
        "state": "machine",
-       "entries": 31,
-       "translated": 31,
+       "entries": 40,
+       "translated": 40,
        "fuzzy": 0,
-       "hash": "a655a2c9085b9636"
+       "hash": "00e6c6dab7e2275b"
       }
      },
      "strings": "qou/quantum-observable-universes.json"
@@ -1685,24 +1752,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 8,
-       "translated": 8,
+       "entries": 11,
+       "translated": 11,
        "fuzzy": 0,
-       "hash": "16040eadf4b24b1f"
+       "hash": "ddf5b3faf415d09a"
       },
       "es": {
        "state": "machine",
-       "entries": 8,
-       "translated": 8,
+       "entries": 11,
+       "translated": 11,
        "fuzzy": 0,
-       "hash": "74c85f68cec611b9"
+       "hash": "170c09bf05cbb8a6"
       },
       "fr": {
        "state": "machine",
-       "entries": 8,
-       "translated": 8,
+       "entries": 11,
+       "translated": 11,
        "fuzzy": 0,
-       "hash": "bdf54022662eff8b"
+       "hash": "9345fdff973e68f1"
       },
       "qa": {
        "state": "none",
@@ -1712,17 +1779,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 8,
-       "translated": 8,
+       "entries": 11,
+       "translated": 11,
        "fuzzy": 0,
-       "hash": "b25f5d49893b4b50"
+       "hash": "860929fb23c15ebb"
       },
       "zh": {
        "state": "machine",
-       "entries": 8,
-       "translated": 8,
+       "entries": 11,
+       "translated": 11,
        "fuzzy": 0,
-       "hash": "94605d903feb4761"
+       "hash": "3d48b379424d8270"
       }
      },
      "strings": "qou/quantum-universes.json"
@@ -1735,24 +1802,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "286a047c6e965d63"
+       "hash": "9c490d8bc7851e0f"
       },
       "es": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "c567496bb8004e3e"
+       "hash": "2cc7457db4182e90"
       },
       "fr": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "aff57940aa22bcd0"
+       "hash": "f023bee2191c4923"
       },
       "qa": {
        "state": "none",
@@ -1762,17 +1829,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "96066d0556b28fb3"
+       "hash": "0a1ad559f3ee2bae"
       },
       "zh": {
        "state": "machine",
-       "entries": 7,
-       "translated": 7,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "4bcafb3e78711cc1"
+       "hash": "5c0b355c0853616d"
       }
      },
      "strings": "qou/stochastic-mechanics.json"

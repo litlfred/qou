@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-6vh3",
   "dcterms:title": "SM gap: q-order of dimension-6 and higher operators",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-13T12:23:50Z",
-  "dcterms:modified": "2026-12-15T12:30:00Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",

@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "braids-and-knots",
  "hashes": {
-  "ar": "b94971279327e404",
-  "es": "a034567c6c462a80",
-  "fr": "ae35258b9b742fb0",
-  "ru": "027bed8ab1d6ed9a",
-  "zh": "728079b32bb66707"
+  "ar": "f9c8af676c984c07",
+  "es": "584968ea67742539",
+  "fr": "e3e3c64fb8f782e6",
+  "ru": "f7185d67c94aab89",
+  "zh": "0c45a13186a37f90"
  },
  "strings": [
   {
@@ -86,46 +86,6 @@
     },
     "zh": {
      "text": "辫与纽结",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Introduction",
-   "hash": "892cb66c940d53ee",
-   "sources": [
-    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مقدمة",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Introducción",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Introduction",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Введение",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "引言",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,38 +174,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "The Hecke quotient",
-   "hash": "2a9d673fc5deeb4f",
+   "msgid": "Markov trace axioms and the bar involution",
+   "hash": "1f4e05f33dd124df",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "خارج قسمة هيكه",
+     "text": "موضوعات أثر ماركوف والتفاف الشريط",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El cociente de Hecke",
+     "text": "Axiomas de la traza de Markov y la involución barra",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le quotient de Hecke",
+     "text": "Axiomes de la trace de Markov et involution barre",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Фактор Гекке",
+     "text": "Аксиомы следа Маркова и бар-инволюция",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "赫克商",
+     "text": "Markov 迹公理与杠对合",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -254,38 +214,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Markov trace and normal form",
-   "hash": "edddb76cf6d10e4b",
+   "msgid": "Coxeter exchange and folded-walk jet bounds",
+   "hash": "cca78598250ce6a6",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "أثر ماركوف والصيغة الناظمية",
+     "text": "تبادل كوكستر وحدود النفث للمسير المطوي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Traza de Markov y forma normal",
+     "text": "Intercambio de Coxeter y cotas de jets de paseos plegados",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Trace de Markov et forme normale",
+     "text": "Échange de Coxeter et bornes de jets des marches repliées",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "След Маркова и нормальная форма",
+     "text": "Обмен Коксетера и оценки струй складчатых блужданий",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "马尔可夫迹与正规形",
+     "text": "Coxeter 交换与折叠游走喷流界",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Inductive Markov trace and Borromean character fibres",
+   "hash": "eb8860434eee1cbb",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "أثر ماركوف الاستقرائي وألياف الشواخص البورومية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Traza de Markov inductiva y fibras de caracteres borromeas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Trace de Markov inductive et fibres de caractères borroméennes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Индуктивный след Маркова и слои борромеевых характеров",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "归纳 Markov 迹与 Borromean 特征标纤维",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Hecke normal form, braid closure, and Temperley--Lieb anisotropy",
+   "hash": "5b50445eaa31377f",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغة الطبيعية لهيكه، وإغلاق الضفائر، وتباين الخواص لتمبرلي–ليب",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Forma normal de Hecke, cierre de trenzas y anisotropía de Temperley--Lieb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Forme normale de Hecke, fermeture de tresse et anisotropie de Temperley–Lieb",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нормальная форма Гекке, замыкание кос и анизотропия Темперли--Либа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Hecke 范式、辫闭合与 Temperley–Lieb 各向异性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -454,38 +494,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "The trefoil knot",
-   "hash": "8b604751665de6ca",
+   "msgid": "Trefoil representations, root-of-unity factorisation, and closed-braid geometry",
+   "hash": "3a67eaf11a54e25b",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "العقدة ثلاثية الفصوص",
+     "text": "تمثيلات العقدة الثلاثية، والتفكيك عند جذور الوحدة، وهندسة الضفائر المغلقة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El nudo de trébol",
+     "text": "Representaciones del trébol, factorización en raíces de la unidad y geometría de trenzas cerradas",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le nœud de trèfle",
+     "text": "Représentations du trèfle, factorisation aux racines de l'unité et géométrie des tresses fermées",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Узел-трилистник",
+     "text": "Представления трилистника, факторизация в корнях из единицы и геометрия замкнутых кос",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "三叶结",
+     "text": "三叶结表示、单位根分解与闭辫几何",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -494,38 +534,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Knot fundamental groups",
-   "hash": "25b2cac89a6cb03e",
+   "msgid": "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix",
+   "hash": "7b47d1e6f2b1127c",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الزمر الأساسية للعقد",
+     "text": "الجبر الغلافي المُكمَّم، وكازيمير-$q$، والمصفوفة-$R$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Grupos fundamentales de nudos",
+     "text": "Álgebra envolvente cuantizada, el $q$-Casimir y la matriz $R$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Groupes fondamentaux des nœuds",
+     "text": "Algèbre enveloppante quantifiée, $q$-Casimir et $R$-matrice",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Фундаментальные группы узлов",
+     "text": "Квантованная обёртывающая алгебра, $q$-элемент Казимира и $R$-матрица",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "纽结基本群",
+     "text": "量化包络代数、$q$-Casimir 元与 $R$-矩阵",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -534,38 +574,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Universal enveloping algebras and quantum groups",
-   "hash": "b69be0bd765c0587",
+   "msgid": "Colour-tower recurrences, Kenyon chains, and Coxeter duality",
+   "hash": "75991d6cf7e45b13",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الجبور المغلِّفة الشاملة والزمر الكمومية",
+     "text": "علاقات التراجع لبرج اللون، وسلاسل كينيون، وثنوية كوكستر",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Álgebras envolventes universales y grupos cuánticos",
+     "text": "Recurrencias de la torre de color, cadenas de Kenyon y dualidad de Coxeter",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Algèbres enveloppantes universelles et groupes quantiques",
+     "text": "Récurrences des tours de couleurs, chaînes de Kenyon et dualité de Coxeter",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Универсальные обёртывающие алгебры и квантовые группы",
+     "text": "Рекуррентности цветовой башни, цепи Кеньона и двойственность Коксетера",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "泛包络代数与量子群",
+     "text": "色塔递推、Kenyon 链与 Coxeter 对偶",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -574,38 +614,318 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Leptons, mesons, and the Frobenius bridge",
-   "hash": "77fb4ed0b429d8e5",
+   "msgid": "Leptons, mesons, and the Hoefsmit Frobenius bridge",
+   "hash": "3c8e5e4d40a683da",
    "sources": [
     "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
    ],
    "locales": {
     "ar": {
-     "text": "اللبتونات والميزونات وجسر فروبينيوس",
+     "text": "اللبتونات، والميزونات، وجسر فروبينيوس لهوفسميت",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Leptones, mesones y el puente de Frobenius",
+     "text": "Leptones, mesones y el puente de Frobenius de Hoefsmit",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Leptons, mésons et pont de Frobenius",
+     "text": "Leptons, mésons et le pont de Frobenius de Hoefsmit",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Лептоны, мезоны и мост Фробениуса",
+     "text": "Лептоны, мезоны и фробениусов мост Хёфсмита",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "轻子、介子与弗罗贝尼乌斯桥",
+     "text": "轻子、介子与 Hoefsmit Frobenius 桥",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Amphichiral cusp parity, meridian boosts, and meson fusion",
+   "hash": "5c8c3961854488ca",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زوجية الشرفات ثنائية اليدوية، وتعزيزات خط الزوال، واندماج الميزونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Paridad de cúspide anfiquiral, impulsos meridianos y fusión de mesones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Parité cuspidale amphichirale, poussées méridiennes et fusion des mésons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Амфихиральная чётность каспа, меридиональные бусты и слияние мезонов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双手征尖点宇称、经线助推与介子融合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Habiro bar-invariance and figure-eight Reeb rotation",
+   "hash": "dbe565059155dde2",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ثبات الشريط لهابيرو ودوران ريب لعقدة الرقم ثمانية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Invariancia barra de Habiro y rotación de Reeb del nudo en forma de ocho",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Invariance barre de Habiro et rotation de Reeb du nœud en huit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Бар-инвариантность Хабиро и рибовский поворот узла «восьмёрка»",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Habiro 杠不变性与八字结 Reeb 旋转",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Arithmetic of the braid towers",
+   "hash": "7c1455acfcf88cf9",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "حسابيات أبراج الضفائر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Aritmética de las torres de trenzas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Arithmétique des tours de tresses",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Арифметика башен кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "辫塔的算术",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: the braid group action and the trefoil operator algebra",
+   "hash": "b193aa107bbe0a55",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: فعل زمرة الضفائر وجبر مؤثرات العقدة الثلاثية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: la acción del grupo de trenzas y el álgebra de operadores del trébol",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : l'action du groupe des tresses et l'algèbre d'opérateurs du trèfle",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: действие группы кос и операторная алгебра трилистника",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 辫群作用与三叶结算子代数",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra",
+   "hash": "6daedee508b04e3c",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur l'algèbre de Hecke: متممات حول جبر هيكه",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur l'algèbre de Hecke: Complementos sobre el álgebra de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur l'algèbre de Hecke",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur l'algèbre de Hecke: Дополнения об алгебре Гекке",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur l'algèbre de Hecke: 关于 Hecke 代数的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur la trace de Markov: Complements on the Markov Trace",
+   "hash": "fa7317c477a2b220",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur la trace de Markov: متممات حول أثر ماركوف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur la trace de Markov: Complementos sobre la traza de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur la trace de Markov",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur la trace de Markov: Дополнения о следе Маркова",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur la trace de Markov: 关于 Markov 迹的补充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Compléments sur les groupes quantiques: Complements on Quantum Groups",
+   "hash": "38d97606053ebbb5",
+   "sources": [
+    "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Compléments sur les groupes quantiques: متممات حول الزمر الكمومية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Compléments sur les groupes quantiques: Complementos sobre grupos cuánticos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Compléments sur les groupes quantiques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Compléments sur les groupes quantiques: Дополнения о квантовых группах",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Compléments sur les groupes quantiques: 关于量子群的补充",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

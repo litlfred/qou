@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "molecular-construction",
  "hashes": {
-  "ar": "7c9b2b3189232be0",
-  "es": "1cee3765539cad7b",
-  "fr": "e57a2f6f8036d62d",
-  "ru": "419600bd852b103e",
-  "zh": "a1e9190b7c01a9ea"
+  "ar": "38d900c27f6f0d00",
+  "es": "f1d4ca2a71eb8e29",
+  "fr": "7ef33a6fbdcc81ba",
+  "ru": "f9ce57db0d8815d4",
+  "zh": "bafacbe1bb0ebdd2"
  },
  "strings": [
   {
@@ -134,38 +134,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Electron shells and bonding capacity",
-   "hash": "893439bcc55dd698",
+   "msgid": "Electron shells, self-square $2n^2$ capacity, and $\\Phi_1$ shell filling",
+   "hash": "1d506825fd56cd03",
    "sources": [
     "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
    ],
    "locales": {
     "ar": {
-     "text": "القشرات الإلكترونية وسعة الترابط",
+     "text": "أغلفة الإلكترون، وسعة التربيع الذاتي $2n^2$، وملء الأغلفة $\\Phi_1$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Capas electrónicas y capacidad de enlace",
+     "text": "Capas de electrones, capacidad autocuadrática $2n^2$ y llenado de capas $\\Phi_1$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Couches électroniques et capacité de liaison",
+     "text": "Couches électroniques, capacité d'auto-carré $2n^2$ et remplissage des couches $\\Phi_1$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Электронные оболочки и валентная ёмкость",
+     "text": "Электронные оболочки, ёмкость самоквадрата $2n^2$ и $\\Phi_1$-заполнение оболочек",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "电子壳层与成键容量",
+     "text": "电子壳层、自平方 $2n^2$ 容量与 $\\Phi_1$ 壳层填充",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Quotient-atom Hecke normal forms and Bruhat palindromicity",
+   "hash": "d0d76d8013e4ad71",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الصيغ الطبيعية لهيكه لذرات خارج القسمة والتناظر القرائي لبروهات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Formas normales de Hecke de átomos cociente y palindromicidad de Bruhat",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Formes normales de Hecke des atomes quotients et palindromicité de Bruhat",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Нормальные формы Гекке факторатомов и палиндромность Брюа",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "商原子 Hecke 范式与 Bruhat 回文性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -334,38 +374,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Water: $C_{2v}$ from the assembly projector",
-   "hash": "e7c91ad923c4793e",
+   "msgid": "Water: $C_{2v}$ bent geometry and tetrahedral hydrogen-bond directions",
+   "hash": "326b33da171b47a4",
    "sources": [
     "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الماء: $C_{2v}$ انطلاقًا من مسقط التجميع",
+     "text": "الماء: الهندسة المنحنية $C_{2v}$ واتجاهات الروابط الهيدروجينية رباعية الوجوه",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Agua: $C_{2v}$ a partir del proyector de ensamblaje",
+     "text": "Agua: geometría angular $C_{2v}$ y direcciones tetraédricas de puentes de hidrógeno",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Eau : $C_{2v}$ à partir du projecteur d'assemblage",
+     "text": "L'eau : géométrie coudée $C_{2v}$ et directions tétraédriques des liaisons hydrogène",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Вода: $C_{2v}$ из проектора сборки",
+     "text": "Вода: изогнутая геометрия $C_{2v}$ и тетраэдральные направления водородных связей",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "水：由组装投影子得到 $C_{2v}$",
+     "text": "水分子：$C_{2v}$ 弯曲几何与四面体氢键方向",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Domain-weighted VSEPR angles, Kutzelnigg rehybridization, and Pauling ice entropy",
+   "hash": "a2cf12faea1d76b6",
+   "sources": [
+    "folio/quantum-observable-universe/molecular-construction/molecular-construction.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "زوايا VSEPR الموزونة بالمجالات، وإعادة تهجين كوتسلنيغ، وإنتروبيا الجليد لباولينغ",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ángulos VSEPR ponderados por dominios, rehibridación de Kutzelnigg y entropía del hielo de Pauling",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Angles VSEPR pondérés par domaines, réhybridation de Kutzelnigg et entropie de la glace de Pauling",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Взвешенные по доменам углы ОЭПВО, регибридизация Кутцельнигга и энтропия льда Полинга",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "域加权 VSEPR 键角、Kutzelnigg 重杂化与 Pauling 冰熵",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

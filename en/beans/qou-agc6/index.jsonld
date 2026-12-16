@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-agc6",
   "dcterms:title": "GAP: per-quark flavour split needs a U_q-breaking object with a triple zero at q=1",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-11-21T18:48:13Z",
-  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-qs0e/",
     "dcterms:identifier": "qou-qs0e",

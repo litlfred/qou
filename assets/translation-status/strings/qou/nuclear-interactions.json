@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "nuclear-interactions",
  "hashes": {
-  "ar": "9318366c0d3786bf",
-  "es": "b5f93d9ca7d9499d",
-  "fr": "1c91b70a96016512",
-  "ru": "c5e283fa31165228",
-  "zh": "4582499109636ca5"
+  "ar": "2ab91924e09711eb",
+  "es": "b3c9923d74bdbb29",
+  "fr": "45960f42029ab05d",
+  "ru": "956ba787d392d250",
+  "zh": "28ce73348317e571"
  },
  "strings": [
   {
@@ -174,38 +174,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Semidefinite selection and dual stability",
-   "hash": "50ddb0199c661397",
+   "msgid": "Semidefinite selection, shell closure, and level sufficiency",
+   "hash": "50b259989cf87cc9",
    "sources": [
     "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الانتقاء شبه المحدد والاستقرار الثنوي",
+     "text": "الانتقاء شبه المحدَّد، وإغلاق الأغلفة، وكفاية المستوى",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Selección semidefinida y estabilidad dual",
+     "text": "Selección semidefinida, cierre de capas y suficiencia de nivel",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Sélection semi-définie et stabilité duale",
+     "text": "Sélection semi-définie, fermeture des couches et suffisance du niveau",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Полуопределённый отбор и двойственная устойчивость",
+     "text": "Полуопределённый отбор, замыкание оболочек и достаточность уровня",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "半定选择与对偶稳定性",
+     "text": "半正定选择、壳层闭合与阶充分性",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -214,38 +214,238 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band",
-   "hash": "8cebd0643e1c280a",
+   "msgid": "Phase stratification, physical cluster chambers, and LP duality",
+   "hash": "a37ca3422e3ba161",
    "sources": [
     "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
    ],
    "locales": {
     "ar": {
-     "text": "انتقاء اللفّ النظيري، ومضاعفات فيغنر الفائقة $SU(4)$، وشريط الواجهة",
+     "text": "تطبّق الأطوار، وحجرات العناقيد الفيزيائية، وثنوية البرمجة الخطية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Selección de isospín, supermultipletes $SU(4)$ de Wigner y la banda de interfaz",
+     "text": "Estratificación de fases, cámaras físicas de cúmulos y dualidad de programación lineal",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Sélection d'isospin, supermultiplets $SU(4)$ de Wigner et bande d'interface",
+     "text": "Stratification des phases, chambres physiques d'agrégats et dualité LP",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Изоспиновый отбор, супермультиплеты Вигнера $SU(4)$ и интерфейсная полоса",
+     "text": "Фазовая стратификация, физические кластерные камеры и двойственность линейного программирования",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "同位旋选择、维格纳 $SU(4)$ 超多重态与界面带",
+     "text": "相分层、物理集团室与 LP 对偶",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Algebraic primality and Convention-D bar parity",
+   "hash": "17467105f5041cae",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الأوّلية الجبرية وزوجية الشريط وفق الاصطلاح-D",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Primalidad algebraica y paridad barra en la convención D",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Primalité algébrique et parité barre en convention D",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Алгебраическая простота и бар-чётность в соглашении D",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "代数素性与约定 D 杠宇称",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding",
+   "hash": "222467faca3a04a7",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انتقاء اللفّ النظائري ثنائي النوكليون والارتباط اللوغاريتمي لكوشي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Selección de isoespín de dos nucleones y ligadura logarítmica de Cauchy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sélection d'isospin à deux nucléons et liaison logarithmique de Cauchy",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Двухнуклонный отбор по изоспину и логарифмическая связь Коши",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "双核子同位旋选择与 Cauchy 对数结合",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry",
+   "hash": "7f7ddf2918fd1dce",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "نطاق الواجهة، والتعدديات الفائقة $\\mathrm{SU}(4)$ لفيغنر، والهندسة البلورية $A_3 \\cong D_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La banda de interfaz, supermultipletes de $\\mathrm{SU}(4)$ de Wigner y geometría cristalina $A_3 \\cong D_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La bande d'interface, les supermultiplets $\\mathrm{SU}(4)$ de Wigner et la géométrie cristalline $A_3 \\cong D_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Полоса раздела, супермультиплеты Вигнера $\\mathrm{SU}(4)$ и кристаллическая геометрия $A_3 \\cong D_3$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "界面带、Wigner $\\mathrm{SU}(4)$ 超多重态与 $A_3 \\cong D_3$ 晶体几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running",
+   "hash": "466b8351f3b77c0c",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "شرفات فيغنر رباعية الصفوف ليوسيس–مورفي، وانجراف أحادي القطب، والجريان الكهروضعيف",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Cúspides de Wigner de Jucys–Murphy de cuatro filas, deriva monopolar y evolución electrodébil",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Points de rebroussement de Wigner–Jucys–Murphy à quatre lignes, dérive monopolaire et évolution électrofaible",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Четырёхстрочные вигнеровские изломы Юциса–Мёрфи, монопольный дрейф и электрослабый бег констант",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "四行 Jucys–Murphy Wigner 尖点、单极漂移与电弱跑动",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding",
+   "hash": "fa3b688148ec3e1c",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اختزال المنافذ لكيرشهوف–تيليغن والارتباط البدائي قليل الأجسام",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Reducción de puertos de Kirchhoff–Tellegen y ligadura primordial de pocos cuerpos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Réduction aux ports de Kirchhoff–Tellegen et liaison primordiale à petit nombre de corps",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Портовая редукция Кирхгофа–Теллегена и малочастичная первичная связь",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Kirchhoff–Tellegen 端口约化与少体原初结合",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -374,38 +574,158 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Transfer Matrices and Beta-Decay Transitions",
-   "hash": "4b3f4b1422908bf1",
+   "msgid": "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction",
+   "hash": "61b4047d545e5769",
    "sources": [
     "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
    ],
    "locales": {
     "ar": {
-     "text": "مصفوفات النقل وانتقالات اضمحلال بيتا",
+     "text": "مصفوفات النقل، وقيم-$Q$ الرمزية للنيوترون، واختزال الوحدة المصاحبة",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Matrices de transferencia y transiciones de desintegración beta",
+     "text": "Matrices de transferencia, valores $Q$ simbólicos del neutrón y reducción por counidad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Matrices de transfert et transitions de désintégration bêta",
+     "text": "Matrices de transfert, valeurs $Q$ neutroniques symboliques et réduction par la coünité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Трансфер-матрицы и переходы бета-распада",
+     "text": "Трансфер-матрицы, символические нейтронные $Q$-значения и редукция по коединице",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "转移矩阵与 β 衰变跃迁",
+     "text": "转移矩阵、符号中子 $Q$-值与余单位约化",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability",
+   "hash": "7da0bc276187b8b1",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الجسر الطيفي $\\mathfrak{Q}_\\beta$، وانحلال النسبة الفضية، وقابلية رصد العجز",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "El puente espectral $\\mathfrak{Q}_\\beta$, degeneración de la razón plateada y observabilidad del déficit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Le pont spectral $\\mathfrak{Q}_\\beta$, la dégénérescence du nombre d'argent et l'observabilité du déficit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Спектральный мост $\\mathfrak{Q}_\\beta$, вырождение серебряного сечения и наблюдаемость дефицита",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$\\mathfrak{Q}_\\beta$ 谱桥、白银比简并与亏损可观测性",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts",
+   "hash": "28fef551d1902174",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "انتقاء غاموف–تيلر، وأقطاب الحدّ من النمط-B، وإزاحات الصندوق الإشعاعية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Selección de Gamow–Teller, polos de frontera de tipo B y desplazamientos radiativos de caja",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Sélection de Gamow–Teller, pôles de bord de type B et déplacements radiatifs en boîte",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Отбор Гамова–Теллера, полюса границы типа B и радиационные сдвиги прямоугольных диаграмм",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Gamow–Teller 选择、B 型边界极点与辐射盒位移",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents",
+   "hash": "8d0d3c4e961b569a",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عزوم التبادل لكابيبو، وعوامل الشكل لبيهرنز–بورينغ، وتيارات تبادل الميزونات المحورية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Momentos de intercambio de Cabibbo, factores de forma de Behrens–Bühring y corrientes axiales de intercambio de mesones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Moments d'échange de Cabibbo, facteurs de forme de Behrens–Bühring et courants axiaux d'échange de mésons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Обменные моменты Кабиббо, формфакторы Беренса–Бюринга и аксиальные мезонные обменные токи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Cabibbo 交换矩、Behrens–Bühring 形状因子与轴矢介子交换流",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -494,38 +814,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Branching $Q$-Value Factorisation",
-   "hash": "aea90da69ce03868",
+   "msgid": "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch",
+   "hash": "519bf8eb04aeb038",
    "sources": [
     "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
    ],
    "locales": {
     "ar": {
-     "text": "تحليل قيمة $Q$ للتفرّع",
+     "text": "تفكيك القنوات لكل نوكليون، وتطبيع المتفرّج، وتوزيع الزوجية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Factorización de los valores $Q$ de ramificación",
+     "text": "Descomposición en canales por nucleón, normalización del espectador y distribución por paridad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Factorisation des valeurs $Q$ de branchement",
+     "text": "Décomposition en canaux par nucléon, normalisation des spectateurs et aiguillage par parité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Факторизация $Q$-значений ветвления",
+     "text": "Разложение по каналам на нуклон, нормировка наблюдателей-спектаторов и диспетчеризация по чётности",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "分支 $Q$ 值分解",
+     "text": "逐核子通道分解、旁观者归一化与宇称分派",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling",
+   "hash": "629336ce3ec91f1c",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "ترشيح الإيجابية لفروبينيوس، والتشكّل المسبق للأقدمية، والنفق المتطاول $Q_\\alpha$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Filtrado por positividad de Frobenius, preformación de senioridad y tunelamiento prolato de $Q_\\alpha$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Filtrage par positivité de Frobenius, préformation de séniorité et effet tunnel prolate de $Q_\\alpha$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Фильтрация по фробениусовой положительности, предформирование по сеньорити и вытянутое $Q_\\alpha$-туннелирование",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Frobenius 正性滤波、资历预形成与长椭球 $Q_\\alpha$ 隧穿",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes",
+   "hash": "7e556c4019ed4e93",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "هندسة الهالة قليلة الأجسام، وحدود الأنظمة المبسطة، وميول القطرة لديفيز–نيكس",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Geometría de halo de pocos cuerpos, fronteras simpliciales de régimen y pendientes de gota de Davies–Nix",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Géométrie des halos à petit nombre de corps, frontières simpliciales de régimes et pentes de gouttelette de Davies–Nix",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Геометрия малочастичного гало, симплициальные границы режимов и наклоны капельной модели Дэвиса–Никса",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "少体晕几何、单纯形区制边界与 Davies–Nix 液滴斜率",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -574,38 +974,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Beta-Stability Closure",
-   "hash": "9e295bc1adeeebe4",
+   "msgid": "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas",
+   "hash": "e96df2b516c1641c",
    "sources": [
     "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
    ],
    "locales": {
     "ar": {
-     "text": "انغلاق استقرار بيتا",
+     "text": "لاغرانجي الارتباط القانوني، والتأطير المرآتي رباعي الوجوه، والقطوع المكافئة متساوية الكتلة ثنائية الصفوف",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Clausura de la estabilidad beta",
+     "text": "El lagrangiano de ligadura canónico, enmarcado especular tetraédrico y parábolas isobáricas de dos filas",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Clôture de la bêta-stabilité",
+     "text": "Le lagrangien de liaison canonique, l'encadrement miroir tétraédrique et les paraboles isobariques à deux lignes",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Замыкание бета-стабильности",
+     "text": "Канонический лагранжиан связи, тетраэдральное зеркальное оснащение и двухстрочные изобарические параболы",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "β 稳定性闭合",
+     "text": "典范结合拉格朗日量、四面体镜像标架与双行同量异位抛物线",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement",
+   "hash": "7beda546ac9f0875",
+   "sources": [
+    "folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قنوات أنبوب اللون الشمولية، وقوانين الفروق المضبوطة لـ $B^{**}$، وإعادة الترتيب متساوي الكتلة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Canales extensivos del tubo de color, leyes exactas en diferencias de $B^{**}$ y reordenamiento isobárico",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Canaux extensifs de tubes de couleur, lois exactes aux différences de $B^{**}$ et réarrangement isobarique",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Экстенсивные каналы цветовых трубок, точные разностные законы $B^{**}$ и изобарическая перегруппировка",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "广延色管通道、精确 $B^{**}$ 差分律与同量异位重排",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

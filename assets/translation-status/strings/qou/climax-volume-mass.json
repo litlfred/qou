@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "climax-volume-mass",
  "hashes": {
-  "ar": "c2d1235591dc6ec8",
-  "es": "04ef3e97b1af7447",
-  "fr": "4742c1863f8d30bf",
-  "ru": "e83f3b954d2ca5fc",
-  "zh": "94f9ee37410d310b"
+  "ar": "7dd516b4f6af182a",
+  "es": "cea6ff4ab3181e1b",
+  "fr": "efe7c840da3cfbda",
+  "ru": "e294aaba2b45524c",
+  "zh": "22da48ca1fa4498d"
  },
  "strings": [
   {
@@ -246,6 +246,86 @@
     },
     "zh": {
      "text": "辫结关系与谱滤子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: trefoil crossing energy and building-block $q$-momenta",
+   "hash": "68442513820208e1",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: طاقة التقاطع للعقدة الثلاثية والزخوم-$q$ للّبِنات الأساسية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: energía de cruce del trébol y $q$-momentos de los bloques constitutivos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : énergie de croisement du trèfle et $q$-impulsions des briques élémentaires",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: энергия пересечения трилистника и базовые $q$-импульсы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 三叶结交叉能量与基本构件 $q$-动量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: crossing weights and the three energy terms",
+   "hash": "ea1076b35cb13e30",
+   "sources": [
+    "folio/quantum-observable-universe/climax-volume-mass/climax-volume-mass.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: أوزان التقاطع وحدود الطاقة الثلاثة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: pesos de cruce y los tres términos de energía",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : poids de croisement et les trois termes d'énergie",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: веса пересечений и три энергетических слагаемых",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 交叉权与三项能量项",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

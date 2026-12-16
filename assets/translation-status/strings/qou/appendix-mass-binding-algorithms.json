@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "appendix-mass-binding-algorithms",
  "hashes": {
-  "ar": "541226c3967c230c",
-  "es": "ba58d89e09fb7d18",
-  "fr": "81a3ccb66384292c",
-  "ru": "19ead7bd2079bdbb",
-  "zh": "417f23486b6e729f"
+  "ar": "4a88666916dd5771",
+  "es": "22ff60e5f210fe70",
+  "fr": "07e00b493639c827",
+  "ru": "f184b7150eda093f",
+  "zh": "cc2ed80ddb4248bb"
  },
  "strings": [
   {
@@ -254,38 +254,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Exact $5_2$ trace-field and Habiro star identities",
-   "hash": "e1a040b0ca4790c8",
+   "msgid": "Exact $5_2$ trace-field, saddle sum rule, and chirality spectrum",
+   "hash": "07cef87bce8e3bf4",
    "sources": [
     "folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts"
    ],
    "locales": {
     "ar": {
-     "text": "متطابقات حقل الأثر الدقيقة لـ $5_2$ ومتطابقات النجمة لهابيرو",
+     "text": "حقل الأثر المضبوط للعقدة $5_2$، وقاعدة جمع السروج، وطيف الكيرالية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Identidades exactas del cuerpo de trazas de $5_2$ y de la estrella de Habiro",
+     "text": "Cuerpo de trazas exacto de $5_2$, regla de suma de silla y espectro de quiralidad",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Identités exactes du corps de traces de $5_2$ et identités étoile de Habiro",
+     "text": "Corps de traces exact du nœud $5_2$, règle de somme aux cols et spectre de chiralité",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Точные тождества для поля следов узла $5_2$ и звёздные тождества Хабиро",
+     "text": "Точное поле следов узла $5_2$, седловое правило сумм и спектр киральности",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "精确的 $5_2$ 迹域与叶广星恒等式",
+     "text": "精确 $5_2$ 迹域、鞍点求和规则与手征谱",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Unimodular Stokes matrices, level-seven transport, and collision-height certificates",
+   "hash": "132c1ffa91430af6",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-mass-binding-algorithms/appendix-mass-binding-algorithms.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مصفوفات ستوكس أحادية المحدِّدة، والنقل من المستوى السابع، وشهادات ارتفاع التصادم",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Matrices de Stokes unimodulares, transporte de nivel siete y certificados de altura de colisión",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Matrices de Stokes unimodulaires, transport de niveau sept et certificats de hauteur de collision",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Унимодулярные матрицы Стокса, перенос уровня семь и сертификаты высоты столкновений",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "幺模 Stokes 矩阵、七阶输运与碰撞高度证书",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

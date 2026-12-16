@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "observations",
  "hashes": {
-  "ar": "5032fbc3e3174825",
-  "es": "c2a2b7c350424cc4",
-  "fr": "b7011606921988fc",
-  "ru": "243c41f45da89043",
-  "zh": "63cc54e9c54c51f9"
+  "ar": "02142dfb79b697b7",
+  "es": "181fd9ab1c714e21",
+  "fr": "617583bb7bca1f83",
+  "ru": "7698c507915214f8",
+  "zh": "c46725d3e51083d5"
  },
  "strings": [
   {
@@ -246,6 +246,166 @@
     },
     "zh": {
      "text": "质量预言：方法与验证",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: Pauli fold ladder and FCC Coulomb geometry",
+   "hash": "62d038c56c895f73",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: سلّم طيّات باولي وهندسة كولوم المكعّبة متمركزة الوجوه (FCC)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: escalera de pliegues de Pauli y geometría de Coulomb FCC",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : échelle de plis de Pauli et géométrie coulombienne CFC",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: складчатая лестница Паули и кулоновская ГЦК-геометрия",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：Pauli 折叠梯与 FCC 库仑几何",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: electroweak fixed points and nine-strand BBN saddles",
+   "hash": "6d444d4b6c34abca",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: النقاط الثابتة الكهروضعيفة وسروج التخليق النووي الابتدائي (BBN) تساعية الخيوط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: puntos fijos electrodébiles y puntos de silla de BBN de nueve hebras",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : points fixes électrofaibles et cols de nucléosynthèse primordiale à neuf brins",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: электрослабые неподвижные точки и девятинитевые сёдла первичного нуклеосинтеза",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：电弱不动点与九股 BBN 鞍点",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: port budgets, weak $\\beta$-functionals, and lepton relations",
+   "hash": "af6159a0550340af",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: ميزانيات المنافذ، والدالّيات الضعيفة $\\beta$، وعلاقات اللبتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: presupuestos de puertos, funcionales $\\beta$ débiles y relaciones leptónicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : budgets de ports, fonctionnelles $\\beta$ faibles et relations leptoniques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: портовые бюджеты, слабые $\\beta$-функционалы и лептонные соотношения",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：端口预算、弱 $\\beta$-泛函与轻子关系",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Conditional hypotheses: nucleon isospin splitting, deuteron bonds, and radiative shifts",
+   "hash": "1ec9da26080cd78f",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فرضيات مشروطة: انشطار اللفّ النظائري للنوكليون، وروابط الديوترون، والإزاحات الإشعاعية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Hipótesis condicionales: desdoblamiento de isoespín del nucleón, enlaces del deuterón y desplazamientos radiativos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Hypothèses conditionnelles : scission d'isospin des nucléons, liaisons du deutéron et déplacements radiatifs",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Условные гипотезы: изоспиновое расщепление нуклонов, связи дейтрона и радиационные сдвиги",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "有条件假说：核子同位旋劈裂、氘核键与辐射位移",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -614,38 +774,78 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Strangelet Stability and Deconfinement",
-   "hash": "73a16c29f6be00f4",
+   "msgid": "Strangelet crossing energy and Hopf-diquark deconfinement",
+   "hash": "01b8de3bfcb9d1a6",
    "sources": [
     "folio/quantum-observable-universe/observations/observations.ts"
    ],
    "locales": {
     "ar": {
-     "text": "استقرار الغريبات وانفكاك الحبس",
+     "text": "طاقة التقاطع للغريبات الصغيرة وفكّ حصر ثنائي الكوارك لهوبف",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Estabilidad de los strangelets y desconfinamiento",
+     "text": "Energía de cruce de strangelets y desconfinamiento de diquarks de Hopf",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Stabilité des strangelets et déconfinement",
+     "text": "Énergie de croisement des strangelets et déconfinement des diquarks de Hopf",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Устойчивость стрейнджлетов и деконфайнмент",
+     "text": "Энергия пересечения страпельки и деконфайнмент хопфовых дикварков",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "奇异子稳定性与退禁闭",
+     "text": "奇异滴交叉能量与 Hopf 双夸克解禁闭",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Colour-flavour-locked equation of state and neutron-star signatures",
+   "hash": "055fe852c976fcd9",
+   "sources": [
+    "folio/quantum-observable-universe/observations/observations.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "معادلة الحالة مقفلة اللون–النكهة وبصمات النجوم النيوترونية",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Ecuación de estado con bloqueo color-sabor y firmas en estrellas de neutrones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Équation d'état à verrouillage couleur–saveur et signatures des étoiles à neutrons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Уравнение состояния с зацеплением цвета и аромата и наблюдаемые признаки нейтронных звёзд",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "色–味锁定物态方程与中子星特征信号",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -854,38 +1054,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Non-Commutative Probability, the q-CLT, and the Archimedean Macroscopic Limit",
-   "hash": "9cf61313dfff477a",
+   "msgid": "Markov-trace GNS subfactor and centred Hecke variance",
+   "hash": "3cf3f47765355a01",
    "sources": [
     "folio/quantum-observable-universe/observations/observations.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الاحتمالات غير الإبدالية، وq-CLT، والنهاية الماكروسكوبية الأرخميدية",
+     "text": "العامل الجزئي لـ GNS لأثر ماركوف وتباين هيكه المتمركز",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Probabilidad no conmutativa, el q-TCL y el límite macroscópico arquimediano",
+     "text": "Subfactor GNS de la traza de Markov y varianza centrada de Hecke",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Probabilités non commutatives, q-CLT et limite macroscopique archimédienne",
+     "text": "Sous-facteur GNS de la trace de Markov et variance de Hecke centrée",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Некоммутативная вероятность, q-ЦПТ и архимедов макроскопический предел",
+     "text": "ГНС-подфактор следа Маркова и центрированная дисперсия Гекке",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "非交换概率、q-CLT 与阿基米德宏观极限",
+     "text": "Markov 迹 GNS 子因子与中心化 Hecke 方差",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -894,38 +1094,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Transcendence Falsifiability Signatures",
-   "hash": "a10b6d91f8217591",
+   "msgid": "Macroscopic Gaussian wash-out, brane-tower decay, and transcendence signatures",
+   "hash": "d8a186d04710733d",
    "sources": [
     "folio/quantum-observable-universe/observations/observations.ts"
    ],
    "locales": {
     "ar": {
-     "text": "بصمات قابلية الدحض للتسامي",
+     "text": "الطمس الغاوسي العياني، واضمحلال برج الأغشية، وبصمات التسامي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Firmas de falsabilidad de la trascendencia",
+     "text": "Atenuación gaussiana macroscópica, decaimiento de la torre de branas y firmas de trascendencia",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Signatures de réfutabilité de la transcendance",
+     "text": "Effacement gaussien macroscopique, décroissance de la tour de branes et signatures de transcendance",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Сигнатуры фальсифицируемости трансцендентности",
+     "text": "Макроскопическое гауссово размывание, затухание башни бран и признаки трансцендентности",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "超越性可证伪性特征",
+     "text": "宏观高斯抹平、膜塔衰减与超越性特征",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

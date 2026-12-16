@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-mk34",
   "dcterms:title": "GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-20T08:13:33Z",
-  "dcterms:modified": "2026-12-05T10:20:00Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-3l2l/",
     "dcterms:identifier": "qou-3l2l",

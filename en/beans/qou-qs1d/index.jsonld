@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-qs1d",
   "dcterms:title": "Define the quark state as the degree>=1 part of NF(gamma gamma), (2,1)-projected — Lean first",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-15T08:00:00Z",
-  "dcterms:modified": "2026-11-29T10:25:15Z",
+  "dcterms:modified": "2026-12-16T15:25:39Z",
   "dcterms:isPartOf": {
     "@id": "../qou-qs0e/",
     "dcterms:identifier": "qou-qs0e",

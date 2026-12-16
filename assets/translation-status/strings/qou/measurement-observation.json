@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "measurement-observation",
  "hashes": {
-  "ar": "992fa49d30ac7625",
-  "es": "452a7d121735ec86",
-  "fr": "2628b4b8e2602b9c",
-  "ru": "7b172e83f45a3c33",
-  "zh": "67020f92a5cc478d"
+  "ar": "5e765dc84adf23b2",
+  "es": "3e5626d8dcb6bebc",
+  "fr": "6225df0ccea6454f",
+  "ru": "4c78652f9160821e",
+  "zh": "f495ac3e33b250d8"
  },
  "strings": [
   {
@@ -54,78 +54,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Introduction",
-   "hash": "892cb66c940d53ee",
+   "msgid": "State-bundle initial conditions and projective observation",
+   "hash": "d1f994d49f326f51",
    "sources": [
     "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
    ],
    "locales": {
     "ar": {
-     "text": "مقدمة",
+     "text": "الشروط الابتدائية لحزمة الحالات والرصد الإسقاطي",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Introducción",
+     "text": "Condiciones iniciales del fibrado de estados y observación proyectiva",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Introduction",
+     "text": "Conditions initiales du fibré d'états et observation projective",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Введение",
+     "text": "Начальные условия расслоения состояний и проективное наблюдение",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "引言",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Bundle Structure and Observation",
-   "hash": "ae1e78470bc82395",
-   "sources": [
-    "folio/quantum-observable-universe/measurement-observation/measurement-observation.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "بنية الحزمة والرصد",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Estructura de fibrado y observación",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Structure de fibré et observation",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Структура расслоения и наблюдение",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "丛结构与观测",
+     "text": "态丛初值条件与射影观测",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

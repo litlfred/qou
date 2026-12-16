@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "knots-particles-confinement",
  "hashes": {
-  "ar": "f1d9938757963a22",
-  "es": "7a9a3e82e3af3782",
-  "fr": "416ea679b5434cd8",
-  "ru": "9de87cafe705874d",
-  "zh": "75160db5ef8ebc85"
+  "ar": "5bcab41fd5182d3c",
+  "es": "7e43661edfb332c4",
+  "fr": "dd81894779474d97",
+  "ru": "4f7041a500335ecc",
+  "zh": "6e8ad58a7b708ca0"
  },
  "strings": [
   {
@@ -214,6 +214,86 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Prime-Knot Particle Dictionary and Schur–Weyl Correspondence",
+   "hash": "ed3cf8d285aede3b",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قاموس الجسيمات للعقد الأوّلية ومراسلة شور–فايل",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Diccionario de partículas mediante nudos primos y correspondencia de Schur–Weyl",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dictionnaire des particules par nœuds premiers et correspondance de Schur–Weyl",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Словарь простых узлов и частиц и соответствие Шура–Вейля",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "素纽结粒子词典与 Schur–Weyl 对应",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Electroweak Carriers, Light Baryonic Composites, and the Lepton Braid Ladder",
+   "hash": "814e83205ce3874f",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الحوامل الكهروضعيفة، والمركّبات الباريونية الخفيفة، وسلّم ضفائر اللبتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Portadores electrodébiles, compuestos bariónicos ligeros y la escalera de trenzas leptónicas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Vecteurs électrofaibles, composites baryoniques légers et échelle de tresses leptoniques",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Электрослабые переносчики, лёгкие барионные композиты и лептонная лестница кос",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电弱媒介子、轻重子复合态与轻子辫梯",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Borromean Baryons and Reidemeister Invariance",
    "hash": "f4f60b6efdd8d326",
    "sources": [
@@ -334,38 +414,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Electroweak and Higgs sector as an even-twist torus-link triplet",
-   "hash": "23fe10f0cdb5ffc2",
+   "msgid": "Spin Involution, Far-Commuting Torus Links, and Hoefsmit Electroweak Content",
+   "hash": "812adc31771ad747",
    "sources": [
     "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
    ],
    "locales": {
     "ar": {
-     "text": "القطاع الكهروضعيف وقطاع هيغز بوصفهما ثلاثية وصلات طوقية ذات التواء زوجي",
+     "text": "التفاف اللف المغزلي، والروابط الطورية المتبادلة عن بُعد، والمحتوى الكهروضعيف لهوفسميت",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "El sector electrodébil y de Higgs como triplete de enlaces tóricos de torsión par",
+     "text": "Involución de espín, enlaces tóricos que conmutan a distancia y contenido electrodébil de Hoefsmit",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Le secteur électrofaible et de Higgs comme triplet d'entrelacs toriques à torsion paire",
+     "text": "Involution de spin, entrelacs toriques commutant à distance et contenu électrofaible de Hoefsmit",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Электрослабый и хиггсовский сектор как триплет торических зацеплений с чётным числом закручиваний",
+     "text": "Спиновая инволюция, дальнокоммутирующие торические зацепления и электрослабое содержание Хёфсмита",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "作为偶扭环面链环三重组的电弱与希格斯部分",
+     "text": "自旋对合、远交换环面链环与 Hoefsmit 电弱内容",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -374,38 +454,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Confined particles and shells",
-   "hash": "c4af4af64fc9e2a0",
+   "msgid": "Electroweak Charge-Spin Assignment, Slot Obstructions, and Vacuum Idempotents",
+   "hash": "c7694e235ba95653",
    "sources": [
     "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
    ],
    "locales": {
     "ar": {
-     "text": "الجسيمات المحبوسة والقشرات",
+     "text": "إسناد الشحنة واللف المغزلي الكهروضعيف، وعوائق المواضع، وعناصر الخلاء المتساوية القوى",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Partículas confinadas y capas",
+     "text": "Asignación electrodébil de carga y espín, obstrucciones de ranura e idempotentes del vacío",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Particules confinées et couches",
+     "text": "Attribution électrofaible de charge et de spin, obstructions de créneaux et idempotents du vide",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Частицы в конфайнменте и оболочки",
+     "text": "Электрослабое распределение зарядов и спинов, слотовые препятствия и вакуумные идемпотенты",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "禁闭粒子与壳层",
+     "text": "电弱电荷–自旋指派、槽位阻碍与真空幂等元",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -414,38 +494,118 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Atom and isotope knots",
-   "hash": "dd8c934ffdfacf05",
+   "msgid": "Confined Particles, Collision Gaps, and Dirichlet Separation",
+   "hash": "330d14e2ee3047cf",
    "sources": [
     "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
    ],
    "locales": {
     "ar": {
-     "text": "عقد الذرات والنظائر",
+     "text": "الجسيمات المحصورة، وفجوات التصادم، وفصل ديريخليه",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Nudos de átomos e isótopos",
+     "text": "Partículas confinadas, brechas de colisión y separación de Dirichlet",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Nœuds des atomes et des isotopes",
+     "text": "Particules confinées, écarts de collision et séparation de Dirichlet",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Узлы атомов и изотопов",
+     "text": "Удерживаемые частицы, щели столкновений и разделение Дирихле",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "原子与同位素纽结",
+     "text": "禁闭粒子、碰撞能隙与 Dirichlet 分离",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "The Confinement Category, Shell-Dressed Atoms, and Photon-Pair $q$-Normals",
+   "hash": "5219dfa1bfabe599",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فئة الحصر، والذرات المكسوّة بالأغلفة، والنواظم-$q$ لأزواج الفوتونات",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "La categoría de confinamiento, átomos vestidos por capas y $q$-normales de pares de fotones",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "La catégorie de confinement, les atomes habillés en couches et les $q$-normales de paires de photons",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Категория конфайнмента, оболочечно одетые атомы и $q$-нормали фотонных пар",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "禁闭范畴、壳层缀饰原子与光子对 $q$-法向量",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Atom and isotope words",
+   "hash": "14d8acf019c181d3",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "كلمات الذرات والنظائر",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Palabras de átomos e isótopos",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Mots d'atomes et d'isotopes",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Слова атомов и изотопов",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "原子与同位素字",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -526,6 +686,86 @@
     },
     "zh": {
      "text": "范畴中子与介子",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: Hecke elements and normal form of the proton and neutron",
+   "hash": "a5e12c6a8257f0ff",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: عناصر هيكه والصيغة الطبيعية للبروتون والنيوترون",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: elementos de Hecke y forma normal del protón y del neutrón",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : éléments de Hecke et forme normale du proton et du neutron",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: элементы Гекке и нормальная форма протона и нейтрона",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: 质子与中子的 Hecke 元及范式",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: quarks, hadrons and binding knots",
+   "hash": "3ffc792d9bf847a3",
+   "sources": [
+    "folio/quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: الكواركات والهادرونات وعقد الارتباط",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: quarks, hadrones y nudos de ligadura",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : quarks, hadrons et nœuds de liaison",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: кварки, адроны и связывающие узлы",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 夸克、强子与结合纽结",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

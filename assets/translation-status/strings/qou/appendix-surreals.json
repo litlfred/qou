@@ -5,47 +5,47 @@
  "translations": "translations",
  "catalogue": "appendix-surreals",
  "hashes": {
-  "ar": "08f896be93e52c1d",
-  "es": "bc818843ba074304",
-  "fr": "71a001a29b1095e0",
-  "ru": "0287f6cf757aae04",
-  "zh": "dfcc166ef16042bf"
+  "ar": "838f6ee84af3efb9",
+  "es": "e486a1ae3e73cca7",
+  "fr": "0a34af16ff2a5e05",
+  "ru": "4ff3272b38d310f7",
+  "zh": "5690dbeccafc2295"
  },
  "strings": [
   {
    "msgctxt": "title",
-   "msgid": "Surreal and Non-Archimedean Aether Lift and Continuum Boundary",
-   "hash": "cb589339ae78bf5d",
+   "msgid": "Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations",
+   "hash": "2d959a148b79e5fd",
    "sources": [
     "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
-     "text": "رفع الأثير السريالي وغير الأرخميدي وحدّ المتصل",
+     "text": "التوسيعات غير الأرخميدية، ومتسلسلات القوى المقسومة، والتقييمات السريالية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Levantamiento surreal y no arquimediano del éter y frontera del continuo",
+     "text": "Extensiones no arquimedianas, series de potencias divididas y valuaciones surreales",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Relèvement surréel et non archimédien de l'éther et frontière du continu",
+     "text": "Extensions non archimédiennes, séries à puissances divisées et valuations surréelles",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Сюрреальный и неархимедов подъём эфира и граница континуума",
+     "text": "Неархимедовы расширения, ряды с разделёнными степенями и сюрреальные нормирования",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "超现实数与非阿基米德以太提升及连续统边界",
+     "text": "非阿基米德扩张、分幂级数与超实数赋值",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -294,6 +294,46 @@
   },
   {
    "msgctxt": "title",
+   "msgid": "Saddle cut separation, torsion denominators, and divided-power Borel recurrences",
+   "hash": "0799b98e8f1158c9",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "فصل قطوع السرج، ومقامات الالتواء، وعلاقات تراجع بوريل للقوى المقسومة",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Separación de cortes de silla, denominadores de torsión y recurrencias de Borel en potencias divididas",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Séparation des coupures aux cols, dénominateurs de torsion et récurrences de Borel à puissances divisées",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Разделение седловых разрезов, знаменатели кручения и борелевские рекуррентности с разделёнными степенями",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "鞍点割线分离、挠率分母与分幂 Borel 递推",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
    "msgid": "Conway normal form and asymptotic notation",
    "hash": "6b7581bba63f415a",
    "sources": [
@@ -334,38 +374,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Named surreals for singular objects",
-   "hash": "859dfad7a0976bee",
+   "msgid": "Named surreal endpoints and $(1 + \\varepsilon)$-relaxed equalities",
+   "hash": "27a755e225657d86",
    "sources": [
     "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
-     "text": "أعداد سريالية مسمّاة للكائنات المفردة",
+     "text": "الطرفيات السريالية المُسمّاة والمساوايات المسترخية بـ $(1 + \\varepsilon)$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Surreales con nombre para objetos singulares",
+     "text": "Extremos surreales con nombre e igualdades relajadas en $(1 + \\varepsilon)$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Surréels nommés pour les objets singuliers",
+     "text": "Bornes surréelles nommées et égalités relâchées en $(1 + \\varepsilon)$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Именованные сюрреальные числа для сингулярных объектов",
+     "text": "Именованные сюрреальные концевые точки и $(1 + \\varepsilon)$-ослабленные равенства",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "奇异对象的命名超现实数",
+     "text": "具名超实数端点与 $(1 + \\varepsilon)$-松弛等式",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -374,78 +414,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Relaxing strict equalities to $1 + \\varepsilon$",
-   "hash": "df033d9b6101cf06",
+   "msgid": "Conjectural reformulations",
+   "hash": "ebd712e6b4029f86",
    "sources": [
     "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
-     "text": "إرخاء المساواة الصارمة إلى $1 + \\varepsilon$",
+     "text": "إعادات صياغة حدسية",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Relajación de las igualdades estrictas a $1 + \\varepsilon$",
+     "text": "Reformulaciones conjeturales",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Relâcher les égalités strictes en $1 + \\varepsilon$",
+     "text": "Reformulations conjecturales",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Ослабление строгих равенств до $1 + \\varepsilon$",
+     "text": "Гипотетические переформулировки",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "将严格等式放宽为 $1 + \\varepsilon$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Speculative reformulations",
-   "hash": "a2eb924c2054d398",
-   "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "إعادات صياغة تأملية",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Reformulaciones especulativas",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Reformulations spéculatives",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Спекулятивные переформулировки",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "推测性的重新表述",
+     "text": "猜想性重述",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -494,118 +494,38 @@
   },
   {
    "msgctxt": "title",
-   "msgid": "Categorical Hom invariants and affine $[2]_q$-division dynamics",
-   "hash": "159747fcaf3d2606",
+   "msgid": "Categorical Hom invariants and affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
+   "hash": "7c87daf4f966df7b",
    "sources": [
     "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
    ],
    "locales": {
     "ar": {
-     "text": "لا متغيرات Hom الفئوية وديناميكا القسمة الأفينية على $[2]_q$",
+     "text": "لامتغيرات Hom الفئوية وديناميكا القسمة التآلفية على $[2]_q$ في $\\mathbb{Z}[q^{\\pm 1}]$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$",
+     "text": "Invariantes Hom categóricos y dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Invariants Hom catégoriques et dynamique affine de division par $[2]_q$",
+     "text": "Invariants Hom catégoriques et dynamique affine de division par $[2]_q$ dans $\\mathbb{Z}[q^{\\pm 1}]$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Категорные инварианты Hom и аффинная динамика $[2]_q$-деления",
+     "text": "Категорные Hom-инварианты и аффинная динамика $[2]_q$-деления в $\\mathbb{Z}[q^{\\pm 1}]$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "范畴 Hom 不变量与仿射 $[2]_q$-除法动力学",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Categorical Hom groups and localisation kernel",
-   "hash": "b41308aac29a7ce4",
-   "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "زمر Hom الفئوية ونواة التموضع",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Grupos Hom categóricos y núcleo de localización",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Groupes Hom catégoriques et noyau de localisation",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Категорные группы Hom и ядро локализации",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "范畴 Hom 群与局部化核",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "Affine $[2]_q$-division dynamics in $\\mathbb{Z}[q^{\\pm 1}]$",
-   "hash": "1999125db79bcee4",
-   "sources": [
-    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "ديناميكا القسمة الأفينية على $[2]_q$ في $\\mathbb{Z}[q^{\\pm 1}]$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Dinámica afín de división por $[2]_q$ en $\\mathbb{Z}[q^{\\pm 1}]$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Dynamique affine de division par $[2]_q$ dans $\\mathbb{Z}[q^{\\pm 1}]$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Аффинная динамика $[2]_q$-деления в $\\mathbb{Z}[q^{\\pm 1}]$",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "$\\mathbb{Z}[q^{\\pm 1}]$ 中的仿射 $[2]_q$-除法动力学",
+     "text": "范畴 Hom 不变量与仿射 $[2]_q$-整除动力学（于 $\\mathbb{Z}[q^{\\pm 1}]$ 中）",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -726,6 +646,86 @@
     },
     "zh": {
      "text": "阿基米德特化：反射正性、文茨尔酉性与展望",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Задачи: birthdays of the aether parameters at $q = 1 + \\varepsilon$",
+   "hash": "cf1774e85ec6f130",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Задачи: تواريخ ميلاد وسطاء الأثير عند $q = 1 + \\varepsilon$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Задачи: fechas de nacimiento de los parámetros del éter en $q = 1 + \\varepsilon$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Задачи : dates de naissance des paramètres d'éther en $q = 1 + \\varepsilon$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Задачи: дни рождения параметров эфира при $q = 1 + \\varepsilon$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Задачи: $q = 1 + \\varepsilon$ 处以太参数的生日",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgctxt": "title",
+   "msgid": "Notes et remarques: birthday grading and the surreal blow-up",
+   "hash": "06bda445d5e867e9",
+   "sources": [
+    "folio/quantum-observable-universe/appendix-surreals/appendix-surreals.ts"
+   ],
+   "locales": {
+    "ar": {
+     "text": "Notes et remarques: التدريج بتاريخ الميلاد والتفجير السريالي",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Notes et remarques: graduación por fecha de nacimiento y la explosión surreal",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Notes et remarques : graduation par date de naissance et éclatement surréel",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Notes et remarques: градуировка по дню рождения и сюрреальное раздутие",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "Notes et remarques: 生日分次与超实数爆破",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
