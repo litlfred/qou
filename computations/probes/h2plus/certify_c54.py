@@ -52,6 +52,9 @@ def assemble():
            "model": "BO + adiabatic + nonadiabatic R-dependent masses (W_par, W_perp) + one-electron alpha^2 "
                     "(mass-velocity, Darwin), corrections on R in [1, 61/10]; not included: QED (alpha^3), "
                     "relativistic recoil, the second-order nonadiabatic potential",
+           "theorem": "bounds on the eigenvalues of H_w, whose corrections are DEFINED to act on [1, 61/10] only",
+           "hypothesis_H_cut": "named, unproved, used in no proof: corrections for R < 1 and R > 61/10 change the v <= 2 levels by much less than the widths; needed only to read the theorem as a statement about the full effective Hamiltonian",
+           "measured_value_role": "comparison after the theorem; enters no proof",
            "levels_Eh": {f"N{N}v{v}": [mp.nstr(mpq(lv(tab, N, v)[0]), 15), mp.nstr(mpq(lv(tab, N, v)[1]), 15)]
                          for N in range(3) for v in range(3)},
            "observables_cm": obs, "bo_observables_cm": bo, "exploratory_after_rel_cm": probe,

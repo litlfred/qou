@@ -280,6 +280,11 @@ Scripts: [`certify_c54_cell.py`](../../../computations/probes/h2plus/certify_c54
 | N = 1 | [58.2625, 58.2679] | [58.1055, 58.3627] | 58.2341 probe |
 | N = 2 | [174.3283, 174.3336] | [174.1099, 174.3661] | 174.2380 probe |
 
+**What exactly is proved (owner rule: no unproved or empirical step inside a proof).**
+- **Theorem C5.4.** Bounds are proved for the eigenvalues of the operator H_w. In H_w the corrections are *defined* to act on R ∈ [1, 61/10] and to vanish outside it. This is a definition of the model, not an approximation inside the proof, and no assumption about R < 1 is used.
+- **Hypothesis H_cut (named, not proved).** Switching the corrections on for R < 1 (and R > 61/10) changes the v ≤ 2 levels by much less than the interval widths. This hypothesis is needed only to read Theorem C5.4 as a statement about the full effective Hamiltonian. It is tracked as open work and is not used in any proof.
+- **Measured value.** The measured fundamental is a comparison made after the theorem. It enters no step of any proof.
+
 **Result.** The certified Born–Oppenheimer fundamental lies 0.892 to 0.897 cm⁻¹ above the measured value. The certified corrected fundamental contains the measured value, within [−0.140, +0.139] cm⁻¹ of it. All exploratory corrected values lie inside their intervals.
 - The measured value enters only this comparison, never a proof.
 - QED (α³), relativistic recoil and the second-order nonadiabatic potential are outside the model. The probes estimate them at about 0.01 cm⁻¹, below the present width.
