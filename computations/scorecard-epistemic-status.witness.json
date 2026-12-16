@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T19:57:05.836807+00:00",
-  "commitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T17:32:23.346051+00:00",
+  "commitSha": "ad1cee55b68d6b8fd5b2b353428a7107e5012f24",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,27 +14,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 11,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
-  "scriptHash": "78a92b37410b",
-  "scriptCommitSha": "94ca93688f91da8392d4ff3b1e5bcfe5d2876ab1",
+  "scriptHash": "d32dfc692b96",
+  "scriptCommitSha": "ad1cee55b68d6b8fd5b2b353428a7107e5012f24",
   "precisionMetadata": {
-    "compute_dps": 15,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": -45,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -192,7 +192,7 @@
         "derivation_status_iri": "https://litlfred.github.io/folio-assistant-sci/v0/ns/glossary/estimate-status/derived",
         "basis": "folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md",
         "basis_excerpt": "canonical module trace",
-        "gloss": "derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
+        "gloss": "derived given calibration inputs 1 and 2 and N46 (canonical layer; two-rule lepton reading, owner card 2026-12-15); at the proton pin it consumes the Conditional m_mu (MuonLeptonRelation). Derived under owner ruling Q1-B (2026-12-01, prop:koide-fibre-generation-weight): canonical post-tau module trace tr_R on End_R(tau(V)^{tensor 3}) with proved dim tau(V) = 2 and rational emergent unitarity forces Q = 2/3 identically at every q; welded to (m_e, m_mu^{QOU}) at proton-pinned q_0 (resolvent R2a; R1 with measured m_mu shows the same +61 ppm Koide residual)",
         "depends_on": [
           {
             "row": "m_e",
