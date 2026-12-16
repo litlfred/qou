@@ -2,14 +2,14 @@
 # qou-atsd-t6-premise-triage
 $schema: bean/1.0.0
 title: 'T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - 8f-atomicity
     - reorg-2026-10-04
 created_at: 2026-07-26T20:55:00Z
-updated_at: 2026-12-16T17:22:12Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 
@@ -82,3 +82,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder). Status todo; last recorded section before today: "2026-12-04 — T6 reduced to annihilation (PR #11307, head 25186ac)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T21:23:12Z)**: Merged in `litlfred/qou#15267` (`origin/main @ 8c9c1828398`, owner Q2 Option 1 approval).

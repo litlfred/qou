@@ -2,12 +2,12 @@
 # qou-ny41
 $schema: bean/1.0.0
 title: 'Conjecture carrier: conj:sm-gauge-truncation (G_arch undefined; class satisfied by any G)'
-status: todo
+status: in-progress
 type: task
 tags:
     - result-completeness
 created_at: 2026-12-07T23:37:09Z
-updated_at: 2026-12-07T23:37:09Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

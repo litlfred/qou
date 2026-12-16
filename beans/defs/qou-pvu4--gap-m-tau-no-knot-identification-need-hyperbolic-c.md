@@ -2,7 +2,7 @@
 # qou-pvu4
 $schema: bean/1.0.0
 title: 'GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - 8f-mass
     - compute-accuracy
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-11-27T14:18:41Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 blocked_by:
     - 08a2

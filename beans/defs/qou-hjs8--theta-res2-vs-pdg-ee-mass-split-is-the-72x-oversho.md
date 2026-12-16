@@ -2,7 +2,7 @@
 # qou-hjs8
 $schema: bean/1.0.0
 title: 'theta_res^2 vs PDG e+/e- mass split: is the 72x overshoot real or higher-order?'
-status: todo
+status: in-progress
 pr: 8192
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-07T12:24:19Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

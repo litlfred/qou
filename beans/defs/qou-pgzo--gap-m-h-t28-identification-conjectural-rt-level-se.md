@@ -2,7 +2,7 @@
 # qou-pgzo
 $schema: bean/1.0.0
 title: 'GAP: m_H — T(2,8) identification conjectural; RT level selection + invariant→mass map open; probes within 2×'
-status: todo
+status: in-progress
 pr: 8196
 type: task
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-03T08:31:51Z
-updated_at: 2026-12-04T16:30:00Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

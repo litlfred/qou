@@ -2,7 +2,7 @@
 # qou-fk8s
 $schema: bean/1.0.0
 title: 'GAP: generation completeness — reachability from the generator set rests on GenerationScheme.unknotting_realised (the unknotting-number axiom); no knot type is constructed in Lean'
-status: in-progress
+status: completed
 pr: 8183
 type: task
 priority: normal
@@ -13,7 +13,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-12-16T17:22:12Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 
@@ -31,3 +31,5 @@ NEXT HONEST STEP: instantiate GenerationScheme on an actual knot model (braid wo
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8183, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+- **Completed (2026-12-16T21:23:12Z)**: Merged in `litlfred/qou#15267` (`origin/main @ 8c9c1828398`, owner Q2 Option 1 approval).

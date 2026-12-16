@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-16T20:17:44Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -127,3 +127,5 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Wave 7–9 Batch Landed (2026-12-16T17:44:53Z)**: Merged all 8 owner-approved Option-1 math PRs (`#15234,#15235,#15237,#15239,#15250,#15251,#15254,#15256` -> `origin/main @ 9f251112c28`; 128 PRs merged across session) and marked 27 beans `completed` (`84` beans closed today).
 
 - **Heartbeat #48 (2026-12-16T20:17:44Z)**: Quota window reset; revived W1 (folio-assistant-sci compliant .ts+proof sketch tutorial + BPMN KG links + LaTeX bold titles), W3 (folio-assistant-core HTML bold block titles), W4 (qou Dec-15 LaTeX PDF fix + all 9 unrendered diagrams + #15269 intro-functor-boundary-architecture tau factorization diagram), W6/W7 (Strangler Waves 8 & 6), and W2/W5/W9 (Eightfold Way Wave 11A/C/D). Presenting foundational aether-ring quadratic vacuum extension & ring-first theorem restatement decision card to owner.
+
+- **Heartbeat #49 (2026-12-16T21:23:12Z)**: Merged `folio-assistant-core#994` (`13cad35b2b5e`), `folio-assistant-sci#323` (`6cdde994b3ae`), `qou#15276` (`56253b9b75e`, PDF bibliography LaTeX fix + 63/63 SVGs + #15269), `qou#15274` (`e754154519f`), `qou#15277` (`ece87547401`), and Q2-approved `#15262,#15266,#15267` -> `origin/main @ 8c9c1828398` (`137` PRs merged across session; `94` beans closed today). Wave 11 Draft PRs `#15271,#15272,#15273,#15275` (`15` beans) staged; Wave 12 (`14` beans) + W4 Q1 Option 2 Chapter I.2 foundational q reorganization + W1 dual-layer repin & folio-assistant-sci publish active.

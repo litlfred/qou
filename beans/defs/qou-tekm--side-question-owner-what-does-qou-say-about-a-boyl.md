@@ -2,14 +2,14 @@
 # qou-tekm
 $schema: bean/1.0.0
 title: 'SIDE QUESTION (owner): what does QOU say about a Boyle resonance at q_0?'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-decide
     - reorg-2026-10-04
 created_at: 2026-09-01T20:07:53Z
-updated_at: 2026-11-29T10:25:47Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

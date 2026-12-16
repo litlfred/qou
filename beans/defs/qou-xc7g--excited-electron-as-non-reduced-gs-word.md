@@ -2,11 +2,11 @@
 # qou-xc7g
 $schema: bean/1.0.0
 title: 'Excited electron as a non-reduced GS word? Two corpus excitation constructions disagree'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-21T00:00:00Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

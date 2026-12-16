@@ -2,14 +2,14 @@
 # qou-o3qr
 $schema: bean/1.0.0
 title: 'Open conjecture conj:z-eq-n-rho-correction: settle or keep tracked'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - conjecture
     - result-completeness
 created_at: 2026-12-07T23:37:52Z
-updated_at: 2026-12-07T23:37:52Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

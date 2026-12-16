@@ -2,11 +2,11 @@
 # qou-bwwr
 $schema: bean/1.0.0
 title: 'Research: heat-kernel time as RG time — sign of the colour one-loop coefficient'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-22T16:16:14Z
-updated_at: 2026-12-16T17:22:12Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 
@@ -34,3 +34,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Research: heat-kernel time as RG time — sign of the colour one-loop coefficient. Status todo; last recorded section before today: "2026-11-29 — claim released (owner card: reset claims quiet > 3 h)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T21:23:12Z)**: Merged in `litlfred/qou#15266` (`origin/main @ 8c9c1828398`, owner Q2 Option 1 approval).

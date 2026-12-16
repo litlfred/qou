@@ -2,14 +2,14 @@
 # qou-nxvg
 $schema: bean/1.0.0
 title: 'GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-decide
     - no-fitting
 created_at: 2026-10-11T06:45:00Z
-updated_at: 2026-11-29T10:26:04Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 

@@ -2,14 +2,14 @@
 # qou-qb7u
 $schema: bean/1.0.0
 title: 'Open conjecture conj:vertex-is-exceptional-divisor: settle or keep tracked'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - conjecture
     - result-completeness
 created_at: 2026-12-07T23:37:51Z
-updated_at: 2026-12-07T23:37:51Z
+updated_at: 2026-12-16T21:23:12Z
 parent: qou-8lxd
 ---
 
