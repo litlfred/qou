@@ -590,7 +590,7 @@
    "stage": 4
   },
   "QOU/BraidsAndKnots/recursive_atom_atlas.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/BringsSurface/BlockConeIdempotents.lean": {
    "stage": 4
@@ -2609,7 +2609,7 @@
    "stage": 4
   },
   "QOU/MassTheory/IsospinMirrorInvariance.lean": {
-   "stage": 4
+   "stage": 3
   },
   "QOU/MassTheory/KZHolonomy/HAdicHolonomyCutBridge.lean": {
    "stage": 4
@@ -4302,9 +4302,6 @@
   },
   "QOU/StandardModel/PhotonStoppingDepthThree.lean": {
    "stage": 3
-  },
-  "QOU/StandardModel/PhotonTangent.lean": {
-   "stage": 4
   },
   "QOU/StandardModel/PhotonThreading.lean": {
    "stage": 4
