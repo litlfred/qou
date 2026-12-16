@@ -1047,14 +1047,14 @@ python3 scripts/compute-qa.py --gate accuracy-scorecard
 
 | Upstream Witness / Dataset | SHA-256 (`[:12]`) | Gate Status | Scorecard Sections Fed |
 |---|---:|---|---|
-| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `b03787b97775` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
+| [`computations/master-atlas-80dps.witness.json`](computations/master-atlas-80dps.witness.json) | `547c123d2d8f` | `allPassed: true` | §1, §2, §3.1, §3.3, §3.4 |
 | [`computations/per-observable-100x-status.witness.json`](computations/per-observable-100x-status.witness.json) | `867dacd29de6` | `allPassed: true` | §2, §3.1a, §3.2a (tower E_0), §3.4a |
 | [`computations/alpha-em-schwinger-ladder.witness.json`](computations/alpha-em-schwinger-ladder.witness.json) | `ef70c9e45dd8` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json`](computations/alpha/alpha_em_two_loop_bloch_schwinger_probe.witness.json) | `330199d11609` | `allPassed: true` | §1, §2, §3.3a, §5.1 |
 | [`computations/alpha/alpha-em-seifert-kappa-pairing.witness.json`](computations/alpha/alpha-em-seifert-kappa-pairing.witness.json) | `c2ae68691f97` | `allPassed: true` | §3.3a, §5.1 |
 | [`computations/atom-electron-mass.witness.json`](computations/atom-electron-mass.witness.json) | `172b0396a35a` | `allPassed: true` | §3.3a |
 | [`computations/probes/electroweak-bring-schwinger-bridge.witness.json`](computations/probes/electroweak-bring-schwinger-bridge.witness.json) | `ee5a578acbe9` | `allPassed: true` | §2, §3.4a, §5.1 |
-| [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `5a0e2c58687a` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
+| [`computations/mass-table-comprehensive.witness.json`](computations/mass-table-comprehensive.witness.json) | `ae8c7037ee34` | `allPassed: true` | §2, §3.1b–c, §3.2b, §3.4b, §3.5b, §4 |
 | [`computations/data/ame2020.json`](computations/data/ame2020.json) | `86ac27ae75a2` | Reference dataset (`3558` entries) | §2, §3.1b–c, §3.2a–b, §3.4b, §3.5b |
 | [`computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json`](computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b-4he-tetrahedral-k4-flux-ring.witness.json) | `180acee9e8c9` | `allPassed: true` | §2, §3.2a, §3.5b |
 | [`computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json`](computations/probes/gap2b_mtau_s3_circulant_koide_test/gap2b-mtau-s3-circulant-koide-probe.witness.json) | `d58afa62ef4d` | `allPassed: true` | §2, §3.1a |
