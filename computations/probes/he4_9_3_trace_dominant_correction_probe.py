@@ -61,6 +61,8 @@ import sys as _sys_alpha_home  # noqa: E402
 from pathlib import Path as _Path_alpha_home  # noqa: E402
 _sys_alpha_home.path.insert(0, str(_Path_alpha_home(__file__).resolve().parents[1]))
 import _path_bridge as _bridge_alpha_home  # noqa: E402, F401
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
 from experimental_constants import ALPHA_EM_INV as _ALPHA_EM_INV  # noqa: E402
 
 import sys as _sys  # noqa: E402
@@ -82,7 +84,6 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 sys.path.insert(0, str(HERE.parent.parent / "tools" / "qou-substrate" / "python"))
 
-from _precision import set_compute_dps, fmt  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from experimental_constants import M_E_MEV  # noqa: E402
 from codata_constants import AME_B_HE4_MEV_VALIDATION
@@ -96,7 +97,7 @@ except ImportError:
 
 def main() -> int:
     t0 = time.monotonic()
-    set_compute_dps()
+    set_compute_dps(85)
 
     builder = WitnessBuilder(
         "he4-9-3-trace-dominant-correction-probe",
@@ -137,8 +138,8 @@ def main() -> int:
     entries_sorted = sorted(entries, key=lambda e: -abs(e["contribution"]))
     top = entries_sorted[:8]
 
-    q = q_at()
-    m_e = mp.mpf(str(M_E_MEV))
+    q = q_at(85)
+    m_e = M_E_MEV
     A = 4
     G = mp.catalan
     rho_F_postulated = mp.mpf(2)
@@ -275,10 +276,10 @@ def main() -> int:
     print(verdict)
     print()
 
-    builder.add_data("q_proton", str(q))
-    builder.add_data("m_e_MeV", str(m_e))
+    builder.add_data("q_proton", fmt(q))
+    builder.add_data("m_e_MeV", fmt_datum(m_e, 11))
     builder.add_data("A", A)
-    builder.add_data("B_AME_MeV", str(B_AME))
+    builder.add_data("B_AME_MeV", fmt_datum(B_AME, 9))
     builder.add_data("rho_F_postulated", fmt(rho_F_postulated))
     builder.add_data("rho_F_required", fmt(rho_F_required))
     builder.add_data("gap_rho_F", fmt(gap_rho_F))
@@ -307,7 +308,7 @@ def main() -> int:
         name="trace_dominant_top_8_extracted",
         computed=len(top),
         expected=8,
-        tolerance=mp.mpf(0),
+        tolerance="0",
         source="Top 8 trace-dominant partitions from H_12 cache",
     )
 
