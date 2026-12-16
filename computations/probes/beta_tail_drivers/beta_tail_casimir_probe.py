@@ -1,7 +1,8 @@
 """Part 3: do the Casimir-replacement (R3) per-transition errors move the small-Q tail? Reads PR 13722's witness copy; diagnostic only."""
 import json, sys
 from mpmath import mp, mpf, nstr
-import qou_substrate.precision as _P; setattr(mp, "dps", _P.COMPUTE_DPS)
+import qou_substrate.precision as _P
+_P.set_compute_dps()
 from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 src = sys.argv[1]
 dqn = mpf("0.349879") - mpf("0.78233")

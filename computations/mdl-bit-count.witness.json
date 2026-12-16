@@ -1,131 +1,150 @@
 {
-  "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-06-11T01:19:32.287310+00:00",
-  "commitSha": "7b5c8b684ace95694e0d90e847608ca5fef41df6",
-  "assertions": [],
-  "allPassed": true,
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T07:30:47.853863+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "durationMs": 0,
   "computation": "mdl-bit-count",
   "scriptFile": "mdl_bit_count.py",
-  "scriptHash": "529700a00e27",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "9a716cd5cc52",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "mpmath": "1.4.1"
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/mdl_bit_count.py"
+    ],
+    "reproduce": "python3 -u computations/mdl_bit_count.py"
   },
   "description": "EXPLORATORY v1-partial MDL accounting: information credit over the non-anchor rows of the 100x dashboard against the pre-committed 4-decade prior (mdl-accounting.json), charged against calibration precisions + counted structural choices.  C is an UPPER bound until L_framework_core is counted.  MDL credit is distinct from the L2 100x targets: a 210-ppb match still compresses.",
   "exploratory": true,
   "accounting_file": "mdl-accounting.json",
   "data": {
-    "prior_rel": 10000.0,
+    "prior_rel": 10000,
     "observables": [
       {
         "obs": "m_p",
         "role": "CAL-2 numerical anchor",
-        "err_ppb": "0.0004037",
+        "err_ppb": "0.002852",
         "sigma_exp_ppb": "0.3091",
         "credited": false,
-        "bits": 0.0
+        "bits": "0.0"
       },
       {
         "obs": "m_mu",
         "role": "validation",
-        "err_ppb": "209.8",
+        "err_ppb": "211.2",
         "sigma_exp_ppb": "21.77",
         "credited": true,
-        "bits": 35.47
+        "bits": "35.4625992090646194325313700221778529946445935689698794369980"
       },
       {
         "obs": "Q_beta",
-        "role": "CAL-3 anchor",
-        "err_ppb": "1279.",
-        "sigma_exp_ppb": "779.7",
+        "role": "conditional on C2-C3; C1 = N33 sector-mass difference (theorem) (QOU.QBeta.DecayConjectures; CAL-2 proxy)",
+        "err_ppb": "5.528e+8",
+        "sigma_exp_ppb": "485.7",
         "credited": false,
-        "bits": 0.0
+        "bits": "0.0"
       },
       {
         "obs": "m_n",
         "role": "validation",
-        "err_ppb": "1.066",
-        "sigma_exp_ppb": "0.5747",
+        "err_ppb": "4.603e+5",
+        "sigma_exp_ppb": "0.5109",
         "credited": true,
-        "bits": 43.09
+        "bits": "24.3728503165370994884963336859291108418838321104148798122261"
       },
       {
         "obs": "Delta_pn",
         "role": "validation (derived)",
-        "err_ppb": "773.9",
-        "sigma_exp_ppb": "473.9",
+        "err_ppb": "3.344e+8",
+        "sigma_exp_ppb": "433.6",
         "credited": true,
-        "bits": 33.59
+        "bits": "14.8680656270180160329696729662824940255219120488533428105437"
+      },
+      {
+        "obs": "alpha_em_inv",
+        "role": "validation (gauge coupling)",
+        "err_ppb": "0.02411",
+        "sigma_exp_ppb": "0.1532",
+        "credited": true,
+        "bits": "45.8915770311602028289584810923262178065084821263902514726783"
       },
       {
         "obs": "m_e",
         "role": "CAL-1 anchor",
         "err_ppb": "0",
-        "sigma_exp_ppb": "0.2935",
+        "sigma_exp_ppb": "0.3131",
         "credited": false,
-        "bits": 0.0
+        "bits": "0.0"
       },
       {
         "obs": "m_K/m_pi",
         "role": "validation (meson ratio)",
-        "err_ppb": "23.44",
+        "err_ppb": "51.43",
         "sigma_exp_ppb": "2.636e+4",
         "credited": true,
-        "bits": 28.5
+        "bits": "28.4990024836402964322716091352563616746099564754850813392362"
       }
     ],
     "L_calibrations": [
       {
         "name": "m_e scale fixing",
-        "bits": 0.0
+        "bits": "0.0"
       },
       {
         "name": "q0 via m_p/m_e proton anchor (2026-05-28 re-pin)",
-        "bits": 47.24
+        "bits": "47.2439589225892790366010524983930361292126564876762281203656"
       },
       {
         "name": "Q_beta / tau_n width (CAL-2 measurement leg)",
-        "bits": 33.58
+        "bits": "33.5777349197860998325932815556681708679897259068114489146629"
       },
       {
         "name": "m_pi via tau_pi (CAL-3)",
-        "bits": 31.96
+        "bits": "31.9562465430398296451197747804354754257533309155779056721466"
       }
     ],
     "L_structural_choices": [
       {
         "name": "muon knot assignment K = 4_1",
-        "bits": 5.17,
+        "bits": "5.16992500144231236290747788789563301751962881538496212091151",
         "counted": true,
         "status": "PLACEHOLDER count"
       },
       {
         "name": "c_3 wire/unwire decision history (Q_beta chain)",
-        "bits": 2.81,
+        "bits": "2.80735492205760410744196931723183080864102662596614078367729",
         "counted": true,
         "status": "counted"
       },
       {
         "name": "Delta_lambda closure-ansatz survivor pre-charge",
-        "bits": 2.81,
+        "bits": "2.80735492205760410744196931723183080864102662596614078367729",
         "counted": false,
         "status": "pending"
       }
     ],
-    "I_total_bits": 140.65,
-    "L_cal_bits": 112.78,
-    "L_choice_bits_counted": 7.98,
-    "C_upper_bound": 1.165,
-    "prior_sensitivity_bits_per_decade": 13.3,
+    "I_total_bits": "149.094094667420234215227466901972037343168776330113434871682",
+    "L_cal_bits": "112.777940385415208514314108834496682422955713310065582707175",
+    "L_choice_bits_counted": "7.97727992349991647034944720512746382616065544135110290458880",
+    "C_upper_bound": "1.23468032509078122894980235908661861841142159206054336091898",
+    "prior_sensitivity_bits_per_decade": "16.6096404744368117393515971474469508793241569651229030602738",
     "koide_reference": "C ≈ 1 for a lone elegant relation"
   }
 }

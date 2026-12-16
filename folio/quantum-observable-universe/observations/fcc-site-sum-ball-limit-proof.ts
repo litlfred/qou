@@ -5,5 +5,5 @@ export default proof({
   of: "prop:fcc-site-sum-ball-limit",
   title: "Proof that the FCC site sum has the uniform-ball limit",
   uses: ["prop:fcc-site-sum-ball-limit"],
-  lean: { ref: "qou:QOU.Nuclear.FccBallCoulombLimit.FccBallSiteSumBound.bound_seq" },
+  lean: { ref: "qou:QOU.Nuclear.FccBallCoulombLimit.SiteSum.fccBall_siteSum_bound" },
 });

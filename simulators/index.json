@@ -376,6 +376,35 @@
       ]
     },
     {
+      "ref": "sim:gs-graph-moves",
+      "title": "Gröbner–Shirshov steps as graph moves",
+      "page": "simulators/gs_graph_moves.html",
+      "block": "folio/quantum-observable-universe/braids-and-knots/gs-graph-moves-sim.ts",
+      "uses": [
+        "rem:glossary-groebner-shirshov-basis",
+        "def:hecke-normal-form"
+      ],
+      "views": [
+        {
+          "name": "default",
+          "title": "The five rules as graph pieces, the flag graph of F_2^3, and s2 s2 s0 s1 s2 reduced in H_4",
+          "params": {
+            "word": "2 2 0 1 2"
+          }
+        }
+      ],
+      "url": "simulators/gs_graph_moves.html?word=2+2+0+1+2",
+      "contract": true,
+      "figure": "#fig",
+      "capture": null,
+      "empiricalInputs": false,
+      "engine": "JavaScript in the page",
+      "fetches": [],
+      "mirrors": [
+        "computations/figures/gs_graph_moves/gs_graph_moves.py"
+      ]
+    },
+    {
       "ref": "sim:jet-tower",
       "title": "Jet tower of the $q$-exponential",
       "page": "simulators/jet_tower.html",
@@ -417,7 +446,7 @@
       "views": [
         {
           "name": "default",
-          "title": "Light atom knot diagrams (H, He, Li, Be)",
+          "title": "Light atom word diagrams (H, He, Li, Be)",
           "params": {
             "display": "all"
           }

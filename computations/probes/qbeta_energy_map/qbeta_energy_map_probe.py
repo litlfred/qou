@@ -8,6 +8,13 @@ in the last section, as a comparison, and nothing is selected by it.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -127,6 +134,6 @@ for k, val in rows.items():
 OUT["ok"] = not FAILED
 from q0_stamp import stamp_q0_anchor  # noqa: E402
 stamp_q0_anchor(OUT, __file__)
-(_HERE / "qbeta-energy-map.witness.json").write_text(json.dumps(OUT, indent=2, ensure_ascii=False) + "\n")
+atomic_write_json(_HERE / "qbeta-energy-map.witness.json", OUT, indent=2, ensure_ascii=False)
 print(f"{len(OUT['checks']) - len(FAILED)}/{len(OUT['checks'])} checks passed")
 sys.exit(1 if FAILED else 0)

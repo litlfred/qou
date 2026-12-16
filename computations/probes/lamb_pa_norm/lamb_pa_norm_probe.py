@@ -60,4 +60,7 @@ out["hbar_q0"] = mp.nstr(1 - 1/q0, 20)
 out["P3_failed_as_predicted"] = bool(abs(kv**2 - 1) > mp.mpf('0.01'))
 for k_, v in out.items():
     print(f"{k_}: {v}")
+from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+             "q0AnchorReason": "evaluates kappa at q0 = Q_50_DIGIT_STR (proton pin)"})
 atomic_write_json(Path(__file__).with_name("lamb-pa-norm.witness.json"), out)

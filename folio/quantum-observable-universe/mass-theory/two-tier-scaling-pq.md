@@ -1,6 +1,6 @@
 *The map from a braid word to a physical mass passes through two logically separate scaling factors. Topological constants are separated (intrinsic to the Hecke trace) from dimensional constants (set by the choice of physical anchor).*
 
-## Tier 1: topological scaling — quantum dimension $[N]_q$
+**Tier 1: topological scaling — quantum dimension $[N]_q$**
 
 Before the Markov trace
 ([categorical mass as Markov trace](#prop:categorical-mass-markov))
@@ -26,7 +26,7 @@ this normalisation the polynomial would grow with every additional
 trivial component, and Reidemeister-I invariance would fail
 ([Reidemeister mass invariance](#conj:reidemeister-mass-invariance)).
 
-## Tier 2: physical scaling — base mass $m_0$
+**Tier 2: physical scaling — base mass $m_0$**
 
 Evaluating the normalised $P_K(q)$ at the aether parameter
 $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) produces a dimensionless real number; converting
@@ -56,7 +56,7 @@ equivalent predictions for dimensionless ratios such as
 $m_\mu/m_e$ and $m_n - m_p$, but require independent calibration of
 the leptonic sector to match observed masses.
 
-## Significance of the separation
+**Significance of the separation**
 
 The two tiers commute with disjoint operations:
 
@@ -76,7 +76,7 @@ same separation: $\rho_q = 1/\hbar_q^2$ is Tier-1 (topological,
 aether-only), while the conversion of $\mathfrak{m}$ to MeV is
 Tier-2 (physical, set by $m_e$).
 
-## Summary
+**Summary**
 
 The aether-bound polynomial $P_K(q)$ is a dimensionless
 topological multiplier; its Markov normalisation by $[N]_q$ is fixed

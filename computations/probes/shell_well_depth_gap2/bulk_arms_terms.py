@@ -16,6 +16,7 @@ are diagnostics of the residual against AME2020 and feed nothing back.
 Usage: bulk_arms.py C0|B0|B1|B2|B12|M0|M2|JL|JM|O1|O2|O3|MO1   (C0 = production ball Coulomb, for the G4/G5 diagnostics)
 """
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from pathlib import Path
 
@@ -41,6 +42,9 @@ JR = {"JL": _JT["result"]["J_over_b"]["4,4"], "JM": _JM["result"]["J_over_J11_eq
 NEFF = {f"O{u['j']}": u["n_eff_full"] for u in _OT["uniform"]}.get("O1" if arm == "MO1" else arm)
 
 import mpmath as mp  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+
+set_compute_dps()  # before any module-level mpf (import-time dps ratchet)
 import sitesum as S  # noqa: E402
 
 _SS = S.SiteSum(340)
@@ -133,4 +137,4 @@ H = g["_H"]
 out = {"arm": arm,
        "B_model_MeV_by_Z_N": {f"{z},{n}": float(b) for (z, n), b in sorted(H["bmap"].items())},
        "shell_def_pair_by_Z_N": {f"{z},{n}": [float(x) for x in v] for (z, n), v in sorted(H["shd"].items())}}
-(Path("/tmp/bulk") / f"arm-{arm}-terms.json").write_text(json.dumps(out, indent=1) + "\n")
+(Path("/tmp/bulk") / f"arm-{arm}-terms.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

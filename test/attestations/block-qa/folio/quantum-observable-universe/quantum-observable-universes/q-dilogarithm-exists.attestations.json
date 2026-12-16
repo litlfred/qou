@@ -244,6 +244,24 @@
         "reviewed_at": "2026-12-08T00:42:03.859Z",
         "reviewed_sha": "bafe5a6303bbbad1885238259c71cb04603a87e8",
         "notes": "QDilogarithm.exists_of_addZeroClass proves Nonempty (QDilogarithm H) for AddZeroClass H by the all-zero record; the statement honestly claims only inhabitation (Class A2 disclosed: not the shuffle construction), the pentagon in the proof matches the Lean field, and the proof explains why the zero is needed."
+      },
+      {
+        "field_hash": {
+          "md": "84b97997235e",
+          "ts": "9ee6a699fe49",
+          "lean": "8022d2b0b9a9"
+        },
+        "result": "pass",
+        "notes": "The .md states only inhabitation of QDilogarithm H over a carrier with a zero; exists_of_addZeroClass proves exactly Nonempty (QDilogarithm H) for AddZeroClass H, and the narrative's all-zero record with 0+0=(0+0)+0 matches nonempty_of_addZeroClass. The new sentence (the structure places no condition on log_q, in particular not E_q(log_q)=exp_q) is true of the structure in QOU/Core/QAnalysis.lean.",
+        "reviewed_at": "2026-12-15T12:00:00.000Z",
+        "reviewed_sha": "f65c351b5ed61588c56de09fbf34fde6523cc8b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qlog-definition-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -1109,6 +1127,26 @@
         "reviewed_sha": "b61b8161f6e60cc822c15c1ea7ad31197a6d8aa1",
         "evidence": "Full read: single-sentence proposition. No trap construction of any of the ten kinds is possible at this length. Statement cross-checked against def:q-dilogarithm, which defines Li_2^q as the unique level-2 primitive normalised by the pentagon relation -- consistent.",
         "notes": "No trap. Note, not fixed: the .ts title says 'Existence' while the statement claims existence AND uniqueness."
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "84b97997235e",
+          "ts": "9ee6a699fe49",
+          "lean": "8022d2b0b9a9"
+        },
+        "result": "pass",
+        "notes": "Compiles, axiom propext only, no sorry. Non-vacuous for what it claims: an explicit witness of the stated inhabitation. Caveat recorded honestly: the witness is the zero record, so nothing about the shuffle-recursion Li_2^q is established, and the prose says so.",
+        "reviewed_at": "2026-12-15T12:00:00.000Z",
+        "reviewed_sha": "f65c351b5ed61588c56de09fbf34fde6523cc8b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qlog-definition-independent-review-2026-12-15",
+          "agent_skill": "local/proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
       }
     ]
   }

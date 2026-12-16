@@ -1,5 +1,12 @@
 """Pre-registered 7d4bfaa6d9d. Part C: joint (T3, Q) spectrum and reading B (B = 3t, imported
 Gell-Mann--Nishijima). Part M: operator charge Q^2*hol on the section-35 muon map. mpmath 60 dps."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, mpmath as mp
 from qou_substrate import constants as C
 mp.mp.dps = 60
@@ -83,5 +90,5 @@ for k in (2, 3, 4, 6, 8):
     out["M3"][f"q=1+1e-{k}"] = M3(1 + mp.mpf(10)**-k)
 out["comparison_after"] = {"CODATA_mn_minus_mp_MeV": "1.29333",
     "lattice_split_BMW2015_MeV": {"quark_mass": "+2.52", "QED": "-1.00"}}
-s_ = json.dumps(out, indent=1); print(s_)
+s_ = json.dumps(out, indent=1, default=_mpf_strict_json_default); print(s_)
 open(__file__.replace('.py', '.out.json'), 'w').write(s_ + "\n")

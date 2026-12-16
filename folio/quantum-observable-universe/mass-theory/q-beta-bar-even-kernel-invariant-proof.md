@@ -1,4 +1,4 @@
-**Proof.** The three items turn on one contrast. The symmetric quantum integers and $h^2$ are bar-even (the bar involution sends $h$ to $-h$), so any expression built from them is bar-even. The aether variable uses $\hbar_q = 1 - q^{-1}$ instead, which is not symmetric: the bar involution multiplies it by $-q$, and that factor survives in every power.
+The three items turn on one contrast. The symmetric quantum integers and $h^2$ are bar-even (the bar involution sends $h$ to $-h$), so any expression built from them is bar-even. The aether variable uses $\hbar_q = 1 - q^{-1}$ instead, which is not symmetric: the bar involution multiplies it by $-q$, and that factor survives in every power.
 
 *Item 1.* The symmetric quantum integer $[2]_q = q + q^{-1}$ and $h^2 = (q - q^{-1})^2$ are invariant under $q \mapsto q^{-1}$, hence so is $H(q)$.
 

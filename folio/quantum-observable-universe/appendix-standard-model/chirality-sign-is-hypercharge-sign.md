@@ -1,4 +1,4 @@
-**Proposition.** On five strands with charge $Q(\alpha) = T_3 + \alpha Y_0$,
+On five strands with charge $Q(\alpha) = T_3 + \alpha Y_0$,
 $Y_0 = (-2,-2,-2,3,3)$:
 
 1. $Q(-\alpha)_S = -Q(\alpha)_{s(S)}$, where $s$ swaps the two isospin strands; hence the

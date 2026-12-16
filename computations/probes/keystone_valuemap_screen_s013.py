@@ -45,18 +45,18 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 import mpmath as mp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 ETA = mp.log(Q0)
 P = 30
 
@@ -75,50 +75,69 @@ CLASSES = [
 
 
 def run():
-    rows = []
+    raw_rows = []
     for nm, e, dq, hlabel, hval in CLASSES:
-        rows.append({
-            "class": nm, "e8_exponent": e, "d_q": float(dq),
-            "hecke_form": hlabel, "hecke_val": float(hval),
-            "cand_qint_e": float(qi(e)),                        # C1 [e]_q
-            "cand_sin_kernel": float(mp.sin(mp.pi * e / P)),    # C2 sin(pi e/30)
-            "cand_sinh_eta_e": float(mp.sinh(ETA * e)),         # C3 sinh(eta e)
+        raw_rows.append({
+            "class": nm, "e8_exponent": e, "d_q": dq,
+            "hecke_form": hlabel, "hecke_val": hval,
+            "cand_qint_e": qi(e),                        # C1 [e]_q
+            "cand_sin_kernel": mp.sin(mp.pi * e / P),    # C2 sin(pi e/30)
+            "cand_sinh_eta_e": mp.sinh(ETA * e),         # C3 sinh(eta e)
             "is_single_qinteger": hlabel.count("[") == 1,
         })
     # normalized ratios to the vacuum (first) class
-    d0 = rows[0]["d_q"]
     for key, cand in (("ratio_d_q", "d_q"), ("ratio_qint", "cand_qint_e"),
                       ("ratio_sin", "cand_sin_kernel"), ("ratio_sinh", "cand_sinh_eta_e")):
-        base = rows[0][cand]
-        for r in rows:
+        base = raw_rows[0][cand]
+        for r in raw_rows:
             r[key] = r[cand] / base
     # refutation: a candidate matches iff its ratio-vector equals the d_q ratio-vector
     def refuted(rkey):
-        return not all(abs(r[rkey] - r["ratio_d_q"]) < 1e-6 for r in rows)
+        return not all(abs(r[rkey] - r["ratio_d_q"]) < mp.mpf("1e-6") for r in raw_rows)
+    qint_ref = refuted("ratio_qint")
+    sin_ref = refuted("ratio_sin")
+    sinh_ref = refuted("ratio_sinh")
+    rows = []
+    for r in raw_rows:
+        rows.append({
+            "class": r["class"],
+            "e8_exponent": r["e8_exponent"],
+            "d_q": fmt(r["d_q"]),
+            "hecke_form": r["hecke_form"],
+            "hecke_val": fmt(r["hecke_val"]),
+            "cand_qint_e": fmt(r["cand_qint_e"]),
+            "cand_sin_kernel": fmt(r["cand_sin_kernel"]),
+            "cand_sinh_eta_e": fmt(r["cand_sinh_eta_e"]),
+            "is_single_qinteger": r["is_single_qinteger"],
+            "ratio_d_q": fmt(r["ratio_d_q"]),
+            "ratio_qint": fmt(r["ratio_qint"]),
+            "ratio_sin": fmt(r["ratio_sin"]),
+            "ratio_sinh": fmt(r["ratio_sinh"]),
+        })
     return {
-        "q0": float(Q0), "eta": float(ETA),
+        "q0": fmt(Q0), "eta": fmt(ETA),
         "rows": rows,
-        "qint_refuted": refuted("ratio_qint"),
-        "sin_kernel_refuted": refuted("ratio_sin"),
-        "sinh_refuted": refuted("ratio_sinh"),
+        "qint_refuted": qint_ref,
+        "sin_kernel_refuted": sin_ref,
+        "sinh_refuted": sinh_ref,
         "single_qinteger_count": sum(1 for r in rows if r["is_single_qinteger"]),
     }
 
 
 def report(res):
     print("# s013 value-map screen — colored Σ(2,3,5) amplitude → bwS0 = d_q/D?\n")
-    print(f"q₀ = {res['q0']:.10f}   η = log q₀ = {res['eta']:.6f}   P = {P}\n")
+    print(f"q₀ = {mp.nstr(mp.mpf(res['q0']), 11)}   η = log q₀ = {mp.nstr(mp.mpf(res['eta']), 6)}   P = {P}\n")
     print("| class | E₈ e | d_q | Hecke form | [e]_q (C1) | sin(πe/30) (C2) | sinh(ηe) (C3) |")
     print("|---|--:|--:|---|--:|--:|--:|")
     for r in res["rows"]:
-        print(f"| {r['class']} | {r['e8_exponent']} | {r['d_q']:.4f} | {r['hecke_form']} "
-              f"| {r['cand_qint_e']:.4f} | {r['cand_sin_kernel']:.4f} | {r['cand_sinh_eta_e']:.4f} |")
+        print(f"| {r['class']} | {r['e8_exponent']} | {mp.nstr(mp.mpf(r['d_q']), 5)} | {r['hecke_form']} "
+              f"| {mp.nstr(mp.mpf(r['cand_qint_e']), 5)} | {mp.nstr(mp.mpf(r['cand_sin_kernel']), 4)} | {mp.nstr(mp.mpf(r['cand_sinh_eta_e']), 4)} |")
     print("\nNormalized to the vacuum class (ratios to the smallest):")
     print("| class | d_q ratio | [e]_q ratio | sin ratio | sinh ratio |")
     print("|---|--:|--:|--:|--:|")
     for r in res["rows"]:
-        print(f"| {r['class']} | {r['ratio_d_q']:.3f} | {r['ratio_qint']:.3f} "
-              f"| {r['ratio_sin']:.3f} | {r['ratio_sinh']:.3f} |")
+        print(f"| {r['class']} | {mp.nstr(mp.mpf(r['ratio_d_q']), 4)} | {mp.nstr(mp.mpf(r['ratio_qint']), 4)} "
+              f"| {mp.nstr(mp.mpf(r['ratio_sin']), 4)} | {mp.nstr(mp.mpf(r['ratio_sinh']), 4)} |")
 
     print("\n## Screen result\n")
     print(f"- **C1 [e]_q (exponent quantum dimension): REFUTED** ({res['qint_refuted']}).")

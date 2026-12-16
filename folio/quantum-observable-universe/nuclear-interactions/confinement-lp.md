@@ -1,6 +1,6 @@
 Recast the confinement operator selection as a linear program over the NF basis of $H_3(q)$. This connects the categorical minimum-action principle to linear programming, and it shows what the program alone can and cannot select.
 
-## Primal program (operator selection)
+**Primal program (operator selection)**
 
 *Let $q > 1$, let $z > 0$ be the Markov parameter, and let $b_1 = \gamma = 1, b_2 = \sigma_0, b_3 = \sigma_1, b_4 = L_+, b_5 = L_-, b_6 = e^-$ be the NF basis of $H_3(q)$. For quark types $(f_1, f_2, f_3)$ the confinement program for $\Phi = \sum_{i=1}^{6} x_i b_i$ is:*
 
@@ -31,7 +31,7 @@ $$
 
 The objective $\sum t_i x_i = \mathrm{tr}_M(\Phi)$ is the categorical action. The Frobenius positivity constraint $Gx \geq 0$ ensures that $\Phi$ pairs non-negatively with all basis elements.
 
-## What the program decides
+**What the program decides**
 
 *With the data above:*
 

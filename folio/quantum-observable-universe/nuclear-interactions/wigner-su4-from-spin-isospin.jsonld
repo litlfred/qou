@@ -12,8 +12,9 @@
   ],
   "label": "conj:wigner-su4-from-spin-isospin",
   "kind": "conjecture",
-  "title": "Wigner $\\mathrm{SU}(4) = \\mathrm{SU}(2)_S \\times \\mathrm{SU}(2)_I$ as the categorical source for nuclear-shell binding",
+  "title": "Wigner $\\mathrm{SU}(4) \\supset \\mathrm{SU}(2)_S \\times \\mathrm{SU}(2)_I / \\pm 1$ and the magic $A\\cdot 8G$ closure",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-wigner-spin-isospin-singlet",
     "papers/quantum-observable-universe/blocks/conj-isospin-from-canonical-bowtie",
     "papers/quantum-observable-universe/blocks/conj-spin-from-so3-fiber"
   ],

@@ -48,7 +48,6 @@ open Finset
 field. -/
 theorem schur_end_finrank_one {k G : Type u} [Field k] [IsAlgClosed k] [Monoid G] (V : FDRep k G)
     [CategoryTheory.Simple V] : Module.finrank k (V ⟶ V) = 1 := by
-  classical
   rw [FDRep.finrank_hom_simple_simple]
   simp only [if_pos (⟨CategoryTheory.Iso.refl V⟩ : Nonempty (V ≅ V))]
 

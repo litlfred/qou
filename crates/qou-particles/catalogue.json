@@ -581,11 +581,11 @@
    "kind": "nucleus"
   },
   {
-   "label": "def:isotope-knot",
+   "label": "def:isotope-word",
    "kind": "nucleus"
   },
   {
-   "label": "def:atom-knot",
+   "label": "def:atom-word",
    "kind": "atom"
   },
   {

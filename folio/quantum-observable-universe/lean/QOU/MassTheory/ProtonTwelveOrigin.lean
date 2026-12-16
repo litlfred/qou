@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 QOU contributors. All rights reserved.
 -/
+import Mathlib.LinearAlgebra.Trace
 import Mathlib.Tactic
 import QOU.Core.QStep
 
@@ -168,10 +169,11 @@ theorem reebSlot_not_constant : ¬ ∃ c : K, ∀ q : K, reebSlot q = c := by
 
 omit [CharZero K] in
 /-- A scalar Reeb square has trace `c·n` on an `n`-dimensional space. -/
-theorem trace_scalar_square {n : ℕ} (R : Matrix (Fin n) (Fin n) K) (c : K)
-    (hR : R * R = c • (1 : Matrix (Fin n) (Fin n) K)) :
-    Matrix.trace (R * R) = c * n := by
-  rw [hR, Matrix.trace_smul, Matrix.trace_one, Fintype.card_fin, smul_eq_mul]
+theorem trace_scalar_square {n : ℕ} (R : Module.End K (Fin n → K)) (c : K)
+    (hR : R * R = c • (1 : Module.End K (Fin n → K))) :
+    LinearMap.trace K (Fin n → K) (R * R) = c * n := by
+  rw [hR, map_smul, Module.End.one_eq_id, LinearMap.trace_id, Module.finrank_fin_fun,
+    smul_eq_mul]
 
 /-- **On the 3-dimensional proton weight space, `−12` forces Reeb weight `±2`.** -/
 theorem weight_space_weight_eq_two (k : ℤ) :

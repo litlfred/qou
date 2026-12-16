@@ -1,4 +1,4 @@
-**Conjecture.** The deuteron binding is the bar-even part of the rotational tier with the counit skein carried through the whole channel word $\sigma^3$:
+The deuteron binding is the bar-even part of the rotational tier with the counit skein carried through the whole channel word $\sigma^3$:
 
 $$
 B_d \;=\; \frac{m_e}{3}\,[3]_q[4]_q\;\nabla_{3_1}(q - q^{-1}) \;=\; \frac{m_e}{3}\,[3]_q[4]_q\,\bigl(q^2 - 1 + q^{-2}\bigr).

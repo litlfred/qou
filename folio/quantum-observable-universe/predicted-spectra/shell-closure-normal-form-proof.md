@@ -1,6 +1,6 @@
 The idea is that the statement needs nothing about nuclei. Any element of $H_A(q)$, however it was produced, reduces to a unique normal form once a complete Gröbner--Shirshov basis is available, and the normal-form words index a basis of the algebra. The sequential build only supplies the element to be reduced. The one external input is that the relations listed below form a complete Gröbner--Shirshov basis of $H_A(q)$ whose normal words number $A!$; this is \cite{kangleeleeoh2002}, §4, Prop. 4.3.
 
-## Construction
+**Construction**
 
 The nucleus is built one nucleon at a time by alternating proton--neutron Hopf linking:
 
@@ -11,7 +11,7 @@ The nucleus is built one nucleon at a time by alternating proton--neutron Hopf l
 
 The step is repeated until $A = p + n$ nucleons are linked.
 
-## The raw normal form
+**The raw normal form**
 
 The argument is by induction on $A$.
 
@@ -33,6 +33,6 @@ So $\mathcal{N}(A+1)$ is in normal form, and the induction closes. The inductive
 
 **The bound $A!$.** The composition--diamond lemma says more than uniqueness: the words that avoid every leading word of $G$ form a linear basis of $H_A(q)$. For the Hecke algebra the normal words are the standard monomials $T_{1,j_1}\cdots T_{A-1,j_{A-1}}$ of \cite{kangleeleeoh2002}, §4, in bijection with the permutations of $S_A$, so there are $A!$ of them. Any element in normal form is a combination of distinct basis words, so $\mathcal{N}(p, n)$ has at most $A!$ terms. This gives a finite representation for every nucleus.
 
-## Relation to the optimal normal form
+**Relation to the optimal normal form**
 
 The raw normal form can have up to $A!$ terms. The refinement that quotients by the adjacency and chain-collapse ideals and leaves exactly $A$ terms in the valley of stability is treated separately. $\square$

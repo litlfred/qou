@@ -23,7 +23,7 @@ of the deuteron binding magnitude is fixed by three exact identities:*
    *the bond magnitude sits exactly at the marginal-stability point
    $\det(1 + g\,M) = 0$.*
 
-## Rigidity of the integer $5$
+**Rigidity of the integer $5$**
 
 The bond slope $z = 1/[2]_v$ is fixed by the quantum dimension of the
 spin-$\tfrac12$ channel, not a modeling parameter. It is not the Markov
@@ -36,7 +36,7 @@ identity it equals $2 + [3]_v$, whose classical value is $5$. So the "5" in
 the near-match law $B(^2\mathrm{H}) \approx 5g\,E_{\text{unit}}$ is a
 counting datum — a total quantum dimension — not an adjustable integer.
 
-## The exchange rate is a linking rate
+**The exchange rate is a linking rate**
 
 The rate $g = z/\sqrt{1+z^2}$ is the linking number per unit arc length,
 in exchange-cycle units, of a slope-$z$ geodesic pair on the shared torus

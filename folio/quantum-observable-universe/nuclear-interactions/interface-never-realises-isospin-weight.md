@@ -15,7 +15,7 @@ Stated this way the result is the sharpest form of the obstruction: it is not th
 interface reproduces an isospin weight badly, it is that the interface never reproduces
 one at all.
 
-## Two mechanisms, disjoint ranges
+**Two mechanisms, disjoint ranges**
 
 The isospin mechanism selects the bound channel and the interface mechanism produces
 the binding number, and it has never been shown that they are the same object. The
@@ -25,7 +25,7 @@ $\mu_+$; and the interval separates the points without containing either. Using 
 $T = 0$ projector *as* the interface element is therefore not an unmotivated choice; it
 is an unavailable one.
 
-## What a repair would have to change
+**What a repair would have to change**
 
 The obstruction was first posed as a dimension count: the bond family
 $\mathrm{span}\{1, \sigma_2\}$ reaches only a $2$-plane of the four-dimensional

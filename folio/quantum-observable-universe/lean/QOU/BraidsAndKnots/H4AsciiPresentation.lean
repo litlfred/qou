@@ -89,20 +89,22 @@ every `n` — before any rank computation. -/
 
 /-- The identity basis vector of the ASCII normal-form module, written as a
 `Matrix.vecCons` literal so that `mulσ` indexing reduces by the standard
-`cons_val` simp set. -/
-def e0 (R : Type u) [CommRing R] : Fin 24 → R :=
+`cons_val` simp set. Named `asciiE0` because `QOU.Machinery.H4.e0` is also declared in
+`QOU.MassTheory.MTower.HeckeH4Model`, and one fully-qualified name in two modules keeps them
+from being imported together. -/
+def asciiE0 (R : Type u) [CommRing R] : Fin 24 → R :=
   ![1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
 
 /-- `σ₀σ₁` sends the identity basis vector to basis position 8. -/
-theorem mulσ01_e0_apply_eight : mulσ0 h (mulσ1 h (e0 R)) 8 = 1 := by
-  simp [mulσ0, mulσ1, e0]
+theorem mulσ01_e0_apply_eight : mulσ0 h (mulσ1 h (asciiE0 R)) 8 = 1 := by
+  simp [mulσ0, mulσ1, asciiE0]
 
 /-- `σ₁σ₀` sends it to position 7 instead, so position 8 is zero. -/
-theorem mulσ10_e0_apply_eight : mulσ1 h (mulσ0 h (e0 R)) 8 = 0 := by
-  simp [mulσ0, mulσ1, e0]
+theorem mulσ10_e0_apply_eight : mulσ1 h (mulσ0 h (asciiE0 R)) 8 = 0 := by
+  simp [mulσ0, mulσ1, asciiE0]
 
 theorem mulσ0_mulσ1_ne [Nontrivial R] :
-    mulσ0 h (mulσ1 h (e0 R)) ≠ mulσ1 h (mulσ0 h (e0 R)) := by
+    mulσ0 h (mulσ1 h (asciiE0 R)) ≠ mulσ1 h (mulσ0 h (asciiE0 R)) := by
   intro hcon
   have h8 := congrFun hcon 8
   rw [mulσ01_e0_apply_eight, mulσ10_e0_apply_eight] at h8

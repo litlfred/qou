@@ -1,3 +1,10 @@
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys, json; sys.path.insert(0,'.')
 from hecke_exact import *
 from sympy import factor, symbols, series, log, sqrt, simplify, lambdify, Rational, cancel
@@ -32,7 +39,7 @@ for name,w in words.items():
     print('  min level char at q0:',mn)
     print('  zero-at-q1 chars:',[(d['m'],d['block'],d['lead_h'],d['at_q0'][:10]) for d in rows if d['at_q1']=='0'])
     res[name]=dict(L2_series=str(Lser),levels=rows,r2=str(factor(r)))
-json.dump(res,open('levels.json','w'),indent=1)
+atomic_write_json('levels.json', res, indent=1, ensure_ascii=True)
 # Tz block certificate in h
 tr,chi=R.evaluate(F+[HALF(2)])
 c=chi[4][2].as_expr()

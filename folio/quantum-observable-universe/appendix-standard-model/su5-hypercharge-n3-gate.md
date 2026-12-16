@@ -55,7 +55,7 @@ gate, and is further from reach than the flavour $\mathrm{SU}(3)$ the framework
 has been unable to construct.  It offers no route around that gate, since it
 presupposes it.
 
-## What the grand-unified organisation contributes anyway
+**What the grand-unified organisation contributes anyway**
 
 One observation survives independently of whether any other level is ever
 reached, and

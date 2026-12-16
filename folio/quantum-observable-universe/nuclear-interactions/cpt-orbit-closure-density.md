@@ -13,15 +13,15 @@ $$
   \;}
 $$
 
-## Elimination of the Boolean flag
+**Elimination of the Boolean flag**
 
 The conjecture replaces the manual Boolean flag with the structural predicate $\mathrm{CPTSat}$, derived from the Type-B fold. CPT enforcement is now structural rather than post-hoc. The semantic equivalence holds for finite $\Lambda$.
 
-## Example: $n = 3$ Wedderburn
+**Example: $n = 3$ Wedderburn**
 
 For the blocks of $H_3(q)$, the Boolean flag is recovered as the orbit-closure check in every case.
 
-## Correctness of the fold involution
+**Correctness of the fold involution**
 
 The Type-B Cartan datum is obtained by folding. The KLR canonical basis is bar-invariant. The bar involution matches the chirality-reversal. Thus, $\sigma$ is the intrinsic fold.
 

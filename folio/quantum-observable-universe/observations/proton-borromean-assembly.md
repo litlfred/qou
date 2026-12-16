@@ -1,4 +1,4 @@
-**Conjecture.** The proton mass is the multiplicity $\dim V_{(2,1)} = 2$ times the muon-dressed Borromean term minus the per-constituent electron binding $|\mathfrak{S}_3| = 6$: $m_p = 2\,(m_\mu F_{\mathrm{Bor}} - 6\, m_e)$.
+The proton mass is the multiplicity $\dim V_{(2,1)} = 2$ times the muon-dressed Borromean term minus the per-constituent electron binding $|\mathfrak{S}_3| = 6$: $m_p = 2\,(m_\mu F_{\mathrm{Bor}} - 6\, m_e)$.
 
 Under the conjecture the flat identity $m_p = 2 m_\mu F_{\mathrm{Bor}} - 12\, m_e$ is proved, with $12 = 2 \cdot 6$ derived. The linear assembly law and the two integers are the hypothesis.
 

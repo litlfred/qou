@@ -1,0 +1,116 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b1a6e42eda3e",
+          "ts": "b5142e748e8b",
+          "lean": "47485ecefc71",
+          "lean_statement": "f9ef90e81a79"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T17:58:43.157Z",
+        "reviewed_sha": "c8e583f6521a474bc47194e765900f44e4f0d096",
+        "severity": "minor",
+        "evidence": "Narrative faithfully mirrors Tw_eq_lusztig (I checked all 7 weight sums term-by-term against (-1)^b q^{b-ac}; coproducts match DE3/DF3). But the proof concludes 'for every invertible q' while its own divided-power paragraph (and the Lean's two_dE2/six_dE3) only identifies the tables as E^(a) where [a]_q! is not a zero divisor; the root-of-unity specialisation step is unargued in prose and unformalised.",
+        "notes": "Fix: in the divided-powers paragraph add 'Because these entries are Laurent polynomials that equal E^a/[a]_q! over K(q), they are the specialisations of Lusztig's integral-form divided powers at every q != 0; this specialisation step is not formalised.' The 'on V itself' corollary is the sub-module V(x)e2(x)e2, not literally in the Lean; say so or add a Lean lemma."
+      },
+      {
+        "field_hash": {
+          "md": "b1a6e42eda3e",
+          "ts": "b5142e748e8b",
+          "lean": "47485ecefc71",
+          "lean_statement": "f9ef90e81a79"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold-2",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:01:30.798Z",
+        "reviewed_sha": "9f13a710cdbfb9df378ed82f089a337fb874b0f9",
+        "evidence": "Proof now states the Laurent-polynomial tables are the specialisations of Lusztig's integral-form divided powers at every q != 0 and that this step is not formalised; weight split, [a]!-identities (two_dE2 etc.) and Tw_eq_lusztig (q != 0) match the narrative, and the worked T e_0, T e_1 check is correct."
+      },
+      {
+        "field_hash": {
+          "md": "b17bddbaeff7",
+          "ts": "b5142e748e8b",
+          "lean": "cb03d3cd2b54",
+          "lean_statement": "c6dca5c9eaae"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-sm-eightfold-4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:11:23.369Z",
+        "reviewed_sha": "6caf88e587a75fc57665df11f08bc91c2c7d5a07",
+        "evidence": "Tw_eq_lusztig (any CommRing, q*qi=1) verified EXIT 0 and the divided-power claim is honest: [a]!·table=E^a proved, the specialisation from Z[q,q^-1] is standard and flagged as unformalised. Remaining defects: the .ts 2026-12-15 status says 'over any field' and cites DE3_pow_four/DF3_pow_four (actual: any commutative ring, DE_pow_four/DF_pow_four), and the proof says 'over K(q)' where Q(q) or Z[q,q^-1] is meant."
+      },
+      {
+        "field_hash": {
+          "md": "b17bddbaeff7",
+          "ts": "d82ab1459f4e",
+          "lean": "e17c6e5e9eac",
+          "lean_statement": "c6dca5c9eaae"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-narrative-lean-equiv-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:14:40.727Z",
+        "reviewed_sha": "6caf88e587a75fc57665df11f08bc91c2c7d5a07",
+        "severity": "minor",
+        "evidence": "Lean Tw_eq_lusztig (QuantumWeylColourSwapLusztig.lean:313) is non-vacuous (hq : q*qi=1 satisfiable, no sorry, concrete Tw/DE/DF) and matches the statement over any CommRing with unit q; all 64 terms of lusztigWm3..lusztigW3 (L110-188) checked by hand against sum_{a-b+c=-n} (-1)^b q^(b-ac) E^(a)F^(b)E^(c). Narrative proof explains (weights, divided powers, weight-by-weight comparison), not a Lean list. Defects: (1) statement .md:7 asserts the identity for Lusztig's integral-form divided powers at every unit q 'specialised to K', but Lean proves it for the tables dE2/dE3/dF2/dF3, tied to divided powers only via [a]_q!*E^(a)=E^a (two_dE2..six_dF3); the specialisation step is flagged unformalised in -proof.md:5 and Lean L20-24 but not in the statement nor the .ts status note (.ts:16). (2) -proof.md:3 'E^4=F^4=0, so only a,b,c<=3 contribute' is the wrong reason at roots of unity (E^4=0 does not give E^(4)=0); the reason is the weight shift 2a out of [-3,3]; truncation is hard-coded in lusztigT. (3) .md:9 claim on V alone is not formalised (Lean is V^{(x)3} only); checked by hand in -proof.md:7.",
+        "notes": "Fix: add 'the specialisation at roots of unity is standard and not formalised' to .md:7 and the .ts status note; replace the E^4=0 truncation reason in -proof.md:3 by the weight bound."
+      },
+      {
+        "field_hash": {
+          "md": "4a4a30db4dfb",
+          "ts": "92e410eaf5f3",
+          "lean": "e17c6e5e9eac",
+          "lean_statement": "c6dca5c9eaae"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pnle-3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:15:54.348Z",
+        "reviewed_sha": "6caf88e587a75fc57665df11f08bc91c2c7d5a07",
+        "severity": "minor",
+        "evidence": "Lean Tw_eq_lusztig (any CommRing, q*qi=1, non-vacuous: Tw is an independent table, no sorry) matches the statement; all 7 weight sums checked term-by-term against (-1)^b q^{b-ac} (10/12/12/10/6/3/1 terms). Weight argument for a,b,c<=3 and root-of-unity specialisation are correct. Defects: (1) .md:7 scope note omits that truncating Lusztig's sum to a,b,c<=3 is unformalised (lusztigT hard-codes the truncated sums; only DE_pow_four/DF_pow_four, not E^(a)=0 for a>=4 at roots of unity); (2) -proof.md:5 'Because these entries are ... so they lie ...' is ungrammatical and says 'every q != 0' where the statement says 'every unit q'; (3) .md:9 says the V-alone swap is checked in the proof, but -proof.md:7 shows only e_0, e_1, not e_2 -> e_2.",
+        "notes": "Fixes: add the truncation step to the .md:7 not-formalised note; reword -proof.md:5 ('these entries ... lie in the integral form, so ... at every unit q'); add T e_2 = e_2 (weight 0, E e_2 = F e_2 = 0) at -proof.md:7. .ts note accurate."
+      },
+      {
+        "field_hash": {
+          "md": "b3064c0d224b",
+          "ts": "92e410eaf5f3",
+          "lean": "e17c6e5e9eac",
+          "lean_statement": "c6dca5c9eaae"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-narrative-lean-equiv",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T18:16:55.869Z",
+        "reviewed_sha": "6caf88e587a75fc57665df11f08bc91c2c7d5a07",
+        "evidence": "Tw_eq_lusztig (Lean:313) proves Tw q w = lusztigT q qi w for any CommRing, q*qi=1; all 7 weight sums (Lean:110-188) checked term by term against (-1)^b q^(b-ac), a-b+c=-n, a,b,c<=3 — complete and correct. Coproduct DE/DF (51-61) match md/proof. Unformalised steps (integral-form specialisation, a,b,c>=4 weight discard, V-only check) clearly marked in .md:7,9 and proof:3,5. Divided-power checks two_dE2/six_dE3/two_dF2/six_dF3 non-vacuous. Proof explains mechanism; V example (proof:7) verified by hand. .ts status note accurate."
+      }
+    ]
+  },
+  "updated_at": "2026-12-15T18:16:55.869Z"
+}
