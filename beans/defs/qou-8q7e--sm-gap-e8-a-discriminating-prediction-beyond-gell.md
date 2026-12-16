@@ -2,13 +2,13 @@
 # qou-8q7e
 $schema: bean/1.0.0
 title: 'SM gap (E8): a discriminating prediction beyond Gell-Mann-Okubo'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:46Z
-updated_at: 2026-12-16T15:25:39Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-4iop
 ---
 
@@ -30,3 +30,6 @@ PR 14055 §6 G18. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.
+
+
+- Closed via PR #15227 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).

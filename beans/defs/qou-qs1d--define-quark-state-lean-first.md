@@ -2,13 +2,13 @@
 # qou-qs1d
 $schema: bean/1.0.0
 title: Define the quark state as the degree>=1 part of NF(gamma gamma), (2,1)-projected — Lean first
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-12-16T15:25:39Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-qs0e
 ---
 
@@ -67,3 +67,6 @@ recompile; #print axioms is clean on 21 checked theorems.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+
+- Closed via PR #15227 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).

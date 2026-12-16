@@ -2,13 +2,13 @@
 # qou-cm42
 $schema: bean/1.0.0
 title: 'SM gap (named choice N28): derive or justify "coframe soldering of gravity"'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:55Z
-updated_at: 2026-12-13T12:52:43Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-4iop
 ---
 
@@ -33,3 +33,6 @@ Audit docs/audits/2026-12-13-gravity-gaps-graviton-idempotent.md (branch claude/
 
 
 2026-12-13 (fbd5574758): MacDowell-Mansouri checked: moves the solder premise into the Cartan translational part, does not remove it. Keep open.
+
+
+- Closed via PR #15214 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).

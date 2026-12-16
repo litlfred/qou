@@ -2,10 +2,10 @@
 # qou-agc6
 $schema: bean/1.0.0
 title: 'GAP: per-quark flavour split needs a U_q-breaking object with a triple zero at q=1'
-status: in-progress
+status: completed
 type: task
 created_at: 2026-11-21T18:48:13Z
-updated_at: 2026-12-16T15:25:39Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-qs0e
 ---
 
@@ -26,3 +26,6 @@ Look for an object that breaks U_q(sl2), for example a boundary datum on the Bri
 ## 2026-11-22 tracker hygiene (qou-w3yy, owner-approved)
 
 Parent set to `qou-qs0e`: no parent (fell into roadmap Miscellaneous). No change to this bean's scope or status.
+
+
+- Closed via PR #15227 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).

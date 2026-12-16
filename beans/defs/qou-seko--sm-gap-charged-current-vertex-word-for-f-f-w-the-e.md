@@ -2,14 +2,14 @@
 # qou-seko
 $schema: bean/1.0.0
 title: 'SM gap: charged-current vertex word for f f'' W, the exponent 2 and the contact range'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:40Z
-updated_at: 2026-12-16T15:14:18Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-4iop
 blocking:
     - qou-bukc
@@ -33,3 +33,6 @@ PR 14062 §1a. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.
+
+
+- Closed via PR #15220 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).

@@ -2,13 +2,13 @@
 # qou-a43z
 $schema: bean/1.0.0
 title: 'SM gap (row 36): instance or refutation of PhysicsSmCompletenessAgainstQouQuestion'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:47Z
-updated_at: 2026-12-16T15:25:39Z
+updated_at: 2026-12-16T16:28:06Z
 parent: qou-4iop
 ---
 
@@ -26,3 +26,6 @@ Decide the dichotomy. Derived only with compiled, sorry-free Lean and no measure
 
 ## Source
 PR 14055 §4 row 36, §6 G20. Epic qou-4iop, milestone qou-htfv.
+
+
+- Closed via PR #15229 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z).
