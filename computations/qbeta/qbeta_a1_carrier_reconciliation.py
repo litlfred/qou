@@ -65,7 +65,7 @@ from qbeta_symbolic_utils import q, kappa, parity, contents
 # exact S reproduction). The higher-precision canonical form used by the
 # from_scratch/ scripts is sp.Rational(11099785827513808, 10**16); switching to
 # it would perturb S in the ~6th digit and break the exact #2240 match.
-Q0 = sp.Rational(110997858275, 100000000000)            # ≈ 1.10997858275  (= #2240 heat_fmap q_0)
+Q0 = sp.Rational(110997858275, 100000000000)            # exact 11-decimal rational (= #2240 heat_fmap q_0)
 SQRT2 = sp.sqrt(2)
 # −c_3 targets = √2 · Φ₂ at each anchor. Φ₂ values from #2106 PHI2_TARGET
 # (proton) and #2240 heat_fmap a1_p/a1_mu (muon) — prior-probe outputs, reused.
