@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 669,
-  "open": 122,
+  "tactic": 625,
+  "open": 102,
   "constant": 66
  },
  "files": {
@@ -29,20 +29,10 @@
   "lean/BraidKnotOctonion/BarrettWestburySpherical.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/BraidClosure.lean": {
-   "tactic": 9,
-   "open": 17
-  },
   "lean/BraidKnotOctonion/BraidingTrace.lean": {
    "tactic": 2
   },
   "lean/BraidKnotOctonion/BranchingGenericity.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/BringThetaCharacteristicsSymplectic.lean": {
-   "tactic": 2
-  },
-  "lean/BraidKnotOctonion/CentralC2Transport.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/CentralIdempotentInvolution.lean": {
@@ -128,9 +118,6 @@
   "lean/BraidKnotOctonion/NegativePeel.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/OS/Interpret.lean": {
-   "open": 1
-  },
   "lean/BraidKnotOctonion/OcneanuTraceFaithful.lean": {
    "tactic": 3
   },
@@ -148,9 +135,6 @@
   },
   "lean/BraidKnotOctonion/PLStar.lean": {
    "tactic": 1
-  },
-  "lean/BraidKnotOctonion/PlancherelSnDataGeneral.lean": {
-   "tactic": 3
   },
   "lean/BraidKnotOctonion/PolynomialShadowRigidity.lean": {
    "open": 1,
@@ -241,17 +225,11 @@
   "lean/BraidKnotOctonion/SeminormalContentCasimir.lean": {
    "tactic": 1
   },
-  "lean/BraidKnotOctonion/SkewBranchingSum.lean": {
-   "tactic": 3
-  },
   "lean/BraidKnotOctonion/SnWedderburnPartitionBridge.lean": {
    "tactic": 2
   },
   "lean/BraidKnotOctonion/SpechtWedderburnLe12.lean": {
    "tactic": 1
-  },
-  "lean/BraidKnotOctonion/SumSYTEqInvolution.lean": {
-   "tactic": 3
   },
   "lean/BraidKnotOctonion/TensorEmbeddingGL.lean": {
    "tactic": 8
@@ -294,12 +272,6 @@
   },
   "lean/BraidKnotOctonion/WtraceTwistedPositivity.lean": {
    "tactic": 2
-  },
-  "lean/BraidKnotOctonion/YoungLatticeCornerCount.lean": {
-   "tactic": 7
-  },
-  "lean/BraidKnotOctonion/YoungTableauStandard.lean": {
-   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/CasimirBlockScalar.lean": {
    "tactic": 3
@@ -379,9 +351,6 @@
   "lean/HeckeTemperleyLieb/MatRepEquiv.lean": {
    "constant": 2
   },
-  "lean/HeckeTemperleyLieb/Mathas37TranspositionSelectionRule.lean": {
-   "tactic": 3
-  },
   "lean/HeckeTemperleyLieb/OVBaseSeminormalVector.lean": {
    "tactic": 7,
    "open": 2
@@ -390,9 +359,6 @@
    "tactic": 2
   },
   "lean/HeckeTemperleyLieb/OcneanuWeightPositiveWindow.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/PartitionLex.lean": {
    "tactic": 1
   },
   "lean/HeckeTemperleyLieb/PiBlockSeparation.lean": {
@@ -420,12 +386,6 @@
   "lean/HeckeTemperleyLieb/RTL/LoopsAssoc.lean": {
    "open": 1,
    "constant": 4
-  },
-  "lean/HeckeTemperleyLieb/RowStandardTableau.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/SchurElementQFactorialProduct.lean": {
-   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/SeminormalBlockEquality.lean": {
    "tactic": 2
@@ -638,9 +598,6 @@
   "lean/MathlibExt/VoltageTorus.lean": {
    "tactic": 5
   },
-  "lean/MathlibExt/VoltageTorusPeel.lean": {
-   "tactic": 1
-  },
   "lean/MathlibExt/VonStaudtClausen.lean": {
    "tactic": 2
   },
@@ -691,12 +648,6 @@
   "lean/QOU/BringsSurface/GlobalSymmetrizer.lean": {
    "tactic": 1
   },
-  "lean/QOU/BringsSurface/HurwitzBoundAndTriangleGroups.lean": {
-   "tactic": 1
-  },
-  "lean/QOU/BringsSurface/S5MapLeastGenus.lean": {
-   "tactic": 1
-  },
   "lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean": {
    "open": 1
   },
@@ -733,9 +684,6 @@
    "tactic": 3,
    "open": 2
   },
-  "lean/QOU/EightfoldWay/HeckeMarkovWenzlConjectureBridges.lean": {
-   "tactic": 1
-  },
   "lean/QOU/GrobnerShirshov/BlockSplayPBW.lean": {
    "tactic": 1,
    "open": 1
@@ -756,10 +704,6 @@
    "tactic": 1
   },
   "lean/QOU/InformationTheory/CMBFunctor.lean": {
-   "open": 1
-  },
-  "lean/QOU/InformationTheory/GradedGodelCompletenessAndInnerOuterCA.lean": {
-   "tactic": 4,
    "open": 1
   },
   "lean/QOU/InformationTheory/InformationTheoryRoot.lean": {
@@ -824,10 +768,6 @@
   },
   "lean/QOU/Observations/GenuineDyadicBirthday.lean": {
    "open": 2
-  },
-  "lean/QOU/Observations/QCltMarkovTreeBound.lean": {
-   "tactic": 1,
-   "open": 1
   },
   "lean/QOU/Observations/QCltMarkovTreeGraph.lean": {
    "open": 3,
