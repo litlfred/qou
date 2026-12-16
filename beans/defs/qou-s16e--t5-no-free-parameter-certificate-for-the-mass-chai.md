@@ -2,7 +2,7 @@
 # qou-s16e
 $schema: bean/1.0.0
 title: 'T5: no-free-parameter certificate for the mass chain'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-tseries
     - 8f-open
 created_at: 2026-08-03T23:27:17Z
-updated_at: 2026-12-16T21:23:12Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 pr: 8221
 ---
@@ -122,3 +122,6 @@ the reorg's title-based tagging implied.
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8221, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-10-10: "qou-s16e: T5's target is a data lookup, not a closed term — taxonomy row 50"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-16 — Closed in PR #15295 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15295` under owner Option-1 approval.

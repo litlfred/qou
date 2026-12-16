@@ -2,7 +2,7 @@
 # qou-ha6c
 $schema: bean/1.0.0
 title: 'GAP: m_u, m_d — only m_d − m_u is extractable (δ_QCD = Δ_pn + E_EM); E_EM is gating object 4-B (m_s/m_c, m_b/m_t split out 2026-09-03)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-mass
     - sm-26
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-12-16T21:53:29Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 blocked_by:
     - qou-bn8e
@@ -37,3 +37,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8239, closed o
 
 ## 2026-12-05 — n–p sign is one label bit (M6, PR #11677)
 Lean `QOU/Nuclear/NPSplittingSignOrientation.lean`, audit `docs/audits/2026-12-05-np-splitting-sign-is-one-label-bit.md`. Convention D cannot fix which flavour sits on the `K = q` line: `K` and `K⁻¹` give the same `z_D` (scope b). In the refined labelled trace and in the pair skein with `μ_a = μ·w_a`, `m_n − m_p` carries the factor `w_d − w_u`. On the γγ base (`1 < q ≤ 23/20`), `m_n > m_p` ⟺ `d`/`e⁻` on `K = q` ⟺ the β⁻ vertex is a positive crossing. The corpus label gives `m_n < m_p` together with a negative-crossing β⁻, and these are one bit, not two. It is a row of the C / isospin-order bit (qou-pm7s), not a new bit. μ_u, μ_d reduce to one scale plus the bit, with ratio q^{∓2} = 1.232 at q₀ (literature ≈ 2.2, comparison only), so the reading is not adopted. Value of the bit: owner's card.
+
+## 2026-12-16 — Closed in PR #15302 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15302` under owner Option-1 approval.

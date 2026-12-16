@@ -2,14 +2,14 @@
 # qou-k4l2
 $schema: bean/1.0.0
 title: 'G2-opt2 (flux-tube qou-qpj9): gluon flux tube = explicit hyperbolic filling from the T(2,9) 3-colour-tube structure connecting q-bar,q.'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T20:19:13Z
-updated_at: 2026-12-16T21:53:29Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -27,3 +27,6 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: G2-opt2 (flux-tube qou-qpj9): gluon flux tube = explicit hyperbolic filling from the T(2,9) 3-colour-tube structure connecting q-bar,q. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-16 — Closed in PR #15300 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15300` under owner Option-1 approval.

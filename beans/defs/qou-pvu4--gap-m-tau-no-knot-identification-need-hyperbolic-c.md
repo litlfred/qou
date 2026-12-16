@@ -2,7 +2,7 @@
 # qou-pvu4
 $schema: bean/1.0.0
 title: 'GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - 8f-mass
     - compute-accuracy
 created_at: 2026-07-31T20:15:07Z
-updated_at: 2026-12-16T21:23:12Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 blocked_by:
     - 08a2
@@ -43,3 +43,6 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model). Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-16 — Closed in PR #15289 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15289` under owner Option-1 approval.

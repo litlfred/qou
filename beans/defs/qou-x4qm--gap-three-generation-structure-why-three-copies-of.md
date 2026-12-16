@@ -2,7 +2,7 @@
 # qou-x4qm
 $schema: bean/1.0.0
 title: 'GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-12-16T21:53:29Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 blocked_by:
     - qou-xtcl
@@ -133,3 +133,6 @@ Carl card choice "Conditional theorem, keep attacking". Block prop:three-generat
 ## 2026-12-11 — null-homology premise reduced to colour (branch claude/null-homology-premise-2026-12-11, head 0e8ed55fb34f)
 
 QOU/BringsSurface/ColourSingletNullHomology.lean (0 sorry): H^1(Sigma_4) = 2(W (x) sgn) has no nonzero class fixed by S3 on three coordinates (all ten conjugates), by a 5-cycle, or by <(01),(23)>; H^1^{S5} = 0. A colour-singlet lepton component (colour S3 under the Georgi-Glashow slot assignment) is null-homologous. Lepton monodromies (order 2,4,6) and the weak swap fix 2-dim subspaces, so only colour forces it. Remaining premise: which three Bring coordinates are colour. Math PR awaits owner card. Stays todo (rule 13a).
+
+## 2026-12-16 — Closed in PR #15300 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15300` under owner Option-1 approval.

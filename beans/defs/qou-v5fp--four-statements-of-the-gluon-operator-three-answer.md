@@ -2,14 +2,14 @@
 # qou-v5fp
 $schema: bean/1.0.0
 title: Four statements of the gluon operator, three answers - min-cr vs min-|tr_M| disagree
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - 8f-colour
     - reorg-2026-10-04
 created_at: 2026-08-24T20:59:37Z
-updated_at: 2026-12-16T17:36:13Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -138,3 +138,6 @@ On three strands every γγ word is a power of V = σ₀σ₁⁻¹, so a γγ-bu
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-16 — Closed in PR #15271 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15271` under owner Option-1 approval.

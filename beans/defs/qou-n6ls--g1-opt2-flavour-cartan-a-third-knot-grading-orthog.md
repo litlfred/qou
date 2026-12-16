@@ -2,14 +2,14 @@
 # qou-n6ls
 $schema: bean/1.0.0
 title: 'G1-opt2 (flavour Cartan): a third knot grading orthogonal to (n,T3) = the strangeness/charm axis; mirror of the T3=sign(writhe) derivation (#4618).'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-02T20:19:12Z
-updated_at: 2026-12-16T17:36:13Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -29,3 +29,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8159, closed o
 (hom to an abelian group) is φ(σ₀)^writhe. So a third grading orthogonal to (n, T3) cannot be additive on B_n.
 Lead: pure braid group P_n has abelian gradings = pairwise linking numbers, rank C(n,2) (Arnold 1969, standard, not formalised);
 `choose_two_eq_three_iff`: rank 3 exactly at n = 3, with S_3 permuting the three pairs (𝟙 ⊕ 2-dim standard). Lead only, W stays postulated.
+
+## 2026-12-16 — Closed in PR #15272 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15272` under owner Option-1 approval.

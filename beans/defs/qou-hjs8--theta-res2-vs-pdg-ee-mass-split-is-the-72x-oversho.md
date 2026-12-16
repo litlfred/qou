@@ -2,7 +2,7 @@
 # qou-hjs8
 $schema: bean/1.0.0
 title: 'theta_res^2 vs PDG e+/e- mass split: is the 72x overshoot real or higher-order?'
-status: in-progress
+status: completed
 pr: 8192
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-07T12:24:19Z
-updated_at: 2026-12-16T21:23:12Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -158,3 +158,6 @@ Was in-progress with no bean update since 2026-09-13 and no main commit naming i
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8192, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
 
 **Review before closing:** a main commit subject names this bean with a closing word (2026-09-14: "beans(qou-hjs8, qou-fi93): the theta claim is live in two blocks, and fi93's search is closed negatively"). The work may be partly or fully done. Read the bean before you close it.
+
+## 2026-12-16 — Closed in PR #15289 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15289` under owner Option-1 approval.

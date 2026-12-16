@@ -2,14 +2,14 @@
 # qou-nxvg
 $schema: bean/1.0.0
 title: 'GAP: derive the Coulomb and asymmetry q-integer assignments lambda_C = (q - 1/q)[6]_q m_e and a_asym = 3[2]_q[7]_q m_e'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - 8f-decide
     - no-fitting
 created_at: 2026-10-11T06:45:00Z
-updated_at: 2026-12-16T21:23:12Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -158,3 +158,6 @@ Its proof asserts the k = 5 scale and cites agreement with a fitted 68.9 MeV.
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+## 2026-12-16 — Closed in PR #15292 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15292` under owner Option-1 approval.

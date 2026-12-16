@@ -2,14 +2,14 @@
 # qou-ys29
 $schema: bean/1.0.0
 title: 'T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry'
-status: in-progress
+status: completed
 type: task
 priority: low
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-04T10:18:37Z
-updated_at: 2026-12-16T17:49:09Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -190,3 +190,6 @@ The work existed on PR #8149, closed unmerged 2026-11-20 (W4 batch, CLOSE-VACUOU
 ## 2026-11-22 applicability review (wave-2 sibling bring-riemann-gerbes, session_01Qmmkt7Jw9nSDCzSdsd8hLX)
 
 RESCOPE (priority critical → low). Three problems. (1) Retired premise: the chain starts from 'SM fermions exhaust at genus 3; tau T(2,7) and charm are the genus-3 generators', i.e. the T(2,n) torus-knot tower as the matter family. Since 2026-11-21/22 the electron is σ₀σ₁σ₀ ∈ B₃ with Hopf closure and the T(2,n) tower is the backup family only (owner-rulings.md row 'rem:torus-knot-generators-interpretation updated to the 11-21 electron'). So the bean is conditional on the backup family. (2) Selection, not derivation: the step 'genus-3 curve with S₄ enhances to PSL(2,7)' is not forced. Smooth plane quartics with an S₄ action form the one-parameter pencil x⁴+y⁴+z⁴ + a(x²y²+y²z²+z²x²); the Klein quartic is one member of it (as is the Fermat quartic, with a larger group). Picking the Klein member is choosing the object that gives the answer, which the NO FITTING section forbids. (3) The bean's own anti-fit test ('forced or merely compatible?') is answered by (2): compatible only. Also 168 ∤ 120 rules out restriction, and Blichfeldt PSL(2,7) ⊂ SU(3) is a fact about SU(3), not a derivation of it. Corrected question, if kept: is there a mechanism on Bring's genus-4 surface that FORCES the Klein member of the S₄-invariant quartic pencil (e.g. a degeneration whose limit is pinned without choosing a), and does it survive with σ₀σ₁σ₀ as the electron? Absent such a mechanism the octonion-from-Bring route is not on the current derivation chain. Not closed: open conjecture (13a).
+
+## 2026-12-16 — Closed in PR #15275 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15275` under owner Option-1 approval.

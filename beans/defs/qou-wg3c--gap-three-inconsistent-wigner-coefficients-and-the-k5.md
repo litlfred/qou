@@ -2,12 +2,12 @@
 # qou-wg3c
 $schema: bean/1.0.0
 title: 'GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap'
-status: in-progress
+status: completed
 pr: 8192
 type: task
 priority: normal
 created_at: 2026-10-11T07:35:00Z
-updated_at: 2026-12-16T17:36:13Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -179,3 +179,6 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap. Status todo; last recorded section before today: "2026-11-21 (honesty-audits sibling, PR #8888)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+## 2026-12-16 — Closed in PR #15272 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15272` under owner Option-1 approval.

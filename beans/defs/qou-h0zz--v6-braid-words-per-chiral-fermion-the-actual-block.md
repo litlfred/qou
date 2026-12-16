@@ -2,7 +2,7 @@
 # qou-h0zz
 $schema: bean/1.0.0
 title: 'V6: braid words per chiral fermion -- the actual blocker for T(t)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-open
 created_at: 2026-08-10T18:34:14Z
-updated_at: 2026-12-16T21:53:29Z
+updated_at: 2026-12-16T22:45:49Z
 parent: qou-8lxd
 ---
 
@@ -515,3 +515,6 @@ PR #11805 (merged), `QOU.StandardModel.QuarkHyperchargeFromDeterminant`: the vol
 
 ## 2026-12-07 — inherits residual from closed beans
 qou-kl39 and qou-wqto were closed today (owner, thread "Derive the Standard Model scope"); their open remainder (word → slot bridge / Fock-space input) is tracked here.
+
+## 2026-12-16 — Closed in PR #15307 (main @ 3d60f559bc8e)
+Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = "none"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15307` under owner Option-1 approval.
