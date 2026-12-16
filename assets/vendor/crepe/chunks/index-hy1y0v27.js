@@ -1,1 +1,0 @@
-import{f as a,g as b,h as c,i as d,j as e}from"./entry-5bw763m8.js";import"./entry-td9g774p.js";import"./entry-48rdtvzc.js";import"./entry-b4t8vaye.js";import"./entry-1h0ab773.js";import"./entry-q2411m07.js";import"./entry-acgkfqr5.js";export{c as htmlLanguage,b as htmlCompletionSourceWith,a as htmlCompletionSource,d as html,e as autoCloseTags};
