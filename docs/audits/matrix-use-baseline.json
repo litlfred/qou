@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33041,
-  "literal": 1948
+  "type": 33030,
+  "literal": 1943
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -152,9 +152,6 @@
    "type": 2
   },
   "lean/BraidKnotOctonion/CoxeterTower.lean": {
-   "type": 1
-  },
-  "lean/BraidKnotOctonion/CrossedModuleEulerCharacteristic.lean": {
    "type": 1
   },
   "lean/BraidKnotOctonion/DeterminantChern.lean": {
@@ -2335,10 +2332,6 @@
   "lean/QOU/MassTheory/Backing/HeckeMarkovTransition.lean": {
    "type": 6
   },
-  "lean/QOU/MassTheory/Backing/HoefsmitSeminormalForm.lean": {
-   "type": 2,
-   "literal": 3
-  },
   "lean/QOU/MassTheory/Backing/HyperbolicKnotShapeFields.lean": {
    "type": 2
   },
@@ -2616,10 +2609,6 @@
    "type": 15,
    "literal": 4
   },
-  "lean/QOU/MassTheory/MarkovPivotalNucleonWeights.lean": {
-   "type": 1,
-   "literal": 1
-  },
   "lean/QOU/MassTheory/MassGapGm.lean": {
    "type": 6
   },
@@ -2844,9 +2833,6 @@
   "lean/QOU/Nuclear/CKMWebPortCapAndModeSum.lean": {
    "type": 25,
    "literal": 1
-  },
-  "lean/QOU/Nuclear/ChargePhaseYangBaxterObstruction.lean": {
-   "type": 5
   },
   "lean/QOU/Nuclear/ChargedCurrentChiralitySelection.lean": {
    "type": 42,
@@ -3326,10 +3312,6 @@
   },
   "lean/QOU/StandardModel/HeckeH3StandardPolynomial.lean": {
    "type": 5
-  },
-  "lean/QOU/StandardModel/HiggsS5EquivarianceTest.lean": {
-   "type": 2,
-   "literal": 1
   },
   "lean/QOU/StandardModel/HopfFramingAndHirzebruchDefect.lean": {
    "type": 11,
