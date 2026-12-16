@@ -217,7 +217,6 @@
   "computations/bring_zero_mode_bloch_hunt.py",
   "computations/build_proton_mass_50dps_chain.py",
   "computations/build_six_term_substrate_model_b.py",
-  "computations/c_alpha_from_Q_beta_trace.py",
   "computations/cal3_meson_decay_binding_amplitude.py",
   "computations/cal4_disguise_hunt.py",
   "computations/canonical_derivation_pipeline_compliance.py",
