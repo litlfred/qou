@@ -2,6 +2,7 @@ import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
 import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry
 import HeckeTemperleyLieb.BraidGroup
 import QOU.Core.KZHolonomyBraidRep
+import QOU.Core.CutLimit
 
 /-!
 # The KZ holonomy representation of the braid group
@@ -222,5 +223,24 @@ theorem kzBraidRep_zero_σ (j : Fin m) :
       simpa [kzForm_zero] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
     hU.1 ⟨zero_le_one, le_rfl⟩
   rw [h1, mul_one]
+
+/-- Located-cut certificate routing `genFund`: for any rational functional `φ : A → ℚ`, the
+initial-time evaluation `φ (genFund ρ κ c j 0)` and the zero-coupling endpoint evaluation
+`φ (genFund ρ 0 c j 1)` of the KZ fundamental transport `genFund` converge as constant rational
+sequence cuts (`QOU.Core.CutLimit.ConvergesTo`) to `φ 1`. -/
+def genFund_endpoint_convergesTo (φ : A → ℚ) (j : Fin m) :
+    PLift (QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ κ c j 0)) (φ 1) ∧
+      QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ 0 c j 1)) (φ 1)) :=
+  ⟨⟨QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [(genFund_spec ρ κ c j).1, sub_self, abs_zero, zero_div],
+    QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      have hU := genFund_spec ρ 0 c j
+      have hX : ContinuousOn (fun t => kzForm ρ 0 c (genPath j t) (genPath' j t)) (Icc 0 1) :=
+        continuousOn_genCoeff ρ 0 c j
+      have h1 := linear_eqOn_of_hasDerivWithinAt hX hU.2
+        (W' := fun _ => (1 : A)) (fun t _ => by
+          simpa [kzForm_zero] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
+        hU.1 ⟨zero_le_one, le_rfl⟩
+      rw [h1, sub_self, abs_zero, zero_div]⟩⟩
 
 end KZHolonomy
