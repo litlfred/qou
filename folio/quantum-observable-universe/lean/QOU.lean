@@ -1448,6 +1448,7 @@ import QOU.EightfoldWay.PionOffsetFusionRules
 import QOU.EightfoldWay.PionTypedCrossingReduction
 import QOU.EightfoldWay.PointwiseAgreementOnReduced
 import QOU.EightfoldWay.PtolemyTwist
+import QOU.EightfoldWay.QGaussianWedderburnJucysAndQuantumWeights
 import QOU.EightfoldWay.SelfDualSectorConfinement
 import QOU.EightfoldWay.SlotFromEvenShape
 import QOU.EightfoldWay.Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting

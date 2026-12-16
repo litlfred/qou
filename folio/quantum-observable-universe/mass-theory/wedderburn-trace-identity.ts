@@ -16,7 +16,8 @@ export default proposition({
     "hecke-algebra",
     "partition",
   ],
-  lean: { ref: "qou:QOU.SchurWeyl.sum_dim_weight_eq_one",
+  lean: {
+    ref: "qou:QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring",
     validation: "leanok",
   },
   uses: ["prop:three-parameters-wedderburn"],
@@ -27,6 +28,11 @@ export default proposition({
       "§2–§3, Thm. 3.4 (Wedderburn decomposition tr_M = Σ_{λ⊢n} y_λ χ^λ of the normalised Markov trace on semisimple H_n(q), giving 1 = tr_M(1) = Σ_{λ⊢n} d_λ y_λ(q); see also jones1987, §5)",
   },
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Lean (`qou-hqpv`, `qou-pcit`): `QOU.EightfoldWay.wedderburn_markov_trace_normalisation_finite_ring` formalises Wenzl's Wedderburn Markov-trace normalisation at Stage T2 over any `[CommRing R]` (`q * q⁻¹ = 1`), closing the finite-$n$ unit gap noted on 2026-12-15: (i) Wedderburn decomposition equivalence $\\mathrm{tr}_M(1) = 1 \\iff \\sum_\\lambda d_\\lambda y_\\lambda = 1$; (ii) finite-$n$ unit bridge proving `IsUnit (q^2 + 1)` and `IsUnit (1 - q^{2i})` for all $1 \\le i \\le n$ solely from `IsUnit (q - q⁻¹)` and `IsUnit [k]_q` for $2 \\le k \\le n$ (`n ≥ 2`), with zero infinite non-root-of-unity assumption; (iii) identical Convention-D vanishing on every `YoungDiagram` with $\\ell(\\mu) \\ge 3$ (`(2, 0) ∈ μ.cells`); and (iv) exact all-$n$ ballot SYT weighted normalisation $\\sum_{2k \\le n} f^{(n-k, k)} y_{(n-k, k)}(q) = 1$ at $z = q^3/(q^2 + 1)$. `QOU.SchurWeyl.sum_dim_weight_eq_one_ring` (`MarkovNormalisation.lean`) remains the `YoungDiagram`-indexed companion over `[CommRing R]`. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     { kind: "status", date: "2026-12-15", body: "`lean.ref` now points at `QOU.SchurWeyl.sum_dim_weight_eq_one` (`lean/BraidKnotOctonion/MarkovNormalisation.lean`): $\\sum_{|\\nu| = n} f^\\nu\\, W_\\nu = 1$ for the Ocneanu weights $W_\\nu$ at $z = q^3/(q^2+1)$, over any field with $q \\neq 0$, $q^2 + 1 \\neq 0$ and $q^2$ not a root of unity. These weights are the Markov-trace coefficients: every Markov trace with parameter $z_D$ is the Ocneanu-weighted seminormal trace (`QOU.SchurWeyl.SeminormalRep.eq_wtrace_of_markov`). The Lean holds in any characteristic, but needs $q^2$ not a root of unity at every order, which is stronger than the statement's $[k]_q \\neq 0$ for $k \\le n$; that finite-$n$ form stays cited. The previous `lean.ref`, `plancherel_via_recipe`, assumed the identity as a class field (independent review 2026-12-15)." },
     {
       kind: "status",
