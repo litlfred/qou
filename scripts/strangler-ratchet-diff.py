@@ -34,10 +34,12 @@ import io
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -109,11 +111,59 @@ def run_ratchet(root: Path, script: str) -> tuple[dict, str] | None:
     return parse(r.stdout + r.stderr), r.stdout
 
 
+STALE_BASE_CACHE_SECONDS = 1800
+
+
+def _prune_stale_base_caches(
+    tmp_roots: list[Path],
+    keep_name: str,
+    max_age_s: int = STALE_BASE_CACHE_SECONDS,
+    now: float | None = None,
+) -> int:
+    """Best-effort GC of stale `strangler-ratchet-base-*` archives (>30m idle)
+    before extracting a new ~587 MB base tree, preventing multi-GB $TMPDIR leaks
+    across swarm waves while leaving recently active sibling caches untouched."""
+    cutoff = (time.time() if now is None else now) - max_age_s
+    removed = 0
+    seen_roots: set[Path] = set()
+    for root in tmp_roots:
+        try:
+            resolved = root.resolve()
+        except OSError:
+            continue
+        if resolved in seen_roots:
+            continue
+        seen_roots.add(resolved)
+        try:
+            candidates = list(root.glob("strangler-ratchet-base-*"))
+        except OSError:
+            continue
+        for entry in candidates:
+            try:
+                if entry.name == keep_name or entry.is_symlink() or not entry.is_dir():
+                    continue
+                freshest = entry.stat().st_mtime
+                done_marker = entry / ".done"
+                if done_marker.exists():
+                    freshest = max(freshest, done_marker.stat().st_mtime)
+                for memo in entry.glob(".findings-*.json"):
+                    freshest = max(freshest, memo.stat().st_mtime)
+                if freshest < cutoff:
+                    shutil.rmtree(entry, ignore_errors=True)
+                    removed += 1
+            except OSError:
+                continue
+    return removed
+
+
 def base_tree(sha: str) -> Path | None:
     """Extract the ratchet inputs at `sha` once, cached per sha."""
-    cache = Path(os.environ.get("TMPDIR", tempfile.gettempdir())) / f"strangler-ratchet-base-v4-{sha[:12]}"
+    tmp_dir = Path(os.environ.get("TMPDIR", tempfile.gettempdir()))
+    cache_name = f"strangler-ratchet-base-v4-{sha[:12]}"
+    cache = tmp_dir / cache_name
     if (cache / ".done").exists():
         return cache
+    _prune_stale_base_caches([tmp_dir, Path(tempfile.gettempdir())], keep_name=cache_name)
     # git archive fails on a path the commit does not have: pass only those it has.
     tree = [p for p in TREE if git("cat-file", "-e", f"{sha}:{p}").returncode == 0]
     r = subprocess.run(["git", "archive", "--format=tar", sha, *tree], cwd=ROOT,
@@ -209,10 +259,10 @@ def resolve_base(ref: str | None) -> str | None:
     if ref:
         r = git("rev-parse", ref)
         return r.stdout.strip() if r.returncode == 0 else None
-    git("fetch", "--quiet", "origin", "main")
+    git("fetch", "--quiet", "--no-tags", "origin", "main")
     for deepen in (None, "200", "2000"):
         if deepen:
-            git("fetch", "--quiet", f"--deepen={deepen}", "origin", "main")
+            git("fetch", "--quiet", "--no-tags", f"--deepen={deepen}", "origin", "main")
         r = git("merge-base", "HEAD", "FETCH_HEAD")
         if r.returncode == 0 and r.stdout.strip():
             return r.stdout.strip()
@@ -234,6 +284,25 @@ def selftest() -> int:
     ]
     r = ratchets()
     assert {"transcendental-boundary", "base-ring", "mathlibext-namespace"} <= set(r), r
+    with tempfile.TemporaryDirectory() as td:
+        tdp = Path(td)
+        stale_dir = tdp / "strangler-ratchet-base-v4-000000000000"
+        fresh_dir = tdp / "strangler-ratchet-base-v4-111111111111"
+        keep_dir = tdp / "strangler-ratchet-base-v4-222222222222"
+        for d in (stale_dir, fresh_dir, keep_dir):
+            d.mkdir()
+            (d / ".done").write_text("ok")
+        old_ts = 1_000_000.0
+        now_ts = 1_003_600.0
+        for p in (stale_dir, stale_dir / ".done", keep_dir, keep_dir / ".done"):
+            os.utime(p, (old_ts, old_ts))
+        for p in (fresh_dir, fresh_dir / ".done"):
+            os.utime(p, (now_ts - 300.0, now_ts - 300.0))
+        n_pruned = _prune_stale_base_caches(
+            [tdp], keep_name=keep_dir.name, max_age_s=1800, now=now_ts
+        )
+        assert n_pruned == 1 and not stale_dir.exists(), n_pruned
+        assert fresh_dir.exists() and keep_dir.exists()
     print("selftest ok")
     return 0
 

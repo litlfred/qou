@@ -3,9 +3,9 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 764,
-  "open": 143,
-  "constant": 72
+  "tactic": 741,
+  "open": 134,
+  "constant": 70
  },
  "files": {
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
@@ -283,12 +283,6 @@
   "lean/BraidKnotOctonion/Vassiliev/DrinfeldKohnoBraidToChordJet.lean": {
    "constant": 1
   },
-  "lean/BraidKnotOctonion/Vassiliev/FiniteTypeInvariant.lean": {
-   "open": 1
-  },
-  "lean/BraidKnotOctonion/Vassiliev/FourTermDegreeTwo.lean": {
-   "open": 1
-  },
   "lean/BraidKnotOctonion/Wedderburn.lean": {
    "open": 2
   },
@@ -356,14 +350,8 @@
   "lean/HeckeTemperleyLieb/CoxeterGeometricRepresentationFull.lean": {
    "open": 1
   },
-  "lean/HeckeTemperleyLieb/CoxeterParabolicCoset.lean": {
-   "tactic": 1
-  },
   "lean/HeckeTemperleyLieb/CoxeterParabolicInclusion.lean": {
    "open": 1
-  },
-  "lean/HeckeTemperleyLieb/CoxeterRankTwo.lean": {
-   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/CoxeterReflectionCocycle.lean": {
    "open": 1
@@ -396,25 +384,7 @@
   "lean/HeckeTemperleyLieb/HeckeTauAssignmentCanonicity.lean": {
    "open": 1
   },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentCoherence.lean": {
-   "open": 1
-  },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentGaugeGate.lean": {
-   "open": 1
-  },
   "lean/HeckeTemperleyLieb/HeckeTauAssignmentGeneralRank.lean": {
-   "open": 1
-  },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentGroupoidFunctor.lean": {
-   "open": 1
-  },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentMonodromyEquivariance.lean": {
-   "open": 1
-  },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentOrbitInvariants.lean": {
-   "open": 1
-  },
-  "lean/HeckeTemperleyLieb/HeckeTauAssignmentSwapConjugation.lean": {
    "open": 1
   },
   "lean/HeckeTemperleyLieb/HeckeTraceReversal.lean": {
@@ -422,9 +392,6 @@
   },
   "lean/HeckeTemperleyLieb/HoefsmitRepGeneral.lean": {
    "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/HookLengthAddCell.lean": {
-   "tactic": 2
   },
   "lean/HeckeTemperleyLieb/HookSquareContentAndMayaPolynomial.lean": {
    "tactic": 4
@@ -441,12 +408,6 @@
   },
   "lean/HeckeTemperleyLieb/JucysMurphy.lean": {
    "tactic": 2
-  },
-  "lean/HeckeTemperleyLieb/KazhdanLusztigBasis.lean": {
-   "constant": 1
-  },
-  "lean/HeckeTemperleyLieb/LengthAdditive.lean": {
-   "tactic": 3
   },
   "lean/HeckeTemperleyLieb/LinkDiagramBraidMarkov.lean": {
    "constant": 2
@@ -505,9 +466,6 @@
   "lean/HeckeTemperleyLieb/RTL/LoopsAssoc.lean": {
    "open": 1,
    "constant": 4
-  },
-  "lean/HeckeTemperleyLieb/RTL/Triangular.lean": {
-   "tactic": 2
   },
   "lean/HeckeTemperleyLieb/RowStandardTableau.lean": {
    "tactic": 1
@@ -579,9 +537,6 @@
   "lean/HeckeTemperleyLieb/TemperleyLiebMarkovNondegenerate.lean": {
    "tactic": 1
   },
-  "lean/HeckeTemperleyLieb/TemperleyLiebThresholdBridge.lean": {
-   "tactic": 2
-  },
   "lean/HeckeTemperleyLieb/TwBasisBraid.lean": {
    "open": 1
   },
@@ -590,9 +545,6 @@
   },
   "lean/HeckeTemperleyLieb/TwGramRankOne.lean": {
    "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/TwIndependent.lean": {
-   "open": 1
   },
   "lean/HeckeTemperleyLieb/TwTrace.lean": {
    "tactic": 4
@@ -632,7 +584,6 @@
    "constant": 2
   },
   "lean/MathlibExt/HypermapEuler.lean": {
-   "tactic": 3,
    "open": 3
   },
   "lean/MathlibExt/KhesinHelicityInvariance.lean": {
@@ -643,9 +594,6 @@
   },
   "lean/MathlibExt/LinkDiagramCode.lean": {
    "open": 1
-  },
-  "lean/MathlibExt/LinkDiagramSl2.lean": {
-   "tactic": 1
   },
   "lean/MathlibExt/LinkDiagramStateSum.lean": {
    "tactic": 12,
@@ -681,9 +629,6 @@
   },
   "lean/MathlibExt/RothAssembly.lean": {
    "tactic": 1
-  },
-  "lean/MathlibExt/RothAuxiliaryConstruction.lean": {
-   "tactic": 7
   },
   "lean/MathlibExt/RothAuxiliaryPolynomial.lean": {
    "tactic": 11
@@ -729,9 +674,6 @@
   },
   "lean/MathlibExt/TowerMittagLeffler.lean": {
    "constant": 3
-  },
-  "lean/MathlibExt/TriangularBasis.lean": {
-   "tactic": 1
   },
   "lean/MathlibExt/VoltageCells.lean": {
    "open": 1
@@ -908,9 +850,6 @@
   },
   "lean/QOU/InformationTheory/InformationTheoryRoot.lean": {
    "tactic": 1
-  },
-  "lean/QOU/InformationTheory/ObstructionVerdictCap.lean": {
-   "constant": 1
   },
   "lean/QOU/InformationTheory/SkeinCounterfactual.lean": {
    "tactic": 1
