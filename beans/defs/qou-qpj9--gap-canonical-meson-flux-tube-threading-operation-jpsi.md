@@ -2,14 +2,14 @@
 # qou-qpj9
 $schema: bean/1.0.0
 title: 'GAP: define canonical meson flux-tube threading braid (J/ψ underived)'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T00:00:00Z
-updated_at: 2026-12-16T16:23:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -282,3 +282,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8196, closed o
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15234` (`origin/main @ 9f251112c28`, owner Option 1 approval).

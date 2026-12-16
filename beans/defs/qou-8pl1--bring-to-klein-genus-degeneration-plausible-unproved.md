@@ -2,14 +2,14 @@
 # qou-8pl1
 $schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: Bring → Klein quartic genus degeneration'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-12-16T16:51:13Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -131,3 +131,5 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8155, closed o
 
 ## 2026-12-04 — finite-group test of the flavour datum (PR #11307)
 `QOU/EightfoldWay/FiniteFlavourCandidates.lean`: the icosahedral 3 of A5 (Bring, S5 ⊃ A5) is real, Σχ² = |G|, so Hom(𝟙,W⊗W) ≠ 0 — cannot be W (all S5 irreps real too). The Klein-quartic 3 of PSL(2,7) (Σ(168) ⊂ SU(3)) is complex: Σχ² = 0, FS indicator 0, Λ³ = 𝟙. It meets both conditions of the flavour datum. Lead only; W stays postulated (owner 2026-12-04).
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15251` (`origin/main @ 9f251112c28`, owner Option 1 approval).

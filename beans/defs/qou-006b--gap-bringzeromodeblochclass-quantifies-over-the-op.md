@@ -2,7 +2,7 @@
 # qou-006b
 $schema: bean/1.0.0
 title: 'GAP: BringZeroModeBlochClass quantifies over the opaque BlochWigner_unit_circle; the Bloch class [Z] on Bring''s surface is not identified'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -12,7 +12,7 @@ tags:
     - 8f-open
     - lean
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-12-16T16:23:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 pr: 8221
 ---
@@ -71,3 +71,5 @@ Status unchanged. Math or content, not a chore. Lean-formalisation group: card "
 
 ## 2026-12-15 — re-measured for the Lean gap tranche (owner "fix all gap")
 Unchanged since PR #7946: the class is now falsifiable (algebraic Bloch element with D-sum 2/(3π)) but neither proved nor refuted; torus-knot sources give D = 0. Open research, no Lean fix available without new mathematics.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15237` (`origin/main @ 9f251112c28`, owner Option 1 approval).

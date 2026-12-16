@@ -2,14 +2,14 @@
 # qou-29s2
 $schema: bean/1.0.0
 title: 'Sym2 gate: does any L6a4 class-1 representation carry the flavour triple'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-09-06T03:41:36Z
-updated_at: 2026-12-16T16:51:13Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -27,3 +27,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: Sym2 gate: does any L6a4 class-1 representation carry the flavour triple. Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15251` (`origin/main @ 9f251112c28`, owner Option 1 approval).

@@ -2,14 +2,14 @@
 # qou-3ffh
 $schema: bean/1.0.0
 title: 'FEATURE: partition-function unification — Z_statmech = Σ_λ Frobenius = J_K state-sum are one tr_M (β=ln q)'
-status: in-progress
+status: completed
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-qcd
 created_at: 2026-08-02T18:33:15Z
-updated_at: 2026-12-16T16:23:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -92,3 +92,5 @@ the *proved equivalence/dictionary* (R1–R3), not the concepts.
 ## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)
 
 Status `in-progress` → `todo`. The claim came from batch PR(s) #8172, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15254` (`origin/main @ 9f251112c28`, owner Option 1 approval).

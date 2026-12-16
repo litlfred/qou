@@ -2,13 +2,13 @@
 # qou-7yj0
 $schema: bean/1.0.0
 title: 'Ten classes named BorromeanQuark, all trivially inhabited: conditional-on-conjecture is decorative'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
 created_at: 2026-09-04T12:32:32Z
-updated_at: 2026-12-16T16:23:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-5p7n
 ---
 
@@ -261,3 +261,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 2026-12-15 12:10Z drain manager, re-measured on main 129211883: 2 of 10 `class BorromeanQuark` declarations left: QOU/Confinement/neutron_qvalue_symbolic.lean:59 and QOU/Core/ShellTransitionKnot.lean:70 (MassTheory/BorromeanQuark.lean now only mentions the old class in a comment).
 
 - 2026-12-15 12:29Z (carriers thread, relayed by manager): PR #14634 (issue #14617, head af364ac1c) with the steward. Neutron BorromeanQuark inputs (i)–(ii) typed over H3 (BorromeanNetStatement) and proved. Shell-transition "3 crossings" field typed and refuted: the corpus Borromean link (σ0σ1⁻¹)³ has 6 crossings on 3 strands.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15237` (`origin/main @ 9f251112c28`, owner Option 1 approval).

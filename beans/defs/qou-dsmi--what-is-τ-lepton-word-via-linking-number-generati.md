@@ -2,11 +2,11 @@
 # qou-dsmi
 $schema: bean/1.0.0
 title: 'What is τ: lepton word via linking-number generation grading'
-status: in-progress
+status: completed
 type: task
 priority: normal
 created_at: 2026-11-29T14:13:24Z
-updated_at: 2026-12-16T16:23:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -57,3 +57,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: What is τ: lepton word via linking-number generation grading. Status todo; last recorded section before today: "2026-11-29 ruling (owner tapped 'Yes, rule it and apply edits')". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15235` (`origin/main @ 9f251112c28`, owner Option 1 approval).

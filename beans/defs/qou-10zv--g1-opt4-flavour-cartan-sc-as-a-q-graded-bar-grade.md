@@ -2,14 +2,14 @@
 # qou-10zv
 $schema: bean/1.0.0
 title: 'G1-opt4 (flavour Cartan): S/C as a q-graded / bar-grade flavour index (speculative).'
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-02T20:19:13Z
-updated_at: 2026-12-16T17:22:12Z
+updated_at: 2026-12-16T17:44:53Z
 parent: qou-8lxd
 ---
 
@@ -32,3 +32,5 @@ Status unchanged. Math or content, not a chore. Physics/research group: card "Ru
 
 ## 2026-12-15 — one-line scope (owner card "A. Probe 3 production gaps", thread "Probe lattice stiffness and anisotropy")
 Scope: G1-opt4 (flavour Cartan): S/C as a q-graded / bar-grade flavour index (speculative). Status todo; last recorded section before today: "2026-11-20 — claim released (W4 batch-PR triage, owner instruction)". Research or derivation, with no chore part; it stays open until a thread claims it.
+
+- **Completed (2026-12-16T17:44:53Z)**: Merged in `litlfred/qou#15256` (`origin/main @ 9f251112c28`, owner Option 1 approval).
