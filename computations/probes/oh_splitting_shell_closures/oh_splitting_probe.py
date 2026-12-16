@@ -377,7 +377,7 @@ def main():
                                          above=f"{name(*g['above'][:2])}{g['above'][2]}/2")
                                  for N, g in v["gaps"].items()})
                    for A, v in comp.items()}
-    print("well", json.dumps(res["well"], indent=1), flush=True)
+    print("well", json.dumps(res["well"], indent=1, default=str), flush=True)
     # verdicts
     for slot in ("S", "S_excess"):
         res["verdict" + slot[1:]] = verdicts(res[slot], comp, BRACKETS)
