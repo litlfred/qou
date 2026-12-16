@@ -1,4 +1,4 @@
-This remark records what [the weak vertex insertion](#prop:weak-vertex-left-projector) does not say, and where its definition of $W$ comes from. The knot-level values below are exact symbolic computations; they are not formalised in Lean.
+This remark records what [the weak vertex insertion](#prop:weak-vertex-left-projector) does not say, and where its definition of $W$ comes from. The knot-level values below are exact symbolic computations, not proofs.
 
 **Scope at the level of a knot.** The statement is about one crossing. It does not extend to the trace of the weak knot $T_{3,5}$, the closure of $(\sigma_1\sigma_2)^5$ in $H_3(q)$. Under the Markov trace $\mathrm{tr}_M$ at $z = q^3/(q^2+1)$, the part of that trace on the right line of $\sigma_1$ is
 

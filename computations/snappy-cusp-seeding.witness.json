@@ -1,15 +1,13 @@
 {
   "engine": "snappy",
   "engineVersion": "snappy 3.3.2",
-  "computedAt": "2026-10-10T07:32:11.322571+00:00",
-  "commitSha": "ba00c9415329e81aa3f14dbc8d3432da421ac2ba",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 23,
+  "computedAt": "2026-12-16T07:31:00.865886+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 27,
   "computation": "snappy-cusp-seeding",
   "scriptFile": "snappy_cusp_seeding.py",
-  "scriptHash": "372e58e05caf",
-  "scriptCommitSha": "6ff3254a0f7d56d7961ba93607680644b8d7b07b",
+  "scriptHash": "c17e87133804",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.16",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "cd378682bfd642d0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -51,12 +50,12 @@
         "volume": 2.029883212819307,
         "snappy_shapes": [
           {
-            "real": 0.4999999999999998,
-            "imag": 0.8660254037844383
+            "real": 0.5,
+            "imag": 0.8660254037844385
           },
           {
-            "real": 0.49999999999999983,
-            "imag": 0.866025403784439
+            "real": 0.5000000000000002,
+            "imag": 0.8660254037844388
           }
         ],
         "algebraic_seeds": [
@@ -75,22 +74,22 @@
             "seed_real": 1.0,
             "seed_imag": 0.1,
             "snappy_index": 0,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.8660254037844383,
-            "distance": 0.9147649530032903
+            "snappy_real": 0.5,
+            "snappy_imag": 0.8660254037844385,
+            "distance": 0.9147649530032904
           },
           {
             "seed_index": 1,
             "seed_real": 0.9009182839557415,
             "seed_imag": 0.1,
             "snappy_index": 0,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.8660254037844383,
-            "distance": 0.8645983979010882
+            "snappy_real": 0.5,
+            "snappy_imag": 0.8660254037844385,
+            "distance": 0.8645983979010884
           }
         ],
-        "max_pairing_distance": 0.9147649530032903,
-        "min_pairing_distance": 0.8645983979010882
+        "max_pairing_distance": 0.9147649530032904,
+        "min_pairing_distance": 0.8645983979010884
       },
       {
         "name": "m003",
@@ -103,8 +102,8 @@
             "imag": 0.8660254037844394
           },
           {
-            "real": 0.49999999999999933,
-            "imag": 0.8660254037844378
+            "real": 0.4999999999999992,
+            "imag": 0.8660254037844376
           }
         ],
         "algebraic_seeds": [
@@ -123,59 +122,59 @@
             "seed_real": 1.0,
             "seed_imag": 0.1,
             "snappy_index": 1,
-            "snappy_real": 0.49999999999999933,
-            "snappy_imag": 0.8660254037844378,
-            "distance": 0.9147649530032902
+            "snappy_real": 0.4999999999999992,
+            "snappy_imag": 0.8660254037844376,
+            "distance": 0.9147649530032901
           },
           {
             "seed_index": 1,
             "seed_real": 0.9009182839557415,
             "seed_imag": 0.1,
             "snappy_index": 1,
-            "snappy_real": 0.49999999999999933,
-            "snappy_imag": 0.8660254037844378,
-            "distance": 0.8645983979010881
+            "snappy_real": 0.4999999999999992,
+            "snappy_imag": 0.8660254037844376,
+            "distance": 0.8645983979010878
           }
         ],
-        "max_pairing_distance": 0.9147649530032902,
-        "min_pairing_distance": 0.8645983979010881
+        "max_pairing_distance": 0.9147649530032901,
+        "min_pairing_distance": 0.8645983979010878
       },
       {
         "name": "L6a4",
         "num_tetrahedra": 8,
         "num_cusps": 3,
-        "volume": 7.327724753417752,
+        "volume": 7.327724753417753,
         "snappy_shapes": [
           {
             "real": 0.5,
             "imag": 0.5000000000000001
           },
           {
+            "real": 1.0,
+            "imag": 0.9999999999999996
+          },
+          {
+            "real": 1.0,
+            "imag": 0.9999999999999996
+          },
+          {
+            "real": 0.9999999999999993,
+            "imag": 0.9999999999999998
+          },
+          {
             "real": 0.9999999999999998,
             "imag": 1.0000000000000004
           },
           {
-            "real": 0.9999999999999993,
-            "imag": 1.0
+            "real": 0.5000000000000001,
+            "imag": 0.5000000000000001
           },
           {
-            "real": 1.0000000000000002,
-            "imag": 1.0000000000000009
+            "real": 0.5,
+            "imag": 0.49999999999999983
           },
           {
-            "real": 0.9999999999999996,
-            "imag": 0.9999999999999991
-          },
-          {
-            "real": 0.4999999999999998,
-            "imag": 0.4999999999999999
-          },
-          {
-            "real": 0.4999999999999999,
-            "imag": 0.4999999999999999
-          },
-          {
-            "real": 0.5000000000000002,
+            "real": 0.5,
             "imag": 0.5000000000000001
           }
         ],
@@ -218,84 +217,84 @@
             "seed_index": 0,
             "seed_real": 1.0,
             "seed_imag": 0.1,
-            "snappy_index": 7,
-            "snappy_real": 0.5000000000000002,
-            "snappy_imag": 0.5000000000000001,
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
             "distance": 0.6403124237432848
           },
           {
             "seed_index": 1,
             "seed_real": 0.9009182839557415,
             "seed_imag": 0.1,
-            "snappy_index": 7,
-            "snappy_real": 0.5000000000000002,
-            "snappy_imag": 0.5000000000000001,
-            "distance": 0.5663351219993481
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.566335121999348
           },
           {
             "seed_index": 2,
             "seed_real": 0.811653754365758,
             "seed_imag": 0.1,
             "snappy_index": 6,
-            "snappy_real": 0.4999999999999999,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.5070779650214277
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.5070779650214275
           },
           {
             "seed_index": 3,
             "seed_real": 0.7312337075494336,
             "seed_imag": 0.1,
             "snappy_index": 6,
-            "snappy_real": 0.4999999999999999,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.46202708525264724
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.4620270852526471
           },
           {
             "seed_index": 4,
             "seed_real": 0.6587818169760302,
             "seed_imag": 0.1,
-            "snappy_index": 5,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.4303622490439996
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.43036224904399945
           },
           {
             "seed_index": 5,
             "seed_real": 0.5935085840512905,
             "seed_imag": 0.1,
-            "snappy_index": 5,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.41078443895950734
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.41078443895950717
           },
           {
             "seed_index": 6,
             "seed_real": 0.5347027350564906,
             "seed_imag": 0.1,
-            "snappy_index": 5,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.40150252778830786
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.4015025277883077
           },
           {
             "seed_index": 7,
             "seed_real": 0.481723470493535,
             "seed_imag": 0.1,
-            "snappy_index": 5,
-            "snappy_real": 0.4999999999999998,
-            "snappy_imag": 0.4999999999999999,
-            "distance": 0.40041732171673167
+            "snappy_index": 6,
+            "snappy_real": 0.5,
+            "snappy_imag": 0.49999999999999983,
+            "distance": 0.4004173217167316
           }
         ],
         "max_pairing_distance": 0.6403124237432848,
-        "min_pairing_distance": 0.40041732171673167
+        "min_pairing_distance": 0.4004173217167316
       }
     ],
     "summary": {
       "manifolds_tested": 3,
-      "min_pairing_distance": 0.40041732171673167,
-      "max_pairing_distance": 0.9147649530032903,
-      "mean_pairing_distance": 0.6147954862778343
+      "min_pairing_distance": 0.4004173217167316,
+      "max_pairing_distance": 0.9147649530032904,
+      "mean_pairing_distance": 0.6147954862778342
     }
   },
   "caveats": [

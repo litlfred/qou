@@ -28,8 +28,8 @@ certificate, while `complementary_slackness` and `theorem_1_via_class` are prove
 unconditionally below from feasibility + zero duality gap.
 
 Bridge to `prop:confinement-nf-partial-proof`: consumers add
-`[hyp : HasFiniteLPDuality lp]` and derive zero duality gap via `theorem_3_via_class`
-and active-set tightness via `complementary_slackness` / `theorem_1_via_class`
+`[hyp : HasFiniteLPDuality lp]`, read zero duality gap from its field `dualityGapZero`,
+and derive active-set tightness via `complementary_slackness` / `theorem_1_via_class`
 with zero `sorry`s and zero `axiom`s.
 
 LaTeX: `\label{def:lp-duality-hypothesis-class}`
@@ -232,7 +232,7 @@ citation attached to a statement broader than the cited result.
 the fields still related instance-chosen numbers, see `HasFiniteLPDuality`). The module docstring above says
 — *"The class is purely a hypothesis carrier."* Taking `HasFiniteLPDuality lp`
 as an instance hypothesis for a *specific* `lp` is the correct §3b-cond
-pattern, and `theorem_3_via_class` / `theorem_1_via_class` below consume it
+pattern, and `theorem_1_via_class` below consumes it
 correctly. What was wrong was manufacturing that hypothesis for free, for
 every `lp`, via two false axioms. Removed, not completed: a caller must now
 supply the instance for their own LP, which is where the real LP-theory
@@ -243,13 +243,9 @@ the full constraint data (`t`, `G`, `nTarget`, `M`), primal/dual feasibility
 predicates (`PrimalFeasible`, `DualFeasible`), proved `weak_duality`, and proved
 `complementary_slackness` conditional on `[HasFiniteLPDuality lp]`. -/
 
-/-- Theorem 3 of `prop:confinement-nf-partial-proof`: the certified optimal
-    pair has zero duality gap (a projection: this *is* the hypothesis). -/
--- Ref: [schrijver1986theory] Schrijver, "Theory of Linear and Integer Programming," Wiley 1986
-theorem theorem_3_via_class
-    (lp : OperatorSelectionLP) [hyp : HasFiniteLPDuality lp] :
-    lp.duality_gap hyp.x hyp.y₀ hyp.w = 0 :=
-  hyp.dualityGapZero
+-- `theorem_3_via_class` restated the hypothesis `HasFiniteLPDuality.dualityGapZero` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `HasFiniteLPDuality.dualityGapZero`.
 
 /-- **Complementary slackness, derived** (Schrijver §7.4): at the certified
     optimum a constraint with positive shadow price is tight.  Proved from

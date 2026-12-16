@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from pathlib import Path
 
@@ -36,7 +37,10 @@ def main():
             out[f"{name}_{arm}"] = {"bonds": bonds, "L_over_lnd": mp.nstr(L / lnd, 30),
                                     "exact_r": r_exact,
                                     "trace_numerator_laurent": {str(e): c for e, c in sorted(tn.items())}}
-    (HERE / "tl-strand-graph.witness.json").write_text(json.dumps(out, indent=1) + "\n")
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STAMP  # noqa: E402
+    out.update({"q0Anchor": "proton", "q0Value": _Q0_STAMP,
+                 "q0AnchorReason": "evaluates at the saturation probe's Q0 (proton pin)"})
+    (HERE / "tl-strand-graph.witness.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

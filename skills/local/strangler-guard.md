@@ -65,7 +65,12 @@ compares against an origin/main that is ahead of HEAD.
   file to Core over a commutative ring (keep names with `export`), re-prove
   convenience proofs algebraically, keep one `Archimedean step: T1|T2|T3 <decl>`
   per module; a bridge-leak means a non-bridge imports `Transcendental/Bridges/`.
-  See `qou-lean-rules` §7e.
+  See `qou-lean-rules` §7e. A statement is archimedean when it uses an analytic token,
+  names an analytic definition, raises to a real or complex exponent (`x ^ y` with
+  y : ℝ/ℂ, `Real.rpow`, `cpow`) or takes a norm `‖·‖` (owner card 2026-12-14, "Teach the
+  audit real powers"); `x ^ n` with n : ℕ/ℤ and `|x|` stay algebraic. Debt is
+  algebraic + analytic-proof + (archimedean − 1), so a module with several archimedean
+  statements still owes the split. `--selftest` runs the fixtures.
   Grown modules (owner 2026-12-11, card "Core moves, then split per
   precedent"): after the Core moves, the leftover archimedean statements may be
   split one per module as in c32c2d784 (chain under `<File>/`, names unchanged,
@@ -124,6 +129,15 @@ compares against an origin/main that is ahead of HEAD.
   and keep entry literals in a thin concrete file. Technique, applicability test,
   shard procedure and inventory: [`matrix-to-end`](matrix-to-end.md). After a
   drop, lower the baseline with `scripts/matrix-use-ratchet.py --shrink`.
+- **half-power** (owner 2026-12-11, *"where can restate w/o q^½ do so"*; bean
+  qou-ewqp): a power of q or q₀ with an odd-over-2 exponent, a square root of q
+  adjoined as data (`t ^ 2 = q`), or a name carrying one (`qHalf`), in Lean or
+  in a content `.md`. Restate over ℤ[q^{±1}]: class (a) the parameter change
+  q^½ ↦ q, class (b) clear the factor; keep class (c) (Jones/Kauffman
+  comparison, framing, modular double, ramification). Each restatement is
+  content, so it needs the owner's card. Survey:
+  `docs/audits/2026-12-11-half-power-survey.md`. After a drop, lower the
+  baseline with `scripts/half-power-audit.py --shrink`.
 - **Choosing where to strangle** (owner 2026-12-12): rank shards with
   `scripts/strangler-rank.py <ratchet>` (the graph-detangle skills: downstream
   counts over modules reachable from `QOU.lean`, import-cycle check, directory

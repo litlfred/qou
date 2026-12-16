@@ -44,11 +44,11 @@ t + 2 = \bigl(q^{2} - 1 + q^{-2}\bigr)^{2},
 \qquad
 t - 2 = \frac{(q^{2} - q - 1)(q^{2} + q - 1)(q^{2} - q + 1)(q^{2} + q + 1)}{q^{4}} .
 $$
-In the first, the base $q^{2} - 1 + q^{-2} = \bigl((q^2 - \tfrac12)^2 + \tfrac34\bigr)/q^2$ is positive, so $t > -2$ for every real $q \neq 0$. In the second, the factors $q^{2} \pm q + 1$ have negative discriminant and are positive. The sign of $t - 2$ is therefore the sign of the product of the two golden factors. On $\varphi^{-1} < q < \varphi$ we have $q^{2} + q - 1 > 0$ (its positive root is $\varphi^{-1}$) and $q^{2} - q - 1 < 0$ (its positive root is $\varphi$), so $t - 2 < 0$. Together,
+In the first, the base $q^{2} - 1 + q^{-2} = \bigl((q^2 - \tfrac12)^2 + \tfrac34\bigr)/q^2$ is positive, so $t > -2$ for every real $q \neq 0$. In the second, the factors $q^{2} \pm q + 1$ have negative discriminant and are positive. The sign of $t - 2$ is therefore the sign of the product of the two golden factors. On $\varphi^{-1} < q < \varphi$, $q^{2} + q - 1 > 0$ (its positive root is $\varphi^{-1}$) and $q^{2} - q - 1 < 0$ (its positive root is $\varphi$), so $t - 2 < 0$. Together,
 $$
 |t| < 2 \qquad \text{for } \varphi^{-1} < q < \varphi .
 $$
 
-**Step 5: Unit-modulus eigenvalues.** The characteristic polynomial of $M_{4_1}$ is $\lambda^{2} - t\lambda + 1$ by Steps 2 and 3. On the golden interval its discriminant $t^{2} - 4$ is negative by Step 4, so its roots are a complex-conjugate pair $\lambda, \bar\lambda$. Their product is the constant term, so $|\lambda|^{2} = \lambda\bar\lambda = 1$, and we can write $\lambda_{4_1} = e^{\pm i\theta}$ with $2\cos\theta = t$. At $q = 1$, $t = -1$ gives $\theta = 2\pi/3$, so the eigenvalues are the primitive cube roots of unity.
+**Step 5: Unit-modulus eigenvalues.** The characteristic polynomial of $M_{4_1}$ is $\lambda^{2} - t\lambda + 1$ by Steps 2 and 3. On the golden interval its discriminant $t^{2} - 4$ is negative by Step 4, so its roots are a complex-conjugate pair $\lambda, \bar\lambda$. Their product is the constant term, so $|\lambda|^{2} = \lambda\bar\lambda = 1$, and $\lambda_{4_1} = e^{\pm i\theta}$ with $2\cos\theta = t$. At $q = 1$, $t = -1$ gives $\theta = 2\pi/3$, so the eigenvalues are the primitive cube roots of unity.
 
 The endpoints and the outside follow from the same factorisation. At $q \in \{\varphi^{-1}, \varphi\}$ one golden factor vanishes, so $t = 2$ and the eigenvalue is $1$ ($\theta = 0$). The value $\theta = \pi$ is never reached on the real axis, because $t + 2$ is a non-zero square. For $q > \varphi$ or $0 < q < \varphi^{-1}$ the two golden factors have the same sign, so $t > 2$. Then the roots of $\lambda^2 - t\lambda + 1$ are real, distinct and positive with product $1$, and neither has modulus $1$. $\square$

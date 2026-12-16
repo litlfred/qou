@@ -1,4 +1,4 @@
-# Canonical $(q^2 - 1)$ factor of the Markov trace difference
+**Canonical $(q^2 - 1)$ factor of the Markov trace difference**
 
 Assume given canonical Wenzl–Markov weights $y_{(3)}(q)$, $y_{(2,1)}(q)$, and $y_{(1,1,1)}(q)$ satisfying the dimension-normalisation axiom $y_{(3)}(q) + 2 \, y_{(2,1)}(q) + y_{(1,1,1)}(q) = 1$ for $q > 0$. 
 
@@ -25,7 +25,7 @@ $$
 
 Here $P_\lambda(q)$ are the per-block cofactors, $\chi_\lambda(q) = (q^2 - 1) P_\lambda(q)$. In particular, $\Delta\mathrm{tr}_M^{\text{can}}(1) = 0$.
 
-## Cross-references
+**Cross-references**
 
 - Parent block: [Per-block character closed forms for $\chi_\lambda(\Delta_{T_\beta})(q)$ over $H_3(q)$](qbeta-per-block-chi-closed-forms.md) (establishes the per-block $\chi_\lambda$ closed forms and states the canonical Markov-weight hypothesis).
 - Sibling: [$S(q) = \mathfrak{Q}_\beta(q)/E_0(q)$ vanishes at the classical point $q = 1$](../mass-theory/q-beta-over-e0-classical-vanishing.md) (shows the classical-point vanishing of the upstream object $S(q) = \mathfrak{Q}_\beta/E_0$).

@@ -31,7 +31,7 @@ with equality in the second step exactly when $d_\lambda = 1$, and then $\dim_q(
 
 The formulation has no special cases. Each atomic step computes an energy increment from the transition trace difference, and the increments telescope, so the per-partition total depends on the running product only through its final trace. The same algebraic step is used for every value of $A$.
 
-## No sign selection on blocks
+**No sign selection on blocks**
 
 The sum above is unrestricted. Restricting it to those $\lambda$ with $\mathrm{tr}\, \mathbf{M}_\lambda^{(0..A)} \le 0$ is not a consequence of the Frobenius positivity constraint, as the following shows.
 

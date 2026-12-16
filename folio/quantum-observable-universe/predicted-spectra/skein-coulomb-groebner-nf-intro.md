@@ -2,4 +2,4 @@ Evaluating [the categorical hadron half-life](#def:hadron-half-life) together wi
 
 In the skein calculus, final-state Coulomb attraction enters through electron--proton crossing insertions whose cumulative factor reproduces the Fermi enhancement across allowed and forbidden $\log ft$ transition classes, complemented on extended nuclear cores by annular-blob Poisson holonomy and Sylvester determinant factorization across boundary shells.
 
-On the algebraic side, reducing an $A$-nucleon braid word modulo the Gröbner--Shirshov quotient ideals collapses Coxeter-length strata into factorial histogram polynomials, exposes closed-shell stability as $\mu_n$ torsion in the Kummer tower, and isolates $\alpha$-cluster sub-link factorizations in symmetric doubly magic nuclei.
+On the algebraic side, reducing an $A$-nucleon braid word modulo the :refterm[Gröbner--Shirshov]{#groebner-shirshov-basis} quotient ideals collapses Coxeter-length strata into factorial histogram polynomials, exposes closed-shell stability as $\mu_n$ torsion in the Kummer tower, and isolates $\alpha$-cluster sub-link factorizations in symmetric doubly magic nuclei.

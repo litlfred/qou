@@ -16,7 +16,7 @@ involution exchanges `q` and `q' = q⁻¹` and fixes `δ`.
 
 No division, no field.
 
--- Ref: [leitner2026] braids-and-knots/bar-involution-geometric-kac-sunada
+-- Ref: [leitner2026] brings-surface/bar-involution-geometric-kac-sunada
 -/
 
 namespace QOU.BarInvolutionVacuumRing

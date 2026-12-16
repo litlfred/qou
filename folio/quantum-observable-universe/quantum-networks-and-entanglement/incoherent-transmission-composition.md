@@ -1,4 +1,4 @@
-**Proposition.** *Let $R$ be a commutative ring with a strict linear order compatible with its operations. For $T_1, T_2 \in R$, say that $T_{12}$ is the* **incoherent composition** *of $T_1$ and $T_2$ when*
+*Let $R$ be a commutative ring with a strict linear order compatible with its operations. For $T_1, T_2 \in R$, say that $T_{12}$ is the* **incoherent composition** *of $T_1$ and $T_2$ when*
 
 $$
   T_{12}\,\bigl(T_1 + T_2 - T_1 T_2\bigr) = T_1 T_2 .
@@ -13,4 +13,4 @@ $$
 5. *(Channels.) If $T_i \in [0, 1]$ for each $i$ in a finite set $S$, then $0 \le \sum_{i \in S} T_i \le |S|$.*
 6. *(Series conductances.) If $c_1, c_2 > 0$ and $c_{12}(c_1 + c_2) = c_1 c_2$, then $0 < c_{12} \le c_1$.*
 
-Every statement is a cleared, division-free identity or inequality, so it holds in any ordered commutative ring and in particular over $\mathbb{Q}$ and $\mathbb{R}$. The proposition says nothing about which physical systems compose incoherently; that premise is recorded separately in [the incoherence remark](#rem:incoherent-transmission-premise).
+Every statement is a cleared, division-free identity or inequality, so it holds in any ordered commutative ring and in particular over $\mathbb{Q}$ and $\mathbb{R}$. The proposition says nothing about which physical systems compose incoherently.

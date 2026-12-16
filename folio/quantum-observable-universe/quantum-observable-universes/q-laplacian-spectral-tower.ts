@@ -50,5 +50,6 @@ export default proposition({
         "chosen. The block therefore sits on the archimedean side of the " +
         "§7c wall by construction.",
     },
+    { kind: "note", date: "2026-12-14", body: "Formal names and formal-status wording moved from the prose by the jargon/voice drain (2026-12-14, issue #14394), verbatim: «These identifications are cited; their Lean statements are pending.»" },
   ],
 });

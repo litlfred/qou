@@ -132,6 +132,32 @@ rendered at 60 digits (which is the laundering the gate forbids):
     instead, which is NOT understood and was deliberately not shipped.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import json
@@ -141,42 +167,26 @@ from pathlib import Path
 import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
-from q_parameter import Q as Q_FLOAT  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
+from qou_substrate.precision import f64_repr_strings, fmt_datum  # noqa: E402
+from mpmath import mp, mpf  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0_PROTON_EXACT = q_at(85)
+Q0 = float(Q0_PROTON_EXACT)
+
 from experimental_constants import M_E_MEV  # noqa: E402
 from hecke_characters import (  # noqa: E402
     partitions_of, build_seminormal_matrices, dim_q,
 )
 from lp_dual_solver import solve_operator_selection_lp  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
-from codata_constants import (
+from codata_constants import (  # noqa: E402  (AME registry)
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
 )
-
-Q0 = float(Q_FLOAT)
-
-# EXACT proton pin, for the quantities that need no matrix (2026-09-13).
-# `qou_substrate.constants.Q` is the FLOAT64 pin — 17 digits of a 50-digit
-# constant — and `dim_q` fed through it lands 2e-16 BELOW an exact integer on
-# four blocks, which `int()` then floors to zero. See MEASURED DEFECT in the
-# module docstring. The matrix layer still runs at `Q0`; see WHAT IS NOT
-# DRAINED HERE for why, and note the two are the same pin at different
-# precision, not two anchors.
-from _precision import set_compute_dps, fmt  # noqa: E402
-from qou_substrate.precision import f64_repr_strings  # noqa: E402
-from mpmath import mp, mpf  # noqa: E402
-from qou_substrate.constants import Q_50_DIGIT_STR as _Q50  # noqa: E402
-from codata_constants import AME_B_HE3_MEV_VALIDATION  # noqa: E402  (AME registry)
-
-# BEFORE the mpf below, not after: this producer never called
-# `set_compute_dps()` at all, so `mp.dps` was the mpmath default of 15 and
-# `mpf(<50-digit string>)` would have been silently truncated to 15 — the
-# `mp.dps` no-op the precision gates exist to catch, reintroduced by the very
-# line meant to fix a precision bug.
-set_compute_dps()
-
-Q0_PROTON_EXACT = mpf(_Q50)
 
 HERE = Path(__file__).parent
 
@@ -823,8 +833,8 @@ def main():
             "first-class infra' rule."
         )
         .set_content_block("conj:rho-prefactor-structural")
-        .add_parameter("q_0", Q0)
-        .add_parameter("m_e_MeV", M_E_MEV)
+        .add_parameter("q_0", fmt(Q0_PROTON_EXACT, strip_zeros=True))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_atoms", len(REGISTRY))
     )
 
@@ -896,8 +906,18 @@ def main():
             "discharge the rounding question categorically.",
         ],
     }
+    registry_out = [
+        {
+            **r,
+            "B_AME_MeV": fmt_datum(
+                AME_B_HE3_MEV_VALIDATION if r["name"] == "he3" else r["B_AME_MeV"],
+                8,
+            ),
+        }
+        for r in REGISTRY
+    ]
     (
-        w.add_data("registry", REGISTRY)
+        w.add_data("registry", registry_out)
          .add_data("per_atom_results", _serialise(per_atom))
          .add_data("cross_particle_consistency", _serialise(consistency))
          .add_data("summary", _serialise(summary))
@@ -914,7 +934,7 @@ def main():
             "inversion (avoids ill-conditioned blocks)."
         )
     )
-    out = w.save()
+    out = _save_silent_witness(w)
     print(f"  Witness: {out.name}")
     print(f"  Verdict: {summary['verdict']}")
     if valid_rules:

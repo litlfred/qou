@@ -1,0 +1,227 @@
+{
+  "$schema": "folio-vector-figures/v1",
+  "doc_id": "arxiv-1805.06739v2",
+  "figures": [
+    {
+      "id": "vfig-p046",
+      "file": null,
+      "role": "undetermined",
+      "basis": {
+        "method": "assembly",
+        "by": {
+          "kind": "script",
+          "id": "cat-harness/scripts/pdf-vector-figures.py"
+        },
+        "page": 46
+      },
+      "page": 46,
+      "rotation": 0,
+      "captionLabels": [
+        "2"
+      ],
+      "region": null,
+      "assembly": {
+        "drawings": 40,
+        "background": 0,
+        "groups": [],
+        "boxes": [],
+        "unlabelledClosedShapes": 21,
+        "connectors": [
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              286.99,
+              264.04,
+              329.62,
+              264.04
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              278.85,
+              243.07,
+              318.68,
+              263.92
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              315.48,
+              213.49,
+              331.02,
+              257.78
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              278.27,
+              211.17,
+              312.12,
+              239.53
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              257.64,
+              244.5,
+              283.41,
+              264.04
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              333.2,
+              244.38,
+              351.65,
+              264.04
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              316.62,
+              206.18,
+              337.89,
+              241.32
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              293.43,
+              186.39,
+              314.77,
+              204.92
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              271.33,
+              207.98,
+              291.58,
+              241.44
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              304.64,
+              248.74,
+              304.64,
+              264.04
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              304.64,
+              221.75,
+              304.64,
+              245.17
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              304.64,
+              186.39,
+              304.64,
+              218.18
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              303.82,
+              236.82,
+              305.47,
+              238.47
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              321.8,
+              247.28,
+              351.65,
+              264.04
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              294.5,
+              231.95,
+              318.68,
+              245.52
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              281.61,
+              224.7,
+              291.38,
+              230.2
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              315.48,
+              224.7,
+              327.59,
+              231.51
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              288.27,
+              233.27,
+              312.36,
+              246.82
+            ]
+          },
+          {
+            "from": null,
+            "to": null,
+            "bbox": [
+              257.64,
+              248.57,
+              285.15,
+              264.04
+            ]
+          }
+        ],
+        "between": [],
+        "outside": 0
+      },
+      "unrendered_reason": "no drawing component on this page contains a text line, so there is no labelled region to render -- the caption candidates are recorded and nothing is claimed about what the page draws"
+    }
+  ]
+}

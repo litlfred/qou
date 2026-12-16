@@ -1,6 +1,6 @@
 Apply the local :refterm[aether]{#aether} proposition ([local aether $q$](#prop:local-aether-q)) to electroweak boson mass measurements. This yields a zero-free-parameter formula for the vertex aether perturbation $\delta q$.
 
-## The vertex $\delta q$ formula
+**The vertex $\delta q$ formula**
 
 At an interaction vertex (the exceptional divisor $\mathcal{S}_p$), the gauge-field curvature is non-negligible. The archimedean specialization gives:
 
@@ -31,7 +31,7 @@ $$
 
 See [Table 1](#tbl:w-boson-mass-discrepancy-table1-data).
 
-## Predictions for each production channel
+**Predictions for each production channel**
 
 See [Table 2](#tbl:w-boson-mass-discrepancy-table2-data).
 
@@ -43,7 +43,7 @@ $$
   \cdot m.
 $$
 
-## CDF–LHC discrepancy
+**CDF–LHC discrepancy**
 
 CDF II collided protons with antiprotons. $W$ bosons were produced via valence quark--antiquark annihilation. This compact two-body vertex concentrates gauge-field curvature.
 
@@ -58,21 +58,21 @@ $$
 
 This drives $\delta q$ below $10^{-6}$ at the LHC, explaining why ATLAS, CMS, and LHCb measure $m_W \approx m_W^{\mathrm{SM}}$ while CDF observes a $77$ MeV excess.
 
-## Higgs boson: multi-experiment comparison
+**Higgs boson: multi-experiment comparison**
 
 The Higgs is produced via gluon--gluon fusion ($\alpha = \alpha_s$). The vertex $\delta q$ formula predicts $\delta q(gg \to H) = 3.4 \times 10^{-4}$.
 
 See [Table 3](#tbl:w-boson-mass-discrepancy-table3-data).
 See [Table 4](#tbl:w-boson-mass-discrepancy-table4-data).
 
-## Inferred $\delta q$ per experiment
+**Inferred $\delta q$ per experiment**
 
 The backward-inferred $\delta q$ restates the mass deviations in units of the aether parameter.
 
 See [Table 5](#tbl:w-boson-mass-discrepancy-table5-data).
 See [Table 6](#tbl:w-boson-mass-discrepancy-table6-data).
 
-## Correlation analysis
+**Correlation analysis**
 
 Four patterns are tested against the forward prediction:
 
@@ -81,11 +81,11 @@ Four patterns are tested against the forward prediction:
 **3. Detector $B$-field: no signal.** Consistent with prediction.
 **4. Collision energy $\sqrt{s}$: no signal.** Consistent with Higgs threshold production.
 
-## Summary
+**Summary**
 
 See [Table 7](#tbl:w-boson-mass-discrepancy-table7-data).
 
-## Experimental tests
+**Experimental tests**
 
 1. **CDF versus LHC $W$ mass.** The $pp^{\sigma}$-vs-$pp$ split is the cleanest test.
 2. **Higgs $\gamma\gamma$ versus $4\ell$ across runs.** Tests decay-vertex topology dependence.

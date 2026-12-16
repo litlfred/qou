@@ -15,7 +15,7 @@
   "title": "Telling the muon and tau from the W and Z on the same torus links",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-annular-particle-label",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet",
     "papers/quantum-observable-universe/blocks/prop-three-generations-even-ladder"
   ],
   "tags": [

@@ -6,4 +6,4 @@ $$
 
 using $\sigma^{-1} = \sigma - h$, which follows from the Hecke relation. For consequence 1, use $P_L P_R = 0$ and $P_L^2 = P_L$; the scalar $-(q - q^{-1})$ then kills $W - \sigma$ exactly when it is zero, provided the line it multiplies, $P_L$, is not itself zero. For consequence 2, write $x = a + b\,\sigma$. If $x P_R = 0$, then $x = x P_L = (a + b\mu)\, P_L$, where $\mu$ is the eigenvalue of $\sigma$ on the left line. The converse is $P_L P_R = 0$. For consequence 3, expand $t\,\sigma - t^{-1}\sigma^{-1}$ with $\sigma^{-1} = \sigma - h$. This gives $(t - t^{-1})(\sigma + t^{-1})$, which equals $(t - t^{-1})(t + t^{-1})$ times the projector onto the eigenvalue-$t$ line, and that line is $P_L$ by the choice of $t$. $\square$
 
-All parts hold over any ordered field and are checked together in `QOU.QuarkState.WeakVertexLeftProjector.weak_vertex_left_projector`.
+All parts hold over any ordered field.

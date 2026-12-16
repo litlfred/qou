@@ -1,4 +1,4 @@
-## Physical identification
+**Physical identification**
 
 | Parameter | Irrep | Observable | What it fixes |
 |:---:|:---:|:---:|:---|
@@ -14,7 +14,7 @@ channel that drives beta decay).  The standard sector mixes
 both eigenvalues — it controls the **mass scale** (the
 conversion between Hecke algebra units and MeV).
 
-## Sufficiency of three parameters for all $A$
+**Sufficiency of three parameters for all $A$**
 
 Nuclear computations at Level 0 use $H_A(R, q)$ (one strand per
 nucleon), which for $A > 3$ has more than three irreps.
@@ -39,7 +39,7 @@ converts NF differences to MeV.  No additional parameters
 appear at higher $A$ because the $H_A(R, q)$ computation
 factorizes through these three crossing types.
 
-## Cross-check: leptonic sector
+**Cross-check: leptonic sector**
 
 For $H_2(R, q)$ (two strands, leptonic physics):
 - Partitions of $2$: $(2)$ and $(1{,}1)$

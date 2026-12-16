@@ -56,7 +56,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import _path_bridge  # noqa: F401, E402
 from _li_2_q_util import li_2_q as _li_2_q_cert  # noqa: E402 — certified Li_2^q (sums to working precision)
 from codata_2022_source import M_MU_OVER_M_E  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 
 
 # ── Canonical lepton braid words (c, d, gen_idx) format ─────────
@@ -202,9 +203,12 @@ def main() -> int:
     Vol_4_1 = 2 * mp.clsin(2, mp.pi / 3)
     cal2_target = M_MU_OVER_M_E
     cal_tau_e   = mp.mpf("3477.23")
-    hbar_q_sq = Vol_4_1 / cal2_target
-    hbar_q = mp.sqrt(hbar_q_sq)
-    q0 = mp.mpf(1) / (mp.mpf(1) - hbar_q)
+    # q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+    # QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved inline from
+    # m_mu/m_e = Vol(4_1)/hbar_q^2, the CAL-2 muon layer (bean qou-1c4y).
+    q0 = q_at(mp.mp.dps)
+    hbar_q = 1 - 1 / q0
+    hbar_q_sq = hbar_q ** 2
     h = q0 - 1 / q0
     # Markov parameter, convention D (owner ruling 2026-08-15): z = q^3/(q^2+1).
     # Was convention C `1/(sqrt(q0) + 1/sqrt(q0))`. No square root is needed
@@ -303,7 +307,7 @@ def main() -> int:
             "H_n": b["H_n"],
             "n_generators": b["n_generators"],
             "tr_M": str(b["tr_M"]),
-            "abs_tr_M": float(mp.fabs(b["tr_M"])),
+            "abs_tr_M": fmt(mp.fabs(b["tr_M"])),
             "mass_dim_li2q_dropped": str(b["mass_breakdown"]["total"]),
             "V_hats_estimate": [str(v) for v in b["mass_breakdown"]["V_hats_estimate"]],
             "single_sum": str(b["mass_breakdown"]["single_sum"]),
@@ -346,10 +350,18 @@ def main() -> int:
     }
 
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    out = WitnessBuilder.wrap_legacy(
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json  # noqa: E402
+    _wb = WitnessBuilder.wrap_legacy(
         "canonical-lepton-braid-words", witness,
         script_path=__file__, engine="mpmath",
-    ).save()
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    _payload.setdefault("q0Anchor", "proton")
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    out = atomic_write_json(_out_path, _payload)
     print(f"\nWitness: {out}")
     return 0
 

@@ -4,7 +4,7 @@
 ## The gap this closes, and exactly how far
 
 `QOU/Hecke/MarkovCrossingReversal.lean` identified the `(q² - q⁻²)` factor of
-`conj:flavor-split-habiro-derivation`'s baseline as a Markov trace, and
+`ident:flavor-split-habiro-derivation`'s baseline as a Markov trace, and
 `QOU/Hecke/FlavourSplitBarParity.lean` constrained the `ℏ_q²` by bar-parity and
 vanishing order.  Both files record that **the `/3` was untouched** — bar-parity
 cannot see it (`3` is bar-invariant) and neither can the order argument.

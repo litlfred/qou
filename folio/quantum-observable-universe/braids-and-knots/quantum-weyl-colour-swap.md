@@ -18,4 +18,4 @@
 2. *$T\,\varepsilon_q = \varepsilon_q$;*
 3. *$T$ is a scalar multiple of the bare colour relabelling $s$ only if $q^2 = 1$.*
 
-*The map $T$ is the candidate for the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is [a conjecture](#conj:quantum-weyl-colour-swap-is-lusztig).*
+*The map $T$ is the action of Lusztig's quantum Weyl element exchanging colours $0$ and $1$; that identification is proved in [the Lusztig identification](#prop:quantum-weyl-colour-swap-is-lusztig), with the divided powers of Lusztig's integral form over $\mathbb{Z}[q, q^{-1}]$ specialised to $K$.*

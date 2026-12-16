@@ -1,166 +1,201 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-05-09T20:48:38.558678+00:00",
-  "commitSha": "a73f90bed2363e6480ca9499594e121f91324800",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T04:17:02.887442+00:00",
+  "commitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
   "assertions": [
     {
       "name": "delta_n2_simplified_does_not_close_8pct_gap",
-      "computed": true,
-      "expected": true,
-      "passed": true
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0
     },
     {
       "name": "improvement_is_small_under_5pct",
-      "computed": 0.08737249744564493,
-      "expected": 0.0,
+      "computed": "0.0367309859924076093811109895310220626697067270662671176846577",
+      "expected": "0",
       "passed": true,
-      "tolerance": 5.0
+      "tolerance": "5"
     }
   ],
   "allPassed": true,
-  "durationMs": 9,
+  "durationMs": 6,
   "computation": "delta-n2-placeholder-audit",
   "scriptFile": "delta_n2_placeholder_audit.py",
-  "scriptHash": "31c800a4611f",
-  "scriptCommitSha": "unknown",
-  "description": "Item 4b from Phase 1.8 actionable path: audit the \u0394_n\u00b2 placeholder in atomic_braid_mass_table.full_twist_scalar (currently returns 1.0 for all A).  The genuine action q^{c(\u03bb)} per Wedderburn block IS computed in full-twist-delta-n2-verification.witness.json but NOT consumed by the mass-table assembly.  Per-particle discharge requires tr_M(\u0394_n\u00b2\u00b7\u03b2) = \u03a3_\u03bb y_\u03bb \u00b7 q^{c(\u03bb)} \u00b7 \u03c7^\u03bb(\u03b2) computed for each braid \u03b2; a simplified dim\u00b2-weighted \u27e8q^{c(\u03bb)}\u27e9 scalar gives a small (~2pp) improvement to Strategy-3's neutron error but does NOT close the 8.3% gap. Proper discharge subsumed by term7-alpha5's iterative LP-dual unification (prop:mass-formula-iterative-lp-dual).",
+  "scriptHash": "b8a035c1eaf3",
+  "scriptCommitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
+  "precisionMetadata": {
+    "compute_dps": 85,
+    "output_dps": 60,
+    "guard_digits": 25,
+    "truncation_bound": "1e-60"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/audits/delta_n2_placeholder_audit.py"
+    ],
+    "reproduce": "python3 -u computations/audits/delta_n2_placeholder_audit.py"
+  },
+  "description": "Item 4b from Phase 1.8 actionable path: audit the Δ_n² placeholder in full_twist_scalar (returns 1.0 for all A). The genuine action q_0^{c(λ)} per Wedderburn block is evaluated at 85-dps proton q_0 from full-twist-delta-n2-verification.witness.json and tested against the live paper-six-term-isotope-sweep.witness.json proton/neutron rows. A simplified dim²-weighted ⟨q^{c(λ)}⟩ scalar shifts the neutron residual by < 0.1 percentage points and does NOT close the > 5% gap. Proper discharge subsumed by term7-alpha5's iterative LP-dual unification (prop:mass-formula-iterative-lp-dual).",
   "contentBlock": "conj:categorical-neutrality-saturated-shells",
   "parameters": {
-    "q_0": "1.1099785955541805752815940796095093779932822799587"
+    "q_0": "1.10997858275138080759166909561076887987449912187357873607281"
   },
   "data": {
     "per_n_summary": {
       "1": {
         "n": 1,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 1,
-        "weighted_q_c_avg": 1.0,
+        "weighted_q_c_avg": "1.00000000000000000000000000000000000000000000000000000000000",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 1.0
+        "invariant_dim_sq_ratio": "1.00000000000000000000000000000000000000000000000000000000000"
       },
       "2": {
         "n": 2,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": true,
         "n_partitions": 2,
-        "weighted_q_c_avg": 1.005448434559241,
+        "weighted_q_c_avg": "1.00544843335356114987624598904593140794462037424206645838197",
         "invariant_count": 0,
-        "invariant_dim_sq_ratio": 0.0
+        "invariant_dim_sq_ratio": "0.0"
       },
       "3": {
         "n": 3,
         "A_atom": 1,
         "is_magic": false,
         "n_partitions": 3,
-        "weighted_q_c_avg": 1.016464261086538,
+        "weighted_q_c_avg": "1.01646425741680314366801280183407790457918122168370835011183",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 0.6666666666666666
+        "invariant_dim_sq_ratio": "0.666666666666666666666666666666666666666666666666666666666667"
       },
       "4": {
         "n": 4,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 5,
-        "weighted_q_c_avg": 1.0332607007626684,
+        "weighted_q_c_avg": "1.03326069327492902568163159991646469095470196692908981307520",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 0.16666666666666666
+        "invariant_dim_sq_ratio": "0.166666666666666666666666666666666666666666666666666666666667"
       },
       "5": {
         "n": 5,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 7,
-        "weighted_q_c_avg": 1.0561520771414645,
+        "weighted_q_c_avg": "1.05615206433869548973679317907909355487239376250074705133976",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 0.3
+        "invariant_dim_sq_ratio": "0.300000000000000000000000000000000000000000000000000000000000"
       },
       "6": {
         "n": 6,
         "A_atom": 2,
         "is_magic": false,
         "n_partitions": 11,
-        "weighted_q_c_avg": 1.0855636819433265,
+        "weighted_q_c_avg": "1.08556366213115247173172801068641356457357053021342130480952",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 0.35555555555555557
+        "invariant_dim_sq_ratio": "0.355555555555555555555555555555555555555555555555555555555556"
       },
       "7": {
         "n": 7,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 15,
-        "weighted_q_c_avg": 1.1220451055705154,
+        "weighted_q_c_avg": "1.12204507679360795804316161267983763735989901954377478215194",
         "invariant_count": 1,
-        "invariant_dim_sq_ratio": 0.07936507936507936
+        "invariant_dim_sq_ratio": "0.0793650793650793650793650793650793650793650793650793650793651"
       },
       "8": {
         "n": 8,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": true,
         "n_partitions": 22,
-        "weighted_q_c_avg": 1.166287625604903,
+        "weighted_q_c_avg": "1.16628758557093762571461465574781713603955015905070471600762",
         "invariant_count": 2,
-        "invariant_dim_sq_ratio": 0.24464285714285713
+        "invariant_dim_sq_ratio": "0.244642857142857142857142857142857142857142857142857142857143"
       },
       "9": {
         "n": 9,
         "A_atom": 3,
         "is_magic": false,
         "n_partitions": 30,
-        "weighted_q_c_avg": 1.219146436765123,
+        "weighted_q_c_avg": "1.21914638275243123007733413532307862733213075346637825579152",
         "invariant_count": 2,
-        "invariant_dim_sq_ratio": 0.0183641975308642
+        "invariant_dim_sq_ratio": "0.0183641975308641975308641975308641975308641975308641975308642"
       },
       "10": {
         "n": 10,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 42,
-        "weighted_q_c_avg": 1.281668742237819,
+        "weighted_q_c_avg": "1.28166867098187087215905331666595889986608183846475795417884",
         "invariant_count": 2,
-        "invariant_dim_sq_ratio": 0.21784832451499117
+        "invariant_dim_sq_ratio": "0.217848324514991181657848324514991181657848324514991181657848"
       },
       "11": {
         "n": 11,
-        "A_atom": "\u2014",
+        "A_atom": "—",
         "is_magic": false,
         "n_partitions": 56,
-        "weighted_q_c_avg": 1.3551290240910188,
+        "weighted_q_c_avg": "1.35512893164353476486070811046736795384833794465302543524100",
         "invariant_count": 2,
-        "invariant_dim_sq_ratio": 0.036948051948051945
+        "invariant_dim_sq_ratio": "0.0369480519480519480519480519480519480519480519480519480519481"
       },
       "12": {
         "n": 12,
         "A_atom": 4,
         "is_magic": false,
         "n_partitions": 77,
-        "weighted_q_c_avg": 1.4410731893642377,
+        "weighted_q_c_avg": "1.44107307091697529360236677015169900752521065656219874341696",
         "invariant_count": 3,
-        "invariant_dim_sq_ratio": 0.14753520656298433
+        "invariant_dim_sq_ratio": "0.147535206562984340762118539896317674095451873229651007428785"
       }
     },
     "strategy_3_baseline": {
-      "E_0_MeV_per_cat_unit": 199.8597516950009,
-      "M_pred_n_MeV": 861.3450120161809,
-      "err_pct": -8.32516893400868
+      "E_0_MeV_per_cat_unit": "179.312999459989957991003570960556086107599170394737990500512",
+      "M_pred_n_MeV": "883.010338811528643645897040132073454928589620191613123728844",
+      "err_pct": "-6.01928102161287550736096428763032146195654406336388172330741"
     },
     "delta_n2_simplified_discharge": {
-      "applied_scalar_A1": 1.016464261086538,
-      "E_0_MeV_per_cat_unit": 198.720750376449,
-      "M_pred_n_MeV": 860.5240902431369,
-      "err_pct": -8.412541431454326
+      "applied_scalar_A1": "1.01646425741680314366801280183407790457918122168370835011183",
+      "E_0_MeV_per_cat_unit": "178.958630963226875882958438760798726583877128085609320460477",
+      "M_pred_n_MeV": "882.665227168006356794450737640626598258272498952892386901163",
+      "err_pct": "-6.05601200760528311674207527716134352462625079043014884099207"
     },
-    "improvement_pct_pts": -0.08737249744564493,
-    "conclusion": "\u0394_n\u00b2 discharge is a small structural improvement (~2 percentage points on neutron err) but does NOT fix the 8.3% gap. The neutron error is rooted in \u03c3\u2194\u03c3\u207b\u00b9 trace asymmetry (T1), which a uniform multiplicative \u0394_n\u00b2 scalar cannot fix (it scales p and n by the same factor). Item 2 (m_n via difference formula) is the right path; \u0394_n\u00b2 discharge is naturally subsumed by term7-alpha5's iterative LP-dual at saturated jet order \u2113."
+    "improvement_pct_pts": "-0.0367309859924076093811109895310220626697067270662671176846577",
+    "conclusion": "Δ_n² discharge is a small structural shift (< 0.1 percentage points on neutron err) and does NOT fix the > 5% gap. The neutron error is rooted in σ↔σ⁻¹ trace asymmetry (T1), which a uniform multiplicative Δ_n² scalar cannot fix (it scales p and n by the same factor). Item 2 (m_n via difference formula) is the right path; Δ_n² discharge is naturally subsumed by term7-alpha5's iterative LP-dual at saturated jet order ℓ.",
+    "upstream_witness_hashes": [
+      {
+        "path": "full-twist-delta-n2-verification.witness.json",
+        "sha256": "2418b05c6c8d48e5130745cd5e48d2eb55118defa679729b022a34784def594a",
+        "size_bytes": 98665,
+        "commitSha": "aa14edb5f6729abb9630f9f744bb673edbf47c6f",
+        "scriptCommitSha": "c3a7e16856de4a8ad7f97d1e6c959f27c3aedc55",
+        "computedAt": "2026-08-21T15:11:28.311139+00:00"
+      },
+      {
+        "path": "paper-six-term-isotope-sweep.witness.json",
+        "sha256": "5888a5eb13824b09ced5708def9350cfaf00a4d99660cc3eb0d61029f1be9c81",
+        "size_bytes": 85441,
+        "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+        "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+        "computedAt": "2026-12-16T03:39:05.447210+00:00"
+      }
+    ]
   },
-  "y0_star": null,
-  "y0_star_status": "STUB \u2014 re-run script through lp_dual_solver.py to populate",
-  "dual_obj": null,
-  "dual_obj_status": "STUB \u2014 re-run script through lp_dual_solver.py to populate",
-  "duality_gap": null,
-  "duality_gap_status": "STUB \u2014 re-run script through lp_dual_solver.py to populate",
-  "y_star": null,
-  "active_set": null,
-  "primal_obj": null
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

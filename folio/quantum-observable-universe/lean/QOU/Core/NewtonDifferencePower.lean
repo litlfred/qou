@@ -28,6 +28,7 @@ class PowerSequence (R : Type*) [CommRing R] where
   /-- the sequence `k ↦ (k+1)^{−s}` -/
   seq : R → ℕ → R
   seq_zero : ∀ s, seq s 0 = 1
+  seq_at_zero : ∀ k, seq 0 k = 1
   seq_shift : ∀ s k, seq (s - 1) k = ((k : R) + 1) * seq s k
 
 variable {R : Type*} [CommRing R] [PowerSequence R]
@@ -46,5 +47,19 @@ theorem delta_succ_sub_one (m : ℕ) (s : R) :
     = fun k : ℕ => ((k : R) + 1) * PowerSequence.seq s k from
     funext fun k => PowerSequence.seq_shift s k]
   exact fwdDiff_shift_mul m _
+
+/-- At a nonpositive integer `-m`, the sequence is `(k + 1) ^ m`. -/
+theorem seq_neg_nat (m k : ℕ) : PowerSequence.seq (-(m : R)) k = ((k : R) + 1) ^ m := by
+  induction m with
+  | zero =>
+    simpa using PowerSequence.seq_at_zero (R := R) k
+  | succ m ih =>
+    rw [Nat.cast_succ, neg_add, ← sub_eq_add_neg, PowerSequence.seq_shift, ih, pow_succ']
+
+/-- At `s = 1`, `(k + 1) · seq 1 k = 1`. -/
+theorem mul_seq_one (k : ℕ) : ((k : R) + 1) * PowerSequence.seq (1 : R) k = 1 := by
+  have h := PowerSequence.seq_shift (R := R) 1 k
+  rw [sub_self, PowerSequence.seq_at_zero] at h
+  exact h.symm
 
 end QOU.Core.NewtonDifferencePower

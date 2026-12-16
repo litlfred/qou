@@ -1,4 +1,4 @@
-**Proof.** The Jones value of a closure is the Markov trace of the braid times two correction factors: $C(n, q)$, which depends only on the strand count, and the framing factor $(-q^{-3/2})^{-w(\beta)}$, which depends only on the writhe. In a ratio the first cancels outright and the second leaves a power of $-q^{-3/2}$ measured by the difference of writhes; this is the whole content of the first claim.
+The Jones value of a closure is the Markov trace of the braid times two correction factors: $C(n, q)$, which depends only on the strand count, and the framing factor $(-q^{-3/2})^{-w(\beta)}$, which depends only on the writhe. In a ratio the first cancels outright and the second leaves a power of $-q^{-3/2}$ measured by the difference of writhes; this is the whole content of the first claim.
 
 For $q > 0$ the base $-q^{1/2} - q^{-1/2}$ is strictly negative, so $C(n, q) \neq 0$; together with $\mathrm{tr}_M(\beta_2) \neq 0$ this makes $J_{K_2} \neq 0$ and the ratio defined. Writing both Jones values out,
 

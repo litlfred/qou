@@ -61,19 +61,19 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(HERE))
 
 import _path_bridge as _bridge  # noqa: E402, F401
-from q_parameter import Q_MP  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from mpmath import mp, mpf, mpc, bernpoly, factorial  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 I = mpc(0, 1)
 # q0 comes from the pin table, never a literal. This held
 # `1.1099785955541805`, the SUPERSEDED muon value -- it matches
 # neither current pin, so nothing could compare it against
 # anything. Owner ruling 2026-08-24, bean `qou/ftuv`.
-Q0 = Q_MP
+Q0 = q_at(85)
 
 PVEC = (3, 4, 5)
 P = 60
@@ -191,7 +191,7 @@ def l_value(chi, k, Pv):
 
 
 def run():
-    out = {"pvec": list(PVEC), "P": P, "q0": float(Q0)}
+    out = {"pvec": list(PVEC), "P": P, "q0": fmt(Q0)}
     tables = {t: chi_table(t, PVEC, P) for t in TRIPLES}
     chi111 = chi_fn(tables[(1, 1, 1)], P)
 
@@ -223,16 +223,19 @@ def run():
 
     # (τ/T9) Theorem 9 exact (hypothesis Σ1/pj = 47/60 < 1 holds)
     phi = phi_seifert(PVEC, P)
-    out["phi_345"] = float(phi)
+    out["phi_345"] = fmt(phi)
     out["phi_equals_49_over_60"] = bool(abs(phi - mpf(49) / 60) < mpf("1e-30"))
+    t9_raw = {}
     t9 = {}
     for N in (3, 5, 7):
         lhs = (mp.e ** (2 * mp.pi * I / N * (phi / 4 - mpf(1) / 2))
                * (mp.e ** (2 * mp.pi * I / N) - 1) * tau_N(N, PVEC, P, phi))
         rhs = eichler_at_1_over_N(chi111, N, P) / 2
-        t9[str(N)] = float(abs(lhs - rhs))
+        res_N = abs(lhs - rhs)
+        t9_raw[str(N)] = res_N
+        t9[str(N)] = mp.nstr(res_N, 8)
     out["theorem9_residuals"] = t9
-    out["theorem9_exact"] = all(v < 1e-28 for v in t9.values())
+    out["theorem9_exact"] = all(v < mpf("1e-28") for v in t9_raw.values())
 
     # (S) 6×6 S-matrix: involution + vacuum-row flat entries vs printed Cor-11 weights
     S = [[s_entry(a, b, PVEC, P) for b in TRIPLES] for a in TRIPLES]
@@ -241,7 +244,7 @@ def run():
                     - (1 if i == j else 0))
                 for i in range(n_t) for j in range(n_t))
     out["S_squared_is_identity"] = bool(s2max < mpf("1e-30"))
-    row = {str(t): float(S[0][j]) for j, t in enumerate(TRIPLES)}
+    row = {str(t): fmt(S[0][j]) for j, t in enumerate(TRIPLES)}
     out["vacuum_row"] = row
     printed_w = {(1, 1, 3): mp.sin(mp.pi / 5) / mp.sqrt(mpf(5)),
                  (1, 1, 4): mp.sin(2 * mp.pi / 5) / mp.sqrt(mpf(5)),
@@ -256,6 +259,7 @@ def run():
         e = cs_phase_exponent(t, PVEC, P)
         return -(mpf(sums[t]) / (2 * P)) * mp.e ** (-mp.pi * I * N
                                                     * mpf(e.numerator) / e.denominator)
+    p8_raw = {}
     p8 = {}
     for N in (25, 51, 101):
         lhs = eichler_at_1_over_N(chi111, N, P)
@@ -264,44 +268,50 @@ def run():
                                for t in TRIPLES if sums[t]))
         tail = mp.fsum(l_value(chi111, k, P) / factorial(k)
                        * (mp.pi * I / (2 * P * N)) ** k for k in range(9))
-        p8[str(N)] = float(abs(lhs - flat_part - tail))
+        r8 = abs(lhs - flat_part - tail)
+        p8_raw[str(N)] = r8
+        p8[str(N)] = fmt(r8)
     out["prop8_residuals"] = p8
-    out["prop8_residuals_decrease"] = p8["25"] > p8["51"] > p8["101"]
+    out["prop8_residuals_decrease"] = bool(p8_raw["25"] > p8_raw["51"] > p8_raw["101"])
 
     # VALUE SCREEN — the count-matching γ=4 row vs the 4 bwS0 classes
-    mags = sorted(float(abs(S[0][TRIPLES.index(t)])) for t in FLAT)
-    ratios = [m / mags[0] for m in mags]
-    dq_sorted = sorted(float(v) for v in D_Q.values())
-    dq_ratios = [v / dq_sorted[0] for v in dq_sorted]
-    out["flat_row_ratios_sorted"] = ratios
-    out["dq_ratios_sorted"] = dq_ratios
-    out["classical_ratios"] = [1.0, 4.0, 5.0, 6.0]
+    mags = sorted((abs(S[0][TRIPLES.index(t)]) for t in FLAT), key=lambda x: x)
+    ratios_mp = [m / mags[0] for m in mags]
+    dq_sorted = sorted(D_Q.values(), key=lambda x: x)
+    dq_ratios_mp = [v / dq_sorted[0] for v in dq_sorted]
+    out["flat_row_ratios_sorted"] = [fmt(x) for x in ratios_mp]
+    out["dq_ratios_sorted"] = [fmt(x) for x in dq_ratios_mp]
+    out["classical_ratios"] = [1, 4, 5, 6]
     out["value_screen_refuted"] = not all(
-        abs(a - b) < 1e-6 for a, b in zip(ratios, dq_ratios))
+        abs(a - b) < mpf("1e-6") for a, b in zip(ratios_mp, dq_ratios_mp))
     out["classical_screen_refuted"] = not all(
-        abs(a - b) < 1e-6 for a, b in zip(ratios, [1.0, 4.0, 5.0, 6.0]))
+        abs(a - mpf(b)) < mpf("1e-6") for a, b in zip(ratios_mp, [1, 4, 5, 6]))
 
     # channel-function screen: Φ̃^{(ℓ)}(q=1/q₀) for the 4 flat components
     qv = 1 / Q0
+    chan_mp = {}
     chan = {}
     for t in FLAT:
         chi = chi_fn(tables[t], P)
-        chan[str(t)] = float(mp.fsum(chi(n) * qv ** (mpf(n * n) / (4 * P))
-                                     for n in range(0, 6000) if chi(n)))
+        cv = mp.fsum(chi(n) * qv ** (mpf(n * n) / (4 * P))
+                     for n in range(0, 6000) if chi(n))
+        chan_mp[str(t)] = cv
+        chan[str(t)] = fmt(cv)
     out["flat_channels_at_inv_q0"] = chan
-    cvals = sorted(abs(v) for v in chan.values())
-    cratios = [v / cvals[0] for v in cvals]
-    out["channel_ratios_sorted"] = cratios
+    cvals = sorted((abs(v) for v in chan_mp.values()), key=lambda x: x)
+    cratios_mp = [v / cvals[0] for v in cvals]
+    out["channel_ratios_sorted"] = [fmt(x) for x in cratios_mp]
     out["channel_screen_refuted"] = not all(
-        abs(a - b) < 1e-6 for a, b in zip(cratios, dq_ratios))
+        abs(a - b) < mpf("1e-6") for a, b in zip(cratios_mp, dq_ratios_mp))
 
     # CONSTANCY EXCLUSION — the invariant, numerically witnessed at two anchors
     def dq41_ratio(q):
-        return float((q ** 4 - q ** -4) / (q - q ** -1))
-    out["dq41_at_q0"] = dq41_ratio(Q0)
-    out["dq41_at_1p05"] = dq41_ratio(mpf("1.05"))
-    out["dq_ratios_nonconstant_in_q"] = abs(
-        out["dq41_at_q0"] - out["dq41_at_1p05"]) > 1e-3
+        return (q ** 4 - q ** -4) / (q - q ** -1)
+    dq_q0 = dq41_ratio(Q0)
+    dq_105 = dq41_ratio(mpf(21) / mpf(20))
+    out["dq41_at_q0"] = fmt(dq_q0)
+    out["dq41_at_1p05"] = fmt(dq_105)
+    out["dq_ratios_nonconstant_in_q"] = bool(abs(dq_q0 - dq_105) > mpf("1e-3"))
     return out
 
 
@@ -317,7 +327,7 @@ def report(res):
     print(f"- CS phases from (P/2)(1+Σℓ/p)² mod 2 match printed (119/240, −49/240, −1/60, "
           f"11/60): **{res['cs_all_match']}**; same rule on Σ(2,3,5) gives −1/120, −49/120: "
           f"**{res['cs_235_consistency']}**")
-    print(f"- φ(3,4,5) = {res['phi_345']:.10f} = 49/60: **{res['phi_equals_49_over_60']}**")
+    print(f"- φ(3,4,5) = {mp.nstr(mpf(res['phi_345']), 11)} = 49/60: **{res['phi_equals_49_over_60']}**")
     print(f"- Theorem 9 EXACT residuals (its hypothesis holds for (3,4,5)): "
           f"{res['theorem9_residuals']} → **{res['theorem9_exact']}**")
     print(f"- S 6×6: S²=1 **{res['S_squared_is_identity']}**; flat vacuum-row entries = "
@@ -328,15 +338,15 @@ def report(res):
 
     print("## Value screen — route 1 executed on the count-matching manifold\n")
     print(f"- flat vacuum-row ratios (sorted): "
-          f"{[round(r, 4) for r in res['flat_row_ratios_sorted']]}  (= 1, √2, φ, √2φ)")
+          f"{[mp.nstr(mpf(r), 5) for r in res['flat_row_ratios_sorted']]}  (= 1, √2, φ, √2φ)")
     print(f"- bwS0 d_q ratios (sorted):        "
-          f"{[round(r, 4) for r in res['dq_ratios_sorted']]}")
+          f"{[mp.nstr(mpf(r), 5) for r in res['dq_ratios_sorted']]}")
     print(f"- classical dims:                  {res['classical_ratios']}")
     print(f"- **REFUTED vs d_q: {res['value_screen_refuted']}; vs classical: "
           f"{res['classical_screen_refuted']}** — the γ=4 count match does not extend to"
           f" values.")
     print(f"- flat channel functions Φ̃^(ℓ)(1/q₀): {res['flat_channels_at_inv_q0']}")
-    print(f"  ratios {[round(r, 4) for r in res['channel_ratios_sorted']]} vs d_q — "
+    print(f"  ratios {[mp.nstr(mpf(r), 5) for r in res['channel_ratios_sorted']]} vs d_q — "
           f"**REFUTED: {res['channel_screen_refuted']}**\n")
 
     print("## Constancy exclusion — route 1 closed as a class (scope (b), invariant cited)\n")
@@ -344,7 +354,7 @@ def report(res):
     print("  number (products of sines at rational angles) — q-independent by construction")
     print("  (eq. 3.8 contains no q).")
     print(f"- The bwS0 ratio d_q(4,1)/d_q(5) = [4]_q is nonconstant in q: "
-          f"{res['dq41_at_q0']:.6f} at q₀ vs {res['dq41_at_1p05']:.6f} at q=1.05 "
+          f"{mp.nstr(mpf(res['dq41_at_q0']), 7)} at q₀ vs {mp.nstr(mpf(res['dq41_at_1p05']), 7)} at q=1.05 "
           f"(**{res['dq_ratios_nonconstant_in_q']}**; trivially provable — Lean follow-up).")
     print("- Hence NO constant geometric vacuum row — any Brieskorn/Seifert manifold, any")
     print("  colouring — can realize the fibre-level identity `BWVacuumRowIsHecke` (a")
