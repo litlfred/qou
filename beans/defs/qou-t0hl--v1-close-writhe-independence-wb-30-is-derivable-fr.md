@@ -2,7 +2,7 @@
 # qou-t0hl
 $schema: bean/1.0.0
 title: 'V1: close writhe-independence — w(B_3)=0 is DERIVABLE from the gluon unit'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-open
     - reorg-2026-10-04
 created_at: 2026-08-10T18:23:24Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:36:13Z
 parent: qou-8lxd
 ---
 

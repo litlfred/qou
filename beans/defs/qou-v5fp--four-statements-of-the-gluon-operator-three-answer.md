@@ -2,14 +2,14 @@
 # qou-v5fp
 $schema: bean/1.0.0
 title: Four statements of the gluon operator, three answers - min-cr vs min-|tr_M| disagree
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-colour
     - reorg-2026-10-04
 created_at: 2026-08-24T20:59:37Z
-updated_at: 2026-11-29T10:26:09Z
+updated_at: 2026-12-16T17:36:13Z
 parent: qou-8lxd
 ---
 

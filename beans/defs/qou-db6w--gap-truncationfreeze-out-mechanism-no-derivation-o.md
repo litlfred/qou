@@ -2,7 +2,7 @@
 # qou-db6w
 $schema: bean/1.0.0
 title: 'GAP: truncation/freeze-out mechanism — no derivation of suppression of high-action morphisms'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - 8f-tseries
     - 8f-open
 created_at: 2026-07-31T19:56:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:36:13Z
 parent: qou-8lxd
 blocked_by:
     - qou-qhrw

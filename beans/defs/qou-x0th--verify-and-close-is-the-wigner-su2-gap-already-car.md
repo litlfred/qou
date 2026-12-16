@@ -2,7 +2,7 @@
 # qou-x0th
 $schema: bean/1.0.0
 title: 'OPEN (not a verify-and-close): the SU(2) -> SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification'
-status: todo
+status: in-progress
 pr: 8192
 type: task
 priority: normal
@@ -12,7 +12,7 @@ tags:
     - reorg-2026-10-04
     - split-from-nmib
 created_at: 2026-10-10T08:27:45Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:36:13Z
 parent: qou-8lxd
 ---
 
