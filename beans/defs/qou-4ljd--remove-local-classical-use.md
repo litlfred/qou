@@ -9,7 +9,7 @@ tags:
     - constructive
     - axioms
 created_at: 2026-11-29T17:05:00Z
-updated_at: 2026-12-09T14:24:20Z
+updated_at: 2026-12-16T14:31:08Z
 parent: qou-ifwe
 ---
 
@@ -36,3 +36,4 @@ Draft #11832 stalled 2,037 commits behind main, so its net diff is re-applied in
 - 2026-12-09T13:39Z (merge-steward): Shrank `docs/audits/coev-routing-baseline.json` `36 -> 34` modules / `86 -> 75` (`-11` quantities; `24` Lean modules `GREEN`, `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13310 (`e6589352950d75d65e498e15073fd0e7a46d949f` -> `d383d7381f3329101ab34ffdb9a0a7f33bf473fc`).
 
 Closed post-merge: landed on origin/main in PR #13310 (d383d7381f3).
+- **2026-12-16 (#15193 merged @ 46972c18a64):** Constructively drained 26 modules; `local-classical-baseline.json` shrunk `420 -> 395` files (`1,098 -> 1,036` uses).

@@ -2,11 +2,11 @@
 # qou-gen3
 $schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, & Satellite Tau Carrier'
-status: todo
+status: in-progress
 type: feature
 priority: high
 created_at: 2026-11-23T20:06:00Z
-updated_at: 2026-11-29T10:24:19Z
+updated_at: 2026-12-16T14:31:08Z
 parent: qou-sm8w
 ---
 

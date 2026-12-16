@@ -2,7 +2,7 @@
 # qou-y0mq
 $schema: bean/1.0.0
 title: 'GAP: PMNS sector (4) — blocked on flavour basis + three-generation structure'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-07-31T20:15:08Z
-updated_at: 2026-12-13T12:28:26Z
+updated_at: 2026-12-16T14:31:08Z
 parent: qou-20sx
 blocked_by:
     - qou-y7vg
