@@ -13,5 +13,6 @@ export default proposition({
       date: "2026-12-14",
       body: "Step 4 of the drum restatement (owner card 2026-12-14, \"All four, in order\"). Lean `QOU.ConventionDRibbon` over any commutative ring with an abstract partial trace (loop and zigzag rules), no matrices: `hecke_of_tl`, `curl_hecke`, `convention_d_of_markov`, `curl_rescaled`. The categorical kink lemma (curl of the braiding = twist) is `QOU.PreTranscription.T0KinkLemma.ptrRight_braiding_eq_twist`, and `T2KinkTwistDimension` has z_N = q^N/[N]; neither had a content block. Here they are cited from the literature, not re-proved.",
     },
+    { kind: "note", date: "2026-12-14", body: "Lean statement pending for the two cited facts (curl of the braiding is the twist; q - e is the Hecke generator of Temperley-Lieb) (moved from prose)." },
   ],
 });

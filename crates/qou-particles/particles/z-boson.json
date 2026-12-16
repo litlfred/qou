@@ -33,7 +33,7 @@
   "components": 2,
   "lk": 3,
   "idStatus": "Conditional",
-  "condition": "conj:electroweak-higgs-torus-link-triplet",
+  "condition": "ident:electroweak-higgs-torus-link-triplet",
   "ladder": {
    "lk": 3,
    "column": "B2"

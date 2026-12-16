@@ -174,7 +174,7 @@ def e_binding_hydrogenic_ev(Z: int):
 def m_sym_nucleus_mev(Z: int, N: int):
     """Bare nuclear mass via the canonical Jones–Markov trace (dashboard form):
     m_sym = Z·m_p + N·m_n − B_sym, B_sym = α·ln(tr_free/tr_atom). mp."""
-    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=80)
+    ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=80, max_rows=2)
     ta = mpf(str(ta)) if not hasattr(ta, "_mpf_") else ta
     tf = mpf(str(tf)) if not hasattr(tf, "_mpf_") else tf
     B_sym = ALPHA * mp.log(tf / ta)

@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/mass-theory/feynman-markov-identification",
-    "path": "folio/quantum-observable-universe/mass-theory/feynman-markov-identification"
+    "id": "folio/quantum-observable-universe/mass-endomorphism/feynman-markov-identification",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/feynman-markov-identification"
   },
   "criteria": {
     "voice-scholarly-default": [
@@ -281,6 +281,24 @@
         "reviewed_at": "2026-11-18T04:24:16.225Z",
         "reviewed_sha": "58fda9aae90fcf186b1e8727b1c68d3224748fcb",
         "evidence": "Re-read 2026-11-18. lean.ref markov_identification_of_markovTrace proves amplitude = tr_M at z_D with Ocneanu weights and seminormal traces; markovTrace_eq_two_row_sum proves the restriction to two rows. The closed form dim_q V/dim_q V^n is derived in the proof from ocneanuWeight_conventionD_eq_schurPrincipal plus a one-line q-integer computation, not in Lean."
+      },
+      {
+        "field_hash": {
+          "md": "04299c0033e7",
+          "ts": "1c3a89e78302",
+          "lean": "af8caf9bd70c",
+          "lean_statement": "56b9f0c2cc34"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:37:57.415Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: q real, not a root of unity, q² + 1 ≠ 0, tr_M a Markov trace at z = q³/(q²+1); the eigenbasis amplitude Σ_λ w_λ tr_{S_λ}(x), w_λ the Ocneanu weight, equals tr_M(x). Lean markov_identification_of_markovTrace (hq21, hgen : (q²)^i ≠ 1 for i > 0, T : MarkovTraceFamily at that z) proves amplitudeEigenbasis (ocneanuWeight …) (seminormalRep … .trace) = T.tr n x. The narrative's uniqueness argument (the weighted sum is a Markov trace at z, and Markov traces at z are unique) is the route the Lean takes through markovTrace_eq_weighted_sum.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
       }
     ],
     "proof-rater-strategy-clarity": [

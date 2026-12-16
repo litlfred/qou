@@ -1,5 +1,5 @@
 import QOU.Core.Basic
-import QOU.Confinement.AtomKnot
+import QOU.Confinement.AtomWord
 
 
 /-!
@@ -19,8 +19,8 @@ universe u
     Records ILP feasibility of the Frobenius positivity constraints
     in the confinement filtration `J^ℓ(q)`. -/
 structure StableAtom (R : Type u) [CommRing R] where
-  /-- The atom-knot. -/
-  knot : AtomKnot
+  /-- The atom-word. -/
+  knot : AtomWord
   /-- Substrate parameter. -/
   q : R
   /-- Boolean: ILP feasible at q. -/

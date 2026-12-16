@@ -1,6 +1,6 @@
 The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
 
-## The three inputs
+**The three inputs**
 
 | Input (proxy) | CAL | Canonical observable | What it fixes | Rel. precision |
 |-------|:--:|-------|--------------|:-:|
@@ -98,7 +98,7 @@ With the tower form $\mathfrak{E}_0^{\text{full}}$ active, the candidate backup 
 **Fitting constraint.**
 The relation $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$ constitutes an ansatz. The unweighted $\mathrm{net}$ sum differs structurally from the Markov-trace weighted sums of the mass tower. Until resolved by direct per-braid computation, the $\mathfrak{Q}_\beta$-from-$q_0$ reproduction remains an unclosed cross-check.
 
-## Necessity of exactly three inputs
+**Necessity of exactly three inputs**
 
 The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$
 ([categorical action](#def:categorical-action)) lives in a
@@ -159,7 +159,7 @@ No further parameters exist because:
   Markov parameter $z$, which is determined by $q$) by Schur
   orthogonality.
 
-## Predictions from the three inputs
+**Predictions from the three inputs**
 
 **From $q_0$ alone (dimensionless):**
 - Lepton mass ratios: $m_\tau/m_e$, $m_\tau/m_\mu$
@@ -193,7 +193,7 @@ No further parameters exist because:
   each requiring a hyperbolic volume computation)
 - Binding energy per nucleon $B/A$: same Skein resolution approach
 
-## Comparison with the Standard Model
+**Comparison with the Standard Model**
 
 The Standard Model has nineteen free parameters if the neutrinos are massless. Adding neutrino masses and lepton mixing raises the count to twenty-six, and twenty-six is the count used throughout this paper ([parameter ledger](#tbl:intro-sm-26-parameters)). Every one of them is an input that the Standard Model does not explain.
 

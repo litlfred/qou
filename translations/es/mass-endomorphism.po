@@ -13,18 +13,18 @@ msgstr "El endomorfismo de masa"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "The mass identity"
-msgstr "La identidad de la masa"
+msgid "The Mass Endomorphism and the Categorical Mass Identity"
+msgstr "El endomorfismo de masa y la identidad de masa categórica"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Topological mass"
-msgstr "Masa topológica"
+msgid "Topological Mass Decomposition and Quantum Dilogarithm"
+msgstr "Descomposición topológica de la masa y dilogaritmo cuántico"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Spectral sequence and shell condensation"
-msgstr "Sucesión espectral y condensación de capas"
+msgid "Spectral Sequence and Homological Shell Condensation"
+msgstr "Sucesión espectral y condensación homológica de capas"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -43,13 +43,8 @@ msgstr "El volumen complejo $\\mathfrak{V}$: enlace y desintegración como $\\op
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
-msgstr "Coordenada $u$ de Hecke y formas cerradas de los $\\chi$-caracteres"
-
-#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
-msgctxt "title"
-msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
-msgstr "Formas cerradas ciclotómicas de los $\\chi$-caracteres y teoría asintótica de representaciones"
+msgid "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms"
+msgstr "Coordenada $u$ de Hecke y formas cerradas de caracteres $\\chi$ ciclotómicos"
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
@@ -60,3 +55,38 @@ msgstr "Formas cerradas de $\\chi$ por bloque, maquinaria de $\\Delta\\mathrm{tr
 msgctxt "title"
 msgid "Hecke-Baer-star foundation and chirality pairing"
 msgstr "Fundamento de Hecke-Baer-estrella y emparejamiento de quiralidad"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$"
+msgstr "Задачи: la identidad de masa y la masa topológica para $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur l'identité de masse: Complements on the Mass Identity"
+msgstr "Compléments sur l'identité de masse: Complementos sobre la identidad de masa"
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur le volume complexe: Complements on Complex Volume"
+msgstr "Compléments sur le volume complexe: Complementos sobre el volumen complejo"
+
+#~ msgctxt "title"
+#~ msgid "The mass identity"
+#~ msgstr "La identidad de la masa"
+
+#~ msgctxt "title"
+#~ msgid "Topological mass"
+#~ msgstr "Masa topológica"
+
+#~ msgctxt "title"
+#~ msgid "Spectral sequence and shell condensation"
+#~ msgstr "Sucesión espectral y condensación de capas"
+
+#~ msgctxt "title"
+#~ msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
+#~ msgstr "Coordenada $u$ de Hecke y formas cerradas de los $\\chi$-caracteres"
+
+#~ msgctxt "title"
+#~ msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+#~ msgstr "Formas cerradas ciclotómicas de los $\\chi$-caracteres y teoría asintótica de representaciones"

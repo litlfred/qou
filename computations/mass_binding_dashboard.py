@@ -365,8 +365,8 @@ def _nucleon_msym(alpha: Any) -> tuple[mp.mpf, mp.mpf]:
     import mpmath as _mp
     from tr_m_atom_via_transfer import tr_m_atom_zn
 
-    tp = tr_m_atom_zn(1, 0, dps=50)[1]
-    tn = tr_m_atom_zn(0, 1, dps=50)[1]
+    tp = tr_m_atom_zn(1, 0, dps=50, max_rows=2)[1]
+    tn = tr_m_atom_zn(0, 1, dps=50, max_rows=2)[1]
     return -alpha * _mp.log(tp), -alpha * _mp.log(tn)
 
 
@@ -472,12 +472,12 @@ def _row(
         from q_parameter import Q_50_DIGIT_STR as _Q50i
         from tr_m_atom_via_transfer import tr_m_atom_zn
 
-        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _, _ = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         B_sym_exact = alpha * mp.log(tf / ta)
         _writhe = _chain_writhe_shift(Z, N, alpha)
         chain_resid = abs(B_sym - (B_sym_exact + _writhe))
         ta_i, tf_i, _, _ = tr_m_atom_zn(
-            Z, N, q=_mp.mpf(1) / _mp.mpf(str(_Q50i)), dps=50
+            Z, N, q=_mp.mpf(1) / _mp.mpf(str(_Q50i)), dps=50, max_rows=2
         )
         E_retained = alpha * (ta + ta_i) / mp.mpf(2)
         E_emitted = alpha * abs(ta - ta_i) / mp.mpf(2)

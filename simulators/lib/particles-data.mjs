@@ -909,14 +909,14 @@ export const FAMILIES = Object.freeze([
   "leanRef": "qou:QOU.Torsion.StableNucleus"
  },
  {
-  "label": "def:isotope-knot",
+  "label": "def:isotope-word",
   "kind": "nucleus",
-  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeKnot"
+  "leanRef": "qou:QOU.BraidsAndKnots.IsotopeWord"
  },
  {
-  "label": "def:atom-knot",
+  "label": "def:atom-word",
   "kind": "atom",
-  "leanRef": "qou:QOU.BraidKnot.AtomKnot"
+  "leanRef": "qou:QOU.BraidKnot.AtomWord"
  },
  {
   "label": "def:atomic-braid",

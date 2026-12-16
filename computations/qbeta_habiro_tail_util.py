@@ -243,7 +243,10 @@ def main() -> int:
     wb.add_data("wiring_scope",
                 "compute-infra only; no physics wired; consumers adopt on "
                 "next touch (W9-family probes)")
-    wb.save()
+    from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_PIN  # proton pin, what q_at solves (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "proton", "q0Value": _Q0_PIN,
+                 "q0AnchorReason": "reads q through qou_substrate.constants.q_at, the proton pin"}
+    wb.save(_Q0_STAMP)
     print(f"\n  assertions passed: {ok}   ({time.time()-t0:.0f}s)")
     print("  witness -> computations/qbeta-habiro-tail-util.witness.json")
     return 0 if ok else 1

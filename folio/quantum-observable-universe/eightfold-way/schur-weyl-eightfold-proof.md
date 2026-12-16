@@ -1,4 +1,4 @@
-**Proof.** The mechanism is a dictionary between two algebras acting on the
+The mechanism is a dictionary between two algebras acting on the
 same space. Schur--Weyl duality says that $U_q(\mathfrak{gl}_N)$ and $H_3(q)$ cut
 $V^{\otimes 3}$ into the same blocks, one for each partition of $3$; in each block
 the flavour group sees an irreducible $V_\lambda$ and the braid algebra sees an
@@ -16,7 +16,7 @@ $$
   V^{\otimes n} \cong \bigoplus_{\lambda \vdash n,\ \ell(\lambda) \le N}
   V_\lambda \otimes S^\lambda .
 $$
-This duality is cited; its Lean statement is pending. For $n = 3$ the partitions are
+This duality is a cited input. For $n = 3$ the partitions are
 $(3)$, $(2,1)$, $(1^3)$, and $\dim S^\lambda$ is the number of standard
 Young tableaux of shape $\lambda$: $1, 2, 1$.
 

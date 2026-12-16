@@ -1,4 +1,4 @@
-**Proof.** Every statement follows from one observation about a single
+Every statement follows from one observation about a single
 crossing. Writing $q = e^\lambda$, the two crossing weights are
 $+q = \cosh\lambda + \sinh\lambda$ and $-q^{-1} = -\cosh\lambda + \sinh\lambda$:
 the $\cosh$ part carries the sign of the crossing and the $\sinh$ part does

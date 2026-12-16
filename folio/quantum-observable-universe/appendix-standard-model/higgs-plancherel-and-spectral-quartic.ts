@@ -13,7 +13,7 @@ export default theorem({
     "def:categorical-lagrangian",
     "def:gauge-action-groupoid",
     "prop:even-strand-generation",
-    "conj:electroweak-higgs-torus-link-triplet",
+    "ident:electroweak-higgs-torus-link-triplet",
   ],
   cites: [
     "woronowicz1987",

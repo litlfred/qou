@@ -54,6 +54,13 @@ Exact integers and Fractions for the H bounds; mpmath at 40 dps for the eps sums
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -489,9 +496,7 @@ def main() -> int:
         "checks_total": len(results),
     }
     out = os.path.join(_COMPUTATIONS, "rev-beta-bound-polynomial-max.witness.json")
-    with open(out, "w") as fh:
-        json.dump(payload, fh, indent=2, sort_keys=True)
-        fh.write("\n")
+    atomic_write_json(out, json.loads(json.dumps(payload, sort_keys=True, default=_mpf_strict_json_default)), indent=2, ensure_ascii=True)
     print(f"witness -> {out}")
     return 0 if n_ok == len(results) else 1
 

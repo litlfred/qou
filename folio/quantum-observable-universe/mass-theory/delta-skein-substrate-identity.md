@@ -11,7 +11,7 @@ $$
   \bigl[\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})} - \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})}\bigr],
 $$
 
-where $\mathfrak{m}_{\mathcal{B}_3}^{(B)}$ is the a-priori baryon-dependent common Borromean term of the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula). If the common-scale conjecture holds, the second bracket vanishes. The identity reduces to:
+where $\mathfrak{m}_{\mathcal{B}_3}^{(B)}$ is the a-priori baryon-dependent common Borromean term of the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). If the common-scale conjecture holds, the second bracket vanishes. The identity reduces to:
 
 $$
   \boxed{\;
@@ -23,9 +23,9 @@ $$
   \;}
 $$
 
-This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, recorded in the witness file, with no calibration to the proton or neutron individually.
+This is a closed-form prediction in $\{m_e, q_0\}$ via the :refterm[aether]{#aether} $\mathfrak{Q}_\beta$ Form A, with no calibration to the proton or neutron individually.
 
-## Normalisation
+**Normalisation**
 
 The Skein contribution divided by the Borromean topological quantum gives a dimensionless residual:
 
@@ -47,7 +47,7 @@ At the aether parameter $q_0 = 1.109978595642739\ldots$ (muon pin, 16 dps) and C
 | $\widetilde{\Delta S}_{\mathrm{empirical}}$ | $0.0033908\ldots$ | per-baryon common-term difference implied by CODATA \cite{codata2022} $m_p$, $m_n$ |
 | relative agreement | $1\,015$ ppm | — |
 
-## Identity of the residual
+**Identity of the residual**
 
 The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.78174\ldots\;\mathrm{MeV}$ against the empirical $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta} = 0.78233356\ldots\;\mathrm{MeV}$—a $760$ ppm residual. The $\widetilde{\Delta S}$ relative error of $1\,015$ ppm is the same residual, dominated by:
 
@@ -56,7 +56,7 @@ The aether $\mathfrak{Q}_\beta$ ansatz predicts $\mathfrak{Q}_\beta(q_0) = 0.781
 
 The 1 015 ppm agreement is consistent with the $\mathfrak{Q}_\beta$ closure precision under the common-scale hypothesis. Falsification of the common-scale conjecture requires either a direct closed-form derivation of $\mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{p})} \neq \mathfrak{m}_{\mathcal{B}_3}^{(\mathfrak{n})}$ from the aether, or an aether-only refinement of $\mathfrak{Q}_\beta$ exposing a non-zero residual after subtraction.
 
-## Aether-only character
+**Aether-only character**
 
 The derivation consumes three aether quantities:
 
@@ -68,6 +68,6 @@ The derivation consumes three aether quantities:
 
 The identity predicts $\Delta S(n - p)$ from CAL-1, CAL-2, and a topological invariant. CAL-2 is overdetermined: its modulus is pinned here through the mass proxy $m_\mu/m_e$, so the empirical $Q$-value proxy $\mathfrak{Q}_\beta$ is not a further input but a consistency cross-check on the same calibration. CAL-3 ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) does not enter at all.
 
-## Scope
+**Scope**
 
 The Borromean mass ansatz is consistent with CODATA to $\sim 1\,000$ ppm using only CAL-1, CAL-2, and a fixed topological invariant. The common Borromean term $\mathfrak{m}_{\mathcal{B}_3}$ requires further derivation to determine $m_p$ and $m_n$ individually.

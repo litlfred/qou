@@ -8,9 +8,10 @@ import { conjecture } from "../../schema/builders";
 export default conjecture({
   label: "conj:three-strand-port-cap",
   title: "Three-strand port cap of the production binding",
-  lean: { ref: "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap" },
+  lean: { ref: "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement" },
   tags: ["nuclear-binding"],
   authorNotes: [
+    { kind: "note", date: "2026-12-15", body: "Restated as the budget cap (owner, 2026-12-15, thread \"Restate the three-strand port cap\"; proposal `docs/audits/2026-12-15-port-cap-restatement.md`). Lean: premise class `SaturatedBudgetPlacement` (b = 3 is the conjecture) and the proved consequences `sum_occupancy_le_budget`, `sum_occupancy_le_degree`, `sum_occupancy_eq_budget_iff`, `budget_total_share_le`, `budget_share_mem`, `budget_total_share_eq`, `budget_share_eq_one_of_le`, `min_three_eq_min_six_iff` in [`PortCapBudget.lean`](../lean/QOU/Nuclear/PortCapBudget.lean); the even split `occupancy_eq_cap3Strand_iff_equal`, the channel-weighted ground states `weightedGroundState_*`, the Fréchet bounds `joint_le_min`, `joint_ge_frechet_lower`, `mul_le_min_le_geomean`, and the non-vacuity witness `pointShare_saturatedStrandPlacement` in [`PortCapRestated.lean`](../lean/QOU/Nuclear/PortCapRestated.lean). The production class `ProductionBindingHypotheses.ThreeStrandPortCap` (even split) implies the budget cap at b = 3 (`total_share_of_threeStrandPortCap`) and stays the carrier of the even-split premise for scorecard rows." },
     { kind: "note", date: "2026-12-09", body: "Relocated from block prose by Tranche 11 voice-leak drain (qou-6dtd): Lean: class `ThreeStrandPortCap` (over natural degrees) and theorems `share_eq_one_of_le_three`, `total_share_le_three` in [`ProductionBindingHypotheses.lean`](../lean/QOU/Nuclear/ProductionBindingHypotheses.lean); premises `SymmetricSaturatedStrandPlacement`, instance `threeStrandPortCap_of_placement`, consistency `cap3Strand_placement`, `bond_uses_one_pair`, `groundState_iff`, `groundState_occupancy_eq_cap3Strand`, and the edge results `geomean_not_joint`, `joint_of_independent` in [`ThreeStrandPortCapDerivation.lean`](../lean/QOU/Nuclear/ThreeStrandPortCapDerivation.lean)." },
     {
       kind: "status",

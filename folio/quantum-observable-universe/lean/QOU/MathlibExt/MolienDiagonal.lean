@@ -27,6 +27,7 @@ via Mathlib's `FDRep.average_char_eq_finrank_invariants`; the non-diagonal case 
 set_option autoImplicit false
 namespace MolienDiagonal
 open MvPolynomial PowerSeries Finset
+open scoped TensorProduct
 
 variable {σ : Type*} [Fintype σ] [DecidableEq σ] {R : Type*} [CommRing R]
 
@@ -109,15 +110,31 @@ theorem trace_diagAction_piece (ζ : σ → R) (n : ℕ) :
       ∑ l ∈ finsuppAntidiag (Finset.univ : Finset σ) n, ∏ i, ζ i ^ l i := by
   haveI : Fintype (T σ n) := by
     rw [T_eq_antidiag]; infer_instance
-  rw [LinearMap.trace_eq_matrix_trace R (pieceBasis (R := R) n)]
   have hdiag : ∀ j : T σ n, (diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n)
       (pieceBasis (R := R) n j) = (∏ i, ζ i ^ j.1 i) • pieceBasis (R := R) n j := by
     intro j
     apply Subtype.ext
     simp only [LinearMap.restrict_coe_apply, AlgHom.toLinearMap_apply, Submodule.coe_smul]
     rw [pieceBasis_coe, diagAction_monomial]
-  simp only [Matrix.trace, Matrix.diag, LinearMap.toMatrix_apply, hdiag, map_smul,
-    Module.Basis.repr_self, Finsupp.smul_apply, Finsupp.single_eq_same, smul_eq_mul, mul_one]
+  -- basis-free: the diagonal map is `∑ c_j • (coord_j ⊗ b_j)`, and the trace of `φ ⊗ m` is `φ m`
+  have hf : (diagAction ζ).toLinearMap.restrict (diagAction_mem_piece ζ n) =
+      ∑ j : T σ n, (∏ i, ζ i ^ j.1 i) •
+        dualTensorHom R (piece R σ n) (piece R σ n)
+          ((pieceBasis (R := R) n).coord j ⊗ₜ pieceBasis (R := R) n j) := by
+    refine (pieceBasis (R := R) n).ext fun k => ?_
+    rw [hdiag k, LinearMap.coeFn_sum, Finset.sum_apply]
+    simp only [LinearMap.smul_apply, dualTensorHom_apply, Module.Basis.coord_apply,
+      Module.Basis.repr_self, Finsupp.single_apply, ite_smul, one_smul, zero_smul, smul_ite,
+      smul_zero, Finset.sum_ite_eq, Finset.mem_univ, if_true]
+  have htr : ∀ j : T σ n, LinearMap.trace R (piece R σ n)
+      (dualTensorHom R (piece R σ n) (piece R σ n)
+        ((pieceBasis (R := R) n).coord j ⊗ₜ pieceBasis (R := R) n j)) = 1 := by
+    intro j
+    rw [← LinearMap.comp_apply, LinearMap.trace_eq_contract_of_basis (pieceBasis (R := R) n),
+      contractLeft_apply, Module.Basis.coord_apply, Module.Basis.repr_self,
+      Finsupp.single_eq_same]
+  rw [hf, map_sum]
+  simp only [map_smul, htr, smul_eq_mul, mul_one]
   rw [← Finset.sum_coe_sort (finsuppAntidiag (Finset.univ : Finset σ) n)]
   exact Fintype.sum_equiv (Equiv.setCongr (T_eq_antidiag n)) _ _ (fun _ => rfl)
 

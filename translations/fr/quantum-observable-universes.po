@@ -53,8 +53,23 @@ msgstr "Structures différentielles : involution adjointe de fibre"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
-msgstr "Paramètre d'éther et déformation"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr "Valeurs propres du tressage et paramètre d'éther"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr "Transcription dans les anneaux de comptage et unicité du paramètre"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr "Groupe de jauge quantique, $q$-pas et diviseur exceptionnel"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
+msgstr "Tressage, trace de Jones–Markov et opérateur de sommet"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -98,8 +113,13 @@ msgstr "Équations variationnelles et fronts d'onde"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
-msgstr "Types de particules et observation"
+msgid "Harmonic particle states and categorical points"
+msgstr "États harmoniques de particules et points catégoriques"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
+msgstr "Courbure d'observation et colimite en cofin des observateurs"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -160,3 +180,36 @@ msgstr "Non-annulation de $d_q^2$ et $q$-jacobiateur"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "Développements physiques"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr "Задачи : $\\mathrm{SU}(2)$ et la surface de Bring en tant que QOU"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr "Compléments sur le flot de Reeb"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr "Compléments sur l'opérateur de Dirac"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr "Compléments sur les transformations intégrales"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
+msgstr "Compléments sur le q-dilogarithme"
+
+#~ msgctxt "title"
+#~ msgid "Aether parameter and deformation"
+#~ msgstr "Paramètre d'éther et déformation"
+
+#~ msgctxt "title"
+#~ msgid "Particle types and observation"
+#~ msgstr "Types de particules et observation"

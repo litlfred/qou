@@ -23,10 +23,14 @@ msgstr "Протокол калибровки, распространение п
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
-msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
-msgstr "Реестр нуклидов ($Z = 0\\ldots 118$) и узловые диаграммы лёгких атомов"
+msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom word diagrams"
+msgstr "Реестр нуклидов ($Z = 0\\ldots 118$) и словесные диаграммы лёгких атомов"
 
 #: folio/quantum-observable-universe/appendix-knot-periodic-table/appendix-knot-periodic-table.ts
 msgctxt "title"
 msgid "Knot-centric periodic table and interactive visualisations"
 msgstr "Периодическая таблица на основе узлов и интерактивные визуализации"
+
+#~ msgctxt "title"
+#~ msgid "Nuclide registry ($Z = 0\\ldots 118$) and light-atom knot diagrams"
+#~ msgstr "Реестр нуклидов ($Z = 0\\ldots 118$) и узловые диаграммы лёгких атомов"

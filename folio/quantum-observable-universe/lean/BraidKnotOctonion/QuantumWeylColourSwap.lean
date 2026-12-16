@@ -9,8 +9,8 @@ simple root `α₀` of `U_q(gl₃)` (colours `0 ↔ 1`), written out entry by en
 corrected swap `e₀ ↦ −q e₁, e₁ ↦ e₀, e₂ ↦ e₂`. The table below was produced by the exact probe
 `computations/braiding/quantum_weyl_colour_swap_probe.py` from Lusztig's formula
 `T v = Σ_{a−b+c=−n} (−1)^b q^{b−ac} E^{(a)} F^{(b)} E^{(c)} v` (\cite{lusztig1993}, 5.2.1)
-with the coproduct of `JimboGl3Singlet`. That identification is the probe's; what this file
-proves is about `Tw` as defined here:
+with the coproduct of `JimboGl3Singlet`. That identification is proved in
+`QuantumWeylColourSwapLusztig.Tw_eq_lusztig`; this file proves, about `Tw` as defined here:
 
 * `Tw` commutes with both Jimbo braidings (`Tw_R12`, `Tw_R23`);
 * `Tw` fixes the colour singlet exactly (`Tw_eps`), for every `q`;
@@ -24,7 +24,9 @@ namespace QOU.Braiding.QuantumWeylColourSwap
 
 open QOU.Braiding.JimboGl3Singlet QOU.Braiding.ColourRelabel
 
-variable {K : Type*} [Field K]
+section RingDef
+
+variable {K : Type*} [CommRing K]
 
 /-- Lusztig's quantum Weyl element for the colour swap `0 ↔ 1`, acting on `V^{⊗3}`. -/
 def Tw (q : K) (w : T3 K) : T3 K := fun a b c =>
@@ -56,6 +58,10 @@ def Tw (q : K) (w : T3 K) : T3 K := fun a b c =>
   else if a = 2 ∧ b = 2 ∧ c = 1 then (-q) * w 2 2 0
   else if a = 2 ∧ b = 2 ∧ c = 2 then w 2 2 2
   else 0
+
+end RingDef
+
+variable {K : Type*} [Field K]
 
 /-- The quantum Weyl swap fixes the colour singlet, for every `q ≠ 0`. -/
 theorem Tw_eps (q : K) (hq : q ≠ 0) : Tw q (eps q) = eps q := by

@@ -11,7 +11,7 @@
 #   - tbl:master-atlas-decays
 #   - tbl:master-atlas-nuclides-summary
 #   - tbl:master-atlas-molecules
-#   - rem:recursive-atom-knot-atlas-registry
+#   - rem:recursive-atom-atlas-registry
 
 Evaluates every post-Archimedean benchmark observable O(m_e, q_0, m_pi) across
 Annex A's five Master Reference Tables (Tables A.1--A.5) at 95 guard-digit
@@ -219,6 +219,10 @@ def _qbeta_base_mev_at(m_e: mpf, q: mpf) -> mpf:
     ``derived_masses.q_beta_scored_mev`` (default "per-state"); Lean
     ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``. Still conditional on C1-C3
     (``QOU.Nuclear.DecayConjectures``, classes with no instance).
+
+    Galois reading (owner card 2026-12-14 "PR and write it into the paper", rem:np-split-galois-pairing):
+    this functional is exactly -(q - 1/q) t/3, the odd half of the nucleon weight-sector pair (q^-1 t, q t)
+    divided by 3 (Lean QOU.Nuclear.NPSplitGaloisPairing; probe np_c3_proof/probe_split_options_1_4.py, R7).
     """
     q2: mpf = q ** 2
     poly: mpf = (
@@ -1245,12 +1249,12 @@ def render_annex_a_tables(res: dict[str, Any]) -> None:
 
 
 def scrub_registry_markdown(res: dict[str, Any]) -> None:
-    """Update recursive-atom-knot-atlas-registry.md to remove CAL-1/2/3 prose leaks,
+    """Update recursive-atom-atlas-registry.md to remove CAL-1/2/3 prose leaks,
     replace CAL-3 Bound headers with 80-dps (m_e, D_beta) Frechet-Jacobian sigma_pred,
     fix the +-0.00 proton floor, and quarantine circular census binding rows."""
     set_compute_dps(WORK_DPS)
     with mp.workdps(WORK_DPS):
-        reg_path = ANNEX_A_DIR / "recursive-atom-knot-atlas-registry.md"
+        reg_path = ANNEX_A_DIR / "recursive-atom-atlas-registry.md"
         txt = reg_path.read_text(encoding="utf-8")
 
         # 1. Scrub prose CAL-1/2/3 tokens & fix chiral photon word in gallery/atlas

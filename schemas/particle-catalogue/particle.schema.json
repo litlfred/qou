@@ -136,7 +136,7 @@
   },
   "label": {
    "type": "string",
-   "pattern": "^(def|rem|conj|prop|thm):[a-z0-9-]+$"
+   "pattern": "^(def|rem|conj|ident|prop|thm):[a-z0-9-]+$"
   },
   "kind": {
    "enum": [

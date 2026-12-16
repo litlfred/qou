@@ -127,7 +127,7 @@ record. Under convention D the nucleon map `(μ_u, μ_d) ↦ (m_p, m_n)` is a
 bijection (`QOU.MassTheory.PairSkeinNucleon.injective` / `surjective`), so a
 pair of nucleon masses determines the dressed masses uniquely — a change of
 variables, not a prediction. The only aether input on record is the
-conjectured split `conj:flavor-split-aether-mass`, which fixes at most the
+conjectured split `ident:flavor-split-aether-mass`, which fixes at most the
 difference `μ_d − μ_u`, not the pair. -/
 
 /-- The **pair Skein mass** `𝒮_{ab}(q)` at a crossing pair between quarks

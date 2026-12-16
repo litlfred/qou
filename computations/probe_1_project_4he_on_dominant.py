@@ -30,11 +30,10 @@ from pathlib import Path
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from witness_base import WitnessBuilder
 from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
-
-set_compute_dps()
 
 
 def main() -> int:
@@ -153,6 +152,7 @@ def main() -> int:
     out.add_data("partial_tr_M_at_q0", mp.nstr(partial_tr_M, 30))
     out.add_data("n_blocks_evaluated", len(contributions_evaluated))
     out.add_data("n_blocks_total", 77)
+    out.add_data("weight_family", "markov_y_lambda_convention_D")
 
     top10 = [
         {

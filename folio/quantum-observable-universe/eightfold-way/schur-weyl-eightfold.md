@@ -85,8 +85,8 @@ dimensions: $\dim V_{(1^3)}^{\mathfrak{gl}_N}$ is *taken* to be
 $\binom{N}{3}$ and the reasoning is about $\binom{N}{3}$ alone, every step
 an elementary binomial identity, a finite check, or linear integer
 arithmetic.  That the hook-content
-formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited;
-its Lean statement is pending, and Worpitzky's identity with it; the
+formula gives $\dim V_{(1^3)} = \binom{N}{3}$ is standard and cited,
+as is Worpitzky's identity; the
 Schur--Weyl row cap $\ell(\lambda) \leq N$ is part of
 [quantum Schur--Weyl duality](#prop:quantum-schur-weyl-duality).  So the tier is *standard mathematics, with a
 proved arithmetic instance* --- not *proved* in the sense the other

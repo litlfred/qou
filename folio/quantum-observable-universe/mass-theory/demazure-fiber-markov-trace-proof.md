@@ -1,13 +1,13 @@
 The idea is that $T^{\mathrm{Dem}}$ is $y_\lambda$ rescaled by the ratio
 $D_w(\lambda)/D_{w_0}(\lambda)$. The ratio is defined because its denominator is a
 nonempty sum of positive terms, and at $w = w_0$ numerator and denominator coincide,
-so the ratio is $1$. Two classical facts are cited, with Lean statements pending. First, the
+so the ratio is $1$. Two classical facts are cited. First, the
 irreducible polynomial $\mathrm{GL}_n$-module of highest weight $\lambda$ is the Schur
 functor $S_\lambda \mathbb{C}^n$, whose character is the Schur polynomial
 $s_\lambda(x_1, \dots, x_n)$. The character formula for $S_\lambda \mathbb{C}^n$ is
 \cite[Thm. 6.3]{fulton-harris1991}; the identification of
 $S_\lambda \mathbb{C}^n$ as the irreducible module of highest weight $\lambda$ is cited to
-the same book without a theorem number, because we could not check one against it. This
+the same book without a theorem number, because no theorem number for it could be confirmed. This
 identification is the step of Step 1 that rests on the citation. Second, $s_\lambda$ is the
 sum over semistandard tableaux $T$ of shape $\lambda$ with entries in $\{1, \dots, n\}$
 of the monomials $x^T$ \cite[I (5.12)]{macdonald1995}. Together they express
@@ -15,17 +15,7 @@ $D_{w_0}(\lambda)$ as a sum of monomials over a finite set of tableaux; everythi
 that is proved. Nothing is asserted about $y_\lambda$ beyond its being the given
 Markov coefficient.
 
-*What the Lean assumes.* The Lean theorem
-`demazure_trace_at_w0_eq_y_of_ssyt_sum` uses no class: it takes the Demazure
-character $D$ (at the principal specialisation), a word $w_0$ for the longest element and
-the coefficient $y_\lambda$ as explicit arguments, and its one hypothesis on $D$ is the
-cited tableau expansion `hD`: $D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}$ for a finite set
-$S$ containing every semistandard tableau of shape $\mu$ with entries below $n$, where
-$\mu$ is the shape of $\lambda$ (Mathlib's tableaux are $0$-indexed, so entry $k$ stands
-for $k+1$). In the cited expansion $e(T)$ is the sum of the entries; the Lean allows any
-exponents, which is more general. The non-emptiness of $S$ in Step 1 is not assumed: the
-Lean proves it from $\ell(\lambda) \le n$, stated as "the first column of $\mu$ has length
-at most $n$", with the same tableau as Step 1.
+*What is assumed.* The argument takes the Demazure character $D$ (at the principal specialisation), a word $w_0$ for the longest element and the coefficient $y_\lambda$ as given, and its one hypothesis on $D$ is the cited tableau expansion: $D_{w_0}(\lambda) = \sum_{T \in S} q^{e(T)}$ for a finite set $S$ containing every semistandard tableau of shape $\lambda$ with entries in $\{1, \dots, n\}$. In the cited expansion $e(T)$ is the sum of the entries; the argument allows any exponents, which is more general. The non-emptiness of $S$ in Step 1 is not assumed: it follows from $\ell(\lambda) \le n$, that is, from the first column of $\lambda$ having length at most $n$, with the same tableau as Step 1.
 
 *Step 1: the denominator is nonzero.* At $w = w_0$ the Demazure module
 $U(\mathfrak{b})\, v_{w_0\lambda}$ is all of $V(\lambda)$: the vector $v_{w_0\lambda}$

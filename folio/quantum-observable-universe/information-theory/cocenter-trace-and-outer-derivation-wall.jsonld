@@ -1,0 +1,41 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:cocenter-trace-and-outer-derivation-wall",
+  "kind": "proposition",
+  "title": "Hochschild cocenter factorisation of cyclic traces, conjugation quantifier blindness, and the outer-derivation decision criterion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-block-rigidity",
+    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cocenter-trace-and-outer-derivation-wall"
+  ],
+  "cites": [
+    "references/weibel1994",
+    "references/geckpfeiffer2000",
+    "references/jones1987",
+    "references/aaronsonwigderson2009"
+  ],
+  "tags": [
+    "hochschild-homology",
+    "cocenter",
+    "markov-trace",
+    "outer-derivation",
+    "counting-vs-decision",
+    "surreal-birthday"
+  ],
+  "leanRef": "qou:QOU.Information.cocenter_trace_and_outer_derivation_wall",
+  "text": "cocenter-trace-and-outer-derivation-wall.md",
+  "leanSource": "cocenter-trace-and-outer-derivation-wall.lean",
+  "provenance": "authored"
+}
