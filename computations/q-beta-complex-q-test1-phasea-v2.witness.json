@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T03:39:18.123747+00:00",
-  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:43:59.908800+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "q-beta-complex-q-test1-phasea-v2",
   "scriptFile": "q_beta_complex_q_test1_phaseA_v2.py",
-  "scriptHash": "20e6fc043d32",
-  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
+  "scriptHash": "4cedc70b760c",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -72,5 +70,5 @@
     "outcome_class": "d",
     "outcome_description": "NO joint solution found anywhere on the Apollonius circle — ansatz cannot simultaneously fit CAL-2 + CAL-3 for ANY complex q"
   },
-  "timestamp": "2026-12-16T03:39:18+00:00"
+  "timestamp": "2026-12-16T06:43:59+00:00"
 }

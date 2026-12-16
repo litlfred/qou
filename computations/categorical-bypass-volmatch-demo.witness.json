@@ -1,15 +1,13 @@
 {
   "engine": "python",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T20:11:26.949027+00:00",
-  "commitSha": "db2b0fad62ac812870673219a069a14bf5c74550",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 6,
+  "computedAt": "2026-12-16T06:44:05.436798+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "durationMs": 4,
   "computation": "categorical-bypass-volmatch-demo",
   "scriptFile": "categorical_bypass_volmatch_demo.py",
-  "scriptHash": "ba795c2710b7",
-  "scriptCommitSha": "dc12b128ccc4bb1cccf496d04e3d548db0c4501a",
+  "scriptHash": "3d2e30f2fe5c",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -34,7 +32,7 @@
     "reproduce": "python3 -u computations/categorical_bypass_volmatch_demo.py"
   },
   "description": "Bypass demo: compute B(𝔥) directly from joint-tower SDP Wedderburn blocks via tr_M = Σ_λ y_λ · χ_λ at q_0, without using volume-match knot identification. Surfaces a 27%–15× discrepancy with mass-table-ppb's volume-match B = m_e · ρ · Vol_hyp(K), establishing that the regular Markov trace at q_0 ≠ Vol_hyp(K). The canonical chain in PR #442 step (5)–(7) needs further resolution before sub-percent accuracy is possible.",
-  "contentBlock": "prop:atom-knot-mass-derivation",
+  "contentBlock": "prop:atom-word-mass-derivation",
   "parameters": {
     "q_0": "1.1099785827513808",
     "m_e_MeV": "0.510998950690000000000000000000000000000000000000000000000000"
