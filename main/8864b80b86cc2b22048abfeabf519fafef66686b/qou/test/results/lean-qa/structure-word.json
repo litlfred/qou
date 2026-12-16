@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "structure-word",
+  "title": "Names asserting a structure the declaration lacks",
+  "mode": "census",
+  "because": "",
+  "command": "python3 scripts/lean-structure-word-audit.py",
+  "verdict": "warn",
+  "reason": "census: read the findings",
+  "exit_code": 0,
+  "seconds": 18.0,
+  "output_sha256": "7c112c2ad14bd69c589168d89ed0b209d9ab4e46f3fb3ef5c57ca8b46c4c7860",
+  "output_head": "rev=WORKING TREE   provable=87668   unearned-structure-word=62\n   iff          20\n   unique       16\n   iso          6\n   continuous   6\n   bijection    5\n   injective    4\n   surjective   3\n   integrable   1\n   isomorphism  1\n[bijection] folio/quantum-observable-universe/lean/QOU/Nuclear/Level3ATwoRowIsobaricParabola.lean:481  fccParityFourCosets_bijection_and_half_density\n        theorem fccParityFourCosets_bijection_and_half_density : fccParityFourCosets.card = 4 ∧ ({.pUp, .pDown, .nUp, .nDown} : Finset FccSpinIsospin).image fccSpinIsospinToCoset = fccParityFourCosets ∧ Funct\n[bijection] folio/quantum-observable-universe/lean/QOU/Nuclear/TetrahedralFluxRingAndMajoranaCluster.lean:193  k4_tait_bijection_and_k5_obstruction\n        theorem k4_tait_bijection_and_k5_obstruction : (∀ u v : Fin 4, k4TaitEdgeColour u v = k4TaitEdgeColour v u) ∧ (∀ u v w : Fin 4, u ≠ v → u ≠ w → v ≠ w → k4TaitEdgeColour u v ≠ k4TaitEdgeColour u w) ∧ (",
+  "counts": {
+    "warn": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "voice-unicode-crash",
+ "family": "one-voice",
+ "commit": "8864b80b86cc2b22048abfeabf519fafef66686b",
+ "counts": {},
+ "stale": 0,
+ "by_reviewer": {
+  "agent:advisory": 1
+ }
+}
