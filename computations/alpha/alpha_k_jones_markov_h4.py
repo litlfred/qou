@@ -46,8 +46,6 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
-import json
-import subprocess
 import sys
 import warnings
 from pathlib import Path
@@ -56,16 +54,47 @@ warnings.filterwarnings("ignore")
 sys.path.insert(0, str(Path(__file__).parent))
 
 import mpmath as mp
-import numpy as np
 
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from _precision import fmt, set_compute_dps  # noqa: E402
 
-from q_parameter import Q as Q0_FLOAT, Q_MP, Q_INV_MP  # noqa: E402
-from hecke_characters import dim_q  # noqa: E402
-from syt_prefix_cache import BlockCache, build_seminormal_matrices_cached  # noqa: E402
-from codata_constants import M_E_MEV as m_e  # noqa: E402
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
+DPS = 85
+set_compute_dps(DPS)
+
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from hecke_characters import build_seminormal_matrices_mp, young_hooks  # noqa: E402
+from codata_constants import M_E_MEV as m_e  # noqa: E402, F401
+
+
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    if k == 0:
+        return mp.mpf(0)
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q)
+
+
+def _dim_q_mp(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    n = sum(shape)
+    num = mp.mpf(1)
+    for k in range(1, n + 1):
+        num *= _q_int_mp(k, q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
+
+
+def _trace_mp(M: mp.matrix) -> mp.mpf:
+    return mp.fsum(M[i, i] for i in range(M.rows))
+
+
+def _cond_frob_mp(A: mp.matrix) -> mp.mpf:
+    """2-norm / Frobenius condition number via mp.svd_r in 85-dps mpmath."""
+    sv = mp.svd_r(A, compute_uv=False)
+    return sv[0] / sv[-1]
 
 
 def partitions_of(n):
@@ -80,24 +109,24 @@ def partitions_of(n):
     return list(gen(n, n))
 
 
-def chi_braid_word(shape, sigmas_dense, word_sequence):
+def chi_braid_word(shape, sigmas_mp, word_sequence, h_val: mp.mpf) -> mp.mpf:
     """χ_λ(word) where word is a tuple of (generator_index, ±1) tuples.
 
     Example: word_sequence = [(0, 1), (1, 1), (0, 1)] is σ_0 σ_1 σ_0.
     """
-    d = sigmas_dense[0].shape[0]
-    M = np.eye(d)
+    d = sigmas_mp[0].rows
+    I = mp.eye(d)
+    M = mp.eye(d)
     for (gen_idx, sign) in word_sequence:
         if sign == 1:
-            M = M @ sigmas_dense[gen_idx]
+            M = M * sigmas_mp[gen_idx]
         elif sign == -1:
             # σ⁻¹ = σ - h · I in Hecke quadratic
-            h_val = float(Q0_FLOAT) - 1.0 / float(Q0_FLOAT)
-            sig_inv = sigmas_dense[gen_idx] - h_val * np.eye(d)
-            M = M @ sig_inv
+            sig_inv = sigmas_mp[gen_idx] - h_val * I
+            M = M * sig_inv
         else:
             raise ValueError(f"sign must be ±1, got {sign}")
-    return float(np.trace(M))
+    return _trace_mp(M)
 
 
 def main():
@@ -106,13 +135,13 @@ def main():
     print("=" * 80)
     print()
 
-    Q0 = Q_MP
-    QI = Q_INV_MP
+    Q0 = q_at(DPS)
+    QI = mp.mpf(1) / Q0
     h_amp = Q0 - QI
-    z_mark = Q0**3 / (Q0**2 + 1)
+    z_mark = Q0 ** 3 / (Q0 ** 2 + 1)
 
     print(f"  Substrate: q_0 = {Q0}, h_0 = {float(h_amp):.6f}")
-    print(f"  Markov z = 1/(√q + 1/√q) = {float(z_mark):.10f}")
+    print(f"  Markov z = q³/(q² + 1) = {float(z_mark):.10f}")
     print()
 
     # H_4 partitions: 5 total
@@ -120,44 +149,23 @@ def main():
     shapes = partitions_of(n)
     print(f"  H_{n}(q) partitions ({len(shapes)} total):")
     for s in shapes:
-        d = 1  # placeholder
         print(f"    λ = {s}")
     print()
 
-    # Build seminormal matrices for each partition of 4
-    block_cache = BlockCache(float(Q0_FLOAT), float(Q0_FLOAT - 1.0 / Q0_FLOAT))
+    # Build 85-dps seminormal matrices for each partition of 4
     data = {}
     print(f"  Building Hoefsmit seminormal matrices for H_{n}(q)...")
     for shape in shapes:
-        sigmas, d_lam, _ = build_seminormal_matrices_cached(
-            shape, cache=block_cache,
-        )
-        if hasattr(sigmas[0], "toarray"):
-            sigmas_dense = [s.toarray() for s in sigmas]
-        else:
-            sigmas_dense = list(sigmas)
+        sigmas, d_lam, _ = build_seminormal_matrices_mp(shape, Q0)
+        dq = _dim_q_mp(shape, Q0)
         data[shape] = {
-            "sigmas": sigmas_dense,
+            "sigmas": list(sigmas),
             "dim": d_lam,
-            "dim_q": float(dim_q(shape, Q0_PROTON)),
+            "dim_q": dq,
         }
-        print(f"    {shape}: dim = {d_lam}, dim_q = {float(dim_q(shape, Q0_PROTON)):.6f}")
+        print(f"    {shape}: dim = {d_lam}, dim_q = {float(dq):.6f}")
     print()
 
-    # Constraint elements: 5 unknowns (y_λ for the 5 partitions of 4)
-    # need 5 constraints from low-degree braid words.
-    # Markov property gives:
-    #   tr_M(1) = 1
-    #   tr_M(σ_i) = z for all i
-    #   tr_M(σ_i σ_j) = z² for non-adjacent i, j (|i - j| ≥ 2)
-    #   tr_M(σ_i σ_{i+1}) = z² (also by Markov + 1-strand trace)
-    #   tr_M(σ_i σ_j σ_k) = z³ for triply non-adjacent
-    # In H_4 (generators σ_0, σ_1, σ_2):
-    #   tr_M(1) = 1
-    #   tr_M(σ_0) = z
-    #   tr_M(σ_0 σ_1) = z²
-    #   tr_M(σ_0 σ_2) = z²   (non-adjacent)
-    #   tr_M(σ_0 σ_1 σ_2) = z³
     constraint_words = {
         "1": [],
         "s0": [(0, 1)],
@@ -174,11 +182,10 @@ def main():
     }
 
     # Build the constraint matrix A (5×5): rows = constraints, cols = partitions
-    # A[i][j] = χ^{shape[j]}(word_i)
     chi_table = {}
     for name, word in constraint_words.items():
         chi_table[name] = {
-            shape: chi_braid_word(shape, data[shape]["sigmas"], word)
+            shape: chi_braid_word(shape, data[shape]["sigmas"], word, h_amp)
             for shape in shapes
         }
 
@@ -186,49 +193,44 @@ def main():
     print(f"  {'word':<10} " + "  ".join(f"{str(s):<14}" for s in shapes))
     for name in constraint_words:
         row = chi_table[name]
-        print(f"  {name:<10} " + "  ".join(f"{row[s]:>14.6f}" for s in shapes))
+        print(f"  {name:<10} " + "  ".join(f"{float(row[s]):>14.6f}" for s in shapes))
     print()
 
-    # Build A as numpy matrix
-    A = np.array([
+    A = mp.matrix([
         [chi_table[name][shape] for shape in shapes]
         for name in constraint_words
     ])
-    b = np.array([float(expected_z[name]) for name in constraint_words])
+    b = mp.matrix([expected_z[name] for name in constraint_words])
+    cond_A = _cond_frob_mp(A)
     print(f"  Solving 5x5 linear system A · y = b...")
-    print(f"  A condition number: {np.linalg.cond(A):.2e}")
-    try:
-        y_vals = np.linalg.solve(A, b)
-    except np.linalg.LinAlgError as e:
-        print(f"  ✗ Singular matrix: {e}")
-        print(f"  Falling back to least-squares...")
-        y_vals, *_ = np.linalg.lstsq(A, b, rcond=None)
+    print(f"  A condition number: {float(cond_A):.2e}")
+    y_vec = mp.lu_solve(A, b)
+    y_vals = [y_vec[i] for i in range(len(shapes))]
     print()
     print(f"  Jones-Markov weights y_λ at H_{n}(q) = q_0 = {float(Q0):.6f}:")
     y_dict = {}
     for shape, y_val in zip(shapes, y_vals):
-        y_dict[str(shape)] = float(y_val)
-        print(f"    y_{shape} = {y_val:+.10f}")
-    sum_y_d = sum(y * data[s]["dim"] for s, y in zip(shapes, y_vals))
-    print(f"    Σ y_λ · dim_λ = {sum_y_d:.10f}  (should = 1 — tr_M(1) normalization)")
+        y_dict[str(shape)] = _fmt(y_val)
+        print(f"    y_{shape} = {float(y_val):+.10f}")
+    sum_y_d = mp.fsum(yv * data[s]["dim"] for s, yv in zip(shapes, y_vals))
+    print(f"    Σ y_λ · dim_λ = {float(sum_y_d):.10f}  (should = 1 — tr_M(1) normalization)")
     print()
 
     # Verify: Σ y_λ · χ^λ(σ_0) = z
-    sum_y_chi_s0 = sum(y_vals[i] * chi_table["s0"][shape] for i, shape in enumerate(shapes))
-    print(f"  Verify: Σ y_λ · χ^λ(σ_0) = {sum_y_chi_s0:.10f}")
+    sum_y_chi_s0 = mp.fsum(y_vals[i] * chi_table["s0"][shape] for i, shape in enumerate(shapes))
+    print(f"  Verify: Σ y_λ · χ^λ(σ_0) = {float(sum_y_chi_s0):.10f}")
     print(f"                   expected = {float(z_mark):.10f}")
-    print(f"                   |gap|    = {abs(sum_y_chi_s0 - float(z_mark)):.2e}")
+    print(f"                   |gap|    = {float(abs(sum_y_chi_s0 - z_mark)):.2e}")
     print()
 
     # Apply: evaluate tr_M on a benchmark 4-strand braid:
-    # (σ_0 σ_1 σ_2)^4 — the 4-strand torus knot T(4, 5) approximation
     print("  Benchmark: tr_M((σ_0 σ_1 σ_2)^4) — T(4, 5)-style 4-strand braid")
     bench_word = [(0, 1), (1, 1), (2, 1)] * 4
-    tr_M_bench = sum(
-        y_vals[i] * chi_braid_word(shape, data[shape]["sigmas"], bench_word)
+    tr_M_bench = mp.fsum(
+        y_vals[i] * chi_braid_word(shape, data[shape]["sigmas"], bench_word, h_amp)
         for i, shape in enumerate(shapes)
     )
-    print(f"    tr_M = {tr_M_bench:.10f}")
+    print(f"    tr_M = {float(tr_M_bench):.10f}")
     print()
 
     # H_3 sanity: re-do H_3 atlas weights for cross-check via the same flow
@@ -237,30 +239,28 @@ def main():
     shapes3 = partitions_of(n3)
     data3 = {}
     for shape in shapes3:
-        sigmas3, d_lam3, _ = build_seminormal_matrices_cached(
-            shape, cache=block_cache,
-        )
-        if hasattr(sigmas3[0], "toarray"):
-            sigmas3_dense = [s.toarray() for s in sigmas3]
-        else:
-            sigmas3_dense = list(sigmas3)
-        data3[shape] = {"sigmas": sigmas3_dense, "dim": d_lam3,
-                        "dim_q": float(dim_q(shape, Q0_PROTON))}
+        sigmas3, d_lam3, _ = build_seminormal_matrices_mp(shape, Q0)
+        data3[shape] = {
+            "sigmas": list(sigmas3),
+            "dim": d_lam3,
+            "dim_q": _dim_q_mp(shape, Q0),
+        }
     constraint_words3 = {
         "1": [],
         "s0": [(0, 1)],
         "s0_s1": [(0, 1), (1, 1)],
     }
     chi_table3 = {
-        name: {shape: chi_braid_word(shape, data3[shape]["sigmas"], word)
+        name: {shape: chi_braid_word(shape, data3[shape]["sigmas"], word, h_amp)
                for shape in shapes3}
         for name, word in constraint_words3.items()
     }
-    A3 = np.array([[chi_table3[name][s] for s in shapes3] for name in constraint_words3])
-    b3 = np.array([float(expected_z[name]) for name in constraint_words3])
-    y3 = np.linalg.solve(A3, b3)
+    A3 = mp.matrix([[chi_table3[name][s] for s in shapes3] for name in constraint_words3])
+    b3 = mp.matrix([expected_z[name] for name in constraint_words3])
+    y3_vec = mp.lu_solve(A3, b3)
+    y3 = [y3_vec[i] for i in range(len(shapes3))]
     for shape, yv in zip(shapes3, y3):
-        print(f"    y_{shape} = {yv:+.10f}")
+        print(f"    y_{shape} = {float(yv):+.10f}")
     print()
 
     # Witness
@@ -275,24 +275,24 @@ def main():
             "Higgs T(2,8) projection to H_4 + 4-strand structures."
         ),
         "substrate": {
-            "q_0": str(Q0),
-            "h_0": float(h_amp),
-            "markov_z": float(z_mark),
+            "q_0": _fmt(Q0),
+            "h_0": _fmt(h_amp),
+            "markov_z": _fmt(z_mark),
         },
         "wedderburn_h4": {
             "partitions": [list(s) for s in shapes],
             "dimensions": {str(s): data[s]["dim"] for s in shapes},
-            "quantum_dimensions": {str(s): data[s]["dim_q"] for s in shapes},
+            "quantum_dimensions": {str(s): _fmt(data[s]["dim_q"]) for s in shapes},
             "jones_markov_weights": y_dict,
-            "sum_y_dim_should_be_1": sum_y_d,
-            "constraint_system_condition_number": float(np.linalg.cond(A)),
+            "sum_y_dim_should_be_1": _fmt(sum_y_d),
+            "constraint_system_condition_number": _fmt(cond_A),
         },
         "wedderburn_h3_crosscheck": {
-            "weights": {str(s): float(yv) for s, yv in zip(shapes3, y3)},
+            "weights": {str(s): _fmt(yv) for s, yv in zip(shapes3, y3)},
         },
         "benchmark_tr_m": {
             "word_description": "(σ_0 σ_1 σ_2)^4 (T(4,5)-style)",
-            "tr_m_at_substrate": tr_M_bench,
+            "tr_m_at_substrate": _fmt(tr_M_bench),
         },
         "wires_in_to": [
             "Higgs T(2,8) projection to H_4 (precursor for refined formula)",
@@ -306,10 +306,6 @@ def main():
             "fill-compute-gap-pr-1231",
             "knot-atlas-extension",
         ],
-        "scriptCommitSha": (
-            subprocess.check_output(["git", "rev-parse", "HEAD"])
-            .decode().strip()
-        ),
     }
     out_path = Path(__file__).parent / "alpha-k-jones-markov-h4.witness.json"
     import os as _os, sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
@@ -320,8 +316,8 @@ def main():
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="mpmath")
     witness["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
-    print(f"  Witness: {out_path.relative_to(Path.cwd())}")
+    atomic_write_json(out_path, witness, indent=2)
+    print(f"  Witness: {out_path}")
 
 
 if __name__ == "__main__":
