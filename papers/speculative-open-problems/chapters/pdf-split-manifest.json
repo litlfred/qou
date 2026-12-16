@@ -1,85 +1,85 @@
 {
   "pdf": "main.pdf",
-  "total_pages": 44,
+  "total_pages": 46,
   "outputs": [
     {
       "slug": "introduction",
-      "title": "Introduction",
+      "title": "Introduction and the Causal\u2013Logical Horizon Root (Rung 0)",
       "pages": [
         1,
-        5
+        6
       ],
       "path": "introduction.pdf"
     },
     {
-      "slug": "yang-mills-framing",
-      "title": "Yang\u2013Mills Mass Gap Framing",
+      "slug": "collatz-framing",
+      "title": "Collatz Problem Framing (Rung 1a)",
       "pages": [
-        6,
-        7
+        7,
+        9
       ],
-      "path": "yang-mills-framing.pdf"
+      "path": "collatz-framing.pdf"
+    },
+    {
+      "slug": "p-vs-np-framing",
+      "title": "P versus NP Framing (Rung 1b)",
+      "pages": [
+        10,
+        13
+      ],
+      "path": "p-vs-np-framing.pdf"
     },
     {
       "slug": "riemann-hypothesis-framing",
-      "title": "Riemann Hypothesis Framing",
+      "title": "Riemann Hypothesis Framing (Rung 2a)",
       "pages": [
-        8,
-        9
+        14,
+        16
       ],
       "path": "riemann-hypothesis-framing.pdf"
     },
     {
       "slug": "birch-swinnerton-dyer-framing",
-      "title": "Birch and Swinnerton-Dyer Framing",
+      "title": "Birch and Swinnerton-Dyer Framing (Rung 2b)",
       "pages": [
-        10,
-        11
+        17,
+        18
       ],
       "path": "birch-swinnerton-dyer-framing.pdf"
-    },
-    {
-      "slug": "p-vs-np-framing",
-      "title": "P versus NP Framing",
-      "pages": [
-        12,
-        14
-      ],
-      "path": "p-vs-np-framing.pdf"
-    },
-    {
-      "slug": "collatz-framing",
-      "title": "Collatz Problem Framing",
-      "pages": [
-        15,
-        17
-      ],
-      "path": "collatz-framing.pdf"
-    },
-    {
-      "slug": "q-geometric-langlands",
-      "title": "q-Geometric Langlands Correspondence",
-      "pages": [
-        18,
-        36
-      ],
-      "path": "q-geometric-langlands.pdf"
     },
     {
       "slug": "vol41-transcendence-framing",
       "title": "Transcendence of the Figure-Eight Volume",
       "pages": [
-        37,
-        37
+        19,
+        19
       ],
       "path": "vol41-transcendence-framing.pdf"
     },
     {
-      "slug": "cross-problem-unification",
-      "title": "Cross-Problem Speculative Tables and Analogies",
+      "slug": "q-geometric-langlands",
+      "title": "q-Geometric Langlands Correspondence",
       "pages": [
-        38,
+        20,
+        35
+      ],
+      "path": "q-geometric-langlands.pdf"
+    },
+    {
+      "slug": "yang-mills-framing",
+      "title": "Yang\u2013Mills Mass Gap Framing (Rung 3a)",
+      "pages": [
+        36,
         39
+      ],
+      "path": "yang-mills-framing.pdf"
+    },
+    {
+      "slug": "cross-problem-unification",
+      "title": "The Six-Rung Relational Obstruction Hierarchy and Continuum Bridge (Rung 3b & Capstone)",
+      "pages": [
+        40,
+        41
       ],
       "path": "cross-problem-unification.pdf"
     },
@@ -87,8 +87,8 @@
       "slug": "glossary",
       "title": "Glossary of Definitions",
       "pages": [
-        40,
-        44
+        42,
+        46
       ],
       "path": "glossary.pdf"
     },
@@ -100,7 +100,7 @@
       "page_segments": [
         [
           1,
-          5
+          6
         ]
       ],
       "bundled_chapters": [
