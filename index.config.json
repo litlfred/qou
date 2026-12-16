@@ -77,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "c2ba8a1f9a9b101773c734f8a7a3a82115a8339f",
+          "ref": "a87a1270cfaed28d8466247c6f3393dec27769f0",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -102,8 +102,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-16",
-              "ref": "c2ba8a1f9a9b101773c734f8a7a3a82115a8339f",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner request \"dont use alice.github.io in tutroaisl https://litlfred.github.io/folio-assistant-sci/folio-assistant-sci/guides/publishing-to-github-pages.html.... need a clearly fake user name to replace\". Brings folio-assistant-sci#299 (2bf0b79: security:gate + site.build), folio-assistant-sci#318 (c135a59: standalone guide 404 fix with links: refuse + Day-1 Lean & GitHub Pages tutorials), and folio-assistant-sci#319 (c2ba8a1f9a9b: replace alice/student placeholder handles with example-math-student across tutorials and screenshots)."
+              "ref": "a87a1270cfaed28d8466247c6f3393dec27769f0",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner directive 2026-12-16T16:33:15Z (\"make needed fixes to skills/processes inKG to avoid encountering same issues in future\"). Brings folio-assistant-sci#321 (a87a1270cfae: Gherkin-linked CI guard enforcing links: refuse and zero real/ambiguous short tutorial handles across docs/source/ + req:math-sci-discipline#fictional-tutorial-handles-and-refuse-broken-links) and cat-harness#1516 (2d875da6f866: req:agent-workflow shallow-refspec-and-scratch-hygiene & fictional-example-identifiers + skill updates)."
             }
           }
         }
@@ -148,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "ea653517fe846ae55a8b4d40c41eb17a31389e44",
+          "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -164,8 +164,8 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-16",
-              "ref": "ea653517fe846ae55a8b4d40c41eb17a31389e44",
-              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and project thread \"Site and PDF status\" (qou#15153, qou-uist; plus 2026-12-11 card \"Fix the false macro warnings\" for folio-assistant-sci#298). Brings cat-harness-tools#2686 (041517b3e1f2: root publish writes build.json), cat-harness#1514 (ea653517fe84: footer PDF build/failure stamp from papers/status.json), and folio-assistant-sci#298 (b658176a74b8: LaTeX preflight drops false undefined-macro and Cyrillic findings)."
+              "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner directive 2026-12-16T16:33:15Z (\"make needed fixes to skills/processes inKG to avoid encountering same issues in future\"). Brings cat-harness#1516 (2d875da6f866: req:agent-workflow#shallow-refspec-and-scratch-hygiene, req:agent-workflow#fictional-example-identifiers, paginated READY_FOR_REVIEW_EVENT discovery, 429/404 subagent revival, core.quotePath=false beans pushes, and atomic same-turn decision cards) and folio-assistant-sci#321 (a87a1270cfae: tutorial handle CI guard)."
             }
           }
         }
