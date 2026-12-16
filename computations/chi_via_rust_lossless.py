@@ -44,6 +44,13 @@ Usage:  python3 chi_via_rust_lossless.py 5Li 6Li [7Li 8Be ...] [--fresh] [--back
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -150,15 +157,14 @@ def _stamp_anchor(out: Path, cached: dict) -> None:
                 break
 
     if dirty:
-        out.write_text(json.dumps(cached, indent=2, ensure_ascii=False),
-                       encoding="utf-8")
+        atomic_write_json(out, cached, indent=2, ensure_ascii=False)
 
 
 def _atomic_write(out: Path, payload: dict) -> None:
     """tmp + os.replace: a kill inside the write leaves the old cache intact
     (bean qou-d9wf named this gap; the old bare write_text could truncate)."""
     tmp = out.with_suffix(out.suffix + ".tmp")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8")
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=_mpf_strict_json_default), encoding="utf-8")
     os.replace(tmp, out)
 
 

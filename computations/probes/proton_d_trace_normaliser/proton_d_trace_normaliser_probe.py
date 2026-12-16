@@ -4,6 +4,13 @@
 Pre-registered in PREREGISTRATION.md (same directory, committed first).
 Diagnostics only: no arm is adopted. mpmath, 50 dps, no float64.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import pathlib
 import sys
@@ -68,8 +75,6 @@ for name, N in ARMS.items():
 gate_q = abs(mp.mpf(rows[0]["q0"]) - q_prod) < mp.mpf("1e-22")
 print("gate tr == registry D value:", gate_D, " gate A0 q0 == q_at:", gate_q)
 for r in rows:
-    print(json.dumps(r, ensure_ascii=False))
-pathlib.Path(__file__).with_name("result.json").write_text(
-    json.dumps({"gate_trace_is_D": gate_D, "gate_q0": gate_q, "rows": rows},
-               indent=1, ensure_ascii=False))
+    print(json.dumps(r, ensure_ascii=False, default=_mpf_strict_json_default))
+atomic_write_json(pathlib.Path(__file__).with_name("result.json"), {"gate_trace_is_D": gate_D, "gate_q0": gate_q, "rows": rows}, indent=1, ensure_ascii=False)
 sys.exit(0 if (gate_D and gate_q) else 1)

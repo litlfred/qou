@@ -8,6 +8,13 @@ Round 117 80-dps mpmath computational probe and witness generator for:
   - qou-u0qy: SpechtAbsolutelyIrreducible.simple_end_sub_scalar_eq_zero
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import hashlib
 import json
@@ -104,7 +111,7 @@ def main() -> None:
         "metrics": metrics,
     }
     args.witness_out.parent.mkdir(parents=True, exist_ok=True)
-    args.witness_out.write_text(json.dumps(witness, indent=2) + "\n", encoding="utf-8")
+    atomic_write_json(args.witness_out, witness, indent=2, ensure_ascii=True)
 
 
 if __name__ == "__main__":

@@ -6,6 +6,13 @@ and monotone two-row Bratteli character sweeps backed by `crates/gs-basis`.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import shutil
@@ -73,7 +80,7 @@ def invoke_gs_peel(payload: dict[str, Any], timeout: int | None = None) -> dict[
         )
     proc = subprocess.run(
         [str(bin_path)],
-        input=json.dumps(payload),
+        input=json.dumps(payload, default=_mpf_strict_json_default),
         capture_output=True,
         text=True,
         timeout=timeout,

@@ -13,6 +13,13 @@ If K(X) lies in the interior of X, F has a unique zero in X (Krawczyk 1969; Moor
 turns the numerical solution into a computer-assisted existence proof of an exact (real,
 algebraic) solution. No float arithmetic; equations built exactly in sympy over Q.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json, pathlib
 import sympy as sp
 import mpmath as mp
@@ -73,6 +80,6 @@ out = {
     'K_width_max': mp.nstr(max(K[i].delta.b for i in range(6)), 5),
     'method': 'Krawczyk interval test, mpmath iv (outward rounding)',
 }
-print(json.dumps(out, indent=1))
-pathlib.Path(__file__).with_name('electron_three_photon_krawczyk.json').write_text(json.dumps(out, indent=1) + '\n')
+print(json.dumps(out, indent=1, default=_mpf_strict_json_default))
+atomic_write_json(pathlib.Path(__file__).with_name('electron_three_photon_krawczyk.json'), out, indent=1, ensure_ascii=True)
 assert inside
