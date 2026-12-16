@@ -1,19 +1,12 @@
 {
   "_comment": "Draining baseline for computations/audits/mpf_json_encoder_audit.py (bean qou-lz8f). Maps repo-relative path -> max bare json.dump/dumps site count. Counts may only shrink; fix new producers with qou_substrate.witness.atomic_write_json or WitnessBuilder.save().",
-  "total_files": 12,
-  "total_sites": 17,
+  "total_files": 5,
+  "total_sites": 8,
   "files": {
-    "computations/chi_4he_via_rust_lossless.py": 1,
     "computations/deltalambda/he4_binding_k_stage2_probe.py": 3,
-    "computations/mass_at_3A_proper.py": 1,
     "computations/mtower_colour_fidelity.py": 2,
     "computations/mtower_diagnostics.py": 1,
-    "computations/probes/deuteron_fpn_wlambda_wiring.py": 1,
     "computations/probes/gap1b_4he_tetrahedral_k4_flux_ring/gap1b_4he_tetrahedral_k4_flux_ring_probe.py": 1,
-    "computations/probes/qbeta_5two_n6_cable_qstar_probe.py": 1,
-    "computations/probes/qbeta_closed_form_wiring_n4_to_n10.py": 1,
-    "computations/q0_value_drift_audit.py": 2,
-    "computations/qbeta/qbeta_nine_strand_kms_amplitude_probe.py": 1,
-    "computations/witness_float64_padding_audit.py": 2
+    "computations/qbeta/qbeta_nine_strand_kms_amplitude_probe.py": 1
   }
 }

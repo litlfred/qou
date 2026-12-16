@@ -1,15 +1,13 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-16T04:22:36.494410+00:00",
-  "commitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 48,
+  "computedAt": "2026-12-16T11:54:34.175280+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 26,
   "computation": "term5-aK-audit",
   "scriptFile": "term5_aK_audit.py",
-  "scriptHash": "ca741ae4d7d1",
-  "scriptCommitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
+  "scriptHash": "911c832c9eb1",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -29,9 +27,12 @@
   },
   "invocation": {
     "argv": [
-      "computations/audits/term5_aK_audit.py"
+      "computations/audits/term5_aK_audit.py",
+      "--atoms",
+      "proton",
+      "--merge-prior"
     ],
-    "reproduce": "python3 -u computations/audits/term5_aK_audit.py"
+    "reproduce": "python3 -u computations/audits/term5_aK_audit.py --atoms proton --merge-prior"
   },
   "description": "Term 5 chirality factor a_K — audit of the production closed form `Π(1+sign·h)` over pn-crossings vs Gram-matrix variants `tr_M(β · β*⁻¹)` (PR #520 follow-up) evaluated at 85-dps proton q_0.  The proton showed a 2.2% gap between closed-form (1.000) and Gram-V1 (1.022 = cosh⁴(log q)); this audit tabulates the mirror conventions across the spectrum so the narrative can be reconciled to a single canonical definition.",
   "contentBlock": "conj:knot-factor-frobenius-pairing",
@@ -40,33 +41,6 @@
   },
   "data": {
     "results": [
-      {
-        "atom": "proton",
-        "Z": 1,
-        "N": 0,
-        "A": 1,
-        "closed_form_aK": "1.00000000000000000000000000000000000000000000000000000000000",
-        "gram_variants": {
-          "V1": {
-            "variant": "V1",
-            "value_at_q0": "1.02197249380777901332290570375162914878356813652272931255632",
-            "symbolic": "(q**8 + 4*q**6 + 6*q**4 + 4*q**2 + 1)/(16*q**4)",
-            "ops": 14
-          },
-          "V2": {
-            "variant": "V2",
-            "value_at_q0": "1.03430026170681397431151403789440292752889637462700907017758",
-            "symbolic": "(q**32 - q**30 + 2*q**28 - 7*q**26 + 8*q**24 - 8*q**22 + 24*q**20 - 4*q**18 + 34*q**16 - 4*q**14 + 24*q**12 - 8*q**10 + 8*q**8 - 7*q**6 + 2*q**4 - q**2 + 1)/(16*q**18 + 32*q**16 + 16*q**14)",
-            "ops": 54
-          },
-          "V3": {
-            "variant": "V3",
-            "value_at_q0": "1.50323597644672890326072599358332438658411936116127101707731",
-            "symbolic": "(q**44 - 6*q**42 + 23*q**40 - 67*q**38 + 156*q**36 - 307*q**34 + 528*q**32 - 785*q**30 + 1100*q**28 - 1339*q**26 + 1544*q**24 - 1601*q**22 + 1540*q**20 - 1346*q**18 + 1092*q**16 - 792*q**14 + 524*q**12 - 308*q**10 + 156*q**8 - 67*q**6 + 23*q**4 - 6*q**2 + 1)/(16*q**24 + 32*q**22 + 16*q**20)",
-            "ops": 74
-          }
-        }
-      },
       {
         "atom": "neutron",
         "Z": 0,
@@ -138,6 +112,33 @@
             "ops": 111437
           }
         }
+      },
+      {
+        "atom": "proton",
+        "Z": 1,
+        "N": 0,
+        "A": 1,
+        "closed_form_aK": "1.00000000000000000000000000000000000000000000000000000000000",
+        "gram_variants": {
+          "V1": {
+            "variant": "V1",
+            "value_at_q0": "1.02197249380777901332290570375162914878356813652272931255632",
+            "symbolic": "(q**8 + 4*q**6 + 6*q**4 + 4*q**2 + 1)/(16*q**4)",
+            "ops": 14
+          },
+          "V2": {
+            "variant": "V2",
+            "value_at_q0": "1.03430026170681397431151403789440292752889637462700907017758",
+            "symbolic": "(q**32 - q**30 + 2*q**28 - 7*q**26 + 8*q**24 - 8*q**22 + 24*q**20 - 4*q**18 + 34*q**16 - 4*q**14 + 24*q**12 - 8*q**10 + 8*q**8 - 7*q**6 + 2*q**4 - q**2 + 1)/(16*q**18 + 32*q**16 + 16*q**14)",
+            "ops": 54
+          },
+          "V3": {
+            "variant": "V3",
+            "value_at_q0": "1.50323597644672890326072599358332438658411936116127101707731",
+            "symbolic": "(q**44 - 6*q**42 + 23*q**40 - 67*q**38 + 156*q**36 - 307*q**34 + 528*q**32 - 785*q**30 + 1100*q**28 - 1339*q**26 + 1544*q**24 - 1601*q**22 + 1540*q**20 - 1346*q**18 + 1092*q**16 - 792*q**14 + 524*q**12 - 308*q**10 + 156*q**8 - 67*q**6 + 23*q**4 - 6*q**2 + 1)/(16*q**24 + 32*q**22 + 16*q**20)",
+            "ops": 74
+          }
+        }
       }
     ],
     "audited_atoms": [
@@ -147,7 +148,17 @@
       "tritium",
       "helium-3"
     ],
-    "skipped_atoms": []
+    "skipped_atoms": [],
+    "upstream_witness_hashes": [
+      {
+        "path": "term5-aK-audit.witness.json",
+        "sha256": "e899bb0b488f6a0c1223196155e8571f304beb90bf621ca9dbd4aa78acbab904",
+        "size_bytes": 6566,
+        "commitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
+        "scriptCommitSha": "6c9228d1623aa261a589462dc36a6bd19af98530",
+        "computedAt": "2026-12-16T04:22:36.494410+00:00"
+      }
+    ]
   },
   "q0Anchor": "proton",
   "q0Value": "1.1099785827513808075916690956107688798744991218736"
