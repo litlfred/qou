@@ -29,7 +29,7 @@ representation labelled by a partition $\lambda \vdash 3$:
 | $(2,1)$ | Standard | $2$ | $+q$ and $-q^{-1}$ mixed | Scale (mass ruler) |
 | $(1{,}1{,}1)$ | Alternating | $1$ | $-q^{-1}$ | Interaction (hadronic) |
 
-## On-shell projection
+**On-shell projection**
 
 The Lagrangian endomorphism $\Phi \in \mathrm{End}_{\mathbf{C}}(A)$
 ([categorical action](#def:categorical-action)) decomposes

@@ -1,4 +1,4 @@
-**Proposition.** Let two strands be labelled by $\{1,\dots,n\}$ and let $\sigma$ act on
+Let two strands be labelled by $\{1,\dots,n\}$ and let $\sigma$ act on
 $V \otimes V$, $V = K^n$, by the standard braiding
 $\sigma(e_i \otimes e_i) = q\, e_i \otimes e_i$, $\sigma(e_i \otimes e_j) = e_j \otimes e_i$ and
 $\sigma(e_j \otimes e_i) = e_i \otimes e_j + (q - q^{-1})\, e_j \otimes e_i$ for $i < j$. Then

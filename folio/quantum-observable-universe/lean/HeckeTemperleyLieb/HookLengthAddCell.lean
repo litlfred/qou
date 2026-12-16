@@ -55,7 +55,6 @@ theorem not_mem_of_isAddableCell_le {ν : YoungDiagram} {s d : ℕ × ℕ}
 /-- **The added cell's own hook is 1.**  It is the last cell of its row and of its column. -/
 theorem hookLength_addCell_self (ν : YoungDiagram) (s : ℕ × ℕ) (hs : IsAddableCell ν s) :
     hookLength (addCell ν s hs) s = 1 := by
-  classical
   have hcells : (addCell ν s hs).cells = insert s ν.cells := rfl
   have hrow : (ν.cells.filter (fun d => d.1 = s.1 ∧ s.2 ≤ d.2)) = ∅ := by
     refine Finset.filter_eq_empty_iff.mpr ?_
@@ -104,7 +103,6 @@ theorem hookLength_addCell_of_mem (ν : YoungDiagram) (s : ℕ × ℕ) (hs : IsA
     (x : ℕ × ℕ) (hx : x ∈ ν) :
     hookLength (addCell ν s hs) x
       = hookLength ν x + (if x.1 = s.1 ∨ x.2 = s.2 then 1 else 0) := by
-  classical
   have hsn : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   have hcells : (addCell ν s hs).cells = insert s ν.cells := rfl
   have hxlt : x.2 < ν.rowLen x.1 := YoungDiagram.mem_iff_lt_rowLen.mp hx

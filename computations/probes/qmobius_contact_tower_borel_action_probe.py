@@ -53,6 +53,7 @@ DISCIPLINE: audit-only witness; NO fit; NO wiring; NO tier change;
 scope-(a) wording throughout; self-contained (mpmath only).
 """
 import datetime
+import json
 import os
 import sys
 
@@ -64,11 +65,21 @@ VOL41 = 2 * mp.clsin(2, mp.pi / 3)          # 2*Cl_2(pi/3), E3 saddle value
 VOL_OVER_PI = VOL41 / mp.pi
 C1_BAND = (mp.mpf("0.6338"), mp.mpf("0.6833"))
 
+_CONFORMAL_PADE_W = json.loads(
+    open(
+        os.path.join(
+            os.path.dirname(os.path.abspath(__file__)),
+            "qbeta-borel-conformal-pade.witness.json",
+        ),
+        encoding="utf-8",
+    ).read()
+)
+_KAPPA_NUM = _CONFORMAL_PADE_W["result"]["kappa_numeric"]
 KAPPA = {  # see KAPPA PROVENANCE in the docstring
-    3: mp.mpf("2.6545270569495453476"),
-    4: mp.mpf("13.094774926381671947"),
-    5: mp.mpf("84.642165605038443528"),
-    6: mp.mpf("676.9466789641050315"),
+    3: mp.mpf(str(_KAPPA_NUM["3"])),
+    4: mp.mpf(str(_KAPPA_NUM["4"])),
+    5: mp.mpf(str(_KAPPA_NUM["5"])),
+    6: mp.mpf(str(_KAPPA_NUM["6"])),
 }
 CONFIDENT_DIGITS = {3: 25, 4: 19, 5: 14, 6: 10}
 

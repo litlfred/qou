@@ -22,7 +22,7 @@ dilogarithm $\Phi_q(z_i)$.
 The archimedean-realisation framing of this closed form is described in
 [the topological mass-formula context](#rem:topological-mass-formula-context).
 
-## Derivation sketch
+**Derivation sketch**
 
 The derivation assumes the categorical decomposition
 ([topological mass](#conj:topological-mass)), which is itself a

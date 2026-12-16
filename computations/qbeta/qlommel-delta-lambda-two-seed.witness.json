@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-23T09:57:27.223441+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:20:43.159938+00:00",
+  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "assertions": [
     {
       "name": "derived_b_matches_NgeZ_chain_within_5pct",
@@ -37,23 +37,24 @@
   "durationMs": 8,
   "computation": "qlommel-delta-lambda-two-seed",
   "scriptFile": "qlommel_delta_lambda_two_seed_test.py",
-  "scriptHash": "67b677e0bbbf",
-  "scriptCommitSha": "34b2a75d437ededcb9dcb86990a9d0f60658ffe2",
+  "scriptHash": "2036614f69ac",
+  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "b9cd89fd1774a84e"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -63,9 +64,9 @@
   },
   "description": "Derive-or-refute (no fit of b) of the binding Δ_λ ladder via the q-Lommel ORDER recurrence in its second-kind/hyperbolic regime. Derived coefficient b = q0^10 + q0^-10 = 2cosh(10 log q0) from the q0^(10A-5) canonical residual (Bring quintic '5'); Lean QOU.QBeta.two_root_geometric + two_seed_unique. Verdict NEAR-MATCH, gate-respecting, NOT wired: derived-b + two N≥Z seeds predicts Δ(4He) to ~-3.5%; 3He is the Z-dependent outlier. Extended α-cluster tower shows decisive b≈2 double-root behavior. Open keystone: derive 10A-5 from W_free/W_atom crossing-jet bookkeeping on Bring's surface.",
   "parameters": {
-    "q0": "1.10997858275",
-    "b_derived": "3.19112561185",
-    "geometric_ratio_r": "2.83887317251"
+    "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+    "b_derived": "3.19112561185023426372171586469903920445669970110245098566604",
+    "geometric_ratio_r": "2.83887317250766638137278904418573560704794500488839580746641"
   },
   "data": {
     "pure_law_rows": [
@@ -108,27 +109,27 @@
       {
         "atom": "6Li",
         "A": 6,
-        "Delta_lambda": "29.1194",
+        "Delta_lambda": "29.119",
         "q0_pow_10A_5": "310.6726",
-        "exp_actual": "32.3115",
+        "exp_actual": "32.3114",
         "exp_law": 55,
         "exp_dev": "-22.69"
       },
       {
         "atom": "7Li",
         "A": 7,
-        "Delta_lambda": "35.4824",
+        "Delta_lambda": "35.4829",
         "q0_pow_10A_5": "881.9601",
-        "exp_actual": "34.2056",
+        "exp_actual": "34.2057",
         "exp_law": 65,
         "exp_dev": "-30.79"
       },
       {
         "atom": "7Be",
         "A": 7,
-        "Delta_lambda": "29.5014",
+        "Delta_lambda": "29.5018",
         "q0_pow_10A_5": "881.9601",
-        "exp_actual": "32.4364",
+        "exp_actual": "32.4365",
         "exp_law": 65,
         "exp_dev": "-32.56"
       }
@@ -183,5 +184,7 @@
       }
     },
     "discipline": "derived b (no fit); near-match tier; NOT wired; open keystone = derive 10A-5 from Bring crossings"
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

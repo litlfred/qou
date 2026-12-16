@@ -2,7 +2,7 @@ Across this monograph, **standard mathematical notation is the default**: module
 
 In explicitly physical state-and-register contexts — multi-particle spin--isospin configurations, two-state site fibres in lattice or quantum-circuit registers, the vertex-operator vacuum, and direct comparisons with standard quantum-mechanical amplitudes — :refterm[categorical bra–ket notation]{#categorical-bra-ket} \cite{dirac1939,abramsky-coecke2004,selinger2007,coecke2017} and standard physics operator shorthands are admitted as **formally grounded exceptions**. Every such expression denotes a morphism in the ambient monoidal category $(\mathbf{C}, \otimes, \mathbf{1})$ with scalar ring $R := \operatorname{End}_{\mathbf{C}}(\mathbf{1})$ (or its $R$-module image under the fibre functor $\tau$), requiring neither complex numbers nor a Hilbert space, provided the carrier object $X \in \mathrm{Ob}(\mathbf{C})$ and the costate convention ($R$-bilinear Frobenius currying versus $\bar{q}$-semilinear dagger) are specified by context.
 
-### Partially applied bra--ket slot operators
+**Partially applied bra--ket slot operators**
 
 When physicists leave an empty slot `−` inside a bra--ket expression (such as $\langle - \mid \psi \rangle$ or $\langle \phi \mid - \rangle$), the expression denotes a well-typed higher-order curried map on morphisms of $\mathbf{C}$:
 
@@ -17,7 +17,7 @@ When physicists leave an empty slot `−` inside a bra--ket expression (such as 
 
 The distinction between the second and third rows resolves a classic notational trap: $\langle - \mid \psi \rangle$ is strictly $R$-linear as an evaluation functional on *bras* $\langle\phi\rvert \in \operatorname{Hom}_{\mathbf{C}}(X, \mathbf{1})$, and becomes $\bar{q}$-semilinear when evaluated on *kets* $\lvert\phi\rangle \in \operatorname{Hom}_{\mathbf{C}}(\mathbf{1}, X)$ solely because inserting a ket into a left bra slot implicitly applies the contravariant bar-dagger involution $(-)^{\dagger}$ first.
 
-### Translation of standard physics shorthands into pre-Archimedean mathematics
+**Translation of standard physics shorthands into pre-Archimedean mathematics**
 
 | Physics shorthand | Default mathematical meaning in this monograph | Collision guard and pre-Archimedean discipline |
 |---|---|---|

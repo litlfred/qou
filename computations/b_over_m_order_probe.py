@@ -29,20 +29,23 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+if str(HERE.parent / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(HERE.parent / "tools" / "qou-substrate" / "python"))
 
 import _path_bridge as _pb  # noqa: F401, E402 — substrate module bridge
 
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
+
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_MP  # noqa: E402 — experimental/proton pin, 50 dps
+from q_parameter import q_at  # noqa: E402 — experimental/proton pin
 from q1_mass_gap_probe import plancherel_weight  # noqa: E402
 from codata_constants import (  # noqa: E402
     AME_B_DEUTERON_MEV_VALIDATION, AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION,
     M_DEUTERON_MEV_VALIDATION, M_HE3_MEV_VALIDATION, M_HE4_MEV_VALIDATION,
 )
-
-set_compute_dps()
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 # Empirical binding energies / masses (MeV), exploratory comparison targets
 # only (not substrate inputs). Both columns are now READ from the registry.
@@ -74,7 +77,7 @@ def main() -> int:
     # q-pinning-50-digit.witness.json, which is MUON-anchored -- so the probe
     # silently computed at the ideal pin while declaring the experimental one.
     # Q_MP is the proton pin at the same 50 dps, so this is not a downgrade.
-    q0 = Q_MP
+    q0 = q_at(85)
     h = q0 - 1
 
     split_q0 = plancherel_weight((3, 3), q0) - plancherel_weight((5, 1), q0)
@@ -146,7 +149,12 @@ def main() -> int:
         script_path=__file__,
         engine="mpmath",
     )
-    out_path = builder.save()
+    _payload = builder.build()
+    _payload.pop("allPassed", None)
+    _payload.pop("assertions", None)
+    _payload["q0Anchor"] = "proton"
+    _payload["q0Value"] = str(q0)
+    out_path = atomic_write_json(HERE / "b-over-m-order-probe.witness.json", _payload)
     print(f"\n  Wrote {Path(out_path).name}")
     return 0
 

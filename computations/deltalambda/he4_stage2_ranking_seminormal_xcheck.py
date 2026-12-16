@@ -45,8 +45,8 @@ import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
-from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from _precision import fmt, set_compute_dps  # noqa: E402
+set_compute_dps(85)
 
 import pyhecke_native as pn  # noqa: E402
 import hecke_core  # noqa: E402
@@ -114,7 +114,7 @@ def main() -> int:
     q0 = mp.mpf(q_str)
     two_q = q0 + 1 / q0
     h_f64 = float(hecke_core.h)
-    delta = mp.mpf(float(_avg_color_delta()))
+    delta = mp.mpf(str(_avg_color_delta()))
     a_cw, b_cw = mp.mpf(1) / 2 + delta / 4, mp.mpf(1) / 2 - delta / 4
 
     # ── K = T ++ reversed-inverted cp  (verbatim construction) ──
@@ -148,7 +148,7 @@ def main() -> int:
     branch = {}
     for br in (1, -1):
         branch[br] = {tuple(lam): mp.mpf(chi) for lam, chi in
-                      pn.chi_lambda_all_partitions_f64(N, signed_letters(br),
+                      pn.chi_lambda_all_partitions_f64(N, signed_letters(br),  # float64-ok: deliberate seminormal-f64 ranking cross-check companion to 50-dps MPFR he4_binding_k_stage2_probe; chi_K and tr_M_K_f64 serialised at <=16 digits
                                                        float(q0))}
         print(f"  branch {br:+d} done at {time.time()-t0:.0f}s", flush=True)
     chi = {lam: scalar * (a_cw * branch[1][lam] + b_cw * branch[-1][lam])
@@ -174,6 +174,16 @@ def main() -> int:
     print(f"committed GP-legged dominant = (9, 3): "
           f"{'CONFIRMED' if dominant == (9, 3) else 'REPLACED'}")
 
+    rows_ser = [
+        {
+            "lambda": r["lambda"],
+            "chi_K": repr(r["chi_K"]),
+            "y_lambda": fmt(y[tuple(r["lambda"])]),
+            "y_chi_abs": repr(r["y_chi_abs"]),
+        }
+        for r in rows
+    ]
+    elapsed_str = f"{time.time() - t_start:.1f}"
     wit = {
         "computation": "he4-stage2-ranking-seminormal-xcheck",
         "description": "Fast seminormal-f64 dominant-channel ranking for the "
@@ -191,10 +201,11 @@ def main() -> int:
         "q_pin": {"used": "canonical muon (QOU_Q0_ANCHOR=ideal)", "value": q_str},
         "dominant_lambda": list(dominant),
         "runner_up_lambda": list(runner),
-        "dominant_margin_rel": margin,
+        "dominant_margin_rel": repr(margin),
         "tr_M_K_f64": mp.nstr(tr_M_K, 16),
-        "per_lambda_top10": rows[:10],
-        "elapsed_sec": round(time.time() - t_start, 1),
+        "weight_family": "markov_y_lambda_convention_D",
+        "per_lambda_top10": rows_ser[:10],
+        "elapsed_sec": elapsed_str,
         "scope": "(a) — ranking cross-check only; no PSD certificate (see the "
                  "full probe); no AME input; no fit; nothing wired.",
         "assertions": [
@@ -211,11 +222,11 @@ def main() -> int:
     # it -- and a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json as _atomic_write_json
     wit.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         wit, script_path=__file__, engine=None, q0_anchor=None)
-    json.dump(wit, open(out, "w"), indent=1)
+    _atomic_write_json(out, wit)
     print("witness ->", out.name, " allPassed:", wit["allPassed"],
           f" ({wit['elapsed_sec']}s)")
     return 0

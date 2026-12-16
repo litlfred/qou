@@ -41,4 +41,5 @@ out = {"preregistration": "computations/probes/lamb_two_vertex/PREREGISTRATION.m
        "odd_coefficients_zero_t1_t3_t5": odd_zero, "t2_equals_G0_V_G1_V_G0": t2_ok,
        "t4_nonzero": coef[4] != sp.zeros(2)}
 print(json.dumps(out, indent=1))
+out.update({"q0Anchor": "independent", "q0AnchorReason": "exact sympy toy resolvent over Q; no q0"})
 (Path(__file__).with_name("two-vertex-toy.witness.json")).write_text(json.dumps(out, indent=1) + "\n")

@@ -39,7 +39,7 @@ Two ingredients:
  So the splitting is at most $\tfrac13 M_N \hbar_q^2 h_q [2]_q$,
  which is strictly below $M_N \hbar_q^2 h_q [2]_q$.
 
-## Tightness
+**Tightness**
 
 The bound is **not** tight: the slack-ratio identity above shows
 that the realised splitting is exactly $(1/3) \cdot
@@ -58,7 +58,7 @@ Tightening would require either:
  applied to the splitting word), which would need a separate
  argument.
 
-## Per-flavor bounds (out of scope)
+**Per-flavor bounds (out of scope)**
 
 This theorem does not assert per-flavor bounds
 $0 < \mu_q < c \cdot M_N$. Such bounds require additional

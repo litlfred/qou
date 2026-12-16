@@ -57,7 +57,7 @@ _UPSTREAM_RECORDS: list = []
 from lp_dual_solver import provenance, solve_operator_selection_lp  # noqa: E402
 from _precision import set_compute_dps, fmt  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 Q_PIN = _pb.witness_path("q-pinning-50-digit.witness.json", HERE)
 # 🛑 PROTON PIN (migrated 2026-08-29, bean `qou-cds3`). AGENTS.md
@@ -398,6 +398,7 @@ def solve_atom_lp(atom: str) -> dict:
         "a_K_dual_status": aK_dual_status,
         "a_K_C_closed": aK_C,
         "dual_vs_C_ppm": dual_vs_C_ppm,
+        "weight_family": CONVENTION_D_WEIGHT_FAMILY,
         "per_partition": per_partition,
         "n_partitions": d,
         "n_active": len(active_identified),

@@ -6,5 +6,5 @@ export default definition({
   tags: ["z-boson", "boson", "torus-link", "braid-word"],
   defines: ["z-boson"],
   lean: { ref: "qou:QOU.StandardModel.Particles.zBosonWord", validation: "not_checked" },
-  uses: ["conj:electroweak-higgs-torus-link-triplet"],
+  uses: ["ident:electroweak-higgs-torus-link-triplet"],
 });

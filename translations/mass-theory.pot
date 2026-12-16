@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.390Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -26,7 +26,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Wedderburn Trace Decomposition and the Three-Calibration Discipline"
+msgid "Hecke Mass Normal Form and the Three-Calibration Wedderburn Count"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Normalization, Staircase Hooks, and Error Amplification"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Parity Energy Decomposition and the Three-Invariant Mass Formula"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
@@ -36,72 +46,32 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer Matrices, Skein Mass, and Two-Row Markov Corrections"
+msgid "Transfer-Matrix Factorization, Photon Vertices, and Drinfeld–Kohno Flatness"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Transfer matrices and Skein mass"
+msgid "Transfer-Matrix Identities, Ground-State Multisets, and Skein Linking"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Markov corrections, the Temperley–Lieb radical, and the Gram matrix"
+msgid "Borromean Nucleon Topology and the Aether Flavor-Split Polynomial"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Bi-filtration and the adelic base ring"
+msgid "Frobenius Gram Duality, Spectral Completeness, and the Borromean Trace"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
+msgid "Closed-Form Wenzl Weights and the Temperley–Lieb Trace Radical"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Per-Partition Brane-Tower Convergence"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Hoefsmit Convergence: Magic-Shell Consequences and $q$-Difference Prolongation"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "He-4 channel and magic-A binding"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Binding generating function and closure"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "q-difference prolongation and periods"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether cohomology calibration"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\mathfrak{Q}_\\beta$ Precision Ladder: Formalize-First Gates and the $c_k$ Recursion"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Gröbner–Shirshov Axiomatic Backing"
+msgid "Markov–Gram Star Positivity and the Connes Kernel Obstruction"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
@@ -121,67 +91,87 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Bar Involutions, Cellular Depth Filtration, and Hecke Curvature Rank"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Bi-Filtration and the Adelic Base Ring"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hoefsmit Convergence and the $z$-Habiro Completion"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Per-Partition Brane-Tower Convergence"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Gröbner–Shirshov Axiomatic Backing"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Two-Row Wedderburn Dominance and Markov-Trace Frobenius Selection"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Minimum-Frobenius-Norm Collapse and the Bring Resolvent"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Order Binding Filtration and Hypertranscendental $q$-Difference Recurrence"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Keystone Cyclotomic Tail Boundary and Extensive Brane-Tower Growth"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Linear-Chain Bond Multiplicity and Palindromic Content Closure"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$q$-Difference Kernel Prolongation and Conserved $\\mathfrak{sl}_2$ Periods"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Cohomology and Three-Parameter Hodge Moduli"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Complex-Volume Precision Ladder: $\\operatorname{Re}(\\mathfrak{V})$ and $\\operatorname{Im}(\\mathfrak{V})$"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Toroidal Harmonics, Classical Shadow Vanishing, and $q$-Holonomic $c_k$ Recursion"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jackson $q$-Bessel Contiguity and Modular-Double $\\Phi_b$ Uniqueness"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Bar-Even Kernel Invariance, Shadow Gates, and Magnitude Screens"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Kashiwara–Jones Crystal Bridge and the Quantum Dilogarithm"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mass–Volume Factorisation and the Crossing-Graded Expansion"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Mutant Knot Separation and Bloch-Group Closure"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation, the Lepton Mass Tower, and Schur–Weyl Positivity"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Markov trace resummation"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The lepton mass tower"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Schur–Weyl decomposition and positivity"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "$\\varphi_q$ Resummation: Residue and Habiro Identifications"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Cyclotomic Depth-3 Trilogarithm Identities"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Aether Binding Setup and Frobenius Self-Duality"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "The Canonical Closure as a Link: Cumulants, the Chain Form, and Trace Factorisation"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
@@ -196,7 +186,132 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Plancherel–$\\alpha$ Spectral Foundations"
+msgid "Plancherel Measure Boundedness and Spectral-Sequence Collapse"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Hochschild $E_\\infty$ Strata, Ribbon Chirality, and Confinement LP Selection"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Archimedean Realization ($\\tau_{\\mathrm{arch}}$) and Kashaev Hyperbolic Volume"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Period Factorisation Through $\\tau_{\\mathrm{arch}}$ and Depth-Stratified Witnesses"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Tower Slot Ratios, Jackson Trace Logarithms, and Bilateral Rothe Identities"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Framed Colour-Tower Invariance and $K_0$-Valued Mass States"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal-Tetrahedron Gluing, Shape Fields, and Rivin Concavity"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Ideal Law of Sines, Figure-Eight Triangulation, and the $5_2$ Saddle Collision"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Rogers–Abel Five-Term Identities, State-Integral Residues, and Poly-Jets"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Reeb-Complement Volume, Crossing-Graded Expansion, and Cocentre Descent"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Tower Tail Bounds, Traced Pair Commutation, and Uniform Residuals"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Knot-Indexed Convolution Grid and Non-Commutative Fourier Inversion"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Pieri Photon Shifts, Dilogarithm Limits, and Borromean Bloch Closure"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Markov-Trace Ratio Resummation and Recursive Ascent"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Koide Fibre Weights, the Lepton Mass Tower, and Donaldson–Thomas Parity"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Schur–Weyl Mass Positivity and Cyclotomic Residue Sums"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "$\\varphi_q$ Resummation, Cleared Pole Structure, and Graded Residue Splits"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Habiro–Residue Equivalence, Borromean $h^4$ Factorisation, and Pochhammer Bridges"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Trilogarithm Imaginary Parts and Clausen Orbit Sums"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jonquière Tate-Rationality and All-Depth Cyclotomic Dimension Synthesis"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Cyclotomic Strand Doubling and the Level-Two Verlinde Witness at $\\zeta_8$"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Aether Binding Setup, Trefoil Insertion, and Canonical Torus-Chain Closures"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Jet-Filtered Knot Factors, Wigner Pairing, and Light-Isotope Mass Comparisons"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Deformed Exchange Criticality, Wigner Factorials, and Frobenius LP-Dual Extraction"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Canonical Link Closures and Subset Cumulant Recursion"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "LP-Dual Invariance and Jucys–Murphy Central Elements"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
@@ -241,12 +356,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
-msgid "Six-Term Mass Formula and Crystal Isospin"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
-msgctxt "title"
-msgid "Crystal Bases and Chirality Duality"
+msgid "Six-Term Mass Formula, Crystal Isospin, and Antipode Duality"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
@@ -256,5 +366,50 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-theory/mass-theory.ts
 msgctxt "title"
+msgid "Hecke–Seifert Meson Ratios and the Artin $B_3$ Muon–Electron Connector"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Three-Channel Brane-Tower Binding and the $Z = 1$–$20$ Mass Atlas"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
 msgid "Open Problems: Mass-Tower Structure and Crystal Basis"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les matrices de transfert: Complements on Mass Traces"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur l'anneau de Habiro: Complements on the Habiro Ring"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les pièces du dilogarithme: Complements on Dilogarithms"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de Vassiliev: Complements on Mass Towers"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les éléments de Jucys-Murphy: Complements on LP Duals"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur la mesure de Plancherel: Complements on Spectral Bounds"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-theory/mass-theory.ts
+msgctxt "title"
+msgid "Compléments sur les bases cristallines: Complements on Crystal Bases"
 msgstr ""

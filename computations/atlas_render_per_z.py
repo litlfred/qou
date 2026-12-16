@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Render per-Z sections of the recursive atom-knot atlas from the
+"""Render per-Z sections of the recursive atom-word atlas from the
 per-Z canonical-isotope-witness shards.
 
 Companion to `atlas_render_canonical_table.py`. That script renders
 the Layer-1 |tr_M| highlights at the top of
-`recursive-atom-knot-atlas.md`. This one renders the **full AME
+`recursive-atom-atlas.md`. This one renders the **full AME
 2020 coverage** as per-element sections at the bottom of the same
 file, between the AUTO:per-z-sections markers.
 
@@ -44,7 +44,7 @@ ATLAS_MD = (
     / "folio"
     / "quantum-observable-universe"
     / "appendix-knot-periodic-table"
-    / "recursive-atom-knot-atlas.md"
+    / "recursive-atom-atlas.md"
 )
 
 BEGIN_MARKER = "<!-- AUTO:per-z-sections BEGIN -->"
@@ -246,7 +246,7 @@ def render_all(shards: list[dict]) -> str:
         "_Rendered from the per-element isotope computations. Each row carries "
         "the framework prediction, the AME 2020 reference, and the residual. "
         "For free nucleons (p, n) the prediction is the mass "
-        "conditional on the [Borromean baryon mass formula](#conj:borromean-baryon-mass-formula). "
+        "conditional on the [Borromean baryon mass formula](#ident:borromean-baryon-mass-formula). "
         "For D and up, the prediction is the binding energy; "
         "the AME 2020 reference is the total binding energy. "
         "$M_{\\mathrm{atom}}$ is the composite atomic mass "

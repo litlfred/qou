@@ -30,6 +30,13 @@ combiner prefers the numerical cache when present.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import hashlib
 import os
 
@@ -71,7 +78,7 @@ def _save_partial(out_path: Path, payload: dict) -> None:
     so an interrupt mid-write can't leave the witness corrupted.
     """
     tmp = out_path.with_suffix(out_path.suffix + ".partial")
-    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    tmp.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=_mpf_strict_json_default))
     tmp.replace(out_path)
 
 
@@ -544,7 +551,7 @@ def save_witness(record: dict) -> Path:
     # which is both correct and an improvement on "ambiguous".
     WitnessBuilder.stamp_staleness_metadata(
         payload, script_path=__file__, engine="python+mpmath")
-    out.write_text(json.dumps(payload, indent=2, ensure_ascii=False))
+    atomic_write_json(out, payload, indent=2, ensure_ascii=False)
     return out
 
 

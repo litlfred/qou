@@ -29,6 +29,7 @@
     "categorical"
   ],
   "defines": [
+    "proton",
     "categorical-proton"
   ],
   "leanRef": "qou:QOU.StandardModel.Particles.protonContent",

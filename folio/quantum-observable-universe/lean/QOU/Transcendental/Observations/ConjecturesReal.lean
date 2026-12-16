@@ -13,7 +13,7 @@ specializations of `kashaev_subleading_remainder_divergence` and `KashaevSurreal
 
 namespace QOU.AppendixSurreals
 
-open Classical SurrealField Polynomial
+open SurrealField Polynomial
 
 universe u
 
@@ -29,8 +29,9 @@ noncomputable def surrealLog {K : Type u} [SurrealField K] (x : K) : K :=
 
 /-- Punctured-neighbourhood real-analytic limit at `x : ℝ`. -/
 noncomputable def classicalLimit (f : ℝ → ℝ) (x : ℝ) : ℝ :=
+  letI := Classical.propDecidable (∃ L, Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L))
   if h : ∃ L, Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L)
-    then Classical.choose h else 0
+    then h.choose else 0
 
 theorem classicalLimit_of_tendsto {f : ℝ → ℝ} {x L : ℝ}
     (h : Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L)) :
@@ -38,7 +39,7 @@ theorem classicalLimit_of_tendsto {f : ℝ → ℝ} {x L : ℝ}
   unfold classicalLimit
   have h_exists : ∃ L, Filter.Tendsto f (nhdsWithin x {x}ᶜ) (nhds L) := ⟨L, h⟩
   rw [dif_pos h_exists]
-  exact tendsto_nhds_unique (Classical.choose_spec h_exists) h
+  exact tendsto_nhds_unique h_exists.choose_spec h
 
 theorem classicalLimit_const (c x : ℝ) :
     classicalLimit (fun _ => c) x = c :=

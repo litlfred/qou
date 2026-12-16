@@ -63,10 +63,28 @@ msgstr "بنية الزمرانية المتصالبة فوق البسيطية"
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Localized Knots"
-msgstr "العقد المتموضعة"
+msgid "Localized knots and Archimedean specialisations"
+msgstr "العقد الموضعية والتخصيصات الأرخميدية"
 
 #: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
 msgctxt "title"
-msgid "Archimedean specialisations: foundations"
-msgstr "التخصيصات الأرخميدية: الأسس"
+msgid "The causal cone and the energy--momentum relation"
+msgstr "المخروط السببي وعلاقة الطاقة–الزخم"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Задачи: descent and lifting for $\\mathrm{SU}(2)$"
+msgstr "Задачи: النزول والرفع لزمرة $\\mathrm{SU}(2)$"
+
+#: folio/quantum-observable-universe/lifting-and-descent/lifting-and-descent.ts
+msgctxt "title"
+msgid "Notes et remarques: the brane tower and the direct limit algebra"
+msgstr "Notes et remarques: برج الأغشية وجبر النهاية المباشرة"
+
+#~ msgctxt "title"
+#~ msgid "Localized Knots"
+#~ msgstr "العقد المتموضعة"
+
+#~ msgctxt "title"
+#~ msgid "Archimedean specialisations: foundations"
+#~ msgstr "التخصيصات الأرخميدية: الأسس"
