@@ -3,8 +3,8 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 817,
-  "open": 147,
+  "tactic": 764,
+  "open": 143,
   "constant": 72
  },
  "files": {
@@ -52,9 +52,6 @@
    "tactic": 1
   },
   "lean/BraidKnotOctonion/CentralIdempotentSignTwist.lean": {
-   "tactic": 1
-  },
-  "lean/BraidKnotOctonion/CharacterBound.lean": {
    "tactic": 1
   },
   "lean/BraidKnotOctonion/CoCasimirDimQTraces.lean": {
@@ -292,12 +289,6 @@
   "lean/BraidKnotOctonion/Vassiliev/FourTermDegreeTwo.lean": {
    "open": 1
   },
-  "lean/BraidKnotOctonion/Vassiliev/FourTermRelation.lean": {
-   "open": 1
-  },
-  "lean/BraidKnotOctonion/Vassiliev/WeightSystem.lean": {
-   "open": 1
-  },
   "lean/BraidKnotOctonion/Wedderburn.lean": {
    "open": 2
   },
@@ -336,12 +327,6 @@
   },
   "lean/CompactQuantumMetrics/OqSU2LittleQJacobiBasis.lean": {
    "tactic": 2
-  },
-  "lean/CompactQuantumMetrics/PosSemidefTraceZero.lean": {
-   "tactic": 1
-  },
-  "lean/HeckeTemperleyLieb/BraidWordInvariance.lean": {
-   "tactic": 1
   },
   "lean/HeckeTemperleyLieb/BruhatReflection.lean": {
    "tactic": 1
@@ -466,9 +451,6 @@
   "lean/HeckeTemperleyLieb/LinkDiagramBraidMarkov.lean": {
    "constant": 2
   },
-  "lean/HeckeTemperleyLieb/MarkovCosetLift.lean": {
-   "tactic": 2
-  },
   "lean/HeckeTemperleyLieb/MarkovTowerBridge.lean": {
    "tactic": 1
   },
@@ -578,9 +560,6 @@
   "lean/HeckeTemperleyLieb/SymmetricGroupTowerWitness.lean": {
    "tactic": 5
   },
-  "lean/HeckeTemperleyLieb/SytAdjacentSwap.lean": {
-   "open": 1
-  },
   "lean/HeckeTemperleyLieb/SytMathlibBridge.lean": {
    "tactic": 1,
    "open": 1
@@ -615,20 +594,11 @@
   "lean/HeckeTemperleyLieb/TwIndependent.lean": {
    "open": 1
   },
-  "lean/HeckeTemperleyLieb/TwSpanning.lean": {
-   "open": 1
-  },
   "lean/HeckeTemperleyLieb/TwTrace.lean": {
    "tactic": 4
   },
   "lean/HeckeTemperleyLieb/WedderburnConstruction.lean": {
    "tactic": 4
-  },
-  "lean/MathlibExt/BoundedOrderWronskian.lean": {
-   "tactic": 7
-  },
-  "lean/MathlibExt/CechGenus4Degree.lean": {
-   "tactic": 1
   },
   "lean/MathlibExt/CechH2ColimitAndBundleClassification.lean": {
    "tactic": 4,
@@ -643,14 +613,8 @@
   "lean/MathlibExt/Electrical/KronTrans.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/Electrical/RingKirchhoff.lean": {
-   "tactic": 1
-  },
   "lean/MathlibExt/Electrical/StellarAll.lean": {
    "constant": 1
-  },
-  "lean/MathlibExt/EndSemisimple.lean": {
-   "tactic": 1
   },
   "lean/MathlibExt/EndSemisimpleGeneral.lean": {
    "tactic": 1
@@ -659,7 +623,7 @@
    "tactic": 1
   },
   "lean/MathlibExt/GenWronskian.lean": {
-   "tactic": 5
+   "tactic": 2
   },
   "lean/MathlibExt/HasseDividedPower.lean": {
    "open": 6
@@ -751,9 +715,6 @@
   "lean/MathlibExt/RothVariableSplit.lean": {
    "tactic": 4
   },
-  "lean/MathlibExt/SeparatedGauss.lean": {
-   "tactic": 8
-  },
   "lean/MathlibExt/SeparatedHeight.lean": {
    "tactic": 4
   },
@@ -762,9 +723,6 @@
   },
   "lean/MathlibExt/SeparatedRepresentation.lean": {
    "tactic": 10
-  },
-  "lean/MathlibExt/SeparatedWronskian.lean": {
-   "tactic": 3
   },
   "lean/MathlibExt/TensorTraceCharacter.lean": {
    "tactic": 3
@@ -815,17 +773,11 @@
   "lean/MathlibExt/WeightedTraceGram.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/WronskianHeight.lean": {
-   "tactic": 11
-  },
   "lean/QCalculus/FaddeevSolutionSet.lean": {
    "open": 5
   },
   "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean": {
    "tactic": 2
-  },
-  "lean/QOU/BraidsAndKnots/Formal.lean": {
-   "tactic": 5
   },
   "lean/QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
    "tactic": 1
@@ -880,9 +832,6 @@
   "lean/QOU/Confinement/mass_categorical_descent.lean": {
    "open": 1,
    "constant": 1
-  },
-  "lean/QOU/Core/CatalanConstantTermPeriodResidues.lean": {
-   "tactic": 4
   },
   "lean/QOU/Core/Cech/SplitCore.lean": {
    "tactic": 2
@@ -1004,9 +953,6 @@
   },
   "lean/QOU/MassTheory/StaircaseNearMin2.lean": {
    "tactic": 9
-  },
-  "lean/QOU/MassTheory/StaircaseTopCoeff.lean": {
-   "tactic": 4
   },
   "lean/QOU/MassTheory/TensorPowerTrace.lean": {
    "tactic": 2
