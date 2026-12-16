@@ -65,22 +65,27 @@ namespace QOU.BraidsAndKnots
 
 open QOU.BraidKnot QOU.HeckeAlgebra
 
-/-- **Atlas SDP-uniqueness theorem statement.**
+/-- Endomorphism space on the empty-SDP coordinate module at mass number `A`. -/
+abbrev AtlasEnd (A : ℕ) := Module.End ℝ (Fin (heckeDim (3 * A)) → ℝ)
+
+/-- **Atlas SDP-uniqueness theorem statement (operator form).**
 
     For every atlas entry characterised by nucleon count `A`, the
     canonical `T_w` knot operator at the empty-constraint SDP is
-    unique among feasible matrices achieving the same objective.
+    unique among feasible endomorphisms achieving the same objective.
 
     Proved by direct delegation to the parameterised
-    `nucleus_uniqueness_closed (3 * A)`. -/
+    `nucleus_uniqueness_closed (3 * A)` via `LinearMap.toMatrixAlgEquiv'`. -/
 theorem atlas_entry_uniqueness (A : ℕ)
-    {Φ' : Matrix (Fin (heckeDim (3 * A))) (Fin (heckeDim (3 * A))) ℝ}
-    (h_feas : (nucleusEmptySDP (3 * A)).IsFeasible Φ')
-    (h_obj : (nucleusEmptySDP (3 * A)).objAt Φ' =
+    {Φ' : AtlasEnd A}
+    (h_feas : (nucleusEmptySDP (3 * A)).IsFeasible (LinearMap.toMatrixAlgEquiv' Φ'))
+    (h_obj : (nucleusEmptySDP (3 * A)).objAt (LinearMap.toMatrixAlgEquiv' Φ') =
              (nucleusEmptySDP (3 * A)).objAt
                (nucleusRealStrongDualityPair (3 * A)).Φstar) :
-    Φ' = (nucleusRealStrongDualityPair (3 * A)).Φstar :=
-  nucleus_uniqueness_closed (3 * A) h_feas h_obj
+    Φ' = LinearMap.toMatrixAlgEquiv'.symm
+           (nucleusRealStrongDualityPair (3 * A)).Φstar := by
+  apply LinearMap.toMatrixAlgEquiv'.injective
+  simpa using nucleus_uniqueness_closed (3 * A) h_feas h_obj
 
 /-! ## Atlas-tracked nuclei — sorry-free, axiom-free uniqueness theorems
 
