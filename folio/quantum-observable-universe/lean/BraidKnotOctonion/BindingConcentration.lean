@@ -26,7 +26,6 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Data.Fintype.Fin
 import Mathlib.Data.Finset.Max
 import Mathlib.Tactic.Ring
-import Mathlib.Tactic.FieldSimp
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
@@ -119,7 +118,7 @@ theorem lp_binding_sparse (n : ℕ) (y_chi : Fin n → ℝ) (target : ℝ)
     rw [Finset.sum_eq_single i₀
         (fun b _ hb => by rw [hΔ₀ne b hb, mul_zero])
         (fun h => absurd (Finset.mem_univ i₀) h), hΔ₀i₀]
-    field_simp
+    exact mul_div_cancel₀ target hy0
   · -- Optimality against any feasible `Δ'`.
     intro Δ' hΔ'
     -- Cost of the candidate is `r · |target|`.
