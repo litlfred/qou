@@ -101,6 +101,13 @@ with the same semantics as the sibling's (`artin_gen`, `apply_auto`,
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import itertools
 import json
 import os
@@ -890,7 +897,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="python")
     out["scriptFile"] = os.path.basename(__file__)
-    WITNESS_OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False))
+    atomic_write_json(WITNESS_OUT, out, indent=2, ensure_ascii=False)
     print(f"\nWrote: {WITNESS_OUT.name}")
     return 0
 

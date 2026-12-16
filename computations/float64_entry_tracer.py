@@ -100,6 +100,13 @@ Usage:
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import linecache
@@ -486,7 +493,7 @@ def main() -> int:
                 print(f"      sample {st['sample']} = {st['sample_exact']}…")
 
     if a.out:
-        Path(a.out).write_text(json.dumps(out, indent=1))
+        atomic_write_json(Path(a.out), out, indent=1, ensure_ascii=True)
         if not a.quiet:
             print(f"\n-> {a.out}")
     return 0
