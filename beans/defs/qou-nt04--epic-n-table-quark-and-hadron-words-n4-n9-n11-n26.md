@@ -2,14 +2,14 @@
 # qou-nt04
 $schema: bean/1.0.0
 title: 'N-table D: Quark and hadron words (N4, N9, N11, N26)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-04T16:00:00Z
+updated_at: 2026-12-16T15:14:18Z
 parent: qou-nt00
 ---
 

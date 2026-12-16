@@ -2,11 +2,11 @@
 # qou-gen3
 $schema: bean/1.0.0
 title: 'SM/Eightfold Worker Pkg 1 (Q-Gap-7): N_gen=3 Bring Zero-Mode Count, S_3⊂S_5 CKM/PMNS Overlap Textures, & Satellite Tau Carrier'
-status: in-progress
+status: completed
 type: feature
 priority: high
 created_at: 2026-11-23T20:06:00Z
-updated_at: 2026-12-16T14:31:08Z
+updated_at: 2026-12-16T15:14:18Z
 parent: qou-sm8w
 ---
 
@@ -32,3 +32,4 @@ Follow-up Gap 3 primary derivation (qou-hlea) staged at ff3ae6c8158 on origin/cl
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+- **Closed 2026-12-16T15:14:18Z:** Rebase-merged on `main` via PR `#15205` (`59f43f87de4`).

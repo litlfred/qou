@@ -2,14 +2,14 @@
 # qou-seko
 $schema: bean/1.0.0
 title: 'SM gap: charged-current vertex word for f f'' W, the exponent 2 and the contact range'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
     - forces-table
 created_at: 2026-12-13T12:23:40Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T15:14:18Z
 parent: qou-4iop
 blocking:
     - qou-bukc

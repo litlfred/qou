@@ -2,14 +2,14 @@
 # qou-nt06
 $schema: bean/1.0.0
 title: 'N-table F: Mass tower (N16–N21, N23–N25)'
-status: todo
+status: in-progress
 type: epic
 priority: high
 tags:
     - named-choices
     - strangler
 created_at: 2026-12-04T16:00:00Z
-updated_at: 2026-12-04T16:00:00Z
+updated_at: 2026-12-16T15:14:18Z
 parent: qou-nt00
 ---
 
