@@ -2563,9 +2563,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/MassTheory/AdditiveCorrectionConfinement.lean": {
-   "field-class": 1
-  },
   "QOU/MassTheory/AffineCountIsNotASurfaceTerm.lean": {
    "field-tactic": 3
   },
@@ -2608,9 +2605,6 @@
   "QOU/MassTheory/BalancedMomentConfluence.lean": {
    "field-class": 1,
    "field-tactic": 4
-  },
-  "QOU/MassTheory/BarParityExclusion.lean": {
-   "field-class": 1
   },
   "QOU/MassTheory/BarParitySplitGap.lean": {
    "field-class": 1,
@@ -2716,10 +2710,6 @@
   },
   "QOU/MassTheory/ClassicalTraceFloorParity.lean": {
    "field-class": 7
-  },
-  "QOU/MassTheory/ColorCubicDiscriminantPositive.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/MassTheory/ColorCubicIrreducible.lean": {
    "field-class": 1
@@ -3224,10 +3214,6 @@
   },
   "QOU/MassTheory/TransferMatrixOperator.lean": {
    "field-class": 3
-  },
-  "QOU/MassTheory/TrefoilColoringBarEven.lean": {
-   "field-class": 1,
-   "field-tactic": 1
   },
   "QOU/MassTheory/TropicalClassTransport.lean": {
    "field-class": 1
