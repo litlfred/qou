@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-12-15T23:20:42.853513+00:00",
-  "commitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "computedAt": "2026-12-15T23:58:16.635442+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "g_reeb_below_ceiling",
@@ -27,8 +27,8 @@
   "durationMs": 4,
   "computation": "b4-1four-reeb-flow-magnitude",
   "scriptFile": "b4_1four_reeb_flow_magnitude.py",
-  "scriptHash": "1e98714ff744",
-  "scriptCommitSha": "299b96c7b4622b1a25c7da78c391c6101c20437a",
+  "scriptHash": "39c1115e11ac",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
     "compute_dps": 85,
     "output_dps": 60,
@@ -67,9 +67,9 @@
       "det_I_plus_G2_(1-g^2)": "0.800434926800410606078350696347359168111799704645335095134083",
       "B_det_form_MeV_E0*(-ln det)": "0.931799621179243806994842611882468866737991876297715537818731",
       "B_linear_5g_MeV_(landed law)": "2.23363533952830690076266840661822212362626831141039349435339",
-      "B_AME_2H_MeV": "2.224566",
+      "B_AME_2H_MeV": "2.2245662",
       "err_det_form_pct": "-58.113",
-      "err_linear_5g_pct": "0.40769",
+      "err_linear_5g_pct": "0.40768",
       "finding": "The determinant form does NOT reproduce the deuteron at g_reeb (≈0.93 MeV, −58 %); the landed 5·g law (+0.41 %) is a DISTINCT linear assertion, not the A=2 case of b₄ = −ln det(I+G). Reconciling the two forms is open."
     },
     "q2_1four_enumeration_at_g_reeb": [
@@ -117,6 +117,6 @@
     "landed_source": "categorical_q_decay_ba_low_isotopes.py reeb-flow tier"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281",
   "auditOnly": true
 }

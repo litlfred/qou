@@ -56,7 +56,10 @@ import math
 from pathlib import Path
 
 import numpy as np
+from _precision import set_compute_dps  # noqa: E402
 from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
 
 HERE = Path(__file__).parent
 import sys
@@ -84,6 +87,7 @@ LEAN_UNIQUENESS_REF = "qou:QOU.BraidKnot.deuteron_uniqueness_closed"
 # AME2020 deuteron binding energy (MeV) — RHS for the physical constraint.
 # Matches the repo-wide constant (probe_k_ud_*, applied_uniqueness_mass_table).
 B_D_AME_MeV = _NI.AME2020_B_H2_MEV
+B_D_AME_EXACT_STR = _NI.entry("AME2020_B_H2_MEV")["value"]
 # 9-pair color-flavor structure of p=uud × n=udd: 2·(u,u)+4·(u,d)+1·(d,u)+2·(d,d).
 # Neutron-heavy 5:4 weighting with a bar-involution sign flip on the mixed
 # (u,d)/(d,u) channel (probe_k_ud_fractional_and_alt_ansatz.nine_pair_ratio).
@@ -161,7 +165,23 @@ def solve_lp_with_eq(t, G, A_eq, b_eq, n_target, *, t_q=None, g_q=None):
     r = bounded_lp_min(tq, A_ub, b_ub, A_eq_q, b_eq_q, [-M] * d, [M] * d)
 
     def _s(v):
-        with _mpm.workdps(80):
+        if v.denominator == 1:
+            return f"{v.numerator}.0"
+        d_rem = v.denominator
+        a_pow = b_pow = 0
+        while d_rem % 2 == 0 and a_pow <= 20:
+            d_rem //= 2
+            a_pow += 1
+        while d_rem % 5 == 0 and b_pow <= 20:
+            d_rem //= 5
+            b_pow += 1
+        if d_rem == 1 and a_pow <= 20 and b_pow <= 20:
+            scale = max(a_pow, b_pow)
+            scaled = v.numerator * (2 ** (scale - a_pow)) * (5 ** (scale - b_pow))
+            sign = "-" if scaled < 0 else ""
+            digits = str(abs(scaled)).rjust(scale + 1, "0")
+            return f"{sign}{digits[:-scale]}.{digits[-scale:]}"
+        with _mpm.workdps(85):
             return _mpm.nstr(_mpm.mpf(v.numerator) / v.denominator, 60)
 
     out = {
@@ -558,7 +578,7 @@ def main() -> int:
         "non_default_reason": "imposes the AME binding as an equality (consumes "
                               "the experimental answer); a validation anchor, not "
                               "a substrate derivation.",
-        **solve_lp_with_eq_both(t, frob_diag, [t_q], [B_D_AME_MeV], n_target, support_idx,
+        **solve_lp_with_eq_both(t, frob_diag, [t_q], [B_D_AME_EXACT_STR], n_target, support_idx,
                                  t_q=t_q, g_q=g_q),
     }
 
