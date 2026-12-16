@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prop:haar-modular-automorphism-pivotal</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:haar-modular-automorphism-pivotal",
+  "kind": "proposition",
+  "title": "The Haar modular automorphism as two-sided pivotal torus translation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-quantum-gauge-group",
+    "papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-haar-modular-automorphism-pivotal"
+  ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
+  "tags": [
+    "gauge-group",
+    "quantum-group",
+    "haar-state",
+    "modular-automorphism"
+  ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.OqSU2.modularAut_eq_twoSided",
+  "text": "haar-modular-automorphism-pivotal.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prop:haar-modular-automorphism-pivotal</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:haar-modular-automorphism-pivotal">en/quantum-observable-universe/#prop:haar-modular-automorphism-pivotal</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proposition I.2.66</span> <strong>The Haar modular automorphism as two-sided pivotal torus translation.</strong> <em>Over any <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether algebra</a> <code class="language-math math-inline">R</code> (with unit <code class="language-math math-inline">q \in R^{\times}</code>), let <code class="language-math math-inline">\chi_u \colon \mathcal{O}_q(\mathrm{SU}(2)) \to R</code> be the diagonal character <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta) \mapsto (u, 0, 0, u^{-1})</code> of the <a href="../../../../../en/quantum-observable-universe/#def:quantum-gauge-group">quantum gauge group</a> (<a href="../../../../../en/quantum-observable-universe/#prop:quantum-gauge-group-maximal-torus">diagonal character classification</a>), with left and right convolution translations <code class="language-math math-inline">L_{\chi_u} = (\chi_u \otimes \mathrm{id}) \circ \Delta</code> and <code class="language-math math-inline">R_{\chi_v} = (\mathrm{id} \otimes \chi_v) \circ \Delta</code>, and let <code class="language-math math-inline">\sigma \colon \mathcal{O}_q(\mathrm{SU}(2)) \to \mathcal{O}_q(\mathrm{SU}(2))</code> be Woronowicz's modular <code class="language-math math-inline">R</code>-algebra endomorphism defined on generators by <code class="language-math math-inline">(\alpha, \beta, \gamma, \delta) \mapsto (q^{-2}\alpha, \beta, \gamma, q^2\delta)</code>. Then <code class="language-math math-inline">\sigma</code> coincides with two-sided convolution translation by the pivotal torus character <code class="language-math math-inline">\chi_{q^{-1}}</code>:</em></p>
+<pre><code class="language-math math-display">  \sigma \;=\; L_{\chi_{q^{-1}}} \circ R_{\chi_{q^{-1}}}.</code></pre>
+<p><em>Remark (not part of the proved statement).</em> Writing <code class="language-math math-inline">\chi \star x := R_{\chi}(x)</code> and <code class="language-math math-inline">x \star \chi := L_{\chi}(x)</code> (so both commute by coassociativity), this says <code class="language-math math-inline">\sigma(x) = \chi_{q^{-1}} \star x \star \chi_{q^{-1}}</code>. Whenever <code class="language-math math-inline">\sum_{j=0}^{k} q^{2j} \in R^{\times}</code> for every <code class="language-math math-inline">k \in \mathbb{N}</code>, the normalised Haar functional <code class="language-math math-inline">h \colon \mathcal{O}_q(\mathrm{SU}(2)) \to R</code> is defined and satisfies Woronowicz's modular swap relation <code class="language-math math-inline">h(xy) = h\bigl(y\,\sigma(x)\bigr)</code> while remaining fixed under every one-sided diagonal translation, <code class="language-math math-inline">h\bigl(L_{\chi_u}(x)\bigr) = h\bigl(R_{\chi_u}(x)\bigr) = h(x)</code>. By contrast, adjoint conjugation <code class="language-math math-inline">L_{\chi_{q^{-1}}} \circ R_{\chi_q}</code> fixes <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\delta</code> and preserves <code class="language-math math-inline">h</code>, so the non-tracial twist of <code class="language-math math-inline">h</code> comes specifically from the pivotal point <code class="language-math math-inline">\chi_{q^{-1}}</code> acting with the same exponent on both sides.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proposition</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prop:haar-modular-automorphism-pivotal</dd>
+<dt>kind</dt><dd>proposition</dd>
+<dt>title</dt><dd>The Haar modular automorphism as two-sided pivotal torus translation</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/def-quantum-gauge-group</li><li>papers/quantum-observable-universe/blocks/prop-quantum-gauge-group-maximal-torus</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-haar-modular-automorphism-pivotal</dd>
+<dt>cites</dt><dd><ul><li>references/woronowicz1987</li><li>references/klimyk-schmudgen1997</li></ul></dd>
+<dt>tags</dt><dd><ul><li>gauge-group</li><li>quantum-group</li><li>haar-state</li><li>modular-automorphism</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.AlgebraicSubstrate.OqSU2.modularAut_eq_twoSided</dd>
+<dt>text</dt><dd>haar-modular-automorphism-pivotal.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

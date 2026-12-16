@@ -6459,7 +6459,7 @@ TY  - JOUR
 ID  - brodsky1994
 AU  - Brodsky, S. J.
 AU  - Schlumpf, F.
-TI  - Wavefunction-Independent Relations between the Nucleon Axial-Coupling g_A and the Nucleon Magnetic Moments
+TI  - Wavefunction-Independent Relations between the Nucleon Axial-Coupling $g_A$ and the Nucleon Magnetic Moments
 PY  - 1994
 DA  - 1994
 DO  - 10.1016/0370-2693(94)90525-8
@@ -7266,7 +7266,7 @@ ID  - carey-rennie-tong2008
 AU  - Carey, A. L.
 AU  - Rennie, A.
 AU  - Tong, K.
-TI  - Spectral flow invariants and twisted cyclic theory from the Haar state on SU_q(2)
+TI  - Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$
 PY  - 2008
 DA  - 2008
 ER  - 
@@ -7534,7 +7534,7 @@ TY  - JOUR
 ID  - chakraborty2005
 AU  - Chakraborty, P. S.
 AU  - Pal, A.
-TI  - On equivariant Dirac operators for SU_q(2)
+TI  - On equivariant Dirac operators for $SU_q(2)$
 PY  - 2005
 DA  - 2005
 UR  - https://arxiv.org/abs/math/0501019
@@ -9885,7 +9885,7 @@ ID  - dashen-jenkins-manohar1994
 AU  - Dashen, R.
 AU  - Jenkins, E.
 AU  - Manohar, A. V.
-TI  - 1/N_c expansion for baryons
+TI  - $1/N_c$ expansion for baryons
 T2  - Physical Review D
 PY  - 1994
 DA  - 1994
@@ -10036,7 +10036,7 @@ TY  - RPRT
 ID  - deboer-goeree1990
 AU  - de Boer, Jan
 AU  - Goeree, Jacob
-TI  - Markov traces and II_1 factors in conformal field theory
+TI  - Markov traces and $\mathrm{II}_1$ factors in conformal field theory
 PY  - 1990
 DA  - 1990
 ER  - 
@@ -12075,7 +12075,7 @@ TY  - JOUR
 ID  - edie-michell-morrison2017
 AU  - Edie-Michell, Cain
 AU  - Morrison, Scott
-TI  - A field guide to categories with A_n fusion rules
+TI  - A field guide to categories with $A_n$ fusion rules
 PY  - 2017
 DA  - 2017
 ER  - 
@@ -12530,7 +12530,7 @@ ID  - etingof-nikshych-ostrik2004-radford-s4
 AU  - Etingof, Pavel
 AU  - Nikshych, Dmitri
 AU  - Ostrik, Viktor
-TI  - An analogue of Radford's S^4-formula for finite tensor categories
+TI  - An analogue of Radford's $S^4$-formula for finite tensor categories
 PY  - 2004
 DA  - 2004
 ER  - 
@@ -12635,7 +12635,7 @@ TY  - JOUR
 ID  - evans2014
 AU  - Evans, D. E.
 AU  - Pugh, M.
-TI  - Spectral Measures for G_2 II: finite subgroups
+TI  - Spectral Measures for $G_2$ II: finite subgroups
 PY  - 2014
 DA  - 2014
 UR  - https://arxiv.org/abs/1404.1866
@@ -12668,7 +12668,7 @@ TY  - JOUR
 ID  - evens-lu1999
 AU  - Evens, Sam
 AU  - Lu, Jiang-Hua
-TI  - Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T
+TI  - Poisson harmonic forms, Kostant harmonic forms, and the $S^1$-equivariant cohomology of $K/T$
 T2  - Advances in Mathematics
 PY  - 1999
 DA  - 1999
@@ -13497,7 +13497,7 @@ ER  -
 TY  - JOUR
 ID  - fisher1978
 AU  - Fisher, M. E.
-TI  - Yang-Lee edge singularity and phi^3 field theory
+TI  - Yang-Lee edge singularity and $\phi^3$ field theory
 T2  - Physical Review Letters
 PY  - 1978
 DA  - 1978
@@ -17135,7 +17135,7 @@ ER  -
 TY  - JOUR
 ID  - grojnowski1999
 AU  - Grojnowski, Ian
-TI  - Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras
+TI  - Affine $\mathfrak{sl}_p$ controls the representation theory of the symmetric group and related Hecke algebras
 PY  - 1999
 DA  - 1999
 UR  - https://arxiv.org/abs/math/9907129
@@ -20833,7 +20833,7 @@ TY  - JOUR
 ID  - kaplan1997
 AU  - Kaplan, D. B.
 AU  - Manohar, A. V.
-TI  - The Nucleon-Nucleon Potential in the 1/N_c Expansion
+TI  - The Nucleon-Nucleon Potential in the $1/N_c$ Expansion
 PY  - 1997
 DA  - 1997
 DO  - 10.1103/PhysRevC.56.76
@@ -21832,7 +21832,7 @@ ER  -
 TY  - JOUR
 ID  - kim2005-motivic-siegel
 AU  - Kim, Minhyong
-TI  - The motivic fundamental group of P^1 \ {0,1,∞} and the theorem of Siegel
+TI  - The motivic fundamental group of $\mathbb{P}^1 \setminus \{0,1,\infty\}$ and the theorem of Siegel
 T2  - Invent. Math. (UNVERIFIED)
 PY  - 2005
 DA  - 2005
@@ -25510,7 +25510,7 @@ ER  -
 TY  - JOUR
 ID  - manin2009-cyclotomy-f1
 AU  - Manin, Yuri I.
-TI  - Cyclotomy and analytic geometry over F_1
+TI  - Cyclotomy and analytic geometry over $\mathbb{F}_1$
 PY  - 2009
 DA  - 2009
 UR  - https://arxiv.org/abs/0809.1564
@@ -27289,7 +27289,7 @@ ER  -
 TY  - THES
 ID  - morrison2007-thesis
 AU  - Morrison, Kim
-TI  - A diagrammatic category for the representation theory of U_q(sl_n)
+TI  - A diagrammatic category for the representation theory of $U_q(\mathfrak{sl}_n)$
 PY  - 2007
 DA  - 2007
 ER  - 
@@ -27335,7 +27335,7 @@ ID  - morrison-peters-snyder2010-d2n
 AU  - Morrison, Scott
 AU  - Peters, Emily
 AU  - Snyder, Noah
-TI  - Skein theory for the D_{2n} planar algebras
+TI  - Skein theory for the $D_{2n}$ planar algebras
 T2  - J. Pure Appl. Algebra (UNVERIFIED)
 PY  - 2010
 DA  - 2010
@@ -29356,7 +29356,7 @@ ER  -
 TY  - JOUR
 ID  - ostrik2005-slq2-nonsemisimple
 AU  - Ostrik, Victor
-TI  - Module categories over representations of SL_q(2) in the non-semisimple case
+TI  - Module categories over representations of $SL_q(2)$ in the non-semisimple case
 PY  - 2005
 DA  - 2005
 UR  - https://arxiv.org/abs/math/0509530
@@ -32980,7 +32980,7 @@ AU  - Seng, C.-Y.
 AU  - Gorchtein, M.
 AU  - Patel, H. H.
 AU  - Ramsey-Musolf, M. J.
-TI  - Reduced hadronic uncertainty in the determination of V_ud
+TI  - Reduced hadronic uncertainty in the determination of $V_{ud}$
 T2  - Physical Review Letters
 PY  - 2018
 DA  - 2018
@@ -33615,7 +33615,7 @@ TY  - JOUR
 ID  - snyder-tingley-2009-half-twist
 AU  - Snyder, Noah
 AU  - Tingley, Peter
-TI  - The half-twist for U_q(g) representations
+TI  - The half-twist for $U_q(\mathfrak{g})$ representations
 PY  - 2009
 DA  - 2009
 ER  - 
@@ -34795,7 +34795,7 @@ ER  -
 TY  - JOUR
 ID  - terekli-2026-quantum-group-package
 AU  - Terekli, Taha Berk
-TI  - quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)
+TI  - quantum-group: exact symbolic verification of $R$-matrix and Yang-Baxter identities for $U_q(\mathfrak{sl}_2)$ and $GL_q(2|1)$
 PY  - 2026
 DA  - 2026
 ER  - 

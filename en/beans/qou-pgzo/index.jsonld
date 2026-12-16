@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-pgzo",
   "dcterms:title": "GAP: m_H — T(2,8) identification conjectural; RT level selection + invariant→mass map open; probes within 2×",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-09-03T08:31:51Z",
-  "dcterms:modified": "2026-12-04T16:30:00Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

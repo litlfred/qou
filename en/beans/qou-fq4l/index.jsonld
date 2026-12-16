@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-fq4l",
   "dcterms:title": "Open conjecture conj:unified-curvature-rank-mass-formula: settle or keep tracked",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:37:51Z",
-  "dcterms:modified": "2026-12-07T23:37:51Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

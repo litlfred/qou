@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-se9w",
   "dcterms:title": "m_tau structural route: tau mass through the muon-anchored Hecke-energy chain (canonical_mass facade shape, F-factor dressing) instead of raw volume — the guardrail-preferred form for absolute masses",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-01T10:35:59Z",
-  "dcterms:modified": "2026-11-27T14:18:45Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

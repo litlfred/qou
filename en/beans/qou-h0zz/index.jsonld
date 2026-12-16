@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-h0zz",
   "dcterms:title": "V6: braid words per chiral fermion -- the actual blocker for T(t)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-10T18:34:14Z",
-  "dcterms:modified": "2026-12-07T14:00:26Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

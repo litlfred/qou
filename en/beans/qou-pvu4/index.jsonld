@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-pvu4",
   "dcterms:title": "GAP: m_tau — no knot identification; need hyperbolic candidate + Vol check vs m_tau/m_e (appendix-standard-model)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-31T20:15:07Z",
-  "dcterms:modified": "2026-11-27T14:18:41Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-t5wl",
   "dcterms:title": "Lean: graph proof of the Hecke basis theorem (regular representation + triangularity)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-11-29T17:10:48Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2026-12-16T22:14:47Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",

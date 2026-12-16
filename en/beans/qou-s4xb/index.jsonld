@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-s4xb",
   "dcterms:title": "Furey C⊗O minimal left ideals: formalise and test tower flavour/chirality embedding",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-15T10:23:47Z",
-  "dcterms:modified": "2026-11-29T10:24:31Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

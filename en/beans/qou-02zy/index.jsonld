@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-02zy",
   "dcterms:title": "Δ₁ Hodge Laplacian on Bring 1-cochains: typed spectrum and Green function (60 = 29 + 23 + 8)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T17:29:31Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2026-12-16T22:00:35Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",

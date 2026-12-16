@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-xc7g",
   "dcterms:title": "Excited electron as a non-reduced GS word? Two corpus excitation constructions disagree",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-21T00:00:00Z",
-  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

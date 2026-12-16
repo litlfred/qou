@@ -22,14 +22,17 @@
   ],
   "label": "conj:vacuum-ring-sqrt-q",
   "kind": "conjecture",
-  "title": "The vacuum ring contains a unit square root of $q$",
+  "title": "Ribbon half-twist square root of $q$ over the aether ring",
   "uses": [
-    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
   ],
   "tags": [
     "vacuum-ring",
+    "aether-ring",
     "conjecture",
-    "inertia"
+    "inertia",
+    "ribbon"
   ],
   "leanRef": "qou:QOU.Observations.VacuumRingSqrtQ",
   "text": "vacuum-ring-sqrt-q.md",
@@ -67,20 +70,20 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/conj-vacuum-ring-sqrt-q</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#conj:vacuum-ring-sqrt-q">en/quantum-observable-universe/#conj:vacuum-ring-sqrt-q</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Conjecture I.1.15</span> <strong>The vacuum ring contains a unit square root of <code class="language-math math-inline">q</code>.</strong> Let <code class="language-math math-inline">\mathbb{1}</code> be the unit of the monoidal category and <code class="language-math math-inline">q \in \mathrm{End}(\mathbb{1})</code> the scalar of the braiding. Then <code class="language-math math-inline">\mathrm{End}(\mathbb{1})</code> contains a unit <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u^2 = q</code>.</p>
-<p>The vacuum ring <code class="language-math math-inline">\mathrm{End}(\mathbb{1})</code> is a commutative ring, and nothing in the categorical axioms supplies such a <code class="language-math math-inline">u</code>. If it exists, the chain mass <code class="language-math math-inline">(q-1)u^{-1}</code> of one strand equals <code class="language-math math-inline">u</code> times the shell inertia <code class="language-math math-inline">(q-1)q^{-1}</code> of one strand, so the two inertia forms differ by exactly <code class="language-math math-inline">u</code>; no square root is taken outside the ring.</p>
+<p><span class="fa-block-kind">Conjecture I.2.16</span> <strong>Ribbon half-twist square root of <code class="language-math math-inline">q</code> over the aether ring.</strong> Let <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> be the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a>, let <code class="language-math math-inline">\delta \in k</code> be the fundamental loop value, and let <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> be the <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether ring</a> with <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a> <code class="language-math math-inline">q = [x] \in k_q^{\times}</code>. In a ribbon model of a quantum observable universe over an <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether algebra</a> <code class="language-math math-inline">R</code> extending <code class="language-math math-inline">k_q</code>, <code class="language-math math-inline">R</code> contains a unit <code class="language-math math-inline">u \in R^{\times}</code> satisfying</p>
+<pre><code class="language-math math-display">  u^2 = q, \qquad u^4 - \delta u^2 + 1 = 0.</code></pre>
+<p>Neither the <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a> <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> nor the quadratic extension <code class="language-math math-inline">k_q = k[x]/(x^2 - \delta x + 1)</code> supplies a square root of <code class="language-math math-inline">q</code> automatically: adjoining <code class="language-math math-inline">u</code> is a further quadratic ribbon half-twist extension <code class="language-math math-inline">k_q[u]/(u^2 - q) \cong k[u]/(u^4 - \delta u^2 + 1)</code> unless <code class="language-math math-inline">q</code> is already a square in <code class="language-math math-inline">R</code>. When such a unit <code class="language-math math-inline">u</code> is present, the one-strand chain inertia <code class="language-math math-inline">(q - 1)u^{-1}</code> equals <code class="language-math math-inline">u</code> times the one-strand shell inertia <code class="language-math math-inline">(q - 1)q^{-1}</code>, relating the two one-strand inertia forms inside <code class="language-math math-inline">R</code> without taking square roots outside the ring.</p>
 </div>
-<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/vacuum-ring-sqrt-q.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/vacuum-ring-sqrt-q.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/vacuum-ring-sqrt-q.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Conjecture</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>conj:vacuum-ring-sqrt-q</dd>
 <dt>kind</dt><dd>conjecture</dd>
-<dt>title</dt><dd>The vacuum ring contains a unit square root of $q$</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/cor-vacuum-ring</dd>
-<dt>tags</dt><dd><ul><li>vacuum-ring</li><li>conjecture</li><li>inertia</li></ul></dd>
+<dt>title</dt><dd>Ribbon half-twist square root of $q$ over the aether ring</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li></ul></dd>
+<dt>tags</dt><dd><ul><li>vacuum-ring</li><li>aether-ring</li><li>conjecture</li><li>inertia</li><li>ribbon</li></ul></dd>
 <dt>leanRef</dt><dd>qou:QOU.Observations.VacuumRingSqrtQ</dd>
 <dt>text</dt><dd>vacuum-ring-sqrt-q.md</dd>
 <dt>provenance</dt><dd>authored</dd>

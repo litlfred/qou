@@ -8,10 +8,10 @@
   "dcterms:identifier": "fx2l",
   "dcterms:title": "Lean: bc(F) = k(F) + n(F) − 2g(F) with 0 ≤ g(F) ≤ 4 for every edge subset",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T16:49:28Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2026-12-16T22:00:35Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",

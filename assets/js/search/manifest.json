@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "837ce4a456388d7e8eb7cb7349573973018fa2d488c6b3d69a3dcc0def63f0bd",
-    "entries": 12648,
-    "bytes": 43941700
+    "sha256": "530b2f7752b6c9a9cf4d36dc078ca9601ecbde7796d3899f984c81158e8e3fe2",
+    "entries": 12647,
+    "bytes": 43957487
   },
   "scopes": [
     {
@@ -19,10 +19,10 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 9661,
-      "bytes": 28584621,
+      "bytes": 28595553,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 74160269
+        "bytes": 74175258
       }
     },
     {
@@ -43,11 +43,11 @@
       "id": "doc-en-quantum-observable-universe",
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
-      "entries": 417,
-      "bytes": 11646402,
+      "entries": 416,
+      "bytes": 11651849,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 34281189
+        "bytes": 34310385
       }
     },
     {
@@ -55,7 +55,7 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-speculative-open-problems.json",
       "entries": 27,
-      "bytes": 357402
+      "bytes": 357141
     },
     {
       "id": "doc-en-unital-groebner-bases",
@@ -76,10 +76,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2466,
-      "bytes": 3078954,
+      "bytes": 3078616,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9493925
+        "bytes": 9492991
       }
     },
     {
@@ -107,5 +107,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/e2745837df031f5b68f3ffc248137613a092e46d/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/5142dd6e31e84c49e52936ddcb6e8ecec770997a/search-index/"
 }

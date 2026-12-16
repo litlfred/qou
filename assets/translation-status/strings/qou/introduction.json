@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "fe993d2d4fa311c4",
-  "es": "70ab9c8be44905b5",
-  "fr": "62538ac8e9dc047f",
-  "ru": "7b64693d2ea8a6bc",
-  "zh": "1ec306a64c91dc5b"
+  "ar": "8418f555bd7f28a6",
+  "es": "ae385c98150ba1dd",
+  "fr": "0e0d40d0a1350923",
+  "ru": "9324ae8dbeab9529",
+  "zh": "a3f05efb5e167bb9"
  },
  "strings": [
   {
@@ -23094,6 +23094,45 @@
     },
     "zh": {
      "text": "在 $R$-模 $\\mathrm{Hom}_{\\mathbf{D}_R}(V_0, V_1)$ 中，有 $q^{-1} + \\hbar_q = q^{-1} + (1 - q^{-1}) = 1$（在 $R$ 中），故 $q^{-1} \\cdot (g_H + g_V) + \\hbar_q \\cdot g_V = q^{-1} \\cdot g_H + (q^{-1} + \\hbar_q) \\cdot g_V = q^{-1} \\cdot g_H + g_V$。在二元双积 $V_0 \\oplus V_1$（配有内射 $\\iota_1, \\iota_2$ 与投影 $\\pi_1, \\pi_2$，满足 $\\pi_j \\circ \\iota_i = \\delta_{ij}$）上，在四个双积矩阵分块上检验 $D_{\\mathrm{odd}} \\circ D_{\\mathrm{odd}}$，即计算 $\\pi_j \\circ (D_{\\mathrm{odd}} \\circ D_{\\mathrm{odd}}) \\circ \\iota_i$，可消去非对角块（$\\pi_2 \\circ \\iota_1 = 0$ 与 $\\pi_1 \\circ \\iota_2 = 0$），仅留下 $x_- \\circ g_H$ 位于 $(1,1)$ 块及 $g_H \\circ x_-$ 位于 $(2,2)$ 块，从而证得 $D_{\\mathrm{odd}} \\circ D_{\\mathrm{odd}} = (x_- \\circ g_H) \\oplus (g_H \\circ x_-)$。最后，令 $\\sigma := \\beta_{\\Omega_1, \\Omega_1}$ 与 $I := \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1}$（在 $\\mathrm{End}_{\\mathbf{D}_R}(\\Omega_1 \\otimes \\Omega_1)$ 中），代入 $\\sigma \\circ \\sigma = (q - q^{-1}) \\cdot \\sigma + I$ 并结合 $q \\cdot q^{-1} = 1$，可得",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "In this commutative diagram, the pre-fibre transcription functor $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ factors canonically through the observable quotient $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ and the faithful braided embedding $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$, so that $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. Composing with the faithful $R$-linear monoidal fibre functor $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ yields the module-valued transcription composite $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ prior to coordinate selection ($\\text{basis}$) and archimedean evaluation ($\\text{cut}$).",
+   "hash": "d329606e46d9531b",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "في هذا المخطّط التبديلي، تتحلّل دالّة الانتساخ قبل الليف $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ قانونياً عبر خارج القسمة الرصدي $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ والغمر المضفَّر الأمين $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$، بحيث يكون $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. ويؤدّي التركيب مع دالّة الليف الواحدية الأمينة الخطّية فوق $R$، $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$، إلى مركّب الانتساخ ذي القيم المودولية $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ قبل اختيار الإحداثيات ($\\text{basis}$) والتقييم الأرخميدي ($\\text{cut}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En este diagrama conmutativo, el funtor de transcripción previo a la fibra $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ se factoriza canónicamente a través del cociente observable $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ y de la inmersión trenzada fiel $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$, de modo que $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. La composición con el funtor fibra monoidal $R$-lineal fiel $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ produce el compuesto de transcripción con valores en módulos $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ antes de la selección de coordenadas ($\\text{basis}$) y de la evaluación arquimediana ($\\text{cut}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dans ce diagramme commutatif, le foncteur de transcription pré-fibre $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ se factorise canoniquement à travers le quotient observable $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ et le plongement tressé fidèle $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$, de sorte que $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. La composition avec le foncteur fibre monoïdal $R$-linéaire fidèle $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ fournit le composé de transcription à valeurs dans les modules $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ avant le choix de coordonnées ($\\text{basis}$) et l'évaluation archimédienne ($\\text{cut}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "На этой коммутативной диаграмме дослоевой функтор транскрипции $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ канонически раскладывается через факторкатегорию наблюдаемых $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ и точное сплетающееся вложение $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$, так что $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$. Композиция с точным $R$-линейным моноидальным функтором слоя $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ даёт модульнозначную композицию транскрипции $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$ до выбора координат ($\\text{basis}$) и архимедовой оценки ($\\text{cut}$).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "在这一交换图中，前纤维转录函子 $\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\to \\mathbf{D}_R$ 典范地经由可观测商 $\\pi_\\tau \\colon (\\mathbf{C}, \\mathcal{A}) \\twoheadrightarrow \\mathbf{C}_\\tau$ 与忠实编织嵌入 $\\bar{\\tau} \\colon \\mathbf{C}_\\tau \\hookrightarrow \\mathbf{D}_R$ 分解，从而 $\\tau = \\bar{\\tau} \\circ \\pi_\\tau$。再与忠实的 $R$-线性幺半纤维函子 $\\omega \\colon \\mathbf{D}_R \\to R\\text{-}\\mathbf{Mod}$ 复合，便在坐标选取（$\\text{basis}$）与阿基米德求值（$\\text{cut}$）之前给出取值于模的转录复合 $\\omega \\circ \\tau = (\\omega \\circ \\bar{\\tau}) \\circ \\pi_\\tau$。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

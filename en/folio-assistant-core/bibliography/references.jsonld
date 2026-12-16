@@ -9027,7 +9027,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Wavefunction-Independent Relations between the Nucleon Axial-Coupling g_A and the Nucleon Magnetic Moments",
+      "dcterms:title": "Wavefunction-Independent Relations between the Nucleon Axial-Coupling $g_A$ and the Nucleon Magnetic Moments",
       "dcterms:creator": [
         "Brodsky, S. J.",
         "Schlumpf, F."
@@ -10112,7 +10112,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Spectral flow invariants and twisted cyclic theory from the Haar state on SU_q(2)",
+      "dcterms:title": "Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$",
       "dcterms:creator": [
         "Carey, A. L.",
         "Rennie, A.",
@@ -10493,7 +10493,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "On equivariant Dirac operators for SU_q(2)",
+      "dcterms:title": "On equivariant Dirac operators for $SU_q(2)$",
       "dcterms:creator": [
         "Chakraborty, P. S.",
         "Pal, A."
@@ -13752,7 +13752,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "1/N_c expansion for baryons",
+      "dcterms:title": "$1/N_c$ expansion for baryons",
       "dcterms:creator": [
         "Dashen, R.",
         "Jenkins, E.",
@@ -13961,7 +13961,7 @@
         "fabio:Work",
         "bibo:Report"
       ],
-      "dcterms:title": "Markov traces and II_1 factors in conformal field theory",
+      "dcterms:title": "Markov traces and $\\mathrm{II}_1$ factors in conformal field theory",
       "dcterms:creator": [
         "de Boer, Jan",
         "Goeree, Jacob"
@@ -16757,7 +16757,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "A field guide to categories with A_n fusion rules",
+      "dcterms:title": "A field guide to categories with $A_n$ fusion rules",
       "dcterms:creator": [
         "Edie-Michell, Cain",
         "Morrison, Scott"
@@ -17372,7 +17372,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "An analogue of Radford's S^4-formula for finite tensor categories",
+      "dcterms:title": "An analogue of Radford's $S^4$-formula for finite tensor categories",
       "dcterms:creator": [
         "Etingof, Pavel",
         "Nikshych, Dmitri",
@@ -17518,7 +17518,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Spectral Measures for G_2 II: finite subgroups",
+      "dcterms:title": "Spectral Measures for $G_2$ II: finite subgroups",
       "dcterms:creator": [
         "Evans, D. E.",
         "Pugh, M."
@@ -17563,7 +17563,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T",
+      "dcterms:title": "Poisson harmonic forms, Kostant harmonic forms, and the $S^1$-equivariant cohomology of $K/T$",
       "dcterms:creator": [
         "Evens, Sam",
         "Lu, Jiang-Hua"
@@ -18689,7 +18689,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Yang-Lee edge singularity and phi^3 field theory",
+      "dcterms:title": "Yang-Lee edge singularity and $\\phi^3$ field theory",
       "dcterms:creator": [
         "Fisher, M. E."
       ],
@@ -23705,7 +23705,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras",
+      "dcterms:title": "Affine $\\mathfrak{sl}_p$ controls the representation theory of the symmetric group and related Hecke algebras",
       "dcterms:creator": [
         "Grojnowski, Ian"
       ],
@@ -28815,7 +28815,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The Nucleon-Nucleon Potential in the 1/N_c Expansion",
+      "dcterms:title": "The Nucleon-Nucleon Potential in the $1/N_c$ Expansion",
       "dcterms:creator": [
         "Kaplan, D. B.",
         "Manohar, A. V."
@@ -30180,7 +30180,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "The motivic fundamental group of P^1 \\ {0,1,∞} and the theorem of Siegel",
+      "dcterms:title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
       "dcterms:creator": [
         "Kim, Minhyong"
       ],
@@ -35231,7 +35231,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Cyclotomy and analytic geometry over F_1",
+      "dcterms:title": "Cyclotomy and analytic geometry over $\\mathbb{F}_1$",
       "dcterms:creator": [
         "Manin, Yuri I."
       ],
@@ -37787,7 +37787,7 @@
         "fabio:Work",
         "bibo:Thesis"
       ],
-      "dcterms:title": "A diagrammatic category for the representation theory of U_q(sl_n)",
+      "dcterms:title": "A diagrammatic category for the representation theory of $U_q(\\mathfrak{sl}_n)$",
       "dcterms:creator": [
         "Morrison, Kim"
       ],
@@ -37854,7 +37854,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Skein theory for the D_{2n} planar algebras",
+      "dcterms:title": "Skein theory for the $D_{2n}$ planar algebras",
       "dcterms:creator": [
         "Morrison, Scott",
         "Peters, Emily",
@@ -40696,7 +40696,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "Module categories over representations of SL_q(2) in the non-semisimple case",
+      "dcterms:title": "Module categories over representations of $SL_q(2)$ in the non-semisimple case",
       "dcterms:creator": [
         "Ostrik, Victor"
       ],
@@ -45873,7 +45873,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "Reduced hadronic uncertainty in the determination of V_ud",
+      "dcterms:title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
       "dcterms:creator": [
         "Seng, C.-Y.",
         "Gorchtein, M.",
@@ -46769,7 +46769,7 @@
         "fabio:Work",
         "bibo:AcademicArticle"
       ],
-      "dcterms:title": "The half-twist for U_q(g) representations",
+      "dcterms:title": "The half-twist for $U_q(\\mathfrak{g})$ representations",
       "dcterms:creator": [
         "Snyder, Noah",
         "Tingley, Peter"
@@ -48482,7 +48482,7 @@
         "fabio:Work",
         "bibo:Article"
       ],
-      "dcterms:title": "quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)",
+      "dcterms:title": "quantum-group: exact symbolic verification of $R$-matrix and Yang-Baxter identities for $U_q(\\mathfrak{sl}_2)$ and $GL_q(2|1)$",
       "dcterms:creator": [
         "Terekli, Taha Berk"
       ],

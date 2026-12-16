@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/fe1afd21d348debcf35cd7f81c42f7e5ae63a6b0",
-  "sourceCommitSha": "fe1afd21d348debcf35cd7f81c42f7e5ae63a6b0",
-  "sourceTree": "135138be127300fea9c741ba8c28ee1fbf6a9da7",
-  "sourceCommitAt": "2026-12-16T12:46:36-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/d62f664e64076b0c40583b06fdee8bedcf7f032d",
+  "sourceCommitSha": "d62f664e64076b0c40583b06fdee8bedcf7f032d",
+  "sourceTree": "a9599de0325804c501b248d29fe0ac157d518af8",
+  "sourceCommitAt": "2026-12-16T17:13:50-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -381,7 +381,7 @@
     "ProcessNode": 63,
     "TranslationSource": 214,
     "GraphTypology": 24,
-    "QaAttestation": 4412,
+    "QaAttestation": 4415,
     "Subgraph": 27,
     "Asset": 14,
     "Tool": 358
@@ -16187,15 +16187,6 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/hecke-relations-from-braiding",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/hecke-relations-from-braiding",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/hecke-relations-from-braiding (folio/quantum-observable-universe/brings-surface/hecke-relations-from-braiding), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/hecke-relations-from-braiding.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/hopf-trace-formula",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/hopf-trace-formula",
@@ -16616,15 +16607,6 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/pure-colour-sublocus (folio/quantum-observable-universe/brings-surface/pure-colour-sublocus), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/pure-colour-sublocus.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring (folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -40910,6 +40892,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator (folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/aether-parameter-formal-group",
@@ -42062,6 +42053,24 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal (folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/haar-modular-automorphism-pivotal.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding (folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/hecke-relations-from-braiding.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/heisenberg-commutator-prop",
@@ -42890,6 +42899,15 @@
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring (folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
       "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/q-jacobiator-proof",
       "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
       "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/q-jacobiator-proof",
@@ -43229,6 +43247,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-category (folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-category), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-category.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus (folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/quantum-gauge-group-maximal-torus.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -43742,6 +43769,15 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-unique (folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-unique), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter-unique.attestations.json",
+      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
+    },
+    {
+      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter",
+      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
+      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter",
+      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter (folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter), each pinned to the hash it attested.",
+      "sourceKind": "block-qa",
+      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -44597,15 +44633,6 @@
       "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/snake-identity (folio/quantum-observable-universe/quantum-universes/snake-identity), each pinned to the hash it attested.",
       "sourceKind": "block-qa",
       "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/snake-identity.attestations.json",
-      "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
-    },
-    {
-      "@id": "https://litlfred.github.io/qou/attestation/block-qa/folio/quantum-observable-universe/quantum-universes/substrate-parameter",
-      "@type": "https://litlfred.github.io/cat-harness/v0/ns/QaAttestation",
-      "title": "block-qa attestation: block folio/quantum-observable-universe/quantum-universes/substrate-parameter",
-      "description": "The block-qa judgements recorded for block folio/quantum-observable-universe/quantum-universes/substrate-parameter (folio/quantum-observable-universe/quantum-universes/substrate-parameter), each pinned to the hash it attested.",
-      "sourceKind": "block-qa",
-      "sourcePath": "test/attestations/block-qa/folio/quantum-observable-universe/quantum-universes/substrate-parameter.attestations.json",
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -45899,7 +45926,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 30971,
+      "fileCount": 30996,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -45965,7 +45992,7 @@
       ],
       "description": "Python computations and the witnesses they write (<name>.witness.json). A witness value is addressable in prose as {{ qou.computations.<witness>.<json path> }}, resolved once for the PDF, the blueprint and the site.",
       "readmePath": "computations/README.md",
-      "fileCount": 16082,
+      "fileCount": 16088,
       "inSubgraph": "https://litlfred.github.io/qou/directory/computations"
     },
     {
@@ -46097,7 +46124,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/attestations"
       ],
       "description": "The JUDGEMENT half of QA, kept on main where a git rm of derived results cannot reach it (platform kind `attestations`, schema qa-attestations/v1). Holds the two bibliography judgement ledgers since 2026-10-05 (C9 stories B3/B4): `bib-verification/` (the source ledger, formerly folio/bib-qa-verifications.json, 456 rows in one file per reference) and `bib-human-review/` (formerly folio/schema/references.review.json). Read and written only through the platform's cat-harness/schemas/bib-attestations.ts; Python readers use scripts/lib/bib_ledger.py.",
-      "fileCount": 4412,
+      "fileCount": 4415,
       "inSubgraph": "https://litlfred.github.io/qou/directory/attestations"
     },
     {
@@ -46271,7 +46298,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9809,
+      "fileCount": 9812,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -46335,7 +46362,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/translation-sources"
       ],
       "description": "The site's gettext catalogues: translations/<locale>/navbar.po for the navbar's labels in the six UN languages (ar, en source, es, fr, ru, zh), turned into assets/navbar/strings-<locale>.js at build (cat-harness-tools navbar-strings.ts). Owner, 2026-11-28: \"turn on qou chrome translation too\". Agent-translated and not yet reviewed by a person; each .po says so in its header.",
-      "fileCount": 250,
+      "fileCount": 255,
       "inSubgraph": "https://litlfred.github.io/qou/directory/translation-sources"
     },
     {

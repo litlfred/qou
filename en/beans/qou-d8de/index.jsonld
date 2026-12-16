@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-d8de",
   "dcterms:title": "GAP W1: construct the q-difference prolongation D_q from the color spectral curve Σ",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-01T01:43:06Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

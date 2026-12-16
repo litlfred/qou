@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-abi9",
   "dcterms:title": "Formalise in Lean the cited result prop:field-gs-criterion (provedIn li2002)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T01:15:00Z",
-  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-16T22:16:44Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",

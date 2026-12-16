@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:aether-horizontal-vertical-operator</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-aether-horizontal-vertical-operator",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:aether-horizontal-vertical-operator",
+  "kind": "proof",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-aether-horizontal-vertical-operator"
+  ],
+  "text": "aether-horizontal-vertical-operator-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-aether-horizontal-vertical-operator/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:aether-horizontal-vertical-operator</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-aether-horizontal-vertical-operator</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:aether-horizontal-vertical-operator">en/quantum-observable-universe/#prf:aether-horizontal-vertical-operator</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> Since <code class="language-math math-inline">\pi_V \circ \pi_V = \pi_V</code> and <code class="language-math math-inline">\pi_H = \mathrm{id}_Y - \pi_V</code>, one has <code class="language-math math-inline">\pi_H \circ \pi_V = (\mathrm{id}_Y - \pi_V) \circ \pi_V = 0</code> and <code class="language-math math-inline">\pi_V \circ (\mathrm{id}_Y - \pi_V) = 0</code>. Composing <code class="language-math math-inline">d_q = q^{-1}d + (1 - q^{-1})(\pi_V \circ d)</code> on the left with <code class="language-math math-inline">\pi_H</code> kills the second summand and leaves <code class="language-math math-inline">\pi_H \circ d_q = q^{-1}(\pi_H \circ d)</code>, while composing with <code class="language-math math-inline">\pi_V</code> gives <code class="language-math math-inline">q^{-1}(\pi_V \circ d) + (1 - q^{-1})(\pi_V \circ d) = \pi_V \circ d</code>. Conversely, any morphism <code class="language-math math-inline">D \colon X \to Y</code> splits as <code class="language-math math-inline">D = (\pi_H + \pi_V) \circ D = \pi_H \circ D + \pi_V \circ D</code>; if <code class="language-math math-inline">\pi_H \circ D = q^{-1}(\pi_H \circ d)</code> and <code class="language-math math-inline">\pi_V \circ D = \pi_V \circ d</code>, then <code class="language-math math-inline">D = q^{-1}(\mathrm{id}_Y - \pi_V) \circ d + \pi_V \circ d = d_q</code>, establishing (1).</p>
+<p>Multiplying <code class="language-math math-inline">d_q</code> by <code class="language-math math-inline">q</code> and using <code class="language-math math-inline">q \cdot q^{-1} = 1</code> gives <code class="language-math math-inline">q\,d_q = d + (q - 1)(\pi_V \circ d) = (\mathrm{id}_Y - \pi_V) \circ d + q(\pi_V \circ d) = \pi_H \circ d + q(\pi_V \circ d)</code>, which is (2). For (3), if <code class="language-math math-inline">d_{q'} = d_q</code> for units <code class="language-math math-inline">q, q' \in R^{\times}</code>, composing with <code class="language-math math-inline">\pi_H</code> and applying (1) gives <code class="language-math math-inline">((q')^{-1} - q^{-1})(\pi_H \circ d) = 0</code>; torsion-freeness forces <code class="language-math math-inline">(q')^{-1} = q^{-1}</code>, whence <code class="language-math math-inline">q' = q' (q \cdot q^{-1}) = q (q' \cdot (q')^{-1}) = q</code>. Finally, if <code class="language-math math-inline">q = 1</code> then <code class="language-math math-inline">q^{-1} = 1 \cdot q^{-1} = q \cdot q^{-1} = 1</code>, so <code class="language-math math-inline">(1 - q^{-1}) = 0</code> and <code class="language-math math-inline">d_q = d</code>, proving (4).</p>
+</div>
+<div class="fa-block fa-block-conjecture" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/aether-horizontal-vertical-operator-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:aether-horizontal-vertical-operator</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-aether-horizontal-vertical-operator</dd>
+<dt>text</dt><dd>aether-horizontal-vertical-operator-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-5iaz",
   "dcterms:title": "GAP: alpha_s — no coupling extraction; blocked on SU(3) action (see qou-ni4b)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-31T20:15:08Z",
-  "dcterms:modified": "2026-12-13T12:28:26Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

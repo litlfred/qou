@@ -75,7 +75,7 @@ addEventListener("DOMContentLoaded", () => {
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:rigid-monoidal-category">en/quantum-observable-universe/#def:rigid-monoidal-category</a>.</p>
 <section class="fa-node-text">
 <p><span class="fa-block-kind">Definition I.1.2</span> <strong>Rigid monoidal category.</strong> A <strong><a class="refterm" href="../../../../../en/quantum-observable-universe/#term-monoidal-category">monoidal category</a></strong> <code class="language-math math-inline">(\mathbf{C}, \otimes, \mathbf{1})</code> is a category equipped with a bifunctor <code class="language-math math-inline">\otimes \colon \mathbf{C} \times \mathbf{C} \to \mathbf{C}</code>, a unit object <code class="language-math math-inline">\mathbf{1}</code>, and natural isomorphisms expressing associativity and unitality:</p>
-<div class="fa-tex"><a id="eq:monoidal-axioms"></a><div class="tex-ph"><strong>[Diagram: not yet rendered]</strong><details><summary>LaTeX source</summary><pre>\begin{equation}\label{eq:monoidal-axioms}
+<div class="fa-tex"><a id="eq:monoidal-axioms"></a><img class="fa-tex-svg" src="../../../../../en/quantum-observable-universe/quantum-universes/rendered/rigid-monoidal-category-0.svg" alt="\begin{equation}\label{eq:monoidal-axioms}
 \begin{gathered}
 \begin{tikzcd}[column sep=3em]
   (X \otimes Y) \otimes Z
@@ -97,7 +97,7 @@ addEventListener("DOMContentLoaded", () => {
 \\[-0.5em]
 \text{(unitality)}
 \end{gathered}
-\end{equation}</pre></details></div></div>
+\end{equation}" loading="lazy"></div>
 <p>The category is <em><dfn class="defterm" id="term-rigid-monoidal-category">rigid</dfn></em> if every object <code class="language-math math-inline">V</code> has a dual <code class="language-math math-inline">V^{\vee}</code> together with morphisms <code class="language-math math-inline">\mathrm{ev}_V \colon V \otimes V^{\vee} \to \mathbf{1}</code> and <code class="language-math math-inline">\mathrm{coev}_V \colon \mathbf{1} \to V^{\vee} \otimes V</code> satisfying the <a href="../../../../../en/quantum-observable-universe/#def:snake-identity">snake identities</a>.</p>
 <p>The category <code class="language-math math-inline">\mathbf{C}</code> is <em><code class="language-math math-inline">R</code>-linear</em> for a commutative ring <code class="language-math math-inline">R</code> <a href="../../../../../en/quantum-observable-universe/#rem:glossary-no-quasi-zeros">without quasi-zeros</a> if every <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-hom-set">hom-set</a> is an <code class="language-math math-inline">R</code>-module and composition is <code class="language-math math-inline">R</code>-bilinear.</p>
 <p>The category is <em>braided monoidal</em> if it has a natural isomorphism <code class="language-math math-inline">c_{X,Y} \colon X \otimes Y \xrightarrow{\sim} Y \otimes X</code> compatible with the associator and satisfying the hexagon axioms. The braiding is <em>symmetric</em> when <code class="language-math math-inline">c_{Y,X} \circ c_{X,Y} = \mathrm{id}</code>. Given a braiding, the <em>exterior power</em> <code class="language-math math-inline">\Lambda^k V</code> is the image of the antisymmetriser <code class="language-math math-inline">\mathrm{Alt}_k = \sum_{\pi \in S_k} \mathrm{sgn}(\pi)\pi</code> acting on <code class="language-math math-inline">V^{\otimes k}</code>, where permutations act via <code class="language-math math-inline">c</code>.</p>

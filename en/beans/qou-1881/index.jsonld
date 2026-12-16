@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-1881",
   "dcterms:title": "Harmonic part of the Bring wire field: the 8 handle fluxes (Aharonov–Bohm)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-29T17:29:31Z",
-  "dcterms:modified": "2026-12-15T12:40:00Z",
+  "dcterms:modified": "2026-12-16T22:00:35Z",
   "dcterms:isPartOf": {
     "@id": "../qou-tpzf/",
     "dcterms:identifier": "qou-tpzf",

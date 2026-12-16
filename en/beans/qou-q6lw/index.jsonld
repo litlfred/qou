@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-q6lw",
   "dcterms:title": "CHARM-side hypothesis assessment (owner Q): is the additive term charm/heavy-flavor? PRELIM: it's the COLOR sector (color-tube, gluon), NOT charm — 'gluons couple color not flavor' (inter-nucleon-channel-color-tube.md). Color↔flavor swap (c-from-color-flavor-swap) = charge-conjugation C on u/d, not charm. Charm=\\mathfrak{c} is the heavy-meson mass sector (flavor-dressing-functor). Confirm vs Agent-B sweep.",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-02T15:55:11Z",
-  "dcterms:modified": "2026-11-29T10:24:02Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

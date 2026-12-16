@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-x4qm",
   "dcterms:title": "GAP: three-generation structure — why three copies of each fermion; prior to CKM/PMNS",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-31T20:15:08Z",
-  "dcterms:modified": "2026-12-11T15:30:00Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-k4l2",
   "dcterms:title": "G2-opt2 (flux-tube qou-qpj9): gluon flux tube = explicit hyperbolic filling from the T(2,9) 3-colour-tube structure connecting q-bar,q.",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-02T20:19:13Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T21:53:29Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

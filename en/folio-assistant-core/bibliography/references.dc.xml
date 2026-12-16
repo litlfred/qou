@@ -7362,7 +7362,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Wavefunction-Independent Relations between the Nucleon Axial-Coupling g_A and the Nucleon Magnetic Moments</dcterms:title>
+    <dcterms:title>Wavefunction-Independent Relations between the Nucleon Axial-Coupling $g_A$ and the Nucleon Magnetic Moments</dcterms:title>
     <dcterms:creator>Brodsky, S. J.</dcterms:creator>
     <dcterms:creator>Schlumpf, F.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1994</dcterms:issued>
@@ -8253,7 +8253,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Spectral flow invariants and twisted cyclic theory from the Haar state on SU_q(2)</dcterms:title>
+    <dcterms:title>Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$</dcterms:title>
     <dcterms:creator>Carey, A. L.</dcterms:creator>
     <dcterms:creator>Rennie, A.</dcterms:creator>
     <dcterms:creator>Tong, K.</dcterms:creator>
@@ -8560,7 +8560,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>On equivariant Dirac operators for SU_q(2)</dcterms:title>
+    <dcterms:title>On equivariant Dirac operators for $SU_q(2)$</dcterms:title>
     <dcterms:creator>Chakraborty, P. S.</dcterms:creator>
     <dcterms:creator>Pal, A.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2005</dcterms:issued>
@@ -11217,7 +11217,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>1/N_c expansion for baryons</dcterms:title>
+    <dcterms:title>$1/N_c$ expansion for baryons</dcterms:title>
     <dcterms:creator>Dashen, R.</dcterms:creator>
     <dcterms:creator>Jenkins, E.</dcterms:creator>
     <dcterms:creator>Manohar, A. V.</dcterms:creator>
@@ -11389,7 +11389,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Markov traces and II_1 factors in conformal field theory</dcterms:title>
+    <dcterms:title>Markov traces and $\mathrm{II}_1$ factors in conformal field theory</dcterms:title>
     <dcterms:creator>de Boer, Jan</dcterms:creator>
     <dcterms:creator>Goeree, Jacob</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1990</dcterms:issued>
@@ -13671,7 +13671,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>A field guide to categories with A_n fusion rules</dcterms:title>
+    <dcterms:title>A field guide to categories with $A_n$ fusion rules</dcterms:title>
     <dcterms:creator>Edie-Michell, Cain</dcterms:creator>
     <dcterms:creator>Morrison, Scott</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2017</dcterms:issued>
@@ -14178,7 +14178,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>An analogue of Radford's S^4-formula for finite tensor categories</dcterms:title>
+    <dcterms:title>An analogue of Radford's $S^4$-formula for finite tensor categories</dcterms:title>
     <dcterms:creator>Etingof, Pavel</dcterms:creator>
     <dcterms:creator>Nikshych, Dmitri</dcterms:creator>
     <dcterms:creator>Ostrik, Viktor</dcterms:creator>
@@ -14299,7 +14299,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Spectral Measures for G_2 II: finite subgroups</dcterms:title>
+    <dcterms:title>Spectral Measures for $G_2$ II: finite subgroups</dcterms:title>
     <dcterms:creator>Evans, D. E.</dcterms:creator>
     <dcterms:creator>Pugh, M.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2014</dcterms:issued>
@@ -14337,7 +14337,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T</dcterms:title>
+    <dcterms:title>Poisson harmonic forms, Kostant harmonic forms, and the $S^1$-equivariant cohomology of $K/T$</dcterms:title>
     <dcterms:creator>Evens, Sam</dcterms:creator>
     <dcterms:creator>Lu, Jiang-Hua</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1999</dcterms:issued>
@@ -15263,7 +15263,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Yang-Lee edge singularity and phi^3 field theory</dcterms:title>
+    <dcterms:title>Yang-Lee edge singularity and $\phi^3$ field theory</dcterms:title>
     <dcterms:creator>Fisher, M. E.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1978</dcterms:issued>
     <dc:relation>Physical Review Letters</dc:relation> <!-- dc.relation.ispartof -->
@@ -19366,7 +19366,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras</dcterms:title>
+    <dcterms:title>Affine $\mathfrak{sl}_p$ controls the representation theory of the symmetric group and related Hecke algebras</dcterms:title>
     <dcterms:creator>Grojnowski, Ian</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1999</dcterms:issued>
     <dcterms:identifier xsi:type="dcterms:URI">https://arxiv.org/abs/math/9907129</dcterms:identifier>
@@ -23518,7 +23518,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>The Nucleon-Nucleon Potential in the 1/N_c Expansion</dcterms:title>
+    <dcterms:title>The Nucleon-Nucleon Potential in the $1/N_c$ Expansion</dcterms:title>
     <dcterms:creator>Kaplan, D. B.</dcterms:creator>
     <dcterms:creator>Manohar, A. V.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">1997</dcterms:issued>
@@ -24639,7 +24639,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>The motivic fundamental group of P^1 \ {0,1,∞} and the theorem of Siegel</dcterms:title>
+    <dcterms:title>The motivic fundamental group of $\mathbb{P}^1 \setminus \{0,1,\infty\}$ and the theorem of Siegel</dcterms:title>
     <dcterms:creator>Kim, Minhyong</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2005</dcterms:issued>
     <dc:relation>Invent. Math. (UNVERIFIED)</dc:relation> <!-- dc.relation.ispartof -->
@@ -28771,7 +28771,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Cyclotomy and analytic geometry over F_1</dcterms:title>
+    <dcterms:title>Cyclotomy and analytic geometry over $\mathbb{F}_1$</dcterms:title>
     <dcterms:creator>Manin, Yuri I.</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2009</dcterms:issued>
     <dcterms:identifier xsi:type="dcterms:URI">https://arxiv.org/abs/0809.1564</dcterms:identifier>
@@ -30837,7 +30837,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>A diagrammatic category for the representation theory of U_q(sl_n)</dcterms:title>
+    <dcterms:title>A diagrammatic category for the representation theory of $U_q(\mathfrak{sl}_n)$</dcterms:title>
     <dcterms:creator>Morrison, Kim</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2007</dcterms:issued>
     <dcterms:type>thesis</dcterms:type>
@@ -30892,7 +30892,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Skein theory for the D_{2n} planar algebras</dcterms:title>
+    <dcterms:title>Skein theory for the $D_{2n}$ planar algebras</dcterms:title>
     <dcterms:creator>Morrison, Scott</dcterms:creator>
     <dcterms:creator>Peters, Emily</dcterms:creator>
     <dcterms:creator>Snyder, Noah</dcterms:creator>
@@ -33193,7 +33193,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Module categories over representations of SL_q(2) in the non-semisimple case</dcterms:title>
+    <dcterms:title>Module categories over representations of $SL_q(2)$ in the non-semisimple case</dcterms:title>
     <dcterms:creator>Ostrik, Victor</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2005</dcterms:issued>
     <dcterms:identifier xsi:type="dcterms:URI">https://arxiv.org/abs/math/0509530</dcterms:identifier>
@@ -37387,7 +37387,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>Reduced hadronic uncertainty in the determination of V_ud</dcterms:title>
+    <dcterms:title>Reduced hadronic uncertainty in the determination of $V_{ud}$</dcterms:title>
     <dcterms:creator>Seng, C.-Y.</dcterms:creator>
     <dcterms:creator>Gorchtein, M.</dcterms:creator>
     <dcterms:creator>Patel, H. H.</dcterms:creator>
@@ -38103,7 +38103,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>The half-twist for U_q(g) representations</dcterms:title>
+    <dcterms:title>The half-twist for $U_q(\mathfrak{g})$ representations</dcterms:title>
     <dcterms:creator>Snyder, Noah</dcterms:creator>
     <dcterms:creator>Tingley, Peter</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2009</dcterms:issued>
@@ -39471,7 +39471,7 @@
       xmlns:dc="http://purl.org/dc/elements/1.1/"
       xmlns:dcterms="http://purl.org/dc/terms/"
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
-    <dcterms:title>quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)</dcterms:title>
+    <dcterms:title>quantum-group: exact symbolic verification of $R$-matrix and Yang-Baxter identities for $U_q(\mathfrak{sl}_2)$ and $GL_q(2|1)$</dcterms:title>
     <dcterms:creator>Terekli, Taha Berk</dcterms:creator>
     <dcterms:issued xsi:type="dcterms:W3CDTF">2026</dcterms:issued>
     <dcterms:type>article</dcterms:type>

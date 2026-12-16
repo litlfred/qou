@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-tekm",
   "dcterms:title": "SIDE QUESTION (owner): what does QOU say about a Boyle resonance at q_0?",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-09-01T20:07:53Z",
-  "dcterms:modified": "2026-11-29T10:25:47Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -9717,7 +9717,7 @@
   {
     "id": "brodsky1994",
     "type": "article-journal",
-    "title": "Wavefunction-Independent Relations between the Nucleon Axial-Coupling g_A and the Nucleon Magnetic Moments",
+    "title": "Wavefunction-Independent Relations between the Nucleon Axial-Coupling $g_A$ and the Nucleon Magnetic Moments",
     "author": [
       {
         "family": "Brodsky",
@@ -11173,7 +11173,7 @@
   {
     "id": "carey-rennie-tong2008",
     "type": "article",
-    "title": "Spectral flow invariants and twisted cyclic theory from the Haar state on SU_q(2)",
+    "title": "Spectral flow invariants and twisted cyclic theory from the Haar state on $SU_q(2)$",
     "author": [
       {
         "family": "Carey",
@@ -11583,7 +11583,7 @@
   {
     "id": "chakraborty2005",
     "type": "article",
-    "title": "On equivariant Dirac operators for SU_q(2)",
+    "title": "On equivariant Dirac operators for $SU_q(2)$",
     "author": [
       {
         "family": "Chakraborty",
@@ -15346,7 +15346,7 @@
   {
     "id": "dashen-jenkins-manohar1994",
     "type": "article-journal",
-    "title": "1/N_c expansion for baryons",
+    "title": "$1/N_c$ expansion for baryons",
     "author": [
       {
         "family": "Dashen",
@@ -15603,7 +15603,7 @@
   {
     "id": "deboer-goeree1990",
     "type": "report",
-    "title": "Markov traces and II_1 factors in conformal field theory",
+    "title": "Markov traces and $\\mathrm{II}_1$ factors in conformal field theory",
     "author": [
       {
         "family": "de Boer",
@@ -19014,7 +19014,7 @@
   {
     "id": "edie-michell-morrison2017",
     "type": "article-journal",
-    "title": "A field guide to categories with A_n fusion rules",
+    "title": "A field guide to categories with $A_n$ fusion rules",
     "author": [
       {
         "family": "Edie-Michell",
@@ -19806,7 +19806,7 @@
   {
     "id": "etingof-nikshych-ostrik2004-radford-s4",
     "type": "article",
-    "title": "An analogue of Radford's S^4-formula for finite tensor categories",
+    "title": "An analogue of Radford's $S^4$-formula for finite tensor categories",
     "author": [
       {
         "family": "Etingof",
@@ -20011,7 +20011,7 @@
   {
     "id": "evans2014",
     "type": "article",
-    "title": "Spectral Measures for G_2 II: finite subgroups",
+    "title": "Spectral Measures for $G_2$ II: finite subgroups",
     "author": [
       {
         "family": "Evans",
@@ -20080,7 +20080,7 @@
   {
     "id": "evens-lu1999",
     "type": "article-journal",
-    "title": "Poisson harmonic forms, Kostant harmonic forms, and the S^1-equivariant cohomology of K/T",
+    "title": "Poisson harmonic forms, Kostant harmonic forms, and the $S^1$-equivariant cohomology of $K/T$",
     "author": [
       {
         "family": "Evens",
@@ -21405,7 +21405,7 @@
   {
     "id": "fisher1978",
     "type": "article-journal",
-    "title": "Yang-Lee edge singularity and phi^3 field theory",
+    "title": "Yang-Lee edge singularity and $\\phi^3$ field theory",
     "author": [
       {
         "family": "Fisher",
@@ -27390,7 +27390,7 @@
   {
     "id": "grojnowski1999",
     "type": "article",
-    "title": "Affine sl_p controls the representation theory of the symmetric group and related Hecke algebras",
+    "title": "Affine $\\mathfrak{sl}_p$ controls the representation theory of the symmetric group and related Hecke algebras",
     "author": [
       {
         "family": "Grojnowski",
@@ -33233,7 +33233,7 @@
   {
     "id": "kaplan1997",
     "type": "article-journal",
-    "title": "The Nucleon-Nucleon Potential in the 1/N_c Expansion",
+    "title": "The Nucleon-Nucleon Potential in the $1/N_c$ Expansion",
     "author": [
       {
         "family": "Kaplan",
@@ -34871,7 +34871,7 @@
   {
     "id": "kim2005-motivic-siegel",
     "type": "article",
-    "title": "The motivic fundamental group of P^1 \\ {0,1,∞} and the theorem of Siegel",
+    "title": "The motivic fundamental group of $\\mathbb{P}^1 \\setminus \\{0,1,\\infty\\}$ and the theorem of Siegel",
     "author": [
       {
         "family": "Kim",
@@ -42857,7 +42857,7 @@
   {
     "id": "manin2009-cyclotomy-f1",
     "type": "article",
-    "title": "Cyclotomy and analytic geometry over F_1",
+    "title": "Cyclotomy and analytic geometry over $\\mathbb{F}_1$",
     "author": [
       {
         "family": "Manin",
@@ -45438,7 +45438,7 @@
   {
     "id": "morrison2007-thesis",
     "type": "thesis",
-    "title": "A diagrammatic category for the representation theory of U_q(sl_n)",
+    "title": "A diagrammatic category for the representation theory of $U_q(\\mathfrak{sl}_n)$",
     "author": [
       {
         "family": "Morrison",
@@ -45530,7 +45530,7 @@
   {
     "id": "morrison-peters-snyder2010-d2n",
     "type": "article",
-    "title": "Skein theory for the D_{2n} planar algebras",
+    "title": "Skein theory for the $D_{2n}$ planar algebras",
     "author": [
       {
         "family": "Morrison",
@@ -48598,7 +48598,7 @@
   {
     "id": "ostrik2005-slq2-nonsemisimple",
     "type": "article",
-    "title": "Module categories over representations of SL_q(2) in the non-semisimple case",
+    "title": "Module categories over representations of $SL_q(2)$ in the non-semisimple case",
     "author": [
       {
         "family": "Ostrik",
@@ -53956,7 +53956,7 @@
   {
     "id": "seng2018",
     "type": "article-journal",
-    "title": "Reduced hadronic uncertainty in the determination of V_ud",
+    "title": "Reduced hadronic uncertainty in the determination of $V_{ud}$",
     "author": [
       {
         "family": "Seng",
@@ -54900,7 +54900,7 @@
   {
     "id": "snyder-tingley-2009-half-twist",
     "type": "article-journal",
-    "title": "The half-twist for U_q(g) representations",
+    "title": "The half-twist for $U_q(\\mathfrak{g})$ representations",
     "author": [
       {
         "family": "Snyder",
@@ -56513,7 +56513,7 @@
   {
     "id": "terekli-2026-quantum-group-package",
     "type": "article",
-    "title": "quantum-group: exact symbolic verification of R-matrix and Yang-Baxter identities for U_q(sl2) and GL_q(2|1)",
+    "title": "quantum-group: exact symbolic verification of $R$-matrix and Yang-Baxter identities for $U_q(\\mathfrak{sl}_2)$ and $GL_q(2|1)$",
     "author": [
       {
         "family": "Terekli",

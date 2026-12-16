@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-c7bo",
   "dcterms:title": "Formalise in Lean the cited result prop:coloured-jones-q-holonomic (provedIn garoufalidis-le-2005)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-12T01:15:00Z",
-  "dcterms:modified": "2026-12-12T01:15:00Z",
+  "dcterms:modified": "2026-12-16T22:24:33Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",

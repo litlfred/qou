@@ -12,11 +12,11 @@
   ],
   "label": "prop:q-integers-over-vacuum-ring",
   "kind": "proposition",
-  "title": "The q-integers, $h^2$ and the photon vertex cubic lie over the vacuum ring",
+  "title": "The $q$-integers, $h^2$ and the $H_3(q)$ vertex cubic lie over the vacuum ring",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
-    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
-    "papers/quantum-observable-universe/blocks/def-photon"
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring"
   ],
   "cites": [
     "references/kassel1995"

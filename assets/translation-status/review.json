@@ -986,24 +986,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 988,
-       "translated": 988,
+       "entries": 989,
+       "translated": 989,
        "fuzzy": 0,
-       "hash": "fe993d2d4fa311c4"
+       "hash": "8418f555bd7f28a6"
       },
       "es": {
        "state": "machine",
-       "entries": 988,
-       "translated": 988,
+       "entries": 989,
+       "translated": 989,
        "fuzzy": 0,
-       "hash": "70ab9c8be44905b5"
+       "hash": "ae385c98150ba1dd"
       },
       "fr": {
        "state": "machine",
-       "entries": 988,
-       "translated": 988,
+       "entries": 989,
+       "translated": 989,
        "fuzzy": 0,
-       "hash": "62538ac8e9dc047f"
+       "hash": "0e0d40d0a1350923"
       },
       "qa": {
        "state": "none",
@@ -1013,17 +1013,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 988,
-       "translated": 988,
+       "entries": 989,
+       "translated": 989,
        "fuzzy": 0,
-       "hash": "7b64693d2ea8a6bc"
+       "hash": "9324ae8dbeab9529"
       },
       "zh": {
        "state": "machine",
-       "entries": 988,
-       "translated": 988,
+       "entries": 989,
+       "translated": 989,
        "fuzzy": 0,
-       "hash": "1ec306a64c91dc5b"
+       "hash": "a3f05efb5e167bb9"
       }
      },
      "strings": "qou/introduction.json"
@@ -1834,24 +1834,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 40,
-       "translated": 40,
+       "entries": 41,
+       "translated": 41,
        "fuzzy": 0,
-       "hash": "f0166028ad32196b"
+       "hash": "bc57010354908485"
       },
       "es": {
        "state": "machine",
-       "entries": 40,
-       "translated": 40,
+       "entries": 41,
+       "translated": 41,
        "fuzzy": 0,
-       "hash": "5f3c4eb1a1f0842b"
+       "hash": "4cfeb9f44ec2042d"
       },
       "fr": {
        "state": "machine",
-       "entries": 40,
-       "translated": 40,
+       "entries": 41,
+       "translated": 41,
        "fuzzy": 0,
-       "hash": "6397863ac795eebd"
+       "hash": "df5a5c78458a11b2"
       },
       "qa": {
        "state": "none",
@@ -1861,17 +1861,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 40,
-       "translated": 40,
+       "entries": 41,
+       "translated": 41,
        "fuzzy": 0,
-       "hash": "937af95609b74130"
+       "hash": "8074b4af89eb7d52"
       },
       "zh": {
        "state": "machine",
-       "entries": 40,
-       "translated": 40,
+       "entries": 41,
+       "translated": 41,
        "fuzzy": 0,
-       "hash": "00e6c6dab7e2275b"
+       "hash": "76dc9a1bc0441a4e"
       }
      },
      "strings": "qou/quantum-observable-universes.json"
@@ -1884,24 +1884,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "ddf5b3faf415d09a"
+       "hash": "6adfab9f69398fc2"
       },
       "es": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "170c09bf05cbb8a6"
+       "hash": "2b302ed470079e0a"
       },
       "fr": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "9345fdff973e68f1"
+       "hash": "70f7814ab98a36db"
       },
       "qa": {
        "state": "none",
@@ -1911,17 +1911,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "860929fb23c15ebb"
+       "hash": "a1a738ee76b7f79d"
       },
       "zh": {
        "state": "machine",
-       "entries": 11,
-       "translated": 11,
+       "entries": 10,
+       "translated": 10,
        "fuzzy": 0,
-       "hash": "3d48b379424d8270"
+       "hash": "4467057709d12873"
       }
      },
      "strings": "qou/quantum-universes.json"

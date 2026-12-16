@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "quantum-universes",
  "hashes": {
-  "ar": "ddf5b3faf415d09a",
-  "es": "170c09bf05cbb8a6",
-  "fr": "9345fdff973e68f1",
-  "ru": "860929fb23c15ebb",
-  "zh": "3d48b379424d8270"
+  "ar": "6adfab9f69398fc2",
+  "es": "2b302ed470079e0a",
+  "fr": "70f7814ab98a36db",
+  "ru": "a1a738ee76b7f79d",
+  "zh": "4467057709d12873"
  },
  "strings": [
   {
@@ -126,46 +126,6 @@
     },
     "zh": {
      "text": "引言与刚性幺半范畴",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgctxt": "title",
-   "msgid": "The aether parameter",
-   "hash": "a179c1506c375d2a",
-   "sources": [
-    "folio/quantum-observable-universe/quantum-universes/quantum-universes.ts"
-   ],
-   "locales": {
-    "ar": {
-     "text": "وسيط الأثير",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El parámetro del éter",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le paramètre d'éther",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Параметр эфира",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "以太参数",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

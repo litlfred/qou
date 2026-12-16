@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-i2nx",
   "dcterms:title": "Formalise c(T_{3,5}) = 10 and braid index 3 in Lean (prop:box-braid-irreducibility, provedIn murasugi1996)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-11T20:16:45Z",
-  "dcterms:modified": "2026-12-14T23:38:47Z",
+  "dcterms:modified": "2026-12-16T22:24:33Z",
   "dcterms:isPartOf": {
     "@id": "../qou-pcit/",
     "dcterms:identifier": "qou-pcit",

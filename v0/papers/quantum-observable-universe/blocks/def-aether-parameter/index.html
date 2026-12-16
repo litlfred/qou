@@ -22,25 +22,33 @@
   ],
   "label": "def:aether-parameter",
   "kind": "definition",
-  "title": "Aether parameter",
+  "title": "The aether ring, the aether parameter, and aether algebras",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-rigid-monoidal-category"
+    "papers/quantum-observable-universe/blocks/cor-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/def-categorical-trace",
+    "papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring",
+    "papers/quantum-observable-universe/blocks/thm-su2-emergence"
   ],
   "examples": [
     "papers/quantum-observable-universe/blocks/ex-aether-parameter-su2"
   ],
   "cites": [
-    "references/lusztig1993"
+    "references/lusztig1993",
+    "references/turaev1994"
   ],
   "tags": [
     "substrate",
+    "vacuum-ring",
+    "aether-ring",
     "deformation",
-    "fibre-coordinate"
+    "chirality"
   ],
   "defines": [
-    "aether-parameter"
+    "aether-parameter",
+    "aether-ring",
+    "aether-algebra"
   ],
-  "leanRef": "qou:QOU.AetherParameterRing.aether_parameter_ring",
+  "leanRef": "qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt",
   "text": "substrate-parameter.md",
   "leanSource": "substrate-parameter.lean",
   "provenance": "authored"
@@ -77,26 +85,32 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/def-aether-parameter</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">en/quantum-observable-universe/#def:aether-parameter</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Definition I.1.4</span> <strong>Aether parameter.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring and let <code class="language-math math-inline">\mathbf{C}</code> be an <a href="../../../../../en/quantum-observable-universe/#def:rigid-monoidal-category"><code class="language-math math-inline">R</code>-linear category</a>. A <em>vertical splitting</em> of an object <code class="language-math math-inline">Y</code> is an idempotent <code class="language-math math-inline">\pi_V \in \mathrm{End}(Y)</code>, <code class="language-math math-inline">\pi_V \circ \pi_V = \pi_V</code>, with horizontal complement <code class="language-math math-inline">\pi_H = \mathrm{id}_Y - \pi_V</code>. Given a morphism <code class="language-math math-inline">d \colon X \to Y</code> and a vertical splitting of <code class="language-math math-inline">Y</code>, each unit <code class="language-math math-inline">q</code> of <code class="language-math math-inline">R</code> gives the first-order operator</p>
-<pre><code class="language-math math-display">  d_q = q^{-1}d + (1 - q^{-1})\,\pi_V \circ d \colon X \to Y .</code></pre>
-<p>The <strong><dfn class="defterm" id="term-aether-parameter">aether parameter</dfn></strong> is the unit <code class="language-math math-inline">q \in R^{\times}</code> indexing this family. The operator <code class="language-math math-inline">d_q</code> is the unique morphism that scales the horizontal component of <code class="language-math math-inline">d</code> by <code class="language-math math-inline">q^{-1}</code> and fixes the vertical one,</p>
-<pre><code class="language-math math-display">  \pi_H \circ d_q = q^{-1}\,\pi_H \circ d, \qquad \pi_V \circ d_q = \pi_V \circ d ;</code></pre>
-<p>it satisfies the fraction-free relation <code class="language-math math-inline">q\,d_q = \pi_H \circ d + q\,\pi_V \circ d</code>, it equals <code class="language-math math-inline">d</code> at <code class="language-math math-inline">q = 1</code>, and when <code class="language-math math-inline">r\,(\pi_H \circ d) = 0</code> forces <code class="language-math math-inline">r = 0</code> in <code class="language-math math-inline">R</code> it determines <code class="language-math math-inline">q</code>. When <code class="language-math math-inline">R</code> is identified with <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>, the aether parameter is a unit of <code class="language-math math-inline">\mathrm{End}(\mathbf{1})</code>. The definition uses only the ring, the splitting and <code class="language-math math-inline">d</code>: no Reeb generator, torus, transcription functor or ordering of <code class="language-math math-inline">R</code>.</p>
+<p><span class="fa-block-kind">Definition I.2.12</span> <strong>The aether ring, the aether parameter, and aether algebras.</strong> Let <code class="language-math math-inline">k = \mathrm{End}_{\mathbf{C}}(\mathbf{1})</code> be the commutative <a href="../../../../../en/quantum-observable-universe/#cor:vacuum-ring">vacuum ring</a> of a preadditive rigid braided monoidal category <code class="language-math math-inline">\mathbf{C}</code>, and let <code class="language-math math-inline">\delta = \operatorname{tr}(\mathrm{id}_V) \in k</code> be the <a href="../../../../../en/quantum-observable-universe/#def:categorical-trace">categorical dimension</a> (closed-loop value) of the fundamental object <code class="language-math math-inline">V</code> (<a href="../../../../../en/quantum-observable-universe/#thm:su2-emergence">categorical <code class="language-math math-inline">\mathrm{SU}(2)</code> emergence</a>; compare the <a href="../../../../../en/quantum-observable-universe/#ex:universal-temperley-lieb-vacuum-ring">universal Temperley--Lieb category</a>).</p>
+<ol>
+<li><strong>Aether ring.</strong> The <strong><dfn class="defterm" id="term-aether-ring">aether ring</dfn></strong> of <code class="language-math math-inline">(k, \delta)</code> is the quadratic extension of the vacuum ring
+<pre><code class="language-math math-display">  k_q \;:=\; k[x] / (x^2 - \delta x + 1).</code></pre>
+</li>
+<li><strong>Aether parameter and chirality.</strong> The <strong><dfn class="defterm" id="term-aether-parameter">aether parameter</dfn></strong> is the chosen root <code class="language-math math-inline">q := [x] \in k_q</code> of <code class="language-math math-inline">x^2 - \delta x + 1 = 0</code>. Since <code class="language-math math-inline">q(\delta - q) = 1</code> in <code class="language-math math-inline">k_q</code>, <code class="language-math math-inline">q</code> is a unit of <code class="language-math math-inline">k_q</code> with inverse <code class="language-math math-inline">q^{-1} = \delta - q</code>, satisfying
+<pre><code class="language-math math-display">  q + q^{-1} = \delta, \qquad 1 + q^2 = q(q + q^{-1}) = q\delta.</code></pre>
+The <code class="language-math math-inline">k</code>-algebra bar-involution <code class="language-math math-inline">x \mapsto \delta - x</code> exchanges the two roots <code class="language-math math-inline">q \leftrightarrow q^{-1}</code> while fixing <code class="language-math math-inline">k</code> pointwise; distinguishing <code class="language-math math-inline">q</code> from <code class="language-math math-inline">q^{-1}</code> is the categorical choice of chirality.</li>
+<li><strong>Aether algebras.</strong> An <strong><dfn class="defterm" id="term-aether-algebra">aether algebra</dfn></strong> over <code class="language-math math-inline">(k, \delta)</code> is a commutative <code class="language-math math-inline">k_q</code>-algebra <code class="language-math math-inline">R</code>, carrying the image of <code class="language-math math-inline">q</code> as a distinguished unit <code class="language-math math-inline">q \in R^{\times}</code> with <code class="language-math math-inline">q + q^{-1} = \delta \cdot 1_R</code> <span class="cite" data-keys="lusztig1993 turaev1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/lusztig1993/">Lusztig 1993</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/turaev1994/">Turaev 1994</a>]</span>. Over the universal loop ring <code class="language-math math-inline">k_{\mathrm{univ}} = \mathbb{Z}[\delta]</code>, the universal aether ring <code class="language-math math-inline">\mathbb{Z}[\delta, x]/(x^2 - \delta x + 1) \cong \mathbb{Z}[q, q^{-1}]</code> is the Laurent polynomial ring: equipping an arbitrary commutative ring <code class="language-math math-inline">R</code> with a unit <code class="language-math math-inline">q \in R^{\times}</code> is canonically equivalent to giving a ring homomorphism <code class="language-math math-inline">\mathbb{Z}[\delta, x]/(x^2 - \delta x + 1) \to R</code>, <code class="language-math math-inline">\delta \mapsto q + q^{-1}</code>, <code class="language-math math-inline">x \mapsto q</code>.</li>
+</ol>
 </div>
+<div class="fa-block fa-block-proposition" markdown="1">
 
 </section>
-<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/substrate-parameter.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-universes/substrate-parameter.md</a>.</p>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/quantum-observable-universes/substrate-parameter.md</a>.</p>
 <p class="type"><code>folio-assistant-sci:Definition</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>def:aether-parameter</dd>
 <dt>kind</dt><dd>definition</dd>
-<dt>title</dt><dd>Aether parameter</dd>
-<dt>uses</dt><dd>papers/quantum-observable-universe/blocks/def-rigid-monoidal-category</dd>
+<dt>title</dt><dd>The aether ring, the aether parameter, and aether algebras</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/cor-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/def-categorical-trace</li><li>papers/quantum-observable-universe/blocks/ex-universal-temperley-lieb-vacuum-ring</li><li>papers/quantum-observable-universe/blocks/thm-su2-emergence</li></ul></dd>
 <dt>examples</dt><dd>papers/quantum-observable-universe/blocks/ex-aether-parameter-su2</dd>
-<dt>cites</dt><dd>references/lusztig1993</dd>
-<dt>tags</dt><dd><ul><li>substrate</li><li>deformation</li><li>fibre-coordinate</li></ul></dd>
-<dt>defines</dt><dd>aether-parameter</dd>
-<dt>leanRef</dt><dd>qou:QOU.AetherParameterRing.aether_parameter_ring</dd>
+<dt>cites</dt><dd><ul><li>references/lusztig1993</li><li>references/turaev1994</li></ul></dd>
+<dt>tags</dt><dd><ul><li>substrate</li><li>vacuum-ring</li><li>aether-ring</li><li>deformation</li><li>chirality</li></ul></dd>
+<dt>defines</dt><dd><ul><li>aether-parameter</li><li>aether-ring</li><li>aether-algebra</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt</dd>
 <dt>text</dt><dd>substrate-parameter.md</dd>
 <dt>leanSource</dt><dd>substrate-parameter.lean</dd>
 <dt>provenance</dt><dd>authored</dd>

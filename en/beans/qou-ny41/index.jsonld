@@ -8,9 +8,9 @@
   "dcterms:identifier": "qou-ny41",
   "dcterms:title": "Conjecture carrier: conj:sm-gauge-truncation (G_arch undefined; class satisfied by any G)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "dcterms:created": "2026-12-07T23:37:09Z",
-  "dcterms:modified": "2026-12-07T23:37:09Z",
+  "dcterms:modified": "2026-12-16T21:23:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
