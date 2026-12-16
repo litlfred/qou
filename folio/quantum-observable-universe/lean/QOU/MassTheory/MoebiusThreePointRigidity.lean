@@ -69,7 +69,7 @@ import Mathlib.Tactic
 -- `moebius_id_of_three_fixed_of_eigenlines` recovers `moebius_id_of_three_fixed` at `w = 1`.
 namespace QOU.Mass.MoebiusThreePointRigidity
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K] [IsDomain K]
 
 /-- **A quadratic with three distinct roots is the zero quadratic.**
 
@@ -161,6 +161,7 @@ theorem quadratic_eq_of_three_agree (A₁ B₁ C₁ A₂ B₂ C₂ x y z : K)
       (by linear_combination hx) (by linear_combination hy) (by linear_combination hz)
   exact ⟨by linear_combination hA, by linear_combination hB, by linear_combination hC⟩
 
+omit [IsDomain K] in
 /-- **Trace-zero Möbius involution identity (cleared coordinates).**
 Any Möbius matrix `(a, b; c, -a)` of trace zero satisfies the Cayley–Hamilton
 involution identity `(a·(a·w + b) + b·(c·w - a)) = (a² + b·c)·w` and
