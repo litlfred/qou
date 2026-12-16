@@ -608,6 +608,9 @@ cites=$(grep -c 'Citation .* undefined' "$L" || true)
 refs=$(grep -c 'LaTeX Warning: Reference' "$L" || true)
 pages=$( { grep -oE '\(([0-9]+) pages' "$L" || true; } | tail -1 | tr -dc 0-9)
 echo "==> pages=$pages errors=$errs undefined-citations=$cites undefined-refs=$refs latexmk-exit=$rc"
+if [ "$errs" != 0 ]; then
+  grep -n -E '^! |:[0-9]*: ' -A 2 "$L" | head -n 45
+fi
 [ -f main.pdf ] || { echo "no PDF produced"; exit 1; }
 echo "PDF: $OUT/main.pdf ($(du -h main.pdf | cut -f1))"
 # Render QA: what the reader of the PDF trips on (Lean names and raw labels in
