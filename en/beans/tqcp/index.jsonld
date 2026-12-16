@@ -8,10 +8,10 @@
   "dcterms:identifier": "tqcp",
   "dcterms:title": "GAP: θ_QCD framing route — <10⁻¹⁰ smallness residual + ColorSectorCPEven instance (needs SU(3) 3×3 writhe cancellation)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-02T00:00:00Z",
-  "dcterms:modified": "2026-12-04T16:40:00Z",
+  "dcterms:modified": "2026-12-16T17:49:09Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

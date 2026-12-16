@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-17gn",
   "dcterms:title": "Colour-weight blocker attack: shadow price + Frobenius projection; option 3 KILLED by trace conjugation-invariance; gram-matrix-dual is geometrically ill-posed",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-09T13:43:56Z",
-  "dcterms:modified": "2026-11-29T10:26:50Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-ys29",
   "dcterms:title": "T3h: Fano plane from genus-3 restriction of Bring surface — derive octonions from geometry",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:low",
   "dcterms:created": "2026-08-04T10:18:37Z",
-  "dcterms:modified": "2026-11-22T21:45:00Z",
+  "dcterms:modified": "2026-12-16T17:49:09Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-v5fp",
   "dcterms:title": "Four statements of the gluon operator, three answers - min-cr vs min-|tr_M| disagree",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-24T20:59:37Z",
-  "dcterms:modified": "2026-11-29T10:26:09Z",
+  "dcterms:modified": "2026-12-16T17:36:13Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

@@ -408,29 +408,37 @@
     {
      "catalogue": "braids-and-knots",
      "sources": [
-      "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts"
+      "folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
+      "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.md",
+      "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound-proof.ts",
+      "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.md",
+      "folio/quantum-observable-universe/braids-and-knots/hasse-weil-bound.ts",
+      "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.md",
+      "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function-remark.ts",
+      "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.md",
+      "folio/quantum-observable-universe/braids-and-knots/local-q-zeta-function.ts"
      ],
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 23,
-       "translated": 23,
+       "entries": 45,
+       "translated": 45,
        "fuzzy": 0,
-       "hash": "f9c8af676c984c07"
+       "hash": "a82d2eef8af3d876"
       },
       "es": {
        "state": "machine",
-       "entries": 23,
-       "translated": 23,
+       "entries": 45,
+       "translated": 45,
        "fuzzy": 0,
-       "hash": "584968ea67742539"
+       "hash": "5b08957464d25036"
       },
       "fr": {
        "state": "machine",
-       "entries": 23,
-       "translated": 23,
+       "entries": 45,
+       "translated": 45,
        "fuzzy": 0,
-       "hash": "e3e3c64fb8f782e6"
+       "hash": "bc3841d84c480c63"
       },
       "qa": {
        "state": "none",
@@ -440,17 +448,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 23,
-       "translated": 23,
+       "entries": 45,
+       "translated": 45,
        "fuzzy": 0,
-       "hash": "f7185d67c94aab89"
+       "hash": "a87819ffd23f9ab0"
       },
       "zh": {
        "state": "machine",
-       "entries": 23,
-       "translated": 23,
+       "entries": 45,
+       "translated": 45,
        "fuzzy": 0,
-       "hash": "0c45a13186a37f90"
+       "hash": "517d6cdcb4a3aaf2"
       }
      },
      "strings": "qou/braids-and-knots.json"
@@ -758,29 +766,153 @@
     {
      "catalogue": "information-theory",
      "sources": [
-      "folio/quantum-observable-universe/information-theory/information-theory.ts"
+      "folio/quantum-observable-universe/information-theory/affine-causal-cone-figure.md",
+      "folio/quantum-observable-universe/information-theory/affine-causal-cone-figure.ts",
+      "folio/quantum-observable-universe/information-theory/block-rigidity-proof.md",
+      "folio/quantum-observable-universe/information-theory/block-rigidity-proof.ts",
+      "folio/quantum-observable-universe/information-theory/block-rigidity.md",
+      "folio/quantum-observable-universe/information-theory/block-rigidity.ts",
+      "folio/quantum-observable-universe/information-theory/bounded-width-trace-cost-proof.md",
+      "folio/quantum-observable-universe/information-theory/bounded-width-trace-cost-proof.ts",
+      "folio/quantum-observable-universe/information-theory/bounded-width-trace-cost.md",
+      "folio/quantum-observable-universe/information-theory/bounded-width-trace-cost.ts",
+      "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall-proof.md",
+      "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall-proof.ts",
+      "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.md",
+      "folio/quantum-observable-universe/information-theory/cocenter-trace-and-outer-derivation-wall.ts",
+      "folio/quantum-observable-universe/information-theory/computational-boundary.md",
+      "folio/quantum-observable-universe/information-theory/computational-boundary.ts",
+      "folio/quantum-observable-universe/information-theory/computational-horizon.md",
+      "folio/quantum-observable-universe/information-theory/computational-horizon.ts",
+      "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.md",
+      "folio/quantum-observable-universe/information-theory/computational-spacetime-observer.ts",
+      "folio/quantum-observable-universe/information-theory/connes-distance-not-reeb-step-count.md",
+      "folio/quantum-observable-universe/information-theory/connes-distance-not-reeb-step-count.ts",
+      "folio/quantum-observable-universe/information-theory/flw-jones-wenzl-density.md",
+      "folio/quantum-observable-universe/information-theory/flw-jones-wenzl-density.ts",
+      "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness-proof.md",
+      "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness-proof.ts",
+      "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness.md",
+      "folio/quantum-observable-universe/information-theory/geometry-of-incompleteness.ts",
+      "folio/quantum-observable-universe/information-theory/graded-observational-completeness-proof.md",
+      "folio/quantum-observable-universe/information-theory/graded-observational-completeness-proof.ts",
+      "folio/quantum-observable-universe/information-theory/graded-observational-completeness.md",
+      "folio/quantum-observable-universe/information-theory/graded-observational-completeness.ts",
+      "folio/quantum-observable-universe/information-theory/incompleteness-horizon-intro.md",
+      "folio/quantum-observable-universe/information-theory/incompleteness-horizon-nontriviality.md",
+      "folio/quantum-observable-universe/information-theory/incompleteness-horizon-nontriviality.ts",
+      "folio/quantum-observable-universe/information-theory/incompleteness-horizon.md",
+      "folio/quantum-observable-universe/information-theory/incompleteness-horizon.ts",
+      "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon-proof.md",
+      "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon-proof.ts",
+      "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon.md",
+      "folio/quantum-observable-universe/information-theory/incompleteness-implies-horizon.ts",
+      "folio/quantum-observable-universe/information-theory/information-bandwidth-remark.md",
+      "folio/quantum-observable-universe/information-theory/information-bandwidth-remark.ts",
+      "folio/quantum-observable-universe/information-theory/information-bandwidth.md",
+      "folio/quantum-observable-universe/information-theory/information-bandwidth.ts",
+      "folio/quantum-observable-universe/information-theory/information-speed-of-light-remark.md",
+      "folio/quantum-observable-universe/information-theory/information-speed-of-light-remark.ts",
+      "folio/quantum-observable-universe/information-theory/information-theoretic-time.md",
+      "folio/quantum-observable-universe/information-theory/information-theoretic-time.ts",
+      "folio/quantum-observable-universe/information-theory/information-theory-intro.md",
+      "folio/quantum-observable-universe/information-theory/information-theory.ts",
+      "folio/quantum-observable-universe/information-theory/jvw-tractable-orders-proof.md",
+      "folio/quantum-observable-universe/information-theory/jvw-tractable-orders-proof.ts",
+      "folio/quantum-observable-universe/information-theory/jvw-tractable-orders.md",
+      "folio/quantum-observable-universe/information-theory/jvw-tractable-orders.ts",
+      "folio/quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.md",
+      "folio/quantum-observable-universe/information-theory/landauer-kms-duality-and-tier1-refutation.ts",
+      "folio/quantum-observable-universe/information-theory/p-bandwidth-bound.md",
+      "folio/quantum-observable-universe/information-theory/p-bandwidth-bound.ts",
+      "folio/quantum-observable-universe/information-theory/planck-computation.md",
+      "folio/quantum-observable-universe/information-theory/planck-info-unit.md",
+      "folio/quantum-observable-universe/information-theory/planck-length-share-vs-total.md",
+      "folio/quantum-observable-universe/information-theory/planck-length-share-vs-total.ts",
+      "folio/quantum-observable-universe/information-theory/planck-scale-computation-intro.md",
+      "folio/quantum-observable-universe/information-theory/planck-scale-computation.md",
+      "folio/quantum-observable-universe/information-theory/planck-time.md",
+      "folio/quantum-observable-universe/information-theory/planck-time.ts",
+      "folio/quantum-observable-universe/information-theory/polynomial-observable-subcategory.md",
+      "folio/quantum-observable-universe/information-theory/polynomial-observable-subcategory.ts",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life-interpretation.md",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life-interpretation.ts",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.md",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life-proof.ts",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life.md",
+      "folio/quantum-observable-universe/information-theory/q-game-of-life.ts",
+      "folio/quantum-observable-universe/information-theory/quantum-computational-universality.md",
+      "folio/quantum-observable-universe/information-theory/quantum-computational-universality.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q-proof.md",
+      "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q-proof.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q.md",
+      "folio/quantum-observable-universe/information-theory/reeb-coefficient-is-hbar-q.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck-proof.md",
+      "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck-proof.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.md",
+      "folio/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical-proof.md",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical-proof.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical.md",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness-classical.ts",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness.md",
+      "folio/quantum-observable-universe/information-theory/reeb-turing-completeness.ts",
+      "folio/quantum-observable-universe/information-theory/skein-trace-bandwidth-intro.md",
+      "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.md",
+      "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier-proof.ts",
+      "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.md",
+      "folio/quantum-observable-universe/information-theory/skein-transseries-grade-and-counting-decision-barrier.ts",
+      "folio/quantum-observable-universe/information-theory/skein-turing-machine.md",
+      "folio/quantum-observable-universe/information-theory/skein-turing-machine.ts",
+      "folio/quantum-observable-universe/information-theory/speed-of-light-regimes-lieb-robinson.md",
+      "folio/quantum-observable-universe/information-theory/speed-of-light-regimes-lieb-robinson.ts",
+      "folio/quantum-observable-universe/information-theory/substrate-computation.md",
+      "folio/quantum-observable-universe/information-theory/substrate-computation.ts",
+      "folio/quantum-observable-universe/information-theory/time-info.md",
+      "folio/quantum-observable-universe/information-theory/time-reeb-planck-dynamics-intro.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-automata-reeb-turing-intro.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-hadamard-universality.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-hadamard-universality.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-proof.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-proof.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-spectrum.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-spectrum.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-table1-data.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-table1-data.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-table2-data.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability-table2-data.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-lp-stability.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-q-and.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-q-and.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix-interpretation.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix-interpretation.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix-proof.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix-proof.ts",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix.md",
+      "folio/quantum-observable-universe/information-theory/toffoli-transfer-matrix.ts"
      ],
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 18,
-       "translated": 18,
+       "entries": 509,
+       "translated": 509,
        "fuzzy": 0,
-       "hash": "255709fedaf172f1"
+       "hash": "38ae0cea70531694"
       },
       "es": {
        "state": "machine",
-       "entries": 18,
-       "translated": 18,
+       "entries": 509,
+       "translated": 509,
        "fuzzy": 0,
-       "hash": "2623815b8fe475fb"
+       "hash": "53dc85728658da1e"
       },
       "fr": {
        "state": "machine",
-       "entries": 18,
-       "translated": 18,
+       "entries": 509,
+       "translated": 509,
        "fuzzy": 0,
-       "hash": "7afadca4ff8b7170"
+       "hash": "ce1ee01fdff9417d"
       },
       "qa": {
        "state": "none",
@@ -790,17 +922,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 18,
-       "translated": 18,
+       "entries": 509,
+       "translated": 509,
        "fuzzy": 0,
-       "hash": "d79f4239625714e9"
+       "hash": "7e340e48f0ffb43a"
       },
       "zh": {
        "state": "machine",
-       "entries": 18,
-       "translated": 18,
+       "entries": 509,
+       "translated": 509,
        "fuzzy": 0,
-       "hash": "f9020383a9b3a671"
+       "hash": "4768907886468444"
       }
      },
      "strings": "qou/information-theory.json"
@@ -857,21 +989,21 @@
        "entries": 988,
        "translated": 988,
        "fuzzy": 0,
-       "hash": "bdb063ea2d21e4f4"
+       "hash": "fe993d2d4fa311c4"
       },
       "es": {
        "state": "machine",
        "entries": 988,
        "translated": 988,
        "fuzzy": 0,
-       "hash": "2b49d641400d4b48"
+       "hash": "70ab9c8be44905b5"
       },
       "fr": {
        "state": "machine",
        "entries": 988,
        "translated": 988,
        "fuzzy": 0,
-       "hash": "446c9f20990ae165"
+       "hash": "62538ac8e9dc047f"
       },
       "qa": {
        "state": "none",
@@ -884,14 +1016,14 @@
        "entries": 988,
        "translated": 988,
        "fuzzy": 0,
-       "hash": "06243bd6a2d33728"
+       "hash": "7b64693d2ea8a6bc"
       },
       "zh": {
        "state": "machine",
        "entries": 988,
        "translated": 988,
        "fuzzy": 0,
-       "hash": "4fc1f5b6afdf4983"
+       "hash": "1ec306a64c91dc5b"
       }
      },
      "strings": "qou/introduction.json"

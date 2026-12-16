@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-jk6g",
   "dcterms:title": "V3: L at braid/framing level + check L=0 on a single quark",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-10T18:23:24Z",
-  "dcterms:modified": "2026-11-29T10:24:17Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

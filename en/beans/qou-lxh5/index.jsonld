@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-lxh5",
   "dcterms:title": "Build the level-3 (SU(3)) channel and test it against a colour observable",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-16T12:55:00Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:49:09Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

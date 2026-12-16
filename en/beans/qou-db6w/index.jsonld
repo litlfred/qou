@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-db6w",
   "dcterms:title": "GAP: truncation/freeze-out mechanism — no derivation of suppression of high-action morphisms",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-31T19:56:30Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:36:13Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

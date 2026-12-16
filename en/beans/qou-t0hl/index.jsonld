@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-t0hl",
   "dcterms:title": "V1: close writhe-independence — w(B_3)=0 is DERIVABLE from the gluon unit",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-10T18:23:24Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:36:13Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

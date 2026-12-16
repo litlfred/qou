@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-jsx5",
   "dcterms:title": "DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-02T18:14:05Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

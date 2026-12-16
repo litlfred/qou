@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-x0th",
   "dcterms:title": "OPEN (not a verify-and-close): the SU(2) -> SO(3) architectural gap is D10, the WignerSU4 files are D11 and cannot carry it, and the Lean does not derive the falsification",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-10T08:27:45Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:36:13Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

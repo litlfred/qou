@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-wg3c",
   "dcterms:title": "GAP: three inconsistent Wigner coefficients, and the [5]_q! block conflicts with the k=5 row cap",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-10-11T07:35:00Z",
-  "dcterms:modified": "2026-11-21T15:51:20Z",
+  "dcterms:modified": "2026-12-16T17:36:13Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

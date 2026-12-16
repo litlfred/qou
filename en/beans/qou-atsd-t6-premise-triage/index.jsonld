@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-atsd-t6-premise-triage",
   "dcterms:title": "T6: atomicity premise triage — sp₂=sl₂ (closeable) + de-axiomatize su2 torus + wire-in; rank G=rank Lie G and Tannakian G↪Sp(V) are IRREDUCIBLE premises (do not launder)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-07-26T20:55:00Z",
-  "dcterms:modified": "2026-12-04T15:30:00Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

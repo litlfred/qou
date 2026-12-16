@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-pu2x",
   "dcterms:title": "GAP: Bring-link chirality — which object are the states, and does Γ₄ span M₂(ℝ) (Borel density)",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-15T12:00:00Z",
-  "dcterms:modified": "2026-11-22T21:59:12Z",
+  "dcterms:modified": "2026-12-16T17:49:09Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

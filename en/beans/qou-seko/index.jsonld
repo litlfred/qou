@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-seko",
   "dcterms:title": "SM gap: charged-current vertex word for f f' W, the exponent 2 and the contact range",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-13T12:23:40Z",
-  "dcterms:modified": "2026-12-16T15:14:18Z",
+  "dcterms:modified": "2026-12-16T16:28:06Z",
   "dcterms:isPartOf": {
     "@id": "../qou-4iop/",
     "dcterms:identifier": "qou-4iop",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-seko--sm-gap-charged-current-vertex-word-for-f-f-w-the-e.md"
   },
-  "dcterms:description": "## Gap\nW = T(2,4) exists as a knot; the vertex factor (1+o)^-2 has an underived exponent and no contact range is produced. Existing bean qou-7kxf covers exponent and range; this bean tracks the word.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean : TwoVertexOneSided (no instance); BraidsAndKnots/WeakDoubletTLBraid.lean\n\n## What would discharge it\nBuild the W vertex word; then qou-7kxf for exponent and range. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Build Yukawa and covariant-derivative vertex words](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1b7RxmhGk2K32kMAbr1frf)\n\n## Source\nPR 14062 §1a. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/."
+  "dcterms:description": "## Gap\nW = T(2,4) exists as a knot; the vertex factor (1+o)^-2 has an underived exponent and no contact range is produced. Existing bean qou-7kxf covers exponent and range; this bean tracks the word.\n\n## Lean class / file\nfolio/quantum-observable-universe/lean/QOU/Nuclear/OneSidedVertexNormalisation.lean : TwoVertexOneSided (no instance); BraidsAndKnots/WeakDoubletTLBraid.lean\n\n## What would discharge it\nBuild the W vertex word; then qou-7kxf for exponent and range. Derived only with compiled, sorry-free Lean and no measured value in the proof; otherwise a named premise (N-table row) or an honest scope-(a) negative.\n\n## Owner thread\n[Build Yukawa and covariant-derivative vertex words](https://claude.ai/code/project/chan_011bkBLBMGfXd4kzKFRJBWKu?thread=cmsg_011bkBLBMGfXd4kzKFRJBWKu1b7RxmhGk2K32kMAbr1frf)\n\n## Source\nPR 14062 §1a. Epic qou-4iop, milestone qou-htfv.\n\n\n## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)\nStill open on main (source PRs 14055/14058/14062/14063/14071 are open, not merged). Owner-gated math; grouped on a theme card in sm-closure-cards/.\n\n\n- Closed via PR #15220 merged onto `origin/main @ 4c0a8491d8b` (2026-12-16T16:28:06Z)."
 }

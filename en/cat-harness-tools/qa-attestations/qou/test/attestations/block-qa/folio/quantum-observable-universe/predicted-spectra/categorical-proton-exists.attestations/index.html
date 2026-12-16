@@ -384,6 +384,77 @@
       &quot;reviewed_at&quot;: &quot;2026-12-11T16:26:52.261Z&quot;,
       &quot;reviewed_sha&quot;: &quot;bab89a6701476f1c2df5e7379eae61d03b76262e&quot;,
       &quot;evidence&quot;: &quot;Round 2: only change is math-mode fix of the strand-weight tuple in -proof.md:3. Lean exists_in_hecke recompiled (scratch BorromeanNormalForm olean): exists v, for every Hecke algebra s2 invertible with inverse s2-h and eval v = (s1(s2-h))^3; axioms propext, Quot.sound. Matches statement.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1e79623cf020&quot;,
+        &quot;ts&quot;: &quot;a42673c3eee1&quot;,
+        &quot;lean&quot;: &quot;4d5b1ee7d981&quot;,
+        &quot;lean_statement&quot;: &quot;bf810d1875b6&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:lp-stability-author-review-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T14:43:37.340Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;11074c8aa9068630701c4d26bc71da5681059384&quot;,
+      &quot;evidence&quot;: &quot;Authoring agent&#39;s review (not independent). Existence paragraph unchanged; lean.ref exists_in_hecke states it exactly (earlier independent pass 2026-12-11). Stability paragraph checked against the sibling lpStable_at_zD (standard axioms only): stable at 11/10 and not at q=2 follow from the Q bounds 31/20 and 311/200 (also borromean_lpStable_at_eleven_tenths, borromean_not_lpStable_at_two); &#39;stable exactly for 1&lt;q&lt;=q*&#39; = part 1 (iff sigmaPoly&lt;=0, any ordered comm ring, so R) + part 2 (initial segment) + part 3 (strict: at most one root &gt;1) + bounds. The one step not in Lean is existence of the real root q* between the bounds (intermediate value theorem), stated as such in the proof prose. Weighted-strand stability is not claimed.&quot;,
+      &quot;notes&quot;: &quot;PR #14704, issue #14703&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;1e79623cf020&quot;,
+        &quot;ts&quot;: &quot;a42673c3eee1&quot;,
+        &quot;lean&quot;: &quot;4d5b1ee7d981&quot;,
+        &quot;lean_statement&quot;: &quot;bf810d1875b6&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-14704-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T15:00:16.852Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;6ec53c69e1b7d8f4f31b19ca2b746d1c8594d702&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;Independent review of PR 14704 at 6ec53c69e. Verified with an independent sympy model of H3 (T_w basis, Markov trace): Lean gramMatrix equals tr_M(b_i b_j); borromeanPow h 3 equals (s0(s1-h))^3; all six cleared channels, the B-P identity, the s=q^2-1 form, P(31/20)&lt;0, P(311/200)&gt;0, q=2 channels -1301/400 and -6091/800, and d(P/s^3)/ds&gt;0 all check. Sibling lpStable_at_zD and exists_in_hecke compile; axioms propext, Classical.choice, Quot.sound only; hypotheses satisfiable (Q). Drift (statement says more than Lean): md:9 &#39;LP-stable exactly for 1&lt;q&lt;=q*, where q*~1.5548 is the only root &gt;1&#39; needs existence of a real root (IVT), which no Lean declaration proves; the Lean only brackets the end in [31/20, 311/200), so the value 1.5548 is not formalised either. md:9 &#39;at q=2 the channels of 1 and sigma_0 are negative&#39;: only the sigma_0 channel is in Lean (BorromeanLPStability.lean:50-55, h 1); the channel of 1 at q=2 is not. Fix: add a real-number lemma (exists q* in (31/20,311/200) with sigmaPoly q*=0 and stable iff q&lt;=q*) via intermediate_value, and a channel-0 check at q=2, or narrow md:9 to the iff plus the bracket. Narrative proof is correct and explanatory.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;5ea7ba94e3a3&quot;,
+        &quot;ts&quot;: &quot;038b5921f2de&quot;,
+        &quot;lean&quot;: &quot;e7573738f106&quot;,
+        &quot;lean_statement&quot;: &quot;90f3d1a94796&quot;
+      },
+      &quot;result&quot;: &quot;fail&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-14704-r2-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T15:15:25.940Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;65b345f472935968a6a393d9cdfcde168862ed3d&quot;,
+      &quot;severity&quot;: &quot;minor&quot;,
+      &quot;evidence&quot;: &quot;r2 review of 65b345f47. Covered: well-definedness and two-sided inverse by CategoricalProton.exists_in_hecke; stable at 11/10 and for 1&lt;q&lt;=31/20, unstable for q&gt;=311/200 (so not for every q&gt;1), iff sigmaPoly&lt;=0, root q* in (31/20,311/200) with stability exactly q&lt;=q*, and uniqueness of the root (conjuncts 3+6) by CategoricalProton.lpStable_at_zD. All files compile (LEAN_NUM_THREADS=1); lpStable_at_zD and borromean_lpStable_zD_real use propext, Classical.choice, Quot.sound only; exists_in_hecke propext, Quot.sound. Decimal 1.5548 checked (root 1.554751), labelled numerically next to the proved bracket: acceptable. Proof narrative correct and explanatory; rank-5 singular Gram at z_D verified with sympy (simple det factor vanishes identically, 5-fold factor -(q^4+q^2+1)/(q^2+1)^2 nonzero); right-multiplication wording matches rs1/rs2inv. Defects (minor): (1) proton-exists.md:9 &#39;at q = 2 the sigma_0 channel of Gx is negative&#39; is not in exists_in_hecke or lpStable_at_zD; only the imported borromean_not_lpStable_at_two (BorromeanLPStability.lean:50) proves it and the sibling does not restate it. Add it as a conjunct or say only &#39;at q = 2 it is not LP-stable&#39;. (2) proton-exists.ts 2026-08-08 caveat is not marked superseded and says stability is unstatable and blocked on the NF infrastructure, contradicting the statement. (3) Sibling .lean module header line 10 and CategoricalProton.exists docstring still claim unconditional LP/Frobenius stability.&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;3b9abf4e3203&quot;,
+        &quot;ts&quot;: &quot;47eacb8d5d4a&quot;,
+        &quot;lean&quot;: &quot;a93f8f096765&quot;,
+        &quot;lean_statement&quot;: &quot;90f3d1a94796&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-review-14704-r3-2026-12-15&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-15T15:20:39.155Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;8b350aedbeb0c62d3f58ca2a25557af06540b8d3&quot;,
+      &quot;evidence&quot;: &quot;r3 review of 8b350aedb. Every claim of categorical-proton-exists.md maps to Lean: well-definedness and two-sided inverse (md:7) to CategoricalProton.exists_in_hecke; stable at 11/10 and for 1&lt;q&lt;=31/20, not stable at q=2 and for q&gt;=311/200 (conjuncts 4,5), stable iff sigmaPoly&lt;=0 (1), real root q* in (31/20,311/200) with stability exactly q&lt;=q* (6), only root &gt;1 (3) to CategoricalProton.lpStable_at_zD; LP-stable matches def:lp-stable (Gx&gt;=0, G=tr_M(b_i b_j)) via BorromeanLPStableAt on borromeanPow h 3, the witness of borromean_word_well_defined. 1.5548 labelled numerically (sympy root 1.554751). Compiled with LEAN_NUM_THREADS=1: BorromeanLPStability.lean, BorromeanLPStabilityReal.lean and the sibling, rc=0; axioms of lpStable_at_zD propext, Classical.choice, Quot.sound; exists_in_hecke propext, Quot.sound. Proof narrative correct and explanatory: q=2 channels -1301/400, -6091/800, channel-0 root 1.6588, rank 5 at z_D (det 0), cleared channels, B-P identity and s=q^2-1 monotonicity all check against channel*_zD, borromean_lpStable_zD_iff, sigmaPoly_neg_of_lt and the IVT step. All five r2 fixes confirmed. Nits, not blocking: sibling .lean body comment of CategoricalProton.exists still says the Borromean witness needs the Hecke NF infrastructure, which exists_in_hecke now supplies; md:9 &#39;it is not LP-stable for every q &gt; 1:&#39; reads ambiguously (intended: not for all q&gt;1).&quot;
     }
   ],
   &quot;proof-rater-strategy-clarity&quot;: [

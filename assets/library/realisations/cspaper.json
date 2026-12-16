@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/NeumannChernSimonsRogers.lean",
-      "line": 115
+      "line": 118
      },
      "package": "qou",
      "module": "QOU.Transcendental.MathlibExt.NeumannChernSimonsRogers",

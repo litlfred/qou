@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-8p1x",
   "dcterms:title": "Routes to a 3-dimensional fibre / colour SU(3) — assessed and roasted",
   "schema:additionalType": "feature",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-07T12:40:00Z",
-  "dcterms:modified": "2026-11-20T16:06:50Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",

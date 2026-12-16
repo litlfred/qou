@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-b5ic",
   "dcterms:title": "GAP: no action of Bring's S5/A5 on the model cone's chirality units u",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-11-15T12:00:00Z",
-  "dcterms:modified": "2026-12-04T06:54:26Z",
+  "dcterms:modified": "2026-12-16T17:22:12Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
