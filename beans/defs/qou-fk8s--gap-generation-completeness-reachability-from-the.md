@@ -2,7 +2,7 @@
 # qou-fk8s
 $schema: bean/1.0.0
 title: 'GAP: generation completeness — reachability from the generator set rests on GenerationScheme.unknotting_realised (the unknotting-number axiom); no knot type is constructed in Lean'
-status: todo
+status: in-progress
 pr: 8183
 type: task
 priority: normal
@@ -13,7 +13,7 @@ tags:
     - 8f-gen
     - 8f-open
 created_at: 2026-09-03T09:08:30Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

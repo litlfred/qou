@@ -2,7 +2,7 @@
 # qou-apma
 $schema: bean/1.0.0
 title: 'REFINE: virtual particles = transient/unstable vertex flows (Reeb flow + Demazure + width)'
-status: todo
+status: in-progress
 pr: 8209
 type: task
 priority: normal
@@ -11,7 +11,7 @@ tags:
     - 8f-lean
     - 8f-open
 created_at: 2026-08-02T18:14:05Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

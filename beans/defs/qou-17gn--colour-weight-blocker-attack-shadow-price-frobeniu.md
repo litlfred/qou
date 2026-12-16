@@ -2,14 +2,14 @@
 # qou-17gn
 $schema: bean/1.0.0
 title: 'Colour-weight blocker attack: shadow price + Frobenius projection; option 3 KILLED by trace conjugation-invariance; gram-matrix-dual is geometrically ill-posed'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-09T13:43:56Z
-updated_at: 2026-11-29T10:26:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

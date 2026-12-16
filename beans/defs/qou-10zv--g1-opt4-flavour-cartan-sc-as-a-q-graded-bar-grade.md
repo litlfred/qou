@@ -2,14 +2,14 @@
 # qou-10zv
 $schema: bean/1.0.0
 title: 'G1-opt4 (flavour Cartan): S/C as a q-graded / bar-grade flavour index (speculative).'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-02T20:19:13Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

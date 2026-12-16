@@ -2,14 +2,14 @@
 # qou-8pl3
 $schema: bean/1.0.0
 title: 'PLAUSIBLE-NOT-PROVED: routes to N = 3 for the flavour fundamental'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-flavour
 created_at: 2026-08-06T00:00:00Z
-updated_at: 2026-12-04T15:30:00Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

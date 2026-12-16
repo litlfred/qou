@@ -2,14 +2,14 @@
 # qou-8p1x
 $schema: bean/1.0.0
 title: Routes to a 3-dimensional fibre / colour SU(3) — assessed and roasted
-status: todo
+status: in-progress
 type: feature
 priority: normal
 tags:
     - reorg-2026-10-04
     - 8f-colour
 created_at: 2026-08-07T12:40:00Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

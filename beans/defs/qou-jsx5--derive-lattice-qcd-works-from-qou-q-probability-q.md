@@ -2,14 +2,14 @@
 # qou-jsx5
 $schema: bean/1.0.0
 title: 'DERIVE: lattice-QCD works from QOU — q-probability + q-CLT + O-S reflection positivity'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - 8f-qcd
     - reorg-2026-10-04
 created_at: 2026-08-02T18:14:05Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 blocked_by:
     - qou-ud3o

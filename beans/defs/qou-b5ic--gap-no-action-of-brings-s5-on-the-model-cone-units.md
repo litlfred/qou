@@ -2,11 +2,11 @@
 # qou-b5ic
 $schema: bean/1.0.0
 title: 'GAP: no action of Bring''s S5/A5 on the model cone''s chirality units u'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-15T12:00:00Z
-updated_at: 2026-12-04T06:54:26Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 

@@ -2,11 +2,11 @@
 # qou-bwwr
 $schema: bean/1.0.0
 title: 'Research: heat-kernel time as RG time — sign of the colour one-loop coefficient'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-22T16:16:14Z
-updated_at: 2026-11-29T10:24:01Z
+updated_at: 2026-12-16T17:22:12Z
 parent: qou-8lxd
 ---
 
