@@ -2,7 +2,7 @@
 # qou-zd6l
 $schema: bean/1.0.0
 title: 'GAP: Weinberg angle — Higgs-vev automorphism of the Hoefsmit decomposition and the corrected trace ratio are not formalised (WeinbergAngleCategorical has no instance)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -11,7 +11,7 @@ tags:
     - reorg-2026-10-04
     - 8f-ew
 created_at: 2026-09-03T09:08:29Z
-updated_at: 2026-11-24T17:36:20Z
+updated_at: 2026-12-16T11:50:42Z
 parent: qou-20sx
 ---
 
@@ -39,3 +39,6 @@ Status `in-progress` → `todo`. The claim came from batch PR(s) #8211, closed o
 Claimed 2026-11-24 by Worker 53 on branch `claude/electroweak-mw-mz-weinberg-higgs-thresholds-20261124` (first-principles 80-dps , M_Z, \sin^2\theta_W(M_Z), m_H$ evaluation atop QOU-derived {\mathrm{weak}}$ & $\alpha_{\mathrm{EM}}$ + `QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean`).
 
 Progress 2026-11-24 (https://github.com/litlfred/qou/pull/9390, commits 05766e3c573 / 749a28f2775): landed QOU/StandardModel/ElectroweakBosonThresholdsAndWeinberg.lean (0 sorry, [Field K] zero-spread W/Z-anchor Higgs unification, v-independent Higgs quartic lambda_H, ordered-field 0 < sin^2 theta_W^Planch < 1, non-vacuous §3b-cond ElectroweakBosonThresholdSystemClass + def trivialModel) and 80-dps self-consistent threshold probe computations/probes/electroweak_mw_mz_weinberg_higgs_probe.py (L2a M_W = 80.2471 GeV [-0.152%], M_Z = 91.0650 GeV [-0.134%]; L2b M_W = 80.5362 GeV [+0.208%], M_Z = 91.3931 GeV [+0.225%]; reconciled m_H = 125.3007 GeV [+0.92 sigma] / 125.0816 GeV [-1.08 sigma] with |m_H^(W) - m_H^(Z)| = 0). Categorical functor / H_6 Hoefsmit automorphism instance intentionally kept open (status -> todo).
+
+### Update (2026-12-16T11:50:42Z)
+Claimed by W4 claude/sm-weinberg-gim-gap-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).

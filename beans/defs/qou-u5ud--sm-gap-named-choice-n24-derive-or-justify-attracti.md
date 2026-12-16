@@ -2,13 +2,13 @@
 # qou-u5ud
 $schema: bean/1.0.0
 title: 'SM gap (named choice N24): derive or justify "attractive tower term (one sign bit)"'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:55Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T11:50:42Z
 parent: qou-4iop
 ---
 
@@ -30,3 +30,6 @@ PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
 
 ## 2026-12-15 reconcile (milestone drain round 2, SM-closure batch)
 Still active on main: the named choice is listed as adopted in intro-named-choices.md. Owner-gated; grouped on the named-choices theme card in sm-closure-cards/.
+
+### Update (2026-12-16T11:50:42Z)
+Claimed by W2 claude/ntable-n32-n24-n44-f3-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).

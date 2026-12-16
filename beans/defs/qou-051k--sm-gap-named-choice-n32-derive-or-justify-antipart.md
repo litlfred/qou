@@ -8,7 +8,7 @@ priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:53Z
-updated_at: 2026-12-13T12:30:38Z
+updated_at: 2026-12-16T11:50:42Z
 parent: qou-4iop
 ---
 
@@ -28,3 +28,6 @@ unowned
 PR 14055 §5. Epic qou-4iop, milestone qou-htfv.
 
 Claimed 2026-12-13 by thread 'Close fundamental named choices' (branch claude/project-thread-vlnc31). Attempting derivation or reduction; register wording edits go through the 'Close the N-table choices' thread.
+
+### Update (2026-12-16T11:50:42Z)
+Claimed by W2 claude/ntable-n32-n24-n44-f3-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).

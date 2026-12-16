@@ -2,14 +2,14 @@
 # qou-cb3r
 $schema: bean/1.0.0
 title: 'Bridge between the two SU(3)s: octonion su3 e vs tower gl3 Jimbo colour (conj:sm-colour-stabilizer-action)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
     - 8f-arch
 created_at: 2026-11-15T10:40:00Z
-updated_at: 2026-11-29T10:25:24Z
+updated_at: 2026-12-16T11:50:42Z
 parent: qou-8lxd
 ---
 
@@ -38,3 +38,6 @@ B: a calibration note on the conjecture block. A: `ColourBridge K g q` in `QOU/S
 
 ## 2026-11-29 — claim released (owner card: reset claims quiet > 3 h)
 Status in-progress → todo. No bean update since before 07:22Z and no open PR updated in the last 3 h cites this bean or its branch. Owner tapped "Reset quiet >3h" in thread "Drain the stability epic". Re-claim with `beans update <id> --status in-progress` if you are working it.
+
+### Update (2026-12-16T11:50:42Z)
+Claimed by W3 claude/eightfold-casimir-gmo-fano-drain-2026-12-16 (session_92bff8c9-777d-458a-a380-8dd5bf5cc0f3).
