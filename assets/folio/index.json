@@ -39136,8 +39136,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/BraidPeriodConjecture.lean",
-          "bytes": 19157,
-          "size": "18.7 KB"
+          "bytes": 19265,
+          "size": "18.8 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/BraidedEventJoin.lean",
@@ -39251,8 +39251,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CitedLatticeBonds.lean",
-          "bytes": 18816,
-          "size": "18.4 KB"
+          "bytes": 19409,
+          "size": "19.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CitedLatticeCounts.lean",
@@ -39346,8 +39346,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CyclotomicDilogCollapse.lean",
-          "bytes": 3456,
-          "size": "3.4 KB"
+          "bytes": 5794,
+          "size": "5.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/CyclotomicValueTruncates.lean",
@@ -39991,7 +39991,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/LagrangeCornerNodeSum.lean",
-          "bytes": 11610,
+          "bytes": 11598,
           "size": "11.3 KB"
         },
         {
@@ -40096,7 +40096,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/MatrixSemisimpleGeneral.lean",
-          "bytes": 2901,
+          "bytes": 2889,
           "size": "2.8 KB"
         },
         {
@@ -40151,7 +40151,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/MulOppositeSemisimple.lean",
-          "bytes": 1656,
+          "bytes": 1644,
           "size": "1.6 KB"
         },
         {
@@ -40626,8 +40626,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/SL2ZPositiveWords.lean",
-          "bytes": 12003,
-          "size": "11.7 KB"
+          "bytes": 12249,
+          "size": "12.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/SchenstedCascadeRightInverse.lean",
@@ -43611,7 +43611,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/TFromTraceCyclicityH3.lean",
-          "bytes": 6694,
+          "bytes": 6678,
           "size": "6.5 KB"
         },
         {
@@ -46611,7 +46611,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/ErrorFiltration.lean",
-          "bytes": 8386,
+          "bytes": 8350,
           "size": "8.2 KB"
         },
         {
@@ -47441,8 +47441,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/KashaevHermitianCertificate.lean",
-          "bytes": 6786,
-          "size": "6.6 KB"
+          "bytes": 9598,
+          "size": "9.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/KashaevLevelProduct.lean",
@@ -47611,7 +47611,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/LiouvilleFunctionField.lean",
-          "bytes": 9551,
+          "bytes": 9539,
           "size": "9.3 KB"
         },
         {
@@ -53356,7 +53356,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/LagrangianKZInputs.lean",
-          "bytes": 15246,
+          "bytes": 15234,
           "size": "14.9 KB"
         },
         {
@@ -54056,7 +54056,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/MaxContactSimplex.lean",
-          "bytes": 10357,
+          "bytes": 10345,
           "size": "10.1 KB"
         },
         {
@@ -54816,8 +54816,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/QWeberInterpolation.lean",
-          "bytes": 8612,
-          "size": "8.4 KB"
+          "bytes": 8341,
+          "size": "8.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/MassTheory/QuantumSl2LaurentResidue.lean",
@@ -57726,7 +57726,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/NucleusFlavourTerm.lean",
-          "bytes": 11638,
+          "bytes": 11626,
           "size": "11.4 KB"
         },
         {
@@ -74561,8 +74561,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/JensenZeroCounting.lean",
-          "bytes": 8688,
-          "size": "8.5 KB"
+          "bytes": 8864,
+          "size": "8.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MathlibExt/KZHolonomy/BraidGeometry.lean",
@@ -76666,7 +76666,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/Nuclear/MeromorphicSameOrder.lean",
-          "bytes": 7556,
+          "bytes": 7534,
           "size": "7.4 KB"
         },
         {
