@@ -1,8 +1,7 @@
 {
  "_comment": "Check-D ratchet. DRAINS, NEVER GROWS \u2014 declare weight_family at the producer instead of adding an entry here. See the module docstring.",
- "count": 3,
+ "count": 2,
  "undeclared_columns": [
-  "alpha/alpha-k-jones-markov-h12.witness.json::y_lambda_table",
   "chi-helium-4-h12-at-q0-50dps-binding.witness.json::by_partition",
   "deltalambda/he4-binding-k-stage2.witness.json::per_lambda_top10"
  ]
