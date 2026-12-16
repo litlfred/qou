@@ -30,3 +30,6 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 
 
 - Closed via PR #14678 (`[CommRing R]` state-sum Markov trace equivalence) merged onto `origin/main @ c5b40b6d07e` (2026-12-16T16:29:01Z).
+
+## 2026-12-16 16:29Z — PR #14678 merged; claim released
+The state-sum = vertex-model Z = Markov-trace identity is on main (lifted by another session to `[CommRing R] (q : Rˣ)`). Remaining: the Potts reading (Baxter duality). Status in-progress -> todo.
