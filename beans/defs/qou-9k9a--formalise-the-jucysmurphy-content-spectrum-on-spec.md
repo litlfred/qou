@@ -2,7 +2,7 @@
 # qou-9k9a
 $schema: bean/1.0.0
 title: Formalise the Jucys–Murphy content spectrum on Specht modules in Lean (lem:piece-a-specht-character-trace, provedIn jucys1974)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:43Z
-updated_at: 2026-12-16T22:24:33Z
+updated_at: 2026-12-16T22:55:19Z
 parent: qou-pcit
 ---
 
@@ -21,3 +21,6 @@ Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/c
 ## Done when
 
 Lean proves that Σ L_i² acts on S^μ by Σ_{□∈μ} c(□)² (Specht modules from Mathlib or a Young-seminormal model) and the regular-representation trace; lean.ref points at it.
+
+## 2026-12-16 — Closed in PR #15313
+Ring-first Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`) merged onto `main` in PR `#15313`.
