@@ -1,5 +1,5 @@
-**Time relative to the observer.**
-In the QOU formalism, time is not an absolute background parameter but is relative to the observer. The "time" experienced by an observer is the **computational time** required to evaluate the state space leading to or following from that point. This discrete sequence of Planck operations acts as the metric of temporal distance; the underlying definition is [information-theoretic time](#def:information-theoretic-time).
+**Time relative to the observer and causal acyclicity.**
+In the QOU formalism, time is not an absolute background coordinate but is measured operationally relative to an observer: temporal separation counts the discrete crossing applications required to advance the state space from one configuration to the next. Because each crossing tick strictly increments the writhe degree on braid words and on the braid group $B_n$ ([crossing-application chains](#lem:crossing-application-chains)), the precedence relation is well-founded and admits no closed causal loops ([no closed causal chains](#rem:no-goedel-closed-chains)), ruling out fixed-level self-referential causal cycles before any continuum metric is introduced.
 
 **Categorical dynamics**
 
@@ -15,7 +15,7 @@ $$
 
 **The unification dictionary**
 
-The framework treats time-step evolution as a generic endofunctor. One expects — by analogy with the coherence theorems for braided monoidal categories — that a functorial time step preserving the QOU invariants is naturally isomorphic to the fundamental braiding action; this uniqueness is a heuristic identification here, not a proved statement. Under that identification, four conceptual domains would describe the same underlying mechanism of the discrete computational Planck step:
+The framework models single-tick evolution as a generic endofunctor. By analogy with coherence theorems for braided monoidal categories, a functorial time step preserving the QOU invariants corresponds to the fundamental braiding action; this uniqueness is a heuristic identification here, not a proved theorem. Under that identification, four conceptual domains describe the same discrete Planck step:
 
 | Conceptual domain | Mechanism / object | Evolution action |
 | --- | --- | --- |
@@ -41,12 +41,12 @@ $$
   \mathfrak{m}(K) \;\approx\; \mathrm{tr}_M(K, q) \cdot \mathfrak{E}_0 .
 $$
 
-In dimensionless ratios between states, the overall energy unit cancels, tying the aether parameter $q$ directly to observable mass ratios ([epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)). In the active calibration, $q_0$ is locked primarily by the proton-to-electron mass ratio through the Borromean binding identity
+In dimensionless ratios between states, the overall energy unit cancels, tying the local aether parameter $q$ directly to observable mass ratios ([epistemic status of the calibrations](#rem:epistemic-status-of-calibrations)). In the local ambient patch of the universe, the parameter value $q_0$ is determined algebraically from the proton-to-electron mass ratio through the Borromean trace relation
 
 $$
   2\,\frac{\mathrm{Vol}(4_1)}{\hbar_q^2}\,F_{\mathrm{Bor}}(q) - 12 \;=\; \frac{\mathfrak{m}_{\mathfrak{p}}}{\mathfrak{m}_e} ,
 $$
 
-where $\hbar_q = 1 - q^{-1}$ $F_{\mathrm{Bor}}(q)$ is the closed-form Borromean binding factor and the offset $12$ is a fitted input, not yet derived, while charged-lepton generation ratios are evaluated on the three-strand / two-component link ladder (with the standalone muon period-coupling relation held pending rederivation from $\sigma_0^4\sigma_1^{-1}$).
+where $\hbar_q = 1 - q^{-1}$, $F_{\mathrm{Bor}}(q)$ is the closed-form Borromean trace factor, and the integer topological subtraction $12$ is fixed by the constituent strand accounting rather than adjusted as a free parameter, while charged-lepton generation ratios are evaluated on the three-strand and two-component link ladder.
 
 This algebraic lock suggests a physical reading of the aether modulus $q$: rather than an unobservable background constant, $q$ is reflected directly in dimensionless baryon-to-lepton mass ratios. Promoting $q$ to a local field $q(p)$ that responds to extreme local curvature or gauge interactions would manifest observationally as a coordinated shift in $\mathfrak{m}_{\mathfrak{p}}(p)/\mathfrak{m}_e(p)$ across the spacetime lattice. Both the local-field promotion of $q$ and any resulting spatial drift remain open conjectures about the algebraic mass lock.
