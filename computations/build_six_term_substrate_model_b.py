@@ -51,21 +51,30 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import fmt, set_compute_dps, str_at_true_precision  # noqa: E402
 import mpmath as mp
 
-set_compute_dps()
+set_compute_dps(85)
 
-from paper_six_term_isotope_sweep import (  # noqa: E402
-    Q0,
-    Z_MARK,
+from codata_constants import (  # noqa: E402
+    M_D_MEV_VALIDATION,
+    M_E_MEV,
+    M_HE3_MEV_VALIDATION,
+    M_HE4_MEV_VALIDATION,
+    M_N_MEV_VALIDATION,
+    M_P_MEV_VALIDATION,
+    M_T_MEV_VALIDATION,
 )
-from witness_base import WitnessBuilder  # noqa: E402
-from codata_constants import M_E_MEV  # noqa: E402  # CAL-1
+from hecke_characters import partitions_of, young_hooks  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
+_UPSTREAM_RECORDS: list = []
+Q0 = q_at(85)
+Z_MARK = Q0 ** 3 / (Q0 ** 2 + 1)
 
-# Substrate E_0 (Convention A: pure CAL-1 + CAL-2; NO calibration)
-E0_SUBSTRATE_MEV = mp.mpf(M_E_MEV) / (Q0 * (Q0 - mp.mpf(1)))
+# Substrate E_0 (Convention A: pure CAL-1 + proton q_0; NO proton-mass back-fit)
+E0_SUBSTRATE_MEV = M_E_MEV / (Q0 * (Q0 - mp.mpf(1)))
 
 
 # Model B canonical-braid registry (extends the SDP witness with
@@ -106,7 +115,9 @@ MODEL_B_BRAID_REGISTRY = {
     # it may collapse Model B's deuteron T1 into Model A's, and whether that
     # is correct or means Model B has no distinct A=2 entry is not something
     # this comment can settle. Bean qou-imkb.
-    (1, 1): {"n_canon": 3, "rho": 1, "knot": "6_2",  "t1_atom": "deuteron"},
+    (1, 1): {"n_canon": 3, "rho": 1,
+             "knot": "canonical braid closure (Model A fallback; 6_2 retired per Owner Ruling 2026-08-29)",
+             "t1_atom": "deuteron"},
     (1, 2): {"n_canon": 5, "rho": 2, "knot": "8_11", "t1_atom": "tritium"},
     (2, 1): {"n_canon": 3, "rho": 2, "knot": "L6a4", "t1_atom": "he3"},
     (2, 2): {"n_canon": None, "rho": None,
@@ -114,36 +125,55 @@ MODEL_B_BRAID_REGISTRY = {
 }
 
 
-def _load_model_b_t1() -> dict[str, mp.mpf]:
-    """Atom-name → |τ_M(canonical-knot)| at q_0 (Wenzl-Schur) from
-    `probe-sdp-canonical-paper-formula.witness.json`."""
+def _q_int_mp(k: int, q: mp.mpf) -> mp.mpf:
+    return (q ** k - q ** (-k)) / (q - mp.mpf(1) / q) if k else mp.mpf(0)
+
+
+def _dim_q_85dps(shape: tuple[int, ...], q: mp.mpf) -> mp.mpf:
+    n = sum(shape)
+    num = mp.mpf(1)
+    for k in range(1, n + 1):
+        num *= _q_int_mp(k, q)
+    den = mp.mpf(1)
+    for hk in young_hooks(shape):
+        den *= _q_int_mp(hk, q)
+    return num / den
+
+
+def _load_model_b_t1() -> tuple[dict[str, mp.mpf], str]:
+    """Atom-name → |τ_M| at proton q_0.
+
+    Mirrors `paper_six_term_isotope_sweep._load_canonical_t1_model_b` (bean
+    `qou-imkb` / Owner Ruling 2026-08-29): `probe-sdp-canonical-paper-formula`
+    is permanently retired, so when absent we fall back cleanly to the
+    proton-pinned canonical bridge witness
+    `atomic-tr-m-mpfr-50dps-proton.witness.json`.
+    """
     path = _pb.witness_path("probe-sdp-canonical-paper-formula.witness.json", HERE)
-    if not path.exists():
-        raise FileNotFoundError(
-            f"missing Model B T1 witness: {path}. "
-            f"THE PRODUCER IT USED TO NAME DOES NOT EXIST. "
-            f"`probe_sdp_canonical_paper_formula.py` is not on disk anywhere "
-            f"in this repo, GitHub code search finds it only in these error "
-            f"strings, and no commit in this clone's history touches it — so "
-            f"the old instruction to 'run it first' could not be followed by "
-            f"anyone. Tracked as bean `qou-imkb`, which also records that the "
-            f"registry's deuteron row is blocked on the 2026-08-29 owner "
-            f"ruling retiring the 6_2 assignment. Model B is unavailable; "
-            f"Model A (3A-strand) is the live T1 route."
-        )
-    d = json.loads(path.read_text())
-    out: dict[str, mp.mpf] = {}
-    for atom_name, atom_data in d.get("data", {}).get("results", {}).items():
-        out[atom_name] = mp.mpf(str(atom_data["tr_M_wenzl_schur"]))
-    return out
+    if path.exists():
+        d = record_upstream(path, _UPSTREAM_RECORDS)
+        out: dict[str, mp.mpf] = {}
+        for atom_name, atom_data in d.get("data", {}).get("results", {}).items():
+            out[atom_name] = abs(mp.mpf(str(atom_data["tr_M_wenzl_schur"])))
+        return out, "model_b_sdp_witness"
+
+    p_prot = _pb.witness_path("atomic-tr-m-mpfr-50dps-proton.witness.json", HERE)
+    d_prot = record_upstream(p_prot, _UPSTREAM_RECORDS)
+    alias = {
+        "proton": "proton",
+        "neutron": "neutron",
+        "deuteron": "deuteron",
+        "tritium": "tritium",
+        "helium-3": "he3",
+    }
+    out = {}
+    for r in d_prot.get("results", []):
+        k = alias.get(r.get("atom", ""))
+        if k:
+            out[k] = abs(mp.mpf(str(r["tr_M_at_q0_50dps"])))
+    return out, "model_a_proton_bridge_fallback (bean qou-imkb)"
 
 
-# CODATA masses (MeV) for the comparison column — registry (no inline literals).
-from codata_constants import (  # noqa: E402
-    M_P_MEV_VALIDATION, M_N_MEV_VALIDATION, M_D_MEV_VALIDATION,
-    M_T_MEV_VALIDATION, M_HE3_MEV_VALIDATION, M_HE4_MEV_VALIDATION,
-)
-from qou_substrate.constants import Q as Q0_PROTON  # noqa: E402 — anchor-independent proton pin (qou-6p3b Tranche C)
 _CODATA = {
     (1, 0):   M_P_MEV_VALIDATION,    # proton
     (0, 1):   M_N_MEV_VALIDATION,    # neutron
@@ -186,15 +216,13 @@ def six_term_model_b(Z: int, N: int, t1: mp.mpf, *,
     t2 = n_gens * Z_MARK ** 2
     t3 = comb(n_gens, 2) * Z_MARK ** 4
 
-    # T4 — Frobenius co-Casimir per-n_canon (algebraic form)
+    # T4 — Frobenius co-Casimir per-n_canon (algebraic form, 85-dps mpmath)
     #   Σ_{λ ⊢ n_canon} 1/dim_q(λ)
-    # term4_frobenius_codim expects atom-A (= n/3); pass the
-    # equivalent for n_canon.  For non-multiple-of-3 n_canon we
-    # compute directly using hecke_characters helpers.
-    from hecke_characters import partitions_of, dim_q  # noqa: E402
-    t4_raw = sum(mp.mpf(1) / mp.mpf(str(dim_q(lam, Q0_PROTON)))
-                 for lam in partitions_of(n_canon))
-    t4 = mp.mpf(M_E_MEV) * t4_raw
+    t4_raw = mp.fsum(
+        mp.mpf(1) / _dim_q_85dps(tuple(lam), Q0)
+        for lam in partitions_of(n_canon)
+    )
+    t4 = M_E_MEV * t4_raw
 
     # T5 — chirality multiplicative on T1
     a_K = _A_K.get((Z, N), mp.mpf(1))
@@ -221,8 +249,9 @@ def six_term_model_b(Z: int, N: int, t1: mp.mpf, *,
 
 
 def main() -> int:
+    set_compute_dps(85)
     print("=" * 100)
-    print("Six-term substrate predictor — Default Model B (SDP-canonical)")
+    print("Six-term substrate predictor — Default Model B (SDP-canonical, 85-dps proton q_0)")
     print("=" * 100)
     print(f"  q_0     = {mp.nstr(Q0, 20)}")
     print(f"  m_e     = {mp.nstr(M_E_MEV, 8)} MeV (CAL-1)")
@@ -230,7 +259,7 @@ def main() -> int:
           f"{mp.nstr(E0_SUBSTRATE_MEV, 8)} MeV (Convention A, substrate)")
     print()
 
-    t1_atoms = _load_model_b_t1()
+    t1_atoms, t1_source = _load_model_b_t1()
 
     print(f"  {'iso':>4}  {'(Z,N)':>6}  {'n_can':>5}  {'ρ':>2}  "
           f"{'knot':>14}  {'|τ_M|':>12}  "
@@ -253,33 +282,26 @@ def main() -> int:
                   f"{'—':>16}  {float(codata):>16.4f}  {'(open)':>10}")
             results.append({
                 "isotope": iso, "Z": Z, "N": N,
-                "knot": knot, "M_codata_MeV": str(codata),
+                "knot": knot, "M_codata_MeV": str_at_true_precision(codata),
                 "status": "model_b_braid_open",
             })
             continue
 
-        # T1: from probe witness OR Model A registry (for p, n)
+        # T1: from proton-pinned canonical bridge witness
         if "t1_atom" in info:
-            t1 = t1_atoms[info["t1_atom"]]
+            t1 = t1_atoms.get(info["t1_atom"])
         elif "t1_atom_a" in info:
-            # At A=1, Model A == Model B (both use B_3 with 11 typed
-            # crossings).  Use Model A 50-dps registry.
-            # Explicit label → key map (per Copilot review on PR #640,
-            # line 220: avoid the brittle [0] slice).
-            _A_TO_REGISTRY_KEY = {"proton": "p", "neutron": "n"}
-            from derivation_chain import TR_M_AT_Q0_50DPS
-            t1 = mp.mpf(TR_M_AT_Q0_50DPS[_A_TO_REGISTRY_KEY[info["t1_atom_a"]]])
+            t1 = t1_atoms.get(info["t1_atom_a"])
         else:
             t1 = None
         if t1 is None:
-            # No Model B braid (e.g., ⁴He)
             print(f"  {iso:>4}  {f'({Z},{N})':>6}  {'—':>5}  "
                   f"{'—':>2}  {knot:>26}  "
                   f"{'—':>12}  "
                   f"{'—':>16}  {float(codata):>16.4f}  {'(open)':>10}")
             results.append({
                 "isotope": iso, "Z": Z, "N": N,
-                "knot": knot, "M_codata_MeV": str(codata),
+                "knot": knot, "M_codata_MeV": str_at_true_precision(codata),
                 "status": "model_b_braid_open",
             })
             continue
@@ -288,27 +310,28 @@ def main() -> int:
 
         # Total MeV: E_0 · (T1 + T2 + T3 + T5) + T4 + T6
         M_pred = E0_SUBSTRATE_MEV * six["total_hecke"] + six["t4_MeV"] + six["t6_MeV"]
-        err = (M_pred - codata) / codata * 100
+        err = (M_pred - codata) / codata * mp.mpf(100)
 
         print(f"  {iso:>4}  {f'({Z},{N})':>6}  {n_canon:>5}  {rho:>2}  "
-              f"{knot:>14}  {mp.nstr(t1, 8):>12}  "
+              f"{knot[:14]:>14}  {mp.nstr(t1, 8):>12}  "
               f"{float(M_pred):>16.4f}  {float(codata):>16.4f}  "
               f"{float(err):>+9.3f}%")
 
         results.append({
             "isotope": iso, "Z": Z, "N": N,
             "n_canon": n_canon, "knot": knot, "rho": rho,
-            "t1": mp.nstr(t1, 20),
-            "t2_hecke": mp.nstr(six["t2"], 20),
-            "t3_hecke": mp.nstr(six["t3"], 20),
-            "t4_MeV": mp.nstr(six["t4_MeV"], 20),
-            "t5_hecke": mp.nstr(six["t5_hecke"], 20),
-            "t6_MeV": mp.nstr(six["t6_MeV"], 20),
-            "a_K": mp.nstr(six["a_K"], 20),
-            "total_hecke": mp.nstr(six["total_hecke"], 20),
-            "M_pred_MeV": mp.nstr(M_pred, 20),
-            "M_codata_MeV": mp.nstr(codata, 20),
-            "err_pct": mp.nstr(err, 12),
+            "t1_source": t1_source,
+            "t1": str_at_true_precision(t1),
+            "t2_hecke": fmt(six["t2"]),
+            "t3_hecke": fmt(six["t3"]),
+            "t4_MeV": fmt(six["t4_MeV"]),
+            "t5_hecke": fmt(six["t5_hecke"]),
+            "t6_MeV": fmt(six["t6_MeV"]),
+            "a_K": fmt(six["a_K"]),
+            "total_hecke": fmt(six["total_hecke"]),
+            "M_pred_MeV": fmt(M_pred),
+            "M_codata_MeV": str_at_true_precision(codata),
+            "err_pct": fmt(err),
         })
 
     print()
@@ -328,22 +351,24 @@ def main() -> int:
 
     w = (
         WitnessBuilder("build-six-term-substrate-model-b", engine="mpmath")
+        .add_upstream_records(_UPSTREAM_RECORDS)
         .set_description(
             "Six-term substrate-only mass predictor on Model B (SDP-canonical "
-            "low-strand) braids with substrate E_0 (Convention A: CAL-1 + CAL-2 "
-            "only, NO proton-anchor back-fit). Per-term breakdown for "
-            "p, n, D, T, ³He, ⁴He using Model B's canonical-knot strand count "
-            "n_canon (not Model A's 3A) for T2, T3, T4."
+            "low-strand; canonical proton-bridge fallback per bean qou-imkb) "
+            "braids with substrate E_0 at 85-dps proton q_0 (NO proton-mass "
+            "back-fit). Per-term breakdown for p, n, D, T, ³He, ⁴He using "
+            "n_canon for T2, T3, T4."
         )
         .set_content_block("thm:knot-mass-formula-unified")
         .set_audit_only(
             "docs/coordination/six-term-mass-pipeline.md (migration to default "
             "Model B); docs/audits/2026-05-11-model-b-mass-table.md"
         )
-        .add_parameter("q_0", mp.nstr(Q0, 50))
-        .add_parameter("m_e_MeV", mp.nstr(mp.mpf(M_E_MEV), 20))
-        .add_parameter("E_0_MeV_substrate", mp.nstr(E0_SUBSTRATE_MEV, 20))
+        .add_parameter("q_0", fmt(Q0))
+        .add_parameter("m_e_MeV", str_at_true_precision(M_E_MEV))
+        .add_parameter("E_0_MeV_substrate", fmt(E0_SUBSTRATE_MEV))
         .add_parameter("tower_mode", "r-side-bare")
+        .add_parameter("t1_source", t1_source)
         .add_parameter("calibration", "substrate Convention A (no CODATA back-fit)")
         .add_data("results", results)
     )
