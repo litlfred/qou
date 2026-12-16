@@ -12,19 +12,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QCalculus.KirillovPentagon.kirillov_theorem_I",
+     "name": "QOU.FaddeevKashaevPentagon.pentagon_rescaled",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/lean/QCalculus/KirillovPentagon.lean",
-      "line": 406
+      "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.lean",
+      "line": 113
      },
-     "package": "qou",
-     "module": "QCalculus.KirillovPentagon",
-     "href": "en/lean/qou/#/m/QCalculus.KirillovPentagon/QCalculus.KirillovPentagon.kirillov_theorem_I",
+     "package": "folio",
+     "module": "folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane",
+     "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled",
      "description": {
       "layer": "L2",
-      "text": "**Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed\nquantum plane over a commutative ring, with `ab = q·ba` (`gen_a_mul_gen_b`) and every\n`1 − q^(i+1)` a unit (over a field: `q` not a root of unity),\n`e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved."
+      "text": "**The Faddeev–Kashaev pentagon for the rescaled pair.** With `ab = p·ba` and every\n`1 - p^(i+1)` a unit, for every `c : K`,\n\n  `e_p(ca) e_p(cb) = e_p(cb) e_p(-(cb)(ca)) e_p(ca)`\n\nin the completed quantum plane. At `c = p`, `a = v`, `b = u` this is the corpus form\n`Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-vu) Φ_q(v)` with `uv = q·vu`, `p = q⁻¹` (module docstring).\nProof: apply the multiplicative rescaling to both sides of Kirillov's Theorem I."
      },
      "usedBy": [
       {
@@ -56,19 +56,19 @@
     {
      "layer": "L3",
      "form": "lean",
-     "name": "QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+     "name": "QCalculus.KirillovPentagon.kirillov_theorem_I",
      "keyword": "theorem",
      "status": "proved",
      "source": {
-      "path": "folio/quantum-observable-universe/mass-theory/faddeev-kashaev-pentagon-quantum-plane.lean",
-      "line": 113
+      "path": "folio/quantum-observable-universe/lean/QCalculus/KirillovPentagon.lean",
+      "line": 406
      },
-     "package": "folio",
-     "module": "folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane",
-     "href": "en/lean/folio/#/m/folio.quantum-observable-universe.mass-theory.faddeev-kashaev-pentagon-quantum-plane/QOU.FaddeevKashaevPentagon.pentagon_rescaled",
+     "package": "qou",
+     "module": "QCalculus.KirillovPentagon",
+     "href": "en/lean/qou/#/m/QCalculus.KirillovPentagon/QCalculus.KirillovPentagon.kirillov_theorem_I",
      "description": {
       "layer": "L2",
-      "text": "**The Faddeev–Kashaev pentagon for the rescaled pair.** With `ab = p·ba` and every\n`1 - p^(i+1)` a unit, for every `c : K`,\n\n  `e_p(ca) e_p(cb) = e_p(cb) e_p(-(cb)(ca)) e_p(ca)`\n\nin the completed quantum plane. At `c = p`, `a = v`, `b = u` this is the corpus form\n`Φ_q(v) Φ_q(u) = Φ_q(u) Φ_q(-vu) Φ_q(v)` with `uv = q·vu`, `p = q⁻¹` (module docstring).\nProof: apply the multiplicative rescaling to both sides of Kirillov's Theorem I."
+      "text": "**Kirillov (1995), Theorem I (eq. (2.60)), the Faddeev–Kashaev pentagon.** In the completed\nquantum plane over a commutative ring, with `ab = q·ba` (`gen_a_mul_gen_b`) and every\n`1 − q^(i+1)` a unit (over a field: `q` not a root of unity),\n`e_q(a) e_q(b) = e_q(b) e_q(-ba) e_q(a)`. Both bracketings of the right-hand side are proved."
      },
      "usedBy": [
       {
