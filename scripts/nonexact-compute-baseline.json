@@ -1473,9 +1473,6 @@
 "computations/hbond_vdw_sdp.py": {
 "precision": 1
 },
-"computations/he4_9_3_interface_operator_probe.py": {
-"precision": 1
-},
 "computations/he4_exceeds_pairwise_maximum_probe.py": {
 "precision": 1
 },
@@ -1594,9 +1591,6 @@
 },
 "computations/lambda_scale_rd_c4_pslq_search.py": {
 "identify": 3,
-"precision": 1
-},
-"computations/lambda_scale_rd_h4_half_symmetric.py": {
 "precision": 1
 },
 "computations/lambda_scale_rd_hoefsmit_symbolic.py": {
