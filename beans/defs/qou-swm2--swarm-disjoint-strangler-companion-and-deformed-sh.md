@@ -100,3 +100,8 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Merge Steward (`origin/main @ 54104fb3780`, 70 PRs merged this session):** Merged `#15170` (`vacuous-green` `47->22`, `y-lambda-undeclared-column` `3->2`, `mpf-json-encoder` `12->5`, `raw-float64` `762->760`); deploying live site on `54104fb3780`.
 - **SM / Eightfold Way / N-table Wave-1 Draft PRs ready for owner review:** `#15166` (`N32`/`N24`/`N44`/`F3`), `#15168` (`qou-4b84`/`qou-cyna`/`qou-79ra`/`qou-zd6l`), `#15173` (`qou-0wfc`/`qou-cb3r`/`qou-8pl2`).
 - **Wave-2 & Exposition Audits active:** `W2` (`N50`/`N20`/`N64`), `W4` (`qou-d69e` Table 3.7c sin^2 theta_W RG / `qou-ghwy` 95-dps 3x2x1 / `qou-ukqh` 3+1 Goldstone), `W6` (`speculative-open-problems/` obstruction hierarchy audit), `W1` (`information-theory/` Turing + Gödel completeness/consistency audit).
+
+### Heartbeat #38 (2026-12-16T13:17:31Z)
+- **Merge Steward (`origin/main @ a9de20830d5`, 74 PRs merged this session):** Merged owner-approved derivation PRs `#15166`, `#15168`, `#15173`, `#15174` (`MISSING: 0`, 14 beans closed at `8abeba6a41c`); Wave-2 SM Draft PR `#15176` (`0f83706ca848`) completed (`qou-d69e`/`qou-ukqh`/`qou-ghwy`).
+- **Publishing:** `qou` site deploy (`task-27833`) and `folio-assistant-sci` site publish (`task-28056`, replacing placeholder `index.html` while keeping `v0/`, `ns/`, `0.1.0/`) both running in background.
+- **Active Siblings (3):** `W1` (Ch 21 `information-theory/` Gödel-Lawvere-Turing-Hochschild spine), `W6` (`speculative-open-problems/` 6-Rung Relational Hierarchy + local varying `q(x) > 1` `n >= 2` quantum-pressure YM framing vs Clay `q = 1` classical premise), `W3` (`TwoStrandQuantumPressureMassGap.lean` + 85-dps witness).
