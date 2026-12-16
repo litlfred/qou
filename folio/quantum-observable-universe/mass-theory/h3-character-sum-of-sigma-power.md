@@ -8,7 +8,7 @@ $$
   \qquad
   \chi_{(1,1,1)}(\sigma_1^n) = (-q^{-1})^n = -a_n q^{-1} + b_n .
 $$
-2. *Consequently, for weights $W_{(3)}, W_{(2,1)}, W_{(1,1,1)} \in R$ and $n = 2m + 1$,*
+2. *Consequently, for all weights $W_{(3)}, W_{(2,1)}, W_{(1,1,1)} \in R$,*
 $$
   W_{(3)}\, q^{n} + W_{(2,1)}\,(a_{n} h + 2 b_{n}) + W_{(1,1,1)}\,(-q^{-1})^{n}
   \;=\;

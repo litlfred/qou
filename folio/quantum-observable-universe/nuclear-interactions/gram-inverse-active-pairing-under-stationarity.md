@@ -16,5 +16,3 @@ $$
 $$
 2. *$i \in A$ if and only if $u_i > 0$.*
 3. *If $x \ne 0$, then $A$ is nonempty.*
-
-*In the confinement setting, $x = x^*$ is the primal optimum of the [operator-selection linear program](#prop:confinement-operator-selection) on the normal-form basis $b_1, \ldots, b_d$, $u = y^*$ are its shadow prices, $M = G^{-1}$ is the Frobenius dual-basis matrix on the active subspace, and $p(O, j) = \langle O, b_j \rangle$.*

@@ -77,13 +77,12 @@ theorem confinement_frobenius_reciprocity {d : ℕ} {Obs : Type*}
     (hsymm : ∀ i j, Ginv i j = Ginv j i)
     (hlin : ∀ O, physExp O = ∑ j, x j * pairing O j)
     (hstat : ∀ j ∈ activeSet u, x j = ∑ i ∈ activeSet u, Ginv j i * u i)
-    (hsupp : ∀ j, j ∉ activeSet u → x j = 0)
-    (hnontriv : ∃ i, x i ≠ 0) :
+    (hsupp : ∀ j, j ∉ activeSet u → x j = 0) :
     (∀ O, physExp O = ∑ i ∈ activeSet u, ∑ j ∈ activeSet u,
         u i * Ginv i j * pairing O j) ∧
     (∀ i, i ∈ activeSet u ↔ 0 < u i) ∧
-    (activeSet u).Nonempty := by
-  refine ⟨fun O => ?_, mem_activeSet u, ?_⟩
+    ((∃ i, x i ≠ 0) → (activeSet u).Nonempty) := by
+  refine ⟨fun O => ?_, mem_activeSet u, fun hnontriv => ?_⟩
   · rw [hlin O, ← Finset.sum_subset (Finset.subset_univ (activeSet u))
       (fun j _ hj => by rw [hsupp j hj, zero_mul])]
     calc ∑ j ∈ activeSet u, x j * pairing O j

@@ -5,6 +5,6 @@ export default proof({
   of: "prop:h3-character-sum-of-sigma-power",
   title: "Proof of the $H_3$ character formula for $\\sigma_1^n$",
   uses: ["prop:h3-character-sum-of-sigma-power"],
-  lean: { ref: "qou:QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_eq_character_sum" },
+  lean: { ref: "qou:QOU.BraidKnot.LeptonBringSurfaceH3.h3_character_sum_of_sigma_power" },
   cites: ["hoefsmit1974"],
 });

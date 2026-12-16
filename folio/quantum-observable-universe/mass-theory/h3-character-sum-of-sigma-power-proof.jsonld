@@ -19,7 +19,7 @@
   "cites": [
     "references/hoefsmit1974"
   ],
-  "leanRef": "qou:QOU.BraidKnot.LeptonBringSurfaceH3.lepton_V_hat_eq_character_sum",
+  "leanRef": "qou:QOU.BraidKnot.LeptonBringSurfaceH3.h3_character_sum_of_sigma_power",
   "text": "h3-character-sum-of-sigma-power-proof.md",
   "provenance": "authored"
 }
