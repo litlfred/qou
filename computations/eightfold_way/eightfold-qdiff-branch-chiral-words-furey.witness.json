@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-16T22:02:07.965410+00:00",
-  "commitSha": "d1af494205225012ceeaad76223eb78115b9ea68",
+  "computedAt": "2026-12-16T22:14:17.652442+00:00",
+  "commitSha": "314e2c0f65e7240dd04bce4d4306ed03ec13f805",
   "assertions": [
     {
       "name": "qou_d8de_cubic_disc_affine_pullback_branch_invariance_85dps_check",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 86,
+  "durationMs": 65,
   "computation": "eightfold-qdiff-branch-chiral-words-furey",
   "scriptFile": "eightfold_qdiff_branch_chiral_words_furey_probe.py",
   "scriptHash": "c1076a71fd7d",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "314e2c0f65e7240dd04bce4d4306ed03ec13f805",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
