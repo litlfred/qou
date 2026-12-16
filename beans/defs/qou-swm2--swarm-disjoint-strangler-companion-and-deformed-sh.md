@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-16T11:50:42Z
+updated_at: 2026-12-16T12:17:43Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -92,3 +92,6 @@ Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launc
 
 ### Update (2026-12-16T11:50:42Z)
 Heartbeat #35: origin/main @ 2882d62ad7a9 (66 PRs merged across qou + platform repos under 11:09Z-23:10Z 2026-12-16 grant: #15152, cat-harness-tools#2686, cat-harness#1514, folio-assistant-sci#298, #15153, #15156, #15160). Gating W1 #15165 next; active derivation-gap siblings W4 (SM), W3 (Eightfold Way), W2 (N-table) + Wave-15 W5, W7. Disk: 21 GB free on /.
+
+### Update (2026-12-16T12:17:43Z)
+Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform repos; #15165 W1 matrix-to-end/base-ring and #15154 identification-splits merged). Draft PRs #15166 (W2 N-table N32/N24/N44/F3) and #15168 (W4 SM Weinberg/nu-Z/GIM/3-8-trace) open; W3 (Eightfold Way) and W5/W7 finishing PR creation. All 6 platform pins current. Disk: 20 GB free on /.
