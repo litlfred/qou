@@ -1,0 +1,180 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:30:34.109092+00:00",
+  "commitSha": "ece875474019d671b5b13ee0f91fab765d14ad27",
+  "assertions": [
+    {
+      "name": "qou_q6lw_cleared_colour_avg_hecke_and_line_collapse_85dps_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-86",
+      "source": "cleared_colour_avg_hecke_and_line_collapse"
+    },
+    {
+      "name": "qou_q6lw_charge_conjugation_9sheet_symmetry_and_zero_nucleon_charm_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "colour_sector_charge_conjugation_and_zero_nucleon_charm"
+    },
+    {
+      "name": "qou_tekm_polytropic_eos_negative_mayer_b2_and_no_cyclotomic_resonance_check",
+      "computed": "4.794036587204811087007589799791284807592983898925243715929247184753032475314175641074e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-86",
+      "source": "boyle_virial_and_cyclotomic_resonance_diagnostic, BoyleVirialResonancePremise, not_boyleVirialResonancePremise_of_attractive_mayer_factor"
+    },
+    {
+      "name": "qou_qb7u_blowup_e2_minus1_fibre_hecke_skein_and_injectivity_refutation_check",
+      "computed": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-86",
+      "source": "exceptionalDivisor_self_intersection_and_blowdown, fibreHecke_satisfies_localisation_invertibility_and_skein, refutes_base_shift_and_unrestricted_noninjective_completeness, ExceptionalDivisorQuantumNumberCompletenessPremise"
+    },
+    {
+      "name": "qou_reya_finite_qpochhammer_functional_eq_and_depth3_85dps_check",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-86",
+      "source": "qPochhammerTrunc_functional_eq_and_depth3"
+    },
+    {
+      "name": "qou_reya_noncommuting_weyl_pentagon_defect_and_frobenius_strata_85dps_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.000000000e-86",
+      "source": "weyl_qbinomial_and_pentagon_defect, frobeniusPartialSum_truncation_and_tail_sensitivity, QuantumDilogarithmGbDepthStratificationPremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 9,
+  "computation": "eightfold-colorcharm-boyle-excdiv-qdilog",
+  "scriptFile": "eightfold_colorcharm_boyle_excdiv_qdilog_probe.py",
+  "scriptHash": "a7f17c3d169d",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_colorcharm_boyle_excdiv_qdilog_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_colorcharm_boyle_excdiv_qdilog_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 9-sheet colour-averaged inter-nucleon Hecke generator vs heavy-flavour charm & charge conjugation C (qou-q6lw), Boyle virial & cyclotomic resonance diagnostic across locally varying q(x) > 1 evaluated at q_0 (qou-tekm), blow-up exceptional-divisor E^2 = -1 vs Hecke vertex operator invariants (qou-qb7u), and finite q-Pochhammer / non-commuting Weyl q-binomial / Frobenius GB-depth stratification identities (qou-reya).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-colorcharm-boyle-excdiv-qdilog.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/ColourVsCharmBoyleResonanceExceptionalVertexAndQDilog.lean",
+    "audit_doc": "docs/audits/2026-12-16-eightfold-colorcharm-boyle-excdiv-qdilog.md",
+    "beans_drained": [
+      "qou-q6lw",
+      "qou-tekm",
+      "qou-qb7u",
+      "qou-reya"
+    ],
+    "epic": "qou-8lxd",
+    "tracking_issue": 15283,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "substrate_benchmark_q0": {
+      "q0Anchor": "proton",
+      "patch_locality_note": "q(x) > 1 varies locally across cosmic patches; q_0 is our local proton-pinned patch benchmark",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "skein_h_q0_minus_q0inv_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+      "q_integer_2_at_q0_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "q_integer_3_at_q0_85dps": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364"
+    },
+    "section1_colour_vs_charm_qou_q6lw": {
+      "selected": "none",
+      "verdict": "colour_sector_gluon_exchange_not_charm_flavour",
+      "cleared_twice_sigma_avg_c0_cs_at_q0_85dps": [
+        "-0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+      ],
+      "twice_sigma_avg_markov_factor_at_q0_85dps": "0.7855207924141917965608322502000643198366239653940033973153590556962397316611409642112",
+      "hecke_and_burau_max_residual_85dps": "0.0",
+      "nine_sheet_decomposition": "3 x 3 = 1 (A) + 3 (T_1) + 5 (H) = 9",
+      "off_diagonal_same_flavour_counts": {
+        "pp_of_6": 2,
+        "nn_of_6": 2,
+        "pn_of_6": 2,
+        "pp_all_9": 5,
+        "nn_all_9": 5,
+        "pn_all_9": 4,
+        "pp_minus_nn_weight_tensor_csb": 0
+      },
+      "charge_conjugation_c_involution_and_64_pair_invariance": true,
+      "nucleon_antinucleon_total_charm_projection": 0,
+      "heavy_meson_dplus_charm_projection": 1
+    },
+    "section1_boyle_resonance_diagnostic_qou_tekm": {
+      "selected": "none",
+      "corpus_boyle_thermodynamic_mentions": 0,
+      "bib_boyle2020_disambiguation": "Latham Boyle (2020) arXiv:2006.16265 exceptional Jordan algebra J_3(O_C), unrelated to thermodynamic Boyle temperature",
+      "polytropic_fermi_exponent": "5/3",
+      "virial_two_body_density_exponent": "2",
+      "borromean_volume_8G_85dps": "7.327724753417752120436828119459072886193194994253377074131984956974104158210038155835",
+      "effective_borromean_mass_M_B_at_q0_85dps": "746.4180075979671389879351092645748142151241075418991249932400473597511687873496626381",
+      "effective_deconfined_mass_M_D_at_q0_85dps": "0.6702989555690407665841639926972876052964135828280443055879774753015406760769053799692",
+      "borromean_to_cfl_kinetic_stiffness_ratio_at_q0_85dps": "6948.893519553958431078652816345867821475177858110282546545068605889177335156169243351",
+      "two_body_mayer_raw_at_q1": "-1/8",
+      "two_body_mayer_reduced_at_q1": "-1/2",
+      "two_body_mayer_raw_at_q0_85dps": "-0.2141664558260938868176080525391565683490935507591739292932791809396157628143543744476",
+      "two_body_mayer_reduced_at_q0_85dps": "-0.6072396037929041017195838748999678400816880173029983013423204721518801341694295178944",
+      "cyclotomic_resonance_at_real_q_gt_1": false,
+      "boyle_premise_class": "BoyleVirialResonancePremise",
+      "boyle_premise_instances": 0
+    },
+    "section2_exceptional_divisor_vertex_qou_qb7u": {
+      "selected": "none",
+      "exceptional_self_intersection_E2": -1,
+      "pullback_orthogonality_H_dot_E": 0,
+      "fibre_hecke_localisation_skein_max_residual_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "injective_word_distinct_state_separation_85dps": "2.491416450861857918775725169179072691972833489974193603524427556148167314194301064374",
+      "unrestricted_all_endomorphisms_completeness_refuted": true,
+      "completeness_premise_class": "ExceptionalDivisorQuantumNumberCompletenessPremise",
+      "completeness_premise_instances": 0
+    },
+    "section3_quantum_dilogarithm_stratification_qou_reya": {
+      "selected": "none",
+      "finite_qpochhammer_shift_max_residual_N0_to_12_85dps": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "finite_qpochhammer_depth3_at_h0_85dps": "0.4509501556972442654457206948603010747807668258120601088646016850096559298254348921676",
+      "noncommuting_weyl_pentagon_max_residual_85dps": "0.0",
+      "unstratified_kstar_plus_1_tail_magnitude_85dps": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938",
+      "stratification_premise_class": "QuantumDilogarithmGbDepthStratificationPremise",
+      "stratification_premise_instances": 0
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
