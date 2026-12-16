@@ -95,3 +95,8 @@ Heartbeat #35: origin/main @ 2882d62ad7a9 (66 PRs merged across qou + platform r
 
 ### Update (2026-12-16T12:17:43Z)
 Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform repos; #15165 W1 matrix-to-end/base-ring and #15154 identification-splits merged). Draft PRs #15166 (W2 N-table N32/N24/N44/F3) and #15168 (W4 SM Weinberg/nu-Z/GIM/3-8-trace) open; W3 (Eightfold Way) and W5/W7 finishing PR creation. All 6 platform pins current. Disk: 20 GB free on /.
+
+### Heartbeat #37 (2026-12-16T12:41:49Z)
+- **Merge Steward (`origin/main @ 54104fb3780`, 70 PRs merged this session):** Merged `#15170` (`vacuous-green` `47->22`, `y-lambda-undeclared-column` `3->2`, `mpf-json-encoder` `12->5`, `raw-float64` `762->760`); deploying live site on `54104fb3780`.
+- **SM / Eightfold Way / N-table Wave-1 Draft PRs ready for owner review:** `#15166` (`N32`/`N24`/`N44`/`F3`), `#15168` (`qou-4b84`/`qou-cyna`/`qou-79ra`/`qou-zd6l`), `#15173` (`qou-0wfc`/`qou-cb3r`/`qou-8pl2`).
+- **Wave-2 & Exposition Audits active:** `W2` (`N50`/`N20`/`N64`), `W4` (`qou-d69e` Table 3.7c sin^2 theta_W RG / `qou-ghwy` 95-dps 3x2x1 / `qou-ukqh` 3+1 Goldstone), `W6` (`speculative-open-problems/` obstruction hierarchy audit), `W1` (`information-theory/` Turing + Gödel completeness/consistency audit).

@@ -327,3 +327,5 @@ Status in-progress → todo. No bean update since before 07:22Z and no open PR u
 ## 2026-12-14 — reconciled (completed) in the milestone-backlog drain (qou-sfms, batch A)
 Evidence: PR #10867 (2fa0ff1e602, 2026-12-02) landed every surviving item. scripts/precision-gates.sh runs 'mpf json encoder ratchet' (computations/audits/mpf_json_encoder_audit.py --strict) as BLOCKING; the audit recognises _ser/_serialise-sanitised payloads; '--self-test' passes 10/10 on main today; and the gate names qou_substrate.witness.atomic_write_json / WitnessBuilder.save() as the canonical atomic writer, hard-blocking PROVEN_RAW_MPF_DUMP at 0.
 Thread: Reconcile the compute and accuracy backlog (session https://claude.ai/code/session_01Qmmkt5ZMWZazqDu6gwQaua).
+
+- 2026-12-16T12:41:49Z: PR #15170 (`54104fb3780`) shrunk `docs/audits/mpf-json-encoder-baseline.json` from 12 -> 5 (-7 scripts) and `raw-float64-baseline.json` from 762 -> 760.
