@@ -2,13 +2,13 @@
 # qou-qs1d
 $schema: bean/1.0.0
 title: Define the quark state as the degree>=1 part of NF(gamma gamma), (2,1)-projected — Lean first
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - quark-state
 created_at: 2026-11-15T08:00:00Z
-updated_at: 2026-11-29T10:25:15Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-qs0e
 ---
 

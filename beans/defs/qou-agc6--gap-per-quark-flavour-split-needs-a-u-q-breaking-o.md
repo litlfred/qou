@@ -2,10 +2,10 @@
 # qou-agc6
 $schema: bean/1.0.0
 title: 'GAP: per-quark flavour split needs a U_q-breaking object with a triple zero at q=1'
-status: todo
+status: in-progress
 type: task
 created_at: 2026-11-21T18:48:13Z
-updated_at: 2026-11-22T21:59:12Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-qs0e
 ---
 

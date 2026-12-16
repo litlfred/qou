@@ -2,13 +2,13 @@
 # qou-esvm
 $schema: bean/1.0.0
 title: 'SM gap (L1): graded Molien/Hilbert series with Weyl integration for SU(2), SU(3)'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:49Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-4iop
 ---
 

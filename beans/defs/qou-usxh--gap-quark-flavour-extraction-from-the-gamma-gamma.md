@@ -2,12 +2,12 @@
 # qou-usxh
 $schema: bean/1.0.0
 title: 'GAP: quark-flavour extraction from the gamma-gamma NF is unformalised; chain at phi=0 yields no quark'
-status: todo
+status: in-progress
 type: task
 tags:
     - quark-state
 created_at: 2026-11-15T08:17:21Z
-updated_at: 2026-11-15T08:17:21Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-qs0e
 blocking:
     - qou-qs2u

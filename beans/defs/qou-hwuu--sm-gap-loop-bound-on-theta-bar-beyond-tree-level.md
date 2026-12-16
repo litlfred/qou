@@ -2,13 +2,13 @@
 # qou-hwuu
 $schema: bean/1.0.0
 title: 'SM gap: loop bound on theta-bar beyond tree level'
-status: todo
+status: in-progress
 type: task
 priority: high
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:33Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-4iop
 ---
 

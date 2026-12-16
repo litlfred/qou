@@ -2,11 +2,11 @@
 # qou-mk34
 $schema: bean/1.0.0
 title: 'GAP: derive the pair (3,4) in m_K^2/m_pi^2 = [3]_q[4]_q from a definition of K and pi (currently scan-selected)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 created_at: 2026-11-20T08:13:33Z
-updated_at: 2026-12-05T10:20:00Z
+updated_at: 2026-12-16T15:25:39Z
 tags:
     - compute-accuracy
 parent: qou-3l2l

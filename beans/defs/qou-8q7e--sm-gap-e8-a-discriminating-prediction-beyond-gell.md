@@ -2,13 +2,13 @@
 # qou-8q7e
 $schema: bean/1.0.0
 title: 'SM gap (E8): a discriminating prediction beyond Gell-Mann-Okubo'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
     - sm-closure
 created_at: 2026-12-13T12:23:46Z
-updated_at: 2026-12-15T12:30:00Z
+updated_at: 2026-12-16T15:25:39Z
 parent: qou-4iop
 ---
 
