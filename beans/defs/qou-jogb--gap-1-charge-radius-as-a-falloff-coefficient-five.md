@@ -2,7 +2,7 @@
 # qou-jogb
 $schema: bean/1.0.0
 title: 'Gap 1: charge radius as a falloff coefficient -- five routes, and the proton-radius-puzzle block may be stale'
-status: todo
+status: in-progress
 pr: 8203
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-mass
 created_at: 2026-09-13T05:32:01Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:56:39Z
 parent: qou-8lxd
 ---
 

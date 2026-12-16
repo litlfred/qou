@@ -2,7 +2,7 @@
 # qou-ihtw
 $schema: bean/1.0.0
 title: 'OBS: GW170817 kilonova Sr II — is the r-process path a nuclear-chart probe? (masses + beta-rates far from stability under shifted alpha)'
-status: todo
+status: in-progress
 pr: 8203
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-obs
 created_at: 2026-09-07T13:44:34Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:56:39Z
 parent: qou-8lxd
 ---
 

@@ -2,7 +2,7 @@
 # qou-fu7d
 $schema: bean/1.0.0
 title: 'OBS: Reticulum II — can isotope ratios (not element ratios) be resolved in r-II dwarf stars? the elemental/isotopic discriminator is the whole test'
-status: todo
+status: in-progress
 pr: 8203
 type: task
 priority: normal
@@ -10,7 +10,7 @@ tags:
     - reorg-2026-10-04
     - 8f-obs
 created_at: 2026-09-07T13:44:35Z
-updated_at: 2026-11-20T16:06:50Z
+updated_at: 2026-12-16T21:56:39Z
 parent: qou-8lxd
 ---
 
