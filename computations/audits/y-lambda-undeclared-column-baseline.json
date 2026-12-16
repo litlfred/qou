@@ -1,26 +1,16 @@
 {
  "_comment": "Check-D ratchet. DRAINS, NEVER GROWS \u2014 declare weight_family at the producer instead of adding an entry here. See the module docstring.",
- "count": 20,
+ "count": 10,
  "undeclared_columns": [
   "alpha/alpha-k-jones-markov-h12.witness.json::y_lambda_table",
-  "binding-a3plus-full-theta-assembly.witness.json::by_partition",
   "chi-deuteron-h6-at-q0-50dps-matrix-m.witness.json::by_partition",
-  "chi-deuteron-h6-at-q0-90dps-matrix-m.witness.json::by_partition",
   "chi-helium-3-h9-at-q0-50dps-matrix-m.witness.json::by_partition",
   "chi-helium-4-h12-at-q0-50dps-binding.witness.json::by_partition",
   "chi-helium-4-h12-at-q0-50dps-matrix-m.witness.json::by_partition",
   "chi-lithium-5-h15-at-q0-50dps-matrix-m.witness.json::by_partition",
   "chi-lithium-6-h18-at-q0-50dps-matrix-m.witness.json::by_partition",
   "chi-tritium-h9-at-q0-50dps-matrix-m.witness.json::by_partition",
-  "delta-lambda-categorical-verification.witness.json::per_lambda",
   "deltalambda/he4-binding-k-stage2.witness.json::per_lambda_top10",
-  "deltalambda/he4-stage2-ranking-seminormal-xcheck.witness.json::per_lambda_top10",
-  "gap-a1-binding-k-sdp-feasibility.witness.json::per_lambda_chi_K",
-  "he4-canonical-tr-m-block-fingerprint.witness.json::per_block_ranked",
-  "probe-option-e-phase2-crystal-vertex-candidates.witness.json::contributions",
-  "probes/su4-1111-markov-trace.witness.json::per_partition",
-  "rho-w-crystal-vertex-trace.witness.json::by_partition",
-  "wenzl-y-lambda-h12.witness.json::per_partition",
-  "wenzl-y-lambda-h9.witness.json::per_partition"
+  "gap-a1-binding-k-sdp-feasibility.witness.json::per_lambda_chi_K"
  ]
 }
