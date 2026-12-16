@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-15T13:50:58.137127+00:00",
-  "commitSha": "8c7bd0777c1cb2ff8bb3ee3a91c5da9b787fae84",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T21:39:31.623505+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "summary_total_observables",
@@ -14,7 +14,7 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 269,
+  "durationMs": 26,
   "computation": "per-observable-100x-status",
   "scriptFile": "per_observable_100x_status.py",
   "scriptHash": "60b42527ad81",
@@ -26,15 +26,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "635ff02405e50b2e"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -705,19 +705,19 @@
       },
       {
         "path": "m-p-borromean-verification-50dps.witness.json",
-        "sha256": "37155017c70945c91fa2a0a7d4f85debf05de38c1eaa36edbf12008d58c8851a",
-        "size_bytes": 12261,
-        "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
-        "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
-        "computedAt": "2026-12-10T19:36:32.140811+00:00"
+        "sha256": "863bbd3644b2bb5c8e6cb4a60fde73196939ff1b787fccd36419ebaf11b459ce",
+        "size_bytes": 12343,
+        "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+        "computedAt": "2026-12-16T02:34:33.837906+00:00"
       },
       {
         "path": "q-beta-operator-valued-N3.witness.json",
-        "sha256": "ccc915ce5b98f6c6f827c319097234d025a79efa521e9fdb18206bc8a847001d",
-        "size_bytes": 5678,
-        "commitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "scriptCommitSha": "f947b235843af807c4ec7dea26af544fda4c2e8f",
-        "computedAt": "2026-08-21T16:24:01.734853+00:00"
+        "sha256": "a65ee97c3a62454a7d308d533dd2c611078a53d0a18da0190bf89201aee03dbb",
+        "size_bytes": 6577,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:04.137282+00:00"
       },
       {
         "path": "codata-2022-validation-masses.witness.json",
@@ -729,19 +729,19 @@
       },
       {
         "path": "cal-3-q-beta.witness.json",
-        "sha256": "7b198a3577e88b39f0d877d0080fa3c717f3732c7d57c2be99f08f63320e9248",
-        "size_bytes": 5235,
-        "commitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "scriptCommitSha": "1075bfa6d689c02527bc201ec6977363ff234c6d",
-        "computedAt": "2026-11-24T09:34:49.944728+00:00"
+        "sha256": "837df2e992116bf41b975b35798aab7d1ea1a2cc4bec049c9dc8a4da2b093fc0",
+        "size_bytes": 5688,
+        "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+        "computedAt": "2026-12-16T08:02:03.081515+00:00"
       },
       {
         "path": "meson-kaon-pion-derivation.witness.json",
-        "sha256": "39905ccf47579d681636d9c899ad01d359573dac1710d6c730e589ebc05a883d",
-        "size_bytes": 5459,
-        "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
-        "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
-        "computedAt": "2026-11-20T15:37:55.673703+00:00"
+        "sha256": "99e284e853253d9516c478ca9e5b3e5830d26da0d0ee98ba3ba5ba0586f5d58d",
+        "size_bytes": 5607,
+        "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
+        "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
+        "computedAt": "2026-12-15T20:57:05.094223+00:00"
       },
       {
         "path": "alpha-em-schwinger-ladder.witness.json",
