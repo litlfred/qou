@@ -23,7 +23,7 @@
     "valuation",
     "orbit-average"
   ],
-  "leanRef": "qou:QOU.BringsSurface.collatz_contact_boundary",
+  "leanRef": "qou:QOU.Core.collatz_contact_boundary",
   "text": "collatz-contact-boundary-defn.md",
   "provenance": "authored"
 }

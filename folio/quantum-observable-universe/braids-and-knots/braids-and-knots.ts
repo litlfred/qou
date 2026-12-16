@@ -303,6 +303,10 @@ export default chapter({
       label: "sec:arithmetic-braid-towers",
       blocks: [
         "arithmetic-braid-towers-intro",
+        "local-q-zeta-function",
+        "local-q-zeta-function-remark",
+        "hasse-weil-bound",
+        "hasse-weil-bound-proof",
         "bring-frobenius-traces",
         "bring-frobenius-traces-proof",
         "braid-prime-tests-are-frobenius-tests",
