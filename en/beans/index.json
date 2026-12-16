@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2182,
+      "count": 2181,
       "unit": "open beans"
     }
   },
@@ -89879,14 +89879,14 @@
     {
       "id": "qou-swm2",
       "title": "Swarm: disjoint strangler, companion-paper completeness & deformed-shell nuclear drain (2026-12-15)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-swrm",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-16T08:35:00Z",
+      "updatedAt": "2026-12-16T09:56:00Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -116789,13 +116789,13 @@
         "status": "in-progress",
         "epics": 0,
         "total": 5,
-        "closed": 0,
-        "open": 5,
-        "inProgress": 3,
+        "closed": 1,
+        "open": 4,
+        "inProgress": 2,
         "todo": 2,
         "draft": 0,
         "unclassified": 0,
-        "share": 0,
+        "share": 0.2,
         "page": "qou-swrm/"
       },
       {
@@ -116928,8 +116928,8 @@
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2182,
-    "coveredOpen": 2054,
+    "openTotal": 2181,
+    "coveredOpen": 2053,
     "duplicateIds": 0
   }
 }
