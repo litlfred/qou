@@ -2,7 +2,7 @@
 # qou-7645
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result prop:cartier-duality (provedIn dieudonne1973)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-16T22:16:44Z
 ---
 
 Block `prop:cartier-duality` (folio/leitner2005-formal-groups/formal-groups/cartier-duality.ts) is provedIn `dieudonne1973` (Ch. I, §2, no. 13 (I.2.13)). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-7645"]`.

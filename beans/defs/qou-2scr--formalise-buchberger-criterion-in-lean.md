@@ -2,7 +2,7 @@
 # qou-2scr
 $schema: bean/1.0.0
 title: 'Formalise in Lean the cited result thm:buchberger-criterion (provedIn leitnerpawloski2004)'
-status: todo
+status: in-progress
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
 parent: qou-pcit
 created_at: 2026-12-12T01:15:00Z
-updated_at: 2026-12-12T01:15:00Z
+updated_at: 2026-12-16T22:16:44Z
 ---
 
 Block `thm:buchberger-criterion` (folio/leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts) is provedIn `leitnerpawloski2004` (§2, Thm. 8). Owner 2026-12-11, verbatim: "external citation counts as a proof.... but then needs bean to formalize in lean". Filed under epic qou-pcit; the block now carries `tracking: ["qou-2scr"]`.
