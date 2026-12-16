@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "local-classical",
+  "title": "Local classical use only shrinks (classical tactic, open Classical, Classical.* constants)",
+  "mode": "strict",
+  "because": "owner 2026-11-29 constructive strangler (milestone qou-ifwe, epic qou-4ljd); card 2026-12-05 \"Add Decidable hypotheses\"",
+  "command": "python3 scripts/local-classical-ratchet.py --check",
+  "verdict": "pass",
+  "reason": "",
+  "exit_code": 0,
+  "seconds": 13.6,
+  "output_sha256": "85fe6cd69fd2d1c27faaf2301ccb9f26480286b47028d5057197dadc4ed34567",
+  "output_head": "SHRANK lean/QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean  tactic: 2 -> 1  (run --shrink to lower the baseline)\nSHRANK lean/QOU/Transcendental/MathlibExt/RothSiegelBound.lean  tactic: 4 -> 0  (run --shrink to lower the baseline)\nlocal classical uses: 1141 in 445 files (baseline 1146 in 446); new/grew 0, shrank 2",
+  "counts": {
+    "pass": 1
+  }
+}

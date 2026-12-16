@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "lp-dual-survey",
+  "node": "Task_LpDual",
+  "title": "LP-dual survey (informational)",
+  "verdict": "pass",
+  "reason": "",
+  "mode": "advisory",
+  "exit_codes": [
+    0
+  ],
+  "seconds": 0.4,
+  "output_sha256": "14b0685db5763a13860a2291a4f9d64bb63e77e0906cca17db9a2a8bb95ca1ff",
+  "output_head": "Scanned 4530 witness files; 26 flagged as LP/SDP/operator-selection.\n\n\u2139 6 flagged witness(es) record no backend at all \u2014 produced before the field existed. Reported, not failed: the gate ratchets on NEW float64 solves.\n\nWARN \u2014 5/26 flagged witnesses missing LP dual fields.\n\nSample (first 10):\n  \u2717  binding_lp_with_inter_nucleon_bonds_probe.witness.json\n     reason:  script imports 'from scipy.optimize import linprog' (no LP/SDP hint in the witness name or description \u2014 flagged on the script)\n     script:  binding_lp_with_inter_nucleon_bonds_probe.py\n     missing: ['active_set OR active_constraints OR active_channels', 'dual_obj', 'duality_gap', 'primal_obj', 'y0_star', 'y_star']\n  \u2717  binding_window_is_a_dual_vertex_hysteresis_probe.witness.json\n     reason:  script imports 'from scipy.optimize import linprog' (no LP/SDP hint in the witness name or description \u2014 flagged on the script)\n     script:  binding_window_is_a_dual_vertex_hysteresis_probe.py",
+  "counts": {
+    "pass": 1
+  }
+}
