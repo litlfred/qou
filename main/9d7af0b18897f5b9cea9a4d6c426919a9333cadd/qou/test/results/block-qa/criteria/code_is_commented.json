@@ -1,0 +1,14 @@
+{
+ "$schema": "qou-block-qa-criterion/v1",
+ "criterion": "code_is_commented",
+ "family": "other",
+ "commit": "9d7af0b18897f5b9cea9a4d6c426919a9333cadd",
+ "counts": {
+  "pass": 4
+ },
+ "stale": 0,
+ "by_reviewer": {
+  "agent:n/a": 23,
+  "agent:pass": 4
+ }
+}

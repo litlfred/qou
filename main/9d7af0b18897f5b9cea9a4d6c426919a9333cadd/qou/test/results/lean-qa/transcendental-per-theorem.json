@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "transcendental-per-theorem",
+  "title": "Per-theorem transcendental strangler (each Transcendental module reduces to one archimedean statement)",
+  "mode": "strict",
+  "because": "owner 2026-12-04: strangle each transcendental proof individually; tiny-Transcendental layout card; merge-time warning like every strangler",
+  "command": "python3 scripts/transcendental-per-theorem-audit.py --check",
+  "verdict": "fail",
+  "reason": "ratchet exited 1",
+  "exit_code": 1,
+  "seconds": 73.4,
+  "output_sha256": "4d9fa7349fca92303a0038ea9cfa2d52e9200758b5fdb2b718d0c67603fee4e1",
+  "output_head": "GREW   QOU/Transcendental/MassTheory/QWalkBesselAlgebra.lean  0 -> 1\nGREW   QOU/Transcendental/MassTheory/SlotRealEvaluation.lean  0 -> 1\nGREW   QOU/Transcendental/MathlibExt/Polylog/Basic.lean  0 -> 2\nGREW   QOU/Transcendental/MathlibExt/Polylog/Clausen.lean  0 -> 2\nGREW   QOU/Transcendental/MathlibExt/RothAuxiliaryInt.lean  0 -> 3\nGREW   QOU/Transcendental/MathlibExt/RothSiegelBound.lean  0 -> 9\nGREW   QOU/Transcendental/Zeta/ArchimedeanExpCut.lean  0 -> 1\nGREW   QOU/Transcendental/Zeta/CarlsonTheorem.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/GammaMultiplication.lean  0 -> 2\nGREW   QOU/Transcendental/Zeta/HasseConvergence.lean  0 -> 1\nGREW   QOU/Transcendental/Zeta/HasseFractionalDividedPower.lean  0 -> 3\nGREW   QOU/Transcendental/Zeta/SpectralLinearIndependence.lean  0 -> 1\nGREW   QOU/Transcendental/Zeta/WeilPositivity.lean  0 -> 2\nper-theorem debt: 4897 (baseline 4840), grew 24, drained 0, bridge leaks 0",
+  "counts": {
+    "fail": 1
+  }
+}

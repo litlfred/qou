@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger-freshness",
+  "title": "Ledger verdicts not older than the file they judge",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-vacuity-ledger-freshness-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 48.6,
+  "output_sha256": "bb09b7ea1eb1c8619e9d4c31485c2fb918594c44448de5182167448088edcafa",
+  "output_head": "    2362.9h  matrixChain_eq_buildChains_axiom         TMCorrespondence.lean\n    2362.9h  theorem_3_via_class                      LpDualityHypothesisClass.lean\n    2362.9h  qbeta_direction_sanity_magnitude_match   q-beta-direction-sanity-gate.lean\n    2362.9h  qbeta_g_simple_pole_at_u_substrate       q-beta-radius-of-convergence-gate.lean\n    2362.9h  opening_eq_holonomy_of_conj              h2s-angle-s3-braid-holonomy.lean\n    2362.9h  ContactAffineChart.affineCoord_welldefin contact-affine-chart.lean\n    2362.5h  skein_multiset_invariance_axiom          OrderingIndependence.lean\n    2362.5h  noble_gas_multi_operator                 ElectronShell.lean\n    2361.2h  beta3_via_class                          Polylogarithm.lean\n    2361.2h  strong_duality                           SDP.lean\n    2106.9h  shell_filling_rule                       shell_filling_rule.lean\n    2106.9h  confinement_frobenius_reciprocity        confinement_frobenius_reciprocity.lean\n    2106.9h  lp_dual_stability                        lp_dual_stability.lean\n    2080.0h  gb_residue_spectral_sum                  GBResidueSpectralSum.lean",
+  "counts": {
+    "warn": 1
+  }
+}

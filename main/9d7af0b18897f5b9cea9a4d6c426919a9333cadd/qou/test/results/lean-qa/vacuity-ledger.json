@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "vacuity-ledger",
+  "title": "Vacuity candidates carry a fresh agent verdict (review ledger)",
+  "mode": "warn",
+  "because": "",
+  "command": "bun run folio/pipeline/lean-vacuity-axiom-audit.ts --check-ledger --quiet",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 11.1,
+  "output_sha256": "048a4a75ea66c45ea1f4aa3e58614a73b1600d1ed99ee28ae5616ff04b68de19",
+  "output_head": "  folio/quantum-observable-universe/mass-theory/kashaev-volume-conjecture.lean:218 [proof-no-self-assuming-projection/applied-field-projection] borromean_volume_from_vc\n  folio/quantum-observable-universe/mass-theory/mass-coefficient-shadow-price.lean:99 [proof-claims-unencoded/product-underdetermined-fields] MassCoefficientShadowPrice\n  folio/quantum-observable-universe/mass-theory/q-beta-direction-sanity-gate.lean:87 [proof-no-self-assuming-projection/field-projection] qbeta_direction_sanity_magnitude_match\n  folio/quantum-observable-universe/mass-theory/q-beta-q-eq-one-shadow-gate.lean:127 [proof-no-self-assuming-projection/tuple-projection] qbeta_shadow_anchors_of_class\n  folio/quantum-observable-universe/mass-theory/q-beta-radius-of-convergence-gate.lean:103 [proof-no-self-assuming-projection/field-projection] qbeta_g_simple_pole_at_u_substrate\n  folio/quantum-observable-universe/molecular-construction/h2s-angle-s3-braid-holonomy.lean:48 [proof-no-self-assuming-projection/field-projection] opening_eq_holonomy_of_conj\n  folio/quantum-observable-universe/nuclear-interactions/geom-universality.lean:88 [proof-claims-unencoded/product-underdetermined-fields] GeomFullFunctorial\n  folio/speculative-open-problems/q-geometric-langlands/tannaka-krein-isomorphism.lean:102 [proof-no-self-assuming-projection/anonymous-binder-projection] tannaka_krein_isomorphism\n  folio/quantum-observable-universe/lean/QOU/BringsSurface/PvsNPQou.lean:52 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.AlgebraicSubstrate.PvsNPQou\n  folio/quantum-observable-universe/lean/BraidKnotOctonion/ConditionalClasses.lean:54 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.PLCorrectnessHypotheses\n  folio/quantum-observable-universe/mass-theory/feynman-classical-limit.lean:54 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.FeynmanClassicalLimit.ConditionalAudit.ClassicalLimitStpart\n  folio/quantum-observable-universe/mass-theory/transfer-matrix-level-independence.lean:181 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.TransferMatrixLevel.ConditionalAudit.CrystalGraphRealization\n  folio/quantum-observable-universe/mass-theory/wigner-coefficient-derivation.lean:76 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.WignerCoefficient.ConditionalAudit.QIntegerMassFormula\n  folio/quantum-observable-universe/nuclear-interactions/geom-universality.lean:21 [proof-carrier-inhabited-by-probe/lean-inhabited-no-hypotheses] QOU.BraidKnot.PLCorrectnessHypotheses",
+  "counts": {
+    "warn": 1
+  }
+}

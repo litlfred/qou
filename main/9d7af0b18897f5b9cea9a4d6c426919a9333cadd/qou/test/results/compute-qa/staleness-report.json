@@ -1,0 +1,18 @@
+{
+  "$schema": "qou-compute-qa/v1",
+  "gate": "staleness-report",
+  "node": "Task_Staleness",
+  "title": "Witness staleness (warn-mode)",
+  "verdict": "warn",
+  "reason": "gate exited 1 (warn: reported, not failed)",
+  "mode": "warn",
+  "exit_codes": [
+    1
+  ],
+  "seconds": 10.0,
+  "output_sha256": "ff4c0de0b5359c72c2c9b85ff36d889c827d522640334b9531551aaf7005f308",
+  "output_head": "Checked 4519 witnesses.\n  upstream edges:   278 declare upstream_witness_hashes (6.2% adoption); 604 drift records.\n  self-staleness:   1261 self-stale (scriptHash != current producer); 1006 unverifiable/unresolved.\n  transitive:       17 additionally stale via upstream propagation (recorded edges only).\n\nUpstream drift detail:\n  - a-K-via-lp-dual-hecke-basis.witness.json \u2192 q-pinning-50-digit.witness.json: sha256_mismatch\n      recorded: 8849a28d8b2c648f82d15ad3ea193eedce201c429353c24f394fa18a4cc67837\n      current:  2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247\n  - a3-mirror-residual-reconciliation.witness.json \u2192 per-bond-growth-a3.witness.json: sha256_mismatch\n      recorded: 6e187a84f13fef26687538acfd613c021151560dd31cddd64ece2e604107c884\n      current:  3257b8f42010d4b560cf33ce3a0e8c723abd1b712bd899f1dd50fb484244f427\n  - alpha-k-jones-markov-h12.witness.json \u2192 q-pinning-50-digit.witness.json: sha256_mismatch\n      recorded: 29f2a0298501e8630c4a484a24f3f6b5f18ca989577bbb5b1550efe9de476d4f\n      current:  2614db24633cfa8e1ffddb85b06245a7618947f3a79c5237a6cc02dba823d247\n  - ame-2020-binding-energies.witness.json \u2192 ame2020.json: sha256_mismatch\n      recorded: a74f4204c189aa18e3f857ccf86ad7d49d4fb313dfec036421b506ddaead84a9\n      current:  86ac27ae75a26be48dca4c9afc2cd0966026f6a9d6bb4728117c621cf9243d75\n  - atomic-mass-via-rho-k.witness.json \u2192 atomic-tr-m-mpfr-50dps-proton.witness.json: sha256_mismatch\n      recorded: c74ec58d263e01428a868dd1e155ae89b96d9eeb7cf92bfd4b7b94ab46f30440",
+  "counts": {
+    "warn": 1
+  }
+}

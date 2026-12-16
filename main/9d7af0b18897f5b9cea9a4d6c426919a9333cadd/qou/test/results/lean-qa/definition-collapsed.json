@@ -1,0 +1,17 @@
+{
+  "$schema": "qou-lean-qa/v1",
+  "gate": "definition-collapsed",
+  "title": "Theorems made true by a local definition",
+  "mode": "warn",
+  "because": "",
+  "command": "python3 scripts/lean-definition-collapsed-audit.py --strict",
+  "verdict": "warn",
+  "reason": "detector exited 1: findings",
+  "exit_code": 1,
+  "seconds": 13.3,
+  "output_sha256": "53a71cbce9e32427fbae889b444fdd092dc207884d5e25fb0be1496121dd23d6",
+  "output_head": "  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorDirac.lean:241  chirality_sq  (proof is `simp`/`unfold` over local def(s): chirality)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorDirac.lean:244  dirac_odd  (proof is `simp`/`unfold` over local def(s): chirality)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorQReeb.lean:50  qreeb_F  (proof is `simp`/`unfold` over local def(s): step)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorQReeb.lean:126  qchir_apply  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorQReeb.lean:131  proj1_apply  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/PodlesSpinorQReeb.lean:140  proj1_idem  (proof is `rfl`)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:186  leftInvShift_add  (proof is `simp`/`unfold` over local def(s): leftInvShift)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:194  leftInvShift_smul  (proof is `simp`/`unfold` over local def(s): leftInvShift)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:209  internalSpinorIdem_idem  (proof is `simp`/`unfold` over local def(s): internalSpinorIdem)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:216  internalSpinorIdem_comm_left  (proof is `simp`/`unfold` over local def(s): internalSpinorIdem)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:260  HaarSpinorRankTwoData.projPlus_idem  (proof is `simp`/`unfold` over local def(s): projPlus)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:267  HaarSpinorRankTwoData.projMinus_idem  (proof is `simp`/`unfold` over local def(s): projMinus)\n  folio/quantum-observable-universe/lean/QOU/QuantumGroup/Woronowicz3DKostantSpinor.lean:348  SpinorBiproductSplitting.chiralProj_idem  (proof is `simp`/`unfold` over local def(s): chiralProj)\n  ... and 7020 more",
+  "counts": {
+    "warn": 1
+  }
+}
