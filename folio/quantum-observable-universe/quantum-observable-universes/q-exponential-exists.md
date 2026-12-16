@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $q \in R$ a unit, with symmetric Jackson integers $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}$, factorials $[n]_q! = [n]_q [n-1]_q \cdots [1]_q$, and $q$-binomials $\binom{a+b}{a}_q$ given by the $q$-Pascal rule. On the power series ring $R[[x]]$ let $D_q x^{n+1} = [n+1]_q\, x^n$ be the Jackson derivative, $\epsilon(f) = f(0)$ the counit, and $\Delta_q(x^n) = \sum_{k} \binom{n}{k}_q\, x^k \otimes x^{n-k}$ the $q$-shuffle coproduct. Suppose every $[n]_q$, $n \geq 1$, is a unit in $R$, and put
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$), define the symmetric Jackson integers $[n]_q = q^{n-1} + q^{n-3} + \cdots + q^{1-n}$, factorials $[n]_q! = [n]_q [n-1]_q \cdots [1]_q$, and $q$-binomials $\binom{a+b}{a}_q$ given by the $q$-Pascal rule. On the power series ring $R[[x]]$ let $D_q x^{n+1} = [n+1]_q\, x^n$ be the Jackson derivative, $\epsilon(f) = f(0)$ the counit, and $\Delta_q(x^n) = \sum_{k} \binom{n}{k}_q\, x^k \otimes x^{n-k}$ the $q$-shuffle coproduct. Suppose every $[n]_q$, $n \geq 1$, is a unit in $R$, and put
 
 $$
   \exp_q = \sum_{n \geq 0} \frac{x^n}{[n]_q!} \in R[[x]] .

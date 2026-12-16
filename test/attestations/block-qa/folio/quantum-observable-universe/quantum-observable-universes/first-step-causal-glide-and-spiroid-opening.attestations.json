@@ -24,6 +24,21 @@
         "reviewed_at": "2026-12-08T20:41:42.577Z",
         "reviewed_sha": "111b16e67a2d20a729b1f24ba0fc27e321ac41e1",
         "evidence": "QOU/Core/CausalGlideAndSpiroidOpening.lean:352 universal_first_step_causal_glide_and_spiroid_opening bundles clauses (1)-(4) of prop:first-step-causal-glide-and-spiroid-opening one-to-one over generic [CommRing R] / [IsDomain R] / strictly ordered commutative rings [CommRing L] [LinearOrder L] [IsStrictOrderedRing L] (0 sorry, 0 custom axioms, 0 Real, 0 field_simp): (1) one_sub_formalGlide, formalGlide_sub_left, first_step_q_sub_one, one_sub_iteratedFormalGlide; (2) chiralBurauStep_cubed_sub_one, chiralBurauStep_cubed_sub_one_entry10, chiralBurauStep_cubed_eq_one_iff and chiralBurauStep_cubed_eq_one_iff_ordered; (3) causalConeForm_factor, causalConeForm_eq_hbar, causalConeForm_at_one, causalCone_branches_distinct_first_step; (4) formalGlide_strict_irreversible and elliptic_spiroid_unlocked_window. Narrative proof prf:first-step-causal-glide-and-spiroid-opening matches step-for-step."
+      },
+      {
+        "field_hash": {
+          "md": "83886da5979e",
+          "ts": "af52fcab5d86"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated over any aether algebra R (q * q^{-1} = 1); exact equivalence with QOU.Core.CausalGlideAndSpiroidOpening.universal_first_step_causal_glide_and_spiroid_opening preserved."
       }
     ]
   }

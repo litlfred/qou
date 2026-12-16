@@ -2,9 +2,9 @@ import { proposition } from "../../schema/builders";
 
 export default proposition({
   label: "prop:q-integers-over-vacuum-ring",
-  title: "The q-integers, $h^2$ and the photon vertex cubic lie over the vacuum ring",
+  title: "The $q$-integers, $h^2$ and the $H_3(q)$ vertex cubic lie over the vacuum ring",
   lean: { ref: "qou:QOU.StandardModel.VacuumRingDescent.qint_eq" },
-  uses: ["prop:hecke-relations-from-braiding", "cor:vacuum-ring", "def:photon"],
+  uses: ["def:aether-parameter", "prop:hecke-relations-from-braiding", "cor:vacuum-ring"],
   cites: ["kassel1995"],
   tags: ["vacuum-ring", "q-integers", "chebyshev", "bar-involution", "photon"],
   authorNotes: [

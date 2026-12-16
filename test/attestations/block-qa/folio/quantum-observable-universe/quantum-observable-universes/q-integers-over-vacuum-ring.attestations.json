@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring",
-    "path": "folio/quantum-observable-universe/brings-surface/q-integers-over-vacuum-ring"
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/q-integers-over-vacuum-ring"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [
@@ -42,6 +42,21 @@
         "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
         "evidence": "pow_add_pow_eq, pow_sub_pow_eq, qint_eq, h_sq_eq, one_add_h_sq_eq, chebU_cassini, classical_point, vertex_cubic_vacuum (VacuumRingDescent.lean). Closing paragraph now scoped to items 1-2 and to polynomial expressions; quotients need δ inverted.",
         "notes": "Fix applied verbatim from agent:independent-reviewer-14267's suggestion; no other change."
+      },
+      {
+        "field_hash": {
+          "md": "83556c69e8f1",
+          "ts": "830eb1ce28c9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): hoisted to Ch I.2 sec:aether-parameter, restating K over (k, delta) as an aether algebra and removing forward link #def:photon; exact equivalence with QOU.StandardModel.VacuumRingDescent preserved."
       }
     ]
   }

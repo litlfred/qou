@@ -1,9 +1,9 @@
-Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) whose fundamental object $V = V_1$ generates the Temperley–Lieb category at generic $q$, with simple objects $V_k$, $V_0 = \mathbf{1}$, and Clebsch–Gordan rule $V_1 \otimes V_{k+1} \cong V_k \oplus V_{k+2}$. Write $n = \operatorname{rank} \tau(V)$ and $d_k = \operatorname{rank} \tau(V_k)$. Because $\tau$ is additive and strong monoidal,
+Let $(\mathbf{C}, A, \tau)$ be a model of a [quantum observable universe](#def:quantum-observable-universe) whose fundamental object $V = V_1$ generates a semisimple Temperley–Lieb sector at generic loop value $\delta$, with simple objects $V_k$, $V_0 = \mathbf{1}$, and Clebsch–Gordan rule $V_1 \otimes V_{k+1} \cong V_k \oplus V_{k+2}$. Write $n = \operatorname{rank} \tau(V)$ and $d_k = \operatorname{rank} \tau(V_k)$. Because $\tau$ is additive and strong monoidal,
 $$
   d_0 = 1, \qquad d_1 = n, \qquad d_{k+2} = n\, d_{k+1} - d_k .
 $$
 
-**Named choice N46 (polynomial growth).** The fibre ranks of the simple objects grow at most polynomially: there are $C$ and $m$ with $d_k \le C (k+1)^m$ for every $k$. By the Peter–Weyl decomposition of the coend, $\tau(A) \cong \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)$ as a filtered module, so this says the truncations $A_{\le J}$ have polynomially growing rank, that is, $\tau(A)$ has finite Gelfand–Kirillov dimension \cite{walton-wang2016} \cite{chirvasitu-walton-wang2019}. The condition mentions neither $q$ nor a classical limit.
+**Named choice N46 (polynomial growth).** The fibre ranks of the simple objects grow at most polynomially: there are $C$ and $m$ with $d_k \le C (k+1)^m$ for every $k$. By the Peter–Weyl decomposition of the coend, $\tau(A) \cong \bigoplus_k \tau(V_k)^{\vee} \otimes \tau(V_k)$ as a filtered module, so this says the truncations $A_{\le J}$ have polynomially growing rank, that is, $\tau(A)$ has finite Gelfand–Kirillov dimension \cite{walton-wang2016} \cite{chirvasitu-walton-wang2019}. The condition mentions neither a deformation parameter nor a classical limit.
 
 The following are proved and do not depend on the choice.
 

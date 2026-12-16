@@ -23,11 +23,6 @@ msgstr "Introducción y categorías monoidales rígidas"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "The aether parameter"
-msgstr "El parámetro del éter"
-
-#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
-msgctxt "title"
 msgid "Closed diagrams, traces and observers"
 msgstr "Diagramas cerrados, trazas y observadores"
 
@@ -60,6 +55,10 @@ msgstr "Задачи: las estructuras de un universo cuántico sobre $\\mathrm{S
 msgctxt "title"
 msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
 msgstr "Notes et remarques: los axiomas y la dualidad de Tannaka--Krein"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "El parámetro del éter"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"

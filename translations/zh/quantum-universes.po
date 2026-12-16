@@ -27,11 +27,6 @@ msgstr "引言与刚性幺半范畴"
 
 #: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
 msgctxt "title"
-msgid "The aether parameter"
-msgstr "以太参数"
-
-#: folio/quantum-observable-universe/quantum-universes/quantum-universes.ts
-msgctxt "title"
 msgid "Closed diagrams, traces and observers"
 msgstr "闭合图、迹与观测者"
 
@@ -64,6 +59,10 @@ msgstr "Задачи: $\\mathrm{SU}(2)$ 上量子宇宙的结构"
 msgctxt "title"
 msgid "Notes et remarques: the axioms and Tannaka--Krein duality"
 msgstr "Notes et remarques: 公理体系与 Tannaka–Krein 对偶"
+
+#~ msgctxt "title"
+#~ msgid "The aether parameter"
+#~ msgstr "以太参数"
 
 #~ msgctxt "title"
 #~ msgid "Introduction"
