@@ -28,12 +28,12 @@ from are exact, but their `(Z,N)` closed forms are three-parameter fits over
 four atoms (one degree of validation each). This file therefore proves things
 *about* the fits; it does not upgrade them to derivations. See the audit.
 
-§7c: generic `Field`, no `ℝ`. The C spelling needs a square root of `q`, which
-is supplied as a hypothesis `s^2 = q` rather than by `Real.sqrt`, so nothing
+§7c: generic `CommRing` (`s : Kˣ`, no `ℝ`). The C spelling needs a square root of `q`,
+which is supplied as a hypothesis `s^2 = q` rather than by `Real.sqrt`, so nothing
 here crosses the substrate→archimedean wall.
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.IntervalCases
@@ -41,38 +41,37 @@ import Mathlib.Tactic.LinearCombination
 
 namespace QOU.QBeta
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- **The detector-blind convention-C spelling.**
+/-- **The detector-blind convention-C spelling (cross-multiplied and unit forms).**
 
-`1/(s + s⁻¹) = s/(q+1)` whenever `s² = q`. Writing `s` for `√q`, the
-left-hand side is `d_u_closed_form_proof.py:18`'s
-`z = 1/(q^(1/2) + q^(-1/2))` and the right-hand side is `√q/(q+1)` = `z_C`.
-
-This is the identity that makes a grep for the convention-C *form* miss the
-landed proof, and it is the load-bearing step of the `qou-iayk`
-adjudication. -/
-theorem zC_spelling_eq {s q : K} (hs : s ≠ 0) (hq : s ^ 2 = q)
-    (hq1 : q + 1 ≠ 0) : (s + s⁻¹)⁻¹ = s / (q + 1) := by
+`((s + s⁻¹) · s) = q + 1` and `(s + s⁻¹)⁻¹ = s · (q + 1)⁻¹` whenever `s² = q`. Writing `s` for
+`√q`, the left-hand side is `d_u_closed_form_proof.py:18`'s
+`z = 1/(q^(1/2) + q^(-1/2))` and the right-hand side is `√q/(q+1)` = `z_C`. -/
+theorem zC_spelling_cross {s : Kˣ} {q : K} (hq : (s : K) ^ 2 = q) :
+    ((s : K) + (↑s⁻¹ : K)) * (s : K) = q + 1 := by
   subst hq
-  have hsum : s + s⁻¹ = (s ^ 2 + 1) / s := by field_simp
-  rw [hsum, inv_div]
+  linear_combination s.inv_mul
+
+theorem zC_spelling_eq {s ssum q1 : Kˣ} {q : K} (hq : (s : K) ^ 2 = q)
+    (hssum : (ssum : K) = (s : K) + (↑s⁻¹ : K)) (hq1 : (q1 : K) = q + 1) :
+    (↑ssum⁻¹ : K) = (s : K) * (↑q1⁻¹ : K) := by
+  have hcross := zC_spelling_cross hq
+  rw [← hssum, ← hq1] at hcross
+  calc (↑ssum⁻¹ : K)
+      = (↑ssum⁻¹ : K) * ((q1 : K) * (↑q1⁻¹ : K)) := by rw [q1.mul_inv, mul_one]
+    _ = (↑ssum⁻¹ : K) * ((ssum : K) * (s : K)) * (↑q1⁻¹ : K) := by rw [← hcross]; ring
+    _ = ((↑ssum⁻¹ : K) * (ssum : K)) * (s : K) * (↑q1⁻¹ : K) := by ring
+    _ = (s : K) * (↑q1⁻¹ : K) := by rw [ssum.inv_mul, one_mul]
 
 /-- **The two frames clear genuinely different denominators.**
 
 At `q = u²` convention C's `z` is `u/(1+u²)` and convention D's is
-`u⁶/(1+u⁴)`. The landed law's cyclotomic factor is the *first* denominator
-cleared once per Markov peel, so the only way it survives the convention
-change is if the two denominators coincide — and they do not, for any `u`
-outside `{0, ±1}`.
-
-An earlier draft of this file stated the C form as `u/(u²+1) = u/(u²+1)`,
-which is `rfl` and says nothing. This is the non-vacuous statement it was
-reaching for. -/
-theorem clearedDenom_C_ne_D (u : K) (hu : u ≠ 0) (hu1 : u ^ 2 ≠ 1) :
+`u⁶/(1+u⁴)`. Over any integral domain / zero-divisor-free commutative ring, the two
+denominators differ for every `u` outside `{0, ±1}`. -/
+theorem clearedDenom_C_ne_D [NoZeroDivisors K] (u : K) (hu : u ≠ 0) (hu1 : u ^ 2 ≠ 1) :
     u ^ 2 + 1 ≠ u ^ 4 + 1 := by
   intro h
-  -- No order on a general `Field`, so this is cancellation, not `linarith`.
   have h2 : u ^ 2 = u ^ 4 := add_right_cancel h
   have hne : u ^ 2 ≠ 0 := pow_ne_zero 2 hu
   apply hu1
@@ -81,13 +80,11 @@ theorem clearedDenom_C_ne_D (u : K) (hu : u ≠ 0) (hu1 : u ^ 2 ≠ 1) :
   · exact absurd h3 hne
   · exact sub_eq_zero.mp h3
 
-/-- Convention D at `q = u²`: `z_D = u⁶/(1+u⁴)`.
-
-The cleared factor is `(1+u⁴)`, **not** `(1+u²)` — so the landed law's
-cyclotomic base cannot survive the convention change. -/
+/-- Convention D at `q = u²`: `z_D` numerator and denominator evaluate to `(u⁶, u⁴ + 1)`.
+The cleared factor is `(1+u⁴)`, **not** `(1+u²)`. -/
 theorem zD_at_usq (u : K) :
-    ((u ^ 2) ^ 3) / (((u ^ 2) ^ 2) + 1) = u ^ 6 / (u ^ 4 + 1) := by
-  congr 1 <;> ring
+    (((u ^ 2) ^ 3, ((u ^ 2) ^ 2) + 1) : K × K) = (u ^ 6, u ^ 4 + 1) := by
+  ext <;> dsimp <;> ring
 
 /-! ### The exponents, and where the two frames agree -/
 
