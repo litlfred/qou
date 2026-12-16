@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-29T07:55:40.710982+00:00",
-  "commitSha": "2fad630739c6882ba174a44e1027ac1825aa1d91",
+  "computedAt": "2026-12-15T23:58:23.983103+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [],
   "allPassed": true,
   "durationMs": 0,
   "computation": "pairwise-magnitude-gap-decomposition",
   "scriptFile": "pairwise_magnitude_gap_probe.py",
-  "scriptHash": "4abbb47e776d",
-  "scriptCommitSha": "726eecfe685f46afdfb16e38c02c38616459e667",
+  "scriptHash": "e0d25b67504b",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +17,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -36,42 +37,42 @@
   "inputs": {
     "E0_MeV": "4.185981363",
     "q0": "1.10997858275",
-    "B2_MeV": "2.224566",
+    "B2_MeV": "2.2245662",
     "fit_params": 0
   },
   "data": {
     "rows": [
       {
         "atom": "T",
-        "B_AME_MeV": "8.481798",
-        "b3_emp_MeV": "1.8081",
+        "B_AME_MeV": "8.4817962",
+        "b3_emp_MeV": "1.8080976",
         "per_bond_MeV": [
-          "2.3011322",
-          "2.7905949"
+          "0.26790346",
+          "0.32216128"
         ],
-        "B_pair_model_MeV": "5.0917271",
-        "B_pair_target_MeV": "6.673698",
-        "deficit_MeV": "1.5819709",
-        "deficit_pct": "23.7046",
-        "deficit_per_bond_MeV": "0.79098545"
+        "B_pair_model_MeV": "0.59006474",
+        "B_pair_target_MeV": "6.6736986",
+        "deficit_MeV": "6.0836339",
+        "deficit_pct": "91.1584",
+        "deficit_per_bond_MeV": "3.0418169"
       },
       {
         "atom": "3He",
-        "B_AME_MeV": "7.718043",
-        "b3_emp_MeV": "1.044345",
+        "B_AME_MeV": "7.7180413",
+        "b3_emp_MeV": "1.0443427",
         "per_bond_MeV": [
-          "2.1022751",
-          "2.6692598"
+          "0.29140801",
+          "0.36291983"
         ],
-        "B_pair_model_MeV": "4.7715349",
-        "B_pair_target_MeV": "6.673698",
-        "deficit_MeV": "1.9021631",
-        "deficit_pct": "28.5024",
-        "deficit_per_bond_MeV": "0.95108154"
+        "B_pair_model_MeV": "0.65432784",
+        "B_pair_target_MeV": "6.6736986",
+        "deficit_MeV": "6.0193708",
+        "deficit_pct": "90.1954",
+        "deficit_per_bond_MeV": "3.0096854"
       }
     ],
-    "per_bond_deficit_spread_pct": "18.38"
+    "per_bond_deficit_spread_pct": "1.06193"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181799"
 }
