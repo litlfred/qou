@@ -40,6 +40,13 @@ assumed:
 Run:  python3 -u qbeta_nz_even_series_fourone_probe.py 2>&1 | tee /tmp/nz-even-series.log
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import os
 import subprocess
@@ -275,7 +282,7 @@ def main():
         indent=2,
         ensure_ascii=True,
     )
-    print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}))
+    print(json.dumps({k: out[k] for k in ("allPassed", "durationSeconds")}, default=_mpf_strict_json_default))
     for a in assertions:
         print(f"  [{'PASS' if a['passed'] else 'FAIL'}] {a['name']}: "
               f"{a['computed']:.3e}")
