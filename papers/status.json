@@ -1,0 +1,133 @@
+{
+  "$schema": "folio-paper-pdf-status/v1",
+  "commit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+  "commitDate": "2026-12-16T06:39:27-05:00",
+  "papers": [
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "fothleitner2003-quaternionic-flags",
+      "state": "failed",
+      "reason": "refusing to publish: errors=5 undefined-citations=32 undefined-refs=0",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "fothleitner2003-quaternionic-flags",
+        "commit": "7168b851f657053612e543db117fb622130920de",
+        "commitDate": "2026-12-15T14:08:23-05:00",
+        "pages": 9,
+        "bytes": 448979,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    },
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "leitner2005-formal-groups",
+      "state": "published",
+      "reason": "",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "leitner2005-formal-groups",
+        "commit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+        "commitDate": "2026-12-16T06:39:27-05:00",
+        "pages": 47,
+        "bytes": 932128,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    },
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "quantum-observable-universe",
+      "state": "failed",
+      "reason": "refusing to publish: errors=4 undefined-citations=2096 undefined-refs=0",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "quantum-observable-universe",
+        "commit": "81deecf7aadf89d43e20b121b4d40780b89f482d",
+        "commitDate": "2026-12-15T15:39:24-05:00",
+        "pages": 1690,
+        "bytes": 15575819,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    },
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "speculative-open-problems",
+      "state": "published",
+      "reason": "",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "speculative-open-problems",
+        "commit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+        "commitDate": "2026-12-16T06:39:27-05:00",
+        "pages": 44,
+        "bytes": 907348,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    },
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "unital-groebner-bases",
+      "state": "published",
+      "reason": "",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "unital-groebner-bases",
+        "commit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+        "commitDate": "2026-12-16T06:39:27-05:00",
+        "pages": 13,
+        "bytes": 568791,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    },
+    {
+      "$schema": "folio-paper-pdf-build/v1",
+      "paper": "visualizer",
+      "state": "published",
+      "reason": "",
+      "attemptedCommit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+      "attemptedCommitDate": "2026-12-16T06:39:27-05:00",
+      "runUrl": "https://github.com/litlfred/qou/actions/runs/49789300676",
+      "lastGood": {
+        "$schema": "folio-paper-pdf/v1",
+        "paper": "visualizer",
+        "commit": "1680113001f7c5e70ee474691c80acc95ec7fe52",
+        "commitDate": "2026-12-16T06:39:27-05:00",
+        "pages": 7,
+        "bytes": 450518,
+        "latexErrors": 0,
+        "undefinedCitations": 0,
+        "undefinedReferences": 0,
+        "builtBy": "scripts/publish-paper-pdf.sh"
+      }
+    }
+  ]
+}
