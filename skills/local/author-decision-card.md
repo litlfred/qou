@@ -65,6 +65,12 @@ satisfies the general request-for-input contract.
    ruled or already done wastes a tap. The worked example below is one: by the time it
    was written into this skill, main already carried its option A theorems and the
    owner had ruled the tau ratio Derived (2026-12-01).
+1. **A card about a content PR carries its staging preview** (qou-uipv,
+   owner card 2026-12-11): the PR has the `preview` label, and its review
+   page, `https://litlfred.github.io/qou/branches/<slug>/en/review/`, is the
+   first `blastRadius.assets[]` link and is linked in the thread post beside
+   the card. Wait for the preview to build first ([`kg-update`](kg-update.md)
+   §Preview label).
 1. **Write the card as JSON** to the schema, in your scratch space or in
    `/mnt/project-files/<topic>/` if another thread needs it.
 2. **Run the checker** until it passes:
