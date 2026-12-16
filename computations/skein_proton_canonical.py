@@ -61,6 +61,7 @@ from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from canonical_trm_reference import tr_m_nucleon  # noqa: E402
+import json
 import sys
 from pathlib import Path
 
@@ -70,6 +71,7 @@ if str(HERE) not in sys.path:
 
 import mpmath as mp  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
@@ -106,7 +108,7 @@ def jones_borromean(q: mp.mpf, convention: str = "t_eq_q_squared") -> mp.mpf:
 
 
 def main() -> int:
-    mp.mp.dps = 60
+    set_compute_dps(85)
 
     w = WitnessBuilder("skein-proton-canonical", engine="mpmath")
     w.set_description(
@@ -222,7 +224,8 @@ def main() -> int:
     # alias was removed 2026-05-24 per Copilot review on PR #1089).
     from _li_2_q_util import linking_weight_family_a as _linking_weight_family_a
     LINKING_WEIGHT_CURRENT = _linking_weight_family_a(Q)
-    LINKING_WEIGHT_FITTED_AUDIT_ONLY = mp.mpf("2.4599527869")
+    _mp_verif_wit = json.loads((HERE / "m-p-borromean-verification-50dps.witness.json").read_text(encoding="utf-8"))
+    LINKING_WEIGHT_FITTED_AUDIT_ONLY = mp.mpf(str(_mp_verif_wit["parameters"]["linking_weight_proton_fitted_from_codata_AUDIT_ONLY"]))
 
     # Under "S(p) = 0" — current production assumption
     m_p_pred_S0 = M_E * (VOL_OVER_HBAR_SQ * LINKING_WEIGHT_CURRENT + 0)

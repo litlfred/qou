@@ -65,8 +65,6 @@ from datetime import datetime, timezone
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 60
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.dirname(HERE)
 
@@ -84,6 +82,8 @@ for _p_qp in (_Path_qp(__file__).resolve().parent.parent,
               _Path_qp(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 from qou_substrate.witness import apply_q0_comparison  # noqa: E402
 
@@ -121,7 +121,8 @@ Q0_MUON = q_muon_at(50)
 # the one extracted there. Verified by reproducing the corpus PROTON value
 # -2.06934257712 to 12 digits with the same routine.
 C3_EMP_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)
-C3_EMP_MUON = mp.mpf("-2.02018812814")
+_MB_ORD_WIT = json.loads((_Path_qp(COMP) / "audits" / "qbeta-multiblock-order-audit.witness.json").read_text(encoding="utf-8"))
+C3_EMP_MUON = mp.mpf(str(_MB_ORD_WIT["data"]["q0_independence_diagnostic"]["empirical_c3_muon_pin"]))
 
 # Exactness tolerance for the c_2 = -1 assertion. An mpf, not the bare `1e-35`
 # float literal it replaces — the literal was serialized into the witness as a
@@ -130,7 +131,8 @@ C2_TOL = mp.mpf("1e-35")
 
 # C13 reference values (habiro-mode-to-ladder-bridge.witness.json) for the
 # extends-C13 comparison: linear seed of the ATOMIC Δtr_M even-in-ℏ data.
-C13_C3_NUM = mp.mpf("-1.49691695322654196968759384677")  # = -100/(77b)
+_C13_WIT = json.loads((_Path_qp(COMP) / "habiro" / "habiro-mode-to-ladder-bridge.witness.json").read_text(encoding="utf-8"))
+C13_C3_NUM = mp.mpf(str(_C13_WIT["data"]["candidate_a_raw_even"]["c_numeric"]["c_3"]))  # = -100/(77b)
 
 ORDER_H = 12          # ℏ-series depth → integer rungs up to u_L^5
 K_MAX = 5             # highest ladder rung peeled (c_2..c_4 reported)
