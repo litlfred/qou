@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-12-10T19:36:32.140811+00:00",
-  "commitSha": "504e230968d3f601503b58c65fda9df9fff7ff17",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T02:34:33.837906+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "muon_borromean_baseline_ppm_lt_2",
@@ -42,25 +42,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 8,
+  "durationMs": 6,
   "computation": "m-p-borromean-verification-50dps",
   "scriptFile": "m_p_borromean_verification_50dps.py",
-  "scriptHash": "3696311189e2",
-  "scriptCommitSha": "4f7006f59413e931ae7cfa5960e0c94d16b994fd",
+  "scriptHash": "11df212a03d9",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
