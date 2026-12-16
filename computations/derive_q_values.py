@@ -41,11 +41,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder  # noqa: E402
 from codata_constants import M_E_MEV as _M_E_MEV_MP  # noqa: E402
-from _precision import set_compute_dps, fmt  # noqa: E402
-
-set_compute_dps()
 
 # NOT `float(_M_E_MEV_MP)`. It is already an `mpf`, and it is subtracted from
 # a mass difference that has itself already lost six digits to cancellation.
@@ -252,7 +252,7 @@ def main() -> int:
             "Q_β value from beta_decay_energy_keV is also included "
             "for triangulation."
         )
-        .add_parameter("m_e_MeV", fmt(M_E_MEV))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
         .add_parameter("n_rows_total", len(shards))
         .add_parameter("n_ok", n_ok)
         .add_parameter("n_partial", n_partial)

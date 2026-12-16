@@ -102,12 +102,12 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 
-from _precision import set_compute_dps, fmt  # noqa: E402
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
 # IMPORTANT: set mpmath precision BEFORE importing codata_constants
 # (or any module that constructs ``mp.mpf`` literals at import time).
 # Otherwise CODATA constants are parsed at the default precision and
 # later serialised with spurious binary tail digits.
-set_compute_dps()
+set_compute_dps(85)
 
 from codata_constants import M_E_MEV, M_P_MEV, M_N_MEV, M_D_MEV  # noqa: E402
 from experimental_constants import m_n_derived_3input  # noqa: E402
@@ -296,12 +296,12 @@ def main() -> int:
             "partition": list(lam),
             "conjugate": list(conjugate_partition(lam)),
             "self_dual": lam == conjugate_partition(lam),
-            "dim_q_at_q0": str(dim_q_at_q0[lam]),
-            "Delta_lambda_co_casimir": str(delta_B),  # = 1/dim_q
-            "y_lambda_at_q0": str(y_lam),
-            "chi_lambda_beta_D_at_q0": str(chi_lam),
-            "y_chi_product_signed": str(y_chi),
-            "contribution_y_chi_Delta": str(contribution),
+            "dim_q_at_q0": fmt(dim_q_at_q0[lam]),
+            "Delta_lambda_co_casimir": fmt(delta_B),  # = 1/dim_q
+            "y_lambda_at_q0": fmt(y_lam),
+            "chi_lambda_beta_D_at_q0": fmt(chi_lam),
+            "y_chi_product_signed": fmt(y_chi),
+            "contribution_y_chi_Delta": fmt(contribution),
         })
         print(f"  {str(list(lam)):<22}{mp.nstr(delta_B, 10):>20}"
               f"{mp.nstr(y_chi, 10):>20}{mp.nstr(contribution, 12):>22}")
@@ -418,47 +418,47 @@ def main() -> int:
             ),
         },
         "parameters": {
-            "q_0_50dps": mp.nstr(Q_MP, 50),
+            "q_0_50dps": fmt(Q_MP),
             "atom": "deuteron",
             "Z": 1, "N": 1, "A": 2, "n_strands": 6,
             "n_partitions": len(parts),
             "compute_status": "deuteron",
-            "M_codata_MeV": str(M_D_MEV),
-            "m_e_MeV": str(M_E_MEV),
-            "m_p_MeV": str(M_P_MEV),
-            "m_n_MeV": str(m_n_derived_3input),
+            "M_codata_MeV": fmt_datum(M_D_MEV, 12),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(m_n_derived_3input, 11),
             "occam_witness_loaded": "rho-k-h3a-refinement.witness.json",
             "occam_schur_weyl_match_1e_40": bool(sw_match),
         },
         "data": {
-            "abs_tr_M_at_q0_50dps": str(abs_tr_M),
-            "rho_K_LO": str(rho_K_LO),
-            "rho_K_codata": str(rho_K_codata),
-            "delta_rho_residual": str(delta_rho),
-            "target_signed": str(target),  # = Δρ · |tr_M|
-            "sigma_inv_dim_q_n6_at_q0": str(sigma_inv_dim_q),
+            "abs_tr_M_at_q0_50dps": fmt(abs_tr_M),
+            "rho_K_LO": fmt(rho_K_LO),
+            "rho_K_codata": fmt(rho_K_codata),
+            "delta_rho_residual": fmt(delta_rho),
+            "target_signed": fmt(target),  # = Δρ · |tr_M|
+            "sigma_inv_dim_q_n6_at_q0": fmt(sigma_inv_dim_q),
             "per_lambda": rows,
             "co_casimir_prediction": {
-                "sum_contributions_signed": str(sum_contributions),
-                "rho_K_pred": str(rho_K_pred),
-                "M_pred_MeV": str(M_pred),
-                "residual_MeV": str(residual_MeV),
-                "residual_pct_of_M_codata": str(residual_pct),
-                "closure_gap_LHS_minus_RHS": str(closure_gap),
-                "diagnostic_closure_rescaler": str(diagnostic_closure_rescaler),
+                "sum_contributions_signed": fmt(sum_contributions),
+                "rho_K_pred": fmt(rho_K_pred),
+                "M_pred_MeV": fmt(M_pred),
+                "residual_MeV": fmt(residual_MeV),
+                "residual_pct_of_M_codata": fmt(residual_pct),
+                "closure_gap_LHS_minus_RHS": fmt(closure_gap),
+                "diagnostic_closure_rescaler": fmt(diagnostic_closure_rescaler) if mp.isfinite(diagnostic_closure_rescaler) else "inf",
             },
             "occam_comparison": {
                 "occam_partition": list(occam_partition),
-                "Delta_lambda_occam": str(occam_delta),
-                "abs_Delta_occam": str(abs(occam_delta)),
-                "Delta_lambda_co_casimir_on_occam_partition": str(
+                "Delta_lambda_occam": fmt(occam_delta),
+                "abs_Delta_occam": fmt(abs(occam_delta)),
+                "Delta_lambda_co_casimir_on_occam_partition": fmt(
                     delta_B_table[occam_partition]
                 ),
-                "ratio_abs_occam_over_co_casimir": str(
+                "ratio_abs_occam_over_co_casimir": fmt(
                     abs(occam_delta) / delta_B_table[occam_partition]
                 ),
-                "sum_abs_Delta_occam_singleton_trials": str(occam_sum_abs),
-                "sum_Delta_co_casimir": str(co_casimir_sum_abs),
+                "sum_abs_Delta_occam_singleton_trials": fmt(occam_sum_abs),
+                "sum_Delta_co_casimir": fmt(co_casimir_sum_abs),
             },
         },
         "audit_reference": "AUDIT-DEEP-2026-05.md §7 P3 / P3' (Δ_λ selector)",

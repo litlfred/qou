@@ -57,11 +57,11 @@ from pathlib import Path
 import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+set_compute_dps(85)
+
 from experimental_constants import M_E_MEV, Q_NEUTRON_MEV, M_P_MEV, M_N_MEV
 from witness_base import WitnessBuilder
-
-from _precision import set_compute_dps, fmt  # noqa: E402
-set_compute_dps()
 
 # Substrate parameter: the q_parameter pin (PROTON — this producer is not in
 # `ideal_muon`, and is listed `physical_proton` in q0_anchor_manifest.json).
@@ -76,7 +76,7 @@ set_compute_dps()
 # forbids). It now records the pin it uses.
 from q_parameter import q_at as _q_at  # noqa: E402
 from codata_constants import AME_B_DEUTERON_MEV_VALIDATION
-Q0               = mp.mpf(_q_at(70))
+Q0               = mp.mpf(_q_at(85))
 QI0              = mp.mpf(1) / Q0
 HA               = Q0 - QI0
 TWO_Q            = Q0 + QI0  # [2]_q
@@ -223,22 +223,22 @@ def main():
             "(invalid at A=2), NO census."
         )
         .set_content_block("prop:atom-word-mass-derivation")
-        .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
-        .add_parameter("m_e_MeV", M_E_MEV)
-        .add_parameter("Q_beta_n_MeV", Q_NEUTRON_MEV)
+        .add_parameter("q_0_mpf50", fmt(Q0))
+        .add_parameter("m_e_MeV", fmt_datum(M_E_MEV, 11))
+        .add_parameter("Q_beta_n_MeV", fmt_datum(Q_NEUTRON_MEV, 11))
         .add_parameter("E_0_MeV_per_cat", fmt(E_0))
-        .add_data("tr_M_canonical_50dps", {k: mp.nstr(v, 50) for k, v in TR.items()})
+        .add_data("tr_M_canonical_50dps", {k: fmt(v) for k, v in TR.items()})
         .add_data("tr_M_source", {
             "functional": "convention-D Markov trace, borromean word, proton pin",
             "proton/neutron/D_atom": "atomic-tr-m-mpfr-50dps-proton.witness.json",
             "D_free": "binding-canonical.witness.json (checked == tr_M(p)·tr_M(n) to 1e-40)",
         })
         .add_data("terms_50dps", {
-            "Term_1_descended_MeV": mp.nstr(T1, 30),
-            "Term_4_frobenius_MeV": mp.nstr(T4, 30),
-            "delta_m_shell_MeV":   mp.nstr(Dm_shell, 30),
-            "B_pred_MeV":          mp.nstr(B_pred, 30),
-            "B_AME_MeV":           mp.nstr(B_AME, 30),
+            "Term_1_descended_MeV": fmt(T1),
+            "Term_4_frobenius_MeV": fmt(T4),
+            "delta_m_shell_MeV":   fmt(Dm_shell),
+            "B_pred_MeV":          fmt(B_pred),
+            "B_AME_MeV":           fmt_datum(B_AME, 8),
             "err_pct":             fmt(err_pct),
             "err_ppb":             fmt(err_ppb),
         })
