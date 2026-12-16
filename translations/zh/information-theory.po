@@ -17,38 +17,28 @@ msgstr "信息论视角"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Emergent Gravity and Information Geometry"
-msgstr "涌现引力与信息几何"
+msgid "Causal acyclicity and graded Gödel completeness"
+msgstr "因果无环性与分次 Gödel 完备性"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Time and Computation"
-msgstr "时间与计算"
+msgid "Discrete Reeb clock and Planck bandwidth"
+msgstr "离散 Reeb 时钟与普朗克带宽"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
-msgstr "黄金比、茹利亚集与离散动力学"
+msgid "Toffoli cone stability and contact Reeb computation"
+msgstr "Toffoli 锥稳定性与接触 Reeb 计算"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Speed of Light and Mass--Energy Equivalence"
-msgstr "光速与质能等价"
+msgid "Block rigidity and root-of-unity quantum universality"
+msgstr "块刚性与单位根量子普适性"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Optical Fibres and 1D Quantum Channels"
-msgstr "光纤与一维量子信道"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Computation at Planck Time Lengths"
-msgstr "普朗克时间尺度上的计算"
-
-#: folio/quantum-observable-universe/information-theory/information-theory.ts
-msgctxt "title"
-msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
-msgstr "斜结迹求值、带宽界与块刚性"
+msgid "Skein trace complexity and the Hochschild obstruction hierarchy"
+msgstr "绞接迹复杂度与 Hochschild 阻碍层级"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -57,8 +47,13 @@ msgstr "$q$-热核与谱分析"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Statistical Mechanics"
-msgstr "统计力学"
+msgid "Thermodynamic quantum entropy and Landauer--KMS passivity"
+msgstr "热力学量子熵与 Landauer–KMS 被动性"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Braid-partition ideal gas law and atomic partition sums"
+msgstr "辫配分理想气体定律与原子配分和"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
@@ -67,20 +62,80 @@ msgstr "相变与升华"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Incompleteness and the Horizon"
-msgstr "不完备性与视界"
+msgid "Golden Ratio, Julia Sets, and Discrete Dynamics"
+msgstr "黄金比、茹利亚集与离散动力学"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Horizons and Aeons"
-msgstr "视界与永世"
+msgid "Legendre mass--energy equivalence and photon threading"
+msgstr "Legendre 质能等价与光子穿引"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Connections to the Swampland Program"
-msgstr "与沼泽地纲领的联系"
+msgid "Information-geometric gravitational coupling and Reeb Julia Hausdorff dimension"
+msgstr "信息几何引力耦合与 Reeb Julia 集 Hausdorff 维数"
 
 #: folio/quantum-observable-universe/information-theory/information-theory.ts
 msgctxt "title"
-msgid "Quantum Geometry Variants"
-msgstr "量子几何变体"
+msgid "Optical Fibres and 1D Quantum Channels"
+msgstr "光纤与一维量子信道"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Jet horizons and aeon adjacency"
+msgstr "喷流视界与纪元邻接"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Horizon functors and conformal cyclic boundaries"
+msgstr "视界函子与共形循环边界"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Swampland correspondences and alternative Euler-characteristic geometries"
+msgstr "沼泽地对应与替代 Euler 示性数几何"
+
+#: folio/quantum-observable-universe/information-theory/information-theory.ts
+msgctxt "title"
+msgid "Notes et remarques: Planck time and the computational horizon"
+msgstr "Notes et remarques: 普朗克时间与计算视界"
+
+#~ msgctxt "title"
+#~ msgid "Emergent Gravity and Information Geometry"
+#~ msgstr "涌现引力与信息几何"
+
+#~ msgctxt "title"
+#~ msgid "Time and Computation"
+#~ msgstr "时间与计算"
+
+#~ msgctxt "title"
+#~ msgid "Speed of Light and Mass--Energy Equivalence"
+#~ msgstr "光速与质能等价"
+
+#~ msgctxt "title"
+#~ msgid "Computation at Planck Time Lengths"
+#~ msgstr "普朗克时间尺度上的计算"
+
+#~ msgctxt "title"
+#~ msgid "Skein Trace Evaluation, Bandwidth Bounds, and Block Rigidity"
+#~ msgstr "斜结迹求值、带宽界与块刚性"
+
+#~ msgctxt "title"
+#~ msgid "Statistical Mechanics"
+#~ msgstr "统计力学"
+
+#~ msgctxt "title"
+#~ msgid "Incompleteness and the Horizon"
+#~ msgstr "不完备性与视界"
+
+#~ msgctxt "title"
+#~ msgid "Horizons and Aeons"
+#~ msgstr "视界与永世"
+
+#~ msgctxt "title"
+#~ msgid "Connections to the Swampland Program"
+#~ msgstr "与沼泽地纲领的联系"
+
+#~ msgctxt "title"
+#~ msgid "Quantum Geometry Variants"
+#~ msgstr "量子几何变体"

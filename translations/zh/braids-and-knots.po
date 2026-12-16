@@ -22,11 +22,6 @@ msgstr "辫与纽结"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "引言"
-
-#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
-msgctxt "title"
 msgid "Categorical origin of braiding: the braid action"
 msgstr "辫结的范畴起源：辫作用"
 
@@ -37,13 +32,23 @@ msgstr "范畴辫结：赫克商与纽结本征基"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The Hecke quotient"
-msgstr "赫克商"
+msgid "Markov trace axioms and the bar involution"
+msgstr "Markov 迹公理与杠对合"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Markov trace and normal form"
-msgstr "马尔可夫迹与正规形"
+msgid "Coxeter exchange and folded-walk jet bounds"
+msgstr "Coxeter 交换与折叠游走喷流界"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Inductive Markov trace and Borromean character fibres"
+msgstr "归纳 Markov 迹与 Borromean 特征标纤维"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Hecke normal form, braid closure, and Temperley--Lieb anisotropy"
+msgstr "Hecke 范式、辫闭合与 Temperley–Lieb 各向异性"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
@@ -67,20 +72,83 @@ msgstr "辫对合与和乐"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "The trefoil knot"
-msgstr "三叶结"
+msgid "Trefoil representations, root-of-unity factorisation, and closed-braid geometry"
+msgstr "三叶结表示、单位根分解与闭辫几何"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Knot fundamental groups"
-msgstr "纽结基本群"
+msgid "Quantised enveloping algebra, the $q$-Casimir, and the $R$-matrix"
+msgstr "量化包络代数、$q$-Casimir 元与 $R$-矩阵"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Universal enveloping algebras and quantum groups"
-msgstr "泛包络代数与量子群"
+msgid "Colour-tower recurrences, Kenyon chains, and Coxeter duality"
+msgstr "色塔递推、Kenyon 链与 Coxeter 对偶"
 
 #: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
 msgctxt "title"
-msgid "Leptons, mesons, and the Frobenius bridge"
-msgstr "轻子、介子与弗罗贝尼乌斯桥"
+msgid "Leptons, mesons, and the Hoefsmit Frobenius bridge"
+msgstr "轻子、介子与 Hoefsmit Frobenius 桥"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Amphichiral cusp parity, meridian boosts, and meson fusion"
+msgstr "双手征尖点宇称、经线助推与介子融合"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Habiro bar-invariance and figure-eight Reeb rotation"
+msgstr "Habiro 杠不变性与八字结 Reeb 旋转"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Arithmetic of the braid towers"
+msgstr "辫塔的算术"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Задачи: the braid group action and the trefoil operator algebra"
+msgstr "Задачи: 辫群作用与三叶结算子代数"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur l'algèbre de Hecke: Complements on the Hecke Algebra"
+msgstr "Compléments sur l'algèbre de Hecke: 关于 Hecke 代数的补充"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur la trace de Markov: Complements on the Markov Trace"
+msgstr "Compléments sur la trace de Markov: 关于 Markov 迹的补充"
+
+#: folio/quantum-observable-universe/braids-and-knots/braids-and-knots.ts
+msgctxt "title"
+msgid "Compléments sur les groupes quantiques: Complements on Quantum Groups"
+msgstr "Compléments sur les groupes quantiques: 关于量子群的补充"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "引言"
+
+#~ msgctxt "title"
+#~ msgid "The Hecke quotient"
+#~ msgstr "赫克商"
+
+#~ msgctxt "title"
+#~ msgid "Markov trace and normal form"
+#~ msgstr "马尔可夫迹与正规形"
+
+#~ msgctxt "title"
+#~ msgid "The trefoil knot"
+#~ msgstr "三叶结"
+
+#~ msgctxt "title"
+#~ msgid "Knot fundamental groups"
+#~ msgstr "纽结基本群"
+
+#~ msgctxt "title"
+#~ msgid "Universal enveloping algebras and quantum groups"
+#~ msgstr "泛包络代数与量子群"
+
+#~ msgctxt "title"
+#~ msgid "Leptons, mesons, and the Frobenius bridge"
+#~ msgstr "轻子、介子与弗罗贝尼乌斯桥"
