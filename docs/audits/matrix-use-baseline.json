@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 33142,
+  "type": 33120,
   "literal": 1953
  },
  "files": {
@@ -1613,9 +1613,6 @@
    "type": 14,
    "literal": 1
   },
-  "lean/QOU/BraidsAndKnots/WeakDoubletChannelRankConstant.lean": {
-   "type": 9
-  },
   "lean/QOU/BraidsAndKnots/WeakVertexT35TraceClosedForm.lean": {
    "type": 37,
    "literal": 6
@@ -1770,9 +1767,6 @@
   },
   "lean/QOU/Confinement/CentralElement.lean": {
    "type": 3
-  },
-  "lean/QOU/Confinement/ChainTransfer.lean": {
-   "type": 4
   },
   "lean/QOU/Confinement/ChargedCurrentW.lean": {
    "type": 46,
@@ -2277,9 +2271,6 @@
   "lean/QOU/GaussManin/WeierstrassConnection.lean": {
    "type": 2,
    "literal": 1
-  },
-  "lean/QOU/Gravity/StressEnergyConservation.lean": {
-   "type": 4
   },
   "lean/QOU/GrobnerShirshov/FlagPanelQuadratic.lean": {
    "type": 7,
@@ -3005,9 +2996,6 @@
    "literal": 4
   },
   "lean/QOU/Nuclear/MarkovLensBernoulliTwist.lean": {
-   "type": 5
-  },
-  "lean/QOU/Nuclear/MonodromyTraceInvariance.lean": {
    "type": 5
   },
   "lean/QOU/Nuclear/NPSplittingSignOrientation.lean": {
