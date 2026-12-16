@@ -15,11 +15,6 @@
     "classical-choice"
    ]
   },
-  "HeckeTemperleyLieb/KZHolonomy/BraidRep.lean": {
-   "genFund": [
-    "classical-choice"
-   ]
-  },
   "MathlibExt/CechPrincipalCircleClassification.lean": {
    "paracompactCocycleChern": [
     "classical-choice"
