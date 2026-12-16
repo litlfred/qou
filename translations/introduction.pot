@@ -14,6 +14,559 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
+msgid "# · Index"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
+msgid "$(1, 1, -1)$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = -1$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
+msgid "$(1, 1, 0)$ sterile singlet ($16$ Weyl states/gen across $g(\\Sigma_4)-1=3$ windings)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
+msgid "$(1, 2, -\\tfrac{1}{2})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} \\in \\{0, -1\\}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
+msgid "$(3, 1, +\\tfrac{2}{3})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = +\\tfrac{2}{3}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
+msgid "$(3, 1, -\\tfrac{1}{3})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = -\\tfrac{1}{3}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
+msgid "$(3, 2, +\\tfrac{1}{6})$ across $N_g = 3$ generations ($18$ Weyl states)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:41
+msgid "$(D_\\mu H)^\\dagger (D^\\mu H)$ (Higgs kinetic $+$ $W^\\pm, Z^0$ mass terms $+$ $hVV, hhVV$ vertices)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:28
+msgid "$+0.28\\% / -1.28\\% / +0.36\\%$ ($142.41$ benzene stabilization, $753.57$ $\\mathrm{C{=}O}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:21
+msgid "$+2.52 \\pm 0.17$ \\cite{borsanyi-et-al-2015}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:16
+msgid "$+200$ ppm ($0.4\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:5
+msgid "$+211$ ppb ($9.7\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:31
+msgid "$+5.419 / -23.740\\;\\mathrm{fm}$; $11.2 / 2.5$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:8
+msgid "$+51$ ppb"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:7
+msgid "$+61$ ppm ($0.9\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:18
+msgid "$+8.58$ ppm"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+msgid "$+\\mu^2 H^\\dagger H$ (Higgs tachyonic mass term fixing $v_{\\mathrm{weak}} = \\sqrt{\\mu^2/\\lambda}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:9
+msgid "$-0.37$ ppb ($2.4\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:6
+msgid "$-1.025$ ppb ($0.047\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:30
+msgid "$-1.45990$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:17
+msgid "$-18$ ppm"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:10
+msgid "$-29$ ppb ($0.1\\sigma$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
+msgid "$-\\bar L_L Y_\\nu \\tilde H \\nu_R - \\tfrac{1}{2}\\overline{\\nu_R^c} M_R \\nu_R + \\mathrm{h.c.}$ ($27$th SM term: :refterm[neutrino]{#neutrino-knot} Yukawa/seesaw & $U_{\\mathrm{PMNS}}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+msgid "$-\\bar L_L Y_e H e_R + \\mathrm{h.c.}$ (charged-lepton Yukawa matrix)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+msgid "$-\\bar Q_L Y_d H d_R + \\mathrm{h.c.}$ (down-quark Yukawa & $V_{\\mathrm{CKM}} = U_{uL}^\\dagger U_{dL}$ mixing)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
+msgid "$-\\bar Q_L Y_u \\tilde H u_R + \\mathrm{h.c.}$ (up-quark Yukawa matrix, $\\tilde H = i\\sigma_2 H^*$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
+msgid "$-\\lambda (H^\\dagger H)^2$ (Higgs quartic self-coupling fixing $m_H = \\sqrt{2\\lambda}\\,v_{\\mathrm{weak}}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:21
+msgid "$-\\tfrac{1}{4} B_{\\mu\\nu} B^{\\mu\\nu}$ ($\\mathrm{U}(1)_Y$ kinetic)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
+msgid "$-\\tfrac{1}{4} G_{\\mu\\nu}^A G^{A\\mu\\nu}$ ($\\mathrm{SU}(3)_{\\mathrm{c}}$ kinetic $+$ cubic $g^3$ $+$ quartic $g^4$ gluon vertices, $A=1,\\dots,8$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:22
+msgid "$-\\tfrac{1}{4} W_{\\mu\\nu}^a W^{a\\mu\\nu}$ ($\\mathrm{SU}(2)_L$ kinetic $+$ cubic $W^3$ $+$ quartic $W^4$, $a=1,2,3$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:41
+msgid "$0$ ($g_1, g_2, v_{\\mathrm{weak}}$ in rows 14, 16, 22)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:21
+msgid "$0$ (canonical kinetic norm; $g_1$ in rows 16--20)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
+msgid "$0$ (discrete multiplet & $16$-state completion)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
+msgid "$0$ (discrete multiplet & $N_g = 3$ count)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:38
+msgid "$0$ (shared $g_1$; $Y_{d_R} = -\\tfrac{1}{3}$ derived)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
+msgid "$0$ (shared $g_1$; $Y_{e_R} = -1$, $Y_{\\nu_R} = 0$ derived)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:39
+msgid "$0$ (shared $g_1$; $Y_{L_L} = -\\tfrac{1}{2}$ derived)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:37
+msgid "$0$ (shared $g_1$; $Y_{u_R} = +\\tfrac{2}{3}$ derived)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:35
+msgid "$0$ (shared $g_2$; $e\\text{--}\\mu\\text{--}\\tau$ weak universality)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
+msgid "$0$ (shared $g_3$; vectorlike $g_{3,R}^d = g_{3,L}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
+msgid "$0$ (shared $g_3$; vectorlike $g_{3,R}^u = g_{3,L}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:22
+msgid "$0$ (Yang--Mills self-couplings fixed by $g_2$ in rows 14--15)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
+msgid "$0$ (Yang--Mills self-couplings fixed by $g_3$ in rows 11--13)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
+msgid "$0$ flat $d\\le 4$ diff.; $+8$ UV/curved + open $\\ker\\rho_{G_{\\mathrm{SM}}}$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:34
+msgid "$0.23122$; $4.183\\;\\mathrm{GeV}$; $50.13\\;\\mathrm{meV}$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:38
+msgid "$0.7638$ \\cite{ame2020}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:22
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:23
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:24
+msgid "$0.7823$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:12
+msgid "$0.97373$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
+msgid "$1$ ($\\alpha_s = g_3^2 / 4\\pi$, shared across rows 11--13)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+msgid "$1$ ($\\alpha_{\\mathrm{EM}}$, fixing $g_1 = e/\\cos\\theta_W$ across rows 16--20; $Y_{Q_L}$ derived)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
+msgid "$1$ ($\\sin^2\\theta_W$, fixing $g_2 = e/\\sin\\theta_W$ across rows 14--15)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+msgid "$1$ :refterm[calibration]{#estimate-status-calibration} ($m_e$); $1$ :refterm[derived]{#estimate-status-derived} ($m_\\tau/m_e$ rank-two Koide trace); $1$ :refterm[conditional]{#estimate-status-conditional} ($m_\\mu$ on the <a0>muon lepton relation</a0>, through the $(2,1)$-hook $\\mathbb{Z}/3\\mathbb{Z}$ equipartition discharge)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:11
+msgid "$1.263$ \\cite{flag2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:19
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:20
+msgid "$1.2933$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
+msgid "$1006$ of $1{,}013$ exothermic"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:5
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:6
+msgid "$105.6583755$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:9
+msgid "$137.035999177$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:32
+msgid "$156.5 \\pm 1.5$ \\cite{borsanyi-et-al-2015}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
+msgid "$1{,}009$ $Q_{\\beta^-}$ \\cite{ame2020}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
+msgid "$2$ :refterm[calibration]{#estimate-status-calibration} hadron anchors ($m_{\\mathfrak{p}}/m_e$, $m_{\\pi^\\pm}$); $m_t, m_c, m_u/m_d$ :refterm[conditional]{#estimate-status-conditional} (on the heavy-quark and chiral premises cited in the next column; not stated as a conjecture)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:35
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:36
+msgid "$2.22457$ \\cite{ame2020}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:10
+msgid "$246.21965$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
+msgid "$27$ ($16$ Weyl/gen, $\\Gamma_p = 0$) \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
+msgid "$27$ flat $d\\le 4$ ($35$ active)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:48
+msgid "$27$ gauge-invariant terms ($25$ minimal $+$ $2$ $\\nu_R$/seesaw) | $26$ ($+2$ Majorana $= 28$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:37
+msgid "$28.29566$ \\cite{ame2020}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:48
+msgid "$3$ calibrations (CAL-1/2/3), $0$ fitted parameters"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:8
+msgid "$3.5371184$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:25
+msgid "$3.8878$ \\cite{ame2020}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:7
+msgid "$3477.23$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:28
+msgid "$377 / 728 / 965$ ($-20.6 \\pm 0.3$) \\cite{pauling1931}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:29
+msgid "$4.183 \\pm 0.007$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:26
+msgid "$40.66$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
+msgid "$7$ ($3$ $m_{\\nu_i}$ $+$ $4$ Dirac PMNS; $+2$ Majorana $= 9$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+msgid "$7$ ($m_d, m_s, m_b$ $+$ $4$ CKM $\\theta_{12}, \\theta_{23}, \\theta_{13}, \\delta_{\\mathrm{CKM}}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:13
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:14
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:15
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:16
+msgid "$878.4$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:17
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:18
+msgid "$939.5654$ \\cite{codata2022}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:42
+msgid "$\\alpha$-decays of $1{,}051$ nuclei & $6$-emitter WKB half-lives, production arm"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
+msgid "$\\alpha_s(M_Z) = 0.11730\\text{--}0.11859$ ($2\\text{--}4\\mathrm{L}$, midpoint $0.11795$, $-0.045\\%$, $-0.06\\sigma$; bare cell $0.11582\\text{--}0.11719$); $\\alpha_s(m_\\tau) = 0.3250$ ($-0.003\\sigma$ \\cite{pdg2024})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+msgid "$\\alpha_{\\mathrm{EM}}^{-1} \\approx {{ qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pred"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
+msgid "$\\bar\\theta_{\\mathrm{tree}} = 0$ & radiative $\\lvert\\delta\\bar\\theta_{\\mathrm{loop}}\\rvert \\ll 10^{-10}$ :refterm[conditional]{#estimate-status-conditional}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:13
+msgid "$\\bar{q}$-semilinear ($\\bar{q} = q^{-1}$) via $(-)^{\\dagger}$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
+msgid "$\\beta^-$ decays of nuclei, production arm"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+msgid "$\\Delta m_{np} = 1.293368\\;\\mathrm{MeV}$ ($+35.4\\;\\mathrm{eV}$, $+0.0027\\%$; ${{ qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+msgid "$\\Delta m_{np}$, $(m_b, m_s, m_d)$, & $3 \\times 3$ $V_{\\mathrm{CKM}}$ ($J_{\\mathrm{CP}}, \\alpha$) :refterm[conditional]{#estimate-status-conditional} ($m_b, m_s, m_d$ on the Georgi--Jarlskog premises cited in the next column, not stated as a conjecture; $\\Delta m_{np}$ and $V_{\\mathrm{CKM}}$ on the conjectures cited there); $m_{K^\\pm}/m_{\\pi^\\pm}$ :refterm[selected]{#estimate-status-selected} (:refterm[N40]{#named-choice-n40})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
+msgid "$\\dfrac{\\theta_{\\mathrm{QCD}} g_3^2}{32\\pi^2} G_{\\mu\\nu}^A \\tilde G^{A\\mu\\nu}$ (strong-CP Pontryagin density)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "$\\gamma_\\pm = \\mathbf{1} \\pm q^{\\pm 1}h\\,\\sigma_0\\sigma_1^{-1}$, with no net charge"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:12
+msgid "$\\langle - \\mid \\psi \\rangle$ (on bras)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:13
+msgid "$\\langle - \\mid \\psi \\rangle$ (on kets)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
+msgid "$\\lvert\\bar\\theta_{\\mathrm{tree}}\\rvert = 0$ ($< 10^{-92}\\;\\mathrm{rad}$ at $2\\;\\mathrm{GeV}$); $3$-loop $\\lvert\\delta\\bar\\theta_{\\mathrm{loop}}\\rvert = 2.25 \\times 10^{-16} \\ll 10^{-10}$ ($\\lvert d_n\\rvert_{\\mathrm{loop}} = 5.39 \\times 10^{-32}\\;e\\cdot\\mathrm{cm}$ \\cite{pdg2024})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:27
+msgid "$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{-5}$ \\cite{pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
+msgid "$\\mathcal{L}_{\\mathrm{SM}}$ operator term"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "$\\mathrm{tr}_M(V^3) \\approx 0.998562$; among neutral words of up to $10$ crossings it is the only one that passes (<a0>Borromean baryon</a0>)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
+msgid "$\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, which closes to the positive Hopf link (<a0>electron</a0>)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
+msgid "$\\sin^2\\theta_W(0) = 3/8$ exact; two-stage $\\sin^2\\theta_W(M_Z)_{\\overline{\\mathrm{MS}}} = 0.231142$ ($-336\\;\\mathrm{ppm}$, $-1.9\\sigma$ \\cite{pdg2024}); $g_A^{(0)} = 1.25450$ ($-0.67\\%$, $-0.85\\sigma$ \\cite{flag2024}; $\\tau_n^\\star = 882.65\\;\\mathrm{s}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
+msgid "$\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ :refterm[derived]{#estimate-status-derived}; two-stage $M_Z$ running & $g_A^{(0)}$ :refterm[conditional]{#estimate-status-conditional}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
+msgid "$\\sum_{i=1}^3 \\bar \\nu_{Ri}\\, i\\gamma^\\mu \\partial_\\mu \\nu_{Ri}$ ($(1, 1, 0)$ right neutral-lepton singlet; $26$th SM term)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
+msgid "$\\sum_{i=1}^3 \\bar d_{Ri}\\, i\\gamma^\\mu \\partial_\\mu d_{Ri}$ ($(3, 1, -\\tfrac{1}{3})$ right down singlet)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
+msgid "$\\sum_{i=1}^3 \\bar e_{Ri}\\, i\\gamma^\\mu \\partial_\\mu e_{Ri}$ ($(1, 1, -1)$ right charged-lepton singlet)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
+msgid "$\\sum_{i=1}^3 \\bar L_{Li}\\, i\\gamma^\\mu \\partial_\\mu L_{Li}$ ($(1, 2, -\\tfrac{1}{2})$ left lepton doublet)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
+msgid "$\\sum_{i=1}^3 \\bar Q_{Li}\\, i\\gamma^\\mu \\partial_\\mu Q_{Li}$ ($(3, 2, +\\tfrac{1}{6})$ left quark doublet)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
+msgid "$\\sum_{i=1}^3 \\bar u_{Ri}\\, i\\gamma^\\mu \\partial_\\mu u_{Ri}$ ($(3, 1, +\\tfrac{2}{3})$ right up singlet)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:42
+msgid "$^{208}\\mathrm{Pb}$ sub-MeV ($+0.260$ vs $+0.517\\;\\mathrm{MeV}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:27
+msgid "$f + c \\cdot \\mathrm{id}_X \\in \\operatorname{End}_{\\mathbf{C}}(X)$ via unit ring map $R = \\operatorname{End}_{\\mathbf{C}}(\\mathbf{1}) \\to \\operatorname{End}_{\\mathbf{C}}(X)$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+msgid "$g_1 (+\\tfrac{1}{6}) \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu Q_{Li}\\, B_\\mu$ ($Q_L$ hypercharge current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:37
+msgid "$g_1 (+\\tfrac{2}{3}) \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu u_{Ri}\\, B_\\mu$ ($u_R$ hypercharge current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
+msgid "$g_1 (-1) \\sum_{i=1}^3 \\bar e_{Ri} \\gamma^\\mu e_{Ri}\\, B_\\mu$ ($e_R$ hypercharge current; $Y_{\\nu_R} = 0$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:39
+msgid "$g_1 (-\\tfrac{1}{2}) \\sum_{i=1}^3 \\bar L_{Li} \\gamma^\\mu L_{Li}\\, B_\\mu$ ($L_L$ hypercharge current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:38
+msgid "$g_1 (-\\tfrac{1}{3}) \\sum_{i=1}^3 \\bar d_{Ri} \\gamma^\\mu d_{Ri}\\, B_\\mu$ ($d_R$ hypercharge current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:35
+msgid "$g_2 \\sum_{i=1}^3 \\bar L_{Li} \\gamma^\\mu \\tfrac{\\tau^a}{2} L_{Li}\\, W_\\mu^a$ (lepton $\\mathrm{SU}(2)_L$ weak current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
+msgid "$g_2 \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu \\tfrac{\\tau^a}{2} Q_{Li}\\, W_\\mu^a$ (quark $\\mathrm{SU}(2)_L$ weak current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
+msgid "$g_3 \\sum_{i=1}^3 \\bar d_{Ri} \\gamma^\\mu T^A d_{Ri}\\, G_\\mu^A$ (right down--gluon current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
+msgid "$g_3 \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu T^A Q_{Li}\\, G_\\mu^A$ (left quark--gluon current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
+msgid "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (right up--gluon current)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+msgid "$m_e$ exact (CAL-1); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ vs CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ bare $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
+msgid "$m_e$ is a :refterm[calibration]{#estimate-status-calibration} (scale)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
+msgid "$m_H$ :refterm[conditional]{#estimate-status-conditional}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
+msgid "$m_H^{\\mathrm{Pl}} = 124.9034\\;\\mathrm{GeV}$ ($-0.237\\%$); $1\\mathrm{L}$ midpoint $125.2474\\;\\mathrm{GeV}$ ($+0.43\\sigma$); $2\\mathrm{L}$ $H_3$-mean pole $125.1257\\;\\mathrm{GeV}$ ($-0.68\\sigma$ vs $125.20 \\pm 0.11\\;\\mathrm{GeV}$ \\cite{pdg2024}; $2\\mathrm{L}$ CW $124.77\\text{--}126.49\\;\\mathrm{GeV}$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
+msgid "$m_{\\mathfrak{p}}/m_e$ (CAL-2) & $m_{\\pi^\\pm}$ (CAL-3) exact; $m_t^{\\mathrm{pole}} = 172.5135\\;\\mathrm{GeV}$ ($-0.0327\\%$, $-0.194\\sigma$); $\\overline{m}_c(\\overline{m}_c) = 1.2757\\;\\mathrm{GeV}$ ($+0.213\\%$, $+0.59\\sigma$); $m_u/m_d = 0.47792$ ($+0.070\\sigma$ at $\\varepsilon_{\\mathrm{EM}}=[2]_{q_0}$; $0.46103$, $-0.23\\sigma$ NLO ellipse; $\\overline{m}_u(2\\;\\mathrm{GeV}) = 1.87\\text{--}1.94\\;\\mathrm{MeV}$ \\cite{weinberg1977-quark-masses,kaplan-manohar1986,pdg2024})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
+msgid "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+0.803\\%$), $\\Delta m_{21}^2/\\Delta m_{31}^2 = 0.03056$ ($+2.55\\%$), $\\sum m_\\nu = 0.0594\\;\\mathrm{eV} < 0.12\\;\\mathrm{eV}$; $\\theta_{13} = 8.4835^\\circ$ ($-0.36\\sigma$; $8.5011^\\circ$, $-0.22\\sigma$ direct $h_0$), $\\sin^2\\theta_{12} = 0.2978$ ($-0.85\\sigma$ Bring $\\mathbb{Z}_5$), $\\theta_{23} = 44.36^\\circ$, $\\delta_{\\mathrm{CP}}^{\\mathrm{PMNS}} = 270^\\circ$ \\cite{esteban-nufit2024,pdg2024}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+msgid "$m_{\\pi^\\pm}$ sets the meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
+msgid "$N_c = 3$, $8$ gluon channels; $6.99\\times$ five-flavour upward RG compression"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
+msgid "$V = \\sigma_0\\sigma_1^{-1} = -h\\sigma_0 + \\sigma_0\\sigma_1$; its two crossings cancel in sign (writhe $0$)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
+msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, found inside $\\gamma_+\\gamma_-$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+msgid "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ vs $G_F$ \\cite{codata2022})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+msgid "$v_{\\mathrm{weak}}$ :refterm[conditional]{#estimate-status-conditional}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
+msgid "$X \\otimes Y \\to Y$ in $\\mathbf{C}$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
+msgid "$Y_{e_R} = -1$, $Y_{\\nu_R} = 0$, and $\\sum Y = \\sum Y^3 = 0$ :refterm[derived]{#estimate-status-derived}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+msgid "$Y_{Q_L} = +\\tfrac{1}{6}$ :refterm[derived]{#estimate-status-derived}; $\\alpha_{\\mathrm{EM}}^{-1}$ :refterm[conditional]{#estimate-status-conditional}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:11
+msgid ") \\colon \\lvert\\psi\\rangle \\mapsto \\langle\\phi\\rvert \\circ \\lvert\\psi\\rangle$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:3
+msgid "1. A braid word and its cap--cup closure. Take two vertical strands and cross them four times in the same direction to form the open braid $\\beta = \\sigma_1^4$ in the two-strand braid group $B_2$. Two bottom cups (coevaluation, creating strand-and-return pairs) and two top caps (evaluation, closing each pair off) join each strand to a parallel return arc. That closure turns $\\beta$ into two loops linked twice: the positive Solomon link $\\widehat{\\beta} = T(2,4)$ ($4^2_1$). In the model's particle dictionary, $\\sigma_1^4 \\in B_2$ is the $W^\\pm$ boson, and adding one negative crossing on a third strand ($\\sigma_1^4\\sigma_2^{-1} \\in B_3$) gives the muon $\\mu^-$."
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:49
+msgid "1. Braid to algebra. Replacing each $\\sigma_1^{-1}$ by $\\sigma_1 - h$    and reducing with $\\sigma_i^2 = h\\sigma_i + 1$ leaves a combination of    the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$ with    coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. The Markov trace sends these six elements to    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Blocks. The same rational function is    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over    $\\lambda = (3), (2,1), (1^3)$, with    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ and $y_{(1^3)} = 0$. The sign    block carries no weight: this is the trace radical of $H_3(q)$    (<a0>Gram degeneracy</a0>) seen in one    line. 4. Number. Substituting $q_0$ gives $0.998562\\ldots$. This is the    rational function through which the proton-to-electron ratio pins    $q_0$ (<a1>which pin the numbers use</a1>)."
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:69
+msgid "2. An element of the Hecke algebra. In the :refterm[Hecke algebra]{#hecke-algebra} (braids with one quadratic relation per crossing), each generator satisfies $\\sigma_1^2 = h\\,\\sigma_1 + 1$ with $h = q - q^{-1}$. Squaring once reduces four crossings to a linear combination of one crossing and the empty braid: $\\sigma_1^4 = (h\\sigma_1 + 1)^2 = h^2(h\\sigma_1 + 1) + 2h\\sigma_1 + 1 = (h^3 + 2h)\\sigma_1 + (h^2 + 1)$."
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:71
+msgid "3. A trace (closed-braid value) and link invariant in $\\mathbb{Q}(q)$. Under the Convention-D <a0>Jones--Ocneanu Markov trace</a0> (sending $1 \\mapsto 1$ and $\\sigma_1 \\mapsto z = q^3/(q^2+1)$ linearly), the algebraic value of $\\sigma_1^4$ is exact:"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:81
+msgid "4. A number in the local patch. The deformation $q(x) > 1$ varies locally across patches of the universe. In the local ambient patch, $q_0 \\approx 1.10997858$ is fixed solely by the proton-to-electron pin (CAL-2, using zero input from $W^\\pm$ or $\\mu^-$). Substituting $q_0$ gives $\\mathrm{tr}_M(\\sigma_1^4) = 1.305481970122\\ldots$ and $V(T(2,4)) = 1.139315177823\\ldots$."
+msgstr ""
+
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:66
 msgid ":defterm[3D tetrahedral production binding]{#row-tetrahedral-3d-simplicial}"
 msgstr ""
@@ -102,10 +655,6 @@ msgstr ""
 msgid ":defterm[muon mass]{#row-m-mu}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
-msgid ":defterm[N1]{#named-choice-n1}"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
 msgid ":defterm[N10]{#named-choice-n10}"
 msgstr ""
@@ -146,8 +695,8 @@ msgstr ""
 msgid ":defterm[N19]{#named-choice-n19}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
-msgid ":defterm[N2]{#named-choice-n2}"
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
+msgid ":defterm[N1]{#named-choice-n1}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
@@ -186,8 +735,8 @@ msgstr ""
 msgid ":defterm[N29]{#named-choice-n29}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
-msgid ":defterm[N3]{#named-choice-n3}"
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+msgid ":defterm[N2]{#named-choice-n2}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
@@ -230,8 +779,8 @@ msgstr ""
 msgid ":defterm[N39]{#named-choice-n39}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
-msgid ":defterm[N4]{#named-choice-n4}"
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+msgid ":defterm[N3]{#named-choice-n3}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
@@ -274,8 +823,8 @@ msgstr ""
 msgid ":defterm[N49]{#named-choice-n49}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:8
-msgid ":defterm[N5]{#named-choice-n5}"
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
+msgid ":defterm[N4]{#named-choice-n4}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
@@ -298,8 +847,8 @@ msgstr ""
 msgid ":defterm[N54]{#named-choice-n54}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
-msgid ":defterm[N6]{#named-choice-n6}, :defterm[N7]{#named-choice-n7}"
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:8
+msgid ":defterm[N5]{#named-choice-n5}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
@@ -324,6 +873,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:6
 msgid ":defterm[N68]{#named-choice-n68}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
+msgid ":defterm[N6]{#named-choice-n6}, :defterm[N7]{#named-choice-n7}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
@@ -640,22 +1193,6 @@ msgstr ""
 msgid ":refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier)"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:7
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:105
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:106
-msgid ":refterm[N1]{#named-choice-n1}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:8
-msgid ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:112
-msgid ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
 msgid ":refterm[N12]{#named-choice-n12}, :refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}"
 msgstr ""
@@ -680,6 +1217,22 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
 msgid ":refterm[N18]{#named-choice-n18}; the Ocneanu–Jones ribbon trace (cited premise)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:7
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:105
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:106
+msgid ":refterm[N1]{#named-choice-n1}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:8
+msgid ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:112
+msgid ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
@@ -787,19 +1340,6 @@ msgstr ""
 msgid ":refterm[N47]{#named-choice-n47}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
-msgid ":refterm[N5]{#named-choice-n5}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:10
-msgid ":refterm[N5]{#named-choice-n5} (supersedes the retired N39 premise); complement involution and curve filter: none beyond the stated premises"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
-msgid ":refterm[N5]{#named-choice-n5}, :refterm[N34]{#named-choice-n34}"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
 msgid ":refterm[N50]{#named-choice-n50}"
@@ -811,6 +1351,19 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
 msgid ":refterm[N52]{#named-choice-n52}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
+msgid ":refterm[N5]{#named-choice-n5}"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:10
+msgid ":refterm[N5]{#named-choice-n5} (supersedes the retired N39 premise); complement involution and curve filter: none beyond the stated premises"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
+msgid ":refterm[N5]{#named-choice-n5}, :refterm[N34]{#named-choice-n34}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
@@ -915,39 +1468,6 @@ msgstr ""
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:31
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:34
 msgid ":refterm[within 3σ]{#estimate-status-within-3-sigma}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro.md:1
-msgid "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:11
-msgid ") \\colon \\lvert\\psi\\rangle \\mapsto \\langle\\phi\\rvert \\circ \\lvert\\psi\\rangle$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:78
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:83
-#, python-brace-format
-msgid "{code0} (Lean, no instance)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:84
-#, python-brace-format
-msgid "{code0} in {code1} ({code2}; class {code3}, no derived instance)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:79
-#, python-brace-format
-msgid "{code0}, the Weinberg threshold probe"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:87
-#, python-brace-format
-msgid "{code0}: the seesaw block $[[0, m_D], [m_D, M_R]]$ (§1), the tri-bimaximal $A_4 \\subset \\mathrm{Aut}(\\Sigma_4)$ projector algebra (§2), and the Gauss pair $z$ with $t_2$ of $U_{\\mathrm{PMNS}} = U_e^\\dagger U_{\\mathrm{TBM}}$ (§3)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
-msgid "# · Index"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.md:25
@@ -1111,549 +1631,8 @@ msgstr ""
 msgid "<a0>Wenzl–Ocneanu two-row Markov trace</a0>, with <a1>$H_3$ weights</a1> and <a2>Hoefsmit projectors</a2>"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
-msgid "$-\\bar L_L Y_\\nu \\tilde H \\nu_R - \\tfrac{1}{2}\\overline{\\nu_R^c} M_R \\nu_R + \\mathrm{h.c.}$ ($27$th SM term: :refterm[neutrino]{#neutrino-knot} Yukawa/seesaw & $U_{\\mathrm{PMNS}}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
-msgid "$-\\bar L_L Y_e H e_R + \\mathrm{h.c.}$ (charged-lepton Yukawa matrix)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
-msgid "$-\\bar Q_L Y_d H d_R + \\mathrm{h.c.}$ (down-quark Yukawa & $V_{\\mathrm{CKM}} = U_{uL}^\\dagger U_{dL}$ mixing)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
-msgid "$-\\bar Q_L Y_u \\tilde H u_R + \\mathrm{h.c.}$ (up-quark Yukawa matrix, $\\tilde H = i\\sigma_2 H^*$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
-msgid "$-\\lambda (H^\\dagger H)^2$ (Higgs quartic self-coupling fixing $m_H = \\sqrt{2\\lambda}\\,v_{\\mathrm{weak}}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:21
-msgid "$-\\tfrac{1}{4} B_{\\mu\\nu} B^{\\mu\\nu}$ ($\\mathrm{U}(1)_Y$ kinetic)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
-msgid "$-\\tfrac{1}{4} G_{\\mu\\nu}^A G^{A\\mu\\nu}$ ($\\mathrm{SU}(3)_{\\mathrm{c}}$ kinetic $+$ cubic $g^3$ $+$ quartic $g^4$ gluon vertices, $A=1,\\dots,8$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:22
-msgid "$-\\tfrac{1}{4} W_{\\mu\\nu}^a W^{a\\mu\\nu}$ ($\\mathrm{SU}(2)_L$ kinetic $+$ cubic $W^3$ $+$ quartic $W^4$, $a=1,2,3$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:9
-msgid "$-0.37$ ppb ($2.4\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:6
-msgid "$-1.025$ ppb ($0.047\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:30
-msgid "$-1.45990$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:17
-msgid "$-18$ ppm"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:10
-msgid "$-29$ ppb ($0.1\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
-msgid "$(1, 1, -1)$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = -1$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
-msgid "$(1, 1, 0)$ sterile singlet ($16$ Weyl states/gen across $g(\\Sigma_4)-1=3$ windings)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
-msgid "$(1, 2, -\\tfrac{1}{2})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} \\in \\{0, -1\\}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
-msgid "$(3, 1, -\\tfrac{1}{3})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = -\\tfrac{1}{3}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
-msgid "$(3, 1, +\\tfrac{2}{3})$ across $N_g = 3$ ($Q_{\\mathrm{EM}} = +\\tfrac{2}{3}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
-msgid "$(3, 2, +\\tfrac{1}{6})$ across $N_g = 3$ generations ($18$ Weyl states)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:41
-msgid "$(D_\\mu H)^\\dagger (D^\\mu H)$ (Higgs kinetic $+$ $W^\\pm, Z^0$ mass terms $+$ $hVV, hhVV$ vertices)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
-msgid "$\\alpha_{\\mathrm{EM}}^{-1} \\approx {{ qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pred"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
-msgid "$\\alpha_s(M_Z) = 0.11730\\text{--}0.11859$ ($2\\text{--}4\\mathrm{L}$, midpoint $0.11795$, $-0.045\\%$, $-0.06\\sigma$; bare cell $0.11582\\text{--}0.11719$); $\\alpha_s(m_\\tau) = 0.3250$ ($-0.003\\sigma$ \\cite{pdg2024})"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:42
-msgid "$\\alpha$-decays of $1{,}051$ nuclei & $6$-emitter WKB half-lives, production arm"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:13
-msgid "$\\bar{q}$-semilinear ($\\bar{q} = q^{-1}$) via $(-)^{\\dagger}$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
-msgid "$\\bar\\theta_{\\mathrm{tree}} = 0$ & radiative $\\lvert\\delta\\bar\\theta_{\\mathrm{loop}}\\rvert \\ll 10^{-10}$ :refterm[conditional]{#estimate-status-conditional}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
-msgid "$\\beta^-$ decays of nuclei, production arm"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
-msgid "$\\Delta m_{np} = 1.293368\\;\\mathrm{MeV}$ ($+35.4\\;\\mathrm{eV}$, $+0.0027\\%$; ${{ qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
-msgid "$\\Delta m_{np}$, $(m_b, m_s, m_d)$, & $3 \\times 3$ $V_{\\mathrm{CKM}}$ ($J_{\\mathrm{CP}}, \\alpha$) :refterm[conditional]{#estimate-status-conditional} ($m_b, m_s, m_d$ on the Georgi--Jarlskog premises cited in the next column, not stated as a conjecture; $\\Delta m_{np}$ and $V_{\\mathrm{CKM}}$ on the conjectures cited there); $m_{K^\\pm}/m_{\\pi^\\pm}$ :refterm[selected]{#estimate-status-selected} (:refterm[N40]{#named-choice-n40})"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
-msgid "$\\dfrac{\\theta_{\\mathrm{QCD}} g_3^2}{32\\pi^2} G_{\\mu\\nu}^A \\tilde G^{A\\mu\\nu}$ (strong-CP Pontryagin density)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
-msgid "$\\gamma_\\pm = \\mathbf{1} \\pm q^{\\pm 1}h\\,\\sigma_0\\sigma_1^{-1}$, with no net charge"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:12
-msgid "$\\langle - \\mid \\psi \\rangle$ (on bras)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:13
-msgid "$\\langle - \\mid \\psi \\rangle$ (on kets)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:24
-msgid "$\\lvert\\bar\\theta_{\\mathrm{tree}}\\rvert = 0$ ($< 10^{-92}\\;\\mathrm{rad}$ at $2\\;\\mathrm{GeV}$); $3$-loop $\\lvert\\delta\\bar\\theta_{\\mathrm{loop}}\\rvert = 2.25 \\times 10^{-16} \\ll 10^{-10}$ ($\\lvert d_n\\rvert_{\\mathrm{loop}} = 5.39 \\times 10^{-32}\\;e\\cdot\\mathrm{cm}$ \\cite{pdg2024})"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:27
-msgid "$\\lvert\\Delta\\alpha/\\alpha\\rvert < 10^{-5}$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
-msgid "$\\mathcal{L}_{\\mathrm{SM}}$ operator term"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
-msgid "$\\mathrm{tr}_M(V^3) \\approx 0.998562$; among neutral words of up to $10$ crossings it is the only one that passes (<a0>Borromean baryon</a0>)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
-msgid "$\\sigma_0\\sigma_1\\sigma_0 \\in B_3$, which closes to the positive Hopf link (<a0>electron</a0>)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
-msgid "$\\sin^2\\theta_W(0) = \\tfrac{3}{8}$ :refterm[derived]{#estimate-status-derived}; two-stage $M_Z$ running & $g_A^{(0)}$ :refterm[conditional]{#estimate-status-conditional}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
-msgid "$\\sin^2\\theta_W(0) = 3/8$ exact; two-stage $\\sin^2\\theta_W(M_Z)_{\\overline{\\mathrm{MS}}} = 0.231142$ ($-336\\;\\mathrm{ppm}$, $-1.9\\sigma$ \\cite{pdg2024}); $g_A^{(0)} = 1.25450$ ($-0.67\\%$, $-0.85\\sigma$ \\cite{flag2024}; $\\tau_n^\\star = 882.65\\;\\mathrm{s}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
-msgid "$\\sum_{i=1}^3 \\bar \\nu_{Ri}\\, i\\gamma^\\mu \\partial_\\mu \\nu_{Ri}$ ($(1, 1, 0)$ right neutral-lepton singlet; $26$th SM term)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
-msgid "$\\sum_{i=1}^3 \\bar d_{Ri}\\, i\\gamma^\\mu \\partial_\\mu d_{Ri}$ ($(3, 1, -\\tfrac{1}{3})$ right down singlet)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
-msgid "$\\sum_{i=1}^3 \\bar e_{Ri}\\, i\\gamma^\\mu \\partial_\\mu e_{Ri}$ ($(1, 1, -1)$ right charged-lepton singlet)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
-msgid "$\\sum_{i=1}^3 \\bar L_{Li}\\, i\\gamma^\\mu \\partial_\\mu L_{Li}$ ($(1, 2, -\\tfrac{1}{2})$ left lepton doublet)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
-msgid "$\\sum_{i=1}^3 \\bar Q_{Li}\\, i\\gamma^\\mu \\partial_\\mu Q_{Li}$ ($(3, 2, +\\tfrac{1}{6})$ left quark doublet)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
-msgid "$\\sum_{i=1}^3 \\bar u_{Ri}\\, i\\gamma^\\mu \\partial_\\mu u_{Ri}$ ($(3, 1, +\\tfrac{2}{3})$ right up singlet)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:42
-msgid "$^{208}\\mathrm{Pb}$ sub-MeV ($+0.260$ vs $+0.517\\;\\mathrm{MeV}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
-msgid "$+\\mu^2 H^\\dagger H$ (Higgs tachyonic mass term fixing $v_{\\mathrm{weak}} = \\sqrt{\\mu^2/\\lambda}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:28
-msgid "$+0.28\\% / -1.28\\% / +0.36\\%$ ($142.41$ benzene stabilization, $753.57$ $\\mathrm{C{=}O}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:21
-msgid "$+2.52 \\pm 0.17$ \\cite{borsanyi-et-al-2015}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:16
-msgid "$+200$ ppm ($0.4\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:5
-msgid "$+211$ ppb ($9.7\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:31
-msgid "$+5.419 / -23.740\\;\\mathrm{fm}$; $11.2 / 2.5$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:8
-msgid "$+51$ ppb"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:7
-msgid "$+61$ ppm ($0.9\\sigma$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:18
-msgid "$+8.58$ ppm"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:34
-msgid "$0.23122$; $4.183\\;\\mathrm{GeV}$; $50.13\\;\\mathrm{meV}$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:38
-msgid "$0.7638$ \\cite{ame2020}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:22
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:23
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:24
-msgid "$0.7823$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:12
-msgid "$0.97373$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:41
-msgid "$0$ ($g_1, g_2, v_{\\mathrm{weak}}$ in rows 14, 16, 22)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:21
-msgid "$0$ (canonical kinetic norm; $g_1$ in rows 16--20)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:30
-msgid "$0$ (discrete multiplet & $16$-state completion)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
-msgid "$0$ (discrete multiplet & $N_g = 3$ count)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:38
-msgid "$0$ (shared $g_1$; $Y_{d_R} = -\\tfrac{1}{3}$ derived)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
-msgid "$0$ (shared $g_1$; $Y_{e_R} = -1$, $Y_{\\nu_R} = 0$ derived)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:39
-msgid "$0$ (shared $g_1$; $Y_{L_L} = -\\tfrac{1}{2}$ derived)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:37
-msgid "$0$ (shared $g_1$; $Y_{u_R} = +\\tfrac{2}{3}$ derived)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:35
-msgid "$0$ (shared $g_2$; $e\\text{--}\\mu\\text{--}\\tau$ weak universality)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
-msgid "$0$ (shared $g_3$; vectorlike $g_{3,R}^d = g_{3,L}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
-msgid "$0$ (shared $g_3$; vectorlike $g_{3,R}^u = g_{3,L}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:22
-msgid "$0$ (Yang--Mills self-couplings fixed by $g_2$ in rows 14--15)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
-msgid "$0$ (Yang--Mills self-couplings fixed by $g_3$ in rows 11--13)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
-msgid "$0$ flat $d\\le 4$ diff.; $+8$ UV/curved + open $\\ker\\rho_{G_{\\mathrm{SM}}}$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:11
-msgid "$1.263$ \\cite{flag2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:19
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:20
-msgid "$1.2933$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
-msgid "$1{,}009$ $Q_{\\beta^-}$ \\cite{ame2020}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
-msgid "$1$ :refterm[calibration]{#estimate-status-calibration} ($m_e$); $1$ :refterm[derived]{#estimate-status-derived} ($m_\\tau/m_e$ rank-two Koide trace); $1$ :refterm[conditional]{#estimate-status-conditional} ($m_\\mu$ on the <a0>muon lepton relation</a0>, through the $(2,1)$-hook $\\mathbb{Z}/3\\mathbb{Z}$ equipartition discharge)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
-msgid "$1$ ($\\alpha_{\\mathrm{EM}}$, fixing $g_1 = e/\\cos\\theta_W$ across rows 16--20; $Y_{Q_L}$ derived)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
-msgid "$1$ ($\\alpha_s = g_3^2 / 4\\pi$, shared across rows 11--13)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
-msgid "$1$ ($\\sin^2\\theta_W$, fixing $g_2 = e/\\sin\\theta_W$ across rows 14--15)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:41
-msgid "$1006$ of $1{,}013$ exothermic"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:5
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:6
-msgid "$105.6583755$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:9
-msgid "$137.035999177$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:32
-msgid "$156.5 \\pm 1.5$ \\cite{borsanyi-et-al-2015}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:35
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:36
-msgid "$2.22457$ \\cite{ame2020}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
-msgid "$2$ :refterm[calibration]{#estimate-status-calibration} hadron anchors ($m_{\\mathfrak{p}}/m_e$, $m_{\\pi^\\pm}$); $m_t, m_c, m_u/m_d$ :refterm[conditional]{#estimate-status-conditional} (on the heavy-quark and chiral premises cited in the next column; not stated as a conjecture)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:10
-msgid "$246.21965$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
-msgid "$27$ ($16$ Weyl/gen, $\\Gamma_p = 0$) \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:33
-msgid "$27$ flat $d\\le 4$ ($35$ active)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:48
-msgid "$27$ gauge-invariant terms ($25$ minimal $+$ $2$ $\\nu_R$/seesaw) | $26$ ($+2$ Majorana $= 28$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:37
-msgid "$28.29566$ \\cite{ame2020}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:8
-msgid "$3.5371184$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:25
-msgid "$3.8878$ \\cite{ame2020}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:48
-msgid "$3$ calibrations (CAL-1/2/3), $0$ fitted parameters"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:7
-msgid "$3477.23$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:28
-msgid "$377 / 728 / 965$ ($-20.6 \\pm 0.3$) \\cite{pauling1931}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:29
-msgid "$4.183 \\pm 0.007$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:26
-msgid "$40.66$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
-msgid "$7$ ($3$ $m_{\\nu_i}$ $+$ $4$ Dirac PMNS; $+2$ Majorana $= 9$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
-msgid "$7$ ($m_d, m_s, m_b$ $+$ $4$ CKM $\\theta_{12}, \\theta_{23}, \\theta_{13}, \\delta_{\\mathrm{CKM}}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:13
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:14
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:15
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:16
-msgid "$878.4$ \\cite{pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:17
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:18
-msgid "$939.5654$ \\cite{codata2022}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:27
-msgid "$f + c \\cdot \\mathrm{id}_X \\in \\operatorname{End}_{\\mathbf{C}}(X)$ via unit ring map $R = \\operatorname{End}_{\\mathbf{C}}(\\mathbf{1}) \\to \\operatorname{End}_{\\mathbf{C}}(X)$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:39
-msgid "$g_1 (-\\tfrac{1}{2}) \\sum_{i=1}^3 \\bar L_{Li} \\gamma^\\mu L_{Li}\\, B_\\mu$ ($L_L$ hypercharge current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:38
-msgid "$g_1 (-\\tfrac{1}{3}) \\sum_{i=1}^3 \\bar d_{Ri} \\gamma^\\mu d_{Ri}\\, B_\\mu$ ($d_R$ hypercharge current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
-msgid "$g_1 (-1) \\sum_{i=1}^3 \\bar e_{Ri} \\gamma^\\mu e_{Ri}\\, B_\\mu$ ($e_R$ hypercharge current; $Y_{\\nu_R} = 0$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
-msgid "$g_1 (+\\tfrac{1}{6}) \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu Q_{Li}\\, B_\\mu$ ($Q_L$ hypercharge current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:37
-msgid "$g_1 (+\\tfrac{2}{3}) \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu u_{Ri}\\, B_\\mu$ ($u_R$ hypercharge current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:35
-msgid "$g_2 \\sum_{i=1}^3 \\bar L_{Li} \\gamma^\\mu \\tfrac{\\tau^a}{2} L_{Li}\\, W_\\mu^a$ (lepton $\\mathrm{SU}(2)_L$ weak current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:34
-msgid "$g_2 \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu \\tfrac{\\tau^a}{2} Q_{Li}\\, W_\\mu^a$ (quark $\\mathrm{SU}(2)_L$ weak current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
-msgid "$g_3 \\sum_{i=1}^3 \\bar d_{Ri} \\gamma^\\mu T^A d_{Ri}\\, G_\\mu^A$ (right down--gluon current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:31
-msgid "$g_3 \\sum_{i=1}^3 \\bar Q_{Li} \\gamma^\\mu T^A Q_{Li}\\, G_\\mu^A$ (left quark--gluon current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
-msgid "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (right up--gluon current)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:45
-msgid "$m_{\\mathfrak{p}}/m_e$ (CAL-2) & $m_{\\pi^\\pm}$ (CAL-3) exact; $m_t^{\\mathrm{pole}} = 172.5135\\;\\mathrm{GeV}$ ($-0.0327\\%$, $-0.194\\sigma$); $\\overline{m}_c(\\overline{m}_c) = 1.2757\\;\\mathrm{GeV}$ ($+0.213\\%$, $+0.59\\sigma$); $m_u/m_d = 0.47792$ ($+0.070\\sigma$ at $\\varepsilon_{\\mathrm{EM}}=[2]_{q_0}$; $0.46103$, $-0.23\\sigma$ NLO ellipse; $\\overline{m}_u(2\\;\\mathrm{GeV}) = 1.87\\text{--}1.94\\;\\mathrm{MeV}$ \\cite{weinberg1977-quark-masses,kaplan-manohar1986,pdg2024})"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
-msgid "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+0.803\\%$), $\\Delta m_{21}^2/\\Delta m_{31}^2 = 0.03056$ ($+2.55\\%$), $\\sum m_\\nu = 0.0594\\;\\mathrm{eV} < 0.12\\;\\mathrm{eV}$; $\\theta_{13} = 8.4835^\\circ$ ($-0.36\\sigma$; $8.5011^\\circ$, $-0.22\\sigma$ direct $h_0$), $\\sin^2\\theta_{12} = 0.2978$ ($-0.85\\sigma$ Bring $\\mathbb{Z}_5$), $\\theta_{23} = 44.36^\\circ$, $\\delta_{\\mathrm{CP}}^{\\mathrm{PMNS}} = 270^\\circ$ \\cite{esteban-nufit2024,pdg2024}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
-msgid "$m_{\\pi^\\pm}$ sets the meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
-msgid "$m_e$ exact (CAL-1); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ vs CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ bare $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
-msgid "$m_e$ is a :refterm[calibration]{#estimate-status-calibration} (scale)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
-msgid "$m_H^{\\mathrm{Pl}} = 124.9034\\;\\mathrm{GeV}$ ($-0.237\\%$); $1\\mathrm{L}$ midpoint $125.2474\\;\\mathrm{GeV}$ ($+0.43\\sigma$); $2\\mathrm{L}$ $H_3$-mean pole $125.1257\\;\\mathrm{GeV}$ ($-0.68\\sigma$ vs $125.20 \\pm 0.11\\;\\mathrm{GeV}$ \\cite{pdg2024}; $2\\mathrm{L}$ CW $124.77\\text{--}126.49\\;\\mathrm{GeV}$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
-msgid "$m_H$ :refterm[conditional]{#estimate-status-conditional}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:23
-msgid "$N_c = 3$, $8$ gluon channels; $6.99\\times$ five-flavour upward RG compression"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:6
-msgid "$V = \\sigma_0\\sigma_1^{-1} = -h\\sigma_0 + \\sigma_0\\sigma_1$; its two crossings cancel in sign (writhe $0$)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
-msgid "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ vs $G_F$ \\cite{codata2022})"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
-msgid "$v_{\\mathrm{weak}}$ :refterm[conditional]{#estimate-status-conditional}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:7
-msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, found inside $\\gamma_+\\gamma_-$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
-msgid "$X \\otimes Y \\to Y$ in $\\mathbf{C}$"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:40
-msgid "$Y_{e_R} = -1$, $Y_{\\nu_R} = 0$, and $\\sum Y = \\sum Y^3 = 0$ :refterm[derived]{#estimate-status-derived}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
-msgid "$Y_{Q_L} = +\\tfrac{1}{6}$ :refterm[derived]{#estimate-status-derived}; $\\alpha_{\\mathrm{EM}}^{-1}$ :refterm[conditional]{#estimate-status-conditional}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:3
-msgid "1. A braid word. Take two strands and cross them twice in the same direction: the word $\\beta = \\sigma_1\\sigma_1 = \\sigma_1^2$ in the braid group $B_2$. Joining the top of each strand to its own bottom (the Markov closure) gives two loops that are linked once, the positive Hopf link."
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:49
-msgid "1. Braid to algebra. Replacing each $\\sigma_1^{-1}$ by $\\sigma_1 - h$    and reducing with $\\sigma_i^2 = h\\sigma_i + 1$ leaves a combination of    the six basis elements $1, \\sigma_0, \\sigma_1, \\sigma_0\\sigma_1,    \\sigma_1\\sigma_0, \\sigma_0\\sigma_1\\sigma_0$ of $H_3(q)$ with    coefficients in $\\mathbb{Z}[q, q^{-1}]$. 2. Trace. The Markov trace sends these six elements to    $1, z, z, z^2, z^2, z(hz+1)$, and the sum collapses to    $\\mathrm{tr}_M(V^3) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$. 3. Blocks. The same rational function is    $\\sum_\\lambda y_\\lambda\\chi_\\lambda$ over    $\\lambda = (3), (2,1), (1^3)$, with    $y_{(3)} = \\frac{q^4+1}{(q^2+1)^2}$,    $y_{(2,1)} = \\frac{q^2}{(q^2+1)^2}$ and $y_{(1^3)} = 0$. The sign    block carries no weight: this is the trace radical of $H_3(q)$    (<a0>Gram degeneracy</a0>) seen in one    line. 4. Number. Substituting $q_0$ gives $0.998562\\ldots$. This is the    rational function through which the proton-to-electron ratio pins    $q_0$ (<a1>which pin the numbers use</a1>)."
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:22
-msgid "2. An element of the Hecke algebra. In the :refterm[Hecke algebra]{#hecke-algebra} (braids with one quadratic relation per crossing) a crossing satisfies the quadratic relation $\\sigma_1^2 = h\\,\\sigma_1 + 1$, with $h = q - q^{-1}$. So the braid becomes the algebra element $h\\,\\sigma_1 + 1$: one crossing, weighted by $h$, plus no crossing at all."
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:24
-msgid "3. A trace in $\\mathbb{Q}(q)$. The :refterm[Markov trace]{#markov-trace}, which turns a closed braid into a number, (<a0>Jones–Ocneanu trace</a0>) sends the empty braid to $1$ and one crossing to the Markov parameter $z$, which in Convention D is $z = q^3/(q^2+1)$. Because the trace is linear,"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:32
-msgid "4. A number. Only now is a value of $q$ substituted. At the aether parameter $q_0 \\approx 1.10997858$, fixed by the proton pin (<a0>the aether parameter</a0>), the trace is $\\mathrm{tr}_M(\\sigma_1^2) = 1.128088744114\\ldots$ and the Hopf invariant is $q_0^{-1} + q_0^{-5} = 1.494426868007\\ldots$."
+#: folio/quantum-observable-universe/introduction/intro.md:1
+msgid "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.md:25
@@ -1913,16 +1892,16 @@ msgstr ""
 msgid "Colour slot"
 msgstr ""
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:9
+msgid "Colour, flavour and generations"
+msgstr ""
+
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:28
 msgid "Colour-singlet weak doublet $\\Lambda^3 W \\otimes V$ ($\\dim = 2$, <a0>even-strand generation</a0>, <a1>Fermi pair wedge</a1>); Hecke sign channel carries Fermi statistics (<a2>Hecke sign channel is Fermi</a2>)"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:39
 msgid "Colour-volume cancellation on $\\Lambda^3 W \\otimes V \\subset \\Lambda^4 K^5$ forces cleared $6 Y_{L_L} = -3$ and quark--lepton charge neutrality $Q_{\\mathfrak{p}} + Q_e = 0$ (<a0>neutral lepton fixes charges</a0>)"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:9
-msgid "Colour, flavour and generations"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:29
@@ -2225,8 +2204,8 @@ msgstr ""
 msgid "Every logical step of the $36$-sector exhaustion, transfer-matrix, and quantum-pressure comparison and its upstream gauge-realization premises is isolated as an explicit statement in <a0>Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</a0>:"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:34
-msgid "Every result in the paper follows this pattern with longer words and more strands. The algebra stays exact in $\\mathbb{Q}(q)$, and $q_0$ enters only at the end."
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:83
+msgid "Every result in the paper follows this four-step pattern with longer words and more strands. The algebra stays exact in $\\mathbb{Q}(q)$, and $q_0$ enters only at the final step."
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-classification.md:1
@@ -2329,8 +2308,8 @@ msgstr ""
 msgid "Fibre rank $\\dim\\tau(V)=2$ :refterm[derived]{#estimate-status-derived}; continuum action :refterm[conditional]{#estimate-status-conditional}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:20
-msgid "Figure. The braid $\\sigma_1^2$ (left part) and its closure (the arcs on the right). In each crossing the strand moving from left to right passes over."
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:67
+msgid "Figure. The open four-crossing braid $\\beta = \\sigma_1^4 \\in B_2$ (left) and its closure into the Solomon link $\\widehat{\\beta} = T(2,4)$ (right) via bottom cups and top caps. At each crossing, the strand moving from left to right passes over."
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.md:13
@@ -2492,7 +2471,7 @@ msgid "Helium-4 binding (MeV)"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:1
-msgid "Here is the whole pipeline on the smallest example that is not trivial. Every step except the last is exact algebra in $\\mathbb{Q}(q)$, and the last step is the only place a measured number enters."
+msgid "Here is the whole pipeline on the simplest particle braid outside the calibration sector. The two-crossing Hopf link ($\\sigma_1^2$) anchors two of the three calibration inputs: the electron $e^-$ (CAL-1) and the charged pion $\\pi^\\pm$ (CAL-3), alongside the proton-to-electron mass ratio $m_{\\mathfrak{p}}/m_e$ (CAL-2). Stepping up one even rung to four positive crossings gives a braid whose particles—the $W^\\pm$ boson on two strands and the muon $\\mu^-$ on three—take zero calibration input. Every step except the last is exact algebra in $\\mathbb{Q}(q)$, and a measured number enters only at the end."
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:81
@@ -2741,10 +2720,6 @@ msgstr ""
 msgid "Moved to a cited premise (the Ocneanu–Jones :refterm[Markov trace]{#markov-trace} on the :refterm[Temperley–Lieb]{#temperley-lieb-algebra} tower, listed under cited premises below) together with :refterm[N46]{#named-choice-n46}: on the pre-transcription centraliser tower $\\mathrm{TL}_n([2]_q)$, planar loop contraction $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$ under $\\sigma_n = q - e_n$ forces $[2]_q^2 b = 1$, zero level-three Markov defect, and $[2]_q\\,\\tau_{n+1}(x\\,\\sigma_n) = q^2\\tau_n(x)$ ($z = q^3/(q^2+1)$, <a0>Markov trace selection</a0>), whereas on any full finite sector or post-transcription unit algebra $\\mathrm{End}(W_s)$, cyclicity forbids any non-constant diagonal twist and uniquely forces the equal-weight trace $1/\\dim W_s$ (retiring :refterm[N33]{#named-choice-n33} and :refterm[N14]{#named-choice-n14})."
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
-msgid "Multiplet & $N_g = 3$ :refterm[derived]{#estimate-status-derived} from $K^5$; $3\\mathrm{D}$ spinor lift :refterm[derived]{#estimate-status-derived}; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:29
 msgid "Multiplet $(1, 1, -1)$ :refterm[derived]{#estimate-status-derived} from $\\Lambda^2 V \\subset \\Lambda^2 K^5$; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
 msgstr ""
@@ -2753,12 +2728,16 @@ msgstr ""
 msgid "Multiplet $(1, 2, -\\tfrac{1}{2})$ :refterm[derived]{#estimate-status-derived} from $\\Lambda^3 W \\otimes V \\subset \\Lambda^4 K^5$; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
 msgstr ""
 
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
+msgid "Multiplet $(3, 1, +\\tfrac{2}{3})$ :refterm[derived]{#estimate-status-derived} from $\\Lambda^2 W \\subset \\Lambda^2 K^5$; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
+msgstr ""
+
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:27
 msgid "Multiplet $(3, 1, -\\tfrac{1}{3})$ :refterm[derived]{#estimate-status-derived} from $\\Lambda^4 K^5$; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:26
-msgid "Multiplet $(3, 1, +\\tfrac{2}{3})$ :refterm[derived]{#estimate-status-derived} from $\\Lambda^2 W \\subset \\Lambda^2 K^5$; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:25
+msgid "Multiplet & $N_g = 3$ :refterm[derived]{#estimate-status-derived} from $K^5$; $3\\mathrm{D}$ spinor lift :refterm[derived]{#estimate-status-derived}; $4\\mathrm{D}$ limit :refterm[open]{#estimate-status-open}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine-proof.md:41
@@ -2814,32 +2793,32 @@ msgstr ""
 msgid "named choice"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
-msgid "Named choice (<a0>N1</a0>); weights derived from <a1>N2</a1>; the algebra is proved"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
 msgid "Named choice (<a0>N11</a0>); the bond cap is proved; the size of nuclear binding is :refterm[open]{#estimate-status-open}"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:14
-msgid "Named choice (<a0>N26</a0>, one strand per constituent); the weight is the strand label of the <a1>labelled mass</a1>"
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:5
+msgid "Named choice (<a0>N1</a0>); weights derived from <a1>N2</a1>; the algebra is proved"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
 msgid "Named choice (<a0>N26</a0>); $m_{\\pi^\\pm}$ is a :refterm[calibration]{#estimate-status-calibration} (scale); $m_{K^\\pm}/m_{\\pi^\\pm}$ is :refterm[selected]{#estimate-status-selected}"
 msgstr ""
 
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:14
+msgid "Named choice (<a0>N26</a0>, one strand per constituent); the weight is the strand label of the <a1>labelled mass</a1>"
+msgstr ""
+
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:8
 msgid "Named choice (<a0>N4</a0>); $m_{\\mathfrak{p}}/m_e$ is a :refterm[calibration]{#estimate-status-calibration} (modulus); $\\Delta m_{np}$ is :refterm[conditional]{#estimate-status-conditional} (${{ qou.computations.accuracy.accuracy-headlines.data.delta_m_np_rel_pct"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:12
-msgid "Named choice (<a0>N5</a0>, lepton ladder)"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
 msgid "Named choice (<a0>N5</a0>)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:12
+msgid "Named choice (<a0>N5</a0>, lepton ladder)"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:13
@@ -2926,6 +2905,10 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-classification.md:20
 msgid "none: the volume of $4_1$ is a limit of coloured invariants, not a state at real $q$"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:79
+msgid "Normalising for the strand count ($n = 2$) and the writhe (the signed crossing count, here $e = 4$) by $q^{-8}(q + q^{-1})$ gives the Jones link invariant of the Solomon link, $V(T(2,4)) = q^{-3} + q^{-7} - q^{-9} + q^{-11}$. By Markov stabilisation invariance, this link polynomial is identical for $\\sigma_1^4 \\in B_2$ ($W^\\pm$) and for $\\sigma_1^4\\sigma_2^{-1} \\in B_3$ ($\\mu^-$). At $q = 1$, $\\sigma_1^4 = 1$, $\\mathrm{tr}_M(\\sigma_1^4) = 1$, and the link value reduces to $2$ (two unlinked loops): $q \\neq 1$ is what lets the algebraic reading detect the double linking."
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro.md:202
@@ -3445,12 +3428,12 @@ msgstr ""
 msgid "Skew-Cayley texture parameters $a_u, a_d, c_d, w_{23}$ of the CKM matrix"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
-msgid "Spin-$1$ $U_q(\\mathfrak{su}_2)$ Plancherel ratio $m_H^{(0)}/v_{\\mathrm{weak}} = [3]_{q_0}/6 = \\tfrac{1}{2} + h_0^2/6$ ($\\lambda_{\\mathrm{Pl}} = [3]_{q_0}^2/72 = 0.12867$; single-sheet $H_3$ mean $([3]_{q_0}+3)/12$) and two-loop Coleman--Weinberg downward RG flow from $\\lambda(M_R) = h_0^2/24$ across pre-existing Sweedler thresholds (<a0>spin-one Plancherel Higgs theorem</a0>, <a1>Higgs mass comparison</a1>, :refterm[N12]{#named-choice-n12}, <a2>electroweak triplet</a2>)"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:7
 msgid "Spin, charge and circuits come out of the rules. Start with processes that can be chained. Add a way to close a process into a loop and read off a number (a trace), and a way to write the result down as lists of numbers. Add one assumption, that state spaces grow only polynomially (named choice :refterm[N46]{#named-choice-n46}). Then the smallest state space is two-dimensional, like the two faces of a coin (<a0>rank two</a0>). From that come spin-$1/2$ and its symmetry group, $\\mathrm{SU}(2)$ bent into its quantum form $\\mathrm{SU}_q(2)$. Charge comes in whole units, counted by how much a braid twists. Kirchhoff's circuit laws, the cross product and a discrete form of Maxwell's equations follow as well."
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:43
+msgid "Spin-$1$ $U_q(\\mathfrak{su}_2)$ Plancherel ratio $m_H^{(0)}/v_{\\mathrm{weak}} = [3]_{q_0}/6 = \\tfrac{1}{2} + h_0^2/6$ ($\\lambda_{\\mathrm{Pl}} = [3]_{q_0}^2/72 = 0.12867$; single-sheet $H_3$ mean $([3]_{q_0}+3)/12$) and two-loop Coleman--Weinberg downward RG flow from $\\lambda(M_R) = h_0^2/24$ across pre-existing Sweedler thresholds (<a0>spin-one Plancherel Higgs theorem</a0>, <a1>Higgs mass comparison</a1>, :refterm[N12]{#named-choice-n12}, <a2>electroweak triplet</a2>)"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:15
@@ -3834,10 +3817,6 @@ msgstr ""
 msgid "This changes the shape of the question the paper asks. The constants of a physical theory are usually taken as given. Here the categorical computations are carried out for every $q$ at once — the traces they produce are rational functions of $q$ with rational coefficients (<a0>derivation chain</a0>) — and only at the very end is a particular value $q_0$ substituted. The observed universe is then one member of a family of mathematically consistent universes, picked out by measurement rather than by the axioms. The measurement is the proton-to-electron mass ratio. The :refterm[proton]{#categorical-proton} pin fixes $q_0 \\approx 1.10997858$ as the root of"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.md:30
-msgid "This is a rational function of $q$ with rational coefficients (<a0>closed form</a0>). Normalising for the number of strands and the writhe turns it into a link invariant, $q^{-1} + q^{-5}$, the standard Jones value of the positive Hopf link. Setting $q = 1$ makes $\\sigma_1^2 = 1$, and the trace returns $1$, the value of the trivial braid: the deformation $q \\neq 1$ is what lets the trace see the linking."
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md:14
 msgid "three derivative terms in $q$, which are all factors of one quantity, the discrete quantum pressure $Q_{\\mathrm{bulk}}(q) = 2 - (q + q^{-1})$."
 msgstr ""
@@ -3854,10 +3833,12 @@ msgstr ""
 msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</a0>, :refterm[N34]{#named-choice-n34}) giving $N_c^2 - 1 = 8$ channels; $T(2,9)$ gluon carrier, positivity of the :refterm[Frobenius pairing]{#frobenius-pairing} <a1>confinement SDP</a1>, and <a2>two-loop QCD upward compression</a2>"
 msgstr ""
 
+#: folio/quantum-observable-universe/introduction/introduction.ts:1
 #: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:1
+#. Title of section "sec:introduction-worked-miniature"
 #. Title of prose "prose:intro-worked-miniature"
 msgctxt "title"
-msgid "A worked miniature: the Hopf link from braid word to number"
+msgid "A worked miniature: the Solomon link from braid word to number"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:1
@@ -4101,12 +4082,12 @@ msgstr ""
 msgid "Vacuum-expectation complexity $N_v^{\\mathrm{tree}}(q) = q\\,([2]_q/2)\\,[4]_q[6]_q[8]_q$ and the fixed-point equation $T_{\\mathrm{EW}} = N_v^{\\mathrm{tree}} + p^{-1}$"
 msgstr ""
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
-msgid "Vectorlike colour equality :refterm[conditional]{#estimate-status-conditional} (:refterm[N34]{#named-choice-n34}); KMS $\\Gamma_{\\mathfrak{p}} = 0$ :refterm[derived]{#estimate-status-derived}"
-msgstr ""
-
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
 msgid "Vectorlike colour equality & upward $\\alpha_s$ :refterm[conditional]{#estimate-status-conditional} (:refterm[N34]{#named-choice-n34})"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
+msgid "Vectorlike colour equality :refterm[conditional]{#estimate-status-conditional} (:refterm[N34]{#named-choice-n34}); KMS $\\Gamma_{\\mathfrak{p}} = 0$ :refterm[derived]{#estimate-status-derived}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:33
@@ -4204,4 +4185,25 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:92
 msgid "Yukawa vertex word: the chirality sandwich $\\Pi_L(\\sigma_0)\\,\\sigma_1^{8}\\,\\Pi_R(\\sigma_0)$, with the Higgs word $T(2,8)$ between the corpus left and right line projectors (owner ruling 2026-12-13, option \"Y3 sandwich + JM element\")"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:78
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:83
+#, python-brace-format
+msgid "{code0} (Lean, no instance)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:84
+#, python-brace-format
+msgid "{code0} in {code1} ({code2}; class {code3}, no derived instance)"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:79
+#, python-brace-format
+msgid "{code0}, the Weinberg threshold probe"
+msgstr ""
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:87
+#, python-brace-format
+msgid "{code0}: the seesaw block $[[0, m_D], [m_D, M_R]]$ (§1), the tri-bimaximal $A_4 \\subset \\mathrm{Aut}(\\Sigma_4)$ projector algebra (§2), and the Gauss pair $z$ with $t_2$ of $U_{\\mathrm{PMNS}} = U_e^\\dagger U_{\\mathrm{TBM}}$ (§3)"
 msgstr ""
