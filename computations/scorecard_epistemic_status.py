@@ -186,9 +186,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                         "the gain is the heavy bulk (A>=60: 3.35 to 1.98 %); "
                                         "ladder uses eps_F = 35.02 MeV (FCC radius law); shell term is the production float64 module; corpus Coulomb at its default cell"),
     # 2026-12-06 (owner card "Share alone, no ladder"): one-cell edge share, PR 12425, issue 12424.
-    "binding_one_cell_edge_share": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Core/OneCellEdgeShareRule.lean",
-                                    "class OneCellEdgeShareRule",
-                                    "conditional on OneCellEdgeShareRule (bond share the Markov parameter for an edge in at most one tetrahedron, 1/2 otherwise; no instance) "
+    # 2026-12-17 audit of the Conditional rows: Conditional -> Selected. The rule class audit records that
+    # the switch point was chosen after the lone-edge result and not scanned; the gloss below said so already.
+    "binding_one_cell_edge_share": ("Selected", "docs/audits/2026-12-06-one-cell-edge-share-rule-class.md",
+                                    '"t_e <= 1" was chosen after the lone-edge result',
+                                    "selected: stated as conditional on OneCellEdgeShareRule (bond share the Markov parameter for an edge in at most one tetrahedron, 1/2 otherwise; no instance) "
                                     "and on the production port cap and spectral measure; READING, not derived: the jump from 1/2 to the Markov parameter at one cell has no trace-rule account "
                                     "(it is a pure q-effect, constant at q=1) and the switch point t_e<=1 was chosen after the lone-edge result; "
                                     "light nuclei A<=20 stay at 13.7 % mean error; 4He remains 23.7 % under-bound; shell term fixed per nucleus from the production witness; "
@@ -413,9 +415,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                                      "(this row = the 8G backup x 1.000206) and the sinh normaliser among four bar-parity-allowed ones "
                                      "(red team 2026-12-04, look-elsewhere 1.0-2.3 %; owner card 2026-12-04 'Yes, all four fixes'); "
                                      "also conditional on C9-F, C9-H and the restated carrier WeylBalancedHermitianScale"),
-    "q_beta_tritium_15_strand": ("Conditional", "folio/quantum-observable-universe/lean/QOU/Nuclear/NineStrandConditionalDischarge.lean",
-                                 "class StrongChargeSymmetryK3",
-                                 "15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
+    # 2026-12-17 audit: Conditional -> Selected. The row subtracts a Coulomb split from the Weyl-sinh
+    # free-neutron value, which is the Selected row above (one selected ingredient, owner rule 2026-12-10).
+    "q_beta_tritium_15_strand": ("Selected", "computations/probes/np_qbeta_strangle/near_hit_redteam/findings.md",
+                                 "Selected, not Conditional",
+                                 "selected by inheritance from the Weyl-sinh free-neutron row; 15-strand K_3 mirror-doublet reduction Q_beta(3H) = Q_beta(n) - Delta E_Coul(3He - 3H) "
                                  "(Delta B_{strong+Tellegen} = 0 proved in fifteen_strand_tritium_qbeta_reduction); conditional on "
                                  "the selected Weyl-balanced scale and StrongChargeSymmetryK3 (chi_pp = chi_nn); scored on the production derived Coulomb, owner card 2026-12-04"),
     "v_weak": ("Conditional", EW_LEAN, "ElectroweakVevFixedPointClass",
@@ -527,7 +531,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
 # Tier 1); conj:weak-amplitude-weight-trace on the neutron rows.
 CONJECTURES: dict[str, list[str]] = {
     "binding_pauli_ladder": ["conj:pauli-ladder-fermi-spacing", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
-    "binding_one_cell_edge_share": ["conj:one-cell-edge-share-rule", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
+    # binding_one_cell_edge_share left this map on 2026-12-17 (Selected; it named conj:one-cell-edge-share-rule and the production conjectures)
     "binding_turnback_bulk_share": ["conj:closed-edge-carries-turnback", "conj:three-strand-port-cap", "conj:linear-spectral-measure"],
     "binding_light_full_bond_share": ["conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:strong-charge-symmetric"],
     "binding_edge_share_unknown_mechanism": ["conj:edge-share-unknown-mechanism", "conj:three-strand-port-cap", "conj:linear-spectral-measure", "conj:bridge-a-factorizable-action"],
@@ -584,7 +588,7 @@ CONJECTURES: dict[str, list[str]] = {
     "dd_mirror_split_watson_fcc": ["conj:watson-fcc-thomson-blob-coulomb"],
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
-    "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
+    # q_beta_tritium_15_strand left this map on 2026-12-17 (Selected; it named conj:weyl-balanced-finite-qdilog-scale, conj:tritium-mirror-coulomb-closure)
     "v_weak": ["ident:electroweak-vev-fixed-point"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
