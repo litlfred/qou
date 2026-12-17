@@ -42,6 +42,22 @@ Half. Scope (a) statements only.
   law for such chains; a site is extensive iff one of its transfer matrices is scalar. Half twists
   (the electron word σ₀σ₁σ₀) are not central, only their squares are.
 
+## Quantum pressure, backscatter and jets (owner lead, relayed)
+
+- **Pressure does not switch the defect off** (`defect_coefficient_forms`). With Q = [2] − 2 the bulk
+  pressure and h = q − q⁻¹ the backscatter scalar, [2]² − 2 = Q(Q + 4) + 2 = h² + 2. At q = 1 the
+  coefficient is 2: non-extensivity across the hook is the classical S₃ recoupling; the deformation
+  adds h².
+- **The defect is a product of reaction coefficients** (`reaction_defect`). Writing two-strand pieces
+  as A = α + βσ₁, B = α′ + β′σ₂, the defect is −([2]² − 2)[2]²·ββ′. The scalar parts never enter.
+  The backscatter combination σ − σ⁻¹ = h·1 has β = 0, so a functional built only from backscatter
+  scalars is extensive across the hook. Whether β is the frame coaction δ_X / act_X of the corpus was
+  not checked against those definitions.
+- **Jets.** In η = ln q: [2]² − 2 = 2cosh 2η, splitting of a crossing [2] = 2cosh η, both nonzero at
+  order η⁰. For the generator site extensivity fails at jet order zero; no order of the (q − 1)-adic
+  filtration restores it. Not computed: the jet order for other use sites (census pending), and the
+  dispersion function of the vertex operators.
+
 Not covered: slot levels (the second clause of N18); cables of other mixed shapes (the same argument
 gives Tr(A₀B₀) for the traceless parts on any multiplicity space, not formalised); the Graham–Lehrer
 bridge filtration (filtration worker's F-C).

@@ -132,6 +132,26 @@ theorem generator_site_defect (q qi : R) :
   rw [mixed_cable_defect]
   ring
 
+/-- **Defect through the reaction coefficients.** A two-strand piece `α + β σ` has hook weights
+`α - β q⁻¹` and `α + β q`; its splitting is `β δ`. For `A = α + β σ₁` and `B = α' + β' σ₂` the
+defect is `-(δ² - 2) δ² β β'`: it sees only the `σ`-coefficients, never the scalar parts. The
+backscatter `σ - σ⁻¹ = (q - q⁻¹) · 1` has `β = 0`. -/
+theorem reaction_defect (q qi α β α' β' : R) :
+    2 * gluedTrace ((q + qi) ^ 2 - 1) (α - β * qi) (α + β * q) (α' - β' * qi) (α' + β' * q) -
+        (q + qi) ^ 2 * ((α - β * qi + (α + β * q)) * (α' - β' * qi + (α' + β' * q))) =
+      -(((q + qi) ^ 2 - 2) * (q + qi) ^ 2 * (β * β')) := by
+  rw [mixed_cable_defect]
+  ring
+
+/-- **The coefficient in pressure and backscatter form.** With `q q⁻¹ = 1`, `Q = δ - 2` the bulk
+quantum pressure and `h = q - q⁻¹` the backscatter scalar: `δ² - 2 = Q (Q + 4) + 2 = h² + 2`.
+At `q = 1` it is `2`: the defect is already classical. -/
+theorem defect_coefficient_forms (q qi : R) (hq : q * qi = 1) :
+    (q + qi) ^ 2 - 2 = (q + qi - 2) * (q + qi - 2 + 4) + 2 ∧
+      (q + qi) ^ 2 - 2 = (q - qi) ^ 2 + 2 := by
+  refine ⟨by ring, ?_⟩
+  linear_combination 4 * hq
+
 /-- The one-row comparison: on a rank-one cut the trace factorises identically. -/
 theorem scalar_cable_multiplicative (a b : R) : (a * b) * 1 = a * b := mul_one _
 
