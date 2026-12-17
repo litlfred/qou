@@ -177,6 +177,8 @@ export default chapter({
         "bond-factor-tree-vs-cycle",
         "bond-factor-tree-vs-cycle-proof",
         "strong-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric",
+        "hecke-weight-trace-charge-symmetric-proof",
         "hbar-derivative-reading",
         "decay-functional-weight-trace",
         "nucleon-elements-gamma-gamma-base",
