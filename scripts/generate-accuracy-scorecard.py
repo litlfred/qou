@@ -5134,6 +5134,19 @@ _SUBSTRATE = REPO_ROOT / "tools" / "qou-substrate" / "python"
 if _SUBSTRATE.is_dir() and str(_SUBSTRATE) not in sys.path:
     sys.path.insert(0, str(_SUBSTRATE))
 from qou_substrate.constants import Q_50_DIGIT_STR as _PROTON_Q0_50  # noqa: E402
+from qou_substrate.constants import HAS_MPMATH as _SUBSTRATE_EXACT  # noqa: E402
+
+if not _SUBSTRATE_EXACT:
+    # Without python-flint (or mpmath/scipy) qou_substrate falls back to its float64
+    # constants and Q_50_DIGIT_STR becomes a 16-digit repr. The scorecard would then
+    # report accuracy-headlines.witness.json as "out of date" and --write would commit
+    # a float64 q0 into it. Refuse instead of degrading (audit 2026-12-17).
+    sys.stderr.write(
+        "ERROR accuracy-scorecard: qou_substrate is running on its float64 fallback "
+        "(python-flint, mpmath or scipy is missing), so q0 would be a 16-digit float. "
+        "Install the exact stack: pip install mpmath python-flint scipy\n"
+    )
+    raise SystemExit(2)
 
 
 def headlines_json() -> str:
