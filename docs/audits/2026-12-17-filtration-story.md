@@ -197,4 +197,6 @@ New here:
 ## 8. Deviation from the preregistration
 
 T6 was preregistered at the proton-anchored `q₀`; that is circular (`q₀` is defined by the
-`−12` identity), so the test was run with `q` pinned by the muon instead.
+`−12` identity), so the test was run with `q` pinned by the muon instead. It was also first
+run with `mpmath` at 50 digits and then replaced by an exact rational bracket (`Vol(4₁)` to
+width `10⁻¹³`, integer square roots), so the probe has no non-exact step; the values agree.

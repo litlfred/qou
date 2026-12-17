@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 # polynomial_q_not_applicable: exact integer arithmetic in the Hecke algebra over Z[h]
-# (h = q - q^-1) and combinatorics of braid words; one 50-digit mpmath comparison (T6).
+# (h = q - q^-1) and combinatorics of braid words; T6 is an exact rational bracket.
 """EXPLORATORY probe for the filtration story (owner, 2026-12-17). Preregistered in
-PREREGISTRATION.md (same directory). Exact: Python integers and Fractions only; mpmath at
-50 digits for T6. No float64.
+PREREGISTRATION.md (same directory). Exact: Python integers and Fractions only. No float64,
+no multiprecision context.
 
 Companion Lean: QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean,
 QOU/BraidsAndKnots/HeckeWordTransferAllLengths.lean.
@@ -15,7 +15,8 @@ import json
 from collections import Counter
 from pathlib import Path
 
-import mpmath as mp
+from fractions import Fraction
+from math import isqrt
 
 # ---------------------------------------------------------------- polynomials in h (dict exp->int)
 def padd(a, b, c=1):
@@ -277,28 +278,48 @@ def main():
     assert R["T5_all_strand_deletions_trivial"]
 
     # ---- T6 q-dependent backgrounds (50 digits)
-    mp.mp.dps = 50
-    # q is pinned by the MUON (CODATA 2022 m_mu/m_e), independently of the proton, so the
-    # comparison below is not circular. (The proton-anchored q0 reproduces -12 by definition.)
-    ratio = mp.mpf("1836.152673426")
-    mu_exp = mp.mpf("206.7682827")
-    vol = 2 * mp.im(mp.polylog(2, mp.exp(mp.j * mp.pi / 3)))
-    hb = mp.sqrt(vol / mu_exp)
-    qm = 1 / (1 - hb)
-    hh = qm - 1 / qm
-    mu_ = vol / hb ** 2
-    csign = (qm + 1 / qm) * (qm ** 2 + 1 + qm ** -2) / qm ** 3
-    fbor = (1 - hh ** 4 * (3 + hh ** 2) / (4 + hh ** 2)) * csign
-    ppm = lambda v: mp.nstr((v - ratio) / ratio * 10 ** 6, 8)
-    R["T6_q_muon_pinned"] = mp.nstr(qm, 30)
-    R["T6_ppm_vs_CODATA2022_mp_over_me"] = {
-        "constant -12 (= -2 F_Bor(1))": ppm(2 * mu_ * fbor - 12),
-        "-2 c_sign(q)": ppm(2 * mu_ * fbor - 2 * csign),
-        "-2 F_Bor(q)": ppm(2 * mu_ * fbor - 2 * fbor),
-        "Moebius cumulant coefficient -2*1": ppm(2 * mu_ * fbor - 2),
-        "-2*5 (unsigned Moebius weights 3+2)": ppm(2 * mu_ * fbor - 10),
-        "-2*14 (proper sublinks at four components, for scale)": ppm(2 * mu_ * fbor - 28),
-    }
+    # Exact rational bracket (no floating point, no multiprecision context). q is pinned by the
+    # MUON (CODATA 2022 m_mu/m_e), independently of the proton, so the comparison is not
+    # circular. Vol(4_1) = 2.02988321281930725... enters through a rational bracket of width
+    # 1e-13; the square root is bracketed with integer square roots at 40 digits.
+    ratio = Fraction("1836.152673426")
+    mu_exp = Fraction("206.7682827")
+    S = 10 ** 40
+
+    def t6(vol, up):
+        x = vol / mu_exp
+        r = isqrt(x.numerator * S * S // x.denominator) + (1 if up else 0)
+        hb = Fraction(r, S)
+        qm = 1 / (1 - hb)
+        hh = qm - 1 / qm
+        mu_ = vol / hb ** 2
+        csign = (qm + 1 / qm) * (qm ** 2 + 1 + qm ** -2) / qm ** 3
+        fbor = (1 - hh ** 4 * (3 + hh ** 2) / (4 + hh ** 2)) * csign
+        return qm, mu_, csign, fbor
+
+    def ppm(v):
+        x = (v - ratio) / ratio * 10 ** 6
+        n = x.numerator * 10 ** 4 // x.denominator  # floor to 4 decimals
+        return f"{'-' if n < 0 else ''}{abs(n) // 10 ** 4}.{abs(n) % 10 ** 4:04d}"
+
+    t6_out = {}
+    for name, vol, up in (("lower", Fraction("2.0298832128193"), False),
+                          ("upper", Fraction("2.0298832128194"), True)):
+        qm, mu_, csign, fbor = t6(vol, up)
+        t6_out[name] = {
+            "constant -12 (= -2 F_Bor(1))": ppm(2 * mu_ * fbor - 12),
+            "-2 c_sign(q)": ppm(2 * mu_ * fbor - 2 * csign),
+            "-2 F_Bor(q)": ppm(2 * mu_ * fbor - 2 * fbor),
+            "Moebius cumulant coefficient -2*1": ppm(2 * mu_ * fbor - 2),
+            "-2*5 (unsigned Moebius weights 3+2)": ppm(2 * mu_ * fbor - 10),
+            "-2*14 (proper sublinks at four components, for scale)": ppm(2 * mu_ * fbor - 28),
+        }
+    R["T6_ppm_vs_CODATA2022_mp_over_me_at_Vol_bracket_ends"] = t6_out
+    for k in t6_out["lower"]:
+        lo, hi = Fraction(t6_out["lower"][k]), Fraction(t6_out["upper"][k])
+        assert abs(lo - hi) < Fraction(1, 100)
+        assert (abs(lo) < 1) == k.startswith("constant")
+        assert k.startswith("constant") or abs(lo) > 100
 
     # ---- T9 TL_5 wall-crossing filtration
     def matchings(pts):

@@ -84,15 +84,24 @@
  },
  "T5_symbol_deg3_support_size": 4,
  "T5_valuation": 3,
- "T6_ppm_vs_CODATA2022_mp_over_me": {
-  "-2 F_Bor(q)": "1667.2225",
-  "-2 c_sign(q)": "1660.2131",
-  "-2*14 (proper sublinks at four components, for scale)": "-8714.1162",
-  "-2*5 (unsigned Moebius weights 3+2)": "1088.9902",
-  "Moebius cumulant coefficient -2*1": "5445.9264",
-  "constant -12 (= -2 F_Bor(1))": "-0.24386021"
+ "T6_ppm_vs_CODATA2022_mp_over_me_at_Vol_bracket_ends": {
+  "lower": {
+   "-2 F_Bor(q)": "1667.2224",
+   "-2 c_sign(q)": "1660.2131",
+   "-2*14 (proper sublinks at four components, for scale)": "-8714.1163",
+   "-2*5 (unsigned Moebius weights 3+2)": "1088.9901",
+   "Moebius cumulant coefficient -2*1": "5445.9263",
+   "constant -12 (= -2 F_Bor(1))": "-0.2439"
+  },
+  "upper": {
+   "-2 F_Bor(q)": "1667.2224",
+   "-2 c_sign(q)": "1660.2131",
+   "-2*14 (proper sublinks at four components, for scale)": "-8714.1163",
+   "-2*5 (unsigned Moebius weights 3+2)": "1088.9901",
+   "Moebius cumulant coefficient -2*1": "5445.9263",
+   "constant -12 (= -2 F_Bor(1))": "-0.2439"
+  }
  },
- "T6_q_muon_pinned": "1.10997859564273904668179512938",
  "T7_degree1_symbol_is_linking_numbers_L_le_8": true,
  "T8_zero_linking_pure_words": {
   "L=10 m=-1": 150,
