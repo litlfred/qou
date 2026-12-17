@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T10:48:09.466142+00:00",
-  "commitSha": "f9d84e34b66d3ac272d7735b9ab1422208ed675a",
+  "computedAt": "2026-12-17T10:58:20.918775+00:00",
+  "commitSha": "0e8bf2a39e6d7d8d36353d9c8ce7a717b2e34189",
   "assertions": [
     {
       "name": "fsc1_bring_genus4_rank2_selects_t29_and_unique_single_curl_s_eq_1",
@@ -38,11 +38,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 12,
+  "durationMs": 16,
   "computation": "alpha-em-tree-curl-s5-period-dyson-resummation",
   "scriptFile": "alpha_em_tree_curl_s5_period_dyson_resummation_probe.py",
   "scriptHash": "ab17de5ce25e",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "0e8bf2a39e6d7d8d36353d9c8ce7a717b2e34189",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
