@@ -6,7 +6,7 @@
   "milestone": "qou-nt00",
   "title": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov…",
   "decides": "Can named choice N46 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (fibre growth). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given N46 the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (rank two); no $q$ and no classical limit enter, replacing fibre-rank naturality as the stated hypothesis.",
+  "statement": "N46: Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (fibre growth). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given N46 the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (rank two); no $q$ and no classical limit enter, replacing fibre-rank naturality as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture.",
   "topics": [
     "named-choices",
     "fibre"
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L6"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L5"
     }
   ],
   "history": [
@@ -43,11 +43,11 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 1,
+    "order": 0,
     "groupCell": "Fibre",
     "group": "Fibre",
     "idCell": ":defterm[N46]{#named-choice-n46}",
-    "statementCell": "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension ([fibre growth](#conj:fibre-polynomial-growth)). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ ([rank two](#prop:transcription-fibre-rank-two)); no $q$ and no classical limit enter, replacing [fibre-rank naturality](#conj:fibre-rank-naturality) as the stated hypothesis.",
+    "statementCell": "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension ([fibre growth](#conj:fibre-polynomial-growth)). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ ([rank two](#prop:transcription-fibre-rank-two)); no $q$ and no classical limit enter, replacing [fibre-rank naturality](#conj:fibre-rank-naturality) as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture.",
     "restsOnCell": "—",
     "ids": [
       "N46"
@@ -60,7 +60,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L5",
   "tags": {
     "roles": [
       "adjudicator",

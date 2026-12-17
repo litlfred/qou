@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1154",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object)",
+  "decides": "Can named choice N68 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object). The definition of a fundamental object alone does not imply it. It is the hypothesis of the fusion conjecture, which would make the two-strand centraliser $R \\times R$.",
+  "topics": [
+    "named-choices",
+    "fibre"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L6"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 2"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 1,
+    "groupCell": "",
+    "group": "Fibre",
+    "idCell": ":defterm[N68]{#named-choice-n68}",
+    "statementCell": "Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ ([simple fundamental object](#conj:fundamental-object-simple)). The definition of a fundamental object alone does not imply it. It is the hypothesis of the [fusion conjecture](#conj:fusion-from-simple-fundamental-object), which would make the two-strand centraliser $R \\times R$.",
+    "restsOnCell": "—",
+    "ids": [
+      "N68"
+    ],
+    "counted": true,
+    "epic": "qou-nt11"
+  },
+  "workItem": "qou-nq68",
+  "summary": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq68"
+      }
+    ]
+  }
+}

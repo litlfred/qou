@@ -679,11 +679,11 @@ msgstr ":defterm[كتلة الميون مع قطب الحدّ من النمط-B]
 msgid ":defterm[muon mass]{#row-m-mu}"
 msgstr ":defterm[كتلة الميون]{#row-m-mu}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
 msgid ":defterm[N10]{#named-choice-n10}"
 msgstr ":defterm[N10]{#named-choice-n10}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
 msgid ":defterm[N11]{#named-choice-n11}"
 msgstr ":defterm[N11]{#named-choice-n11}"
 
@@ -691,23 +691,23 @@ msgstr ":defterm[N11]{#named-choice-n11}"
 msgid ":defterm[N12]{#named-choice-n12}"
 msgstr ":defterm[N12]{#named-choice-n12}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
 msgid ":defterm[N13]{#named-choice-n13}"
 msgstr ":defterm[N13]{#named-choice-n13}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
 msgid ":defterm[N14]{#named-choice-n14}"
 msgstr ":defterm[N14]{#named-choice-n14}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
 msgid ":defterm[N15]{#named-choice-n15}"
 msgstr ":defterm[N15]{#named-choice-n15}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:34
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
 msgid ":defterm[N16]{#named-choice-n16}"
 msgstr ":defterm[N16]{#named-choice-n16}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
 msgid ":defterm[N17]{#named-choice-n17}"
 msgstr ":defterm[N17]{#named-choice-n17}"
 
@@ -715,31 +715,31 @@ msgstr ":defterm[N17]{#named-choice-n17}"
 msgid ":defterm[N18]{#named-choice-n18}, :defterm[N20]{#named-choice-n20}"
 msgstr ":defterm[N18]{#named-choice-n18}، :defterm[N20]{#named-choice-n20}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:36
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
 msgid ":defterm[N19]{#named-choice-n19}"
 msgstr ":defterm[N19]{#named-choice-n19}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:57
 msgid ":defterm[N1]{#named-choice-n1}"
 msgstr ":defterm[N1]{#named-choice-n1}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:34
 msgid ":defterm[N21]{#named-choice-n21}"
 msgstr ":defterm[N21]{#named-choice-n21}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
 msgid ":defterm[N22]{#named-choice-n22}"
 msgstr ":defterm[N22]{#named-choice-n22}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:39
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:36
 msgid ":defterm[N23]{#named-choice-n23}"
 msgstr ":defterm[N23]{#named-choice-n23}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
 msgid ":defterm[N24]{#named-choice-n24}"
 msgstr ":defterm[N24]{#named-choice-n24}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
 msgid ":defterm[N25]{#named-choice-n25}"
 msgstr ":defterm[N25]{#named-choice-n25}"
 
@@ -747,27 +747,27 @@ msgstr ":defterm[N25]{#named-choice-n25}"
 msgid ":defterm[N26]{#named-choice-n26}"
 msgstr ":defterm[N26]{#named-choice-n26}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:39
 msgid ":defterm[N27]{#named-choice-n27}"
 msgstr ":defterm[N27]{#named-choice-n27}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
 msgid ":defterm[N28]{#named-choice-n28}"
 msgstr ":defterm[N28]{#named-choice-n28}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:42
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
 msgid ":defterm[N29]{#named-choice-n29}"
 msgstr ":defterm[N29]{#named-choice-n29}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
 msgid ":defterm[N2]{#named-choice-n2}"
 msgstr ":defterm[N2]{#named-choice-n2}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
 msgid ":defterm[N30]{#named-choice-n30}"
 msgstr ":defterm[N30]{#named-choice-n30}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:42
 msgid ":defterm[N31]{#named-choice-n31}"
 msgstr ":defterm[N31]{#named-choice-n31}"
 
@@ -775,7 +775,7 @@ msgstr ":defterm[N31]{#named-choice-n31}"
 msgid ":defterm[N32]{#named-choice-n32}"
 msgstr ":defterm[N32]{#named-choice-n32}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
 msgid ":defterm[N33]{#named-choice-n33}"
 msgstr ":defterm[N33]{#named-choice-n33}"
 
@@ -783,11 +783,11 @@ msgstr ":defterm[N33]{#named-choice-n33}"
 msgid ":defterm[N34]{#named-choice-n34}"
 msgstr ":defterm[N34]{#named-choice-n34}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
 msgid ":defterm[N35]{#named-choice-n35}"
 msgstr ":defterm[N35]{#named-choice-n35}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
 msgid ":defterm[N36]{#named-choice-n36}"
 msgstr ":defterm[N36]{#named-choice-n36}"
 
@@ -795,39 +795,39 @@ msgstr ":defterm[N36]{#named-choice-n36}"
 msgid ":defterm[N37]{#named-choice-n37} (convention)"
 msgstr ":defterm[N37]{#named-choice-n37} (اصطلاح)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
 msgid ":defterm[N38]{#named-choice-n38}"
 msgstr ":defterm[N38]{#named-choice-n38}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
 msgid ":defterm[N39]{#named-choice-n39}"
 msgstr ":defterm[N39]{#named-choice-n39}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
 msgid ":defterm[N3]{#named-choice-n3}"
 msgstr ":defterm[N3]{#named-choice-n3}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
 msgid ":defterm[N40]{#named-choice-n40}"
 msgstr ":defterm[N40]{#named-choice-n40}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
 msgid ":defterm[N41]{#named-choice-n41}"
 msgstr ":defterm[N41]{#named-choice-n41}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
 msgid ":defterm[N42]{#named-choice-n42}"
 msgstr ":defterm[N42]{#named-choice-n42}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
 msgid ":defterm[N43]{#named-choice-n43}"
 msgstr ":defterm[N43]{#named-choice-n43}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
 msgid ":defterm[N44]{#named-choice-n44}"
 msgstr ":defterm[N44]{#named-choice-n44}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
 msgid ":defterm[N45]{#named-choice-n45} (convention)"
 msgstr ":defterm[N45]{#named-choice-n45} (اصطلاح)"
 
@@ -835,39 +835,39 @@ msgstr ":defterm[N45]{#named-choice-n45} (اصطلاح)"
 msgid ":defterm[N46]{#named-choice-n46}"
 msgstr ":defterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
 msgid ":defterm[N47]{#named-choice-n47}"
 msgstr ":defterm[N47]{#named-choice-n47}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:53
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
 msgid ":defterm[N48]{#named-choice-n48}"
 msgstr ":defterm[N48]{#named-choice-n48}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
 msgid ":defterm[N49]{#named-choice-n49}"
 msgstr ":defterm[N49]{#named-choice-n49}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
 msgid ":defterm[N4]{#named-choice-n4}"
 msgstr ":defterm[N4]{#named-choice-n4}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:53
 msgid ":defterm[N50]{#named-choice-n50}"
 msgstr ":defterm[N50]{#named-choice-n50}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
 msgid ":defterm[N51]{#named-choice-n51}"
 msgstr ":defterm[N51]{#named-choice-n51}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
 msgid ":defterm[N52]{#named-choice-n52}"
 msgstr ":defterm[N52]{#named-choice-n52}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
 msgid ":defterm[N53]{#named-choice-n53}"
 msgstr ":defterm[N53]{#named-choice-n53}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:57
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
 msgid ":defterm[N54]{#named-choice-n54}"
 msgstr ":defterm[N54]{#named-choice-n54}"
 
@@ -875,19 +875,19 @@ msgstr ":defterm[N54]{#named-choice-n54}"
 msgid ":defterm[N5]{#named-choice-n5}"
 msgstr ":defterm[N5]{#named-choice-n5}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
 msgid ":defterm[N63]{#named-choice-n63}"
 msgstr ":defterm[N63]{#named-choice-n63}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
 msgid ":defterm[N64]{#named-choice-n64}"
 msgstr ":defterm[N64]{#named-choice-n64}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
 msgid ":defterm[N65]{#named-choice-n65}"
 msgstr ":defterm[N65]{#named-choice-n65}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
 msgid ":defterm[N66]{#named-choice-n66}"
 msgstr ":defterm[N66]{#named-choice-n66}"
 
@@ -899,15 +899,15 @@ msgstr ":defterm[N67]{#named-choice-n67}"
 msgid ":defterm[N68]{#named-choice-n68}"
 msgstr ":defterm[N68]{#named-choice-n68}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
 msgid ":defterm[N6]{#named-choice-n6}, :defterm[N7]{#named-choice-n7}"
 msgstr ":defterm[N6]{#named-choice-n6}، :defterm[N7]{#named-choice-n7}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
 msgid ":defterm[N8]{#named-choice-n8}"
 msgstr ":defterm[N8]{#named-choice-n8}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
 msgid ":defterm[N9]{#named-choice-n9}"
 msgstr ":defterm[N9]{#named-choice-n9}"
 
@@ -1217,35 +1217,35 @@ msgstr ":refterm[مطابقة]{#estimate-status-identification} على <a0>elect
 msgid ":refterm[kaon-to-pion mass ratio]{#row-mk-over-mpi} (kaon mass is the kaon-to-pion ratio times the pion mass); :refterm[charged-pion mass]{#row-m-pi} (the pion mass is the multiplier)"
 msgstr ":refterm[نسبة كتلة الكاوون إلى البيون]{#row-mk-over-mpi} (كتلة الكاوون تساوي نسبة الكاوون إلى البيون مضروبةً في كتلة البيون)؛ :refterm[كتلة البيون المشحون]{#row-m-pi} (كتلة البيون هي عامل الضرب)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
 msgid ":refterm[N12]{#named-choice-n12}, :refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37}"
 msgstr ":refterm[N12]{#named-choice-n12}، :refterm[N26]{#named-choice-n26}، :refterm[N37]{#named-choice-n37}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:108
 msgid ":refterm[N12]{#named-choice-n12}, :refterm[N34]{#named-choice-n34}, :refterm[N46]{#named-choice-n46}"
 msgstr ":refterm[N12]{#named-choice-n12}، :refterm[N34]{#named-choice-n34}، :refterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:36
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:110
 msgid ":refterm[N18]{#named-choice-n18}"
 msgstr ":refterm[N18]{#named-choice-n18}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
-msgid ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}"
-msgstr ":refterm[N18]{#named-choice-n18}، :refterm[N20]{#named-choice-n20}، :refterm[N24]{#named-choice-n24}"
+msgid ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}"
+msgstr ":refterm[N18]{#named-choice-n18}، :refterm[N20]{#named-choice-n20}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
 msgid ":refterm[N18]{#named-choice-n18}; the Ocneanu–Jones ribbon trace (cited premise)"
 msgstr ":refterm[N18]{#named-choice-n18}؛ الأثر الشريطي لأوسنيانو–جونز (مقدّمة مستشهَد بها)"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:7
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:105
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:106
 msgid ":refterm[N1]{#named-choice-n1}"
@@ -1259,24 +1259,24 @@ msgstr ":refterm[N1]{#named-choice-n1}، :refterm[N26]{#named-choice-n26}"
 msgid ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}"
 msgstr ":refterm[N1]{#named-choice-n1}، :refterm[N26]{#named-choice-n26}، :refterm[N34]{#named-choice-n34}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:111
 msgid ":refterm[N20]{#named-choice-n20}"
 msgstr ":refterm[N20]{#named-choice-n20}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:42
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:117
 msgid ":refterm[N26]{#named-choice-n26}"
 msgstr ":refterm[N26]{#named-choice-n26}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
 msgid ":refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}"
 msgstr ":refterm[N26]{#named-choice-n26}، :refterm[N34]{#named-choice-n34}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
 msgid ":refterm[N26]{#named-choice-n26}, :refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}"
 msgstr ":refterm[N26]{#named-choice-n26}، :refterm[N34]{#named-choice-n34}، :refterm[N37]{#named-choice-n37}"
 
@@ -1292,7 +1292,7 @@ msgstr ":refterm[N26]{#named-choice-n26}، :refterm[N37]{#named-choice-n37}"
 msgid ":refterm[N26]{#named-choice-n26}, :refterm[N46]{#named-choice-n46}"
 msgstr ":refterm[N26]{#named-choice-n26}، :refterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:39
 msgid ":refterm[N28]{#named-choice-n28}"
 msgstr ":refterm[N28]{#named-choice-n28}"
 
@@ -1300,15 +1300,15 @@ msgstr ":refterm[N28]{#named-choice-n28}"
 msgid ":refterm[N28]{#named-choice-n28}, :refterm[N46]{#named-choice-n46}, with the <a0>categorical action</a0>"
 msgstr ":refterm[N28]{#named-choice-n28}، :refterm[N46]{#named-choice-n46}، مع <a0>الفعل الفئوي</a0>"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
 msgid ":refterm[N34]{#named-choice-n34}"
 msgstr ":refterm[N34]{#named-choice-n34}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
 msgid ":refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}"
 msgstr ":refterm[N34]{#named-choice-n34}، :refterm[N37]{#named-choice-n37}"
 
@@ -1325,7 +1325,7 @@ msgstr ":refterm[N34]{#named-choice-n34}، :refterm[N9]{#named-choice-n9} (<a0>�
 msgid ":refterm[N34]{#named-choice-n34}; the exclusion principle (cited premise, former :refterm[N36]{#named-choice-n36}) (<a0>Fermi pair wedge</a0>)"
 msgstr ":refterm[N34]{#named-choice-n34}؛ مبدأ الاستبعاد (مقدّمة مستشهَد بها، :refterm[N36]{#named-choice-n36} سابقاً) (<a0>إسفين أزواج فيرمي</a0>)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
 msgid ":refterm[N37]{#named-choice-n37}"
 msgstr ":refterm[N37]{#named-choice-n37}"
 
@@ -1333,7 +1333,7 @@ msgstr ":refterm[N37]{#named-choice-n37}"
 msgid ":refterm[N37]{#named-choice-n37} (<a0>even-strand generation</a0>); mirror exclusion: none (open)"
 msgstr ":refterm[N37]{#named-choice-n37} (<a0>جيل الخيوط الزوجية</a0>)؛ استبعاد المرآة: لا شيء (مفتوح)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
 msgid ":refterm[N37]{#named-choice-n37}; the :refterm[Ocneanu–Jones Markov trace]{#markov-trace} (cited premise, former :refterm[N13]{#named-choice-n13})"
 msgstr ":refterm[N37]{#named-choice-n37}؛ :refterm[أثر ماركوف لأوسنيانو–جونز]{#markov-trace} (مقدّمة مستشهَد بها، :refterm[N13]{#named-choice-n13} سابقاً)"
 
@@ -1341,13 +1341,23 @@ msgstr ":refterm[N37]{#named-choice-n37}؛ :refterm[أثر ماركوف لأوس
 msgid ":refterm[N42]{#named-choice-n42} (which rests on :refterm[N34]{#named-choice-n34}; <a0>neutral lepton fixes charges</a0>); sign of charge: :refterm[N37]{#named-choice-n37}; running: <a1>categorical $\\theta_W$</a1>"
 msgstr ":refterm[N42]{#named-choice-n42} (الذي يستند إلى :refterm[N34]{#named-choice-n34}؛ <a0>اللبتون المتعادل يثبّت الشحنات</a0>)؛ إشارة الشحنة: :refterm[N37]{#named-choice-n37}؛ الجريان: <a1>الزاوية الفئوية $\\theta_W$</a1>"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:9
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:34
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:119
+msgid ":refterm[N43]{#named-choice-n43} clauses (b) and (d), :refterm[N47]{#named-choice-n47}"
+msgstr ":refterm[N43]{#named-choice-n43} البندان (b) و(d)، :refterm[N47]{#named-choice-n47}"
+
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:53
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
+msgid ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}"
+msgstr ":refterm[N43]{#named-choice-n43}، :refterm[N47]{#named-choice-n47}"
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:9
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
 msgid ":refterm[N46]{#named-choice-n46}"
 msgstr ":refterm[N46]{#named-choice-n46}"
 
@@ -1359,26 +1369,20 @@ msgstr ":refterm[N46]{#named-choice-n46}، :refterm[N47]{#named-choice-n47}، م
 msgid ":refterm[N46]{#named-choice-n46}, and the Ocneanu–Jones ribbon trace"
 msgstr ":refterm[N46]{#named-choice-n46}، والأثر الشريطي لأوسنيانو–جونز"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
 msgid ":refterm[N47]{#named-choice-n47}"
 msgstr ":refterm[N47]{#named-choice-n47}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
-msgid ":refterm[N50]{#named-choice-n50}"
-msgstr ":refterm[N50]{#named-choice-n50}"
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:57
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
 msgid ":refterm[N51]{#named-choice-n51}"
 msgstr ":refterm[N51]{#named-choice-n51}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
 msgid ":refterm[N52]{#named-choice-n52}"
 msgstr ":refterm[N52]{#named-choice-n52}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
 msgid ":refterm[N5]{#named-choice-n5}"
 msgstr ":refterm[N5]{#named-choice-n5}"
 
@@ -1386,12 +1390,13 @@ msgstr ":refterm[N5]{#named-choice-n5}"
 msgid ":refterm[N5]{#named-choice-n5} (supersedes the retired N39 premise); complement involution and curve filter: none beyond the stated premises"
 msgstr ":refterm[N5]{#named-choice-n5} (يحلّ محلّ مقدّمة N39 المُتقاعدة)؛ الالتفاف المتمِّم ومرشِّح المنحنيات: لا شيء يتجاوز المقدّمات المعلَنة"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
 msgid ":refterm[N5]{#named-choice-n5}, :refterm[N34]{#named-choice-n34}"
 msgstr ":refterm[N5]{#named-choice-n5}، :refterm[N34]{#named-choice-n34}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:62
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:120
 msgid ":refterm[N64]{#named-choice-n64}"
 msgstr ":refterm[N64]{#named-choice-n64}"
 
@@ -1746,10 +1751,6 @@ msgstr "مجموع تواريخ السير المطوي يساوي المجمو�
 msgid "A Reading, not a derivation: the colour fundamental $W$ has a volume form in degree three, $\\Lambda^3 W \\cong \\mathbf 1$, and is not self-dual (the $\\mathrm{SU}(3)$ datum), an axiom datum of the <a0>flavoured universe</a0>. The volume form fixes the rank of $W$ at three, since $\\binom k3 = 1$ exactly when $k = 3$, and forces the multiplicative colour-singlet hadron factors of the <a1>labelled mass</a1> (absorbs former :refterm[N30]{#named-choice-n30}). Together with $\\Lambda^2 V \\cong \\mathbf 1$ at <a2>rank two</a2>, the generating object $\\mathbf 5 = W \\oplus V$ (<a3>Fermi pair wedge</a3>) and its count follow (absorbs former :refterm[N35]{#named-choice-n35}): for $n \\ge 2$ strands of which two are weak, the colour block has a degree-three volume form exactly when $n = 5$, which is also the least chiral strand count free of the $\\mathbb Z/16$ anomaly, and on Bring's genus-four $S_5$ surface $\\Sigma_4$ the holomorphic differential representation splits as $4 = 3 + 1$ into three indecomposable generation modes and one composite fission mode. The count $5$ is meant in the $\\oplus$ reading, where a strand is either a colour strand or an isospin strand; in the $\\boxtimes$ reading of the <a4>labelled mass</a4> a strand has dimension $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$, which is even, and the count $5$ does not arise. Whether the colour strand is $W$ or $\\overline W$ is a convention, like :refterm[N37]{#named-choice-n37}. Flavour is not a second object: the triple $u, d, s$ is the two weights of $V$ and the generation-two down strand, so flavour $\\mathrm{SU}(3)$ is approximate, and one object $W$ serves both as the colour fundamental and as the light-flavour weight carrier. Inside the aether, the Levi sum $V \\oplus \\det^{-1}$ carries Kuperberg's $A_2$ webs faithfully, yet the aether braiding is Hecke on it only at $q^2 = 1$, so the $\\mathfrak{gl}_3$ braiding is part of this datum. For the simple object $W$, non-self-duality is the vanishing of one channel, $\\mathrm{Hom}(W \\otimes W, \\mathbf 1) \\cong \\mathrm{Hom}(W, W^*) = 0$. Reading hadrons as colour singlets, it is tied to a binary observation: no two-quark hadron exists, while quark–antiquark mesons do. Ribbon-trace reading by fundamental rank: the Markov parameter $z_N = q^{2N-1}(q^2-1)/(q^{2N}-1) = q^N/[N]_q$ is the :refterm[ribbon trace of Reshetikhin and Turaev]{#reshetikhin-turaev-functor} (the knot invariant attached to a representation) of a rank-$N$ fundamental (Jones 1987, Reshetikhin–Turaev 1990), and by <a5>quantum Schur–Weyl duality</a5> (the matching between Hecke-algebra and quantum-group representations) it gives zero weight exactly to shapes with more than $N$ rows, with $z_2 = q^3/(q^2+1)$ on two rows. Each channel uses the ribbon trace of its own fundamental, so the weak channel is read at $z_2$ (rank two of $V$ from :refterm[N46]{#named-choice-n46}) and the colour channel at $z_3$ (rank three of $W$ from the volume form above), and the three-row colour block is compatible with the vanishing of the two-row trace on three-row shapes. This adds no choice beyond the ribbon-trace premise already cited (former :refterm[N13]{#named-choice-n13}) and the two ranks; the vanishing statement remains Conditional on the colour-versus-two-row channel reconciliation."
 msgstr "قراءة لا اشتقاق: للتمثيل الأساسي اللوني $W$ صيغة حجم من الدرجة الثالثة، $\\Lambda^3 W \\cong \\mathbf 1$، وهو غير ثنوي لذاته (معطى $\\mathrm{SU}(3)$)، وهو معطى موضوعاتي في <a0>الكون المنكَّه</a0>. وتثبّت صيغة الحجم رتبة $W$ عند ثلاثة، لأن $\\binom k3 = 1$ بالضبط عندما يكون $k = 3$، وتفرض العوامل الضربية للهادرون ذي الحالة المفردة اللونية في <a1>الكتلة الموسومة</a1> (يمتصّ :refterm[N30]{#named-choice-n30} سابقاً). وبالاقتران مع $\\Lambda^2 V \\cong \\mathbf 1$ عند <a2>الرتبة الثانية</a2>، يتبع الكائن المولِّد $\\mathbf 5 = W \\oplus V$ (<a3>إسفين أزواج فيرمي</a3>) وعدده (يمتصّ :refterm[N35]{#named-choice-n35} سابقاً): فلعدد $n \\ge 2$ من الخيوط اثنان منها ضعيفان، يكون لكتلة اللون صيغة حجم من الدرجة الثالثة بالضبط عندما يكون $n = 5$، وهو أيضاً أصغر عدد خيوط كيرالي خالٍ من شذوذ $\\mathbb Z/16$، وعلى سطح برينغ ذي الجنس الرابع وتناظر $S_5$ المرموز له $\\Sigma_4$ ينشطر تمثيل التفاضلات الهولومورفية وفق $4 = 3 + 1$ إلى ثلاثة أنماط أجيال غير قابلة للتفكيك ونمط انشطار مركّب واحد. ويُقصَد بالعدد $5$ قراءة الجمع المباشر $\\oplus$، حيث يكون الخيط إمّا خيط لون وإمّا خيط لفّ نظيري؛ أمّا في قراءة الجداء $\\boxtimes$ ضمن <a4>الكتلة الموسومة</a4> فبُعد الخيط هو $\\mathrm{rank}\\,W \\cdot \\mathrm{rank}\\,V$، وهو عدد زوجي، فلا ينشأ العدد $5$. وأمّا كون خيط اللون هو $W$ أم $\\overline W$ فاصطلاح، شأنه شأن :refterm[N37]{#named-choice-n37}. والنكهة ليست كائناً ثانياً: فالثلاثية $u, d, s$ هي وزنا $V$ وخيط الجيل الثاني السفلي، ولذا فإن تناظر النكهة $\\mathrm{SU}(3)$ تقريبي، ويخدم كائن واحد $W$ بوصفه التمثيل الأساسي للّون وحامل أوزان النكهات الخفيفة معاً. وداخل الأثير يحمل مجموع ليفي $V \\oplus \\det^{-1}$ شبكات كوبربرغ من النمط $A_2$ بأمانة، غير أن تضفير الأثير لا يكون هيكيّاً عليه إلّا عند $q^2 = 1$، ولذا فإن تضفير $\\mathfrak{gl}_3$ جزء من هذا المعطى. وبالنسبة إلى الكائن البسيط $W$، فإن عدم الثنوية الذاتية هو انعدام قناة واحدة، $\\mathrm{Hom}(W \\otimes W, \\mathbf 1) \\cong \\mathrm{Hom}(W, W^*) = 0$. وعند قراءة الهادرونات بوصفها حالات مفردة لونية، يرتبط ذلك برصد ثنائي: لا يوجد هادرون ثنائي الكوارك، في حين توجد ميزونات كوارك–ضديد كوارك. قراءة الأثر الشريطي بحسب رتبة التمثيل الأساسي: يكون معامل ماركوف $z_N = q^{2N-1}(q^2-1)/(q^{2N}-1) = q^N/[N]_q$ هو :refterm[الأثر الشريطي لريشتيخين وتورايف]{#reshetikhin-turaev-functor} (لامتغيّر العقدة الملحق بتمثيل) لتمثيل أساسي من الرتبة $N$ (Jones 1987، Reshetikhin–Turaev 1990)، وبمقتضى <a5>ثنوية شور–فايل الكمومية</a5> (المطابقة بين تمثيلات جبر هيكه وتمثيلات الزمرة الكمومية) يعطي وزناً صفرياً بالضبط للأشكال التي تزيد صفوفها على $N$، مع $z_2 = q^3/(q^2+1)$ على صفَّين. وتستعمل كلّ قناة الأثر الشريطي لتمثيلها الأساسي الخاص، فتُقرأ القناة الضعيفة عند $z_2$ (الرتبة الثانية لـ $V$ من :refterm[N46]{#named-choice-n46}) وقناة اللون عند $z_3$ (الرتبة الثالثة لـ $W$ من صيغة الحجم أعلاه)، وتكون كتلة اللون ثلاثية الصفوف متوافقة مع انعدام الأثر ذي الصفَّين على الأشكال ثلاثية الصفوف. ولا يضيف هذا أيّ خيار فوق مقدّمة الأثر الشريطي المستشهَد بها سلفاً (:refterm[N13]{#named-choice-n13} سابقاً) والرتبتَين؛ وتبقى عبارة الانعدام في وضع مشروط بالتوفيق بين قناة اللون وقناة الأثر ذي الصفَّين."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
-msgid "A Reading, not a derivation: the correlation length is read from the substrate parameter as $q_0 = e^{a/\\xi}$, so $\\xi/a = 1/\\ln q_0 \\approx 9.584$ and the leading lattice artefact is $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. The same number is the row-34 pressure: the lattice Laplacian symbol $2 - z - z^{-1}$ at $z = q$ is $-(q-1)^2/q = -\\lvert Q\\rvert$, the Laplacian at imaginary momentum $k = -i\\lambda/a$, and $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ differs from $(a/\\xi)^2$ by the factor $1 + \\lambda^2/12$."
-msgstr "قراءة لا اشتقاق: يُقرأ طول الارتباط من معامل الركيزة وفق $q_0 = e^{a/\\xi}$، فيكون $\\xi/a = 1/\\ln q_0 \\approx 9.584$ ويكون الأثر الشبكي الرائد $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. والعدد نفسه هو ضغط الصفّ 34: فرمز لابلاسيان الشبكة $2 - z - z^{-1}$ عند $z = q$ يساوي $-(q-1)^2/q = -\\lvert Q\\rvert$، أي اللابلاسيان عند الزخم التخيّلي $k = -i\\lambda/a$، ويختلف $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ عن $(a/\\xi)^2$ بالعامل $1 + \\lambda^2/12$."
-
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:46
 msgid "A row can be built on another row: an inherited value, a pin, or a product of two entries. Its How it was made cell then lists the rows it depends on, each linked to this table. A dependency marked presumed was inferred from the row's definition and is not named in the row's own basis."
 msgstr "يمكن أن يُبنى صفّ على صفّ آخر: قيمة موروثة، أو تثبيت، أو جداء مُدخلَين. وعندئذٍ تسرد خانة «كيف صُنِع» الخاصة به الصفوفَ التي يعتمد عليها، وكلٌّ منها مربوط بهذا الجدول. أمّا الاعتماد الموسوم بـ «مفترض» فقد استُنتِج من تعريف الصفّ ولم يُسمَّ في أساس الصفّ نفسه."
@@ -1902,7 +1903,7 @@ msgstr "الفصل الفئوي بين عاملَي $\\mathrm{U}(1)$ وجريا�
 msgid "Chiral $V - A$ doublet action & universality :refterm[derived]{#estimate-status-derived}"
 msgstr "فعل الثنائية الكيرالي $V - A$ والكونية :refterm[مُشتقّ]{#estimate-status-derived}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
 msgid "Chiral fermions on the lattice: the naive first-difference fermion term $z - z^{-1}$ vanishes exactly at the $2^d$ corners $z = \\pm 1$, whose chiralities sum to zero, so in four dimensions it carries sixteen species, eight of each chirality. One chiral species per Standard-Model fermion (rows 5 to 10) therefore needs a premise that breaks one hypothesis of the Nielsen–Ninomiya theorem (Nielsen and Ninomiya, 1981), such as a Ginsparg–Wilson operator or a domain wall; which hypothesis is broken is chosen, not derived. Consistent with :refterm[N32]{#named-choice-n32}: under root-weighted hopping $-i(qz-q^{-1}z^{-1})$ (Bessho–Sato Eq. 1 up to scale) the root fixes the sign of the net chirality and the two rows share one root choice, while the bare choice of root alone breaks no Nielsen–Ninomiya hypothesis."
 msgstr "الفيرميونات الكيرالية على الشبكة: ينعدم الحدّ الفيرميوني الساذج ذو الفرق الأوّل $z - z^{-1}$ بالضبط عند الزوايا الـ $2^d$ حيث $z = \\pm 1$، والتي مجموع كيرالياتها صفر، فيحمل في أربعة أبعاد ستة عشر نوعاً، ثمانية من كلّ كيرالية. ولذا فإن الحصول على نوع كيرالي واحد لكلّ فيرميون في النموذج المعياري (الصفوف 5 إلى 10) يحتاج إلى مقدّمة تكسر إحدى فرضيات مبرهنة نيلسن–نينوميا (Nielsen and Ninomiya, 1981)، مثل مؤثِّر غينسبارغ–ويلسون أو جدار نطاق؛ وأيّ فرضية تُكسَر هو أمر مختار لا مُشتقّ. وهو متّسق مع :refterm[N32]{#named-choice-n32}: فتحت القفز المرجَّح بالجذر $-i(qz-q^{-1}z^{-1})$ (المعادلة 1 لدى Bessho–Sato حتى عامل سُلَّم) يثبّت الجذر إشارة الكيرالية الصافية ويشترك الصفّان في خيار جذر واحد، في حين أن اختيار الجذر المجرّد وحده لا يكسر أيّ فرضية من فرضيات نيلسن–نينوميا."
 
@@ -1910,7 +1911,7 @@ msgstr "الفيرميونات الكيرالية على الشبكة: ينعد�
 msgid "Choice"
 msgstr "الخيار"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:120
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:122
 msgid "Cited premises. These are published results used as inputs, not choices."
 msgstr "المقدمات المُستشهَد بها. هذه نتائج منشورة تُستخدَم مدخلاتٍ، لا خيارات."
 
@@ -1943,7 +1944,7 @@ msgstr "التفكيك العنقودي (:refterm[N19]{#named-choice-n19} ساب
 msgid "Coefficient $c_{10}$ in the Georgi–Jarlskog bridge"
 msgstr "المعامل $c_{10}$ في جسر جورجي–يارلسكوغ"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
 msgid "Coframe soldering of the gravity summand $\\mathrm{tr}(q\\cdot R_{\\int})$ of the <a0>categorical action</a0> onto the Palatini four-form $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ (<a1>Einstein and Yang–Mills equations</a1>). Both the rank-four spinor-tensor frame dimension ($\\dim(V \\otimes V^*) = 4$ precisely at rank two from :refterm[N46]{#named-choice-n46}, decomposing into three unimodular tetrahedral horizontal directions with vanishing first-order anisotropy plus one vertical Reeb null-fibre direction) and the exclusion of the Holst contraction $\\delta_{ab}^{cd}$ in favour of $\\varepsilon_{abcd}$ are derived: for the $\\mathbb Z_2$-graded Quillen–Bismut superconnection $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ with four-dimensional chiral volume element $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$, the cyclic supertrace $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ annihilates $\\{D, F_{\\mathrm{curv}}\\}$, produces both quadratic Yang–Mills curvature and linear scalar curvature $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$, and evaluates $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ identically to $\\varepsilon_{abcd}$ times the metric determinant (vanishing whenever two indices coincide, so the Holst channel drops out identically). What :refterm[N28]{#named-choice-n28} chooses is the Cartan coframe soldering identifying $R_{\\int}$ with that spin-curvature contraction."
 msgstr "تلحيم الإطار المصاحب لحدّ الثقالة $\\mathrm{tr}(q\\cdot R_{\\int})$ في <a0>الفعل الفئوي</a0> على الصيغة الرباعية لبالاتيني $\\tfrac14\\varepsilon_{abcd}e^a\\wedge e^b\\wedge R^{cd}$ (<a1>معادلات أينشتاين ويانغ–ميلز</a1>). فكلٌّ من بُعد إطار الموتِّر السبينوري ذي الرتبة الرابعة ($\\dim(V \\otimes V^*) = 4$ بالضبط عند الرتبة الثانية من :refterm[N46]{#named-choice-n46}، متفكّكاً إلى ثلاثة اتجاهات أفقية رباعية الأوجه أحادية المحدِّد ينعدم تباين اتجاهيتها من المرتبة الأولى زائد اتجاه رأسي واحد لليف ريب الصفري) واستبعاد تقليص هولست $\\delta_{ab}^{cd}$ لصالح $\\varepsilon_{abcd}$ أمران مُشتقّان: إذ بالنسبة إلى الاتصال الفائق لكويلن–بيسموت المدرَّج بـ $\\mathbb Z_2$ وهو $\\mathbb A_q = q^{-1}D + (\\hbar_q m)\\Gamma + F_{\\mathrm{curv}}$ مع عنصر الحجم الكيرالي رباعي الأبعاد $\\Gamma = \\gamma_0\\gamma_1\\gamma_2\\gamma_3$، يُفني الأثر الفائق الدوري $\\mathrm{str}_\\tau(\\Gamma, \\mathbb A_q^2)$ الحدّ $\\{D, F_{\\mathrm{curv}}\\}$، وينتج كلّاً من انحناء يانغ–ميلز التربيعي والانحناء السلميّ الخطّي $2(\\hbar_q m)\\tau(F_{\\mathrm{curv}})$، ويحسِب $\\mathrm{str}_\\tau(\\Gamma, \\gamma_a\\gamma_b\\gamma_c\\gamma_d)$ تطابقياً بوصفه $\\varepsilon_{abcd}$ مضروباً في محدِّد المترية (منعدماً كلّما تطابق دليلان، فتسقط قناة هولست تطابقياً). وما يختاره :refterm[N28]{#named-choice-n28} هو تلحيم إطار كارتان المصاحب الذي يطابق $R_{\\int}$ مع ذلك التقليص بين اللفّ المغزلي والانحناء."
 
@@ -2042,6 +2043,10 @@ msgstr "مشروط"
 msgid "Conditional Bring--Schwinger fixed point $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (<a0>electroweak vev fixed point</a0>, <a1>electroweak triplet</a1>, :refterm[N12]{#named-choice-n12}, :refterm[N15]{#named-choice-n15}, $\\mathrm{Cal}_q$ $m_{\\mathfrak{p}}$; competing Sweedler jet ${{ qou.computations.probes.sm8w_ewsb_vew_mh_mz_rg.sm8w_ewsb_vew_mh_mz_rg_probe.data.part_a_sweedler_and_vev_reconciliation.S1_GF_mp2_rel_err_pct"
 msgstr "نقطة برينغ–شفينغر الثابتة المشروطة $v_{\\mathrm{weak}} = N_v m_{\\mathfrak{p}}$ (<a0>النقطة الثابتة للقيمة التوقعية الفراغية الكهروضعيفة</a0>، <a1>الثلاثية الكهروضعيفة</a1>، :refterm[N12]{#named-choice-n12}، :refterm[N15]{#named-choice-n15}، $\\mathrm{Cal}_q$ $m_{\\mathfrak{p}}$؛ نفث سويدلر المنافس ${{ qou.computations.probes.sm8w_ewsb_vew_mh_mz_rg.sm8w_ewsb_vew_mh_mz_rg_probe.data.part_a_sweedler_and_vev_reconciliation.S1_GF_mp2_rel_err_pct"
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:89
+msgid "Conditional-expectation projection premise C2 in the electron-vertex tower-stability criterion: tree-level $g_0 = 2$ (from the non-commutative Pauli–Clifford Weizenböck identity) and tower-height invariance under C2 are proved, leaving only the C2 conditional-expectation projection premise itself (the number after the flavour and Higgs rows is reserved for it if it is adopted as a counted choice)"
+msgstr "مقدّمة إسقاط التوقّع المشروط C2 في معيار استقرار البرج لرأس الإلكترون: القيمة على المستوى الشجري $g_0 = 2$ (من متطابقة فايتسنبوك غير التبديلية لباولي–كليفورد) وصمود ارتفاع البرج تحت C2 كلاهما مُبرهَن، فلا يبقى سوى مقدّمة إسقاط التوقّع المشروط C2 نفسها (وقد حُجز لها الرقم التالي لصفوف النكهة وهيغز إذا اعتُمدت خياراً محسوباً)"
+
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:17
 msgid "Conditional: the argument is complete, but it rests on an assumption that is not yet proved."
 msgstr "مشروط: الحجّة مكتملة، لكنها تستند إلى افتراض لم يُبرهَن بعد."
@@ -2054,7 +2059,7 @@ msgstr "مشروط: الحساب منجَز، لكنه يستند إلى افت�
 msgid "contact terms produced by eliminating internal vertices of a network (Kron–Schur reduction);"
 msgstr "حدود تماس ناتجة عن حذف الرؤوس الداخلية لشبكة (اختزال كرون–شور)؛"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
 msgid "Continuum limit"
 msgstr "نهاية المتّصل"
 
@@ -2095,8 +2100,8 @@ msgid "Default mathematical meaning in this monograph"
 msgstr "المعنى الرياضي الافتراضي في هذه الدراسة"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:64
-msgid "Dependencies and independent choices. The open questions form a hierarchy, and the top level is seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent, resting only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fibre growth), :refterm[N18]{#named-choice-n18} with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin-orbit normalisation), :refterm[N64]{#named-choice-n64} (long-wavelength effective action) and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 12 of the 19 are dependents: each rests, through the last column of the table, on one or more of the seven, and is listed under them below rather than as a separate open choice. The seven are an upper bound on the independent choices, not a count of them: a root may still be derivable, and a dependent is stated in terms of its roots, not derived from them."
-msgstr "التبعيات والخيارات المستقلة. تؤلّف المسائل المفتوحة هرماً، ويضمّ مستواه الأعلى سبعة خيارات: :refterm[N26]{#named-choice-n26} (خيط واحد لكلّ مكوِّن، لا يستند إلّا إلى مطابقة الفوتون :refterm[N1]{#named-choice-n1})، و:refterm[N46]{#named-choice-n46} (نموّ الليف)، و:refterm[N18]{#named-choice-n18} مع :refterm[N20]{#named-choice-n20} (شمولية برج الكتلة)، و:refterm[N43]{#named-choice-n43} (تعيير التفاعل المغزلي–المداري)، و:refterm[N64]{#named-choice-n64} (الفعل الفعّال طويل الموجة)، و:refterm[N68]{#named-choice-n68} (كائن أساسي بسيط). أمّا الاثنا عشر الأخرى (12 من أصل 19) فتابعة: إذ يستند كلٌّ منها، عبر العمود الأخير من الجدول، إلى واحد أو أكثر من هذه السبعة، ويُدرَج تحتها أدناه بدلاً من إدراجه خياراً مفتوحاً منفصلاً. وهذه السبعة حدٌّ أعلى لعدد الخيارات المستقلة وليست عدّاً لها: فقد يظلّ الجذر قابلاً للاشتقاق، والتابع مصوغ بدلالة جذوره لا مُشتقّ منها."
+msgid "Dependencies and independent choices. The open questions form a hierarchy, and the top level is seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent, resting only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fibre growth), :refterm[N18]{#named-choice-n18} with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin-orbit normalisation), :refterm[N64]{#named-choice-n64} (long-wavelength effective action) and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 9 of the 16 are dependents: each rests, through the last column of the table, on one or more of the seven, and is listed under them below rather than as a separate open choice. The seven are an upper bound on the independent choices, not a count of them: a root may still be derivable, and a dependent is stated in terms of its roots, not derived from them."
+msgstr "التبعيات والخيارات المستقلة. تؤلّف المسائل المفتوحة هرماً، ويضمّ مستواه الأعلى سبعة خيارات: :refterm[N26]{#named-choice-n26} (خيط واحد لكلّ مكوِّن، لا يستند إلّا إلى مطابقة الفوتون :refterm[N1]{#named-choice-n1})، و:refterm[N46]{#named-choice-n46} (نموّ الليف)، و:refterm[N18]{#named-choice-n18} مع :refterm[N20]{#named-choice-n20} (شمولية برج الكتلة)، و:refterm[N43]{#named-choice-n43} (تعيير التفاعل المغزلي–المداري)، و:refterm[N64]{#named-choice-n64} (الفعل الفعّال طويل الموجة)، و:refterm[N68]{#named-choice-n68} (كائن أساسي بسيط). أمّا التسعة الأخرى (9 من أصل 16) فتابعة: إذ يستند كلٌّ منها، عبر العمود الأخير من الجدول، إلى واحد أو أكثر من هذه السبعة، ويُدرَج تحتها أدناه بدلاً من إدراجه خياراً مفتوحاً منفصلاً. وهذه السبعة حدٌّ أعلى لعدد الخيارات المستقلة وليست عدّاً لها: فقد يظلّ الجذر قابلاً للاشتقاق، والتابع مصوغ بدلالة جذوره لا مُشتقّ منها."
 
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.md:3
 msgid "Depends on"
@@ -2118,21 +2123,29 @@ msgstr "مشتق"
 msgid "Derived from"
 msgstr "مُشتقّة من"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
 msgid "Derived from :refterm[N1]{#named-choice-n1}: in the six-dimensional three-strand Hecke algebra over any commutative ring with $q + q^{-1}$ invertible and $q^4 + q^2 + 1$ regular, vanishing of the neutral projection across all eleven braid words of degree at most two forces all four non-neutral coefficients of a four-term photon candidate to vanish, reducing exchange neutralisation to term-by-term neutrality."
 msgstr "مُشتقّ من :refterm[N1]{#named-choice-n1}: في جبر هيكه ثلاثي الخيوط سداسي الأبعاد فوق أيّ حلقة تبديلية يكون فيها $q + q^{-1}$ قابلاً للقلب و $q^4 + q^2 + 1$ منتظماً، يفرض انعدام المسقط المتعادل عبر جميع كلمات الضفائر الإحدى عشرة التي درجتها اثنان على الأكثر انعدامَ المعاملات الأربعة غير المتعادلة لمرشَّح الفوتون رباعي الحدود، مختزِلاً التعادل بالتبادل إلى التعادل حدّاً بحدّ."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:23
 msgid "Derived from :refterm[N1]{#named-choice-n1}: with the photon $V$ neutral term by term, $V^k$ is a product of two neutral photons for no $k \\le 2$, and for $k = 3$ exactly when the two photon weights $x, y$ satisfy $x + y = t$ and $xy = -t$, so the Borromean word $V^3$ is the least two-photon bound state. The zero-linking form of <a0>minimality</a0> is the same word read on the braid group."
 msgstr "مُشتقّ من :refterm[N1]{#named-choice-n1}: مع تعادل الفوتون $V$ حدّاً بحدّ، لا يكون $V^k$ جداء فوتونَين متعادلَين لأيّ $k \\le 2$، ويكون كذلك عند $k = 3$ بالضبط عندما يحقّق وزنا الفوتون $x, y$ العلاقتَين $x + y = t$ و $xy = -t$، فتكون الكلمة البوروميّة $V^3$ أصغر حالة مقيدة لفوتونَين. وصيغة انعدام التشابك في <a0>الأصغرية</a0> هي الكلمة نفسها مقروءةً على زمرة الضفائر."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
 msgid "Derived from :refterm[N20]{#named-choice-n20}: the slot fugacity is the channel fidelity $x_k = 1/\\hat R_k = \\cos^2\\theta_k \\in (0,1]$, the unique statistic-and-orientation cell on which totality holds across the real zero of the Borromean Markov numerator in $(1,2)$."
 msgstr "مُشتقّ من :refterm[N20]{#named-choice-n20}: فاعلية الموضع هي أمانة القناة $x_k = 1/\\hat R_k = \\cos^2\\theta_k \\in (0,1]$، وهي الخلية الوحيدة للإحصاء والتوجيه التي تتحقّق عليها الكلّية عبر الصفر الحقيقي لبسط ماركوف البوروميّ في المجال $(1,2)$."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:53
+msgid "Derived from :refterm[N43]{#named-choice-n43} clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the seven-magic-number zero-false-positive chamber across $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, <a0>framing spin–orbit belt scale</a0>), and replaces $\\tfrac{11}{500}$ directly in the <a1>Lipkin–Nogami shared-core spectrum</a1> with zero independent constant."
+msgstr "مُشتقّ من :refterm[N43]{#named-choice-n43} البندَين (b) و(d) (مستبعِداً التوفيق المدوَّر في الأدبيات $\\tfrac{11}{500}$): يقع معامل توماس المداري–المداري المعيَّر خاماً والخالي من الوسطاء $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ في آنٍ واحد داخل مخروط المتسلِّلات لماير–ينسن وحجرة الأعداد السحرية السبعة الخالية من الإيجابيات الكاذبة عبر المجال $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$، بفارق يقلّ عن $1/3000$ من $\\tfrac{11}{500}$، <a0>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a0>)، ويحلّ محلّ $\\tfrac{11}{500}$ مباشرةً في <a1>طيف القلب المشترك لليبكين–نوغامي</a1> من دون أيّ ثابت مستقل."
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
 msgid "Derived from :refterm[N46]{#named-choice-n46} and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron."
 msgstr "مُشتقّ من :refterm[N46]{#named-choice-n46} ومبدأ الاستبعاد: في حين تشترك جميع تكديسات كرات بارلو متراصّة التعبئة في كثافة تعبئة كبلر $\\pi/\\sqrt{18}$ \\cite{hales2017}، تشكّل أيّ خطوة مرآوية سداسية متراصّة التعبئة ($ABA$) هرماً ثنائياً مثلّثياً متشارك الوجه $T_+ \\cup T_-$ يُجبَر رأسا قمّتَيه على شغل حالة باولي الرابعة نفسها للّفّ المغزلي–النظيري من بين الحالات الأربع في $V \\otimes V$، بينما ينفرد التكديس المكعّب متمركز الأوجه الخالص ثلاثي الدور $ABCABC$ أي $D_3 \\cong Q(A_3)$ بكونه التكديس الوحيد رباعي–ثماني الأوجه متراصّ التعبئة الذي يقبل تلويناً رباعياً سليماً لكلّ شبكة $K_4$ لرباعي أوجه $\\alpha$."
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
+msgid "Derived from :refterm[N64]{#named-choice-n64}: on the nearest-neighbour lattice of spacing $a$ with row-34 bulk quantum-pressure mass-squared gap $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, the homogeneous Helmholtz–Yukawa recurrence $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) has characteristic polynomial $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, so its unique decaying Green's function for $q(x) > 1$ is $G_n = G_0\\,q^{-n}$ with exact asymptotic decay rate $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, i.e. $q = e^{a/\\xi}$ identically to all orders in $q > 1$ (the factor $1 + \\lambda^2/12$ is the continuum-versus-lattice dispersion difference between $4\\sinh^2(\\lambda/2)$ and $\\lambda^2$, not an error in the lattice pole)."
+msgstr "مُشتقّ من :refterm[N64]{#named-choice-n64}: على شبكة أقرب الجيران ذات التباعد $a$ وفجوة مربّع الكتلة لضغط الصفّ 34 الكمومي الحجمي $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$، تملك علاقة التراجع المتجانسة لهلمهولتز–يوكاوا $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) كثيرة الحدود المميِّزة $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$، فتكون دالّة غرين المتناقصة الوحيدة لها عند $q(x) > 1$ هي $G_n = G_0\\,q^{-n}$ بمعدّل اضمحلال مقارب مضبوط $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$، أي $q = e^{a/\\xi}$ تطابقياً إلى جميع الرتب عند $q > 1$ (أمّا العامل $1 + \\lambda^2/12$ فهو فرق التشتّت بين المتّصل والشبكة بين $4\\sinh^2(\\lambda/2)$ و $\\lambda^2$، وليس خطأً في قطب الشبكة)."
 
 #: folio/quantum-observable-universe/introduction/intro-classification.md:8
 msgid "derived given a named choice"
@@ -2146,35 +2159,35 @@ msgstr "مُشتقّ بمعلومية خيارات مُسمّاة. كلّ نتي
 msgid "Derived given the periodic lattice of :refterm[N64]{#named-choice-n64}: a cell complex with finitely many cells up to translation, refined homothetically, is uniformly fat in the sense of Cheeger, Müller and Schrader with one constant (Freudenthal 1942); for the Kuhn triangulation of $\\mathbb Z^d$ every $k$-face has fatness $\\theta^2 \\ge 1/((k!)^2 d^k)$. What remains is the refinement itself, which is :refterm[N64]{#named-choice-n64}. A product of geometric axes $q^{\\mathbb Z} \\times q^{\\mathbb Z}$ in Euclidean coordinates is not uniformly fat."
 msgstr "مُشتقّ بمعلومية الشبكة الدورية في :refterm[N64]{#named-choice-n64}: كلّ مركَّب خلوي ذي عدد منتهٍ من الخلايا حتى الانسحاب، يُنقَّح تحاكياً، يكون مكتنزاً بانتظام بمعنى Cheeger و Müller و Schrader بثابت واحد (Freudenthal 1942)؛ وفي تثليث كون للشبكة $\\mathbb Z^d$ يكون لكلّ وجه من البُعد $k$ اكتناز يحقّق $\\theta^2 \\ge 1/((k!)^2 d^k)$. وما يتبقّى هو التنقيح نفسه، وهو :refterm[N64]{#named-choice-n64}. أمّا جداء المحاور الهندسية $q^{\\mathbb Z} \\times q^{\\mathbb Z}$ في الإحداثيات الإقليدية فليس مكتنزاً بانتظام."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:36
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
 msgid "Derived: cluster decomposition is :refterm[N18]{#named-choice-n18} on the split part of the canonical decomposition."
 msgstr "مُشتقّ: التفكيك العنقودي هو :refterm[N18]{#named-choice-n18} مطبَّقاً على الجزء المنشطر من التفكيك القانوني."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:33
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
 msgid "Derived: the canonical post-$\\tau$ trace fixes the Koide quotient $2/3$ (<a0>post-transcription Koide trace</a0>)."
 msgstr "مُشتقّ: يثبّت الأثر القانوني ما بعد $\\tau$ خارج قسمة كويدي $2/3$ (<a0>أثر كويدي ما بعد الانتساخ</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:39
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:36
 msgid "Derived: the chart is evaluated on the conjugation average $E_Z(W)$ of the word, the trace-preserving conditional expectation onto the centre, so it is a braid-class invariant and no presentation is fixed (<a0>colour–fidelity chart</a0>)."
 msgstr "مُشتقّ: تُحسَب الخريطة عند متوسّط الترافق $E_Z(W)$ للكلمة، وهو التوقّع الشرطي الحافظ للأثر على المركز، فتكون لامتغيّراً لصنف الضفيرة ولا يُثبَّت أيّ تقديم (<a0>خريطة اللون–الأمانة</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:34
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
 msgid "Derived: the colour-$k$ slot is computed on the $k$-cable through $P_k$, so its weight is the Ocneanu–Jones ribbon trace of $P_k$ at level $k$, $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$; in rank two that level is the one-row channel, and summing the levels is the additivity of a state on $K_0$ (<a0>$K_0$-valued mass</a0>)."
 msgstr "مُشتقّ: يُحسَب الموضع ذو اللون $k$ على الكبل ذي الرتبة $k$ عبر $P_k$، فيكون وزنه الأثر الشريطي لأوسنيانو–جونز للمسقط $P_k$ عند المستوى $k$، أي $\\tau(P_k) = [k+1]_q/[2]_q^{\\,k}$؛ وفي الرتبة الثانية يكون ذلك المستوى هو القناة أحادية الصفّ، وجمع المستويات هو جمعية الحالة على $K_0$ (<a0>الكتلة ذات القيم في $K_0$</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
 msgid "Derived: the four slot charges are distinct, so the Georgi–Glashow slot assignment is the unique map reproducing the quark charges (<a0>slot from even shape</a0>)."
 msgstr "مُشتقّ: شحنات المواضع الأربعة متمايزة، ولذا فإن إسناد مواضع جورجي–غلاشو هو الدالّة الوحيدة التي تعيد إنتاج شحنات الكواركات (<a0>الموضع من الشكل الزوجي</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:39
 msgid "Derived: the gravity term of the action is the Palatini four-form (<a0>trace reversal</a0>), because the action's gravity summand is $\\mathrm{tr}(q\\cdot R_{\\int})$ and :refterm[N28]{#named-choice-n28} solders its linear curvature invariant to that four-form."
 msgstr "مُشتقّ: حدّ الثقالة في الفعل هو صيغة بالاتيني الرباعية (<a0>عكس الأثر</a0>)، لأن مضاف الثقالة في الفعل هو $\\mathrm{tr}(q\\cdot R_{\\int})$ ويلحّم :refterm[N28]{#named-choice-n28} لامتغيّر انحنائه الخطّي بتلك الصيغة الرباعية."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:38
-msgid "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24}, and former :refterm[N25]{#named-choice-n25} (<a0>colour–fidelity chart</a0>)."
-msgstr "مُشتقّ: ينتج معيار التمدّد من :refterm[N18]{#named-choice-n18} و:refterm[N24]{#named-choice-n24} والخيار السابق :refterm[N25]{#named-choice-n25} (<a0>خريطة اللون–الأمانة</a0>)."
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
+msgid "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18} (absorbing former :refterm[N24]{#named-choice-n24}) and former :refterm[N25]{#named-choice-n25} (<a0>colour–fidelity chart</a0>)."
+msgstr "مُشتقّ: ينتج معيار التمدّد من :refterm[N18]{#named-choice-n18} (الذي يمتصّ :refterm[N24]{#named-choice-n24} سابقاً) والخيار السابق :refterm[N25]{#named-choice-n25} (<a0>خريطة اللون–الأمانة</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:24
 msgid "Derived: with the quark charges $\\tfrac23$ and $-\\tfrac13$ fixed by :refterm[N26]{#named-choice-n26}, :refterm[N37]{#named-choice-n37} and :refterm[N12]{#named-choice-n12}, a three-strand baryon of charge $+1$ has two up strands and one down strand, and one of charge $0$ has one up and two down."
 msgstr "مُشتقّ: مع تثبيت شحنتَي الكوارك $\\tfrac23$ و $-\\tfrac13$ بواسطة :refterm[N26]{#named-choice-n26} و:refterm[N37]{#named-choice-n37} و:refterm[N12]{#named-choice-n12}، يضمّ الباريون ثلاثي الخيوط ذو الشحنة $+1$ خيطَين علويَّين وخيطاً سفلياً واحداً، ويضمّ الباريون ذو الشحنة $0$ خيطاً علوياً واحداً وخيطَين سفليَّين."
 
@@ -2218,6 +2231,10 @@ msgstr "نسبة الأثر الخالية من القسمة $\\operatorname{Tr}
 msgid "Domain and codomain"
 msgstr "المجال والمجال المقابل"
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:80
+msgid "Doublet-mean $O(h^4)$ normalisation convention in $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: the integer prefactor $4 = [2]_1^2$ is derived over every commutative ring from $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), leaving only the $O(h^4)$ doublet-mean normalisation convention"
+msgstr "اصطلاح تعيير متوسط الثنائية من المرتبة $O(h^4)$ في $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: يُشتقّ المعامل الصحيح $4 = [2]_1^2$ فوق كلّ حلقة تبديلية من المتطابقة $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$)، فلا يبقى سوى اصطلاح تعيير متوسط الثنائية من المرتبة $O(h^4)$"
+
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:32
 msgid "Dual colour wedge $\\Lambda^2 W \\cong W^\\vee$ carries identical quadratic Casimir under <a0>colour stabilizer action</a0>, <a1>confinement SDP</a1>, and <a2>two-loop upward QCD compression</a2>"
 msgstr "يحمل إسفين اللون الثنوي $\\Lambda^2 W \\cong W^\\vee$ مؤثر كازيمير التربيعي ذاته تحت <a0>فعل مثبت اللون</a0>، و<a1>البرنامج شبه المحدَّد للحصر</a1>، و<a2>الانضغاط الصاعد ثنائي الحلقة لـ QCD</a2>"
@@ -2231,8 +2248,8 @@ msgid "Each layer retains strictly the structure required by its theorems and wi
 msgstr "تحتفظ كلّ طبقة حصراً بالبنية التي تقتضيها مبرهناتها، وتحجب البنية التي تنتمي إلى طبقات لاحقة (<a0>حدّ الانتساخ البنائي</a0>)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:1
-msgid "Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are 19 active choices, numbered N1 to N68, and not counting the conventions N37 and N45 (N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 and N54 are retired: merged into another row, derived, or relabelled a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven at the top level; the other 12 are dependents of those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of."
-msgstr "كلّ خيار مُسمّى أدناه مُعتمَد لا مُشتقّ؛ ويرد نصّه الكامل في الكتلة الموصولة، وكلّ كتلة تستعمله تحيل إلى هنا. وهناك 19 خياراً نشطاً، مرقَّمة من N1 إلى N68، دون احتساب الاصطلاحَين N37 و N45 (أمّا N2 و N3 و N4 و N6 و N7 و N8 و N9 و N10 و N11 و N14 و N15 و N16 و N17 و N19 و N21 و N22 و N23 و N25 و N27 و N29 و N30 و N31 و N33 و N35 و N38 و N39 و N40 و N41 و N42 و N1 و N67 و N48 و N49 و N51 و N52 و N53 و N54 فمُتقاعدة: إمّا دُمجت في صفّ آخر، أو اشتُقّت، أو أُعيد وسمها بوصفها توفيقاً؛ وأمّا N13 و N36 فمقدّمتان مستشهَد بهما). وتؤلّف المسائل المفتوحة هرماً يضمّ سبعاً في المستوى الأعلى؛ وتتبع الاثنتا عشرة الأخرى (12) لتلك السبع (انظر «التبعيات والخيارات المستقلة» أدناه). أمّا المعايرات الثلاث، التي تثبّت السُلَّم و $q_0$ من القياس، فهي فئة منفصلة ولا تُحصى ضمنها. وقد جُمعت الصفوف بحسب ما تثبّته، بترتيب يستند فيه كلّ خيار إلى مجموعته أو إلى مجموعة سابقة لها فحسب؛ ويسمّي العمود الأخير الخيارات التي يُصاغ بدلالتها."
+msgid "Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are 16 active choices, numbered N1 to N68, and not counting the conventions N37 and N45 (N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65 and N67 are retired: merged into another row, derived, or relabelled a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven at the top level; the other 9 are dependents of those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of."
+msgstr "كلّ خيار مُسمّى أدناه مُعتمَد لا مُشتقّ؛ ويرد نصّه الكامل في الكتلة الموصولة، وكلّ كتلة تستعمله تحيل إلى هنا. وهناك 16 خياراً نشطاً، مرقَّمة من N1 إلى N68، دون احتساب الاصطلاحَين N37 و N45 (أمّا N1 و N2 و N3 و N4 و N6 و N7 و N8 و N9 و N10 و N11 و N14 و N15 و N16 و N17 و N19 و N21 و N22 و N23 و N24 و N25 و N27 و N29 و N30 و N31 و N33 و N35 و N38 و N39 و N40 و N41 و N42 و N48 و N49 و N50 و N51 و N52 و N53 و N54 و N65 و N67 فمُتقاعدة: إمّا دُمجت في صفّ آخر، أو اشتُقّت، أو أُعيد وسمها بوصفها توفيقاً؛ وأمّا N13 و N36 فمقدّمتان مستشهَد بهما). وتؤلّف المسائل المفتوحة هرماً يضمّ سبعاً في المستوى الأعلى؛ وتتبع التسعة الأخرى (9) لتلك السبع (انظر «التبعيات والخيارات المستقلة» أدناه). أمّا المعايرات الثلاث، التي تثبّت السُلَّم و $q_0$ من القياس، فهي فئة منفصلة ولا تُحصى ضمنها. وقد جُمعت الصفوف بحسب ما تثبّته، بترتيب يستند فيه كلّ خيار إلى مجموعته أو إلى مجموعة سابقة لها فحسب؛ ويسمّي العمود الأخير الخيارات التي يُصاغ بدلالتها."
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:1
 msgid "Each result below says plainly how well it holds: proved from the axioms, resting on a named assumption, or still open. The <a0>accuracy dashboard</a0> holds every comparison with experiment."
@@ -2253,10 +2270,6 @@ msgstr "الشحنات الكهربائية وزاوية المزج الضعيف
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:11
 msgid "Electron"
 msgstr "الإلكترون"
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:89
-msgid "Electron-vertex tower-stability criterion C2 ($g = 2$ stable); the number after the flavour and Higgs rows is reserved for it if it is adopted as a counted choice"
-msgstr "معيار استقرار البرج لرأس الإلكترون C2 (استقرار $g = 2$)؛ وقد حُجز له الرقم التالي لصفوف النكهة وهيغز إذا اعتُمد خياراً محسوباً"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:11
 msgid "Electroweak and antiparticles"
@@ -2338,7 +2351,7 @@ msgstr "شحنة الكوارك العلوي المضبوطة $Q_{\\mathrm{EM}}(
 msgid "Exact vectorlike QCD parity ($g_{3,R}^u = g_{3,L}$); shared $\\alpha_s(M_Z) = 0.11795$ midpoint"
 msgstr "زوجية QCD شبيهة المتجهية المضبوطة ($g_{3,R}^u = g_{3,L}$)؛ نقطة المنتصف المشتركة $\\alpha_s(M_Z) = 0.11795$"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:126
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:128
 msgid "Exclusion principle. A matter strand pair lies in the $-q^{-1}$ channel of the crossing, which at $q = 1$ is $f(j,i) = -f(i,j)$, so the two-strand pair content of a generation is $\\Lambda^2\\mathbf 5$ and not $\\mathrm{Sym}^2\\mathbf 5$ (<a0>Hecke sign channel</a0>, <a1>Fermi pair wedge</a1>). This is Pauli's exclusion principle, the spin–statistics connection, here in the form of the statistics of superselection sectors \\cite{doplicher-haag-roberts1971}. Cancellation of the cubic trace alone does not exclude $\\mathrm{Sym}^2\\mathbf 5$ (<a2>Fermi pair wedge</a2>, item 4). Former :refterm[N36]{#named-choice-n36}."
 msgstr "مبدأ الاستبعاد. يقع زوج خيوط المادة في القناة $-q^{-1}$ للتقاطع، التي تصبح عند $q = 1$ العلاقة $f(j,i) = -f(i,j)$، فيكون محتوى الأزواج ثنائية الخيوط للجيل الواحد هو $\\Lambda^2\\mathbf 5$ لا $\\mathrm{Sym}^2\\mathbf 5$ (<a0>قناة إشارة هيكه</a0>، <a1>إسفين أزواج فيرمي</a1>). وهذا هو مبدأ استبعاد باولي، أي صلة اللفّ المغزلي بالإحصاء، في صيغة إحصاء قطاعات الانتقاء الفائق \\cite{doplicher-haag-roberts1971}. أمّا إلغاء الأثر التكعيبي وحده فلا يستبعد $\\mathrm{Sym}^2\\mathbf 5$ (<a2>إسفين أزواج فيرمي</a2>، البند 4). :refterm[N36]{#named-choice-n36} سابقاً."
 
@@ -2363,14 +2376,14 @@ msgid "Explicit unit hypotheses. Braids, :refterm[Iwahori–Hecke algebras]{#hec
 msgstr "فرضيات الوحدات الصريحة. تُعرَّف الضفائر و:refterm[جبور إيواهوري–هيكه]{#hecke-algebra} و:refterm[آثار ماركوف]{#markov-trace} و:refterm[اقترانات فروبينيوس]{#frobenius-pairing} بمتطابقات حدودية منتهية، ولذا ينتقل البرهان فوق $R$ سليماً على طول كلّ تشاكل حلقات $R \\to R'$ (<a0>الاستقلال عن حقل الأساس</a0>؛ <a1>حلقة الأساس العامّة</a1>). أمّا العمل فوق حقل مثل $\\mathbb{R}$ فيحوّل بصمتٍ كلّ عبارة غير صفرية إلى مقام قابل للقلب ويخفي القواسم التي تحتاج إليها المبرهنة فعلاً. وفوق $R$ يجب التصريح بكلّ قسمة بوصفها فرضية وحدة صريحة، مثل $q \\in R^\\times$ أو $q^2 - 1 \\in R^\\times$ أو $[n]_q \\in R^\\times$. ويفصل هذا التصريح بين المتطابقات الصالحة كلياً في $\\mathbb{Z}[q, q^{-1}]$ والإنشاءات التي تنحلّ عند الجذور الدائرية للواحد حيث ينعدم $[n]_q$."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:13
-msgid "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$)."
-msgstr "الشمولية التوسّعية (:refterm[N18]{#named-choice-n18}): التكلفة جمعية على الأجزاء المستقلة. فعلى الوصلة، الأجزاء هي قطع تفكيكها القانوني (المركّبات المنشطرة، ثمّ القطع الأوّلية)، فتكون الكتلة جمعية تحت $\\#$ و $\\sqcup$؛ وعلى الموضع هي مستوياته، وتكون تكلفة مجموعة من المستويات دالّةً واحدة في عاملها المشترك (يمتصّ :refterm[N17]{#named-choice-n17} سابقاً). وعلى قطع الوصلة، بمعلومية الصمود، تكافئ الشمولية التوسّعية المحليةَ العنقودية، في حين لا تعطي قيود النموّ في عدد القطع خاصية الجمعية. أمّا على القطع الملصَقة على طول كبل من أيّ لون أحادي الصفّ أو أحادي العمود، فيتفرّع أثر ماركوف إلى جداء عبر مُماثِل الكبل وتكون جمعية لوغاريتم الأثر المعيَّر مبرهنةً؛ وما يختاره :refterm[N18]{#named-choice-n18} هو الشمولية التوسّعية على القطع الملصَقة عبر كبل مختلط الشكل، حيث يخفق القطع السلميّ، وعلى مستويات الموضع. وتثبّت المقدّمة نفسها سُلَّم الأثر الكهروضعيف (:refterm[N15]{#named-choice-n15} سابقاً): فالأثر جمعي على المجاميع المباشرة للتمثيلات، أي خطّي على حلقة غروتنديك، ومن بين المتوسطات القويّة لوزنَي الثنائية $\\{q, q^{-1}\\}$ ينفرد المتوسط الحسابي $[2]_q/2$ وحده بهذه الخاصية (أمّا الضربية على $V \\otimes V$ فتصحّ لكلّ متوسط قويّ ولا تنتقي واحداً منها). الكلّية (:refterm[N20]{#named-choice-n20}): صيغة الكتلة معرَّفة عند كلّ فاعلية $x \\ge 0$ وكلّ $q > 1$ (وفي صيغة حلقة الأساس، التقارب $t$-آدي لمتسلسلة الموضع عند كلّ فاعلية في $\\mathbb Z[q, q^{-1}]$)."
+msgid "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose <a0>colour–fidelity chart</a0> differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former :refterm[N24]{#named-choice-n24}). The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$)."
+msgstr "الشمولية التوسّعية (:refterm[N18]{#named-choice-n18}): التكلفة جمعية على الأجزاء المستقلة. فعلى الوصلة، الأجزاء هي قطع تفكيكها القانوني (المركّبات المنشطرة، ثمّ القطع الأوّلية)، فتكون الكتلة جمعية تحت $\\#$ و $\\sqcup$؛ وعلى الموضع هي مستوياته، وتكون تكلفة مجموعة من المستويات دالّةً واحدة في عاملها المشترك (يمتصّ :refterm[N17]{#named-choice-n17} سابقاً). وعلى قطع الوصلة، بمعلومية الصمود، تكافئ الشمولية التوسّعية المحليةَ العنقودية، في حين لا تعطي قيود النموّ في عدد القطع خاصية الجمعية. أمّا على القطع الملصَقة على طول كبل من أيّ لون أحادي الصفّ أو أحادي العمود، فيتفرّع أثر ماركوف إلى جداء عبر مُماثِل الكبل وتكون جمعية لوغاريتم الأثر المعيَّر مبرهنةً؛ وما يختاره :refterm[N18]{#named-choice-n18} هو الشمولية التوسّعية على القطع الملصَقة عبر كبل مختلط الشكل، حيث يخفق القطع السلميّ، وعلى مستويات الموضع. كما أن سلبية إثارة الكتلة غير السالبة فوق فراغ اللّاعقدة المطابِق لـ $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ و $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ لكلّ كلمة تختلف <a0>خريطة اللون–الأمانة</a0> لها عن الفراغ، بما يمنع عدم استقرار توليد $\\sqcup$ ذي الطاقة السالبة غير المحدودة ويوافق الضغط الكمومي الحجمي السالب $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) تثبّت إشارة تكلفة الموضع الموجبة $\\lambda > 0$ (يمتصّ :refterm[N24]{#named-choice-n24} سابقاً). وتثبّت المقدّمة نفسها سُلَّم الأثر الكهروضعيف (:refterm[N15]{#named-choice-n15} سابقاً): فالأثر جمعي على المجاميع المباشرة للتمثيلات، أي خطّي على حلقة غروتنديك، ومن بين المتوسطات القويّة لوزنَي الثنائية $\\{q, q^{-1}\\}$ ينفرد المتوسط الحسابي $[2]_q/2$ وحده بهذه الخاصية (أمّا الضربية على $V \\otimes V$ فتصحّ لكلّ متوسط قويّ ولا تنتقي واحداً منها). الكلّية (:refterm[N20]{#named-choice-n20}): صيغة الكتلة معرَّفة عند كلّ فاعلية $x \\ge 0$ وكلّ $q > 1$ (وفي صيغة حلقة الأساس، التقارب $t$-آدي لمتسلسلة الموضع عند كلّ فاعلية في $\\mathbb Z[q, q^{-1}]$)."
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:37
 msgid "Exterior-wedge additivity on $\\Lambda^2 W \\subset \\Lambda^2 K^5$ forces cleared $6 Y_{u_R} = +4$ over $[\\mathrm{CommRing}\\ R]$ (<a0>neutral lepton fixes charges</a0>, <a1>Fermi pair wedge</a1>)"
 msgstr "تفرض جمعية الإسفين الخارجي على $\\Lambda^2 W \\subset \\Lambda^2 K^5$ العلاقة المُزالة المقامات $6 Y_{u_R} = +4$ فوق $[\\mathrm{CommRing}\\ R]$ (<a0>اللبتون المتعادل يثبّت الشحنات</a0>، <a1>إسفين أزواج فيرمي</a1>)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
 msgid "Few-cell crossover of the bond edge-share rule between three-strand $K_4$ port saturation at $A \\le 4$ (where each vertex of a $K_4$ $\\alpha$-tetrahedron has degree three, matching the three constituent ports with unit edge share $s = 1$) and the bulk two-row Markov share $s = z_2 = q^3/(q^2+1)$, which follows from the Ocneanu–Jones ribbon trace (cited premise, former :refterm[N13]{#named-choice-n13}) applied to the edge cell ($z_2/\\tau(e) = q^2$). What :refterm[N44]{#named-choice-n44} chooses is the few-cell interpolation rule between $K_4$ saturation and the bulk limit."
 msgstr "العبور قليل الخلايا لقاعدة حصّة حافّة الرابطة بين تشبّع منافذ $K_4$ ثلاثي الخيوط عند $A \\le 4$ (حيث يكون لكلّ رأس في شبكة $K_4$ لرباعي أوجه $\\alpha$ درجةٌ ثالثة، مطابِقاً منافذ المكوِّنات الثلاثة بحصّة حافّة واحدية $s = 1$) وحصّة ماركوف ذات الصفَّين في الحجم الكلّي $s = z_2 = q^3/(q^2+1)$، التي تنتج من الأثر الشريطي لأوسنيانو–جونز (مقدّمة مستشهَد بها، :refterm[N13]{#named-choice-n13} سابقاً) مطبَّقاً على خلية الحافّة ($z_2/\\tau(e) = q^2$). وما يختاره :refterm[N44]{#named-choice-n44} هو قاعدة الاستكمال عبر الخلايا القليلة بين تشبّع $K_4$ ونهاية الحجم الكلّي."
 
@@ -2382,7 +2395,7 @@ msgstr "الليف"
 msgid "Fibre functors of every rank $n \\ge 2$ exist"
 msgstr "توجد دالّات ألياف من كلّ رتبة $n \\ge 2$"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:122
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:124
 msgid "Fibre functors. For $q$ not a root of unity, the fibre functors on $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$ are classified by non-degenerate bilinear forms \\cite{etingof-ostrik2004} \\cite{bichon2003}."
 msgstr "دالّيات الألياف. من أجل $q$ ليس جذرًا للواحد، تُصنَّف دالّيات الألياف على $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$ بالصيغ ثنائية الخطية غير المتحلِّلة \\cite{etingof-ostrik2004} \\cite{bichon2003}."
 
@@ -2520,7 +2533,7 @@ msgstr "حذف غاوس: يقسم على المحاور، فيحتاج إلى ح
 msgid "Generation: one copy of the Standard Model matter content, two quarks and two leptons with all their colours and handedness. The observed world has three."
 msgstr "الجيل: نسخة واحدة من محتوى المادة في النموذج المعياري، أي كواركان ولبتونان بجميع ألوانها ويدوياتها. وفي العالم المرصود ثلاثة أجيال."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
 msgid "Gravity"
 msgstr "الثقالة"
 
@@ -2645,6 +2658,10 @@ msgstr "مبرهنات معروفة، براهين جديدة"
 msgid "Koide balance of the lepton masses"
 msgstr "توازن كويدي لكتل اللبتونات"
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:120
+msgid "Lattice correlation-length pole $q = e^{a/\\xi}$ from the nearest-neighbour Helmholtz–Yukawa Green's function $G_n = G_0\\,q^{-n}$ at row-34 bulk quantum-pressure gap $\\lvert Q\\rvert = (q - 1)^2/q$ (former :refterm[N65]{#named-choice-n65}) and uniform cell-complex fatness under homothetic refinement (former :refterm[N67]{#named-choice-n67})"
+msgstr "قطب طول الارتباط الشبكي $q = e^{a/\\xi}$ من دالّة غرين لأقرب الجيران لهلمهولتز–يوكاوا $G_n = G_0\\,q^{-n}$ عند فجوة الضغط الكمومي الحجمي للصفّ 34 البالغة $\\lvert Q\\rvert = (q - 1)^2/q$ (:refterm[N65]{#named-choice-n65} سابقاً) والاكتناز المنتظم للمركَّب الخلوي تحت التنقيح التحاكي (:refterm[N67]{#named-choice-n67} سابقاً)"
+
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:47
 msgid "Leading $m_\\nu^{(0)} = 0$ :refterm[derived]{#estimate-status-derived}; Weinberg-locked Type-I seesaw, dim-$5$ RG, & Bring-$A_4$ PMNS :refterm[conditional]{#estimate-status-conditional}"
 msgstr "الحدّ الرائد $m_\\nu^{(0)} = 0$ :refterm[مُشتقّ]{#estimate-status-derived}؛ وآلية الأرجوحة من النوع الأوّل المقفلة بفاينبرغ، وتدفّق إعادة الاستنظام ذو البُعد $5$، ومصفوفة PMNS لبرينغ–$A_4$ :refterm[مشروط]{#estimate-status-conditional}"
@@ -2677,7 +2694,7 @@ msgstr "قطوع محدَّدة الموقع من كلمات منتهية، وم
 msgid "Log-lengths $L_{\\mathrm{UV}}, L_{\\mathrm{IR}}$ and multiplet counts $N_\\Phi, N_\\chi, N_\\Delta$"
 msgstr "الطولان اللوغاريتميان $L_{\\mathrm{UV}}, L_{\\mathrm{IR}}$ وأعداد التعدّديات $N_\\Phi, N_\\chi, N_\\Delta$"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:20
 msgid "Long-wavelength effective action: with $q_0$ fixed by the calibrations there is no limit of zero lattice spacing $a$, so the four-dimensional gauge, fermion and Hodge actions of the Standard-Model rows 2, 3 and 33 are the long-wavelength effective actions of the fixed-$q_0$ lattice, valid for wavelengths long against the correlation length $\\xi$ with error of order $(a/\\xi)^2$. The cutoff in MeV is the energy-scale datum of the units survey, not a further choice. Along one lattice axis the kinetic symbol is exact: the $q$-shift is $e^{\\lambda\\theta}$ with $\\theta$ the dilation operator and $\\lambda = \\ln q$, so the symbol is $4\\sinh^2(\\lambda\\theta/2)$, whose leading term is the local action; the error order $(a/\\xi)^2$ is derived (a kinetic rate nonnegative for every $q > 0$ and zero at the vacuum vanishes to second order, and the heat-kernel generator meets this, with the exact coefficient a finite integer polynomial in $(q - q^{-1})^2$). What remains chosen is spatial isotropy of the $k^2$ term under an irreducible four-dimensional point group so that anisotropy starts at $a^2k^4$, inside the derived error (the braid group's permutation action alone leaves an anisotropic $b(\\sum k)^2$ term free, whereas an irreducible four-dimensional point group such as the hypercubic group with per-axis reflections or $S_5$ on the $A_4$ hyperplane forces isotropy, with the hypercubic group adopted here); the one conditional input is the per-axis reflection, which reduces to the open Osterwalder–Schrader / Reeb reflection conjecture."
 msgstr "الفعل الفعّال طويل الموجة: مع تثبيت $q_0$ بالمعايرات لا توجد نهاية يؤول فيها تباعد الشبكة $a$ إلى الصفر، ولذا فإن الأفعال رباعية الأبعاد للقياس والفيرميونات وهودج في صفوف النموذج المعياري 2 و 3 و 33 هي الأفعال الفعّالة طويلة الموجة للشبكة ثابتة $q_0$، الصالحة للأطوال الموجية الكبيرة مقارنةً بطول الارتباط $\\xi$ بخطأ من المرتبة $(a/\\xi)^2$. والقطع بوحدة MeV هو معطى سُلَّم الطاقة في مسح الوحدات، وليس خياراً إضافياً. وعلى طول محور واحد للشبكة يكون الرمز الحركي مضبوطاً تماماً: فإزاحة $q$ هي $e^{\\lambda\\theta}$ حيث $\\theta$ مؤثِّر التمدّد و $\\lambda = \\ln q$، فيكون الرمز $4\\sinh^2(\\lambda\\theta/2)$، الذي حدّه الرائد هو الفعل المحلّي؛ ومرتبة الخطأ $(a/\\xi)^2$ مُشتقّة (كلّ معدّل حركي غير سالب لكلّ $q > 0$ ومنعدم عند الفراغ ينعدم حتى المرتبة الثانية، ومولِّد نواة الحرارة يحقّق ذلك، بمعامل مضبوط هو كثيرة حدود صحيحة منتهية في $(q - q^{-1})^2$). وما يبقى مختاراً هو تساوي الاتجاهية المكانية لحدّ $k^2$ تحت زمرة نقطية رباعية الأبعاد غير قابلة للاختزال بحيث يبدأ تباين الاتجاهية عند $a^2k^4$، داخل الخطأ المُشتقّ (فالفعل التبديلي لزمرة الضفائر وحده يترك حدّاً متباين الاتجاهية $b(\\sum k)^2$ حرّاً، في حين تفرض زمرة نقطية رباعية الأبعاد غير قابلة للاختزال—مثل الزمرة فوق المكعّبة مع انعكاسات على كلّ محور أو $S_5$ على المستوي الفائق من نمط $A_4$—تساوي الاتجاهية، مع اعتماد الزمرة فوق المكعّبة هنا)؛ والمدخل المشروط الوحيد هو الانعكاس على كلّ محور، الذي يختزل إلى حدسية أوسترفالدر–شرادر / ريب للانعكاس المفتوحة."
 
@@ -2725,55 +2742,59 @@ msgstr "الوسيط $17.91\\%$ في $Q_\\alpha$ ($1.353\\;\\mathrm{dex}$ لـ $
 msgid "median $9.59\\%$ in $Q$ ($439\\;\\mathrm{keV}$ median)"
 msgstr "الوسيط $9.59\\%$ في $Q$ ($439\\;\\mathrm{keV}$ الوسيط)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
 msgid "Merged into :refterm[N12]{#named-choice-n12}, :refterm[N34]{#named-choice-n34}, and :refterm[N46]{#named-choice-n46}: chiral Yukawa gauge invariance on $\\Lambda^{\\mathrm{even}}\\mathbf 5$ places any colour-singlet Higgs scalar in the rank-two weak doublet $V \\subset \\mathbf 5 = W \\oplus V$ with $y_H = 3y_Q = -y_L$, and for a doublet vacuum $(0, v_0)$ with $v_0$ regular the unbroken photon stabilizer $T_3 + Y/2 = 0$ gives a neutral line in $V$, which together with determinant tracelessness $2y_V + 3y_W = 0$ forces $6y_Q = \\pm 1$ ($Y = \\tfrac13$ with :refterm[N37]{#named-choice-n37})."
 msgstr "دُمج في :refterm[N12]{#named-choice-n12} و:refterm[N34]{#named-choice-n34} و:refterm[N46]{#named-choice-n46}: يضع الصمود العياري الكيرالي ليوكاوا على $\\Lambda^{\\mathrm{even}}\\mathbf 5$ أيّ سلميّ هيغز ذي حالة مفردة لونية في الثنائية الضعيفة ذات الرتبة الثانية $V \\subset \\mathbf 5 = W \\oplus V$ مع $y_H = 3y_Q = -y_L$، ومن أجل فراغ ثنائي $(0, v_0)$ حيث $v_0$ منتظم يعطي مثبِّت الفوتون غير المنكسر $T_3 + Y/2 = 0$ خطّاً متعادلاً في $V$، يفرض مع انعدام أثر المحدِّد $2y_V + 3y_W = 0$ العلاقةَ $6y_Q = \\pm 1$ ($Y = \\tfrac13$ مع :refterm[N37]{#named-choice-n37})."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:35
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
 msgid "Merged into :refterm[N18]{#named-choice-n18}: slot-level additivity is extensivity on the levels of a slot, and additivity over two levels at one fugacity forces the logarithm $f = h\\sum_m \\ln(1 + x\\,q^{-(2m+1)})$."
 msgstr "دُمج في :refterm[N18]{#named-choice-n18}: الجمعية على مستوى الموضع هي الشمولية التوسّعية على مستويات الموضع، والجمعية عبر مستويَين عند فاعلية واحدة تفرض اللوغاريتم $f = h\\sum_m \\ln(1 + x\\,q^{-(2m+1)})$."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:61
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
 msgid "Merged into :refterm[N18]{#named-choice-n18}: the scale $1/\\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$ among power means of $\\{q, q^{-1}\\}$. A restatement, not a derivation."
 msgstr "دُمج في :refterm[N18]{#named-choice-n18}: السُلَّم $1/\\dim V_1$ للأثر الكهروضعيف هو مقدّمة خطّية الأثر على حلقة غروتنديك، التي تنتقي المتوسّط الحسابي $[2]_q/2$ من بين المتوسّطات القويّة للمجموعة $\\{q, q^{-1}\\}$. إعادة صياغة، لا اشتقاق."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:31
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
+msgid "Merged into :refterm[N18]{#named-choice-n18}: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose <a0>colour–fidelity chart</a0> differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$."
+msgstr "مُدمَج في :refterm[N18]{#named-choice-n18}: تحت الشمولية التوسّعية، تكون اللّاعقدة هي فراغ المطابقة لعملية $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$) وتحقّق كلّ كلمة تختلف <a0>خريطة اللون–الأمانة</a0> لها عن الفراغ المتباينة $\\sum_k w_k(f(x_k) - f(1)) < 0$، ولذا فإن سلبية إثارة الكتلة غير السالبة فوق فراغ اللّاعقدة ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$، بما يمنع عدم استقرار توليد $\\sqcup$ ذي الطاقة السالبة غير المحدودة ويوافق الضغط الكمومي الحجمي السالب $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) تتحقّق إذا وفقط إذا كان $\\lambda > 0$."
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
 msgid "Merged into :refterm[N34]{#named-choice-n34} and the exclusion principle: the two-nucleon bond word is the cup–cap $e = q - \\sigma$, and $e/[2]_q$ is the projector onto the $-q^{-1}$ channel."
 msgstr "دُمج في :refterm[N34]{#named-choice-n34} ومبدأ الاستبعاد: كلمة رابطة النوكليونَين هي الكوب–الغطاء $e = q - \\sigma$، و $e/[2]_q$ هو المسقط على القناة $-q^{-1}$."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:41
 msgid "Merged into :refterm[N34]{#named-choice-n34}: given the degree-three volume form $\\Lambda^3 W \\cong \\mathbf 1$ with $\\dim_q W = [3]_q$, the one-dimensional antisymmetric channel is the unique multiplicative colour character on three-strand baryons, while ribbon balancing on $\\Lambda^2 W \\cong \\overline W$ and $\\mathbf 1 \\subset W \\otimes \\overline W$ forces $\\lambda^3 q^4 = -1$, $\\theta_W = -q^4\\lambda$, and the Hopf meson factor $m = \\lambda^4$ satisfying $m^3 q^{16} = 1$ ($m = q^{-16/3}$ for real $q > 0$), with unit crossing weight on the balanced Borromean core $(\\sigma_0\\sigma_1^{-1})^3$."
 msgstr "دُمج في :refterm[N34]{#named-choice-n34}: بمعلومية صيغة الحجم من الدرجة الثالثة $\\Lambda^3 W \\cong \\mathbf 1$ مع $\\dim_q W = [3]_q$، تكون القناة متخالفة التناظر أحادية البُعد هي الحرف اللوني الضربي الوحيد على الباريونات ثلاثية الخيوط، في حين تفرض موازنة الشريط على $\\Lambda^2 W \\cong \\overline W$ و $\\mathbf 1 \\subset W \\otimes \\overline W$ العلاقات $\\lambda^3 q^4 = -1$ و $\\theta_W = -q^4\\lambda$ وعامل ميزون هوبف $m = \\lambda^4$ المحقِّق لـ $m^3 q^{16} = 1$ ($m = q^{-16/3}$ لكلّ قيمة حقيقية $q > 0$)، مع وزن تقاطع واحدي على النواة البوروميّة المتوازنة $(\\sigma_0\\sigma_1^{-1})^3$."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:46
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
 msgid "Merged into :refterm[N34]{#named-choice-n34}: the generating object $\\mathbf 5 = W \\oplus V$ and its count follow from the volume forms of $W$ and $V$ in the $\\oplus$ reading."
 msgstr "دُمج في :refterm[N34]{#named-choice-n34}: الكائن المولِّد $\\mathbf 5 = W \\oplus V$ وعدده ينتجان من صيغتَي الحجم لكلٍّ من $W$ و $V$ في قراءة الجمع المباشر $\\oplus$."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:51
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
 msgid "Merged into :refterm[N37]{#named-choice-n37}: the sign of electric charge and the choice of which half of $\\Lambda(\\mathbf 5)$ is matter are one binary convention, because complementation negates every charge."
 msgstr "دُمج في :refterm[N37]{#named-choice-n37}: إشارة الشحنة الكهربائية واختيار أيّ نصف من $\\Lambda(\\mathbf 5)$ يمثّل المادة هما اصطلاح ثنائي واحد، لأن التتميم يعكس إشارة كلّ شحنة."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:52
 msgid "Merged into :refterm[N47]{#named-choice-n47}: once :refterm[N47]{#named-choice-n47} sets the touching-nucleon diameter $d = \\tfrac32\\bar\\lambda_\\pi$ ($d^2 = 2$ in $D_3$ units), the Vietoris–Rips contact flag complex $d^2 \\le 2$ includes all six edges of every $K_4$ $\\alpha$-tetrahedron and excludes octahedral Delaunay cross-diagonals at $d^2 = 4 > 2$ without an independent cutoff choice."
 msgstr "دُمج في :refterm[N47]{#named-choice-n47}: بمجرّد أن يحدّد :refterm[N47]{#named-choice-n47} قطر النوكليونَين المتلامسَين $d = \\tfrac32\\bar\\lambda_\\pi$ ($d^2 = 2$ بوحدات $D_3$)، يشمل مركَّب رايات التماس لفيتوريس–ريبس $d^2 \\le 2$ جميع الحواف الست لكلّ شبكة $K_4$ لرباعي أوجه $\\alpha$ ويستبعد الأقطار المتقاطعة ثمانية الأوجه لديلوني عند $d^2 = 4 > 2$ دون خيار قطع مستقل."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:60
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
 msgid "Merged into :refterm[N5]{#named-choice-n5}: the neutrino is the first, non-pure rung of the lepton ladder, the framed unknot closure of $\\sigma_0$; its statement and its helicity tie now sit in the N5 row. A restatement, not a derivation."
 msgstr "دُمج في :refterm[N5]{#named-choice-n5}: النيوترينو هو الدرجة الأولى غير الخالصة في سُلَّم اللبتونات، أي انغلاق اللّاعقدة المؤطَّرة للعنصر $\\sigma_0$؛ ويستقرّ نصّه وربطه بالحلزونية الآن في صفّ N5. إعادة صياغة، لا اشتقاق."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:37
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:34
 msgid "Merged into the energy unit: binding energies are expressed in the unit $U = m_e/f$ with $f = q^2(q^2-1)/(q^4+1)$, while $Q_\\beta(n)$ is a comparison value only."
 msgstr "دُمج في وحدة الطاقة: يُعبَّر عن طاقات الترابط بالوحدة $U = m_e/f$ حيث $f = q^2(q^2-1)/(q^4+1)$، في حين أن $Q_\\beta(n)$ قيمة للمقارنة فحسب."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:28
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
 msgid "Merged into the lepton ladder :refterm[N5]{#named-choice-n5}."
 msgstr "دُمج في سُلَّم اللبتونات :refterm[N5]{#named-choice-n5}."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:26
 msgid "Merged into the pure-braid constituent rule :refterm[N26]{#named-choice-n26}: one strand per constituent is the rule, each strand of the Borromean closure being an unknot is its consequence, and the strand weight $T_3 = \\pm\\tfrac12$ (<a0>up</a0> and <a1>down</a1> quarks) is the strand label $W \\boxtimes V$ of the <a2>labelled mass</a2>."
 msgstr "دُمج في قاعدة المكوِّنات بالضفائر الخالصة :refterm[N26]{#named-choice-n26}: خيط واحد لكلّ مكوِّن هو القاعدة، وكون كلّ خيط في الانغلاق البوروميّ لاعقدةً هو نتيجتها، ووزن الخيط $T_3 = \\pm\\tfrac12$ (الكواركان <a0>العلوي</a0> و<a1>السفلي</a1>) هو وسم الخيط $W \\boxtimes V$ في <a2>الكتلة الموسومة</a2>."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:30
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:27
 msgid "Merged into the quark strand label of :refterm[N26]{#named-choice-n26}: the down quark is the second weight of $V$."
 msgstr "دُمج في وسم خيط الكوارك في :refterm[N26]{#named-choice-n26}: الكوارك السفلي هو الوزن الثاني لـ $V$."
 
@@ -2793,11 +2814,11 @@ msgstr "النموذج"
 msgid "Morphism in $\\mathbf{C}$ ($R$-linear)"
 msgstr "تشاكل في $\\mathbf{C}$ (خطي فوق $R$)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
 msgid "Moved to a cited premise (the exclusion principle, listed under cited premises below). Both colour-singlet $W$–$W$ pairs (by :refterm[N34]{#named-choice-n34}) and cup–cap bonded $V$–$V$ nucleon pairs lie in the $-q^{-1}$ channel without it, and mixed $W$–$V$ pairs have dimension $3 \\cdot 2 = 6$ in either channel; what the cited premise supplies is that the full two-strand pair content of a generation is $\\Lambda^2\\mathbf 5$ rather than $\\mathrm{Sym}^2\\mathbf 5$."
 msgstr "نُقل إلى مقدّمة مستشهَد بها (مبدأ الاستبعاد، المدرج تحت المقدّمات المستشهَد بها أدناه). فكلٌّ من أزواج $W$–$W$ ذات الحالة المفردة اللونية (بمقتضى :refterm[N34]{#named-choice-n34}) وأزواج النوكليونات $V$–$V$ المترابطة بالكوب–الغطاء يقع في القناة $-q^{-1}$ من دونها، وللأزواج المختلطة $W$–$V$ البُعد $3 \\cdot 2 = 6$ في أيٍّ من القناتَين؛ وما توفّره المقدّمة المستشهَد بها هو أن كامل محتوى الأزواج ثنائية الخيوط للجيل الواحد هو $\\Lambda^2\\mathbf 5$ لا $\\mathrm{Sym}^2\\mathbf 5$."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:32
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:29
 msgid "Moved to a cited premise (the Ocneanu–Jones :refterm[Markov trace]{#markov-trace} on the :refterm[Temperley–Lieb]{#temperley-lieb-algebra} tower, listed under cited premises below) together with :refterm[N46]{#named-choice-n46}: on the pre-transcription centraliser tower $\\mathrm{TL}_n([2]_q)$, planar loop contraction $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$ under $\\sigma_n = q - e_n$ forces $[2]_q^2 b = 1$, zero level-three Markov defect, and $[2]_q\\,\\tau_{n+1}(x\\,\\sigma_n) = q^2\\tau_n(x)$ ($z = q^3/(q^2+1)$, <a0>Markov trace selection</a0>), whereas on any full finite sector or post-transcription unit algebra $\\mathrm{End}(W_s)$, cyclicity forbids any non-constant diagonal twist and uniquely forces the equal-weight trace $1/\\dim W_s$ (retiring :refterm[N33]{#named-choice-n33} and :refterm[N14]{#named-choice-n14})."
 msgstr "نُقل إلى مقدّمة مستشهَد بها (:refterm[أثر ماركوف]{#markov-trace} لأوسنيانو–جونز على برج :refterm[تمبرلي–ليب]{#temperley-lieb-algebra}، المدرج تحت المقدّمات المستشهَد بها أدناه) مقترناً بـ :refterm[N46]{#named-choice-n46}: فعلى برج الممركِز قبل الانتساخ $\\mathrm{TL}_n([2]_q)$، يفرض تقليص الحلقات المستوية $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$ تحت $\\sigma_n = q - e_n$ العلاقة $[2]_q^2 b = 1$، وانعدام عيب ماركوف من المستوى الثالث، و $[2]_q\\,\\tau_{n+1}(x\\,\\sigma_n) = q^2\\tau_n(x)$ ($z = q^3/(q^2+1)$، <a0>انتقاء أثر ماركوف</a0>)، في حين تمنع الدورية على أيّ قطاع منتهٍ كامل أو جبر وحدة ما بعد الانتساخ $\\mathrm{End}(W_s)$ أيَّ التواء قطري غير ثابت وتفرض بصورة وحيدة الأثر متساوي الأوزان $1/\\dim W_s$ (محيلةً :refterm[N33]{#named-choice-n33} و:refterm[N14]{#named-choice-n14} إلى التقاعد)."
 
@@ -2846,8 +2867,8 @@ msgid "Muon-to-electron ratio through $\\mathrm{Vol}(4_1)$"
 msgstr "نسبة الميون إلى الإلكترون عبر $\\mathrm{Vol}(4_1)$"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:69
-msgid "N18 and N20 (extensivity): N24 (tower term attractive), N44 (bond edge share)."
-msgstr "N18 و N20 (الشمولية التوسّعية): N24 (جاذبية حدّ البرج)، N44 (حصّة حافّة الرابطة)."
+msgid "N18 and N20 (extensivity): N44 (bond edge share); N24 (positive slot-cost sign) is merged into N18."
+msgstr "N18 و N20 (الشمولية التوسّعية): N44 (حصّة حافّة الرابطة)؛ أمّا N24 (الإشارة الموجبة لتكلفة الموضع) فقد دُمج في N18."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:66
 msgid "N26 (constituent rule): N5 (lepton ladder)."
@@ -2858,16 +2879,16 @@ msgid "N26 and N46 together: N37 (matter, a convention) and N45 (sign convention
 msgstr "N26 و N46 معاً: يستند N37 (المادة، اصطلاح) و N45 (اصطلاحات الإشارة، اصطلاح) إلى N26 و N34؛ ويستند N32 (ضديد الجسيم) و N63 (قطع عدّ القوى) و N66 (كيرالية الشبكة) إلى N26 و N34 و N37 (ويستند N66 إلى N5 أيضاً)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:72
-msgid "N43 (spin-orbit normalisation): no dependents. N67 (fat cell complex) is retired as derived given N64."
-msgstr "N43 (تعيير التفاعل المغزلي–المداري): بلا توابع. أمّا N67 (المركَّب الخلوي المكتنز) فمُتقاعد لكونه مُشتقّاً بمعلومية N64."
+msgid "N43 (spin-orbit normalisation): no dependents; N50 (Nilsson orbit–orbit coefficient) is retired as derived from clauses (b) and (d)."
+msgstr "N43 (تعيير التفاعل المغزلي–المداري): بلا توابع؛ أمّا N50 (معامل نيلسون المداري–المداري) فمُتقاعد لكونه مُشتقّاً من البندَين (b) و(d)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:67
-msgid "N46 (fibre growth): N34 (colour volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length) → N50 (Nilsson coefficient)."
-msgstr "N46 (نموّ الليف): N34 (صيغة الحجم اللونية، قراءة)، N12 (الحامل الكهروضعيف)، N28 (تلحيم الإطار المصاحب)، N47 (الطول النووي) → N50 (معامل نيلسون)."
+msgid "N46 (fibre growth): N34 (colour volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length)."
+msgstr "N46 (نموّ الليف): N34 (صيغة الحجم اللونية، قراءة)، N12 (الحامل الكهروضعيف)، N28 (تلحيم الإطار المصاحب)، N47 (الطول النووي)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:70
-msgid "N64 (effective action): N65 (correlation length, a Reading)."
-msgstr "N64 (الفعل الفعّال): N65 (طول الارتباط، قراءة)."
+msgid "N64 (effective action): no dependents; N65 (lattice correlation length) and N67 (fat cell complex) are retired as derived given N64."
+msgstr "N64 (الفعل الفعّال): بلا توابع؛ أمّا N65 (طول الارتباط الشبكي) و N67 (المركَّب الخلوي المكتنز) فمُتقاعدان لكونهما مُشتقَّين بمعلومية N64."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:71
 msgid "N68 (simple fundamental object): no dependents."
@@ -3012,7 +3033,7 @@ msgstr "لاحظ ما لم يحدث بعد: لم يُحسَب أيّ عدد. ف�
 msgid "Now picture each thing as a string stretched out along the direction of time. A particle is a strand; two particles side by side are two strands. When they interact, the strands cross, and where they cross it matters which one passes in front and which behind. Those are two different crossings, and undoing one takes the other. Follow the strands forward and they wind around each other into a braid. Lay out everything that has happened and the result is one enormous braid, and the way its strands twist and intertwine is a record of every process and every interaction so far, before anyone has asked what can be measured. Strands that never touch can be pulled apart; only the crossings carry information. Keeping track of which strand passes in front is what turns a monoidal category into a :refterm[braided monoidal category]{#braided-monoidal-category}, and the crossing itself is called the braiding."
 msgstr "تصوّر الآن كلّ شيء خيطاً ممدوداً على امتداد اتجاه الزمن. فالجسيم خيط، وجسيمان جنباً إلى جنب هما خيطان. وحين يتفاعلان يتقاطع الخيطان، وعند موضع تقاطعهما يهمّ أيّهما يمرّ من الأمام وأيّهما من الخلف؛ فهذان تقاطعان مختلفان، وفكّ أحدهما يستلزم الآخر. تتبّع الخيوط إلى الأمام تجدها تلتفّ بعضها حول بعض لتشكّل ضفيرة. وابسط كلّ ما حدث تكن الحصيلة ضفيرةً هائلةً واحدة، وتكون طريقة انفتال خيوطها وتشابكها سجلاً لكلّ عملية وكلّ تفاعل وقع حتى الآن، قبل أن يسأل أحدٌ عمّا يمكن قياسه. فالخيوط التي لا تتلامس قطّ يمكن فصلها، ولا تحمل المعلومات سوى التقاطعات. إن تتبّع أيّ الخيطين يمرّ من الأمام هو ما يحوّل الفئة الأحادية إلى :refterm[فئة أحادية مضفورة]{#braided-monoidal-category}، ويُسمّى التقاطع نفسه بالتضفير."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
 msgid "Nuclear length and conventions"
 msgstr "الطول النووي والاصطلاحات"
 
@@ -3020,7 +3041,7 @@ msgstr "الطول النووي والاصطلاحات"
 msgid "Nuclear rest masses, all $2{,}548$ measured nuclides, production arm"
 msgstr "كتل السكون النووية، جميع النويدات المقيسة البالغة $2{,}548$، ذراع الإنتاج"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
 msgid "Nuclear shell and bond"
 msgstr "القشرة النووية والرابطة"
 
@@ -3056,7 +3077,7 @@ msgstr "تحليل خارج القسمة الرصدي والتنميط المع�
 msgid "Observation also shows that nature is indifferent to where an observer stands. A collision here plays out by the same rules as a collision on the far side of the galaxy, and turning an apparatus does not change what happens. Distinct observers view the world from distinct vantage points, and yet when their records are compared the accounts fit together. That is not automatic, and this paper takes it as a starting point: there is one common medium shared across all observers through which every process can be seen, from any vantage point, in a way that stays consistent. Consistent has a sharp meaning: it makes no difference whether a process happens first and is observed afterwards, or is observed first and then allowed to proceed; the two accounts agree. Move to another vantage point, then another, and the two moves combine into one; step back, and the original vantage point returns; and across every local view, there is a part that every observer agrees on. Moves that combine and undo like this form a symmetry group, written $G$. The paper calls this shared medium the :refterm[aether]{#aether}. It is not the nineteenth-century medium that light was supposed to wave in, which experiment ruled out: it has no state of rest and does not push anything around. It is what lets many observers watch one world and agree about it. In the mathematics the aether is a single object of a kind called a Hopf algebra: its comultiplication records how two moves combine, its antipode records stepping back, each vantage point looking through it is a coaction, and the part every observer agrees on is its Haar integral. The processes together with their aether make up a :refterm[quantum universe]{#quantum-universe}."
 msgstr "ويُظهر الرصد أيضاً أن الطبيعة لا تعبأ بالموضع الذي يقف فيه الراصد. فالتصادم هنا يجري وفق القواعد ذاتها التي تحكم تصادماً في الطرف القصيّ من المجرّة، وتدوير الجهاز لا يغيّر ما يحدث. ينظر الراصدون المختلفون إلى العالم من زوايا رصد متباينة، ومع ذلك تتوافق رواياتهم حين تُقارَن سجلاتهم. وهذا ليس أمراً تلقائياً، بل تتّخذه هذه الورقة نقطة انطلاق: فثمة وسط مشترك واحد يتقاسمه جميع الراصدين، يمكن عبره رؤية كلّ عملية من أيّ زاوية رصد على نحوٍ يظلّ متسقاً. وللاتساق هنا معنى حادّ: لا فرق بين أن تقع العملية أوّلاً ثم تُرصَد، أو أن تُرصَد أوّلاً ثم يُسمَح لها بالمضيّ؛ فالوصفان يتطابقان. انتقل إلى زاوية رصد أخرى ثم إلى ثالثة تجد الانتقالين يندمجان في انتقال واحد؛ وتراجع خطوةً تعُد زاوية الرصد الأصلية؛ وعبر كلّ منظور موضعي يوجد جزء يتفق عليه كلّ راصد. إن التحويلات التي تندمج وتنعكس على هذا النحو تؤلّف زمرة تناظر يُرمَز إليها بـ $G$. وتسمّي الورقة هذا الوسط المشترك :refterm[الأثير]{#aether}. وليس هو أثير القرن التاسع عشر الذي ظُنّ أن الضوء يتموّج فيه واستبعدته التجربة: فلا حالة سكون له ولا يدفع شيئاً، بل هو ما يتيح لراصدين كثر أن يشهدوا عالماً واحداً ويتفقوا عليه. وفي الرياضيات يتمثّل الأثير في كائن واحد من الضرب المسمّى جبر هوبف: يسجّل جداءه المصاحب كيف يندمج انتقالان، ويسجّل ضديده خطوة التراجع، وتغدو كلّ زاوية رصد تنظر عبره فعلاً مصاحباً، أمّا الجزء الذي يتفق عليه كلّ راصد فهو تكامله لهار. وتؤلّف العمليات مع أثيرها :refterm[الكون الكمومي]{#quantum-universe}."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:124
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:126
 msgid "Ocneanu–Jones ribbon trace. On the rank-two Temperley–Lieb centraliser tower $\\mathrm{TL}_n([2]_q)$ of $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$, the normalised categorical ribbon quantum trace closes the $(n+1)$-st strand by planar loop contraction $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$, which under $\\sigma_n = q - e_n$ forces the Markov stabilisation identity $\\tau_{n+1}(x\\,\\sigma_n) = z\\,\\tau_n(x)$ with $z = q^2/[2]_q = q^3/(q^2+1)$ and invariant link-closure values up to per-strand and per-crossing framing \\cite{jones1987} \\cite{reshetikhin-turaev1990}. Former :refterm[N13]{#named-choice-n13}."
 msgstr "الأثر الشريطي لأوسنيانو–جونز. على برج ممركِز تمبرلي–ليب ذي الرتبة الثانية $\\mathrm{TL}_n([2]_q)$ لفئة التمثيلات $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$، يغلق الأثر الكمومي الشريطي الفئوي المعيَّر الخيطَ رقم $(n+1)$ بتقليص الحلقات المستوية $[2]_q\\,\\tau_{n+1}(x\\,e_n) = \\tau_n(x)$، الذي يفرض تحت $\\sigma_n = q - e_n$ متطابقة تثبيت ماركوف $\\tau_{n+1}(x\\,\\sigma_n) = z\\,\\tau_n(x)$ مع $z = q^2/[2]_q = q^3/(q^2+1)$ وقيم انغلاق وصلات صامدة حتى تأطير كلّ خيط وكلّ تقاطع \\cite{jones1987} \\cite{reshetikhin-turaev1990}. :refterm[N13]{#named-choice-n13} سابقاً."
 
@@ -3084,6 +3105,10 @@ msgstr "ثمة كائن واحد يتكرّر عند أصعب حواف الإط�
 msgid "one trace on the tensor product, at a chosen scale"
 msgstr "أثر واحد على الجداء الموتري، عند مقياس مختار"
 
+#: folio/quantum-observable-universe/introduction/intro-classification.md:20
+msgid "open"
+msgstr "مفتوح"
+
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:78
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:80
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:81
@@ -3097,10 +3122,6 @@ msgstr "أثر واحد على الجداء الموتري، عند مقياس �
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:91
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:94
 msgid "Open"
-msgstr "مفتوح"
-
-#: folio/quantum-observable-universe/introduction/intro-classification.md:20
-msgid "open"
 msgstr "مفتوح"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:82
@@ -3211,6 +3232,10 @@ msgstr "نموّ حدودي لليف، :refterm[N46]{#named-choice-n46}"
 msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
 msgstr "النموّ الحدودي لليف: تنمو رتب الكائنات البسيطة المنتسَخة $\\tau(V_k)$ نموّاً حدودياً على الأكثر في $k$، وبصورة متكافئة يكون لـ $\\tau(A)$ بُعد غيلفاند–كيريلوف منتهٍ (<a0>نموّ الليف</a0>). ولا تثبّت الموضوعات رتبة الليف: إذ تحقّقها دالّات ألياف من كلّ رتبة $n \\ge 2$ \\cite{bichon2003}. وبمعلومية :refterm[N46]{#named-choice-n46} تكون الرتبة اثنتَين ويكون $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>الرتبة الثانية</a1>)؛ ولا يدخل $q$ ولا تدخل النهاية الكلاسيكية، مما يحلّ محلّ <a2>طبيعية رتبة الليف</a2> بوصفه الفرضية المعلَنة. الصيغ المتكافئة المُبرهَنة: مستوى واحد يحقّق $\\mathrm{rank}\\,\\tau(V_k) < 2^k$، أو قيد كيستن (قابلية المواءمة المصاحبة) $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ مع $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$؛ ولا يُشتقّ أيٌّ منهما من الموضوعات وحدها، لأن كلّ رتبة $n \\ge 2$ تقع فعلاً \\cite{bichon2003}. وتبقى هذه الفرضية حدسيةً."
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
+msgid "Positive slot-cost sign $\\lambda > 0$ from non-negative excitation passivity above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), the stretch criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
+msgstr "الإشارة الموجبة لتكلفة الموضع $\\lambda > 0$ من سلبية الإثارة غير السالبة فوق فراغ اللّاعقدة الواحدة لـ $\\sqcup$ (:refterm[N24]{#named-choice-n24} سابقاً)، ومعيار التمدّد للترابط (:refterm[N22]{#named-choice-n22} سابقاً)، وفاعلية الأمانة (:refterm[N25]{#named-choice-n25} سابقاً)"
+
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.md:15
 msgid "Positivity from continuum path measures or $C^*$-algebra theory"
 msgstr "الإيجابية من قياسات مسارات المتّصل أو نظرية جبور $C^*$"
@@ -3227,7 +3252,7 @@ msgstr "وتُكتسَب الإيجابية بالطريقة نفسها. تبد�
 msgid "Positivity test: the trace of the word restricted to each irreducible block labelled by the partitions $(3)$ and $(2,1)$ must be non-negative. This is the confinement condition the framework uses to decide which words are stable."
 msgstr "اختبار الإيجابية: يجب أن يكون أثر الكلمة المقصور على كلّ كتلة غير قابلة للاختزال موسومة بالتجزئتَين $(3)$ و $(2,1)$ غير سالب. وهذا هو شرط الحصر الذي يستعمله الإطار لتحديد أيّ الكلمات مستقرّة."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
 msgid "Power-counting cut: every Lagrangian term has mass dimension at most $D = 4$, with fermion $3/2$, scalar $1$, field strength $2$ and derivative $1$. The braid relations, the Hecke quotient and the Frobenius–Perron dimension (the largest growth eigenvalue) give no strand bound, and connected $h$-order is not monotone in mass dimension, so an $h$-order cut cannot replace it. With :refterm[N34]{#named-choice-n34}, :refterm[N37]{#named-choice-n37}, the matter choice merged into N34 and a single scalar doublet on one weak strand, the cut reproduces the 27 Standard-Model rows with no misses; the only extras are the constant and the $\\mathrm{SU}(2)$ and $\\mathrm U(1)$ $\\theta$ terms (<a0>flat $d \\le 4$ operator exhaustion</a0>). A premise, not derived."
 msgstr "قطع عدّ القوى: لكلّ حدّ لاغرانجي بُعد كتلة يبلغ على الأكثر $D = 4$، مع $3/2$ للفيرميون، و $1$ للسلميّ، و $2$ لشدّة الحقل، و $1$ للمشتقّة. فعلاقات الضفائر وخارج قسمة هيكه وبُعد فروبينيوس–بيرون (أكبر قيمة ذاتية للنموّ) لا تعطي قيداً على عدد الخيوط، كما أن رتبة $h$ المترابطة ليست رتيبة في بُعد الكتلة، فلا يمكن لقطع رتبة $h$ أن يحلّ محلّه. وبالاقتران مع :refterm[N34]{#named-choice-n34} و:refterm[N37]{#named-choice-n37} وخيار المادة المدمج في N34 وثنائية سلمية واحدة على خيط ضعيف واحد، يعيد هذا القطع إنتاج صفوف النموذج المعياري الـ 27 بلا نقص؛ والحدود الإضافية الوحيدة هي الثابت وحدّا $\\mathrm{SU}(2)$ و $\\mathrm U(1)$ من نمط $\\theta$ (<a0>استنفاد المؤثِّرات المسطّحة ذات $d \\le 4$</a0>). مقدّمة، لا نتيجة مُشتقّة."
 
@@ -3263,10 +3288,6 @@ msgstr "precision: 4 }}\\%$)"
 msgid "Preferred explicitly whenever tensor factor position or non-adjacent commutation is proved"
 msgstr "يُفضَّل كتابته صراحةً كلّما بُرهِن على موضع عامل موتري أو تبادل غير متجاور"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
-msgid "Production nuclear arm (selected constants)"
-msgstr "الذراع النووية الإنتاجية (ثوابت مُختارة من مسح منتهٍ)"
-
 #: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.md:22
 msgid "Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization"
 msgstr "القضايا والمبرهنات والحدسيات حول اكتمال النموذج المعياري وتحقيقه"
@@ -3292,8 +3313,8 @@ msgid "Pure FCC stacking $D_3 \\cong Q(A_3)$ among Barlow close-packed sphere pa
 msgstr "التكديس المكعّب متمركز الأوجه الخالص $D_3 \\cong Q(A_3)$ من بين تعبئات كرات بارلو متراصّة التعبئة (:refterm[N48]{#named-choice-n48} سابقاً) وقطع جماعات تماس فيتوريس–ريبس المستبعِد للأقطار ثمانية الأوجه (:refterm[N49]{#named-choice-n49} سابقاً)"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:112
-msgid "Pure two-strand linking ladder $T(2,2g)$ with <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ across its order-three $S_3$ orbit, and shortest zero-linking non-split three-strand pure words $V^3$"
-msgstr "سُلَّم التشابك الخالص ثنائي الخيوط $T(2,2g)$ مع <a0>الميزون</a0> $\\sigma_0^{\\pm 2}$، وخطوات اللبتونات المشحونة $e \\to \\mu \\to \\tau$ المرافقة لـ $V = \\sigma_0\\sigma_1^{-1}$ عبر مدارها ذي الرتبة الثالثة في $S_3$، وأقصر الكلمات الخالصة ثلاثية الخيوط غير المنشطرة ذات التشابك الصفري $V^3$"
+msgid "Pure two-strand linking ladder $T(2,2g)$ with <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ across its order-three $S_3$ orbit with generation cutoff $g \\in \\{1, 2, 3\\}$ from Bring $\\Sigma_4$ sub-saturation and Chebyshev–Adams cabling indecomposability, and shortest zero-linking non-split three-strand pure words $V^3$"
+msgstr "سُلَّم التشابك الخالص ثنائي الخيوط $T(2,2g)$ مع <a0>الميزون</a0> $\\sigma_0^{\\pm 2}$، وخطوات اللبتونات المشحونة $e \\to \\mu \\to \\tau$ المرافقة لـ $V = \\sigma_0\\sigma_1^{-1}$ عبر مدارها ذي الرتبة الثالثة في $S_3$ مع قطع الأجيال $g \\in \\{1, 2, 3\\}$ من شرط ما دون الإشباع على سطح برينغ $\\Sigma_4$ وعدم قابلية تفكيك الكبل لتشيبيشيف–آدامز، وأقصر الكلمات الخالصة ثلاثية الخيوط غير المنشطرة ذات التشابك الصفري $V^3$"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
 msgid "QOU categorical / $[\\mathrm{CommRing}\\ R]$ mechanism & dependencies"
@@ -3336,27 +3357,27 @@ msgstr "مسارات القراءة. لأعداد الجسيمات والنوى�
 msgid "Real numbers built as limits in a field of fractions"
 msgstr "بناء الأعداد الحقيقية بوصفها نهايات في حقل كسور"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
 msgid "Relabelled a fit: the cap $\\tfrac{23}{20}$ on the Lipkin–Nogami to uniform-ladder gap ratio binds at $54$ of $94$ tabulated fillings, yet removing it moves the mean β⁻ error by $0.27$ keV and no compared median. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice."
 msgstr "أُعيد وسمه بوصفه توفيقاً: يلزم السقف $\\tfrac{23}{20}$ لنسبة فجوة ليبكين–نوغامي إلى فجوة السُلَّم المنتظم عند $54$ من أصل $94$ امتلاءً مجدوَلاً، ومع ذلك فإن إزالته تحرّك متوسّط خطأ β⁻ بمقدار $0.27$ keV ولا تحرّك أيّ وسيط مقارَن. ويبقى ثابتاً مُختاراً من مسح منتهٍ في الذراع الإنتاجية، توفيقاً لا اشتقاقاً، مدرجاً هنا ولم يعد يُحصى ضمن الخيارات."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:50
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:48
 msgid "Relabelled a fit: the kaon-to-pion ratio on the $(3,4)$ pair, $\\sqrt{[3]_q[4]_q}$, was selected against the measured value and sits as a Selected row beside the proton constant $12$ (<a0>accuracy dashboard</a0>)."
 msgstr "أُعيد وسمه بوصفه توفيقاً: نسبة الكاون إلى البيون على الزوج $(3,4)$، أي $\\sqrt{[3]_q[4]_q}$، اختيرت من مسح منتهٍ بمقارنتها بالقيمة المقيسة وتستقرّ بوصفها صفّاً في فئة «مُختار من مسح منتهٍ» إلى جانب ثابت البروتون $12$ (<a0>لوحة الدقّة</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:57
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:56
 msgid "Relabelled a fit: the pair-preformation factor $\\tfrac{1}{20}$ for α parents with $N = 126$ enters only the α half-life check. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice."
 msgstr "أُعيد وسمه بوصفه توفيقاً: عامل التشكّل المسبق للزوج $\\tfrac{1}{20}$ للأبوين الباعثَين لجسيمات α عند $N = 126$ لا يدخل إلّا في فحص نصف عمر α. ويبقى ثابتاً مُختاراً من مسح منتهٍ في الذراع الإنتاجية، توفيقاً لا اشتقاقاً، مدرجاً هنا ولم يعد يُحصى ضمن الخيارات."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:55
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:54
 msgid "Relabelled a fit: the reference mass number $A_{\\mathrm{ref}} = 150$ of the Strutinsky-smoothed Lipkin–Nogami table was picked, not derived; from $100$ to $200$ the compared medians move by under $0.3\\,\\%$. It stays a selected constant of the production arm, a fit and not a derivation, listed here and no longer counted as a choice (as for :refterm[N40]{#named-choice-n40})."
 msgstr "أُعيد وسمه بوصفه توفيقاً: العدد الكتلي المرجعي $A_{\\mathrm{ref}} = 150$ لجدول ليبكين–نوغامي المملَّس بطريقة ستروتينسكي انتُقي ولم يُشتقّ؛ ومن $100$ إلى $200$ تتحرّك الوسيطات المقارَنة بأقلّ من $0.3\\,\\%$. ويبقى ثابتاً مُختاراً من مسح منتهٍ في الذراع الإنتاجية، توفيقاً لا اشتقاقاً، مدرجاً هنا ولم يعد يُحصى ضمن الخيارات (شأن :refterm[N40]{#named-choice-n40})."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:57
 msgid "Relabelled a Reading: the four-term <a0>photon</a0> $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ is the identification of which word carries the name. Term-by-term neutrality fixes the photon weights $\\pm q^{\\pm 1}h$, and degree-two exchange neutralisation in the three-strand Hecke algebra reduces to it (absorbs former :refterm[N2]{#named-choice-n2}). Listed here and no longer counted as a choice."
 msgstr "أُعيد وسمه بوصفه قراءةً: <a0>الفوتون</a0> رباعي الحدود $1 + \\varphi_0\\sigma_0 + \\varphi_1\\sigma_1 + \\varphi_{01}\\sigma_0\\sigma_1^{-1}$ هو مطابقة الكلمة التي تحمل هذا الاسم. ويثبّت التعادل حدّاً بحدّ أوزان الفوتون $\\pm q^{\\pm 1}h$، ويختزل إليه التعادل بالتبادل من الدرجة الثانية في جبر هيكه ثلاثي الخيوط (يمتصّ :refterm[N2]{#named-choice-n2} سابقاً). وهو مدرج هنا ولم يعد يُحصى ضمن الخيارات."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:59
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:58
 msgid "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber (<a0>framing spin–orbit shell</a0>) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice."
 msgstr "أُعيد وسمه بوصفه ثابتاً مُختاراً من مسح منتهٍ: تُقرأ فجوتا الازدواج ثنائيتا المستوى $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (للبروتونات) و $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (للنيوترونات) فوق ²⁰⁸Pb عند نقطة الحجرة $(\\omega, C, D) = (400, 26, 10)$. وتقع النقطة $(400, 27, 10)$ في الحجرة نفسها (<a0>قشرة اللفّ المغزلي–المداري المؤطَّرة</a0>) ولا تحرّك أيّ وسيط مقارَن (يتحرّك تشتّت نصف عمر α من $1.003$ إلى $0.991$ dex)، ولذا فإن الاختيار بين الاثنتَين هو ثابت مُختار من مسح منتهٍ في الذراع الإنتاجية، لا اشتقاق، مدرج هنا ولم يعد يُحصى ضمن الخيارات."
 
@@ -3364,7 +3385,7 @@ msgstr "أُعيد وسمه بوصفه ثابتاً مُختاراً من مسح
 msgid "Repeated dashes {code0} denote two independent arguments $A \\times A \\to R$, never the diagonal $x \\mapsto F(x, x)$"
 msgstr "الشرطتان المتكرّرتان {code0} تدلّان على مدخلَين مستقلَّين $A \\times A \\to R$، ولا تدلّان قطّ على القطر $x \\mapsto F(x, x)$"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:49
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:47
 msgid "Replaced by the even lepton ladder $T(2,2g)$ in :refterm[N26]{#named-choice-n26} (former :refterm[N5]{#named-choice-n5}, in place of odd windings $T(2,2g+1)$); nothing current rests on it."
 msgstr "استُبدل بسُلَّم اللبتونات الزوجي $T(2,2g)$ في :refterm[N26]{#named-choice-n26} (:refterm[N5]{#named-choice-n5} سابقاً، بدلاً من اللفّات الفردية $T(2,2g+1)$)؛ ولا يستند إليه أيّ حكم حالي."
 
@@ -3378,19 +3399,19 @@ msgstr "يستند إلى"
 msgid "Result"
 msgstr "النتيجة"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:25
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:22
 msgid "Retired"
 msgstr "مُتقاعد"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:44
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:42
 msgid "Retired as a definition: the <a0>annular particle label</a0> of a word is its universal trace, through which every trace factors uniquely; which words are labelled is :refterm[N26]{#named-choice-n26}."
 msgstr "مُتقاعد بوصفه تعريفاً: <a0>وسم الجسيم الحلقي</a0> لكلمةٍ ما هو أثرها الكلّي، الذي يتحلّل عبره كلّ أثر بصورة وحيدة؛ أمّا أيّ الكلمات تُوسَم فهو :refterm[N26]{#named-choice-n26}."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:42
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:40
 msgid "Retired as a gauge: for every primitive $\\Omega$-th root $\\zeta$ the charge-neutral elements of the Reeb step $\\varphi = \\zeta^n$ are those of weight divisible by $\\Omega$, independent of the choice of primitive root, and taking the positive crossing as forward time is a convention (<a0>braiding orientation</a0>)."
 msgstr "مُتقاعد بوصفه حرية قياس: من أجل كلّ جذر بدائي من المرتبة $\\Omega$ وهو $\\zeta$، تكون العناصر متعادلة الشحنة لخطوة ريب $\\varphi = \\zeta^n$ هي تلك التي يقبل وزنها القسمة على $\\Omega$، استقلالاً عن اختيار الجذر البدائي، واتّخاذ التقاطع الموجب اتجاهاً أمامياً للزمن اصطلاح (<a0>توجيه التضفير</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:45
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:43
 msgid "Retired with :refterm[N13]{#named-choice-n13}: on any finite particle sector algebra $\\mathrm{End}(W_s)$ spanned by elementary units whose diagonal idempotents sum to the identity, traciality kills off-diagonal units, forbids any non-constant diagonal twist, and fixes equal weight $1/\\dim W_s$ on every state, so the per-state <a0>sector mass</a0> difference measuring $m_n - m_p$ between the $udd$ and $uud$ sectors adds no independent normalisation choice."
 msgstr "مُتقاعد مع :refterm[N13]{#named-choice-n13}: على أيّ جبر قطاع جسيمي منتهٍ $\\mathrm{End}(W_s)$ مولَّد بوحدات ابتدائية مجموع عناصرها القطرية متساوية القوى هو المطابقة، تُفني خاصية الأثر الوحداتِ غيرَ القطرية، وتمنع أيّ التواء قطري غير ثابت، وتثبّت وزناً متساوياً قدره $1/\\dim W_s$ على كلّ حالة، فلا يضيف فرق <a0>كتلة القطاع</a0> لكلّ حالة، الذي يقيس $m_n - m_p$ بين القطاعَين $udd$ و $uud$، أيّ خيار تعيير مستقل."
 
@@ -3455,7 +3476,7 @@ msgstr "الفصل بين وسمَي الميزون والإلكترون رغم 
 msgid "Sequential Bring-handle nearest-neighbour skew-Cayley $\\mathrm{SU}(3)$ rotations ($z_{13} = 0$, $\\det U_q^{L,R} = +1$ over $R[i]$) with positive self-adjoint quark eigenvalues force $\\det(M_u M_d) > 0$, selecting $\\bar\\theta_{\\mathrm{tree}} = 0$ (excluding $\\theta = \\pi$) while orthogonal handle phases sustain $J_{\\mathrm{CP}} \\neq 0$ (<a0>nearest-neighbour complex skew-Cayley $\\mathrm{SU}(3)$</a0>, <a1>strong-CP coupling</a1>)"
 msgstr "إن دورانات كايلي المتخالفة لـ $\\mathrm{SU}(3)$ بين الجيران الأقرب المتتابعة على مقابض برينغ ($z_{13} = 0$، $\\det U_q^{L,R} = +1$ فوق $R[i]$) مع قيم ذاتية موجبة ذاتية الترافق للكواركات تفرض $\\det(M_u M_d) > 0$، منتقيةً $\\bar\\theta_{\\mathrm{tree}} = 0$ (ومستبعدةً $\\theta = \\pi$) في حين تحافظ أطوار المقابض المتعامدة على $J_{\\mathrm{CP}} \\neq 0$ (<a0>كايلي المتخالف المركّب للجيران الأقرب في $\\mathrm{SU}(3)$</a0>، <a1>اقتران CP القوي</a1>)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:15
 msgid "Sign and normalisation conventions linking a ribbon or Markov quantity to the Hecke variable: (a) the ribbon-element character torsor $(-1)^{2\\rho^\\vee(\\lambda)}$ relating the Snyder–Tingley sign to the positive-quantum-dimension convention; (b) the Markov-family dictionary $t = -q^3$, $T = -q\\,\\sigma^{-1}$ with $Q = q^2$, under which the trace parameter is $z = -1/(1+Q)$; and (c) the sign of $\\mathrm{Tr}(\\sigma^{-1} a)$ in the Markov trace. A different convention renames quantities without changing the masses or $q_0$, and is counted like :refterm[N37]{#named-choice-n37} only if shown to alter a compared value."
 msgstr "اصطلاحات الإشارة والتعيير التي تربط كمية شريطية أو ماركوفية بمتغيّر هيكه: (a) التورسور الحرفي لعنصر الشريط $(-1)^{2\\rho^\\vee(\\lambda)}$ الذي يربط إشارة سنايدر–تينغلي باصطلاح البُعد الكمومي الموجب؛ و(b) قاموس عائلة ماركوف $t = -q^3$ و $T = -q\\,\\sigma^{-1}$ مع $Q = q^2$، حيث يصبح معامل الأثر $z = -1/(1+Q)$؛ و(c) إشارة $\\mathrm{Tr}(\\sigma^{-1} a)$ في أثر ماركوف. والاصطلاح المختلف يعيد تسمية الكميات دون تغيير الكتل أو $q_0$، ولا يُحصى مثل :refterm[N37]{#named-choice-n37} إلّا إذا تبيّن أنه يغيّر قيمةً مقارَنة."
 
@@ -3570,7 +3591,7 @@ msgstr "أُسّ سويدلر $k_{4C} = 7$ في $M_{4C} = M_Z\\,(q_0^2-1)^{-7} \
 msgid "Tau-to-electron mass ratio"
 msgstr "نسبة كتلة التاو إلى كتلة الإلكترون"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:123
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:125
 msgid "Temperley–Lieb. $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$ is the idempotent completion of the Temperley–Lieb category."
 msgstr "تمبرلي–ليب. $\\mathrm{Rep}\\,U_q(\\mathfrak{sl}_2)$ هي الإتمام المتساوي القوى لفئة تمبرلي–ليب."
 
@@ -3667,10 +3688,6 @@ msgstr "كتلة الإلكترون $m_e$ تثبِّت وحدة الكتلة، �
 msgid "The even part of the exterior algebra, $\\Lambda^{\\mathrm{even}}K^5 = \\Lambda^0 \\oplus \\Lambda^2 \\oplus \\Lambda^4$, has dimension $1 + 10 + 5 = 16$. Hodge duality identifies $\\Lambda^4 K^5 \\cong \\mathbf{\\bar 5}$, so the pieces assemble into one generation of one handedness (<a0>even-strand generation</a0>)."
 msgstr "للجزء الزوجي من الجبر الخارجي، $\\Lambda^{\\mathrm{even}}K^5 = \\Lambda^0 \\oplus \\Lambda^2 \\oplus \\Lambda^4$، البُعد $1 + 10 + 5 = 16$. وتطابق ثنوية هودج $\\Lambda^4 K^5 \\cong \\mathbf{\\bar 5}$، فتتجمّع القطع في جيل واحد ذي يدوية واحدة (<a0>جيل الخيوط الزوجية</a0>)."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:80
-msgid "The factor $4$ in $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (balanced Hecke four-hop generation step)"
-msgstr "العامل $4$ في $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (خطوة الجيل المتوازنة رباعية القفزات في جبر هيكه)"
-
 #: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.md:69
 msgid "The first three steps of the miniature are identities in $\\mathbb{Q}(q)$ and involve no measurement. The figure-eight word $V^2$ gives $(h^4 + 3h^2 + 1)/(h^2+4)$ by the same route. Every value above is obtained by exact rational arithmetic in $\\mathbb{Q}(q)$ specialised at $q_0$."
 msgstr "الخطوات الثلاث الأولى من المثال المصغَّر متطابقات في $\\mathbb{Q}(q)$ ولا تنطوي على أي قياس. وكلمة عقدة الرقم ثمانية $V^2$ تعطي $(h^4 + 3h^2 + 1)/(h^2+4)$ بالمسار نفسه. وكل قيمة أعلاه تُنال بحساب كسري دقيق في $\\mathbb{Q}(q)$ مخصَّصًا عند $q_0$."
@@ -3688,8 +3705,8 @@ msgid "The idea that particles are knots has a history. Helmholtz proved in 1858
 msgstr "لفكرة أن الجسيمات عقدٌ تاريخ. فقد برهن هلمهولتز سنة 1858 أن أنبوب الدوامة في مائع مثالي يتحرك مع الجريان ويحتفظ بشدته \\cite{helmholtz1858}، فتحتفظ حلقة الدوامة المعقودة بنمط عقدتها. وفي سنة 1867 اقترح وليام طومسون، الذي صار لاحقًا اللورد كلفن، أن الذرات حلقات دوامية معقودة ومتشابكة في الأثير، لكل عنصر نمط عقدة \\cite{thomson1867vortexatoms}. وأخذ ماكسويل الفكرة مأخذ الجد ودوّن تكامل غاوس لعدد التشابك بين منحنيين مغلقين \\cite{maxwell1873treatise2}، وجداول العقد لتيت، التي بدأها ليمنح ذرات الدوامات جدولًا دوريًا، أطلقت نظرية العقد بوصفها علمًا قائمًا بذاته \\cite{tait1877knots}. وقد هُجرت ذرة الدوامة نحو سنة 1900 \\cite{kragh2002vortexatom}، لكن الجسيمات المعقودة عادت: بوصفها سوليتونات معقودة في نظرية الحقل في أعمال لودفيغ فادييف وأنتي ج. نييمي (Antti J. Niemi) \\cite{faddeevniemi1997}، وفي نموذج التمثيل الكمومي للعقد $\\mathrm{SU}_q(2)$ لروبرت ج. فينكلشتاين (Robert J. Finkelstein) \\cite{finkelstein2007,finkelstein2008}، وفي نماذج البريونات ذات الشرائط المضفورة ثلاثية الخيوط لساندانس بيلسون-طومسون (Sundance Bilson-Thompson) \\cite{bilson-thompson2005}، ولساندانس بيلسون-طومسون وفوتيني ماركوبولو ولي سمولين \\cite{bilsonthompson2007}، ولساندانس بيلسون-طومسون وجوناثان هاكيت ولويس ه. كاوفمان \\cite{bilson-thompson-hackett-kauffman2009}، وفي نموذج الأشرطة لجويل أفرين (Joel Avrin)، حيث تحدّ العقدةُ البديهية والعقدة ثلاثية الفصوص السطوحَ التي تنمذج الفرميونات الأولية \\cite{avrin-2012}. وتحتفظ هذه الورقة بتوافقيات ذلك النسب — أنماط العقد والضفائر وجبر تقاطعاتها — دون الأثير أو إسنادات البريونات القائمة على التواء الشرائط؛ ويقدّم الفصل الخاص بالعقد والجسيمات عرضًا أوفى (<a0>العقد والجسيمات والحبس</a0>)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:8
-msgid "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word ledger</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, and both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1}, whose permutation image in $S_3$ has order three. What is chosen is that these words are the charged leptons and that the ladder stops at $g = 3$. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958)."
-msgstr "سُلَّم اللبتونات: اللبتون المشحون للجيل $g$ هو الصنف الموجب $T(2,2g)$ من سُلَّم الضفائر الخالصة في :refterm[N26]{#named-choice-n26}، فيكون عدد تشابكه $g$ لكلّ $g \\in \\{1, 2, 3\\}$؛ ولـ<a0>الإلكترون</a0> عند $g = 1$ الكلمة $\\sigma_0\\sigma_1\\sigma_0$ (<a1>دفتر كلمات اللبتونات</a1>؛ يمتصّ الخيارَين السابقَين :refterm[N6]{#named-choice-n6} و:refterm[N7]{#named-choice-n7}). وممّا هو مُبرهَن دون إحالة الخيار إلى التقاعد: أن كلمة الإلكترون مرافقة للتثبيت الموجب $\\sigma_0^2\\sigma_1$ للكلمة $\\sigma_0^2$، وأن رابطَي الأجيال كليهما ينزاحان ويترافقان إلى رأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$ في :refterm[N1]{#named-choice-n1}، الذي لصورته التبديلية في $S_3$ الرتبة الثالثة. وما يُختار هنا هو أن هذه الكلمات هي اللبتونات المشحونة وأن السُلَّم يتوقّف عند $g = 3$. أمّا توجيه السُلَّم، أي الكلمات الموجبة بدلاً من المرآوية مع $q > 1$، فهو بِتّ إشارة $q$ مقابل $q^{-1}$. ويمكن ربطه برصد ثنائي، هو اضمحلال $\\beta$ للنيوترون الحرّ (القناة $n \\to p\\, e\\, \\bar\\nu$ مع الإشارة $m_n > m_p + m_e$)، متى اشتُقّ اتجاه الدالّة التي تنقل فرق الأثر بين النيوترون والبروتون إلى فرق الكتلة. وهذا الاتجاه مفتوح، كما يفترض هذا الربط أن كتلتَي النوكليونَين تعتمدان على الأثر وحده. درجة النيوترينو (:refterm[N8]{#named-choice-n8} سابقاً): <a2>النيوترينو</a2> هو اللّاعقدة ذات التأطير $+1$، أي انغلاق $\\sigma_0 \\in B_2$، و<a3>ضديد النيوترينو</a3> هو $\\sigma_0^{-1}$ بتأطير $-1$؛ فالتأطير، لا نمط العقدة، هو ما يميّز بينهما. ومن بين الكلمات ثنائية الخيوط التي طولها اثنان على الأكثر، هذان هما الانغلاقان وحيدا المركّبة الوحيدان اللذان لهما التواء ذاتي غير صفري، وهما صورتان مرآويتان. وهو ليس ضفيرة خالصة، فلا يعطيه :refterm[N26]{#named-choice-n26}؛ وما يُختار هو أن النيوترينو مثل هذا الانغلاق. أمّا أيّ الانغلاقَين المرآويَّين هو النيوترينو فيرتبط برصد ثنائي إذا قُرئ التأطير $+1$ بوصفه حلزونية سالبة، وهو قاموس إشارات لا يزال معلَّقاً ويعتمد على بِتّ التوجيه أعلاه: فالنيوترينو ذو حلزونية سالبة (Goldhaber, Grodzins and Sunyar, 1958)."
+msgid "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word ledger</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on Bring's genus-$4$ surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state $g = 1$, which shifts fermion genera by $-1$ relative to the $g_{\\mathrm{Seifert}} > 0$ bosonic triple $\\{1,2,3\\}$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the single-stabilised word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, while $T(2,8)$ is occupied in the bosonic sector by the scalar Higgs) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three $S_3$ coset orbit of $V = \\sigma_0\\sigma_1^{-1}$), alongside the genus-$0$ single-component neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958)."
+msgstr "سُلَّم اللبتونات: اللبتون المشحون للجيل $g$ هو الصنف الموجب $T(2,2g)$ من سُلَّم الضفائر الخالصة في :refterm[N26]{#named-choice-n26}، فيكون عدد تشابكه $g$ لكلّ $g \\in \\{1, 2, 3\\}$؛ ولـ<a0>الإلكترون</a0> عند $g = 1$ الكلمة $\\sigma_0\\sigma_1\\sigma_0$ (<a1>دفتر كلمات اللبتونات</a1>؛ يمتصّ الخيارَين السابقَين :refterm[N6]{#named-choice-n6} و:refterm[N7]{#named-choice-n7}). وممّا هو مُبرهَن دون إحالة الخيار إلى التقاعد: أن كلمة الإلكترون مرافقة للتثبيت الموجب $\\sigma_0^2\\sigma_1$ للكلمة $\\sigma_0^2$، وأن رابطَي الأجيال كليهما ينزاحان ويترافقان إلى رأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$ في :refterm[N1]{#named-choice-n1} (الذي لصورته التبديلية في $S_3$ الرتبة الثالثة)، كما أن قطع الأجيال $g \\in \\{1, 2, 3\\}$ مُشتقّ: فعلى سطح برينغ ذي الجنس $4$ المرموز له $\\Sigma_4$، يحصر شرط ما دون الإشباع الصارم $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ جميع درجات المادة الخالصة ثنائية المركّبة (بما فيها الحالة الأرضية غير المنشطرة لهوبف ذات الجنس $0$ عند $g = 1$، التي تزيح أجناس الفيرميونات بمقدار $-1$ نسبةً إلى الثلاثية البوزونية $\\{1,2,3\\}$ ذات $g_{\\mathrm{Seifert}} > 0$) في المجموعة $g \\in \\{1, 2, 3, 4\\}$، وعلى ثلاثة خيوط يكون للكلمة أحادية التثبيت $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ طولُ تقاطعات $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$، حيث ينتقي عدم قابلية تفكيك الكبل لتشيبيشيف–آدامز ($V_9 = V_3 \\circ V_3$ مركّبة عند $g = 4$، في حين يشغل السلميّ هيغز الوصلةَ $T(2,8)$ في القطاع البوزوني) بصورة وحيدة $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$، مطابِقاً مدار المجموعات المرافقة ذا الرتبة الثالثة في $S_3$ لرأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$)، إلى جانب النيوترينو أحادي المركّبة ذي الجنس $0$ وهو $\\sigma_0^{\\pm 1}$ ($g = 0$). وما يبقى مختاراً هو إسناد قاموس الجسيمات لهذه الكلمات إلى اللبتونات وبِتّ التوجيه الموجب مقابل المرآوي. أمّا توجيه السُلَّم، أي الكلمات الموجبة بدلاً من المرآوية مع $q > 1$، فهو بِتّ إشارة $q$ مقابل $q^{-1}$. ويمكن ربطه برصد ثنائي، هو اضمحلال $\\beta$ للنيوترون الحرّ (القناة $n \\to p\\, e\\, \\bar\\nu$ مع الإشارة $m_n > m_p + m_e$)، متى اشتُقّ اتجاه الدالّة التي تنقل فرق الأثر بين النيوترون والبروتون إلى فرق الكتلة. وهذا الاتجاه مفتوح، كما يفترض هذا الربط أن كتلتَي النوكليونَين تعتمدان على الأثر وحده. درجة النيوترينو (:refterm[N8]{#named-choice-n8} سابقاً): <a2>النيوترينو</a2> هو اللّاعقدة ذات التأطير $+1$، أي انغلاق $\\sigma_0 \\in B_2$، و<a3>ضديد النيوترينو</a3> هو $\\sigma_0^{-1}$ بتأطير $-1$؛ فالتأطير، لا نمط العقدة، هو ما يميّز بينهما. ومن بين الكلمات ثنائية الخيوط التي طولها اثنان على الأكثر، هذان هما الانغلاقان وحيدا المركّبة الوحيدان اللذان لهما التواء ذاتي غير صفري، وهما صورتان مرآويتان. وهو ليس ضفيرة خالصة، فلا يعطيه :refterm[N26]{#named-choice-n26}؛ وما يُختار هو أن النيوترينو مثل هذا الانغلاق. أمّا أيّ الانغلاقَين المرآويَّين هو النيوترينو فيرتبط برصد ثنائي إذا قُرئ التأطير $+1$ بوصفه حلزونية سالبة، وهو قاموس إشارات لا يزال معلَّقاً ويعتمد على بِتّ التوجيه أعلاه: فالنيوترينو ذو حلزونية سالبة (Goldhaber, Grodzins and Sunyar, 1958)."
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:107
 msgid "The Markov parameter $z = q^3/(q^2+1)$ (<a0>Markov trace selection</a0>; former :refterm[N13]{#named-choice-n13}), colour weights $w_k = \\tau(P_k)$ (former :refterm[N16]{#named-choice-n16}), Koide quotient $2/3$ (<a1>post-transcription Koide trace</a1>; former :refterm[N14]{#named-choice-n14}), and finite-sector per-state weight $1/\\dim W_s$ (former :refterm[N33]{#named-choice-n33})"
@@ -3711,11 +3728,7 @@ msgstr "يأخذ النموذج ثلاثة مدخلات مقيسة: كتلة ا�
 msgid "The model's operators compared with the Standard Model"
 msgstr "مؤثِّرات النموذج مقارنةً بالنموذج المعياري"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:21
-msgid "The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the <a0>Lipkin–Nogami shared-core conjecture</a0>. It is a rounded literature fit, not a derived value: it agrees to three decimals with the $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ oscillator deformation $\\tau = 0.021948$ that Raychev, Roussev, Lo Iudice and Terziev \\cite{raychev1998} fitted to the Nilsson modified oscillator, whose orbit–orbit coefficient is $D = \\tau$ at first order. It is also one point of an interval: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber (<a1>framing spin–orbit belt scale</a1>), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex. Candidate link, for later tests: the raw-normalised Thomas value $q^{-2}(q_0-1)/4$ of :refterm[N43]{#named-choice-n43} (b) and (d) lies in that chamber; this is a window test, not an identification, and N50 stays counted."
-msgstr "معامل نيلسون لـ $l^2$ وهو $D_N = \\tfrac{11}{500}$ (بوحدات $\\hbar\\omega_0$) لطيف الجسيم المفرد في الذراع الإنتاجية، ضمن <a0>حدسية القلب المشترك لليبكين–نوغامي</a0>. وهو توفيق مقرَّب من الأدبيات وليس قيمةً مُشتقّة: إذ يتّفق حتى ثلاثة أرقام عشرية مع تشوّه الهزّاز في $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ البالغ $\\tau = 0.021948$ الذي وفّقه Raychev و Roussev و Lo Iudice و Terziev \\cite{raychev1998} مع هزّاز نيلسون المعدَّل، الذي يساوي معامل تفاعله المداري–المداري $D = \\tau$ عند المرتبة الأولى. وهو أيضاً نقطة واحدة من مجال: فعند الاقتران المغزلي–المداري $C_K(q_0)$ تقع كلّ قيمة لـ $D$ في المجال التقريبي $(0.02014, 0.02556)$ داخل مخروط الدخيل لماير–ينسن وداخل الحجرة السحرية الخالية من الإيجابيات الكاذبة معاً (<a1>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a1>)، وتُقتطَع تلك الحجرة بالأعداد السحرية السبعة. وعبر هذا المجال تتحرّك الوسيطات المقارَنة بأقلّ من واحد في المئة من قيمها (β⁻ بين $9.57$–$9.71\\,\\%$، و $Q_\\alpha$ بين $18.32$–$18.52\\,\\%$، وطاقة الترابط بلا تغيير حتى أربعة أرقام)؛ ويتحرّك تشتّت أنصاف أعمار α للبواعث الستة من $0.906$ إلى $1.044$ dex. صلة مرشَّحة لاختبارات لاحقة: تقع قيمة توماس ذات التعيير الخام $q^{-2}(q_0-1)/4$ في :refterm[N43]{#named-choice-n43} (b) و(d) داخل تلك الحجرة؛ وهذا اختبار نافذة لا مطابقة، ويبقى N50 محسوباً."
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:16
 msgid "The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring :refterm[N49]{#named-choice-n49}) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring :refterm[N48]{#named-choice-n48}), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice :refterm[N43]{#named-choice-n43}), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (the few-cell interpolation rule across it stays the separate choice :refterm[N44]{#named-choice-n44})."
 msgstr "الطول النووي هو طول كومبتون للبيون: فتباعد أقرب الجيران في الشبكة النووية متراصّة التعبئة هو $d = \\tfrac32\\bar\\lambda_\\pi$ ومدى زوج الخيوط هو $a = \\bar\\lambda_\\pi/2$، حيث يتحدّد $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ بالمعايرة $\\mathrm{Cal}_\\pi$. وكلّ طول نووي آخر هو مضاعف ثابت له، ولا يقرأ الجزء القوي سوى النسبة $a/d = \\tfrac13$ فلا يحمل طولاً مستقلاً، في حين لا تملك أيّ كلمة في برج الكتلة طول كومبتون نووياً. كما أن تثبيت $d$ و $a$ يحدّد مركَّب تماس الكرات المتلامسة (محيلاً :refterm[N49]{#named-choice-n49} إلى التقاعد) على الشبكة المكعّبة متمركزة الأوجه الوحيدة رباعية التلوين متراصّة التعبئة $D_3 \\cong Q(A_3)$ (محيلاً :refterm[N48]{#named-choice-n48} إلى التقاعد)، وجداءَي حجب يوكاوا $\\mu\\bar\\lambda_\\pi = 2$ و $\\mu d = 3$ إلى جانب سُلَّم كومبتون البيوني لحامل اللفّ المغزلي–المداري المؤطَّر لتوماس–ديراك (ويبقى تعييره القطري الخيار المنفصل :refterm[N43]{#named-choice-n43})، ومركَّب وصلات الحواف ثنائي الوجه رباعي الخلايا الذي يستكمل عبره إلصاق الشريط الضربي نصف الملتوي من حواف الأجسام القليلة المفتوحة إلى حواف الحجم الكلّي المغلقة (وتبقى قاعدة الاستكمال عبر الخلايا القليلة الخيار المنفصل :refterm[N44]{#named-choice-n44})."
 
@@ -3767,11 +3780,7 @@ msgstr "الخطوة $V$ نفسها موضوعةً بين نوكليونَين �
 msgid "The shape of the Standard Model comes from five strands. Every particle state in this model is carried by five strands. Split them into a block of three and a block of two. Ask the three-block to differ from its mirror image and the two-block to have a symmetry where order matters. Then $3 + 2$ is the only split that works (<a0>colour strand count</a0>). That gives colour $\\mathrm{SU}(3)$ on three strands, the weak force $\\mathrm{SU}(2)$ on two, and their overall phase. The even-numbered combinations of five strands are exactly $1 + 10 + 5 = 16$ states: one full generation of quarks and leptons, right-handed neutrino included (<a1>one generation</a1>). The hypercharges are then not free. Over the rational numbers, cancelling the gauge anomalies is the Fermat cubic, which forces the observed charges (<a2>Fermat's cubic</a2>). If a generation is a two-strand link drawn on the genus-four surface, there are exactly three generations (<a3>three generations</a3>). And a generation that holds the bottom quark must also hold the top (<a4>top quark</a4>). The counting steps are proved. The colour and weak requirements, the five-strand count and the drawing rule for generations are named inputs."
 msgstr "ينبثق شكل النموذج المعياري من خمسة خيوط. فكلّ حالة جسيم في هذا النموذج محمولة على خمسة خيوط. فلنقسمها إلى كتلة من ثلاثة وكتلة من اثنين، ولنطلب أن تختلف الكتلة الثلاثية عن صورتها المرآتية وأن تتمتّع الكتلة الثنائية بتناظر يهمّ فيه الترتيب. عندئذٍ يكون الانقسام $3 + 2$ هو الوحيد الذي ينجح (<a0>عدّ خيوط اللون</a0>)، فيعطي زمرة اللون $\\mathrm{SU}(3)$ على ثلاثة خيوط، والقوة الضعيفة $\\mathrm{SU}(2)$ على خيطين، وطورهما الإجمالي. أمّا التوافيق زوجية العدد لخمسة خيوط فهي بالضبط $1 + 10 + 5 = 16$ حالة: جيل كامل واحد من الكواركات واللبتونات، بما فيها النيوترينو أيمن اليدوية (<a1>جيل واحد</a1>). وعندها لا تعود الشحنات الفائقة حرّة؛ ففوق الأعداد النسبية يغدو إلغاء شذوذات المعايرة هو تكعيبية فيرما، مما يفرض الشحنات المرصودة (<a2>تكعيبية فيرما</a2>). وإذا كان الجيل رابطاً ثنائي الخيوط مرسوماً على السطح ذي الجنس الرابع، فثمة ثلاثة أجيال بالضبط (<a3>ثلاثة أجيال</a3>). وكلّ جيل يحمل الكوارك القاعي لا بدّ أن يحمل الكوارك القمّي أيضاً (<a4>الكوارك القمّي</a4>). خطوات العدّ هذه مُبرهَنة، أمّا متطلّبا اللون والقوة الضعيفة وعدّ الخيوط الخمسة وقاعدة رسم الأجيال فهي مدخلات مُسمّاة."
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:14
-msgid "The slot cost enters the mass with a plus sign. Extensivity, :refterm[N18]{#named-choice-n18}, fixes the cost of a slot only as $\\lambda$ times the logarithm of the slot product; the energy unit fixes $|\\lambda|$, and this choice is $\\lambda > 0$. This is one sign bit. With it, the tower term of the <a0>colour–fidelity chart</a0> is $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, and its sign is not a further choice: for every real $q > 0$ the weights $w_k$ are positive, $0 < x_k \\le 1$, and $f$ is increasing on $[0,1]$, so $\\mathcal M(W) \\le 0$, the vacuum is the maximum of the tower term, and a word whose chart differs from the vacuum's lies strictly below it. Because this holds at $q$ and at $q^{-1}$ alike, the bit is not the orientation of $q$. The subtraction of $f(1)$ follows from :refterm[N18]{#named-choice-n18} because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. Every other premise of the mass tower is an equation linear in the cost or a condition on the chart, the weights or the unit, so it is unchanged when the sign of the slot cost is reversed, and none of them fixes the sign. The opposite sign flips every binding. The overall sign of $f$, the sign of the vacuum subtraction and the stretch criterion are this same bit (<a1>assumed principles</a1>, items 7 and 9). The sign is tied to a binary observation, the existence of the deuteron: $n + p \\to d + \\gamma$ occurs, which is the channel $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ together with the sign of the binding, $m_d < m_n + m_p$; in the model that is the sign of the tower term on the two-nucleon word, assuming the tower term is the only binding contribution for $n$–$p$."
-msgstr "تدخل تكلفة الموضع في الكتلة بإشارة موجبة. فالشمولية التوسّعية، :refterm[N18]{#named-choice-n18}، لا تثبّت تكلفة الموضع إلّا على صورة $\\lambda$ مضروباً في لوغاريتم جداء الموضع؛ وتثبّت وحدة الطاقة القيمة $|\\lambda|$، ويكون هذا الخيار هو $\\lambda > 0$. وهذا بِتّ إشارة واحد. ومعه يكون حدّ البرج في <a0>خريطة اللون–الأمانة</a0> هو $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$، وليست إشارته خياراً إضافياً: إذ من أجل كلّ قيمة حقيقية $q > 0$ تكون الأوزان $w_k$ موجبة، و $0 < x_k \\le 1$، وتكون $f$ متزايدة على $[0,1]$، فيكون $\\mathcal M(W) \\le 0$، ويكون الفراغ هو القيمة العظمى لحدّ البرج، وتقع كلّ كلمة تختلف خريطتها عن خريطة الفراغ تحته بصرامة. ولأن هذا يصحّ عند $q$ وعند $q^{-1}$ على حدٍّ سواء، فإن هذا البِتّ ليس توجيه $q$. وينتج طرح $f(1)$ من :refterm[N18]{#named-choice-n18} لأن اللّاعقدة هي عنصر الوحدة للعملية $\\sqcup$، ولا تنقل أيّ إعادة تدريج موجبة لوحدة الطاقة إحدى الإشارتَين إلى الأخرى. وكلّ مقدّمة أخرى من مقدّمات برج الكتلة هي معادلة خطّية في التكلفة أو شرط على الخريطة أو الأوزان أو الوحدة، فلا تتغيّر عند عكس إشارة تكلفة الموضع، ولا تثبّت أيٌّ منها الإشارة. والإشارة المعاكسة تقلب كلّ طاقة ترابط. فالإشارة الكلّية للدالّة $f$، وإشارة طرح الفراغ، ومعيار التمدّد هي جميعاً هذا البِتّ نفسه (<a1>المبادئ المفترَضة</a1>، البندان 7 و 9). وترتبط هذه الإشارة برصد ثنائي هو وجود الديوترون: إذ يقع التفاعل $n + p \\to d + \\gamma$، وهو القناة $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ مع إشارة الترابط $m_d < m_n + m_p$؛ وفي النموذج تلك هي إشارة حدّ البرج على كلمة النوكليونَين، بافتراض أن حدّ البرج هو الإسهام الوحيد في الترابط للزوج $n$–$p$."
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:19
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
 msgid "The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\\mathbb R$ at $q > 1$, because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged."
 msgstr "صنف مقدّمات التعيير القطري للتفاعل المغزلي–المداري الذي يحدّد معامل نموذج القشرة الفعّال لـ $l\\cdot s$ المرموز له $\\kappa$: (b) التعيير القطري الخام $q^{-2}(q-1)$ مقابل الحركي $q-1$؛ و(c) سُلَّم الطول القطري المشترك بين حدّ ريب والبئر المركزية؛ و(d) اختزال توماس القطري $D = -(q-1)/4$. أمّا الرفع السبينوري الذاتي ثلاثي الأبعاد لزمرة $\\mathrm{SU}_q(2)$ على ريب (البند (a)) فمثبَّت دون مضاعف حرّ: إذ إن اشتراط انعدام الانجراف الكيرالي الأفقي–الرأسي خارج القطر عند وزن أفقي واحدي يحدّد بصورة وحيدة الاقترانَين الرأسيَّين $\\beta_+ = -2q^2$ و $\\beta_- = 2q^{-2}$، اللذين تتفكّك كثيرة حدودهما المميِّزة المضاعَفة لليفي-تشيفيتا في النهاية $q \\to 1$ على الصورة $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ بفصل فروع قدره $4(n+1)$. وعبر العدد الكتلي، لا يوفّق أيّ عامل نصفي ثابت مفرد بين انشطار ${}^5\\mathrm{He}$ الخفيف للموجة $p$ وفجوتَي القشرة ثنائيتَي النيوترون الثقيلتَين عند $N = 50, 82$، لذا فإن تراكباً قطرياً معتمداً على $A$ أو $l$ عبر البنود (b)–(d) يحمل الحرّية المتبقية. وفي اختزال ديراك يكافئ العامل $1/2$ بين المقدّمة و $\\kappa = q - 1$ انشطار لورنتز للبئر (التوازن $V_S = -V_V$ مقابل قناة واحدة؛ Ginocchio، nucl-th/9710019)؛ ولا يملك مؤثِّر المدونة حدّاً من النمط المتّجهي ولا يثبّت ذلك الانشطار. وتختلف القراءتان الخام والحركية في البند (b) بالعامل $q^{-2}$ لا بالعامل $2$ أبداً، ولا يحمل رفع ريب الثابت مصدراً لـ $l\\cdot s$، ولذا فإن البند (c) جوهري الحِمْل. ومن المرشَّحات المُسمّاة للوزن المقدار $1/[2]_q = q^{-2} z_2$، وهو عامل الدوران المؤطَّر الأعمى عن الالتواء على ثنائية اللفّ المغزلي (أدنى بـ $0.54\\,\\%$ من $1/2$ عند $q_0$)؛ غير أن مطابقته مع وزن $l\\cdot s$ مدحوضة ما وراء المرتبة الرائدة: فالفرضية المشروطة لا تقبل تحقّقاً فوق $\\mathbb R$ عند $q > 1$، لأن شكل $l\\cdot s$ للمونودرومي هو $[2l+1]/(2l+1)$ ولا يوفّقه أيّ وزن مستقل عن $l$، والمونودرومي على $V_l \\otimes V_{1/2}$ هي بالضبط $q^{4\\,L\\cdot S}$، عديمة الأثر ومن دون عامل $1/[2]$ (البند (e)، انشطار قناة لورنتز للبئر، المتّجهي الخالص مقابل المتوازن، هو العامل $2$؛ ولا تملك المدونة حاملاً للقناة المتّجهية، مع استبعاد طور التأطير لأن طور القياس متساوي الطيف والإزاحة الثابتة تترك $l\\cdot s$ دون تغيير، ويبقى معدّل الالتواء المعتمد على نصف القطر قراءةً مفتوحة). والصفوف التي تستعمل بديل الطرف الخفيف هي في وضع مشروط عليه؛ ولا تتغيّر $q_0$."
 
@@ -3794,10 +3803,6 @@ msgstr "فضاء الحالات الذي يعيش عليه هذا كلّه لي�
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:13
 msgid "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures how strongly light couples to charge, and its inverse is close to $137$. Adding loop corrections on the genus-four surface gives $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ after two loops, against the measured ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: within ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ parts per billion. A companion equation gives the electroweak scale to ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ parts per billion. Both are conditional: they rest on named premises whose proofs are still open."
 msgstr "شدّة الكهرومغناطيسية. يقيس ثابت البنية الدقيقة $\\alpha$ مدى قوّة اقتران الضوء بالشحنة، ومقلوبه قريب من $137$. ويعطي جمع التصحيحات الحلقية على السطح ذي الجنس الرابع القيمة $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ بعد حلقتين، مقابل القيمة المقيسة ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: أي في حدود ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ جزء في المليار. وتعطي معادلة مرافقة السُلّم الكهروضعيف بدقة ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ جزء في المليار. وكلتاهما مشروطة: إذ تستندان إلى مقدّمات مُسمّاة لا تزال براهينها مفتوحة."
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
-msgid "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
-msgstr "معيار التمدّد للترابط (:refterm[N22]{#named-choice-n22} سابقاً) وفاعلية الأمانة (:refterm[N25]{#named-choice-n25} سابقاً)"
 
 #: folio/quantum-observable-universe/introduction/intro-substrate-parameter.md:1
 msgid "The structure does not come alone; it comes as a family. The everyday operations of calculus have a deformation: the full derivative and its projection onto the internal time-flow combine into a one-parameter family of first-order operators on the non-commutative de Rham complex $\\Omega^\\bullet(A)$ of the aether object $A$,"
@@ -3855,97 +3860,97 @@ msgstr "تُقبَل ثلاثة أعداد مقيسة، وثلاثة فقط. و�
 msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</a0>, :refterm[N34]{#named-choice-n34}) giving $N_c^2 - 1 = 8$ channels; $T(2,9)$ gluon carrier, positivity of the :refterm[Frobenius pairing]{#frobenius-pairing} <a1>confinement SDP</a1>, and <a2>two-loop QCD upward compression</a2>"
 msgstr "المقاس الجزئي للّون ثلاثي الخيوط $W \\subset K^5$ (<a0>عدّ خيوط اللون</a0>، :refterm[N34]{#named-choice-n34}) الذي يعطي $N_c^2 - 1 = 8$ قنوات؛ وحامل الغلوون $T(2,9)$، وإيجابية :refterm[اقتران فروبينيوس]{#frobenius-pairing} في <a1>البرنامج شبه المحدَّد للحصر</a1>، و<a2>الانضغاط الصاعد ثنائي الحلقة لـ QCD</a2>"
 
-#: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:11
+#: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:1
 msgctxt "title"
 msgid "A worked miniature: the Solomon link from braid word to measurement"
 msgstr "مثال مصغّر محلول: رابط سليمان من كلمة الضفيرة إلى القياس"
 
-#: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:11
+#: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:1
 msgctxt "title"
 msgid "Accuracy dashboard"
 msgstr "لوحة الدقة"
 
-#: folio/quantum-observable-universe/introduction/intro-classification.ts:9
+#: folio/quantum-observable-universe/introduction/intro-classification.ts:1
 msgctxt "title"
 msgid "Classification"
 msgstr "التصنيف"
 
-#: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:15
+#: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:1
 msgctxt "title"
 msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
 msgstr "حالة اشتقاق الطريقة الثمانية وبنية مضاعفات الجيل الأول"
 
-#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts:8
+#: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts:1
 msgctxt "title"
 msgid "From structure to numbers"
 msgstr "من البنية إلى الأعداد"
 
-#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:15
+#: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:1
 msgctxt "title"
 msgid "From two photons to nucleons and nuclei"
 msgstr "من فوتونَين إلى النوكليونات والأنوية"
 
-#: folio/quantum-observable-universe/introduction/introduction.ts:37
+#: folio/quantum-observable-universe/introduction/introduction.ts:1
 msgctxt "title"
 msgid "Introduction"
 msgstr "مقدمة"
 
-#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts:5
+#: folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts:1
 msgctxt "title"
 msgid "Mathematics and measurement"
 msgstr "الرياضيات والقياس"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.ts:8
+#: folio/quantum-observable-universe/introduction/intro-named-choices.ts:1
 msgctxt "title"
 msgid "Named choices"
 msgstr "الخيارات المُسمّاة"
 
-#: folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts:5
+#: folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts:1
 msgctxt "title"
 msgid "Observation as a cut"
 msgstr "الرصد بوصفه قطعاً"
 
-#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts:5
+#: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts:1
 msgctxt "title"
 msgid "Physics notation and partially applied slot operators"
 msgstr "الترميز الفيزيائي ومؤثرات المواضع المطبَّقة جزئياً"
 
-#: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts:5
+#: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts:1
 msgctxt "title"
 msgid "Pre-transcription functor-boundary spine"
 msgstr "العمود الفقري لحدود الدالّات قبل الانتساخ"
 
-#: folio/quantum-observable-universe/introduction/intro-math-highlights.ts:5
+#: folio/quantum-observable-universe/introduction/intro-math-highlights.ts:1
 msgctxt "title"
 msgid "Results for mathematicians"
 msgstr "نتائج للرياضيّين"
 
-#: folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts:5
+#: folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts:1
 msgctxt "title"
 msgid "Six-stage functor-boundary architecture"
 msgstr "معمارية حدود الدالّات سداسية المراحل"
 
-#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts:5
+#: folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts:1
 msgctxt "title"
 msgid "State space and knots"
 msgstr "فضاء الحالات والعقد"
 
-#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:12
+#: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:1
 msgctxt "title"
 msgid "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)"
 msgstr "حالة الاشتقاق حدّاً فحدّاً للاغرانجي النموذج المعياري ذي الـ 27 حدّاً ووسطائه الـ 26 (بما فيها النيوترينوات ذات الكتلة)"
 
-#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts:5
+#: folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts:1
 msgctxt "title"
 msgid "The aether parameter"
 msgstr "وسيط الأثير"
 
-#: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts:5
+#: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts:1
 msgctxt "title"
 msgid "The model's operators compared with the Standard Model"
 msgstr "مؤثِّرات النموذج مقارنةً بالنموذج المعياري"
 
-#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts:5
+#: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts:1
 msgctxt "title"
 msgid "Working over a ring, not the real numbers"
 msgstr "العمل فوق حلقة، لا فوق الأعداد الحقيقية"
@@ -4014,7 +4019,7 @@ msgstr "تحت النموّ الحدودي تكون الرتبة اثنتَين�
 msgid "Unitarity forces rank-$2$ fundamental fibre $\\tau(V)$ (<a0>rank-two fibre theorem</a0>), fixing $\\dim\\mathfrak{su}(2) = 3$; weak torus-link carriers $\\{T(2,4), T(2,6)\\}$ (:refterm[N15]{#named-choice-n15}, <a1>electroweak triplet</a1>, <a2>Weinberg RG locks</a2>)"
 msgstr "تفرض الوحدوية ليفاً أساسياً من الرتبة-$2$ هو $\\tau(V)$ (<a0>مبرهنة الليف ثنائي الرتبة</a0>)، مما يثبّت $\\dim\\mathfrak{su}(2) = 3$؛ وحاملا الروابط الطورية الضعيفة $\\{T(2,4), T(2,6)\\}$ (:refterm[N15]{#named-choice-n15}، <a1>الثلاثية الكهروضعيفة</a1>، <a2>أقفال جريان مجموعة إعادة التطبيع لفاينبرغ</a2>)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:125
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:127
 msgid "Unitary duality. The unitary fibre functors are those of \\cite{bichon-derijdt-vaes2006}; their bound $n \\le \\lvert q + q^{-1}\\rvert$ depends on the value of $q$ and is not used. Rank two is carried by :refterm[N46]{#named-choice-n46}, and unitarity at rank two is proved without this premise (<a0>rank two</a0>, item 2)."
 msgstr "الثنوية الواحدية. دالّات الألياف الواحدية هي الواردة في \\cite{bichon-derijdt-vaes2006}؛ وقيدها $n \\le \\lvert q + q^{-1}\\rvert$ يعتمد على قيمة $q$ ولا يُستعمَل هنا. أمّا الرتبة الثانية فيحملها :refterm[N46]{#named-choice-n46}، وتُبرهَن الواحدية عند الرتبة الثانية دون هذه المقدّمة (<a0>الرتبة الثانية</a0>، البند 2)."
 
@@ -4062,7 +4067,7 @@ msgstr "تساوي اللون شبيه المتجهي :refterm[مشروط]{#esti
 msgid "Vectorlike QCD parity ($g_{3,R}^d = g_{3,L}$); $\\Gamma_{\\mathfrak{p}} = 0$ (vs $\\tau_{\\mathfrak{p}} > 10^{34}\\;\\mathrm{yr}$)"
 msgstr "زوجية QCD شبيهة المتجهية ($g_{3,R}^d = g_{3,L}$)؛ و $\\Gamma_{\\mathfrak{p}} = 0$ (مقابل $\\tau_{\\mathfrak{p}} > 10^{34}\\;\\mathrm{yr}$)"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:18
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:17
 msgid "Vertex completeness"
 msgstr "اكتمال الرؤوس"
 
@@ -4153,6 +4158,10 @@ msgstr "الالتواء: عدد التقاطعات العلوية ناقص عد
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:92
 msgid "Yukawa vertex word: the chirality sandwich $\\Pi_L(\\sigma_0)\\,\\sigma_1^{8}\\,\\Pi_R(\\sigma_0)$, with the Higgs word $T(2,8)$ between the left and right line projectors"
 msgstr "كلمة رأس يوكاوا: الشطيرة الكيرالية $\\Pi_L(\\sigma_0)\\,\\sigma_1^{8}\\,\\Pi_R(\\sigma_0)$، مع كلمة هيغز $T(2,8)$ بين مسقطَي الخطّ الأيسر والأيمن"
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:119
+msgid "Zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ inside the seven-magic-number chamber across $41/37 \\le q \\le 111/100$ (<a0>framing spin–orbit belt scale</a0>; former :refterm[N50]{#named-choice-n50})"
+msgstr "معامل توماس المداري–المداري المعيَّر خاماً والخالي من الوسطاء $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ داخل حجرة الأعداد السحرية السبعة عبر $41/37 \\le q \\le 111/100$ (<a0>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a0>؛ :refterm[N50]{#named-choice-n50} سابقاً)"
 
 #~ msgid "1. A braid word. Take two strands and cross them twice in the same direction: the word $\\beta = \\sigma_1\\sigma_1 = \\sigma_1^2$ in the braid group $B_2$. Joining the top of each strand to its own bottom (the Markov closure) gives two loops that are linked once, the positive Hopf link."
 #~ msgstr "1. كلمة ضفيرة. خذ خيطَين وقاطعهما مرّتَين في الاتجاه نفسه: الكلمة $\\beta = \\sigma_1\\sigma_1 = \\sigma_1^2$ في زمرة الضفائر $B_2$. ويعطي وصل أعلى كلّ خيط بأسفله (إغلاق ماركوف) عروتَين متشابكتَين مرّةً واحدة، هما رابط هوبف الموجب."
@@ -5311,3 +5320,60 @@ msgstr "كلمة رأس يوكاوا: الشطيرة الكيرالية $\\Pi_L(
 
 #~ msgid "{code0}: the seesaw block $[[0, m_D], [m_D, M_R]]$ (§1), the tri-bimaximal $A_4 \\subset \\mathrm{Aut}(\\Sigma_4)$ projector algebra (§2), and the Gauss pair $z$ with $t_2$ of $U_{\\mathrm{PMNS}} = U_e^\\dagger U_{\\mathrm{TBM}}$ (§3)"
 #~ msgstr "{code0}: كتلة الأرجوحة $[[0, m_D], [m_D, M_R]]$ (§1)، وجبر مساقط المزج الثلاثي-الثنائي $A_4 \\subset \\mathrm{Aut}(\\Sigma_4)$ (§2)، وزوج غاوس $z$ مع $t_2$ في $U_{\\mathrm{PMNS}} = U_e^\\dagger U_{\\mathrm{TBM}}$ (§3)"
+
+#~ msgid ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}"
+#~ msgstr ":refterm[N18]{#named-choice-n18}، :refterm[N20]{#named-choice-n20}، :refterm[N24]{#named-choice-n24}"
+
+#~ msgid ":refterm[N50]{#named-choice-n50}"
+#~ msgstr ":refterm[N50]{#named-choice-n50}"
+
+#~ msgid "A Reading, not a derivation: the correlation length is read from the substrate parameter as $q_0 = e^{a/\\xi}$, so $\\xi/a = 1/\\ln q_0 \\approx 9.584$ and the leading lattice artefact is $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. The same number is the row-34 pressure: the lattice Laplacian symbol $2 - z - z^{-1}$ at $z = q$ is $-(q-1)^2/q = -\\lvert Q\\rvert$, the Laplacian at imaginary momentum $k = -i\\lambda/a$, and $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ differs from $(a/\\xi)^2$ by the factor $1 + \\lambda^2/12$."
+#~ msgstr "قراءة لا اشتقاق: يُقرأ طول الارتباط من معامل الركيزة وفق $q_0 = e^{a/\\xi}$، فيكون $\\xi/a = 1/\\ln q_0 \\approx 9.584$ ويكون الأثر الشبكي الرائد $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. والعدد نفسه هو ضغط الصفّ 34: فرمز لابلاسيان الشبكة $2 - z - z^{-1}$ عند $z = q$ يساوي $-(q-1)^2/q = -\\lvert Q\\rvert$، أي اللابلاسيان عند الزخم التخيّلي $k = -i\\lambda/a$، ويختلف $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ عن $(a/\\xi)^2$ بالعامل $1 + \\lambda^2/12$."
+
+#~ msgid "Dependencies and independent choices. The open questions form a hierarchy, and the top level is seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent, resting only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fibre growth), :refterm[N18]{#named-choice-n18} with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin-orbit normalisation), :refterm[N64]{#named-choice-n64} (long-wavelength effective action) and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 12 of the 19 are dependents: each rests, through the last column of the table, on one or more of the seven, and is listed under them below rather than as a separate open choice. The seven are an upper bound on the independent choices, not a count of them: a root may still be derivable, and a dependent is stated in terms of its roots, not derived from them."
+#~ msgstr "التبعيات والخيارات المستقلة. تؤلّف المسائل المفتوحة هرماً، ويضمّ مستواه الأعلى سبعة خيارات: :refterm[N26]{#named-choice-n26} (خيط واحد لكلّ مكوِّن، لا يستند إلّا إلى مطابقة الفوتون :refterm[N1]{#named-choice-n1})، و:refterm[N46]{#named-choice-n46} (نموّ الليف)، و:refterm[N18]{#named-choice-n18} مع :refterm[N20]{#named-choice-n20} (شمولية برج الكتلة)، و:refterm[N43]{#named-choice-n43} (تعيير التفاعل المغزلي–المداري)، و:refterm[N64]{#named-choice-n64} (الفعل الفعّال طويل الموجة)، و:refterm[N68]{#named-choice-n68} (كائن أساسي بسيط). أمّا الاثنا عشر الأخرى (12 من أصل 19) فتابعة: إذ يستند كلٌّ منها، عبر العمود الأخير من الجدول، إلى واحد أو أكثر من هذه السبعة، ويُدرَج تحتها أدناه بدلاً من إدراجه خياراً مفتوحاً منفصلاً. وهذه السبعة حدٌّ أعلى لعدد الخيارات المستقلة وليست عدّاً لها: فقد يظلّ الجذر قابلاً للاشتقاق، والتابع مصوغ بدلالة جذوره لا مُشتقّ منها."
+
+#~ msgid "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24}, and former :refterm[N25]{#named-choice-n25} (<a0>colour–fidelity chart</a0>)."
+#~ msgstr "مُشتقّ: ينتج معيار التمدّد من :refterm[N18]{#named-choice-n18} و:refterm[N24]{#named-choice-n24} والخيار السابق :refterm[N25]{#named-choice-n25} (<a0>خريطة اللون–الأمانة</a0>)."
+
+#~ msgid "Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are 19 active choices, numbered N1 to N68, and not counting the conventions N37 and N45 (N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 and N54 are retired: merged into another row, derived, or relabelled a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven at the top level; the other 12 are dependents of those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of."
+#~ msgstr "كلّ خيار مُسمّى أدناه مُعتمَد لا مُشتقّ؛ ويرد نصّه الكامل في الكتلة الموصولة، وكلّ كتلة تستعمله تحيل إلى هنا. وهناك 19 خياراً نشطاً، مرقَّمة من N1 إلى N68، دون احتساب الاصطلاحَين N37 و N45 (أمّا N2 و N3 و N4 و N6 و N7 و N8 و N9 و N10 و N11 و N14 و N15 و N16 و N17 و N19 و N21 و N22 و N23 و N25 و N27 و N29 و N30 و N31 و N33 و N35 و N38 و N39 و N40 و N41 و N42 و N1 و N67 و N48 و N49 و N51 و N52 و N53 و N54 فمُتقاعدة: إمّا دُمجت في صفّ آخر، أو اشتُقّت، أو أُعيد وسمها بوصفها توفيقاً؛ وأمّا N13 و N36 فمقدّمتان مستشهَد بهما). وتؤلّف المسائل المفتوحة هرماً يضمّ سبعاً في المستوى الأعلى؛ وتتبع الاثنتا عشرة الأخرى (12) لتلك السبع (انظر «التبعيات والخيارات المستقلة» أدناه). أمّا المعايرات الثلاث، التي تثبّت السُلَّم و $q_0$ من القياس، فهي فئة منفصلة ولا تُحصى ضمنها. وقد جُمعت الصفوف بحسب ما تثبّته، بترتيب يستند فيه كلّ خيار إلى مجموعته أو إلى مجموعة سابقة لها فحسب؛ ويسمّي العمود الأخير الخيارات التي يُصاغ بدلالتها."
+
+#~ msgid "Electron-vertex tower-stability criterion C2 ($g = 2$ stable); the number after the flavour and Higgs rows is reserved for it if it is adopted as a counted choice"
+#~ msgstr "معيار استقرار البرج لرأس الإلكترون C2 (استقرار $g = 2$)؛ وقد حُجز له الرقم التالي لصفوف النكهة وهيغز إذا اعتُمد خياراً محسوباً"
+
+#~ msgid "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$)."
+#~ msgstr "الشمولية التوسّعية (:refterm[N18]{#named-choice-n18}): التكلفة جمعية على الأجزاء المستقلة. فعلى الوصلة، الأجزاء هي قطع تفكيكها القانوني (المركّبات المنشطرة، ثمّ القطع الأوّلية)، فتكون الكتلة جمعية تحت $\\#$ و $\\sqcup$؛ وعلى الموضع هي مستوياته، وتكون تكلفة مجموعة من المستويات دالّةً واحدة في عاملها المشترك (يمتصّ :refterm[N17]{#named-choice-n17} سابقاً). وعلى قطع الوصلة، بمعلومية الصمود، تكافئ الشمولية التوسّعية المحليةَ العنقودية، في حين لا تعطي قيود النموّ في عدد القطع خاصية الجمعية. أمّا على القطع الملصَقة على طول كبل من أيّ لون أحادي الصفّ أو أحادي العمود، فيتفرّع أثر ماركوف إلى جداء عبر مُماثِل الكبل وتكون جمعية لوغاريتم الأثر المعيَّر مبرهنةً؛ وما يختاره :refterm[N18]{#named-choice-n18} هو الشمولية التوسّعية على القطع الملصَقة عبر كبل مختلط الشكل، حيث يخفق القطع السلميّ، وعلى مستويات الموضع. وتثبّت المقدّمة نفسها سُلَّم الأثر الكهروضعيف (:refterm[N15]{#named-choice-n15} سابقاً): فالأثر جمعي على المجاميع المباشرة للتمثيلات، أي خطّي على حلقة غروتنديك، ومن بين المتوسطات القويّة لوزنَي الثنائية $\\{q, q^{-1}\\}$ ينفرد المتوسط الحسابي $[2]_q/2$ وحده بهذه الخاصية (أمّا الضربية على $V \\otimes V$ فتصحّ لكلّ متوسط قويّ ولا تنتقي واحداً منها). الكلّية (:refterm[N20]{#named-choice-n20}): صيغة الكتلة معرَّفة عند كلّ فاعلية $x \\ge 0$ وكلّ $q > 1$ (وفي صيغة حلقة الأساس، التقارب $t$-آدي لمتسلسلة الموضع عند كلّ فاعلية في $\\mathbb Z[q, q^{-1}]$)."
+
+#~ msgid "N18 and N20 (extensivity): N24 (tower term attractive), N44 (bond edge share)."
+#~ msgstr "N18 و N20 (الشمولية التوسّعية): N24 (جاذبية حدّ البرج)، N44 (حصّة حافّة الرابطة)."
+
+#~ msgid "N43 (spin-orbit normalisation): no dependents. N67 (fat cell complex) is retired as derived given N64."
+#~ msgstr "N43 (تعيير التفاعل المغزلي–المداري): بلا توابع. أمّا N67 (المركَّب الخلوي المكتنز) فمُتقاعد لكونه مُشتقّاً بمعلومية N64."
+
+#~ msgid "N46 (fibre growth): N34 (colour volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length) → N50 (Nilsson coefficient)."
+#~ msgstr "N46 (نموّ الليف): N34 (صيغة الحجم اللونية، قراءة)، N12 (الحامل الكهروضعيف)، N28 (تلحيم الإطار المصاحب)، N47 (الطول النووي) → N50 (معامل نيلسون)."
+
+#~ msgid "N64 (effective action): N65 (correlation length, a Reading)."
+#~ msgstr "N64 (الفعل الفعّال): N65 (طول الارتباط، قراءة)."
+
+#~ msgid "Production nuclear arm (selected constants)"
+#~ msgstr "الذراع النووية الإنتاجية (ثوابت مُختارة من مسح منتهٍ)"
+
+#~ msgid "Pure two-strand linking ladder $T(2,2g)$ with <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ across its order-three $S_3$ orbit, and shortest zero-linking non-split three-strand pure words $V^3$"
+#~ msgstr "سُلَّم التشابك الخالص ثنائي الخيوط $T(2,2g)$ مع <a0>الميزون</a0> $\\sigma_0^{\\pm 2}$، وخطوات اللبتونات المشحونة $e \\to \\mu \\to \\tau$ المرافقة لـ $V = \\sigma_0\\sigma_1^{-1}$ عبر مدارها ذي الرتبة الثالثة في $S_3$، وأقصر الكلمات الخالصة ثلاثية الخيوط غير المنشطرة ذات التشابك الصفري $V^3$"
+
+#~ msgid "The factor $4$ in $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (balanced Hecke four-hop generation step)"
+#~ msgstr "العامل $4$ في $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (خطوة الجيل المتوازنة رباعية القفزات في جبر هيكه)"
+
+#~ msgid "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word ledger</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, and both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1}, whose permutation image in $S_3$ has order three. What is chosen is that these words are the charged leptons and that the ladder stops at $g = 3$. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958)."
+#~ msgstr "سُلَّم اللبتونات: اللبتون المشحون للجيل $g$ هو الصنف الموجب $T(2,2g)$ من سُلَّم الضفائر الخالصة في :refterm[N26]{#named-choice-n26}، فيكون عدد تشابكه $g$ لكلّ $g \\in \\{1, 2, 3\\}$؛ ولـ<a0>الإلكترون</a0> عند $g = 1$ الكلمة $\\sigma_0\\sigma_1\\sigma_0$ (<a1>دفتر كلمات اللبتونات</a1>؛ يمتصّ الخيارَين السابقَين :refterm[N6]{#named-choice-n6} و:refterm[N7]{#named-choice-n7}). وممّا هو مُبرهَن دون إحالة الخيار إلى التقاعد: أن كلمة الإلكترون مرافقة للتثبيت الموجب $\\sigma_0^2\\sigma_1$ للكلمة $\\sigma_0^2$، وأن رابطَي الأجيال كليهما ينزاحان ويترافقان إلى رأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$ في :refterm[N1]{#named-choice-n1}، الذي لصورته التبديلية في $S_3$ الرتبة الثالثة. وما يُختار هنا هو أن هذه الكلمات هي اللبتونات المشحونة وأن السُلَّم يتوقّف عند $g = 3$. أمّا توجيه السُلَّم، أي الكلمات الموجبة بدلاً من المرآوية مع $q > 1$، فهو بِتّ إشارة $q$ مقابل $q^{-1}$. ويمكن ربطه برصد ثنائي، هو اضمحلال $\\beta$ للنيوترون الحرّ (القناة $n \\to p\\, e\\, \\bar\\nu$ مع الإشارة $m_n > m_p + m_e$)، متى اشتُقّ اتجاه الدالّة التي تنقل فرق الأثر بين النيوترون والبروتون إلى فرق الكتلة. وهذا الاتجاه مفتوح، كما يفترض هذا الربط أن كتلتَي النوكليونَين تعتمدان على الأثر وحده. درجة النيوترينو (:refterm[N8]{#named-choice-n8} سابقاً): <a2>النيوترينو</a2> هو اللّاعقدة ذات التأطير $+1$، أي انغلاق $\\sigma_0 \\in B_2$، و<a3>ضديد النيوترينو</a3> هو $\\sigma_0^{-1}$ بتأطير $-1$؛ فالتأطير، لا نمط العقدة، هو ما يميّز بينهما. ومن بين الكلمات ثنائية الخيوط التي طولها اثنان على الأكثر، هذان هما الانغلاقان وحيدا المركّبة الوحيدان اللذان لهما التواء ذاتي غير صفري، وهما صورتان مرآويتان. وهو ليس ضفيرة خالصة، فلا يعطيه :refterm[N26]{#named-choice-n26}؛ وما يُختار هو أن النيوترينو مثل هذا الانغلاق. أمّا أيّ الانغلاقَين المرآويَّين هو النيوترينو فيرتبط برصد ثنائي إذا قُرئ التأطير $+1$ بوصفه حلزونية سالبة، وهو قاموس إشارات لا يزال معلَّقاً ويعتمد على بِتّ التوجيه أعلاه: فالنيوترينو ذو حلزونية سالبة (Goldhaber, Grodzins and Sunyar, 1958)."
+
+#~ msgid "The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the <a0>Lipkin–Nogami shared-core conjecture</a0>. It is a rounded literature fit, not a derived value: it agrees to three decimals with the $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ oscillator deformation $\\tau = 0.021948$ that Raychev, Roussev, Lo Iudice and Terziev \\cite{raychev1998} fitted to the Nilsson modified oscillator, whose orbit–orbit coefficient is $D = \\tau$ at first order. It is also one point of an interval: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber (<a1>framing spin–orbit belt scale</a1>), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex. Candidate link, for later tests: the raw-normalised Thomas value $q^{-2}(q_0-1)/4$ of :refterm[N43]{#named-choice-n43} (b) and (d) lies in that chamber; this is a window test, not an identification, and N50 stays counted."
+#~ msgstr "معامل نيلسون لـ $l^2$ وهو $D_N = \\tfrac{11}{500}$ (بوحدات $\\hbar\\omega_0$) لطيف الجسيم المفرد في الذراع الإنتاجية، ضمن <a0>حدسية القلب المشترك لليبكين–نوغامي</a0>. وهو توفيق مقرَّب من الأدبيات وليس قيمةً مُشتقّة: إذ يتّفق حتى ثلاثة أرقام عشرية مع تشوّه الهزّاز في $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ البالغ $\\tau = 0.021948$ الذي وفّقه Raychev و Roussev و Lo Iudice و Terziev \\cite{raychev1998} مع هزّاز نيلسون المعدَّل، الذي يساوي معامل تفاعله المداري–المداري $D = \\tau$ عند المرتبة الأولى. وهو أيضاً نقطة واحدة من مجال: فعند الاقتران المغزلي–المداري $C_K(q_0)$ تقع كلّ قيمة لـ $D$ في المجال التقريبي $(0.02014, 0.02556)$ داخل مخروط الدخيل لماير–ينسن وداخل الحجرة السحرية الخالية من الإيجابيات الكاذبة معاً (<a1>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a1>)، وتُقتطَع تلك الحجرة بالأعداد السحرية السبعة. وعبر هذا المجال تتحرّك الوسيطات المقارَنة بأقلّ من واحد في المئة من قيمها (β⁻ بين $9.57$–$9.71\\,\\%$، و $Q_\\alpha$ بين $18.32$–$18.52\\,\\%$، وطاقة الترابط بلا تغيير حتى أربعة أرقام)؛ ويتحرّك تشتّت أنصاف أعمار α للبواعث الستة من $0.906$ إلى $1.044$ dex. صلة مرشَّحة لاختبارات لاحقة: تقع قيمة توماس ذات التعيير الخام $q^{-2}(q_0-1)/4$ في :refterm[N43]{#named-choice-n43} (b) و(d) داخل تلك الحجرة؛ وهذا اختبار نافذة لا مطابقة، ويبقى N50 محسوباً."
+
+#~ msgid "The slot cost enters the mass with a plus sign. Extensivity, :refterm[N18]{#named-choice-n18}, fixes the cost of a slot only as $\\lambda$ times the logarithm of the slot product; the energy unit fixes $|\\lambda|$, and this choice is $\\lambda > 0$. This is one sign bit. With it, the tower term of the <a0>colour–fidelity chart</a0> is $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, and its sign is not a further choice: for every real $q > 0$ the weights $w_k$ are positive, $0 < x_k \\le 1$, and $f$ is increasing on $[0,1]$, so $\\mathcal M(W) \\le 0$, the vacuum is the maximum of the tower term, and a word whose chart differs from the vacuum's lies strictly below it. Because this holds at $q$ and at $q^{-1}$ alike, the bit is not the orientation of $q$. The subtraction of $f(1)$ follows from :refterm[N18]{#named-choice-n18} because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. Every other premise of the mass tower is an equation linear in the cost or a condition on the chart, the weights or the unit, so it is unchanged when the sign of the slot cost is reversed, and none of them fixes the sign. The opposite sign flips every binding. The overall sign of $f$, the sign of the vacuum subtraction and the stretch criterion are this same bit (<a1>assumed principles</a1>, items 7 and 9). The sign is tied to a binary observation, the existence of the deuteron: $n + p \\to d + \\gamma$ occurs, which is the channel $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ together with the sign of the binding, $m_d < m_n + m_p$; in the model that is the sign of the tower term on the two-nucleon word, assuming the tower term is the only binding contribution for $n$–$p$."
+#~ msgstr "تدخل تكلفة الموضع في الكتلة بإشارة موجبة. فالشمولية التوسّعية، :refterm[N18]{#named-choice-n18}، لا تثبّت تكلفة الموضع إلّا على صورة $\\lambda$ مضروباً في لوغاريتم جداء الموضع؛ وتثبّت وحدة الطاقة القيمة $|\\lambda|$، ويكون هذا الخيار هو $\\lambda > 0$. وهذا بِتّ إشارة واحد. ومعه يكون حدّ البرج في <a0>خريطة اللون–الأمانة</a0> هو $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$، وليست إشارته خياراً إضافياً: إذ من أجل كلّ قيمة حقيقية $q > 0$ تكون الأوزان $w_k$ موجبة، و $0 < x_k \\le 1$، وتكون $f$ متزايدة على $[0,1]$، فيكون $\\mathcal M(W) \\le 0$، ويكون الفراغ هو القيمة العظمى لحدّ البرج، وتقع كلّ كلمة تختلف خريطتها عن خريطة الفراغ تحته بصرامة. ولأن هذا يصحّ عند $q$ وعند $q^{-1}$ على حدٍّ سواء، فإن هذا البِتّ ليس توجيه $q$. وينتج طرح $f(1)$ من :refterm[N18]{#named-choice-n18} لأن اللّاعقدة هي عنصر الوحدة للعملية $\\sqcup$، ولا تنقل أيّ إعادة تدريج موجبة لوحدة الطاقة إحدى الإشارتَين إلى الأخرى. وكلّ مقدّمة أخرى من مقدّمات برج الكتلة هي معادلة خطّية في التكلفة أو شرط على الخريطة أو الأوزان أو الوحدة، فلا تتغيّر عند عكس إشارة تكلفة الموضع، ولا تثبّت أيٌّ منها الإشارة. والإشارة المعاكسة تقلب كلّ طاقة ترابط. فالإشارة الكلّية للدالّة $f$، وإشارة طرح الفراغ، ومعيار التمدّد هي جميعاً هذا البِتّ نفسه (<a1>المبادئ المفترَضة</a1>، البندان 7 و 9). وترتبط هذه الإشارة برصد ثنائي هو وجود الديوترون: إذ يقع التفاعل $n + p \\to d + \\gamma$، وهو القناة $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ مع إشارة الترابط $m_d < m_n + m_p$؛ وفي النموذج تلك هي إشارة حدّ البرج على كلمة النوكليونَين، بافتراض أن حدّ البرج هو الإسهام الوحيد في الترابط للزوج $n$–$p$."
+
+#~ msgid "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
+#~ msgstr "معيار التمدّد للترابط (:refterm[N22]{#named-choice-n22} سابقاً) وفاعلية الأمانة (:refterm[N25]{#named-choice-n25} سابقاً)"
