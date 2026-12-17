@@ -1798,7 +1798,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     sh_disc = shbq_arms["discrete_one_cell_edge_share_only"]
     sh_asph = _m(shbq["equatorial_polar_diffusivity_and_kinetic_scales"]["a_kin_sphere_mp_MeV"])
     sh_cond_links = (
-        f"**[Conditional]({gl_rel})** on "
+        f"**[Selected]({gl_rel})** (built on the one-cell edge-share rule, which is Selected); stated as conditional on "
         "[`conj:star-homogenized-one-cell-kinetic-binding`](folio/quantum-observable-universe/fluid-dynamics/star-homogenized-one-cell-kinetic-binding.md), "
         "[`conj:one-cell-edge-share-rule`](folio/quantum-observable-universe/observations/one-cell-edge-share-rule.md), "
         "[`conj:three-strand-port-cap`](folio/quantum-observable-universe/observations/three-strand-port-cap.md), "
@@ -1819,6 +1819,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     tfk2_oct_kr = tfk2_arms["td_star_tfcg_plus_oct_plus_k2_cont_plus_kramers"]
     tfk2_ak2 = _m(tfk2_sc["a_kin_k2_pion_sphere_mN_MeV"])
     tfk2_ak1 = _m(tfk2_sc["a_kin_k1_fcc_mN_MeV"])
+    tfk2_sel_note = f"**[Selected]({gl_rel})** (built on the radial-star row, which is Selected); stated as conditional on "
     tfk2_cond_links = (
         f"**[Conditional]({gl_rel})** on "
         "[`conj:tfcg-half-twist-k2-pion-sphere-unification`](folio/quantum-observable-universe/fluid-dynamics/tfcg-half-twist-k2-pion-sphere-unification.md), "
@@ -1939,7 +1940,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ssaq_a2 = ssaq_arms["arm_2_fock_slater_and_neutron_skin_coulomb"]
     ssaq_a4 = ssaq_arms["arm_4_strutinsky_2h_table_and_k4_quartet"]
     ssaq_cond_link = (
-        f"**[Conditional]({gl_rel})** on "
+        f"**[Selected]({gl_rel})** (built on the isobaric and shared-cluster arms, which are Selected); stated as conditional on "
         "[`conj:surface-symmetry-skin-and-alpha-quartet-hypothesis`](folio/quantum-observable-universe/observations/surface-symmetry-skin-and-alpha-quartet-hypothesis.md)"
     )
     binding_3d_band_rows.append(
@@ -3537,13 +3538,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| 3D Strong + Pion-Compton $\\bar\\lambda_\\pi$ Coulomb + $\\Lambda_{{\\mathrm{{FCC}}}}$ Pauli Kinetic ($A \\ge 2$, comparison) | `{l3a_n}` | "
         f"`{int(l3a_3d_kin['qbeta_1009_exothermic_count'])}/{l3a_n}` | `{_fmt_fixed(l3a_3d_mean * HUNDRED, 1)}%` | "
         f"`{_fmt_fixed(l3a_3d_med * HUNDRED, 1)}%` | `{_fmt_ppq(l3a_3d_med)}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: conditional $a_{{\\mathrm{{grid}}}} = \\bar\\lambda_\\pi$ reading fixes zero-fit $a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}} = {_fmt_fixed(l3a_akin, 2)}\\;\\mathrm{{MeV}}$ (`FccPauliKineticSym`), restores $a_{{\\mathrm{{sym}}}} = {_fmt_fixed(l3a_atot208, 2)}\\;\\mathrm{{MeV}}$ at ${{}}^{{208}}\\mathrm{{Pb}}$, lifts heavy exothermic signs ($A \\ge 100$) from `{int(l3a_no_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_no_kin['qbeta_heavy_a100_total'])}` to `{int(l3a_3d_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_3d_kin['qbeta_heavy_a100_total'])}` (`{int(l3a_3d_cas['qbeta_1009_exothermic_count'])}/{l3a_n}` on two-row $T(T+1)$), and lowers $\\bar\\lambda_\\pi$-Coulomb median error to `{_fmt_fixed(l3a_3d_med * HUNDRED, 1)}%` |"
+        f"**[Selected]({gl_rel})** (the arm shown is the closest of a family computed together; built on the production binding): conditional $a_{{\\mathrm{{grid}}}} = \\bar\\lambda_\\pi$ reading fixes zero-fit $a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}} = {_fmt_fixed(l3a_akin, 2)}\\;\\mathrm{{MeV}}$ (`FccPauliKineticSym`), restores $a_{{\\mathrm{{sym}}}} = {_fmt_fixed(l3a_atot208, 2)}\\;\\mathrm{{MeV}}$ at ${{}}^{{208}}\\mathrm{{Pb}}$, lifts heavy exothermic signs ($A \\ge 100$) from `{int(l3a_no_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_no_kin['qbeta_heavy_a100_total'])}` to `{int(l3a_3d_kin['qbeta_heavy_a100_exothermic_count'])}/{int(l3a_3d_kin['qbeta_heavy_a100_total'])}` (`{int(l3a_3d_cas['qbeta_1009_exothermic_count'])}/{l3a_n}` on two-row $T(T+1)$), and lowers $\\bar\\lambda_\\pi$-Coulomb median error to `{_fmt_fixed(l3a_3d_med * HUNDRED, 1)}%` |"
     )
     beta_band_rows.append(
         f"| 1D Ruled $\\bar\\lambda_\\pi$ Coulomb + Level-$3A$ Two-Row Casimir + $\\Lambda_{{\\mathrm{{FCC}}}}$ Pauli Kinetic ($A \\ge 2$, comparison) | `{l3a_n}` | "
         f"`{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}` | `{_fmt_fixed(l3a_1d_mean * HUNDRED, 1)}%` | "
         f"`{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` | `{_fmt_ppq(l3a_1d_med)}` | "
-        f"{_st('tetrahedral_3d_simplicial')}: adding $\\tfrac{{1}}{{6}}E_0 \\cdot 4\\Delta[T(T+1)]/A + a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}}(N-Z)^2/A$ to 1D ruled $\\bar\\lambda_\\pi$ Coulomb lifts exothermic signs from `0/{l3a_n}` to `{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}`, narrows heavy valley drift to `{_fmt_fixed(_m(l3a_1d_sym['valley_mean_abs_dZ']), 2)}` charge units, and lowers median error to `{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` |"
+        f"**[Selected]({gl_rel})** (the arm shown is the closest of a family computed together; built on the production binding): adding $\\tfrac{{1}}{{6}}E_0 \\cdot 4\\Delta[T(T+1)]/A + a_{{\\mathrm{{sym}}}}^{{\\mathrm{{kin}}}}(N-Z)^2/A$ to 1D ruled $\\bar\\lambda_\\pi$ Coulomb lifts exothermic signs from `0/{l3a_n}` to `{int(l3a_1d_sym['qbeta_1009_exothermic_count'])}/{l3a_n}`, narrows heavy valley drift to `{_fmt_fixed(_m(l3a_1d_sym['valley_mean_abs_dZ']), 2)}` charge units, and lowers median error to `{_fmt_fixed(l3a_1d_med * HUNDRED, 1)}%` |"
     )
     sh_qb_n = int(sh_hole["n_composite_qbeta"])
     beta_band_rows.append(
@@ -3557,7 +3558,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"| **3D Radial-Star Half-Twist Dihedral Share ($s_k = q_0^{{2-k/2}}/[2]_{{q_0}}$) + Octahedral Cells + Pion-Sphere Pauli Ladder + $T=1$ ($A \\ge 2$, self-consistent)** | `{tfk2_qb_n}` | "
         f"**`{int(tfk2_oct_t1['qbeta_exothermic_count'])}/{tfk2_qb_n}`** | `{_fmt_fixed(_m(tfk2_oct_t1['qbeta_mean_pct']), 1)}%` | "
         f"**`{_fmt_fixed(_m(tfk2_oct_t1['qbeta_median_pct']), 1)}%`** | `{_fmt_ppq(_m(tfk2_oct_t1['qbeta_median_abs_rel_err']))}` | "
-        f"{tfk2_cond_links}: exact same zero-fit functional as the `Table 3.2c` half-twist + octahedral + pion-sphere Pauli-ladder row (`{_fmt_fixed(_m(tfk2_oct_t1['binding_mean_pct']), 2)}%` binding mean, `{_fmt_fixed(_m(tfk2_oct_t1['mass_mean_pct']), 3)}%` rest-mass mean; $A$-only octahedral energy cancels identically in $Q_{{\\beta^-}}$, `octahedralCell_cancels_in_isobaric_qbeta`, matching non-octahedral `{_fmt_fixed(_m(tfk2_star_t1['binding_mean_pct']), 2)}%` binding / **`{_fmt_fixed(_m(tfk2_star_t1['qbeta_median_pct']), 1)}%`** $Q_{{\\beta^-}}$; moving the Pauli ladder alone on production binding from $\\tfrac{{3}}{{2}}\\bar\\lambda_\\pi$-FCC `{_fmt_fixed(tfk2_ak1, 2)} MeV` to pion-sphere `{_fmt_fixed(tfk2_ak2, 2)} MeV` cuts median $Q_{{\\beta^-}}$ error `{_fmt_fixed(_m(tfk2_k1_prod['qbeta_median_pct']), 1)}%` $\\to$ **`{_fmt_fixed(_m(tfk2_k2_prod['qbeta_median_pct']), 1)}%`**; Kramers arm gives **`{int(tfk2_oct_kr['qbeta_exothermic_count'])}/{tfk2_qb_n}`** exo, **`{_fmt_fixed(_m(tfk2_oct_kr['qbeta_median_pct']), 1)}%`** median, `{_fmt_fixed(_m(tfk2_oct_kr['binding_mean_pct']), 2)}%` binding mean) |"
+        f"{tfk2_sel_note}{tfk2_cond_links.split(' on ', 1)[1]}: exact same zero-fit functional as the `Table 3.2c` half-twist + octahedral + pion-sphere Pauli-ladder row (`{_fmt_fixed(_m(tfk2_oct_t1['binding_mean_pct']), 2)}%` binding mean, `{_fmt_fixed(_m(tfk2_oct_t1['mass_mean_pct']), 3)}%` rest-mass mean; $A$-only octahedral energy cancels identically in $Q_{{\\beta^-}}$, `octahedralCell_cancels_in_isobaric_qbeta`, matching non-octahedral `{_fmt_fixed(_m(tfk2_star_t1['binding_mean_pct']), 2)}%` binding / **`{_fmt_fixed(_m(tfk2_star_t1['qbeta_median_pct']), 1)}%`** $Q_{{\\beta^-}}$; moving the Pauli ladder alone on production binding from $\\tfrac{{3}}{{2}}\\bar\\lambda_\\pi$-FCC `{_fmt_fixed(tfk2_ak1, 2)} MeV` to pion-sphere `{_fmt_fixed(tfk2_ak2, 2)} MeV` cuts median $Q_{{\\beta^-}}$ error `{_fmt_fixed(_m(tfk2_k1_prod['qbeta_median_pct']), 1)}%` $\\to$ **`{_fmt_fixed(_m(tfk2_k2_prod['qbeta_median_pct']), 1)}%`**; Kramers arm gives **`{int(tfk2_oct_kr['qbeta_exothermic_count'])}/{tfk2_qb_n}`** exo, **`{_fmt_fixed(_m(tfk2_oct_kr['qbeta_median_pct']), 1)}%`** median, `{_fmt_fixed(_m(tfk2_oct_kr['binding_mean_pct']), 2)}%` binding mean) |"
     )
     dn_qb_n = int(dn_arm1["n_composite_qbeta"])
     beta_band_rows.append(
