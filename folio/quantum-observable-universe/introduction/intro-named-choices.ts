@@ -8,6 +8,25 @@ export default introduction({
   title: "Named choices",
   defines: ["named-choice-n1", "named-choice-n2", "named-choice-n3", "named-choice-n4", "named-choice-n5", "named-choice-n6", "named-choice-n7", "named-choice-n8", "named-choice-n9", "named-choice-n10", "named-choice-n11", "named-choice-n12", "named-choice-n13", "named-choice-n14", "named-choice-n15", "named-choice-n16", "named-choice-n17", "named-choice-n18", "named-choice-n19", "named-choice-n20", "named-choice-n21", "named-choice-n22", "named-choice-n23", "named-choice-n24", "named-choice-n25", "named-choice-n26", "named-choice-n27", "named-choice-n28", "named-choice-n29", "named-choice-n30", "named-choice-n31", "named-choice-n32", "named-choice-n33", "named-choice-n34", "named-choice-n35", "named-choice-n36", "named-choice-n37", "named-choice-n38", "named-choice-n39", "named-choice-n40", "named-choice-n41", "named-choice-n42", "named-choice-n43", "named-choice-n44", "named-choice-n45", "named-choice-n46", "named-choice-n47", "named-choice-n48", "named-choice-n49", "named-choice-n50", "named-choice-n51", "named-choice-n52", "named-choice-n53", "named-choice-n54", "named-choice-n64", "named-choice-n65", "named-choice-n66", "named-choice-n67"],
   authorNotes: [
+    {
+      kind: "note",
+      date: "2026-12-17",
+      body:
+        "Relocated from prose (Directive #79 internal-jargon & voice-leak drain): " +
+        "N46 owner ruling date 2026-12-13; N34 'convention D' / z_D / scope (a) audit wording replaced by rank-2 ribbon-trace z_2; " +
+        "N12 Lean FQNs (`QOU.StandardModel.WZSlotFromMixing.charged_slot_forced`, `QOU.StandardModel.WZMassFromLoop.charged_slot_forced_either_root`, `QOU.StandardModel.EWEulerBudget.ilp_optimum`, ruling 2026-12-04); " +
+        "N32 & N66 (`owner approval 2026-12-13, PR 14160, scope (a)`); N63 (`PR 14078`, Lean class `PowerCountingCut`); " +
+        "N43 (`z_D -> z_2`, `docs/audits/2026-12-13-n43-lorentz-channel.md`); N44 (`z_D -> z_2`); " +
+        "N64 (`QOU.Units.HeckeLongWavelength`, hypercubic ruling 2026-12-13); N1 & N51 (`owner card 2026-12-13`); " +
+        "dependencies note (`owner ruling 2026-12-13`); Free-factors F1--F21 internal PR/Lean/script pointers " +
+        "(F1 `ElectroweakVevFixedPointClassP`; F2 `weinberg_two_stage_chiral_threshold_probe.py`; F5 `PR 14065`; " +
+        "F6 `TwoStageWeinbergThresholdRGClass`; F7 `deltaB3` / `FormCPinned` / `AlphaEmFormCConditionalContent` / `AlphaEmTwoLoopBlochSchwingerClass`; " +
+        "F8 `PR 14098`, `PR 14062`, `EmExponentTraceForm`, ruling 2026-12-13; F9 `ComplexSkewCayleyJarlskog`; " +
+        "F10 `BringA4SeesawPMNS`; F12 `PR 14046`; F13 `PR 14058`; F14 `PR 13891, scope (a)`, U-1 audit; " +
+        "F15--F16 `PR 14082`, `YukawaCovariantReading`, ruling 2026-12-13; F18 `PR 14078`; " +
+        "F19--F20 `PR 14091`, `2026-12-13-continuum-limits-and-scale-origins`; " +
+        "F21 `PR 14160`, `QOU.StandardModel.SecondDoubletOddDirection`, note 2026-12-13).",
+    },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N5 row, neutrino rung: original wording \"(former N8, owner ruling 2026-12-07)\"." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N12 row, carrier reading: original wording \"([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-12-n12-carrier-reduces-to-two-components.md))\"." },
     { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N50 row, candidate link: original wording \"([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-12-n50-d-n-reads-n43-b-d.md))\"." },
