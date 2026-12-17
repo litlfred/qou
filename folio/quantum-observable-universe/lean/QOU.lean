@@ -2776,6 +2776,7 @@ import QOU.StandardModel.WritheLevelParity
 import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
+import QOU.StandardModel.N18MixedCableRecouplingDefect
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
