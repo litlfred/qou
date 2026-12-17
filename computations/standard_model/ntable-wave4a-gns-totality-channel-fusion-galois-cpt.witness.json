@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T11:13:56.756734+00:00",
-  "commitSha": "a64193341ce5d785e01b1f50ce58ba78d6032400",
+  "computedAt": "2026-12-17T12:02:20.271910+00:00",
+  "commitSha": "90e21f5fc55643075d0af639f7f7130310177cb4",
   "assertions": [
     {
       "name": "n20_born_gns_totality_across_viete_borromean_nodal_zero_and_euler_match",
@@ -30,11 +30,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 12,
   "computation": "ntable-wave4a-gns-totality-channel-fusion-galois-cpt",
   "scriptFile": "ntable_wave4a_gns_totality_channel_fusion_galois_cpt_probe.py",
   "scriptHash": "30740c5b6800",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "90e21f5fc55643075d0af639f7f7130310177cb4",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
