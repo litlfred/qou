@@ -187,6 +187,18 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/standard_model/ntable-n64-su2-jpsi-fluxtube.witness.json", "§4 (long-wavelength SU(2) effective action, J/psi charmonium, & flux-tube verification)"),
     ("computations/standard_model/ntable-neutral-lepton-ew.witness.json", "§4 (neutral-lepton & electroweak premise bridge verification)"),
     ("computations/standard_model/ntable-roots-n26-n46-n67.witness.json", "§4 (constituent strand count, polynomial fibre growth, & fat-complex verification)"),
+    ("computations/eightfold_way/eightfold-writhe-gluon-freezeout.witness.json", "§4 (Artin-Magnus mu-bar_123 writhe-independence, four-statement gluon trace ordering dichotomy, & freeze-out dichotomy across locally varying q(x) > 1 patches)"),
+    ("computations/eightfold_way/eightfold-flavour-cartan-wigner-spinor.witness.json", "§3.3a, §4 (36-state extended Gell-Mann-Nishijima flavour Cartan hypercharge, <=2-row k>=5 Wigner row cap, & SU(2)/SO(3) spinor double cover)"),
+    ("computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json", "§3.3a, §4 (SU(3) colour commutant dim <= 3 bound, level-3 Ocneanu Markov shift 1/[3]!_q, & balanced 3x3 tube-antitube Strong-CP writhe zero)"),
+    ("computations/eightfold_way/eightfold-fano-swcurve-bringspan.witness.json", "§3.7c, §4 (Fano PG(2,2) octonion gcd(120,168)=24 genus-3 restriction obstruction, colour elliptic curve E_q degree-12 Sturm 0-real-root discriminant, & Bring End_2 lattice span)"),
+    ("computations/eightfold_way/eightfold-mtau-higgs-phaseinv.witness.json", "§3.3a, §4 (muon-anchored H_2 odd-torus character bend chi_5^2/(chi_3 chi_7) < 25/21, T(2,8) two-component lk=0 Higgs level gate, & R[i] delta_CP phase invariance)"),
+    ("computations/eightfold_way/eightfold-colorcharm-boyle-excdiv-qdilog.witness.json", "§3.7c, §4 (nine-sheet colour-averaged inter-nucleon Hecke generator vs zero nucleon charm, cold polytropic Borromean/CFL stiffness ratio, E^2 = -1 blow-up vertex, & finite q-Pochhammer Weyl pentagon)"),
+    ("computations/eightfold_way/eightfold-coulomb-asym-zeqn-curvrank.witness.json", "§3.3a, §4 (Coulomb (q-q^-1)[6]_q & asymmetry 3[2]_q[7]_q Chebyshev identities, Z=N dimensional anomaly, & curvature-rank mass stratification)"),
+    ("computations/eightfold_way/eightfold-truncation-t5-excitation.witness.json", "§3.7c, §4 (Standard Model gauge-containment carrier & chiral anomaly factorisation, closed calibration-DAG rigidity, & general-n Groebner-Shirshov excitation words)"),
+    ("computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json", "§3.7c, §4 (T(2,9) three-colour-tube cr=9 Seifert genus g=4, nested 4/3/2 generation-filter hierarchy, & q-Bring equivariant saddle phase)"),
+    ("computations/eightfold_way/eightfold-quark-mass-gates-alphas-scale.witness.json", "§3.3a, §4 (light-quark quadratic-charge octet bijection, 36-state ordered strange/charm meson content, & SU(3) strong-coupling Wedderburn scale reframing)"),
+    ("computations/eightfold_way/eightfold-charge-radius-shape-rprocess.witness.json", "§3.3a, §4 (three-route charge-radius second-moment equivalence, classical shape spread < skein h_q, & Reticulum II / GW170817 Sr r-process isotopic sensitivity)"),
+    ("computations/eightfold_way/eightfold-qdiff-branch-chiral-words-furey.witness.json", "§3.7c, §4 (fibrewise cubic disc_X weight-(4,6) branch-locus invariance & reciprocal quotient cubic, framed B_3 lepton vs Borromean words, & division-free 16-component Furey R[i] x O_R Cl(6) ideal obstructions)"),
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
@@ -1211,6 +1223,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     smr36 = loaded["computations/standard_model/sm-row36-thetabar-n47.witness.json"]["data"]
     smffz = loaded["computations/standard_model/sm-ffz-vertex-row34-mirror.witness.json"]["data"]
     smffw = loaded["computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json"]["data"]
+    ewsu3 = loaded["computations/eightfold_way/eightfold-su3-k0k4-level3-thetaqcd.witness.json"]["data"]
+    ewfano = loaded["computations/eightfold_way/eightfold-fano-swcurve-bringspan.witness.json"]["data"]
+    ewmtau = loaded["computations/eightfold_way/eightfold-mtau-higgs-phaseinv.witness.json"]["data"]
+    ewcc = loaded["computations/eightfold_way/eightfold-colorcharm-boyle-excdiv-qdilog.witness.json"]["data"]
+    ewt29 = loaded["computations/eightfold_way/eightfold-t29tube-3genfilters-qbring.witness.json"]["data"]
+    ewcr = loaded["computations/eightfold_way/eightfold-charge-radius-shape-rprocess.witness.json"]["data"]
+    ewqd = loaded["computations/eightfold_way/eightfold-qdiff-branch-chiral-words-furey.witness.json"]["data"]
 
     def _status(rid: str) -> str:
         if rid not in es_rows:
@@ -2652,6 +2671,22 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"($\\Lambda^{{\\mathrm{{even}}}} K^5$ UV $\\sin^2\\theta_W = 3/8$, photon Higgs-orbit kernel $2Q\\langle H\\rangle = 0$ with $3+1$ Goldstone Gram $\\det > 0$, "
         f"scale-invariant $2g_V^\\nu = 2g_A^\\nu = 1$, $g_R^\\nu = 0$, $\\sum_{{16}} g_Z = 0$, skew-Cayley CKM tree FCNC & degenerate GIM $= 0$, "
         f"2-loop degree-$\\le 5$ Yukawa $\\operatorname{{Im}}\\operatorname{{Tr}} = 0$, and projective Georgi–Quinn–Weinberg triangle benchmarks `1HDM` `{_fmt_fixed(wg_s2w_1hdm, 5)}`, `2HDM` `{_fmt_fixed(wg_s2w_2hdm, 5)}`, `3-stage` `{_fmt_fixed(wg_s2w_3st, 5)}`, `selected = none`) |"
+    )
+    su3_bal_w = int(ewsu3["tqcp_strong_cp_framing_asymmetry_and_balanced_singlet_dichotomy"]["balanced_3x3_tube_antitube_summed_writhe"])
+    su3_z_shift = _m(ewsu3["lxh5_level3_su3_ocneanu_channel_observables"]["z_D_minus_z_3_exact_1_over_fact3_q0"])
+    mtau_dcp = _m(ewmtau["hjs8_delta_cp_phase_invariance_and_mass_vs_crossing_separation"]["delta_cp_at_q0_exact_r2_minus_1_over_r2_plus_1"])
+    mtau_bend = _m(ewmtau["se9w_pvu4_muon_anchored_chain_and_bend_exclusions"]["h2_odd_torus_characters_at_q0"]["h2_character_bend_chi5_sq_over_chi3_chi7"])
+    cr_spread = _m(ewcr["qou_jogb_usft_charge_radius_moments_shapes_and_cancellation"]["classical_shape_factors_85dps"]["shape_spread_exp_vs_unif_relative"]) * HUNDRED
+    charge_rows.append(
+        f"| Balanced $3\\times 3$ colour-tube Strong-CP writhe cancellation, $R[i]$ $\\delta_{{\\mathrm{{CP}}}}$ phase invariance, & charge-radius moment bounds | "
+        f"`∑w = {su3_bal_w}` (`δ_CP(q_0) = {_fmt_fixed(mtau_dcp, 5)}`) | "
+        f"`|θ̄_QCD| < 1.0e-10` (nEDM / PDG 2024) | `0` (exact) | `0` | **`0.0σ`** | "
+        f"**[Conditional]({gl_rel})** on [`rem:sl-n-color-frame-scope`](folio/quantum-observable-universe/eightfold-way/sl-n-color-frame-scope.md), "
+        f"[`prop:nucleon-q-tensor-element`](folio/quantum-observable-universe/eightfold-way/nucleon-q-tensor-element.md) "
+        f"(single $T(2,9)$ writhe $+9$ cancels to `0` across balanced $3\\times 3$ tube–antitube pairs while $H_3$ singlet $[1,1,1]$ carries unit ribbon phase; "
+        f"level-2 minus level-3 Ocneanu Markov weight $1/[3]!_{{q_0}} = {_fmt_fixed(su3_z_shift, 5)}$; "
+        f"odd-torus $H_2$ character bend $\\chi_5^2/(\\chi_3\\chi_7) = {_fmt_fixed(mtau_bend, 5)} < 25/21$; "
+        f"three-route charge-radius second-moment equivalence with ball-to-exponential shape spread `{_fmt_fixed(cr_spread, 2)}%` $< h_{{q_0}}$, `0` fit, `selected = none`) |"
     )
 
     mol_specs = [
@@ -4215,6 +4250,21 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"[`thm:qou-operator-exhaustion-vs-physics-sm`](folio/quantum-observable-universe/appendix-standard-model/qou-operator-exhaustion-vs-physics-sm.md), "
         f"[`thm:nearest-neighbor-complex-cayley-su3`](folio/quantum-observable-universe/appendix-standard-model/nearest-neighbor-complex-cayley-su3.md) (`0` fit, `selected = none`) |"
     )
+    t29_counts = ewt29["qou_x4qm_three_generation_4_3_2_filter_disagreement"]["counts_4_3_2"]
+    fano_gcd = int(ewfano["section1_fano_octonion_restriction_qou_ys29"]["maximal_shared_bridge_s4_order"])
+    fano_deg = int(ewfano["section2_colour_curve_sw_discriminant_qou_swqq"]["disc_num12_degree"])
+    cc_stiff = _m(ewcc["section1_boyle_resonance_diagnostic_qou_tekm"]["borromean_to_cfl_kinetic_stiffness_ratio_at_q0_85dps"])
+    qd_sextic = _m(ewqd["section1_qdiff_prolongation_wall_qou_d8de"]["branch_sextic_at_z0_85dps"])
+    qd_fix = int(ewqd["section1_qdiff_prolongation_wall_qou_d8de"]["elliptic_involution_fixed_points_on_sigma"])
+    network_regime_rows.append(
+        f"| Eightfold Way $T(2,2n+1)$ `4/3/2` generation filters, $E_q$ vs $\\Sigma$ spectral-curve geometry, & Furey `Cl(6)` ideal boundaries | "
+        f"Nested odd-torus filters `{t29_counts[0]} -> {t29_counts[1]} -> {t29_counts[2]}` ($T(2,9)$ $\\mathrm{{cr}}=9, g=4$); $\\gcd(120,168)={fano_gcd}$; $\\deg\\,\\mathrm{{disc}}(E_q)={fano_deg}$ (`0` real roots); $D(z_0)={_fmt_fixed(qd_sextic, 4)}$ (`{qd_fix}` elliptic fixed pts); Borromean/CFL stiffness `{_fmt_fixed(cc_stiff, 2)}` | "
+        f"$N_{{\\mathrm{{gen}}}}=3$ light neutrino species (LEP $Z$-width `2.9840 ± 0.0082`); Fano $\\mathrm{{PSL}}(2,7)$ order `168` vs Bring $\\lvert S_5\\rvert = 120$; Furey `1 + 3 + 3 + 1 = 8` minimal ideal | "
+        f"**Exact `{t29_counts[0]} > {t29_counts[1]} > {t29_counts[2]}` strict filter nesting** ($7 \\nmid 120$), exact Sturm `0`-real-root positivity of $\\mathrm{{disc}}(E_q)$ across locally varying $q(x) > 1$ patches, weight-$(4,6)$ cubic branch-locus invariance, & division-free $R[i]\\otimes\\mathbb{{O}}_R$ singlet/$G$-parity isolation | "
+        f"**[Conditional]({gl_rel})** on [`def:octonion-algebra`](folio/quantum-observable-universe/eightfold-way/octonion-algebra.md), "
+        f"[`conj:quantum-dilogarithm-stratified`](folio/quantum-observable-universe/mass-endomorphism/quantum-dilogarithm-stratified.md), "
+        f"[`rem:linking-words-particle-reading`](folio/quantum-observable-universe/appendix-standard-model/linking-words-particle-reading.md) (`0` fit, `selected = none`) |"
+    )
 
     # ── Section 2: Executive Scorecard Rows ───────────────────────────────────
     all_m_rels = [x["m_rel"] for x in nuclide_records]
@@ -4975,6 +5025,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "coleman_glashow_unit_step_pull_sigma": _hv(cg_pull_abs),
         "gmo_decuplet_r0_twostep": _hv(gmo_r0_2),
         "sm_molien_d6_warsaw_dof": mk_d6,
+        "borromean_cfl_kinetic_stiffness_ratio_q0": _hv(cc_stiff),
+        "color_spectral_branch_sextic_at_z0": _hv(qd_sextic),
     })
 
     return rendered, dashboard, errors
