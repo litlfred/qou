@@ -1,12 +1,11 @@
 ---
 # qou-sscx
-$schema: bean/1.0.0
 title: Exact S5 decomposition of the Bring probe's eigenspaces and harmonic H1
 status: todo
 type: task
 priority: normal
 created_at: 2026-11-25T16:11:56Z
-updated_at: 2026-12-11T20:55:52Z
+updated_at: 2026-12-17T22:56:53Z
 parent: qou-qrrb
 ---
 
@@ -30,3 +29,6 @@ Status in-progress -> todo. No update since 2026-11-30 or earlier and no live ow
 
 
 2026-12-11: PR #10504 merged. It adds the Lean file RieraRodriguezHomologyAction (sorry-free, admitted as a cited transcription) and the S5 isotypic probe (5/5). The bean stays open for its remaining item: transcribe Ω by hand from the page image of p. 182 and identify the probe's harmonic cocycles with the paper's α basis (the intertwiner space has dimension 4, so symmetry alone does not fix it).
+
+
+2026-12-17: Round trip closed in Lean, PR #15432 (owner card: admit as transcription). RieraRodriguezCharacterBridge.lean: alpha = (01234) and beta = (34) satisfy the paper's presentation, and trace(word in A, B) = 2 psi(word in alpha, beta) on all 7 class reps. With BringH1Standard (tr(g|H1) = 2 psi, by siblings, qou-w8es), the paper's integral action has the character of H1 of the {5,4} map. The Python check covers all 120 elements. Still open: the Omega transcription (explicit basis identification).
