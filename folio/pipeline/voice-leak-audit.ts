@@ -180,7 +180,7 @@ export function stripQuotes(l: string): string {
 
 // `(?<!_\{\s*)us`: the CKM index in $V_{us}$, $N_{us}^2$ is not the pronoun (display math that spans
 // lines is not stripped as math; 2026-12-14 jargon audit, owner default 3).
-const L3_RE = /\b(?:[Ww]e|[Oo]ur|[Oo]urs|[Oo]urselves|(?<!_\{\s*)us|[Ll]et's|[Ll]et\s+us|[Yy]ou|[Yy]our|[Yy]ours|[Yy]ourself|the\s+reader)\b/g;
+const L3_RE = /\b(?:[Ww]e|[Oo]ur|[Oo]urs|[Oo]urselves|(?<!_\{\s*)us|[Ll]et's|[Ll]et\s+us|[Yy]ou|[Yy]our|[Yy]ours|[Yy]ourself|the\s+reader|Notice\s+what\s+has(?:\s+\*?not\*?)?\s+happened|Notice\s+how|[Pp]ause\s+and|[Ss]top\s+and|[Aa]sk\s+yourself)\b/g;
 
 // ── L4a ─────────────────────────────────────────────────────────────
 const Q_TOKEN_RES: { sub: string; re: RegExp }[] = [
@@ -264,7 +264,7 @@ export function scanText(src: string, opts: { premature?: boolean; prematureAdvi
       if (sub) hits.push({ cls: "L2", criterion: "leak-lean-ident", sub, line, text: m[0] });
     }
     for (const m of stripQuotes(prose).matchAll(L3_RE))
-      hits.push({ cls: "L3", criterion: "leak-person", sub: m[0].toLowerCase().replace(/\s+/g, " "), line, text: m[0] });
+      hits.push({ cls: "L3", criterion: "leak-person", sub: m[0].toLowerCase().replace(/[*_]/g, "").replace(/\s+/g, " "), line, text: m[0] });
     if (opts.premature)
       for (const { sub, re } of Q_TOKEN_RES) {
         // `\dim_q` is the categorical (quantum) dimension tr(id_X), which
