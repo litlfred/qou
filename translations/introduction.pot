@@ -15,7 +15,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: folio/quantum-observable-universe/introduction/intro.md:1
-msgid "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}"
+msgid "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born \\cite{born1978}"
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:19
