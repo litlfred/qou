@@ -3,8 +3,8 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32881,
-  "literal": 1909
+  "type": 32674,
+  "literal": 1883
  },
  "files": {
   "appendix-standard-model/sm-gauge-truncation.lean": {
@@ -1799,10 +1799,6 @@
   "lean/QOU/Confinement/GramQuotientDetD.lean": {
    "type": 3
   },
-  "lean/QOU/Confinement/HyperchargeGradingNoGo.lean": {
-   "type": 27,
-   "literal": 6
-  },
   "lean/QOU/Confinement/IsospinRaisingRoundTrip.lean": {
    "type": 60,
    "literal": 11
@@ -2395,10 +2391,6 @@
   "lean/QOU/MassTheory/CanonicalTitsIso.lean": {
    "type": 2
   },
-  "lean/QOU/MassTheory/CayleyMengerGram.lean": {
-   "type": 16,
-   "literal": 2
-  },
   "lean/QOU/MassTheory/CentreAveragingRing.lean": {
    "type": 15
   },
@@ -2500,10 +2492,6 @@
   },
   "lean/QOU/MassTheory/HolonomyConnectionSplit.lean": {
    "type": 21
-  },
-  "lean/QOU/MassTheory/HopfLinkComplexVolume.lean": {
-   "type": 8,
-   "literal": 1
   },
   "lean/QOU/MassTheory/InvariantsBeyondMassTrace.lean": {
    "type": 53,
@@ -2637,9 +2625,6 @@
   "lean/QOU/MassTheory/PhotonCartanSplit.lean": {
    "type": 99,
    "literal": 10
-  },
-  "lean/QOU/MassTheory/PhotonChargeConservation.lean": {
-   "type": 23
   },
   "lean/QOU/MassTheory/PhotonTraceLemmas.lean": {
    "type": 10
@@ -2907,10 +2892,6 @@
    "type": 61,
    "literal": 2
   },
-  "lean/QOU/Nuclear/LeptonVertexFermiOneBody.lean": {
-   "type": 13,
-   "literal": 4
-  },
   "lean/QOU/Nuclear/MBetaV21Spectrum.lean": {
    "type": 20,
    "literal": 4
@@ -2931,10 +2912,6 @@
   },
   "lean/QOU/Nuclear/NeutronProtonIsospinTwoRowBridge.lean": {
    "type": 61
-  },
-  "lean/QOU/Nuclear/NeutronTransitionLegs.lean": {
-   "type": 28,
-   "literal": 3
   },
   "lean/QOU/Nuclear/NineStrandC9Principles.lean": {
    "type": 11
@@ -2977,10 +2954,6 @@
   "lean/QOU/Nuclear/PairCreationExclusions.lean": {
    "type": 10
   },
-  "lean/QOU/Nuclear/PairCreationWordGammaGamma.lean": {
-   "type": 15,
-   "literal": 3
-  },
   "lean/QOU/Nuclear/PairMonodromySymmetry.lean": {
    "type": 197
   },
@@ -2994,10 +2967,6 @@
   "lean/QOU/Nuclear/PhotonVertexEigenphase.lean": {
    "type": 40
   },
-  "lean/QOU/Nuclear/PivotVertexCommutation.lean": {
-   "type": 27,
-   "literal": 4
-  },
   "lean/QOU/Nuclear/PretzelLevelTwoOrthogonality.lean": {
    "type": 8,
    "literal": 1
@@ -3008,10 +2977,6 @@
   },
   "lean/QOU/Nuclear/QValueNoCurrentInsertion.lean": {
    "type": 11
-  },
-  "lean/QOU/Nuclear/QuarkWeightTrace.lean": {
-   "type": 50,
-   "literal": 3
   },
   "lean/QOU/Nuclear/SU4FourRowHankelNormalization.lean": {
    "type": 38
