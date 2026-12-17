@@ -1282,6 +1282,7 @@ import QOU.Core.QWalkDoobTransform
 import QOU.Core.QWalkHeatFactor
 import QOU.Core.QWalkKernelFactor
 import QOU.Core.QbetaFmapPowerClassPrune
+import QOU.Core.QuVsQouAxiomBridge
 import QOU.Core.QuantumDilogTrunc
 import QOU.Core.QuantumLanglandsDual
 import QOU.Core.QuantumObservableUniverse
@@ -2555,6 +2556,7 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
+import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
 import QOU.QBeta.ClaspTrace
 import QOU.QGeometricLanglands.QOperHeckeCommRingAndSkyscraper
 import QOU.QuantumGroup.CayleyArgWrap
@@ -2764,6 +2766,7 @@ import QOU.StandardModel.TwoPhotonIndependence
 import QOU.StandardModel.TwoStageWeinbergThresholdRG
 import QOU.StandardModel.TypeBFoldingChiralityObstruction
 import QOU.StandardModel.TypeBMuonEquipartitionDischarge
+import QOU.StandardModel.VacuumRingCarrierBridges
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
