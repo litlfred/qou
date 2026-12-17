@@ -1,0 +1,215 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T11:13:56.756734+00:00",
+  "commitSha": "a64193341ce5d785e01b1f50ce58ba78d6032400",
+  "assertions": [
+    {
+      "name": "n20_born_gns_totality_across_viete_borromean_nodal_zero_and_euler_match",
+      "computed": "2.98456867611627643356185400133490631332082737848129186416494e-92",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "BornGnsTotalityChannelFusionAndGaloisCptN20N18N32.born_gns_slotModeArg_ge_one_and_pos"
+    },
+    {
+      "name": "n18_channel_conditioned_central_expectation_h3_h4_fusion_multiplicativity",
+      "computed": "7.49068216750751732344935906217388251186403734207069330613945e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "BornGnsTotalityChannelFusionAndGaloisCptN20N18N32.channel_conditioned_central_expectation_multiplicativity"
+    },
+    {
+      "name": "n32_galois_deck_multi_crossing_cpt_intertwining_across_six_braid_words",
+      "computed": "1.87267054187687933086233976554347062796600933551767332653486e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "BornGnsTotalityChannelFusionAndGaloisCptN20N18N32.hecke_braid_inversion_galoisDeck_intertwining"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 11,
+  "computation": "ntable-wave4a-gns-totality-channel-fusion-galois-cpt",
+  "scriptFile": "ntable_wave4a_gns_totality_channel_fusion_galois_cpt_probe.py",
+  "scriptHash": "30740c5b6800",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_wave4a_gns_totality_channel_fusion_galois_cpt_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_wave4a_gns_totality_channel_fusion_galois_cpt_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of N-Table Wave-4A (Salvages 1 + 3: N20, N18, N32, BornGnsTotalityChannelFusionAndGaloisCptN20N18N32.lean): (1) N20 Born/GNS squared-fidelity slot grand-potential totality f(|a(q)|^2) across {q_0, 3/2, q_zero, 2} including the exact closed-form Viète Borromean Markov root q_zero = 1.6587539788... (f(0) = 0, product vs Euler divided-power agreement < 1e-90, vs raw signed branch-cut failure at q = 2); (2) N18 2-cable Jones-Wenzl fusion ratio [3]_{q_0}/[2]_{q_0}^2 = 1 - [2]_{q_0}^-2 and exact channel-conditioned central expectation multiplicativity & log-additivity on H_3(q_0) and H_4(q_0) to < 1e-90; and (3) N32 Gal(k_q/k) Galois deck involution iota(tr_M(b)) = tr_M(b^-1) across T(2,2), T(2,3), 4_1, T(2,5), Borromean B_3, and Delta_3 to < 1e-90 vs unflipped real-q_0 framing asymmetry q_0^6.",
+  "auditOnly": "docs/audits/2026-12-17-ntable-wave4a-n20-n18-n32.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches; q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "n20_born_gns_totality_and_borromean_nodal_zero": {
+      "viete_depressed_cubic_y_zero": "2.114907541476755798515614060708543968123756263387176208658987111839571202959207342942",
+      "borromean_nodal_root_q_zero": "1.658753978836889654858336336104758296924521804465814901088363745925141834051974719186",
+      "raw_markov_trace_at_q_zero": "5.765083066190388259384885432322916732254186175089516740953811502161600276303940420789e-96",
+      "raw_markov_trace_at_q_eq_2_exact_fraction": "-1301/400",
+      "linear_u0_at_q_eq_2_exact_fraction": "-501/800",
+      "slot_grand_potential_profile": [
+        {
+          "point_label": "local_ambient_q0",
+          "q": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "raw_borromean_markov_trace_a": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+          "born_gns_squared_weight_x_eq_a2": "0.9971263950464067742184122098702069975024832458596419915305155857389411250124150202082",
+          "born_mode_u0_eq_1_plus_a2_qi": "1.898329400712183565023015555782260083648085607958415992581543204670885986204146836410",
+          "linear_raw_mode_1_plus_a_qi": "1.899622911066970368357742451054970801754021749100531022400041990178463697305746277774",
+          "linear_raw_violates_log_positivity": false,
+          "slot_grand_potential_f_born": "0.8210563764283856564400882930995468235019199308478778987656893294479254016134432085817",
+          "euler_vs_product_abs_diff": "2.984568676116276433561854001334906313320827378481291864164936601835994338879674776548e-92"
+        },
+        {
+          "point_label": "rational_3_over_2",
+          "q": "1.500000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "raw_borromean_markov_trace_a": "0.6204753816933304112791292278471765651252830740010227189714369201548688728175907663087",
+          "born_gns_squared_weight_x_eq_a2": "0.3849896992874840636753158691979118636494669281615941014934404723323769310533903478641",
+          "born_mode_u0_eq_1_plus_a2_qi": "1.256659799524989375783543912798607909099644618774396067662293648221584620702260231909",
+          "linear_raw_mode_1_plus_a_qi": "1.413650254462220274186086151898117710083522049334015145980957946769912581878393844206",
+          "linear_raw_violates_log_positivity": false,
+          "slot_grand_potential_f_born": "0.3551495182536653785740404957123967612781818644212338001774208703928890638236707220978",
+          "euler_vs_product_abs_diff": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97"
+        },
+        {
+          "point_label": "borromean_nodal_q_zero",
+          "q": "1.658753978836889654858336336104758296924521804465814901088363745925141834051974719186",
+          "raw_borromean_markov_trace_a": "0.0",
+          "born_gns_squared_weight_x_eq_a2": "0.0",
+          "born_mode_u0_eq_1_plus_a2_qi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "linear_raw_mode_1_plus_a_qi": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "linear_raw_violates_log_positivity": false,
+          "slot_grand_potential_f_born": "0.0",
+          "euler_vs_product_abs_diff": "0.0"
+        },
+        {
+          "point_label": "integer_q_eq_2",
+          "q": "2.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "raw_borromean_markov_trace_a": "-3.252500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "born_gns_squared_weight_x_eq_a2": "10.57875625000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "born_mode_u0_eq_1_plus_a2_qi": "6.289378125000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "linear_raw_mode_1_plus_a_qi": "-0.6262500000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "linear_raw_violates_log_positivity": true,
+          "slot_grand_potential_f_born": "4.610687454257655869566906583770660601545185544693188228716702981058741329207018030872",
+          "euler_vs_product_abs_diff": "1.198509146801202771751897449947821201898245974731310928982311796188258118828543910269e-94"
+        }
+      ]
+    },
+    "n18_channel_conditioned_two_cable_fusion": {
+      "qInt2_q0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "qInt3_q0": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "jw_two_cable_fusion_ratio_3q_over_2q_sq": "0.7527021132519654015937793516202361378301755988749046813260281571023247969904812065316",
+      "singlet_complement_1_over_2q_sq": "0.2472978867480345984062206483797638621698244011250953186739718428976752030095187934684",
+      "h3_p2_unconditioned_defect": "0.4777635476921765205574242230668140533325855858899518630364122213934234882391367076829",
+      "h3_p2_conditioned_log_additivity_residual": "2.809005812815318996293509648315205941949014003276509989802293272316229966004399789692e-96",
+      "h4_disjoint_two_cable_factorisation_residual": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "h4_e31_unconditioned_defect": "0.6329054219606600844042039137086215373798266339199702765772746802422254912312868289420",
+      "h4_e31_conditioned_mult_and_log_residual": "5.618011625630637992587019296630411883898028006553019979604586544632459932008799579384e-96"
+    },
+    "n32_galois_deck_multi_crossing_cpt": {
+      "symbolic_aether_quad_ext_galois_ok": true,
+      "hopf_t22_framing_writhe_factor_q0_pow_6": "1.870198026749108017999330883898209914098494807643958095132478281099248926721700509632",
+      "rational_11_10_pow_12_minus_10_pow_12": 2138428376721,
+      "multi_crossing_cpt_table": [
+        {
+          "word": "T(2,2)_Hopf",
+          "strands": 2,
+          "writhe": 2,
+          "tr_M_forward_at_q0": "1.128088744114353785593151654999246049283482818755208765636198359511145775263856757075",
+          "tr_M_inverse_at_q0": "0.9156174644181682038088676806781422604847311419582973433997524373441445051050811452886",
+          "galois_iota_tr_M_forward": "0.9156174644181682038088676806781422604847311419582973433997524373441445051050811452886",
+          "galois_cpt_abs_residual": "0.0",
+          "framed_galois_cpt_abs_residual": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "unflipped_real_q0_mirror_gap": "0.2124712796961855817842839743211037887987516767969114222364459221670012701587756117867"
+        },
+        {
+          "word": "T(2,3)_trefoil_2strand",
+          "strands": 2,
+          "writhe": 3,
+          "tr_M_forward_at_q0": "0.8485266070590095562017497468121070803664289632741768888875577134320309618454010054468",
+          "tr_M_inverse_at_q0": "0.2122084776570580422763784979978525064193212518308912363467102050783540166296899387430",
+          "galois_iota_tr_M_forward": "0.2122084776570580422763784979978525064193212518308912363467102050783540166296899387430",
+          "galois_cpt_abs_residual": "0.0",
+          "framed_galois_cpt_abs_residual": "0.0",
+          "unflipped_real_q0_mirror_gap": "0.6363181294019515139253712488142545739471077114432856525408475083536769452157110667038"
+        },
+        {
+          "word": "4_1_figure_eight",
+          "strands": 3,
+          "writhe": 0,
+          "tr_M_forward_at_q0": "0.2801956422726949814331225775762076206173359663389827024058100113436662954165318697058",
+          "tr_M_inverse_at_q0": "0.2801956422726949814331225775762076206173359663389827024058100113436662954165318697058",
+          "galois_iota_tr_M_forward": "0.2801956422726949814331225775762076206173359663389827024058100113436662954165318697058",
+          "galois_cpt_abs_residual": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97",
+          "framed_galois_cpt_abs_residual": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97",
+          "unflipped_real_q0_mirror_gap": "0.0"
+        },
+        {
+          "word": "T(2,5)_cinquefoil",
+          "strands": 2,
+          "writhe": 5,
+          "tr_M_forward_at_q0": "1.121451057805068277596620306189446593823879558326848139430988322483476785900887203488",
+          "tr_M_inverse_at_q0": "0.03006404494013856054148805707396597355257664594188996587295042884838525801517305401784",
+          "galois_iota_tr_M_forward": "0.03006404494013856054148805707396597355257664594188996587295042884838525801517305401784",
+          "galois_cpt_abs_residual": "0.0",
+          "framed_galois_cpt_abs_residual": "2.340838177346099163577924706929338284957511669397091658168577726930191638336999824743e-97",
+          "unflipped_real_q0_mirror_gap": "1.091387012864929717055132249115480620271302912384958173558037893635091527885714149470"
+        },
+        {
+          "word": "B_3_Borromean",
+          "strands": 3,
+          "writhe": 0,
+          "tr_M_forward_at_q0": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+          "tr_M_inverse_at_q0": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+          "galois_iota_tr_M_forward": "0.9985621638367872659512131351466502020940258800594110792060224450547391249057218902633",
+          "galois_cpt_abs_residual": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "framed_galois_cpt_abs_residual": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+          "unflipped_real_q0_mirror_gap": "0.0"
+        },
+        {
+          "word": "Delta_3_three_strand_twist",
+          "strands": 3,
+          "writhe": 3,
+          "tr_M_forward_at_q0": "0.6911664783584445261477195309790462066142411186780995347696930553188189330789845369877",
+          "tr_M_inverse_at_q0": "0.3695686063576230723304087138309133801715090964269685904645748631915660453961064072022",
+          "galois_iota_tr_M_forward": "0.3695686063576230723304087138309133801715090964269685904645748631915660453961064072022",
+          "galois_cpt_abs_residual": "0.0",
+          "framed_galois_cpt_abs_residual": "0.0",
+          "unflipped_real_q0_mirror_gap": "0.3215978720008214538173108171481328264427320222511309443051181921272528876828781297855"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
