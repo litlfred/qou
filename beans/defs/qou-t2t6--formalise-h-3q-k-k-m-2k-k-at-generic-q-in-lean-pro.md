@@ -1,7 +1,7 @@
 ---
 # qou-t2t6
 $schema: bean/1.0.0
-title: Formalise H_3(q) ⊗ k ≅ k ⊕ M_2(k) ⊕ k at generic q in Lean (prop:three-parameters-wedderburn, provedIn geckpfeiffer2000)
+title: 'Formalise H_3(q) ⊗ k ≅ k ⊕ M_2(k) ⊕ k at generic q in Lean (prop:three-parameters-wedderburn, provedIn geckpfeiffer2000)'
 status: completed
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-o4k6
 $schema: bean/1.0.0
-title: Cross-check ki52.pdf at qou:QOU.QBeta.Stokes3LargeOrderAmplitude
+title: 'Cross-check ki52.pdf at qou:QOU.QBeta.Stokes3LargeOrderAmplitude'
 status: completed
 pr: 8380
 type: task

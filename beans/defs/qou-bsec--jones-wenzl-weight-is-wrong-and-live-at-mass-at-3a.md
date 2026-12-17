@@ -1,7 +1,7 @@
 ---
 # qou-bsec
 $schema: bean/1.0.0
-title: jones_wenzl_weight is wrong and LIVE at mass_at_3A_proper.py:592
+title: 'jones_wenzl_weight is wrong and LIVE at mass_at_3A_proper.py:592'
 status: completed
 type: task
 priority: normal

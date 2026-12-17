@@ -1,7 +1,7 @@
 ---
 # qou-3xsv
 $schema: bean/1.0.0
-title: Cite 0806.3105v3.pdf at conj:sm-hypercharge-invariant
+title: 'Cite 0806.3105v3.pdf at conj:sm-hypercharge-invariant'
 status: completed
 type: task
 priority: normal

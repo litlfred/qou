@@ -1,7 +1,7 @@
 ---
 # qou-xg4l
 $schema: bean/1.0.0
-title: Remark interpreting [kronheimer2004] at qou:QOU.Calculations.skein_mass_residue
+title: 'Remark interpreting [kronheimer2004] at qou:QOU.Calculations.skein_mass_residue'
 status: completed
 pr: 8435
 type: task

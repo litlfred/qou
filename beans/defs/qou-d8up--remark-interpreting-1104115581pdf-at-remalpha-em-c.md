@@ -1,7 +1,7 @@
 ---
 # qou-d8up
 $schema: bean/1.0.0
-title: Remark interpreting 1104115581.pdf at rem:alpha-em-categorical-trace
+title: 'Remark interpreting 1104115581.pdf at rem:alpha-em-categorical-trace'
 status: completed
 type: task
 priority: normal

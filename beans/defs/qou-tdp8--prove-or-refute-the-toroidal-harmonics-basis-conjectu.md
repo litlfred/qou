@@ -1,7 +1,7 @@
 ---
 # qou-tdp8
 $schema: bean/1.0.0
-title: Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)
+title: 'Prove or refute the toroidal-harmonics basis conjecture (conj:qbeta-toroidal-harmonics-basis)'
 status: scrapped
 type: task
 priority: normal

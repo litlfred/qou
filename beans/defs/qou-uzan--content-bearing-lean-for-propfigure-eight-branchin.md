@@ -1,7 +1,7 @@
 ---
 # qou-uzan
 $schema: bean/1.0.0
-title: Content-bearing Lean for prop:figure-eight-branching-rule
+title: 'Content-bearing Lean for prop:figure-eight-branching-rule'
 status: completed
 type: task
 tags:

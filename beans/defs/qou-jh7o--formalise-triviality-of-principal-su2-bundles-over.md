@@ -1,7 +1,7 @@
 ---
 # qou-jh7o
 $schema: bean/1.0.0
-title: Formalise triviality of principal SU(2)-bundles over S^2 (lem:mi-sw-abelianisation-cartan item 1)
+title: 'Formalise triviality of principal SU(2)-bundles over S^2 (lem:mi-sw-abelianisation-cartan item 1)'
 status: todo
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-6n93
 $schema: bean/1.0.0
-title: Cite 2304.12545v1 (1).pdf at conj:borromean-bloch-group-element
+title: 'Cite 2304.12545v1 (1).pdf at conj:borromean-bloch-group-element'
 status: scrapped
 type: task
 priority: normal

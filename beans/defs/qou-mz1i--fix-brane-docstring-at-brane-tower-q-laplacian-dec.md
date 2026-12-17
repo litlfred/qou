@@ -1,7 +1,7 @@
 ---
 # qou-mz1i
 $schema: bean/1.0.0
-title: Fix brane docstring at brane_tower_q_laplacian_decay.lean:47 and add Ch-8 glossary entry for 'brane'
+title: 'Fix brane docstring at brane_tower_q_laplacian_decay.lean:47 and add Ch-8 glossary entry for ''brane'''
 status: completed
 type: task
 priority: normal

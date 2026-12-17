@@ -1,7 +1,7 @@
 ---
 # qou-qqzm
 $schema: bean/1.0.0
-title: Add reference for [dgkmsv2009] at conj:brunnian-property-of-borromean
+title: 'Add reference for [dgkmsv2009] at conj:brunnian-property-of-borromean'
 status: scrapped
 type: task
 priority: normal

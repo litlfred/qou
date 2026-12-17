@@ -1,7 +1,7 @@
 ---
 # qou-de9n
 $schema: bean/1.0.0
-title: Add reference for 9705010v1.pdf at prop:mi-sw-abelianisation
+title: 'Add reference for 9705010v1.pdf at prop:mi-sw-abelianisation'
 status: completed
 type: task
 priority: normal

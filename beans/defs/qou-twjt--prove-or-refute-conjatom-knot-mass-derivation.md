@@ -1,7 +1,7 @@
 ---
 # qou-twjt
 $schema: bean/1.0.0
-title: Prove or refute conj:atom-knot-mass-derivation
+title: 'Prove or refute conj:atom-knot-mass-derivation'
 status: todo
 type: task
 priority: normal

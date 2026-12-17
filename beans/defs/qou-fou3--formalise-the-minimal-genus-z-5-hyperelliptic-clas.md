@@ -1,7 +1,7 @@
 ---
 # qou-fou3
 $schema: bean/1.0.0
-title: Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)
+title: 'Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)'
 status: completed
 type: task
 priority: normal

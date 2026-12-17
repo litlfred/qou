@@ -1,7 +1,7 @@
 ---
 # qou-aj49
 $schema: bean/1.0.0
-title: def:frobenius-hopf-substrate axiom 2 (multiplicative counit) + Frobenius relation + counit law forces A = k·1
+title: 'def:frobenius-hopf-substrate axiom 2 (multiplicative counit) + Frobenius relation + counit law forces A = k·1'
 status: completed
 type: bug
 priority: high

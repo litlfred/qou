@@ -1,7 +1,7 @@
 ---
 # qou-fst7
 $schema: bean/1.0.0
-title: Four strands: exact H4 expansion of [[s1^2,s2^2],s3^2] and its trace order
+title: 'Four strands: exact H4 expansion of [[s1^2,s2^2],s3^2] and its trace order'
 status: todo
 type: task
 priority: medium

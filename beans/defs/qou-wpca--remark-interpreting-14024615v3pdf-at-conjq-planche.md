@@ -1,7 +1,7 @@
 ---
 # qou-wpca
 $schema: bean/1.0.0
-title: Remark interpreting 1402.4615v3.pdf at conj:q-plancherel-asymptotic-skeleton
+title: 'Remark interpreting 1402.4615v3.pdf at conj:q-plancherel-asymptotic-skeleton'
 status: completed
 pr: 8431
 type: task

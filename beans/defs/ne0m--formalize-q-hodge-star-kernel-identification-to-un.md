@@ -1,7 +1,7 @@
 ---
 # ne0m
 $schema: bean/1.0.0
-title: Formalize q-Hodge-star kernel identification to unblock lem:nsi-q-deformed-kernel
+title: 'Formalize q-Hodge-star kernel identification to unblock lem:nsi-q-deformed-kernel'
 status: todo
 type: task
 priority: low

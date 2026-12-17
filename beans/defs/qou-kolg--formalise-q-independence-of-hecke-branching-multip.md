@@ -1,7 +1,7 @@
 ---
 # qou-kolg
 $schema: bean/1.0.0
-title: Formalise q-independence of Hecke branching multiplicities (= LR coefficients) in Lean (prop:lr-coefficient-hecke, provedIn macdonald1995 / geckpfeiffer2000)
+title: 'Formalise q-independence of Hecke branching multiplicities (= LR coefficients) in Lean (prop:lr-coefficient-hecke, provedIn macdonald1995 / geckpfeiffer2000)'
 status: completed
 type: task
 priority: normal

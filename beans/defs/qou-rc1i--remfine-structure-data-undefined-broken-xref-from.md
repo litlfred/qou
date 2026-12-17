@@ -1,7 +1,7 @@
 ---
 # qou-rc1i
 $schema: bean/1.0.0
-title: rem:fine-structure-data undefined — broken xref from meson-em-sinh-closed-form
+title: 'rem:fine-structure-data undefined — broken xref from meson-em-sinh-closed-form'
 status: completed
 type: task
 priority: normal

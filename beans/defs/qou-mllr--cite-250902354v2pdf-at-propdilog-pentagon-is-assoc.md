@@ -1,7 +1,7 @@
 ---
 # qou-mllr
 $schema: bean/1.0.0
-title: Cite 2509.02354v2.pdf at prop:dilog-pentagon-is-associator
+title: 'Cite 2509.02354v2.pdf at prop:dilog-pentagon-is-associator'
 status: completed
 pr: 8380
 type: task

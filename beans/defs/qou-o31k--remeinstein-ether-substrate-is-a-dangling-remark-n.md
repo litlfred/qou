@@ -1,7 +1,7 @@
 ---
 # qou-o31k
 $schema: bean/1.0.0
-title: rem:einstein-ether-substrate is a dangling remark (no interprets field)
+title: 'rem:einstein-ether-substrate is a dangling remark (no interprets field)'
 status: completed
 type: task
 priority: normal

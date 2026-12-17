@@ -1,7 +1,7 @@
 ---
 # qou-9xlm
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result prop:thurston-volume-additivity (provedIn thurston1978)
+title: 'Formalise in Lean the cited result prop:thurston-volume-additivity (provedIn thurston1978)'
 status: scrapped
 type: task
 priority: normal

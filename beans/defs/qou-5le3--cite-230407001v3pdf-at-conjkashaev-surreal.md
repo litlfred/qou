@@ -1,7 +1,7 @@
 ---
 # qou-5le3
 $schema: bean/1.0.0
-title: Cite 2304.07001v3.pdf at conj:kashaev-surreal
+title: 'Cite 2304.07001v3.pdf at conj:kashaev-surreal'
 status: completed
 type: task
 priority: normal

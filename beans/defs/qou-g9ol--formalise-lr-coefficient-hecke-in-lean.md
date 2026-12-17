@@ -1,7 +1,7 @@
 ---
 # qou-g9ol
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result prop:lr-coefficient-hecke (provedIn macdonald1995)
+title: 'Formalise in Lean the cited result prop:lr-coefficient-hecke (provedIn macdonald1995)'
 status: scrapped
 type: task
 priority: normal

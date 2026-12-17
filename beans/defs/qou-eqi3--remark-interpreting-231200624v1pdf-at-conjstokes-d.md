@@ -1,7 +1,7 @@
 ---
 # qou-eqi3
 $schema: bean/1.0.0
-title: Remark interpreting 2312.00624v1.pdf at conj:stokes-dt-bps-bridge
+title: 'Remark interpreting 2312.00624v1.pdf at conj:stokes-dt-bps-bridge'
 status: completed
 type: task
 priority: normal

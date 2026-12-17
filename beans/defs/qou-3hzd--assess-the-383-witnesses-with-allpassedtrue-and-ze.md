@@ -1,7 +1,7 @@
 ---
 # qou-3hzd
 $schema: bean/1.0.0
-title: Assess the ~383 witnesses with allPassed:true and zero assertions (NOT the wrap_legacy bug)
+title: 'Assess the ~383 witnesses with allPassed:true and zero assertions (NOT the wrap_legacy bug)'
 status: completed
 type: task
 priority: normal

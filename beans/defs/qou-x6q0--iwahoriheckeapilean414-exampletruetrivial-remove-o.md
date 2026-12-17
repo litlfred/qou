@@ -1,7 +1,7 @@
 ---
 # qou-x6q0
 $schema: bean/1.0.0
-title: IwahoriHeckeAPI.lean:414 example:True:=trivial — remove or give content
+title: 'IwahoriHeckeAPI.lean:414 example:True:=trivial — remove or give content'
 status: completed
 type: task
 priority: low

@@ -1,7 +1,7 @@
 ---
 # qou-lyni
 $schema: bean/1.0.0
-title: def:ew-interface-knot is a dangling reference cited by the convolution grid
+title: 'def:ew-interface-knot is a dangling reference cited by the convolution grid'
 status: completed
 type: bug
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-m9sh
 $schema: bean/1.0.0
-title: Formalise the level-2 Markov-trace weight decomposition tr_M = Σ s_λ(q,q⁻¹)/[2]^n χ^λ in Lean (prop:schur-weyl-mass-decomposition, provedIn wenzl1988)
+title: 'Formalise the level-2 Markov-trace weight decomposition tr_M = Σ s_λ(q,q⁻¹)/[2]^n χ^λ in Lean (prop:schur-weyl-mass-decomposition, provedIn wenzl1988)'
 status: todo
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-a92u
 $schema: bean/1.0.0
-title: Cite [garoufalidis-gu-marino2021] at qou:QOU.QBeta.FiveTwoDTSpectrumSplit
+title: 'Cite [garoufalidis-gu-marino2021] at qou:QOU.QBeta.FiveTwoDTSpectrumSplit'
 status: completed
 type: task
 priority: normal

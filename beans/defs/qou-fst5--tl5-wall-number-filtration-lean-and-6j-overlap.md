@@ -1,7 +1,7 @@
 ---
 # qou-fst5
 $schema: bean/1.0.0
-title: TL2 x TL3 in TL5: wall-number filtration in Lean, and the 6j overlap with the cellular basis
+title: 'TL2 x TL3 in TL5: wall-number filtration in Lean, and the 6j overlap with the cellular basis'
 status: todo
 type: task
 priority: medium

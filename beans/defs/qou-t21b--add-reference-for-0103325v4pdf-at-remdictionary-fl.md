@@ -1,7 +1,7 @@
 ---
 # qou-t21b
 $schema: bean/1.0.0
-title: Add reference for 0103325v4.pdf at rem:dictionary-flavor-layer
+title: 'Add reference for 0103325v4.pdf at rem:dictionary-flavor-layer'
 status: completed
 type: task
 priority: normal

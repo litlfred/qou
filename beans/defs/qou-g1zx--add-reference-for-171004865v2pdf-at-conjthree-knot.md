@@ -1,7 +1,7 @@
 ---
 # qou-g1zx
 $schema: bean/1.0.0
-title: Add reference for 1710.04865v2.pdf at conj:three-knot-jet-order-independence
+title: 'Add reference for 1710.04865v2.pdf at conj:three-knot-jet-order-independence'
 status: completed
 type: task
 priority: normal

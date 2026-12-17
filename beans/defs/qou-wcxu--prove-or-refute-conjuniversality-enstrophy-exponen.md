@@ -1,7 +1,7 @@
 ---
 # qou-wcxu
 $schema: bean/1.0.0
-title: Prove or refute conj:universality (enstrophy exponent alpha depends only on chi(A), d, gauge rank)
+title: 'Prove or refute conj:universality (enstrophy exponent alpha depends only on chi(A), d, gauge rank)'
 status: todo
 type: task
 tags:

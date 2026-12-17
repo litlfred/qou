@@ -1,7 +1,7 @@
 ---
 # qou-ubpl
 $schema: bean/1.0.0
-title: Prove or refute conj:brane-boundary-exceptional-object (simple kernel at degeneration loci; fixed subobjects vs monodromy fixed points)
+title: 'Prove or refute conj:brane-boundary-exceptional-object (simple kernel at degeneration loci; fixed subobjects vs monodromy fixed points)'
 status: todo
 type: task
 priority: normal

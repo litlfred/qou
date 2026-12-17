@@ -1,7 +1,7 @@
 ---
 # qou-estq
 $schema: bean/1.0.0
-title: Remark interpreting 50067518.pdf at conj:binding-manybody-eq-jet-filtration
+title: 'Remark interpreting 50067518.pdf at conj:binding-manybody-eq-jet-filtration'
 status: completed
 type: task
 priority: normal

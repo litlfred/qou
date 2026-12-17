@@ -1,7 +1,7 @@
 ---
 # qou-09yi
 $schema: bean/1.0.0
-title: Cite [meissner2004] at conj:lqg-entropy-qdim-partition-pole
+title: 'Cite [meissner2004] at conj:lqg-entropy-qdim-partition-pole'
 status: completed
 pr: 8445
 type: task

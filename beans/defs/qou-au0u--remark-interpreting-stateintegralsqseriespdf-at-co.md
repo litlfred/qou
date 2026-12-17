@@ -1,7 +1,7 @@
 ---
 # qou-au0u
 $schema: bean/1.0.0
-title: Remark interpreting state.integrals.qseries.pdf at conj:stokes-dt-bps-bridge
+title: 'Remark interpreting state.integrals.qseries.pdf at conj:stokes-dt-bps-bridge'
 status: completed
 type: task
 priority: normal

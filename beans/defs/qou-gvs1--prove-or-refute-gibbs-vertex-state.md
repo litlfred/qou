@@ -1,7 +1,7 @@
 ---
 # qou-gvs1
 $schema: bean/1.0.0
-title: Prove or refute that the vertex state is the Gibbs state of K on two doublet legs (conj:gibbs-vertex-state)
+title: 'Prove or refute that the vertex state is the Gibbs state of K on two doublet legs (conj:gibbs-vertex-state)'
 status: todo
 type: task
 priority: normal

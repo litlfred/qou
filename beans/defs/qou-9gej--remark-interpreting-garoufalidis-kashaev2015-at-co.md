@@ -1,7 +1,7 @@
 ---
 # qou-9gej
 $schema: bean/1.0.0
-title: Remark interpreting [garoufalidis-kashaev2015] at conj:stokes-dt-bps-bridge
+title: 'Remark interpreting [garoufalidis-kashaev2015] at conj:stokes-dt-bps-bridge'
 status: completed
 type: task
 priority: normal

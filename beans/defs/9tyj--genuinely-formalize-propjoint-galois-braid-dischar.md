@@ -1,7 +1,7 @@
 ---
 # 9tyj
 $schema: bean/1.0.0
-title: Genuinely formalize prop:joint-galois-braid-discharged (replace self-assuming galois_central Lean shell)
+title: 'Genuinely formalize prop:joint-galois-braid-discharged (replace self-assuming galois_central Lean shell)'
 status: completed
 pr: 8243
 type: task

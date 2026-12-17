@@ -1,7 +1,7 @@
 ---
 # qou-oguc
 $schema: bean/1.0.0
-title: Add reference for 2604.16077v1.pdf at conj:kashaev-volume-conjecture
+title: 'Add reference for 2604.16077v1.pdf at conj:kashaev-volume-conjecture'
 status: completed
 type: task
 priority: normal

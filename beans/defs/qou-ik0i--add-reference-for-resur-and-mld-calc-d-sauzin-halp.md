@@ -1,7 +1,7 @@
 ---
 # qou-ik0i
 $schema: bean/1.0.0
-title: Add reference for Resur_and_Mld_Calc_D_SAUZIN_HAL.pdf at conj:stokes-dt-bps-bridge
+title: 'Add reference for Resur_and_Mld_Calc_D_SAUZIN_HAL.pdf at conj:stokes-dt-bps-bridge'
 status: completed
 type: task
 priority: normal

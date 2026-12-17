@@ -1,7 +1,7 @@
 ---
 # qou-b4fe
 $schema: bean/1.0.0
-title: Source the crystallographic restriction at rem:fivefold-crystallographic-obstruction beyond shechtman1984 (UNVERIFIED LEAD)
+title: 'Source the crystallographic restriction at rem:fivefold-crystallographic-obstruction beyond shechtman1984 (UNVERIFIED LEAD)'
 status: completed
 type: task
 priority: low

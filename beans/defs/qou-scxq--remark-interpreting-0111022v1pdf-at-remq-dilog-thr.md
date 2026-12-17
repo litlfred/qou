@@ -1,7 +1,7 @@
 ---
 # qou-scxq
 $schema: bean/1.0.0
-title: Remark interpreting 0111022v1.pdf at rem:q-dilog-three-contexts
+title: 'Remark interpreting 0111022v1.pdf at rem:q-dilog-three-contexts'
 status: completed
 type: task
 priority: normal

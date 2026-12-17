@@ -1,7 +1,7 @@
 ---
 # qou-fst0
 $schema: bean/1.0.0
-title: Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)
+title: 'Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)'
 status: in-progress
 type: epic
 priority: medium

@@ -1,7 +1,7 @@
 ---
 # qou-z2lc
 $schema: bean/1.0.0
-title: Formalise the Gröbner–Shirshov basis of H_n(q) (kangleeleeoh2002 Prop. 4.3) in Lean (prop:shell-closure-normal-form, provedIn)
+title: 'Formalise the Gröbner–Shirshov basis of H_n(q) (kangleeleeoh2002 Prop. 4.3) in Lean (prop:shell-closure-normal-form, provedIn)'
 status: todo
 type: task
 parent: qou-rtxm

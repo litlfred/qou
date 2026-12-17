@@ -1,7 +1,7 @@
 ---
 # qou-wxyt
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result lem:piece-a-specht-character-trace (provedIn jucys1974)
+title: 'Formalise in Lean the cited result lem:piece-a-specht-character-trace (provedIn jucys1974)'
 status: scrapped
 type: task
 priority: normal

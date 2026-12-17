@@ -1,7 +1,7 @@
 ---
 # qou-88vm
 $schema: bean/1.0.0
-title: Define the Reeb residue operator and observer trace on forms for conj:topological-charge-quantization
+title: 'Define the Reeb residue operator and observer trace on forms for conj:topological-charge-quantization'
 status: todo
 type: task
 priority: normal

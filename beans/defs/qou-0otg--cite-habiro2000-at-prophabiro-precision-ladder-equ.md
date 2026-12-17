@@ -1,7 +1,7 @@
 ---
 # qou-0otg
 $schema: bean/1.0.0
-title: Cite [habiro2000] at prop:habiro-precision-ladder-equivalence
+title: 'Cite [habiro2000] at prop:habiro-precision-ladder-equivalence'
 status: completed
 pr: 8289
 type: task

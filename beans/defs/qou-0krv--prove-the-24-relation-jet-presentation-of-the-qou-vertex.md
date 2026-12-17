@@ -1,7 +1,7 @@
 ---
 # qou-0krv
 $schema: bean/1.0.0
-title: Prove or refute that the 24 jet relations present the level-n QOU vertex algebra (conj:vertex-algebra-jet-presentation)
+title: 'Prove or refute that the 24 jet relations present the level-n QOU vertex algebra (conj:vertex-algebra-jet-presentation)'
 status: todo
 type: task
 priority: normal

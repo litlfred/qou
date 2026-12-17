@@ -1,7 +1,7 @@
 ---
 # qou-fst6
 $schema: bean/1.0.0
-title: Transfer step: braid relation on S_n, and tie to the concrete H3 engine
+title: 'Transfer step: braid relation on S_n, and tie to the concrete H3 engine'
 status: todo
 type: task
 priority: medium

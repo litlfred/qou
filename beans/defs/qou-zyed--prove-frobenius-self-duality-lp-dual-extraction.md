@@ -1,7 +1,7 @@
 ---
 # qou-zyed
 $schema: bean/1.0.0
-title: Prove or refute that Frobenius self-duality of (TL_n(q), tau) makes tau-extraction produce LP-dual variables (conj:frobenius-self-duality-forces-lp-dual-extraction)
+title: 'Prove or refute that Frobenius self-duality of (TL_n(q), tau) makes tau-extraction produce LP-dual variables (conj:frobenius-self-duality-forces-lp-dual-extraction)'
 status: todo
 type: task
 priority: normal

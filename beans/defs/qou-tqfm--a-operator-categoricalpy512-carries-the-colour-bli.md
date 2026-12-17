@@ -1,7 +1,7 @@
 ---
 # qou-tqfm
 $schema: bean/1.0.0
-title: a_operator_categorical.py:512 carries the colour-blind -h/2 under an I_pn label
+title: 'a_operator_categorical.py:512 carries the colour-blind -h/2 under an I_pn label'
 status: completed
 type: task
 priority: normal

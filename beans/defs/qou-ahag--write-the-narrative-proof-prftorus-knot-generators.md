@@ -1,7 +1,7 @@
 ---
 # qou-ahag
 $schema: bean/1.0.0
-title: Write the narrative proof prf:torus-knot-generators
+title: 'Write the narrative proof prf:torus-knot-generators'
 status: in-progress
 type: task
 priority: normal

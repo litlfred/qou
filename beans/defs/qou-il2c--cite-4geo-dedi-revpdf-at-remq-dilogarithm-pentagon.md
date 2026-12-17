@@ -1,7 +1,7 @@
 ---
 # qou-il2c
 $schema: bean/1.0.0
-title: Cite 4GEO-DEDI-REV.pdf at rem:q-dilogarithm-pentagon-associator
+title: 'Cite 4GEO-DEDI-REV.pdf at rem:q-dilogarithm-pentagon-associator'
 status: completed
 pr: 8355
 type: task

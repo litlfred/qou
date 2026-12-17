@@ -1,7 +1,7 @@
 ---
 # qou-76q6
 $schema: bean/1.0.0
-title: Formalise in Lean that every knot diagram unknots by crossing changes (cited lickorish1997 in thm:generation-completeness)
+title: 'Formalise in Lean that every knot diagram unknots by crossing changes (cited lickorish1997 in thm:generation-completeness)'
 status: scrapped
 type: task
 parent: qou-rtxm

@@ -1,7 +1,7 @@
 ---
 # qou-fst2
 $schema: bean/1.0.0
-title: Braid-length filtration on the L<=6 census: decidable b0 (crossing graph, linking graph) and Brunnian predicates in Lean
+title: 'Braid-length filtration on the L<=6 census: decidable b0 (crossing graph, linking graph) and Brunnian predicates in Lean'
 status: todo
 type: task
 priority: medium

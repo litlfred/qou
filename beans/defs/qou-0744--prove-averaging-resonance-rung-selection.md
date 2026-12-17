@@ -1,7 +1,7 @@
 ---
 # qou-0744
 $schema: bean/1.0.0
-title: Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)
+title: 'Prove or refute the averaging-resonant rung selection k_res = floor(n/2) + wrap (conj:averaging-resonance-rule)'
 status: todo
 type: task
 priority: normal

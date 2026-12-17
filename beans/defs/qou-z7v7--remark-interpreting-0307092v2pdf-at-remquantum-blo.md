@@ -1,7 +1,7 @@
 ---
 # qou-z7v7
 $schema: bean/1.0.0
-title: Remark interpreting 0307092v2.pdf at rem:quantum-bloch-group-framework-connection
+title: 'Remark interpreting 0307092v2.pdf at rem:quantum-bloch-group-framework-connection'
 status: completed
 pr: 8440
 type: task

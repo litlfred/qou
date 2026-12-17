@@ -1,7 +1,7 @@
 ---
 # qou-7ji4
 $schema: bean/1.0.0
-title: Cite 1202.4698.pdf at rem:channel-rotation-askey-lit
+title: 'Cite 1202.4698.pdf at rem:channel-rotation-askey-lit'
 status: completed
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-s4xp
 $schema: bean/1.0.0
-title: Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated
+title: 'Construct the Chern–Simons level decomposition Phi_n(K) of hyperbolic volume so conj:cs-evaluation-faithfulness can be stated'
 status: todo
 type: task
 priority: normal

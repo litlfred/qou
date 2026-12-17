@@ -1,7 +1,7 @@
 ---
 # qou-hxv9
 $schema: bean/1.0.0
-title: Add reference for phys-rep09.pdf at prop:mi-sw-abelianisation
+title: 'Add reference for phys-rep09.pdf at prop:mi-sw-abelianisation'
 status: completed
 type: task
 priority: normal

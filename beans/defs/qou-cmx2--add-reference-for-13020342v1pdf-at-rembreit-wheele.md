@@ -1,7 +1,7 @@
 ---
 # qou-cmx2
 $schema: bean/1.0.0
-title: Add reference for 1302.0342v1.pdf at rem:breit-wheeler-vertex-literature
+title: 'Add reference for 1302.0342v1.pdf at rem:breit-wheeler-vertex-literature'
 status: completed
 type: task
 priority: normal

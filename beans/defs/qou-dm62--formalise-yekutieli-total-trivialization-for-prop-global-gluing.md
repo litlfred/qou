@@ -1,7 +1,7 @@
 ---
 # qou-dm62
 $schema: bean/1.0.0
-title: Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)
+title: 'Formalise Yekutieli Thm 7.2 / Cor 7.5 (smooth case) in Lean (prop:global-gluing, provedIn)'
 status: todo
 type: task
 priority: normal

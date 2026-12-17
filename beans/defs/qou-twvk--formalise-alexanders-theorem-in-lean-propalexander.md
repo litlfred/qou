@@ -1,7 +1,7 @@
 ---
 # qou-twvk
 $schema: bean/1.0.0
-title: Formalise Alexander's theorem in Lean (prop:alexander-theorem, provedIn alexander1923)
+title: 'Formalise Alexander''s theorem in Lean (prop:alexander-theorem, provedIn alexander1923)'
 status: todo
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-kgs0
 $schema: bean/1.0.0
-title: Add reference for 9308100v1 (1).pdf at rem:information-paradox-incompleteness
+title: 'Add reference for 9308100v1 (1).pdf at rem:information-paradox-incompleteness'
 status: completed
 type: task
 priority: normal

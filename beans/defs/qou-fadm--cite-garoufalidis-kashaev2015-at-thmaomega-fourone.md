@@ -1,7 +1,7 @@
 ---
 # qou-fadm
 $schema: bean/1.0.0
-title: Cite [garoufalidis-kashaev2015] at thm:aomega-fourone-dt-count
+title: 'Cite [garoufalidis-kashaev2015] at thm:aomega-fourone-dt-count'
 status: scrapped
 type: task
 priority: normal

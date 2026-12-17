@@ -1,7 +1,7 @@
 ---
 # qou-qkev
 $schema: bean/1.0.0
-title: Prove or refute the LR-weighted peel recursion cv(A+1) = w(A) cv(A) for the atomic-braid character (conj:operator-valued-combiner-convergence)
+title: 'Prove or refute the LR-weighted peel recursion cv(A+1) = w(A) cv(A) for the atomic-braid character (conj:operator-valued-combiner-convergence)'
 status: todo
 type: task
 priority: normal

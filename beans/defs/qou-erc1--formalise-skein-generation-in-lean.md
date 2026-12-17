@@ -1,7 +1,7 @@
 ---
 # qou-erc1
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result prop:skein-generation (provedIn lickorish1997)
+title: 'Formalise in Lean the cited result prop:skein-generation (provedIn lickorish1997)'
 status: scrapped
 type: task
 priority: normal

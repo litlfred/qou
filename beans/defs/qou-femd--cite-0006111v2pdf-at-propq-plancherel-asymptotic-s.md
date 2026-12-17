@@ -1,7 +1,7 @@
 ---
 # qou-femd
 $schema: bean/1.0.0
-title: Cite 0006111v2.pdf at prop:q-plancherel-asymptotic-skeleton
+title: 'Cite 0006111v2.pdf at prop:q-plancherel-asymptotic-skeleton'
 status: scrapped
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-0eri
 $schema: bean/1.0.0
-title: Formalise finite LP strong duality and Goldman–Tucker strict complementarity in Lean (prop:confinement-nf-partial-proof, provedIn schrijver1986theory)
+title: 'Formalise finite LP strong duality and Goldman–Tucker strict complementarity in Lean (prop:confinement-nf-partial-proof, provedIn schrijver1986theory)'
 status: completed
 type: task
 priority: normal

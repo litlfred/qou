@@ -1,7 +1,7 @@
 ---
 # qou-e7uk
 $schema: bean/1.0.0
-title: Prove or refute that the Bring residue integral yields the resolvent 1/(1 - h_q q^n) (conj:bring-residue-resolvent)
+title: 'Prove or refute that the Bring residue integral yields the resolvent 1/(1 - h_q q^n) (conj:bring-residue-resolvent)'
 status: todo
 type: task
 priority: normal

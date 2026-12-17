@@ -1,7 +1,7 @@
 ---
 # qou-fst1
 $schema: bean/1.0.0
-title: PR #15416: Borromean braid in the h-adic Hecke filtration, all-length induction, probe and audit
+title: 'PR #15416: Borromean braid in the h-adic Hecke filtration, all-length induction, probe and audit'
 status: in-progress
 type: task
 priority: medium

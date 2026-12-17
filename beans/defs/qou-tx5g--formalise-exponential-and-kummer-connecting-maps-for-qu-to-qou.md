@@ -1,7 +1,7 @@
 ---
 # qou-tx5g
 $schema: bean/1.0.0
-title: Formalise the exponential- and Kummer-sequence identifications of thm:qu-to-qou items 2–3 in Lean
+title: 'Formalise the exponential- and Kummer-sequence identifications of thm:qu-to-qou items 2–3 in Lean'
 status: todo
 type: task
 priority: normal

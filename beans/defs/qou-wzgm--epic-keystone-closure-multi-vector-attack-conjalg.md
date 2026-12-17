@@ -1,7 +1,7 @@
 ---
 # qou-wzgm
 $schema: bean/1.0.0
-title: Keystone-closure multi-vector attack (conj:alg-geom-dilog-equiv + conj:binding-qbeta-complex-volume)
+title: 'Keystone-closure multi-vector attack (conj:alg-geom-dilog-equiv + conj:binding-qbeta-complex-volume)'
 status: todo
 type: feature
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-xkvn
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result prop:alexander-theorem (provedIn alexander1923)
+title: 'Formalise in Lean the cited result prop:alexander-theorem (provedIn alexander1923)'
 status: scrapped
 type: task
 priority: normal

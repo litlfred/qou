@@ -1,7 +1,7 @@
 ---
 # qou-dmar
 $schema: bean/1.0.0
-title: Remark interpreting 2302.08363v2.pdf at rem:st-is-median-resummation
+title: 'Remark interpreting 2302.08363v2.pdf at rem:st-is-median-resummation'
 status: completed
 type: task
 priority: normal

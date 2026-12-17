@@ -1,7 +1,7 @@
 ---
 # qou-x0k9
 $schema: bean/1.0.0
-title: Prove or refute conj:bohr-radius-categorical
+title: 'Prove or refute conj:bohr-radius-categorical'
 status: todo
 type: task
 priority: normal

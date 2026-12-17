@@ -1,7 +1,7 @@
 ---
 # qou-qek8
 $schema: bean/1.0.0
-title: Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)
+title: 'Formalise in Lean the cited spectral sequence of a filtered cochain complex and its bounded convergence (prop:gb-spectral-sequence, provedIn weibel1994 Thm 5.4.1 / 5.5.1)'
 status: todo
 type: task
 priority: normal

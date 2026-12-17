@@ -1,7 +1,7 @@
 ---
 # qou-h7dz
 $schema: bean/1.0.0
-title: Make def:quantum-pressure and the adjoint trace well-formed definitions
+title: 'Make def:quantum-pressure and the adjoint trace well-formed definitions'
 status: in-progress
 type: task
 priority: medium

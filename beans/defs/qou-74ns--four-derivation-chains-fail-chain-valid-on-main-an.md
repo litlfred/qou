@@ -1,7 +1,7 @@
 ---
 # qou-74ns
 $schema: bean/1.0.0
-title: Four derivation chains fail chain_valid on main, and main's committed audit witness says allPassed:True because it is stale
+title: 'Four derivation chains fail chain_valid on main, and main''s committed audit witness says allPassed:True because it is stale'
 status: completed
 type: task
 priority: high

@@ -1,7 +1,7 @@
 ---
 # qou-ag2d
 $schema: bean/1.0.0
-title: Cite 0305275v1.pdf at prop:thurston-volume-additivity
+title: 'Cite 0305275v1.pdf at prop:thurston-volume-additivity'
 status: completed
 type: task
 priority: normal

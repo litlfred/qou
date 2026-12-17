@@ -1,7 +1,7 @@
 ---
 # qou-c74x
 $schema: bean/1.0.0
-title: Prove that the Habiro-expansion value and the Mittag-Leffler residue value of tr_M agree at q_0 (conj:habiro-residue-sum-equivalence)
+title: 'Prove that the Habiro-expansion value and the Mittag-Leffler residue value of tr_M agree at q_0 (conj:habiro-residue-sum-equivalence)'
 status: completed
 type: task
 priority: normal

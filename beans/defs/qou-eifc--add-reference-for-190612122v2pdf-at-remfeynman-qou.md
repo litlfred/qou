@@ -1,7 +1,7 @@
 ---
 # qou-eifc
 $schema: bean/1.0.0
-title: Add reference for 1906.12122v2.pdf at rem:feynman-qou-comparison
+title: 'Add reference for 1906.12122v2.pdf at rem:feynman-qou-comparison'
 status: completed
 type: task
 priority: normal

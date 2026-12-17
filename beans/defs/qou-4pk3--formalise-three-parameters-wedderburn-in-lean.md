@@ -1,7 +1,7 @@
 ---
 # qou-4pk3
 $schema: bean/1.0.0
-title: Formalise in Lean the cited result prop:three-parameters-wedderburn (provedIn geckpfeiffer2000)
+title: 'Formalise in Lean the cited result prop:three-parameters-wedderburn (provedIn geckpfeiffer2000)'
 status: scrapped
 type: task
 priority: normal

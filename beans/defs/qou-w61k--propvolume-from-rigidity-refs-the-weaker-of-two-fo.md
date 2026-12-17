@@ -1,7 +1,7 @@
 ---
 # qou-w61k
 $schema: bean/1.0.0
-title: prop:volume-from-rigidity refs the WEAKER of two formalisations
+title: 'prop:volume-from-rigidity refs the WEAKER of two formalisations'
 status: todo
 type: task
 priority: normal

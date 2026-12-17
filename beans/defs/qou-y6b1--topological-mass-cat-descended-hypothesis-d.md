@@ -1,7 +1,7 @@
 ---
 # qou-y6b1
 $schema: bean/1.0.0
-title: Derive hypothesis (D) of lem:topological-mass-cat-descended and the mass reading of the descended trace
+title: 'Derive hypothesis (D) of lem:topological-mass-cat-descended and the mass reading of the descended trace'
 status: todo
 type: task
 priority: normal

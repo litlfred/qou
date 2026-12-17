@@ -1,7 +1,7 @@
 ---
 # qou-z76u
 $schema: bean/1.0.0
-title: Cite [halverson-1998-markov-weights] at prop:wedderburn-weight-canonical
+title: 'Cite [halverson-1998-markov-weights] at prop:wedderburn-weight-canonical'
 status: completed
 type: task
 priority: normal

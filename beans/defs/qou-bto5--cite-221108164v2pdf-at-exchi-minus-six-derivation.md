@@ -1,7 +1,7 @@
 ---
 # qou-bto5
 $schema: bean/1.0.0
-title: Cite 2211.08164v2.pdf at ex:chi-minus-six-derivation
+title: 'Cite 2211.08164v2.pdf at ex:chi-minus-six-derivation'
 status: completed
 type: task
 priority: normal

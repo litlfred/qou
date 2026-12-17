@@ -1,7 +1,7 @@
 ---
 # qou-6824
 $schema: bean/1.0.0
-title: Cite [garoufalidis-le-2005] at prop:q-beta-c-k-recursion-from-habiro-q-difference
+title: 'Cite [garoufalidis-le-2005] at prop:q-beta-c-k-recursion-from-habiro-q-difference'
 status: completed
 pr: 8283
 type: task

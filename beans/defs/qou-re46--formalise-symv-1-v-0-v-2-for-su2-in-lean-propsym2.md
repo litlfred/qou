@@ -1,7 +1,7 @@
 ---
 # qou-re46
 $schema: bean/1.0.0
-title: Formalise Sym²(V_1) ≅ V_0 ⊕ V_2 for SU(2) in Lean (prop:sym2-adjoint-traceless-spin-two, provedIn fulton-harris1991)
+title: 'Formalise Sym²(V_1) ≅ V_0 ⊕ V_2 for SU(2) in Lean (prop:sym2-adjoint-traceless-spin-two, provedIn fulton-harris1991)'
 status: completed
 type: task
 priority: normal

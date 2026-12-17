@@ -1,7 +1,7 @@
 ---
 # qou-pgd0
 $schema: bean/1.0.0
-title: Add reference for 1003.4808v2.pdf at prop:phi-q-aj-machinery-identification
+title: 'Add reference for 1003.4808v2.pdf at prop:phi-q-aj-machinery-identification'
 status: completed
 type: task
 priority: normal

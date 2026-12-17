@@ -1,7 +1,7 @@
 ---
 # qou-5q6x
 $schema: bean/1.0.0
-title: Prove or refute conj:optimal-normal-form-valley-coefficients
+title: 'Prove or refute conj:optimal-normal-form-valley-coefficients'
 status: todo
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-dbhk
 $schema: bean/1.0.0
-title: Cite 2402.08782v1.pdf at rem:brings-realisations
+title: 'Cite 2402.08782v1.pdf at rem:brings-realisations'
 status: completed
 type: task
 priority: normal

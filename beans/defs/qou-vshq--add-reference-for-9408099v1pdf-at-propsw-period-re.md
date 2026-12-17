@@ -1,7 +1,7 @@
 ---
 # qou-vshq
 $schema: bean/1.0.0
-title: Add reference for 9408099v1.pdf at prop:sw-period-residue-sum
+title: 'Add reference for 9408099v1.pdf at prop:sw-period-residue-sum'
 status: completed
 type: task
 priority: normal

@@ -1,7 +1,7 @@
 ---
 # qou-nhd1
 $schema: bean/1.0.0
-title: Formalise the Markov property and negative stabilisation of the Ocneanu trace on H_n(q) in Lean (prop:trace-locality-meets-gs-non-locality, provedIn jones1987)
+title: 'Formalise the Markov property and negative stabilisation of the Ocneanu trace on H_n(q) in Lean (prop:trace-locality-meets-gs-non-locality, provedIn jones1987)'
 status: completed
 type: task
 priority: normal

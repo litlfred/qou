@@ -1,7 +1,7 @@
 ---
 # qou-c5y8
 $schema: bean/1.0.0
-title: Add reference for 2108.11825v1.pdf at rem:brings-smoothness
+title: 'Add reference for 2108.11825v1.pdf at rem:brings-smoothness'
 status: completed
 type: task
 priority: normal

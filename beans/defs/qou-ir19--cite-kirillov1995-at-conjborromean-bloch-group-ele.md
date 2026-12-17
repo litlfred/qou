@@ -1,7 +1,7 @@
 ---
 # qou-ir19
 $schema: bean/1.0.0
-title: Cite [kirillov1995] at conj:borromean-bloch-group-element
+title: 'Cite [kirillov1995] at conj:borromean-bloch-group-element'
 status: completed
 type: task
 priority: normal

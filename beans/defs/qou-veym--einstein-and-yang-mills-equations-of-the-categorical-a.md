@@ -1,7 +1,7 @@
 ---
 # qou-veym
 $schema: bean/1.0.0
-title: Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)
+title: 'Derive the Einstein and general Yang-Mills equations of the categorical action (conj:variational-einstein-yang-mills)'
 status: todo
 type: task
 priority: normal

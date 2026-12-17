@@ -1,7 +1,7 @@
 ---
 # qou-sq2r
 $schema: bean/1.0.0
-title: Review cor:spectral-decomposition-qvalue text after the second-row readout moved the six Q_bare values
+title: 'Review cor:spectral-decomposition-qvalue text after the second-row readout moved the six Q_bare values'
 status: todo
 type: task
 parent: qou-lpep

@@ -1,7 +1,7 @@
 ---
 # qou-t7mt
 $schema: bean/1.0.0
-title: def:frobenius-hopf-substrate presupposes A-dual; its own Lean needs only MonoidalCategory
+title: 'def:frobenius-hopf-substrate presupposes A-dual; its own Lean needs only MonoidalCategory'
 status: completed
 type: task
 priority: normal

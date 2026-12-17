@@ -1,7 +1,7 @@
 ---
 # qou-lq88
 $schema: bean/1.0.0
-title: Add reference for 0012035v3.pdf at rem:lattice-qcd-from-qou
+title: 'Add reference for 0012035v3.pdf at rem:lattice-qcd-from-qou'
 status: completed
 type: task
 priority: normal

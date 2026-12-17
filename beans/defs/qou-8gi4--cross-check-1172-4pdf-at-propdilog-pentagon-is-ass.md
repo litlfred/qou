@@ -1,7 +1,7 @@
 ---
 # qou-8gi4
 $schema: bean/1.0.0
-title: Cross-check 1172-4.pdf at prop:dilog-pentagon-is-associator
+title: 'Cross-check 1172-4.pdf at prop:dilog-pentagon-is-associator'
 status: todo
 pr: 8335
 type: task
