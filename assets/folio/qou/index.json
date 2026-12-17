@@ -28323,6 +28323,51 @@
           "size": "1.1 KB"
         },
         {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.jsonld",
+          "bytes": 1270,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.md",
+          "bytes": 1577,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-comparison.ts",
+          "bytes": 1001,
+          "size": "1001 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-proof.jsonld",
+          "bytes": 1035,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-proof.md",
+          "bytes": 2372,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation-proof.ts",
+          "bytes": 888,
+          "size": "888 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.jsonld",
+          "bytes": 1411,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.md",
+          "bytes": 3113,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/borromean-pure-braid-uniqueness-and-neutron-orientation.ts",
+          "bytes": 2215,
+          "size": "2.2 KB"
+        },
+        {
           "path": "quantum-observable-universe/knots-particles-confinement/borromean-reidemeister-intro.jsonld",
           "bytes": 444,
           "size": "444 B"
@@ -30824,8 +30869,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts",
-          "bytes": 18346,
-          "size": "17.9 KB"
+          "bytes": 18564,
+          "size": "18.1 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knotted-particles-history.jsonld",
@@ -42079,8 +42124,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 206925,
-          "size": "202.1 KB"
+          "bytes": 207078,
+          "size": "202.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -61076,6 +61121,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BondWordFermiChannel.lean",
           "bytes": 2574,
           "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BorromeanPureBraidUniquenessAndNeutronOrientationN26.lean",
+          "bytes": 65203,
+          "size": "63.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BosonLadderWeinbergBarGradingAndPlancherelN12.lean",
@@ -112634,8 +112684,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.ts",
-          "bytes": 1014,
-          "size": "1014 B"
+          "bytes": 1080,
+          "size": "1.1 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.jsonld",
@@ -112649,8 +112699,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts",
-          "bytes": 2116,
-          "size": "2.1 KB"
+          "bytes": 2444,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.jsonld",

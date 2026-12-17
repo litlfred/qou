@@ -1,6 +1,6 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 101189,
+ "pages": 101194,
  "unresolved": [
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
