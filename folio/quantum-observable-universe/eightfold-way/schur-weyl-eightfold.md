@@ -76,7 +76,7 @@ The following are proved:
   $27 = 10 + 16 + 1$ at $N = 3$), so the $N = 2$ deficit sits precisely in the
   vanishing alternating channel and not in some unaccounted-for piece.
 
-**Pending.**
+**Pending** (see [the open problems of this chapter](#rem:eightfold-open-problems)).
 The same caveat applies here as to the
 [$q$-deformation of the weight lattice](#rem:q-deformation-weight-lattice) above, and it is load-bearing in this one
 place because $N = 3$ is the chapter's central open problem.  What is
