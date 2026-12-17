@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T02:22:14.853651+00:00",
-  "commitSha": "c941b3856810afcdedc999c0014fe24a726364c4",
+  "computedAt": "2026-12-17T02:23:23.287988+00:00",
+  "commitSha": "5a9ab50cb5e40910a52a009e1caf85c0e419313c",
   "assertions": [
     {
       "name": "kuperberg_a2_spider_coherence_and_patch_positivity",
@@ -62,11 +62,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15,
+  "durationMs": 13,
   "computation": "sm-wall1-kuperberg-a2-spider-qcd-scale",
   "scriptFile": "sm_wall1_kuperberg_a2_spider_qcd_scale_probe.py",
   "scriptHash": "29cab1cc2f77",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "5a9ab50cb5e40910a52a009e1caf85c0e419313c",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
