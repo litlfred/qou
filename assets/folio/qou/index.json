@@ -46769,8 +46769,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalDqSquared.lean",
-          "bytes": 6930,
-          "size": "6.8 KB"
+          "bytes": 6838,
+          "size": "6.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/CategoricalDynamics.lean",
@@ -48774,8 +48774,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/PhotonDiscussionChecks.lean",
-          "bytes": 3904,
-          "size": "3.8 KB"
+          "bytes": 6227,
+          "size": "6.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Core/PlacedTetSides.lean",
@@ -80094,8 +80094,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/StandardModel/PhotonDiscussionChecks.lean",
-          "bytes": 2649,
-          "size": "2.6 KB"
+          "bytes": 1567,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/StandardModel/QCDTwoLoopExactIntegralReal.lean",
