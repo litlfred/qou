@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32674,
+  "type": 32675,
   "literal": 1883
  },
  "files": {
@@ -1702,6 +1702,9 @@
   "lean/QOU/BringsSurface/RieraRodriguezHomologyAction.lean": {
    "type": 12,
    "literal": 7
+  },
+  "lean/QOU/BringsSurface/RieraRodriguezCharacterBridge.lean": {
+   "type": 1
   },
   "lean/QOU/BringsSurface/SeminormalHermitian.lean": {
    "type": 18

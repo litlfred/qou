@@ -724,6 +724,9 @@
   "QOU/BringsSurface/RewritingDictionary.lean": {
    "stage": 4
   },
+  "QOU/BringsSurface/RieraRodriguezCharacterBridge.lean": {
+   "stage": 4
+  },
   "QOU/BringsSurface/RieraRodriguezHomologyAction.lean": {
    "stage": 4
   },
