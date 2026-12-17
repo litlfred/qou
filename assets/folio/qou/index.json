@@ -2284,8 +2284,8 @@
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/cartier-duality.jsonld",
-          "bytes": 790,
-          "size": "790 B"
+          "bytes": 826,
+          "size": "826 B"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/cartier-duality.md",
@@ -2294,8 +2294,8 @@
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/cartier-duality.ts",
-          "bytes": 996,
-          "size": "996 B"
+          "bytes": 1025,
+          "size": "1.0 KB"
         },
         {
           "path": "leitner2005-formal-groups/formal-groups/co-group-object.jsonld",
@@ -2584,8 +2584,8 @@
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/buchberger.jsonld",
-          "bytes": 848,
-          "size": "848 B"
+          "bytes": 834,
+          "size": "834 B"
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/buchberger.md",
@@ -2594,7 +2594,7 @@
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts",
-          "bytes": 1232,
+          "bytes": 1276,
           "size": "1.2 KB"
         },
         {
@@ -2614,8 +2614,8 @@
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion.jsonld",
-          "bytes": 722,
-          "size": "722 B"
+          "bytes": 738,
+          "size": "738 B"
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion.md",
@@ -2624,8 +2624,8 @@
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion.ts",
-          "bytes": 1143,
-          "size": "1.1 KB"
+          "bytes": 1211,
+          "size": "1.2 KB"
         },
         {
           "path": "leitner2005-formal-groups/groebner-shirshov-bases/field-normal-forms.jsonld",
@@ -2959,8 +2959,8 @@
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005.lean",
-          "bytes": 4078,
-          "size": "4.0 KB"
+          "bytes": 4202,
+          "size": "4.1 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie/OrderedSymbol.lean",
@@ -2971,6 +2971,11 @@
           "path": "leitner2005-formal-groups/lean/Leitner2005/Algebra/Lie/SkewedPoisson.lean",
           "bytes": 10071,
           "size": "9.8 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup/CartierDuality.lean",
+          "bytes": 69021,
+          "size": "67.4 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup/DistPowCoeff.lean",
@@ -2986,6 +2991,11 @@
           "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/FormalGroup/StrongMultiplicativity.lean",
           "bytes": 5386,
           "size": "5.3 KB"
+        },
+        {
+          "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/BuchbergerCriterion.lean",
+          "bytes": 35629,
+          "size": "34.8 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/RingTheory/GroebnerShirshov/FieldNormalForms.lean",
@@ -3054,8 +3064,8 @@
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/Thesis/Items.lean",
-          "bytes": 2490,
-          "size": "2.4 KB"
+          "bytes": 2866,
+          "size": "2.8 KB"
         },
         {
           "path": "leitner2005-formal-groups/lean/Leitner2005/Thesis/Multiplicative.lean",
@@ -27064,8 +27074,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-hadamard-universality.jsonld",
-          "bytes": 722,
-          "size": "722 B"
+          "bytes": 824,
+          "size": "824 B"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-hadamard-universality.md",
@@ -27074,8 +27084,8 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-hadamard-universality.ts",
-          "bytes": 573,
-          "size": "573 B"
+          "bytes": 1554,
+          "size": "1.5 KB"
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability-comparison.jsonld",
@@ -41664,8 +41674,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 204866,
-          "size": "200.1 KB"
+          "bytes": 205775,
+          "size": "201.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -51024,7 +51034,7 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/ReebTuringClassical.lean",
-          "bytes": 4457,
+          "bytes": 4514,
           "size": "4.4 KB"
         },
         {
@@ -51076,6 +51086,11 @@
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/ToffoliAllOrderingsConeAndRadical.lean",
           "bytes": 56578,
           "size": "55.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/InformationTheory/ToffoliHadamardUniversality.lean",
+          "bytes": 62595,
+          "size": "61.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/InformationTheory/ToffoliLPStabilityRows.lean",

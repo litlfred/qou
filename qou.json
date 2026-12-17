@@ -367,10 +367,10 @@
     "registry",
     "packages"
   ],
-  "sourceCommit": "https://github.com/litlfred/qou/commit/b001f1f6bcb5f7143c6ac3f85544ccd8e43f907d",
-  "sourceCommitSha": "b001f1f6bcb5f7143c6ac3f85544ccd8e43f907d",
-  "sourceTree": "4bc2b4e1709acc9d3a53effc6afdd921a5e5b869",
-  "sourceCommitAt": "2026-12-16T18:02:13-05:00",
+  "sourceCommit": "https://github.com/litlfred/qou/commit/d4f6c8a8918ad9db8eee96fb8018e55e45a68b54",
+  "sourceCommitSha": "d4f6c8a8918ad9db8eee96fb8018e55e45a68b54",
+  "sourceTree": "a8b65a0b29b5a97227983a8ed791e2c5723e6353",
+  "sourceCommitAt": "2026-12-16T20:17:02-05:00",
   "sourceTreeDirty": true,
   "dependsOnUnavailable": "1 dependency edge(s), none expressible as a record — see gaps",
   "counts": {
@@ -45926,7 +45926,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/folio"
       ],
       "description": "The authored folios: quantum-observable-universe and its siblings, each a directory holding a same-named manifest. NOT `folio/` — see `_comment`.",
-      "fileCount": 31009,
+      "fileCount": 31012,
       "inSubgraph": "https://litlfred.github.io/qou/directory/folio"
     },
     {
@@ -46298,7 +46298,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the qou Lake package (libraries QOU, QOUBlocks and the chapter libraries in its lakefile). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/qou/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 9825,
+      "fileCount": 9826,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean"
     },
     {
@@ -46330,7 +46330,7 @@
         "https://litlfred.github.io/cat-harness/v0/ns/graphTypology/lean"
       ],
       "description": "Lean sub-KG of the leitner2005 Lake package (libraries Leitner2005 and Leitner2005Blocks; it requires qou, so its imports of QOU are cross-subgraph links). Owner ruling 2026-11-24, \"separate qou, UGB and Leitner2005 into own lean sub-KGs\": one graph per Lake package, each with its own visualiser route en/lean/leitner2005/ (folio-assistant-sci typology `lean`: one graph per declared package path).",
-      "fileCount": 25,
+      "fileCount": 27,
       "inSubgraph": "https://litlfred.github.io/qou/directory/lean-leitner2005"
     },
     {

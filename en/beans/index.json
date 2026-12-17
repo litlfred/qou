@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2039,
+      "count": 2027,
       "unit": "open beans"
     }
   },
@@ -11176,14 +11176,14 @@
     {
       "id": "qou-12h1",
       "title": "Formalise in Lean the cited result prop:toffoli-hadamard-universality (provedIn shi2002)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:16:44Z",
+      "updatedAt": "2026-12-17T01:14:17Z",
       "preview": "Block `prop:toffoli-hadamard-universality` (folio/quantum-observable-universe/information-theory/toffoli-hadamard-universality.ts) is provedIn `shi2002` (Thm. 1.2 (see also aharonov2003, Thm. 1)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-12h1\"]`.\n\nThe block has n",
       "file": "beans/defs/qou-12h1--formalise-toffoli-hadamard-universality-in-lean.md",
       "page": "qou-12h1/"
@@ -14955,14 +14955,14 @@
     {
       "id": "qou-2scr",
       "title": "Formalise in Lean the cited result thm:buchberger-criterion (provedIn leitnerpawloski2004)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:16:44Z",
+      "updatedAt": "2026-12-17T01:14:17Z",
       "preview": "Block `thm:buchberger-criterion` (folio/leitner2005-formal-groups/groebner-shirshov-bases/buchberger.ts) is provedIn `leitnerpawloski2004` (§2, Thm. 8). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-2scr\"]`.\n\nThe block's lean.ref today is `leitner2005:Leitner2005.Dist",
       "file": "beans/defs/qou-2scr--formalise-buchberger-criterion-in-lean.md",
       "page": "qou-2scr/"
@@ -18389,14 +18389,14 @@
     {
       "id": "qou-44y8",
       "title": "Formalise in Lean the cited result prop:coend-ribbon-functional (provedIn majid1995)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T01:32:18Z",
       "preview": "Block `prop:coend-ribbon-functional` (folio/quantum-observable-universe/quantum-universes/coend-ribbon-functional.ts) is provedIn `majid1995` (Ch. 9 (Representation theory, pp. 436-526: reconstruction of a dual-quasitriangular Hopf algebra from a braided fibre functor); Ch. 10 (braided groups, the coend in the category itself). Section numbers unverified.). Owner 2026-12-11, verbatim: \"external ci",
       "file": "beans/defs/qou-44y8--formalise-coend-ribbon-functional-in-lean.md",
       "page": "qou-44y8/"
@@ -19881,14 +19881,14 @@
     {
       "id": "qou-4r3o",
       "title": "Formalise in Lean the cited result prop:connected-sum-multiplicativity (provedIn lickorish1997)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T01:32:18Z",
       "preview": "Block `prop:connected-sum-multiplicativity` (folio/quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.ts) is provedIn `lickorish1997` (Ch. 15, Prop. 15.3 (and Ch. 3 for the Jones specialisation)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-",
       "file": "beans/defs/qou-4r3o--formalise-connected-sum-multiplicativity-in-lean.md",
       "page": "qou-4r3o/"
@@ -26326,14 +26326,14 @@
     {
       "id": "qou-7645",
       "title": "Formalise in Lean the cited result prop:cartier-duality (provedIn dieudonne1973)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:16:44Z",
+      "updatedAt": "2026-12-17T01:14:17Z",
       "preview": "Block `prop:cartier-duality` (folio/leitner2005-formal-groups/formal-groups/cartier-duality.ts) is provedIn `dieudonne1973` (Ch. I, §2, no. 13 (I.2.13)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-7645\"]`.\n\nThe block's lean.ref today is `qou:QOU.FormalGroups.cartie",
       "file": "beans/defs/qou-7645--formalise-cartier-duality-in-lean.md",
       "page": "qou-7645/"
@@ -35039,14 +35039,14 @@
     {
       "id": "qou-abi9",
       "title": "Formalise in Lean the cited result prop:field-gs-criterion (provedIn li2002)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:16:44Z",
+      "updatedAt": "2026-12-17T01:14:17Z",
       "preview": "Block `prop:field-gs-criterion` (folio/leitner2005-formal-groups/groebner-shirshov-bases/field-gs-criterion.ts) is provedIn `li2002` (Ch. 2, §2.4, Prop. 4.2). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-abi9\"]`.\n\nThe block's lean.ref today is `leitner2005:GroebnerSh",
       "file": "beans/defs/qou-abi9--formalise-field-gs-criterion-in-lean.md",
       "page": "qou-abi9/"
@@ -41368,14 +41368,14 @@
     {
       "id": "qou-c7bo",
       "title": "Formalise in Lean the cited result prop:coloured-jones-q-holonomic (provedIn garoufalidis-le-2005)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:24:33Z",
+      "updatedAt": "2026-12-17T01:33:04Z",
       "preview": "Block `prop:coloured-jones-q-holonomic` (folio/quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.ts) is provedIn `garoufalidis-le-2005` (Thm 1). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-c7bo\"]`.\n\nThe block has no lean.ref yet.\n\n## Done when\n\nA ri",
       "file": "beans/defs/qou-c7bo--formalise-coloured-jones-q-holonomic-in-lean.md",
       "page": "qou-c7bo/"
@@ -43264,14 +43264,14 @@
     {
       "id": "qou-cphx",
       "title": "Formalise in Lean the cited result prop:borromean-markov-trace-closed-form (provedIn murasugi1996)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T01:32:18Z",
       "preview": "Block `prop:borromean-markov-trace-closed-form` (folio/quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.ts) is provedIn `murasugi1996` (Ch. 10 (Jones polynomial V(B_3, t) = −t⁻³ + 3t⁻² − 2t⁻¹ + 4 − 2t + 3t² − t³ of the Borromean rings; 3-component Markov-trace closure normalisation tr_M = V/[2]_q² in jones1987, §11)). Owner 2026-12-11, verbatim: \"external citation c",
       "file": "beans/defs/qou-cphx--formalise-borromean-markov-trace-closed-form-in-lean.md",
       "page": "qou-cphx/"
@@ -45875,14 +45875,14 @@
     {
       "id": "qou-dme6",
       "title": "Formalise in Lean the cited result prop:closed-braid-connected-sum (provedIn birman1974)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-12T01:15:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T01:32:18Z",
       "preview": "Block `prop:closed-braid-connected-sum` (folio/quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.ts) is provedIn `birman1974` (Ch. 2 (closed-braid connected sum along a shared strand)). Owner 2026-12-11, verbatim: \"external citation counts as a proof.... but then needs bean to formalize in lean\". Filed under epic qou-pcit; the block now carries `tracking: [\"qou-dme6\"]`.\n\nThe ",
       "file": "beans/defs/qou-dme6--formalise-closed-braid-connected-sum-in-lean.md",
       "page": "qou-dme6/"
@@ -51191,14 +51191,14 @@
     {
       "id": "qou-fou3",
       "title": "Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T20:16:48Z",
-      "updatedAt": "2026-12-16T22:24:33Z",
+      "updatedAt": "2026-12-17T01:33:04Z",
       "preview": "thm:hyperelliptic-z5-classification is case (c): provedIn bolza1887 §6. Its lean.ref (minimal_z5_classification) takes g = 2 as a hypothesis and proves 2g + 2 = 6; it is a wrapper. The orbit-count step (an invariant set of size 6 under an order-5 Möbius map is one 5-orbit plus a fixed point) is elementary and could be formalised first. Note: origin/main repoints the ref to QOU.X5Classification.min",
       "file": "beans/defs/qou-fou3--formalise-the-minimal-genus-z-5-hyperelliptic-clas.md",
       "page": "qou-fou3/"
@@ -57641,14 +57641,14 @@
     {
       "id": "qou-i2nx",
       "title": "Formalise c(T_{3,5}) = 10 and braid index 3 in Lean (prop:box-braid-irreducibility, provedIn murasugi1996)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T20:16:45Z",
-      "updatedAt": "2026-12-16T22:24:33Z",
+      "updatedAt": "2026-12-17T01:33:04Z",
       "preview": "prop:box-braid-irreducibility is case (c): provedIn murasugi1996 Thm 7.5.2 (torus-knot crossing number) and the Morton–Franks–Williams inequality (franks1987 Cor 2.4, morton1986) for the braid index. Its lean.ref QOU.Archimedean.photon_neutrino_requires_T35 checks the recorded numbers (10, 10, 3) of a T35 record; it is a wrapper and proves no lower bound.\n\nOwner card 2026-12-11, verbatim option: \"",
       "file": "beans/defs/qou-i2nx--formalise-ct-35-10-and-braid-index-3-in-lean-propb.md",
       "page": "qou-i2nx/"
@@ -64978,14 +64978,14 @@
     {
       "id": "qou-kolg",
       "title": "Formalise q-independence of Hecke branching multiplicities (= LR coefficients) in Lean (prop:lr-coefficient-hecke, provedIn macdonald1995 / geckpfeiffer2000)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-pcit",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-11T20:16:42Z",
-      "updatedAt": "2026-12-16T22:24:33Z",
+      "updatedAt": "2026-12-17T01:33:04Z",
       "preview": "prop:lr-coefficient-hecke is case (c): provedIn macdonald1995 §I.9 (LR rule) with geckpfeiffer2000 Ch. 7 (Tits deformation: Hecke restriction multiplicities equal the q = 1 ones). Its lean.ref QOU.BraidKnot.lr_coefficient_hecke_combinatorial proves only combinatorial facts about the LR-tableau count; the identification with the Hecke restriction multiplicity is not formalised (wrapper).\n\nOwner car",
       "file": "beans/defs/qou-kolg--formalise-q-independence-of-hecke-branching-multip.md",
       "page": "qou-kolg/"
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-16T22:54:05Z",
+      "updatedAt": "2026-12-17T02:01:31Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -116717,13 +116717,13 @@
         "status": "in-progress",
         "epics": 26,
         "total": 632,
-        "closed": 365,
-        "open": 267,
-        "inProgress": 31,
+        "closed": 377,
+        "open": 255,
+        "inProgress": 19,
         "todo": 235,
         "draft": 1,
         "unclassified": 0,
-        "share": 0.5775316455696202,
+        "share": 0.5965189873417721,
         "page": "qou-rtxm/"
       },
       {
@@ -116904,8 +116904,8 @@
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2039,
-    "coveredOpen": 1911,
+    "openTotal": 2027,
+    "coveredOpen": 1899,
     "duplicateIds": 0
   }
 }
