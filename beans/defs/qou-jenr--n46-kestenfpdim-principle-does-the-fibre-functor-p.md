@@ -6,8 +6,13 @@ status: todo
 type: task
 priority: normal
 created_at: 2026-12-13T13:09:34Z
-updated_at: 2026-12-14T23:39:31Z
+updated_at: 2026-12-17T06:40:41Z
 parent: qou-nr46
 ---
 
 Tracks conj:fibre-preserves-fpdim (added 2026-12-13, thread Close fundamental named choices, PR 14108). Principle: rank tau(V) = FPdim V, Kesten form n^{2k} <= C(k+1)^e dim Hom(1,V^{2k}). Proved: equivalent to n=2 given Catalan counts (FibreCoamenability.lean). Open: (a) derive the principle from the QU axioms or show it independent; (b) formalise dim Hom(1,V^{2k}) = Cat_k for TL in Lean; (c) the owner's remark that frame coaction gives Dirac jet order may bear on it. Do not close while the principle is open.
+
+
+## Progress (2026-12-17T06:40:41Z)
+- Merged PR `#15366` (`9569529bfe17`): 28-theorem ring-first Lean 4 module `QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46` + 85-dps witness (`9/9` assertions) proving Option-4 2-strand maximal-torus & intrinsic KMS/Reeb modular-clock `[Temperley-Lieb Process x KMS Clock]` CSCO completeness (`2n^2 - (2 + n(n+1)) = (n-2)(n+1) <= 0 <-> n = 2`), universal rank-3 degree-5 tensor-clock collapse, Reeb spinor neutral-vector obstruction `U_* v_0 = v_0`, division-free companion independence witness `E in SL_3(Z[q,q^-1])`, and modular `M_E` spectrum.
+- Merged PR `#15367` (`3a0265221ccf`): upgraded `conj:fibre-polynomial-growth` (`fibre-polynomial-growth.md`), `DR-1101.json`, `intro-named-choices.md`, and 5-locale `introduction.po` (`5/5` untainted blind round-trip QA), keeping `N46` counted in the `16` active named choices per owner Q2 tap.
