@@ -1,5 +1,5 @@
 The comparison between the discrete Jackson step $\hbar_q = 1 - q^{-1}$
-([substrate parameter](#def:aether-parameter)), the continuum generator
+([aether parameter](#def:aether-parameter)), the continuum generator
 $X = \ln q$ ([two carriers](#rem:cal2-carrier-stokes-relation)), the $H_3(q)$
 generic-degree weights, and finite-graph bond counting rests on four exact
 algebraic identities that require no analytic completion.

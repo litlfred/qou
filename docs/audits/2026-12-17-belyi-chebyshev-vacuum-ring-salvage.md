@@ -47,7 +47,7 @@ Notation of the corpus (`prop:q-integers-over-vacuum-ring`, Lean `chebS`, `chebU
 
 | Lean name | Statement | Reading at `δ = q + q⁻¹` |
 |---|---|---|
-| `chebU_add_succ` | `u_{n+m+1} = u_{m+1} u_{n+1} − u_m u_n` | `[n+m+1] = [m+1][n+1] − [m][n]` |
+| `chebU_add_succ` (for `chebU`; see §8.2) | `u_{n+m+1} = u_{m+1} u_{n+1} − u_m u_n` | `[n+m+1] = [m+1][n+1] − [m][n]` |
 | `chebU_turan` | `u_{n+k}² − u_n u_{n+2k} = u_k²` | `[n+k]² − [n][n+2k] = [k]²` |
 | `chebS_sq_sub_hSq_mul_chebU_sq` | `s_n² − (δ² − 4) u_n² = 4` | `(qⁿ + q⁻ⁿ)² − (qⁿ − q⁻ⁿ)² = 4` |
 | `chebS_eq_adamsChebyshevV`, `chebS_comp` | `s_m(s_n(δ)) = s_{mn}(δ)` | `q ↦ qⁿ` then `q ↦ q^m` |
@@ -170,3 +170,110 @@ at the weakest stratum that admits them, with no chiral root in §2 and no field
   that is a content change and goes to the owner first.
 - Formalise the universal case of §3 (`K = ℤ[δ]`, odd part exactly `h·ℤ[δ]`).
 - An ordered-ring companion for N20 (`δ > 2`), outside the `T2` stage.
+
+## 8. Red-team of the follow-on "single 3-tier algebraic ladder" proposal
+
+The same outside discussion proposed organising every polynomial evaluation of the monograph
+into one ladder over `δ = q + q⁻¹`: Tier 1 Chebyshev (`[n]_q`, `qⁿ + q⁻ⁿ`); Tier 2 terminating
+q-Racah / AW(3) polynomials (for N18 "mixed-cable projections"); Tier 3 the `(2,4,5)` Bring
+`{5,4}` dessin (for N12 "T(3,5) saturation" and N64 "A₄*"). The counts below were measured on
+main at d7c4607e4 by grep over 10,976 Lean files and 5,771 content `.md` files; each is good to
+about ±1 file because the tree was moving, and each pattern's blind spot is stated.
+
+### 8.1 Verdict
+
+| Tier | Verdict | Scope | Cost if adopted |
+|---|---|---|---|
+| 1 Chebyshev in `δ` | **Adopt as proved structure**, as a consolidation target; do not use the name "q-Chebyshev" | proved (`prop:q-integers-over-vacuum-ring`, §2) | Lean: 66 literal `u_n`-type recursions in 57 files to bridge; prose: up to 269 blocks, each an owner decision |
+| 2 q-Racah / AW(3) for N18 | **Reject the identification; exposition only for the map** | (a) not shown: no statement in the corpus identifies N18's residual with a q-Racah polynomial | a new derivation, not a relabelling |
+| 3 Bring dessin as a tier | **Reject as a tier; keep as geometry** | (b) category error: a curve with a covering map is not a polynomial family, and neither N12 nor N64 evaluates one | none; nothing to move |
+
+The three tiers do not line up with the strata. Tier 1 is V1 with V2 for odd quantities; Tier 2
+is recoupling data that the corpus holds partly at V1/V2 (bar-even tetrahedron evaluations) and
+partly post-τ (level-4 F-symbols as matrices over `ℚ(√3)`); Tier 3 is geometry with no stratum.
+The strata are defined by what a statement assumes, which is what the strangler measures and
+ratchets. The ladder is defined by which special-function family a formula resembles. For the
+strangulation the strata are the working frame; the ladder is at most a reader's map for the
+introduction.
+
+### 8.2 Tier 1: the debt is real and larger than claimed, and the shared carrier is not `δ`
+
+- "Dozens of scattered Laurent calculations" understates it. About 218 `n`-indexed definitions of
+  a q-integer-like sequence sit in 192 Lean files (name or body-shape match; 87 are finite sums,
+  70 three-term recursions, 41 quotients, 20 one-step recursions), of which 66 in 57 files are the
+  literal recursion `x_{n+2} = c·x_{n+1} − x_n`. On the prose side 269 blocks write
+  `q^{n} ± q^{-n}` or `(q^n − q^{-n})/(q − q^{-1})` explicitly, and 777 use `[·]_q` notation.
+  Blind spots: unusual names, bodies longer than eight lines, `\tfrac`/`\sinh` forms in prose.
+- The entrenched shared carrier is Laurent, not `δ`: `HeckeTemperleyLieb.QIntegerCanonical`
+  (`qIntBal`, `qIntGeo`) has 77 direct importers, against 2 for `VacuumRingDescent` and 1 for the
+  strata module. `qIntBal` is the quotient form, so `qIntBal 1 n = 0` (`qIntBal_one_eq_zero`),
+  while `chebU 2 n = n`. The two families disagree at the classical point, so replacing one by the
+  other is a change of statement at `q = 1`, not a renaming.
+- The `δ` carrier is itself duplicated: `chebU`/`chebS` are defined separately in
+  `T2VacuumAetherHypothesisStrata` and in `StandardModel/VacuumRingDescent`, with further copies
+  named `uCheb`, `u` (`QOU/QuantumGroup/QuantumIntegers.lean`), `qCheb`, `chebQInt`, `qn`,
+  `tlWeight`, `adamsChebyshevV` (for `s_n`). The quadratic extension has five named
+  implementations and one inline: three `AdjoinRoot` (`QuadExt`, `LamAlg`, inline in
+  `Core/Braid/Eigenpair`), three coordinate pairs (`AetherExt` twice under the same short name,
+  `AetherQuadExt` with the sign of `δ` flipped). `T2ChiralLoopRoot.lean` defines no ring; it works
+  by hypothesis in an ambient commutative ring, with the opposite sign convention. No equivalence
+  between any two implementations was found.
+- An earlier consolidation (bean `qou-qint`, PR #10186) found that most of the then 55
+  definitions were not duplicates but differently typed, so the drainable part is smaller than
+  the raw count.
+- **Correction to §2 of this audit.** `chebU_add_succ` was listed as new. The same identity is
+  already proved as `QOU.QuantumGroup.u_add` for the separate sequence `u` of
+  `QOU/QuantumGroup/QuantumIntegers.lean` (a Mathlib-free module with no importers). It is new
+  for `chebU`; the Turán identity for general `k` has no earlier occurrence by grep.
+
+What Tier 1 supports is a carrier decision, which is the owner's: one `u_n(δ)` definition (the
+natural candidate is Mathlib's `Polynomial.Chebyshev.S`, to which §2 now connects `chebU`), one
+quadratic extension, and bridge lemmas from the others, drained through the existing ratchets.
+
+### 8.3 Tier 2: the content exists; the identification does not
+
+- 6j, Racah, Askey–Wilson and AW(3) content is already extensive: `MassTheory/RacahSchultenGordon`
+  (Racah sum integrality in `ℤ[q, q⁻¹]`, the Leonard column from the cited q-Schulten–Gordon
+  recursion), `HeckeTemperleyLieb/SixJLevelFour(Full)` (level-4 F-symbols, pentagon),
+  `BraidsAndKnots/PhotonSixJ`, `Core/QTetBarEven`, `Nuclear/TetrahedronMirrorInvariance`,
+  `MassTheory/QTetrahedronAlgebraBridge`, `Spacetime/OpenInterfaceClosures` (Zhedanov AW(3)).
+  File counts for the words: racah 75, askey 79, zhedanov 33, AW(3) 8, q-Racah 10. So this is not
+  a missing tier.
+- N18 is not a polynomial evaluation. It is the extensivity choice for the mass functional
+  (`intro-named-choices`), and "mixed-cable projections" is not its wording. Its residual is
+  characterised in `docs/audits/2026-12-13-n18-n20-extensivity-and-gentile-totality.md` as a
+  channel covariance `Σ w_i w_j (a_i − a_j)(b_i − b_j)`, with the verdict that the mixed-shape
+  clause is not derivable from the trace.
+- No file identifies that residual with a terminating q-Racah (`₄φ₃`) polynomial. Nine files
+  mention both N18 and a recoupling word; the five substantive ones were read and all are
+  incidental. The grep would miss an identification phrased only as "Leonard pair" or "overlap
+  column". Writing "N18 reduces to q-Racah" anywhere durable would be a new claim.
+- q-Racah polynomials satisfy a three-term recursion whose coefficients depend on `n`. That is
+  the correct family for 6j symbols, and it is a different kind of object from Tier 1: the earlier
+  objection to "q-Chebyshev" was to calling the constant-coefficient Chebyshev polynomials by the
+  name of a non-stationary family. Tier 2 uses the non-stationary family in its proper place; the
+  trap is only reintroduced if Tier 1 and Tier 2 are presented as one family at two parameter
+  values. Nothing in Tier 2 is fitted, because nothing in it is yet computed for N18.
+
+### 8.4 Tier 3: three different uses of "Bring", none a polynomial family
+
+- N12 (electroweak carrier assignment) uses Bring's surface through the number `g = 4` only: the
+  Lean is natural-number arithmetic on `(p − 1)(r − 1)`, and `T(2, 9)` reaches genus 4 as well as
+  `T(3, 5)` (`torus_knot_genus_four_iff_t29_or_t35`).
+- N64 (long-wavelength effective action) uses the `S₅` zero-sum hyperplane and the lattice `A₄*`:
+  representation theory and a lattice Laplacian, with no curve and no tiling.
+- The `(2,4,5)` orbifold and the `{5,4}` map are established geometry in `brings-surface/` (93
+  files mention them; `BringMapChain` already says "Belyi / dessin"). Nothing connects them to
+  N12 or N64 as an evaluation.
+
+A dessin is the preimage of a segment under a covering of the sphere; the only link to Tier 1 is
+that the Chebyshev polynomials are themselves such coverings (§4). That makes Chebyshev
+polynomials examples of dessins, not the Bring dessin a higher rung of a polynomial ladder.
+
+### 8.5 The term "q-Chebyshev" in the corpus
+
+It is already used in two senses: the registered defterm "q-Chebyshev function"
+`ψ_q(X)`, a partial sum of q-von Mangoldt weights
+(`speculative-open-problems/q-geometric-langlands/q-chebyshev-function.md`), and a local name
+`qCheb` for `[k]_q` in one Lean file and two audits. Neither is the Al-Salam–Ismail family. The
+recommendation of §5.2 stands: say "Chebyshev polynomials in `δ`".
