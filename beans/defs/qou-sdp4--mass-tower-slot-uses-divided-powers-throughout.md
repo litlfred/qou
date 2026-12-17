@@ -2,7 +2,7 @@
 # qou-sdp4
 $schema: bean/1.0.0
 title: Mass-tower slot uses divided powers throughout (f = h ln E)
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
@@ -10,7 +10,7 @@ tags:
     - constructive
     - mass-tower
 created_at: 2026-12-04T18:40:00Z
-updated_at: 2026-12-04T18:40:00Z
+updated_at: 2026-12-17T04:19:53Z
 parent: qou-nt06
 ---
 
@@ -21,3 +21,7 @@ After: f(x) = h ln E(x), E(x) = Σ_n x^n q^(-n²)/(q^-2;q^-2)_n (Euler divided p
 
 Lean: QOU/MassTheory/MTower/SlotDividedPower.lean — prod_one_sub_mul_coeff_formalExclusionPexp, formalSlotLogSum_logDeriv (slot log = ln Ξ), formalSlotFSeries_logDeriv.
 Branch: claude/slot-divided-powers-2026-12-04. Close when its PR merges.
+
+
+## Resolution (2026-12-17T04:19:53Z)
+Closed in PR `#15362` (`dd9e819b6c11`) via `QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20` (`n20_euler_divided_power_qderiv_and_positivity` & `n20_slot_euler_divided_power_positivity`) + 85-dps witness.
