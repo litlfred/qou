@@ -3,9 +3,9 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 625,
-  "open": 102,
-  "constant": 66
+  "tactic": 601,
+  "open": 89,
+  "constant": 64
  },
  "files": {
   "appendix-standard-model/sm-hypercharge-invariant.lean": {
@@ -52,10 +52,6 @@
   },
   "lean/BraidKnotOctonion/ExplicitCentralIdempotentGeneral.lean": {
    "tactic": 8
-  },
-  "lean/BraidKnotOctonion/GenusFourFromEquivariantMap.lean": {
-   "tactic": 2,
-   "constant": 1
   },
   "lean/BraidKnotOctonion/HeckeMurphyYoung.lean": {
    "tactic": 5
@@ -305,9 +301,6 @@
   "lean/HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
    "open": 1
   },
-  "lean/HeckeTemperleyLieb/GCTSchurMultiplicity.lean": {
-   "open": 1
-  },
   "lean/HeckeTemperleyLieb/GeneralNOcneanuMarkovTraceTower.lean": {
    "tactic": 21
   },
@@ -463,9 +456,6 @@
   "lean/MathlibExt/Electrical/Kirchhoff.lean": {
    "open": 1
   },
-  "lean/MathlibExt/Electrical/KronTrans.lean": {
-   "tactic": 1
-  },
   "lean/MathlibExt/EndSemisimpleGeneral.lean": {
    "tactic": 1
   },
@@ -490,9 +480,6 @@
   "lean/MathlibExt/LinkDiagramClosure.lean": {
    "tactic": 1
   },
-  "lean/MathlibExt/LinkDiagramCode.lean": {
-   "open": 1
-  },
   "lean/MathlibExt/LinkDiagramStateSum.lean": {
    "tactic": 12,
    "open": 1
@@ -508,9 +495,6 @@
   },
   "lean/MathlibExt/MvPolynomialHeight.lean": {
    "tactic": 5
-  },
-  "lean/MathlibExt/OrbitQuotientCount.lean": {
-   "tactic": 3
   },
   "lean/MathlibExt/PermRestrict.lean": {
    "tactic": 4,
@@ -578,9 +562,6 @@
    "tactic": 2,
    "open": 1
   },
-  "lean/MathlibExt/VoltageGood.lean": {
-   "open": 1
-  },
   "lean/MathlibExt/VoltageRH.lean": {
    "tactic": 1,
    "open": 1
@@ -603,12 +584,6 @@
   },
   "lean/MathlibExt/WeightedTraceGram.lean": {
    "tactic": 1
-  },
-  "lean/QCalculus/FaddeevSolutionSet.lean": {
-   "open": 5
-  },
-  "lean/QOU/BraidsAndKnots/ConfinementPhaseStratification.lean": {
-   "tactic": 2
   },
   "lean/QOU/BraidsAndKnots/HAdicDrinfeld/DrinfeldKohnoThree.lean": {
    "tactic": 1
@@ -648,16 +623,6 @@
   "lean/QOU/BringsSurface/GlobalSymmetrizer.lean": {
    "tactic": 1
   },
-  "lean/QOU/BringsSurface/TwoFiltrationBridgeGeneral.lean": {
-   "open": 1
-  },
-  "lean/QOU/BringsSurface/TwoFiltrationBridgeSmallCases.lean": {
-   "open": 1
-  },
-  "lean/QOU/Confinement/mass_categorical_descent.lean": {
-   "open": 1,
-   "constant": 1
-  },
   "lean/QOU/Core/Cech/SplitCore.lean": {
    "tactic": 2
   },
@@ -670,9 +635,6 @@
   },
   "lean/QOU/Core/HasseDavenportProduct.lean": {
    "tactic": 1
-  },
-  "lean/QOU/Core/HyperrealLimitTransferAlgebra.lean": {
-   "open": 1
   },
   "lean/QOU/Core/LieDerivativeComplex.lean": {
    "tactic": 1
@@ -709,9 +671,6 @@
   "lean/QOU/InformationTheory/InformationTheoryRoot.lean": {
    "tactic": 1
   },
-  "lean/QOU/InformationTheory/SkeinCounterfactual.lean": {
-   "tactic": 1
-  },
   "lean/QOU/LiftingDescent/Cartier.lean": {
    "tactic": 2
   },
@@ -745,9 +704,6 @@
   "lean/QOU/MassTheory/TensorPowerTrace.lean": {
    "tactic": 2
   },
-  "lean/QOU/MassTheory/WeightedPermutationCharacter.lean": {
-   "tactic": 5
-  },
   "lean/QOU/Nuclear/IsospinCasimirTwist.lean": {
    "tactic": 2
   },
@@ -756,9 +712,6 @@
   },
   "lean/QOU/Nuclear/StrandRoutingVertexBound.lean": {
    "tactic": 1
-  },
-  "lean/QOU/Observations/B1HyperbolicRowsTheorem.lean": {
-   "open": 1
   },
   "lean/QOU/Observations/Conjectures.lean": {
    "open": 1
@@ -777,20 +730,8 @@
    "open": 1,
    "constant": 2
   },
-  "lean/QOU/StandardModel/OrderTwentyFourSubgroupsArePointStabilisers.lean": {
-   "tactic": 2
-  },
-  "lean/QOU/StandardModel/SecondCrossingInvariant.lean": {
-   "tactic": 1
-  },
   "lean/QOU/Transcendental/BraidKnotOctonion/CechNerveValues.lean": {
    "open": 2
-  },
-  "lean/QOU/Transcendental/BraidKnotOctonion/CechSimplicialComparison.lean": {
-   "tactic": 2
-  },
-  "lean/QOU/Transcendental/BraidKnotOctonion/CechSphereFine.lean": {
-   "tactic": 2
   },
   "lean/QOU/Transcendental/BraidKnotOctonion/FiveTwoVolumeConstant.lean": {
    "constant": 2
@@ -894,12 +835,6 @@
    "constant": 1
   },
   "lean/QOU/Transcendental/Nuclear/C1ConnectionAnalyticDischarge.lean": {
-   "tactic": 1
-  },
-  "lean/QOU/Transcendental/Nuclear/C1ConnectionPoles.lean": {
-   "tactic": 2
-  },
-  "lean/QOU/Transcendental/Observations/BianeConcentration.lean": {
    "tactic": 1
   },
   "lean/QOU/Transcendental/Observations/ConjecturesReal.lean": {
