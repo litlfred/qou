@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/b001f1f6bcb5f7143c6ac3f85544ccd8e43f907d}{\texttt{b001f1f6b}})}
+\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/d4f6c8a8918ad9db8eee96fb8018e55e45a68b54}{\texttt{d4f6c8a89}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/b001f1f6bcb5f7143c6ac3f85544ccd8e43f907d}{\texttt{b001f1f6b}})}
+{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/d4f6c8a8918ad9db8eee96fb8018e55e45a68b54}{\texttt{d4f6c8a89}})}
 \end{center}
 
 \vspace{0.8em}
@@ -83259,7 +83259,7 @@ If $z$ is central and $u$ is a unit, then $uzu^{-1} = zuu^{-1} = z$. An automorp
 
 \begin{proposition}[{Toffoli and Hadamard are universal for quantum computation}]
   \label{prop:toffoli-hadamard-universality}
-  \blockannot[drafted]{prop:toffoli-hadamard-universality}{}{quantum-observable-universe/information-theory/toffoli-hadamard-universality.md}
+  \blockannot[compiled]{prop:toffoli-hadamard-universality}{QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_computational_universality}{quantum-observable-universe/information-theory/toffoli-hadamard-universality.md}
 \emph{The Toffoli gate and the Hadamard gate together are universal for quantum computation in the computational sense: for every quantum circuit $C$ of size $T$ on $m$ qubits over a finite universal gate set, and every $\varepsilon > 0$, there is a circuit of Toffoli and Hadamard gates on $m + 1$ qubits, of size polynomial in $T$ and $\log(1/\varepsilon)$, whose output distribution on the first $m$ qubits is within $\varepsilon$ of that of $C$ in total variation.}
 
 \textbf{Proof.} This is the theorem of Shi \cite{shi2002}, with a short proof by Aharonov \cite{aharonov2003}. One extra qubit encodes complex amplitudes as real ones, so it suffices to approximate real orthogonal gates; Toffoli and Hadamard generate a dense subgroup of the relevant orthogonal group, and the Solovay--Kitaev theorem gives the size bound. $\square$
