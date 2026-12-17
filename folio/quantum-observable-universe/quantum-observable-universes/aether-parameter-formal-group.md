@@ -1,4 +1,4 @@
-*For units $q, q'$ of a field, put $\hbar_q = 1 - q^{-1}$. Then*
+*For units $q, q'$ of a commutative ring, put $\hbar_q = 1 - q^{-1}$. Then*
 
 $$
   \hbar_{q q'} = \hbar_q + \hbar_{q'} - \hbar_q\,\hbar_{q'} .
