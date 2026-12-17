@@ -1,14 +1,14 @@
 ---
 # qou-64k5
 title: 'Tranche 2 (V1/V2 Pullback): Pull back bar-invariant [CommRing R]/[Field] (q, q⁻¹) results to vacuum ring (k, δ) and chiral algebra to quadratic extension k_q'
-status: in-progress
+status: completed
 type: task
 priority: high
 tags:
     - strangler
     - vacuum-ring
 created_at: 2026-12-17T12:01:25Z
-updated_at: 2026-12-17T17:55:00Z
+updated_at: 2026-12-17T23:10:33Z
 parent: qou-dq3c
 ---
 
@@ -21,3 +21,6 @@ Generalize bar-invariant Lean theorems (q-integers [n]_q = u_n(δ), symmetric su
 - Open #15422: audit addendum, red-team of the 3-tier ladder proposal.
 - Owner 2026-12-17 ("y"): `prop:aether-parameter-formal-group` prose to "units of a commutative ring"; PR pending.
 - NOT done: the vacuum-aether audit baseline is unchanged (705 field_on_ring_algebra, 18 chiral_q_on_bar_even). Next by measured leverage: one canonical u_n(delta) carrier and one k_q implementation with bridges (66 literal recursions in 57 files; 5 named k_q implementations, see audit section 8.2), then the top rows of `scripts/strangler-rank.py`.
+
+
+Completed in commits `986ac6993af` (`hbar_mul` & chart-ratio lemmas over `[CommRing R]` units) and PR `#15418` (`f737f99ed4c`, `T2VacuumRingChebyshevDoubleCover.lean`) + `#15422` (`65e360800c8`) (2026-12-17T23:10:33Z).
