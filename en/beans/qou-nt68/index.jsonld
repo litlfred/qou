@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-nt68",
+  "dcterms:title": "N68 retired into the fusion rule faithfulness hypothesis (PR 15411): open follow-ups",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:normal",
+  "dcterms:created": "2026-12-17T17:47:49Z",
+  "dcterms:modified": "2026-12-17T17:47:49Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-swm2/",
+    "dcterms:identifier": "qou-swm2",
+    "dcterms:title": "Swarm: disjoint strangler, companion-paper completeness & deformed-shell nuclear drain (2026-12-15)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-nt68--n68-retired-into-fusion-rule-faithfulness-pr-15411.md"
+  },
+  "dcterms:description": "Session session_01EucfRqfVRenZDWsqBJLfS1 (N-table worker). PR 15411, branch\nclaude/n68-chirality-transcribed-simplicity-2026-12-17. Count 16 -> 15, roots 7 -> 6\n(owner card relayed by the coordinator 2026-12-17: \"1 Retire N68 (16→15)\").\n\nDone: Lean QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (0 sorry): chirality\niff q - q⁻¹ ≠ 0; scalar on a domain; transcription character; N68 iff faithfulness; snake\ndescent of faithfulness; jet counterexample. Row, baseline, owner-rulings updated.\n\nOpen:\n- [ ] translations/introduction.pot and the five introduction.po catalogues still carry the\n      old N68 row, the \"16 active / seven choices\" sentences and the \"N68 (simple fundamental\n      object): no dependents.\" bullet. No extractor is in this checkout; not hand-edited.\n- [ ] conj:fundamental-object-simple still says \"N68 is adopted, not derived\"; block not edited.\n- [ ] No narrative block for the new Lean results (math PR; owner card needed)."
+}

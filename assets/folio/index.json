@@ -6231,8 +6231,8 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.md",
-          "bytes": 6605,
-          "size": "6.5 KB"
+          "bytes": 6602,
+          "size": "6.4 KB"
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/gqou-multiindex-transfer-and-quantum-pressure-unification.ts",
@@ -7151,7 +7151,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/sm-params-higgs-mass.md",
-          "bytes": 4379,
+          "bytes": 4376,
           "size": "4.3 KB"
         },
         {
@@ -7601,7 +7601,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/weinberg-dim5-rg-and-chiral-ckm-alpha.md",
-          "bytes": 6713,
+          "bytes": 6710,
           "size": "6.6 KB"
         },
         {
@@ -7651,7 +7651,7 @@
         },
         {
           "path": "quantum-observable-universe/appendix-standard-model/weinberg-rg-and-strange-meson-channel.md",
-          "bytes": 3876,
+          "bytes": 3873,
           "size": "3.8 KB"
         },
         {
@@ -10601,7 +10601,7 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braid-mechanics-reading.md",
-          "bytes": 4053,
+          "bytes": 4051,
           "size": "4.0 KB"
         },
         {
@@ -15026,7 +15026,7 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-comparison.md",
-          "bytes": 1840,
+          "bytes": 1837,
           "size": "1.8 KB"
         },
         {
@@ -20761,7 +20761,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-scope.md",
-          "bytes": 2007,
+          "bytes": 2004,
           "size": "2.0 KB"
         },
         {
@@ -21356,7 +21356,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/nonet-annular-singlet-and-borromean-discharge-comparison.md",
-          "bytes": 4960,
+          "bytes": 4957,
           "size": "4.8 KB"
         },
         {
@@ -21626,7 +21626,7 @@
         },
         {
           "path": "quantum-observable-universe/eightfold-way/strange-fusion-pair-selection-and-dashen-shift.md",
-          "bytes": 5066,
+          "bytes": 5063,
           "size": "4.9 KB"
         },
         {
@@ -21986,7 +21986,7 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/equatorial-polar-kinetic-and-simplicial-hodge-benchmark.md",
-          "bytes": 5846,
+          "bytes": 5843,
           "size": "5.7 KB"
         },
         {
@@ -22131,7 +22131,7 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark.md",
-          "bytes": 4696,
+          "bytes": 4693,
           "size": "4.6 KB"
         },
         {
@@ -23786,7 +23786,7 @@
         },
         {
           "path": "quantum-observable-universe/fluid-dynamics/unimodular-td-cometric-viscosity-reconciliation.md",
-          "bytes": 3203,
+          "bytes": 3200,
           "size": "3.1 KB"
         },
         {
@@ -25456,7 +25456,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/info-gravitational-julia-hausdorff-intro.md",
-          "bytes": 1043,
+          "bytes": 1040,
           "size": "1.0 KB"
         },
         {
@@ -27551,7 +27551,7 @@
         },
         {
           "path": "quantum-observable-universe/information-theory/toffoli-lp-stability.md",
-          "bytes": 5472,
+          "bytes": 5469,
           "size": "5.3 KB"
         },
         {
@@ -41098,6 +41098,21 @@
           "path": "quantum-observable-universe/lean/MathlibExt/QuantumModularTowerEnergy.lean",
           "bytes": 8257,
           "size": "8.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/QuantumSixJ/QInt.lean",
+          "bytes": 14423,
+          "size": "14.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/QuantumSixJ/Racah.lean",
+          "bytes": 17969,
+          "size": "17.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/MathlibExt/QuantumSixJ/SpinHalfHook.lean",
+          "bytes": 16717,
+          "size": "16.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/MathlibExt/QuantumTorus.lean",
@@ -60933,6 +60948,11 @@
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2VacuumRing.lean",
           "bytes": 2227,
           "size": "2.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2VacuumRingChebyshevDoubleCover.lean",
+          "bytes": 15819,
+          "size": "15.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2WeightFormulaTwist.lean",
@@ -85456,7 +85476,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-endomorphism/figure-eight-leading-complex-volume.md",
-          "bytes": 3662,
+          "bytes": 3660,
           "size": "3.6 KB"
         },
         {
@@ -100126,7 +100146,7 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md",
-          "bytes": 10308,
+          "bytes": 10305,
           "size": "10.1 KB"
         },
         {
@@ -100306,8 +100326,8 @@
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-c-k-leading-bias-correction-identity.md",
-          "bytes": 969,
-          "size": "969 B"
+          "bytes": 966,
+          "size": "966 B"
         },
         {
           "path": "quantum-observable-universe/mass-theory/q-beta-c-k-leading-bias-correction-identity.ts",
@@ -107376,7 +107396,7 @@
         },
         {
           "path": "quantum-observable-universe/molecular-construction/kutzelnigg-hybridization-and-zero-fit-lvap-comparison.md",
-          "bytes": 5256,
+          "bytes": 5253,
           "size": "5.1 KB"
         },
         {
@@ -111591,7 +111611,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/ckm-web-port-cap-and-mode-sum.md",
-          "bytes": 3566,
+          "bytes": 3563,
           "size": "3.5 KB"
         },
         {
@@ -112526,7 +112546,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope-comparison.md",
-          "bytes": 5800,
+          "bytes": 5797,
           "size": "5.7 KB"
         },
         {
@@ -112576,7 +112596,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/droplet-isobaric-and-davies-nix-slope.md",
-          "bytes": 1233,
+          "bytes": 1230,
           "size": "1.2 KB"
         },
         {
@@ -113701,7 +113721,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/isobaric-qbeta-wigner-tfs-conjecture.md",
-          "bytes": 2833,
+          "bytes": 2830,
           "size": "2.8 KB"
         },
         {
@@ -113991,7 +114011,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-light-binding-signs.md",
-          "bytes": 3903,
+          "bytes": 3900,
           "size": "3.8 KB"
         },
         {
@@ -114011,7 +114031,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/kirchhoff-tellegen-port-reduction-hypothesis.md",
-          "bytes": 1174,
+          "bytes": 1171,
           "size": "1.1 KB"
         },
         {
@@ -114471,7 +114491,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/neutron-proton-cottingham-kms-comparison.md",
-          "bytes": 8236,
+          "bytes": 8233,
           "size": "8.0 KB"
         },
         {
@@ -115361,7 +115381,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/qbeta-convention-d-bar-parity.md",
-          "bytes": 3758,
+          "bytes": 3755,
           "size": "3.7 KB"
         },
         {
@@ -115521,7 +115541,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark.md",
-          "bytes": 6907,
+          "bytes": 6904,
           "size": "6.7 KB"
         },
         {
@@ -115686,7 +115706,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/shared-cluster-octupole-alpha-and-gm-qbeta-conjecture.md",
-          "bytes": 3572,
+          "bytes": 3569,
           "size": "3.5 KB"
         },
         {
@@ -116471,7 +116491,7 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/unified-2548-nuclide-topological-atlas-weld-conjecture.md",
-          "bytes": 3478,
+          "bytes": 3475,
           "size": "3.4 KB"
         },
         {
@@ -118381,8 +118401,8 @@
         },
         {
           "path": "quantum-observable-universe/observations/edge-share-unknown-mechanism.md",
-          "bytes": 770,
-          "size": "770 B"
+          "bytes": 767,
+          "size": "767 B"
         },
         {
           "path": "quantum-observable-universe/observations/edge-share-unknown-mechanism.ts",
@@ -122801,7 +122821,7 @@
         },
         {
           "path": "quantum-observable-universe/organic-chemistry/organic-gb-confinement-toolbox-conjecture.md",
-          "bytes": 1593,
+          "bytes": 1590,
           "size": "1.6 KB"
         },
         {
@@ -123041,7 +123061,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-form-b-c-pin-sensitivity-comparison.md",
-          "bytes": 4904,
+          "bytes": 4898,
           "size": "4.8 KB"
         },
         {
@@ -123146,7 +123166,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/alpha-em-specht-exclusion-and-two-loop-monotone.md",
-          "bytes": 4827,
+          "bytes": 4824,
           "size": "4.7 KB"
         },
         {
@@ -123181,7 +123201,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/annular-blob-coulomb-and-sylvester-decay.md",
-          "bytes": 4640,
+          "bytes": 4637,
           "size": "4.5 KB"
         },
         {
@@ -128171,7 +128191,7 @@
         },
         {
           "path": "quantum-observable-universe/predicted-spectra/weak-kms-passivity-and-neutron-lifetime.md",
-          "bytes": 3856,
+          "bytes": 3853,
           "size": "3.8 KB"
         },
         {
@@ -129086,7 +129106,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-networks-and-entanglement/tetrahedral-electrical-stokes-binding-benchmark.md",
-          "bytes": 8317,
+          "bytes": 8314,
           "size": "8.1 KB"
         },
         {
@@ -132266,7 +132286,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fundamental-object-simple.md",
-          "bytes": 1543,
+          "bytes": 1540,
           "size": "1.5 KB"
         },
         {
@@ -132281,7 +132301,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fusion-from-simple-fundamental-object.md",
-          "bytes": 1839,
+          "bytes": 1837,
           "size": "1.8 KB"
         },
         {
@@ -138581,7 +138601,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-axiom-motivation.md",
-          "bytes": 5931,
+          "bytes": 5928,
           "size": "5.8 KB"
         },
         {
@@ -138646,7 +138666,7 @@
         },
         {
           "path": "quantum-observable-universe/quantum-universes/quantum-universe-intro.md",
-          "bytes": 2404,
+          "bytes": 2401,
           "size": "2.3 KB"
         },
         {

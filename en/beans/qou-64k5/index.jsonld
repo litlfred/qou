@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-64k5",
   "dcterms:title": "Tranche 2 (V1/V2 Pullback): Pull back bar-invariant [CommRing R]/[Field] (q, q⁻¹) results to vacuum ring (k, δ) and chiral algebra to quadratic extension k_q",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "todo",
+  "schema:creativeWorkStatus": "in-progress",
   "schema:keywords": "priority:high",
   "dcterms:created": "2026-12-17T12:01:25Z",
-  "dcterms:modified": "2026-12-17T12:01:25Z",
+  "dcterms:modified": "2026-12-17T17:55:00Z",
   "dcterms:isPartOf": {
     "@id": "../qou-dq3c/",
     "dcterms:identifier": "qou-dq3c",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-64k5--tranche-2-v1v2-pullback-pull-back-bar-invariant-co.md"
   },
-  "dcterms:description": "Generalize bar-invariant Lean theorems (q-integers [n]_q = u_n(δ), symmetric sums s_n(δ), h^2 = δ^2 - 4, TL_n(δ), Jones-Wenzl recurrences, palindromic Borromean core, Higgs Plancherel square, bulk quantum pressure δ - 2) to Stratum V1 (k, δ), and chiral Hecke / formal-group ħ_{qq'} = ħ_q + ħ_{q'} - ħ_q ħ_{q'} (currently over a field in aether-parameter-formal-group) / cleared z_2 / dipole coset theorems to Stratum V2 AetherQuadExt k δ, keeping specialization corollaries."
+  "dcterms:description": "Generalize bar-invariant Lean theorems (q-integers [n]_q = u_n(δ), symmetric sums s_n(δ), h^2 = δ^2 - 4, TL_n(δ), Jones-Wenzl recurrences, palindromic Borromean core, Higgs Plancherel square, bulk quantum pressure δ - 2) to Stratum V1 (k, δ), and chiral Hecke / formal-group ħ_{qq'} = ħ_q + ħ_{q'} - ħ_q ħ_{q'} (currently over a field in aether-parameter-formal-group) / cleared z_2 / dipole coset theorems to Stratum V2 AetherQuadExt k δ, keeping specialization corollaries.\n\n## Progress 2026-12-17 (worker session_01EucfRoSvKFzH2GwGT1vKdZ, takeover of stalled W8)\n\n- Merged #15414: `hbar_mul`, `eosc_div_e0_order_zero`, `eosc_eq_e0_div_hbar` moved to `QOU/Core/PhotonDiscussionChecks.lean` over units of a commutative ring (names kept); per-theorem debt on the Transcendental file 3 -> 0; unused Real / Order.Field / ExteriorAlgebra imports dropped.\n- Merged #15418: `QOU/PreTranscription/T2VacuumRingChebyshevDoubleCover.lean` (addition formula, Turan identity, norm form, composition, Mathlib `Chebyshev.C`/`.S` bridges, deck parity split, branch values, ramification at delta = 2) and `docs/audits/2026-12-17-belyi-chebyshev-vacuum-ring-salvage.md`.\n- Open #15422: audit addendum, red-team of the 3-tier ladder proposal.\n- Owner 2026-12-17 (\"y\"): `prop:aether-parameter-formal-group` prose to \"units of a commutative ring\"; PR pending.\n- NOT done: the vacuum-aether audit baseline is unchanged (705 field_on_ring_algebra, 18 chiral_q_on_bar_even). Next by measured leverage: one canonical u_n(delta) carrier and one k_q implementation with bridges (66 literal recursions in 57 files; 5 named k_q implementations, see audit section 8.2), then the top rows of `scripts/strangler-rank.py`."
 }

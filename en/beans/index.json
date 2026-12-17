@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2041,
+      "count": 2043,
       "unit": "open beans"
     }
   },
@@ -23757,14 +23757,14 @@
     {
       "id": "qou-64k5",
       "title": "Tranche 2 (V1/V2 Pullback): Pull back bar-invariant [CommRing R]/[Field] (q, q⁻¹) results to vacuum ring (k, δ) and chiral algebra to quadratic extension k_q",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-dq3c",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-17T12:01:25Z",
-      "updatedAt": "2026-12-17T12:01:25Z",
+      "updatedAt": "2026-12-17T17:55:00Z",
       "preview": "Generalize bar-invariant Lean theorems (q-integers [n]_q = u_n(δ), symmetric sums s_n(δ), h^2 = δ^2 - 4, TL_n(δ), Jones-Wenzl recurrences, palindromic Borromean core, Higgs Plancherel square, bulk quantum pressure δ - 2) to Stratum V1 (k, δ), and chiral Hecke / formal-group ħ_{qq'} = ħ_q + ħ_{q'} - ħ_q ħ_{q'} (currently over a field in aether-parameter-formal-group) / cleared z_2 / dipole coset th",
       "file": "beans/defs/qou-64k5--tranche-2-v1v2-pullback-pull-back-bar-invariant-co.md",
       "page": "qou-64k5/"
@@ -71821,6 +71821,21 @@
       "page": "qou-n0wz/"
     },
     {
+      "id": "qou-n18r",
+      "title": "N18 (2,1) mixed-cable recoupling defect (PR 15412): open follow-ups",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-swm2",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T17:47:49Z",
+      "updatedAt": "2026-12-17T17:47:49Z",
+      "preview": "Session session_01EucfRqfVRenZDWsqBJLfS1. PR 15412, branch\nclaude/n18-mixed-cable-recoupling-defect-2026-12-17. N18 stays counted.\n\nDone: Lean QOU/StandardModel/N18MixedCableRecouplingDefect.lean (0 sorry): TL-forced weights;\ndefect -(δ²-2)ΔaΔb; factorisation iff one piece scalar on the hook; central pieces pass;\ngenerator site fails; reaction-coefficient form; δ²-2 = Q(Q+4)+2 = h²+2. Row N18 shar",
+      "file": "beans/defs/qou-n18r--n18-mixed-cable-recoupling-defect-pr-15412.md",
+      "page": "qou-n18r/"
+    },
+    {
       "id": "qou-n1c4",
       "title": "dual-path xref: the chi family straddles the ideal/experimental q0 layers (owner decision needed)",
       "status": "completed",
@@ -74243,6 +74258,21 @@
       "preview": "Owner card 2026-12-05 08:41Z, \"Route A: weights flip\": antiparticle = dual weights (T3 ↦ −T3, word unchanged); crossing reversal = time reversal. Core blocks changed in PR #11720. Sites still writing e⁺ = σ0⁻¹σ1⁻¹σ0⁻¹ or antiparticle = crossing reversal (list in docs/audits/2026-12-05-borromean-vs-positive-quark-crossings.md §Decision): particle-nf-table, breit-wheeler-vertex, chirality-trefoil-el",
       "file": "beans/defs/qou-nt10--route-a-downstream-positron-as-mirror-sweep.md",
       "page": "qou-nt10/"
+    },
+    {
+      "id": "qou-nt68",
+      "title": "N68 retired into the fusion rule faithfulness hypothesis (PR 15411): open follow-ups",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-swm2",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T17:47:49Z",
+      "updatedAt": "2026-12-17T17:47:49Z",
+      "preview": "Session session_01EucfRqfVRenZDWsqBJLfS1 (N-table worker). PR 15411, branch\nclaude/n68-chirality-transcribed-simplicity-2026-12-17. Count 16 -> 15, roots 7 -> 6\n(owner card relayed by the coordinator 2026-12-17: \"1 Retire N68 (16→15)\").\n\nDone: Lean QOU/StandardModel/N68ChiralityTranscribedSimplicity.lean (0 sorry): chirality\niff q - q⁻¹ ≠ 0; scalar on a domain; transcription character; N68 iff fai",
+      "file": "beans/defs/qou-nt68--n68-retired-into-fusion-rule-faithfulness-pr-15411.md",
+      "page": "qou-nt68/"
     },
     {
       "id": "qou-ntb2",
@@ -81297,32 +81327,47 @@
     {
       "id": "qou-q6j1",
       "title": "6j infra part 1: qInt / qFact / qBinom carrier and the spin-1/2 hook associator",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-q6ji",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-17T13:34:06Z",
-      "updatedAt": "2026-12-17T13:34:06Z",
-      "preview": "PR #15415 (draft), branch claude/mathlibext-quantum-6j-infra, head a8ce0abdc. Files MathlibExt/QuantumSixJ/QInt.lean and SpinHalfHook.lean. lean-direct exit 0 on both; 66 declarations, axioms within propext / Quot.sound / Classical.choice; no sorry; strangler-ratchet-diff clean; KG check PASS. Waiting for the merge steward.",
+      "updatedAt": "2026-12-17T17:46:42Z",
+      "preview": "PR #15415 (draft), branch claude/mathlibext-quantum-6j-infra, head a8ce0abdc. Files MathlibExt/QuantumSixJ/QInt.lean and SpinHalfHook.lean. lean-direct exit 0 on both; 66 declarations, axioms within propext / Quot.sound / Classical.choice; no sorry; strangler-ratchet-diff clean; KG check PASS. Waiting for the merge steward.\n\nMerged: PR #15415 landed on main as 279a9b966d (2026-12-17).",
       "file": "beans/defs/qou-q6j1--6j-infra-part-1-qint-carrier-and-spin-half-hook-associator.md",
       "page": "qou-q6j1/"
     },
     {
       "id": "qou-q6j2",
       "title": "6j infra part 2: theta, tetrahedron, cleared 6j symbol, Racah sum, orthogonality, pentagon, symmetries",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "normal",
       "parent": "qou-q6ji",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-17T13:34:06Z",
-      "updatedAt": "2026-12-17T13:34:06Z",
+      "updatedAt": "2026-12-17T17:46:42Z",
       "preview": "Scope (handoff 2026-12-17, items 2-4): theta and tetrahedron evaluations in the Kauffman-Lins normalisation as (numerator, denominator) pairs; the 6j symbol as tet * Delta / (theta * theta) with the cleared form primary and the quotient form under unit hypotheses; the terminating Racah sum and its identification with the terminating q-Racah 4phi3 in base q^2 as far as provable without sorry; ortho",
       "file": "beans/defs/qou-q6j2--6j-infra-part-2-theta-tet-6j-racah-sum-orthogonality-pentagon.md",
       "page": "qou-q6j2/"
+    },
+    {
+      "id": "qou-q6j3",
+      "title": "6j infra: general orthogonality, Biedenharn-Elliott pentagon, q-Racah 4phi3 identification, and bridges to the existing corpus",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-q6ji",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T17:46:42Z",
+      "updatedAt": "2026-12-17T17:46:42Z",
+      "preview": "Not proved in MathlibExt/QuantumSixJ (state of 2026-12-17). Each item is a statement about sixJNum / sixJDen or racahSum; none is in the Lean as a sorry.\n\n1. Orthogonality: sum over the intermediate colour of 6j * 6j = delta, cleared. Proved only for three spin-1/2 strands (sum_hookF_mul_hookF). Ref: Kauffman-Lins 1994, Prop. 7.3 (Ch. 7); Kirillov-Reshetikhin 1989, eq. (5.13).\n2. Biedenharn-Elliot",
+      "file": "beans/defs/qou-q6j3--6j-infra-general-orthogonality-pentagon-q-racah-4phi3-and-corpus-bridges.md",
+      "page": "qou-q6j3/"
     },
     {
       "id": "qou-q6jg",
@@ -99057,14 +99102,14 @@
     {
       "id": "qou-vspd",
       "title": "Tranche 3 (QU vs QOU Axiom Separation): Unbundle QU differential/coaction/Frobenius lemmas from QOU rigidity/Haar-radical/volume axioms",
-      "status": "todo",
+      "status": "in-progress",
       "type": "task",
       "priority": "high",
       "parent": "qou-dq3c",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-17T12:01:26Z",
-      "updatedAt": "2026-12-17T12:01:26Z",
+      "updatedAt": "2026-12-17T17:55:00Z",
       "preview": "Audit and split Lean modules and Chapter 2-3 theorem hypotheses so results using only temporal braiding, frame coaction δ_X / act_X, symmetric Frobenius truncations A_{<= J}, unit simplicity, or universal first-order calculus Ω^1 = ker μ depend only on QU (Def. 2.3.2), and theorems downstream of Axiom 5 (Λ^2 V ≃ 1_R) take only the extracted (k, δ) or k_q Hecke/TL interface instead of carrying full",
       "file": "beans/defs/qou-vspd--tranche-3-qu-vs-qou-axiom-separation-unbundle-qu-d.md",
       "page": "qou-vspd/"
@@ -116937,14 +116982,14 @@
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
         "epics": 12,
-        "total": 70,
-        "closed": 30,
+        "total": 71,
+        "closed": 31,
         "open": 40,
-        "inProgress": 15,
-        "todo": 25,
+        "inProgress": 17,
+        "todo": 23,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.42857142857142855,
+        "share": 0.43661971830985913,
         "page": "qou-ifwe/"
       },
       {
@@ -117049,10 +117094,10 @@
         "file": "beans/defs/qou-swrm--milestone-swarm-management.md",
         "status": "in-progress",
         "epics": 0,
-        "total": 5,
+        "total": 7,
         "closed": 0,
-        "open": 5,
-        "inProgress": 3,
+        "open": 7,
+        "inProgress": 5,
         "todo": 2,
         "draft": 0,
         "unclassified": 0,
@@ -117189,8 +117234,8 @@
       }
     ],
     "orphanOpen": 114,
-    "openTotal": 2041,
-    "coveredOpen": 1912,
+    "openTotal": 2043,
+    "coveredOpen": 1914,
     "duplicateIds": 0
   }
 }
