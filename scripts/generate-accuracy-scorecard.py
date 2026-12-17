@@ -202,10 +202,24 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
 ]
 
 FORBIDDEN_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
-    ("internal-convention-label", re.compile(r"(?i)\bconvention\s+[abcd]\b")),
-    ("internal-markov-symbol", re.compile(r"\bz_[cCdD]\b")),
+    (
+        "internal-convention-label",
+        re.compile(r"(?i)\bconvention[-\s]+\$?[abcd]\$?(?![A-Za-z0-9])|(?<![A-Za-z0-9\\])\$?[abcd]\$?-convention\b"),
+    ),
+    (
+        "internal-markov-symbol",
+        re.compile(
+            r"(?<!\\delta\s)(?<!\\delta)(?:z|\\tau|\\mathrm\{tr\}|\\operatorname\{tr\})_(?:\{[ABCD]\}|[ABCD](?![A-Za-z0-9])|\{?\\(?:mathrm|text)\{[ABCD]\}\}?)(?![A-Za-z0-9])"
+        ),
+    ),
     ("internal-cal-tag", re.compile(r"(?i)\bcal-[1234]\b")),
-    ("internal-bean-id", re.compile(r"(?i)\bqou-[a-z0-9]{4}\b")),
+    ("internal-bean-id", re.compile(r"(?i)\bqou-(?!flat\b|full\b)[a-z0-9]{4}\b")),
+    ("internal-stage-tag", re.compile(r"\b[Ss]tage[-\s]*`?\$?T_?[0-4]\$?`?(?![A-Za-z0-9])")),
+    ("internal-scope-ab", re.compile(r"(?i)\bscope[-\s]*\([ab]\)")),
+    ("internal-owner-ruling", re.compile(r"(?i)\bowner(?:'s)?[-\s]+(?:ruling|card|directive|decision|\d{4})\b")),
+    ("internal-pr-ref", re.compile(r"(?i)\b(?:PR|issue|issues)\s*#\d+\b|(?<![A-Za-z0-9_/])#\d{4,5}\b")),
+    ("internal-anti-fit", re.compile(r"(?i)\banti-(?:fit|laundering)\b")),
+    ("internal-whisker", re.compile(r"(?i)\bwhisker(?:ing|ed)?\b")),
 ]
 
 
@@ -556,7 +570,7 @@ _PROD_PAIRING_NOTE = (
     "pairing: shape theorem ([quasi-spin seniority, $\\Delta = G\\Omega/2$](folio/quantum-observable-universe/nuclear-interactions/quasi-spin-pairing-gap.md)); "
     "strength $G$: a labelled reading, not derived (empirical $1/\\sqrt{A}$ form with the model $w_{\\mathrm{tet}}$ scale)"
 )
-_PROD_ROW_LABEL = "**Production arm** (owner ruling 2026-12-10; combined Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54 (owner card 2026-12-11); " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
+_PROD_ROW_LABEL = "**Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blocking, single-Yukawa Coulomb, `0` fit, selected constants N50–N54; " + _PROD_PAIRING_NOTE + "; " + _PROD_WITNESS_LINK + " `arm_4`):"
 _KEY_AGG = [  # (table, first-cell prefix, label, error column start, status fallback)
     ("Table 3.1b", "**Production arm", f"Nuclear rest masses, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
     ("Table 3.2b", "**Production arm", f"Nuclear binding energy, 2548 nuclei (median; production arm, {_PROD_WITNESS_LINK})", "Median", "§2d"),
@@ -1076,22 +1090,21 @@ def render_scorecard(root: Path) -> tuple[str, list[str]]:
 
 
 def _diag_routes_block(dg: dict) -> str:
-    """Unscored diagnostic routes table (F7b). One row per route: verdict, key number, canonical source, Lean.
-    No prose re-explanation (owner ruling #10637: cite the canonical text, do not repeat it)."""
+    """Unscored diagnostic routes table (F7b). One row per route: verdict, key number, canonical source, Lean."""
     lines = [
         "#### Diagnostic routes for light-nuclear binding (unscored)",
         "",
         "Unscored: no value below enters a count. Each row cites its canonical source. "
         "Witness `computations/mtower-diagnostics.witness.json`.",
         "",
-        "| Route | PR | Verdict | Key number | Canonical source | Lean |",
-        "|---|---|---|---|---|---|",
+        "| Route | Verdict | Key number | Canonical source | Lean |",
+        "|---|---|---|---|---|",
     ]
     for d in dg["diagnostic_routes"] + dg["side_rows"]:
         (k, v), = d["numbers"].items()
         vv = ", ".join(v) if isinstance(v, list) else v
-        lean = d["lean"].replace("folio/quantum-observable-universe/lean/", "")
-        lines.append(f"| {d['route']} | {d['pr']} | {d['verdict']} | {k}: `{vv}` | `{d['canonical']}` | `{lean}` |")
+        lean = re.sub(r"\s*\[#\d+\]", "", d["lean"].replace("folio/quantum-observable-universe/lean/", ""))
+        lines.append(f"| {d['route']} | {d['verdict']} | {k}: `{vv}` | `{d['canonical']}` | `{lean}` |")
     return "\n".join(lines)
 
 
@@ -1349,9 +1362,9 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ha_sig = dha_dq * q0_sig
 
     calib_rows = [
-        f"| Electron mass | $m_e$ | `{_fmt_fixed(m_e, 11)} MeV` | `{_fmt_sci(m_e_sig, 3)} MeV` | `{_fmt_fixed(me_ppb, 4)}` | `{_fmt_sci(me_ppq, 4)}` | Calibration input 1 (overall MeV unit) |",
-        f"| Proton/electron ratio | $m_p / m_e$ | `{_fmt_fixed(r_pe, 9)}` | `{_fmt_sci(r_pe_sig, 3)}` | `{_fmt_fixed(rpe_ppb, 5)}` | `{_fmt_sci(rpe_ppq, 4)}` | Calibration input 2 (dimensionless baryon ratio) |",
-        f"| Charged-pion mass | $m_{{\\pi^\\pm}}$ | `{_fmt_fixed(m_pi, 5)} MeV` | `{_fmt_fixed(m_pi_sig, 5)} MeV` | `{_fmt_fixed(mpi_ppb, 1)}` | `{_fmt_sci(mpi_ppq, 4)}` | Calibration input 3 (meson-sector scale) |",
+        f"| Electron mass | $m_e$ | `{_fmt_fixed(m_e, 11)} MeV` | `{_fmt_sci(m_e_sig, 3)} MeV` | `{_fmt_fixed(me_ppb, 4)}` | `{_fmt_sci(me_ppq, 4)}` | Calibration input $\\mathrm{{Cal}}_e$ (overall MeV unit) |",
+        f"| Proton/electron ratio | $m_p / m_e$ | `{_fmt_fixed(r_pe, 9)}` | `{_fmt_sci(r_pe_sig, 3)}` | `{_fmt_fixed(rpe_ppb, 5)}` | `{_fmt_sci(rpe_ppq, 4)}` | Calibration input $\\mathrm{{Cal}}_q$ (dimensionless baryon ratio) |",
+        f"| Charged-pion mass | $m_{{\\pi^\\pm}}$ | `{_fmt_fixed(m_pi, 5)} MeV` | `{_fmt_fixed(m_pi_sig, 5)} MeV` | `{_fmt_fixed(mpi_ppb, 1)}` | `{_fmt_sci(mpi_ppq, 4)}` | Calibration input $\\mathrm{{Cal}}_\\pi$ (meson-sector scale) |",
         f"| Deformation parameter | $q_0$ | `{_fmt_fixed(q0, 18)}` | `{_fmt_sci(q0_sig, 4)}` | `{_fmt_fixed(q0_ppb, 6)}` | `{_fmt_fixed(q0_ppq, 1)}` | Solved from $m_p / m_e$ (tightest framework anchor) |",
         f"| Canonical Markov weight | $z = q_0^3/(q_0^2+1)$ | `{_fmt_fixed(z_markov, 18)}` | `{_fmt_sci(z_sig, 4)}` | `{_fmt_fixed((z_sig / z_markov) * TEN_9, 6)}` | `{_fmt_fixed((z_sig / z_markov) * TEN_15, 1)}` | Derived Hecke–Markov trace parameter |",
         f"| Quantum Planck & Hecke step | $\\hbar_q,\\; h_A$ | `{_fmt_fixed(hbar_q, 12)}, {_fmt_fixed(ha_q, 12)}` | `{_fmt_sci(hbar_sig, 3)}, {_fmt_sci(ha_sig, 3)}` | `{_fmt_fixed((hbar_sig / hbar_q) * TEN_9, 4)}` | `{_fmt_fixed((hbar_sig / hbar_q) * TEN_15, 1)}` | $\\hbar_q = 1 - q_0^{{-1}},\\; h_A = q_0 - q_0^{{-1}}$ |",
@@ -1435,7 +1448,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         ("Low/Mid-$A$ ($17\\text{--}56$)", lambda a: 17 <= a <= 56, "Approach to iron peak ($B_{\\mathrm{AME}}/A \\to 8.79\\;\\mathrm{MeV}$)"),
         ("High-$A$ Med ($57\\text{--}150$)", lambda a: 57 <= a <= 150, "3D $\\Lambda_{\\mathrm{FCC}}$ simplicial saturation plateau ($B/A \\approx 8.2\\;\\mathrm{MeV}$)"),
         ("Very High-$A$ ($\\ge 151$)", lambda a: a >= 151, "Heavy regime, corpus Coulomb ($B_{\\mathrm{AME}}/A \\approx 7.8\\;\\mathrm{MeV}$)"),
-        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral strong part minus corpus Coulomb (owner card 2026-12-04)"),
+        ("**All Measured ($A \\ge 2$)**", lambda a: a >= 2, "Conditional 3D $q$-tetrahedral strong part minus corpus Coulomb"),
     ]
 
     mass_band_rows: list[str] = []
@@ -1487,7 +1500,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"$w_{{\\mathrm{{tube}}}} = 4 w_{{\\mathrm{{hinge}}}}$ (four-hinge polar triangulation) is one of two channels the probe evaluates "
         f"(the other, balanced shelling $b_{{\\mathrm{{pair}}}}\\rho_{{q_1}}^4$, gives `{_fmt_fixed(_m(ctx['td_radial_star_plus_balanced_shelling_oct']['rest_mass_t3_median_pct']), 4)}%`); "
         f"no proved result fixes it (the Lean class `InterNucleonColorTubeExtensiveChannel` leaves $w_{{\\mathrm{{tube}}}}$ free) and no preregistration names it, "
-        f"so the better-scoring channel is reported (owner card 2026-12-10, agent check); rests on "
+        f"so the better-scoring channel is reported; rests on "
         f"[`conj:inter-nucleon-channel-color-tube`](folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.md) "
         f"([`thm:color-tube-extensive-channel-and-spectral-pair-weight`](folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight.md); "
         f"binding `{_fmt_fixed(_m(_ct_td['binding_median_pct']), 2)}%` median; $O_h$ stars `{_fmt_fixed(_m(_ct_oh['rest_mass_t3_median_pct']), 4)}%`) |"
@@ -1505,6 +1518,49 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         )
     # Mass and binding conditionals (owner, 2026-12-07): every mass and binding row with its status,
     # the conjectures of 2b and the inventory items it also rests on; then the items themselves.
+    def _clean_inventory_text(s: str) -> str:
+        """Render upstream mass_binding_inventory metadata without internal PR/ruling tags."""
+        reps = [
+            (" (PR #12784)", ""),
+            ("(reading R2, owner 2026-12-07)", "(reading R2)"),
+            ("PR #12800 (merged): derived", "Derived"),
+            ("PR #12800 (merged): holds", "Holds"),
+            (
+                'Wired by owner card 2026-12-04 ("Switch, as a Conditional row"). As stated the class has a trivial instance; PR #12799 (merged) restates it with its data as parameters (owner card 2026-12-07 07:46Z).',
+                "Wired as a Conditional row; restated with its data as explicit parameters rather than a trivial instance.",
+            ),
+            ("merged in PR #12792.", "wired in the active baseline."),
+            ("PR #12802 (merged): no-go,", "No-go:"),
+            (" (PR #12776)", ""),
+            ("is on a branch, resting on the reading that the closed share is tr E (no PR yet).", "rests on the reading that the closed share is tr E."),
+            ("Open PR #12786: the bond reading", "The bond reading"),
+            (" (owner card 2026-12-07 07:34Z)", ""),
+            ("Restated (owner card 2026-12-11, PR #13400):", "Restated (`QOU/Nuclear/UqSU4CasimirFromFullTwist.lean`):"),
+            ("Conditional (ruled 2026-12-05, PR #11776; paper conjecture `conj:strong-charge-symmetric`).", "Conditional (paper conjecture `conj:strong-charge-symmetric`)."),
+            (" (PR #12717)", ""),
+            ("PR #12799 (merged): 3A·d", "3A·d"),
+            ("As stated it had a trivial instance; restated in PR #12799 (merged).", "Restated with explicit data parameters."),
+            ("PR #12799 (merged): the site sum's", "The site sum's"),
+            ("and #13355 arms", "and combined Lipkin–Nogami arms"),
+            (" (#13413)", ""),
+            (" (#13387)", ""),
+            (" (owner card 2026-12-11)", ""),
+            ("ruling 2026-12-04 (b = L)", "bond-length assignment b = L"),
+            (" (PR #11621)", ""),
+            (" (PR #12694)", ""),
+            (" (PR #12799, merged)", ""),
+            ("PR #12778 (passes 6–7), pass 8 merged", "`docs/audits/2026-12-06-neutron-mass-offset-decomposition.md`"),
+            (" (owner card 2026-12-07)", ""),
+            ("PR #10488, `computations/probes/np_ordering/`", "`computations/probes/np_ordering/`"),
+            ("PR #10488 (merged): every word", "Every word"),
+            ('forced by the ruled pivotal convention (owner card 2026-12-07 07:21Z, "Derive u/d from the J4 label").', "under the pivotal orientation."),
+            ("(ruled a calibration, #9952)", "(treated as a calibration cross-check)"),
+            (" (ruling 2026-11-18)", ""),
+        ]
+        for old, new in reps:
+            s = s.replace(old, new)
+        return s
+
     _inv = loaded["computations/scorecard-epistemic-status.witness.json"]["data"].get("mass_binding_inventory", {})
     _inv_items = _inv.get("items", {})
     _inv_used: dict[str, list[str]] = {}
@@ -1518,10 +1574,10 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         mb_row_rows.append(
             f"| `{_rid}` | {_r['status']} | "
             + (", ".join(f"`{c['label']}`" for c in _cj) or "—") + " | "
-            + ("; ".join(f"{_i} {_inv_items[_i]['item'].split(':')[0]}" for _i in _ids) or "—") + " |"
+            + ("; ".join(f"{_i} {_clean_inventory_text(_inv_items[_i]['item']).split(':')[0]}" for _i in _ids) or "—") + " |"
         )
     mb_item_rows: list[str] = [
-        f"| {_i} | {_it['item']} | {_it['where']} | {_it['status']} | "
+        f"| {_i} | {_clean_inventory_text(_it['item'])} | {_clean_inventory_text(_it['where'])} | {_clean_inventory_text(_it['status'])} | "
         + (", ".join(f"`{x}`" for x in _inv_used.get(_i, [])) or "none scored") + " |"
         for _i, _it in _inv_items.items()
     ]
@@ -1651,7 +1707,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     oo, oo_b5 = oo_w["variants"]["V5_plus_octahedra"], oo_w["variants"]["V5_one_density"]
     oo_b = oo["signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density plus octahedral cells: the one-density row above, and every complete octahedron of the FCC complex carries $b\\,\\rho_{{q,1}}^4$ times its capped vertex weight (no parameter; owner card 2026-12-07 \"Both, as Conditional rows\"; one-density row on the same set `{_fmt_fixed(_m(oo_b5['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
+        f"| One density plus octahedral cells: the one-density row above, and every complete octahedron of the FCC complex carries $b\\,\\rho_{{q,1}}^4$ times its capped vertex weight (no parameter; one-density row on the same set `{_fmt_fixed(_m(oo_b5['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
         f"`{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(oo['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(oo['weighted_abs_pct']), 2)}%` weighted; "
         f"signed `{_fmt_fixed(_m(oo_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(oo_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(oo['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral')} |"
@@ -1659,7 +1715,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     ot = oo_w["variants"]["V5_TF_edges_plus_octahedra"]
     ot_b = ot["signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density plus octahedral cells, TF edges: the row above with each edge share $(q^2/[2]_q)^{{1-\\varphi}}(1/2)^{{\\varphi}}$, $\\varphi$ the fraction of the dihedral angle $2\\pi$ around the edge filled by present cells (no parameter; owner card 2026-12-07 \"Add TF as a second row\"; production edges `{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
+        f"| One density plus octahedral cells, TF edges: the row above with each edge share $(q^2/[2]_q)^{{1-\\varphi}}(1/2)^{{\\varphi}}$, $\\varphi$ the fraction of the dihedral angle $2\\pi$ around the edge filled by present cells (no parameter; production edges `{_fmt_fixed(_m(oo['mean_abs_pct']), 2)}%`; production unchanged) | `{int(oo_w['sets']['binding'])}` | — | — | "
         f"`{_fmt_fixed(_m(ot['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(ot['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(ot['weighted_abs_pct']), 2)}%` weighted; "
         f"signed `{_fmt_fixed(_m(ot_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(ot_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(ot['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf')} |"
@@ -1668,7 +1724,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     sl = sl_w["variants"]["P+L"]
     sl_b = sl["signed_mean_pct_by_band"]
     binding_3d_band_rows.append(
-        f"| One density plus octahedral cells, TF edges, plus the Pauli ladder: the row above (scored on today's mass table, `{_fmt_fixed(_m(sl_w['variants']['P']['mean_abs_pct']), 2)}%`) minus the derived Pauli-ladder occupation energy at the FCC core density folded with the Yukawa range (no parameter; owner card 2026-12-07 \"Do all of these, row first\"; removes the light over-binding, and the heavy shortfall it uncovers is the open bulk strong term) | `{int(sl_w['n'])}` | — | — | "
+        f"| One density plus octahedral cells, TF edges, plus the Pauli ladder: the row above (scored on today's mass table, `{_fmt_fixed(_m(sl_w['variants']['P']['mean_abs_pct']), 2)}%`) minus the derived Pauli-ladder occupation energy at the FCC core density folded with the Yukawa range (no parameter; removes the light over-binding, and the heavy shortfall it uncovers is the open bulk strong term) | `{int(sl_w['n'])}` | — | — | "
         f"`{_fmt_fixed(_m(sl['mean_abs_pct']), 2)}%` / `{_fmt_fixed(_m(sl['median_abs_pct']), 2)}%` (`{_fmt_fixed(_m(sl['weighted_abs_pct']), 2)}%` weighted; "
         f"signed `{_fmt_fixed(_m(sl_b['A_2_to_16']), 1, signed=True)}%` $A \\le 16$, `{_fmt_fixed(_m(sl_b['A_151_plus']), 1, signed=True)}%` $A > 150$) | "
         f"`{_fmt_ppq(_m(sl['median_abs_pct']) / HUNDRED)}` | {_st('binding_one_density_octahedral_tf_ladder')} |"
@@ -1984,8 +2040,8 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     bq_err_fac = _m(bdqs["nucleon_split_scale_discharge_audit"]["error_reduction_factor_delta_m_np"])
 
     elem_rows = [
-        _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input 1", rid="m_e"),
-        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (ruled a calibration, #9952) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
+        _elem_row("Electron $m_e$", "m_e_MeV", "m_e", _st("m_e") + ": calibration input $\\mathrm{Cal}_e$", rid="m_e"),
+        _elem_row("Muon $m_\\mu$", "m_mu_MeV", "m_mu", _st("m_mu") + " on the muon-ratio relation $m_\\mu/m_e = \\operatorname{Vol}(4_1)/\\hbar_q^2$ (treated as a calibration cross-check) and on the proton identity fixing $q_0$; the residual is that identity's (the $12$ would need to be $11.99955$)", rid="m_mu"),
         (
             f"| Type-B boundary pole muon $m_\\mu$ | `{_fmt_mev_11sig(mmu_tb_pred)} MeV` | "
             f"`{_fmt_mev_11sig(mmu_tb_exp)} ± {_fmt_sci(mmu_tb_sexp, 2)} MeV` | "
@@ -2010,11 +2066,11 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"**`{_fmt_fixed(mtau_pull_cod, 2, signed=True)}σ`** (`{_fmt_fixed(mtau_pull_p24, 2, signed=True)}σ` PDG-24) | "
             f"No | {_st('m_tau_over_m_e')}, agreement {_ag('m_tau_over_m_e', mtau_pull_cod)}: canonical post-$\\tau$ module trace $\\operatorname{{tr}}_R$ on $\\operatorname{{End}}_R(\\tau(V)^{{\\otimes 3}})$ ([Koide fibre generation weight](folio/quantum-observable-universe/mass-theory/koide-fibre-generation-weight.md), `QOU.StandardModel.OpenStrandTraceUniqueness.tracial_eq_smul_trace`) with proved $\\dim\\tau(V) = 2$ and rational emergent unitarity forces $Q = 2/3$ identically at every $q$; welded to $(m_e, m_\\mu^{{\\mathrm{{QOU}}}})$ at proton-pinned $q_0$ (resolvent `R2a`; measured-$m_\\mu$ resolvent `R1` shows the same `{_fmt_fixed(mtau_rel_r1 * TEN_6, 0, signed=True)} ppm` Koide residual; `docs/audits/2026-12-01-tau-tie-breaker-and-koide-bridge.md`) |"
         ),
-        _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input 3", rid="m_pi"),
+        _elem_row("Charged pion $m_{\\pi^\\pm}$", "m_pi_pm_MeV", None, _st("m_pi") + ": calibration input $\\mathrm{Cal}_\\pi$", rid="m_pi"),
         _elem_row("Meson ratio $m_{K^\\pm}/m_{\\pi^\\pm}$", "mk_over_mpi", "m_K/m_pi", _st("mk_over_mpi") + " (the $(3,4)$ fusion pair is scan-selected; `< 0.002σ`)", rid="mk_over_mpi"),
         _elem_row("Charged kaon $m_{K^\\pm}$", "m_k_pm_MeV", None, _st("m_k") + " (dependent row, not an independent test: $m_K/m_\\pi$ times the $m_\\pi$ pin, same error; `< 0.002σ`)", rid="m_k"),
-        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input 2 ($q_0$ pin)", rid="m_p"),
-        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="m_n"),
+        _elem_row("Proton $m_p$", "m_p_MeV", "m_p", _st("m_p") + ": calibration input $\\mathrm{Cal}_q$ ($q_0$ pin)", rid="m_p"),
+        _elem_row("Neutron $m_n$", "m_n_MeV", "m_n", _st("m_n") + " ($m_p + m_e + Q_{\\beta^-}$); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (premises H and K2); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$", rid="m_n"),
         (
             f"| Borromean diquark–quadrupole neutron $m_n$ | `{_fmt_mev_11sig(bq_mn_pred)} MeV` | "
             f"`{_fmt_mev_11sig(bq_mn_exp)} ± {_fmt_sci(bq_mn_sexp, 2)} MeV` | "
@@ -2026,7 +2082,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"${_fmt_fixed(bq_mn_ppm, 2, signed=True)}\\;\\mathrm{{ppm}}$ (companion row leaving scored $m_n$ unchanged); "
             f"agreement {_ag('m_n_borromean_quadrupole', bq_mn_pull)} |"
         ),
-        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$ (owner 2026-12-05)", rid="delta_m_np"),
+        _elem_row("Nucleon split $\\Delta m_{np}$", "delta_m_np_MeV", "Delta_pn", _st("delta_m_np") + " (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (premises H and K2); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md)); per-state normalisation $([2]_q^3/3)\\,\\lvert\\operatorname{tr} V^3\\rvert$", rid="delta_m_np"),
         (
             f"| Borromean diquark–quadrupole split $\\Delta m_{{np}}$ | `{_fmt_mev_11sig(bq_dm_pred)} MeV` | "
             f"`{_fmt_mev_11sig(bq_dm_exp)} ± {_fmt_sci(bq_dm_sexp, 2)} MeV` | "
@@ -2512,13 +2568,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(alpha_fc['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fc_ppb / TEN_9)}` | **`{_fmt_fixed(alpha_fc_pull, 2, signed=True)}σ`** | "
-            f"{_st('alpha_form_c')}: **canonical form** (owner card 2026-12-15); two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
+            f"{_st('alpha_form_c')}: **canonical form**; two-loop Bloch-$B_3(\\mathbb{{C}})$ trilogarithm defect (within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ (Schwinger Form B, 4-topology) | `{_fmt_fixed(_m(alpha_fb['pred']), 9)}` | "
             f"`{_fmt_fixed(alpha_exp, 9)} ± 2.1e-8` | `{_fmt_fixed(alpha_fb_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(alpha_fb_ppb / TEN_9)}` | `{_fmt_fixed(alpha_fb_pull, 2, signed=True)}σ` | "
-            f"{_st('alpha_form_b')}: the rival zero-defect statement, Form C with nothing added at order $\\alpha^2$ (shown beside the canonical Form C, owner card 2026-12-15), on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the 2026-11-28 bar-odd ruling, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the ruled photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
+            f"{_st('alpha_form_b')}: the rival zero-defect statement, Form C with nothing added at order $\\alpha^2$ (shown beside the canonical Form C), on the additive form $1/\\alpha = q[9]_q[10]_q + 2/(3\\pi) + \\alpha H(1 - h^2\\alpha)$, $H = [2]_q/(8\\pi)$, $h = q - q^{{-1}}$, with the $[10]_q$ tree coefficient and the $H$ normalisation; $2/(3\\pi)$ and the 4-topology vertex-pair scalar $-h^2$ (`barOdd_eq`) are proved, its use as the $\\alpha^2$ coefficient is the bar-odd loop-sign postulate, and for a vertex satisfying the Hecke quadratic $-h^2$ is minus the Reeb pressure at $q^2$ (`ReebPressureBraided`; identity only, not a derivation of the loop factor, and the photon vertex $\\sigma_0\\sigma_1^{{-1}}$ does not satisfy that quadratic), and `ArchimedeanLimit`, `BlochSuslinUniqueness`, `BringZeroModeBlochClass` no longer gate it (`docs/audits/2026-11-28-form-b-alpha-premise-status.md`) |"
         ),
         (
             f"| Fine-structure $\\alpha_{{\\mathrm{{EM}}}}^{{-1}}$ ($8\\times 8$ Seifert $\\kappa_{{\\mathrm{{Seifert}}}}$) | `{_fmt_fixed(_m(alpha_seif['pred']), 9)}` | "
@@ -2536,7 +2592,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Rydberg constant $R_\\infty h c$ (2-loop Bloch-$B_3$ Form C) | `{_fmt_fixed(_m(ry_fc['pred']), 9)} eV` | "
             f"`{_fmt_fixed(_m(ry_fc['exp']), 9)} ± 1.5e-11 eV` | `{_fmt_fixed(ry_fc_ppb, 3, signed=True)} ppb` | "
             f"`{_fmt_ppq(ry_fc_ppb / TEN_9)}` | **`{_fmt_fixed(ry_fc_zcomb, 2, signed=True)}σ`** ($z_{{\\mathrm{{comb}}}}$) | "
-            f"{_st('rydberg_form_c')}: canonical form (owner card 2026-12-15); dependent row, not an independent test (error is $-2\\times$ the Form C $\\alpha^{{-1}}$ error); two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
+            f"{_st('rydberg_form_c')}: canonical form; dependent row, not an independent test (error is $-2\\times$ the Form C $\\alpha^{{-1}}$ error); two-loop Bloch-$B_3$ Rydberg (within $1\\sigma_{{\\mathrm{{comb}}}}$!) |"
         ),
         (
             f"| Rydberg constant $R_\\infty h c$ (Schwinger Form B) | `{_fmt_fixed(_m(ry_fb['pred']), 9)} eV` | "
@@ -2569,7 +2625,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"| Mirror-nuclei Coulomb, cell $c = q_0^2$ ($N={len(r5['pairs'])}$, $A=3\\text{{--}}39$) | "
             f"Ratio `{_fmt_fixed(_m(r5['ratio_mean']), 4)}` | `1.0000` (AME2020 splits) | "
             f"`{_fmt_fixed((_m(r5['ratio_mean']) - 1) * HUNDRED, 2, signed=True)}%` mean | `{_fmt_ppq(_m(r5['ratio_mean']) - 1)}` | "
-            f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind; the count 2 is forced by one γγ vertex, PR #11013, and $c = q_0^2$ rather than $1$ rests on the owner's 2026-12-03 ruling that lengths use unsigned holonomy, which is a ruling, not a derivation); "
+            f"`±{_fmt_fixed(_m(r5['ratio_rms_scatter']) * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_cell_q0sq')}: same shapes, $R = q_0^2(\\hbar c/m_\\pi)A^{{1/3}}$, the unknot as two meridian steps in the exceptional divisor (holonomy $q$ per step proved; two steps assumed, `CellFibreSteps`, not blind; the count 2 is forced by one γγ vertex, and $c = q_0^2$ rather than $1$ rests on the unsigned-holonomy length postulate rather than a derivation); "
             f"${{}}^3\\mathrm{{H}}$ `{_fmt_fixed((1 / _m(r5['pairs'][0]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^7\\mathrm{{Li}}$ `{_fmt_fixed((1 / _m(r5['pairs'][1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%`, ${{}}^{{39}}\\mathrm{{K}}$ `{_fmt_fixed((1 / _m(r5['pairs'][-1]['ratio_split_over_model']) - 1) * HUNDRED, 2, signed=True)}%` on $\\Delta E_C$; ratio still rises with $A$, so $A^{{1/3}}$ is the open part |"
         ),
         (
@@ -2866,7 +2922,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     nv_crossing = _m(bd["G_F_decomposition"]["N_v_crossing_count"])
 
     beta_bench_specs = [
-        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (owner 2026-12-07, premise H and K2; was U-1) ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ (owner 2026-12-05) ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
+        ("Free neutron $n \\to p e^- \\bar\\nu_e$", "Conditional $T^3$ weight-trace split (`V^3`)", "q_beta_base_MeV", "Conditional (`C1–C3`); covariant unit $m_e[2]_q^2/m_{\\mathrm{rw}}$ with tower (premises H and K2) ([energy scale](folio/quantum-observable-universe/nuclear-interactions/energy-scale-planck.md)); **calibration cross-check**, off by $\\times " + qbeta_gap_str + "$, per-state normalisation $([2]_q^3/3)$ ([calibration inputs](folio/quantum-observable-universe/mass-theory/calibration-inputs.md))"),
         ("${}^3\\mathrm{H} \\to {}^3\\mathrm{He}$", "Bare monotone transfer-matrix skein shift", "qbeta_3H_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
         ("${}^{14}\\mathrm{C} \\to {}^{14}\\mathrm{N}$", "Bare monotone transfer-matrix skein shift", "qbeta_14C_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; `-8.11%`)"),
         ("${}^{60}\\mathrm{Co} \\to {}^{60}\\mathrm{Ni}$", "Bare monotone transfer-matrix skein shift", "qbeta_60Co_MeV", "Per-quark step scale $3c = \\hbar_q m_e$ (`BetaTransferMatrixPerQuarkScaleClass`; zero fit)"),
@@ -2900,15 +2956,15 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     n9_dm_rel = _m(n9["Delta_m_np_rel_err_pct"]) / HUNDRED
     beta_bench_rows.insert(1,
         f"| Free neutron, 9-strand amplitude | Release $2\\Lambda \\ln q_0$ on the connected 9-strand saddle, "
-        f"$\\Lambda = m_e/(-\\ln \\tau_e)$, the ruled electron unit, $\\tau_e = \\mathrm{{tr}}_D(\\sigma_1\\sigma_2\\sigma_1)$ | "
+        f"$\\Lambda = m_e/(-\\ln \\tau_e)$, the electron unit, $\\tau_e = \\mathrm{{tr}}_z(\\sigma_1\\sigma_2\\sigma_1)$ | "
         f"`{_fmt_fixed(n9_pred, 5)} MeV` | `{_fmt_fixed(n9_exp, 5)} MeV` | "
         f"`{_fmt_rel_human(n9_rel)}` | `{_fmt_ppq(n9_rel)}` | `{_fmt_fixed(n9_pull, 1, signed=True)}σ` | "
-        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the ruled unit of `cal1_unique`; owner card 2026-12-03, option B); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
+        f"{_st('q_beta_nine_strand')}: conditional on `C9-F`, `C9-H` and `C9-Λe` (`NineStrandElectronAnchor`, the unit of `QOU.MassTheory.CalibrationUniqueness.cal1_unique`); `QOU.Nuclear.NineStrandConditionalDischarge` reduces them and does not discharge them "
         f"(`C9-H` follows only from the balance postulate with $\\Omega = \\mathbf{{1}}_6$, `C9-F` only from grading leptons by lepton number and quarks by up-strand count); uniform $K$-weighting would give "
         f"`{_fmt_rel_human(_m(n9w['C9F_uniform_K_weight_check']['arms']['alpha_bind_8G_me']['rel_err_pct']) / HUNDRED)}`; "
-        f"labelled backup reading `C9-Λ` ($\\Lambda = 8G\\,m_e$, selected among corpus scales, not scored) gives `{_fmt_fixed(_m(n9w['backup_8G']['Q_beta_MeV']), 5)} MeV` (`{_fmt_rel_human(_m(n9w['backup_8G']['Q_beta_rel_err_pct']) / HUNDRED)}`), and the ruled tower $E_0$ gives `+12.8%`; "
+        f"labelled backup reading `C9-Λ` ($\\Lambda = 8G\\,m_e$, selected among corpus scales, not scored) gives `{_fmt_fixed(_m(n9w['backup_8G']['Q_beta_MeV']), 5)} MeV` (`{_fmt_rel_human(_m(n9w['backup_8G']['Q_beta_rel_err_pct']) / HUNDRED)}`), and the tower $E_0$ gives `+12.8%`; "
         f"gives $\\Delta m_{{np}} = {_fmt_fixed(n9_dm, 6)}\\;\\mathrm{{MeV}}$ (`{_fmt_rel_human(n9_dm_rel)}`); "
-        f"scored beside the $T^3$ split, which stays scored (owner, 2026-12-02); agreement [discrepant]({gl_rel}) |"
+        f"scored beside the $T^3$ split, which stays scored; agreement [discrepant]({gl_rel}) |"
     )
     n9sv = loaded["computations/qbeta/qbeta-nine-strand-stinespring-volume.witness.json"]
     n9_sinh = n9sv["section5_weyl_balanced_finite_q0_qdilog_unscored_diagnostics"]["arm1_weyl_balanced_2sinh_tau_div_2"]
@@ -4491,20 +4547,20 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "DIAG_ROUTES": _diag_routes_block(dg),
         "RULED_R3": _fmt_fixed(ruled_r3, 3),
         "CF_NOTE": (
-            f"**Derived colour-fidelity tower (provisional, owner 2026-11-30).** "
+            f"**Derived colour-fidelity tower (provisional).** "
             f"$M(W) = \\sum_{{k \\ge 1}} \\tau(P_k)\\,\\bigl(f(1/\\hat R_k(W)) - f(1)\\bigr) \\le 0$ with $\\tau(P_k) = [k+1]/[2]^k$, "
-            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, ruled 2026-12-01 to match the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
+            f"$f(x) = -\\mathrm{{Li}}_2^q(-x)$, vacuum $0$ (the form $S$, matching the adopted stretch principle), and $\\hat R_k = [k+1]^n J_k(W^\\dagger W)/J_k(W)^2$; "
             f"$B = M(\\text{{free}}) - M(\\text{{bound}})$ over the γγ $V^3$ bond pieces, in the $p = n$ cell, unit {cf_unit_tex}. "
-            f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value (owner 2026-11-30; declared a measured anchor under option B′, 2026-12-01), so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
+            f"The unit is a **measured anchor**: $Q_\\beta(n)$, the second calibration's modulus, taken at its measured value, so the MeV binding does not test the scale and only the chart-free ratios test the tower; the same $B$ in two unscored alternative units: {cf_alt_tex}. "
             f"The fidelity chart $\\hat R_k$ is presentation-dependent, not a braid-class invariant (it is not conjugation-invariant at real $q$), "
             f"so these values hold for the fixed nucleon and bond words recorded in the witness; no stabilisation move occurs in them. "
-            f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, scored until 2026-12-01) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "
-            f"In this cell $S$ binds every nucleus and $D$ would unbind every one: the sign of the tower functional is ruled, not derived. "
-            f"Every ruled-but-underived principle used here (the stretch principle, the vacuum form, the measure $\\tau(P_k)$, the normalised Markov state, the bond premise, the energy unit) is a relaxable assumption. "
-            f"Proved no-go (PR #10573): under cluster decomposition, no choice of sign or energy unit reaches ${{}}^4\\mathrm{{He}}$ at $28.3\\;\\mathrm{{MeV}}$ together with ${{}}^2\\mathrm{{H}}$. "
-            f"Rulings carried with the row: the binding obeys cluster decomposition bond by bond (hence the ratios $2$ and $3$ below); "
+            f"The scored vacuum form is $S$; the form $D = -S$ (masses $\\ge 0$, earlier baseline) and the unsubtracted form $F$ are kept in the witness as flagged, unscored backups, with $B_S = B_F = -B_D$. "
+            f"In this cell $S$ binds every nucleus and $D$ would unbind every one: the sign of the tower functional is postulated, not derived. "
+            f"Every unproved principle used here (the stretch principle, the vacuum form, the measure $\\tau(P_k)$, the normalised Markov state, the bond premise, the energy unit) is a relaxable assumption. "
+            f"Proved no-go (`QOU.MassTheory.MTower.ClusterNoGo`, `docs/audits/2026-11-30-mtower-open-questions.md`): under cluster decomposition, no choice of sign or energy unit reaches ${{}}^4\\mathrm{{He}}$ at $28.3\\;\\mathrm{{MeV}}$ together with ${{}}^2\\mathrm{{H}}$. "
+            f"Premises carried with the row: the binding obeys cluster decomposition bond by bond (hence the ratios $2$ and $3$ below); "
             f"the stretch principle (binding grows with the excess resistance of the bound word) is adopted and under test; "
-            f"the cable full-twist couplers T1/T2, the candidate route to non-pairwise binding, fail decisively (PR #10560). "
+            f"the cable full-twist couplers T1/T2, the candidate route to non-pairwise binding, fail decisively. "
             f"Nothing is fitted. The sum is cut at $K = {cf_K}$; the Lean bound "
             f"`QOU.MassTheory.MTower.ColourTailBound` gives a truncation error of at most "
             f"`{_fmt_sci(cf_T * mpf(1), 2)}` per bond, i.e. `{_fmt_sci(cf_err2, 2)}` MeV on ${{}}^2\\mathrm{{H}}$ and "
@@ -4549,7 +4605,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         "ROW_DEPENDENCY_ROWS": dep_ledger_md,
         "MASS_BINDING_ROW_ROWS": "\n".join(mb_row_rows),
         "MASS_BINDING_ITEM_ROWS": "\n".join(mb_item_rows),
-        "MASS_BINDING_SOURCE": _inv.get("source", ""),
+        "MASS_BINDING_SOURCE": _clean_inventory_text(_inv.get("source", "")),
         "N_CONDITIONAL": str(sum(1 for r in es_rows.values() if r["status"] == "Conditional")),
         "N_CONDITIONAL_UNSTATED": str(sum(1 for r in es_rows.values()
                                           if r["status"] == "Conditional" and not r.get("conjectures"))),
@@ -5103,10 +5159,13 @@ _MEV_OVERPREC_RE = re.compile(
 
 def check_hygiene(text: str, label: str = "ACCURACY.md") -> list[str]:
     errs: list[str] = []
+    text_no_anchors = re.sub(r"\]\(#[^)]*\)", "]()", text)
+    text_no_anchors = re.sub(r'href="#[^"]*"', 'href=""', text_no_anchors)
     for name, pat in FORBIDDEN_PATTERNS:
-        m = pat.search(text)
+        target = text_no_anchors if name == "internal-bean-id" else text
+        m = pat.search(target)
         if m:
-            line_no = text[: m.start()].count("\n") + 1
+            line_no = target[: m.start()].count("\n") + 1
             errs.append(f"{label}:{line_no}: forbidden {name} token `{m.group(0)}`")
     for m in _MEV_OVERPREC_RE.finditer(text):
         num_s, unit_s = m.group(1), m.group(2)
@@ -5498,15 +5557,26 @@ def run_selftest() -> int:
             return 1
         dash_md.write_text(dashboard, encoding="utf-8")
 
-        # 3. Forbidden internal token in template+render must fail
-        bad_tok = "Conven" + "tion C"
+        # 3. Forbidden internal tokens in template+render must fail
         tmpl_orig = tmpl_dst.read_text(encoding="utf-8")
-        tmpl_dst.write_text(tmpl_orig + f"\n<!-- {bad_tok} -->\n", encoding="utf-8")
-        bad_render, _ = render_scorecard(td)
-        (td / ACCURACY_REL).write_text(bad_render, encoding="utf-8")
-        if run_check(td) == 0:
-            print("SELFTEST FAIL: forbidden convention token was not caught", file=sys.stderr)
-            return 1
+        for bad_tok in (
+            "Conven" + "tion C",
+            "Conven" + "tion-D",
+            "z_" + "D",
+            "CA" + "L-2",
+            "Stag" + "e T2",
+            "scop" + "e-(a)",
+            "owne" + "r ruling",
+            "P" + "R #12800",
+            "Anti" + "-fit",
+            "whis" + "kering",
+        ):
+            tmpl_dst.write_text(tmpl_orig + f"\n<!-- {bad_tok} -->\n", encoding="utf-8")
+            bad_render, _ = render_scorecard(td)
+            (td / ACCURACY_REL).write_text(bad_render, encoding="utf-8")
+            if run_check(td) == 0:
+                print(f"SELFTEST FAIL: forbidden token `{bad_tok}` was not caught", file=sys.stderr)
+                return 1
         # 3b. >11 sig-digit dimensional MeV claim must fail (bean qou-zufe)
         tmpl_dst.write_text(tmpl_orig + "\n<!-- `105.658397811 MeV` -->\n", encoding="utf-8")
         bad_mev_render, _ = render_scorecard(td)

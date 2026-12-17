@@ -27,7 +27,7 @@ the list cannot silently break the pointers.
 | $\mathrm{PSL}(2,7) \cong \mathrm{GL}(3,\mathbb{F}_2)$, order $168$, irreps $\{1,3,\bar 3,6,7,8\}$ | standard; machine-verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
 | $S_4$ bridge: transitive on local Fano lines | verified numerically | [colour from $G_2$](#prop:color-su3-from-g2) |
 | The $S_4$ bridge selects the Klein quartic | **refuted** (verified by exact computation), and not narrowly: the $S_4$-invariant quartics form a pencil, so *infinitely many* pairwise non-isomorphic genus-3 curves admit $S_4$ (Fermat is the member $t = 0$ of the pencil, $t$ being the pencil parameter, not a partition). The datum has essentially no separating power | [colour from $G_2$](#prop:color-su3-from-g2) |
-| Bring $\to$ Klein-quartic genus degeneration | **excluded** under its own three premises (scope-(b)): the pinch supplies an $S_4$-stable pair of marked points, and $S_4$ has *no orbit of size $\le 2$* on $\mathbb{P}^2$, since the $3$-dimensional representation and its restriction to $A_4$ are both absolutely irreducible. No smooth plane quartic carries such a pair, and Klein is not :refterm[hyperelliptic]{#hyperelliptic-quintic}. Rescue requires explicitly dropping one premise: hyperelliptic target, multi-node/separating pinch, or non-faithful $S_4$ | [colour from $G_2$](#prop:color-su3-from-g2) |
+| Bring $\to$ Klein-quartic genus degeneration | **excluded** under its own three premises (a structural exclusion): the pinch supplies an $S_4$-stable pair of marked points, and $S_4$ has *no orbit of size $\le 2$* on $\mathbb{P}^2$, since the $3$-dimensional representation and its restriction to $A_4$ are both absolutely irreducible. No smooth plane quartic carries such a pair, and Klein is not :refterm[hyperelliptic]{#hyperelliptic-quintic}. Rescue requires explicitly dropping one premise: hyperelliptic target, multi-node/separating pinch, or non-faithful $S_4$ | [colour from $G_2$](#prop:color-su3-from-g2) |
 | Octonionic $\mathbf{3}$ passes the $\mathrm{Sym}^2$ gate | **proved**: at dimension three, passing the gate forces a complex-type summand, and the Günaydin--Gürsey triple is complex type --- every $J_6$-compatible $\mathfrak{su}(3)$-invariant bilinear form on the colour triplet vanishes, so $\mathrm{Sym}^2(\mathbf{3})$ has no singlet and $\mathbf{3} \not\cong \bar{\mathbf{3}}$ | [Schur–Weyl](#prop:schur-weyl-eightfold) |
 | The octonion algebra $\mathbb{O}$ and $G_2 = \mathrm{Aut}(\mathbb{O})$ | **established**: [definition](#def:octonion-algebra) in [the colour-algebra section](#sec:color-algebra), with $\mathrm{Der}(\mathbb{O}) = \mathfrak{g}_2$ (\cite{baez2002}) and the Baez-convention multiplication | [definition](#def:octonion-algebra) |
 | Continuous $G_2$ completion ($S^6 = G_2/\mathrm{SU}(3)_{\mathrm{c}}$) | Lie-algebra level **proved**: $\dim \mathrm{Der}(\mathbb{O}) = 14$ and the stabilizer of a unit imaginary has $\dim = 8$, so $\dim \mathfrak{g}_2 - \dim \mathfrak{su}(3) = 6 = \dim S^6$. **Open**: the continuous Lie group $G_2$ and the coset $S^6$ themselves — an infrastructure gap, not a structural one | item *Continuous $G_2$ completion* |
@@ -122,7 +122,7 @@ Gell-Mann--Nishijima relation.
    Since $3$ is odd, **no** three-dimensional object of the single-fibre
    category passes the gate, reducible or not.  Any $N = 3$ must therefore
    come from genuinely multi-fibre structure --- which is what the route
-   above asserts, now with a proved invariant behind it (a scope-(b)
+   above asserts, now with a proved invariant behind it (a structural
    exclusion, the invariant being the Frobenius--Schur indicator
    $(-1)^{2j}$).  Even dimension is *necessary, not sufficient*:
    $V_{1/2}^{\oplus 2}$ has dimension $4$ and fails the gate too, so the
@@ -142,7 +142,7 @@ Gell-Mann--Nishijima relation.
    singlet only against its conjugate, so one whose conjugate is *absent*
    from the object passes the gate at any dimension, odd included ---
    and such an object is exhibited at
-   dimension exactly $3$.  So the even-dimension exclusion above is a scope-(b)
+   dimension exactly $3$.  So the even-dimension exclusion above is a structural
    exclusion **within the self-dual sector** and is silent, not negative,
    outside it.  This is the same non-self-duality that
    [the colour construction](#prop:color-su3-from-g2) already identifies as
@@ -207,7 +207,7 @@ Gell-Mann--Nishijima relation.
    ($Q = c(\lambda)/3$, $c$ the content sum) was tested and fails: at
    $n = 3$ it gives the integer charges $\{+1,0,-1\}$, and no
    $n \le 8$ yields both quark charges
-; scope-(a) for
+; a route-specific negative for
    that reading only.
    Whether the twist multisets are forced by the categorical braid
    words stays open, but it is no longer a route to $Y$.
@@ -284,7 +284,7 @@ Gell-Mann--Nishijima relation.
    both are complex type with triality $1$.
    This is a class exclusion, and a proved
    one --- **no** gate reading only object data separates
-   them, so there is no third such gate to look for.  This is scope-(b),
+   them, so there is no third such gate to look for.  This is a structural exclusion,
    with the invariant named: equal data, equal verdict.
 
    **Where a discriminator can live is item 7 below, not a further
@@ -307,7 +307,7 @@ Gell-Mann--Nishijima relation.
 5. **Truncation mechanism.**
    Why does the observable-scale symmetry reduce to a finite-dimensional
    Lie group rather than the full groupoid symmetry?  Root-of-unity
-   truncation is a candidate (T4), but no derivation of the specific
+   truncation is a candidate, but no derivation of the specific
    root of unity from QOU axioms exists.
    The Müger-centre reading has been tested on the subcategory generated
    by $V$ \cite{muger2000-galois}: the transparent objects are only the
@@ -325,7 +325,7 @@ Gell-Mann--Nishijima relation.
    N39 (essential boundary) is retired.*
    The $A_2$ root system and eightfold-way classification are
    generation-independent.  Why there are exactly three generations
-   of fermions is a separate open problem (T6), not addressed here.
+   of fermions is a separate open problem, not addressed here.
 
    **Reduction to one premise.**  The Seifert-genus filter
    $g(T(2,n)) = (n-1)/2 \le g(\Sigma_4) = 4$ admits $n \in \{3,5,7,9\}$.
@@ -419,7 +419,7 @@ Gell-Mann--Nishijima relation.
    0$).  These are the Markov ratios of one braiding on two modules, so they do
    not conflict.  On $V^{\otimes n}$ the ratio is $z_2$, also when $V^{\otimes n}$
    is read inside $W^{\otimes n}$ for the Levi object $W = V \oplus \det^{-1}$
-   (the $z_3$ pivotal restricts to convention D there).  On $W^{\otimes n}$, with
+   (the $z_3$ pivotal trace restricts to the two-row parameter $z_2 = q^3/(q^2+1)$ there).  On $W^{\otimes n}$, with
    the $\mathfrak{gl}_3$ braiding datum on $W$, the ratio is $z_3$.
    The weight $w_{(1^3)}$ is the column cap at $z_2$ (with $N = 2$)
    and the colour singlet at $z_3$.  An exact check at $q = 3/2$ confirms all three for
