@@ -3316,13 +3316,13 @@
         },
         {
           "path": "pipeline/voice-leak-audit.test.ts",
-          "bytes": 22575,
-          "size": "22.0 KB"
+          "bytes": 23002,
+          "size": "22.5 KB"
         },
         {
           "path": "pipeline/voice-leak-audit.ts",
-          "bytes": 29609,
-          "size": "28.9 KB"
+          "bytes": 29738,
+          "size": "29.0 KB"
         },
         {
           "path": "pipeline/voice-leak-baseline.json",
@@ -28016,8 +28016,8 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 13886,
-          "size": "13.6 KB"
+          "bytes": 13824,
+          "size": "13.5 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro.ts",
@@ -60925,6 +60925,11 @@
           "size": "4.7 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean",
+          "bytes": 23524,
+          "size": "23.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/PreTranscription/T2VacuumRing.lean",
           "bytes": 2227,
           "size": "2.2 KB"
@@ -62563,6 +62568,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/TypeBMuonEquipartitionDischarge.lean",
           "bytes": 50892,
           "size": "49.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.lean",
+          "bytes": 43700,
+          "size": "42.7 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/VacuumRingDescent.lean",

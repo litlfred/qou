@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2029,
+      "count": 2041,
       "unit": "open beans"
     }
   },
@@ -51579,6 +51579,126 @@
       "page": "qou-fsqp/"
     },
     {
+      "id": "qou-fst0",
+      "title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "medium",
+      "parent": "qou-ifwe",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Owner, 2026-12-17, verbatim: \"work filtration story. keep chipping away\"; idea: \"we may have disconnected graphs that come together at higher filtration\"; follow-up: \"can we prove iteratively all L?\"\n\nAudit: docs/audits/2026-12-17-filtration-story.md. Worker session_01EucfRq5DQ2E9WYR3PV4nNj; coordinator session_01EucfRmMzrEARLFNgZfhwsQ. Split with the N-table worker: N18 and the Cal_q register row",
+      "file": "beans/defs/qou-fst0--filtration-story-h-adic-braid-length-cellular.md",
+      "page": "qou-fst0/"
+    },
+    {
+      "id": "qou-fst1",
+      "title": "PR #15416: Borromean braid in the h-adic Hecke filtration, all-length induction, probe and audit",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Draft PR #15416, branch claude/filtration-story-augmentation-brunnian-2026-12-17. Lean (sorry-free, generic ring): QOU/BraidsAndKnots/HeckeAugmentationFiltrationBorromean.lean, QOU/BraidsAndKnots/HeckeWordTransferAllLengths.lean. Probe: computations/probes/filtration_story/ (T1-T9, preregistered). No paper block changed. Waits on merge.",
+      "file": "beans/defs/qou-fst1--pr-15416-borromean-h-adic-expansion-all-length-induction.md",
+      "page": "qou-fst1/"
+    },
+    {
+      "id": "qou-fst2",
+      "title": "Braid-length filtration on the L<=6 census: decidable b0 (crossing graph, linking graph) and Brunnian predicates in Lean",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Build on QOU/StandardModel/BorromeanPureBraidUniquenessAndNeutronOrientationN26.lean. Prove by census the table in the audit section 3 (pure words by (b0 crossing, b0 linking): L=0 (3,3):1; L=2 (2,2):4; L=4 (2,2):4,(1,2):8,(1,1):16; L=6 (2,2):4,(1,2):80,(1,1):240,(1,3):16), the canonical genus formula 2g = 2b0 + L - n - mu, and the Gauss-diagram triple count m = +-1 on the four Borromean cubes. Ge",
+      "file": "beans/defs/qou-fst2--census-b0-and-brunnian-decidable-predicates-lean.md",
+      "page": "qou-fst2/"
+    },
+    {
+      "id": "qou-fst3",
+      "title": "Degree-1 symbol equals the linking numbers for every word length (Lean induction)",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "HeckeWordTransferAllLengths.firstOrder is defined by recursion on letters. Prove for the symmetric-group descent weights that on pure words firstOrder w = sum of lk_ij times the transposition t_ij, for all L (probe T7 checks L <= 8 on three strands). Needs the invariant for non-pure prefixes: firstOrder w = sum over strand pairs of N_uv(w) times delta at perm w with u,v swapped.",
+      "file": "beans/defs/qou-fst3--degree-one-symbol-is-linking-numbers-all-lengths.md",
+      "page": "qou-fst3/"
+    },
+    {
+      "id": "qou-fst4",
+      "title": "Trace h^4 coefficient m^2 (z^2 - 1) on zero-linking pure 3-braids, for every word length",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Probe T8: for 692 non-trivial zero-linking pure words, L <= 10, m in {+-1, +-2}: beta - 1 = h^2 m (T0T1 - T1T0) + O(h^3) and tr beta - 1 = m^2 (z^2 - 1) h^4 + O(h^5). Not proved for all L. Two routes: carry degrees 2..4 through the letter induction; or use that the trace mod h^5 factors through ZP_3/I^5 (finite rank 57) so the identity reduces to finitely many checks. Research.",
+      "file": "beans/defs/qou-fst4--trace-h4-quadratic-law-all-lengths.md",
+      "page": "qou-fst4/"
+    },
+    {
+      "id": "qou-fst5",
+      "title": "TL2 x TL3 in TL5: wall-number filtration in Lean, and the 6j overlap with the cellular basis",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Probe T9: wall number (arcs joining positions {1,2} to {3,4,5}) is even and sub-additive; level 0 is the product TL2 x TL3 (10 of 42 diagrams); levels 0,2,4 have 10,27,5 diagrams. Formalise; the overlap coefficients (6j) belong to the N18 worker and the 6j infrastructure sibling.",
+      "file": "beans/defs/qou-fst5--tl5-wall-number-filtration-lean-and-6j-overlap.md",
+      "page": "qou-fst5/"
+    },
+    {
+      "id": "qou-fst6",
+      "title": "Transfer step: braid relation on S_n, and tie to the concrete H3 engine",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "HeckeWordTransferAllLengths proves the quadratic relation for the abstract step. Prove the braid relation for the symmetric-group descent weights and identify the step with QOU.Confinement.HeckeEngine / MarkovPeelH3 on H3.",
+      "file": "beans/defs/qou-fst6--transfer-step-braid-relation-and-hecke-engine-tie.md",
+      "page": "qou-fst6/"
+    },
+    {
+      "id": "qou-fst7",
+      "title": "Four strands: exact H4 expansion of [[s1^2,s2^2],s3^2] and its trace order",
+      "status": "todo",
+      "type": "task",
+      "priority": "medium",
+      "parent": "qou-fst0",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:37:44Z",
+      "updatedAt": "2026-12-17T13:37:44Z",
+      "preview": "Probe T5: valuation of beta - 1 is exactly 3, degree-3 symbol supported on four 4-cycles with signs +,-,-,+. Formalise via commutator_sub_one_mem_filtration; compute the Ocneanu trace order in H4 (corpus: measured 6, MilnorOrderLawGeneral).",
+      "file": "beans/defs/qou-fst7--four-strand-brunnian-exact-expansion.md",
+      "page": "qou-fst7/"
+    },
+    {
       "id": "qou-fsw2",
       "title": "[LEANNODES L4] lean.ref ledger",
       "status": "completed",
@@ -70947,6 +71067,21 @@
       "page": "qou-mr0x/"
     },
     {
+      "id": "qou-mr17",
+      "title": "Review of main 2026-12-01 to 12-17 — follow-ups from the digest",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:25:32Z",
+      "updatedAt": "2026-12-17T13:25:32Z",
+      "preview": "Digest: docs/audits/2026-12-17-main-review-2026-12-01-to-12-17.md (PR #15413, draft).\nWindow: 55458534b..90c5f8bb7, 2,894 merged PRs. Review only; nothing changed.\n\nOpen follow-ups (each needs an owner call or a follow-up PR):\n\n- [ ] N64 to N67 were added to the named-choices register in #14091 with no\n      recorded owner card (the PR body said adding them waits for the owner).\n      N64 and N66 ",
+      "file": "beans/defs/qou-mr17--review-of-main-2026-12-01-to-12-17-follow-ups.md",
+      "page": "qou-mr17/"
+    },
+    {
       "id": "qou-mr3q",
       "title": "check-sidecars §7c fires on ℕ comparisons: any generic file with ≤ is flagged archimedean",
       "status": "completed",
@@ -81160,6 +81295,36 @@
       "page": "qou-q6h7/"
     },
     {
+      "id": "qou-q6j1",
+      "title": "6j infra part 1: qInt / qFact / qBinom carrier and the spin-1/2 hook associator",
+      "status": "in-progress",
+      "type": "task",
+      "priority": "high",
+      "parent": "qou-q6ji",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:34:06Z",
+      "updatedAt": "2026-12-17T13:34:06Z",
+      "preview": "PR #15415 (draft), branch claude/mathlibext-quantum-6j-infra, head a8ce0abdc. Files MathlibExt/QuantumSixJ/QInt.lean and SpinHalfHook.lean. lean-direct exit 0 on both; 66 declarations, axioms within propext / Quot.sound / Classical.choice; no sorry; strangler-ratchet-diff clean; KG check PASS. Waiting for the merge steward.",
+      "file": "beans/defs/qou-q6j1--6j-infra-part-1-qint-carrier-and-spin-half-hook-associator.md",
+      "page": "qou-q6j1/"
+    },
+    {
+      "id": "qou-q6j2",
+      "title": "6j infra part 2: theta, tetrahedron, cleared 6j symbol, Racah sum, orthogonality, pentagon, symmetries",
+      "status": "todo",
+      "type": "task",
+      "priority": "normal",
+      "parent": "qou-q6ji",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:34:06Z",
+      "updatedAt": "2026-12-17T13:34:06Z",
+      "preview": "Scope (handoff 2026-12-17, items 2-4): theta and tetrahedron evaluations in the Kauffman-Lins normalisation as (numerator, denominator) pairs; the 6j symbol as tet * Delta / (theta * theta) with the cleared form primary and the quotient form under unit hypotheses; the terminating Racah sum and its identification with the terminating q-Racah 4phi3 in base q^2 as far as provable without sorry; ortho",
+      "file": "beans/defs/qou-q6j2--6j-infra-part-2-theta-tet-6j-racah-sum-orthogonality-pentagon.md",
+      "page": "qou-q6j2/"
+    },
+    {
       "id": "qou-q6jg",
       "title": "Cite 0305275v1.pdf at rem:knot-complement-group",
       "status": "completed",
@@ -81173,6 +81338,21 @@
       "preview": "rem:knot-complement-group makes an unsourced claim ('the image of rho characterises the geometric structure') that the rigidity theorem states precisely.\n\n**From the source**\n- Thm 4.9 + Thm 4.10 — For a cusped orientable 3-manifold M and any rho: pi_1(M) -> Isom^+(H^3), all pseudo-developing maps give the same volume (so vol(rho) is well-defined), and vol(rho) equals the straightened volume — i.e",
       "file": "beans/defs/qou-q6jg--cite-0305275v1pdf-at-remknot-complement-group.md",
       "page": "qou-q6jg/"
+    },
+    {
+      "id": "qou-q6ji",
+      "title": "Epic: MathlibExt: quantum 6j infrastructure",
+      "status": "in-progress",
+      "type": "epic",
+      "priority": "high",
+      "parent": "qou-ifwe",
+      "blocking": [],
+      "blockedBy": [],
+      "createdAt": "2026-12-17T13:34:06Z",
+      "updatedAt": "2026-12-17T13:34:06Z",
+      "preview": "Owner directive (litlfred, 2026-12-17, verbatim): \"add needed 6j mathlib infra\"\n\nReusable, division-free infrastructure for U_q(sl2) / Temperley-Lieb recoupling under folio/quantum-observable-universe/lean/MathlibExt/QuantumSixJ/ (namespace MathlibExt.QuantumSixJ), over a generic [CommRing R] with loop value delta. Pure algebra: terminating sums only, no reals, no fitting. Author session: session_",
+      "file": "beans/defs/qou-q6ji--epic-mathlibext-quantum-6j-infrastructure.md",
+      "page": "qou-q6ji/"
     },
     {
       "id": "qou-q6lw",
@@ -89976,7 +90156,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-17T13:00:42Z",
+      "updatedAt": "2026-12-17T13:30:21Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -116756,15 +116936,15 @@
         "title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R",
         "file": "beans/defs/qou-ifwe--constructive-strata-isolate-choice-zorn-excluded-m.md",
         "status": "in-progress",
-        "epics": 10,
-        "total": 59,
+        "epics": 12,
+        "total": 70,
         "closed": 30,
-        "open": 29,
-        "inProgress": 11,
-        "todo": 18,
+        "open": 40,
+        "inProgress": 15,
+        "todo": 25,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.5084745762711864,
+        "share": 0.42857142857142855,
         "page": "qou-ifwe/"
       },
       {
@@ -117008,9 +117188,9 @@
         "page": "qou-ufju/"
       }
     ],
-    "orphanOpen": 113,
-    "openTotal": 2029,
-    "coveredOpen": 1901,
+    "orphanOpen": 114,
+    "openTotal": 2041,
+    "coveredOpen": 1912,
     "duplicateIds": 0
   }
 }

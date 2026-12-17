@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fst3",
+  "dcterms:title": "Degree-1 symbol equals the linking numbers for every word length (Lean induction)",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-17T13:37:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fst0/",
+    "dcterms:identifier": "qou-fst0",
+    "dcterms:title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst3--degree-one-symbol-is-linking-numbers-all-lengths.md"
+  },
+  "dcterms:description": "HeckeWordTransferAllLengths.firstOrder is defined by recursion on letters. Prove for the symmetric-group descent weights that on pure words firstOrder w = sum of lk_ij times the transposition t_ij, for all L (probe T7 checks L <= 8 on three strands). Needs the invariant for non-pure prefixes: firstOrder w = sum over strand pairs of N_uv(w) times delta at perm w with u,v swapped."
+}

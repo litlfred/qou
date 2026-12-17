@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fst7",
+  "dcterms:title": "Four strands: exact H4 expansion of [[s1^2,s2^2],s3^2] and its trace order",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-17T13:37:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fst0/",
+    "dcterms:identifier": "qou-fst0",
+    "dcterms:title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst7--four-strand-brunnian-exact-expansion.md"
+  },
+  "dcterms:description": "Probe T5: valuation of beta - 1 is exactly 3, degree-3 symbol supported on four 4-cycles with signs +,-,-,+. Formalise via commutator_sub_one_mem_filtration; compute the Ocneanu trace order in H4 (corpus: measured 6, MilnorOrderLawGeneral)."
+}

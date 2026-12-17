@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-q6ji",
+  "dcterms:title": "Epic: MathlibExt: quantum 6j infrastructure",
+  "schema:additionalType": "epic",
+  "schema:creativeWorkStatus": "in-progress",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-17T13:34:06Z",
+  "dcterms:modified": "2026-12-17T13:34:06Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-ifwe/",
+    "dcterms:identifier": "qou-ifwe",
+    "dcterms:title": "Constructive, analytic & divided-power stratification — isolate choice, Zorn, EM & noncomputable/analytic defs and move R/Q statements to CommRing R"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-q6ji--epic-mathlibext-quantum-6j-infrastructure.md"
+  },
+  "dcterms:description": "Owner directive (litlfred, 2026-12-17, verbatim): \"add needed 6j mathlib infra\"\n\nReusable, division-free infrastructure for U_q(sl2) / Temperley-Lieb recoupling under folio/quantum-observable-universe/lean/MathlibExt/QuantumSixJ/ (namespace MathlibExt.QuantumSixJ), over a generic [CommRing R] with loop value delta. Pure algebra: terminating sums only, no reals, no fitting. Author session: session_01EucfRpt9tZKHoAX6iuAxzo. Consumers: N-table worker (N18 via the 6j associator), vacuum-stratum worker (V1, u_n(delta)).\n\n## Children\n- qou-q6j1 part 1: carrier (qInt, qFact, qBinom) and the spin-1/2 hook associator. PR #15415.\n- qou-q6j2 part 2: theta, tetrahedron, 6j symbol (cleared), Racah sum, orthogonality, pentagon, symmetries.\n\n## Existing corpus this builds beside (not duplicated)\n- QOU/PreTranscription/T2VacuumAetherHypothesisStrata.lean: chebU (same recursion as qInt; MathlibExt may not import QOU, bridge lemma to be added on the QOU side).\n- QOU/MassTheory/RacahSumIntegrality.lean, RacahSchultenGordon*.lean: Racah sum over a unit q, Schulten-Gordon recursion.\n- HeckeTemperleyLieb/SixJLevelFour*.lean: pentagon at level 4 over Q.\n- HeckeTemperleyLieb/RTL/JonesWenzl*.lean, QOU/MassTheory/MTower/JonesWenzl*.lean."
+}

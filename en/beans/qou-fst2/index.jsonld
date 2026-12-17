@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fst2",
+  "dcterms:title": "Braid-length filtration on the L<=6 census: decidable b0 (crossing graph, linking graph) and Brunnian predicates in Lean",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-17T13:37:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fst0/",
+    "dcterms:identifier": "qou-fst0",
+    "dcterms:title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst2--census-b0-and-brunnian-decidable-predicates-lean.md"
+  },
+  "dcterms:description": "Build on QOU/StandardModel/BorromeanPureBraidUniquenessAndNeutronOrientationN26.lean. Prove by census the table in the audit section 3 (pure words by (b0 crossing, b0 linking): L=0 (3,3):1; L=2 (2,2):4; L=4 (2,2):4,(1,2):8,(1,1):16; L=6 (2,2):4,(1,2):80,(1,1):240,(1,3):16), the canonical genus formula 2g = 2b0 + L - n - mu, and the Gauss-diagram triple count m = +-1 on the four Borromean cubes. General n: linking graph connected needs L >= 2(n-1)."
+}

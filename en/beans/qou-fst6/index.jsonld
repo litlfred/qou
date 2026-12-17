@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-fst6",
+  "dcterms:title": "Transfer step: braid relation on S_n, and tie to the concrete H3 engine",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:medium",
+  "dcterms:created": "2026-12-17T13:37:44Z",
+  "dcterms:modified": "2026-12-17T13:37:44Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-fst0/",
+    "dcterms:identifier": "qou-fst0",
+    "dcterms:title": "Filtration story: disconnected pieces that come together at higher filtration (h-adic, braid-length, cellular)"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-fst6--transfer-step-braid-relation-and-hecke-engine-tie.md"
+  },
+  "dcterms:description": "HeckeWordTransferAllLengths proves the quadratic relation for the abstract step. Prove the braid relation for the symmetric-group descent weights and identify the step with QOU.Confinement.HeckeEngine / MarkovPeelH3 on H3."
+}
