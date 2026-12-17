@@ -547,6 +547,9 @@ export default chapter({
         "shared-cluster-octupole-alpha-and-spin-projected-beta-proof",
         "shared-cluster-octupole-alpha-and-gm-qbeta-conjecture",
         "shared-cluster-octupole-alpha-and-spin-projected-beta-comparison",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison",
       ],
     }),
 
