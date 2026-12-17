@@ -692,6 +692,7 @@ import QOU.BraidsAndKnots.SubstrateEWHypotheses
 import QOU.BraidsAndKnots.TFromTraceCyclicity
 import QOU.BraidsAndKnots.TFromTraceCyclicityAll
 import QOU.BraidsAndKnots.TFromTraceCyclicityH3
+import QOU.BraidsAndKnots.TorusKnotT35CrossingAndBraidIndex
 import QOU.BraidsAndKnots.TwoComponentSeifertOrbitalAndSpinStats
 import QOU.BraidsAndKnots.TwoTimeReversals
 import QOU.BraidsAndKnots.WeakDoubletChannelRankConstant
@@ -715,6 +716,7 @@ import QOU.BraidsAndKnots.nsi_q_deformed_kernel
 import QOU.BraidsAndKnots.skein_crossing_asymmetry
 import QOU.BringsSurface.AtomicityJetIndependence
 import QOU.BringsSurface.BarReflectionGridSelection
+import QOU.BringsSurface.BolzaHyperellipticZ5Classification
 import QOU.BringsSurface.BringCone
 import QOU.BringsSurface.BringConeGauge
 import QOU.BringsSurface.BringConeIcosahedral
@@ -1777,6 +1779,7 @@ import QOU.MassTheory.ColorSpectralCubicGeometry
 import QOU.MassTheory.ColorTubeSpectralBridge
 import QOU.MassTheory.ColourCubicDiscriminantReal
 import QOU.MassTheory.ColourWeightHullThreshold
+import QOU.MassTheory.ColouredJonesQHolonomic
 import QOU.MassTheory.CompositionFeasibilityProgram
 import QOU.MassTheory.ComptonHarmonicOscillatorSlaterRatios
 import QOU.MassTheory.ConeJacksonVolume
@@ -1832,6 +1835,7 @@ import QOU.MassTheory.H4GPMTCumulantRatio
 import QOU.MassTheory.H4GPMTModifiedDimensionCumulants
 import QOU.MassTheory.HadronicMass
 import QOU.MassTheory.HahnExtonSecondOrder
+import QOU.MassTheory.HeckeBranchingLittlewoodRichardson
 import QOU.MassTheory.HeliumBrunnianDeficitMeasured
 import QOU.MassTheory.HodgeWeilRealStructure
 import QOU.MassTheory.HopfLinkComplexVolume
