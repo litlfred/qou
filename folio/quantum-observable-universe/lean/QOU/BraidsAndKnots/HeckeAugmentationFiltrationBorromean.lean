@@ -1,5 +1,4 @@
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Algebra.Group.Commute.Basic
 import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.NoncommRing
@@ -40,7 +39,7 @@ apart into an unlink).
    So `β_Bor - 1 ∈ F²`, with degree-2 symbol `a b - b a` (the two 3-cycles with opposite signs;
    the coefficient `±1` is Milnor's triple linking number), and the `h⁰` and `h¹` parts (the
    symmetric-group part and the pairwise linking numbers) vanish.
-4. `borromean_trace_expansion`: for every `R`-linear `τ : A → R` with `τ a = τ b` and
+4. `borromean_trace_expansion`: for every additive, `R`-homogeneous `τ : A → R` with `τ a = τ b` and
    `τ (a b) = τ (b a)`: `τ β_Bor = τ 1 + h⁴ (τ (a b) - τ 1) - h⁵ τ a`. The degree-2 and
    degree-3 symbols are killed by any such functional; the first contribution is at `h⁴`.
 5. `borromean_markov_trace` / `borromean_markov_trace_cleared`: with `τ 1 = 1`, `τ a = τ b = z`,
@@ -166,20 +165,25 @@ section Algebra
 variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
 
 /-- **Any symmetric linear functional sees the Borromean braid first at `h⁴`.** For an
-`R`-algebra `A`, `h : R`, generators `a, b` as above and an `R`-linear `τ : A → R` with
-`τ a = τ b` and `τ (a b) = τ (b a)`:
+`R`-algebra `A`, `h : R`, generators `a, b` as above and an additive, `R`-homogeneous
+`τ : A → R` with `τ a = τ b` and `τ (a b) = τ (b a)`:
 `τ ((σ₀ σ₁⁻¹)³) = τ 1 + h⁴ (τ (a b) - τ 1) - h⁵ τ a`. -/
 theorem borromean_trace_expansion (h : R) (a b : A)
     (ha : a * a = 1 + h • a) (hb : b * b = 1 + h • b) (hbr : b * a * b = a * b * a)
-    (τ : A →ₗ[R] R) (hτab : τ a = τ b) (hτsym : τ (a * b) = τ (b * a)) :
+    (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x)
+    (hτab : τ a = τ b) (hτsym : τ (a * b) = τ (b * a)) :
     τ ((a * (b - h • (1 : A))) ^ 3) = τ 1 + h ^ 4 * (τ (a * b) - τ 1) - h ^ 5 * τ a := by
   have hsm : ∀ x : A, h • x = algebraMap R A h * x := fun x => Algebra.smul_def h x
   have hexp := borromean_cube_expansion (algebraMap R A h) a b
     (Algebra.commutes h a).symm (Algebra.commutes h b).symm
     (by rw [ha, hsm]) (by rw [hb, hsm]) hbr
   have hone : h • (1 : A) = algebraMap R A h := by rw [hsm, mul_one]
+  have hneg : ∀ x, τ (-x) = -τ x := fun x => by
+    have := hsmul (-1) x; simpa using this
+  have hsub : ∀ x y, τ (x - y) = τ x - τ y := fun x y => by
+    rw [sub_eq_add_neg, hadd, hneg, sub_eq_add_neg]
   rw [hone, hexp]
-  simp only [← map_pow, ← Algebra.smul_def, map_add, map_sub, map_smul, smul_eq_mul]
+  simp only [← map_pow, ← Algebra.smul_def, hadd, hsub, hsmul]
   rw [hτsym, hτab]
   ring
 
@@ -187,10 +191,11 @@ theorem borromean_trace_expansion (h : R) (a b : A)
 `τ (a b) = τ (b a) = z²`, `τ ((σ₀ σ₁⁻¹)³) = 1 + h⁴ (z² - h z - 1)`. -/
 theorem borromean_markov_trace (h z : R) (a b : A)
     (ha : a * a = 1 + h • a) (hb : b * b = 1 + h • b) (hbr : b * a * b = a * b * a)
-    (τ : A →ₗ[R] R) (hτ1 : τ 1 = 1) (hτa : τ a = z) (hτb : τ b = z)
+    (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x)
+    (hτ1 : τ 1 = 1) (hτa : τ a = z) (hτb : τ b = z)
     (hτab : τ (a * b) = z ^ 2) (hτba : τ (b * a) = z ^ 2) :
     τ ((a * (b - h • (1 : A))) ^ 3) = 1 + h ^ 4 * (z ^ 2 - h * z - 1) := by
-  rw [borromean_trace_expansion h a b ha hb hbr τ (by rw [hτa, hτb]) (by rw [hτab, hτba]),
+  rw [borromean_trace_expansion h a b ha hb hbr τ hadd hsmul (by rw [hτa, hτb]) (by rw [hτab, hτba]),
     hτ1, hτab, hτa]
   ring
 
@@ -199,11 +204,12 @@ theorem borromean_markov_trace (h z : R) (a b : A)
 `(4 + h²) (τ β_Bor - 1) = -h⁴ (3 + h²)`: the connected trace is `-h⁴ [3] / [2]²`. -/
 theorem borromean_markov_trace_cleared (h z : R) (a b : A)
     (ha : a * a = 1 + h • a) (hb : b * b = 1 + h • b) (hbr : b * a * b = a * b * a)
-    (τ : A →ₗ[R] R) (hτ1 : τ 1 = 1) (hτa : τ a = z) (hτb : τ b = z)
+    (τ : A → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y) (hsmul : ∀ (r : R) x, τ (r • x) = r * τ x)
+    (hτ1 : τ 1 = 1) (hτa : τ a = z) (hτb : τ b = z)
     (hτab : τ (a * b) = z ^ 2) (hτba : τ (b * a) = z ^ 2)
     (hz : (4 + h ^ 2) * (z * (z - h)) = 1) :
     (4 + h ^ 2) * (τ ((a * (b - h • (1 : A))) ^ 3) - 1) = -(h ^ 4 * (3 + h ^ 2)) := by
-  rw [borromean_markov_trace h z a b ha hb hbr τ hτ1 hτa hτb hτab hτba]
+  rw [borromean_markov_trace h z a b ha hb hbr τ hadd hsmul hτ1 hτa hτb hτab hτba]
   linear_combination h ^ 4 * hz
 
 end Algebra

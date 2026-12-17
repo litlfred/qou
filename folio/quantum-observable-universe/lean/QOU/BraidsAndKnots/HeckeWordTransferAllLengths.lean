@@ -1,7 +1,5 @@
 import Mathlib.Algebra.Group.Pi.Basic
-import Mathlib.Algebra.Module.Pi
 import Mathlib.Algebra.Ring.Pi
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 
@@ -33,7 +31,7 @@ any number of strands.
   `eval w - 1 ∈ h² · A`.
 * `step_quadratic`: if `s² = 1`, `d g + d (g s) = 1` and `d g · d g = d g`, the step satisfies
   the Hecke quadratic relation `T² = 1 + h T`.
-* `functional_filtration_one`: for a linear functional `τ`,
+* `functional_filtration_one`: for an additive homogeneous functional `τ`,
   `τ (eval w) = τ δ_{perm w} + h τ (firstOrder w) + h² τ r`.
 
 Words are lists with the **last-applied letter first**.
@@ -136,16 +134,18 @@ theorem step_quadratic (h : R) (a : Letter G R) (hs : a.s * a.s = 1)
   rw [mul_assoc, hs, mul_one]
   linear_combination (h * x (g * a.s)) * hd g + (h ^ 2 * x g) * hidem g
 
-/-- **Linear functionals respect the expansion**: for every `R`-linear `τ`,
+/-- **Additive homogeneous functionals respect the expansion**:
 `τ (eval w) = τ δ_{perm w} + h τ (firstOrder w) + h² τ r`. -/
 theorem functional_filtration_one (h : R) (w : List (Letter G R))
-    (τ : (G → R) →ₗ[R] R) :
+    (τ : (G → R) → R) (hadd : ∀ x y, τ (x + y) = τ x + τ y)
+    (hsmul : ∀ (c : R) x, τ (fun g => c * x g) = c * τ x) :
     ∃ r : G → R, τ (eval h w) =
       τ (basis (perm w)) + h * τ (firstOrder w) + h ^ 2 * τ r := by
   obtain ⟨r, hr⟩ := eval_filtration_one h w
   refine ⟨r, ?_⟩
-  have hfun : eval h w = basis (perm w) + h • firstOrder w + h ^ 2 • r := by
-    funext g; simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]; exact hr g
-  rw [hfun]; simp only [map_add, map_smul, smul_eq_mul]
+  have hfun : eval h w =
+      basis (perm w) + (fun g => h * firstOrder w g) + (fun g => h ^ 2 * r g) := by
+    funext g; simp only [Pi.add_apply]; exact hr g
+  rw [hfun, hadd, hadd, hsmul, hsmul]
 
 end QOU.BraidsAndKnots.HeckeWordTransferAllLengths
