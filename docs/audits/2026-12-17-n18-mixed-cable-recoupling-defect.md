@@ -68,6 +68,14 @@ Half. Scope (a) statements only.
   filtration restores it. Not computed: the jet order for other use sites (census pending), and the
   dispersion function of the vertex operators.
 
+## Frame coaction and the row (2026-12-17, later)
+
+- **β is not the frame coaction.** δ_X : X → A ⊗ X of `def:quantum-universe` is a morphism, natural
+  for every morphism of C, so it commutes with every α + βσ whatever β is. β is the non-central
+  component of a piece in the two-strand Hecke algebra.
+- **Row.** Owner, verbatim, "do so": the mixed-cable clause is dropped from what N18 chooses (no
+  consumer found); the row keeps the exact failure statement. N18 stays counted for slot levels.
+
 Not covered: slot levels (the second clause of N18); cables of other mixed shapes (the same argument
 gives Tr(A₀B₀) for the traceless parts on any multiplicity space, not formalised); the Graham–Lehrer
 bridge filtration (filtration worker's F-C).
