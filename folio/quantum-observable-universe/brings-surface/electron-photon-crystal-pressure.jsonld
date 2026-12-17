@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/ex-electron-photon-crystal-pressure",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:electron-photon-crystal-pressure",
+  "kind": "example",
+  "title": "Задача: an electron and one photon on the three-site crystal",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ex-electron-crystal-pressure",
+    "papers/quantum-observable-universe/blocks/def-electron-knot",
+    "papers/quantum-observable-universe/blocks/def-photon",
+    "papers/quantum-observable-universe/blocks/prop-photon-gauge-blind-readout",
+    "papers/quantum-observable-universe/blocks/prop-crystal-photon-collision-invariant",
+    "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-relational-quantum-pressure-gradient",
+  "tags": [
+    "zadachi",
+    "electron",
+    "photon",
+    "quantum-pressure",
+    "crystal",
+    "polarisation",
+    "worked-problem"
+  ],
+  "leanRef": "qou:QOU.FluidDynamics.ElectronPhotonCrystalPressure.electron_photon_order",
+  "text": "electron-photon-crystal-pressure.md",
+  "provenance": "authored"
+}

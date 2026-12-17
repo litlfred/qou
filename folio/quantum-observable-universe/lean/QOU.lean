@@ -1517,6 +1517,8 @@ import QOU.FluidDynamics.LambCalculus
 import QOU.FluidDynamics.NuQWhichHalf
 import QOU.FluidDynamics.QuantumPressureStability
 import QOU.FluidDynamics.RelationalQuantumPressureGradient
+import QOU.FluidDynamics.ElectronPhotonCrystalPressure
+import QOU.FluidDynamics.ElectronPairPressure
 import QOU.FluidDynamics.SurfaceBraidMarkovCharacter
 import QOU.FluidDynamics.TwistedHarmonicBound
 import QOU.FluidDynamics.TwoVortexChannelAlgebra
