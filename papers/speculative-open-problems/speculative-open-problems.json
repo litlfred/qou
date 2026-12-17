@@ -1,10 +1,10 @@
 {
   "$schema": "folio-paper-pdf/v1",
   "paper": "speculative-open-problems",
-  "commit": "e3956798bfd6051ecf924c43376195e626fe17b8",
-  "commitDate": "2026-12-17T06:44:49-05:00",
+  "commit": "257d69d462ec062423bbe6181b661ff21262eda5",
+  "commitDate": "2026-12-17T07:44:24-05:00",
   "pages": 46,
-  "bytes": 928919,
+  "bytes": 928478,
   "latexErrors": 0,
   "undefinedCitations": 0,
   "undefinedReferences": 0,
