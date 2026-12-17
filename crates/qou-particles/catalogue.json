@@ -16,6 +16,7 @@
   "particles/w-boson.json",
   "particles/z-boson.json",
   "particles/higgs-boson.json",
+  "particles/higgs-field.json",
   "particles/pion-plus.json",
   "particles/pion-minus.json",
   "particles/kaon-plus.json",
@@ -263,9 +264,6 @@
   "3H",
   "3He",
   "4He"
- ],
- "dictionaryRows": [
-  "particles/higgs-field.json"
  ],
  "bringGenerators": {
   "ruling": {

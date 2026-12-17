@@ -55,9 +55,9 @@ PARTICLES = (
     # lean-ref: qou:QOU.StandardModel.Particles.strangeQuark
     {'id': 'strange-quark', 'label': 'def:strange-quark', 'symbol': 's', 'kind': 'quark', 'lean_ref': 'qou:QOU.StandardModel.Particles.strangeQuark', 'lean_data': ('qou:QOU.StandardModel.Particles.strangeQuark',), 'word': None, 'element': None, 'charge': None, 'isospin_weight': -1, 'generation': 1, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:photon
-    # lean-ref: qou:QOU.Photon.photon defines
+    # lean-ref: qou:QOU.StandardModel.PhotonClass.photonClass defines
     # lean-ref: qou:QOU.Photon.photon
-    {'id': 'photon', 'label': 'def:photon', 'symbol': 'γ', 'kind': 'gauge-boson', 'lean_ref': 'qou:QOU.Photon.photon', 'lean_data': ('qou:QOU.Photon.photon',), 'word': None, 'element': '1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹', 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': 'photon', 'content': (), 'nuclide': None, 'comparison': ()},
+    {'id': 'photon', 'label': 'def:photon', 'symbol': 'γ', 'kind': 'gauge-boson', 'lean_ref': 'qou:QOU.StandardModel.PhotonClass.photonClass', 'lean_data': ('qou:QOU.Photon.photon',), 'word': None, 'element': '1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹', 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': 'photon', 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:gluon
     # lean-ref: qou:QOU.StandardModel.Particles.IsGluon defines
     # lean-ref: qou:QOU.StandardModel.Particles.IsGluon
@@ -77,6 +77,10 @@ PARTICLES = (
     # lean-ref: qou:QOU.StandardModel.Particles.higgsBosonWord
     # data-ref: qou.library.pdg-2024.h-mass
     {'id': 'higgs-boson', 'label': 'def:higgs-boson', 'symbol': 'H', 'kind': 'scalar-boson', 'lean_ref': 'qou:QOU.StandardModel.Particles.higgsBosonWord', 'lean_data': ('qou:QOU.StandardModel.Particles.higgsBosonWord',), 'word': (2, (1, 1, 1, 1, 1, 1, 1, 1)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ('qou.library.pdg-2024.h-mass',)},
+    # defined-in: def:higgs-field
+    # lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord defines
+    # lean-ref: qou:QOU.StandardModel.Particles.higgsFieldWord
+    {'id': 'higgs-field', 'label': 'def:higgs-field', 'symbol': 'Φ', 'kind': 'scalar-boson', 'lean_ref': 'qou:QOU.StandardModel.Particles.higgsFieldWord', 'lean_data': ('qou:QOU.StandardModel.Particles.higgsFieldWord',), 'word': (3, (1, -2, 1, -2)), 'element': None, 'charge': None, 'isospin_weight': None, 'generation': None, 'antiparticle': None, 'content': (), 'nuclide': None, 'comparison': ()},
     # defined-in: def:pion
     # lean-ref: qou:QOU.StandardModel.Particles.pionPlus defines
     # lean-ref: qou:QOU.StandardModel.Particles.pionPlus
