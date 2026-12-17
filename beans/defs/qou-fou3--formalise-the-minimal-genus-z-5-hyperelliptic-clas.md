@@ -2,7 +2,7 @@
 # qou-fou3
 $schema: bean/1.0.0
 title: Formalise the minimal-genus Z_5-hyperelliptic classification (y² = x⁵ − 1) in Lean (thm:hyperelliptic-z5-classification, provedIn bolza1887)
-status: in-progress
+status: completed
 type: task
 priority: normal
 tags:
@@ -10,7 +10,7 @@ tags:
     - lean-formalisation
     - citation-lean
 created_at: 2026-12-11T20:16:48Z
-updated_at: 2026-12-16T22:24:33Z
+updated_at: 2026-12-17T01:33:04Z
 parent: qou-pcit
 ---
 
@@ -21,3 +21,6 @@ Owner card 2026-12-11, verbatim option: "Cite + Lean bean (Recommended)" (docs/c
 ## Done when
 
 Lean proves the orbit/branch-count argument (minimal genus 2) and the normal form of the branch divisor; lean.ref points at it.
+
+## 2026-12-17 — Closed in PR #15324
+Ring-first Stage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`) merged onto `main` in PR `#15324`.
