@@ -1,0 +1,23 @@
+{
+  "description": "Overlap of the alpha-Q worsening under R3 with the DeltaN=2 deformation-plus-mixing shell-correction change; exact rationals; nothing wired.",
+  "allPassed": true,
+  "checks": {
+    "n": true
+  },
+  "data": {
+    "n_nuclides_X": 1190,
+    "n_A_ge_150": 956,
+    "X_threshold": "2.164904",
+    "n_population": 853,
+    "n_mixed": 238,
+    "share_of_worsening_mixed": "0.3830",
+    "share_of_transitions_mixed": "0.2790",
+    "O1_factor": "1.373",
+    "O1_holds": false,
+    "O2_mixed_in_top15": 11,
+    "O2_holds": true,
+    "O3_spearman_X_parent_vs_w": "0.179652",
+    "O3_holds": false,
+    "verdict": "no overlap"
+  }
+}
