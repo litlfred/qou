@@ -44,6 +44,7 @@ export default chapter({
         "symmetry-preserving-leptons",
         "three-generations-even-ladder",
         "three-generations-even-ladder-proof",
+        "rem-colour-invariant-h1-vanishes",
       ],
     }),
 
