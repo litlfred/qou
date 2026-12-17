@@ -492,6 +492,7 @@ msgid "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (rig
 msgstr "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$（右手上夸克–胶子流）"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+#, python-brace-format
 msgid "$m_e$ exact ($\\mathrm{Cal}_e$); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ vs CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ bare $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
 msgstr "$m_e$ 精确（$\\mathrm{Cal}_e$）；$m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$（$-1.0250\\;\\mathrm{ppb}$，对照 CODATA 为 $-0.0471\\sigma$；${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$，裸系数 $12$）；$m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$（$+60.86\\;\\mathrm{ppm}$，$+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG）"
 
@@ -516,6 +517,7 @@ msgid "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+
 msgstr "$m_{\\nu_1} = 0$，$\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$（$+0.803\\%$），$\\Delta m_{21}^2/\\Delta m_{31}^2 = 0.03056$（$+2.55\\%$），$\\sum m_\\nu = 0.0594\\;\\mathrm{eV} < 0.12\\;\\mathrm{eV}$；$\\theta_{13} = 8.4835^\\circ$（$-0.36\\sigma$；$8.5011^\\circ$，$-0.22\\sigma$ 直接 $h_0$），$\\sin^2\\theta_{12} = 0.2978$（$-0.85\\sigma$ Bring $\\mathbb{Z}_5$），$\\theta_{23} = 44.36^\\circ$，$\\delta_{\\mathrm{CP}}^{\\mathrm{PMNS}} = 270^\\circ$ \\cite{esteban-nufit2024,pdg2024}"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+#, python-brace-format
 msgid "$m_{\\pi^\\pm}$ sets the meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
 msgstr "$m_{\\pi^\\pm}$ 设定介子能标；$m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$（${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$，$< 0.002\\,\\sigma$；<a0>强子谱</a0>）"
 
@@ -532,6 +534,7 @@ msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, found inside $\\gamma_+\\gamma_-$"
 msgstr "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$，出现于 $\\gamma_+\\gamma_-$ 内部"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+#, python-brace-format
 msgid "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ vs $G_F$ \\cite{codata2022})"
 msgstr "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$（${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$，${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$，对照 $G_F$ \\cite{codata2022}）"
 
@@ -2204,6 +2207,7 @@ msgid "Deuteron binding, counit skein through $\\sigma^3$ (MeV)"
 msgstr "氘核结合能，经由 $\\sigma^3$ 的余单位绞接（MeV）"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+#, python-brace-format
 msgid "Deuteron bond ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$ (${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 msgstr "氘核键 ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$（${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 
@@ -2719,6 +2723,7 @@ msgid "Mass tower (<a0>assumed principles</a0>; each relaxable)"
 msgstr "质量层级塔（<a0>假定原理</a0>；每项均可放宽）"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:11
+#, python-brace-format
 msgid "Masses from three measurements and no fits. Three measured inputs set the scale, and nothing else is tuned. The key one is $q_0 \\approx 1.10998$, which says how far the algebra is bent from the ordinary case $q = 1$; it is fixed by the proton-to-electron mass ratio. With that, the only loop-closing rule that does not care where the loop starts (<a0>generation weight</a0>) predicts the tau-to-electron mass ratio, about ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. The measured value is ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: a gap of ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ parts per million, inside the error bar. Two closer matches carry caveats. The muon mass misses by ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ parts per billion, conditional on two structural integers. The kaon-to-pion ratio is off by ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ parts per billion, but its fusion channel was picked from a finite scan. Not everything works yet: the neutron–proton mass difference comes out ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ too small, and why is still open."
 msgstr "仅凭三项测量且零拟合导出质量。三项实测输入确定标度，此外不调节任何参数。关键的一项是 $q_0 \\approx 1.10998$，刻画代数偏离寻常情形 $q = 1$ 的程度，由质子与电子的质量比固定。在此基础上，唯一不依赖于回路起点选取的闭环规则（<a0>代权重</a0>）预言了 τ 子与电子的质量比约为 ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$。实测值为 ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$：偏差为百万分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$，位于实验误差棒之内。另外两项更精密的吻合带有附加说明：μ 子质量偏差为十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$，有条件地依赖于两个结构整数；K 介子与 π 介子质量比偏差为十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$，但其融合通道由有限扫描选定。并非一切都已解决：中子–质子质量差偏小 ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$，其原因仍未解决。"
 
@@ -2813,6 +2818,10 @@ msgstr "混合外积 $W \\otimes V \\subset \\Lambda^2 K^5$（$\\dim = 6$，<a0>
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:3
 msgid "Model"
 msgstr "模型"
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
+msgid "Modular-clock tomographic completeness and polynomial growth of the fibre (<a0>fibre growth</a0>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ to contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ without unresolved internal multiplicity — equivalently, every simple sector $\\tau(V_k)$ is weight multiplicity-free under the <a1>maximal torus</a1> $T$, or the simple-object ranks $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite coend Gelfand–Kirillov dimension $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the $\\binom{n+1}{2} = \\tfrac12 n(n+1)$-generator symmetric square $\\mathrm{Sym}^2(R[U_*])$, so any commuting observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ against $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rank two</a2>, replacing <a3>fibre-rank naturality</a3>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ across every $m$-strand fibre (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at one level $k \\ge 2$ or the Kesten co-amenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-freely over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which has $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and satisfies all five <a4>quantum observable universe</a4> axioms at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture."
+msgstr "模时钟层析完备性与纤维的多项式增长（<a0>纤维增长</a0>）：$\\tau(V) \\cong R^n$ 上的每个刚性对偶配对 $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ 均在环 $R$ 自身上典范地定义内禀模规范特征标 $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$（内禀模时钟的一次滴答，无需外部环面、域或本征值分裂假定、形变参数 $q$、经典极限 $q \\to 1$ 或渐近极限 $k \\to \\infty$ \\cite{woronowicz1987}），而 :refterm[N46]{#named-choice-n46} 要求 $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ 上的联合双股观测者代数 $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ 包含一组完备对易可观测量，从而无未分辨内部重数地分辨 $\\tau(V \\otimes V)$——等价地，每个单扇区 $\\tau(V_k)$ 在<a1>极大环面</a1> $T$ 下均无权重重数，或者单对象秩 $\\mathrm{rank}_R\\,\\tau(V_k)$ 关于 $k$ 至多呈多项式增长（余端具有有限 Gelfand–Kirillov 维数 $\\mathrm{GKdim}\\,\\tau(A) = 3$）。由 $R^n$ 上的 Cayley–Hamilton 定理，所有双股时钟幂 $(U_* \\otimes U_*)^m$ 均落在由 $\\binom{n+1}{2} = \\tfrac12 n(n+1)$ 个生成元张成的对称平方 $\\mathrm{Sym}^2(R[U_*])$ 内，因而 $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ 的任意对易可观测量子代数的 $R$-秩至多为 $1 + \\tfrac12 n(n+1)$，对比 $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$（$\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$）：$2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$，给出 $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$（<a2>秩二</a2>，取代<a3>纤维秩自然性</a3>）以及在每个 $m$ 股纤维上 $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$（亦等价于在某一阶 $k \\ge 2$ 上 $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$，或 Kesten 余顺从性界 $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$）。其对五条公理的独立性在 $\\mathbb Z[q, q^{-1}]$ 上无需除法即可由行向量为 $(0,1,0)$、$(0,0,1)$、$(1,0,q + q^{-1})$ 的幺模友双线性型 $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ 见证：该型满足 $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ 且在 $n = 3$ 处满足<a4>量子可观测宇宙</a4>的全部五条公理（$d_k = F_{2k+2}$ \\cite{bichon2003}），却违背双股完备性（$\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ 个自对偶权重，至少留下 $3$ 个层析暗态，并固定中性向量 $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$）。该假设仍为猜想。"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
 msgid "Morphism in $\\mathbf{C}$ ($R$-linear)"
@@ -3050,6 +3059,7 @@ msgid "Nuclear shell and bond"
 msgstr "核壳层与核键"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:15
+#, python-brace-format
 msgid "Nuclei as networks of strands. Picture a nucleus as a circuit of strands. For four nucleons or fewer, an ordinary resistor network provably cannot bind helium-4 tightly enough; loops whose order matters can. A three-dimensional network of tetrahedral cells, with no fitted parameter, gives binding energies across ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ nuclides (kinds of nucleus) with a ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$ median error. It reproduces the gaps at mass $5$ and mass $8$, where no stable nucleus exists, and it says ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ of ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ light fusion fuels release energy. The production model gets to ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$ median; it is conditional on a named conjecture and on several chosen constants. Decay energies are not there yet: ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ median error for $\\beta$ decay and ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ for $\\alpha$ decay."
 msgstr "作为股线网络的原子核。不妨将原子核想象为股线构成的电路。对于四个及以下核子，可证明寻常电阻网络无法将氦-4 束缚得足够紧；而次序攸关的回路则可以。由四面体胞腔组成的三维网络在无任何拟合参数的情况下，给出横跨 ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ 种核素（原子核种类）的结合能，中位误差为 ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$。它重现了质量数 $5$ 与质量数 $8$ 处无稳定原子核的空缺，并指出有 ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ 种（共 ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ 种轻聚变燃料）释放能量。生产级模型达到 ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$ 的中位误差，有条件地依赖于一项具名猜想及若干选定常数。衰变能量尚有差距：中位误差分别为 ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$（$\\beta$ 衰变）与 ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$（$\\alpha$ 衰变）。"
 
@@ -3232,10 +3242,6 @@ msgstr "PMNS 生成元对 $(t_1, t_2)$、狄拉克质量 $m_{D,i}$ 与三双最�
 msgid "polynomial growth of the fibre, :refterm[N46]{#named-choice-n46}"
 msgstr "纤维的多项式增长，:refterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
-msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
-msgstr "纤维的多项式增长：转录单对象 $\\tau(V_k)$ 的秩随 $k$ 至多呈多项式增长，等价地 $\\tau(A)$ 具有有限 Gelfand–Kirillov 维数（<a0>纤维增长</a0>）。公理本身并不确定纤维的秩：任意秩 $n \\ge 2$ 的纤维函子均满足公理 \\cite{bichon2003}。给定 :refterm[N46]{#named-choice-n46}，秩必为二且 $\\mathrm{rank}\\,\\tau(V_k) = k+1$（<a1>秩二</a1>）；其中不涉及 $q$ 亦不涉及经典极限，从而取代<a2>纤维秩自然性</a2>作为所陈述的假设。已证明的等价形式包括：某一层的秩满足 $\\mathrm{rank}\\,\\tau(V_k) < 2^k$，或满足 Kesten（余顺从性）界 $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$，其中 $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$；由于每个秩 $n \\ge 2$ 均可出现 \\cite{bichon2003}，两者均无法单由公理导出。该假设仍保持为一项猜想。"
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
 msgid "Positive slot-cost sign $\\lambda > 0$ from non-negative excitation passivity above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), the stretch criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 msgstr "由 $\\sqcup$ 单位元平凡纽结真空之上的非负激发无源性导出的槽位代价正号 $\\lambda > 0$（原 :refterm[N24]{#named-choice-n24}）、束缚的拉伸判据（原 :refterm[N22]{#named-choice-n22}）以及保真度逸度（原 :refterm[N25]{#named-choice-n25}）"
@@ -3269,6 +3275,7 @@ msgid "Pre-fibre chiral gerbe obstruction and categorical Dirac--Hecke identitie
 msgstr "前纤维手征束阻碍与范畴 Dirac–Hecke 恒等式。设 $V, V_0, V_1, \\Omega_1 \\in \\mathbf{D}_R$ 满足手征自编织条件 $\\beta_{V,V} \\circ \\beta_{V,V} \\neq \\mathrm{id}_{V \\otimes V}$，设 $q, q^{-1}, [2]_q^{-1} \\in R$ 满足 $q \\cdot q^{-1} = 1$ 与 $(q + q^{-1}) \\cdot [2]_q^{-1} = 1$ 且记 $\\hbar_q := 1 - q^{-1}$，设 $g_H, g_V \\colon V_0 \\to V_1$ 与 $x_- \\colon V_1 \\to V_0$ 为 $\\mathbf{D}_R$ 中的态射，定义奇双积狄拉克自同态 $D_{\\mathrm{odd}} := \\iota_1 \\circ x_- \\circ \\pi_2 + \\iota_2 \\circ g_H \\circ \\pi_1$（作用于 $V_0 \\oplus V_1$ 上），并设 $\\beta_{\\Omega_1, \\Omega_1}$ 满足 Hecke 关系 $\\beta_{\\Omega_1,\\Omega_1} \\circ \\beta_{\\Omega_1,\\Omega_1} = (q - q^{-1}) \\cdot \\beta_{\\Omega_1,\\Omega_1} + \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1}$ 且记 $P_{\\wedge_q} := [2]_q^{-1} \\cdot (q \\cdot \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1} - \\beta_{\\Omega_1, \\Omega_1})$。则有："
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+#, python-brace-format
 msgid "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$ Form B; ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$ Form C \\cite{codata2022})"
 msgstr "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$，${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$，形式 B；${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$，${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$，形式 C \\cite{codata2022})"
 
@@ -3281,6 +3288,7 @@ msgid "precision: 3 }}\\%$); with every bond filled, $4.293\\;\\mathrm{MeV}$ per
 msgstr "precision: 3 }}\\%$）；当所有键填满时，每核子 $4.293\\;\\mathrm{MeV}$（占 $\\approx 52\\%$ 的重原子核 $B/A$）"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+#, python-brace-format
 msgid "precision: 4 }}\\%$ scored $T^3$); $\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$ ($-2.07\\%$), $\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$ ($+2.50\\%$); $m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$; $\\lvert V_{ud}\\rvert = 0.97429$ ($\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$), $\\lvert V_{us}\\rvert = 0.22527$ ($+0.38\\sigma$), $\\lvert V_{cb}\\rvert = 0.04190$ ($+0.09\\sigma$), $\\lvert V_{ub}\\rvert = 0.003719$ ($-0.15\\sigma$), $\\delta_{\\mathrm{CKM}} = 64.18^\\circ$ ($-0.94\\sigma$), $\\alpha = 84.60^\\circ$ ($-0.13\\sigma$ Bring $\\mathbb{Z}_5$), $J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$ ($+0.18\\sigma$ \\cite{pdg2024})"
 msgstr "precision: 4 }}\\%$ 计分 $T^3$）；$\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$（$-2.07\\%$），$\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$（$+2.50\\%$）；$m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$；$\\lvert V_{ud}\\rvert = 0.97429$（$\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$），$\\lvert V_{us}\\rvert = 0.22527$（$+0.38\\sigma$），$\\lvert V_{cb}\\rvert = 0.04190$（$+0.09\\sigma$），$\\lvert V_{ub}\\rvert = 0.003719$（$-0.15\\sigma$），$\\delta_{\\mathrm{CKM}} = 64.18^\\circ$（$-0.94\\sigma$），$\\alpha = 84.60^\\circ$（$-0.13\\sigma$ Bring $\\mathbb{Z}_5$），$J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$（$+0.18\\sigma$ \\cite{pdg2024}）"
 
@@ -3386,6 +3394,7 @@ msgid "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{2
 msgstr "改标为选定常数：²⁰⁸Pb 以上的双能级对能隙 $\\tfrac{27}{26}E_{\\mathrm{TD}}$（质子）与 $\\tfrac{33}{26}E_{\\mathrm{TD}}$（中子）在幻数室点 $(\\omega, C, D) = (400, 26, 10)$ 处读取。点 $(400, 27, 10)$ 位于同一幻数室（<a0>标架自旋–轨道壳层</a0>）内，且不改变任何参与比较的中位数（α 半衰期展宽从 $1.003$ 变为 $0.991$ dex），因此在两点之间的抉择属于生产级分支的选定常数而非导出，列于此处且不再计为具名选择。"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Repeated dashes {code0} denote two independent arguments $A \\times A \\to R$, never the diagonal $x \\mapsto F(x, x)$"
 msgstr "重复短横 {code0} 表示两个独立自变量 $A \\times A \\to R$，绝不表示对角映射 $x \\mapsto F(x, x)$"
 
@@ -3805,6 +3814,7 @@ msgid "The state space on which all of this lives is not free to take any shape.
 msgstr "承载上述一切的状态空间并不能任意取形。它是一个紧 Riemann 曲面，其 Euler 示性数 $\\chi = 2 - 2g$ 记录其亏格 $g$。基础诸章的提升阻碍迫使 $g \\geq 1$；:refterm[笛卡儿条件]{#archimedean-condition} $\\chi = -6$ 则将亏格固定为 $g = 4$。在满足该条件且其曲面承载对称群 $S_5$ 忠实作用的宇宙之中，该曲面恒为亏格四的 Bring 曲线，其自同构群为 $S_5$（<a0>笛卡儿定理</a0>；<a1>Bring 曲面</a1>）。至于 Bring 宇宙由此成为终对象，则是有条件的：它假定 Bring 曲线确实给出一个量子可观测宇宙（<a2>作为 QOU 的 Bring 曲面</a2>）。"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:13
+#, python-brace-format
 msgid "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures how strongly light couples to charge, and its inverse is close to $137$. Adding loop corrections on the genus-four surface gives $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ after two loops, against the measured ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: within ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ parts per billion. A companion equation gives the electroweak scale to ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ parts per billion. Both are conditional: they rest on named premises whose proofs are still open."
 msgstr "电磁作用的强度。精细结构常数 $\\alpha$ 衡量光与电荷耦合的强弱，其倒数接近 $137$。在亏格四曲面上累加圈修正，两圈后给出 $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$，对照实测值 ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$，偏差在十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ 以内。一个配套方程将电弱标度给出至十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$。两项结论均是有条件的：它们依赖于证明仍未解决的具名前提。"
 
@@ -3865,96 +3875,115 @@ msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</
 msgstr "三股色子模 $W \\subset K^5$（<a0>色股计数</a0>，:refterm[N34]{#named-choice-n34}）给出 $N_c^2 - 1 = 8$ 个通道；$T(2,9)$ 胶子载体、:refterm[Frobenius 配对]{#frobenius-pairing} <a1>禁闭 SDP</a1> 的正性，以及<a2>双圈 QCD 向上压缩</a2>"
 
 #: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:1
+#. Title of prose block "prose:intro-worked-miniature"
 msgctxt "title"
 msgid "A worked miniature: the Solomon link from braid word to measurement"
 msgstr "微缩算例：从辫字到实验测量的所罗门链环"
 
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:1
+#. Title of prose block "prose:accuracy-dashboard"
 msgctxt "title"
 msgid "Accuracy dashboard"
 msgstr "精度仪表盘"
 
 #: folio/quantum-observable-universe/introduction/intro-classification.ts:1
+#. Title of prose block "sec:introduction-classification"
 msgctxt "title"
 msgid "Classification"
 msgstr "分类"
 
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:1
+#. Title of table block "tbl:intro-eightfold-status"
 msgctxt "title"
 msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
 msgstr "八重法与第一代多重态结构的推导状态"
 
 #: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts:1
+#. Title of prose block "prose:intro-structure-to-numbers"
 msgctxt "title"
 msgid "From structure to numbers"
 msgstr "从结构到数值"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:1
+#. Title of table block "tbl:intro-gg-hadron-highlights"
 msgctxt "title"
 msgid "From two photons to nucleons and nuclei"
 msgstr "从双光子到核子与原子核"
 
 #: folio/quantum-observable-universe/introduction/introduction.ts:1
+#. Title of block "chap:introduction"
 msgctxt "title"
 msgid "Introduction"
 msgstr "引言"
 
 #: folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts:1
+#. Title of prose block "prose:intro-model-and-measurement"
 msgctxt "title"
 msgid "Mathematics and measurement"
 msgstr "数学与测量"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.ts:1
+#. Title of prose block "sec:introduction-named-choices"
 msgctxt "title"
 msgid "Named choices"
 msgstr "具名选择"
 
 #: folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts:1
+#. Title of prose block "prose:intro-observation-as-cut"
 msgctxt "title"
 msgid "Observation as a cut"
 msgstr "作为分割的观测"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts:1
+#. Title of prose block "prose:intro-physics-notation-translation"
 msgctxt "title"
 msgid "Physics notation and partially applied slot operators"
 msgstr "物理记号与部分施用的槽位算子"
 
 #: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts:1
+#. Title of theorem block "thm:pre-transcription-functor-boundary-spine"
 msgctxt "title"
 msgid "Pre-transcription functor-boundary spine"
 msgstr "转录前函子边界主干"
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.ts:1
+#. Title of prose block "prose:intro-math-highlights"
 msgctxt "title"
 msgid "Results for mathematicians"
 msgstr "面向数学家的结果"
 
 #: folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts:1
+#. Title of prose block "prose:intro-functor-boundary-architecture"
 msgctxt "title"
 msgid "Six-stage functor-boundary architecture"
 msgstr "六阶段函子边界架构"
 
 #: folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts:1
+#. Title of prose block "prose:intro-particles-as-knots"
 msgctxt "title"
 msgid "State space and knots"
 msgstr "状态空间与纽结"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:1
+#. Title of table block "tbl:intro-sm-26-parameters"
 msgctxt "title"
 msgid "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)"
 msgstr "含大质量中微子的 27 项标准模型拉格朗日量及其 26 个参数的逐项推导状态"
 
 #: folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts:1
+#. Title of prose block "prose:intro-aether-parameter"
 msgctxt "title"
 msgid "The aether parameter"
 msgstr "以太参数"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts:1
+#. Title of prose block "prose:intro-sm-completeness-synopsis"
 msgctxt "title"
 msgid "The model's operators compared with the Standard Model"
 msgstr "本模型的算符与标准模型的比较"
 
 #: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts:1
+#. Title of prose block "prose:intro-why-not-the-reals"
 msgctxt "title"
 msgid "Working over a ring, not the real numbers"
 msgstr "在环上而非实数域上展开推导"
@@ -4012,6 +4041,7 @@ msgid "Two-strand word $\\sigma_0^2$ (the Hopf link) with baryon number $0$; the
 msgstr "双股字 $\\sigma_0^2$（Hopf 链环），重子数为 $0$；K 介子采用 $(3,4)$ 融合道"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Unary {code0} vs binary {code1}"
 msgstr "一元 {code0} 对二元 {code1}"
 
@@ -4116,6 +4146,7 @@ msgid "What it gives at $q_0^{(p)}$"
 msgstr "在 $q_0^{(p)}$ 处给出的结果"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:7
+#, python-brace-format
 msgid "When physicists leave an empty slot {code0} inside a bra--ket expression (such as $\\langle - \\mid \\psi \\rangle$ or $\\langle \\phi \\mid - \\rangle$), the expression denotes a well-typed higher-order curried map on morphisms of $\\mathbf{C}$:"
 msgstr "当物理学家在左矢–右矢表达式内留出空槽位 {code0}（如 $\\langle - \\mid \\psi \\rangle$ 或 $\\langle \\phi \\mid - \\rangle$）时，该表达式指称 $\\mathbf{C}$ 的态射上一个良类型的高阶柯里化映射："
 
@@ -5387,3 +5418,6 @@ msgstr "$41/37 \\le q \\le 111/100$ 全区间内落入七幻数室的零参数�
 
 #~ msgid "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 #~ msgstr "束缚的拉伸判据（原 :refterm[N22]{#named-choice-n22}）与保真度逸度（原 :refterm[N25]{#named-choice-n25}）"
+
+#~ msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
+#~ msgstr "纤维的多项式增长：转录单对象 $\\tau(V_k)$ 的秩随 $k$ 至多呈多项式增长，等价地 $\\tau(A)$ 具有有限 Gelfand–Kirillov 维数（<a0>纤维增长</a0>）。公理本身并不确定纤维的秩：任意秩 $n \\ge 2$ 的纤维函子均满足公理 \\cite{bichon2003}。给定 :refterm[N46]{#named-choice-n46}，秩必为二且 $\\mathrm{rank}\\,\\tau(V_k) = k+1$（<a1>秩二</a1>）；其中不涉及 $q$ 亦不涉及经典极限，从而取代<a2>纤维秩自然性</a2>作为所陈述的假设。已证明的等价形式包括：某一层的秩满足 $\\mathrm{rank}\\,\\tau(V_k) < 2^k$，或满足 Kesten（余顺从性）界 $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$，其中 $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$；由于每个秩 $n \\ge 2$ 均可出现 \\cite{bichon2003}，两者均无法单由公理导出。该假设仍保持为一项猜想。"

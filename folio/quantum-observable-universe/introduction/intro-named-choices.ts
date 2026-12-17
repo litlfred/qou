@@ -12,6 +12,13 @@ export default introduction({
       kind: "status",
       date: "2026-12-17",
       body:
+        "Owner directive 2026-12-17 (\"keep pushing option 4\", Q2 card selection keeping N46 counted at 16 active choices, issue #15360, DR-1101): " +
+        "upgraded N46 (`conj:fibre-polynomial-growth` and register row 1) to lead with the intrinsic modular gauge character `U_* := E^{-T}E = M_E^{-1} ∈ Aut^⊗(τ)(R)` (`M_E = E^{-1}E^T`) and two-strand `[process × clock]` CSCO tomographic completeness inside `TL_2(δ) · R[U_* ⊗ U_*]` (`2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) ≤ 0 ↔ n = 2` via Cayley-Hamilton `Sym^2(R[U_*])`), maximal-torus weight multiplicity-freeness across all m-strand fibres (`∑_k (k+1) rank_R Mult_k(m) = 2^m`), polynomial growth / `GKdim τ(A) = 3`, and the explicit division-free companion independence witness `E ∈ SL_3(ℤ[q,q^{-1}])` (`rows (0,1,0), (0,0,1), (1,0,q+q^{-1})`, `Tr(E^{-1}E^T) = -(q+q^{-1})`, `d_k = F_{2k+2}`, `rank τ(V_2) = 8 > 5`, fixed vector `U_*(1,1,1)^T = (1,1,1)^T`) proved in `QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46`. Active count unchanged (`16` counted, `18` active IDs).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body:
         "Owner card tap 2026-12-17 (N-table Tier-1 enactment, milestone qou-nt00, issue #15349, DR-1153): " +
         "active counted choices 19 -> 16 (active IDs 21 -> 18, conventions N37 and N45 uncounted; top-level roots 7, dependents 12 -> 9). " +
         "(1) N65 retired as derived from N64 + row-34 bulk quantum-pressure gap |Q| = (q - 1)^2/q = q + q^-1 - 2 via nearest-neighbour Helmholtz-Yukawa Green's function pole z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^-1) = 0 giving G_n = G_0 q^-n and exact q = e^{a/xi} (QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65). " +

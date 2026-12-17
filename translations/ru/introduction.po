@@ -488,6 +488,7 @@ msgid "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (rig
 msgstr "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (ток правых верхних кварков и глюонов)"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+#, python-brace-format
 msgid "$m_e$ exact ($\\mathrm{Cal}_e$); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ vs CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ bare $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
 msgstr "$m_e$ точно ($\\mathrm{Cal}_e$); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ относительно CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ при затравочном $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
 
@@ -512,6 +513,7 @@ msgid "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+
 msgstr "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+0.803\\%$), $\\Delta m_{21}^2/\\Delta m_{31}^2 = 0.03056$ ($+2.55\\%$), $\\sum m_\\nu = 0.0594\\;\\mathrm{eV} < 0.12\\;\\mathrm{eV}$; $\\theta_{13} = 8.4835^\\circ$ ($-0.36\\sigma$; $8.5011^\\circ$, $-0.22\\sigma$ напрямую через $h_0$), $\\sin^2\\theta_{12} = 0.2978$ ($-0.85\\sigma$ Бринг $\\mathbb{Z}_5$), $\\theta_{23} = 44.36^\\circ$, $\\delta_{\\mathrm{CP}}^{\\mathrm{PMNS}} = 270^\\circ$ \\cite{esteban-nufit2024,pdg2024}"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+#, python-brace-format
 msgid "$m_{\\pi^\\pm}$ sets the meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
 msgstr "$m_{\\pi^\\pm}$ задаёт мезонный масштаб; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>спектр адронов</a0>)"
 
@@ -528,6 +530,7 @@ msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, found inside $\\gamma_+\\gamma_-$"
 msgstr "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, содержащееся внутри $\\gamma_+\\gamma_-$"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+#, python-brace-format
 msgid "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ vs $G_F$ \\cite{codata2022})"
 msgstr "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ относительно $G_F$ \\cite{codata2022})"
 
@@ -2200,6 +2203,7 @@ msgid "Deuteron binding, counit skein through $\\sigma^3$ (MeV)"
 msgstr "Энергия связи дейтрона, скейн-редукция по коединице через $\\sigma^3$ (МэВ)"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+#, python-brace-format
 msgid "Deuteron bond ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$ (${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 msgstr "Связь дейтрона ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$ (${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 
@@ -2715,6 +2719,7 @@ msgid "Mass tower (<a0>assumed principles</a0>; each relaxable)"
 msgstr "Массовая башня (<a0>принятые принципы</a0>; каждый допускает ослабление)"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:11
+#, python-brace-format
 msgid "Masses from three measurements and no fits. Three measured inputs set the scale, and nothing else is tuned. The key one is $q_0 \\approx 1.10998$, which says how far the algebra is bent from the ordinary case $q = 1$; it is fixed by the proton-to-electron mass ratio. With that, the only loop-closing rule that does not care where the loop starts (<a0>generation weight</a0>) predicts the tau-to-electron mass ratio, about ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. The measured value is ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: a gap of ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ parts per million, inside the error bar. Two closer matches carry caveats. The muon mass misses by ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ parts per billion, conditional on two structural integers. The kaon-to-pion ratio is off by ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ parts per billion, but its fusion channel was picked from a finite scan. Not everything works yet: the neutron–proton mass difference comes out ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ too small, and why is still open."
 msgstr "Массы из трёх измерений без подгонки. Три измеренных входных значения задают масштаб, и ни один другой параметр не подгоняется. Ключевое из них — $q_0 \\approx 1.10998$, показывающее, насколько алгебра отклоняется от обычного случая $q = 1$; оно фиксируется отношением масс протона и электрона. После этого единственное правило замыкания петли, не зависящее от выбора начальной точки (<a0>вес поколения</a0>), предсказывает отношение масс тау-лептона и электрона: около ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. Измеренное значение равно ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: расхождение составляет ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ миллионных долей и лежит внутри полосы экспериментальной погрешности. Два ещё более точных совпадения сопровождаются оговорками. Масса мюона отклоняется на ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ миллиардных долей условно при двух структурных целых числах. Отношение масс каона и пиона отличается на ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ миллиардных долей, однако его канал слияния отобран конечным перебором. Пока сходится не всё: разность масс нейтрона и протона получается на ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ меньше экспериментальной, и причина этого остаётся открытой."
 
@@ -2809,6 +2814,10 @@ msgstr "Смешанное внешнее произведение $W \\otimes V
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:3
 msgid "Model"
 msgstr "Модель"
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
+msgid "Modular-clock tomographic completeness and polynomial growth of the fibre (<a0>fibre growth</a0>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ to contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ without unresolved internal multiplicity — equivalently, every simple sector $\\tau(V_k)$ is weight multiplicity-free under the <a1>maximal torus</a1> $T$, or the simple-object ranks $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite coend Gelfand–Kirillov dimension $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the $\\binom{n+1}{2} = \\tfrac12 n(n+1)$-generator symmetric square $\\mathrm{Sym}^2(R[U_*])$, so any commuting observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ against $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rank two</a2>, replacing <a3>fibre-rank naturality</a3>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ across every $m$-strand fibre (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at one level $k \\ge 2$ or the Kesten co-amenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-freely over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which has $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and satisfies all five <a4>quantum observable universe</a4> axioms at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture."
+msgstr "Томографическая полнота модулярных часов и полиномиальный рост слоя (<a0>рост слоя</a0>): всякое жёсткое спаривание двойственности $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ на $\\tau(V) \\cong R^n$ канонически определяет внутренний модулярный калибровочный характер $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ над самим кольцом $R$ (один такт внутренних модулярных часов, не требующий ни внешнего тора, ни предположения о поле или расщеплении собственных значений, ни параметра деформации $q$, ни классического предела $q \\to 1$, ни асимптотического предела $k \\to \\infty$ \\cite{woronowicz1987}), и :refterm[N46]{#named-choice-n46} требует, чтобы совместная двухнитевая алгебра наблюдателя $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ на $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ содержала полный набор коммутирующих наблюдаемых, разрешающий $\\tau(V \\otimes V)$ без неразрешённой внутренней кратности — равносильно, чтобы каждый простой сектор $\\tau(V_k)$ имел однократные веса относительно <a1>максимального тора</a1> $T$, либо чтобы ранги простых объектов $\\mathrm{rank}_R\\,\\tau(V_k)$ росли не быстрее чем полиномиально по $k$ (конечная размерность Гельфанда—Кириллова коконца $\\mathrm{GKdim}\\,\\tau(A) = 3$). По теореме Кэли—Гамильтона на $R^n$ все двухнитевые степени часов $(U_* \\otimes U_*)^m$ лежат в симметрическом квадрате $\\mathrm{Sym}^2(R[U_*])$ с $\\binom{n+1}{2} = \\tfrac12 n(n+1)$ образующими, поэтому любая коммутирующая подалгебра наблюдаемых в $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ имеет $R$-ранг не выше $1 + \\tfrac12 n(n+1)$ против $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, откуда $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>ранг два</a2>, заменяющий <a3>естественность ранга слоя</a3>) и $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ на каждом $m$-нитевом слое (что равносильно также оценке $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ хотя бы на одном уровне $k \\ge 2$ или оценке коаменабельности Кестена $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Независимость от пяти аксиом без деления над $\\mathbb Z[q, q^{-1}]$ засвидетельствована унимодулярной сопровождающей формой $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ со строками $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, для которой $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ и выполнены все пять аксиом <a4>квантовой наблюдаемой вселенной</a4> при $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}), тогда как двухнитевая полнота нарушается ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ самодвойственных весов, что оставляет не менее $3$ томографически тёмных состояний, причём нейтральный вектор $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$ неподвижен). Эта гипотеза остаётся предположением."
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
 msgid "Morphism in $\\mathbf{C}$ ($R$-linear)"
@@ -3046,6 +3055,7 @@ msgid "Nuclear shell and bond"
 msgstr "Ядерные оболочки и связь"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:15
+#, python-brace-format
 msgid "Nuclei as networks of strands. Picture a nucleus as a circuit of strands. For four nucleons or fewer, an ordinary resistor network provably cannot bind helium-4 tightly enough; loops whose order matters can. A three-dimensional network of tetrahedral cells, with no fitted parameter, gives binding energies across ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ nuclides (kinds of nucleus) with a ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$ median error. It reproduces the gaps at mass $5$ and mass $8$, where no stable nucleus exists, and it says ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ of ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ light fusion fuels release energy. The production model gets to ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$ median; it is conditional on a named conjecture and on several chosen constants. Decay energies are not there yet: ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ median error for $\\beta$ decay and ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ for $\\alpha$ decay."
 msgstr "Ядра как сети нитей. Представим атомное ядро как цепь из нитей. Для четырёх и менее нуклонов обычная резистивная цепь доказуемо не способна связать гелий-4 достаточно прочно, тогда как петли, чувствительные к порядку обхода, способны. Трёхмерная сеть тетраэдральных ячеек без единого подгоночного параметра воспроизводит энергии связи по ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ нуклидам (разновидностям ядер) с медианной погрешностью ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$. Она воспроизводит провалы при массах $5$ и $8$, где не существует устойчивых ядер, и показывает, что ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ из ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ реакций синтеза лёгких ядер идут с выделением энергии. Расчётная рабочая модель достигает медианной погрешности ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$; она условна относительно явно сформулированной гипотезы и нескольких выбранных констант. Энергии распада пока далеки от цели: медианная погрешность составляет ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ для $\\beta$-распада и ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ для $\\alpha$-распада."
 
@@ -3228,10 +3238,6 @@ msgstr "Пара образующих PMNS $(t_1, t_2)$, дираковские 
 msgid "polynomial growth of the fibre, :refterm[N46]{#named-choice-n46}"
 msgstr "полиномиальный рост слоя, :refterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
-msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
-msgstr "Полиномиальный рост слоя: ранги транскрибированных простых объектов $\\tau(V_k)$ растут не быстрее чем полиномиально по $k$, что равносильно конечности размерности Гельфанда—Кириллова алгебры $\\tau(A)$ (<a0>рост слоя</a0>). Сами аксиомы не фиксируют ранг слоя: им удовлетворяют функторы слоя любого ранга $n \\ge 2$ \\cite{bichon2003}. При выборе :refterm[N46]{#named-choice-n46} ранг равен двум и $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>ранг два</a1>); ни параметр $q$, ни классический предел сюда не входят, что заменяет <a2>естественность ранга слоя</a2> в качестве формулируемой гипотезы. Доказаны эквивалентные формулировки: один уровень с оценкой $\\mathrm{rank}\\,\\tau(V_k) < 2^k$ либо оценка Кестена (коаменабельности) $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$, где $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; ни одна из них не выводится из одних аксиом, поскольку реализуется каждый ранг $n \\ge 2$ \\cite{bichon2003}. Эта посылка сохраняет статус гипотезы."
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
 msgid "Positive slot-cost sign $\\lambda > 0$ from non-negative excitation passivity above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), the stretch criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 msgstr "Положительный знак цены позиции $\\lambda > 0$ из пассивности неотрицательных возбуждений над вакуумом тривиального узла — единицы операции $\\sqcup$ (бывший :refterm[N24]{#named-choice-n24}), критерий растяжения для связанности (бывший :refterm[N22]{#named-choice-n22}) и фугитивность верности (бывший :refterm[N25]{#named-choice-n25})"
@@ -3265,6 +3271,7 @@ msgid "Pre-fibre chiral gerbe obstruction and categorical Dirac--Hecke identitie
 msgstr "Дослоевое препятствие кирального жерба и категорные тождества Дирака—Гекке. Предположим, что объекты $V, V_0, V_1, \\Omega_1 \\in \\mathbf{D}_R$ удовлетворяют условию кирального самосплетения $\\beta_{V,V} \\circ \\beta_{V,V} \\neq \\mathrm{id}_{V \\otimes V}$, пусть элементы $q, q^{-1}, [2]_q^{-1} \\in R$ удовлетворяют соотношениям $q \\cdot q^{-1} = 1$ и $(q + q^{-1}) \\cdot [2]_q^{-1} = 1$ при $\\hbar_q := 1 - q^{-1}$, пусть $g_H, g_V \\colon V_0 \\to V_1$ и $x_- \\colon V_1 \\to V_0$ — морфизмы в $\\mathbf{D}_R$, задающие нечётный эндоморфизм Дирака на бипроизведении $D_{\\mathrm{odd}} := \\iota_1 \\circ x_- \\circ \\pi_2 + \\iota_2 \\circ g_H \\circ \\pi_1$ на $V_0 \\oplus V_1$, и пусть $\\beta_{\\Omega_1, \\Omega_1}$ удовлетворяет соотношению Гекке $\\beta_{\\Omega_1,\\Omega_1} \\circ \\beta_{\\Omega_1,\\Omega_1} = (q - q^{-1}) \\cdot \\beta_{\\Omega_1,\\Omega_1} + \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1}$ при $P_{\\wedge_q} := [2]_q^{-1} \\cdot (q \\cdot \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1} - \\beta_{\\Omega_1, \\Omega_1})$. Тогда:"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+#, python-brace-format
 msgid "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$ Form B; ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$ Form C \\cite{codata2022})"
 msgstr "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$ для формы B; ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$ для формы C \\cite{codata2022})"
 
@@ -3277,6 +3284,7 @@ msgid "precision: 3 }}\\%$); with every bond filled, $4.293\\;\\mathrm{MeV}$ per
 msgstr "precision: 3 }}\\%$); при заполнении всех связей — $4.293\\;\\mathrm{MeV}$ на нуклон ($\\approx 52\\%$ энергии связи $B/A$ тяжёлых ядер)"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+#, python-brace-format
 msgid "precision: 4 }}\\%$ scored $T^3$); $\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$ ($-2.07\\%$), $\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$ ($+2.50\\%$); $m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$; $\\lvert V_{ud}\\rvert = 0.97429$ ($\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$), $\\lvert V_{us}\\rvert = 0.22527$ ($+0.38\\sigma$), $\\lvert V_{cb}\\rvert = 0.04190$ ($+0.09\\sigma$), $\\lvert V_{ub}\\rvert = 0.003719$ ($-0.15\\sigma$), $\\delta_{\\mathrm{CKM}} = 64.18^\\circ$ ($-0.94\\sigma$), $\\alpha = 84.60^\\circ$ ($-0.13\\sigma$ Bring $\\mathbb{Z}_5$), $J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$ ($+0.18\\sigma$ \\cite{pdg2024})"
 msgstr "precision: 4 }}\\%$ в зачёте $T^3$); $\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$ ($-2.07\\%$), $\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$ ($+2.50\\%$); $m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$; $\\lvert V_{ud}\\rvert = 0.97429$ ($\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$), $\\lvert V_{us}\\rvert = 0.22527$ ($+0.38\\sigma$), $\\lvert V_{cb}\\rvert = 0.04190$ ($+0.09\\sigma$), $\\lvert V_{ub}\\rvert = 0.003719$ ($-0.15\\sigma$), $\\delta_{\\mathrm{CKM}} = 64.18^\\circ$ ($-0.94\\sigma$), $\\alpha = 84.60^\\circ$ ($-0.13\\sigma$ Бринг $\\mathbb{Z}_5$), $J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$ ($+0.18\\sigma$ \\cite{pdg2024})"
 
@@ -3382,6 +3390,7 @@ msgid "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{2
 msgstr "Переклассифицировано как отобранная константа: двухуровневые щели спаривания $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (протоны) и $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (нейтроны) над остовом ²⁰⁸Pb вычисляются в точке камеры $(\\omega, C, D) = (400, 26, 10)$. Точка $(400, 27, 10)$ лежит в той же камере (<a0>спин-орбитальная оболочка оснащения</a0>) и не сдвигает ни одной сравниваемой медианы (разброс периодов α-полураспада переходит от $1.003$ к $0.991$ dex), поэтому выбор между этими двумя точками есть отобранная константа расчётной ветви, а не вывод; она приведена здесь и более не учитывается в числе выборов."
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Repeated dashes {code0} denote two independent arguments $A \\times A \\to R$, never the diagonal $x \\mapsto F(x, x)$"
 msgstr "Повторные прочерки {code0} обозначают два независимых аргумента $A \\times A \\to R$ и никогда не обозначают диагональ $x \\mapsto F(x, x)$"
 
@@ -3801,6 +3810,7 @@ msgid "The state space on which all of this lives is not free to take any shape.
 msgstr "Пространство состояний, на котором всё это разворачивается, не может принимать произвольную форму. Это компактная риманова поверхность, и её эйлерова характеристика $\\chi = 2 - 2g$ кодирует её род $g$. Препятствия к подъёму из глав об основаниях вынуждают $g \\geq 1$; :refterm[условие Декарта]{#archimedean-condition} $\\chi = -6$ фиксирует $g = 4$. Среди вселенных, удовлетворяющих этому условию, поверхность которых несёт точное действие симметрической группы $S_5$, такой поверхностью неизменно оказывается кривая Бринга рода четыре, чья группа автоморфизмов равна $S_5$ (<a0>теорема Декарта</a0>; <a1>поверхность Бринга</a1>). Утверждение о терминальности вселенной Бринга условно: оно предполагает, что кривая Бринга действительно задаёт квантовую наблюдаемую вселенную (<a2>поверхность Бринга как QOU</a2>)."
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:13
+#, python-brace-format
 msgid "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures how strongly light couples to charge, and its inverse is close to $137$. Adding loop corrections on the genus-four surface gives $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ after two loops, against the measured ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: within ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ parts per billion. A companion equation gives the electroweak scale to ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ parts per billion. Both are conditional: they rest on named premises whose proofs are still open."
 msgstr "Сила электромагнетизма. Постоянная тонкой структуры $\\alpha$ измеряет интенсивность взаимодействия света с электрическим зарядом, а обратная к ней величина близка к $137$. Учёт петлевых поправок на поверхности рода четыре даёт в двух петлях $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ против измеренного значения ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$, то есть согласие в пределах ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ миллиардных долей. Сопутствующее уравнение определяет электрослабый масштаб с точностью до ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ миллиардных долей. Оба результата условны: они опираются на явно названные посылки, доказательства которых остаются открытыми."
 
@@ -3861,96 +3871,115 @@ msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</
 msgstr "Трёхнитевой цветовой подмодуль $W \\subset K^5$ (<a0>число цветовых нитей</a0>, :refterm[N34]{#named-choice-n34}), дающий $N_c^2 - 1 = 8$ каналов; глюонный носитель $T(2,9)$, положительность :refterm[спаривания Фробениуса]{#frobenius-pairing} в <a1>задаче полуопределённого программирования конфайнмента</a1> и <a2>двухпетлевое восходящее сжатие КХД</a2>"
 
 #: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:1
+#. Title of prose block "prose:intro-worked-miniature"
 msgctxt "title"
 msgid "A worked miniature: the Solomon link from braid word to measurement"
 msgstr "Разобранная миниатюра: зацепление Соломона от косового слова до измерения"
 
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:1
+#. Title of prose block "prose:accuracy-dashboard"
 msgctxt "title"
 msgid "Accuracy dashboard"
 msgstr "Сводка точности"
 
 #: folio/quantum-observable-universe/introduction/intro-classification.ts:1
+#. Title of prose block "sec:introduction-classification"
 msgctxt "title"
 msgid "Classification"
 msgstr "Классификация"
 
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:1
+#. Title of table block "tbl:intro-eightfold-status"
 msgctxt "title"
 msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
 msgstr "Статус вывода Восьмеричного пути и мультиплетной структуры первого поколения"
 
 #: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts:1
+#. Title of prose block "prose:intro-structure-to-numbers"
 msgctxt "title"
 msgid "From structure to numbers"
 msgstr "От структуры к числам"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:1
+#. Title of table block "tbl:intro-gg-hadron-highlights"
 msgctxt "title"
 msgid "From two photons to nucleons and nuclei"
 msgstr "От двух фотонов к нуклонам и ядрам"
 
 #: folio/quantum-observable-universe/introduction/introduction.ts:1
+#. Title of block "chap:introduction"
 msgctxt "title"
 msgid "Introduction"
 msgstr "Введение"
 
 #: folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts:1
+#. Title of prose block "prose:intro-model-and-measurement"
 msgctxt "title"
 msgid "Mathematics and measurement"
 msgstr "Математика и измерение"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.ts:1
+#. Title of prose block "sec:introduction-named-choices"
 msgctxt "title"
 msgid "Named choices"
 msgstr "Именованные выборы"
 
 #: folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts:1
+#. Title of prose block "prose:intro-observation-as-cut"
 msgctxt "title"
 msgid "Observation as a cut"
 msgstr "Наблюдение как сечение"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts:1
+#. Title of prose block "prose:intro-physics-notation-translation"
 msgctxt "title"
 msgid "Physics notation and partially applied slot operators"
 msgstr "Физические обозначения и частично применённые слотовые операторы"
 
 #: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts:1
+#. Title of theorem block "thm:pre-transcription-functor-boundary-spine"
 msgctxt "title"
 msgid "Pre-transcription functor-boundary spine"
 msgstr "Дотранскрипционный каркас функторных границ"
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.ts:1
+#. Title of prose block "prose:intro-math-highlights"
 msgctxt "title"
 msgid "Results for mathematicians"
 msgstr "Результаты для математиков"
 
 #: folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts:1
+#. Title of prose block "prose:intro-functor-boundary-architecture"
 msgctxt "title"
 msgid "Six-stage functor-boundary architecture"
 msgstr "Шестиэтапная архитектура функторных границ"
 
 #: folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts:1
+#. Title of prose block "prose:intro-particles-as-knots"
 msgctxt "title"
 msgid "State space and knots"
 msgstr "Пространство состояний и узлы"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:1
+#. Title of table block "tbl:intro-sm-26-parameters"
 msgctxt "title"
 msgid "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)"
 msgstr "Почленный статус вывода 27-членного лагранжиана Стандартной модели и его 26 параметров (включая массивные нейтрино)"
 
 #: folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts:1
+#. Title of prose block "prose:intro-aether-parameter"
 msgctxt "title"
 msgid "The aether parameter"
 msgstr "Параметр эфира"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts:1
+#. Title of prose block "prose:intro-sm-completeness-synopsis"
 msgctxt "title"
 msgid "The model's operators compared with the Standard Model"
 msgstr "Операторы модели в сравнении со Стандартной моделью"
 
 #: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts:1
+#. Title of prose block "prose:intro-why-not-the-reals"
 msgctxt "title"
 msgid "Working over a ring, not the real numbers"
 msgstr "Работа над кольцом, а не над полем вещественных чисел"
@@ -4008,6 +4037,7 @@ msgid "Two-strand word $\\sigma_0^2$ (the Hopf link) with baryon number $0$; the
 msgstr "Двухнитевое слово $\\sigma_0^2$ (зацепление Хопфа) с барионным числом $0$; каон использует канал слияния $(3,4)$"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Unary {code0} vs binary {code1}"
 msgstr "Унарное {code0} против бинарного {code1}"
 
@@ -4112,6 +4142,7 @@ msgid "What it gives at $q_0^{(p)}$"
 msgstr "Что даёт при $q_0^{(p)}$"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:7
+#, python-brace-format
 msgid "When physicists leave an empty slot {code0} inside a bra--ket expression (such as $\\langle - \\mid \\psi \\rangle$ or $\\langle \\phi \\mid - \\rangle$), the expression denotes a well-typed higher-order curried map on morphisms of $\\mathbf{C}$:"
 msgstr "Когда физики оставляют пустой слот {code0} внутри выражения бра--кет (например, $\\langle - \\mid \\psi \\rangle$ или $\\langle \\phi \\mid - \\rangle$), такое выражение обозначает строго типизированное каррированное отображение высшего порядка на морфизмах категории $\\mathbf{C}$:"
 
@@ -5383,3 +5414,6 @@ msgstr "Беспараметрический орбита-орбитальный
 
 #~ msgid "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 #~ msgstr "Критерий растяжения для связанности (бывший :refterm[N22]{#named-choice-n22}) и фугитивность верности (бывший :refterm[N25]{#named-choice-n25})"
+
+#~ msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
+#~ msgstr "Полиномиальный рост слоя: ранги транскрибированных простых объектов $\\tau(V_k)$ растут не быстрее чем полиномиально по $k$, что равносильно конечности размерности Гельфанда—Кириллова алгебры $\\tau(A)$ (<a0>рост слоя</a0>). Сами аксиомы не фиксируют ранг слоя: им удовлетворяют функторы слоя любого ранга $n \\ge 2$ \\cite{bichon2003}. При выборе :refterm[N46]{#named-choice-n46} ранг равен двум и $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>ранг два</a1>); ни параметр $q$, ни классический предел сюда не входят, что заменяет <a2>естественность ранга слоя</a2> в качестве формулируемой гипотезы. Доказаны эквивалентные формулировки: один уровень с оценкой $\\mathrm{rank}\\,\\tau(V_k) < 2^k$ либо оценка Кестена (коаменабельности) $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$, где $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; ни одна из них не выводится из одних аксиом, поскольку реализуется каждый ранг $n \\ge 2$ \\cite{bichon2003}. Эта посылка сохраняет статус гипотезы."
