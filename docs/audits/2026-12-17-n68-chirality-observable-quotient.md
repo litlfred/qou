@@ -28,12 +28,16 @@ left two gaps: the symmetric points q = ±1, and the lift from the transcribed d
    conditions on the transcribed model hold for every q and N68 fails. No pre-transcription condition
    weaker than faithfulness on End(V₀) can work, since it is equivalent.
 
-## What this does to the table (proposal, not applied)
+## What this does to the table
+
+Owner ruling 2026-12-17 (relayed): narrow the row to the residual and keep it counted. Applied. The
+paragraph below is the original proposal; the open follow-up is the card to merge N68 into the fusion
+rule's hypothesis, now that the snake step is proved.
 
 N68 stops being a root: it is derived on C_τ from axiom 5, rank two (N46) and R a domain; in raw C it is
 the statement "τ is faithful on End(V₀)", which `prop:fusion-rule-semisimple` already assumes in the
 stronger form "faithful on End(V₀ ⊗ V₀)" (faithfulness on End(V₀ ⊗ V₀) implies it on End(V₀) by the snake
-identity, f = (ev ⊗ id)(id ⊗ id ⊗ f)(id ⊗ coev); paper argument, not in Lean). Counted choices 16 → 15,
+identity; now in Lean as `faithful_on_end_of_faithful_on_end_tensor`, using only the monoidal structure of C, a monoidal τ and one zig-zag identity of the self-pairing (ε, η) that `def:fundamental-object` supplies: no braiding, no Λ² condition, no rigidity of other objects). Counted choices 16 → 15,
 roots 7 → 6, if the owner accepts "holds on the observable quotient" as the paper's meaning of N68.
 The fusion conjecture is untouched: it concerns End(V₀ ⊗ V₀), where naturality alone gives the Hecke
 centraliser, not R × R.

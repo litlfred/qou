@@ -30,7 +30,10 @@ nothing is forced at `q = 1`. This file closes the `q = ±1` side and names the 
    for a readout `ρ` with `ρ(r · id) = r · d`, `d` regular, `x ~ y` (all `ρ(t(w x)) = ρ(t(w y))`)
    holds exactly when `χ x = χ y`.
 6. **`N68` is faithfulness of the transcription on `End_C(V₀)`** (`n68_iff_transcription_faithful`).
-7. **Honest negative: faithfulness is not forced** (`n68_jet_counterexample`): on the dual
+7. **Faithfulness descends along the snake** (`faithful_on_end_of_faithful_on_end_tensor`): a
+   monoidal functor injective on `End(X ⊗ X)` is injective on `End(X)` when `X` has a self-pairing
+   with one zig-zag identity. Only the monoidal structure is used: no braiding, no `Λ²` condition.
+8. **Honest negative: faithfulness is not forced** (`n68_jet_counterexample`): on the dual
    numbers `E = R[ε]`, `t = (r + sε ↦ r · id)` is natural for every `q`, yet `ε ≠ 0` and
    `t ε = t 0`. So `N68` inside `C` does not follow from the axioms on the transcribed model; it
    holds exactly on the observational quotient.
@@ -72,6 +75,46 @@ theorem transcribed_endo_braiding_natural (F : C ⥤ D) [F.Monoidal] (X : C) (f 
   rw [← Category.assoc, Functor.LaxMonoidal.μ_natural_left, Category.assoc,
     ← Category.assoc (F.map (f ▷ X)), ← F.map_comp, endo_braiding_natural, F.map_comp,
     Category.assoc, Category.assoc, Category.assoc, Functor.OplaxMonoidal.δ_natural_right]
+
+/-! ### The snake identity: faithfulness on `End(X ⊗ X)` gives faithfulness on `End(X)` -/
+
+/-- The cup–cap round trip `End(X ⊗ X) → End(X)` built from a self-pairing `(η, ε)`. -/
+def snakeRetract (X : C) (η : 𝟙_ C ⟶ X ⊗ X) (ε : X ⊗ X ⟶ 𝟙_ C) (h : X ⊗ X ⟶ X ⊗ X) : X ⟶ X :=
+  (ρ_ X).inv ≫ X ◁ η ≫ X ◁ h ≫ (α_ X X X).inv ≫ ε ▷ X ≫ (λ_ X).hom
+
+omit [BraidedCategory C] in
+/-- **Snake retraction.** If `(η, ε)` satisfies one zig-zag identity on `X`, the round trip is a
+left inverse of `f ↦ X ◁ f`. Only the monoidal structure of `C` is used. -/
+theorem snakeRetract_whiskerLeft (X : C) (η : 𝟙_ C ⟶ X ⊗ X) (ε : X ⊗ X ⟶ 𝟙_ C)
+    (hsnake : X ◁ η ≫ (α_ X X X).inv ≫ ε ▷ X = (ρ_ X).hom ≫ (λ_ X).inv) (f : X ⟶ X) :
+    snakeRetract X η ε (X ◁ f) = f := by
+  unfold snakeRetract
+  have key : X ◁ η ≫ X ◁ X ◁ f ≫ (α_ X X X).inv ≫ ε ▷ X ≫ (λ_ X).hom =
+      (X ◁ η ≫ (α_ X X X).inv ≫ ε ▷ X) ≫ (λ_ X).hom ≫ f := by
+    rw [associator_inv_naturality_right_assoc, whisker_exchange_assoc, leftUnitor_naturality]
+    simp only [Category.assoc]
+  rw [key, hsnake]
+  simp
+
+omit [BraidedCategory C] in
+/-- `f ↦ X ◁ f` is injective on `End(X)` for a self-paired `X`. -/
+theorem whiskerLeft_injective_of_snake (X : C) (η : 𝟙_ C ⟶ X ⊗ X) (ε : X ⊗ X ⟶ 𝟙_ C)
+    (hsnake : X ◁ η ≫ (α_ X X X).inv ≫ ε ▷ X = (ρ_ X).hom ≫ (λ_ X).inv) {f g : X ⟶ X}
+    (h : X ◁ f = X ◁ g) : f = g := by
+  rw [← snakeRetract_whiskerLeft X η ε hsnake f, ← snakeRetract_whiskerLeft X η ε hsnake g, h]
+
+omit [BraidedCategory C] in
+/-- **Faithfulness descends along the snake.** If a monoidal functor is injective on
+`End(X ⊗ X)` and `X` carries a self-pairing with one zig-zag identity, it is injective on
+`End(X)`. -/
+theorem faithful_on_end_of_faithful_on_end_tensor (F : C ⥤ D) [F.Monoidal] (X : C)
+    (η : 𝟙_ C ⟶ X ⊗ X) (ε : X ⊗ X ⟶ 𝟙_ C)
+    (hsnake : X ◁ η ≫ (α_ X X X).inv ≫ ε ▷ X = (ρ_ X).hom ≫ (λ_ X).inv)
+    (hfaith : ∀ a b : X ⊗ X ⟶ X ⊗ X, F.map a = F.map b → a = b)
+    {f g : X ⟶ X} (hfg : F.map f = F.map g) : f = g := by
+  apply whiskerLeft_injective_of_snake X η ε hsnake
+  apply hfaith
+  rw [Functor.Monoidal.map_whiskerLeft, Functor.Monoidal.map_whiskerLeft, hfg]
 
 end Categorical
 
