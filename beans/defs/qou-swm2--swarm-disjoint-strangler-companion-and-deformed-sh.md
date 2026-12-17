@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-17T10:40:32Z
+updated_at: 2026-12-17T10:53:29Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -150,3 +150,4 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Heartbeat #68 (2026-12-17T09:40:21Z):** `session_92bff8c9` active (`20G` free disk; `191` PRs merged @ `a4470184a9e9` including `#15376`; `Paper PDF` `50017415382` `success` on `a4470184a9e9`; `Site publish` `49999420422` `success`, `50009090257` `in_progress` on `6bb7732ca9de`, `50018843726` `pending` on `a4470184a9e9`; `W5` finishing Bring `#15296`).
 - **Heartbeat #69 (2026-12-17T10:08:11Z):** `session_92bff8c9` active (`22G` free disk; `192` PRs merged @ `3fa8048f39c8` including `#15379` [`W5` `BringRibbonEulerHodgeTypesAndHandlePeriods.lean`, `3,645` lines, `0` sorry, Closes `#15296`]; `W1` executing N-table Wave-3 `N66+N32` `#15378`; `W8` executing `N5+N26` trace-to-mass sign lock; dispatching `W4` on Chapter 0 `chapter-overview.md` conditional FSC formula & `q_0` evaluation).
 - **Heartbeat #70 (2026-12-17T10:40:32Z):** `session_92bff8c9` active (`20G` free disk; `195` PRs merged @ `f9d84e34b66d` including `#15379` [Bring `#15296`], `#15382` [`N66+N32` Reeb domain-wall/GW], `#15383` [`N5+N26` trace-to-mass sign lock], and `#15385` [Chapter 0 `chapter-overview.md` conditional Form-C FSC formula & `q_0` evaluation]; `W5` finalizing `FSC-1+2+3`; `W1` finalizing `FSC-4`).
+- **Heartbeat #71 (2026-12-17T10:53:29Z):** Merged `#15387` (`FSC-4` unconditional Bloch-defect jet cut + Prop. 3.9.3 Haar KMS sunset -> `d9ada4c241d`, `#196`); `W5` finalizing `FSC-1..3` (`#15381`), `W8` running `N43` `D_3` Yukawa probe (`#15386`), dispatched `W1` on Wave-4B (`#15388`), queued Wave-4A (`#15389`) and trap-fixed `CR-1` (`#15390`) + `CR-2` (`#15391`). Disk 19G free.
