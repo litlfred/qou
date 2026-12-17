@@ -77,6 +77,11 @@ describe("L3 person", () => {
     expect(failing('> “We may assume the existence of an ether.”')).toEqual([]);
     expect(failing('Wigner, a "wonderful gift", which we keep.')).toContain("L3:we");
   });
+  it("agentic / lecturer second-person imperatives fail (owner ruling 2026-12-17, #15407)", () => {
+    expect(failing("Notice what has *not* happened yet: nothing has been counted.")).toContain("L3:notice what has not happened");
+    expect(failing("Notice how the off-diagonal terms cancel.")).toContain("L3:notice how");
+    expect(failing("Pause and check the characteristic polynomial.")).toContain("L3:pause and");
+  });
 });
 
 describe("L4 premature q", () => {
