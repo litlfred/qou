@@ -2,6 +2,7 @@
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 -/
+import MathlibExt.QuantumSixJ.SpinHalfHook
 import Mathlib.Algebra.Ring.Basic
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
@@ -154,6 +155,16 @@ theorem defect_coefficient_forms (q qi : R) (hq : q * qi = 1) :
 
 /-- The one-row comparison: on a rank-one cut the trace factorises identically. -/
 theorem scalar_cable_multiplicative (a b : R) : (a * b) * 1 = a * b := mul_one _
+
+/-- **Bridge to `MathlibExt.QuantumSixJ`.** The glued trace is the sum of the two diagonal weights
+against the transition weights `hookF i j * hookF j i` of the cleared spin-½ associator. -/
+theorem glued_trace_eq_hookF (δ a₀ a₁ b₀ b₁ : R) :
+    gluedTrace (MathlibExt.QuantumSixJ.qInt δ 3) a₀ a₁ b₀ b₁ =
+      ∑ i : Fin 2, ∑ j : Fin 2, ![a₀, a₁] i * ![b₀, b₁] j *
+        (MathlibExt.QuantumSixJ.hookF δ i j * MathlibExt.QuantumSixJ.hookF δ j i) := by
+  rw [glued_trace_eq]
+  simp [Fin.sum_univ_two, MathlibExt.QuantumSixJ.hookF]
+  ring
 
 end Cleared
 
