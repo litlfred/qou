@@ -106,7 +106,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0: Object.freeze({
       name: "q_0",
       description:
-        "Substrate parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
+        "Aether parameter, derived from Vol(4_1) and CODATA m_μ/m_e.",
       symbol: "q_0",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -117,7 +117,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
 
     q_inv: Object.freeze({
       name: "q_inv",
-      description: "Reciprocal substrate parameter q_0^{-1}.",
+      description: "Reciprocal aether parameter q_0^{-1}.",
       symbol: "q_0^{-1}",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -438,7 +438,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
 
     H_A: Object.freeze({
       name: "H_A",
-      description: "Planck constant ℏ_q = q - q^{-1} at the substrate.",
+      description: "Planck constant ℏ_q = q - q^{-1} at the aether.",
       symbol: "H_A",
       witnessFile:
         "computations/q-pinning-50-digit.witness.json",
@@ -724,7 +724,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     E_0_full_li2q_MeV: Object.freeze({
       name: "E_0_full_li2q_MeV",
       description:
-        "Substrate symmetric q-dilogarithm tower form, candidate " +
+        "Aether symmetric q-dilogarithm tower form, candidate " +
         "closure for conj:alpha-k-categorical-closure: " +
         "E_0^(full,Li2q) = E_0^(N=0) · (1 + (-Li_2^q(-ℏ_q²))) ≈ 4.227 MeV. " +
         "Bounded analog of the geometric series form. At the substrate " +
@@ -851,7 +851,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     gram_h: Object.freeze({
       name: "gram_h",
       description:
-        "Hecke parameter h = q - q^{-1} = HA at q_0 — substrate Hecke-algebra structure constant.",
+        "Hecke parameter h = q - q^{-1} = HA at q_0 — aether Hecke-algebra structure constant.",
       symbol: "h",
       witnessFile:
         "computations/gram-matrix-dual.witness.json",
@@ -964,7 +964,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0_proton: Object.freeze({
       name: "q_0_proton",
       description:
-        "Proton-ratio substrate pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e; the offset 12 is a FITTED INPUT, owner ruling 2026-12-04, bean qou-694w).",
+        "Proton-ratio aether pin q_0^(p) at 80-dps precision (solving 2(Vol(4_1)/ℏ_q²)F_Bor(q) - 12 = m_p/m_e; the offset 12 is a FITTED INPUT, owner ruling 2026-12-04, bean qou-694w).",
       symbol: "q_0^{(p)}",
       witnessFile: "computations/master-atlas-80dps.witness.json",
       witnessPath: "data.anchors.q0_proton_80dps",
@@ -986,7 +986,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     q_0_muon: Object.freeze({
       name: "q_0_muon",
       description:
-        "Muon-ratio substrate pin q_0^(μ) at 80-dps precision (closed form [1 - sqrt(Vol(4_1)/(m_μ/m_e))]^{-1}).",
+        "Muon-ratio aether pin q_0^(μ) at 80-dps precision (closed form [1 - sqrt(Vol(4_1)/(m_μ/m_e))]^{-1}).",
       symbol: "q_0^{(\\mu)}",
       witnessFile: "computations/master-atlas-80dps.witness.json",
       witnessPath: "data.anchors.q0_muon_80dps",
@@ -3118,7 +3118,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Cabibbo SU(3)_F Ademollo-Gatto dressing & Siegert-Miyazawa exchange magnetic moment (85 dps) ──
     cab_exch_q0_85dps: Object.freeze({
       name: "cab_exch_q0_85dps",
-      description: "Proton-pinned substrate parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/probes/cabibbo-flavor-breaking-and-exchange-moment-probe.witness.json",
       witnessPath: "data.calibration_inputs.q0_proton_85dps",
@@ -3453,7 +3453,7 @@ export const WITNESSED_VALUES: Readonly<Record<string, WitnessedValueEntry>> =
     // ── Wave-4 3x3 Skew-Cayley Electroweak Unitarity, Correlated (Ft, tau_n) & Projective Weinberg RG (85 dps) ──
     ew_tri_q0_85dps: Object.freeze({
       name: "ew_tri_q0_85dps",
-      description: "Proton-pinned substrate parameter q_0 at 85 dps.",
+      description: "Proton-pinned aether parameter q_0 at 85 dps.",
       symbol: "q_0",
       witnessFile: "computations/standard_model/electroweak-unitarity-triangle.witness.json",
       witnessPath: "data.calibration_and_electroweak_scales.q0_proton_85dps",
