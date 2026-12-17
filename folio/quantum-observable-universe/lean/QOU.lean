@@ -1396,6 +1396,7 @@ import QOU.EightfoldWay.ColourWeightObstructionsThreeGenAndSu3Fibre
 import QOU.EightfoldWay.CommutativeImageDegeneration
 import QOU.EightfoldWay.ConnectedSumAnnihilator
 import QOU.EightfoldWay.ContactDistributionRank
+import QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine
 import QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin
 import QOU.EightfoldWay.CoulombAsymmetryQIntegersZeqNRhoAndCurvatureRank
 import QOU.EightfoldWay.CrossingEnergySecondOrderDiscriminator

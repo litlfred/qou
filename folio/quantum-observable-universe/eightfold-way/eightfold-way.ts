@@ -119,6 +119,9 @@ export default chapter({
         "nonet-annular-singlet-and-borromean-discharge",
         "nonet-annular-singlet-and-borromean-discharge-proof",
         "nonet-annular-singlet-and-borromean-discharge-comparison",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison",
       ],
     }),
 
