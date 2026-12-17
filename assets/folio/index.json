@@ -27851,13 +27851,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 65866,
-          "size": "64.3 KB"
+          "bytes": 70930,
+          "size": "69.3 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
-          "bytes": 24192,
-          "size": "23.6 KB"
+          "bytes": 26297,
+          "size": "25.7 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.jsonld",
@@ -44898,6 +44898,11 @@
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringResolventWeyl.lean",
           "bytes": 11957,
           "size": "11.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringRibbonEulerHodgeTypesAndHandlePeriods.lean",
+          "bytes": 241731,
+          "size": "236.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BringsSurface/BringSU2HiddenU1Counts.lean",
@@ -62243,6 +62248,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/RealStructureCannotPickSignL.lean",
           "bytes": 1373,
           "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/ReebDomainWallGinspargWilsonChiralN66N32.lean",
+          "bytes": 31319,
+          "size": "30.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/ReebRootNeutralSectorGauge.lean",

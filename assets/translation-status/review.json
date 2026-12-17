@@ -989,21 +989,21 @@
        "entries": 990,
        "translated": 990,
        "fuzzy": 0,
-       "hash": "da5b522b6aa02e03"
+       "hash": "cf09c822d5e778fa"
       },
       "es": {
        "state": "machine",
        "entries": 990,
        "translated": 990,
        "fuzzy": 0,
-       "hash": "bae3de9807626c9d"
+       "hash": "b860537bb4a01440"
       },
       "fr": {
        "state": "machine",
        "entries": 990,
        "translated": 990,
        "fuzzy": 0,
-       "hash": "96890d23acb17c7a"
+       "hash": "a1ab43ce83836dd5"
       },
       "qa": {
        "state": "none",
@@ -1016,14 +1016,14 @@
        "entries": 990,
        "translated": 990,
        "fuzzy": 0,
-       "hash": "8373e9de252da00d"
+       "hash": "3a344f328c9b2cf2"
       },
       "zh": {
        "state": "machine",
        "entries": 990,
        "translated": 990,
        "fuzzy": 0,
-       "hash": "637aa2a5aba9bc70"
+       "hash": "3af5a3d6f917798a"
       }
      },
      "strings": "qou/introduction.json"

@@ -6,7 +6,7 @@
   "milestone": "qou-nt00",
   "title": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a =…",
   "decides": "Can named choice N47 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring N49) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring N48), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice N43), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (the few-cell interpolation rule across it stays the separate choice N44).",
+  "statement": "N47: The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring N49) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring N48), the regular $K_4$ simplex and Yukawa screening products $r_{\\mathrm{in}}/R_{\\mathrm{circ}} = a/d = \\tfrac13$, $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice N43), and the five-class dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (simplicial dihedral closure and geometric ratios; the few-cell interpolation rule across it stays the separate choice N44).",
   "topics": [
     "named-choices",
     "nuclear-length-and-conventions"
@@ -30,6 +30,11 @@
       "kind": "file",
       "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L16",
       "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L16"
+    },
+    {
+      "kind": "issue",
+      "ref": "#15375",
+      "url": "https://github.com/litlfred/qou/issues/15375"
     }
   ],
   "history": [
@@ -39,6 +44,13 @@
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from the N-table register, row 12"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "clean",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Triage",
+      "note": "Cross-linked thm:fcc-simplicial-dihedral-closure-and-geometric-ratios under N47 (issue #15375; active count 16 preserved)."
     }
   ],
   "extensions": {
@@ -47,7 +59,7 @@
     "groupCell": "",
     "group": "Nuclear length and conventions",
     "idCell": ":defterm[N47]{#named-choice-n47}",
-    "statementCell": "The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring :refterm[N49]{#named-choice-n49}) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring :refterm[N48]{#named-choice-n48}), the Yukawa screening products $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice :refterm[N43]{#named-choice-n43}), and the four-cell dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges (the few-cell interpolation rule across it stays the separate choice :refterm[N44]{#named-choice-n44}).",
+    "statementCell": "The nuclear length is the pion Compton length: the nearest-neighbour spacing of the close-packed nuclear lattice is $d = \\tfrac32\\bar\\lambda_\\pi$ and the strand-pair range is $a = \\bar\\lambda_\\pi/2$, with $\\bar\\lambda_\\pi = \\hbar c/m_\\pi$ set by $\\mathrm{Cal}_\\pi$. Every other nuclear length is a fixed multiple of it, and the strong part reads only $a/d = \\tfrac13$, so it carries no independent length, while no word of the mass tower has a nuclear Compton length. Fixing $d$ and $a$ also determines the touching-ball contact complex (retiring :refterm[N49]{#named-choice-n49}) on the unique four-chromatic close-packed FCC lattice $D_3 \\cong Q(A_3)$ (retiring :refterm[N48]{#named-choice-n48}), the regular $K_4$ simplex and Yukawa screening products $r_{\\mathrm{in}}/R_{\\mathrm{circ}} = a/d = \\tfrac13$, $\\mu\\bar\\lambda_\\pi = 2$ and $\\mu d = 3$ together with the pion-Compton scale of the framing Thomas–Dirac spin-orbit carrier (its radial normalisation stays the separate choice :refterm[N43]{#named-choice-n43}), and the five-class dihedral edge-link complex across which multiplicative half-twist ribbon gluing interpolates from open few-body edges to closed bulk edges ([simplicial dihedral closure and geometric ratios](#thm:fcc-simplicial-dihedral-closure-and-geometric-ratios); the few-cell interpolation rule across it stays the separate choice :refterm[N44]{#named-choice-n44}).",
     "restsOnCell": ":refterm[N46]{#named-choice-n46}",
     "ids": [
       "N47"
