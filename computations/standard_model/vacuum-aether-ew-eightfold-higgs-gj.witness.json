@@ -1,0 +1,156 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T12:20:59.065884+00:00",
+  "commitSha": "c2cf25ba30df4205c27b225280e5a43990a656db",
+  "assertions": [
+    {
+      "name": "f1_sp8_symplectic_poincare_tree_and_viete_v_weak_fixed_point",
+      "computed": "6.15359540060742548121364846957584448349630667651107455099356e-92",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.twoNvTree_aether_galois_and_balanced_specialization"
+    },
+    {
+      "name": "eightfold_exclusions_and_f18_h3_regular_rep_idempotent_orthogonality",
+      "computed": "5.99254573400601385875948724973910600949122987365655464491156e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.h3_central_idempotents_yukawa_orthogonality"
+    },
+    {
+      "name": "f4_stratum_v1_higgs_plancherel_cw_bridge_and_f11_georgi_jarlskog_rank3",
+      "computed": "1.29843367649666437979713011087486732993736975411869927914038e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.stratum_v1_higgs_plancherel_coleman_weinberg_identities"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 13,
+  "computation": "vacuum-aether-ew-eightfold-higgs-gj",
+  "scriptFile": "vacuum_aether_ew_eightfold_higgs_gj_probe.py",
+  "scriptHash": "500458f7603c",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/vacuum_aether_ew_eightfold_higgs_gj_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/vacuum_aether_ew_eightfold_higgs_gj_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of Unified Stratum V1/V2 (k, delta) & k_q derivations (VacuumAetherElectroweakEightfoldHiggsAndGeorgiJarlskog.lean): (1) F1 Sp_8(Sigma_4) / W(C_4) symplectic invariant-degree tree factor N_v^tree(q_0) = (1/2) q_0 u_2 u_4 u_6 u_8 = 262.10016382... (192 = |W(D_4)| at delta = 2) and Viète closed-form v_weak(q_0) = 246.21964356... GeV (-29.37 ppb vs CODATA 2022); (2) Eightfold 5 (+) 5* odd-wedge & T(3,4) doublet exclusions plus 6x6 regular-representation H_3(q_0) central-idempotent orthogonality E3 @ E21 == 0 (ranks 1, 1, 4, F18); and (3) Stratum-V1 Higgs Plancherel-to-CW identity (delta_0^2 - 4)/12 = 2 lambda_CW(M_R) (F4) and Georgi-Jarlskog rank(W) = 3 tracelessness factor -3 (F11).",
+  "auditOnly": "docs/audits/2026-12-17-vacuum-aether-f1-f4-f11-f18-eightfold.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches; q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "option1_f1_sp8_electroweak_vev_tree": {
+      "sp8_weyl_c4_order_at_delta_eq_2": 384,
+      "weyl_d4_even_subgroup_order_at_delta_eq_2": 192,
+      "sp8_poincare_u2_u4_u6_u8_at_delta0": "472.2616596276679860749382429200519525287599851545174662879103304928784548750987288619",
+      "nv_tree_half_q0_sp8_poincare": "262.1001638206669531779374082812828721072645236803336190114713014168223738333388874288",
+      "galois_deck_two_nv_tree_at_delta0": "425.4691639698491245715953180210936445581132709409793987505137297298299165181598996984",
+      "nv_fixed_point_full": "262.4181688192310888391643120778312621581997499942663449280810745200401511536307434463",
+      "v_weak_q0_GeV": "246.2196435617122635841685566247716251747384371388162340698085217280305528841457478503",
+      "codata_2022_fermi_coupling_constant": {
+        "quantity": "Fermi coupling constant",
+        "value_str": "1.1663787e-5",
+        "uncertainty_str": "0.0000006e-5",
+        "derived_v_ew_GeV": "246.21965079413737805",
+        "derived_v_ew_unc_GeV": "6.33292559596992e-5"
+      },
+      "v_weak_vs_codata_ppb": "-29.3738744699561",
+      "v_weak_vs_codata_sigma": "-0.114203538394102"
+    },
+    "option2_eightfold_exclusions_and_f18_h3_idempotents": {
+      "even_exterior_degree_pairs_summing_to_5": [],
+      "vectorlike_5_plus_5bar_wedge14_unimodular": true,
+      "bring_subsaturating_torus_pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "rank2_doublet_three_generation_pairs": [
+        [
+          2,
+          3
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          2,
+          7
+        ]
+      ],
+      "excluded_three_strand_pair": [
+        3,
+        4
+      ],
+      "h3_regular_rep_ranks_E3_E111_E21": [
+        1,
+        1,
+        4
+      ],
+      "h3_d23_normalizer_2q_mul_3q_at_q0": "6.120579277915063461513060767188193059253568827070515934198832291663226199659782904086",
+      "h3_E3_mul_E21_max_abs_residual": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95",
+      "h3_completeness_sum_idempotents_minus_I6_residual": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97"
+    },
+    "option3_f4_higgs_v1_bridge_and_f11_georgi_jarlskog": {
+      "delta0_eq_q0_plus_qi0": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "u3_delta0_eq_delta0_sq_minus_1": "3.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+      "arm_a_plancherel_ratio_u3_over_6": "0.5072843680887536649003365559462313849613689934522510181726584661425483800614896503940",
+      "h3_single_sheet_mean_u3_plus_3_over_12": "0.5036421840443768324501682779731156924806844967261255090863292330712741900307448251970",
+      "stratum_v1_shift_delta0_sq_minus_4_over_12": "0.003642184044376832450168277973115692480684496726125509086329233071274190030744825196995",
+      "arm_b_lambda_cw_mr_eq_delta0_sq_minus_4_over_24": "0.001821092022188416225084138986557846240342248363062754543164616535637095015372412598498",
+      "two_mul_lambda_cw_mr": "0.003642184044376832450168277973115692480684496726125509086329233071274190030744825196995",
+      "lambda_plancherel_u3_sq_over_72": "0.1286687150536030588105896192871012466805647536518980108726275363790985567476270016914",
+      "georgi_jarlskog_colour_rank_W": 3,
+      "georgi_jarlskog_lepton_to_down_quark_ratio_qL_over_qW": -3
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}
