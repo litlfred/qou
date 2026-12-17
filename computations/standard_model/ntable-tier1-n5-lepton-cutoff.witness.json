@@ -1,0 +1,247 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T03:38:07.183774+00:00",
+  "commitSha": "9120c480d79f017fb89a6978a6cdf2f05d95f994",
+  "assertions": [
+    {
+      "name": "neutrino_b2_length_le_two_uniqueness_and_genus_zero",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.neutrino_b2_length_le_two_uniqueness_and_genus_zero"
+    },
+    {
+      "name": "stabilised_charged_lepton_b3_seifert_invariants",
+      "computed": "[0, 1, 2]",
+      "expected": "[0, 1, 2]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.stabilised_charged_lepton_b3_seifert_invariants"
+    },
+    {
+      "name": "unbounded_bring_subsaturation_and_minus_one_genus_shift",
+      "computed": "[1, 2, 3, 4]|[1, 2, 3]",
+      "expected": "[1, 2, 3, 4]|[1, 2, 3]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.unbounded_bring_subsaturation_and_fermion_boson_genus_shift"
+    },
+    {
+      "name": "adams_cabling_semigroup_and_g4_v9_compositeness",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.adamsChebyshevV_odd_window_3_5_7_9"
+    },
+    {
+      "name": "n5_charged_lepton_cutoff_at_g_eq_3_iff",
+      "computed": "[1, 2, 3]",
+      "expected": "[1, 2, 3]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.n5_charged_lepton_cutoff_at_g_eq_3_iff"
+    },
+    {
+      "name": "photon_connector_s3_order_three_and_generation_steps",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.photon_connector_s3_order_three_and_generation_steps"
+    },
+    {
+      "name": "n5_lepton_reading_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "LeptonLadderSeifertRibbonGenusCutoffN5.n5_lepton_reading_premise_satisfiable_and_g4_refutable"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 24,
+  "computation": "ntable-tier1-n5-lepton-cutoff",
+  "scriptFile": "ntable_tier1_n5_lepton_cutoff_probe.py",
+  "scriptHash": "368953995289",
+  "scriptCommitSha": "unknown",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier1_n5_lepton_cutoff_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier1_n5_lepton_cutoff_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for N-Table Tier 1C (N5 lepton ladder cutoff): canonical braid-projection Seifert ribbon surface invariant on B_2 and B_3 (neutrino g = 0 length-<=2 uniqueness, Markov-stabilised charged-lepton ladder beta_g = sigma_0^{2g} sigma_1^{+-1} with g_rib = g - 1 explaining the -1 genus shift vs N12's boson triple {1, 2, 3}), intersection of Bring genus-4 sub-saturation with 3-strand crossing-length L(g) = 2g + 1 Chebyshev-Adams cabling indecomposability (V_9 = V_3 o V_3 composite at g = 4) uniquely selecting g in {1, 2, 3}, and B_3 / P_3 = S_3 order-3 photon connector orbit.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "ntable-tier1-n5-lepton-cutoff",
+    "target": "N-Table Tier 1C — N5 Charged-Lepton Ladder g in {1, 2, 3} Cutoff via Bring Sub-Saturation & 3-Strand Adams Cabling Primitivity",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/LeptonLadderSeifertRibbonGenusCutoffN5.lean",
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local solar/galactic ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "section_1_seifert_ribbon_and_genus_shift": {
+      "all_exact": true,
+      "neutrino_g0_b2_length_le_2_unique": true,
+      "electron_symmetric_word_invariants_verified": true,
+      "bring_genus_4_sub_saturating_rungs": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "lepton_rungs_1_2_3_ribbon_genera": [
+        0,
+        1,
+        2
+      ],
+      "boson_n12_positive_ribbon_genera": [
+        1,
+        2,
+        3
+      ],
+      "exact_minus_one_fermion_vs_boson_genus_shift": true,
+      "bring_neg_euler_capacity_sum": 6,
+      "stabilised_ladder_seifert_table_g1_to_g5": {
+        "g_1": {
+          "word_length_L": 3,
+          "boundary_components_c": 2,
+          "euler_char_chi_rib": 0,
+          "first_betti_b1": 1,
+          "ribbon_genus_g_rib": 0,
+          "sub_saturates_bring_genus_4": true
+        },
+        "g_2": {
+          "word_length_L": 5,
+          "boundary_components_c": 2,
+          "euler_char_chi_rib": -2,
+          "first_betti_b1": 3,
+          "ribbon_genus_g_rib": 1,
+          "sub_saturates_bring_genus_4": true
+        },
+        "g_3": {
+          "word_length_L": 7,
+          "boundary_components_c": 2,
+          "euler_char_chi_rib": -4,
+          "first_betti_b1": 5,
+          "ribbon_genus_g_rib": 2,
+          "sub_saturates_bring_genus_4": true
+        },
+        "g_4": {
+          "word_length_L": 9,
+          "boundary_components_c": 2,
+          "euler_char_chi_rib": -6,
+          "first_betti_b1": 7,
+          "ribbon_genus_g_rib": 3,
+          "sub_saturates_bring_genus_4": true
+        },
+        "g_5": {
+          "word_length_L": 11,
+          "boundary_components_c": 2,
+          "euler_char_chi_rib": -8,
+          "first_betti_b1": 9,
+          "ribbon_genus_g_rib": 4,
+          "sub_saturates_bring_genus_4": false
+        }
+      }
+    },
+    "section_2_adams_cabling_and_s3_connector": {
+      "all_exact": true,
+      "laurent_and_cabling_semigroup_verified": true,
+      "v9_eq_v3_comp_v3_composite_at_g4": true,
+      "strict_monotonicity_V_k_at_3_verified": true,
+      "surviving_charged_lepton_rungs_g_1_to_50": [
+        1,
+        2,
+        3
+      ],
+      "s3_photon_connector_order_three_orbit_verified": true,
+      "artin_b3_generation_connector_identities_verified": true,
+      "zero_fit_cal_eq_three_lepton_masses_at_q0_85dps": {
+        "g1_electron_mev": "0.5109989506900000000000000000000000000000000000000000000000000000000000000000000000000",
+        "g2_muon_q0_mev": "105.6583978113418139261706788652251516295752535419977054482899417518861032579397928303",
+        "g3_tau_q0_mev": "1776.969369663524569283273192578824567311985843453966453446270852314052194665676638764",
+        "koide_quotient_exact_2_3_residual": "0.0"
+      },
+      "cosmic_patch_adams_cabling_table_85dps": {
+        "near_horizon_998_997": {
+          "x_q_plus_qinv": "2.000001005019065211667065324229200627935911944249582414578404552334357782767139092629",
+          "V3_L_g1": "2.000009045177647285947354411763224013137078638858668324987285345852889218559491675043",
+          "V5_L_g2": "2.000025125527133493278241291970944156955554908392490355620235412172789191494067283906",
+          "V7_L_g3": "2.000049246132168081137517186666624792566844190870943529365300978218800570953698276603",
+          "V9_L_g4_composite": "2.000081407089717745585325814888040017865679465951752646913166112688112449502286083401",
+          "V8_bosonic_higgs_slot_bar_even": "2.000064321559555504865641140839231107721016713800625237912582694814015735993597616754",
+          "cabling_residual_V9_minus_V3_of_V3": "0.0"
+        },
+        "void_patch_104_103": {
+          "x_q_plus_qinv": "2.000093353248693054518297236743838685586258401792382374906646751306945481702763256161",
+          "V3_L_g1": "2.000840231528025297551218919767460096748534632750292694438837298417696869617246466300",
+          "V5_L_g2": "2.002334266987253715910385214407867710928867518537099522898219926037362724945922680079",
+          "V7_L_g3": "2.004576017531653699574794358008611582286956624518335199741195809313673997824030169700",
+          "V9_L_g4_composite": "2.007566320279546037940807409800987215077310225529643190710234261186437666132666614138",
+          "V8_bosonic_higgs_slot_bar_even": "2.005977536645674286500215922369961368371809871538573839837373111561129341624463754888",
+          "cabling_residual_V9_minus_V3_of_V3": "2.247204650252255197034807718652164753559211202621207991841834617852983972803519831754e-95"
+        },
+        "void_patch_46_43": {
+          "x_q_plus_qinv": "2.004550050556117290192113245702730030333670374115267947421638018200202224469160768453",
+          "V3_L_g1": "2.041074766964949900242532764651025261990197794368054498549704267846072780458701429072",
+          "V5_L_g2": "2.114789713177192393486951266920199745779646195399983977073028841244955152585028940750",
+          "V7_L_g3": "2.227038042238460944994941267211468152426513360987594567069667849428366127990662930910",
+          "V9_L_g4_composite": "2.379865020309703119988099352023526510704705718190415501464349009686494544515117181979",
+          "V8_bosonic_higgs_slot_bar_even": "2.298223015818478819807428586342199103070252544417176271263628082554651805855342512810",
+          "cabling_residual_V9_minus_V3_of_V3": "5.243477517255262126414551343521717758304826139449485314297614108323629269874879607425e-95"
+        },
+        "local_ambient_patch_q0": {
+          "x_q_plus_qinv": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+          "V3_L_g1": "2.098785544500818862008076811004467427475087330102250100670967439853982143198350624271",
+          "V5_L_g2": "2.278404180967510923102686389553592477251575173821846403075419478197416370286851279307",
+          "V7_L_g3": "2.557603225688938984955391381190327229419755745646290005159413388262620914865811680860",
+          "V9_L_g4_composite": "2.948585410335778715228761212540672499344453815864728039394452156663181278643792286473",
+          "V8_bosonic_higgs_slot_bar_even": "2.738175551012317658774587605725564089817403773012986363222824762694695000113735443239",
+          "cabling_residual_V9_minus_V3_of_V3": "5.243477517255262126414551343521717758304826139449485314297614108323629269874879607425e-95"
+        },
+        "cusp_patch_49_37": {
+          "x_q_plus_qinv": "2.079426365140650854936569222283507997793712079426365140650854936569222283507997793712",
+          "V3_L_g1": "2.753189636138204082888510569887720517547397135074588506175913471640499010873184944017",
+          "V5_L_g2": "4.319024916040756008782006304279304520415282259657346559798576842419216489446005303463",
+          "V7_L_g3": "7.284284769823192450622274728711093349538226550696893789864011502802637761226410630188",
+          "V9_L_g4_composite": "12.60975492759577170078581529859688660751297936014029837655682201819438934552646453133",
+          "V8_bosonic_higgs_slot_bar_even": "9.567080629024027057427816238596649247250354460569716020615642221105466881841634659904",
+          "cabling_residual_V9_minus_V3_of_V3": "4.494409300504510394069615437304329507118422405242415983683669235705967945607039663507e-95"
+        }
+      },
+      "selected": "none"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}
