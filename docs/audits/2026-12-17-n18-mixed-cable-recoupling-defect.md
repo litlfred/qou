@@ -1,0 +1,42 @@
+# N18 and the spin-½ 6j associator: weights forced, extensivity not
+
+Date 2026-12-17. Owner lead (relayed by the coordinator): does N18's residual, extensivity through a
+mixed-shape `(2,1)` cable "without imposed channel conditioning", reduce to the U_q(sl₂) 6j identity?
+Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/N18MixedCableRecouplingDefect.lean`.
+
+## Answer
+
+Half. Scope (a) statements only.
+
+1. **The weights are forced.** The squared 6j entries 1/[2]² and [3]/[2]² are the Temperley–Lieb
+   relations: with e₁² = δe₁ and e₁e₂e₁ = e₁, e₁(δ − e₂)e₁ = (δ² − 1)e₁ (`tl_recoupling_weights`).
+   The channel weight τ(e) = [3]/[2]² that Wave-4A (`BornGnsTotalityChannelFusionAndGaloisCptN20N18N32`)
+   takes as the trace of an imposed central idempotent is therefore derived, not imposed. This is a
+   derivation of the number from relations the corpus already has, not a new identification.
+2. **Extensivity is not forced; the defect is exact.** On the rank-two multiplicity space of the hook,
+   a piece on strands (12) is diagonal in one path basis and a piece on (23) in the other, related by
+   the cleared matrix F = [[−1, [3]], [1, 1]], F² = [2]². Then (`mixed_cable_defect`)
+
+       2·Tr(A F B F) − [2]²·Tr A·Tr B = −([2]² − 2)(a₀ − a₁)(b₀ − b₁).
+
+   Over a domain with [2]² ≠ 2 the trace factorises across the cable iff one piece is scalar on the
+   hook (`mixed_cable_multiplicative_iff`). [2]² − 2 = q² + q⁻², which is positive for real q.
+3. **Consequence for N18.** The mixed-cable clause cannot be proved as an identity of the unconditioned
+   Markov trace: it fails for every pair of pieces that both resolve the hook. What N18 chooses is thus
+   precisely the conditioning (or equivalently, defining the cost as additive there). The recoupling
+   lead reproduces and explains the Wave-4A defect τ(e)(1 − τ(e)); it does not remove the choice.
+   N18 stays active. The table row could be sharpened with the exact obstruction (owner's call).
+
+Not covered: slot levels (the second clause of N18); cables of other mixed shapes (the same argument
+gives Tr(A₀B₀) for the traceless parts on any multiplicity space, not formalised); the Graham–Lehrer
+bridge filtration (filtration worker's F-C).
+
+## Literature and corpus
+
+- Kirillov–Reshetikhin 1989 (q-6j as q-Racah); Kauffman–Lins 1994 ch. 7 (recoupling in TL); the
+  2 × 2 spin-½ matrix is the standard example in both.
+- Corpus already has 6j content: `QOU/MassTheory/MTower/FaceWeightQ6j.lean`,
+  `QOU/MassTheory/RacahSchultenGordon*.lean`, `mass-endomorphism/q-tetrahedron-algebra-leonard-hinge-bridge.md`,
+  `mass-endomorphism/channel-rotation-askey-lit.md` (not audited here for overlap with AW(3)).
+- The generic 6j infrastructure is being added by a sibling under `MathlibExt/QuantumSixJ/`; this
+  module is self-contained and should get a bridge lemma to it.
