@@ -17,7 +17,7 @@ export default proof({
     {
       kind: "status",
       date: "2026-12-17",
-      body: "Five-class half-twist identities machine-checked in `QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean`; layer polynomials and simplex projections verified symbolically and at 95/85 decimal places in `computations/nuclear/ntable_tier2_n44_fcc_cluster_n47_f4_probe.py`.",
+      body: "Five-class half-twist identities machine-checked in `QOU/Nuclear/HalfTwistDihedralFramingAndPionSphereLadder.lean` and closed-layer dihedral polynomials, $2 D_3$ Hafstad--Teller polyhedra, $K_4$ simplex ratios, and $|S_3| = 6$ Weyl-chamber Higgs fold machine-checked in `QOU/Nuclear/FccAlphaClusterSimplicialAndDimensionlessRatiosN44N47F4.lean`.",
     },
   ],
 });
