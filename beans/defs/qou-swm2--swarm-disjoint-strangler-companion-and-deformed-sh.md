@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-17T11:45:28Z
+updated_at: 2026-12-17T12:11:29Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -153,3 +153,4 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Heartbeat #71 (2026-12-17T10:53:29Z):** Merged `#15387` (`FSC-4` unconditional Bloch-defect jet cut + Prop. 3.9.3 Haar KMS sunset -> `d9ada4c241d`, `#196`); `W5` finalizing `FSC-1..3` (`#15381`), `W8` running `N43` `D_3` Yukawa probe (`#15386`), dispatched `W1` on Wave-4B (`#15388`), queued Wave-4A (`#15389`) and trap-fixed `CR-1` (`#15390`) + `CR-2` (`#15391`). Disk 19G free.
 - **Heartbeat #72 (2026-12-17T11:20:32Z):** Standing `+12h` merge+repin grant extended to `22:55:54Z 2026-12-17` (`#15392` -> `b76039f2d91`, `#197`); merged `#15393` (`FSC-1..3` -> `f60729ed749`, `#198`) and `#15394` (`N43` `D_3` Yukawa Dirac spin-orbit -> `a64193341ce`, `#199`); `W1` (`#15388`, Wave-4B) and `W5` (`#15389`, Wave-4A) running final `strangler-ratchet-diff.py`; `W8` building `CR-1` (`#15390`); `CR-2` (`#15391`) and unified wiring queued next. Disk 19G free.
 - **Heartbeat #73 (2026-12-17T11:45:28Z):** Merged `#15397` (Wave-4B `N64+N66+N12` -> `64f0543f2b2`, `#200`), `#15398` (`CR-1` `CR-D+CR-A` -> `ccd9e1f83c1`, `#201`), and `#15399` (Born epigraph cleanup + 5-locale `.po` -> `e3956798bfd`, `#202`); triggered `Paper PDF` on `e3956798bfd`; `W5` finalizing Wave-4A (`#15389`), `W1` building `CR-2` (`#15391`), `W8` building Wave-4C `N43` (`#15395`). Disk 21G free.
+- **Heartbeat #74 (2026-12-17T12:11:29Z):** `Paper PDF` `50045228596` & `50045573951` on `e3956798bfd` `✓ success`; merged `#15400` (`CR-2` -> `d5d11e43880`, `#203`), `#15402` (Wave-4A `N20+N18+N32` -> `5864249c92b`, `#204`), and `#15403` (Wave-4C `N43` `ReebBondSpinOrbitD3ProfileN43` -> `c2cf25ba30d`, `#205`); created Epic `qou-dq3c` (`#15401`) under `qou-ifwe`; active: `W1` (`qou-ae2x` `#15401`), `W5` (Options 1-3 `#15404`), `W8` (Option 4 `qou-64k5+qou-vspd` `#15405`). Disk 20G free.
