@@ -1,16 +1,16 @@
-The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale $m_e$ (CAL-1), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ (CAL-2), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (CAL-3). Their numerical proxies are $m_e$, the ratio $m_\mu/m_e$ (which pins $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the CAL-2 proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
+The QOU framework requires three calibration inputs from experiment, denoted $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$: the leptonic mass scale $m_e$ ($\mathrm{Cal}_e$), the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$ ($\mathrm{Cal}_q$), and the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ ($\mathrm{Cal}_\pi$). Their numerical proxies are $m_e$, the dimensionless ratio $m_{\mathfrak{p}}/m_e$ in active evaluations (or $m_\mu/m_e$ in the on-hold ideal formulation, pinning $q_0$), and $m_\pi$. These inputs match the three real degrees of freedom of the sign-twisted first cohomology $H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})$. All other masses, binding energies, Q-values, and coupling constants are predictions. $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ serves as the $\mathrm{Cal}_q$ proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale $\mathfrak{E}_0$ ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)).
 
 **The three inputs**
 
-| Input (proxy) | CAL | Canonical observable | What it fixes | Rel. precision |
+| Input (proxy) | Calibration | Canonical observable | What it fixes | Rel. precision |
 |-------|:--:|-------|--------------|:-:|
-| $m_e = 0.51099895000 \pm 0.00000000015$ MeV | CAL-1 | $m_e$ (leptonic mass scale) | the MeV unit + cohomological period | $2.9 \times 10^{-10}$ |
-| $m_\mu / m_e = 206.7682830 \pm 0.0000045$ | CAL-2 | $P_{\mathrm{skew}}^{\beta}$ ($n$ $\beta$-sector bar-skew channel) | aether $q_0$ ($W$-plane modulus) | $2.2 \times 10^{-8}$ |
-| $m_\pi = 139.57039 \pm 0.00018$ MeV | CAL-3 | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | orthogonal meson scale ($\mathrm{Vol}(\mathrm{Hopf})=0$) | $1.3 \times 10^{-6}$ |
+| $m_e = 0.51099895000 \pm 0.00000000015$ MeV | $\mathrm{Cal}_e$ | $m_e$ (leptonic mass scale) | the MeV unit + cohomological period | $2.9 \times 10^{-10}$ |
+| $m_\mu / m_e = 206.7682830 \pm 0.0000045$ | $\mathrm{Cal}_q$ | $P_{\mathrm{skew}}^{\beta}$ ($n$ $\beta$-sector bar-skew channel) | aether $q_0$ ($W$-plane modulus) | $2.2 \times 10^{-8}$ |
+| $m_\pi = 139.57039 \pm 0.00018$ MeV | $\mathrm{Cal}_\pi$ | $P_{\mathrm{avg}}^{\pi}$ (pion-sector bar-even channel) | orthogonal meson scale ($\mathrm{Vol}(\mathrm{Hopf})=0$) | $1.3 \times 10^{-6}$ |
 
-> **CAL-2 cross-check (not a separate input).** The free-neutron
+> **$\mathrm{Cal}_q$ cross-check (not a separate input).** The free-neutron
 > $\beta$-decay Q-value $\mathfrak{Q}_\beta(n) = \hbar/P_{\mathrm{skew}}^{\beta}
-> = 0.78233355931 \pm 0.00000038$ MeV is the **proxy for CAL-2**. The
+> = 0.78233355931 \pm 0.00000038$ MeV is the **proxy for $\mathrm{Cal}_q$**. The
 > candidate hadronic energy scale $\mathfrak{E}_0$ (backup to the Convention U-1
 > class unit $m_e/f$; see [energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md))
 > is built from $(m_e, q_0)$ with no fourth calibration input; $\mathfrak{Q}_\beta$ computed from $q_0$ is scored at
@@ -33,7 +33,7 @@ $$
 \frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}
 $$
 
-This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under CAL-2. It comes from an earlier assignment of the muon to the knot $4_1$. Under the current lepton words the muon is $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
+This relation is a **calibration**, not a derivation: it is the equation solved for $q_0$ under $\mathrm{Cal}_q$. It comes from an earlier assignment of the muon to the knot $4_1$. Under the current lepton words the muon is $T(2,4)$ and $4_1$ is the neutral word, and no result in this paper derives the relation.
 
 Here
 $\mathrm{Vol}(4_1) \approx 2.0299$ is the topological constant
@@ -65,8 +65,8 @@ where $\mathrm{Li}_2(q^{-2}) = \sum_{n=1}^{\infty} q^{-2n}/n^2$
 converges in $\sim 20$ terms.  The conversion factor is then
 $m_e(\text{MeV}) / m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV.
 
-**CAL-2 realization — the hadronic energy scale $\mathfrak{E}_0$ and
-the $\mathfrak{Q}_\beta$ cross-check.** (CAL-3 proper is the meson scale
+**$\mathrm{Cal}_q$ realization — the hadronic energy scale $\mathfrak{E}_0$ and
+the $\mathfrak{Q}_\beta$ cross-check.** ($\mathrm{Cal}_\pi$ proper is the meson scale
 $m_\pi$; see below.) Under Convention U-1 ([energy scale $E_0$ and the Planck time](../nuclear-interactions/energy-scale-planck.md)), the leptonic inputs ($m_e$, $q_0$) define a
 candidate backup hadronic scale in two forms — the order-zero value
 $\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186$ MeV and the tower-summed
@@ -132,7 +132,7 @@ all but three real parameters:
    scale, analogous to the speed of light $c$ and Planck's
    constant $\hbar$ in the Standard Model.
 
-3. **The orthogonal meson scale (CAL-3 = $P_{\mathrm{avg}}^{\pi}$, proxy
+3. **The orthogonal meson scale ($\mathrm{Cal}_\pi = P_{\mathrm{avg}}^{\pi}$, proxy
    $m_\pi$).**  The brane tower converts the single-level Hecke
    algebra to full particle masses, but the meson sector carries an
    orthogonal class ($\mathrm{Vol}(\mathrm{Hopf})=0$) genuinely
@@ -140,10 +140,10 @@ all but three real parameters:
    it (SDP-validated). The hadronic $\beta$-decay scale $\mathfrak{E}_0$
    (backup to the Convention U-1 class unit $m_e/f$) is built from
    $(m_e, q_0)$ with zero new empirical inputs and cross-checked by
-   $\mathfrak{Q}_\beta$ (the CAL-2 proxy), so it is not a fourth
+   $\mathfrak{Q}_\beta$ (the $\mathrm{Cal}_q$ proxy), so it is not a fourth
    independent input. The three inputs correspond to the three
-   physical sectors: shape ($q$, via $P_{\mathrm{skew}}^{\beta}$/CAL-2),
-   leptonic size ($m_e$/CAL-1), meson scale ($m_\pi$/CAL-3).
+   physical sectors: shape ($q$, via $P_{\mathrm{skew}}^{\beta}$ / $\mathrm{Cal}_q$),
+   leptonic size ($m_e$ / $\mathrm{Cal}_e$), meson scale ($m_\pi$ / $\mathrm{Cal}_\pi$).
 
 No further parameters exist because:
 - The knot-particle dictionary is **determined by $\chi = -6$**:

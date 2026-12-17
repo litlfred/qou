@@ -7,4 +7,4 @@ After transcription the question becomes classical. Let $A$ be a Hopf algebra ov
 - For the deformed coordinate Hopf algebras constructed in the next chapter, away from roots of unity of the deformation parameter, $A$ is cosemisimple and the Haar functional exists \cite{klimyk-schmudgen1997}.
 - At a root of unity, the deformed coordinate algebra ceases to be cosemisimple: its comodules include non-split extensions, so there is no normalised Haar integral, and the projection onto the trivial summand is undefined.
 
-So the Haar integral, and the convolution action $\triangleright_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\int_A$ carry this hypothesis. The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.
+So the Haar integral, and the convolution action $\mathrm{act}_X$ built from it, are available away from roots of unity after transcription and fail at roots of unity. Statements that use $\int_A$ carry this hypothesis. The [closed-diagram coinvariance](#cor:closed-diagram-frame-coinvariant) does not use it.

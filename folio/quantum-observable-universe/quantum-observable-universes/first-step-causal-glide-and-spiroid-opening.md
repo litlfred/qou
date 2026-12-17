@@ -31,4 +31,4 @@ $$
    $$
    *and $V(q, q^{-1})^3 \neq I_2$, placing $V(q, q^{-1})$ strictly inside the unlocked elliptic $q$-spiroid bounded-rotation regime.*
 
-While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the CAL-2 calibration anchor rather than by the formal-group identity alone.
+While clause (4) establishes algebraically that any sub-horizon step from $q = 1$ enters the open elliptic $q$-spiroid window $2 < q + q^{-1} < 3$, the specific numerical location $q_0$ inside $(1, \varphi^2)$ at the empirical comparison boundary is determined by the $\mathrm{Cal}_q$ calibration anchor rather than by the formal-group identity alone.

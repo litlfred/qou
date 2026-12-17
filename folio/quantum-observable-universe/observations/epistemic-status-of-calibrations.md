@@ -1,12 +1,12 @@
 The three-calibration discipline ([Three-calibration discipline ($m_e$, $m_\mu$, $m_\pi$) aligned to (co)homological data](#def:three-calibration-discipline)) uses $m_e$, $m_\mu/m_e$, and $m_\pi$ as CODATA \cite{codata2022}/PDG \cite{pdg2024} inputs. It maps them bijectively to three cohomological data of the Bring Hodge structure $H^1 = 2(W \otimes \mathrm{sgn})$ ([sign-twisted module](#rem:equivariant-hodge-moduli-calibration-reading)): the $W$-plane scale, the $W$-plane modulus, and the orthogonal $\mathrm{Vol}(\mathrm{Hopf})=0$ :refterm[meson]{#categorical-meson} class. This remark states the epistemic status of each input.
 
-The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies CAL-2 (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. The CAL-2 modulus is most precisely pinned by $m_\mu/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
+The parameter $\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}$ proxies $\mathrm{Cal}_q$ (the :refterm[neutron]{#categorical-neutron} $\beta$-sector bar-skew channel $P_{\mathrm{skew}}^{\beta}$). It is not a fourth calibration. In the ideal-layer formulation the $\mathrm{Cal}_q$ modulus is pinned by $m_\mu/m_e$, whereas active evaluations pin it on $m_p/m_e$. Reproducing $\mathfrak{Q}_\beta$ from $q_0$ is a calibration cross-check ([calibration inputs](#rem:calibration-inputs)). $\mathrm{Cal}_\pi$ is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$).
 
 No fourth calibration or numerological substitution is introduced. The clauses of [Exactly three calibration inputs](#conj:three-calibration-inputs) remain in force.
 
-**CAL-1 ($m_e$) — unit choice + cohomological period**
+**$\mathrm{Cal}_e$ ($m_e$) — unit choice + cohomological period**
 
-CAL-1 has two roles:
+$\mathrm{Cal}_e$ has two roles:
 
 | Role | Type | Status |
 |---|---|---|
@@ -15,9 +15,9 @@ CAL-1 has two roles:
 
 The framework requires the conversion factor $m_e(\text{MeV})/m_e(\text{natural}) \approx 4.57 \times 10^{-3}$ MeV. This is a unit choice, not a fundamental constant.
 
-**CAL-2 ($m_p/m_e$ active proton pin; $m_\mu/m_e$ muon pin on hold) --- aether $q_0$ pin**
+**$\mathrm{Cal}_q$ ($m_p/m_e$ active proton pin; $m_\mu/m_e$ muon pin on hold) --- aether $q_0$ pin**
 
-In the ideal three-calibration formulation, CAL-2 specifies $q_0$ via $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, where $4_1$ is the amphichiral Higgs period-coupling knot while the muon's own three-strand carrier is $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (with $T(2,5)$ retained as the two-strand backup). In all active evaluations, the muon-ratio pin is **on hold** pending rederivation of the $4_1$ period coupling from the three-strand muon braid word, and $q_0$ is anchored solely on the proton-to-electron ratio $m_p/m_e$:
+In the ideal three-calibration formulation, $\mathrm{Cal}_q$ specifies $q_0$ via $m_\mu/m_e = \mathrm{Vol}(4_1)/\hbar_q^2$, where $4_1$ is the amphichiral Higgs period-coupling knot while the muon's own three-strand carrier is $\sigma_0^4\sigma_1^{-1} \to T(2,4)$ (with $T(2,5)$ retained as the two-strand backup). In all active evaluations, the muon-ratio pin is **on hold** pending rederivation of the $4_1$ period coupling from the three-strand muon braid word, and $q_0$ is anchored solely on the proton-to-electron ratio $m_p/m_e$:
 
 - $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) = 6\,\Lambda(\pi/3) \approx 2.0299$ is pure cohomology (no CODATA input).
 - $\hbar_q = (q-1)/q$ is pure algebra (no CODATA input).
@@ -35,21 +35,21 @@ The paragraph above argues that the muon is the *structurally* preferred anchor.
 
 | Layer | Pins $q_0$ on | $q_0$ | Status of $m_\mu$ |
 |---|---|---|---|
-| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- CAL-2 proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | :refterm[calibration]{#estimate-status-calibration} (on hold); :refterm[by construction]{#estimate-status-by-construction} |
+| Ideal (on hold pending $T(2,4)$ rederivation) | $m_\mu/m_e$ --- $\mathrm{Cal}_q$ proxy for $P_{\mathrm{skew}}^{\beta}$ | ${{ qou.computations.q-pinning-50-digit.derived_50_digit.q | precision: 17 }}\ldots$ | :refterm[calibration]{#estimate-status-calibration} (on hold); :refterm[by construction]{#estimate-status-by-construction} |
 | Active (Physical-Observations proton pin) | $m_p/m_e$ | $1.1099785827513808\ldots$ | computed, :refterm[conditional]{#estimate-status-conditional} on the muon-ratio relation, :refterm[discrepant]{#estimate-status-discrepant} ($+211.21\;\mathrm{ppb}$, $+9.70\sigma$) |
 
 The two differ by $\approx 11.6$ ppb — the $\mu$–$p$ tension itself. Production compute takes the experimental pin, for one reason: $m_p/m_e$ is known to $0.017$ ppb against the muon ratio's $22$ ppb, so pinning there puts the unavoidable theory residual where it costs least. Anchoring on the muon instead would leave the proton wrong by $\approx 1.4 \times 10^{4}\,\sigma$; anchoring on the proton leaves the muon wrong by $9.5\sigma$. Neither is a free choice, and the arithmetic — not a preference — selects the second.
 
-This is a *precision substitution within one overdetermined datum*, not a fourth calibration and not a redefinition of CAL-2. The canonical triple is unchanged; only the numerical evaluation moves.
+This is a *precision substitution within one overdetermined datum*, not a fourth calibration and not a redefinition of $\mathrm{Cal}_q$. The canonical triple $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ is unchanged; only the numerical evaluation moves.
 
 Two consequences follow:
 
 - **An $m_\mu$ reproduced at the muon-anchored $q_0$ is not an accuracy result.** It is the calibration restated. Quoting it as a prediction double-counts the input.
 - **The two layers must never be mixed inside a single computed quantity.** A number built from an ideal-layer input and an experimental-layer input carries the $11.6$ ppb tension as a silent error term, regardless of how small the final discrepancy looks.
 
-**CAL-3 ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) and CAL-2 proxy $\mathfrak{Q}_\beta$**
+**$\mathrm{Cal}_\pi$ ($P_{\mathrm{avg}}^{\pi}$, proxy $m_\pi$) and $\mathrm{Cal}_q$ proxy $\mathfrak{Q}_\beta$**
 
-CAL-3 is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$). This is independent of $(m_e, q_0)$. The parameter $\mathfrak{Q}_\beta$ proxies CAL-2.
+$\mathrm{Cal}_\pi$ is the pion-sector bar-even channel $P_{\mathrm{avg}}^{\pi}$ (proxy $m_\pi$). This is independent of $(m_e, q_0)$. The parameter $\mathfrak{Q}_\beta$ proxies $\mathrm{Cal}_q$.
 
 The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta = |\Delta(\mathrm{net})| \cdot \mathfrak{E}_0$.
 
@@ -58,11 +58,11 @@ The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $
 
 **Summary table**
 
-| CAL | Pinned quantity | Cohomological derivation candidate | Status |
+| Calibration | Pinned quantity | Cohomological derivation candidate | Status |
 |---|---|---|---|
-| CAL-1 | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | :refterm[calibration]{#estimate-status-calibration} (unit) and :refterm[derived]{#estimate-status-derived} (value) |
-| CAL-2 | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | :refterm[calibration]{#estimate-status-calibration} (proton pin); $\Delta_{\mu p}$ :refterm[open]{#estimate-status-open} |
-| CAL-3 | $m_\pi$ | independent of $(m_e,q_0)$ | :refterm[calibration]{#estimate-status-calibration} |
+| $\mathrm{Cal}_e$ | $m_e$ | $\mathrm{Li}_2(q^{-2}) / \hbar_q^2$ | :refterm[calibration]{#estimate-status-calibration} (unit) and :refterm[derived]{#estimate-status-derived} (value) |
+| $\mathrm{Cal}_q$ | $q_0$ via $m_p/m_e$ (muon pin on hold) | $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3)$ and $F_{\mathrm{Bor}}(q)$ | :refterm[calibration]{#estimate-status-calibration} (proton pin); $\Delta_{\mu p}$ :refterm[open]{#estimate-status-open} |
+| $\mathrm{Cal}_\pi$ | $m_\pi$ | independent of $(m_e,q_0)$ | :refterm[calibration]{#estimate-status-calibration} |
 | *(derived)* | $\mathfrak{E}_0$ via $\mathfrak{Q}_\beta$ | Khovanov-Rozansky strata | :refterm[open]{#estimate-status-open} |
 
 **Scope exclusions**
@@ -70,7 +70,7 @@ The derived $\mathfrak{Q}_\beta$ fixes the hadronic scale $\mathfrak{E}_0$ via $
 This analysis:
 - Proposes no fourth calibration.
 - Does not claim $q_0$ is cohomologically derived.
-- Retains the no-fourth-CAL discipline.
+- Retains the three-calibration discipline.
 - Introduces no fitting inputs.
 
 It structuralizes the framework's calibrations.
