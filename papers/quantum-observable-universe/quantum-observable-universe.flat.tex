@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/3a0265221ccfc0ac85f8d798d6428c9bf6bc3090}{\texttt{3a0265221}})}
+\date{2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/a6d577420b130c960f749d49487ac21dd63276a2}{\texttt{a6d577420}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/3a0265221ccfc0ac85f8d798d6428c9bf6bc3090}{\texttt{3a0265221}})}
+{\large 2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/a6d577420b130c960f749d49487ac21dd63276a2}{\texttt{a6d577420}})}
 \end{center}
 
 \vspace{0.8em}
@@ -9776,7 +9776,41 @@ The term with $i = 0$ vanishes because $p_0 = 0$, and the term with $k = 0$ vani
 \textbf{Uniqueness.} Let $\ell_1, \ell_2$ have no degree-$0$ part and $\mathcal{E}_q(\ell_1) =\allowbreak{} \mathcal{E}_q(\ell_2)$. We show $(\ell_1)_d = (\ell_2)_d$ by induction on $d$. In degree $0$ both vanish. In degree $d \geq 1$, assume agreement below $d$ and compare the degree-$d$ parts of the two series. The terms $n = 0$ agree trivially, and the terms $n \geq 2$ agree by the key step. What remains is the term $n = 1$, whose coefficient is $1/[1]_q! = 1$, so $(\ell_1)_d = (\ell_2)_d$. An element of $\widehat{\mathcal{H}}_q$ is determined by its components, so $\ell_1 = \ell_2$. A primitive has vanishing counit, which is its degree-$0$ component, so the statement about primitives is a special case.
 \end{proof}
 
-\phantomsection\label{rem:q-dilogarithm-properties}\phantomsection\label{rem:q-dilog-three-contexts}\phantomsection\label{rem:q-dilog-archimedean}\phantomsection\label{rem:q-dilog-heat-partition}\phantomsection\label{rem:q-dilog-physical-meaning}\phantomsection\label{rem:q-dilogarithm-unique-argument}\phantomsection\label{rem:tqft-context}\phantomsection\label{rem:sqrt-q-ribbon-structure}\phantomsection\label{rem:sign-as-spin-structure}\phantomsection\label{rem:reeb-u1-five-roles}\phantomsection\label{rem:levi-generalisation}\phantomsection\label{rem:quantum-gauge-group-category}\phantomsection\label{rem:simplicity-from-category}\phantomsection\label{rem:frobenius-simplification}\phantomsection\label{rem:j1e-local-states}\phantomsection\label{rem:classical-recovery}\phantomsection\label{rem:q-torsion-leaf-minimum}\phantomsection\label{rem:q-harmonic-physical}\phantomsection\label{rem:schrodinger-jet-coaction}%
+\phantomsection\label{rem:q-dilogarithm-properties}\phantomsection\label{rem:q-dilog-three-contexts}\phantomsection\label{rem:q-dilog-archimedean}\phantomsection\label{rem:q-dilog-heat-partition}\phantomsection\label{rem:q-dilog-physical-meaning}\phantomsection\label{rem:q-dilogarithm-unique-argument}\phantomsection\label{rem:tqft-context}\phantomsection\label{rem:sqrt-q-ribbon-structure}\phantomsection\label{rem:sign-as-spin-structure}\phantomsection\label{rem:reeb-u1-five-roles}\phantomsection\label{rem:levi-generalisation}\phantomsection\label{rem:quantum-gauge-group-category}\phantomsection\label{rem:simplicity-from-category}\phantomsection\label{rem:frobenius-simplification}\phantomsection\label{rem:j1e-local-states}\phantomsection\label{rem:classical-recovery}\phantomsection\label{rem:q-torsion-leaf-minimum}\phantomsection\label{rem:q-harmonic-physical}\phantomsection\label{rem:schrodinger-jet-coaction}\begin{theorem}[{Drinfeld--Jimbo rank-two braiding-naturality Schur simplicity, classical $q = 1$ five-axiom independence, and divided-power Euler slot positivity}]
+  \label{thm:braiding-naturality-simplicity-and-euler-divided-powers}
+  \blockannot[compiled]{thm:braiding-naturality-simplicity-and-euler-divided-powers}{QOU.StandardModel.n68_schur_simplicity_from_chiral_braiding_naturality}{quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.md}
+  \uses{def:aether-parameter, thm:su2-emergence, def:q-dilogarithm}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}), and let $V := R^2$ carry the rank-two Drinfeld--Jimbo braiding $c_q : V \otimes V \to V \otimes V$ (\hyperref[thm:su2-emergence]{emergence of $\mathrm{SU}(2)$}) \cite{drinfeld1985, jimbo1986}:
+
+\begin{enumerate}
+  \item \emph{Braiding-naturality Schur simplicity and classical $q = 1$ sharpness.} For an endomorphism $M =\allowbreak{} \bigl(\begin{smallmatrix}a & b \\ c & d\end{smallmatrix}\bigr) \in \mathrm{End}_R(V)$, naturality $c_q \circ (M \otimes \mathrm{id}_V) =\allowbreak{} (\mathrm{id}_V \otimes M) \circ c_q$ holds over $R$ if and only if
+\end{enumerate}
+
+\[
+  (q - 1)\,b \;=\; 0,
+  \qquad
+  (q - 1)\,c \;=\; 0,
+  \qquad
+  (q - q^{-1})(a - d) \;=\; 0.
+\]
+
+Whenever $q - q^{-1}$ is a non-zero-divisor in $R$ (satisfied unconditionally on every strict linearly ordered patch with $q > 1$) \cite{reshetikhin-turaev1990}, naturality reduces $\mathrm{End}_{c_q}(V)$ strictly to scalar multiples $R \cdot \mathrm{id}_V$. Conversely, at the symmetric point $q = 1$ ($c_1^2 = \mathrm{id}$), all three constraints vanish identically so every $M \in \mathrm{End}_R(R^2)$ commutes naturally with $c_1$, while non-scalar $\mathrm{SL}_2(R)$ unipotent shears and order-three rotations preserve snake duality and the antisymmetric volume form $\pi_1(u \otimes v) =\allowbreak{} u_0 v_1 -\allowbreak{} u_1 v_0$.
+
+\begin{enumerate}
+  \item \emph{Divided-power Euler positivity and $q$-difference slot totality.} Over any strict linearly ordered commutative ring $R$ with $q > 1$ ($q\,q^{-1} = 1$) and $x > 0$, define the Jackson $[N]_q!$-cleared Euler partial sums $\widetilde{E}_N(q, x)$ of $\sum_{k=0}^N x^k / [k]_q!$ and the $(q^{-2}; q^{-2})_N$-cleared slot partial sums $\widetilde{\Xi}_N(q^{-1}, x)$ of $\sum_{k=0}^N x^k q^{-k^2} / (q^{-2}; q^{-2})_k$ (\hyperref[def:q-dilogarithm]{quantum dilogarithm}) \cite{gasper-rahman-2004}. Every denominator factor $[k + 1]_q > 0$, $[k]_q! > 0$, and $(q^{-2}; q^{-2})_N > 0$ is strictly positive, the cleared partial sums satisfy division-free Jackson $q$-derivative and $q$-difference steps ($D_q E_{N+1} = E_N$ and $\Xi(x) -\allowbreak{} \Xi(q^{-2} x) =\allowbreak{} q^{-1} x\,\Xi(q^{-2} x)$ truncated to degree $N + 1$), and the normalized partial sums satisfy strict monotonicity $1 < E_1(x) < \cdots < E_N(x)$ and $1 < \Xi_1(x) < \cdots < \Xi_N(x)$ for all $x > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Sixteen-coordinate braiding commutator expansion, $q - q^{-1}$ factorization, and cleared Pochhammer positivity induction}]
+  \label{prf:braiding-naturality-simplicity-and-euler-divided-powers}
+  \blockannot[compiled]{prf:braiding-naturality-simplicity-and-euler-divided-powers}{QOU.StandardModel.n20_slot_euler_divided_power_positivity}{quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-proof.md}
+  \uses{thm:braiding-naturality-simplicity-and-euler-divided-powers, thm:su2-emergence}
+\emph{Item 1.} Evaluating $c_q(e_i \otimes e_j)$ on the four tensor basis vectors ($c_q(e_0 \otimes e_0) =\allowbreak{} q\,e_0 \otimes e_0$, $c_q(e_1 \otimes e_1) =\allowbreak{} q\,e_1 \otimes e_1$, $c_q(e_0 \otimes e_1) =\allowbreak{} e_1 \otimes e_0$, $c_q(e_1 \otimes e_0) =\allowbreak{} e_0 \otimes e_1 +\allowbreak{} (q -\allowbreak{} q^{-1})e_1 \otimes e_0$) shows that all sixteen entries of $c_q(M \otimes \mathrm{id}_V) -\allowbreak{} (\mathrm{id}_V \otimes M)c_q$ are $R$-multiples of $(q - 1)b$, $(q - 1)c$, and $(q - q^{-1})(a - d)$, with those three expressions occurring directly as matrix entries. Because $q - q^{-1} = q^{-1}(q + 1)(q - 1)$, $(q - 1)b = 0$ implies $(q - q^{-1})b = 0$, so regularity of $q - q^{-1}$ forces $b = 0$, $c = 0$, and $a = d$. At $q = 1$, $q - 1 = q - q^{-1} = 0$, while $\det\bigl(\begin{smallmatrix}1 & 1 \\ 0 & 1\end{smallmatrix}\bigr) =\allowbreak{} \det\bigl(\begin{smallmatrix}0 & -1 \\ 1 & -1\end{smallmatrix}\bigr) =\allowbreak{} 1$ preserves $\pi_1$.
+
+\emph{Item 2.} For $q > 1$ and $k \in \mathbb{N}$, induction shows $q^k \ge 1$ and $[k +\allowbreak{} 1]_q =\allowbreak{} 1 +\allowbreak{} q +\allowbreak{} \cdots +\allowbreak{} q^k >\allowbreak{} 0$, while $0 < q^{-2(k+1)} < 1$ implies $1 - q^{-2(k+1)} > 0$, giving $[k]_q! > 0$ and $(q^{-2}; q^{-2})_N > 0$. Term-by-term comparison of cleared partial sums proves the $q$-derivative and $q$-difference steps, and positivity of each added term $x^{N+1} / [N + 1]_q! > 0$ and $x^{N+1} q^{-(N+1)^2} / (q^{-2}; q^{-2})_{N+1} >\allowbreak{} 0$ yields strict monotonicity for $x > 0$.
+\end{proof}
+
+\phantomsection\label{rem:braiding-naturality-simplicity-and-euler-divided-powers-comparison}%
  \clearpage
 \chapter{Models of QOUs}
 \label{chap:models-qou}
@@ -16487,7 +16521,47 @@ In a ribbon category the curl of the braiding on $V$ is the twist $\theta_V$ \ci
 Item 4 is the link with \hyperref[conj:vacuum-ring-sqrt-q]{the square-root conjecture}. The $U_q(\mathfrak{sl}_2)$ normalisation of the braiding is $u^{-1}\sigma$, with twist $u^3 = q^{3/2}$, and it needs the unit $u$ that the conjecture asks for. The Hecke normalisation needs nothing outside the vacuum ring: its twist $q^2$, and with it the relation $z\delta = q^2$, are already in $k$.
 \end{proposition}
 
-\phantomsection\label{rem:stationary-measure-is-pivotal-trace}\phantomsection\label{rem:knot-exhaustiveness}\phantomsection\label{rem:feynman-eigenbasis}\phantomsection\label{rem:first-order-taylor}\phantomsection\label{rem:so3-generators-rotations}\phantomsection\label{rem:quaternion-so3-motivation}\phantomsection\label{rem:braid-twist-flip-relations}\phantomsection\label{rem:holonomy-trefoil}\phantomsection\label{rem:rho-s3-holonomy-exposition}\phantomsection\label{rem:trefoil-knot-group}\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\phantomsection\label{rem:kirby-moves-chain-surgery}\phantomsection\label{sec:braids-complements-quantum-groups}\phantomsection\label{rem:uqsl2-roots-of-unity-sources}\phantomsection\label{rem:enveloping-algebra}\phantomsection\label{rem:quantum-su2-classical-limit}\phantomsection\label{rem:q-casimir-remark}\phantomsection\label{rem:divided-power-and-q-exponential-tangent-dictionary}\phantomsection\label{rem:braid-mechanics-reading}\phantomsection\label{rem:facet-capacitor-reading}\phantomsection\label{rem:frobenius-lepton-meson-bridge-interpretation}\phantomsection\label{rem:hoefsmit-binding-amplitude-pion-reading}\phantomsection\label{rem:meridian-exceptional-divisor-note}\phantomsection\label{rem:winding-parity-sign-transport}\phantomsection\label{rem:meson-em-sinh-ratio-reading}\phantomsection\label{rem:meson-qcg-fusion-identity-mass-reading}\phantomsection\label{rem:figure-eight-reeb-rotation-reeb-reading}\phantomsection\label{rem:figure-eight-reeb-theta-value}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements}\phantomsection\label{rem:vertex-operator-affine-coordinate} \clearpage
+\phantomsection\label{rem:stationary-measure-is-pivotal-trace}\phantomsection\label{rem:knot-exhaustiveness}\phantomsection\label{rem:feynman-eigenbasis}\phantomsection\label{rem:first-order-taylor}\phantomsection\label{rem:so3-generators-rotations}\phantomsection\label{rem:quaternion-so3-motivation}\phantomsection\label{rem:braid-twist-flip-relations}\phantomsection\label{rem:holonomy-trefoil}\phantomsection\label{rem:rho-s3-holonomy-exposition}\phantomsection\label{rem:trefoil-knot-group}\phantomsection\label{rem:knot-complement-group}\phantomsection\label{rem:kronheimer-mrowka}\phantomsection\label{rem:reducible-reps}\phantomsection\label{rem:kirby-moves-chain-surgery}\section{Compléments sur les groupes quantiques: Complements on Quantum Groups}
+\label{sec:braids-complements-quantum-groups}
+\sectionannot{sec:braids-complements-quantum-groups}
+\phantomsection\label{rem:uqsl2-roots-of-unity-sources}\phantomsection\label{rem:enveloping-algebra}\phantomsection\label{rem:quantum-su2-classical-limit}\phantomsection\label{rem:q-casimir-remark}\phantomsection\label{rem:divided-power-and-q-exponential-tangent-dictionary}\phantomsection\label{rem:braid-mechanics-reading}\phantomsection\label{rem:facet-capacitor-reading}\phantomsection\label{rem:frobenius-lepton-meson-bridge-interpretation}\phantomsection\label{rem:hoefsmit-binding-amplitude-pion-reading}\phantomsection\label{rem:meridian-exceptional-divisor-note}\phantomsection\label{rem:winding-parity-sign-transport}\phantomsection\label{rem:meson-em-sinh-ratio-reading}\phantomsection\label{rem:meson-qcg-fusion-identity-mass-reading}\phantomsection\label{rem:figure-eight-reeb-rotation-reeb-reading}\phantomsection\label{rem:figure-eight-reeb-theta-value}\phantomsection\label{rem:figure-eight-muon-anchor-reading}\phantomsection\label{rem:shaped-tetrahedra-qsc-and-nonabelian-stokes-complements}\phantomsection\label{rem:vertex-operator-affine-coordinate}\begin{theorem}[{Intrinsic KMS modular clock $U_* = E^{-\mathsf{T}} E$ Cayley--Hamilton span, joint Temperley--Lieb process-times-clock CSCO rank-two completeness, Reeb spinor neutral-vector obstruction at $n = 3$, and division-free $\mathrm{SL}_3(\mathbb{Z}[q, q^{-1}])$ companion independence}]
+  \label{thm:maximal-torus-kms-csco-and-sl3-modular}
+  \blockannot[compiled]{thm:maximal-torus-kms-csco-and-sl3-modular}{QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.csco_process_times_clock_complete_iff_rank_two}{quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.md}
+  \uses{def:aether-parameter, def:bar-involution, thm:borromean-character-fibre}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}) and Temperley--Lieb loop scalar $\delta := -(q + q^{-1}) \in R$ (\hyperref[def:bar-involution]{bar involution}, \hyperref[thm:borromean-character-fibre]{Borromean character fibre}):
+
+\begin{enumerate}
+  \item \emph{Intrinsic KMS modular clock span and joint process-times-clock CSCO rank-two selection.} Every invertible rigid duality form $E \in \mathrm{GL}_n(R)$ ($n \ge 2$) on $\tau(V_1) \cong R^n$ defines the modular operator $M_E := E^{-1} E^{\mathsf{T}}$ and intrinsic KMS clock $U_* := E^{-\mathsf{T}} E = M_E^{-1}$ satisfying $U_*^{\mathsf{T}} E U_* = E$ identically \cite{woronowicz1987, bichon2003}. By degree-$n$ Cayley--Hamilton reduction, every two-strand tick $(U_* \otimes U_*)^m =\allowbreak{} U_*^m \otimes U_*^m$ ($m \in \mathbb{N}$) lies in the $R$-span of the $\tfrac{1}{2}n(n + 1)$ symmetrized tensor operators $\{U_*^i \otimes U_*^i\} \cup \{U_*^i \otimes U_*^j +\allowbreak{} U_*^j \otimes U_*^i : 0 \le\allowbreak{} i <\allowbreak{} j <\allowbreak{} n\}$ (and at $n = 3$ with $\mathrm{Tr}(M_E) = -s$, $W := U_* \otimes U_*$ satisfies the degree-five palindromic relation $W^5 =\allowbreak{} (s^2 +\allowbreak{} s -\allowbreak{} 1)W^4 +\allowbreak{} (s^3 +\allowbreak{} 2s^2 -\allowbreak{} 1)W^3 -\allowbreak{} (s^3 +\allowbreak{} 2s^2 -\allowbreak{} 1)W^2 -\allowbreak{} (s^2 +\allowbreak{} s -\allowbreak{} 1)W +\allowbreak{} I_9$). Combining $\mathrm{TL}_2(\delta)$ with $R[U_* \otimes U_*]$ inside $\mathrm{End}_R(R^n \otimes R^n)$ of rank $n^2$ leaves cleared rank deficit
+\end{enumerate}
+
+\[
+  2 n^2 - \bigl(2 + n(n + 1)\bigr) \;=\; (n - 2)(n + 1),
+\]
+which satisfies $(n - 2)(n + 1) \le 0$ for $n \ge 2$ if and only if $n = 2$ \cite{temperley-lieb1971}. At $n = 2$ on $E_{\mathrm{std}} =\allowbreak{} \bigl(\begin{smallmatrix}0&1 \\ -q^{-1}&0\end{smallmatrix}\bigr)$, the triplet Krylov--Vandermonde determinant equals $\det V_3(q) =\allowbreak{} q^{-4}(q^2 -\allowbreak{} 1)^3(q^2 +\allowbreak{} 1) >\allowbreak{} 0$ over any strict linearly ordered ring with $q > 1$, the all-strand Gelfand--Tsetlin-times-clock sum satisfies $\sum_{k=0}^m (k +\allowbreak{} 1)\dim\mathrm{Mult}_k(m) =\allowbreak{} 2^m$ for every $m \in \mathbb{N}$, and $\det(U_* -\allowbreak{} I_2) =\allowbreak{} (q +\allowbreak{} 1)^2 q^{-1} >\allowbreak{} 0$ excludes any nonzero Reeb-neutral vector on $\tau(V_1)$.
+
+\begin{enumerate}
+  \item \emph{Division-free $\mathrm{SL}_3(\mathbb{Z}[q, q^{-1}])$ companion independence witness and $n = 3$ Reeb neutral vector.} Over $R$, the unimodular companion form and its division-free inverse
+\end{enumerate}
+
+\[
+  E \;=\; \begin{pmatrix} 0 & 1 & 0 \\ 0 & 0 & 1 \\ 1 & 0 & q + q^{-1} \end{pmatrix},
+  \qquad
+  E^{-1} \;=\; \begin{pmatrix} 0 & -(q + q^{-1}) & 1 \\ 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}
+\]
+satisfy $\det(E) = 1$, $\mathrm{Tr}(E^{-1} E^{\mathsf{T}}) =\allowbreak{} -(q +\allowbreak{} q^{-1})$, planar snake rigidity, quadratic Hecke and chirality relations for $\beta_E = q\,\mathrm{id} + e$, three-strand Temperley--Lieb and Yang--Baxter equations on $(R^3)^{\otimes 3}$, Fibonacci simple-dimension growth $d_{k+2} =\allowbreak{} 3 d_{k+1} -\allowbreak{} d_k =\allowbreak{} F_{2k+2}$ \cite{bichon-derijdt-vaes2006, etingof-gelaki-nikshych-ostrik2015-tensor-categories}, and modular characteristic factorization $\det(x I_3 -\allowbreak{} M_E) =\allowbreak{} (x -\allowbreak{} 1)\bigl(x^2 +\allowbreak{} (q +\allowbreak{} q^{-1} +\allowbreak{} 1)x +\allowbreak{} 1\bigr)$ with nonzero Reeb-neutral fundamental vector $v_0 = (1, 1, 1)^{\mathsf{T}}$ satisfying $U_* v_0 = v_0$.
+\end{theorem}
+
+\begin{proof}[{Cayley--Hamilton symmetrized tensor span, Krylov--Vandermonde factorization, binomial Gelfand--Tsetlin summation, and explicit $(R^3)^{\otimes 3}$ Yang--Baxter verification}]
+  \label{prf:maximal-torus-kms-csco-and-sl3-modular}
+  \blockannot[compiled]{prf:maximal-torus-kms-csco-and-sl3-modular}{QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46.companionE_three_strand_tl_and_yang_baxter}{quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-proof.md}
+  \uses{thm:maximal-torus-kms-csco-and-sl3-modular, thm:borromean-character-fibre}
+\emph{Item 1.} Writing $U_* = E^{-\mathsf{T}} E$ gives $U_*^{\mathsf{T}} E U_* =\allowbreak{} E^{\mathsf{T}} E^{-1} E E^{-\mathsf{T}} E =\allowbreak{} E$. By Cayley--Hamilton on $R^n$, $U_*^m =\allowbreak{} \sum_{i=0}^{n-1} c_{m,i} U_*^i$, so $U_*^m \otimes U_*^m =\allowbreak{} \sum_i c_{m,i}^2 (U_*^i \otimes U_*^i) +\allowbreak{} \sum_{i < j} c_{m,i} c_{m,j}(U_*^i \otimes U_*^j +\allowbreak{} U_*^j \otimes U_*^i)$, spanning at most $\binom{n+1}{2} =\allowbreak{} \tfrac{1}{2}n(n +\allowbreak{} 1)$ directions; adding the single non-scalar projector $e \in \mathrm{TL}_2(\delta)$ gives cleared deficit $2n^2 -\allowbreak{} (2 +\allowbreak{} n^2 +\allowbreak{} n) =\allowbreak{} (n -\allowbreak{} 2)(n +\allowbreak{} 1)$, which vanishes at $n = 2$ and is strictly positive for all $n \ge 3$. At $n = 2$, $U_* = \mathrm{diag}(-q^{-1}, -q)$ acts on the triplet by $(q^{-2}, 1, q^2)$, whose $3 \times 3$ Vandermonde determinant factors as $(1 -\allowbreak{} q^{-2})(q^2 -\allowbreak{} 1)(q^2 -\allowbreak{} q^{-2}) =\allowbreak{} q^{-4}(q^2 -\allowbreak{} 1)^3(q^2 +\allowbreak{} 1) >\allowbreak{} 0$ for $q > 1$; induction on $m$ proves $\sum_{k=0}^m (k +\allowbreak{} 1)\dim\mathrm{Mult}_k(m) =\allowbreak{} 2^m$, and $\det(U_* -\allowbreak{} I_2) =\allowbreak{} (-q^{-1} -\allowbreak{} 1)(-q -\allowbreak{} 1) =\allowbreak{} (q +\allowbreak{} 1)^2 q^{-1} >\allowbreak{} 0$.
+
+\emph{Item 2.} Direct expansion over $R$ with $q\,q^{-1} = 1$ verifies $E E^{-1} = E^{-1} E = I_3$, $\mathrm{Tr}(E^{-1} E^{\mathsf{T}}) =\allowbreak{} -(q +\allowbreak{} q^{-1})$, the snake identities for $(\mathrm{ev}_E, \mathrm{coev}_E)$, $e_1 e_2 e_1 = e_1$, $e_2 e_1 e_2 = e_2$, and $\beta_1 \beta_2 \beta_1 =\allowbreak{} \beta_2 \beta_1 \beta_2$ on $(R^3)^{\otimes 3}$. Finally, $M_E = E^{-1} E^{\mathsf{T}}$ satisfies $(E -\allowbreak{} E^{\mathsf{T}})v_0 =\allowbreak{} 0 \implies M_E v_0 =\allowbreak{} v_0 \implies U_* v_0 =\allowbreak{} v_0$ on $v_0 = (1, 1, 1)^{\mathsf{T}}$ and $\det(x I_3 -\allowbreak{} M_E) =\allowbreak{} x^3 +\allowbreak{} (q +\allowbreak{} q^{-1})x^2 -\allowbreak{} (q +\allowbreak{} q^{-1})x -\allowbreak{} 1 =\allowbreak{} (x -\allowbreak{} 1)\bigl(x^2 +\allowbreak{} (q +\allowbreak{} q^{-1} +\allowbreak{} 1)x +\allowbreak{} 1\bigr)$.
+\end{proof}
+
+\phantomsection\label{rem:maximal-torus-kms-csco-and-sl3-modular-comparison}%
+ \clearpage
 \chapter{Quantum Networks and Entanglement}
 \label{chap:quantum-networks-entanglement}
 
@@ -21377,7 +21451,61 @@ The Reeb vector field $\xi$ on the CR manifold $M$ carries a natural orientation
 Consider an open subset $U \subset M_0$ representing a portion of the descended universe between two regime boundaries. An \emph{affine chart} on $U$ is a local coordinate patch in which the metric on the base manifold $M_0$ defines a causal structure. The \emph{light cone} of the affine chart forms the boundary of the causal future in $U$. The metric on $M_0$ determines this light cone, which ensures no singularity of the ambient space is visible from within the chart. In this way, the affine chart provides a non-singular window onto a portion of the Descartes universe.
 \end{remark}
 
-\phantomsection\label{rem:descartes-braid-structure-generality}\phantomsection\label{rem:descartes-knot-eigenbasis-derivation}\phantomsection\label{rem:brings-q-hyperbolic-geometry}\phantomsection\label{rem:photon-cartan-split-interpretation}\phantomsection\label{rem:bring-symmetry-character-table}\phantomsection\label{rem:bring-first-eigenvalue-cuts}\phantomsection\label{rem:bring-joukowski-aw3-q-heun-accessory-remark}\phantomsection\label{sec:brings-complements-filtration}\phantomsection\label{rem:bring-heat-trace}\phantomsection\label{rem:cohomological-embedding-hadron}\phantomsection\label{rem:torus-knot-generators-interpretation}\phantomsection\label{rem:embeddability-closure-spectral-filter}\phantomsection\label{rem:embeddability-closure-interpretation}\phantomsection\label{rem:genus-filtration-ideal-derivation}\phantomsection\label{rem:genus-filtration-interpretation}\phantomsection\label{rem:genus-filtration-derivation-chain}\phantomsection\label{rem:torus-embeddable-completeness-remark}\phantomsection\label{rem:generation-completeness-interpretation}\phantomsection\label{rem:levi-form-defect-remark}\phantomsection\label{rem:maximal-ideal-defect-remark}\phantomsection\label{rem:local-cohomology-group-remark}\phantomsection\label{rem:unit-particle-state-remark}\phantomsection\label{rem:descent-to-zero}\phantomsection\label{rem:universality-general}\phantomsection\label{rem:lattice-qcd-from-qou}\phantomsection\label{rem:observation-brings}\phantomsection\label{rem:fivefold-crystallographic-obstruction}\phantomsection\label{rem:fivefold-sheets-golden-ratio}\phantomsection\label{rem:fivefold-affine-charts-generations}\phantomsection\label{rem:bring-kepler-small-stellated}\phantomsection\label{rem:bring-systole-torus-skein}\phantomsection\label{rem:poincare-sphere-ohtsuki-slope-prior-art}\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art} \clearpage
+\phantomsection\label{rem:descartes-braid-structure-generality}\phantomsection\label{rem:descartes-knot-eigenbasis-derivation}\phantomsection\label{rem:brings-q-hyperbolic-geometry}\phantomsection\label{rem:photon-cartan-split-interpretation}\phantomsection\label{rem:bring-symmetry-character-table}\phantomsection\label{rem:bring-first-eigenvalue-cuts}\phantomsection\label{rem:bring-joukowski-aw3-q-heun-accessory-remark}\section{Compléments sur la filtration de genre: Complements on Genus Filtration}
+\label{sec:brings-complements-filtration}
+\sectionannot{sec:brings-complements-filtration}
+\phantomsection\label{rem:bring-heat-trace}\phantomsection\label{rem:cohomological-embedding-hadron}\phantomsection\label{rem:torus-knot-generators-interpretation}\phantomsection\label{rem:embeddability-closure-spectral-filter}\phantomsection\label{rem:embeddability-closure-interpretation}\phantomsection\label{rem:genus-filtration-ideal-derivation}\phantomsection\label{rem:genus-filtration-interpretation}\phantomsection\label{rem:genus-filtration-derivation-chain}\phantomsection\label{rem:torus-embeddable-completeness-remark}\phantomsection\label{rem:generation-completeness-interpretation}\phantomsection\label{rem:levi-form-defect-remark}\phantomsection\label{rem:maximal-ideal-defect-remark}\phantomsection\label{rem:local-cohomology-group-remark}\phantomsection\label{rem:unit-particle-state-remark}\phantomsection\label{rem:descent-to-zero}\phantomsection\label{rem:universality-general}\phantomsection\label{rem:lattice-qcd-from-qou}\phantomsection\label{rem:observation-brings}\phantomsection\label{rem:fivefold-crystallographic-obstruction}\phantomsection\label{rem:fivefold-sheets-golden-ratio}\phantomsection\label{rem:fivefold-affine-charts-generations}\phantomsection\label{rem:bring-kepler-small-stellated}\phantomsection\label{rem:bring-systole-torus-skein}\phantomsection\label{rem:poincare-sphere-ohtsuki-slope-prior-art}\phantomsection\label{rem:hurwitz-dart-walk-and-chevalley-weil-a5-prior-art}\begin{theorem}[{Bring $S_5$ coordinate-permutation Schur quadratic isotropy on the $A_4$ hyperplane $W_4$, parity $O(a^2 k^4)$ dispersion, and exact discrete Helmholtz Green's function correlation pole}]
+  \label{thm:bring-s5-isotropy-and-lattice-greens-pole}
+  \blockannot[compiled]{thm:bring-s5-isotropy-and-lattice-greens-pole}{QOU.StandardModel.BringS5HyperplaneSchurQuadraticIsotropyN64.joint_n64_n65_w4_isotropic_dispersion_and_pole}{quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.md}
+  \uses{def:aether-parameter, thm:qu-to-qou, thm:hyperelliptic-z5-classification}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}), and let $W_4 :=\allowbreak{} \{(x_1, \dots, x_5) \in R^5 : \sum_{i=1}^5 x_i =\allowbreak{} 0\}$ denote the four-dimensional $A_4$ zero-sum hyperplane carrying the permutation action of $\mathrm{Aut}(\Sigma_4) = S_5$ (\hyperref[thm:hyperelliptic-z5-classification]{minimal-genus $\mathbb{Z}_5$-hyperelliptic classification}):
+
+\begin{enumerate}
+  \item \emph{Division-free $S_5$ Schur quadratic isotropy and parity cubic cancellation on $W_4$.} Over $R$, Newton's five-coordinate polarization identity $(\sum_{i=1}^5 x_i)^2 =\allowbreak{} \sum_{i=1}^5 x_i^2 +\allowbreak{} 2\sum_{1 \le i < j \le 5} x_i x_j$ forces $2\sum_{i < j} x_i x_j =\allowbreak{} -\sum_{i=1}^5 x_i^2$ on $W_4$. Consequently, every coordinate-transposition-invariant quadratic form $Q_c(x) =\allowbreak{} \sum_{i,j=1}^5 c_{ij} x_i x_j$ satisfies
+\end{enumerate}
+
+\[
+  Q_c(x) \;=\; (c_{00} - c_{01}) \sum_{i=1}^5 x_i^2 \qquad \text{for all } x \in W_4
+\]
+without dividing by $2$ \cite{humphreys1990, fulton-harris1991}. Global parity inversion $k \mapsto -k$ preserves $W_4$, leaves all even power sums invariant, and negates the cubic invariant $P_3(k) = \sum_{i=1}^5 k_i^3$ (forcing its dispersion coefficient to vanish over any strict linearly ordered ring), while summing over the ten positive $A_4$ roots $\Phi^+\allowbreak{}(A_4) =\allowbreak{} \{e_i -\allowbreak{} e_j : 1 \le\allowbreak{} i <\allowbreak{} j \le\allowbreak{} 5\}$ yields \cite{conway-sloane1997}
+
+\[
+  \sum_{1 \le i < j \le 5} (k_i - k_j)^2 \;=\; 5 \sum_{i=1}^5 k_i^2,
+  \qquad
+  \sum_{1 \le i < j \le 5} (k_i - k_j)^4 \;=\; 5 \sum_{i=1}^5 k_i^4 + 3\Bigl(\sum_{i=1}^5 k_i^2\Bigr)^2.
+\]
+
+\begin{enumerate}
+  \item \emph{Exact discrete Helmholtz Green's function pole and per-step correlation decay.} Set $m_{\mathrm{lat}}^2 :=\allowbreak{} (q -\allowbreak{} 1)^2 q^{-1} =\allowbreak{} q +\allowbreak{} q^{-1} -\allowbreak{} 2 \in R$ (\hyperref[thm:qu-to-qou]{lifting and descent to quantum observable universes}). In the discrete Helmholtz symbol $(2 -\allowbreak{} z -\allowbreak{} z^{-1}) +\allowbreak{} m_{\mathrm{lat}}^2$, the $+2$ and $-2$ constants cancel identically to all orders in $q - 1$, yielding the monic transfer factorization
+\end{enumerate}
+
+\[
+  (z - q)(z - q^{-1}) \;=\; z^2 - (2 + m_{\mathrm{lat}}^2)\,z + 1.
+\]
+
+On a zero-transverse-momentum slice correlator $\mathcal{G}(n_1, n_2, n_3, n_4) =\allowbreak{} G(n_1)$, the four-dimensional nearest-neighbour Laplacian reduces identically to $(-\Delta_{\mathrm{lat}} G)_n =\allowbreak{} 2 G_n -\allowbreak{} G_{n+1} -\allowbreak{} G_{n-1}$, and the mode $G_n :=\allowbreak{} G_0\,(q^{-1})^{\vert n\vert }$ ($n \in \mathbb{Z}$) satisfies $(-\Delta_{\mathrm{lat}} G +\allowbreak{} m_{\mathrm{lat}}^2 G)_n =\allowbreak{} 0$ for every $n \neq 0$ together with the origin Wronskian jump $(-\Delta_{\mathrm{lat}} G +\allowbreak{} m_{\mathrm{lat}}^2 G)_0 =\allowbreak{} (q -\allowbreak{} q^{-1})\,G_0$. Over any strict linearly ordered commutative ring $R$ with $q > 1$ and $G_0 > 0$, one has $0 < G_{n+1} < G_n$ with exact per-step ratio $G_n = q\,G_{n+1}$ for every $n \in \mathbb{N}$, and any non-zero admixture of the growing branch $q^n$ is unbounded below by $1 + n(q - 1)$.
+\end{theorem}
+
+\begin{proof}[{Transposition two-transitivity on $R^5$, Newton polarization on $W_4$, discrete Helmholtz pole cancellation, and Bernoulli growing-mode exclusion}]
+  \label{prf:bring-s5-isotropy-and-lattice-greens-pole}
+  \blockannot[compiled]{prf:bring-s5-isotropy-and-lattice-greens-pole}{QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65.decaying_greens_mode_step_ratio_and_uniqueness}{quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-proof.md}
+  \uses{thm:bring-s5-isotropy-and-lattice-greens-pole, thm:hyperelliptic-z5-classification}
+\emph{Item 1.} Transposition invariance on $\{1, \dots, 5\}$ equates every diagonal coefficient $c_{ii} = c_{00}$ and every off-diagonal coefficient $c_{ij} = c_{01}$ ($i \neq j$), rewriting $Q_c(x) =\allowbreak{} (c_{00} -\allowbreak{} c_{01})\sum_{i=1}^5 x_i^2 +\allowbreak{} c_{01}(\sum_{i=1}^5 x_i)^2$, whose second term vanishes identically on $W_4$. Under $k \mapsto -k$, $P_3(-k) = -P_3(k)$, so parity invariance forces $2 c_3 P_3(k) = 0$; evaluating on $k_{\mathrm{test}} =\allowbreak{} (2, -1, -1, 0, 0) \in W_4$ gives $P_3(k_{\mathrm{test}}) = 6 > 0$, forcing $c_3 = 0$ over any strict linearly ordered ring. Expanding $(k_i - k_j)^2$ and $(k_i - k_j)^4$ over $1 \le i < j \le 5$ and substituting $\sum_{i \neq j} k_i k_j =\allowbreak{} -\sum_{i=1}^5 k_i^2$ and $\sum_{i \neq j} k_i^3 k_j =\allowbreak{} -\sum_{i=1}^5 k_i^4$ on $W_4$ yields the quadratic and quartic $A_4$ root moments.
+
+\emph{Item 2.} Multiplying out $(z -\allowbreak{} q)(z -\allowbreak{} q^{-1}) =\allowbreak{} z^2 -\allowbreak{} (q +\allowbreak{} q^{-1})z +\allowbreak{} q\,q^{-1}$ using $q\,q^{-1} = 1$ and $q +\allowbreak{} q^{-1} =\allowbreak{} 2 +\allowbreak{} (q -\allowbreak{} 1)^2 q^{-1} =\allowbreak{} 2 +\allowbreak{} m_{\mathrm{lat}}^2$ proves the transfer factorization. On $\mathcal{G}(n_1, n_2, n_3, n_4) =\allowbreak{} G(n_1)$, the three transverse second differences vanish term-by-term. For $n \ge 1$, $\vert n - 1\vert  = n - 1$ and $\vert n + 1\vert  = n + 1$, so
+
+\[
+  (2 + m_{\mathrm{lat}}^2)\,G_0 q^{-n} - G_0 q^{-(n+1)} - G_0 q^{-(n-1)}
+  \;=\;
+  G_0 q^{-n}\bigl((q + q^{-1}) - q^{-1} - q\bigr)
+  \;=\;
+  0,
+\]
+and by evenness $G_{-n} = G_n$ the same identity holds for $n \le -1$. At $n = 0$, $(2 +\allowbreak{} m_{\mathrm{lat}}^2)G_0 -\allowbreak{} 2 G_0 q^{-1} =\allowbreak{} (q +\allowbreak{} q^{-1} -\allowbreak{} 2 q^{-1})G_0 =\allowbreak{} (q -\allowbreak{} q^{-1})G_0$. Finally, when $q > 1$ and $G_0 > 0$, induction proves $q^n \ge 1 + n(q - 1)$, so any homogeneous solution $A q^n + B q^{-n}$ with $A > 0$ and $B \ge 0$ grows at least linearly in $n$, while $G_n = G_0 q^{-n}$ satisfies $G_n = q\,G_{n+1}$ at every step $n \in \mathbb{N}$.
+\end{proof}
+
+\phantomsection\label{rem:bring-s5-isotropy-and-lattice-greens-pole-comparison}%
+ \clearpage
 \chapter{Knots, Particles, and Confinement}
 \label{chap:knots-particles-confinement}
 
@@ -25153,7 +25281,46 @@ $\beta$-decay operator & $T_\beta$ & $\sigma_0\sigma_1^{-1} \in H_3(q)$ & weak v
 \end{adjustbox}
 \end{table}
 
-\phantomsection\label{rem:typed-crossing-operator-motivation}\phantomsection\label{rem:colour-factor-nucleon-blind}\phantomsection\label{rem:nucleon-block-spectral-coordinates}\phantomsection\label{rem:shell-transition-knot-interpretation}\phantomsection\label{rem:confinement-level-properties}\phantomsection\label{rem:confinement-level-unique-local-constancy}\phantomsection\label{rem:cemetery-group-remark}\phantomsection\label{rem:confinement-grading-correspondence-conditional-witness}\phantomsection\label{rem:ontological-agnosticism}%
+\phantomsection\label{rem:typed-crossing-operator-motivation}\phantomsection\label{rem:colour-factor-nucleon-blind}\phantomsection\label{rem:nucleon-block-spectral-coordinates}\phantomsection\label{rem:shell-transition-knot-interpretation}\phantomsection\label{rem:confinement-level-properties}\phantomsection\label{rem:confinement-level-unique-local-constancy}\phantomsection\label{rem:cemetery-group-remark}\phantomsection\label{rem:confinement-grading-correspondence-conditional-witness}\begin{theorem}[{Charged-lepton $g \in \{1, 2, 3\}$ Bring--Adams ribbon cutoff, $T(2, 8)$ bar-parity separation $(B \in A_-, H \in A_+)$, and two-row Plancherel $Z \leftrightarrow H$ permutation falsification}]
+  \label{thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order}
+  \blockannot[compiled]{thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order}{QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12.zh_swap_falsification_certificate}{quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.md}
+  \uses{def:aether-parameter, def:lepton, ident:electroweak-higgs-torus-link-triplet}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}) and Hecke skein step $h := q - q^{-1} \in R$:
+
+\begin{enumerate}
+  \item \emph{Charged-lepton $g \in \{1, 2, 3\}$ Bring--Adams cutoff and $-1$ fermion--boson Seifert genus shift.} For every $g \ge 1$, the Markov-stabilised three-strand charged-\refterm{lepton} words $\beta_g^{\pm} :=\allowbreak{} \sigma_0^{2g}\sigma_1^{\pm 1} \in B_3$ (\hyperref[def:lepton]{lepton}) have crossing length $L(g) = 2g + 1$, two boundary cycles, and canonical braid-projection Seifert ribbon genus $g_{\mathrm{rib}}(\beta_g^{\pm}) =\allowbreak{} g -\allowbreak{} 1$ \cite{murasugi1996}. Strict sub-saturation $g_{\mathrm{rib}}(\beta_g^{\pm}) <\allowbreak{} g(\Sigma_4) =\allowbreak{} 4$ holds over all $g \ge 1$ if and only if $g \in \{1, 2, 3, 4\}$ ($L(g) \in \{3, 5, 7, 9\}$). Under the Chebyshev--Adams trace polynomials $V_0(x) = 2$, $V_1(x) = x$, $V_{n+2}(x) = x V_{n+1}(x) - V_n(x)$ satisfying $V_n(q + q^{-1}) = q^n + q^{-n}$ and $V_a(V_b(x)) = V_{ab}(x)$ over $R$, the composite cabling $V_9 = V_3 \circ V_3$ at $L(4) = 9 = 3 \times 3$ leaves
+\end{enumerate}
+
+\[
+  \bigl(g_{\mathrm{rib}}(\beta_g^{\pm}) < 4 \;\wedge\; \neg\,\mathrm{IsAdamsCablingComposite}_R(2g + 1)\bigr)
+  \;\Longleftrightarrow\;
+  g \in \{1, 2, 3\}
+\]
+over any strict linearly ordered ring $R$, shifting matter ribbon genera $\{0, 1, 2\}$ by $-1$ relative to the positive-genus \hyperref[ident:electroweak-higgs-torus-link-triplet]{electroweak--Higgs torus-link triplet} $\{T(2, 4), T(2, 6), T(2, 8)\}$ ($g_{\mathrm{rib}} \in \{1, 2, 3\}$, $\sum g_{\mathrm{rib}} =\allowbreak{} 6 =\allowbreak{} -\chi(\Sigma_4)$).
+
+\begin{enumerate}
+  \item \emph{Bar-parity separation of $T(2, 8)$ and two-row Plancherel permutation ordering.} Under the bar involution $\overline{q} = q^{-1}$, $\overline{\sigma} = \sigma^{-1}$ on two-strand channel pairs, every even carrier $\sigma^{2n}$ splits into a bar-even scalar part $\sigma^{2n} +\allowbreak{} \sigma^{-2n} =\allowbreak{} q^{2n} +\allowbreak{} q^{-2n} \in A_+\allowbreak{}$ and a bar-odd vector part $\sigma^{2n} - \sigma^{-2n} \in A_-$. At $2n = 8$, linear Weinberg mixing $Z = c W^3 - s B_8$ preserves $A_-$, and $A_+ \cap A_- = \{0\}$ whenever $2$ is regular in $R$, forbidding any sector identification between $Z \in A_-$ and the scalar $H_8 \in A_+$. Furthermore, over any strict linearly ordered ring $R$ with $q > 1$, both the two-row Schur--Plancherel polynomials $2 P_n(h)$ satisfying $(q +\allowbreak{} q^{-1})\cdot 2 P_n(h) =\allowbreak{} q^{2n+1} +\allowbreak{} q^{-(2n+1)}$ and the cleared two-row Ocneanu Markov traces $M_{2n}(q) :=\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})q^{2n} +\allowbreak{} q^{-2n}$ \cite{wenzl1988, geckpfeiffer2000} satisfy
+\end{enumerate}
+
+\[
+  0 \;<\; 1 \;<\; 2 P_1(h) \;<\; 2 P_2(h) \;<\; 2 P_3(h) \;<\; 2 P_4(h),
+  \qquad
+  0 \;<\; M_2(q) \;<\; M_4(q) \;<\; M_6(q) \;<\; M_8(q).
+\]
+
+Among all $3! = 6$ permutations $(c_W, c_Z, c_H)$ of $\{4, 6, 8\}$, $(4, 6, 8)$ is the unique monotone assignment; every $c_Z < c_W$ permutation forces $\sin^2\theta_W < 0$, while the swapped $(4, 8, 6)$ assignment reverses bare trace ordering, strictly depresses the scale-free Sirlin Higgs squared-mass ratio \cite{sirlin1980}, and forces $\sin^2\theta_W^{\mathrm{swap}} >\allowbreak{} \tfrac{3}{8}$ whenever $25 h^2 \ge 1$ \cite{georgi-quinn-weinberg1974}.
+\end{theorem}
+
+\begin{proof}[{Three-strand Seifert cycle induction, Chebyshev--Adams semigroup injectivity at $x = 3$, bar-involution eigenspace intersection, and Laurent step positivity}]
+  \label{prf:lepton-seifert-cutoff-and-boson-bar-plancherel-order}
+  \blockannot[compiled]{prf:lepton-seifert-cutoff-and-boson-bar-plancherel-order}{QOU.StandardModel.LeptonLadderSeifertRibbonGenusCutoffN5.n5_charged_lepton_cutoff_at_g_eq_3_iff}{quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.md}
+  \uses{thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order, ident:electroweak-higgs-torus-link-triplet}
+\emph{Item 1.} By induction on $g$, $\sigma_0^{2g}$ maps to the identity in $S_3$, so $\beta_g^{\pm} =\allowbreak{} \sigma_0^{2g}\sigma_1^{\pm 1}$ induces the transposition $(1\;2)$ fixing strand $0$ ($c = 2$ boundary cycles on $n = 3$ discs with $L = 2g + 1$ bands), giving $2 g_{\mathrm{rib}} =\allowbreak{} (2g +\allowbreak{} 1) -\allowbreak{} 3 -\allowbreak{} 2 +\allowbreak{} 2 =\allowbreak{} 2(g -\allowbreak{} 1)$. Hence $g_{\mathrm{rib}} <\allowbreak{} 4 \iff g \in \{1, 2, 3, 4\}$. Two-step Chebyshev induction proves $2 V_m(x) V_k(x) =\allowbreak{} V_{m+k}(x) +\allowbreak{} V_{\vert m-k\vert }(x)$ and $V_a(V_b(x)) = V_{ab}(x)$ over $R$. Over strict linearly ordered $R$, $0 < V_k(3) < V_{k+1}(3)$ makes $k \mapsto V_k(3)$ injective, so $V_n = V_a \circ V_b$ ($a, b \ge 2$) holds if and only if $n = a b$; among $\{3, 5, 7, 9\}$, $3, 5, 7$ are prime while $9 = 3 \times 3$ factors.
+
+\emph{Item 2.} On channel pairs $(x, y) \in R^2$ with bar swap $(x, y) \mapsto (y, x)$, $A_+ = \{(x, x)\}$ and $A_- = \{(x, -x)\}$; any $(u, v) \in A_+ \cap A_-$ satisfies $u = v = -u$, so $2u = 0$, giving $(u, v) = (0, 0)$ when $2$ is regular, and any $R$-linear combination $c W^3 - s B_8$ of elements in $A_-$ stays in $A_-$. Multiplying $2 P_n(h) =\allowbreak{} \sum_{j=0}^n \binom{n+j}{2j} h^{2j}$ by $q + q^{-1}$ collapses via $q\,q^{-1} = 1$ to $q^{2n+1} + q^{-(2n+1)}$. For $q > 1$, $(q +\allowbreak{} q^{-1})(2 P_{n+1}(h) -\allowbreak{} 2 P_n(h)) =\allowbreak{} (q^{2n+2} -\allowbreak{} q^{-(2n+2)})(q -\allowbreak{} q^{-1}) >\allowbreak{} 0$ and $M_{2n+2}(q) -\allowbreak{} M_{2n}(q) =\allowbreak{} (q -\allowbreak{} q^{-1})(q +\allowbreak{} q^{-1})\bigl((q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})q^{2n+1} -\allowbreak{} q^{-(2n+1)}\bigr) >\allowbreak{} 0$, establishing strict monotonicity and ruling out all five non-identity permutations of $\{4, 6, 8\}$.
+\end{proof}
+
+\phantomsection\label{rem:lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison}\phantomsection\label{rem:ontological-agnosticism}%
  \clearpage
 \chapter{The Eightfold Way and Flavor Structure}
 \label{chap:eightfold-way}
@@ -67494,7 +67661,43 @@ At the proton-anchored substrate modulus $q_0 > 1$, electron rest-energy scale $
 The pre-Archimedean shared-$(A - 4)$ bulk core cancellation, equilibrium virial sign positivity, lower-branch $2 \times 2$ octupole fixed-point vanishing, cleared $P_4$ hexadecapole identities, and cleared Land'e--Nordheim spin-projection laws are proved in \hyperref[thm:shared-cluster-octupole-alpha-and-spin-projected-beta]{the pre-Archimedean shared-$(A - 4)$ octupole $\alpha$-peel and spin-projected $\beta^-$ theorem}; no unconditional identification of these physical scale parameters is assumed.
 \end{conjecture}
 
-\phantomsection\label{rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison}\section{Varying Euler Characteristic, Mirror Bundle, and Geometric Universality}
+\phantomsection\label{rem:shared-cluster-octupole-alpha-and-spin-projected-beta-comparison}\begin{theorem}[{Five-class $D_3$ face-centred cubic half-twist dihedral edge shares, strict link-closure monotonicity, and cleared boundary-excess decomposition}]
+  \label{thm:fcc-simplicial-dihedral-closure-and-geometric-ratios}
+  \blockannot[compiled]{thm:fcc-simplicial-dihedral-closure-and-geometric-ratios}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_dihedral_classes_explicit}{quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.md}
+  \uses{def:aether-parameter, thm:shared-cluster-octupole-alpha-and-spin-projected-beta}
+Let $R$ be a commutative ring with invertible half-step unit $q_{1/2} \in R^\times$ ($q := q_{1/2}^2$, $q\,q^{-1} =\allowbreak{} q_{1/2}\,q_{1/2}^{-1} =\allowbreak{} 1$, \hyperref[def:aether-parameter]{aether parameter}), balanced quantum integer $[2]_q := q + q^{-1}$, two-row Markov parameter $z_2 \in R$ satisfying $[2]_q z_2 = q^2$ (with bar partner $[2]_q \bar{z}_2 = q^{-2}$), and mirror inverse $g_{\mathrm{mirror}} \in R$ satisfying $[2]_q g_{\mathrm{mirror}} = 1$:
+
+\begin{enumerate}
+  \item \emph{Five dihedral link-closure classes and strict link-closure monotonicity.} Across the five tetrahedral-plus-octahedral edge-cell occupancy classes $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$ of the close-packed lattice $D_3$ (\hyperref[thm:shared-cluster-octupole-alpha-and-spin-projected-beta]{shared-cluster octupole $\alpha$-peel and spin-projected $\beta$ comparison}) \cite{hafstad-teller1938, ikeda-takigawa-horiuchi1968, cook-dallacasa1987}, define the half-twist edge-share sequence $s_k := z_2 q_{1/2}^{-k} \in R$. Over $R$, $(q^2 + 1) z_2 = q^3$, $[2]_q s_k = q_{1/2}^{4 - k}$ for $k \le 4$ (evaluating explicitly to $([2]_q s_0, [2]_q s_1, [2]_q s_2, [2]_q s_3, [2]_q s_4) =\allowbreak{} (q^2, q q_{1/2}, q, q_{1/2}, 1)$ with $([2]_q s_4)^2 =\allowbreak{} ([2]_q z_2)([2]_q \bar{z}_2) =\allowbreak{} 1$), $(q^2 +\allowbreak{} 1)s_k =\allowbreak{} (q_{1/2}^4 +\allowbreak{} 1)s_k =\allowbreak{} q_{1/2}^{6 - k}$ for $k \le 6$, and at $q_{1/2} = 1$ every class collapses to $2 s_k = 1$. Over any strict linearly ordered commutative ring $R$ with $q_{1/2} > 1$, $g_{\mathrm{mirror}} > 0$, and $(q_{1/2}^4 +\allowbreak{} 1)g_{\mathrm{mirror}} =\allowbreak{} q_{1/2}^2$, the shares $s_k =\allowbreak{} q_{1/2}^{4 - k} g_{\mathrm{mirror}}$ satisfy
+\end{enumerate}
+
+\[
+  s_4 \;<\; s_3 \;<\; s_2 \;<\; s_1 \;<\; s_0
+  \qquad\text{and}\qquad
+  2 s_4 \;<\; 1.
+\]
+
+\begin{enumerate}
+  \item \emph{Five-class dihedral boundary-excess decomposition.} Partitioning the nearest-neighbour edges of any finite $D_3$ cluster by closed-cell count $k = t_e + o_e \in \{0, 1, 2, 3, 4\}$ with class pair-weight totals $W_0, W_1, W_2, W_3, W_4 \in R$ ($W_{\mathrm{tot}} :=\allowbreak{} \sum_{k=0}^4 W_k$) \cite{ame2020}, the $[2]_q$-cleared edge energy decomposes into the bulk baseline $W_{\mathrm{tot}}$ plus a boundary framing excess supported purely on $0 \le k \le 3$ and vanishing identically on closed $k = 4$ interior edges:
+\end{enumerate}
+
+\[
+  [2]_q \sum_{k=0}^4 s_k W_k - W_{\mathrm{tot}}
+  \;=\;
+  (q_{1/2}^4 - 1)W_0 + (q_{1/2}^3 - 1)W_1 + (q_{1/2}^2 - 1)W_2 + (q_{1/2} - 1)W_3.
+\]
+\end{theorem}
+
+\begin{proof}[{Half-twist $q_{1/2}$ unit cancellation, closed-layer $(t_e, o_e)$ polynomial summation, and $K_4$ barycentric projection}]
+  \label{prf:fcc-simplicial-dihedral-closure-and-geometric-ratios}
+  \blockannot[compiled]{prf:fcc-simplicial-dihedral-closure-and-geometric-ratios}{QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_class_boundary_excess}{quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.md}
+  \uses{thm:fcc-simplicial-dihedral-closure-and-geometric-ratios, thm:shared-cluster-octupole-alpha-and-spin-projected-beta}
+\emph{Item 1.} Multiplying $[2]_q = q + q^{-1}$ by $q$ using $q\,q^{-1} = 1$ gives $q[2]_q = q^2 + 1$, so $(q^2 + 1)z_2 = q([2]_q z_2) = q^3$. For $k \le 4$, writing $4 = (4 - k) + k$ and $q^2 = q_{1/2}^4$ yields $[2]_q s_k =\allowbreak{} ([2]_q z_2)q_{1/2}^{-k} =\allowbreak{} q_{1/2}^{4 - k}(q_{1/2} q_{1/2}^{-1})^k =\allowbreak{} q_{1/2}^{4 - k}$, and similarly $(q^2 + 1)s_k = q_{1/2}^{6 - k}$ for $k \le 6$. Evaluating $k = 0, 1, 2, 3, 4$ gives $(q^2, q q_{1/2}, q, q_{1/2}, 1)$ and $([2]_q z_2)([2]_q \bar{z}_2) =\allowbreak{} q^2 q^{-2} =\allowbreak{} 1 =\allowbreak{} ([2]_q s_4)^2$; setting $q_{1/2} = 1$ forces $q = 1$, $[2]_q = 2$, and $2 s_k = 1$. When $q_{1/2} > 1$ and $g_{\mathrm{mirror}} > 0$, $1 <\allowbreak{} q_{1/2} <\allowbreak{} q_{1/2}^2 <\allowbreak{} q_{1/2}^3 <\allowbreak{} q_{1/2}^4$ implies $s_4 < s_3 < s_2 < s_1 < s_0$, while $(q_{1/2}^2 - 1)^2 > 0$ gives $2 q_{1/2}^2 < q_{1/2}^4 + 1$, whence $2 q_{1/2}^2 g_{\mathrm{mirror}} <\allowbreak{} (q_{1/2}^4 +\allowbreak{} 1)g_{\mathrm{mirror}} =\allowbreak{} q_{1/2}^2$ and $2 s_4 = 2 g_{\mathrm{mirror}} < 1$.
+
+\emph{Item 2.} Expanding $[2]_q \sum_{k=0}^4 s_k W_k -\allowbreak{} \sum_{k=0}^4 W_k =\allowbreak{} \sum_{k=0}^4 ([2]_q s_k -\allowbreak{} 1)W_k$ and substituting $[2]_q s_k = q_{1/2}^{4 - k}$ cancels the $k = 4$ coefficient $(1 - 1)W_4 = 0$, leaving $\sum_{k=0}^3 (q_{1/2}^{4 - k} -\allowbreak{} 1)W_k$.
+\end{proof}
+
+\phantomsection\label{rem:fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison}\section{Varying Euler Characteristic, Mirror Bundle, and Geometric Universality}
 \label{sec:varying-euler-mirror}
 \sectionannot{sec:varying-euler-mirror}
 \phantomsection\label{sec:varying-euler}
@@ -101003,11 +101206,22 @@ John~H. Conway.
 \newblock {\em {On Numbers and Games}}.
 \newblock Academic Press, 1976.
 
+\bibitem{conway-sloane1997}
+John~H. Conway and N.~J.~A. Sloane.
+\newblock {Low-dimensional lattices. VII. Coordination sequences}.
+\newblock {\em Proceedings of the Royal Society of London. Series A},
+  453:2369--2389, 1997.
+
 \bibitem{cook2021}
 Joseph Cook.
 \newblock {\em {Properties of eigenvalues on Riemann surfaces with large
   symmetry groups}}.
 \newblock PhD thesis, Loughborough University, 2021.
+
+\bibitem{cook-dallacasa1987}
+Norman~D. Cook and Valerio Dallacasa.
+\newblock {Face-centered-cubic solid-phase theory of the nucleus}.
+\newblock {\em Physical Review C}, 35(5):1883--1890, 1987.
 
 \bibitem{cooper-long1997}
 Daryl Cooper and Darren~D. Long.
@@ -102037,6 +102251,11 @@ Tom Hadfield and Ulrich Kr{\"a}hmer.
 Richard~J. Hadji and Hugh~R. Morton.
 \newblock {A basis for the full Homfly skein of the annulus}.
 \newblock 2009.
+
+\bibitem{hafstad-teller1938}
+L.~R. Hafstad and E.~Teller.
+\newblock {The alpha-particle model of the nucleus}.
+\newblock {\em Physical Review}, 54:681--692, 1938.
 
 \bibitem{hakimoglu-brown2025}
 Cetin Hakimoglu-Brown.
