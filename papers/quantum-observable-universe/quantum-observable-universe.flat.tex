@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/d4f6c8a8918ad9db8eee96fb8018e55e45a68b54}{\texttt{d4f6c8a89}})}
+\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/c941b3856810afcdedc999c0014fe24a726364c4}{\texttt{c941b3856}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/d4f6c8a8918ad9db8eee96fb8018e55e45a68b54}{\texttt{d4f6c8a89}})}
+{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/c941b3856810afcdedc999c0014fe24a726364c4}{\texttt{c941b3856}})}
 \end{center}
 
 \vspace{0.8em}
@@ -2379,7 +2379,7 @@ The argument has a braid part and a twist part.
 
 \phantomsection\label{rem:ribbon-twist-jets-from-braiding}\begin{proposition}[{The ribbon twist as a cocentral functional on the coend}]
   \label{prop:coend-ribbon-functional}
-  \blockannot[drafted]{prop:coend-ribbon-functional}{}{quantum-observable-universe/quantum-universes/coend-ribbon-functional.md}
+  \blockannot[compiled]{prop:coend-ribbon-functional}{QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.coend_ribbon_functional_complete}{quantum-observable-universe/quantum-universes/coend-ribbon-functional.md}
   \uses{def:quantum-universe, prop:full-twist-twists, prop:self-dual-loop-sign}
 Let $\tau \colon \mathbf{C} \to\allowbreak{} R\text{-}\mathbf{Mod}$ be a transcription of a ribbon category into finitely generated projective modules over a commutative ring $R$. Let $A_\tau =\allowbreak{} \mathrm{Coend}(\tau) =\allowbreak{} \int^{X} \tau(X)^{*} \otimes \tau(X)$, with universal maps $\iota_X \colon \tau(X)^{*} \otimes \tau(X) \to\allowbreak{} A_\tau$. Then $A_\tau$ is a dual-quasitriangular (co-ribbon) Hopf algebra with universal form $r \colon A_\tau \otimes A_\tau \to\allowbreak{} R$. Each $\tau(X)$ is a right $A_\tau$-comodule through
 $\delta_X =\allowbreak{} (\mathrm{id}_X \otimes \iota_X) \circ (\mathrm{id}_X \otimes \mathrm{coev}_X) \colon \tau(X) \to\allowbreak{} \tau(X) \otimes \tau(X)^{*} \otimes \tau(X) \to\allowbreak{} \tau(X) \otimes A_\tau,$
@@ -13851,7 +13851,7 @@ using $q\cdot q^{-1} = 1$. The constant term $-1$ is the product of the two root
 
 \phantomsection\label{rem:chi-sym-alt-atomic-word}\begin{proposition}[{A braid word split along one shared strand closes to a connected sum}]
   \label{prop:closed-braid-connected-sum}
-  \blockannot[drafted]{prop:closed-braid-connected-sum}{}{quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.md}
+  \blockannot[compiled]{prop:closed-braid-connected-sum}{QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.closed_braid_connected_sum_complete}{quantum-observable-universe/braids-and-knots/closed-braid-connected-sum.md}
   \uses{prop:markov-theorem}
 \emph{Let $\beta = \beta_1\beta_2 \in B_n$, where $\beta_1$ is a word in the generators acting on strands $1, \dots, k$ and $\beta_2$ a word in the generators acting on strands $k, \dots, n$, so that the two words share exactly the strand $k$. Then the closure $\hat\beta$ is the connected sum, along the components through strand $k$, of the closure of $\beta_1$ as a braid on $k$ strands and the closure of $\beta_2$ as a braid on $n - k + 1$ strands. Moreover the closure of $\sigma^{\pm 1} \in B_2$, the torus knot $T(2, \pm 1)$, is the unknot, and connected sum with the unknot does not change a link type.}
 
@@ -13860,7 +13860,7 @@ using $q\cdot q^{-1} = 1$. The constant term $-1$ is the product of the two root
 
 \begin{proposition}[{The normalised HOMFLY-PT and Jones polynomials are multiplicative under connected sum}]
   \label{prop:connected-sum-multiplicativity}
-  \blockannot[compiled]{prop:connected-sum-multiplicativity}{QOU.Knot.HomflyConnectedSum.homflyTot_csum}{quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.md}
+  \blockannot[compiled]{prop:connected-sum-multiplicativity}{QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.connected_sum_multiplicativity_homfly_and_jones}{quantum-observable-universe/braids-and-knots/connected-sum-multiplicativity.md}
   \uses{prop:closed-braid-connected-sum}
 \emph{Let $P$ be the HOMFLY-PT polynomial of oriented links, normalised by $P(\text{unknot}) = 1$. For oriented links $L_1$ and $L_2$ and any connected sum $L_1 \# L_2$ formed compatibly with the orientations,}
 
@@ -17995,7 +17995,7 @@ The map is built from one coincidence, that $x$ and $w_1$ have the same $\mathbb
 
 \begin{theorem}[{Minimal-genus hyperelliptic curves with faithful $\mathbb{Z}_5$-symmetry}]
   \label{thm:hyperelliptic-z5-classification}
-  \blockannot[compiled]{thm:hyperelliptic-z5-classification}{QOU.X5Classification.minimal_z5_classification_core}{quantum-observable-universe/brings-surface/hyperelliptic-z5-classification.md}
+  \blockannot[compiled]{thm:hyperelliptic-z5-classification}{QOU.BringsSurface.BolzaHyperellipticZ5.bolza_hyperelliptic_z5_classification}{quantum-observable-universe/brings-surface/hyperelliptic-z5-classification.md}
   \uses{def:hyperelliptic-quintic}
 \emph{Let $X$ be a smooth projective Riemann surface of minimal genus satisfying two conditions:}
 
@@ -29175,7 +29175,7 @@ free parameter, so $z$ is genuinely undetermined there. $\blacksquare$
 
 \begin{proposition}[{Borromean Markov trace $\mathrm{tr}_M(\beta_{\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$}]
   \label{prop:borromean-markov-trace-closed-form}
-  \blockannot[compiled]{prop:borromean-markov-trace-closed-form}{QOU.MassTheory.Backing.BorromeanHeckeTrace.borromean_hecke_trace}{quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.md}
+  \blockannot[compiled]{prop:borromean-markov-trace-closed-form}{QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete}{quantum-observable-universe/mass-endomorphism/borromean-markov-trace-closed-form.md}
   \uses{thm:jones-markov-trace, def:frobenius-hopf-aether}
 \emph{The Markov trace of the Borromean braid
 $\beta_{\mathrm{Bor}} =\allowbreak{} (\sigma_1^{-1}\sigma_2)^3$ on $H_3(q)$, at the
@@ -43800,7 +43800,7 @@ Here the parity is taken with respect to the bar-involution $\sigma$, $q \mapsto
 
 \begin{proposition}[{Littlewood-Richardson coefficient $c^\lambda_{\mu\nu}$ for Iwahori-Hecke branching}]
   \label{prop:lr-coefficient-hecke}
-  \blockannot[compiled]{prop:lr-coefficient-hecke}{QOU.BraidKnot.LRCoefficientHecke}{quantum-observable-universe/mass-theory/lr-coefficient-hecke.md}
+  \blockannot[compiled]{prop:lr-coefficient-hecke}{QOU.MassTheory.HeckeBranchingLR.hecke_littlewood_richardson_branching}{quantum-observable-universe/mass-theory/lr-coefficient-hecke.md}
 \emph{Let $q \in \mathbb{C}^\times$ be either $1$ or not a root of unity (for instance any real $q > 0$), so that the Iwahori-Hecke algebras involved are semisimple. Let $\mu \vdash n_1$, $\nu \vdash n_2$, and $\lambda \vdash n_1 + n_2$ be partitions. The \textbf{Littlewood-Richardson coefficient} $c^\lambda_{\mu\nu}$ is the multiplicity of the irreducible Iwahori-Hecke module $V_\lambda$ in the restriction:}
 
 \[
@@ -44392,7 +44392,7 @@ Each is a one-line computation in $\mathbb{Q}$. Because the inputs $c_3$ and $b^
 
 \begin{proposition}[{The coloured Jones function of a knot is $q$-holonomic}]
   \label{prop:coloured-jones-q-holonomic}
-  \blockannot[drafted]{prop:coloured-jones-q-holonomic}{}{quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.md}
+  \blockannot[compiled]{prop:coloured-jones-q-holonomic}{QOU.MassTheory.ColouredJonesQHolonomic.garoufalidis_le_coloured_jones_q_holonomic}{quantum-observable-universe/mass-theory/coloured-jones-q-holonomic.md}
 \emph{Let $K$ be a knot and $J_K(n) \in \mathbb{Z}[q^{\pm 1}]$ its coloured Jones function, the $n$-th term being the Jones polynomial coloured by the $(n+1)$-dimensional irreducible representation. There are $d \ge 1$ and polynomials $a_0, \dots, a_d \in \mathbb{Z}[q^{\pm 1}, Q]$, not all zero, such that}
 
 \[
@@ -60353,7 +60353,7 @@ Each factor $t_k$ is a fixed element of $H_3(q)$, so its image $\rho_{\mathrm{st
 
 \phantomsection\label{rem:nucleon-ordering-factorization-channels}\begin{proposition}[{The $T_{3,5}$ box braid is minimal: crossing number $10$ and braid index $3$}]
   \label{prop:box-braid-irreducibility}
-  \blockannot[compiled]{prop:box-braid-irreducibility}{QOU.Archimedean.photon_neutrino_requires_T35}{quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.md}
+  \blockannot[compiled]{prop:box-braid-irreducibility}{QOU.BraidsAndKnots.TorusKnotT35.torus_knot_t35_crossing_ten_and_braid_index_three}{quantum-observable-universe/nuclear-interactions/box-braid-irreducibility.md}
   \uses{rem:virtual-particles-exceptional-divisor, ex:photon-wavefront}
 \emph{The torus knot $T_{3,5}$ has crossing number $c(T_{3,5}) = 10$ and braid index $3$. The braid $(\sigma_0\sigma_1)^5 \in B_3$ closes to $T_{3,5}$ and attains both bounds: it uses the fewest strands on which $T_{3,5}$ is a closed braid, and its $10$ crossings are the fewest of any diagram of $T_{3,5}$.}
 
