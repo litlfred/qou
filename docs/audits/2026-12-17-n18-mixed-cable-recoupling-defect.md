@@ -36,11 +36,21 @@ Half. Scope (a) statements only.
 - **Generators fail** (`generator_site_trace`, `generator_site_defect`): σ₁ is diag(−q⁻¹, q) in the
   (12) basis, σ₂ likewise in the (23) basis; the glued trace is the Coxeter character −1 and the
   defect is −([2]² − 2)[2]², nonzero for real q. Scope (a).
-- **Not established: the use-site census.** Which operators the mass tower actually glues through a
-  mixed cable, and whether each is central in the window, is not determined here. The existing
-  `QOU/MassTheory/MTower/CableOctetCut.lean` (`octet_cut`) already gives the general 2 × 2 transfer
-  law for such chains; a site is extensive iff one of its transfer matrices is scalar. Half twists
-  (the electron word σ₀σ₁σ₀) are not central, only their squares are.
+- **Use-site census (read-only grep census, 2026-12-17): no load-bearing use site found.** No
+  accuracy row, mass formula or nuclear/baryon/octet value was found to depend on additivity or
+  multiplicativity across a (2,1) or other mixed cable. Production gluings are through one strand
+  (`atom_braid_word_3A`, the colour-fidelity tower's `#` clause) or a projector-carrying one-row
+  cable; the octet cut is "not wired into production compute"
+  (`docs/audits/2026-12-11-colour-octet-cable-cut.md`). The nearest thing is the sequential-capture
+  TL sweep (`computations/probes/cable_cut_rank/RESULTS.md`), where wide cuts exist but the word is
+  evaluated whole and the factorisation hypothesis was already refuted. This is "not found with
+  these searches", not a proof of absence. Not traced: the eightfold octet baryon masses, the lepton
+  generation rows, the T1/T2 full-twist coupler brief. The pieces on hand (nucleon words, V³ bonds,
+  the half twist σ₀σ₁σ₀) are non-central by form; their hook matrices were not computed.
+- **Reading.** The mixed-cable clause of N18 currently has no consumer: where extensivity is used
+  the cable is one strand. The statements "sl₂ cables carry only one-row pieces" concern
+  projector-carrying colour cables; an uncoloured three-strand window still has the hook block, and
+  no block reconciles the two readings.
 
 ## Quantum pressure, backscatter and jets (owner lead, relayed)
 
