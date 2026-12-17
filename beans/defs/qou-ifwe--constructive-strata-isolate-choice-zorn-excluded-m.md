@@ -63,4 +63,4 @@ This thread now owns qou-4ljd, qou-8h7w, qou-zfhp and qou-b18u. PR #12969 does f
 
 - 2026-12-09T13:39Z (merge-steward): Shrank `docs/audits/local-classical-baseline.json` `560 -> 523` (`-37` files / `-55` hits; `24` Lean modules `GREEN`, `12/12` strangler ratchets clean) and landed on `origin/main` via PR #13310 (`e6589352950d75d65e498e15073fd0e7a46d949f` -> `d383d7381f3329101ab34ffdb9a0a7f33bf473fc`).
 
-2026-12-17: Added child epic `qou-6qok` (Pullback results to vacuum ring `k = End_C(1)` & quadratic aether extension `k_q`; clarify `QU` vs `QOU` axioms vs transcription functor `τ` and clean up hypotheses) per owner directive.
+2026-12-17: Added child epic `qou-dq3c` (Pullback results to vacuum ring `k = End_C(1)` & quadratic aether extension `k_q`; clarify `QU` vs `QOU` axioms vs transcription functor `τ` and clean up hypotheses) per owner directive.

@@ -1,0 +1,15 @@
+---
+# qou-690z
+title: 'Tranche 4 (Transcription Functor Boundary Cleanup): Demote gratuitous T3/T4 R-Mod & Matrix hypotheses to pre-fibre V1/V2/T2 and shrink pre-transcription baseline'
+status: todo
+type: task
+priority: high
+tags:
+    - strangler
+    - vacuum-ring
+created_at: 2026-12-17T12:01:26Z
+updated_at: 2026-12-17T12:01:26Z
+parent: qou-dq3c
+---
+
+Pull back pre-fibre algebraic theorems currently typed in T3 (293 R-Mod/LinearMap files) or T4 (1,057 Matrix/Field files) to V1 (k, δ), V2 (k_q), or T2 (D_R), isolating the transcription fibre functor τ strictly to module rank n = rank_R τ(V_0) (N46), post-τ module trace tr_R (N14, N33), symmetric module flip & modular clock U_* = E^{-T}E, maximal torus R-points, and Λ^{even} R^5 state counting; lock gains with scripts/pre-transcription-audit.py --shrink.
