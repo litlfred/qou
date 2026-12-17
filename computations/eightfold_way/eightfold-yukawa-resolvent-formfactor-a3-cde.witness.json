@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-17T01:35:12.393608+00:00",
-  "commitSha": "10f8f1b2351f410049b6da2d6488abb98d495a4c",
+  "computedAt": "2026-12-17T01:35:38.056220+00:00",
+  "commitSha": "193b1b71e1d7018a876a4ea7bad74421f9f4fdcb",
   "assertions": [
     {
       "name": "graph_laplacian_resolvent_positivity_vs_bozejko_speicher",
@@ -78,11 +78,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 13,
+  "durationMs": 15,
   "computation": "eightfold-yukawa-resolvent-formfactor-a3-cde",
   "scriptFile": "eightfold_yukawa_resolvent_formfactor_a3_cde_probe.py",
   "scriptHash": "7f0dadfb6dfa",
-  "scriptCommitSha": "10f8f1b2351f410049b6da2d6488abb98d495a4c",
+  "scriptCommitSha": "193b1b71e1d7018a876a4ea7bad74421f9f4fdcb",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
