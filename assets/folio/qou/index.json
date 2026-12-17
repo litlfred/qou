@@ -60948,6 +60948,11 @@
           "size": "6.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidingNaturalitySimplicityN68AndEulerPositivityN20.lean",
+          "bytes": 43887,
+          "size": "42.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNS.lean",
           "bytes": 27922,
           "size": "27.3 KB"
