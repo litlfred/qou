@@ -161,6 +161,24 @@
       &quot;reviewed_sha&quot;: &quot;3a3b46cc11cd6851652ee1b6033a2a0215aeb79b&quot;,
       &quot;evidence&quot;: &quot;Reviewer independent of the PR author. T2BraidedPreFibre.lean:422 pre_transcription_functor_boundary_spine and its lemmas (HopfHaarData.leftInvShift_counit/leftInvShift_comp/adjointSection_unit, convActionApp_naturality, quotient_factorization, transparent_double_braiding_trivialized, gerbe_braided_fibre_obstruction via no_faithful_symmetric_braided_fibre_of_chiral, hom_dirac_split, biprodOddDirac_sq, braidedWedgeProj_idem, braided_comp_wedgeProj) matched clause by clause under f≫g = g∘f, X◁f = id_X⊗f, f▷X = f⊗id_X: definitions X_φ, ψ⋆φ, ψ*, ev_A, ▷_X, D_odd, P_∧q; hypotheses hTrans, hChiral, hq, h2, hHecke; all 11 conclusions in ∘ order (X_ψ∘X_φ, ▷_Y∘(id⊗f0)=f0∘▷_X, τ̄∘π_τ=τ, (x_-∘g_H)⊕(g_H∘x_-), P∘β=(-q⁻¹)P); proof steps follow the Lean route (h1–h6 calc, coaction naturality chain, Quotient.sound, μ-cancel + faithfulness, biprod.hom_ext blocks, unscaled Hecke calc). No sorry/admit/axiom in T0RingFree, T1ObservableQuotient, T2BraidedPreFibre.&quot;,
       &quot;notes&quot;: &quot;Lean not rebuilt by the reviewer; notation-only change in PR #14911. Pre-existing wording: statement restricts to natural μ while Lean quantifies over all families (Lean is stronger; paper claim implied).&quot;
+    },
+    {
+      &quot;field_hash&quot;: {
+        &quot;md&quot;: &quot;593d612ecc2a&quot;,
+        &quot;ts&quot;: &quot;662b724a2bab&quot;,
+        &quot;lean&quot;: &quot;1394fd1e571f&quot;,
+        &quot;lean_statement&quot;: &quot;52d7eb04803c&quot;
+      },
+      &quot;result&quot;: &quot;pass&quot;,
+      &quot;reviewer&quot;: {
+        &quot;kind&quot;: &quot;agent&quot;,
+        &quot;id&quot;: &quot;agent:independent-narrative-lean-reviewer-5a1c37cc-2026-12-17&quot;,
+        &quot;version&quot;: &quot;v1&quot;
+      },
+      &quot;reviewed_at&quot;: &quot;2026-12-17T02:21:15.684Z&quot;,
+      &quot;reviewed_sha&quot;: &quot;c941b3856810afcdedc999c0014fe24a726364c4&quot;,
+      &quot;evidence&quot;: &quot;Independent reviewer subagent (session_5a1c37cc-6581-4ce3-a22f-8386b02c20cc). Verified clause-by-clause equivalence between thm:pre-transcription-functor-boundary-spine + prf:pre-transcription-functor-boundary-spine and QOU.PreTranscription.T2BraidedPreFibre.pre_transcription_functor_boundary_spine (T2BraidedPreFibre.lean:422-468, T0RingFree.lean, T1ObservableQuotient.lean, 0 sorry, 0 custom axioms, 0 Classical): bound prefix Haar-dual convolution action morphism \\mathrm{act}_X matches RingFreeQuantumUniverse.convActionApp X := (A ◁ coactionApp X) ≫ (α_ A A X).inv ≫ (ev ▷ X) ≫ (λ_ X).hom and naturality \\mathrm{act}_{Y_0} ∘ (id_A ⊗ f_0) = f_0 ∘ \\mathrm{act}_{X_0} matches convActionApp_naturality; editorial removal of Stage T_0/T_1/T_2 labels leaves all 11 mathematical conclusions and proof steps invariant.&quot;,
+      &quot;notes&quot;: &quot;Notation-only update per owner Q1 ruling 2026-12-17 (\\triangleright_X -&gt; \\mathrm{act}_X and removal of Stage T_0/T_1/T_2 labels). Pre-existing harmless scope packaging unchanged: Clause 3a restricts to natural μ_{X,Y} while Lean proves the obstruction for all objectwise families μ X Y.&quot;
     }
   ]
 }</pre></dd>

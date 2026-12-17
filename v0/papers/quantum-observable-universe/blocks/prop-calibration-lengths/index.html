@@ -35,7 +35,7 @@
     "calibration",
     "length",
     "units",
-    "convention-d",
+    "two-row-markov-trace",
     "classical-limit",
     "bar-involution"
   ],
@@ -78,17 +78,17 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prop-calibration-lengths</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prop:calibration-lengths">en/quantum-observable-universe/#prop:calibration-lengths</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Proposition II.8.19</span> <strong>The three calibration lengths: <code class="language-math math-inline">\lambda_C</code>, the width length <code class="language-math math-inline">L_\beta</code>, and <code class="language-math math-inline">\bar\lambda_\pi</code>.</strong> *Let <code class="language-math math-inline">\hbar</code>, <code class="language-math math-inline">c</code>, <code class="language-math math-inline">m_e</code> (CAL-1) and <code class="language-math math-inline">m_\pi</code> (CAL-3) carry their dimensions, and let <code class="language-math math-inline">q > 1</code> be the aether parameter fixed by CAL-2, with <code class="language-math math-inline">h = q - q^{-1}</code> and the convention-D Markov parameter <code class="language-math math-inline">z_D = q^3/(q^2+1)</code>. Write <code class="language-math math-inline">\lambda_C = \hbar/(m_e c)</code> and <code class="language-math math-inline">\bar\lambda_\pi = \hbar/(m_\pi c)</code>, and define the <strong><dfn class="defterm" id="term-width-length">width length</dfn></strong></p>
-<pre><code class="language-math math-display">  L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_D}(\Delta_S)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},</code></pre>
+<p><span class="fa-block-kind">Proposition II.8.19</span> <strong>The three calibration lengths: <code class="language-math math-inline">\lambda_C</code>, the width length <code class="language-math math-inline">L_\beta</code>, and <code class="language-math math-inline">\bar\lambda_\pi</code>.</strong> *Let <code class="language-math math-inline">\hbar</code>, <code class="language-math math-inline">c</code>, <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>) and <code class="language-math math-inline">m_\pi</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>) carry their dimensions, and let <code class="language-math math-inline">q > 1</code> be the aether parameter fixed by <code class="language-math math-inline">\mathrm{Cal}_q</code>, with <code class="language-math math-inline">h = q - q^{-1}</code> and the two-row Markov parameter <code class="language-math math-inline">z_0 = q^3/(q^2+1)</code>. Write <code class="language-math math-inline">\lambda_C = \hbar/(m_e c)</code> and <code class="language-math math-inline">\bar\lambda_\pi = \hbar/(m_\pi c)</code>, and define the <strong><dfn class="defterm" id="term-width-length">width length</dfn></strong></p>
+<pre><code class="language-math math-display">  L_\beta \;=\; \frac{\hbar c}{Q_\beta}, \qquad Q_\beta = \bigl|\mathrm{tr}_M^{z_0}(\Delta_S)\bigr|\,E_0, \qquad E_0 = \frac{m_e c^2}{q(q-1)},</code></pre>
 <p>where <code class="language-math math-inline">\mathrm{tr}_M^{z}(\Delta_S) = h^2/2 - h z</code> is the <a href="../../../../../en/quantum-observable-universe/#thm:jones-markov-trace">Jones–Markov trace</a> of the short nucleon difference. Then:*</p>
 <ol>
 <li><em>A monomial <code class="language-math math-inline">\hbar^a c^b m_e^d m_\pi^e</code> is a length exactly when <code class="language-math math-inline">a = 1</code>, <code class="language-math math-inline">b = -1</code> and <code class="language-math math-inline">d + e = -1</code>; the lengths are <code class="language-math math-inline">\lambda_C\,(m_\pi/m_e)^e</code>. The calibration masses give two length units and no third.</em></li>
-<li><em><code class="language-math math-inline">2q^2(q^2+1)\,\mathrm{tr}_M^{z_D}(\Delta_S) = -(q^2-1)(q^4+1)</code>, and the CAL-2 length is <code class="language-math math-inline">\lambda_C</code> times a rational function of <code class="language-math math-inline">q</code>:</em></li>
+<li><em><code class="language-math math-inline">2q^2(q^2+1)\,\mathrm{tr}_M^{z_0}(\Delta_S) = -(q^2-1)(q^4+1)</code>, and the <code class="language-math math-inline">\mathrm{Cal}_q</code> length is <code class="language-math math-inline">\lambda_C</code> times a rational function of <code class="language-math math-inline">q</code>:</em></li>
 </ol>
-<pre><code class="language-math math-display">  \frac{L_\beta}{\lambda_C} \;=\; f_\beta(q) \;=\; \frac{2q^3(q^2+1)}{(q+1)(q^4+1)}, \qquad f_\beta(q)\,\bigl|\mathrm{tr}_M^{z_D}(\Delta_S)\bigr| = q(q-1).</code></pre>
+<pre><code class="language-math math-display">  \frac{L_\beta}{\lambda_C} \;=\; f_\beta(q) \;=\; \frac{2q^3(q^2+1)}{(q+1)(q^4+1)}, \qquad f_\beta(q)\,\bigl|\mathrm{tr}_M^{z_0}(\Delta_S)\bigr| = q(q-1).</code></pre>
 <p><em>So <code class="language-math math-inline">L_\beta</code> is the length <code class="language-math math-inline">\hbar c/E_0</code> divided by one Markov trace.</em></p>
 <ol start="3">
-<li><em>(Classical point.) <code class="language-math math-inline">f_\beta(q) - 1 = (q-1)\,(q^4+2q^2+2q+1)/\bigl((q+1)(q^4+1)\bigr)</code>, so <code class="language-math math-inline">f_\beta(1) = 1</code>: at <code class="language-math math-inline">q = 1</code> the CAL-2 length coincides with <code class="language-math math-inline">\lambda_C</code>. In the coordinate <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> of the formal group <code class="language-math math-inline">\widehat{\mathbb G}_m</code>, <code class="language-math math-inline">f_\beta = 1 + \tfrac32\,\hbar_q + O(\hbar_q^2)</code>.</em></li>
+<li><em>(Classical point.) <code class="language-math math-inline">f_\beta(q) - 1 = (q-1)\,(q^4+2q^2+2q+1)/\bigl((q+1)(q^4+1)\bigr)</code>, so <code class="language-math math-inline">f_\beta(1) = 1</code>: at <code class="language-math math-inline">q = 1</code> the <code class="language-math math-inline">\mathrm{Cal}_q</code> length coincides with <code class="language-math math-inline">\lambda_C</code>. In the coordinate <code class="language-math math-inline">\hbar_q = 1 - q^{-1}</code> of the formal group <code class="language-math math-inline">\widehat{\mathbb G}_m</code>, <code class="language-math math-inline">f_\beta = 1 + \tfrac32\,\hbar_q + O(\hbar_q^2)</code>.</em></li>
 <li><em>(Bar weight.) <code class="language-math math-inline">f_\beta(q^{-1}) = q^{-3} f_\beta(q)</code>.</em></li>
 </ol>
 </div>
@@ -103,7 +103,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>The three calibration lengths: $\lambda_C$, the width length $L_\beta$, and $\bar\lambda_\pi$</dd>
 <dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/rem-calibration-inputs</li><li>papers/quantum-observable-universe/blocks/thm-jones-markov-trace</li><li>papers/quantum-observable-universe/blocks/rem-energy-scale-planck</li></ul></dd>
 <dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-calibration-lengths</dd>
-<dt>tags</dt><dd><ul><li>calibration</li><li>length</li><li>units</li><li>convention-d</li><li>classical-limit</li><li>bar-involution</li></ul></dd>
+<dt>tags</dt><dd><ul><li>calibration</li><li>length</li><li>units</li><li>two-row-markov-trace</li><li>classical-limit</li><li>bar-involution</li></ul></dd>
 <dt>defines</dt><dd>width-length</dd>
 <dt>leanRef</dt><dd>qou:QOU.FluidDynamics.CalibrationLengths.calibration_lengths_statement</dd>
 <dt>text</dt><dd>calibration-lengths.md</dd>

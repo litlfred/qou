@@ -31,7 +31,7 @@
     "magic-numbers",
     "1ppb",
     "derivation",
-    "scope-b-excluded"
+    "structural-obstruction"
   ],
   "leanRef": "qou:QOU.BraidKnot.SigmaShellFromBetaChainDerivation",
   "text": "sigma-shell-from-beta-chain-derivation.md",

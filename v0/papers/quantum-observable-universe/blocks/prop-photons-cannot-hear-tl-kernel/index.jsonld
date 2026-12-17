@@ -12,7 +12,7 @@
   ],
   "label": "prop:photons-cannot-hear-tl-kernel",
   "kind": "proposition",
-  "title": "Under convention D the photons cannot hear the Temperley–Lieb kernel",
+  "title": "Under the two-row Markov trace the photons cannot hear the Temperley–Lieb kernel",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-photon",
     "papers/quantum-observable-universe/blocks/prop-photon-response-determines-q",
@@ -25,7 +25,7 @@
   "tags": [
     "photon",
     "markov-trace",
-    "convention-d",
+    "two-row-markov-trace",
     "temperley-lieb",
     "isospectral",
     "vacuum-ring",

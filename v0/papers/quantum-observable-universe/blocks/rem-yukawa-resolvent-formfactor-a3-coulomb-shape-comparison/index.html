@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",
+  "kind": "remark",
+  "title": "Empirical $A = 3$ (${}^3\\mathrm{He}\\text{--}{}^3\\mathrm{H}$) Coulomb shape comparison boundary, $0s_{1/2}^2$ versus rigid-triangle convolution, and strong charge-symmetry-breaking headroom",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb",
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "cites": [
+    "references/nolen-schiffer1969",
+    "references/koelink-swarttouw-1994",
+    "references/ame2020",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "mirror-nuclei",
+    "coulomb",
+    "three-body",
+    "cal-pi",
+    "benchmarks"
+  ],
+  "text": "yukawa-resolvent-formfactor-a3-coulomb-shape-comparison.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/rem-yukawa-resolvent-formfactor-a3-coulomb-shape-comparison/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-yukawa-resolvent-formfactor-a3-coulomb-shape-comparison</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison">en/quantum-observable-universe/#rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Remark II.9.101</span> <strong>Empirical <code class="language-math math-inline">A = 3</code> (<code class="language-math math-inline">{}^3\mathrm{He}\text{--}{}^3\mathrm{H}</code>) Coulomb shape comparison boundary, <code class="language-math math-inline">0s_{1/2}^2</code> versus rigid-triangle convolution, and strong charge-symmetry-breaking headroom.</strong> <em>Empirical comparison boundary and remaining structural premise.</em> Evaluating <a href="../../../../../en/quantum-observable-universe/#thm:yukawa-resolvent-formfactor-a3-coulomb-shape">the graph-Laplacian Yukawa resolvent form-factor hierarchy</a> across locally varying patches <code class="language-math math-inline">q(x) > 1</code>---with <code class="language-math math-inline">q_0 = 1.10997858275\dots</code> serving as the local ambient patch benchmark under <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code> (<a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">calibration inputs</a>) and zero fitted parameters---places the <code class="language-math math-inline">k = 3</code> cusp-free Borromean resolvent directly against the <code class="language-math math-inline">A = 3</code> (<code class="language-math math-inline">{}^3\mathrm{He}\text{--}{}^3\mathrm{H}</code>) mirror Coulomb displacement <span class="cite" data-keys="nolen-schiffer1969 ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/nolen-schiffer1969/">Nolen and Schiffer 1969</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>:</p>
+<ol>
+<li><em>Zero-fit <code class="language-math math-inline">k = 3</code> Wallis radical versus uniform-ball Nolen--Schiffer shortfall.</em> Taking the positive real square root of <code class="language-math math-inline">f_{(3)}^2 = \tfrac{35721}{131072}</code> gives the parameter-free algebraic shape factor</li>
+</ol>
+<pre><code class="language-math math-display">  f_{(3)} \;=\; \frac{189\sqrt{2}}{512} \;\approx\; 0.5220436783.</code></pre>
+<p>Against the empirical zero-charge-symmetry-breaking <code class="language-math math-inline">{}^3\mathrm{He}\text{--}{}^3\mathrm{H}</code> shape ratio <code class="language-math math-inline">f_{\mathrm{req}} = \Delta B_{\mathrm{exp}}\,r_{\mathrm{exp}} / (\alpha_{\mathrm{EM}}\hbar c) \approx 0.5214134</code> (<code class="language-math math-inline">\Delta B_{\mathrm{exp}} = 0.7638\;\mathrm{MeV}</code> <span class="cite" data-keys="ame2020">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ame2020/">Huang et al. 2021</a>]</span>, <code class="language-math math-inline">r_{\mathrm{exp}} = 1.9661\;\mathrm{fm}</code> <span class="cite" data-keys="codata2022 pdg2024">[<a href="../../../../../en/folio-assistant-core/bibliography/references/codata2022/">CODATA Task Group on Fundamental Constants 2022</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/pdg2024/">Navas and Particle Data Group 2024</a>]</span>), <code class="language-math math-inline">f_{(3)}</code> yields <code class="language-math math-inline">\Delta E_C(r_{\mathrm{exp}}) = 0.764686\;\mathrm{MeV}</code>, differing by <code class="language-math math-inline">+0.1209\%</code> and closing <code class="language-math math-inline">98.89\%</code> of the <code class="language-math math-inline">-10.87\%</code> uniform-ball Nolen--Schiffer shortfall (<code class="language-math math-inline">f_{\mathrm{ball}} = \tfrac{3\sqrt{15}}{25} \approx 0.464758</code>, <code class="language-math math-inline">0.680774\;\mathrm{MeV}</code>). Paired with the cell radius <code class="language-math math-inline">r_{\mathrm{rms}}(A = 3) = \sqrt{3/5}\,q_0^2\bar{\lambda}_\pi\,3^{1/3} = 1.945980\;\mathrm{fm}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code> input <code class="language-math math-inline">m_{\pi^\pm}</code>) and derived <code class="language-math math-inline">\alpha_{\mathrm{EM}}^{-1}(q_0) = 137.035935094</code>, <code class="language-math math-inline">f_{(3)}</code> gives <code class="language-math math-inline">\Delta E_C = 0.772592\;\mathrm{MeV}</code> (<code class="language-math math-inline">+1.151\%</code> vs <code class="language-math math-inline">0.7638\;\mathrm{MeV}</code>), lying within <code class="language-math math-inline">0.39\%</code> of the Jackson-lattice Hahn--Exton <code class="language-math math-inline">q</code>-Hankel s-shell evaluation (<code class="language-math math-inline">f_{q\text{-}\mathrm{Hankel}} = 0.5200113</code>, <code class="language-math math-inline">\Delta E_C(r_{\mathrm{exp}}) = 0.76171\;\mathrm{MeV}</code>, <code class="language-math math-inline">-0.27\%</code>) <span class="cite" data-keys="koelink-swarttouw-1994">[<a href="../../../../../en/folio-assistant-core/bibliography/references/koelink-swarttouw-1994/">Koelink and Swarttouw 1994</a>]</span>:</p>
+<table>
+<thead>
+<tr>
+<th>Charge-density profile</th>
+<th align="right">Exact <code class="language-math math-inline">f^2</code></th>
+<th align="right">Exact <code class="language-math math-inline">f</code></th>
+<th align="right">Decimal <code class="language-math math-inline">f</code></th>
+<th align="right"><code class="language-math math-inline">{}^3\mathrm{He}</code> <code class="language-math math-inline">\Delta E_C(r_{\mathrm{exp}})</code></th>
+<th align="right">Offset vs <code class="language-math math-inline">0.5214134</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Rigid point triangle (<code class="language-math math-inline">x \to \infty</code>)</td>
+<td align="right"><code class="language-math math-inline">\tfrac{1}{12}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{\sqrt{3}}{6}</code></td>
+<td align="right"><code class="language-math math-inline">0.288675</code></td>
+<td align="right"><code class="language-math math-inline">0.422845\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">-44.6360\%</code></td>
+</tr>
+<tr>
+<td>Uniform ball</td>
+<td align="right"><code class="language-math math-inline">\tfrac{27}{125}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{3\sqrt{15}}{25}</code></td>
+<td align="right"><code class="language-math math-inline">0.464758</code></td>
+<td align="right"><code class="language-math math-inline">0.680774\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">-10.8657\%</code></td>
+</tr>
+<tr>
+<td>Single spherical shell</td>
+<td align="right"><code class="language-math math-inline">\tfrac{1}{4}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{1}{2}</code></td>
+<td align="right"><code class="language-math math-inline">0.500000</code></td>
+<td align="right"><code class="language-math math-inline">0.732397\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">-4.1068\%</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">4</code>-pole Yukawa (<code class="language-math math-inline">k = 4</code>)</td>
+<td align="right"><code class="language-math math-inline">\tfrac{552123}{2097152}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{429\sqrt{6}}{2048}</code></td>
+<td align="right"><code class="language-math math-inline">0.513101</code></td>
+<td align="right"><code class="language-math math-inline">0.751587\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">-1.5942\%</code></td>
+</tr>
+<tr>
+<td><strong><code class="language-math math-inline">3</code>-pole Borromean (<code class="language-math math-inline">k = 3</code>)</strong></td>
+<td align="right"><strong><code class="language-math math-inline">\tfrac{35721}{131072}</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">\tfrac{189\sqrt{2}}{512}</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">0.522044</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">0.764686\;\mathrm{MeV}</code></strong></td>
+<td align="right"><strong><code class="language-math math-inline">+0.1209\%</code></strong></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">2</code>-pole dipole (<code class="language-math math-inline">k = 2</code>)</td>
+<td align="right"><code class="language-math math-inline">\tfrac{75}{256}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{5\sqrt{3}}{16}</code></td>
+<td align="right"><code class="language-math math-inline">0.541266</code></td>
+<td align="right"><code class="language-math math-inline">0.792843\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">+3.8074\%</code></td>
+</tr>
+<tr>
+<td><code class="language-math math-inline">1</code>-pole Yukawa (<code class="language-math math-inline">k = 1</code>)</td>
+<td align="right"><code class="language-math math-inline">\tfrac{3}{8}</code></td>
+<td align="right"><code class="language-math math-inline">\tfrac{\sqrt{6}}{4}</code></td>
+<td align="right"><code class="language-math math-inline">0.612372</code></td>
+<td align="right"><code class="language-math math-inline">0.897000\;\mathrm{MeV}</code></td>
+<td align="right"><code class="language-math math-inline">+17.4447\%</code></td>
+</tr>
+</tbody>
+</table>
+<ol start="2">
+<li><em>Quantum <code class="language-math math-inline">0s_{1/2}^2</code> overlap versus classical rigid-triangle vertices and strong charge-symmetry-breaking headroom.</em> Convolving an equilateral triangle of side <code class="language-math math-inline">d = \tfrac{3}{2}\bar{\lambda}_\pi = 2.120725\;\mathrm{fm}</code> (<a href="../../../../../en/quantum-observable-universe/#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb">single-Yukawa site-pair proposition</a>) with a <code class="language-math math-inline">k</code>-pole core at dimensionless ratio <code class="language-math math-inline">x = \Lambda d</code> yields <code class="language-math math-inline">f_{\mathrm{eff}}(k, x) = \tfrac{1}{2}\bigl(1 - e^{-x} P_{2k-1}(x)\bigr)\sqrt{\tfrac{1}{3} + \tfrac{6k}{x^2}}</code>, interpolating from <code class="language-math math-inline">f_{(k)}</code> at <code class="language-math math-inline">x \to 0^+</code> (concentric <code class="language-math math-inline">0s_{1/2}^2</code> center-of-mass s-wave overlap) down to <code class="language-math math-inline">\tfrac{\sqrt{3}}{6} \approx 0.288675</code> as <code class="language-math math-inline">x \to \infty</code>. At compact nucleon core scale (<code class="language-math math-inline">x \approx 6.33</code>), rigid vertex separation drops <code class="language-math math-inline">f_{\mathrm{eff}}</code> to <code class="language-math math-inline">0.392\text{--}0.418</code>, whereas bare single-pion width (<code class="language-math math-inline">x = 3/2</code>) inflates the dimensional charge radius <code class="language-math math-inline">\sqrt{d^2/3 + 6k\bar{\lambda}_\pi^2}</code> to <code class="language-math math-inline">5.05\text{--}6.12\;\mathrm{fm}</code>; reaching <code class="language-math math-inline">f \approx 0.51\text{--}0.522</code> at <code class="language-math math-inline">r_{\mathrm{rms}} \approx 1.95\;\mathrm{fm}</code> therefore requires <code class="language-math math-inline">0s_{1/2}^2</code> s-wave overlap. Because concentric <code class="language-math math-inline">k = 3</code> saturates <code class="language-math math-inline">\Delta B_{\mathrm{exp}}</code> at zero strong charge-symmetry breaking while short-range correlation <code class="language-math math-inline">x \in [1.5, 3.0]</code> on <code class="language-math math-inline">k = 3</code> lowers <code class="language-math math-inline">\Delta E_C</code> to <code class="language-math math-inline">0.710\text{--}0.749\;\mathrm{MeV}</code> (leaving <code class="language-math math-inline">0.015\text{--}0.054\;\mathrm{MeV}</code> for strong <code class="language-math math-inline">m_d - m_u</code> and <code class="language-math math-inline">\rho\text{--}\omega</code> charge-symmetry breaking), both the three-strand Faddeev derivation of the <code class="language-math math-inline">0s_{1/2}^2</code> three-pole form factor and the strong charge-symmetry-breaking split remain explicitly conditional on the three-pole form-factor premise rather than altering the default s-shell evaluation.</li>
+</ol>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape-comparison.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape-comparison.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Remark</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>rem:yukawa-resolvent-formfactor-a3-coulomb-shape-comparison</dd>
+<dt>kind</dt><dd>remark</dd>
+<dt>title</dt><dd>Empirical $A = 3$ (${}^3\mathrm{He}\text{--}{}^3\mathrm{H}$) Coulomb shape comparison boundary, $0s_{1/2}^2$ versus rigid-triangle convolution, and strong charge-symmetry-breaking headroom</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape</li><li>papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb</li><li>papers/quantum-observable-universe/blocks/rem-calibration-inputs</li></ul></dd>
+<dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape</dd>
+<dt>cites</dt><dd><ul><li>references/nolen-schiffer1969</li><li>references/koelink-swarttouw-1994</li><li>references/ame2020</li><li>references/codata2022</li><li>references/pdg2024</li></ul></dd>
+<dt>tags</dt><dd><ul><li>mirror-nuclei</li><li>coulomb</li><li>three-body</li><li>cal-pi</li><li>benchmarks</li></ul></dd>
+<dt>text</dt><dd>yukawa-resolvent-formfactor-a3-coulomb-shape-comparison.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

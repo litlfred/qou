@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:chiral-quark-b3-slots-and-jarlskog-cp</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-chiral-quark-b3-slots-and-jarlskog-cp",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:chiral-quark-b3-slots-and-jarlskog-cp",
+  "kind": "proof",
+  "title": "Two-dimensional Specht hook power induction, $3 \\times 3$ Gaussian Hermitian commutator determinant expansion, and $R[\\zeta_5]$ cyclotomic residue arithmetic",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity",
+  "text": "chiral-quark-b3-slots-and-jarlskog-cp-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-chiral-quark-b3-slots-and-jarlskog-cp/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:chiral-quark-b3-slots-and-jarlskog-cp</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-chiral-quark-b3-slots-and-jarlskog-cp</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:chiral-quark-b3-slots-and-jarlskog-cp">en/quantum-observable-universe/#prf:chiral-quark-b3-slots-and-jarlskog-cp</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Two-dimensional Specht hook power induction, <code class="language-math math-inline">3 \times 3</code> Gaussian Hermitian commutator determinant expansion, and <code class="language-math math-inline">R[\zeta_5]</code> cyclotomic residue arithmetic.</strong> <em>Item 1.</em> Direct <code class="language-math math-inline">2 \times 2</code> coordinate multiplication over <code class="language-math math-inline">R</code> using <code class="language-math math-inline">q\,q^{-1} = 1</code> verifies the quadratic relation <code class="language-math math-inline">\rho(\sigma_i)^2 = (q - q^{-1})\rho(\sigma_i) + \mathrm{id}</code>, the involution <code class="language-math math-inline">\rho(\Delta_3)^2 = \mathrm{id}</code>, and <code class="language-math math-inline">\rho(\Delta_3)\rho(\sigma_0)\rho(\Delta_3) = \rho(\sigma_1)</code>. By induction on <code class="language-math math-inline">n</code>, <code class="language-math math-inline">\rho(\sigma_0)^n</code> is lower-triangular with diagonal <code class="language-math math-inline">(q^n, (-q^{-1})^n)</code> and lower-left entry <code class="language-math math-inline">f_n</code>, while <code class="language-math math-inline">\rho(\sigma_1)^n</code> is upper-triangular with diagonal <code class="language-math math-inline">((-q^{-1})^n, q^n)</code> and upper-right entry <code class="language-math math-inline">f_n</code>. At odd exponents <code class="language-math math-inline">2j + 1</code> and <code class="language-math math-inline">2k + 1</code>, <code class="language-math math-inline">(-q^{-1})^{2j+1} = -q^{-(2j+1)}</code> and <code class="language-math math-inline">\det\nolimits_2\rho(\sigma_i^{2j+1}) = -1</code>. Inverting <code class="language-math math-inline">\rho(\sigma_1^{2k+1})</code> via <code class="language-math math-inline">\det\nolimits_2 = -1</code> and taking the commutator <code class="language-math math-inline">[\rho(\sigma_0^{2j+1}), \rho(\sigma_1^{-(2k+1)})]</code> factors out <code class="language-math math-inline">f_{2j+1} f_{2k+1}</code>, reducing its <code class="language-math math-inline">2 \times 2</code> determinant in <code class="language-math math-inline">R</code> to <code class="language-math math-inline">(q^2 + 1 + q^{-2})f_{2j+1}^2 f_{2k+1}^2</code>. When <code class="language-math math-inline">q > 1</code>, <code class="language-math math-inline">(q + q^{-1})f_{2m+1} = q^{2m+1} + q^{-(2m+1)} > 0</code> with <code class="language-math math-inline">q + q^{-1} > 0</code>, forcing <code class="language-math math-inline">f_{2m+1} > 0</code> and <code class="language-math math-inline">(q^2 + 1 + q^{-2})f_{2j+1}^2 f_{2k+1}^2 > 0</code>. Appending a third diagonal block <code class="language-math math-inline">c_u > 0</code> to <code class="language-math math-inline">\rho(\sigma_0^{2j+1})</code> (<code class="language-math math-inline">\det\nolimits_2 = -1</code>) and <code class="language-math math-inline">c_d > 0</code> to <code class="language-math math-inline">\rho(\sigma_1^{-2k})</code> (<code class="language-math math-inline">\det\nolimits_2 = +1</code>) gives <code class="language-math math-inline">\det\nolimits_3 M_u = -c_u</code> and <code class="language-math math-inline">\det\nolimits_3 M_d = +c_d</code>, so <code class="language-math math-inline">(\det\nolimits_3 M_u)(\det\nolimits_3 M_d) = -c_u c_d &#x3C; 0</code>.</p>
+<p><em>Item 2.</em> When every entry of <code class="language-math math-inline">V</code> has zero imaginary part in <code class="language-math math-inline">R[i]</code>, the four-fold product <code class="language-math math-inline">V_{12}V_{23}V_{13}^* V_{22}^*</code> lies in <code class="language-math math-inline">R</code>, so its imaginary part is <code class="language-math math-inline">0</code>. For <code class="language-math math-inline">H_d = \mathrm{diag}(d_1, d_2, d_3)</code> and Hermitian <code class="language-math math-inline">H_u</code>, the commutator <code class="language-math math-inline">C := [H_u, H_d]</code> has zero diagonal and skew-entries <code class="language-math math-inline">C_{rs} = (d_s - d_r)h_{rs}</code> (<code class="language-math math-inline">r &#x3C; s</code>), <code class="language-math math-inline">C_{sr} = -(d_s - d_r)h_{rs}^*</code>. Expanding <code class="language-math math-inline">\det\nolimits_3 C = C_{12}C_{23}C_{31} + C_{13}C_{32}C_{21}</code> in <code class="language-math math-inline">R[i]</code> gives</p>
+<pre><code class="language-math math-display">  \det\nolimits_3[H_u, H_d]
+  \;=\;
+  -(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\bigl(h_{12}h_{23}h_{13}^* - h_{12}^* h_{23}^* h_{13}\bigr)
+  \;=\;
+  -2i\,(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\mathrm{Im}\bigl(h_{12}h_{23}h_{13}^*\bigr).</code></pre>
+<p>If <code class="language-math math-inline">H_u</code> is real symmetric (<code class="language-math math-inline">h_{rs} \in R</code>), <code class="language-math math-inline">\mathrm{Im}(h_{12}h_{23}h_{13}^*) = 0</code>. Likewise, for <code class="language-math math-inline">h_{rs}' = \eta_r a_{rs}\eta_s^*</code> with <code class="language-math math-inline">a_{rs} \in R</code> and <code class="language-math math-inline">\eta_r\eta_r^* = 1</code>, <code class="language-math math-inline">h_{12}' h_{23}' (h_{13}')^* = a_{12}a_{23}a_{13}(\eta_1\eta_1^*)(\eta_2\eta_2^*)(\eta_3\eta_3^*) = a_{12}a_{23}a_{13} \in R</code>, whose imaginary part vanishes.</p>
+<p><em>Item 3.</em> In <code class="language-math math-inline">R[\zeta_5] = R \cdot 1 \oplus R \cdot \zeta_5 \oplus R \cdot \zeta_5^2 \oplus R \cdot \zeta_5^3</code> with <code class="language-math math-inline">\zeta_5^4 = -1 - \zeta_5 - \zeta_5^2 - \zeta_5^3</code>, one has <code class="language-math math-inline">\zeta_5^5 = 1</code> and <code class="language-math math-inline">\zeta_5^7 = \zeta_5^2 = \overline{\zeta_5^3}</code>. Subtracting <code class="language-math math-inline">\overline{\zeta_5^r}</code> from <code class="language-math math-inline">\zeta_5^r</code> yields non-zero basis coefficients <code class="language-math math-inline">\pm 1</code> for every <code class="language-math math-inline">r \in \{1, 2, 3, 4\}</code>. Substituting <code class="language-math math-inline">h_{12} = f_3(c_5 + i s_5)</code>, <code class="language-math math-inline">h_{23} = f_5</code>, and <code class="language-math math-inline">h_{13} = f_7</code> into Item 2 gives <code class="language-math math-inline">\mathrm{Im}(h_{12}h_{23}h_{13}^*) = f_3 f_5 f_7 s_5 > 0</code>, whence <code class="language-math math-inline">\mathrm{Im}(\det\nolimits_3[H_u, H_d]) = -2(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)f_3 f_5 f_7 s_5 &#x3C; 0</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/chiral-quark-b3-slots-and-jarlskog-cp-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:chiral-quark-b3-slots-and-jarlskog-cp</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Two-dimensional Specht hook power induction, $3 \times 3$ Gaussian Hermitian commutator determinant expansion, and $R[\zeta_5]$ cyclotomic residue arithmetic</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-chiral-quark-b3-slots-and-jarlskog-cp</li><li>papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing</li><li>papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.specht21_odd_winding_positivity_and_local_patch_monotonicity</dd>
+<dt>text</dt><dd>chiral-quark-b3-slots-and-jarlskog-cp-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

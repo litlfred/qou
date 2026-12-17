@@ -12,9 +12,16 @@
   ],
   "label": "prose:intro-worked-miniature",
   "kind": "prose",
-  "title": "A worked miniature: the Solomon link from braid word to number",
+  "title": "A worked miniature: the Solomon link from braid word to measurement",
   "uses": [
-    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace"
+    "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
+    "papers/quantum-observable-universe/blocks/thm-jones-markov-trace",
+    "papers/quantum-observable-universe/blocks/conj-muon-lepton-relation",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "cites": [
+    "references/codata2022",
+    "references/pdg2024"
   ],
   "tags": [
     "introduction",

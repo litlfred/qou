@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2027,
+      "count": 2024,
       "unit": "open beans"
     }
   },
@@ -19543,7 +19543,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:05:00Z",
-      "updatedAt": "2026-12-16T14:31:08Z",
+      "updatedAt": "2026-12-17T03:24:26Z",
       "preview": "722 declarations name a classical constant in their own term: Classical.choose, Exists.choose, Classical.em, Classical.propDecidable (which the classical tactic and open Classical insert), Classical.byContradiction and byCases. Static counts on the same tree: 43 files with open Classical, 537 using the classical tactic, 17 using Classical.choose, Exists.choose or Classical.epsilon. Fix: supply Dec",
       "file": "beans/defs/qou-4ljd--remove-local-classical-use.md",
       "page": "qou-4ljd/"
@@ -67967,14 +67967,14 @@
     {
       "id": "qou-lt24",
       "title": "Prove BringLiftedTriangulation table isomorphic to deg3_icosahedral_surface; per-edge resistances via Kirchhoff thread",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:40:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T03:24:26Z",
       "preview": "Options doc 5a. The explicit 60-triangle table and the abstract dart model on main are not yet proved isomorphic. The Kirchhoff thread is building a Kron-exact tower on the table (stellar_refine_exact).\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmmkt8aUZmDYSYiHEg3MwY)\nChecked against main 129211883 and the 124 PRs merged ",
       "file": "beans/defs/qou-lt24--lifted-triangulation-iso-dart-model.md",
       "page": "qou-lt24/"
@@ -79238,14 +79238,14 @@
     {
       "id": "qou-pm4z",
       "title": "Permutohedron of S4 inside the Bring map: prove the S4 x C2 symmetry and the hexagon structure in Lean",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "normal",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T18:40:00Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T03:24:26Z",
       "preview": "Options doc 5d. On the branch: BringPermutohedron.lean proves the edges and squares. Not yet in Lean: the 45 placements and their 30/10/5 orbits, the order-48 stabilizer of the symmetric copy, and that the 8 hexagons are 6-rings around no vertex (probe bring_permutohedron.py).\n\n## 2026-12-15 — re-measured, still open (milestone drain round 2, conjectures slice; https://claude.ai/code/session_01Qmm",
       "file": "beans/defs/qou-pm4z--permutohedron-in-bring-map.md",
       "page": "qou-pm4z/"
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-17T02:01:31Z",
+      "updatedAt": "2026-12-17T03:01:07Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -90860,14 +90860,14 @@
     {
       "id": "qou-t5wl",
       "title": "Lean: graph proof of the Hecke basis theorem (regular representation + triangularity)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "low",
       "parent": "qou-tpzf",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-11-29T17:10:48Z",
-      "updatedAt": "2026-12-16T22:14:47Z",
+      "updatedAt": "2026-12-17T03:24:26Z",
       "preview": "Alternative to the ~18,700-line critical-pair route in HeckeCompletion.lean: (1) define the regular representation on functions on S_n as the edge-local 2x2 rule; (2) check quadratic/braid/far-commutation on squares and hexagons only; (3) irreducible words of the completed system are reduced and map to distinct permutations, so T_w(delta_e)=delta_w gives independence; (4) termination is proved. Bo",
       "file": "beans/defs/qou-t5wl--lean-graph-proof-of-the-hecke-basis-theorem-regula.md",
       "page": "qou-t5wl/"
@@ -116797,13 +116797,13 @@
         "status": "in-progress",
         "epics": 29,
         "total": 614,
-        "closed": 200,
-        "open": 406,
-        "inProgress": 15,
+        "closed": 203,
+        "open": 403,
+        "inProgress": 12,
         "todo": 390,
         "draft": 1,
         "unclassified": 8,
-        "share": 0.33003300330033003,
+        "share": 0.334983498349835,
         "page": "b9cj/"
       },
       {
@@ -116904,8 +116904,8 @@
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2027,
-    "coveredOpen": 1899,
+    "openTotal": 2024,
+    "coveredOpen": 1896,
     "duplicateIds": 0
   }
 }

@@ -2,9 +2,9 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "1f4025e00c60ab6837442c3c7d2c269bbaf33479697723042fecb7d162af4a72",
+    "sha256": "6a5602a6d7e6fe86e81980f0be7c907c310cffc9c628e34032a0135c74e555c9",
     "entries": 12647,
-    "bytes": 43957487
+    "bytes": 44012454
   },
   "scopes": [
     {
@@ -19,10 +19,10 @@
       "kind": "instance",
       "path": "assets/js/search/cat-harness.json",
       "entries": 9661,
-      "bytes": 28595553,
+      "bytes": 28604265,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 74228823
+        "bytes": 74206091
       }
     },
     {
@@ -44,10 +44,10 @@
       "kind": "document",
       "path": "assets/js/search/doc-en-quantum-observable-universe.json",
       "entries": 416,
-      "bytes": 11651849,
+      "bytes": 11698319,
       "index": {
         "path": "assets/js/search/doc-en-quantum-observable-universe.idx.json",
-        "bytes": 34310385
+        "bytes": 34439442
       }
     },
     {
@@ -76,10 +76,10 @@
       "kind": "instance",
       "path": "assets/js/search/folio-assistant-core.json",
       "entries": 2466,
-      "bytes": 3078616,
+      "bytes": 3078401,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9490466
+        "bytes": 9487971
       }
     },
     {
@@ -107,5 +107,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/06583de579c556009bb8ebf7778813178f240f4f/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/1473f6cc9050c24f594fafbf7f96dd6e617b635b/search-index/"
 }

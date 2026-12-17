@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:bring-genus-adams-cabling-three-generations</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-genus-adams-cabling-three-generations",
+  "kind": "proof",
+  "title": "Odd Seifert-genus arithmetic, strong induction on Lucas--Chebyshev recurrences, monic degree-multiplicative Ritt obstruction, and satellite polynomial factorization",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations",
+    "papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.Wall2AdamsCabling.torusAlexPoly_nine_satellite_cabling",
+  "text": "bring-genus-adams-cabling-three-generations-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:bring-genus-adams-cabling-three-generations</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-bring-genus-adams-cabling-three-generations</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:bring-genus-adams-cabling-three-generations">en/quantum-observable-universe/#prf:bring-genus-adams-cabling-three-generations</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Odd Seifert-genus arithmetic, strong induction on Lucas--Chebyshev recurrences, monic degree-multiplicative Ritt obstruction, and satellite polynomial factorization.</strong> <em>Item 1.</em> Since <code class="language-math math-inline">2</code> is prime, <code class="language-math math-inline">\gcd(2, n)</code> takes only the values <code class="language-math math-inline">1</code> (when <code class="language-math math-inline">n = 2g + 1</code> is odd) and <code class="language-math math-inline">2</code> (when <code class="language-math math-inline">n</code> is even). For odd <code class="language-math math-inline">n = 2g + 1</code>, integer division gives <code class="language-math math-inline">g_{\mathrm{Seifert}}(T(2, 2g + 1)) = g</code>, so the inequality <code class="language-math math-inline">1 \le g \le 4</code> holds if and only if <code class="language-math math-inline">g \in \{1, 2, 3, 4\}</code>, selecting <code class="language-math math-inline">n = 2g + 1 \in \{3, 5, 7, 9\}</code> over all <code class="language-math math-inline">n \in \mathbb{N}</code>.</p>
+<p><em>Item 2.</em> Two-step induction on <code class="language-math math-inline">n</code> with base cases <code class="language-math math-inline">V_0(q + q^{-1}) = 2 = q^0 + q^0</code> and <code class="language-math math-inline">V_1(q + q^{-1}) = q + q^{-1}</code> gives <code class="language-math math-inline">(q + q^{-1})(q^{n+1} + q^{-(n+1)}) - (q^n + q^{-n}) = q^{n+2} + q^{-(n+2)}</code> using <code class="language-math math-inline">q\,q^{-1} = 1</code>, and shows that the leading term of <code class="language-math math-inline">V_n(X)</code> for <code class="language-math math-inline">n \ge 1</code> is <code class="language-math math-inline">1\cdot X^n</code> over nontrivial <code class="language-math math-inline">R</code>. Next, strong induction on <code class="language-math math-inline">m + n</code> for <code class="language-math math-inline">n \le m</code> establishes <code class="language-math math-inline">V_m V_n = V_{m+n} + V_{m-n}</code> in <code class="language-math math-inline">R[X]</code>: the base cases <code class="language-math math-inline">n = 0</code> (<code class="language-math math-inline">2V_m = V_m + V_m</code>) and <code class="language-math math-inline">n = 1</code> (<code class="language-math math-inline">X V_m = V_{m+1} + V_{m-1}</code> for <code class="language-math math-inline">m \ge 1</code>) hold by definition, and for <code class="language-math math-inline">2 \le n \le m</code>,</p>
+<pre><code class="language-math math-display">  V_m V_n \;=\; V_m(X V_{n-1} - V_{n-2})
+  \;=\; X(V_{m+n-1} + V_{m-n+1}) - (V_{m+n-2} + V_{m-n+2})
+  \;=\; V_{m+n} + V_{m-n}.</code></pre>
+<p>Fixing <code class="language-math math-inline">b \in \mathbb{N}</code>, induction on <code class="language-math math-inline">a</code> then gives <code class="language-math math-inline">V_0(V_b) = 2 = V_0</code>, <code class="language-math math-inline">V_1(V_b) = V_b</code>, and</p>
+<pre><code class="language-math math-display">  V_{a+2}(V_b) \;=\; V_b\cdot V_{a+1}(V_b) - V_a(V_b)
+  \;=\; V_b\cdot V_{(a+1)b} - V_{ab}
+  \;=\; \bigl(V_{(a+2)b} + V_{ab}\bigr) - V_{ab}
+  \;=\; V_{(a+2)b}.</code></pre>
+<p><em>Item 3.</em> Whenever <code class="language-math math-inline">P, Q \in R[X]</code> have non-zero-divisor leading coefficients (in particular whenever <code class="language-math math-inline">P, Q</code> are monic over nontrivial <code class="language-math math-inline">R</code>, or arbitrary non-zero polynomials over an integral domain <code class="language-math math-inline">R</code>), <code class="language-math math-inline">\deg(P \circ Q) = (\deg P)(\deg Q)</code>. Because <code class="language-math math-inline">\deg V_n = n</code> for <code class="language-math math-inline">n \ge 1</code>, any equality <code class="language-math math-inline">V_n = P \circ Q</code> with <code class="language-math math-inline">\deg P \ge 2</code> and <code class="language-math math-inline">\deg Q \ge 2</code> forces <code class="language-math math-inline">n = (\deg P)(\deg Q)</code> to be composite; hence no prime <code class="language-math math-inline">n \in \{3, 5, 7\}</code> admits a monic (or domain) polynomial decomposition, and <code class="language-math math-inline">n \ge 2</code> satisfies <code class="language-math math-inline">V_n = V_a \circ V_b</code> (<code class="language-math math-inline">a, b \ge 2</code>) if and only if <code class="language-math math-inline">n = ab</code> is composite. Direct polynomial expansion of <code class="language-math math-inline">(X^3 - 3X)^3 - 3(X^3 - 3X)</code> yields <code class="language-math math-inline">V_9(X)</code>, partitioning <code class="language-math math-inline">\{3, 5, 7, 9\}</code> into <code class="language-math math-inline">\{3, 5, 7\}</code> and <code class="language-math math-inline">\{9\}</code>.</p>
+<p><em>Item 4.</em> Telescoping <code class="language-math math-inline">(X + 1)\sum_{k=0}^{2g}(-1)^k X^k</code> cancels interior pairs to leave <code class="language-math math-inline">X^{2g+1} + 1</code>, and substituting <code class="language-math math-inline">X = -q^2</code> gives <code class="language-math math-inline">(-1)^k(-q^2)^k = q^{2k}</code>. Multiplying <code class="language-math math-inline">(X^2 - X + 1)(X^6 - X^3 + 1)</code> expands to <code class="language-math math-inline">\sum_{k=0}^{8}(-1)^k X^k = \widetilde{\Delta}_{T(2, 9)}(X)</code>. Finally, for prime <code class="language-math math-inline">p \in \{3, 5, 7\}</code>, <code class="language-math math-inline">(-(1 + U) + 1)\,\widetilde{\Delta}_{T(2, p)}(-(1 + U)) = -(1 + U)^p + 1 = -\sum_{j=1}^{p}\binom{p}{j}U^j</code> in <code class="language-math math-inline">\mathbb{Z}[U]</code>; dividing by <code class="language-math math-inline">-U</code> gives <code class="language-math math-inline">U^{p-1} + \sum_{j=0}^{p-2}\binom{p}{j+1}U^j</code>, which is monic with every lower coefficient divisible by <code class="language-math math-inline">p</code> and constant term <code class="language-math math-inline">p</code> not divisible by <code class="language-math math-inline">p^2</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/bring-genus-adams-cabling-three-generations-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:bring-genus-adams-cabling-three-generations</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Odd Seifert-genus arithmetic, strong induction on Lucas--Chebyshev recurrences, monic degree-multiplicative Ritt obstruction, and satellite polynomial factorization</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations</li><li>papers/quantum-observable-universe/blocks/rem-dictionary-flavor-layer</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.Wall2AdamsCabling.torusAlexPoly_nine_satellite_cabling</dd>
+<dt>text</dt><dd>bring-genus-adams-cabling-three-generations-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

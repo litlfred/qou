@@ -73,13 +73,13 @@ addEventListener("DOMContentLoaded", () => {
 <p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/rem-calibration-inputs</code></p>
 <p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#rem:calibration-inputs">en/quantum-observable-universe/#rem:calibration-inputs</a>.</p>
 <section class="fa-node-text">
-<p><span class="fa-block-kind">Remark II.8.14</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires exactly three calibration inputs from experiment: the leptonic mass scale <code class="language-math math-inline">m_e</code> (CAL-1), the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (CAL-2), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (CAL-3). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the ratio <code class="language-math math-inline">m_\mu/m_e</code> (which pins <code class="language-math math-inline">q_0</code>), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the CAL-2 proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/nuclear-interactions/energy-scale-planck.md">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
+<p><span class="fa-block-kind">Remark II.8.14</span> <strong>Calibration inputs and predictive content.</strong> The QOU framework requires three calibration inputs from experiment, denoted <code class="language-math math-inline">(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)</code>: the leptonic mass scale <code class="language-math math-inline">m_e</code> (<code class="language-math math-inline">\mathrm{Cal}_e</code>), the <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-categorical-neutron">neutron</a> <code class="language-math math-inline">\beta</code>-sector bar-skew channel <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">\mathrm{Cal}_q</code>), and the pion-sector bar-even channel <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code>). Their numerical proxies are <code class="language-math math-inline">m_e</code>, the dimensionless ratio <code class="language-math math-inline">m_{\mathfrak{p}}/m_e</code> in active evaluations (or <code class="language-math math-inline">m_\mu/m_e</code> in the on-hold ideal formulation, pinning <code class="language-math math-inline">q_0</code>), and <code class="language-math math-inline">m_\pi</code>. These inputs match the three real degrees of freedom of the sign-twisted first cohomology <code class="language-math math-inline">H^1(\mathrm{Bring}) = 2(W \otimes \mathrm{sgn})</code>. All other masses, binding energies, Q-values, and coupling constants are predictions. <code class="language-math math-inline">\mathfrak{Q}_\beta = P_{\mathrm{skew}}^{\beta}</code> serves as the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy, providing a calibration cross-check against the Convention U-1 candidate backup hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (<a href="../../../../../en/nuclear-interactions/energy-scale-planck.md">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>).</p>
 <p><strong>The three inputs</strong></p>
 <table>
 <thead>
 <tr>
 <th>Input (proxy)</th>
-<th align="center">CAL</th>
+<th align="center">Calibration</th>
 <th>Canonical observable</th>
 <th>What it fixes</th>
 <th align="center">Rel. precision</th>
@@ -88,21 +88,21 @@ addEventListener("DOMContentLoaded", () => {
 <tbody>
 <tr>
 <td><code class="language-math math-inline">m_e = 0.51099895000 \pm 0.00000000015</code> MeV</td>
-<td align="center">CAL-1</td>
+<td align="center"><code class="language-math math-inline">\mathrm{Cal}_e</code></td>
 <td><code class="language-math math-inline">m_e</code> (leptonic mass scale)</td>
 <td>the MeV unit + cohomological period</td>
 <td align="center"><code class="language-math math-inline">2.9 \times 10^{-10}</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">m_\mu / m_e = 206.7682830 \pm 0.0000045</code></td>
-<td align="center">CAL-2</td>
+<td align="center"><code class="language-math math-inline">\mathrm{Cal}_q</code></td>
 <td><code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> (<code class="language-math math-inline">n</code> <code class="language-math math-inline">\beta</code>-sector bar-skew channel)</td>
 <td>aether <code class="language-math math-inline">q_0</code> (<code class="language-math math-inline">W</code>-plane modulus)</td>
 <td align="center"><code class="language-math math-inline">2.2 \times 10^{-8}</code></td>
 </tr>
 <tr>
 <td><code class="language-math math-inline">m_\pi = 139.57039 \pm 0.00018</code> MeV</td>
-<td align="center">CAL-3</td>
+<td align="center"><code class="language-math math-inline">\mathrm{Cal}_\pi</code></td>
 <td><code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code> (pion-sector bar-even channel)</td>
 <td>orthogonal meson scale (<code class="language-math math-inline">\mathrm{Vol}(\mathrm{Hopf})=0</code>)</td>
 <td align="center"><code class="language-math math-inline">1.3 \times 10^{-6}</code></td>
@@ -110,9 +110,9 @@ addEventListener("DOMContentLoaded", () => {
 </tbody>
 </table>
 <blockquote>
-<p><strong>CAL-2 cross-check (not a separate input).</strong> The free-neutron
+<p><strong><code class="language-math math-inline">\mathrm{Cal}_q</code> cross-check (not a separate input).</strong> The free-neutron
 <code class="language-math math-inline">\beta</code>-decay Q-value <code class="language-math math-inline">\mathfrak{Q}_\beta(n) = \hbar/P_{\mathrm{skew}}^{\beta}
-= 0.78233355931 \pm 0.00000038</code> MeV is the <strong>proxy for CAL-2</strong>. The
+= 0.78233355931 \pm 0.00000038</code> MeV is the <strong>proxy for <code class="language-math math-inline">\mathrm{Cal}_q</code></strong>. The
 candidate hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> (backup to the Convention U-1
 class unit <code class="language-math math-inline">m_e/f</code>; see <a href="../../../../../en/nuclear-interactions/energy-scale-planck.md">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>)
 is built from <code class="language-math math-inline">(m_e, q_0)</code> with no fourth calibration input; <code class="language-math math-inline">\mathfrak{Q}_\beta</code> computed from <code class="language-math math-inline">q_0</code> is scored at
@@ -131,7 +131,7 @@ via the <strong>leading-order aether-truncation</strong> of the canonical
 operator-valued mass formula (see the note on the superseded scalar density
 below):</p>
 <pre><code class="language-math math-display">\frac{m_\mu}{m_e} \;\stackrel{\text{LO}}{=}\; \frac{\mathrm{Vol}(4_1)}{\hbar_q^2}</code></pre>
-<p>This relation is a <strong>calibration</strong>, not a derivation: it is the equation solved for <code class="language-math math-inline">q_0</code> under CAL-2. It comes from an earlier assignment of the muon to the knot <code class="language-math math-inline">4_1</code>. Under the current lepton words the muon is <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">4_1</code> is the neutral word, and no result in this paper derives the relation.</p>
+<p>This relation is a <strong>calibration</strong>, not a derivation: it is the equation solved for <code class="language-math math-inline">q_0</code> under <code class="language-math math-inline">\mathrm{Cal}_q</code>. It comes from an earlier assignment of the muon to the knot <code class="language-math math-inline">4_1</code>. Under the current lepton words the muon is <code class="language-math math-inline">T(2,4)</code> and <code class="language-math math-inline">4_1</code> is the neutral word, and no result in this paper derives the relation.</p>
 <p>Here
 <code class="language-math math-inline">\mathrm{Vol}(4_1) \approx 2.0299</code> is the topological constant
 (hyperbolic volume of the figure-eight knot) and
@@ -157,8 +157,8 @@ from <code class="language-math math-inline">q_0</code> alone:</p>
 <p>where <code class="language-math math-inline">\mathrm{Li}_2(q^{-2}) = \sum_{n=1}^{\infty} q^{-2n}/n^2</code>
 converges in <code class="language-math math-inline">\sim 20</code> terms.  The conversion factor is then
 <code class="language-math math-inline">m_e(\text{MeV}) / m_e(\text{natural}) \approx 4.57 \times 10^{-3}</code> MeV.</p>
-<p><strong>CAL-2 realization — the hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> and
-the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> cross-check.</strong> (CAL-3 proper is the meson scale
+<p><strong><code class="language-math math-inline">\mathrm{Cal}_q</code> realization — the hadronic energy scale <code class="language-math math-inline">\mathfrak{E}_0</code> and
+the <code class="language-math math-inline">\mathfrak{Q}_\beta</code> cross-check.</strong> (<code class="language-math math-inline">\mathrm{Cal}_\pi</code> proper is the meson scale
 <code class="language-math math-inline">m_\pi</code>; see below.) Under Convention U-1 (<a href="../../../../../en/nuclear-interactions/energy-scale-planck.md">energy scale <code class="language-math math-inline">E_0</code> and the Planck time</a>), the leptonic inputs (<code class="language-math math-inline">m_e</code>, <code class="language-math math-inline">q_0</code>) define a
 candidate backup hadronic scale in two forms — the order-zero value
 <code class="language-math math-inline">\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \approx 4.186</code> MeV and the tower-summed
@@ -218,7 +218,7 @@ scale, analogous to the speed of light <code class="language-math math-inline">c
 constant <code class="language-math math-inline">\hbar</code> in the Standard Model.</p>
 </li>
 <li>
-<p><strong>The orthogonal meson scale (CAL-3 = <code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code>, proxy
+<p><strong>The orthogonal meson scale (<code class="language-math math-inline">\mathrm{Cal}_\pi = P_{\mathrm{avg}}^{\pi}</code>, proxy
 <code class="language-math math-inline">m_\pi</code>).</strong>  The brane tower converts the single-level Hecke
 algebra to full particle masses, but the meson sector carries an
 orthogonal class (<code class="language-math math-inline">\mathrm{Vol}(\mathrm{Hopf})=0</code>) genuinely
@@ -226,10 +226,10 @@ independent of <code class="language-math math-inline">(m_e, q_0)</code> — the
 it (SDP-validated). The hadronic <code class="language-math math-inline">\beta</code>-decay scale <code class="language-math math-inline">\mathfrak{E}_0</code>
 (backup to the Convention U-1 class unit <code class="language-math math-inline">m_e/f</code>) is built from
 <code class="language-math math-inline">(m_e, q_0)</code> with zero new empirical inputs and cross-checked by
-<code class="language-math math-inline">\mathfrak{Q}_\beta</code> (the CAL-2 proxy), so it is not a fourth
+<code class="language-math math-inline">\mathfrak{Q}_\beta</code> (the <code class="language-math math-inline">\mathrm{Cal}_q</code> proxy), so it is not a fourth
 independent input. The three inputs correspond to the three
-physical sectors: shape (<code class="language-math math-inline">q</code>, via <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code>/CAL-2),
-leptonic size (<code class="language-math math-inline">m_e</code>/CAL-1), meson scale (<code class="language-math math-inline">m_\pi</code>/CAL-3).</p>
+physical sectors: shape (<code class="language-math math-inline">q</code>, via <code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code> / <code class="language-math math-inline">\mathrm{Cal}_q</code>),
+leptonic size (<code class="language-math math-inline">m_e</code> / <code class="language-math math-inline">\mathrm{Cal}_e</code>), meson scale (<code class="language-math math-inline">m_\pi</code> / <code class="language-math math-inline">\mathrm{Cal}_\pi</code>).</p>
 </li>
 </ol>
 <p>No further parameters exist because:</p>

@@ -30,7 +30,7 @@
   "tags": [
     "meson-scale",
     "calibration",
-    "cal-3",
+    "cal-pi",
     "hopf-volume",
     "obstruction"
   ],
@@ -82,29 +82,29 @@ addEventListener("DOMContentLoaded", () => {
 </thead>
 <tbody>
 <tr>
-<td><strong>CAL-1</strong></td>
+<td><strong><code class="language-math math-inline">\mathrm{Cal}_e</code></strong></td>
 <td><code class="language-math math-inline">m_\mathfrak{e}</code></td>
 <td><code class="language-math math-inline">h^0</code></td>
 <td>electron mass (Penning trap)</td>
 </tr>
 <tr>
-<td><strong>CAL-2</strong></td>
+<td><strong><code class="language-math math-inline">\mathrm{Cal}_q</code></strong></td>
 <td><code class="language-math math-inline">P_{\mathrm{skew}}^{\beta}</code></td>
 <td><code class="language-math math-inline">h^2</code></td>
 <td>neutron <code class="language-math math-inline">\beta</code>-sector bar-skew channel (<code class="language-math math-inline">\tau_n = \hbar / P_{\mathrm{skew}}^{\beta}</code>)</td>
 </tr>
 <tr>
-<td><strong>CAL-3</strong></td>
+<td><strong><code class="language-math math-inline">\mathrm{Cal}_\pi</code></strong></td>
 <td><code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code></td>
 <td><code class="language-math math-inline">h^3</code></td>
 <td>pion-sector bar-even channel (<code class="language-math math-inline">\tau_\pi = \hbar / P_{\mathrm{avg}}^{\pi}</code>)</td>
 </tr>
 </tbody>
 </table>
-<p>CAL-2 determines <code class="language-math math-inline">\mathfrak{Q}_\beta = m_n - m_p - m_\mathfrak{e}</code> from the neutron lifetime. This fixes <code class="language-math math-inline">q_0</code> via the aether identity. CAL-3 determines <code class="language-math math-inline">m_\pi</code> from the pion lifetime. This fixes the meson mass scale. All other masses (proton, neutron, muon, kaon, <code class="language-math math-inline">\ldots</code>) are derived from these three inputs.</p>
+<p><code class="language-math math-inline">\mathrm{Cal}_q</code> determines <code class="language-math math-inline">\mathfrak{Q}_\beta = m_n - m_p - m_\mathfrak{e}</code> from the neutron lifetime. This fixes <code class="language-math math-inline">q_0</code> via the aether identity. <code class="language-math math-inline">\mathrm{Cal}_\pi</code> determines <code class="language-math math-inline">m_\pi</code> from the pion lifetime. This fixes the meson mass scale. All other masses (proton, neutron, muon, kaon, <code class="language-math math-inline">\ldots</code>) are derived from these three inputs.</p>
 <p>The <code class="language-math math-inline">h^1</code> jet order is absent. The bar involution <code class="language-math math-inline">q \mapsto q^{-1}</code> forces all Markov traces of writhe-zero braids to be even functions of <code class="language-math math-inline">h</code>. The <code class="language-math math-inline">h^3</code> order enters through the flavor-split <code class="language-math math-inline">X = (q-1)^2(1-q^{-4})/3 = h^3/6 + \cdots</code>, which is a skein difference (not a single-braid Markov trace).</p>
 <p><strong>Geometric core of the obstruction</strong></p>
-<p>The Hopf-link complement (meson binding topology) has hyperbolic volume <code class="language-math math-inline">0</code>. The Borromean complement (baryon) has positive volume. Because <code class="language-math math-inline">\mathrm{Vol}(\mathrm{Hopf}) = 0</code>, the volume-proportional geometric contribution to the meson scale vanishes identically, independently of <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>. The absolute scale therefore enters only through the independent calibration CAL-3 (<code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code>).</p>
+<p>The Hopf-link complement (meson binding topology) has hyperbolic volume <code class="language-math math-inline">0</code>. The Borromean complement (baryon) has positive volume. Because <code class="language-math math-inline">\mathrm{Vol}(\mathrm{Hopf}) = 0</code>, the volume-proportional geometric contribution to the meson scale vanishes identically, independently of <code class="language-math math-inline">(m_\mathfrak{e}, q_0)</code>. The absolute scale therefore enters only through the independent calibration <code class="language-math math-inline">\mathrm{Cal}_\pi</code> (<code class="language-math math-inline">P_{\mathrm{avg}}^{\pi}</code>).</p>
 </div>
 <div class="fa-block fa-block-proof" markdown="1">
 
@@ -117,7 +117,7 @@ addEventListener("DOMContentLoaded", () => {
 <dt>title</dt><dd>Calibration structure and the volume-zero geometric core of meson-scale independence</dd>
 <dt>uses</dt><dd>papers/quantum-observable-universe/blocks/prop-meson-scale-independence</dd>
 <dt>interprets</dt><dd>papers/quantum-observable-universe/blocks/prop-meson-scale-independence</dd>
-<dt>tags</dt><dd><ul><li>meson-scale</li><li>calibration</li><li>cal-3</li><li>hopf-volume</li><li>obstruction</li></ul></dd>
+<dt>tags</dt><dd><ul><li>meson-scale</li><li>calibration</li><li>cal-pi</li><li>hopf-volume</li><li>obstruction</li></ul></dd>
 <dt>text</dt><dd>meson-scale-independence-calibration.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>

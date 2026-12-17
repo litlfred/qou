@@ -17,7 +17,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
-      "line": 104
+      "line": 105
      },
      "package": "qou",
      "module": "QOU.Transcendental.Observations.BianeConcentration",
@@ -62,7 +62,7 @@
      "status": "stated",
      "source": {
       "path": "folio/quantum-observable-universe/lean/QOU/Transcendental/Observations/BianeConcentration.lean",
-      "line": 117
+      "line": 118
      },
      "package": "qou",
      "module": "QOU.Transcendental.Observations.BianeConcentration",
