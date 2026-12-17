@@ -2,7 +2,7 @@
   "$schema": "folio-bean-index/v1",
   "tile": {
     "beans": {
-      "count": 2024,
+      "count": 2023,
       "unit": "open beans"
     }
   },
@@ -87829,14 +87829,14 @@
     {
       "id": "qou-sdp4",
       "title": "Mass-tower slot uses divided powers throughout (f = h ln E)",
-      "status": "in-progress",
+      "status": "completed",
       "type": "task",
       "priority": "high",
       "parent": "qou-nt06",
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-04T18:40:00Z",
-      "updatedAt": "2026-12-04T18:40:00Z",
+      "updatedAt": "2026-12-17T04:19:53Z",
       "preview": "Owner, 2026-12-04 18:03Z, verbatim: \"(if not using divided powers in slot - dispatch agent to fix up, should ne in appropriate strangulation mileston)\". Filed under strangler milestone qou-nt00 (epic qou-nt06, mass tower); also serves qou-dk7p (constructive turn).\n\nBefore: `slot_f_commring_mpf` summed x^n/(n[n]) for |x| < 1/q and switched to Σ_m log1p(x q^-(2m+1)) for |x| >= 1/q (f(1) and every co",
       "file": "beans/defs/qou-sdp4--mass-tower-slot-uses-divided-powers-throughout.md",
       "page": "qou-sdp4/"
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-17T03:01:07Z",
+      "updatedAt": "2026-12-17T04:19:53Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"
@@ -116749,13 +116749,13 @@
         "status": "todo",
         "epics": 13,
         "total": 25,
-        "closed": 21,
-        "open": 4,
-        "inProgress": 1,
+        "closed": 22,
+        "open": 3,
+        "inProgress": 0,
         "todo": 3,
         "draft": 0,
         "unclassified": 0,
-        "share": 0.84,
+        "share": 0.88,
         "page": "qou-nt00/"
       },
       {
@@ -116904,8 +116904,8 @@
       }
     ],
     "orphanOpen": 113,
-    "openTotal": 2024,
-    "coveredOpen": 1896,
+    "openTotal": 2023,
+    "coveredOpen": 1895,
     "duplicateIds": 0
   }
 }

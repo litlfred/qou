@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge",
+  "kind": "theorem",
+  "title": "Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\\dim_q(\\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl coend sum $1^2 + 8^2 = 65$, and Caswell--Jones $\\mathrm{SU}(3)_c$ beta ladders",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-kuperberg-a2-spider-coend-and-qcd-scale-bridge"
+  ],
+  "cites": [
+    "references/kuperberg1996",
+    "references/woronowicz1988",
+    "references/caswell1974"
+  ],
+  "tags": [
+    "eightfold-way",
+    "color-algebra",
+    "kuperberg-spiders",
+    "coend",
+    "qcd-running",
+    "quantum-dimension"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.eightfold_way_tensor_cube_adjoint_square_and_coend_filtration",
+  "text": "kuperberg-a2-spider-coend-and-qcd-scale-bridge.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/thm-kuperberg-a2-spider-coend-and-qcd-scale-bridge</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge">en/quantum-observable-universe/#thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Theorem II.5.16</span> <strong>Rank-<code class="language-math math-inline">2</code> Kuperberg <code class="language-math math-inline">A_2</code> web spider projector algebras, <code class="language-math math-inline">\dim_q(\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8</code> across locally varying <code class="language-math math-inline">q(x) > 1</code> patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl coend sum <code class="language-math math-inline">1^2 + 8^2 = 65</code>, and Caswell--Jones <code class="language-math math-inline">\mathrm{SU}(3)_c</code> beta ladders.</strong> Let <code class="language-math math-inline">R</code> be a commutative ring with invertible <a class="refterm" href="../../../../../en/quantum-observable-universe/#term-aether-parameter">aether parameter</a> <code class="language-math math-inline">q \in R^\times</code> (<a href="../../../../../en/quantum-observable-universe/#def:aether-parameter">aether parameter</a>). Define the rank-<code class="language-math math-inline">2</code> Kuperberg <code class="language-math math-inline">A_2</code> web scalars <span class="cite" data-keys="kuperberg1996">[<a href="../../../../../en/folio-assistant-core/bibliography/references/kuperberg1996/">Kuperberg 1996</a>]</span> <code class="language-math math-inline">d_2(q) := [2]_q = q + q^{-1}</code>, <code class="language-math math-inline">d_3(q) := [3]_q = q^2 + 1 + q^{-2}</code>, <code class="language-math math-inline">[4]_q := q^3 + q + q^{-1} + q^{-3}</code>, <code class="language-math math-inline">[5]_q := q^4 + q^2 + 1 + q^{-2} + q^{-4}</code>, and the trivalent baryon--antibaryon theta-web norm <code class="language-math math-inline">\Theta_q := d_2(q)\,d_3(q)</code>:</p>
+<ol>
+<li><em>Square--digon--loop coherence, polynomial Weyl quantum dimensions, and local-patch positivity.</em> In <code class="language-math math-inline">R</code>, closing one adjacent strand pair of Kuperberg's <code class="language-math math-inline">A_2</code> square resolution yields the coherence identity <code class="language-math math-inline">[2]_q^2 = 1 + [3]_q</code>, while <code class="language-math math-inline">[4]_q = [2]_q([3]_q - 1)</code> makes the Eightfold Way quantum dimensions denominator-free Laurent polynomials:</li>
+</ol>
+<pre><code class="language-math math-display">  \dim_q(\mathbf{6}) \;=\; [3]_q([3]_q - 1),
+  \qquad
+  \dim_q(\mathbf{8}) \;=\; [3]_q^2 - 1 \;=\; [2]_q[4]_q,
+  \qquad
+  \dim_q(\mathbf{10}) \;=\; ([3]_q - 1)[5]_q,
+  \qquad
+  \dim_q(\mathbf{27}) \;=\; [3]_q^3([3]_q - 2).</code></pre>
+<p>Whenever <code class="language-math math-inline">R</code> carries a strict linear order with <code class="language-math math-inline">q > 1</code> (on every deformed spacetime patch <code class="language-math math-inline">q(x) > 1</code>), one has <code class="language-math math-inline">[2]_q > 2</code>, <code class="language-math math-inline">[3]_q > 3</code>, <code class="language-math math-inline">\Theta_q > 6</code>, and strictly enhanced gluonic adjoint quantum dimension <code class="language-math math-inline">\dim_q(\mathbf{8}) = q^4 + 2q^2 + 2 + 2q^{-2} + q^{-4} > 8</code> (reducing to <code class="language-math math-inline">8</code> at <code class="language-math math-inline">q = 1</code>).</p>
+<ol start="2">
+<li><em>Planar <code class="language-math math-inline">A_2</code> web projector algebras on <code class="language-math math-inline">V \otimes V^*</code> and <code class="language-math math-inline">V \otimes V</code>.</em> On the two-basis neutral web algebra <code class="language-math math-inline">\mathrm{End}_{A_2}(V \otimes V^*) = R\cdot I \oplus R\cdot E</code> with loop law <code class="language-math math-inline">E^2 = [3]_q E</code> and quantum trace <code class="language-math math-inline">\mathrm{tr}_q(I) = [3]_q^2</code>, <code class="language-math math-inline">\mathrm{tr}_q(E) = [3]_q</code>, the cleared gluonic adjoint projector <code class="language-math math-inline">\widetilde{P}_{\mathbf{8}} := [3]_q I - E</code> satisfies</li>
+</ol>
+<pre><code class="language-math math-display">  \widetilde{P}_{\mathbf{8}}^2 \;=\; [3]_q\,\widetilde{P}_{\mathbf{8}},
+  \qquad
+  E\,\widetilde{P}_{\mathbf{8}} \;=\; 0 \;=\; \widetilde{P}_{\mathbf{8}}\,E,
+  \qquad
+  E + \widetilde{P}_{\mathbf{8}} \;=\; [3]_q I,
+  \qquad
+  \mathrm{tr}_q\bigl(\widetilde{P}_{\mathbf{8}}\bigr) \;=\; [3]_q\bigl([3]_q^2 - 1\bigr).</code></pre>
+<p>On the two-basis diquark web algebra <code class="language-math math-inline">\mathrm{End}_{A_2}(V \otimes V) = R\cdot I_2 \oplus R\cdot Y</code> with digon law <code class="language-math math-inline">Y^2 = [2]_q Y</code> and <code class="language-math math-inline">\mathrm{tr}_q(I_2) = [3]_q^2</code>, <code class="language-math math-inline">\mathrm{tr}_q(Y) = \Theta_q = [2]_q[3]_q</code>, the cleared sextet projector <code class="language-math math-inline">\widetilde{P}_{\mathbf{6}} := [2]_q I_2 - Y</code> satisfies <code class="language-math math-inline">\widetilde{P}_{\mathbf{6}}^2 = [2]_q\widetilde{P}_{\mathbf{6}}</code>, <code class="language-math math-inline">Y\widetilde{P}_{\mathbf{6}} = 0</code>, <code class="language-math math-inline">Y + \widetilde{P}_{\mathbf{6}} = [2]_q I_2</code>, and <code class="language-math math-inline">\mathrm{tr}_q(\widetilde{P}_{\mathbf{6}}) = [2]_q[3]_q([3]_q - 1)</code>.</p>
+<ol start="3">
+<li><em>Baryon tensor-cube, adjoint-square, and Woronowicz--Peter--Weyl coend filtration.</em> Over <code class="language-math math-inline">R</code>, the baryon tensor cube <code class="language-math math-inline">\mathbf{3}^{\otimes 3} = \mathbf{1} \oplus \mathbf{8} \oplus \mathbf{8} \oplus \mathbf{10}</code> and gluonic adjoint square <code class="language-math math-inline">\mathbf{8} \otimes \mathbf{8} = \mathbf{1} \oplus \mathbf{8}_S \oplus \mathbf{8}_A \oplus \mathbf{10} \oplus \overline{\mathbf{10}} \oplus \mathbf{27}</code> satisfy</li>
+</ol>
+<pre><code class="language-math math-display">  [3]_q^3 \;=\; 1 \;+\; 2\bigl([3]_q^2 - 1\bigr) \;+\; \bigl([3]_q - 1\bigr)[5]_q,
+  \qquad
+  \bigl([3]_q^2 - 1\bigr)^2 \;=\; 1 \;+\; 2\bigl([3]_q^2 - 1\bigr) \;+\; 2\bigl([3]_q - 1\bigr)[5]_q \;+\; [3]_q^3\bigl([3]_q - 2\bigr).</code></pre>
+<p>In the Woronowicz--Peter--Weyl coend <code class="language-math math-inline">\mathcal{O}(\mathrm{SU}_q(3)) = \bigoplus_{\lambda} V(\lambda)^* \otimes V(\lambda)</code> <span class="cite" data-keys="woronowicz1988">[<a href="../../../../../en/folio-assistant-core/bibliography/references/woronowicz1988/">Woronowicz 1988</a>]</span>, the neutral two-box slice <code class="language-math math-inline">\mathbf{1} \oplus \mathbf{8}</code> has classical matrix-coefficient dimension <code class="language-math math-inline">1^2 + 8^2 = 65</code> (against <code class="language-math math-inline">1^2 + 3^2 = 10</code> for rank-<code class="language-math math-inline">1</code> <code class="language-math math-inline">A_1</code>), while <code class="language-math math-inline">\{\mathbf{1}, \mathbf{3}, \overline{\mathbf{3}}, \mathbf{8}\}</code> has classical dimension <code class="language-math math-inline">1^2 + 3^2 + 3^2 + 8^2 = 83</code> and quantum Plancherel sum <code class="language-math math-inline">1 + 2[3]_q^2 + ([3]_q^2 - 1)^2 = [3]_q^4 + 2</code>, and the <code class="language-math math-inline">n = 3</code> and <code class="language-math math-inline">n = 4</code> trivalent <code class="language-math math-inline">A_2</code> web spaces have dimensions <code class="language-math math-inline">1^2 + 2^2 + 1^2 = 6</code> (retaining the baryon singlet lost in <code class="language-math math-inline">C_3 = 5</code> Temperley--Lieb) and <code class="language-math math-inline">3^2 + 2^2 + 3^2 + 1^2 = 23</code> (against <code class="language-math math-inline">C_4 = 14</code>).</p>
+<ol start="4">
+<li><em>Caswell--Jones <code class="language-math math-inline">\mathrm{SU}(3)_c</code> beta ladders from <code class="language-math math-inline">A_2</code> loop and adjoint dimensions.</em> Substituting the <code class="language-math math-inline">q = 1</code> loop and adjoint pair <code class="language-math math-inline">(N_c, \dim\mathrm{Ad}) = (3, 8)</code> into the cleared <code class="language-math math-inline">\mathrm{SU}(N_c)</code> one-loop and two-loop Casimir beta expressions <code class="language-math math-inline">3 b_0(N_f) = 11 N_c - 2 N_f</code> and <code class="language-math math-inline">6 N_c b_1(N_f) = 68 N_c^3 - (6\dim\mathrm{Ad} + 20 N_c^2)N_f</code> <span class="cite" data-keys="caswell1974">[<a href="../../../../../en/folio-assistant-core/bibliography/references/caswell1974/">Caswell 1974</a>]</span> yields <code class="language-math math-inline">3 b_0(N_f) = 33 - 2 N_f</code> (<code class="language-math math-inline">21, 23, 25, 27</code> for <code class="language-math math-inline">N_f = 6, 5, 4, 3</code>; positive for <code class="language-math math-inline">N_f \le 16</code>) and <code class="language-math math-inline">3 b_1(N_f) = 306 - 38 N_f</code> (<code class="language-math math-inline">78, 116, 154, 192</code> for <code class="language-math math-inline">N_f = 6, 5, 4, 3</code>; positive for <code class="language-math math-inline">N_f \le 8</code>).</li>
+</ol>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Theorem</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge</dd>
+<dt>kind</dt><dd>theorem</dd>
+<dt>title</dt><dd>Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\dim_q(\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q &gt; 8$ across locally varying $q(x) &gt; 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl coend sum $1^2 + 8^2 = 65$, and Caswell--Jones $\mathrm{SU}(3)_c$ beta ladders</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/def-aether-parameter</li><li>papers/quantum-observable-universe/blocks/prop-color-su3-from-g2</li><li>papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing</li></ul></dd>
+<dt>proofs</dt><dd>papers/quantum-observable-universe/blocks/prf-kuperberg-a2-spider-coend-and-qcd-scale-bridge</dd>
+<dt>cites</dt><dd><ul><li>references/kuperberg1996</li><li>references/woronowicz1988</li><li>references/caswell1974</li></ul></dd>
+<dt>tags</dt><dd><ul><li>eightfold-way</li><li>color-algebra</li><li>kuperberg-spiders</li><li>coend</li><li>qcd-running</li><li>quantum-dimension</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.eightfold_way_tensor_cube_adjoint_square_and_coend_filtration</dd>
+<dt>text</dt><dd>kuperberg-a2-spider-coend-and-qcd-scale-bridge.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

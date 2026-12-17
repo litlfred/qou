@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prf:cottingham-charge-sq-and-jucys-murphy-hyperfine</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:cottingham-charge-sq-and-jucys-murphy-hyperfine",
+  "kind": "proof",
+  "title": "Polynomial charge-polarization expansion, monoid braid-word associativity, six-basis $H_3(R, q)$ centralizer verification, and ordered-ring Laurent inequalities",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine",
+    "papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.heavy_meson_hyperfine_gap_ordering_and_cross_ratio",
+  "text": "cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square","\\nn":"\\mathfrak{n}","\\frakr":"\\mathfrak{r}","\\frakg":"\\mathfrak{g}","\\frakb":"\\mathfrak{b}","\\frakI":"\\mathfrak{I}","\\frakK":"\\mathfrak{K}","\\frakP":"\\mathfrak{P}","\\ordw":"{\\mathrm{ord}_{\\omega}}"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-2dtsu7qepqi.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><script src="../../../../../assets/navbar/row-2acuhncsmbg.js" defer></script><link rel="stylesheet" href="../../../../../assets/css/navbar-row.css"><script src="../../../../../assets/js/navbar-row.js" defer></script><meta name="fa-search-exclude" content="true"><script src="../../../../../assets/js/just-the-docs.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/narrow-viewport.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-navbar-row" data-fa-root="../../../../.." data-fa-row-src="row-2acuhncsmbg"></script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-2dtsu7qepqi","here":"/v0/papers/quantum-observable-universe/blocks/prf-cottingham-charge-sq-and-jucys-murphy-hyperfine/"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">Quantum Observable Universe</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">Quantum Observable Universe</a><div class="search" role="search"><div class="search-input-wrap"><input type="text" id="search-input" class="search-input" tabindex="0" placeholder="Search this site" autocomplete="off"><label for="search-input" class="search-label"><span class="sr-only">Search this site</span></label></div><div id="search-results" class="search-results"></div></div><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prf:cottingham-charge-sq-and-jucys-murphy-hyperfine</h1>
+<p><code>https://litlfred.github.io/qou/v0/papers/quantum-observable-universe/blocks/prf-cottingham-charge-sq-and-jucys-murphy-hyperfine</code></p>
+<p>Read it in context: <a href="../../../../../en/quantum-observable-universe/#prf:cottingham-charge-sq-and-jucys-murphy-hyperfine">en/quantum-observable-universe/#prf:cottingham-charge-sq-and-jucys-murphy-hyperfine</a>.</p>
+<section class="fa-node-text">
+<p><span class="fa-block-kind">Proof</span> <strong>Polynomial charge-polarization expansion, monoid braid-word associativity, six-basis <code class="language-math math-inline">H_3(R, q)</code> centralizer verification, and ordered-ring Laurent inequalities.</strong> <em>Item 1.</em> Expanding <code class="language-math math-inline">(q_1 + q_2 + q_3)^2 = q_1^2 + q_2^2 + q_3^2 + 2(q_1 q_2 + q_1 q_3 + q_2 q_3)</code> over <code class="language-math math-inline">R</code> proves the polarization identity. Substituting <code class="language-math math-inline">(2, 2, -1)</code> gives <code class="language-math math-inline">S_1 = 4 + 4 + 1 = 9</code> and <code class="language-math math-inline">S_2 = 4 - 2 - 2 = 0</code>; substituting <code class="language-math math-inline">(2, -1, -1)</code> gives <code class="language-math math-inline">S_1 = 4 + 1 + 1 = 6</code> and <code class="language-math math-inline">S_2 = -2 - 2 + 1 = -3</code>. Hence <code class="language-math math-inline">k_1(6 - 9) + k_2(-3 - 0) = -3(k_1 + k_2) &#x3C; 0</code> whenever <code class="language-math math-inline">k_1 + k_2 > 0</code>.</p>
+<p><em>Item 2.</em> For <code class="language-math math-inline">q > 1</code> with <code class="language-math math-inline">q\,q^{-1} = 1</code>, <code class="language-math math-inline">q^{-1} &#x3C; 1 &#x3C; q</code> gives <code class="language-math math-inline">q - q^{-1} > 0</code>, and <code class="language-math math-inline">\Delta m_{\mathfrak{n}\mathfrak{p}} > 0</code> with <code class="language-math math-inline">\Delta E_{\mathrm{EM}} &#x3C; 0</code> implies <code class="language-math math-inline">\Delta_{\mathrm{strong}} = \Delta m_{\mathfrak{n}\mathfrak{p}} - \Delta E_{\mathrm{EM}} > \Delta m_{\mathfrak{n}\mathfrak{p}} > 0</code>. Subtracting <code class="language-math math-inline">(S^2 - 1)(m_u + m_d) - 4 Q_{\mathrm{KM}}^2(m_d - m_u) = 0</code> rearranges identically in <code class="language-math math-inline">R</code> to <code class="language-math math-inline">(4 Q_{\mathrm{KM}}^2 + S^2 - 1)m_u = (4 Q_{\mathrm{KM}}^2 - S^2 + 1)m_d</code>.</p>
+<p><em>Item 3.</em> Using only monoid associativity and <code class="language-math math-inline">T_1 T_2 T_1 = T_2 T_1 T_2</code>,</p>
+<pre><code class="language-math math-display">  J_2 J_3
+  \;=\;
+  T_1(T_1 T_2 T_1)T_1 T_2
+  \;=\;
+  T_1(T_2 T_1 T_2)T_1 T_2
+  \;=\;
+  T_1 T_2 T_1(T_2 T_1 T_2)
+  \;=\;
+  (T_2 T_1 T_2)(T_1 T_2 T_1)
+  \;=\;
+  T_2 T_1(T_2 T_1 T_2)T_1
+  \;=\;
+  T_2 T_1(T_1 T_2 T_1)T_1
+  \;=\;
+  T_2 T_1^2(T_2 T_1^2)
+  \;=\;
+  J_3 J_2.</code></pre>
+<p>In <code class="language-math math-inline">H_3(R, q)</code>, expanding <code class="language-math math-inline">T_1^2 = 1 + h T_1</code> and <code class="language-math math-inline">T_2(1 + h T_1)T_2 = T_2^2 + h T_2 T_1 T_2 = 1 + h T_2 + h T_1 T_2 T_1</code> gives the basis coordinates of <code class="language-math math-inline">J_2</code> and <code class="language-math math-inline">J_3</code>; multiplying against <code class="language-math math-inline">T_1</code> and <code class="language-math math-inline">T_2</code> verifies <code class="language-math math-inline">(J_2 + J_3)x = x(J_2 + J_3)</code> and <code class="language-math math-inline">(J_2 J_3)x = x(J_2 J_3)</code> for every <code class="language-math math-inline">x \in H_3(R, q)</code>. Under the three algebra homomorphisms <code class="language-math math-inline">\rho_{(3)}(T_i) = q</code>, <code class="language-math math-inline">\rho_{(1,1,1)}(T_i) = -q^{-1}</code>, and <code class="language-math math-inline">\rho_{(2,1)}</code> on <code class="language-math math-inline">R^2</code>, direct evaluation using <code class="language-math math-inline">q\,q^{-1} = 1</code> yields <code class="language-math math-inline">(q^2, q^4)</code> on <code class="language-math math-inline">(3)</code>, <code class="language-math math-inline">(q^{-2}, q^{-4})</code> on <code class="language-math math-inline">(1, 1, 1)</code>, and lower-triangular operators on <code class="language-math math-inline">(2, 1)</code> with diagonal <code class="language-math math-inline">(q^2, q^{-2})</code> and <code class="language-math math-inline">(q^{-2}, q^2)</code>, sum <code class="language-math math-inline">(q^2 + q^{-2})I_2</code>, product <code class="language-math math-inline">I_2</code>, and eigenvectors <code class="language-math math-inline">v_+ = (q + q^{-1}, 1)</code>, <code class="language-math math-inline">v_- = (0, 1)</code>.</p>
+<p><em>Item 4.</em> When <code class="language-math math-inline">q > 1</code>, both <code class="language-math math-inline">q - q^{-1} > 0</code> and <code class="language-math math-inline">q + q^{-1} > 0</code>, so <code class="language-math math-inline">q^2 - q^{-2} = (q - q^{-1})(q + q^{-1}) > 0</code>; similarly <code class="language-math math-inline">0 &#x3C; q^{-4} &#x3C; q^{-2} &#x3C; 1 &#x3C; q^2 &#x3C; q^4</code> yields <code class="language-math math-inline">q^{-2} + q^{-4} &#x3C; q^2 + q^{-2} &#x3C; q^2 + q^4</code>. Multiplying <code class="language-math math-inline">m_{Q_1} m_{\bar{q}_1}\Delta M_1 = \kappa w_1(q^2 - q^{-2})</code> by <code class="language-math math-inline">w_2</code> and <code class="language-math math-inline">m_{Q_2} m_{\bar{q}_2}\Delta M_2 = \kappa w_2(q^2 - q^{-2})</code> by <code class="language-math math-inline">w_1</code> equates both sides to <code class="language-math math-inline">\kappa w_1 w_2(q^2 - q^{-2})</code>.</p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md">https://github.com/litlfred/qou/blob/main/folio/quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md</a>.</p>
+<p class="type"><code>folio-assistant-sci:Proof</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prf:cottingham-charge-sq-and-jucys-murphy-hyperfine</dd>
+<dt>kind</dt><dd>proof</dd>
+<dt>title</dt><dd>Polynomial charge-polarization expansion, monoid braid-word associativity, six-basis $H_3(R, q)$ centralizer verification, and ordered-ring Laurent inequalities</dd>
+<dt>uses</dt><dd><ul><li>papers/quantum-observable-universe/blocks/thm-cottingham-charge-sq-and-jucys-murphy-hyperfine</li><li>papers/quantum-observable-universe/blocks/prop-nonet-annular-singlet-and-borromean-discharge</li></ul></dd>
+<dt>leanRef</dt><dd>qou:QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.heavy_meson_hyperfine_gap_ordering_and_cross_ratio</dd>
+<dt>text</dt><dd>cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

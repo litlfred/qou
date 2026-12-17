@@ -6,7 +6,7 @@
   "milestone": "qou-nt00",
   "title": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
   "decides": "Can named choice N18, N20 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N18, N20: Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+  "statement": "N18, N20: Extensivity (N18): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former N17). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what N18 chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose colour–fidelity chart differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former N24). The same premise fixes the scale of the electroweak trace (former N15): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (N20): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
   "topics": [
     "named-choices",
     "mass-tower"
@@ -28,8 +28,12 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L12",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L12"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L13"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
     }
   ],
   "history": [
@@ -39,15 +43,22 @@
       "by": "agent:decision-log-backfill",
       "task": "Process_DecisionLog#Task_Raise",
       "note": "from the N-table register, row 8"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "clean",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Enact",
+      "note": "Updated in-place under DR-1153 (issue #15349)."
     }
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 7,
+    "order": 8,
     "groupCell": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
     "group": "Mass tower ([assumed principles](#rem:mtower-assumed-principles); each relaxable)",
     "idCell": ":defterm[N18]{#named-choice-n18}, :defterm[N20]{#named-choice-n20}",
-    "statementCell": "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+    "statementCell": "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose [colour–fidelity chart](#def:mass-tower-colour-fidelity) differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former :refterm[N24]{#named-choice-n24}). The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
     "restsOnCell": "—",
     "ids": [
       "N18",
@@ -56,13 +67,13 @@
     "counted": true,
     "epic": "qou-nt06"
   },
-  "context": "Rests on or refers to N17.",
+  "context": "Rests on or refers to N15, N17, N24.",
   "workItem": "qou-nq18",
   "summary": "N18, N20: Extensivity (N18): the cost is additive over independent parts",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L12",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L13",
   "tags": {
     "roles": [
       "adjudicator",

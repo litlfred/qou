@@ -381,7 +381,7 @@
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
    "formatted": "0.56",
-   "value": "0.55709887273546836346",
+   "value": "0.55710506206077512668",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.binding_production_median_err_pct"
@@ -566,7 +566,7 @@
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
    "formatted": "18",
-   "value": "17.912046347069917031",
+   "value": "17.930777585289733562",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.qalpha_production_median_err_pct"
@@ -580,7 +580,7 @@
     "folio/quantum-observable-universe/introduction/intro-key-results.md"
    ],
    "formatted": "9.6",
-   "value": "9.5859651804969188035",
+   "value": "9.5856723035575947436",
    "provenance": {
     "file": "computations/accuracy/accuracy-headlines.witness.json",
     "path": "data.qbeta_production_median_err_pct"

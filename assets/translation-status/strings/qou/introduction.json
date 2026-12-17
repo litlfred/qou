@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "e19e27eeb91423ea",
-  "es": "146993d1d02b6db6",
-  "fr": "98694adee4ff44ef",
-  "ru": "eecd2317c44a8912",
-  "zh": "990a1240bee611c3"
+  "ar": "69660f6d6a03ccfe",
+  "es": "e0e5a28aac1eb462",
+  "fr": "e54e35c91f8406a9",
+  "ru": "7a03548fa4bb536c",
+  "zh": "bfd9a37d8d7861a4"
  },
  "strings": [
   {
@@ -11518,38 +11518,38 @@
    }
   },
   {
-   "msgid": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}",
-   "hash": "de3ef30ffe89c8d9",
+   "msgid": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}",
+   "hash": "e4f5001c782512c9",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": ":refterm[N18]{#named-choice-n18}، :refterm[N20]{#named-choice-n20}، :refterm[N24]{#named-choice-n24}",
+     "text": ":refterm[N18]{#named-choice-n18}، :refterm[N20]{#named-choice-n20}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}",
+     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}",
+     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}, :refterm[N24]{#named-choice-n24}",
+     "text": ":refterm[N18]{#named-choice-n18}, :refterm[N20]{#named-choice-n20}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": ":refterm[N18]{#named-choice-n18}、:refterm[N20]{#named-choice-n20}、:refterm[N24]{#named-choice-n24}",
+     "text": ":refterm[N18]{#named-choice-n18}、:refterm[N20]{#named-choice-n20}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -12415,6 +12415,84 @@
    }
   },
   {
+   "msgid": ":refterm[N43]{#named-choice-n43} clauses (b) and (d), :refterm[N47]{#named-choice-n47}",
+   "hash": "64ae94438b11611d",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": ":refterm[N43]{#named-choice-n43} البندان (b) و(d)، :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": ":refterm[N43]{#named-choice-n43} cláusulas (b) y (d), :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": ":refterm[N43]{#named-choice-n43} clauses (b) et (d), :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": ":refterm[N43]{#named-choice-n43} пункты (b) и (d), :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":refterm[N43]{#named-choice-n43} 条款 (b) 与 (d)、:refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+   "hash": "68e70a52ccc785b3",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": ":refterm[N43]{#named-choice-n43}، :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": ":refterm[N43]{#named-choice-n43}、:refterm[N47]{#named-choice-n47}",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": ":refterm[N46]{#named-choice-n46}",
    "hash": "f1891bbb40b0cb9a",
    "sources": [
@@ -12564,45 +12642,6 @@
     },
     "zh": {
      "text": ":refterm[N47]{#named-choice-n47}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": ":refterm[N50]{#named-choice-n50}",
-   "hash": "ccb6a306adc0097d",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": ":refterm[N50]{#named-choice-n50}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": ":refterm[N50]{#named-choice-n50}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": ":refterm[N50]{#named-choice-n50}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": ":refterm[N50]{#named-choice-n50}",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": ":refterm[N50]{#named-choice-n50}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -16042,45 +16081,6 @@
    }
   },
   {
-   "msgid": "A Reading, not a derivation: the correlation length is read from the substrate parameter as $q_0 = e^{a/\\xi}$, so $\\xi/a = 1/\\ln q_0 \\approx 9.584$ and the leading lattice artefact is $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. The same number is the row-34 pressure: the lattice Laplacian symbol $2 - z - z^{-1}$ at $z = q$ is $-(q-1)^2/q = -\\lvert Q\\rvert$, the Laplacian at imaginary momentum $k = -i\\lambda/a$, and $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ differs from $(a/\\xi)^2$ by the factor $1 + \\lambda^2/12$.",
-   "hash": "0d10828a4d517c43",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "قراءة لا اشتقاق: يُقرأ طول الارتباط من معامل الركيزة وفق $q_0 = e^{a/\\xi}$، فيكون $\\xi/a = 1/\\ln q_0 \\approx 9.584$ ويكون الأثر الشبكي الرائد $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. والعدد نفسه هو ضغط الصفّ 34: فرمز لابلاسيان الشبكة $2 - z - z^{-1}$ عند $z = q$ يساوي $-(q-1)^2/q = -\\lvert Q\\rvert$، أي اللابلاسيان عند الزخم التخيّلي $k = -i\\lambda/a$، ويختلف $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ عن $(a/\\xi)^2$ بالعامل $1 + \\lambda^2/12$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Una Lectura, no una derivación: la longitud de correlación se lee a partir del parámetro del sustrato como $q_0 = e^{a/\\xi}$, de modo que $\\xi/a = 1/\\ln q_0 \\approx 9.584$ y el artefacto dominante de red es $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. El mismo número da la presión de la fila 34: el símbolo del laplaciano en la red $2 - z - z^{-1}$ evaluado en $z = q$ es $-(q-1)^2/q = -\\lvert Q\\rvert$, el laplaciano en momento imaginario $k = -i\\lambda/a$, y $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ difiere de $(a/\\xi)^2$ en el factor $1 + \\lambda^2/12$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Lecture, et non dérivation : la longueur de corrélation se lit sur le paramètre du substrat selon $q_0 = e^{a/\\xi}$, d'où $\\xi/a = 1/\\ln q_0 \\approx 9.584$ et un artefact de réseau dominant $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. Ce même nombre correspond à la pression de la ligne 34 : le symbole du laplacien sur réseau $2 - z - z^{-1}$ évalué en $z = q$ vaut $-(q-1)^2/q = -\\lvert Q\\rvert$, c'est-à-dire le laplacien à impulsion imaginaire $k = -i\\lambda/a$, et $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ diffère de $(a/\\xi)^2$ du facteur $1 + \\lambda^2/12$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Прочтение, а не вывод: корреляционная длина считывается из параметра субстрата по формуле $q_0 = e^{a/\\xi}$, откуда $\\xi/a = 1/\\ln q_0 \\approx 9.584$, а ведущий решёточный артефакт составляет $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$. То же самое число даёт давление из строки 34: символ решёточного лапласиана $2 - z - z^{-1}$ при $z = q$ равен $-(q-1)^2/q = -\\lvert Q\\rvert$, то есть лапласиану при мнимом импульсе $k = -i\\lambda/a$, а величина $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ отличается от $(a/\\xi)^2$ множителем $1 + \\lambda^2/12$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "一种物理对应解读，而非导出：关联长度由基底参数按 $q_0 = e^{a/\\xi}$ 读取，故 $\\xi/a = 1/\\ln q_0 \\approx 9.584$，领头格点伪影为 $(a/\\xi)^2/12 \\approx 9.07\\times 10^{-4}$。同一数值也是第 34 行压强：格点拉普拉斯象征 $2 - z - z^{-1}$ 在 $z = q$ 处为 $-(q-1)^2/q = -\\lvert Q\\rvert$，即虚动量 $k = -i\\lambda/a$ 处的拉普拉斯量，且 $\\lvert Q\\rvert = 4\\sinh^2(\\lambda/2)$ 与 $(a/\\xi)^2$ 相差因子 $1 + \\lambda^2/12$。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "A row can be built on another row: an inherited value, a pin, or a product of two entries. Its How it was made cell then lists the rows it depends on, each linked to this table. A dependency marked presumed was inferred from the row's definition and is not named in the row's own basis.",
    "hash": "4e5daa49befaeb87",
    "sources": [
@@ -18499,6 +18499,45 @@
    }
   },
   {
+   "msgid": "Conditional-expectation projection premise C2 in the electron-vertex tower-stability criterion: tree-level $g_0 = 2$ (from the non-commutative Pauli–Clifford Weizenböck identity) and tower-height invariance under C2 are proved, leaving only the C2 conditional-expectation projection premise itself (the number after the flavour and Higgs rows is reserved for it if it is adopted as a counted choice)",
+   "hash": "746e3f57f29fd1e2",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مقدّمة إسقاط التوقّع المشروط C2 في معيار استقرار البرج لرأس الإلكترون: القيمة على المستوى الشجري $g_0 = 2$ (من متطابقة فايتسنبوك غير التبديلية لباولي–كليفورد) وصمود ارتفاع البرج تحت C2 كلاهما مُبرهَن، فلا يبقى سوى مقدّمة إسقاط التوقّع المشروط C2 نفسها (وقد حُجز لها الرقم التالي لصفوف النكهة وهيغز إذا اعتُمدت خياراً محسوباً)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Premisa de proyección de esperanza condicional C2 en el criterio de estabilidad de torre del vértice del electrón: el valor a nivel árbol $g_0 = 2$ (a partir de la identidad no conmutativa de Pauli–Clifford–Weizenböck) y la invariancia de la altura de la torre bajo C2 están demostrados, quedando únicamente la propia premisa C2 de proyección de esperanza condicional (el número posterior a las filas de sabor y del Higgs queda reservado para ella si se adopta como elección contabilizada)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Prémisse C2 de projection par espérance conditionnelle dans le critère de stabilité de tour du sommet de l'électron : la valeur à l'arbre $g_0 = 2$ (issue de l'identité de Weizenböck non commutative de Pauli–Clifford) et l'invariance de la hauteur de tour sous C2 sont démontrées, ne laissant subsister que la prémisse C2 de projection par espérance conditionnelle elle-même (le numéro suivant les lignes de saveur et du Higgs lui est réservé si elle est adoptée comme choix compté)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Посылка проекции условного математического ожидания C2 в критерии башенной устойчивости электронной вершины: древесное значение $g_0 = 2$ (из некоммутативного тождества Вайценбёка для алгебры Паули—Клиффорда) и инвариантность высоты башни при условии C2 доказаны, так что остаётся лишь сама проекционная посылка условного ожидания C2 (номер непосредственно после строк аромата и Хиггса зарезервирован за ней на случай её принятия в счёт выборов)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "电子顶点层级塔稳定性判据中的条件期望投影前提 C2：树图级 $g_0 = 2$（由非交换 Pauli–Clifford Weizenböck 恒等式推出）及 C2 下的层级塔高度不变性均已证明，仅余 C2 条件期望投影前提本身（若采纳为计入数目的具名选择，味与希格斯各行之后的编号已为其预留）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Conditional: the argument is complete, but it rests on an assumption that is not yet proved.",
    "hash": "edf77bf5e8aad9f9",
    "sources": [
@@ -19006,38 +19045,38 @@
    }
   },
   {
-   "msgid": "Dependencies and independent choices. The open questions form a hierarchy, and the top level is seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent, resting only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fibre growth), :refterm[N18]{#named-choice-n18} with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin-orbit normalisation), :refterm[N64]{#named-choice-n64} (long-wavelength effective action) and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 12 of the 19 are dependents: each rests, through the last column of the table, on one or more of the seven, and is listed under them below rather than as a separate open choice. The seven are an upper bound on the independent choices, not a count of them: a root may still be derivable, and a dependent is stated in terms of its roots, not derived from them.",
-   "hash": "37137430e51ed134",
+   "msgid": "Dependencies and independent choices. The open questions form a hierarchy, and the top level is seven choices: :refterm[N26]{#named-choice-n26} (one strand per constituent, resting only on the photon identification :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (fibre growth), :refterm[N18]{#named-choice-n18} with :refterm[N20]{#named-choice-n20} (mass-tower extensivity), :refterm[N43]{#named-choice-n43} (spin-orbit normalisation), :refterm[N64]{#named-choice-n64} (long-wavelength effective action) and :refterm[N68]{#named-choice-n68} (simple fundamental object). The other 9 of the 16 are dependents: each rests, through the last column of the table, on one or more of the seven, and is listed under them below rather than as a separate open choice. The seven are an upper bound on the independent choices, not a count of them: a root may still be derivable, and a dependent is stated in terms of its roots, not derived from them.",
+   "hash": "aa89ce3688ac3b60",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "التبعيات والخيارات المستقلة. تؤلّف المسائل المفتوحة هرماً، ويضمّ مستواه الأعلى سبعة خيارات: :refterm[N26]{#named-choice-n26} (خيط واحد لكلّ مكوِّن، لا يستند إلّا إلى مطابقة الفوتون :refterm[N1]{#named-choice-n1})، و:refterm[N46]{#named-choice-n46} (نموّ الليف)، و:refterm[N18]{#named-choice-n18} مع :refterm[N20]{#named-choice-n20} (شمولية برج الكتلة)، و:refterm[N43]{#named-choice-n43} (تعيير التفاعل المغزلي–المداري)، و:refterm[N64]{#named-choice-n64} (الفعل الفعّال طويل الموجة)، و:refterm[N68]{#named-choice-n68} (كائن أساسي بسيط). أمّا الاثنا عشر الأخرى (12 من أصل 19) فتابعة: إذ يستند كلٌّ منها، عبر العمود الأخير من الجدول، إلى واحد أو أكثر من هذه السبعة، ويُدرَج تحتها أدناه بدلاً من إدراجه خياراً مفتوحاً منفصلاً. وهذه السبعة حدٌّ أعلى لعدد الخيارات المستقلة وليست عدّاً لها: فقد يظلّ الجذر قابلاً للاشتقاق، والتابع مصوغ بدلالة جذوره لا مُشتقّ منها.",
+     "text": "التبعيات والخيارات المستقلة. تؤلّف المسائل المفتوحة هرماً، ويضمّ مستواه الأعلى سبعة خيارات: :refterm[N26]{#named-choice-n26} (خيط واحد لكلّ مكوِّن، لا يستند إلّا إلى مطابقة الفوتون :refterm[N1]{#named-choice-n1})، و:refterm[N46]{#named-choice-n46} (نموّ الليف)، و:refterm[N18]{#named-choice-n18} مع :refterm[N20]{#named-choice-n20} (شمولية برج الكتلة)، و:refterm[N43]{#named-choice-n43} (تعيير التفاعل المغزلي–المداري)، و:refterm[N64]{#named-choice-n64} (الفعل الفعّال طويل الموجة)، و:refterm[N68]{#named-choice-n68} (كائن أساسي بسيط). أمّا التسعة الأخرى (9 من أصل 16) فتابعة: إذ يستند كلٌّ منها، عبر العمود الأخير من الجدول، إلى واحد أو أكثر من هذه السبعة، ويُدرَج تحتها أدناه بدلاً من إدراجه خياراً مفتوحاً منفصلاً. وهذه السبعة حدٌّ أعلى لعدد الخيارات المستقلة وليست عدّاً لها: فقد يظلّ الجذر قابلاً للاشتقاق، والتابع مصوغ بدلالة جذوره لا مُشتقّ منها.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Dependencias y elecciones independientes. Las cuestiones abiertas forman una jerarquía cuyo nivel superior consta de siete elecciones: :refterm[N26]{#named-choice-n26} (una hebra por constituyente, que se apoya únicamente en la identificación del fotón :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (crecimiento de la fibra), :refterm[N18]{#named-choice-n18} junto con :refterm[N20]{#named-choice-n20} (extensividad de la torre de masas), :refterm[N43]{#named-choice-n43} (normalización espín-órbita), :refterm[N64]{#named-choice-n64} (acción efectiva de onda larga) y :refterm[N68]{#named-choice-n68} (objeto fundamental simple). Las otras 12 de las 19 son dependientes: cada una se apoya, a través de la última columna de la tabla, en una o más de las siete, y se enumera bajo ellas a continuación en lugar de figurar como elección abierta independiente. Las siete constituyen una cota superior al número de elecciones independientes, no un recuento exacto: una raíz podría ser aún derivable, y una elección dependiente se enuncia en términos de sus raíces, no se deriva de ellas.",
+     "text": "Dependencias y elecciones independientes. Las cuestiones abiertas forman una jerarquía cuyo nivel superior consta de siete elecciones: :refterm[N26]{#named-choice-n26} (una hebra por constituyente, que se apoya únicamente en la identificación del fotón :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (crecimiento de la fibra), :refterm[N18]{#named-choice-n18} junto con :refterm[N20]{#named-choice-n20} (extensividad de la torre de masas), :refterm[N43]{#named-choice-n43} (normalización espín-órbita), :refterm[N64]{#named-choice-n64} (acción efectiva de onda larga) y :refterm[N68]{#named-choice-n68} (objeto fundamental simple). Las otras 9 de las 16 son dependientes: cada una se apoya, a través de la última columna de la tabla, en una o más de las siete, y se enumera bajo ellas a continuación en lugar de figurar como elección abierta independiente. Las siete constituyen una cota superior al número de elecciones independientes, no un recuento exacto: una raíz podría ser aún derivable, y una elección dependiente se enuncia en términos de sus raíces, no se deriva de ellas.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Dépendances et choix indépendants. Les questions ouvertes forment une hiérarchie dont le niveau supérieur compte sept choix : :refterm[N26]{#named-choice-n26} (un brin par constituant, ne reposant que sur l'identification du photon :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (croissance de la fibre), :refterm[N18]{#named-choice-n18} joint à :refterm[N20]{#named-choice-n20} (extensivité de la tour de masse), :refterm[N43]{#named-choice-n43} (normalisation spin-orbite), :refterm[N64]{#named-choice-n64} (action effective aux grandes longueurs d'onde) et :refterm[N68]{#named-choice-n68} (objet fondamental simple). Les 12 autres choix parmi les 19 en dépendent : chacun repose, via la dernière colonne du tableau, sur un ou plusieurs de ces sept choix, et figure sous eux ci-dessous plutôt que comme choix ouvert séparé. Ces sept choix fournissent un majorant du nombre de choix indépendants et non leur décompte exact : une racine peut encore s'avérer dérivable, et un choix dépendant est formulé dans les termes de ses racines sans en être dérivé.",
+     "text": "Dépendances et choix indépendants. Les questions ouvertes forment une hiérarchie dont le niveau supérieur compte sept choix : :refterm[N26]{#named-choice-n26} (un brin par constituant, ne reposant que sur l'identification du photon :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (croissance de la fibre), :refterm[N18]{#named-choice-n18} joint à :refterm[N20]{#named-choice-n20} (extensivité de la tour de masse), :refterm[N43]{#named-choice-n43} (normalisation spin-orbite), :refterm[N64]{#named-choice-n64} (action effective aux grandes longueurs d'onde) et :refterm[N68]{#named-choice-n68} (objet fondamental simple). Les 9 autres choix parmi les 16 en dépendent : chacun repose, via la dernière colonne du tableau, sur un ou plusieurs de ces sept choix, et figure sous eux ci-dessous plutôt que comme choix ouvert séparé. Ces sept choix fournissent un majorant du nombre de choix indépendants et non leur décompte exact : une racine peut encore s'avérer dérivable, et un choix dépendant est formulé dans les termes de ses racines sans en être dérivé.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Зависимости и независимые выборы. Открытые вопросы образуют иерархию, на верхнем уровне которой стоят семь выборов: :refterm[N26]{#named-choice-n26} (по одной нити на конституэнт; опирается только на отождествление фотона :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (рост слоя), :refterm[N18]{#named-choice-n18} совместно с :refterm[N20]{#named-choice-n20} (экстенсивность массовой башни), :refterm[N43]{#named-choice-n43} (спин-орбитальная нормировка), :refterm[N64]{#named-choice-n64} (длинноволновое эффективное действие) и :refterm[N68]{#named-choice-n68} (простой фундаментальный объект). Остальные 12 из 19 выборов являются зависимыми: каждый из них через последний столбец таблицы опирается на один или несколько из этих семи и перечислен ниже под ними, а не как отдельный открытый выбор. Число семь даёт верхнюю оценку числа независимых выборов, а не точное их количество: корневой выбор в принципе может оказаться выводимым, а зависимый выбор формулируется в терминах своих корней, но не выводится из них.",
+     "text": "Зависимости и независимые выборы. Открытые вопросы образуют иерархию, на верхнем уровне которой стоят семь выборов: :refterm[N26]{#named-choice-n26} (по одной нити на конституэнт; опирается только на отождествление фотона :refterm[N1]{#named-choice-n1}), :refterm[N46]{#named-choice-n46} (рост слоя), :refterm[N18]{#named-choice-n18} совместно с :refterm[N20]{#named-choice-n20} (экстенсивность массовой башни), :refterm[N43]{#named-choice-n43} (спин-орбитальная нормировка), :refterm[N64]{#named-choice-n64} (длинноволновое эффективное действие) и :refterm[N68]{#named-choice-n68} (простой фундаментальный объект). Остальные 9 из 16 выборов являются зависимыми: каждый из них через последний столбец таблицы опирается на один или несколько из этих семи и перечислен ниже под ними, а не как отдельный открытый выбор. Число семь даёт верхнюю оценку числа независимых выборов, а не точное их количество: корневой выбор в принципе может оказаться выводимым, а зависимый выбор формулируется в терминах своих корней, но не выводится из них.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "依赖关系与独立选择。开放问题构成一个层级结构，顶层为七项选择：:refterm[N26]{#named-choice-n26}（每个组元一股，仅依据光子物理对应 :refterm[N1]{#named-choice-n1}）、:refterm[N46]{#named-choice-n46}（纤维增长）、:refterm[N18]{#named-choice-n18} 连同 :refterm[N20]{#named-choice-n20}（质量层级塔广延性）、:refterm[N43]{#named-choice-n43}（自旋–轨道归一化）、:refterm[N64]{#named-choice-n64}（长波有效作用量）以及 :refterm[N68]{#named-choice-n68}（单基本对象）。19 项选择中的其余 12 项为从属选择：每一项都通过表的最后一列依据这七项中的一项或多项，并在下文归列于相应根选择之下，而不再作为独立的开放选择单列。这七项是独立选择数目的上界而非精确计数：某个根选择仍可能被导出，而从属选择是以其根选择来表述的，并非由根选择导出。",
+     "text": "依赖关系与独立选择。开放问题构成一个层级结构，顶层为七项选择：:refterm[N26]{#named-choice-n26}（每个组元一股，仅依据光子物理对应 :refterm[N1]{#named-choice-n1}）、:refterm[N46]{#named-choice-n46}（纤维增长）、:refterm[N18]{#named-choice-n18} 连同 :refterm[N20]{#named-choice-n20}（质量层级塔广延性）、:refterm[N43]{#named-choice-n43}（自旋–轨道归一化）、:refterm[N64]{#named-choice-n64}（长波有效作用量）以及 :refterm[N68]{#named-choice-n68}（单基本对象）。16 项选择中的其余 9 项为从属选择：每一项都通过表的最后一列依据这七项中的一项或多项，并在下文归列于相应根选择之下，而不再作为独立的开放选择单列。这七项是独立选择数目的上界而非精确计数：某个根选择仍可能被导出，而从属选择是以其根选择来表述的，并非由根选择导出。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -19357,6 +19396,45 @@
    }
   },
   {
+   "msgid": "Derived from :refterm[N43]{#named-choice-n43} clauses (b) and (d) (eliminating the rounded literature fit $\\tfrac{11}{500}$): the zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ lies simultaneously inside the Mayer–Jensen intruder cone and the seven-magic-number zero-false-positive chamber across $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, within $1/3000$ of $\\tfrac{11}{500}$, <a0>framing spin–orbit belt scale</a0>), and replaces $\\tfrac{11}{500}$ directly in the <a1>Lipkin–Nogami shared-core spectrum</a1> with zero independent constant.",
+   "hash": "31e5fb1ecca3b900",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مُشتقّ من :refterm[N43]{#named-choice-n43} البندَين (b) و(d) (مستبعِداً التوفيق المدوَّر في الأدبيات $\\tfrac{11}{500}$): يقع معامل توماس المداري–المداري المعيَّر خاماً والخالي من الوسطاء $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ في آنٍ واحد داخل مخروط المتسلِّلات لماير–ينسن وحجرة الأعداد السحرية السبعة الخالية من الإيجابيات الكاذبة عبر المجال $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$، بفارق يقلّ عن $1/3000$ من $\\tfrac{11}{500}$، <a0>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a0>)، ويحلّ محلّ $\\tfrac{11}{500}$ مباشرةً في <a1>طيف القلب المشترك لليبكين–نوغامي</a1> من دون أيّ ثابت مستقل.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Derivada de :refterm[N43]{#named-choice-n43} cláusulas (b) y (d) (eliminando el ajuste bibliográfico redondeado $\\tfrac{11}{500}$): el coeficiente órbita–órbita de Thomas sin parámetros en normalización bruta $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ se sitúa simultáneamente dentro del cono intruso de Mayer–Jensen y de la cámara de los siete números mágicos sin falsos positivos en todo $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, a menos de $1/3000$ de $\\tfrac{11}{500}$, <a0>escala de cinturón espín–órbita por enmarcamiento</a0>), y sustituye directamente a $\\tfrac{11}{500}$ en el <a1>espectro de carozo compartido de Lipkin–Nogami</a1> sin ninguna constante independiente.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dérivé de :refterm[N43]{#named-choice-n43} clauses (b) et (d) (éliminant l'ajustement arrondi de la littérature $\\tfrac{11}{500}$) : le coefficient orbite–orbite de Thomas sans paramètre en normalisation brute $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ appartient simultanément au cône d'intrus de Mayer–Jensen et à la chambre des sept nombres magiques sans faux positifs sur tout l'intervalle $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, à moins de $1/3000$ de $\\tfrac{11}{500}$, <a0>échelle de ceinture spin–orbite de parallélisme</a0>), et remplace directement $\\tfrac{11}{500}$ dans le <a1>spectre à cœur partagé de Lipkin–Nogami</a1> sans aucune constante indépendante.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Выведено из :refterm[N43]{#named-choice-n43}, пункты (b) и (d) (с устранением округлённой литературной подгонки $\\tfrac{11}{500}$): беспараметрический орбита-орбитальный коэффициент Томаса в исходной нормировке $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ лежит одновременно внутри интрудерного конуса Майер—Йенсена и камеры семи магических чисел без ложных срабатываний во всём интервале $41/37 \\le q \\le 111/100$ ($D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$, в пределах $1/3000$ от $\\tfrac{11}{500}$, <a0>поясной масштаб оснащённого спин-орбитального взаимодействия</a0>) и непосредственно заменяет $\\tfrac{11}{500}$ в <a1>спектре с общим остовом Липкина—Ногами</a1> без какой-либо независимой константы.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由 :refterm[N43]{#named-choice-n43} 条款 (b) 与 (d) 导出（消除了取整文献拟合值 $\\tfrac{11}{500}$）：零参数原始归一化 Thomas 轨道–轨道系数 $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ 在 $41/37 \\le q \\le 111/100$ 全区间内同时落入 Mayer–Jensen 闯入态锥与七幻数零假阳性室（$D_{\\mathrm{Thomas}}(q_0) \\approx 0.022316$，与 $\\tfrac{11}{500}$ 相差不足 $1/3000$，<a0>标架自旋–轨道带标度</a0>），并在<a1>Lipkin–Nogami 共享核芯谱</a1>中直接取代 $\\tfrac{11}{500}$ 而无需任何独立常数。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Derived from :refterm[N46]{#named-choice-n46} and the exclusion principle: while all close-packed Barlow sphere stackings share Kepler packing density $\\pi/\\sqrt{18}$ \\cite{hales2017}, any hexagonal-close-packed mirror step ($ABA$) forms a face-sharing triangular bipyramid $T_+ \\cup T_-$ whose two apex vertices are forced into the same fourth spin–isospin Pauli state among the four states of $V \\otimes V$, whereas pure period-three $ABCABC$ face-centred cubic stacking $D_3 \\cong Q(A_3)$ is the unique close-packed tetrahedral–octahedral stacking admitting a proper four-colouring of every $K_4$ $\\alpha$-tetrahedron.",
    "hash": "9d98c2818324978b",
    "sources": [
@@ -19389,6 +19467,45 @@
     },
     "zh": {
      "text": "由 :refterm[N46]{#named-choice-n46} 与不相容原理导出：尽管所有密堆积 Barlow 球堆积均共享开普勒堆积密度 $\\pi/\\sqrt{18}$ \\cite{hales2017}，任何六方密堆积镜面步进（$ABA$）都会形成共面三角双锥 $T_+ \\cup T_-$，其两个顶点被迫处于 $V \\otimes V$ 四个态中的同一个第四自旋–同位旋泡利态，而纯三周期 $ABCABC$ 面心立方堆积 $D_3 \\cong Q(A_3)$ 是唯一容许对每个 $K_4$ $\\alpha$ 四面体进行正常四着色的密堆积四面体–八面体堆积。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Derived from :refterm[N64]{#named-choice-n64}: on the nearest-neighbour lattice of spacing $a$ with row-34 bulk quantum-pressure mass-squared gap $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, the homogeneous Helmholtz–Yukawa recurrence $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) has characteristic polynomial $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, so its unique decaying Green's function for $q(x) > 1$ is $G_n = G_0\\,q^{-n}$ with exact asymptotic decay rate $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, i.e. $q = e^{a/\\xi}$ identically to all orders in $q > 1$ (the factor $1 + \\lambda^2/12$ is the continuum-versus-lattice dispersion difference between $4\\sinh^2(\\lambda/2)$ and $\\lambda^2$, not an error in the lattice pole).",
+   "hash": "ef8a7c6c69a73f39",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مُشتقّ من :refterm[N64]{#named-choice-n64}: على شبكة أقرب الجيران ذات التباعد $a$ وفجوة مربّع الكتلة لضغط الصفّ 34 الكمومي الحجمي $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$، تملك علاقة التراجع المتجانسة لهلمهولتز–يوكاوا $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) كثيرة الحدود المميِّزة $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$، فتكون دالّة غرين المتناقصة الوحيدة لها عند $q(x) > 1$ هي $G_n = G_0\\,q^{-n}$ بمعدّل اضمحلال مقارب مضبوط $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$، أي $q = e^{a/\\xi}$ تطابقياً إلى جميع الرتب عند $q > 1$ (أمّا العامل $1 + \\lambda^2/12$ فهو فرق التشتّت بين المتّصل والشبكة بين $4\\sinh^2(\\lambda/2)$ و $\\lambda^2$، وليس خطأً في قطب الشبكة).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Derivada de :refterm[N64]{#named-choice-n64}: sobre la red de primeros vecinos de espaciado $a$ con salto de masa al cuadrado dado por la presión cuántica de volumen de la fila 34, $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, la recurrencia homogénea de Helmholtz–Yukawa $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) tiene polinomio característico $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, de modo que su única función de Green decreciente para $q(x) > 1$ es $G_n = G_0\\,q^{-n}$ con tasa exacta de decaimiento asintótico $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, esto es, $q = e^{a/\\xi}$ idénticamente a todos los órdenes para $q > 1$ (el factor $1 + \\lambda^2/12$ es la diferencia de dispersión entre el continuo y la red entre $4\\sinh^2(\\lambda/2)$ y $\\lambda^2$, no un error en el polo reticular).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Dérivé de :refterm[N64]{#named-choice-n64} : sur le réseau aux plus proches voisins de pas $a$ muni du gap de masse au carré issu de la pression quantique de volume de la ligne 34, $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$, la récurrence homogène de Helmholtz–Yukawa $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) a pour polynôme caractéristique $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, de sorte que son unique fonction de Green décroissante pour $q(x) > 1$ est $G_n = G_0\\,q^{-n}$, de taux de décroissance asymptotique exact $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, soit $q = e^{a/\\xi}$ identiquement à tous les ordres pour $q > 1$ (le facteur $1 + \\lambda^2/12$ mesure l'écart de dispersion continu–réseau entre $4\\sinh^2(\\lambda/2)$ et $\\lambda^2$, et non une erreur sur le pôle sur réseau).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Выведено из :refterm[N64]{#named-choice-n64}: на решётке ближайших соседей с шагом $a$ и массовой щелью объёмного квантового давления строки 34 $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$ однородное рекуррентное уравнение Гельмгольца—Юкавы $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$ ($n > 0$) имеет характеристический многочлен $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$, поэтому его единственная убывающая при $q(x) > 1$ функция Грина равна $G_n = G_0\\,q^{-n}$ с точным показателем асимптотического затухания $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$, то есть $q = e^{a/\\xi}$ тождественно во всех порядках при $q > 1$ (множитель $1 + \\lambda^2/12$ отражает разность законов дисперсии континуума и решётки между $4\\sinh^2(\\lambda/2)$ и $\\lambda^2$, а не погрешность решёточного полюса).",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由 :refterm[N64]{#named-choice-n64} 导出：在格距为 $a$ 且带第 34 行体相量子压强质量平方隙 $\\lvert Q\\rvert = (q - 1)^2/q = q + q^{-1} - 2$ 的最近邻晶格上，齐次 Helmholtz–Yukawa 递推关系 $(-\\Delta_{\\mathrm{lat}} + \\lvert Q\\rvert)G_n = 0$（$n > 0$）具有特征多项式 $z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^{-1}) = 0$，因而对 $q(x) > 1$ 其唯一衰减格林函数为 $G_n = G_0\\,q^{-n}$，精确渐近衰减率为 $\\xi^{-1} = -\\lim_{n\\to\\infty}(na)^{-1}\\ln G_n = (\\ln q)/a$，即对 $q > 1$ 在所有阶上恒有 $q = e^{a/\\xi}$（因子 $1 + \\lambda^2/12$ 是 $4\\sinh^2(\\lambda/2)$ 与 $\\lambda^2$ 之间的连续统–晶格色散差，而非格点极点的误差）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -19747,38 +19864,38 @@
    }
   },
   {
-   "msgid": "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24}, and former :refterm[N25]{#named-choice-n25} (<a0>colour–fidelity chart</a0>).",
-   "hash": "ba684dbf310d309a",
+   "msgid": "Derived: the stretch criterion follows from :refterm[N18]{#named-choice-n18} (absorbing former :refterm[N24]{#named-choice-n24}) and former :refterm[N25]{#named-choice-n25} (<a0>colour–fidelity chart</a0>).",
+   "hash": "2d13ad9ac9ebc346",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "مُشتقّ: ينتج معيار التمدّد من :refterm[N18]{#named-choice-n18} و:refterm[N24]{#named-choice-n24} والخيار السابق :refterm[N25]{#named-choice-n25} (<a0>خريطة اللون–الأمانة</a0>).",
+     "text": "مُشتقّ: ينتج معيار التمدّد من :refterm[N18]{#named-choice-n18} (الذي يمتصّ :refterm[N24]{#named-choice-n24} سابقاً) والخيار السابق :refterm[N25]{#named-choice-n25} (<a0>خريطة اللون–الأمانة</a0>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Derivada: el criterio de estiramiento se sigue de :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24} y la antigua :refterm[N25]{#named-choice-n25} (<a0>carta de color–fidelidad</a0>).",
+     "text": "Derivada: el criterio de estiramiento se sigue de :refterm[N18]{#named-choice-n18} (que absorbe la antigua :refterm[N24]{#named-choice-n24}) y la antigua :refterm[N25]{#named-choice-n25} (<a0>carta de color–fidelidad</a0>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Dérivé : le critère d'étirement découle de :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24} et de l'ancien :refterm[N25]{#named-choice-n25} (<a0>carte couleur–fidélité</a0>).",
+     "text": "Dérivé : le critère d'étirement découle de :refterm[N18]{#named-choice-n18} (qui absorbe l'ancien :refterm[N24]{#named-choice-n24}) et de l'ancien :refterm[N25]{#named-choice-n25} (<a0>carte couleur–fidélité</a0>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Выведено: критерий растяжения следует из :refterm[N18]{#named-choice-n18}, :refterm[N24]{#named-choice-n24} и бывшего :refterm[N25]{#named-choice-n25} (<a0>карта цветовой верности</a0>).",
+     "text": "Выведено: критерий растяжения следует из :refterm[N18]{#named-choice-n18} (поглощающего бывший :refterm[N24]{#named-choice-n24}) и бывшего :refterm[N25]{#named-choice-n25} (<a0>карта цветовой верности</a0>).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "已导出：拉伸判据由 :refterm[N18]{#named-choice-n18}、:refterm[N24]{#named-choice-n24} 及原 :refterm[N25]{#named-choice-n25} 推出（<a0>色–保真度图</a0>）。",
+     "text": "已导出：拉伸判据由 :refterm[N18]{#named-choice-n18}（吸收原 :refterm[N24]{#named-choice-n24}） 及原 :refterm[N25]{#named-choice-n25} 推出（<a0>色–保真度图</a0>）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -20215,6 +20332,45 @@
    }
   },
   {
+   "msgid": "Doublet-mean $O(h^4)$ normalisation convention in $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: the integer prefactor $4 = [2]_1^2$ is derived over every commutative ring from $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), leaving only the $O(h^4)$ doublet-mean normalisation convention",
+   "hash": "de687c4e1bd49c7d",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "اصطلاح تعيير متوسط الثنائية من المرتبة $O(h^4)$ في $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: يُشتقّ المعامل الصحيح $4 = [2]_1^2$ فوق كلّ حلقة تبديلية من المتطابقة $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$)، فلا يبقى سوى اصطلاح تعيير متوسط الثنائية من المرتبة $O(h^4)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Convención de normalización de orden $O(h^4)$ de la media del doblete en $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: el prefactor entero $4 = [2]_1^2$ se deriva sobre todo anillo conmutativo a partir de $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), quedando únicamente la convención de normalización de orden $O(h^4)$ de la media del doblete",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Convention de normalisation d'ordre $O(h^4)$ de la moyenne de doublet dans $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ : le préfacteur entier $4 = [2]_1^2$ est dérivé sur tout anneau commutatif à partir de $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), ne laissant subsister que la convention de normalisation d'ordre $O(h^4)$ de la moyenne de doublet",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Соглашение о нормировке дублетного среднего порядка $O(h^4)$ в отношении $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$: целочисленный предмножитель $4 = [2]_1^2$ выводится над любым коммутативным кольцом из тождества $[2]_q^2 - h^2 = 4$ ($([2]_q h)^2 = 4h^2 + h^4$), так что остаётся лишь соглашение о нормировке дублетного среднего порядка $O(h^4)$",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ 中二重态均值的 $O(h^4)$ 归一化约定：整数前因子 $4 = [2]_1^2$ 在任意交换环上均由 $[2]_q^2 - h^2 = 4$（$([2]_q h)^2 = 4h^2 + h^4$）导出，仅余二重态均值的 $O(h^4)$ 归一化约定",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Dual colour wedge $\\Lambda^2 W \\cong W^\\vee$ carries identical quadratic Casimir under <a0>colour stabilizer action</a0>, <a1>confinement SDP</a1>, and <a2>two-loop upward QCD compression</a2>",
    "hash": "d1da72574c8ef8d0",
    "sources": [
@@ -20332,38 +20488,38 @@
    }
   },
   {
-   "msgid": "Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are 19 active choices, numbered N1 to N68, and not counting the conventions N37 and N45 (N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 and N54 are retired: merged into another row, derived, or relabelled a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven at the top level; the other 12 are dependents of those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.",
-   "hash": "8bca7841f41696a4",
+   "msgid": "Each named choice below is adopted rather than derived; its full statement is in the linked block, and every block that uses it links back here. There are 16 active choices, numbered N1 to N68, and not counting the conventions N37 and N45 (N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65 and N67 are retired: merged into another row, derived, or relabelled a fit; N13 and N36 are cited premises). The open questions form a hierarchy with seven at the top level; the other 9 are dependents of those seven (see \"Dependencies and independent choices\" below). The three calibrations, which fix the scale and $q_0$ from measurement, are a separate class and are not counted. The rows are grouped by what they fix, in an order where each choice rests only on its own group or an earlier one; the last column names the choices it is stated in terms of.",
+   "hash": "44a13276009dbf19",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "كلّ خيار مُسمّى أدناه مُعتمَد لا مُشتقّ؛ ويرد نصّه الكامل في الكتلة الموصولة، وكلّ كتلة تستعمله تحيل إلى هنا. وهناك 19 خياراً نشطاً، مرقَّمة من N1 إلى N68، دون احتساب الاصطلاحَين N37 و N45 (أمّا N2 و N3 و N4 و N6 و N7 و N8 و N9 و N10 و N11 و N14 و N15 و N16 و N17 و N19 و N21 و N22 و N23 و N25 و N27 و N29 و N30 و N31 و N33 و N35 و N38 و N39 و N40 و N41 و N42 و N1 و N67 و N48 و N49 و N51 و N52 و N53 و N54 فمُتقاعدة: إمّا دُمجت في صفّ آخر، أو اشتُقّت، أو أُعيد وسمها بوصفها توفيقاً؛ وأمّا N13 و N36 فمقدّمتان مستشهَد بهما). وتؤلّف المسائل المفتوحة هرماً يضمّ سبعاً في المستوى الأعلى؛ وتتبع الاثنتا عشرة الأخرى (12) لتلك السبع (انظر «التبعيات والخيارات المستقلة» أدناه). أمّا المعايرات الثلاث، التي تثبّت السُلَّم و $q_0$ من القياس، فهي فئة منفصلة ولا تُحصى ضمنها. وقد جُمعت الصفوف بحسب ما تثبّته، بترتيب يستند فيه كلّ خيار إلى مجموعته أو إلى مجموعة سابقة لها فحسب؛ ويسمّي العمود الأخير الخيارات التي يُصاغ بدلالتها.",
+     "text": "كلّ خيار مُسمّى أدناه مُعتمَد لا مُشتقّ؛ ويرد نصّه الكامل في الكتلة الموصولة، وكلّ كتلة تستعمله تحيل إلى هنا. وهناك 16 خياراً نشطاً، مرقَّمة من N1 إلى N68، دون احتساب الاصطلاحَين N37 و N45 (أمّا N1 و N2 و N3 و N4 و N6 و N7 و N8 و N9 و N10 و N11 و N14 و N15 و N16 و N17 و N19 و N21 و N22 و N23 و N24 و N25 و N27 و N29 و N30 و N31 و N33 و N35 و N38 و N39 و N40 و N41 و N42 و N48 و N49 و N50 و N51 و N52 و N53 و N54 و N65 و N67 فمُتقاعدة: إمّا دُمجت في صفّ آخر، أو اشتُقّت، أو أُعيد وسمها بوصفها توفيقاً؛ وأمّا N13 و N36 فمقدّمتان مستشهَد بهما). وتؤلّف المسائل المفتوحة هرماً يضمّ سبعاً في المستوى الأعلى؛ وتتبع التسعة الأخرى (9) لتلك السبع (انظر «التبعيات والخيارات المستقلة» أدناه). أمّا المعايرات الثلاث، التي تثبّت السُلَّم و $q_0$ من القياس، فهي فئة منفصلة ولا تُحصى ضمنها. وقد جُمعت الصفوف بحسب ما تثبّته، بترتيب يستند فيه كلّ خيار إلى مجموعته أو إلى مجموعة سابقة لها فحسب؛ ويسمّي العمود الأخير الخيارات التي يُصاغ بدلالتها.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Cada elección nominal enumerada a continuación se adopta en lugar de derivarse; su enunciado completo figura en el bloque enlazado, y todo bloque que la utiliza remite de nuevo aquí. Hay 19 elecciones activas, numeradas de N1 a N68, sin contar las convenciones N37 y N45 (N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 y N54 están retiradas: fusionadas en otra fila, derivadas o reclasificadas como ajuste; N13 y N36 son premisas citadas). Las cuestiones abiertas forman una jerarquía con siete en el nivel superior; las otras 12 dependen de esas siete (véase «Dependencias y elecciones independientes» más abajo). Las tres calibraciones, que fijan la escala y $q_0$ a partir de la medición, constituyen una clase aparte y no se contabilizan. Las filas se agrupan según lo que fijan, en un orden en el que cada elección se apoya únicamente en su propio grupo o en uno anterior; la última columna indica las elecciones en cuyos términos se enuncia.",
+     "text": "Cada elección nominal enumerada a continuación se adopta en lugar de derivarse; su enunciado completo figura en el bloque enlazado, y todo bloque que la utiliza remite de nuevo aquí. Hay 16 elecciones activas, numeradas de N1 a N68, sin contar las convenciones N37 y N45 (N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65 y N67 están retiradas: fusionadas en otra fila, derivadas o reclasificadas como ajuste; N13 y N36 son premisas citadas). Las cuestiones abiertas forman una jerarquía con siete en el nivel superior; las otras 9 dependen de esas siete (véase «Dependencias y elecciones independientes» más abajo). Las tres calibraciones, que fijan la escala y $q_0$ a partir de la medición, constituyen una clase aparte y no se contabilizan. Las filas se agrupan según lo que fijan, en un orden en el que cada elección se apoya únicamente en su propio grupo o en uno anterior; la última columna indica las elecciones en cuyos términos se enuncia.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Chaque choix nommé ci-dessous est adopté plutôt que dérivé ; son énoncé complet figure dans le bloc lié, et tout bloc qui l'utilise renvoie ici. Il y a 19 choix actifs, numérotés de N1 à N68, sans compter les conventions N37 et N45 (N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 et N54 sont retirés : fusionnés dans une autre ligne, dérivés ou requalifiés en ajustement ; N13 et N36 sont des prémisses citées). Les questions ouvertes forment une hiérarchie comportant sept entrées au niveau supérieur ; les 12 autres dépendent de ces sept (voir « Dépendances et choix indépendants » ci-dessous). Les trois calibrations, qui fixent l'échelle et $q_0$ à partir de la mesure, forment une classe distincte et ne sont pas comptées. Les lignes sont regroupées selon ce qu'elles fixent, dans un ordre tel que chaque choix ne repose que sur son propre groupe ou sur un groupe antérieur ; la dernière colonne indique les choix au moyen desquels il est formulé.",
+     "text": "Chaque choix nommé ci-dessous est adopté plutôt que dérivé ; son énoncé complet figure dans le bloc lié, et tout bloc qui l'utilise renvoie ici. Il y a 16 choix actifs, numérotés de N1 à N68, sans compter les conventions N37 et N45 (N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65 et N67 sont retirés : fusionnés dans une autre ligne, dérivés ou requalifiés en ajustement ; N13 et N36 sont des prémisses citées). Les questions ouvertes forment une hiérarchie comportant sept entrées au niveau supérieur ; les 9 autres dépendent de ces sept (voir « Dépendances et choix indépendants » ci-dessous). Les trois calibrations, qui fixent l'échelle et $q_0$ à partir de la mesure, forment une classe distincte et ne sont pas comptées. Les lignes sont regroupées selon ce qu'elles fixent, dans un ordre tel que chaque choix ne repose que sur son propre groupe ou sur un groupe antérieur ; la dernière colonne indique les choix au moyen desquels il est formulé.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Каждый приведённый ниже именованный выбор принимается, а не выводится; его полная формулировка дана в блоке по ссылке, а каждый использующий его блок ссылается обратно сюда. Активных выборов 19; они занумерованы в диапазоне от N1 до N68 без учёта соглашений N37 и N45 (выборы N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N1, N67, N48, N49, N51, N52, N53 и N54 выведены из обращения: объединены с другой строкой, выведены или переклассифицированы как подгонка; N13 и N36 — цитируемые посылки). Открытые вопросы образуют иерархию с семью выборами верхнего уровня; остальные 12 зависят от этих семи (см. раздел «Зависимости и независимые выборы» ниже). Три калибровки, фиксирующие масштаб и $q_0$ по измерениям, составляют отдельный класс и сюда не включаются. Строки сгруппированы по тому, что именно они фиксируют, в таком порядке, что каждый выбор опирается лишь на свою группу или более раннюю; в последнем столбце указаны выборы, в терминах которых он формулируется.",
+     "text": "Каждый приведённый ниже именованный выбор принимается, а не выводится; его полная формулировка дана в блоке по ссылке, а каждый использующий его блок ссылается обратно сюда. Активных выборов 16; они занумерованы в диапазоне от N1 до N68 без учёта соглашений N37 и N45 (выборы N1, N2, N3, N4, N6, N7, N8, N9, N10, N11, N14, N15, N16, N17, N19, N21, N22, N23, N24, N25, N27, N29, N30, N31, N33, N35, N38, N39, N40, N41, N42, N48, N49, N50, N51, N52, N53, N54, N65 и N67 выведены из обращения: объединены с другой строкой, выведены или переклассифицированы как подгонка; N13 и N36 — цитируемые посылки). Открытые вопросы образуют иерархию с семью выборами верхнего уровня; остальные 9 зависят от этих семи (см. раздел «Зависимости и независимые выборы» ниже). Три калибровки, фиксирующие масштаб и $q_0$ по измерениям, составляют отдельный класс и сюда не включаются. Строки сгруппированы по тому, что именно они фиксируют, в таком порядке, что каждый выбор опирается лишь на свою группу или более раннюю; в последнем столбце указаны выборы, в терминах которых он формулируется.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "以下每一项具名选择均是被采纳而非导出的；其完整表述见所链接的内容块，且每个使用它的内容块都会反向链接回此处。当前共有 19 项活跃选择，编号分布在 N1 至 N68 之间，不计入约定 N37 与 N45（N2、N3、N4、N6、N7、N8、N9、N10、N11、N14、N15、N16、N17、N19、N21、N22、N23、N25、N27、N29、N30、N31、N33、N35、N38、N39、N40、N41、N42、N1、N67、N48、N49、N51、N52、N53 与 N54 已退役：并入其他行、已导出或改标为拟合；N13 与 N36 为引用前提）。这些开放问题构成一个层级结构，顶层有七项，其余 12 项依附于这七项（见下文“依赖关系与独立选择”）。由测量确定能标与 $q_0$ 的三项标定另属一类，不计入其中。各行按其所确定的对象分组，排序使得每一项选择仅依赖于本组或更早的组；最后一列列出表述该选择时所依据的选择。",
+     "text": "以下每一项具名选择均是被采纳而非导出的；其完整表述见所链接的内容块，且每个使用它的内容块都会反向链接回此处。当前共有 16 项活跃选择，编号分布在 N1 至 N68 之间，不计入约定 N37 与 N45（N1、N2、N3、N4、N6、N7、N8、N9、N10、N11、N14、N15、N16、N17、N19、N21、N22、N23、N24、N25、N27、N29、N30、N31、N33、N35、N38、N39、N40、N41、N42、N48、N49、N50、N51、N52、N53、N54、N65 与 N67 已退役：并入其他行、已导出或改标为拟合；N13 与 N36 为引用前提）。这些开放问题构成一个层级结构，顶层有七项，其余 9 项依附于这七项（见下文“依赖关系与独立选择”）。由测量确定能标与 $q_0$ 的三项标定另属一类，不计入其中。各行按其所确定的对象分组，排序使得每一项选择仅依赖于本组或更早的组；最后一列列出表述该选择时所依据的选择。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -20559,45 +20715,6 @@
     },
     "zh": {
      "text": "电子",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "Electron-vertex tower-stability criterion C2 ($g = 2$ stable); the number after the flavour and Higgs rows is reserved for it if it is adopted as a counted choice",
-   "hash": "b1a6ee4f89955dbf",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "معيار استقرار البرج لرأس الإلكترون C2 (استقرار $g = 2$)؛ وقد حُجز له الرقم التالي لصفوف النكهة وهيغز إذا اعتُمد خياراً محسوباً",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Criterio de estabilidad de torre C2 del vértice del electrón ($g = 2$ estable); el número posterior a las filas de sabor y del Higgs queda reservado para él si se adopta como elección contabilizada",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Critère C2 de stabilité de tour du sommet de l'électron ($g = 2$ stable) ; le numéro suivant les lignes de saveur et du Higgs lui est réservé s'il est adopté comme choix compté",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Критерий башенной устойчивости электронной вершины C2 (устойчивость $g = 2$); номер непосредственно после строк аромата и Хиггса зарезервирован за ним на случай его принятия в счёт выборов",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "电子顶点层级塔稳定性判据 C2（$g = 2$ 稳定）；若采纳为计入数目的具名选择，味与希格斯各行之后的编号已为其预留",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -21619,38 +21736,38 @@
    }
   },
   {
-   "msgid": "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
-   "hash": "46fcf7cf29b74fc7",
+   "msgid": "Extensivity (:refterm[N18]{#named-choice-n18}): the cost is additive over independent parts. On a link the parts are the pieces of its canonical decomposition (split components, then prime pieces), so the mass is additive under $\\#$ and $\\sqcup$; on a slot they are its levels, and the cost of a set of levels is one function of their joint factor (absorbs former :refterm[N17]{#named-choice-n17}). On link pieces, given invariance, extensivity is equivalent to cluster locality, whereas growth bounds in the number of pieces do not give additivity. On pieces glued along a cable of any one-row or one-column colour, the Markov trace factorises across the cable symmetriser and additivity of the logarithm of the normalised trace is a theorem; what :refterm[N18]{#named-choice-n18} chooses is extensivity on pieces glued through a mixed-shape cable, where the scalar cut fails, and on the levels of a slot. Non-negative mass-excitation passivity above the $\\sqcup$-identity unknot vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$ and $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ for every word whose <a0>colour–fidelity chart</a0> differs from the vacuum, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixes the positive slot-cost sign $\\lambda > 0$ (absorbs former :refterm[N24]{#named-choice-n24}). The same premise fixes the scale of the electroweak trace (former :refterm[N15]{#named-choice-n15}): the trace is additive on direct sums of representations, i.e. linear on the Grothendieck ring, and among the power means of the doublet weights $\\{q, q^{-1}\\}$ only the arithmetic mean $[2]_q/2$ has that property (multiplicativity on $V \\otimes V$ holds for every power mean and does not select one). Totality (:refterm[N20]{#named-choice-n20}): the mass formula is defined at every fugacity $x \\ge 0$ and every $q > 1$ (in base-ring form, $t$-adic convergence of the slot series at every fugacity in $\\mathbb Z[q, q^{-1}]$).",
+   "hash": "2d0a60f66f809d1b",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "الشمولية التوسّعية (:refterm[N18]{#named-choice-n18}): التكلفة جمعية على الأجزاء المستقلة. فعلى الوصلة، الأجزاء هي قطع تفكيكها القانوني (المركّبات المنشطرة، ثمّ القطع الأوّلية)، فتكون الكتلة جمعية تحت $\\#$ و $\\sqcup$؛ وعلى الموضع هي مستوياته، وتكون تكلفة مجموعة من المستويات دالّةً واحدة في عاملها المشترك (يمتصّ :refterm[N17]{#named-choice-n17} سابقاً). وعلى قطع الوصلة، بمعلومية الصمود، تكافئ الشمولية التوسّعية المحليةَ العنقودية، في حين لا تعطي قيود النموّ في عدد القطع خاصية الجمعية. أمّا على القطع الملصَقة على طول كبل من أيّ لون أحادي الصفّ أو أحادي العمود، فيتفرّع أثر ماركوف إلى جداء عبر مُماثِل الكبل وتكون جمعية لوغاريتم الأثر المعيَّر مبرهنةً؛ وما يختاره :refterm[N18]{#named-choice-n18} هو الشمولية التوسّعية على القطع الملصَقة عبر كبل مختلط الشكل، حيث يخفق القطع السلميّ، وعلى مستويات الموضع. وتثبّت المقدّمة نفسها سُلَّم الأثر الكهروضعيف (:refterm[N15]{#named-choice-n15} سابقاً): فالأثر جمعي على المجاميع المباشرة للتمثيلات، أي خطّي على حلقة غروتنديك، ومن بين المتوسطات القويّة لوزنَي الثنائية $\\{q, q^{-1}\\}$ ينفرد المتوسط الحسابي $[2]_q/2$ وحده بهذه الخاصية (أمّا الضربية على $V \\otimes V$ فتصحّ لكلّ متوسط قويّ ولا تنتقي واحداً منها). الكلّية (:refterm[N20]{#named-choice-n20}): صيغة الكتلة معرَّفة عند كلّ فاعلية $x \\ge 0$ وكلّ $q > 1$ (وفي صيغة حلقة الأساس، التقارب $t$-آدي لمتسلسلة الموضع عند كلّ فاعلية في $\\mathbb Z[q, q^{-1}]$).",
+     "text": "الشمولية التوسّعية (:refterm[N18]{#named-choice-n18}): التكلفة جمعية على الأجزاء المستقلة. فعلى الوصلة، الأجزاء هي قطع تفكيكها القانوني (المركّبات المنشطرة، ثمّ القطع الأوّلية)، فتكون الكتلة جمعية تحت $\\#$ و $\\sqcup$؛ وعلى الموضع هي مستوياته، وتكون تكلفة مجموعة من المستويات دالّةً واحدة في عاملها المشترك (يمتصّ :refterm[N17]{#named-choice-n17} سابقاً). وعلى قطع الوصلة، بمعلومية الصمود، تكافئ الشمولية التوسّعية المحليةَ العنقودية، في حين لا تعطي قيود النموّ في عدد القطع خاصية الجمعية. أمّا على القطع الملصَقة على طول كبل من أيّ لون أحادي الصفّ أو أحادي العمود، فيتفرّع أثر ماركوف إلى جداء عبر مُماثِل الكبل وتكون جمعية لوغاريتم الأثر المعيَّر مبرهنةً؛ وما يختاره :refterm[N18]{#named-choice-n18} هو الشمولية التوسّعية على القطع الملصَقة عبر كبل مختلط الشكل، حيث يخفق القطع السلميّ، وعلى مستويات الموضع. كما أن سلبية إثارة الكتلة غير السالبة فوق فراغ اللّاعقدة المطابِق لـ $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ و $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ لكلّ كلمة تختلف <a0>خريطة اللون–الأمانة</a0> لها عن الفراغ، بما يمنع عدم استقرار توليد $\\sqcup$ ذي الطاقة السالبة غير المحدودة ويوافق الضغط الكمومي الحجمي السالب $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) تثبّت إشارة تكلفة الموضع الموجبة $\\lambda > 0$ (يمتصّ :refterm[N24]{#named-choice-n24} سابقاً). وتثبّت المقدّمة نفسها سُلَّم الأثر الكهروضعيف (:refterm[N15]{#named-choice-n15} سابقاً): فالأثر جمعي على المجاميع المباشرة للتمثيلات، أي خطّي على حلقة غروتنديك، ومن بين المتوسطات القويّة لوزنَي الثنائية $\\{q, q^{-1}\\}$ ينفرد المتوسط الحسابي $[2]_q/2$ وحده بهذه الخاصية (أمّا الضربية على $V \\otimes V$ فتصحّ لكلّ متوسط قويّ ولا تنتقي واحداً منها). الكلّية (:refterm[N20]{#named-choice-n20}): صيغة الكتلة معرَّفة عند كلّ فاعلية $x \\ge 0$ وكلّ $q > 1$ (وفي صيغة حلقة الأساس، التقارب $t$-آدي لمتسلسلة الموضع عند كلّ فاعلية في $\\mathbb Z[q, q^{-1}]$).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Extensividad (:refterm[N18]{#named-choice-n18}): el coste es aditivo sobre partes independientes. En un enlace, las partes son las piezas de su descomposición canónica (componentes escindidas y luego piezas primas), de modo que la masa es aditiva bajo $\\#$ y $\\sqcup$; en una posición, son sus niveles, y el coste de un conjunto de niveles es una única función de su factor conjunto (absorbe la antigua :refterm[N17]{#named-choice-n17}). Sobre piezas de enlaces, dada la invariancia, la extensividad equivale a la localidad de cúmulos, mientras que las cotas de crecimiento en el número de piezas no implican aditividad. Sobre piezas pegadas a lo largo de un cable de cualquier color de una sola fila o de una sola columna, la traza de Markov se factoriza a través del simetrizador del cable y la aditividad del logaritmo de la traza normalizada es un teorema; lo que :refterm[N18]{#named-choice-n18} elige es la extensividad sobre piezas pegadas mediante un cable de forma mixta, donde falla el corte escalar, y sobre los niveles de una posición. La misma premisa fija la escala de la traza electrodébil (antigua :refterm[N15]{#named-choice-n15}): la traza es aditiva sobre sumas directas de representaciones, esto es, lineal sobre el anillo de Grothendieck, y entre las medias potenciales de los pesos del doblete $\\{q, q^{-1}\\}$ únicamente la media aritmética $[2]_q/2$ posee esa propiedad (la multiplicatividad sobre $V \\otimes V$ se cumple para toda media potencial y no selecciona ninguna). Totalidad (:refterm[N20]{#named-choice-n20}): la fórmula de masa está definida para toda fugacidad $x \\ge 0$ y todo $q > 1$ (en forma de anillo base, convergencia $t$-ádica de la serie de posiciones para toda fugacidad en $\\mathbb Z[q, q^{-1}]$).",
+     "text": "Extensividad (:refterm[N18]{#named-choice-n18}): el coste es aditivo sobre partes independientes. En un enlace, las partes son las piezas de su descomposición canónica (componentes escindidas y luego piezas primas), de modo que la masa es aditiva bajo $\\#$ y $\\sqcup$; en una posición, son sus niveles, y el coste de un conjunto de niveles es una única función de su factor conjunto (absorbe la antigua :refterm[N17]{#named-choice-n17}). Sobre piezas de enlaces, dada la invariancia, la extensividad equivale a la localidad de cúmulos, mientras que las cotas de crecimiento en el número de piezas no implican aditividad. Sobre piezas pegadas a lo largo de un cable de cualquier color de una sola fila o de una sola columna, la traza de Markov se factoriza a través del simetrizador del cable y la aditividad del logaritmo de la traza normalizada es un teorema; lo que :refterm[N18]{#named-choice-n18} elige es la extensividad sobre piezas pegadas mediante un cable de forma mixta, donde falla el corte escalar, y sobre los niveles de una posición. La pasividad de excitación de masa no negativa por encima del vacío del nudo trivial neutro para $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ y $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ para toda palabra cuya <a0>carta de color–fidelidad</a0> difiera de la del vacío, impidiendo una inestabilidad de creación por $\\sqcup$ de energía negativa no acotada y concordando con la presión cuántica de volumen negativa $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fija el signo positivo del coste de posición $\\lambda > 0$ (absorbe la antigua :refterm[N24]{#named-choice-n24}). La misma premisa fija la escala de la traza electrodébil (antigua :refterm[N15]{#named-choice-n15}): la traza es aditiva sobre sumas directas de representaciones, esto es, lineal sobre el anillo de Grothendieck, y entre las medias potenciales de los pesos del doblete $\\{q, q^{-1}\\}$ únicamente la media aritmética $[2]_q/2$ posee esa propiedad (la multiplicatividad sobre $V \\otimes V$ se cumple para toda media potencial y no selecciona ninguna). Totalidad (:refterm[N20]{#named-choice-n20}): la fórmula de masa está definida para toda fugacidad $x \\ge 0$ y todo $q > 1$ (en forma de anillo base, convergencia $t$-ádica de la serie de posiciones para toda fugacidad en $\\mathbb Z[q, q^{-1}]$).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Extensivité (:refterm[N18]{#named-choice-n18}) : le coût est additif sur des parties indépendantes. Sur un entrelacs, les parties sont les pièces de sa décomposition canonique (composantes scindées, puis facteurs premiers), de sorte que la masse est additive sous $\\#$ et $\\sqcup$ ; sur un emplacement, ce sont ses niveaux, et le coût d'un ensemble de niveaux s'exprime comme une unique fonction de leur facteur conjoint (absorbe l'ancien :refterm[N17]{#named-choice-n17}). Sur les pièces d'un entrelacs, une fois l'invariance acquise, l'extensivité équivaut à la localité par amas, tandis que des bornes de croissance en le nombre de pièces n'entraînent pas l'additivité. Sur des pièces recollées le long d'un câble de couleur quelconque à une seule ligne ou une seule colonne, la trace de Markov se factorise à travers le symétriseur de câble et l'additivité du logarithme de la trace normalisée est un théorème ; ce que choisit :refterm[N18]{#named-choice-n18}, c'est l'extensivité sur des pièces recollées à travers un câble de forme mixte, où la coupure scalaire échoue, ainsi que sur les niveaux d'un emplacement. Cette même prémisse fixe l'échelle de la trace électrofaible (ancien :refterm[N15]{#named-choice-n15}) : la trace est additive sur les sommes directes de représentations, c'est-à-dire linéaire sur l'anneau de Grothendieck, et parmi les moyennes d'ordre quelconque des poids du doublet $\\{q, q^{-1}\\}$, seule la moyenne arithmétique $[2]_q/2$ jouit de cette propriété (la multiplicativité sur $V \\otimes V$ vaut pour toute moyenne d'ordre quelconque et n'en sélectionne aucune). Totalité (:refterm[N20]{#named-choice-n20}) : la formule de masse est définie pour toute fugacité $x \\ge 0$ et tout $q > 1$ (sous forme sur l'anneau de base, convergence $t$-adique de la série d'emplacement pour toute fugacité dans $\\mathbb Z[q, q^{-1}]$).",
+     "text": "Extensivité (:refterm[N18]{#named-choice-n18}) : le coût est additif sur des parties indépendantes. Sur un entrelacs, les parties sont les pièces de sa décomposition canonique (composantes scindées, puis facteurs premiers), de sorte que la masse est additive sous $\\#$ et $\\sqcup$ ; sur un emplacement, ce sont ses niveaux, et le coût d'un ensemble de niveaux s'exprime comme une unique fonction de leur facteur conjoint (absorbe l'ancien :refterm[N17]{#named-choice-n17}). Sur les pièces d'un entrelacs, une fois l'invariance acquise, l'extensivité équivaut à la localité par amas, tandis que des bornes de croissance en le nombre de pièces n'entraînent pas l'additivité. Sur des pièces recollées le long d'un câble de couleur quelconque à une seule ligne ou une seule colonne, la trace de Markov se factorise à travers le symétriseur de câble et l'additivité du logarithme de la trace normalisée est un théorème ; ce que choisit :refterm[N18]{#named-choice-n18}, c'est l'extensivité sur des pièces recollées à travers un câble de forme mixte, où la coupure scalaire échoue, ainsi que sur les niveaux d'un emplacement. La passivité des excitations de masse positives ou nulles au-dessus du vide du nœud trivial unité de $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ et $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ pour tout mot dont la <a0>carte couleur–fidélité</a0> diffère de celle du vide, empêchant toute instabilité de création non bornée d'énergie négative par $\\sqcup$ et s'accordant avec la pression quantique de volume négative $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) fixe le signe positif du coût d'emplacement $\\lambda > 0$ (absorbe l'ancien :refterm[N24]{#named-choice-n24}). Cette même prémisse fixe l'échelle de la trace électrofaible (ancien :refterm[N15]{#named-choice-n15}) : la trace est additive sur les sommes directes de représentations, c'est-à-dire linéaire sur l'anneau de Grothendieck, et parmi les moyennes d'ordre quelconque des poids du doublet $\\{q, q^{-1}\\}$, seule la moyenne arithmétique $[2]_q/2$ jouit de cette propriété (la multiplicativité sur $V \\otimes V$ vaut pour toute moyenne d'ordre quelconque et n'en sélectionne aucune). Totalité (:refterm[N20]{#named-choice-n20}) : la formule de masse est définie pour toute fugacité $x \\ge 0$ et tout $q > 1$ (sous forme sur l'anneau de base, convergence $t$-adique de la série d'emplacement pour toute fugacité dans $\\mathbb Z[q, q^{-1}]$).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Экстенсивность (:refterm[N18]{#named-choice-n18}): цена аддитивна по независимым частям. На зацеплении такими частями служат компоненты его канонического разложения (расщепимые компоненты, а затем простые слагаемые), поэтому масса аддитивна относительно операций $\\#$ и $\\sqcup$; внутри позиции ими служат её уровни, причём цена набора уровней задаётся единой функцией их совместного множителя (поглощает бывший :refterm[N17]{#named-choice-n17}). На кусках зацепления при наличии инвариантности экстенсивность равносильна кластерной локальности, тогда как оценки роста по числу кусков аддитивности не влекут. На кусках, склеенных вдоль кабеля любого однострочного или одностолбцового цвета, след Маркова факторизуется через симметризатор кабеля, и аддитивность логарифма нормированного следа является теоремой; выбор :refterm[N18]{#named-choice-n18} состоит в постулировании экстенсивности на кусках, склеенных через кабель смешанной формы Юнга, где скалярный разрез не проходит, а также по уровням позиции. Та же посылка фиксирует нормировку электрослабого следа (бывший :refterm[N15]{#named-choice-n15}): след аддитивен на прямых суммах представлений, то есть линеен на кольце Гротендика, а среди степенных средних дублетных весов $\\{q, q^{-1}\\}$ этим свойством обладает только среднее арифметическое $[2]_q/2$ (мультипликативность на $V \\otimes V$ выполнена для любого степенного среднего и не выделяет ни одного из них). Тотальность (:refterm[N20]{#named-choice-n20}): массовая формула определена при любой фугитивности $x \\ge 0$ и любом $q > 1$ (в терминах базового кольца — $t$-адическая сходимость ряда позиции при всякой фугитивности в $\\mathbb Z[q, q^{-1}]$).",
+     "text": "Экстенсивность (:refterm[N18]{#named-choice-n18}): цена аддитивна по независимым частям. На зацеплении такими частями служат компоненты его канонического разложения (расщепимые компоненты, а затем простые слагаемые), поэтому масса аддитивна относительно операций $\\#$ и $\\sqcup$; внутри позиции ими служат её уровни, причём цена набора уровней задаётся единой функцией их совместного множителя (поглощает бывший :refterm[N17]{#named-choice-n17}). На кусках зацепления при наличии инвариантности экстенсивность равносильна кластерной локальности, тогда как оценки роста по числу кусков аддитивности не влекут. На кусках, склеенных вдоль кабеля любого однострочного или одностолбцового цвета, след Маркова факторизуется через симметризатор кабеля, и аддитивность логарифма нормированного следа является теоремой; выбор :refterm[N18]{#named-choice-n18} состоит в постулировании экстенсивности на кусках, склеенных через кабель смешанной формы Юнга, где скалярный разрез не проходит, а также по уровням позиции. Пассивность неотрицательных массовых возбуждений над вакуумом тривиального узла — единицы операции $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$ и $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$ для всякого слова, чья <a0>карта цветовой верности</a0> отлична от вакуумной, что исключает неограниченную неустойчивость рождения компонент $\\sqcup$ с отрицательной энергией и согласуется с отрицательным объёмным квантовым давлением $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) фиксирует положительный знак цены позиции $\\lambda > 0$ (поглощает бывший :refterm[N24]{#named-choice-n24}). Та же посылка фиксирует нормировку электрослабого следа (бывший :refterm[N15]{#named-choice-n15}): след аддитивен на прямых суммах представлений, то есть линеен на кольце Гротендика, а среди степенных средних дублетных весов $\\{q, q^{-1}\\}$ этим свойством обладает только среднее арифметическое $[2]_q/2$ (мультипликативность на $V \\otimes V$ выполнена для любого степенного среднего и не выделяет ни одного из них). Тотальность (:refterm[N20]{#named-choice-n20}): массовая формула определена при любой фугитивности $x \\ge 0$ и любом $q > 1$ (в терминах базового кольца — $t$-адическая сходимость ряда позиции при всякой фугитивности в $\\mathbb Z[q, q^{-1}]$).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "广延性（:refterm[N18]{#named-choice-n18}）：代价对相互独立的部分具有可加性。在链环上，各部分是其典范分解的块（先分裂分支，再素块），因此质量在 $\\#$ 与 $\\sqcup$ 下可加；在槽位上，各部分是其层级，一组层级的代价是其联合因子的单一函数（吸收原 :refterm[N17]{#named-choice-n17}）。在链环块上，给定不变性后，广延性等价于集团局域性，而关于块数的增长界并不能导出可加性。对于沿任意单行或单列色缆粘合的各块，Markov 迹跨越缆对称化子分解，归一化迹对数的可加性是一条定理；:refterm[N18]{#named-choice-n18} 所选择的是在通过混合形状缆粘合的各块上（此时标量切割失效）以及在槽位各层级上的广延性。同一前提确定了电弱迹的标度（原 :refterm[N15]{#named-choice-n15}）：迹在表示的直和上可加，即在 Grothendieck 环上线性，而在二重态权重 $\\{q, q^{-1}\\}$ 的幂平均中唯有算术平均 $[2]_q/2$ 具备该性质（在 $V \\otimes V$ 上的乘性对所有幂平均均成立，不能作出筛选）。全域性（:refterm[N20]{#named-choice-n20}）：质量公式对一切逸度 $x \\ge 0$ 与一切 $q > 1$ 均有定义（按基环形式表述，即槽位级数呈 $t$-进收敛，对 $\\mathbb Z[q, q^{-1}]$ 中的每个逸度成立）。",
+     "text": "广延性（:refterm[N18]{#named-choice-n18}）：代价对相互独立的部分具有可加性。在链环上，各部分是其典范分解的块（先分裂分支，再素块），因此质量在 $\\#$ 与 $\\sqcup$ 下可加；在槽位上，各部分是其层级，一组层级的代价是其联合因子的单一函数（吸收原 :refterm[N17]{#named-choice-n17}）。在链环块上，给定不变性后，广延性等价于集团局域性，而关于块数的增长界并不能导出可加性。对于沿任意单行或单列色缆粘合的各块，Markov 迹跨越缆对称化子分解，归一化迹对数的可加性是一条定理；:refterm[N18]{#named-choice-n18} 所选择的是在通过混合形状缆粘合的各块上（此时标量切割失效）以及在槽位各层级上的广延性。在作为 $\\sqcup$ 单位元的平凡纽结真空之上的非负质量激发无源性（$\\mathcal{M}(\\mathrm{unknot}) = 0$，且对一切<a0>色–保真度图</a0>异于真空的字均有 $\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$，从而阻止无下界负能 $\\sqcup$ 产生不稳定性并与负体相量子压强 $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$ 相一致）固定了槽位代价的正号 $\\lambda > 0$（吸收原 :refterm[N24]{#named-choice-n24}）。同一前提确定了电弱迹的标度（原 :refterm[N15]{#named-choice-n15}）：迹在表示的直和上可加，即在 Grothendieck 环上线性，而在二重态权重 $\\{q, q^{-1}\\}$ 的幂平均中唯有算术平均 $[2]_q/2$ 具备该性质（在 $V \\otimes V$ 上的乘性对所有幂平均均成立，不能作出筛选）。全域性（:refterm[N20]{#named-choice-n20}）：质量公式对一切逸度 $x \\ge 0$ 与一切 $q > 1$ 均有定义（按基环形式表述，即槽位级数呈 $t$-进收敛，对 $\\mathbb Z[q, q^{-1}]$ 中的每个逸度成立）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -24349,6 +24466,45 @@
    }
   },
   {
+   "msgid": "Lattice correlation-length pole $q = e^{a/\\xi}$ from the nearest-neighbour Helmholtz–Yukawa Green's function $G_n = G_0\\,q^{-n}$ at row-34 bulk quantum-pressure gap $\\lvert Q\\rvert = (q - 1)^2/q$ (former :refterm[N65]{#named-choice-n65}) and uniform cell-complex fatness under homothetic refinement (former :refterm[N67]{#named-choice-n67})",
+   "hash": "e1310f30cbe2c4ea",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "قطب طول الارتباط الشبكي $q = e^{a/\\xi}$ من دالّة غرين لأقرب الجيران لهلمهولتز–يوكاوا $G_n = G_0\\,q^{-n}$ عند فجوة الضغط الكمومي الحجمي للصفّ 34 البالغة $\\lvert Q\\rvert = (q - 1)^2/q$ (:refterm[N65]{#named-choice-n65} سابقاً) والاكتناز المنتظم للمركَّب الخلوي تحت التنقيح التحاكي (:refterm[N67]{#named-choice-n67} سابقاً)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Polo reticular de la longitud de correlación $q = e^{a/\\xi}$ a partir de la función de Green de primeros vecinos de Helmholtz–Yukawa $G_n = G_0\\,q^{-n}$ en el salto de presión cuántica de volumen de la fila 34, $\\lvert Q\\rvert = (q - 1)^2/q$ (antigua :refterm[N65]{#named-choice-n65}), y grosor uniforme del complejo celular bajo refinamiento homotético (antigua :refterm[N67]{#named-choice-n67})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Pôle sur réseau de la longueur de corrélation $q = e^{a/\\xi}$ issu de la fonction de Green aux plus proches voisins de Helmholtz–Yukawa $G_n = G_0\\,q^{-n}$ au gap de pression quantique de volume de la ligne 34, $\\lvert Q\\rvert = (q - 1)^2/q$ (ancien :refterm[N65]{#named-choice-n65}), et épaisseur uniforme du complexe cellulaire par raffinement homothétique (ancien :refterm[N67]{#named-choice-n67})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Решёточный полюс корреляционной длины $q = e^{a/\\xi}$ из функции Грина ближайших соседей Гельмгольца—Юкавы $G_n = G_0\\,q^{-n}$ при щели объёмного квантового давления строки 34 $\\lvert Q\\rvert = (q - 1)^2/q$ (бывший :refterm[N65]{#named-choice-n65}) и равномерная упитанность клеточного комплекса при гомотетичном измельчении (бывший :refterm[N67]{#named-choice-n67})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "第 34 行体相量子压强隙 $\\lvert Q\\rvert = (q - 1)^2/q$ 处由最近邻 Helmholtz–Yukawa 格林函数 $G_n = G_0\\,q^{-n}$ 给出的晶格关联长度极点 $q = e^{a/\\xi}$（原 :refterm[N65]{#named-choice-n65}）以及位似细分下胞腔复形的一致肥厚度（原 :refterm[N67]{#named-choice-n67}）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Leading $m_\\nu^{(0)} = 0$ :refterm[derived]{#estimate-status-derived}; Weinberg-locked Type-I seesaw, dim-$5$ RG, & Bring-$A_4$ PMNS :refterm[conditional]{#estimate-status-conditional}",
    "hash": "3581bb9df5d8958f",
    "sources": [
@@ -25239,6 +25395,45 @@
     },
     "zh": {
      "text": "已并入 :refterm[N18]{#named-choice-n18}：电弱迹的标度因子 $1/\\dim V_1$ 即迹在 Grothendieck 环上线性这一前提，它选出了算术平均 $[2]_q/2$（在 $\\{q, q^{-1}\\}$ 的各幂平均之中）。此为重述，而非导出。",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Merged into :refterm[N18]{#named-choice-n18}: under extensivity, the unknot is the $\\sqcup$-identity vacuum ($\\mathcal{M}(\\mathrm{unknot}) = 0$) and every word whose <a0>colour–fidelity chart</a0> differs from the vacuum satisfies $\\sum_k w_k(f(x_k) - f(1)) < 0$, so non-negative mass-excitation passivity above the unknot vacuum ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, preventing unbounded negative-energy $\\sqcup$-creation instability and matching negative bulk quantum pressure $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) holds if and only if $\\lambda > 0$.",
+   "hash": "2b37a916e63ae308",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مُدمَج في :refterm[N18]{#named-choice-n18}: تحت الشمولية التوسّعية، تكون اللّاعقدة هي فراغ المطابقة لعملية $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$) وتحقّق كلّ كلمة تختلف <a0>خريطة اللون–الأمانة</a0> لها عن الفراغ المتباينة $\\sum_k w_k(f(x_k) - f(1)) < 0$، ولذا فإن سلبية إثارة الكتلة غير السالبة فوق فراغ اللّاعقدة ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$، بما يمنع عدم استقرار توليد $\\sqcup$ ذي الطاقة السالبة غير المحدودة ويوافق الضغط الكمومي الحجمي السالب $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) تتحقّق إذا وفقط إذا كان $\\lambda > 0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Fusionada en :refterm[N18]{#named-choice-n18}: bajo extensividad, el nudo trivial es el vacío unidad de $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$) y toda palabra cuya <a0>carta de color–fidelidad</a0> difiere de la del vacío satisface $\\sum_k w_k(f(x_k) - f(1)) < 0$, de modo que la pasividad de excitación de masa no negativa por encima del vacío del nudo trivial ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, que impide una inestabilidad de creación por $\\sqcup$ de energía negativa no acotada y concuerda con la presión cuántica de volumen negativa $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) se cumple si y solo si $\\lambda > 0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Fusionné dans :refterm[N18]{#named-choice-n18} : sous l'hypothèse d'extensivité, le nœud trivial est le vide unité pour $\\sqcup$ ($\\mathcal{M}(\\mathrm{unknot}) = 0$) et tout mot dont la <a0>carte couleur–fidélité</a0> diffère de celle du vide vérifie $\\sum_k w_k(f(x_k) - f(1)) < 0$, de sorte que la passivité des excitations de masse positives ou nulles au-dessus du vide du nœud trivial ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, empêchant toute instabilité de création non bornée d'énergie négative par $\\sqcup$ et s'accordant avec la pression quantique de volume négative $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) a lieu si et seulement si $\\lambda > 0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Объединено с :refterm[N18]{#named-choice-n18}: в силу экстенсивности тривиальный узел является единичным относительно $\\sqcup$ вакуумом ($\\mathcal{M}(\\mathrm{unknot}) = 0$), а всякое слово, чья <a0>карта цветовой верности</a0> отлична от вакуумной, удовлетворяет неравенству $\\sum_k w_k(f(x_k) - f(1)) < 0$, так что пассивность неотрицательных массовых возбуждений над вакуумом тривиального узла ($\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$, исключающая неограниченную неустойчивость рождения компонент $\\sqcup$ с отрицательной энергией и согласующаяся с отрицательным объёмным квантовым давлением $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$) выполняется тогда и только тогда, когда $\\lambda > 0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "并入 :refterm[N18]{#named-choice-n18}：在广延性下，平凡纽结是 $\\sqcup$ 的单位元真空（$\\mathcal{M}(\\mathrm{unknot}) = 0$），且每个<a0>色–保真度图</a0>异于真空的字均满足 $\\sum_k w_k(f(x_k) - f(1)) < 0$，因此平凡纽结真空之上的非负质量激发无源性（$\\Delta E(W) := -\\mathcal{M}(W) \\ge 0$，阻止无下界负能 $\\sqcup$ 产生不稳定性并与负体相量子压强 $q\\,Q_{\\mathrm{bulk}}(q) = -(q-1)^2 < 0$ 相一致）成立当且仅当 $\\lambda > 0$。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -26299,38 +26494,38 @@
    }
   },
   {
-   "msgid": "N18 and N20 (extensivity): N24 (tower term attractive), N44 (bond edge share).",
-   "hash": "725c07e0eb2082fb",
+   "msgid": "N18 and N20 (extensivity): N44 (bond edge share); N24 (positive slot-cost sign) is merged into N18.",
+   "hash": "f4149d5a245140fa",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "N18 و N20 (الشمولية التوسّعية): N24 (جاذبية حدّ البرج)، N44 (حصّة حافّة الرابطة).",
+     "text": "N18 و N20 (الشمولية التوسّعية): N44 (حصّة حافّة الرابطة)؛ أمّا N24 (الإشارة الموجبة لتكلفة الموضع) فقد دُمج في N18.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "N18 y N20 (extensividad): N24 (carácter atractivo del término de torre), N44 (reparto de aristas de enlace).",
+     "text": "N18 y N20 (extensividad): N44 (reparto de aristas de enlace); N24 (signo positivo del coste de posición) queda fusionada en N18.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "N18 et N20 (extensivité) : N24 (caractère attractif du terme de tour), N44 (partage d'arête des liaisons).",
+     "text": "N18 et N20 (extensivité) : N44 (partage d'arête des liaisons) ; N24 (signe positif du coût d'emplacement) est fusionné dans N18.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "N18 и N20 (экстенсивность): N24 (притяжение башенного члена), N44 (рёберная доля связи).",
+     "text": "N18 и N20 (экстенсивность): N44 (рёберная доля связи); N24 (положительный знак цены позиции) объединён с N18.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "N18 与 N20（广延性）：N24（层级塔项具吸引性）、N44（核键棱份额）。",
+     "text": "N18 与 N20（广延性）：N44（核键棱份额）；N24（槽位代价正号）已并入 N18。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -26416,38 +26611,38 @@
    }
   },
   {
-   "msgid": "N43 (spin-orbit normalisation): no dependents. N67 (fat cell complex) is retired as derived given N64.",
-   "hash": "9f7ab1f540328784",
+   "msgid": "N43 (spin-orbit normalisation): no dependents; N50 (Nilsson orbit–orbit coefficient) is retired as derived from clauses (b) and (d).",
+   "hash": "7c74c2cb3a728386",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "N43 (تعيير التفاعل المغزلي–المداري): بلا توابع. أمّا N67 (المركَّب الخلوي المكتنز) فمُتقاعد لكونه مُشتقّاً بمعلومية N64.",
+     "text": "N43 (تعيير التفاعل المغزلي–المداري): بلا توابع؛ أمّا N50 (معامل نيلسون المداري–المداري) فمُتقاعد لكونه مُشتقّاً من البندَين (b) و(d).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "N43 (normalización espín-órbita): sin dependientes. N67 (complejo celular grueso) queda retirada por derivarse de N64.",
+     "text": "N43 (normalización espín-órbita): sin dependientes; N50 (coeficiente órbita–órbita de Nilsson) queda retirada por derivarse de las cláusulas (b) y (d).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "N43 (normalisation spin-orbite) : aucun choix dépendant. N67 (complexe cellulaire épais) est retiré car dérivé une fois N64 admis.",
+     "text": "N43 (normalisation spin-orbite) : aucun choix dépendant ; N50 (coefficient orbite–orbite de Nilsson) est retiré car dérivé des clauses (b) et (d).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "N43 (спин-орбитальная нормировка): зависимых выборов нет. N67 (упитанный клеточный комплекс) выведен из обращения как выводимый при заданном N64.",
+     "text": "N43 (спин-орбитальная нормировка): зависимых выборов нет; N50 (орбита-орбитальный коэффициент Нильссона) выведен из обращения как выводимый из пунктов (b) и (d).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "N43（自旋–轨道归一化）：无从属选择。N67（肥厚胞腔复形）在给定 N64 下已导出而退役。",
+     "text": "N43（自旋–轨道归一化）：无从属选择；N50（Nilsson 轨道–轨道系数）已由条款 (b) 与 (d) 导出而退役。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -26455,38 +26650,38 @@
    }
   },
   {
-   "msgid": "N46 (fibre growth): N34 (colour volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length) → N50 (Nilsson coefficient).",
-   "hash": "bf24fe200a827922",
+   "msgid": "N46 (fibre growth): N34 (colour volume form, a Reading), N12 (electroweak carrier), N28 (coframe soldering), N47 (nuclear length).",
+   "hash": "1fda08bed73abd70",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "N46 (نموّ الليف): N34 (صيغة الحجم اللونية، قراءة)، N12 (الحامل الكهروضعيف)، N28 (تلحيم الإطار المصاحب)، N47 (الطول النووي) → N50 (معامل نيلسون).",
+     "text": "N46 (نموّ الليف): N34 (صيغة الحجم اللونية، قراءة)، N12 (الحامل الكهروضعيف)، N28 (تلحيم الإطار المصاحب)، N47 (الطول النووي).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "N46 (crecimiento de la fibra): N34 (forma de volumen de color, una Lectura), N12 (portador electrodébil), N28 (soldadura del correferencial), N47 (longitud nuclear) → N50 (coeficiente de Nilsson).",
+     "text": "N46 (crecimiento de la fibra): N34 (forma de volumen de color, una Lectura), N12 (portador electrodébil), N28 (soldadura del correferencial), N47 (longitud nuclear).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "N46 (croissance de la fibre) : N34 (forme volume de couleur, une Lecture), N12 (porteur électrofaible), N28 (soudure de corepère), N47 (longueur nucléaire) → N50 (coefficient de Nilsson).",
+     "text": "N46 (croissance de la fibre) : N34 (forme volume de couleur, une Lecture), N12 (porteur électrofaible), N28 (soudure de corepère), N47 (longueur nucléaire).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "N46 (рост слоя): N34 (цветовая форма объёма, Прочтение), N12 (электрослабый носитель), N28 (припайка корепера), N47 (ядерный масштаб длины) → N50 (коэффициент Нильссона).",
+     "text": "N46 (рост слоя): N34 (цветовая форма объёма, Прочтение), N12 (электрослабый носитель), N28 (припайка корепера), N47 (ядерный масштаб длины).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "N46（纤维增长）：N34（色体积形式，物理对应解读）、N12（电弱载体）、N28（余标架焊接）、N47（核长度）→ N50（Nilsson 系数）。",
+     "text": "N46（纤维增长）：N34（色体积形式，物理对应解读）、N12（电弱载体）、N28（余标架焊接）、N47（核长度）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -26494,38 +26689,38 @@
    }
   },
   {
-   "msgid": "N64 (effective action): N65 (correlation length, a Reading).",
-   "hash": "dd7526884ac6d2d4",
+   "msgid": "N64 (effective action): no dependents; N65 (lattice correlation length) and N67 (fat cell complex) are retired as derived given N64.",
+   "hash": "48f44680b6ed3f9c",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "N64 (الفعل الفعّال): N65 (طول الارتباط، قراءة).",
+     "text": "N64 (الفعل الفعّال): بلا توابع؛ أمّا N65 (طول الارتباط الشبكي) و N67 (المركَّب الخلوي المكتنز) فمُتقاعدان لكونهما مُشتقَّين بمعلومية N64.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "N64 (acción efectiva): N65 (longitud de correlación, una Lectura).",
+     "text": "N64 (acción efectiva): sin dependientes; N65 (longitud de correlación reticular) y N67 (complejo celular grueso) quedan retiradas por derivarse de N64.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "N64 (action effective) : N65 (longueur de corrélation, une Lecture).",
+     "text": "N64 (action effective) : aucun choix dépendant ; N65 (longueur de corrélation sur réseau) et N67 (complexe cellulaire épais) sont retirés car dérivés une fois N64 admis.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "N64 (эффективное действие): N65 (корреляционная длина, Прочтение).",
+     "text": "N64 (эффективное действие): зависимых выборов нет; N65 (решёточная корреляционная длина) и N67 (упитанный клеточный комплекс) выведены из обращения как выводимые при заданном N64.",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "N64（有效作用量）：N65（关联长度，物理对应解读）。",
+     "text": "N64（有效作用量）：无从属选择；N65（晶格关联长度）与 N67（肥厚胞腔复形）在给定 N64 下均已导出而退役。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -28522,45 +28717,6 @@
    }
   },
   {
-   "msgid": "Open",
-   "hash": "5b309c359f903ded",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "مفتوح",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Abierto",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Ouvert",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Открыто",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "未决",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "open",
    "hash": "21fa09a030d2b927",
    "sources": [
@@ -28587,6 +28743,45 @@
     },
     "ru": {
      "text": "открыто",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "未决",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Open",
+   "hash": "5b309c359f903ded",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "مفتوح",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Abierto",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Ouvert",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Открыто",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -29653,6 +29848,45 @@
    }
   },
   {
+   "msgid": "Positive slot-cost sign $\\lambda > 0$ from non-negative excitation passivity above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), the stretch criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})",
+   "hash": "5ef80b1a7ff519fa",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "الإشارة الموجبة لتكلفة الموضع $\\lambda > 0$ من سلبية الإثارة غير السالبة فوق فراغ اللّاعقدة الواحدة لـ $\\sqcup$ (:refterm[N24]{#named-choice-n24} سابقاً)، ومعيار التمدّد للترابط (:refterm[N22]{#named-choice-n22} سابقاً)، وفاعلية الأمانة (:refterm[N25]{#named-choice-n25} سابقاً)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Signo positivo del coste de posición $\\lambda > 0$ a partir de la pasividad de excitaciones no negativas sobre el vacío del nudo trivial unidad de $\\sqcup$ (antigua :refterm[N24]{#named-choice-n24}), el criterio de estiramiento para la ligadura (antigua :refterm[N22]{#named-choice-n22}) y la fugacidad de fidelidad (antigua :refterm[N25]{#named-choice-n25})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Signe positif du coût d'emplacement $\\lambda > 0$ issu de la passivité des excitations positives ou nulles au-dessus du vide du nœud trivial unité de $\\sqcup$ (ancien :refterm[N24]{#named-choice-n24}), critère d'étirement pour la liaison (ancien :refterm[N22]{#named-choice-n22}) et fugacité de fidélité (ancien :refterm[N25]{#named-choice-n25})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Положительный знак цены позиции $\\lambda > 0$ из пассивности неотрицательных возбуждений над вакуумом тривиального узла — единицы операции $\\sqcup$ (бывший :refterm[N24]{#named-choice-n24}), критерий растяжения для связанности (бывший :refterm[N22]{#named-choice-n22}) и фугитивность верности (бывший :refterm[N25]{#named-choice-n25})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "由 $\\sqcup$ 单位元平凡纽结真空之上的非负激发无源性导出的槽位代价正号 $\\lambda > 0$（原 :refterm[N24]{#named-choice-n24}）、束缚的拉伸判据（原 :refterm[N22]{#named-choice-n22}）以及保真度逸度（原 :refterm[N25]{#named-choice-n25}）",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Positivity from continuum path measures or $C^*$-algebra theory",
    "hash": "c55b51fc8ce052e8",
    "sources": [
@@ -30160,45 +30394,6 @@
    }
   },
   {
-   "msgid": "Production nuclear arm (selected constants)",
-   "hash": "9187ac56e8eca14d",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "الذراع النووية الإنتاجية (ثوابت مُختارة من مسح منتهٍ)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "Rama nuclear de producción (constantes seleccionadas)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Branche nucléaire de production (constantes sélectionnées par un balayage fini)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Расчётная ядерная ветвь (отобранные константы)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "生产级核分支（由有限扫描选定的常数）",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "Propositions, Theorems, and Conjectures on Standard Model Completeness and Realization",
    "hash": "83b5d06e45de4a97",
    "sources": [
@@ -30433,38 +30628,38 @@
    }
   },
   {
-   "msgid": "Pure two-strand linking ladder $T(2,2g)$ with <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ across its order-three $S_3$ orbit, and shortest zero-linking non-split three-strand pure words $V^3$",
-   "hash": "96d89a209fb55dca",
+   "msgid": "Pure two-strand linking ladder $T(2,2g)$ with <a0>meson</a0> $\\sigma_0^{\\pm 2}$, charged-lepton steps $e \\to \\mu \\to \\tau$ conjugate to $V = \\sigma_0\\sigma_1^{-1}$ across its order-three $S_3$ orbit with generation cutoff $g \\in \\{1, 2, 3\\}$ from Bring $\\Sigma_4$ sub-saturation and Chebyshev–Adams cabling indecomposability, and shortest zero-linking non-split three-strand pure words $V^3$",
+   "hash": "6b7b1983751a0bf9",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "سُلَّم التشابك الخالص ثنائي الخيوط $T(2,2g)$ مع <a0>الميزون</a0> $\\sigma_0^{\\pm 2}$، وخطوات اللبتونات المشحونة $e \\to \\mu \\to \\tau$ المرافقة لـ $V = \\sigma_0\\sigma_1^{-1}$ عبر مدارها ذي الرتبة الثالثة في $S_3$، وأقصر الكلمات الخالصة ثلاثية الخيوط غير المنشطرة ذات التشابك الصفري $V^3$",
+     "text": "سُلَّم التشابك الخالص ثنائي الخيوط $T(2,2g)$ مع <a0>الميزون</a0> $\\sigma_0^{\\pm 2}$، وخطوات اللبتونات المشحونة $e \\to \\mu \\to \\tau$ المرافقة لـ $V = \\sigma_0\\sigma_1^{-1}$ عبر مدارها ذي الرتبة الثالثة في $S_3$ مع قطع الأجيال $g \\in \\{1, 2, 3\\}$ من شرط ما دون الإشباع على سطح برينغ $\\Sigma_4$ وعدم قابلية تفكيك الكبل لتشيبيشيف–آدامز، وأقصر الكلمات الخالصة ثلاثية الخيوط غير المنشطرة ذات التشابك الصفري $V^3$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "Escalera pura de enlace de dos hebras $T(2,2g)$ con el <a0>mesón</a0> $\\sigma_0^{\\pm 2}$, pasos de leptones cargados $e \\to \\mu \\to \\tau$ conjugados a $V = \\sigma_0\\sigma_1^{-1}$ a lo largo de su órbita de orden tres en $S_3$, y palabras puras más cortas no escindidas de tres hebras con enlace nulo $V^3$",
+     "text": "Escalera pura de enlace de dos hebras $T(2,2g)$ con el <a0>mesón</a0> $\\sigma_0^{\\pm 2}$, pasos de leptones cargados $e \\to \\mu \\to \\tau$ conjugados a $V = \\sigma_0\\sigma_1^{-1}$ a lo largo de su órbita de orden tres en $S_3$ con corte de generaciones $g \\in \\{1, 2, 3\\}$ procedente de la subsaturación en la superficie de Bring $\\Sigma_4$ y de la indescomponibilidad de cableado de Chebyshev–Adams, y palabras puras más cortas no escindidas de tres hebras con enlace nulo $V^3$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "Échelle d'enlacement en tresses pures à deux brins $T(2,2g)$ avec le <a0>méson</a0> $\\sigma_0^{\\pm 2}$, pas des leptons chargés $e \\to \\mu \\to \\tau$ conjugués à $V = \\sigma_0\\sigma_1^{-1}$ le long de son orbite d'ordre trois sous $S_3$, et plus courts mots purs à trois brins non scindés d'enlacement deux à deux nul $V^3$",
+     "text": "Échelle d'enlacement en tresses pures à deux brins $T(2,2g)$ avec le <a0>méson</a0> $\\sigma_0^{\\pm 2}$, pas des leptons chargés $e \\to \\mu \\to \\tau$ conjugués à $V = \\sigma_0\\sigma_1^{-1}$ le long de son orbite d'ordre trois sous $S_3$ avec coupure de générations $g \\in \\{1, 2, 3\\}$ issue de la sous-saturation sur la surface de Bring $\\Sigma_4$ et de l'indécomposabilité par câblage de Chebyshev–Adams, et plus courts mots purs à trois brins non scindés d'enlacement deux à deux nul $V^3$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Двухнитевая лестница крашеных кос $T(2,2g)$ с <a0>мезоном</a0> $\\sigma_0^{\\pm 2}$, шагами заряженных лептонов $e \\to \\mu \\to \\tau$, сопряжёнными с $V = \\sigma_0\\sigma_1^{-1}$ вдоль его орбиты порядка три в $S_3$, и кратчайшими нерасщепимыми трёхнитевыми крашеными словами нулевого попарного зацепления $V^3$",
+     "text": "Двухнитевая лестница крашеных кос $T(2,2g)$ с <a0>мезоном</a0> $\\sigma_0^{\\pm 2}$, шагами заряженных лептонов $e \\to \\mu \\to \\tau$, сопряжёнными с $V = \\sigma_0\\sigma_1^{-1}$ вдоль его орбиты порядка три в $S_3$ с обрывом поколений $g \\in \\{1, 2, 3\\}$ из условия поднасыщения на поверхности Бринга $\\Sigma_4$ и неразложимости каблирования Чебышёва—Адамса, и кратчайшими нерасщепимыми трёхнитевыми крашеными словами нулевого попарного зацепления $V^3$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "纯双股环绕阶梯 $T(2,2g)$（含<a0>介子</a0> $\\sigma_0^{\\pm 2}$）、带电轻子步进 $e \\to \\mu \\to \\tau$（共轭于 $V = \\sigma_0\\sigma_1^{-1}$ 并跨越其三阶 $S_3$ 轨道），以及最短零环绕不可分裂三股纯辫字 $V^3$",
+     "text": "纯双股环绕阶梯 $T(2,2g)$（含<a0>介子</a0> $\\sigma_0^{\\pm 2}$）、带电轻子步进 $e \\to \\mu \\to \\tau$（共轭于 $V = \\sigma_0\\sigma_1^{-1}$ 并跨越其三阶 $S_3$ 轨道，带由 Bring 曲面 $\\Sigma_4$ 亚饱和与 Chebyshev–Adams 缆不可分解性导出的代截断 $g \\in \\{1, 2, 3\\}$），以及最短零环绕不可分裂三股纯辫字 $V^3$",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -33987,45 +34182,6 @@
    }
   },
   {
-   "msgid": "The factor $4$ in $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (balanced Hecke four-hop generation step)",
-   "hash": "29cf6a6d6acfd98a",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "العامل $4$ في $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (خطوة الجيل المتوازنة رباعية القفزات في جبر هيكه)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El factor $4$ en $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (paso de generación equilibrado de Hecke de cuatro saltos)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le facteur $4$ dans $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (pas de génération équilibré de Hecke à quatre sauts)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Множитель $4$ в отношении $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ (сбалансированный четырёхшаговый переход Гекке между поколениями)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "因子 $4$（位于 $m_{\\nu_2}/m_{\\nu_3} = 4h_0^2$ 中，平衡 Hecke 四跃迁代步进）",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "The first three steps of the miniature are identities in $\\mathbb{Q}(q)$ and involve no measurement. The figure-eight word $V^2$ gives $(h^4 + 3h^2 + 1)/(h^2+4)$ by the same route. Every value above is obtained by exact rational arithmetic in $\\mathbb{Q}(q)$ specialised at $q_0$.",
    "hash": "98d7901995466421",
    "sources": [
@@ -34182,38 +34338,38 @@
    }
   },
   {
-   "msgid": "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word ledger</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, and both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1}, whose permutation image in $S_3$ has order three. What is chosen is that these words are the charged leptons and that the ladder stops at $g = 3$. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
-   "hash": "e8dbc816c1589f90",
+   "msgid": "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the <a0>electron</a0> $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (<a1>lepton word ledger</a1>; absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice: the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on Bring's genus-$4$ surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state $g = 1$, which shifts fermion genera by $-1$ relative to the $g_{\\mathrm{Seifert}} > 0$ bosonic triple $\\{1,2,3\\}$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the single-stabilised word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, while $T(2,8)$ is occupied in the bosonic sector by the scalar Higgs) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three $S_3$ coset orbit of $V = \\sigma_0\\sigma_1^{-1}$), alongside the genus-$0$ single-component neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit. It would be tied to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the direction of the map from the neutron–proton trace difference to the mass difference is derived. That direction is open, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the <a2>neutrino</a2> is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the <a3>antineutrino</a3> is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
+   "hash": "ac5b79bba47855d8",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro-named-choices.md"
    ],
    "locales": {
     "ar": {
-     "text": "سُلَّم اللبتونات: اللبتون المشحون للجيل $g$ هو الصنف الموجب $T(2,2g)$ من سُلَّم الضفائر الخالصة في :refterm[N26]{#named-choice-n26}، فيكون عدد تشابكه $g$ لكلّ $g \\in \\{1, 2, 3\\}$؛ ولـ<a0>الإلكترون</a0> عند $g = 1$ الكلمة $\\sigma_0\\sigma_1\\sigma_0$ (<a1>دفتر كلمات اللبتونات</a1>؛ يمتصّ الخيارَين السابقَين :refterm[N6]{#named-choice-n6} و:refterm[N7]{#named-choice-n7}). وممّا هو مُبرهَن دون إحالة الخيار إلى التقاعد: أن كلمة الإلكترون مرافقة للتثبيت الموجب $\\sigma_0^2\\sigma_1$ للكلمة $\\sigma_0^2$، وأن رابطَي الأجيال كليهما ينزاحان ويترافقان إلى رأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$ في :refterm[N1]{#named-choice-n1}، الذي لصورته التبديلية في $S_3$ الرتبة الثالثة. وما يُختار هنا هو أن هذه الكلمات هي اللبتونات المشحونة وأن السُلَّم يتوقّف عند $g = 3$. أمّا توجيه السُلَّم، أي الكلمات الموجبة بدلاً من المرآوية مع $q > 1$، فهو بِتّ إشارة $q$ مقابل $q^{-1}$. ويمكن ربطه برصد ثنائي، هو اضمحلال $\\beta$ للنيوترون الحرّ (القناة $n \\to p\\, e\\, \\bar\\nu$ مع الإشارة $m_n > m_p + m_e$)، متى اشتُقّ اتجاه الدالّة التي تنقل فرق الأثر بين النيوترون والبروتون إلى فرق الكتلة. وهذا الاتجاه مفتوح، كما يفترض هذا الربط أن كتلتَي النوكليونَين تعتمدان على الأثر وحده. درجة النيوترينو (:refterm[N8]{#named-choice-n8} سابقاً): <a2>النيوترينو</a2> هو اللّاعقدة ذات التأطير $+1$، أي انغلاق $\\sigma_0 \\in B_2$، و<a3>ضديد النيوترينو</a3> هو $\\sigma_0^{-1}$ بتأطير $-1$؛ فالتأطير، لا نمط العقدة، هو ما يميّز بينهما. ومن بين الكلمات ثنائية الخيوط التي طولها اثنان على الأكثر، هذان هما الانغلاقان وحيدا المركّبة الوحيدان اللذان لهما التواء ذاتي غير صفري، وهما صورتان مرآويتان. وهو ليس ضفيرة خالصة، فلا يعطيه :refterm[N26]{#named-choice-n26}؛ وما يُختار هو أن النيوترينو مثل هذا الانغلاق. أمّا أيّ الانغلاقَين المرآويَّين هو النيوترينو فيرتبط برصد ثنائي إذا قُرئ التأطير $+1$ بوصفه حلزونية سالبة، وهو قاموس إشارات لا يزال معلَّقاً ويعتمد على بِتّ التوجيه أعلاه: فالنيوترينو ذو حلزونية سالبة (Goldhaber, Grodzins and Sunyar, 1958).",
+     "text": "سُلَّم اللبتونات: اللبتون المشحون للجيل $g$ هو الصنف الموجب $T(2,2g)$ من سُلَّم الضفائر الخالصة في :refterm[N26]{#named-choice-n26}، فيكون عدد تشابكه $g$ لكلّ $g \\in \\{1, 2, 3\\}$؛ ولـ<a0>الإلكترون</a0> عند $g = 1$ الكلمة $\\sigma_0\\sigma_1\\sigma_0$ (<a1>دفتر كلمات اللبتونات</a1>؛ يمتصّ الخيارَين السابقَين :refterm[N6]{#named-choice-n6} و:refterm[N7]{#named-choice-n7}). وممّا هو مُبرهَن دون إحالة الخيار إلى التقاعد: أن كلمة الإلكترون مرافقة للتثبيت الموجب $\\sigma_0^2\\sigma_1$ للكلمة $\\sigma_0^2$، وأن رابطَي الأجيال كليهما ينزاحان ويترافقان إلى رأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$ في :refterm[N1]{#named-choice-n1} (الذي لصورته التبديلية في $S_3$ الرتبة الثالثة)، كما أن قطع الأجيال $g \\in \\{1, 2, 3\\}$ مُشتقّ: فعلى سطح برينغ ذي الجنس $4$ المرموز له $\\Sigma_4$، يحصر شرط ما دون الإشباع الصارم $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ جميع درجات المادة الخالصة ثنائية المركّبة (بما فيها الحالة الأرضية غير المنشطرة لهوبف ذات الجنس $0$ عند $g = 1$، التي تزيح أجناس الفيرميونات بمقدار $-1$ نسبةً إلى الثلاثية البوزونية $\\{1,2,3\\}$ ذات $g_{\\mathrm{Seifert}} > 0$) في المجموعة $g \\in \\{1, 2, 3, 4\\}$، وعلى ثلاثة خيوط يكون للكلمة أحادية التثبيت $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ طولُ تقاطعات $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$، حيث ينتقي عدم قابلية تفكيك الكبل لتشيبيشيف–آدامز ($V_9 = V_3 \\circ V_3$ مركّبة عند $g = 4$، في حين يشغل السلميّ هيغز الوصلةَ $T(2,8)$ في القطاع البوزوني) بصورة وحيدة $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$، مطابِقاً مدار المجموعات المرافقة ذا الرتبة الثالثة في $S_3$ لرأس الفوتون $V = \\sigma_0\\sigma_1^{-1}$)، إلى جانب النيوترينو أحادي المركّبة ذي الجنس $0$ وهو $\\sigma_0^{\\pm 1}$ ($g = 0$). وما يبقى مختاراً هو إسناد قاموس الجسيمات لهذه الكلمات إلى اللبتونات وبِتّ التوجيه الموجب مقابل المرآوي. أمّا توجيه السُلَّم، أي الكلمات الموجبة بدلاً من المرآوية مع $q > 1$، فهو بِتّ إشارة $q$ مقابل $q^{-1}$. ويمكن ربطه برصد ثنائي، هو اضمحلال $\\beta$ للنيوترون الحرّ (القناة $n \\to p\\, e\\, \\bar\\nu$ مع الإشارة $m_n > m_p + m_e$)، متى اشتُقّ اتجاه الدالّة التي تنقل فرق الأثر بين النيوترون والبروتون إلى فرق الكتلة. وهذا الاتجاه مفتوح، كما يفترض هذا الربط أن كتلتَي النوكليونَين تعتمدان على الأثر وحده. درجة النيوترينو (:refterm[N8]{#named-choice-n8} سابقاً): <a2>النيوترينو</a2> هو اللّاعقدة ذات التأطير $+1$، أي انغلاق $\\sigma_0 \\in B_2$، و<a3>ضديد النيوترينو</a3> هو $\\sigma_0^{-1}$ بتأطير $-1$؛ فالتأطير، لا نمط العقدة، هو ما يميّز بينهما. ومن بين الكلمات ثنائية الخيوط التي طولها اثنان على الأكثر، هذان هما الانغلاقان وحيدا المركّبة الوحيدان اللذان لهما التواء ذاتي غير صفري، وهما صورتان مرآويتان. وهو ليس ضفيرة خالصة، فلا يعطيه :refterm[N26]{#named-choice-n26}؛ وما يُختار هو أن النيوترينو مثل هذا الانغلاق. أمّا أيّ الانغلاقَين المرآويَّين هو النيوترينو فيرتبط برصد ثنائي إذا قُرئ التأطير $+1$ بوصفه حلزونية سالبة، وهو قاموس إشارات لا يزال معلَّقاً ويعتمد على بِتّ التوجيه أعلاه: فالنيوترينو ذو حلزونية سالبة (Goldhaber, Grodzins and Sunyar, 1958).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "La escalera leptónica: el leptón cargado de generación $g$ es la clase positiva $T(2,2g)$ de la escalera de trenzas puras de :refterm[N26]{#named-choice-n26}, de modo que su número de enlace es $g$, para $g \\in \\{1, 2, 3\\}$; el <a0>electrón</a0> $g = 1$ tiene la palabra $\\sigma_0\\sigma_1\\sigma_0$ (<a1>registro de palabras leptónicas</a1>; absorbe las antiguas :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Demostrado sin retirar la elección: la palabra del electrón es conjugada a la estabilización positiva $\\sigma_0^2\\sigma_1$ de $\\sigma_0^2$, y ambos conectores de generación se desplazan y conjugan al vértice de fotón $V = \\sigma_0\\sigma_1^{-1}$ de :refterm[N1]{#named-choice-n1}, cuya imagen por permutación en $S_3$ tiene orden tres. Lo que se elige es que esas palabras sean los leptones cargados y que la escalera se detenga en $g = 3$. La orientación de la escalera —palabras positivas en lugar de especulares con $q > 1$— es el bit de signo de $q$ frente a $q^{-1}$. Quedaría vinculada a una observación binaria, la desintegración $\\beta$ del neutrón libre (el canal $n \\to p\\, e\\, \\bar\\nu$ junto con el signo $m_n > m_p + m_e$), una vez derivada la dirección de la aplicación que lleva la diferencia de trazas neutrón–protón en la diferencia de masas. Esa dirección permanece abierta, y el vínculo supone además que las masas de protón y neutrón dependen únicamente de la traza. El peldaño del neutrino (antigua :refterm[N8]{#named-choice-n8}): el <a2>neutrino</a2> es el nudo trivial con enmarcamiento $+1$, el cierre de $\\sigma_0 \\in B_2$, y el <a3>antineutrino</a3> es $\\sigma_0^{-1}$ con enmarcamiento $-1$; es el enmarcamiento, no el tipo de nudo, lo que los distingue. Entre las palabras de dos hebras de longitud a lo sumo dos, estos son los únicos cierres de una sola componente con autotorsión no nula, y son imágenes especulares entre sí. No se trata de una trenza pura, por lo que no viene dada por :refterm[N26]{#named-choice-n26}; lo que se elige es que el neutrino sea ese cierre. Cuál de los dos cierres especulares es el neutrino quedaría vinculado a una observación binaria si el enmarcamiento $+1$ se lee como helicidad negativa —un diccionario de signos aún pendiente que depende del bit de orientación anterior—: el neutrino tiene helicidad negativa (Goldhaber, Grodzins y Sunyar, 1958).",
+     "text": "La escalera leptónica: el leptón cargado de generación $g$ es la clase positiva $T(2,2g)$ de la escalera de trenzas puras de :refterm[N26]{#named-choice-n26}, de modo que su número de enlace es $g$, para $g \\in \\{1, 2, 3\\}$; el <a0>electrón</a0> $g = 1$ tiene la palabra $\\sigma_0\\sigma_1\\sigma_0$ (<a1>registro de palabras leptónicas</a1>; absorbe las antiguas :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Demostrado sin retirar la elección: la palabra del electrón es conjugada a la estabilización positiva $\\sigma_0^2\\sigma_1$ de $\\sigma_0^2$, que ambos conectores de generación se desplazan y conjugan al vértice de fotón $V = \\sigma_0\\sigma_1^{-1}$ de :refterm[N1]{#named-choice-n1} (cuya imagen por permutación en $S_3$ tiene orden tres), y que el corte de generaciones $g \\in \\{1, 2, 3\\}$ es derivado: sobre la superficie de Bring de género $4$, $\\Sigma_4$, la subsaturación estricta $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restringe todos los peldaños puros de materia de dos componentes (incluido el estado fundamental no escindido de Hopf de género $0$ en $g = 1$, que desplaza los géneros fermiónicos en $-1$ respecto de la terna bosónica $\\{1,2,3\\}$ con $g_{\\mathrm{Seifert}} > 0$) a $g \\in \\{1, 2, 3, 4\\}$, y en tres hebras la palabra estabilizada una vez $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ tiene longitud de cruces $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, donde la indescomponibilidad de cableado de Chebyshev–Adams ($V_9 = V_3 \\circ V_3$ es compuesta en $g = 4$, mientras que $T(2,8)$ está ocupada en el sector bosónico por el escalar de Higgs) selecciona de manera única $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, coincidiendo con la órbita de clases laterales de orden tres en $S_3$ de $V = \\sigma_0\\sigma_1^{-1}$), junto con el neutrino de una sola componente de género $0$, $\\sigma_0^{\\pm 1}$ ($g = 0$). Lo que sigue siendo objeto de elección es la asignación en el diccionario de partículas de esas palabras a los leptones y el bit de orientación positiva frente a especular. La orientación de la escalera —palabras positivas en lugar de especulares con $q > 1$— es el bit de signo de $q$ frente a $q^{-1}$. Quedaría vinculada a una observación binaria, la desintegración $\\beta$ del neutrón libre (el canal $n \\to p\\, e\\, \\bar\\nu$ junto con el signo $m_n > m_p + m_e$), una vez derivada la dirección de la aplicación que lleva la diferencia de trazas neutrón–protón en la diferencia de masas. Esa dirección permanece abierta, y el vínculo supone además que las masas de protón y neutrón dependen únicamente de la traza. El peldaño del neutrino (antigua :refterm[N8]{#named-choice-n8}): el <a2>neutrino</a2> es el nudo trivial con enmarcamiento $+1$, el cierre de $\\sigma_0 \\in B_2$, y el <a3>antineutrino</a3> es $\\sigma_0^{-1}$ con enmarcamiento $-1$; es el enmarcamiento, no el tipo de nudo, lo que los distingue. Entre las palabras de dos hebras de longitud a lo sumo dos, estos son los únicos cierres de una sola componente con autotorsión no nula, y son imágenes especulares entre sí. No se trata de una trenza pura, por lo que no viene dada por :refterm[N26]{#named-choice-n26}; lo que se elige es que el neutrino sea ese cierre. Cuál de los dos cierres especulares es el neutrino quedaría vinculado a una observación binaria si el enmarcamiento $+1$ se lee como helicidad negativa —un diccionario de signos aún pendiente que depende del bit de orientación anterior—: el neutrino tiene helicidad negativa (Goldhaber, Grodzins y Sunyar, 1958).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "L'échelle leptonique : le lepton chargé de génération $g$ est la classe positive $T(2,2g)$ de l'échelle de tresses pures de :refterm[N26]{#named-choice-n26}, de nombre d'enlacement $g$, pour $g \\in \\{1, 2, 3\\}$ ; l'<a0>électron</a0> $g = 1$ a pour mot $\\sigma_0\\sigma_1\\sigma_0$ (<a1>registre des mots leptoniques</a1> ; absorbe les anciens :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Démontré sans retirer le choix : le mot de l'électron est conjugué à la stabilisation positive $\\sigma_0^2\\sigma_1$ de $\\sigma_0^2$, et les deux connecteurs de générations se décalent et se conjuguent au sommet de photon $V = \\sigma_0\\sigma_1^{-1}$ de :refterm[N1]{#named-choice-n1}, dont l'image par permutation dans $S_3$ est d'ordre trois. Ce qui est choisi, c'est que ces mots représentent les leptons chargés et que l'échelle s'arrête à $g = 3$. L'orientation de l'échelle, mots positifs plutôt que miroirs pour $q > 1$, constitue le bit de signe opposant $q$ à $q^{-1}$. Elle serait reliée à une observation binaire, la désintégration $\\beta$ du neutron libre (le canal $n \\to p\\, e\\, \\bar\\nu$ joint au signe $m_n > m_p + m_e$), une fois dérivé le sens de l'application reliant la différence de traces neutron–proton à la différence de masses. Ce sens reste ouvert, et ce lien suppose en outre que les masses des nucléons ne dépendent que de la trace. L'échelon des neutrinos (ancien :refterm[N8]{#named-choice-n8}) : le <a2>neutrino</a2> est le nœud trivial muni du parallélisme $+1$, clôture de $\\sigma_0 \\in B_2$, et l'<a3>antineutrino</a3> est $\\sigma_0^{-1}$ muni du parallélisme $-1$ ; c'est le parallélisme, et non le type de nœud, qui les distingue. Parmi les mots à deux brins de longueur au plus deux, ce sont les seules clôtures à une seule composante d'auto-entortillement non nul, et ce sont des images miroirs. Comme il ne s'agit pas d'une tresse pure, ce cas n'est pas fourni par :refterm[N26]{#named-choice-n26} ; ce qui est choisi, c'est que le neutrino soit une telle clôture. Savoir laquelle des deux clôtures miroirs est le neutrino serait relié à une observation binaire si le parallélisme $+1$ est lu comme une hélicité négative, selon un dictionnaire de signes encore en suspens qui dépend du bit d'orientation ci-dessus : le neutrino est d'hélicité négative (Goldhaber, Grodzins et Sunyar, 1958).",
+     "text": "L'échelle leptonique : le lepton chargé de génération $g$ est la classe positive $T(2,2g)$ de l'échelle de tresses pures de :refterm[N26]{#named-choice-n26}, de nombre d'enlacement $g$, pour $g \\in \\{1, 2, 3\\}$ ; l'<a0>électron</a0> $g = 1$ a pour mot $\\sigma_0\\sigma_1\\sigma_0$ (<a1>registre des mots leptoniques</a1> ; absorbe les anciens :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Démontré sans retirer le choix : le mot de l'électron est conjugué à la stabilisation positive $\\sigma_0^2\\sigma_1$ de $\\sigma_0^2$, que les deux connecteurs de générations se décalent et se conjuguent au sommet de photon $V = \\sigma_0\\sigma_1^{-1}$ de :refterm[N1]{#named-choice-n1} (dont l'image par permutation dans $S_3$ est d'ordre trois), et que la coupure de générations $g \\in \\{1, 2, 3\\}$ est dérivée : sur la surface de Bring $\\Sigma_4$ de genre $4$, la sous-saturation stricte $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restreint tous les échelons purs de matière à deux composantes (y compris l'état fondamental de Hopf non scindé de genre $0$ en $g = 1$, qui décale les genres fermioniques de $-1$ par rapport au triplet bosonique $\\{1,2,3\\}$ de genre $g_{\\mathrm{Seifert}} > 0$) à $g \\in \\{1, 2, 3, 4\\}$, et sur trois brins le mot simplement stabilisé $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ est de longueur en croisements $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, où l'indécomposabilité par câblage de Chebyshev–Adams ($V_9 = V_3 \\circ V_3$ est composé en $g = 4$, tandis que $T(2,8)$ est occupé dans le secteur bosonique par le scalaire de Higgs) sélectionne de manière unique $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, s'accordant avec l'orbite de classes d'ordre trois sous $S_3$ de $V = \\sigma_0\\sigma_1^{-1}$), aux côtés du neutrino monoccomposante de genre $0$, $\\sigma_0^{\\pm 1}$ ($g = 0$). Ce qui reste choisi, c'est l'affectation dans le dictionnaire des particules de ces mots aux leptons ainsi que le bit d'orientation positif contre miroir. L'orientation de l'échelle, mots positifs plutôt que miroirs pour $q > 1$, constitue le bit de signe opposant $q$ à $q^{-1}$. Elle serait reliée à une observation binaire, la désintégration $\\beta$ du neutron libre (le canal $n \\to p\\, e\\, \\bar\\nu$ joint au signe $m_n > m_p + m_e$), une fois dérivé le sens de l'application reliant la différence de traces neutron–proton à la différence de masses. Ce sens reste ouvert, et ce lien suppose en outre que les masses des nucléons ne dépendent que de la trace. L'échelon des neutrinos (ancien :refterm[N8]{#named-choice-n8}) : le <a2>neutrino</a2> est le nœud trivial muni du parallélisme $+1$, clôture de $\\sigma_0 \\in B_2$, et l'<a3>antineutrino</a3> est $\\sigma_0^{-1}$ muni du parallélisme $-1$ ; c'est le parallélisme, et non le type de nœud, qui les distingue. Parmi les mots à deux brins de longueur au plus deux, ce sont les seules clôtures à une seule composante d'auto-entortillement non nul, et ce sont des images miroirs. Comme il ne s'agit pas d'une tresse pure, ce cas n'est pas fourni par :refterm[N26]{#named-choice-n26} ; ce qui est choisi, c'est que le neutrino soit une telle clôture. Savoir laquelle des deux clôtures miroirs est le neutrino serait relié à une observation binaire si le parallélisme $+1$ est lu comme une hélicité négative, selon un dictionnaire de signes encore en suspens qui dépend du bit d'orientation ci-dessus : le neutrino est d'hélicité négative (Goldhaber, Grodzins et Sunyar, 1958).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "Лептонная лестница: заряженный лептон поколения $g$ отвечает положительному классу $T(2,2g)$ лестницы крашеных кос из :refterm[N26]{#named-choice-n26}, так что его коэффициент зацепления равен $g$ при $g \\in \\{1, 2, 3\\}$; <a0>электрону</a0> при $g = 1$ отвечает слово $\\sigma_0\\sigma_1\\sigma_0$ (<a1>реестр лептонных слов</a1>; поглощает бывшие выборы :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Доказано без вывода выбора из обращения: слово электрона сопряжено положительной стабилизации $\\sigma_0^2\\sigma_1$ элемента $\\sigma_0^2$, а обе связки поколений сдвигаются и сопрягаются с фотонной вершиной $V = \\sigma_0\\sigma_1^{-1}$ из :refterm[N1]{#named-choice-n1}, перестановочный образ которой в $S_3$ имеет порядок три. Предметом выбора является отождествление этих слов с заряженными лептонами и обрыв лестницы на $g = 3$. Ориентация лестницы — положительные, а не зеркальные слова при $q > 1$ — составляет знаковый бит выбора между $q$ и $q^{-1}$. Он был бы привязан к бинарному наблюдению — $\\beta$-распаду свободного нейтрона (каналу $n \\to p\\, e\\, \\bar\\nu$ вместе со знаком $m_n > m_p + m_e$), как только будет выведено направление отображения от разности следов нейтрона и протона к разности их масс. Это направление остаётся открытым, и такая привязка предполагает также, что массы нуклонов зависят только от следа. Ступень нейтрино (бывший :refterm[N8]{#named-choice-n8}): <a2>нейтрино</a2> — тривиальный узел с оснащением $+1$, замыкание элемента $\\sigma_0 \\in B_2$, а <a3>антинейтрино</a3> — замыкание $\\sigma_0^{-1}$ с оснащением $-1$; их различает оснащение, а не топологический тип узла. Среди двухнитевых слов длины не более двух это единственные однокомпонентные замыкания с ненулевым собственным закручиванием, и они являются зеркальными образами друг друга. Поскольку эта коса не является крашеной, она не даётся правилом :refterm[N26]{#named-choice-n26}; предметом выбора служит само отождествление нейтрино с таким замыканием. Вопрос о том, какое из двух зеркальных замыканий является нейтрино, привязывается к бинарному наблюдению, если оснащение $+1$ читается как отрицательная спиральность — словарь знаков, пока ожидающий вывода и зависящий от указанного выше бита ориентации: нейтрино обладает отрицательной спиральностью (Гольдхабер, Гродзинс и Саньяр, 1958).",
+     "text": "Лептонная лестница: заряженный лептон поколения $g$ отвечает положительному классу $T(2,2g)$ лестницы крашеных кос из :refterm[N26]{#named-choice-n26}, так что его коэффициент зацепления равен $g$ при $g \\in \\{1, 2, 3\\}$; <a0>электрону</a0> при $g = 1$ отвечает слово $\\sigma_0\\sigma_1\\sigma_0$ (<a1>реестр лептонных слов</a1>; поглощает бывшие выборы :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Доказано без вывода выбора из обращения: слово электрона сопряжено положительной стабилизации $\\sigma_0^2\\sigma_1$ элемента $\\sigma_0^2$, обе связки поколений сдвигаются и сопрягаются с фотонной вершиной $V = \\sigma_0\\sigma_1^{-1}$ из :refterm[N1]{#named-choice-n1} (перестановочный образ которой в $S_3$ имеет порядок три), а обрыв поколений $g \\in \\{1, 2, 3\\}$ выводится: на поверхности Бринга $\\Sigma_4$ рода $4$ строгое поднасыщение $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ ограничивает все двухкомпонентные крашеные ступени материи (включая нерасщепимое хопфовское основное состояние рода $0$ при $g = 1$, сдвигающее фермионные роды на $-1$ относительно бозонной тройки $\\{1,2,3\\}$ с $g_{\\mathrm{Seifert}} > 0$) множеством $g \\in \\{1, 2, 3, 4\\}$, а на трёх нитях однократно стабилизированное слово $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ имеет длину в перекрёстках $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, где неразложимость каблирования Чебышёва—Адамса ($V_9 = V_3 \\circ V_3$ составное при $g = 4$, тогда как зацепление $T(2,8)$ занято в бозонном секторе скалярным бозоном Хиггса) однозначно выделяет $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, согласуясь с трёхэлементной смежноклассовой орбитой в $S_3$ вершины $V = \\sigma_0\\sigma_1^{-1}$) наряду с однокомпонентным нейтрино рода $0$ — словом $\\sigma_0^{\\pm 1}$ ($g = 0$). Предметом выбора остаётся сопоставление этих слов лептонам в словаре частиц и знаковый бит положительной либо зеркальной ориентации. Ориентация лестницы — положительные, а не зеркальные слова при $q > 1$ — составляет знаковый бит выбора между $q$ и $q^{-1}$. Он был бы привязан к бинарному наблюдению — $\\beta$-распаду свободного нейтрона (каналу $n \\to p\\, e\\, \\bar\\nu$ вместе со знаком $m_n > m_p + m_e$), как только будет выведено направление отображения от разности следов нейтрона и протона к разности их масс. Это направление остаётся открытым, и такая привязка предполагает также, что массы нуклонов зависят только от следа. Ступень нейтрино (бывший :refterm[N8]{#named-choice-n8}): <a2>нейтрино</a2> — тривиальный узел с оснащением $+1$, замыкание элемента $\\sigma_0 \\in B_2$, а <a3>антинейтрино</a3> — замыкание $\\sigma_0^{-1}$ с оснащением $-1$; их различает оснащение, а не топологический тип узла. Среди двухнитевых слов длины не более двух это единственные однокомпонентные замыкания с ненулевым собственным закручиванием, и они являются зеркальными образами друг друга. Поскольку эта коса не является крашеной, она не даётся правилом :refterm[N26]{#named-choice-n26}; предметом выбора служит само отождествление нейтрино с таким замыканием. Вопрос о том, какое из двух зеркальных замыканий является нейтрино, привязывается к бинарному наблюдению, если оснащение $+1$ читается как отрицательная спиральность — словарь знаков, пока ожидающий вывода и зависящий от указанного выше бита ориентации: нейтрино обладает отрицательной спиральностью (Гольдхабер, Гродзинс и Саньяр, 1958).",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "轻子阶梯：第 $g$ 代带电轻子是 :refterm[N26]{#named-choice-n26} 纯辫阶梯中的正 $T(2,2g)$ 类，故其环绕数为 $g$（其中 $g \\in \\{1, 2, 3\\}$）；<a0>电子</a0> $g = 1$ 对应字 $\\sigma_0\\sigma_1\\sigma_0$（<a1>轻子字台账</a1>；吸收原 :refterm[N6]{#named-choice-n6}、:refterm[N7]{#named-choice-n7}）。在不退役该选择的前提下已证明：电子字共轭于正稳定化 $\\sigma_0^2\\sigma_1$（来自 $\\sigma_0^2$），且两个代连接子经移位与共轭均化归为 :refterm[N1]{#named-choice-n1} 的光子顶点 $V = \\sigma_0\\sigma_1^{-1}$，后者在 $S_3$ 中的置换像阶为三。此处作为选择的是：将这些字指派为带电轻子，以及阶梯终止于 $g = 3$。阶梯的定向——在 $q > 1$ 下取正字而非镜像字——即 $q$ 对 $q^{-1}$ 的符号比特。一旦导出从中子–质子迹差到质量差的映射方向，该符号比特便可与一项二元观测相联系，即自由中子的 $\\beta$ 衰变（衰变道 $n \\to p\\, e\\, \\bar\\nu$ 连同符号 $m_n > m_p + m_e$）。该映射方向仍未解决，且这一联系还假定核子质量仅依赖于迹。中微子阶梯级（原 :refterm[N8]{#named-choice-n8}）：<a2>中微子</a2>是标架为 $+1$ 的平凡纽结，即 $\\sigma_0 \\in B_2$ 的闭合，而<a3>反中微子</a3>是 $\\sigma_0^{-1}$，标架为 $-1$；区分它们的是标架而非纽结类型。在长度至多为二的双股字中，它们是仅有的自拧数非零的单分支闭合，且互为镜像。由于它不是纯辫，不能由 :refterm[N26]{#named-choice-n26} 给出；此处作为选择的是中微子取为此类闭合。若将标架 $+1$ 解读为负螺旋度（一部依赖于上述定向比特、目前仍待建立的符号词典），则哪一个镜像闭合对应中微子便可与一项二元观测相联系：中微子具有负螺旋度（Goldhaber, Grodzins and Sunyar, 1958）。",
+     "text": "轻子阶梯：第 $g$ 代带电轻子是 :refterm[N26]{#named-choice-n26} 纯辫阶梯中的正 $T(2,2g)$ 类，故其环绕数为 $g$（其中 $g \\in \\{1, 2, 3\\}$）；<a0>电子</a0> $g = 1$ 对应字 $\\sigma_0\\sigma_1\\sigma_0$（<a1>轻子字台账</a1>；吸收原 :refterm[N6]{#named-choice-n6}、:refterm[N7]{#named-choice-n7}）。在不退役该选择的前提下已证明：电子字共轭于正稳定化 $\\sigma_0^2\\sigma_1$（来自 $\\sigma_0^2$），两个代连接子经移位与共轭均化归为 :refterm[N1]{#named-choice-n1} 的光子顶点 $V = \\sigma_0\\sigma_1^{-1}$（其在 $S_3$ 中的置换像阶为三），且代截断 $g \\in \\{1, 2, 3\\}$ 是导出的：在亏格为 $4$ 的 Bring 曲面 $\\Sigma_4$ 上，严格亚饱和条件 $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ 将所有二分支纯物质阶梯级（包括 $g = 1$ 处亏格为 $0$ 的不可分裂 Hopf 基态，它使费米子亏格相对于满足 $g_{\\mathrm{Seifert}} > 0$ 的玻色三元组 $\\{1,2,3\\}$ 整体平移 $-1$）限制在 $g \\in \\{1, 2, 3, 4\\}$ 内；而在三股线上，单次稳定化辫字 $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ 的交叉长度为 $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$，其中 Chebyshev–Adams 缆不可分解性（$g = 4$ 处的 $V_9 = V_3 \\circ V_3$ 为复合态，同时 $T(2,8)$ 在玻色扇区中已被标量希格斯占据）唯一筛选出 $g \\in \\{1, 2, 3\\}$（对应 $L \\in \\{3, 5, 7\\}$，与 $V = \\sigma_0\\sigma_1^{-1}$ 在 $S_3$ 中的三阶陪集轨道相一致），连同亏格为 $0$ 的单分支中微子 $\\sigma_0^{\\pm 1}$（$g = 0$）。仍属选择的是粒子词典中将这些字指派给轻子的对应关系以及正字对镜像字的定向比特。阶梯的定向——在 $q > 1$ 下取正字而非镜像字——即 $q$ 对 $q^{-1}$ 的符号比特。一旦导出从中子–质子迹差到质量差的映射方向，该符号比特便可与一项二元观测相联系，即自由中子的 $\\beta$ 衰变（衰变道 $n \\to p\\, e\\, \\bar\\nu$ 连同符号 $m_n > m_p + m_e$）。该映射方向仍未解决，且这一联系还假定核子质量仅依赖于迹。中微子阶梯级（原 :refterm[N8]{#named-choice-n8}）：<a2>中微子</a2>是标架为 $+1$ 的平凡纽结，即 $\\sigma_0 \\in B_2$ 的闭合，而<a3>反中微子</a3>是 $\\sigma_0^{-1}$，标架为 $-1$；区分它们的是标架而非纽结类型。在长度至多为二的双股字中，它们是仅有的自拧数非零的单分支闭合，且互为镜像。由于它不是纯辫，不能由 :refterm[N26]{#named-choice-n26} 给出；此处作为选择的是中微子取为此类闭合。若将标架 $+1$ 解读为负螺旋度（一部依赖于上述定向比特、目前仍待建立的符号词典），则哪一个镜像闭合对应中微子便可与一项二元观测相联系：中微子具有负螺旋度（Goldhaber, Grodzins and Sunyar, 1958）。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -34409,45 +34565,6 @@
     },
     "zh": {
      "text": "本模型的算符与标准模型的比较",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The Nilsson $l^2$ coefficient $D_N = \\tfrac{11}{500}$ (in units of $\\hbar\\omega_0$) of the production arm's single-particle spectrum, in the <a0>Lipkin–Nogami shared-core conjecture</a0>. It is a rounded literature fit, not a derived value: it agrees to three decimals with the $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ oscillator deformation $\\tau = 0.021948$ that Raychev, Roussev, Lo Iudice and Terziev \\cite{raychev1998} fitted to the Nilsson modified oscillator, whose orbit–orbit coefficient is $D = \\tau$ at first order. It is also one point of an interval: at the spin–orbit coupling $C_K(q_0)$ every $D$ in about $(0.02014, 0.02556)$ lies in both the Mayer–Jensen intruder cone and the zero-false-positive magic chamber (<a1>framing spin–orbit belt scale</a1>), and that chamber is cut out by the seven magic numbers. Across the interval the compared medians move by under one per cent of their values (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, binding unchanged to four digits); the six-emitter α half-life spread moves from $0.906$ to $1.044$ dex. Candidate link, for later tests: the raw-normalised Thomas value $q^{-2}(q_0-1)/4$ of :refterm[N43]{#named-choice-n43} (b) and (d) lies in that chamber; this is a window test, not an identification, and N50 stays counted.",
-   "hash": "6fe70a00f5fa9aec",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "معامل نيلسون لـ $l^2$ وهو $D_N = \\tfrac{11}{500}$ (بوحدات $\\hbar\\omega_0$) لطيف الجسيم المفرد في الذراع الإنتاجية، ضمن <a0>حدسية القلب المشترك لليبكين–نوغامي</a0>. وهو توفيق مقرَّب من الأدبيات وليس قيمةً مُشتقّة: إذ يتّفق حتى ثلاثة أرقام عشرية مع تشوّه الهزّاز في $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ البالغ $\\tau = 0.021948$ الذي وفّقه Raychev و Roussev و Lo Iudice و Terziev \\cite{raychev1998} مع هزّاز نيلسون المعدَّل، الذي يساوي معامل تفاعله المداري–المداري $D = \\tau$ عند المرتبة الأولى. وهو أيضاً نقطة واحدة من مجال: فعند الاقتران المغزلي–المداري $C_K(q_0)$ تقع كلّ قيمة لـ $D$ في المجال التقريبي $(0.02014, 0.02556)$ داخل مخروط الدخيل لماير–ينسن وداخل الحجرة السحرية الخالية من الإيجابيات الكاذبة معاً (<a1>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a1>)، وتُقتطَع تلك الحجرة بالأعداد السحرية السبعة. وعبر هذا المجال تتحرّك الوسيطات المقارَنة بأقلّ من واحد في المئة من قيمها (β⁻ بين $9.57$–$9.71\\,\\%$، و $Q_\\alpha$ بين $18.32$–$18.52\\,\\%$، وطاقة الترابط بلا تغيير حتى أربعة أرقام)؛ ويتحرّك تشتّت أنصاف أعمار α للبواعث الستة من $0.906$ إلى $1.044$ dex. صلة مرشَّحة لاختبارات لاحقة: تقع قيمة توماس ذات التعيير الخام $q^{-2}(q_0-1)/4$ في :refterm[N43]{#named-choice-n43} (b) و(d) داخل تلك الحجرة؛ وهذا اختبار نافذة لا مطابقة، ويبقى N50 محسوباً.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El coeficiente $l^2$ de Nilsson $D_N = \\tfrac{11}{500}$ (en unidades de $\\hbar\\omega_0$) del espectro de partícula individual de la rama de producción, en la <a0>conjetura de carozo compartido de Lipkin–Nogami</a0>. Se trata de un ajuste redondeado de la bibliografía, no de un valor derivado: coincide hasta tres decimales con la deformación del oscilador $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$, $\\tau = 0.021948$, que Raychev, Roussev, Lo Iudice y Terziev \\cite{raychev1998} ajustaron al oscilador modificado de Nilsson, cuyo coeficiente órbita–órbita es $D = \\tau$ a primer orden. Es también un punto de un intervalo: con el acoplamiento espín–órbita $C_K(q_0)$, todo $D$ en aproximadamente $(0.02014, 0.02556)$ pertenece tanto al cono intruso de Mayer–Jensen como a la cámara mágica sin falsos positivos (<a1>escala del cinturón espín–órbita por enmarcamiento</a1>), cámara que queda recortada por los siete números mágicos. A lo largo del intervalo, las medianas comparadas varían en menos del uno por ciento de sus valores (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, energía de enlace invariante hasta cuatro cifras); la dispersión de semividas α de seis emisores pasa de $0.906$ a $1.044$ dex. Vínculo candidato, para pruebas posteriores: el valor de Thomas con normalización bruta $q^{-2}(q_0-1)/4$ de :refterm[N43]{#named-choice-n43} (b) y (d) cae dentro de esa cámara; esto constituye una prueba de ventana, no una identificación, y N50 sigue contabilizándose.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le coefficient de Nilsson en $l^2$, $D_N = \\tfrac{11}{500}$ (en unités de $\\hbar\\omega_0$), du spectre à une particule de la branche de production, dans la <a0>conjecture de cœur partagé de Lipkin–Nogami</a0>. Il s'agit d'un ajustement arrondi issu de la littérature et non d'une valeur dérivée : il s'accorde à trois décimales avec la déformation d'oscillateur de $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$, $\\tau = 0.021948$, ajustée par Raychev, Roussev, Lo Iudice et Terziev \\cite{raychev1998} sur l'oscillateur modifié de Nilsson, dont le coefficient orbite–orbite vaut $D = \\tau$ au premier ordre. C'est également un point appartenant à un intervalle : au couplage spin–orbite $C_K(q_0)$, tout $D$ compris approximativement dans $(0.02014, 0.02556)$ appartient simultanément au cône d'intrus de Mayer–Jensen et à la chambre magique sans faux positifs (<a1>échelle de ceinture spin–orbite de parallélisme</a1>), chambre découpée par les sept nombres magiques. Sur cet intervalle, les médianes comparées varient de moins d'un pour cent de leur valeur (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, énergie de liaison inchangée sur quatre chiffres) ; la dispersion des demi-vies α sur six émetteurs passe de $0.906$ à $1.044$ dex. Lien candidat, en vue de tests ultérieurs : la valeur de Thomas en normalisation brute $q^{-2}(q_0-1)/4$ de :refterm[N43]{#named-choice-n43} (b) et (d) appartient à cette chambre ; il s'agit d'un test de fenêtre et non d'une identification, et N50 reste compté.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Коэффициент Нильссона при $l^2$, равный $D_N = \\tfrac{11}{500}$ (в единицах $\\hbar\\omega_0$), в одночастичном спектре расчётной ветви в рамках <a0>гипотезы общего остова Липкина—Ногами</a0>. Это округлённое литературное подгоночное значение, а не выведенная величина: оно с точностью до трёх знаков совпадает с осцилляторной деформацией $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ $\\tau = 0.021948$, подогнанной Райчевым, Русевым, Ло Юдиче и Терзиевым \\cite{raychev1998} к модифицированному осциллятору Нильссона, орбитально-орбитальный коэффициент которого в первом порядке равен $D = \\tau$. Вместе с тем это лишь одна точка интервала: при константе спин-орбитальной связи $C_K(q_0)$ любое значение $D$ примерно из интервала $(0.02014, 0.02556)$ лежит одновременно в конусе вторгающихся уровней Майер—Йенсена и в магической камере с нулевым числом ложных срабатываний (<a1>масштаб спин-орбитального пояса оснащения</a1>), вырезаемой семью магическими числами. При движении вдоль этого интервала сравниваемые медианы смещаются менее чем на один процент от своих значений (β⁻ $9.57$–$9.71\\,\\%$, $Q_\\alpha$ $18.32$–$18.52\\,\\%$, энергия связи неизменна в четырёх знаках); разброс периодов α-полураспада по шести излучателям меняется от $0.906$ до $1.044$ dex. Кандидат на связь для дальнейших проверок: исходно нормированное значение Томаса $q^{-2}(q_0-1)/4$ из пунктов (b) и (d) выбора :refterm[N43]{#named-choice-n43} попадает в эту камеру; это проверка попадания в окно, а не отождествление, поэтому N50 продолжает учитываться как выбор.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "<a0>Lipkin–Nogami 共享核猜想</a0>中生产级分支单粒子谱的 Nilsson $l^2$ 系数 $D_N = \\tfrac{11}{500}$（以 $\\hbar\\omega_0$ 为单位）。这是一个取整的文献拟合值，而非导出值：它在三位小数上与 $\\mathfrak{u}_q(3) \\supset \\mathfrak{so}_q(3)$ 振子形变参数 $\\tau = 0.021948$ 一致——后者由 Raychev、Roussev、Lo Iudice 与 Terziev \\cite{raychev1998} 拟合 Nilsson 修正振子所得，其一阶轨道–轨道系数为 $D = \\tau$。它同时也是某个区间中的一个点：在自旋–轨道耦合 $C_K(q_0)$ 处，每一个 $D$（在约 $(0.02014, 0.02556)$ 内）均同时落在 Mayer–Jensen 闯入态锥与零假阳性幻数室（<a1>标架自旋–轨道带标度</a1>）之中，而该幻数室由七个幻数共同切出。在整个区间上，参与比较的中位误差变动均不超过其自身数值的百分之一（β⁻ 为 $9.57$–$9.71\\,\\%$，$Q_\\alpha$ 为 $18.32$–$18.52\\,\\%$，束缚能在四位有效数字内不变）；六发射体 α 半衰期展宽从 $0.906$ 变动至 $1.044$ dex。供后续检验的候选关联：:refterm[N43]{#named-choice-n43} (b) 与 (d) 的原始归一化 Thomas 值 $q^{-2}(q_0-1)/4$ 落在该幻数室内；这仅是一项窗口检验而非物理对应，N50 仍计入选择数目。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -34962,45 +35079,6 @@
    }
   },
   {
-   "msgid": "The slot cost enters the mass with a plus sign. Extensivity, :refterm[N18]{#named-choice-n18}, fixes the cost of a slot only as $\\lambda$ times the logarithm of the slot product; the energy unit fixes $|\\lambda|$, and this choice is $\\lambda > 0$. This is one sign bit. With it, the tower term of the <a0>colour–fidelity chart</a0> is $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, and its sign is not a further choice: for every real $q > 0$ the weights $w_k$ are positive, $0 < x_k \\le 1$, and $f$ is increasing on $[0,1]$, so $\\mathcal M(W) \\le 0$, the vacuum is the maximum of the tower term, and a word whose chart differs from the vacuum's lies strictly below it. Because this holds at $q$ and at $q^{-1}$ alike, the bit is not the orientation of $q$. The subtraction of $f(1)$ follows from :refterm[N18]{#named-choice-n18} because the unknot is the unit of $\\sqcup$, and no positive rescaling of the energy unit carries one sign to the other. Every other premise of the mass tower is an equation linear in the cost or a condition on the chart, the weights or the unit, so it is unchanged when the sign of the slot cost is reversed, and none of them fixes the sign. The opposite sign flips every binding. The overall sign of $f$, the sign of the vacuum subtraction and the stretch criterion are this same bit (<a1>assumed principles</a1>, items 7 and 9). The sign is tied to a binary observation, the existence of the deuteron: $n + p \\to d + \\gamma$ occurs, which is the channel $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ together with the sign of the binding, $m_d < m_n + m_p$; in the model that is the sign of the tower term on the two-nucleon word, assuming the tower term is the only binding contribution for $n$–$p$.",
-   "hash": "d916bcc5d714203f",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "تدخل تكلفة الموضع في الكتلة بإشارة موجبة. فالشمولية التوسّعية، :refterm[N18]{#named-choice-n18}، لا تثبّت تكلفة الموضع إلّا على صورة $\\lambda$ مضروباً في لوغاريتم جداء الموضع؛ وتثبّت وحدة الطاقة القيمة $|\\lambda|$، ويكون هذا الخيار هو $\\lambda > 0$. وهذا بِتّ إشارة واحد. ومعه يكون حدّ البرج في <a0>خريطة اللون–الأمانة</a0> هو $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$، وليست إشارته خياراً إضافياً: إذ من أجل كلّ قيمة حقيقية $q > 0$ تكون الأوزان $w_k$ موجبة، و $0 < x_k \\le 1$، وتكون $f$ متزايدة على $[0,1]$، فيكون $\\mathcal M(W) \\le 0$، ويكون الفراغ هو القيمة العظمى لحدّ البرج، وتقع كلّ كلمة تختلف خريطتها عن خريطة الفراغ تحته بصرامة. ولأن هذا يصحّ عند $q$ وعند $q^{-1}$ على حدٍّ سواء، فإن هذا البِتّ ليس توجيه $q$. وينتج طرح $f(1)$ من :refterm[N18]{#named-choice-n18} لأن اللّاعقدة هي عنصر الوحدة للعملية $\\sqcup$، ولا تنقل أيّ إعادة تدريج موجبة لوحدة الطاقة إحدى الإشارتَين إلى الأخرى. وكلّ مقدّمة أخرى من مقدّمات برج الكتلة هي معادلة خطّية في التكلفة أو شرط على الخريطة أو الأوزان أو الوحدة، فلا تتغيّر عند عكس إشارة تكلفة الموضع، ولا تثبّت أيٌّ منها الإشارة. والإشارة المعاكسة تقلب كلّ طاقة ترابط. فالإشارة الكلّية للدالّة $f$، وإشارة طرح الفراغ، ومعيار التمدّد هي جميعاً هذا البِتّ نفسه (<a1>المبادئ المفترَضة</a1>، البندان 7 و 9). وترتبط هذه الإشارة برصد ثنائي هو وجود الديوترون: إذ يقع التفاعل $n + p \\to d + \\gamma$، وهو القناة $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ مع إشارة الترابط $m_d < m_n + m_p$؛ وفي النموذج تلك هي إشارة حدّ البرج على كلمة النوكليونَين، بافتراض أن حدّ البرج هو الإسهام الوحيد في الترابط للزوج $n$–$p$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El coste de posición entra en la masa con signo positivo. La extensividad, :refterm[N18]{#named-choice-n18}, fija el coste de una posición únicamente como $\\lambda$ veces el logaritmo del producto de posiciones; la unidad de energía fija $|\\lambda|$, y esta elección es $\\lambda > 0$. Se trata de un bit de signo. Con él, el término de torre de la <a0>carta de color–fidelidad</a0> es $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, y su signo no es una elección adicional: para todo $q > 0$ real los pesos $w_k$ son positivos, $0 < x_k \\le 1$ y $f$ es creciente en $[0,1]$, de modo que $\\mathcal M(W) \\le 0$, el vacío es el máximo del término de torre y toda palabra cuya carta difiera de la del vacío queda estrictamente por debajo de él. Como esto se cumple tanto en $q$ como en $q^{-1}$, este bit no es la orientación de $q$. La sustracción de $f(1)$ se sigue de :refterm[N18]{#named-choice-n18} porque el nudo trivial es la unidad de $\\sqcup$, y ningún reescalado positivo de la unidad de energía transforma un signo en el otro. Todas las demás premisas de la torre de masas son ecuaciones lineales en el coste o condiciones sobre la carta, los pesos o la unidad, por lo que no cambian al invertir el signo del coste de posición y ninguna de ellas fija el signo. El signo opuesto invierte todas las energías de enlace. El signo global de $f$, el signo de la sustracción del vacío y el criterio de estiramiento son este mismo bit (<a1>principios supuestos</a1>, puntos 7 y 9). El signo se vincula a una observación binaria, la existencia del deuterón: ocurre $n + p \\to d + \\gamma$, que es el canal $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ junto con el signo de la ligadura, $m_d < m_n + m_p$; en el modelo ese es el signo del término de torre sobre la palabra de dos nucleones, suponiendo que el término de torre sea la única contribución de enlace para $n$–$p$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Le coût d'emplacement intervient dans la masse avec un signe plus. L'extensivité, :refterm[N18]{#named-choice-n18}, ne fixe le coût d'un emplacement qu'à la forme $\\lambda$ fois le logarithme du produit d'emplacement ; l'unité d'énergie fixe $|\\lambda|$, et le présent choix consiste à poser $\\lambda > 0$. Il s'agit d'un unique bit de signe. Muni de celui-ci, le terme de tour de la <a0>carte couleur–fidélité</a0> s'écrit $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, et son signe ne relève d'aucun choix supplémentaire : pour tout réel $q > 0$, les poids $w_k$ sont strictement positifs, $0 < x_k \\le 1$, et $f$ est croissante sur $[0,1]$, de sorte que $\\mathcal M(W) \\le 0$, que le vide réalise le maximum du terme de tour et qu'un mot dont la carte diffère de celle du vide se situe strictement en dessous. Comme cela vaut en $q$ aussi bien qu'en $q^{-1}$, ce bit n'est pas l'orientation de $q$. La soustraction de $f(1)$ découle de :refterm[N18]{#named-choice-n18} parce que le nœud trivial est l'unité de $\\sqcup$, et aucun changement d'échelle positif de l'unité d'énergie ne ramène un signe à l'autre. Toute autre prémisse de la tour de masse est une équation linéaire en le coût ou une condition portant sur la carte, les poids ou l'unité ; elle demeure donc inchangée lorsqu'on inverse le signe du coût d'emplacement, et aucune d'elles ne fixe ce signe. Le signe opposé inverse toutes les énergies de liaison. Le signe global de $f$, le signe de la soustraction du vide et le critère d'étirement correspondent à ce même bit (<a1>principes admis</a1>, points 7 et 9). Ce signe est relié à une observation binaire, l'existence du deutéron : la réaction $n + p \\to d + \\gamma$ a lieu, ce qui correspond au canal $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ joint au signe de la liaison, $m_d < m_n + m_p$ ; dans le modèle, c'est le signe du terme de tour sur le mot à deux nucléons, en supposant que le terme de tour constitue la seule contribution liante pour le système $n$–$p$.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Цена позиции входит в массу со знаком плюс. Экстенсивность (:refterm[N18]{#named-choice-n18}) определяет цену позиции лишь с точностью до множителя $\\lambda$ перед логарифмом произведения по позиции; выбор единицы энергии фиксирует $|\\lambda|$, а данный выбор состоит в неравенстве $\\lambda > 0$. Это один знаковый бит. При таком выборе башенный член <a0>карты цветовой верности</a0> имеет вид $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$, и его знак уже не требует дополнительного выбора: при всяком вещественном $q > 0$ веса $w_k$ положительны, $0 < x_k \\le 1$, а функция $f$ возрастает на $[0,1]$, поэтому $\\mathcal M(W) \\le 0$, вакуум доставляет максимум башенного члена, а всякое слово, карта которого отлична от вакуумной, лежит строго ниже него. Поскольку это одинаково верно при $q$ и при $q^{-1}$, данный бит не сводится к ориентации $q$. Вычитание $f(1)$ следует из :refterm[N18]{#named-choice-n18}, так как тривиальный узел служит единицей относительно $\\sqcup$, и никакое положительное изменение масштаба энергии не переводит один знак в другой. Все остальные посылки массовой башни представляют собой уравнения, линейные по цене, либо условия на карту, веса или единицу, поэтому они не меняются при обращении знака цены позиции и не фиксируют этот знак. Противоположный знак меняет знак каждой энергии связи. Общий знак функции $f$, знак вычитания вакуума и критерий растяжения — это один и тот же бит (<a1>принятые принципы</a1>, пункты 7 и 9). Этот знак привязан к бинарному наблюдению — существованию дейтрона: реакция $n + p \\to d + \\gamma$ протекает, что отвечает нетривиальности канала $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ вместе со знаком связи $m_d < m_n + m_p$; в модели это и есть знак башенного члена на двухнуклонном слове в предположении, что для пары $n$–$p$ башенный член является единственным вкладом в энергию связи.",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "槽位代价以正号进入质量。广延性 :refterm[N18]{#named-choice-n18} 仅将槽位代价确定为槽位乘积对数的 $\\lambda$ 倍；能量单位确定了 $|\\lambda|$，而本项选择即 $\\lambda > 0$。这是一个符号比特。在此选择下，<a0>色–保真度图</a0>的层级塔项为 $\\mathcal M(W) = \\sum_k w_k\\,(f(x_k) - f(1))$，其符号不再需要额外选择：对任意实数 $q > 0$，权重 $w_k$ 为正，$0 < x_k \\le 1$，且 $f$ 在 $[0,1]$ 上递增，故 $\\mathcal M(W) \\le 0$，真空是层级塔项的极大值，任何图谱异于真空的字均严格位于其下方。由于这在 $q$ 与 $q^{-1}$ 处同样成立，该符号比特并非 $q$ 的定向。减去 $f(1)$ 由 :refterm[N18]{#named-choice-n18} 推出，因为平凡纽结是 $\\sqcup$ 的单位元，且能量单位的任何正重标度都无法将一种符号变为另一种。质量层级塔的其余每一项前提要么是关于代价的线性方程，要么是关于图谱、权重或单位元的条件，在槽位代价反号时均保持不变，因此没有一项能固定该符号。相反的符号会使所有束缚反号。$f$ 的整体符号、真空减除的符号与拉伸判据都是同一个符号比特（<a1>假定原理</a1>，第 7 与第 9 项）。该符号与一项二元观测相联系，即氘核的存在：$n + p \\to d + \\gamma$ 能够发生，这对应通道 $\\mathrm{Hom}(n \\otimes p, d \\otimes \\gamma) \\neq 0$ 连同束缚能符号 $m_d < m_n + m_p$；在假定层级塔项是 $n$–$p$ 唯一束缚贡献的前提下，这在模型中正是双核子字上层级塔项的符号。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
    "msgid": "The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\\mathbb R$ at $q > 1$, because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged.",
    "hash": "b0ba5916e4349255",
    "sources": [
@@ -35228,45 +35306,6 @@
     },
     "zh": {
      "text": "电磁作用的强度。精细结构常数 $\\alpha$ 衡量光与电荷耦合的强弱，其倒数接近 $137$。在亏格四曲面上累加圈修正，两圈后给出 $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$，对照实测值 ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$，偏差在十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ 以内。一个配套方程将电弱标度给出至十亿分之 ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$。两项结论均是有条件的：它们依赖于证明仍未解决的具名前提。",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    }
-   }
-  },
-  {
-   "msgid": "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})",
-   "hash": "8e4bee25ff2f43b2",
-   "sources": [
-    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
-   ],
-   "locales": {
-    "ar": {
-     "text": "معيار التمدّد للترابط (:refterm[N22]{#named-choice-n22} سابقاً) وفاعلية الأمانة (:refterm[N25]{#named-choice-n25} سابقاً)",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "es": {
-     "text": "El criterio de estiramiento para la ligadura (antigua :refterm[N22]{#named-choice-n22}) y la fugacidad de fidelidad (antigua :refterm[N25]{#named-choice-n25})",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "fr": {
-     "text": "Critère d'étirement pour la liaison (ancien :refterm[N22]{#named-choice-n22}) et fugacité de fidélité (ancien :refterm[N25]{#named-choice-n25})",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "ru": {
-     "text": "Критерий растяжения для связанности (бывший :refterm[N22]{#named-choice-n22}) и фугитивность верности (бывший :refterm[N25]{#named-choice-n25})",
-     "status": "unattributed",
-     "fuzzy": false,
-     "candidates": []
-    },
-    "zh": {
-     "text": "束缚的拉伸判据（原 :refterm[N22]{#named-choice-n22}）与保真度逸度（原 :refterm[N25]{#named-choice-n25}）",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
@@ -38562,6 +38601,45 @@
     },
     "zh": {
      "text": "汤川顶点字：手征夹心式 $\\Pi_L(\\sigma_0)\\,\\sigma_1^{8}\\,\\Pi_R(\\sigma_0)$，将希格斯字 $T(2,8)$ 置于左右线投影算符之间",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "Zero-parameter raw-normalised Thomas orbit–orbit coefficient $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ inside the seven-magic-number chamber across $41/37 \\le q \\le 111/100$ (<a0>framing spin–orbit belt scale</a0>; former :refterm[N50]{#named-choice-n50})",
+   "hash": "7822179b13f319d6",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/intro-named-choices.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "معامل توماس المداري–المداري المعيَّر خاماً والخالي من الوسطاء $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ داخل حجرة الأعداد السحرية السبعة عبر $41/37 \\le q \\le 111/100$ (<a0>سُلَّم حزام اللفّ المغزلي–المداري المؤطَّر</a0>؛ :refterm[N50]{#named-choice-n50} سابقاً)",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Coeficiente órbita–órbita de Thomas sin parámetros en normalización bruta $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ dentro de la cámara de los siete números mágicos en todo $41/37 \\le q \\le 111/100$ (<a0>escala de cinturón espín–órbita por enmarcamiento</a0>; antigua :refterm[N50]{#named-choice-n50})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Coefficient orbite–orbite de Thomas sans paramètre en normalisation brute $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ à l'intérieur de la chambre des sept nombres magiques sur tout $41/37 \\le q \\le 111/100$ (<a0>échelle de ceinture spin–orbite de parallélisme</a0> ; ancien :refterm[N50]{#named-choice-n50})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "Беспараметрический орбита-орбитальный коэффициент Томаса в исходной нормировке $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$ внутри камеры семи магических чисел на всём интервале $41/37 \\le q \\le 111/100$ (<a0>поясной масштаб оснащённого спин-орбитального взаимодействия</a0>; бывший :refterm[N50]{#named-choice-n50})",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "$41/37 \\le q \\le 111/100$ 全区间内落入七幻数室的零参数原始归一化 Thomas 轨道–轨道系数 $D_{\\mathrm{Thomas}}(q) = (q - 1)/(4q^2)$（<a0>标架自旋–轨道带标度</a0>；原 :refterm[N50]{#named-choice-n50}）",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
