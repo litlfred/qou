@@ -13,7 +13,7 @@ Owner card, 2026-12-17 ~18:30Z, item 2: *"Fit-audit Stage-T2 (Rec.)"*. This foll
   - **U** unexplained literal: a constant, integer, exponent or switch with no derivation or citation in the script.
   - **L** literature import: a standard phenomenological formula whose coefficients were historically fitted.
 - A producer's verdict is its most serious class.
-- **Limits.** No script was run. Imported helper modules and the mass-table witness were not audited. The reviewers did not settle, for every producer, which arm each scorecard row reads; where they did, it is stated. Nine findings were re-checked by hand against main (section 3); the rest rest on the reviewers' reading and carry line numbers so they can be checked.
+- **Limits.** No script was run. Imported helper modules and the mass-table witness were not audited. Section 6 lists the scorecard rows that cite each producer and the arms the generator reads by name; it does not decide row by row whether the finding reaches the printed value. Nine findings were re-checked by hand against main (section 3); the rest rest on the reviewers' reading and carry line numbers so they can be checked.
 
 ## 1. Result
 
@@ -57,7 +57,7 @@ No producer of the wave is clean. The witnesses carry `selected = "none"`; for t
 
 For the owner to decide; labels only, as the card says.
 
-1. **Relabel Selected** every scorecard row whose value is read from an arm of a producer marked SELECTED-INGREDIENT or EMPIRICAL-INPUT below, unless the row reads an arm that the finding does not touch. The mapping row → arm has to be made in `scripts/generate-accuracy-scorecard.py`; it is the next step and is not done here.
+1. **Relabel Selected** every scorecard row whose value is read from an arm of a producer marked SELECTED-INGREDIENT or EMPIRICAL-INPUT below, unless the row reads an arm that the finding does not touch. The rows are listed per producer in section 6.
 2. **Half-life rows computed at the measured endpoint** should say so in the row ("at Q_exp"), or be recomputed at the model's own Q and scored as such.
 3. **sin²θ_W:** the owner's card of 2026-12-10 was "keep open; list 4 candidates, none selected". The two-stage producer asserts one row by key. Check that the scorecard row still lists the candidates and scores none.
 4. **Fix the stale "[Derived]"** description of the muon Type-B witness in the generator's source list.
@@ -113,7 +113,420 @@ For the owner to decide; labels only, as the card says.
 | `computations/standard_model/sm_completeness_and_obstructions_probe.py` | HAS-UNEXPLAINED-LITERALS | the counting and identity content is clean, but the one data-facing assertion (muon mass to under 2 ppb) rests on an uncited coefficient 8·Catalan/3, and the neutrino row reuses the selected seesaw arm. |
 | `computations/nuclear/unified_bstarstar_joint_probe.py` | HAS-LITERATURE-IMPORTS | no measured number enters B**(Z,N), but the shell term hard-codes the Mayer–Jensen subshell ordering and the empirical magic numbers, and the functional is a semi-empirical-mass-formula template (Fermi-gas kinetic symmetry, A^-1/2 pairing) whose coefficients are unexplained in the script; six arms mix three Coulomb radii with no rule for which is the model. |
 
-## 6. Reviewers' full findings
+## 6. Scorecard rows that cite each producer
+
+How this map was made: for each witness, the content blocks that reference it were found, and every `ACCURACY.md` table row that links one of those blocks was listed with the label it carries on main today. The arm names are the string keys that `scripts/generate-accuracy-scorecard.py` reads from that witness. A row can cite several producers and then appears under each.
+
+**51 distinct rows** are labelled Conditional today and cite a producer whose verdict is SELECTED-INGREDIENT or EMPIRICAL-INPUT. These are the candidates for relabelling. "Review for Selected" means exactly that: the row inherits the finding only if the value it prints comes from the arm or input the finding names, which the reviewer findings in section 7 give by line number. Where the generator reads an arm by name, compare that name with the finding first.
+
+One case is already settled by the owner and is not a candidate: the headline nuclear rows read `arm_4_combined_ln_shared_hf_pauli_y1` of the Lipkin–Nogami producer, which the owner declared the production arm on 2026-12-10 as "not a selection by score". The reviewer's findings on that producer concern ingredients inside the arm (the Pauli-blocking and deformation terms), not the choice of arm.
+
+**`computations/chemistry/organic-toolbox-95dps.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_A1_tl4_jones_wenzl`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 680 | $D_0(\mathrm{C{-}C})$ & $\mathrm{TL}_4$ $\mathrm{C{=}C}/\mathrm{C{\equiv}C}$ multiplicity (`B1`, `0` fit) [14] | Conditional | **review for Selected** |
+| 681 | Homologous $\Delta_f H^\circ(\mathrm{CH_2})$, alkane branching & CRT folding (`B2–B3`, `B8`) | Conditional | **review for Selected** |
+| 682 | Cycloalkane ring strain $\mathrm{C_3}/\mathrm{C_4}/\mathrm{C_6}$ & benzene $6\pi$ ASE (`B4–B5`) [15] | Conditional | **review for Selected** |
+| 683 | Carbonyl $D(\mathrm{C{=}O})$, amide planarity barrier & $[4+2]$ parity (`B6–B7`) [16] | Conditional | **review for Selected** |
+
+**`computations/chemistry/row2-coulson-bent.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 673 | $\theta(\mathrm{NH_3})$ (Coulson–Bent $\tfrac{1}{2}h_A^3$) [8] | Conditional | **review for Selected** |
+| 674 | $\theta(\mathrm{H_2O})$ (Coulson–Bent $\tfrac{1}{2}h_A^3$) [9] | Conditional | **review for Selected** |
+| 849 | **Heavy cohort ($N=6$) + Fröman Prolate $\Lambda_{\mathrm{FCC}}$ + BCS Kramers Preformation** | Conditional | **review for Selected** |
+
+**`computations/cosmology/jwst-lrd-q-throat.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+Arms or branches the generator reads by name: `Form_B`, `alpha_em_arms`, `differential_lever_arm_hecke_minus_rydberg`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/eightfold_way/cottingham-inelastic-polarizability.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `pathway_A1_typeB_wl_su6_foldy_darwin_reeb`, `pathway_B_borromean_foldy_darwin_4compton`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/eightfold_way/kaon-pion-selection-and-completeness.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_0_bare_strong_3x4`, `arm_1_exact_dashen_oneloop_equal_shift`, `arm_3_short_distance_log_resummation`, `arm_4_short_distance_sqrt_resummation`, `arm_5_short_distance_pade11_resummation`, `dashen_and_short_distance_em_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/nuclear/bcs-alpha-preformation.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 673 | $\theta(\mathrm{NH_3})$ (Coulson–Bent $\tfrac{1}{2}h_A^3$) [8] | Conditional | **review for Selected** |
+| 674 | $\theta(\mathrm{H_2O})$ (Coulson–Bent $\tfrac{1}{2}h_A^3$) [9] | Conditional | **review for Selected** |
+| 849 | **Heavy cohort ($N=6$) + Fröman Prolate $\Lambda_{\mathrm{FCC}}$ + BCS Kramers Preformation** | Conditional | **review for Selected** |
+
+**`computations/nuclear/davies-nix-droplet-qalpha-slope.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_1_spherical_davies_nix_droplet`, `arm_3_full_w5n1_davies_nix_droplet_ms_prolate`, `zero_fit_hamiltonian_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 584 | Davies–Nix unscreened $1/r$ Yukawa-diffuse Coulomb ($a = \bar\lambda_\pi/2$) + droplet neutron-skin stiffening ($9 J/(4  | Conditional | **review for Selected** |
+| 818 | **3D Radial-Star + Davies–Nix $1/r$ Diffuse Coulomb + Droplet Neutron Skin ($A \ge 2$, self-consistent)** | Conditional | **review for Selected** |
+| 870 | **3D Davies–Nix $1/r$ Coulomb + Droplet Skin + Myers–Swiatecki Prolate (self-consistent, $A \ge 6$ & heavy $A \ge 150$)* | Conditional | **review for Selected** |
+
+**`computations/nuclear/deuteron-triton-coupled-tensor.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+Arms or branches the generator reads by name: `zero_fit_dipole_deuteron_and_hall_post_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/nuclear/fujita-miyazawa-3n-and-bbn-qvalues.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `zero_fit_fujita_miyazawa_and_bbn_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/nuclear/isobaric-qbeta-wigner-tfs.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_10_single_yukawa_shared_a_hf_sym_virial_su4_ln_tfs_y20_bw`, `arm_11_single_yukawa_jm4_spliced_shared_a_hf_sym_ln_tfs_y20_bw`, `arm_3_shared_a_hf_nilsson_ln_parabola_no_wigner`, `arm_7_shared_a_hf_2harm_strutinsky_vol_wigner_ln_tfs`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 820 | **Shared-$A$ Hellmann–Feynman Nilsson + Inelastic Cottingham $Q_n(q_0)$ + Virial $I^2$ / $4T(T+2)$ (Reading) + Lipkin–No | Conditional | **review for Selected** |
+| 823 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic Comparison Boundary Composite $Q_{\beta^-}$ ($E_h(q_0) = 27.2114\;\ | Conditional | **review for Selected** |
+| 871 | **3D Cubic Strutinsky Trans-Lead Cliff Skewness ($k_{\mathrm{skew}}=4$) + Nilsson + Two-Harmonic Damping (self-consisten | Conditional | **review for Selected** |
+| 873 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic $Q_\alpha$ Superadditivity & `6`-Emitter Fröman+BCS WKB ($B_e(Z-2)+ | Conditional | **review for Selected** |
+
+**`computations/nuclear/lipkin-nogami-shared-core-qbeta-qalpha.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_0_w8a5_w8a6_tfsd_baseline_y1`, `arm_1_lipkin_nogami_number_projection_y1`, `arm_2_shared_core_hf_shape_relaxation_y1`, `arm_3_pauli_4n_core_blocking_seniority_y1`, `arm_4_combined_ln_shared_hf_pauli_y1`, `arm_5_combined_ln_shared_hf_pauli_dn`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 29 | Nuclear rest masses, 2548 nuclei (median; production arm, [witness](computations/nuclear/lipkin-nogami-shared-core-qbeta | Conditional | **review for Selected** |
+| 30 | Nuclear binding energy, 2548 nuclei (median; production arm, [witness](computations/nuclear/lipkin-nogami-shared-core-qb | Conditional | **review for Selected** |
+| 31 | β⁻-decay energy, 1009 nuclei (median; production arm, [witness](computations/nuclear/lipkin-nogami-shared-core-qbeta-qal | Conditional | **review for Selected** |
+| 32 | α-decay energy, 1051 nuclei (median; production arm, [witness](computations/nuclear/lipkin-nogami-shared-core-qbeta-qalp | Conditional | **review for Selected** |
+| 160 | Binding energy $B$, nuclei $A \ge 2$ (`2548` measured), median | ? | check by hand (label not parsed) |
+| 161 | Nuclear rest mass, nuclei (`2548` measured), median | ? | check by hand (label not parsed) |
+| 459 | **Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blockin | Conditional | **review for Selected** |
+| 555 | **Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blockin | Conditional | **review for Selected** |
+| 589 | **Pauli $4N$-core pair blocking + Strutinsky–Lipkin–Nogami number projection across `2,548` nuclides** ($A = 2\dots 270$ | Conditional | **review for Selected** |
+| 824 | **Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blockin | Conditional | **review for Selected** |
+| 825 | **Lipkin–Nogami Number-Projected Pairing ($\Delta_{\mathrm{LN}} + \lambda_2 > 0$ at Magic Closures) + Shared-$A$-Core Qu | Conditional | **review for Selected** |
+| 874 | **Pauli $4N$-Core Pair Blocking + Lipkin–Nogami Number Projection + Hartree–TFSD `6`-Emitter Derived-$Q_\alpha$ Fröman+B | Conditional | **review for Selected** |
+| 876 | **Production arm** (active combined configuration: Lipkin–Nogami + shared-$A$-core shape relaxation + Pauli $4N$ blockin | Conditional | **review for Selected** |
+
+**`computations/nuclear/nilsson-oddodd-qbeta-and-translead-qalpha.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_2_gallagher_moszkowski_sym_shell`, `arm_3_nilsson_gm_strutinsky_skew4`, `arm_4_nilsson_gm_strutinsky_skew4_y20_bw`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 586 | Level-crossing-saturated Nilsson quadrupole shell attenuation ($\theta_{\mathrm{eff}}^2 = \theta^2/(1+\theta^2)$) + Gall | Conditional | **review for Selected** |
+| 819 | **3D Nilsson Quadrupole Shell Attenuation + Gallagher–Moszkowski Odd-Odd Residual Pairing ($\delta_{np} = 6 w_{\mathrm{t | Conditional | **review for Selected** |
+| 871 | **3D Cubic Strutinsky Trans-Lead Cliff Skewness ($k_{\mathrm{skew}}=4$) + Nilsson + Two-Harmonic Damping (self-consisten | Conditional | **review for Selected** |
+
+**`computations/nuclear/otsuka-monopole-tensor-pf.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+Arms or branches the generator reads by name: `zero_fit_A17_to_56_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 583 | Otsuka spin–isospin $(\vec\sigma_1\cdot\vec\sigma_2)(\vec\tau_1\cdot\vec\tau_2)$ monopole tensor shell evolution ($A = 1 | Conditional | keep; name the unexplained constants |
+
+**`computations/nuclear/shared-alpha-octupole-and-gm-spin-qbeta.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `arm_3_shared_a4_octupole_y30_hexadecapole_y40`, `arm_4_shared_a4_y1_coulomb_octupole_hexadecapole`, `arm_6_gm_subcentroid_spin_attenuation_control`, `arm_7_gm_signed_lande_nordheim_spin_projected`, `derived_3D_arm7_vs_gs_median_pct`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 587 | Shared-$(A-4)$ discrete $4Z-6$ single-Yukawa $F_{\mathrm{Y1}}(\xi)$ Coulomb peel + equilibrium virial $+Y_{20}$ + $2\tim | Conditional | **review for Selected** |
+| 750 | 3D shared-$A$ Landé–Nordheim GM 6-emitter $Q_{\beta^-}$ & Behrens–Bühring $1\mathrm{u}$/RaE half-lives (`3H..210Bi`) | Conditional | **review for Selected** |
+| 821 | **Signed Landé–Nordheim Gallagher–Moszkowski Spin-Projected Composite $Q_{\beta^-}$ + Polar-$\Lambda_{\mathrm{FCC}}$ $Y_ | Conditional | **review for Selected** |
+| 823 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic Comparison Boundary Composite $Q_{\beta^-}$ ($E_h(q_0) = 27.2114\;\ | Conditional | **review for Selected** |
+| 872 | **Shared-$(A-4)$ Discrete $4Z-6$ Peel + Virial $+Y_{20}$ + $2\times 2$ Parity-Projected $Y_{30}$ Octupole + Polar-$\Lamb | Conditional | **review for Selected** |
+| 873 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic $Q_\alpha$ Superadditivity & `6`-Emitter Fröman+BCS WKB ($B_e(Z-2)+ | Conditional | **review for Selected** |
+
+**`computations/nuclear/simplicial-regime-topological-splice.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `scored_2542_nuclide_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 582 | Unified `B★★` + simplicial/$JM_4$ topological regime splice (`0` fitted thresholds: $\chi(K_A)\ge 1$ for $A\le 4$, $\tau | Conditional | **review for Selected** |
+
+**`computations/nuclear/surface-symmetry-skin-and-alpha-quartet.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_2_fock_slater_and_neutron_skin_coulomb`, `arm_4_strutinsky_2h_table_and_k4_quartet`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 825 | **Lipkin–Nogami Number-Projected Pairing ($\Delta_{\mathrm{LN}} + \lambda_2 > 0$ at Magic Closures) + Shared-$A$-Core Qu | Conditional | **review for Selected** |
+| 875 | **Strutinsky $k^2 = 4$ Periodic-Orbit Second-Harmonic Table Damping + Zero-Fit $3 w_{\mathrm{tet}}(q_0) A^{-1/3} u_p u_n | Conditional | **review for Selected** |
+
+**`computations/nuclear/triton-axial-mec-and-zerofit-h2o-lvap.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `zero_fit_few_body_and_axial_mec_arms`, `zero_fit_oh_bond_and_lvap_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 677 | $L_{\mathrm{vap}}(\mathrm{H_2O})$ (ab initio $Z=8$ Clementi–Raimondi / Slater–Coulson `0` fit) [12] | Conditional | **review for Selected** |
+| 748 | Triton ${}^3\mathrm{H} \to {}^3\mathrm{He}$ half-life $t_{1/2}({}^3\mathrm{H})$ ($D$-state + $\Delta(1232)$ axial MEC) | Conditional | **review for Selected** |
+
+**`computations/nuclear/unified-2548-nuclide-topological-atlas-weld.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `arm_0_unspliced_w8a1_bulk_2548`, `arm_1_unified_topological_weld_y1`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 588 | **Unified `2,548`-nuclide ($A = 2\dots 270$) 3-regime simplicial topological atlas weld** ($A\in\{2,3\}$ open $K_2/K_3$  | Conditional | **review for Selected** |
+| 822 | **Unified `1,013`-Transition ($A = 2\dots 270$) 3-Regime Simplicial Atlas Weld Composite $Q_{\beta^-}$ ($A \ge 2$, `0` f | Conditional | **review for Selected** |
+
+**`computations/nuclear/unified-bstarstar-joint.witness.json`** — producer verdict: HAS-LITERATURE-IMPORTS
+
+Arms or branches the generator reads by name: `joint_zero_fit_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/annular-blob-coulomb-and-sylvester-qvalue-probe.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 209 | `rank_two_fermi_hop_qbeta` | ? | check by hand (label not parsed) |
+| 210 | `sylvester_blob_qbeta_qalpha` | ? | check by hand (label not parsed) |
+| 812 | **3D Sylvester–Blob Wigner Sublattice ($A \ge 2$, $B(1,0)=0$)** | Conditional | **review for Selected** |
+| 813 | **Rank-2 Fermi-Hop Sylvester + Discrete FCC Poisson $V_C$ ($A \ge 2$)** | Conditional | **review for Selected** |
+| 867 | **3D Sylvester–Blob Wigner Sublattice (self-consistent, $A \ge 6$)** | Conditional | **review for Selected** |
+
+**`computations/probes/borromean-diquark-quadrupole-split-probe.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 197 | `m_n_borromean_quadrupole` | ? | check by hand (label not parsed) |
+| 198 | `delta_m_np_borromean_quadrupole` | ? | check by hand (label not parsed) |
+| 231 | `q_beta_borromean_quadrupole` | ? | check by hand (label not parsed) |
+| 318 | `m_n_borromean_quadrupole` | ? | check by hand (label not parsed) |
+| 319 | `delta_m_np_borromean_quadrupole` | ? | check by hand (label not parsed) |
+| 320 | `q_beta_borromean_quadrupole` | ? | check by hand (label not parsed) |
+
+**`computations/probes/color-tube-extensive-channel-binding-mass.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 460 | Colour-tube arm: inter-nucleon colour tube (four-hinge octahedral channel) on $T_d$ radial stars, rest mass, all measure | Selected | keep |
+| 582 | Unified `B★★` + simplicial/$JM_4$ topological regime splice (`0` fitted thresholds: $\chi(K_A)\ge 1$ for $A\le 4$, $\tau | Conditional | **review for Selected** |
+| 583 | Otsuka spin–isospin $(\vec\sigma_1\cdot\vec\sigma_2)(\vec\tau_1\cdot\vec\tau_2)$ monopole tensor shell evolution ($A = 1 | Conditional | **review for Selected** |
+
+**`computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 747 | 3D Sylvester–Watson 6-emitter benchmark $Q_{\beta^-}$ (`3H..210Bi`) | Conditional | **review for Selected** |
+
+**`computations/probes/fcc-gamow-teller-halflife-selection-probe.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 245 | `ft_00_superallowed` | ? | check by hand (label not parsed) |
+| 246 | `t_half_3h_mirror` | ? | check by hand (label not parsed) |
+| 247 | `t_half_137cs_1u` | ? | check by hand (label not parsed) |
+| 739 | Superallowed $0^+ \to 0^+$ comparative half-life $\mathcal{F}t$ | Conditional | **review for Selected** |
+| 740 | Triton $K_3$ mirror half-life $t_{1/2}({}^3\mathrm{H} \to {}^3\mathrm{He})$ | Conditional | **review for Selected** |
+| 741 | First-forbidden unique $t_{1/2}({}^{137}\mathrm{Cs} \to {}^{137}\mathrm{Ba}^*)$ | Conditional | **review for Selected** |
+
+**`computations/probes/level-3a-isobaric-symmetry-parabola.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/molecular-lvap-h2s-and-bloch-b3-probe.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 675 | $\theta(\mathrm{H_2S})$ (Kutzelnigg row-3 switch) [10] | Conditional | **review for Selected** |
+| 676 | $L_{\mathrm{vap}}(\mathrm{H_2O})$ (zero-fit Wedderburn $E_{\mathrm{OH}}$) [11] | Conditional | **review for Selected** |
+
+**`computations/probes/muon-type-b-discharge-verify.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/radial-star-qalpha-and-prolate-wkb.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `radial_star_self_consistent_qalpha_1051_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 847 | **`238U` + Fröman Prolate $\beta_2^{\mathrm{FCC}}=0.289$ + $S_{\mathrm{mid}}=25/54$** | Conditional | **review for Selected** |
+| 848 | **Heavy cohort ($N=6$) + Fröman Prolate $\Lambda_{\mathrm{FCC}}$ + Seniority** | Conditional | **review for Selected** |
+| 849 | **Heavy cohort ($N=6$) + Fröman Prolate $\Lambda_{\mathrm{FCC}}$ + BCS Kramers Preformation** | Conditional | **review for Selected** |
+| 850 | **Extended 24-decade cohort ($N=12$) + Fröman Prolate + BCS Kramers** | Conditional | **review for Selected** |
+| 870 | **3D Davies–Nix $1/r$ Coulomb + Droplet Skin + Myers–Swiatecki Prolate (self-consistent, $A \ge 6$ & heavy $A \ge 150$)* | Conditional | **review for Selected** |
+
+**`computations/probes/simplicial-hodge-binding-and-composite-qbeta.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `self_consistent_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/spin-orbit-magic-shell-and-yukawa-mirror-coulomb-probe.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 585 | Framing Thomas–Dirac spin–orbit magic closures ($E_{\mathrm{TD}} = 0.4537\;\mathrm{MeV}$, exact cumulative magic peaks ` | Conditional | **review for Selected** |
+
+**`computations/probes/tf-cg-half-twist-k2-ladder-unification.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `self_consistent_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/probes/type-b-higgs-pole-split-probe.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 193 | `m_mu_type_b` | ? | check by hand (label not parsed) |
+| 196 | `delta_m_np_strong_type_b` | ? | check by hand (label not parsed) |
+| 314 | `m_mu_type_b` | ? | check by hand (label not parsed) |
+| 317 | `delta_m_np_strong_type_b` | ? | check by hand (label not parsed) |
+
+**`computations/standard_model/ckm-full-3gen-jarlskog.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `candidate_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/coupled-qou-beyond-sm-predictive.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `sqrt_dm31_seesaw_arms_meV`, `w8a1_arm3_davies_nix_octupole_hexadecapole`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 823 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic Comparison Boundary Composite $Q_{\beta^-}$ ($E_h(q_0) = 27.2114\;\ | Conditional | **review for Selected** |
+| 873 | **Zero-Fit Hartree–Thomas–Fermi–Scott Neutral-Atomic $Q_\alpha$ Superadditivity & `6`-Emitter Fröman+BCS WKB ($B_e(Z-2)+ | Conditional | **review for Selected** |
+
+**`computations/standard_model/electroweak-unitarity-triangle.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/heavy-quark-unification-rg.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `bottom_charm_georgi_jarlskog_arms`, `charm_arms`, `top_sector_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/higgs-quartic-plancherel-rg.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `arm_a_uq_su2_plancherel_higgs_predictions`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/miyazawa-mu-twostage-mb-and-cat6-scales.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+Arms or branches the generator reads by name: `singlet_1s0_crossover_Elab_arms`, `singlet_a_s_arms`, `triplet_a_t_arms`.
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 415 | Bottom-quark mass $\overline{m}_b(\overline{m}_b)$ (two-stage Sweedler $M_{H_2}^{(k_H)}$ running) | Conditional | keep; name the unexplained constants |
+| 633 | Coupled 3-stage $M_{H_2}^{(k_H=2)} + M_{4C}^{(k_U=7)} + M_R^{(k_R=14)}$ $\sin^2\theta_W(M_Z)_{\overline{\mathrm{MS}}}$ | Conditional | keep; name the unexplained constants |
+| 749 | Nucleon magnetic-moment ratio $\mu_p/\mu_n$ (two-pion $G$-parity Miyazawa magnetic MEC) | Conditional | keep; name the unexplained constants |
+| 951 | Pion-Compton $NN$ scattering lengths $(a_t, a_s)$ & ${}^1S_0$ crossover $E_{\mathrm{lab}}$ ($\bar\lambda_\pi = \hbar c/m | Conditional | keep; name the unexplained constants |
+| 952 | Pion-Compton Goldberger–Treiman proton static polarizabilities $(\alpha_E^{(p)}, \beta_M^{(p)})$ ($4\pi f_\pi = m_p g_A$ | Conditional | keep; name the unexplained constants |
+| 973 | Pion-Compton hadron deconfinement crossover temperature $T_c$ at $(q_D, q_N)$ | Conditional | keep; name the unexplained constants |
+
+**`computations/standard_model/seesaw-pmns-weinberg-lock.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `Arm_S1_MR_k14_q0_framed_tau_Hecke4h2`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/sm-completeness-and-obstructions.witness.json`** — producer verdict: HAS-UNEXPLAINED-LITERALS
+
+The generator reads no arm by name (it reads top-level fields).
+
+| ACCURACY.md line | row | label now | proposed |
+|---|---|---|---|
+| 974 | Exhausted $\Lambda^{\mathrm{even}} K^5$ operator catalog $\mathcal{O}_{\mathrm{QOU}}$ vs `25`/`27`-term Physics Standard | Conditional | keep; name the unexplained constants |
+| 975 | 1-generation SMEFT Molien–Weyl Hilbert series ($d\le 6$), $(q-1)$-order filtration, & Row-36 $\ker\rho_{G_{\mathrm{SM}}} | Conditional | keep; name the unexplained constants |
+
+**`computations/standard_model/strong-coupling-upward-rg-audit.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+Arms or branches the generator reads by name: `arm_type_b_gluon_reflection_dressed`, `side_by_side_ir_anchor_arms`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/strong-cp-su3-audit.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/weinberg-dim5-rg-and-chiral-ckm-alpha.witness.json`** — producer verdict: EMPIRICAL-INPUT
+
+The generator reads no arm by name (it reads top-level fields).
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+**`computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json`** — producer verdict: SELECTED-INGREDIENT
+
+Arms or branches the generator reads by name: `route_b_qou_ir_aem`.
+
+No scorecard table row cites this producer's blocks by label; its values, if used, enter through another row or a footnote.
+
+
+## 7. Reviewers' full findings
 
 The five reviewer reports follow unedited, with their line-numbered findings tables.
 
