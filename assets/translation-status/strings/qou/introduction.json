@@ -5,11 +5,11 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "cf09c822d5e778fa",
-  "es": "b860537bb4a01440",
-  "fr": "a1ab43ce83836dd5",
-  "ru": "3a344f328c9b2cf2",
-  "zh": "3af5a3d6f917798a"
+  "ar": "1a23913c85ed39d5",
+  "es": "5788bbecbc0c3b4f",
+  "fr": "c3f6064bc8af2226",
+  "ru": "05a4af8df6f691d9",
+  "zh": "595f349340af18e5"
  },
  "strings": [
   {
@@ -16822,6 +16822,45 @@
    }
   },
   {
+   "msgid": "As a concrete instance, the fine-structure constant $\\alpha$ satisfies the conditional two-loop Bring–Schwinger fixed-point equation (<a0>EM coupling fixed point</a0>, <a1>two-loop Bloch–Schwinger fixed point</a1>). Writing $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ for the balanced quantum integer, $h := q - q^{-1}$ for the Hecke skein step, and $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ for the trilogarithm, the self-consistent coupling relation reads",
+   "hash": "5afae473a9905497",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "وكمثال ملموس، يحقّق ثابت البنية الدقيقة $\\alpha$ معادلةَ النقطة الثابتة المشروطة ثنائية الحلقات لبرينغ–شفينغر (<a0>النقطة الثابتة للاقتران الكهرومغناطيسي</a0>، <a1>النقطة الثابتة ثنائية الحلقات لبلوخ–شفينغر</a1>). وبكتابة $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ للعدد الصحيح الكمومي المتوازن، و $h := q - q^{-1}$ لخطوة التشابك لهيكه، و $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ للوغاريتم الثلاثي، تُقرأ علاقة الاقتران المتّسقة ذاتياً على النحو",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "Como ejemplo concreto, la constante de estructura fina $\\alpha$ satisface la ecuación condicional de punto fijo a dos bucles de Bring–Schwinger (<a0>punto fijo del acoplamiento electromagnético</a0>, <a1>punto fijo a dos bucles de Bloch–Schwinger</a1>). Escribiendo $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ para el entero cuántico equilibrado, $h := q - q^{-1}$ para el paso de madeja de Hecke y $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ para el trilogaritmo, la relación autoconsistente de acoplamiento se escribe",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "À titre d'exemple concret, la constante de structure fine $\\alpha$ vérifie l'équation conditionnelle de point fixe à deux boucles de Bring–Schwinger (<a0>point fixe du couplage électromagnétique</a0>, <a1>point fixe à deux boucles de Bloch–Schwinger</a1>). En notant $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ l'entier quantique équilibré, $h := q - q^{-1}$ le pas d'écheveau de Hecke et $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ le trilogarithme, la relation de couplage autocohérente s'écrit",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "В качестве конкретного примера постоянная тонкой структуры $\\alpha$ удовлетворяет условному двухпетлевому уравнению неподвижной точки Бринга—Швингера (<a0>неподвижная точка электромагнитной связи</a0>, <a1>двухпетлевая неподвижная точка Блоха—Швингера</a1>). Записывая $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ для сбалансированного квантового целого, $h := q - q^{-1}$ для скейн-шага Гекке и $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$ для трилогарифма, получаем самосогласованное соотношение связи",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "作为具体实例，精细结构常数 $\\alpha$ 满足有条件的双圈 Bring–Schwinger 不动点方程（<a0>电磁耦合不动点</a0>、<a1>双圈 Bloch–Schwinger 不动点</a1>）。记平衡量子整数为 $[n]_q := (q^n - q^{-n})/(q - q^{-1})$，Hecke 纠结步长为 $h := q - q^{-1}$，三对数函数为 $\\mathrm{Li}_3(z) := \\sum_{m \\ge 1} z^m/m^3$，则该自洽耦合关系写为",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
    "msgid": "Assumed or open",
    "hash": "16790ef5475bf627",
    "sources": [
@@ -16854,6 +16893,45 @@
     },
     "zh": {
      "text": "假定或仍未解决",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    }
+   }
+  },
+  {
+   "msgid": "At the proton-pinned local ambient patch parameter $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, using zero electromagnetic input, where $[2]_{q_0} \\approx 2.010897$ and $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), the four terms evaluate in sequence: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (with $[9]_{q_0} \\approx 10.363518$ and $[10]_{q_0} \\approx 11.894275$); the genus-$4$ Bring Gauss–Bonnet zero mode $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$ adds $+0.212206591$, bringing tree plus zero mode to $137.035415444$; the one-loop Habiro self-energy $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ adds $+0.000583683$, giving the one-loop Form-B fixed point $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ against CODATA 2022 \\cite{codata2022}); and the two-loop weight-three Bloch defect $+c_2\\alpha^2$ with $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ adds $+0.000000047$, giving the conditional two-loop Form-C fixed point $1/\\alpha \\approx 137.035999174$ against the CODATA 2022 measurement $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, within $1\\sigma$). Three algebraic ingredients in this equation are proved: the $[9]_q[10]_q$ Clebsch–Gordan parabolic index algebra, the zero-mode ratio $b_1/\\mathrm{Area} = 2/(3\\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, and the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still gate the full relation: the two-strand index selection $N = 9$ together with the leading factor $q$, the per-loop period share $\\mu_1 = 1/(8\\pi)$, the Dyson additive self-energy assembly, and the two-loop Bloch-defect coefficient $c_2$, alongside the integer $12$ in the proton pin fixing $q_0$.",
+   "hash": "f0cf006b6314905e",
+   "sources": [
+    "folio/quantum-observable-universe/introduction/chapter-overview.md"
+   ],
+   "locales": {
+    "ar": {
+     "text": "عند وسيط الرقعة المحيطة المحلّية المثبَّت بالبروتون $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$، من دون أيّ مدخل كهرومغناطيسي، حيث $[2]_{q_0} \\approx 2.010897$ و $h_0 := q_0 - q_0^{-1} \\approx 0.209060$)، تُقيَّم الحدود الأربعة على التوالي: تعطي الهولونوميا العارية ذات $9/10$ خيوط القيمةَ $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (مع $[9]_{q_0} \\approx 10.363518$ و $[10]_{q_0} \\approx 11.894275$)؛ ويضيف النمط الصفري لغاوس–بونيه على سطح برينغ ذي الجنس $4$ وهو $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$ المقدارَ $+0.212206591$، رافعاً مجموع الحدّ الشجري والنمط الصفري إلى $137.035415444$؛ وتضيف الطاقة الذاتية أحادية الحلقة لهابيرو $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ المقدارَ $+0.000583683$، معطيةً النقطة الثابتة أحادية الحلقة للصيغة Form-B وهي $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$، أي $-2.38\\sigma$ مقابل CODATA 2022 \\cite{codata2022})؛ كما يضيف عيب بلوخ ثنائي الحلقات ذو الوزن الثالث $+c_2\\alpha^2$ حيث $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ المقدارَ $+0.000000047$، معطياً النقطة الثابتة المشروطة ثنائية الحلقات للصيغة Form-C وهي $1/\\alpha \\approx 137.035999174$ مقابل قياس CODATA 2022 البالغ $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$، أي $-0.16\\sigma$، ضمن $1\\sigma$). وقد بُرهنت ثلاث مكوِّنات جبرية في هذه المعادلة: جبر المؤشِّرات المكافئية لكليبش–غوردان $[9]_q[10]_q$، ونسبة النمط الصفري $b_1/\\mathrm{Area} = 2/(3\\pi)$ من تبليط برينغ ذي الجنس $4$ وغاوس–بونيه، والسلميّ الفردي تحت التفاف البار لزوج الرؤوس $-h^2$. ولا تزال مقدّمات مشروطة مسمّاة تحكم العلاقة الكاملة: انتقاء المؤشِّر ثنائي الخيوط $N = 9$ مع العامل الرائد $q$، وحصّة الدور لكلّ حلقة $\\mu_1 = 1/(8\\pi)$، والتجميع الجمعي للطاقة الذاتية لدايسون، ومعامل عيب بلوخ ثنائي الحلقات $c_2$، إلى جانب العدد الصحيح $12$ في تثبيت البروتون الذي يحدّد $q_0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "es": {
+     "text": "En el parámetro del parche ambiental local fijado por el protón $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, sin ningún dato electromagnético de entrada, donde $[2]_{q_0} \\approx 2.010897$ y $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), los cuatro términos se evalúan sucesivamente: la holonomía desnuda de $9/10$ hebras da $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (con $[9]_{q_0} \\approx 10.363518$ y $[10]_{q_0} \\approx 11.894275$); el modo cero de Gauss–Bonnet en la superficie de Bring de género $4$, $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$, añade $+0.212206591$, llevando la suma del término árbol y el modo cero a $137.035415444$; la autoenergía de Habiro a un bucle $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ añade $+0.000583683$, dando el punto fijo de un bucle Form-B $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ frente a CODATA 2022 \\cite{codata2022}); y el defecto de Bloch de peso tres a dos bucles $+c_2\\alpha^2$ con $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ añade $+0.000000047$, dando el punto fijo condicional de dos bucles Form-C $1/\\alpha \\approx 137.035999174$ frente a la medida de CODATA 2022 $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, dentro de $1\\sigma$). Tres ingredientes algebraicos de esta ecuación están demostrados: el álgebra de índices parabólicos de Clebsch–Gordan $[9]_q[10]_q$, la razón del modo cero $b_1/\\mathrm{Area} = 2/(3\\pi)$ a partir del teselado de Bring de género $4$ y Gauss–Bonnet, y el escalar impar bajo la involución barra del par de vértices $-h^2$. Premisas condicionales explícitas aún condicionan la relación completa: la selección del índice de dos hebras $N = 9$ junto con el factor principal $q$, la cuota de período por bucle $\\mu_1 = 1/(8\\pi)$, el ensamblaje aditivo de autoenergía de Dyson y el coeficiente de defecto de Bloch a dos bucles $c_2$, junto con el entero $12$ en el anclaje del protón que fija $q_0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "fr": {
+     "text": "Au paramètre de la carte ambiante locale fixé par le proton $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, sans aucune donnée électromagnétique en entrée, où $[2]_{q_0} \\approx 2.010897$ et $h_0 := q_0 - q_0^{-1} \\approx 0.209060$), les quatre termes s'évaluent successivement : l'holonomie nue à $9/10$ brins donne $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (avec $[9]_{q_0} \\approx 10.363518$ et $[10]_{q_0} \\approx 11.894275$) ; le mode zéro de Gauss–Bonnet de la surface de Bring de genre $4$, $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$, ajoute $+0.212206591$, portant la somme de l'arbre et du mode zéro à $137.035415444$ ; la self-énergie de Habiro à une boucle $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ ajoute $+0.000583683$, donnant le point fixe à une boucle Form-B $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ par rapport à CODATA 2022 \\cite{codata2022}) ; et le défaut de Bloch de poids trois à deux boucles $+c_2\\alpha^2$ avec $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ ajoute $+0.000000047$, donnant le point fixe conditionnel à deux boucles Form-C $1/\\alpha \\approx 137.035999174$ face à la mesure CODATA 2022 de $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, à moins de $1\\sigma$). Trois ingrédients algébriques de cette équation sont démontrés : l'algèbre d'indice parabolique de Clebsch–Gordan $[9]_q[10]_q$, le rapport du mode zéro $b_1/\\mathrm{Area} = 2/(3\\pi)$ issu du pavage de Bring de genre $4$ et de Gauss–Bonnet, ainsi que le scalaire impair sous l'involution barre de la paire de sommets $-h^2$. Des prémisses conditionnelles nommées régissent encore la relation complète : la sélection de l'indice à deux brins $N = 9$ accompagnée du facteur dominant $q$, la part de période par boucle $\\mu_1 = 1/(8\\pi)$, l'assemblage additif de self-énergie de Dyson et le coefficient de défaut de Bloch à deux boucles $c_2$, aux côtés de l'entier $12$ dans l'ancrage du proton fixant $q_0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "ru": {
+     "text": "При закреплённом по протону локальном фоновом параметре $q_0 \\approx 1.109978582751$ ($\\mathrm{Cal}_q$, без каких-либо электромагнитных входных данных, где $[2]_{q_0} \\approx 2.010897$ и $h_0 := q_0 - q_0^{-1} \\approx 0.209060$) четыре слагаемых последовательно принимают значения: затравочная $9/10$-нитевая голономия даёт $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$ (при $[9]_{q_0} \\approx 10.363518$ и $[10]_{q_0} \\approx 11.894275$); нулевая мода Гаусса—Бонне на поверхности Бринга рода $4$, равная $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$, добавляет $+0.212206591$, доводя сумму древесного члена и нулевой моды до $137.035415444$; однопетлевая собственная энергия Хабиро $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ добавляет $+0.000583683$, давая однопетлевую неподвижную точку Form-B $1/\\alpha \\approx 137.035999127$ ($-0.37\\;\\mathrm{ppb}$, $-2.38\\sigma$ относительно CODATA 2022 \\cite{codata2022}); а двухпетлевой блоховский дефект веса три $+c_2\\alpha^2$ с $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$ добавляет $+0.000000047$, давая условную двухпетлевую неподвижную точку Form-C $1/\\alpha \\approx 137.035999174$ против измерения CODATA 2022, равного $137.035999177(21)$ ($-0.024\\;\\mathrm{ppb}$, $-0.16\\sigma$, в пределах $1\\sigma$). Три алгебраических компонента этого уравнения доказаны: параболическая индексная алгебра Клебша—Гордана для $[9]_q[10]_q$, отношение нулевой моды $b_1/\\mathrm{Area} = 2/(3\\pi)$ из замощения поверхности Бринга рода $4$ и формулы Гаусса—Бонне, а также бар-нечётный скаляр пары вершин $-h^2$. Полное соотношение по-прежнему обусловлено явно названными условными посылками: выбором двухнитевого индекса $N = 9$ вместе с ведущим множителем $q$, долей периода на петлю $\\mu_1 = 1/(8\\pi)$, аддитивной сборкой собственной энергии Дайсона и двухпетлевым коэффициентом блоховского дефекта $c_2$, наряду с целым числом $12$ в протонной привязке, фиксирующей $q_0$.",
+     "status": "unattributed",
+     "fuzzy": false,
+     "candidates": []
+    },
+    "zh": {
+     "text": "在由质子锚定的局域环境片参数 $q_0 \\approx 1.109978582751$（$\\mathrm{Cal}_q$，不使用任何电磁输入，其中 $[2]_{q_0} \\approx 2.010897$ 且 $h_0 := q_0 - q_0^{-1} \\approx 0.209060$）处，四项依次求值如下：裸 $9/10$ 股和乐给出 $q_0[9]_{q_0}[10]_{q_0} \\approx 136.823208854$（其中 $[9]_{q_0} \\approx 10.363518$，$[10]_{q_0} \\approx 11.894275$）；亏格为 $4$ 的 Bring 曲面 Gauss–Bonnet 零模 $b_1/\\mathrm{Area} = 2g/(4\\pi(g - 1)) = 2/(3\\pi)$ 贡献 $+0.212206591$，使树图项与零模之和达到 $137.035415444$；单圈 Habiro 自能 $+\\alpha([2]_{q_0}/(8\\pi))(1 - h_0^2\\alpha)$ 贡献 $+0.000583683$，给出单圈 Form-B 不动点 $1/\\alpha \\approx 137.035999127$（相对于 CODATA 2022 \\cite{codata2022} 为 $-0.37\\;\\mathrm{ppb}$、$-2.38\\sigma$）；而权重为三的双圈 Bloch 亏损项 $+c_2\\alpha^2$（其中 $c_2 := [2]_{q_0}(\\zeta(3) - \\mathrm{Li}_3(q_0^{-2}))/(64\\pi^2)$）贡献 $+0.000000047$，给出有条件的双圈 Form-C 不动点 $1/\\alpha \\approx 137.035999174$，对比 CODATA 2022 实验测量值 $137.035999177(21)$（$-0.024\\;\\mathrm{ppb}$、$-0.16\\sigma$，位于 $1\\sigma$ 以内）。该方程中有三项代数要素已经证明：$[9]_q[10]_q$ 的 Clebsch–Gordan 抛物指数代数、由亏格为 $4$ 的 Bring 镶嵌与 Gauss–Bonnet 定理导出的零模比值 $b_1/\\mathrm{Area} = 2/(3\\pi)$，以及对合奇顶点对标量 $-h^2$。完整关系仍受若干具名有条件前提所约束：双股指数选取 $N = 9$ 连同领头因子 $q$、每圈周期份额 $\\mu_1 = 1/(8\\pi)$、Dyson 可加自能组装以及双圈 Bloch 亏损系数 $c_2$，外加固定 $q_0$ 的质子锚定关系中的整数 $12$。",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

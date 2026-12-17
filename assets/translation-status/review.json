@@ -986,24 +986,24 @@
      "cells": {
       "ar": {
        "state": "machine",
-       "entries": 990,
-       "translated": 990,
+       "entries": 992,
+       "translated": 992,
        "fuzzy": 0,
-       "hash": "cf09c822d5e778fa"
+       "hash": "1a23913c85ed39d5"
       },
       "es": {
        "state": "machine",
-       "entries": 990,
-       "translated": 990,
+       "entries": 992,
+       "translated": 992,
        "fuzzy": 0,
-       "hash": "b860537bb4a01440"
+       "hash": "5788bbecbc0c3b4f"
       },
       "fr": {
        "state": "machine",
-       "entries": 990,
-       "translated": 990,
+       "entries": 992,
+       "translated": 992,
        "fuzzy": 0,
-       "hash": "a1ab43ce83836dd5"
+       "hash": "c3f6064bc8af2226"
       },
       "qa": {
        "state": "none",
@@ -1013,17 +1013,17 @@
       },
       "ru": {
        "state": "machine",
-       "entries": 990,
-       "translated": 990,
+       "entries": 992,
+       "translated": 992,
        "fuzzy": 0,
-       "hash": "3a344f328c9b2cf2"
+       "hash": "05a4af8df6f691d9"
       },
       "zh": {
        "state": "machine",
-       "entries": 990,
-       "translated": 990,
+       "entries": 992,
+       "translated": 992,
        "fuzzy": 0,
-       "hash": "3af5a3d6f917798a"
+       "hash": "595f349340af18e5"
       }
      },
      "strings": "qou/introduction.json"

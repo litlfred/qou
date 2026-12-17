@@ -27709,18 +27709,18 @@
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.jsonld",
-          "bytes": 412,
-          "size": "412 B"
+          "bytes": 640,
+          "size": "640 B"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.md",
-          "bytes": 9520,
-          "size": "9.3 KB"
+          "bytes": 12025,
+          "size": "11.7 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/chapter-overview.ts",
-          "bytes": 110,
-          "size": "110 B"
+          "bytes": 241,
+          "size": "241 B"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-classification.jsonld",
@@ -61063,6 +61063,11 @@
           "size": "39.6 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmHaarModularSunsetBlochDefect.lean",
+          "bytes": 18885,
+          "size": "18.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmParabolicCosetDim.lean",
           "bytes": 29678,
           "size": "29.0 KB"
@@ -61071,6 +61076,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmSpechtHookExclusion90.lean",
           "bytes": 27064,
           "size": "26.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmTreeCurlS5PeriodAndDysonResummation.lean",
+          "bytes": 61745,
+          "size": "60.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmTreeNotSpecht.lean",
@@ -61906,6 +61916,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutronInnerCharges.lean",
           "bytes": 3550,
           "size": "3.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/NeutronProtonTraceToMassSignLockN5N26.lean",
+          "bytes": 35134,
+          "size": "34.3 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/NilssonScalingBringBlochAndBorromeanStability.lean",
@@ -67671,6 +67686,21 @@
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmFormCConditionalContent/HabiroNormPos.lean",
           "bytes": 1341,
           "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmFormCUnconditionalJetAndSunset.lean",
+          "bytes": 3510,
+          "size": "3.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmFormCUnconditionalJetAndSunset/DeltaB3JetCutUnconditional.lean",
+          "bytes": 2591,
+          "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmFormCUnconditionalJetAndSunset/DeltaB3ZetaSubHaarPolylogTsum.lean",
+          "bytes": 3275,
+          "size": "3.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmTwoLoopBlochSchwinger.lean",
