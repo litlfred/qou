@@ -61493,7 +61493,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-13T13:09:34Z",
-      "updatedAt": "2026-12-14T23:39:31Z",
+      "updatedAt": "2026-12-17T06:40:41Z",
       "preview": "Tracks conj:fibre-preserves-fpdim (added 2026-12-13, thread Close fundamental named choices, PR 14108). Principle: rank tau(V) = FPdim V, Kesten form n^{2k} <= C(k+1)^e dim Hom(1,V^{2k}). Proved: equivalent to n=2 given Catalan counts (FibreCoamenability.lean). Open: (a) derive the principle from the QU axioms or show it independent; (b) formalise dim Hom(1,V^{2k}) = Cat_k for TL in Lean; (c) the ",
       "file": "beans/defs/qou-jenr--n46-kestenfpdim-principle-does-the-fibre-functor-p.md",
       "page": "qou-jenr/"
@@ -89886,7 +89886,7 @@
       "blocking": [],
       "blockedBy": [],
       "createdAt": "2026-12-15T17:35:00Z",
-      "updatedAt": "2026-12-17T06:13:22Z",
+      "updatedAt": "2026-12-17T07:40:45Z",
       "preview": "Swarm handover work item under `qou-swrm` (`Milestone: Swarm management`), launched on owner directive 2026-12-15 17:25Z (*\"restart swarm (update your KG skills). there is anotehr swarm manager running and that one has merge manager too. only mark PRs as ready for merge. review all new results come in. update siblings apporaches. drain milestone backlog away from current swarm mamanger\"*; *\"also c",
       "file": "beans/defs/qou-swm2--swarm-disjoint-strangler-companion-and-deformed-sh.md",
       "page": "qou-swm2/"

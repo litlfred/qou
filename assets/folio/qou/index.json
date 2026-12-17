@@ -10729,8 +10729,8 @@
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/braids-and-knots.ts",
-          "bytes": 15597,
-          "size": "15.2 KB"
+          "bytes": 15764,
+          "size": "15.4 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/bring-frobenius-traces-proof.jsonld",
@@ -12726,6 +12726,51 @@
           "path": "quantum-observable-universe/braids-and-knots/markov-trace-inductive-limit.ts",
           "bytes": 2658,
           "size": "2.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-comparison.jsonld",
+          "bytes": 1173,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-comparison.md",
+          "bytes": 1566,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-comparison.ts",
+          "bytes": 949,
+          "size": "949 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-proof.jsonld",
+          "bytes": 983,
+          "size": "983 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-proof.md",
+          "bytes": 1592,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular-proof.ts",
+          "bytes": 848,
+          "size": "848 B"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.jsonld",
+          "bytes": 1617,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.md",
+          "bytes": 3061,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/braids-and-knots/maximal-torus-kms-csco-and-sl3-modular.ts",
+          "bytes": 2369,
+          "size": "2.3 KB"
         },
         {
           "path": "quantum-observable-universe/braids-and-knots/meridian-exceptional-divisor-note.jsonld",
@@ -14958,6 +15003,51 @@
           "size": "1.8 KB"
         },
         {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-comparison.jsonld",
+          "bytes": 1147,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-comparison.md",
+          "bytes": 1840,
+          "size": "1.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-comparison.ts",
+          "bytes": 995,
+          "size": "995 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-proof.jsonld",
+          "bytes": 970,
+          "size": "970 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-proof.md",
+          "bytes": 1786,
+          "size": "1.7 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole-proof.ts",
+          "bytes": 897,
+          "size": "897 B"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.jsonld",
+          "bytes": 1421,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.md",
+          "bytes": 2835,
+          "size": "2.8 KB"
+        },
+        {
+          "path": "quantum-observable-universe/brings-surface/bring-s5-isotropy-and-lattice-greens-pole.ts",
+          "bytes": 2316,
+          "size": "2.3 KB"
+        },
+        {
           "path": "quantum-observable-universe/brings-surface/bring-spectral-sunset-selection-proof.jsonld",
           "bytes": 632,
           "size": "632 B"
@@ -15489,8 +15579,8 @@
         },
         {
           "path": "quantum-observable-universe/brings-surface/brings-surface.ts",
-          "bytes": 16721,
-          "size": "16.3 KB"
+          "bytes": 16897,
+          "size": "16.5 KB"
         },
         {
           "path": "quantum-observable-universe/brings-surface/c-from-color-flavor-swap.jsonld",
@@ -27744,13 +27834,13 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.md",
-          "bytes": 64060,
-          "size": "62.6 KB"
+          "bytes": 65866,
+          "size": "64.3 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-named-choices.ts",
-          "bytes": 23047,
-          "size": "22.5 KB"
+          "bytes": 24192,
+          "size": "23.6 KB"
         },
         {
           "path": "quantum-observable-universe/introduction/intro-observation-as-cut.jsonld",
@@ -30734,8 +30824,8 @@
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knots-particles-confinement.ts",
-          "bytes": 18137,
-          "size": "17.7 KB"
+          "bytes": 18346,
+          "size": "17.9 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/knotted-particles-history.jsonld",
@@ -30831,6 +30921,51 @@
           "path": "quantum-observable-universe/knots-particles-confinement/lepton-meson-torus-knot-dictionary.ts",
           "bytes": 6135,
           "size": "6.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison.jsonld",
+          "bytes": 1214,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison.md",
+          "bytes": 1592,
+          "size": "1.6 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison.ts",
+          "bytes": 1032,
+          "size": "1.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.jsonld",
+          "bytes": 1022,
+          "size": "1022 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.md",
+          "bytes": 1507,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof.ts",
+          "bytes": 939,
+          "size": "939 B"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.jsonld",
+          "bytes": 1526,
+          "size": "1.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.md",
+          "bytes": 3117,
+          "size": "3.0 KB"
+        },
+        {
+          "path": "quantum-observable-universe/knots-particles-confinement/lepton-seifert-cutoff-and-boson-bar-plancherel-order.ts",
+          "bytes": 2481,
+          "size": "2.4 KB"
         },
         {
           "path": "quantum-observable-universe/knots-particles-confinement/lepton.jsonld",
@@ -41944,8 +42079,8 @@
         },
         {
           "path": "quantum-observable-universe/lean/QOU.lean",
-          "bytes": 206505,
-          "size": "201.7 KB"
+          "bytes": 206925,
+          "size": "202.1 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/AppendixSurreals.lean",
@@ -43266,6 +43401,11 @@
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MassGapObstruction.lean",
           "bytes": 5491,
           "size": "5.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MaximalTorusWeightCompletenessAndSl3ModularN46.lean",
+          "bytes": 86463,
+          "size": "84.4 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/BraidsAndKnots/MesonFusionIndexSelection.lean",
@@ -57468,6 +57608,11 @@
           "size": "1.8 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/FccAlphaClusterSimplicialAndDimensionlessRatiosN44N47F4.lean",
+          "bytes": 30155,
+          "size": "29.4 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/FccDiscretePoissonCoulomb.lean",
           "bytes": 5318,
           "size": "5.2 KB"
@@ -60931,6 +61076,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BondWordFermiChannel.lean",
           "bytes": 2574,
           "size": "2.5 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BosonLadderWeinbergBarGradingAndPlancherelN12.lean",
+          "bytes": 59029,
+          "size": "57.6 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BraidChiralityBlindToHyperchargeSign.lean",
@@ -112458,6 +112608,51 @@
           "size": "2.0 KB"
         },
         {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison.jsonld",
+          "bytes": 1264,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison.md",
+          "bytes": 3287,
+          "size": "3.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison.ts",
+          "bytes": 1013,
+          "size": "1013 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.jsonld",
+          "bytes": 993,
+          "size": "993 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.md",
+          "bytes": 1163,
+          "size": "1.1 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.ts",
+          "bytes": 1014,
+          "size": "1014 B"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.jsonld",
+          "bytes": 1398,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.md",
+          "bytes": 2310,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/nuclear-interactions/fcc-simplicial-dihedral-closure-and-geometric-ratios.ts",
+          "bytes": 2116,
+          "size": "2.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/nuclear-interactions/few-body-tensor-hall-post-comparison.jsonld",
           "bytes": 1511,
           "size": "1.5 KB"
@@ -114459,8 +114654,8 @@
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts",
-          "bytes": 23192,
-          "size": "22.6 KB"
+          "bytes": 23401,
+          "size": "22.9 KB"
         },
         {
           "path": "quantum-observable-universe/nuclear-interactions/nuclear-operator-regimes-interpretation.jsonld",
@@ -129513,6 +129708,51 @@
           "size": "205 B"
         },
         {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.jsonld",
+          "bytes": 1182,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.md",
+          "bytes": 1277,
+          "size": "1.2 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-comparison.ts",
+          "bytes": 946,
+          "size": "946 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-proof.jsonld",
+          "bytes": 936,
+          "size": "936 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-proof.md",
+          "bytes": 1370,
+          "size": "1.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers-proof.ts",
+          "bytes": 789,
+          "size": "789 B"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.jsonld",
+          "bytes": 1400,
+          "size": "1.4 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.md",
+          "bytes": 2304,
+          "size": "2.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/quantum-observable-universes/braiding-naturality-simplicity-and-euler-divided-powers.ts",
+          "bytes": 2003,
+          "size": "2.0 KB"
+        },
+        {
           "path": "quantum-observable-universe/quantum-observable-universes/braiding-unit-circle-convention.jsonld",
           "bytes": 836,
           "size": "836 B"
@@ -131709,18 +131949,18 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.jsonld",
-          "bytes": 970,
-          "size": "970 B"
+          "bytes": 1045,
+          "size": "1.0 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.md",
-          "bytes": 2011,
-          "size": "2.0 KB"
+          "bytes": 7542,
+          "size": "7.4 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-polynomial-growth.ts",
-          "bytes": 2990,
-          "size": "2.9 KB"
+          "bytes": 4407,
+          "size": "4.3 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/fibre-rank-naturality.jsonld",
@@ -134944,8 +135184,8 @@
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts",
-          "bytes": 30685,
-          "size": "30.0 KB"
+          "bytes": 30903,
+          "size": "30.2 KB"
         },
         {
           "path": "quantum-observable-universe/quantum-observable-universes/quantum-planck-constant.jsonld",
