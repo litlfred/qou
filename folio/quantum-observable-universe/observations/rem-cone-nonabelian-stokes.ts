@@ -7,7 +7,7 @@ export default remark({
   uses: ["rem:hbar-square-cone-jackson"],
   cites: ["yekutieli2015"],
   lean: { ref: "qou:QOU.MassTheory.NonAbelianLatticeStokes.nonabelian_lattice_stokes" },
-  tags: ["cal-2", "muon", "non-abelian-stokes", "lattice-gauge", "holonomy"],
+  tags: ["cal-q", "muon", "non-abelian-stokes", "lattice-gauge", "holonomy"],
   authorNotes: [
     {
       kind: "status",

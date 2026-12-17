@@ -44,7 +44,7 @@ All $\beta$-stable nuclei satisfy $|\Delta/M| < 0.04\%$. For $Z = N$ odd-odd nuc
 
 The denominator in Table 5 is the **atomic mass**, which is not a quantity
 this framework predicts: absolute mass is $m_e$ times a dimensionless ratio,
-and $m_e$ fixes the MeV scale by fiat as CAL-1, so a MeV figure carries no
+and $m_e$ fixes the MeV scale by fiat as $\mathrm{Cal}_e$, so a MeV figure carries no
 content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.

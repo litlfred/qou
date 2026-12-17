@@ -146,7 +146,7 @@ readout is the pure phase $e^{i\,\mathrm{CS}(u(q_0))}$; and *if* $S$ flips
 sign between the anchors, that forces an aether point $q^{*}$
 where $\mathrm{Im}\,\mathfrak{V}(u(q^{*})) = 0$ — the deformed complex
 volume purely real. This last is **conditional on a sign flip the data
-does not establish**: each anchor value carries a CAL-3 propagated
+does not establish**: each anchor value carries a $\mathrm{Cal}_\pi$ propagated
 uncertainty of $\pm 1.26$ ($130\times$ / $32\times$ the value); only the swing
 $S(\text{muon}) - S(\text{proton})$ is resolved (the cross-anchor $c_3$
 difference, with $\mathrm{Vol}(4_1)$ cancelled). So it is a conditional

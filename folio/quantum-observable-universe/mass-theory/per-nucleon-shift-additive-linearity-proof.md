@@ -10,7 +10,7 @@ $$
 
 **Orders add.** An additive valuation satisfies $v(xy) = v(x) + v(y)$, so $v(\mathrm{tr}_M W) = \sum_k v(z + d_k) + Z\,v(P_p) + N\,v(P_n)$ (Lean `v_tr_atomWord`). In the ordering with all protons first there are $Z - 1$ proton–proton bonds, one proton–neutron bond and $N - 1$ neutron–neutron bonds; collecting terms gives the displayed affine formula (Lean `v_tr_atomWord_canonical`), and adding one nucleon changes the order by $v(P_p) + v(z)$ or $v(P_n) + v(z - h)$ independently of the rest (Lean `v_tr_atomWord_canonical_succ_left`, `_succ_right`). This is why no argument about a leading term is needed: there is no sum whose leading parts could cancel.
 
-**The five orders in convention D.** Take $v = \mathrm{ord}_{q=0}$ on $\mathbb{Q}(q)$. Each factor is a power of $q$ times a quotient of polynomials with non-zero constant terms, and the power is its order:
+**The five orders at $z = q^3/(q^2+1)$.** Take $v = \mathrm{ord}_{q=0}$ on $\mathbb{Q}(q)$. Each factor is a power of $q$ times a quotient of polynomials with non-zero constant terms, and the power is its order:
 
 - $P_p = (q^4+1)(q^{18} - \dots + 3q^2 - 1)\,/\,4q^9(q^2+1)^2$ and $P_n = (q^4+1)(q^{14} - \dots + 3q^2 - 1)\,/\,4q^9$ (Lean `protonPoly_conventionD`, `neutronPoly_conventionD`): order $-9$ each;
 - $z = q^3/(q^2+1)$: order $3$;

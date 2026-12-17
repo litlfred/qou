@@ -9,14 +9,14 @@ $$
    \approx  0.7823 \text{MeV}.
 $$
 
-The framework records two candidate backup forms of $\mathfrak{E}_0$ built from CAL-1 ($m_e$) and CAL-2 ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from CAL-1/2/3 alone without choosing the electron weight $e_E(q)$.
+The framework records two candidate backup forms of $\mathfrak{E}_0$ built from $\mathrm{Cal}_e$ ($m_e$) and $\mathrm{Cal}_q$ ($q_0$) with no fourth empirical input: an order-zero ($N = 0$) form and a tower-summed form differing by the factor $1/(1 - \hbar_q^2) = q_0^2/(2q_0 - 1) \approx 1.0099$. Under Convention U-1 ([energy scale $E_0$ and the Planck time](#rem:energy-scale-planck)), the primary unit is the electron Hopf-link rewrite-share unit $m_e / f(q_0)$ with $f(q) = q^2(q^2 - 1)/(q^4 + 1) = q(q - 1)\,u(q)$, and $\mathfrak{E}_0^{(N=0)}$ is its $u \to 1$ backup; neither form is derived from $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ alone without choosing the electron weight $e_E(q)$.
 
 **Candidate backup forms (typed crossings)**
 
 From the witness: $\Delta(\mathrm{net}) = -0.188291$.
 
 **Candidate backup energy scale — order-zero ($N = 0$) form, $\mathfrak{E}_0^{(N=0)}$.**
-The order-zero backup to the Convention U-1 class unit $m_e / f(q_0)$ combines $m_e$ (CAL-1) and $q_0$ (CAL-2) with no fourth calibration:
+The order-zero backup to the Convention U-1 class unit $m_e / f(q_0)$ combines $m_e$ ($\mathrm{Cal}_e$) and $q_0$ ($\mathrm{Cal}_q$) with no fourth calibration:
 
 $$
   \mathfrak{E}_0^{(N=0)}

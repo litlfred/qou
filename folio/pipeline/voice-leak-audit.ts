@@ -44,12 +44,15 @@
  *       replaces the earlier scoping, in which L4a failed only in Chapter 1
  *       and L4b only in Chapters 1-2, and were advisory elsewhere.
  *
- *   leak-convention-c (L5)   excised internal Markov-trace label "Convention C"
- *       / "convention C" / "C-convention" or parameter symbol `z_C` / `$z_C$`
- *       in external-reader monograph prose (owner ruling 2026-11-24, bean
- *       `qou-xu3c`). Lowercase `$z_c$` (complex branch point / crossing
- *       modulus) is NOT matched. `authors-note` (`FENCED_CHAPTERS`) and
- *       `CODE_BY_DESIGN` chapters are exempt.
+ *   leak-convention-c (L5)   excised internal project/repo jargon in
+ *       external-reader monograph prose (owner rulings 2026-11-24 `qou-xu3c`
+ *       and 2026-12-17 Directive #79): "Convention A..D" / "Convention-D",
+ *       `z_A..D` / `\tau_A..D` (preserving lowercase `$z_c$`), `CAL-1..4`
+ *       (replaced by `$(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$`),
+ *       prefix `\triangleright_X` / `\triangleleft_X` (replaced by
+ *       `\mathrm{act}_X`), `"whiskering"` prose, `scope (a)/(b)`,
+ *       `Stage T0..T5`, and `anti-fit` / `anti-laundering`. `authors-note`
+ *       (`FENCED_CHAPTERS`) and `CODE_BY_DESIGN` chapters are exempt.
  *
  * High-recall / agent-confirmed: a hit is a candidate. Fenced code is
  * skipped everywhere; inline math is removed for L1-L3 (L4a and L5 read math).
@@ -190,18 +193,55 @@ const Q_TOKEN_RES: { sub: string; re: RegExp }[] = [
 ];
 
 // ── L5 ──────────────────────────────────────────────────────────────
-// Owner ruling 2026-11-24 (`qou-xu3c`): "Convention C" / "convention C" and
-// `z_C` were internal project-history labels and must never appear in
-// external-reader monograph prose. Case-sensitive `C` preserves lowercase
-// `$z_c$` (complex branch point / crossing modulus).
+// Owner rulings 2026-11-24 (`qou-xu3c`) and 2026-12-17 (Directive #79):
+// internal project-history labels ("Convention A..D" / "Convention-D",
+// `z_A..D`, `\tau_A..D`, `CAL-1..4`, `scope (a)/(b)`, `Stage T0..T4`,
+// `anti-fit` / `anti-laundering`), prefix `\triangleright_X` / `\triangleleft_X`
+// (renamed `\mathrm{act}_X`), and `"whiskering"` prose must never appear in
+// external-reader monograph text. Case-sensitive uppercase `A-D` preserves
+// lowercase `$z_c$` (complex branch point / crossing modulus), and binary
+// infix `h \triangleright a`, `a \triangleleft b`, `I \triangleleft R`
+// (without subscript `_`) remain permitted.
 const L5_RES: { sub: string; re: RegExp }[] = [
   {
     sub: "convention-c",
-    re: /\b[Cc]onvention[-\s]+\$?C\$?(?![A-Za-z0-9])|(?<![A-Za-z0-9\\])\$?C\$?-convention\b/,
+    re: /\b[Cc]onventions?[-\s]+\$?C\$?(?![A-Za-z0-9_])|(?<![A-Za-z0-9_\\])\$?C\$?-conventions?\b/,
   },
   {
     sub: "z-c",
-    re: /(?<![A-Za-z\\])z_(?:\{C\}|C(?![A-Za-z0-9])|\{?\\(?:mathrm|text)\{C\}\}?)/,
+    re: /(?<![A-Za-z\\])z_(?:\{C\}|C(?![A-Za-z0-9_])|\{?\\(?:mathrm|text)\{C\}\}?)/,
+  },
+  {
+    sub: "convention-label",
+    re: /\b[Cc]onventions?[-\s]+\$?[ABD]\$?(?![A-Za-z0-9_])|(?<![A-Za-z0-9_\\])\$?[ABD]\$?-conventions?\b/,
+  },
+  {
+    sub: "z-convention",
+    re: /(?<![A-Za-z\\])(?:z_(?:\{[ABD]\}|[ABD](?![A-Za-z0-9_])|\{?\\(?:mathrm|text)\{[AD]\}\}?)|\\tau_(?:\{[ABCD]\}|[ABCD](?![A-Za-z0-9_])|\{?\\(?:mathrm|text)\{[ABCD]\}\}?))/,
+  },
+  {
+    sub: "cal-tag",
+    re: /\b[Cc][Aa][Ll](?:-|—|–|\\text\{-\}|\s+)[1234]\b|\b(?:[1-4]|no-fourth)-[Cc][Aa][Ll]\b/,
+  },
+  {
+    sub: "prefix-triangle",
+    re: /\\triangle(?:right|left)_/,
+  },
+  {
+    sub: "whisker-prose",
+    re: /\b[Ww]hisker(?:ing|ed|s)?\b/,
+  },
+  {
+    sub: "scope-ab",
+    re: /\b[Ss]cope[-\s]*\([ab]\)|(?:,\s*|\()[Ss]cope\s+[ab]\b/,
+  },
+  {
+    sub: "stage-tag",
+    re: /\b[Ss]tage[-\s]*(?:\$?T_?\{?[0-5]\}?\$?|`T_?[0-5]`)(?![A-Za-z0-9_])/,
+  },
+  {
+    sub: "anti-fit",
+    re: /\b[Aa]nti-(?:fit|fitting|laundering)\b/,
   },
 ];
 

@@ -118,7 +118,7 @@ export default chapter({
           ],
         }),
         section({
-          title: "Algebraic primality and Convention-D bar parity",
+          title: "Algebraic primality and two-row Markov bar parity",
           label: "sec:algebraic-primality-qbeta-parity",
           blocks: [
             "algebraic-primality-qbeta-parity-intro",

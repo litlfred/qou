@@ -109,7 +109,7 @@ algebraic identities that require no analytic completion.
 
 Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 \cite{codata2022} mass ratios and
 nuclear bond counts are compared with AME2020 \cite{ame2020} binding energies, with no
-fitted parameters beyond CAL-1/2/3 ([calibration inputs](#rem:calibration-inputs)) and the
+fitted parameters beyond $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ ([calibration inputs](#rem:calibration-inputs)) and the
 fitted offset $12$ in the proton pin below, which is labelled as fitted until it is derived.
 Solving $2\bigl(\mathrm{Vol}(4_1)/\hbar_q^{2}\bigr)F_{\mathrm{Bor}}(q) - 12 = m_p/m_e$
 with $\mathrm{Vol}(4_1) \approx 2.0298832128$ ([connector monodromy](#rem:vol41-from-connector))

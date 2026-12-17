@@ -9,7 +9,7 @@ export default proposition({
     "rem:hbar-square-cone-jackson",
     "rem:vol41-from-connector",
   ],
-  tags: ["muon", "cal-2", "bloch-group", "pre-archimedean", "ring-first", "punctured-torus-bundle"],
+  tags: ["muon", "cal-q", "bloch-group", "pre-archimedean", "ring-first", "punctured-torus-bundle"],
   proofs: ["prf:muon-cone-bloch-mass"],
   authorNotes: [
     {
