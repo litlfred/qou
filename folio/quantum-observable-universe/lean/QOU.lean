@@ -1387,6 +1387,7 @@ import QOU.EightfoldWay.BringFlavourCartanAndFoldedYukawaShell
 import QOU.EightfoldWay.BringKleinDegenerationYJunctionAndL6a4Sym2
 import QOU.EightfoldWay.BringThreeGenAndPmnsOverlapBridge
 import QOU.EightfoldWay.CasimirBetaZeroAndFanoColourBridge
+import QOU.EightfoldWay.ChiralQuarkB3SlotNoncommutativityAndJarlskogCp
 import QOU.EightfoldWay.ChiralitySignIsHyperchargeSign
 import QOU.EightfoldWay.CircleBundleBettiObstruction
 import QOU.EightfoldWay.ColourSingletSelectionRule
@@ -1411,6 +1412,7 @@ import QOU.EightfoldWay.FlavourFundamentalMultiplets
 import QOU.EightfoldWay.FlavourRankThreeVirtualReebAndBarGradeCartan
 import QOU.EightfoldWay.GaloisOrbitTransport
 import QOU.EightfoldWay.GammaGammaQuarkHookAndColemanGlashow
+import QOU.EightfoldWay.GarsideAmphichiralityAndTreeLevelStrongCpVanishing
 import QOU.EightfoldWay.GaugeAnsatzNesting
 import QOU.EightfoldWay.GaugeHeckeGroupoidRgScaleAndBringTritangents
 import QOU.EightfoldWay.GaugeTruncationNoFreeParamAndExcitationGsWords
@@ -1478,6 +1480,7 @@ import QOU.EightfoldWay.SymSquareHolonomyIsRealType
 import QOU.EightfoldWay.SymmetricChannelDimension
 import QOU.EightfoldWay.T29ColourTubeThreeGenFilterDisagreementAndQBringOffset
 import QOU.EightfoldWay.TauHeckeChainHiggsT28LevelAndPhaseInvariance
+import QOU.EightfoldWay.ThreeGenerationBringGenusAndAdamsCablingPrimitivity
 import QOU.EightfoldWay.TorusGenusIndexReading
 import QOU.EightfoldWay.TraceSplitting
 import QOU.EightfoldWay.USpinColemanGlashowLambdaSigma
@@ -1485,6 +1488,7 @@ import QOU.EightfoldWay.WebTrialityFlux
 import QOU.EightfoldWay.WeylInvarianceQDeformation
 import QOU.EightfoldWay.WilsonAreaLawMultiLevelRatioAndTauGrading
 import QOU.EightfoldWay.WritheIndependenceGluonObjectiveAndFreezeOutDichotomy
+import QOU.EightfoldWay.YukawaResolventFormFactorHierarchyAndA3CoulombShape
 import QOU.EightfoldWay.beta4_hook
 import QOU.FluidDynamics.AetherFusionCited
 import QOU.FluidDynamics.AetherFusionSl3
