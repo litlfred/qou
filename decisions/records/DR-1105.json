@@ -6,7 +6,7 @@
   "milestone": "qou-nt00",
   "title": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs)",
   "decides": "Can named choice N12 be derived, merged or retired, or must it stay a choice?",
-  "statement": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from N34 and N46; once a non-zero doublet vacuum in $V$ is adopted, the electroweak dressing scale $[2]_q/2$ (former N15) is fixed uniquely by the Haar root-mean-square average on $\\mathcal O_q(\\mathrm{SU}(2))$, and the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former N42) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$.",
+  "statement": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from N34 and N46; once a non-zero doublet vacuum in $V$ is adopted, the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former N42) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$. Carrier reading: among torus links the two-component ones of Seifert genus $g \\le 3$ are exactly $T(2, 2g+2)$, so the carrier choice reduces to each electroweak particle being a two-component link; that is the rule of N26, one strand per constituent, applied to the two weights of the doublet $V$ (rank two from N46). What remains chosen is which genus is $W$, $Z$ and Higgs, and the reading of the weak carrier $T(3,5)$ of the force-knot table, which is one-component and does not fit. The scale $1/\\dim V_1$ of the electroweak trace (former N15) is not a separate choice; see N18. Two results leave the choice standing. First, $W = \\sigma_1^4$ is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map $2P_m$, a polynomial in the loop value $d$; this holds at either chiral root wherever $d^2 \\neq 4$. Second, the two carrier premises C1 and C2 reduce to one: the carrier set is the ground state of the integer linear program with distinct positive genera and capacity $\\sum g \\le -\\chi(\\Sigma_4) = 6$, maximising the carrier count, whose unique optimum is $\\{1,2,3\\}$. The row stays a named choice for which of the two remaining slots holds the Higgs.",
   "topics": [
     "named-choices",
     "electroweak-and-antiparticles"
@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L10",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L10"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L11",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L11"
     }
   ],
   "history": [
@@ -43,11 +43,11 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 5,
+    "order": 6,
     "groupCell": "Electroweak and antiparticles",
     "group": "Electroweak and antiparticles",
     "idCell": ":defterm[N12]{#named-choice-n12}",
-    "statementCell": "Sub-saturating torus-link carrier and spin-involution sector assignments of the [electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from :refterm[N34]{#named-choice-n34} and :refterm[N46]{#named-choice-n46}; once a non-zero doublet vacuum in $V$ is adopted, the electroweak dressing scale $[2]_q/2$ (former :refterm[N15]{#named-choice-n15}) is fixed uniquely by the Haar root-mean-square average on $\\mathcal O_q(\\mathrm{SU}(2))$, and the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former :refterm[N42]{#named-choice-n42}) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$.",
+    "statementCell": "Sub-saturating torus-link carrier and spin-involution sector assignments of the [electroweak triplet](#ident:electroweak-higgs-torus-link-triplet) ($W$, $Z$, and Higgs). Rows that use the triplet are Conditional on it. That a colour-singlet chiral Yukawa scalar transforms in the rank-two weak-doublet complement $V \\subset \\mathbf 5 = W \\oplus V$ with hypercharge $y_H = 3y_Q = -y_L$, and that $\\{1, 2, 3\\}$ ($T(2,4), T(2,6), T(2,8)$) is the unique strictly increasing triple of positive Seifert genera below $g(\\Sigma_4) = 4$ summing to $-\\chi(\\Sigma_4) = 6$, are proved from :refterm[N34]{#named-choice-n34} and :refterm[N46]{#named-choice-n46}; once a non-zero doublet vacuum in $V$ is adopted, the neutral-lepton hypercharge scale $6y_Q = \\pm 1$ (former :refterm[N42]{#named-choice-n42}) is fixed by the unbroken photon stabilizer of the Higgs vacuum together with $\\det\\mathbf 5 \\cong \\mathbf 1$. Carrier reading: among torus links the two-component ones of Seifert genus $g \\le 3$ are exactly $T(2, 2g+2)$, so the carrier choice reduces to each electroweak particle being a two-component link; that is the rule of :refterm[N26]{#named-choice-n26}, one strand per constituent, applied to the two weights of the doublet $V$ (rank two from :refterm[N46]{#named-choice-n46}). What remains chosen is which genus is $W$, $Z$ and Higgs, and the reading of the weak carrier $T(3,5)$ of the force-knot table, which is one-component and does not fit. The scale $1/\\dim V_1$ of the electroweak trace (former :refterm[N15]{#named-choice-n15}) is not a separate choice; see :refterm[N18]{#named-choice-n18}. Two results leave the choice standing. First, $W = \\sigma_1^4$ is forced by tree-level Weinberg mixing (the charged boson is lighter) together with the block's mass map $2P_m$, a polynomial in the loop value $d$; this holds at either chiral root wherever $d^2 \\neq 4$. Second, the two carrier premises C1 and C2 reduce to one: the carrier set is the ground state of the integer linear program with distinct positive genera and capacity $\\sum g \\le -\\chi(\\Sigma_4) = 6$, maximising the carrier count, whose unique optimum is $\\{1,2,3\\}$. The row stays a named choice for which of the two remaining slots holds the Higgs.",
     "restsOnCell": ":refterm[N34]{#named-choice-n34}, :refterm[N46]{#named-choice-n46}",
     "ids": [
       "N12"
@@ -59,13 +59,13 @@
       "qou-nq46"
     ]
   },
-  "context": "Rests on or refers to N15, N34, N42, N46.",
+  "context": "Rests on or refers to N15, N18, N26, N34, N42, N46.",
   "workItem": "qou-nq12",
   "summary": "N12: Sub-saturating torus-link carrier and spin-involution sector assignments of the electroweak triplet ($W$, $Z$, and Higgs)",
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L10",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L11",
   "tags": {
     "roles": [
       "adjudicator",
