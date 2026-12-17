@@ -27,6 +27,11 @@ and the cleared change of basis is `F = [[-1, u₃], [1, 1]]` with `u₃ = δ² 
    `δ² ≠ 2`, the trace factorises across the `(2,1)` cable exactly when one of the two pieces is
    scalar on the multiplicity space.
 
+6. **Central pieces pass** (`central_piece_balanced`): a piece that commutes with the block's
+   matrix units has equal diagonal weights, so extensivity through the cable is derived for it.
+7. **Generators fail** (`generator_site_defect`): two crossings glued through the cable have
+   defect `-(δ² - 2) δ²`.
+
 So recoupling forces the transition weights but not extensivity: through a mixed cable the
 normalised trace is multiplicative only on a piece that is scalar on the hook. `0 sorry`, no
 custom axioms, no measured values.
@@ -44,6 +49,17 @@ theorem tl_recoupling_weights {H : Type*} [Ring H] (δ e₁ e₂ : H)
   have h : e₁ * δ * e₁ = δ * δ * e₁ := by
     rw [← hδ e₁, mul_assoc, h1, ← mul_assoc]
   rw [mul_sub, sub_mul, h, h121, sub_mul, one_mul]
+
+/-- **Central pieces are scalar on the hook.** Let `τ` be a trace and `E₀₁, E₁₀` quasi matrix units
+of the block, `τ(z E₀₁E₁₀) = c τ(z E₀₀)` and `τ(z E₁₀E₀₁) = c τ(z E₁₁)`. If `z` commutes with `E₀₁`
+(in particular if `z` is central in the cable window: a full twist, a symmetric function of the
+Jucys–Murphy elements) its two diagonal weights agree, `c τ(z E₀₀) = c τ(z E₁₁)`. -/
+theorem central_piece_balanced {H R : Type*} [Ring H] [CommRing R] (τ : H → R)
+    (hτ : ∀ x y : H, τ (x * y) = τ (y * x)) (c : R) (z E00 E01 E10 E11 : H)
+    (h0 : τ (z * (E01 * E10)) = c * τ (z * E00)) (h1 : τ (z * (E10 * E01)) = c * τ (z * E11))
+    (hz : z * E01 = E01 * z) :
+    c * τ (z * E00) = c * τ (z * E11) := by
+  rw [← h0, ← h1, ← mul_assoc, hz, mul_assoc, hτ, mul_assoc]
 
 section Cleared
 
@@ -98,6 +114,23 @@ theorem mixed_cable_multiplicative_iff [NoZeroDivisors R] (δ a₀ a₁ b₀ b�
   · rintro (h | h)
     · rw [h, sub_self, zero_mul, mul_zero]
     · rw [h, sub_self, mul_zero, mul_zero]
+
+/-- **The generator site.** A crossing on strands `(12)` acts on the hook by `diag(-q⁻¹, q)` in its
+own path basis, and a crossing on `(23)` likewise in the other. Their glued trace is the Coxeter
+character `Tr(σ₁σ₂) = -1`, cleared: `-δ²`. -/
+theorem generator_site_trace (q qi : R) (hq : q * qi = 1) :
+    gluedTrace ((q + qi) ^ 2 - 1) (-qi) q (-qi) q = -(q + qi) ^ 2 := by
+  rw [glued_trace_eq]
+  linear_combination (-2 * (q + qi) ^ 2) * hq
+
+/-- **The defect at the generator site is not zero**: it is `-(δ² - 2) δ²`, so two crossings glued
+through the `(2,1)` cable are not extensive unless `δ² = 2` or `δ = 0`. -/
+theorem generator_site_defect (q qi : R) :
+    2 * gluedTrace ((q + qi) ^ 2 - 1) (-qi) q (-qi) q -
+        (q + qi) ^ 2 * ((-qi + q) * (-qi + q)) =
+      -(((q + qi) ^ 2 - 2) * (q + qi) ^ 2) := by
+  rw [mixed_cable_defect]
+  ring
 
 /-- The one-row comparison: on a rank-one cut the trace factorises identically. -/
 theorem scalar_cable_multiplicative (a b : R) : (a * b) * 1 = a * b := mul_one _

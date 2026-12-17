@@ -27,6 +27,21 @@ Half. Scope (a) statements only.
    lead reproduces and explains the Wave-4A defect τ(e)(1 − τ(e)); it does not remove the choice.
    N18 stays active. The table row could be sharpened with the exact obstruction (owner's call).
 
+## Past the obstruction: which pieces are scalar on the hook (owner: "try")
+
+- **Central pieces pass, structurally** (`central_piece_balanced`): if z commutes with the block's
+  matrix units and τ is a trace, the two diagonal weights of z agree. Full twists and symmetric
+  functions of the Jucys–Murphy elements are of this kind, so extensivity through the cable is
+  derived for them. Only traciality and centrality are used.
+- **Generators fail** (`generator_site_trace`, `generator_site_defect`): σ₁ is diag(−q⁻¹, q) in the
+  (12) basis, σ₂ likewise in the (23) basis; the glued trace is the Coxeter character −1 and the
+  defect is −([2]² − 2)[2]², nonzero for real q. Scope (a).
+- **Not established: the use-site census.** Which operators the mass tower actually glues through a
+  mixed cable, and whether each is central in the window, is not determined here. The existing
+  `QOU/MassTheory/MTower/CableOctetCut.lean` (`octet_cut`) already gives the general 2 × 2 transfer
+  law for such chains; a site is extensive iff one of its transfer matrices is scalar. Half twists
+  (the electron word σ₀σ₁σ₀) are not central, only their squares are.
+
 Not covered: slot levels (the second clause of N18); cables of other mixed shapes (the same argument
 gives Tr(A₀B₀) for the traceless parts on any multiplicity space, not formalised); the Graham–Lehrer
 bridge filtration (filtration worker's F-C).
