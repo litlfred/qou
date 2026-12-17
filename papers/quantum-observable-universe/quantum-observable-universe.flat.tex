@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/3f24cb4f8e696d4a20ac4588cb5f166701a41038}{\texttt{3f24cb4f8}})}
+\date{2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/9120c480d79f017fb89a6978a6cdf2f05d95f994}{\texttt{9120c480d}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/3f24cb4f8e696d4a20ac4588cb5f166701a41038}{\texttt{3f24cb4f8}})}
+{\large 2026-12-16 (commit \href{https://github.com/litlfred/qou/commit/9120c480d79f017fb89a6978a6cdf2f05d95f994}{\texttt{9120c480d}})}
 \end{center}
 
 \vspace{0.8em}
@@ -25957,7 +25957,88 @@ Composing with $\sigma_0$-conjugation gives $W\,\mathrm{mirror}(g)\,W^{-1} = g$ 
 \emph{Item 4.} By induction on the power $T_0^m = a_m T_0 + b_m$ in $H_2(R, q) \subset H_3(R, q)$, evaluating $T_0^9$ and subtracting its $(q \leftrightarrow q^{-1})$ partner expands in $R$ to the stated positive sums of odd binomial differences $q^{2r+1} - q^{-(2r+1)}$. For $q > 1$, every term $q^{2r+1} - q^{-(2r+1)} > 0$, making both bar-odd differences strictly positive, whereas pairing each chiral tube $T_0^9$ with its mirror $T_0^{-9}$ cancels both the writhe $+9 + (-9) = 0$ and the bar-odd trace difference identically to $0$.
 \end{proof}
 
-\phantomsection\label{rem:garside-amphichirality-and-strong-cp-vanishing-scope}\section{Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet}
+\phantomsection\label{rem:garside-amphichirality-and-strong-cp-vanishing-scope}\begin{theorem}[{Rank-$2$ Kuperberg $A_2$ web spider projector algebras, $\dim_q(\mathbf{8}) = [3]_q^2 - 1 = [2]_q[4]_q > 8$ across locally varying $q(x) > 1$ patches, baryon tensor-cube and adjoint-square decompositions, Peter--Weyl coend sum $1^2 + 8^2 = 65$, and Caswell--Jones $\mathrm{SU}(3)_c$ beta ladders}]
+  \label{thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge}
+  \blockannot[compiled]{thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge}{QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.eightfold_way_tensor_cube_adjoint_square_and_coend_filtration}{quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge.md}
+  \uses{def:aether-parameter, prop:color-su3-from-g2, thm:garside-amphichirality-and-strong-cp-vanishing}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}). Define the rank-$2$ Kuperberg $A_2$ web scalars \cite{kuperberg1996} $d_2(q) := [2]_q = q + q^{-1}$, $d_3(q) := [3]_q = q^2 + 1 + q^{-2}$, $[4]_q := q^3 + q + q^{-1} + q^{-3}$, $[5]_q :=\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} +\allowbreak{} q^{-4}$, and the trivalent baryon--antibaryon theta-web norm $\Theta_q := d_2(q)\,d_3(q)$:
+
+\begin{enumerate}
+  \item \emph{Square--digon--loop coherence, polynomial Weyl quantum dimensions, and local-patch positivity.} In $R$, closing one adjacent strand pair of Kuperberg's $A_2$ square resolution yields the coherence identity $[2]_q^2 = 1 + [3]_q$, while $[4]_q = [2]_q([3]_q - 1)$ makes the Eightfold Way quantum dimensions denominator-free Laurent polynomials:
+\end{enumerate}
+
+\[
+  \dim_q(\mathbf{6}) \;=\; [3]_q([3]_q - 1),
+  \qquad
+  \dim_q(\mathbf{8}) \;=\; [3]_q^2 - 1 \;=\; [2]_q[4]_q,
+  \qquad
+  \dim_q(\mathbf{10}) \;=\; ([3]_q - 1)[5]_q,
+  \qquad
+  \dim_q(\mathbf{27}) \;=\; [3]_q^3([3]_q - 2).
+\]
+
+Whenever $R$ carries a strict linear order with $q > 1$ (on every deformed spacetime patch $q(x) > 1$), one has $[2]_q > 2$, $[3]_q > 3$, $\Theta_q > 6$, and strictly enhanced gluonic adjoint quantum dimension $\dim_q(\mathbf{8}) =\allowbreak{} q^4 +\allowbreak{} 2q^2 +\allowbreak{} 2 +\allowbreak{} 2q^{-2} +\allowbreak{} q^{-4} >\allowbreak{} 8$ (reducing to $8$ at $q = 1$).
+
+\begin{enumerate}
+  \item \emph{Planar $A_2$ web projector algebras on $V \otimes V^*$ and $V \otimes V$.} On the two-basis neutral web algebra $\mathrm{End}_{A_2}(V \otimes V^*) =\allowbreak{} R\cdot I \oplus\allowbreak{} R\cdot E$ with loop law $E^2 = [3]_q E$ and quantum trace $\mathrm{tr}_q(I) = [3]_q^2$, $\mathrm{tr}_q(E) = [3]_q$, the cleared gluonic adjoint projector $\widetilde{P}_{\mathbf{8}} :=\allowbreak{} [3]_q I -\allowbreak{} E$ satisfies
+\end{enumerate}
+
+\[
+  \widetilde{P}_{\mathbf{8}}^2 \;=\; [3]_q\,\widetilde{P}_{\mathbf{8}},
+  \qquad
+  E\,\widetilde{P}_{\mathbf{8}} \;=\; 0 \;=\; \widetilde{P}_{\mathbf{8}}\,E,
+  \qquad
+  E + \widetilde{P}_{\mathbf{8}} \;=\; [3]_q I,
+  \qquad
+  \mathrm{tr}_q\bigl(\widetilde{P}_{\mathbf{8}}\bigr) \;=\; [3]_q\bigl([3]_q^2 - 1\bigr).
+\]
+
+On the two-basis diquark web algebra $\mathrm{End}_{A_2}(V \otimes V) =\allowbreak{} R\cdot I_2 \oplus\allowbreak{} R\cdot Y$ with digon law $Y^2 = [2]_q Y$ and $\mathrm{tr}_q(I_2) = [3]_q^2$, $\mathrm{tr}_q(Y) =\allowbreak{} \Theta_q =\allowbreak{} [2]_q[3]_q$, the cleared sextet projector $\widetilde{P}_{\mathbf{6}} :=\allowbreak{} [2]_q I_2 -\allowbreak{} Y$ satisfies $\widetilde{P}_{\mathbf{6}}^2 =\allowbreak{} [2]_q\widetilde{P}_{\mathbf{6}}$, $Y\widetilde{P}_{\mathbf{6}} = 0$, $Y +\allowbreak{} \widetilde{P}_{\mathbf{6}} =\allowbreak{} [2]_q I_2$, and $\mathrm{tr}_q(\widetilde{P}_{\mathbf{6}}) =\allowbreak{} [2]_q[3]_q([3]_q -\allowbreak{} 1)$.
+
+\begin{enumerate}
+  \item \emph{Baryon tensor-cube, adjoint-square, and Woronowicz--Peter--Weyl coend filtration.} Over $R$, the baryon tensor cube $\mathbf{3}^{\otimes 3} =\allowbreak{} \mathbf{1} \oplus\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{8} \oplus\allowbreak{} \mathbf{10}$ and gluonic adjoint square $\mathbf{8} \otimes \mathbf{8} =\allowbreak{} \mathbf{1} \oplus\allowbreak{} \mathbf{8}_S \oplus\allowbreak{} \mathbf{8}_A \oplus\allowbreak{} \mathbf{10} \oplus\allowbreak{} \overline{\mathbf{10}} \oplus\allowbreak{} \mathbf{27}$ satisfy
+\end{enumerate}
+
+\[
+  [3]_q^3 \;=\; 1 \;+\; 2\bigl([3]_q^2 - 1\bigr) \;+\; \bigl([3]_q - 1\bigr)[5]_q,
+  \qquad
+  \bigl([3]_q^2 - 1\bigr)^2 \;=\; 1 \;+\; 2\bigl([3]_q^2 - 1\bigr) \;+\; 2\bigl([3]_q - 1\bigr)[5]_q \;+\; [3]_q^3\bigl([3]_q - 2\bigr).
+\]
+
+In the Woronowicz--Peter--Weyl coend $\mathcal{O}(\mathrm{SU}_q(3)) =\allowbreak{} \bigoplus_{\lambda} V(\lambda)^* \otimes V(\lambda)$ \cite{woronowicz1988}, the neutral two-box slice $\mathbf{1} \oplus \mathbf{8}$ has classical matrix-coefficient dimension $1^2 + 8^2 = 65$ (against $1^2 + 3^2 = 10$ for rank-$1$ $A_1$), while $\{\mathbf{1}, \mathbf{3}, \overline{\mathbf{3}}, \mathbf{8}\}$ has classical dimension $1^2 + 3^2 + 3^2 + 8^2 = 83$ and quantum Plancherel sum $1 +\allowbreak{} 2[3]_q^2 +\allowbreak{} ([3]_q^2 -\allowbreak{} 1)^2 =\allowbreak{} [3]_q^4 +\allowbreak{} 2$, and the $n = 3$ and $n = 4$ trivalent $A_2$ web spaces have dimensions $1^2 + 2^2 + 1^2 = 6$ (retaining the baryon singlet lost in $C_3 = 5$ Temperley--Lieb) and $3^2 + 2^2 + 3^2 + 1^2 = 23$ (against $C_4 = 14$).
+
+\begin{enumerate}
+  \item \emph{Caswell--Jones $\mathrm{SU}(3)_c$ beta ladders from $A_2$ loop and adjoint dimensions.} Substituting the $q = 1$ loop and adjoint pair $(N_c, \dim\mathrm{Ad}) = (3, 8)$ into the cleared $\mathrm{SU}(N_c)$ one-loop and two-loop Casimir beta expressions $3 b_0(N_f) = 11 N_c - 2 N_f$ and $6 N_c b_1(N_f) =\allowbreak{} 68 N_c^3 -\allowbreak{} (6\dim\mathrm{Ad} +\allowbreak{} 20 N_c^2)N_f$ \cite{caswell1974} yields $3 b_0(N_f) = 33 - 2 N_f$ ($21, 23, 25, 27$ for $N_f = 6, 5, 4, 3$; positive for $N_f \le 16$) and $3 b_1(N_f) = 306 - 38 N_f$ ($78, 116, 154, 192$ for $N_f = 6, 5, 4, 3$; positive for $N_f \le 8$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[{Laurent square-minus-two positivity, two-basis planar web idempotent multiplication, polynomial coend identities in $\mathbb{Z}[q, q^{-1}]$, and integer Casimir arithmetic}]
+  \label{prf:kuperberg-a2-spider-coend-and-qcd-scale-bridge}
+  \blockannot[compiled]{prf:kuperberg-a2-spider-coend-and-qcd-scale-bridge}{QOU.EightfoldWay.KuperbergA2SpiderCoendAndQcdScaleBridge.kuperberg_end_v_vstar_and_v_v_projector_idempotents}{quantum-observable-universe/eightfold-way/kuperberg-a2-spider-coend-and-qcd-scale-bridge-proof.md}
+  \uses{thm:kuperberg-a2-spider-coend-and-qcd-scale-bridge, prop:color-su3-from-g2}
+\emph{Item 1.} Using $q\,q^{-1} = 1$, expanding $[2]_q^2 =\allowbreak{} (q +\allowbreak{} q^{-1})^2 =\allowbreak{} q^2 +\allowbreak{} 2 +\allowbreak{} q^{-2} =\allowbreak{} 1 +\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})$ gives $1 + [3]_q$, and multiplying $(q +\allowbreak{} q^{-1})(q^2 +\allowbreak{} q^{-2}) =\allowbreak{} q^3 +\allowbreak{} q +\allowbreak{} q^{-1} +\allowbreak{} q^{-3}$ establishes $[2]_q([3]_q - 1) = [4]_q$, whence $[3]_q^2 -\allowbreak{} 1 =\allowbreak{} ([3]_q +\allowbreak{} 1)([3]_q -\allowbreak{} 1) =\allowbreak{} [2]_q^2([3]_q -\allowbreak{} 1) =\allowbreak{} [2]_q[4]_q$. When $q > 1$ in a strict linearly ordered ring $R$, $(q - 1)^2 > 0$ implies $q +\allowbreak{} q^{-1} -\allowbreak{} 2 =\allowbreak{} q^{-1}(q -\allowbreak{} 1)^2 >\allowbreak{} 0$, so $[2]_q > 2$, $[3]_q = [2]_q^2 - 1 > 3$, $\Theta_q = [2]_q[3]_q > 6$, and $\dim_q(\mathbf{8}) -\allowbreak{} 8 =\allowbreak{} ([3]_q -\allowbreak{} 3)([3]_q +\allowbreak{} 3) >\allowbreak{} 0$.
+
+\emph{Item 2.} In $\mathrm{End}_{A_2}(V \otimes V^*)$, $E^2 = [3]_q E$ implies
+
+\[
+  \widetilde{P}_{\mathbf{8}}^2
+  \;=\;
+  \bigl([3]_q I - E\bigr)^2
+  \;=\;
+  [3]_q^2 I - 2[3]_q E + [3]_q E
+  \;=\;
+  [3]_q\bigl([3]_q I - E\bigr)
+  \;=\;
+  [3]_q\,\widetilde{P}_{\mathbf{8}},
+\]
+together with $E\widetilde{P}_{\mathbf{8}} =\allowbreak{} [3]_q E -\allowbreak{} E^2 =\allowbreak{} 0$ and $\mathrm{tr}_q(\widetilde{P}_{\mathbf{8}}) =\allowbreak{} [3]_q\cdot[3]_q^2 -\allowbreak{} [3]_q =\allowbreak{} [3]_q([3]_q^2 -\allowbreak{} 1)$. Replacing $([3]_q, E)$ by $([2]_q, Y)$ on $\mathrm{End}_{A_2}(V \otimes V)$ with $Y^2 = [2]_q Y$ and $\mathrm{tr}_q(Y) = [2]_q[3]_q$ proves $\widetilde{P}_{\mathbf{6}}^2 =\allowbreak{} [2]_q\widetilde{P}_{\mathbf{6}}$, $Y\widetilde{P}_{\mathbf{6}} = 0$, and $\mathrm{tr}_q(\widetilde{P}_{\mathbf{6}}) =\allowbreak{} [2]_q[3]_q^2 -\allowbreak{} [2]_q[3]_q =\allowbreak{} [2]_q[3]_q([3]_q -\allowbreak{} 1)$.
+
+\emph{Item 3.} Substituting $[5]_q = [3]_q^2 - [3]_q - 1$ (since $(q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2})^2 -\allowbreak{} (q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2}) -\allowbreak{} 1 =\allowbreak{} q^4 +\allowbreak{} q^2 +\allowbreak{} 1 +\allowbreak{} q^{-2} +\allowbreak{} q^{-4}$) turns the right-hand side of the tensor-cube identity into $1 +\allowbreak{} 2([3]_q^2 -\allowbreak{} 1) +\allowbreak{} ([3]_q -\allowbreak{} 1)([3]_q^2 -\allowbreak{} [3]_q -\allowbreak{} 1) =\allowbreak{} [3]_q^3$, and turns the right-hand side of the adjoint-square identity into $1 +\allowbreak{} 2([3]_q^2 -\allowbreak{} 1) +\allowbreak{} 2([3]_q^3 -\allowbreak{} 2[3]_q^2 +\allowbreak{} 1) +\allowbreak{} ([3]_q^4 -\allowbreak{} 2[3]_q^3) =\allowbreak{} [3]_q^4 -\allowbreak{} 2[3]_q^2 +\allowbreak{} 1 =\allowbreak{} ([3]_q^2 -\allowbreak{} 1)^2$. Expanding $1 +\allowbreak{} 2[3]_q^2 +\allowbreak{} ([3]_q^4 -\allowbreak{} 2[3]_q^2 +\allowbreak{} 1)$ cancels $\pm 2[3]_q^2$ to leave $[3]_q^4 + 2$, and direct integer evaluation gives $1^2 + 8^2 = 65$, $1^2 + 3^2 + 3^2 + 8^2 = 83$, $1^2 + 2^2 + 1^2 = 6$, and $3^2 + 2^2 + 3^2 + 1^2 = 23$.
+
+\emph{Item 4.} Setting $N_c = 3$ and $\dim\mathrm{Ad} = 8$ gives $11\cdot 3 - 2 N_f = 33 - 2 N_f$ and $68\cdot 27 -\allowbreak{} (48 +\allowbreak{} 180)N_f =\allowbreak{} 1836 -\allowbreak{} 228 N_f =\allowbreak{} 6(306 -\allowbreak{} 38 N_f)$; dividing both sides of $18 b_1(N_f) = 6(306 - 38 N_f)$ by $6$ in $\mathbb{Z}$ gives $3 b_1(N_f) = 306 - 38 N_f$, evaluating at $N_f \in \{6, 5, 4, 3\}$ to $(21, 23, 25, 27)$ and $(78, 116, 154, 192)$.
+\end{proof}
+
+\phantomsection\label{rem:kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison}\section{Quantum Schur–Weyl Duality, the Borromean Decuplet, and the Baryon Octet}
 \label{sec:baryon-multiplets}
 \sectionannot{sec:baryon-multiplets}
 \phantomsection\label{prose:baryon-multiplets-intro}
@@ -26960,7 +27041,87 @@ For Item 4, substituting $q = q_{1/2}^2$ and $q_{1/2} q_{1/2}^{-1} = 1$ into $\D
 while subtracting the two orientations gives $\Delta m_{\mathrm{quad}}^{(+)} -\allowbreak{} \Delta m_{\mathrm{quad}}^{(-)} =\allowbreak{} (q -\allowbreak{} q^{-1})\,\Delta m_{\mathrm{quad}}$.
 \end{proof}
 
-\phantomsection\label{rem:nonet-annular-singlet-and-borromean-discharge-comparison}\section{Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems}
+\phantomsection\label{rem:nonet-annular-singlet-and-borromean-discharge-comparison}\begin{theorem}[{Three-quark charge-square polarization, strictly negative Cottingham electromagnetic neutron--proton shift versus chiral strong-isospin opposition, universal braid Jucys--Murphy commutativity $[J_2, J_3] = 0$, and $H_3(R, q)$ Young-content hyperfine eigenvalues}]
+  \label{thm:cottingham-charge-sq-and-jucys-murphy-hyperfine}
+  \blockannot[compiled]{thm:cottingham-charge-sq-and-jucys-murphy-hyperfine}{QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.jucys_murphy_young_content_spectrum_all_irreps}{quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine.md}
+  \uses{def:aether-parameter, prop:meson-octet-decomposition, prop:baryon-octet-decomposition, prop:nonet-annular-singlet-and-borromean-discharge}
+Let $R$ be a commutative ring with invertible \refterm{aether-parameter}{aether parameter} $q \in R^\times$ (\hyperref[def:aether-parameter]{aether parameter}) and Hecke skein step $h := q - q^{-1} \in R$:
+
+\begin{enumerate}
+  \item \emph{Three-quark cleared-$9$ charge-square polarization and unconditional negative Cottingham shift.} For cleared quark charges $(q_1, q_2, q_3) \in R^3$ with $3 Q_u := 2$ and $3 Q_d := -1$, define the cleared-$9$ one-body self-energy sum $S_1(q_1, q_2, q_3) :=\allowbreak{} q_1^2 +\allowbreak{} q_2^2 +\allowbreak{} q_3^2$ and two-body pairwise Coulomb sum $S_2(q_1, q_2, q_3) :=\allowbreak{} q_1 q_2 +\allowbreak{} q_1 q_3 +\allowbreak{} q_2 q_3$. Over $R$, $(q_1 + q_2 + q_3)^2 = S_1 + 2 S_2$, evaluating on the \refterm{categorical-proton}{proton} (\texttt{uud} $= (2, 2, -1)$) and \refterm{categorical-neutron}{neutron} (\texttt{udd} $= (2, -1, -1)$) of \hyperref[prop:baryon-octet-decomposition]{the baryon-octet weight diagram} to
+\end{enumerate}
+
+\[
+  \bigl(S_1(\mathfrak{p}),\,S_2(\mathfrak{p}),\,(3 Q_{\mathfrak{p}})^2\bigr) \;=\; (9,\,0,\,9),
+  \qquad
+  \bigl(S_1(\mathfrak{n}),\,S_2(\mathfrak{n}),\,(3 Q_{\mathfrak{n}})^2\bigr) \;=\; (6,\,-3,\,0),
+\]
+with equal cleared-$9$ differences $S_1(\mathfrak{n}) -\allowbreak{} S_1(\mathfrak{p}) =\allowbreak{} -3$ and $S_2(\mathfrak{n}) -\allowbreak{} S_2(\mathfrak{p}) =\allowbreak{} -3$ (both $-\tfrac{1}{3}$ after dividing by $9$) \cite{cottingham1963}. Over any strict linearly ordered commutative ring $R$, for all kernels $k_1, k_2 \ge 0$ with $k_1 + k_2 > 0$, the cleared-$9$ electromagnetic shift satisfies $9\,\Delta E_{\mathrm{EM}}(\mathfrak{n} -\allowbreak{} \mathfrak{p}) =\allowbreak{} -3(k_1 +\allowbreak{} k_2) <\allowbreak{} 0$.
+
+\begin{enumerate}
+  \item \emph{Chiral strong-isospin sign opposition on locally varying $q(x) > 1$ patches and Kaplan--Manohar ratio bridge.} When $R$ is strict linearly ordered with $q > 1$, the chiral crossing gap $q - q^{-1} > 0$ drives $(m_d - m_u)_{\mathrm{strong}} > 0$ opposite in sign to $\Delta E_{\mathrm{EM}}(\mathfrak{n} -\allowbreak{} \mathfrak{p}) <\allowbreak{} 0$: whenever $\Delta m_{\mathfrak{n}\mathfrak{p}} =\allowbreak{} \Delta_{\mathrm{strong}} +\allowbreak{} \Delta E_{\mathrm{EM}} >\allowbreak{} 0$ with $\Delta E_{\mathrm{EM}} < 0$, one has $\Delta_{\mathrm{strong}} =\allowbreak{} \Delta m_{\mathfrak{n}\mathfrak{p}} -\allowbreak{} \Delta E_{\mathrm{EM}} >\allowbreak{} \Delta m_{\mathfrak{n}\mathfrak{p}} >\allowbreak{} 0$. Moreover, whenever cleared chiral mass ratios satisfy $4 Q_{\mathrm{KM}}^2(m_d -\allowbreak{} m_u) =\allowbreak{} (S^2 -\allowbreak{} 1)(m_u +\allowbreak{} m_d)$ \cite{kaplan-manohar1986}, regrouping in $R$ yields
+\end{enumerate}
+
+\[
+  \bigl(4 Q_{\mathrm{KM}}^2 + S^2 - 1\bigr)\,m_u
+  \;=\;
+  \bigl(4 Q_{\mathrm{KM}}^2 - S^2 + 1\bigr)\,m_d.
+\]
+
+\begin{enumerate}
+  \item \emph{Universal braid Jucys--Murphy commutativity, centrality in $H_3(R, q)$, and Young-content eigenvalues.} In every monoid $M$ whose elements $T_1, T_2$ satisfy the Artin braid relation $T_1 T_2 T_1 = T_2 T_1 T_2$, the multiplicative Jucys--Murphy elements $J_2 := T_1^2$ and $J_3 := T_2 T_1^2 T_2$ commute ($J_2 J_3 = J_3 J_2$) \cite{jucys1974, murphy1992}. On the six-element Coxeter basis $\{1, T_1, T_2, T_1 T_2, T_2 T_1, T_1 T_2 T_1\}$ of $H_3(R, q)$ with $T_i^2 = h T_i + 1$ (\hyperref[prop:nonet-annular-singlet-and-borromean-discharge]{annular-nonet Jucys--Murphy twist}) \cite{kazhdan-lusztig1979}, $J_2 = 1 + h T_1$ and $J_3 = 1 + h T_2 + h T_1 T_2 T_1$ have central sum $J_2 + J_3 \in Z(H_3(R, q))$ and central product $J_2 J_3 \in Z(H_3(R, q))$, and act across the three irreducible sectors by denominator-free Young-content powers:
+\begin{itemize}
+  \item on the symmetric sector $(3)$: $(J_2, J_3, J_2 +\allowbreak{} J_3, J_2 J_3) \mapsto\allowbreak{} (q^2,\,q^4,\,q^2 +\allowbreak{} q^4,\,q^6)$;
+  \item on the alternating sector $(1, 1, 1)$: $(J_2, J_3, J_2 +\allowbreak{} J_3, J_2 J_3) \mapsto\allowbreak{} (q^{-2},\,q^{-4},\,q^{-2} +\allowbreak{} q^{-4},\,q^{-6})$;
+  \item on the two-dimensional hook sector $(2, 1)$: $J_2 +\allowbreak{} J_3 \mapsto\allowbreak{} (q^2 +\allowbreak{} q^{-2})\,I_2$ and $J_2 J_3 \mapsto I_2$, with division-free simultaneous eigenvectors $v_+ = (q + q^{-1}, 1)$ of $(J_2, J_3)$-eigenvalues $(q^2, q^{-2})$ and $v_- = (0, 1)$ of eigenvalues $(q^{-2}, q^2)$.
+\end{itemize}
+  \item \emph{Strict hyperfine gap ordering and cleared cross-ratio cancellation.} Over strict linearly ordered $R$ with $q > 1$, the two-strand vector-minus-pseudoscalar Jucys--Murphy spin gap and three-strand central sums satisfy \cite{de-rujula-georgi-glashow1975}
+\end{enumerate}
+
+\[
+  q^2 - q^{-2} \;=\; (q - q^{-1})(q + q^{-1}) \;>\; 0,
+  \qquad
+  q^{-2} + q^{-4} \;<\; q^2 + q^{-2} \;<\; q^2 + q^4,
+\]
+and for any two heavy-meson spin doublets obeying the cleared contact law $m_{Q_r}\,m_{\bar{q}_r}\,\Delta M_r =\allowbreak{} \kappa\,w_r\,(q^2 -\allowbreak{} q^{-2})$ ($r = 1, 2$), the universal gap $(q^2 - q^{-2})$ and coupling $\kappa$ cancel in the cross-product $m_{Q_1} m_{\bar{q}_1} w_2\,\Delta M_1 =\allowbreak{} m_{Q_2} m_{\bar{q}_2} w_1\,\Delta M_2$.
+\end{theorem}
+
+\begin{proof}[{Polynomial charge-polarization expansion, monoid braid-word associativity, six-basis $H_3(R, q)$ centralizer verification, and ordered-ring Laurent inequalities}]
+  \label{prf:cottingham-charge-sq-and-jucys-murphy-hyperfine}
+  \blockannot[compiled]{prf:cottingham-charge-sq-and-jucys-murphy-hyperfine}{QOU.EightfoldWay.CottinghamChargeSqAndJucysMurphyHyperfine.heavy_meson_hyperfine_gap_ordering_and_cross_ratio}{quantum-observable-universe/eightfold-way/cottingham-charge-sq-and-jucys-murphy-hyperfine-proof.md}
+  \uses{thm:cottingham-charge-sq-and-jucys-murphy-hyperfine, prop:nonet-annular-singlet-and-borromean-discharge}
+\emph{Item 1.} Expanding $(q_1 +\allowbreak{} q_2 +\allowbreak{} q_3)^2 =\allowbreak{} q_1^2 +\allowbreak{} q_2^2 +\allowbreak{} q_3^2 +\allowbreak{} 2(q_1 q_2 +\allowbreak{} q_1 q_3 +\allowbreak{} q_2 q_3)$ over $R$ proves the polarization identity. Substituting $(2, 2, -1)$ gives $S_1 = 4 + 4 + 1 = 9$ and $S_2 = 4 - 2 - 2 = 0$; substituting $(2, -1, -1)$ gives $S_1 = 4 + 1 + 1 = 6$ and $S_2 = -2 - 2 + 1 = -3$. Hence $k_1(6 -\allowbreak{} 9) +\allowbreak{} k_2(-3 -\allowbreak{} 0) =\allowbreak{} -3(k_1 +\allowbreak{} k_2) <\allowbreak{} 0$ whenever $k_1 + k_2 > 0$.
+
+\emph{Item 2.} For $q > 1$ with $q\,q^{-1} = 1$, $q^{-1} < 1 < q$ gives $q - q^{-1} > 0$, and $\Delta m_{\mathfrak{n}\mathfrak{p}} >\allowbreak{} 0$ with $\Delta E_{\mathrm{EM}} < 0$ implies $\Delta_{\mathrm{strong}} =\allowbreak{} \Delta m_{\mathfrak{n}\mathfrak{p}} -\allowbreak{} \Delta E_{\mathrm{EM}} >\allowbreak{} \Delta m_{\mathfrak{n}\mathfrak{p}} >\allowbreak{} 0$. Subtracting $(S^2 -\allowbreak{} 1)(m_u +\allowbreak{} m_d) -\allowbreak{} 4 Q_{\mathrm{KM}}^2(m_d -\allowbreak{} m_u) =\allowbreak{} 0$ rearranges identically in $R$ to $(4 Q_{\mathrm{KM}}^2 +\allowbreak{} S^2 -\allowbreak{} 1)m_u =\allowbreak{} (4 Q_{\mathrm{KM}}^2 -\allowbreak{} S^2 +\allowbreak{} 1)m_d$.
+
+\emph{Item 3.} Using only monoid associativity and $T_1 T_2 T_1 = T_2 T_1 T_2$,
+
+\[
+  J_2 J_3
+  \;=\;
+  T_1(T_1 T_2 T_1)T_1 T_2
+  \;=\;
+  T_1(T_2 T_1 T_2)T_1 T_2
+  \;=\;
+  T_1 T_2 T_1(T_2 T_1 T_2)
+  \;=\;
+  (T_2 T_1 T_2)(T_1 T_2 T_1)
+  \;=\;
+  T_2 T_1(T_2 T_1 T_2)T_1
+  \;=\;
+  T_2 T_1(T_1 T_2 T_1)T_1
+  \;=\;
+  T_2 T_1^2(T_2 T_1^2)
+  \;=\;
+  J_3 J_2.
+\]
+
+In $H_3(R, q)$, expanding $T_1^2 = 1 + h T_1$ and $T_2(1 +\allowbreak{} h T_1)T_2 =\allowbreak{} T_2^2 +\allowbreak{} h T_2 T_1 T_2 =\allowbreak{} 1 +\allowbreak{} h T_2 +\allowbreak{} h T_1 T_2 T_1$ gives the basis coordinates of $J_2$ and $J_3$; multiplying against $T_1$ and $T_2$ verifies $(J_2 + J_3)x = x(J_2 + J_3)$ and $(J_2 J_3)x = x(J_2 J_3)$ for every $x \in H_3(R, q)$. Under the three algebra homomorphisms $\rho_{(3)}(T_i) = q$, $\rho_{(1,1,1)}(T_i) = -q^{-1}$, and $\rho_{(2,1)}$ on $R^2$, direct evaluation using $q\,q^{-1} = 1$ yields $(q^2, q^4)$ on $(3)$, $(q^{-2}, q^{-4})$ on $(1, 1, 1)$, and lower-triangular operators on $(2, 1)$ with diagonal $(q^2, q^{-2})$ and $(q^{-2}, q^2)$, sum $(q^2 + q^{-2})I_2$, product $I_2$, and eigenvectors $v_+ = (q + q^{-1}, 1)$, $v_- = (0, 1)$.
+
+\emph{Item 4.} When $q > 1$, both $q - q^{-1} > 0$ and $q + q^{-1} > 0$, so $q^2 -\allowbreak{} q^{-2} =\allowbreak{} (q -\allowbreak{} q^{-1})(q +\allowbreak{} q^{-1}) >\allowbreak{} 0$; similarly $0 < q^{-4} < q^{-2} < 1 < q^2 < q^4$ yields $q^{-2} +\allowbreak{} q^{-4} <\allowbreak{} q^2 +\allowbreak{} q^{-2} <\allowbreak{} q^2 +\allowbreak{} q^4$. Multiplying $m_{Q_1} m_{\bar{q}_1}\Delta M_1 =\allowbreak{} \kappa w_1(q^2 -\allowbreak{} q^{-2})$ by $w_2$ and $m_{Q_2} m_{\bar{q}_2}\Delta M_2 =\allowbreak{} \kappa w_2(q^2 -\allowbreak{} q^{-2})$ by $w_1$ equates both sides to $\kappa w_1 w_2(q^2 - q^{-2})$.
+\end{proof}
+
+\phantomsection\label{rem:cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison}\section{Flavor–Force Dictionary, Polarizability Closure, and Open Structural Problems}
 \label{sec:eightfold-open-problems}
 \sectionannot{sec:eightfold-open-problems}
 \phantomsection\label{prose:flavor-dictionary-open-problems-intro}
@@ -27115,7 +27276,67 @@ If $H_u$ is real symmetric ($h_{rs} \in R$), $\mathrm{Im}(h_{12}h_{23}h_{13}^*) 
 \emph{Item 3.} In $R[\zeta_5] =\allowbreak{} R \cdot 1 \oplus\allowbreak{} R \cdot \zeta_5 \oplus\allowbreak{} R \cdot \zeta_5^2 \oplus\allowbreak{} R \cdot \zeta_5^3$ with $\zeta_5^4 =\allowbreak{} -1 -\allowbreak{} \zeta_5 -\allowbreak{} \zeta_5^2 -\allowbreak{} \zeta_5^3$, one has $\zeta_5^5 = 1$ and $\zeta_5^7 =\allowbreak{} \zeta_5^2 =\allowbreak{} \overline{\zeta_5^3}$. Subtracting $\overline{\zeta_5^r}$ from $\zeta_5^r$ yields non-zero basis coefficients $\pm 1$ for every $r \in \{1, 2, 3, 4\}$. Substituting $h_{12} = f_3(c_5 + i s_5)$, $h_{23} = f_5$, and $h_{13} = f_7$ into Item 2 gives $\mathrm{Im}(h_{12}h_{23}h_{13}^*) =\allowbreak{} f_3 f_5 f_7 s_5 >\allowbreak{} 0$, whence $\mathrm{Im}(\det\nolimits_3[H_u, H_d]) =\allowbreak{} -2(d_2 -\allowbreak{} d_1)(d_3 -\allowbreak{} d_2)(d_3 -\allowbreak{} d_1)f_3 f_5 f_7 s_5 <\allowbreak{} 0$.
 \end{proof}
 
-\phantomsection\label{rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison}\begin{proposition}[{Natural-unit $(\hbar c)^3$ magnetic-polarizability Cottingham subtraction, spin-2 Compton cancellation, $\mathrm{SU}(6)$ Breit--Darwin hyperfine mass-recoil, and relativistic Foldy--Darwin finite-radius dilution}]
+\phantomsection\label{rem:chiral-quark-b3-slots-and-jarlskog-cp-comparison}\begin{theorem}[{Negative rational $j$-invariants of Klein and Bring elliptic quotients, ordered-ring disjointness from real split-nome Tate and colour spectral curves across locally varying $q(x) > 1$ patches, quadratic aether extension $k_{q(x)}$, and rank-$3$ companion $q$-difference $(-r, 0, +r)$ slope splitting}]
+  \label{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
+  \blockannot[compiled]{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.split_tate_and_colour_curve_disjoint_from_negative_rational_j}{quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes.md}
+  \uses{def:aether-parameter, prop:color-su3-from-g2, thm:bring-genus-adams-cabling-three-generations, thm:chiral-quark-b3-slots-and-jarlskog-cp}
+Let $R$ be a commutative ring. For any Weierstrass elliptic model $W = (a_1, a_2, a_3, a_4, a_6)$ over $R$, the Tate invariants $(c_4, c_6, \Delta)$ satisfy the universal syzygy $c_4^3 - c_6^2 = 1728\,\Delta$ \cite{tate1974}:
+
+\begin{enumerate}
+  \item \emph{Exact negative rational $j$-invariants of Klein and Bring elliptic quotients.} Over $R$, the conductor-$49$ elliptic factor $E_{\mathrm{Klein}} \colon y^2 +\allowbreak{} xy =\allowbreak{} x^3 -\allowbreak{} x^2 -\allowbreak{} 2x -\allowbreak{} 1$ of Klein's genus-$3$ quartic ($\mathrm{Jac}(\Sigma_3) \sim\allowbreak{} E_{\mathrm{Klein}}^3$) \cite{klein1884ikosaeder} and the three canonical conductor-$50$ elliptic quotients of Bring's genus-$4$ curve ($\mathrm{Jac}(\Sigma_4) \sim\allowbreak{} E_{50a}^3 \times E_{50b}$) \cite{bring1786, riera-rodriguez-1992} have strictly negative discriminants and negative rational $j$-invariants $j =\allowbreak{} c_4^3 / \Delta \in \mathbb{Q}_{< 0}$:
+\end{enumerate}
+
+\[
+  (c_4, \Delta, j)\bigl(E_{\mathrm{Klein}}\bigr) = (105, -343, -3375),
+  \qquad
+  (c_4, \Delta, j)\bigl(E_{50a,1}\bigr) = \bigl(25, -1250, -\tfrac{25}{2}\bigr),
+\]
+
+\[
+  (c_4, \Delta, j)\bigl(E_{50b}\bigr) = \bigl(16, -1600, -\tfrac{64}{25}\bigr),
+  \qquad
+  (c_4, \Delta, j)\bigl(E_{50a,3}\bigr) = \bigl(145, -800, -\tfrac{121945}{32}\bigr).
+\]
+
+\begin{enumerate}
+  \item \emph{Ordered-ring disjointness from real split-nome Tate and colour spectral curves, and quadratic aether extension $k_{q(x)}$.} Let $R$ be a strict linearly ordered commutative ring. Every Weierstrass or real split-nome Tate curve $E_{q_T}$ ($0 < q_T < 1$) with $\Delta > 0$ satisfies $c_4^3 =\allowbreak{} 1728\Delta +\allowbreak{} c_6^2 \ge\allowbreak{} 1728\Delta >\allowbreak{} 0$, while the colour spectral quartic invariant $P_4(s)$ ($s = q^{1/2}$) satisfies the sum-of-squares bound
+\end{enumerate}
+
+\[
+  32\,P_4(s) \;=\; (8s^2 + 2s - 5)^2 + 3(2s - 1)^2 + 36 \;\ge\; 36 \;>\; 0
+\]
+alongside positive degree-$12$ discriminant $N_{12}(s) > 0$. Consequently, cross-cleared equality against any negative rational $j_\Sigma = N_\Sigma / D_\Sigma < 0$ ($N_\Sigma < 0 < D_\Sigma$) is impossible over $R$ for every local patch value $q(x) > 1$. Moreover, a constant rational invariant $j_\Sigma \in \mathbb{Q}$ can satisfy the cleared first-order Laurent modular equation on at most two values of $q$ (failing on at least one of any three distinct patches $q_1 < q_2 < q_3$), whereas for every patch $q(x) > 1$ with trace $\delta(x) := q(x) + q(x)^{-1}$, the quadratic \refterm{aether} extension $k_{q(x)} :=\allowbreak{} R[X]/(X^2 -\allowbreak{} \delta(x)X +\allowbreak{} 1)$ (\hyperref[def:aether-parameter]{aether parameter}) factors $(X -\allowbreak{} q(x))(X -\allowbreak{} q(x)^{-1}) =\allowbreak{} X^2 -\allowbreak{} \delta(x)X +\allowbreak{} 1$ with positive hyperbolic discriminant $\delta(x)^2 -\allowbreak{} 4 =\allowbreak{} (q(x) -\allowbreak{} q(x)^{-1})^2 >\allowbreak{} 0$.
+
+\begin{enumerate}
+  \item \emph{Rank-$3$ companion $q$-difference Cayley--Hamilton law, symmetric $(-r, 0, +r)$ Newton-polygon slope splitting, and unipotent Stokes dichotomy.} Over $R$, the companion endomorphism $C(a_2, a_1, a_0) \in \mathrm{End}_R(R^3)$ of the order-$3$ $q$-difference recurrence $\psi_{n+3} +\allowbreak{} a_2\psi_{n+2} +\allowbreak{} a_1\psi_{n+1} +\allowbreak{} a_0\psi_n =\allowbreak{} 0$ satisfies $\det(\lambda I_3 -\allowbreak{} C) =\allowbreak{} \lambda^3 +\allowbreak{} a_2\lambda^2 +\allowbreak{} a_1\lambda +\allowbreak{} a_0$ and $C^3 + a_2 C^2 + a_1 C + a_0 I_3 = 0$. For coefficient valuations $(v_0, v_1, v_2, v_3) \in \mathbb{Z}^4$ with consecutive Ramis--Sauloy--Zhang slopes $s_k := v_k - v_{k-1}$ ($k = 1, 2, 3$) \cite{ramis-sauloy-zhang2013}:
+\begin{itemize}
+  \item $s_1 + s_2 + s_3 = v_3 - v_0$, and the scalar cube $(\sigma_q - \alpha)^3$ has zero slope splitting ($s_1 = s_2 = s_3 = -v(\alpha)$);
+  \item every palindromic unimodular rank-$3$ companion system with valuations $(0, -r, -r, 0)$ ($r \ge 1$) splits into three distinct symmetric slopes
+\end{itemize}
+\end{enumerate}
+
+\[
+  (s_1, s_2, s_3) \;=\; (-r,\; 0,\; +r),
+  \qquad
+  -r \;<\; 0 \;<\; +r,
+  \qquad
+  s_1 + s_2 + s_3 \;=\; 0,
+\]
+realized at $r = 1$ by the $z$-graded coloured-Jones $A$-polynomial companion \cite{garoufalidis-le-2005}, at $r = 2$ by the three-strand gluon-unit cubic $(X -\allowbreak{} 1)\bigl(X^2 -\allowbreak{} (1 -\allowbreak{} q^2 -\allowbreak{} q^{-2})X +\allowbreak{} 1\bigr)$, and at $r = 4$ by the figure-eight $g^2$ cubic; and over strict linearly ordered $R$ with $q > 1$, an upper-triangular unipotent Stokes operator $U(\alpha, \beta, \gamma)$ commutes with the graded diagonal model $\mathrm{diag}(q^{-r}, 1, q^r)$ if and only if $\alpha = \beta = \gamma = 0$.
+\end{theorem}
+
+\begin{proof}[{Division-free Tate Weierstrass syzygy, quartic sum-of-squares positivity, three-point quadratic root bound, $3 \times 3$ companion polynomial algebra, and Newton-polygon convex-hull differences}]
+  \label{prf:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}
+  \blockannot[compiled]{prf:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes}{QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting}{quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.md}
+  \uses{thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes, thm:bring-genus-adams-cabling-three-generations}
+\emph{Item 1.} Expanding Tate's polynomial formulas for $b_2, b_4, b_6, b_8, c_4, c_6, \Delta$ over arbitrary $R$ verifies $c_4^3 - c_6^2 = 1728\Delta$ identically. Evaluating on $(1, -1, 0, -2, -1)$, $(1, 0, 1, -1, -2)$, $(0, 2, 0, 1, 2)$, and $(1, 1, 1, -3, 1)$ gives the four stated $(c_4, \Delta)$ pairs in $R$, whose cleared cross-products confirm $j =\allowbreak{} -3375, -\tfrac{25}{2}, -\tfrac{64}{25}, -\tfrac{121945}{32}$.
+
+\emph{Item 2.} In any strict linearly ordered commutative ring $R$, $c_6^2 \ge 0$ and $\Delta > 0$ imply $c_4^3 =\allowbreak{} 1728\Delta +\allowbreak{} c_6^2 \ge\allowbreak{} 1728\Delta >\allowbreak{} 0$. Likewise, expanding $(8s^2 +\allowbreak{} 2s -\allowbreak{} 5)^2 +\allowbreak{} 3(2s -\allowbreak{} 1)^2 +\allowbreak{} 36 =\allowbreak{} 64s^4 +\allowbreak{} 32s^3 -\allowbreak{} 64s^2 -\allowbreak{} 32s +\allowbreak{} 64 =\allowbreak{} 32(2s^4 +\allowbreak{} s^3 -\allowbreak{} 2s^2 -\allowbreak{} s +\allowbreak{} 2)$ shows $32 P_4(s) \ge 36 > 0$ for every $s \in R$. For any $N_\Sigma < 0 < D_\Sigma$, one has $D_\Sigma c_4^3 >\allowbreak{} 0 >\allowbreak{} N_\Sigma \Delta$ and $256 D_\Sigma P_4(s)^3 >\allowbreak{} 0 >\allowbreak{} N_\Sigma N_{12}(s)$, ruling out equality. Furthermore, if a quadratic $D_\Sigma q^2 +\allowbreak{} (744 D_\Sigma -\allowbreak{} N_\Sigma)q +\allowbreak{} 196884 D_\Sigma =\allowbreak{} 0$ with $D_\Sigma > 0$ vanished at three points $q_1 < q_2 < q_3$, pairwise subtraction and cancellation of $(q_2 - q_1) > 0$, $(q_3 - q_2) > 0$, and $(q_3 - q_1) > 0$ would force $D_\Sigma = 0$, a contradiction; by contrast, $(X -\allowbreak{} q)(X -\allowbreak{} q^{-1}) =\allowbreak{} X^2 -\allowbreak{} (q +\allowbreak{} q^{-1})X +\allowbreak{} q q^{-1} =\allowbreak{} X^2 -\allowbreak{} \delta X +\allowbreak{} 1$ with $\delta^2 - 4 = (q - q^{-1})^2 > 0$ for every $q > 1$.
+
+\emph{Item 3.} Direct $3 \times 3$ coordinate expansion on $C(a_2, a_1, a_0)$ verifies $\mathrm{tr}(C) = -a_2$, $\det(C) = -a_0$, $\det(\lambda I_3 -\allowbreak{} C) =\allowbreak{} \lambda^3 +\allowbreak{} a_2\lambda^2 +\allowbreak{} a_1\lambda +\allowbreak{} a_0$, and $C^3 + a_2 C^2 + a_1 C + a_0 I_3 = 0$. Telescoping $(v_1 -\allowbreak{} v_0) +\allowbreak{} (v_2 -\allowbreak{} v_1) +\allowbreak{} (v_3 -\allowbreak{} v_2)$ gives $v_3 - v_0$. On $(3v(\alpha), 2v(\alpha), v(\alpha), 0)$, each difference equals $-v(\alpha)$, whereas on $(0, -r, -r, 0)$ with $r \ge 1$ the consecutive differences are $(-r -\allowbreak{} 0, -r -\allowbreak{} (-r), 0 -\allowbreak{} (-r)) =\allowbreak{} (-r, 0, +r)$ with $-r < 0 < +r$. Finally, the off-diagonal entries of $U(\alpha, \beta, \gamma)\,\mathrm{diag}(q^{-r}, 1, q^r) -\allowbreak{} \mathrm{diag}(q^{-r}, 1, q^r)\,U(\alpha, \beta, \gamma)$ are $\alpha(1 - q^{-r})$, $\beta(q^r - 1)$, and $\gamma(q^r - q^{-r})$; since $q > 1$ and $r \ge 1$ imply $q^{-r} < 1 < q^r$, all three factors are strictly positive, forcing $\alpha = \beta = \gamma = 0$.
+\end{proof}
+
+\phantomsection\label{rem:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-scope}\begin{proposition}[{Natural-unit $(\hbar c)^3$ magnetic-polarizability Cottingham subtraction, spin-2 Compton cancellation, $\mathrm{SU}(6)$ Breit--Darwin hyperfine mass-recoil, and relativistic Foldy--Darwin finite-radius dilution}]
   \label{prop:cottingham-inelastic-breit-darwin}
   \blockannot[compiled]{prop:cottingham-inelastic-breit-darwin}{QOU.EightfoldWay.CottinghamInelasticAndBreitDarwin.cottingham_inelastic_and_breit_darwin_package}{quantum-observable-universe/eightfold-way/cottingham-inelastic-breit-darwin.md}
   \uses{def:constituent-magnetic-moment}
@@ -102080,6 +102301,11 @@ G.~S. Joyce.
 \newblock {\em Journal of Physics A: Mathematical and General},
   31(22):5105--5115, 1998.
 
+\bibitem{jucys1974}
+Algimantas~A. Jucys.
+\newblock {Symmetric polynomials and the center of the symmetric group ring}.
+\newblock {\em Reports on Mathematical Physics}, 5(1):107--112, 1974.
+
 \bibitem{kadison1999}
 Lars Kadison.
 \newblock {\em {New Examples of Frobenius Extensions}}, volume~14 of {\em
@@ -102400,6 +102626,11 @@ Helge Kragh.
 Peter~B. Kronheimer and Tomasz~S. Mrowka.
 \newblock {Witten's conjecture and Property P}.
 \newblock {\em Geometry \& Topology}, 8:295--310, 2004.
+
+\bibitem{kuperberg1996}
+Greg Kuperberg.
+\newblock {Spiders for rank 2 Lie algebras}.
+\newblock {\em Communications in Mathematical Physics}, 180(1):109--151, 1996.
 
 \bibitem{kutzelnigg1984}
 Werner Kutzelnigg.
@@ -103614,6 +103845,11 @@ Tadao Tannaka.
 \newblock {{\"U}ber den Dualit{\"a}tssatz der nichtkommutativen topologischen
   Gruppen}.
 \newblock {\em T{\^{o}}hoku Mathematical Journal}, 45:1--12, 1939.
+
+\bibitem{tate1974}
+John Tate.
+\newblock {The Arithmetic of Elliptic Curves}.
+\newblock {\em Inventiones Mathematicae}, 23:179--206, 1974.
 
 \bibitem{tate1967}
 John~T. Tate.
