@@ -10,7 +10,7 @@ tags:
     - swarm-management
     - strangler
 created_at: 2026-12-15T17:35:00Z
-updated_at: 2026-12-17T11:20:32Z
+updated_at: 2026-12-17T11:45:28Z
 parent: qou-swrm
 related:
     - qou-sfms
@@ -152,3 +152,4 @@ Heartbeat #36: origin/main @ 93febe4b38c (68 PRs merged across qou + platform re
 - **Heartbeat #70 (2026-12-17T10:40:32Z):** `session_92bff8c9` active (`20G` free disk; `195` PRs merged @ `f9d84e34b66d` including `#15379` [Bring `#15296`], `#15382` [`N66+N32` Reeb domain-wall/GW], `#15383` [`N5+N26` trace-to-mass sign lock], and `#15385` [Chapter 0 `chapter-overview.md` conditional Form-C FSC formula & `q_0` evaluation]; `W5` finalizing `FSC-1+2+3`; `W1` finalizing `FSC-4`).
 - **Heartbeat #71 (2026-12-17T10:53:29Z):** Merged `#15387` (`FSC-4` unconditional Bloch-defect jet cut + Prop. 3.9.3 Haar KMS sunset -> `d9ada4c241d`, `#196`); `W5` finalizing `FSC-1..3` (`#15381`), `W8` running `N43` `D_3` Yukawa probe (`#15386`), dispatched `W1` on Wave-4B (`#15388`), queued Wave-4A (`#15389`) and trap-fixed `CR-1` (`#15390`) + `CR-2` (`#15391`). Disk 19G free.
 - **Heartbeat #72 (2026-12-17T11:20:32Z):** Standing `+12h` merge+repin grant extended to `22:55:54Z 2026-12-17` (`#15392` -> `b76039f2d91`, `#197`); merged `#15393` (`FSC-1..3` -> `f60729ed749`, `#198`) and `#15394` (`N43` `D_3` Yukawa Dirac spin-orbit -> `a64193341ce`, `#199`); `W1` (`#15388`, Wave-4B) and `W5` (`#15389`, Wave-4A) running final `strangler-ratchet-diff.py`; `W8` building `CR-1` (`#15390`); `CR-2` (`#15391`) and unified wiring queued next. Disk 19G free.
+- **Heartbeat #73 (2026-12-17T11:45:28Z):** Merged `#15397` (Wave-4B `N64+N66+N12` -> `64f0543f2b2`, `#200`), `#15398` (`CR-1` `CR-D+CR-A` -> `ccd9e1f83c1`, `#201`), and `#15399` (Born epigraph cleanup + 5-locale `.po` -> `e3956798bfd`, `#202`); triggered `Paper PDF` on `e3956798bfd`; `W5` finalizing Wave-4A (`#15389`), `W1` building `CR-2` (`#15391`), `W8` building Wave-4C `N43` (`#15395`). Disk 21G free.
