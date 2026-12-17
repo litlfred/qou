@@ -5,46 +5,46 @@
  "translations": "translations",
  "catalogue": "introduction",
  "hashes": {
-  "ar": "1a23913c85ed39d5",
-  "es": "5788bbecbc0c3b4f",
-  "fr": "c3f6064bc8af2226",
-  "ru": "05a4af8df6f691d9",
-  "zh": "595f349340af18e5"
+  "ar": "a803233393195277",
+  "es": "fc17e990b81e0c30",
+  "fr": "497e9e4ff9cb6a06",
+  "ru": "b54080fef597c430",
+  "zh": "f03f60acbe5d6a66"
  },
  "strings": [
   {
-   "msgid": "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}",
-   "hash": "f1856b96e0d67962",
+   "msgid": "\"I am now convinced that theoretical physics is actual philosophy.\"   — Max Born \\cite{born1978}",
+   "hash": "c320d5c8ffc99835",
    "sources": [
     "folio/quantum-observable-universe/introduction/intro.md"
    ],
    "locales": {
     "ar": {
-     "text": "«إنني مقتنع الآن بأن الفيزياء النظرية هي فلسفة حقيقية.» — ماكس بورن، حياتي: ذكريات حائز جائزة نوبل (1978) \\cite{born1978}",
+     "text": "«إنني مقتنع الآن بأن الفيزياء النظرية هي فلسفة حقيقية.» — ماكس بورن \\cite{born1978}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "es": {
-     "text": "«Ahora estoy convencido de que la física teórica es verdadera filosofía.»   — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}",
+     "text": "«Ahora estoy convencido de que la física teórica es verdadera filosofía.»   — Max Born \\cite{born1978}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "fr": {
-     "text": "« Je suis désormais convaincu que la physique théorique est véritablement de la philosophie. » — Max Born, My Life: Recollections of a Nobel Laureate (1978) \\cite{born1978}",
+     "text": "« Je suis désormais convaincu que la physique théorique est véritablement de la philosophie. » — Max Born \\cite{born1978}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "ru": {
-     "text": "«Теперь я убеждён, что теоретическая физика — это подлинная философия». — Макс Борн, «Моя жизнь: воспоминания нобелевского лауреата» (1978) \\cite{born1978}",
+     "text": "«Теперь я убеждён, что теоретическая физика — это подлинная философия». — Макс Борн \\cite{born1978}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []
     },
     "zh": {
-     "text": "“我现在深信，理论物理学就是真正的哲学。” —— 马克斯·玻恩，《我的一生：一位诺贝尔奖得主的回忆录》（1978）\\cite{born1978}",
+     "text": "“我现在深信，理论物理学就是真正的哲学。” —— 马克斯·玻恩 \\cite{born1978}",
      "status": "unattributed",
      "fuzzy": false,
      "candidates": []

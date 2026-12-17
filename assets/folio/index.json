@@ -28016,7 +28016,7 @@
         },
         {
           "path": "quantum-observable-universe/introduction/intro.md",
-          "bytes": 13939,
+          "bytes": 13886,
           "size": "13.6 KB"
         },
         {
@@ -59110,6 +59110,11 @@
           "size": "5.4 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/Nuclear/ReebBondSpinOrbitD3ProfileN43.lean",
+          "bytes": 25726,
+          "size": "25.1 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/Nuclear/ReebTensorSpinOrbitReading.lean",
           "bytes": 3392,
           "size": "3.3 KB"
@@ -61090,6 +61095,11 @@
           "size": "29.0 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmRelativeMotivic3ChainDipoleCosetAndExteriorTrace.lean",
+          "bytes": 48075,
+          "size": "46.9 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/AlphaEmSpechtHookExclusion90.lean",
           "bytes": 27064,
           "size": "26.4 KB"
@@ -61155,6 +61165,11 @@
           "size": "2.5 KB"
         },
         {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BornGnsTotalityChannelFusionAndGaloisCptN20N18N32.lean",
+          "bytes": 34539,
+          "size": "33.7 KB"
+        },
+        {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BorromeanPureBraidUniquenessAndNeutronOrientationN26.lean",
           "bytes": 65203,
           "size": "63.7 KB"
@@ -61188,6 +61203,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNS.lean",
           "bytes": 27922,
           "size": "27.3 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BringA4StarFiniteSlabOverlapAndForceKnotT35N64N66N12.lean",
+          "bytes": 30750,
+          "size": "30.0 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringConjugationOnGm.lean",
@@ -61228,6 +61248,11 @@
           "path": "quantum-observable-universe/lean/QOU/StandardModel/BringZeroModeClassicalCriterion.lean",
           "bytes": 4035,
           "size": "3.9 KB"
+        },
+        {
+          "path": "quantum-observable-universe/lean/QOU/StandardModel/BrunnianClusterZeroPointAndConformalHodgeAreaCancellation.lean",
+          "bytes": 20661,
+          "size": "20.2 KB"
         },
         {
           "path": "quantum-observable-universe/lean/QOU/StandardModel/CSGramKappaAlgebraic.lean",

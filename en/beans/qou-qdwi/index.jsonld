@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-qdwi",
+  "dcterms:title": "Tranche 5 (Monograph Hypothesis Alignment): Upfront V0/V1/V2/QU/QOU/tau reference boundary & block-statement hypothesis cleanup",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-17T12:01:26Z",
+  "dcterms:modified": "2026-12-17T12:01:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dq3c/",
+    "dcterms:identifier": "qou-dq3c",
+    "dcterms:title": "Epic: Pullback results to vacuum ring & quadratic aether extension; clarify QU vs QOU axioms vs transcription functor and clean up hypotheses"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-qdwi--tranche-5-monograph-hypothesis-alignment-upfront-v.md"
+  },
+  "dcterms:description": "Prepare owner-card batch for monograph blocks whose prose over-assumes a field, arbitrary ground parameter q, full QOU, or transcribed modules when the proof lives in vacuum ring (k, δ), quadratic extension k_q, or QU (e.g. aether-parameter-formal-group, Hecke/Markov tower statements, and Ch. 2-3 bridge blocks), adding a concise hypothesis-stratum summary in Ch. 2-3."
+}

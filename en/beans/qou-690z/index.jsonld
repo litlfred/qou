@@ -1,0 +1,24 @@
+{
+  "@context": {
+    "dcterms": "http://purl.org/dc/terms/",
+    "schema": "https://schema.org/"
+  },
+  "@id": "./",
+  "@type": "schema:CreativeWork",
+  "dcterms:identifier": "qou-690z",
+  "dcterms:title": "Tranche 4 (Transcription Functor Boundary Cleanup): Demote gratuitous T3/T4 R-Mod & Matrix hypotheses to pre-fibre V1/V2/T2 and shrink pre-transcription baseline",
+  "schema:additionalType": "task",
+  "schema:creativeWorkStatus": "todo",
+  "schema:keywords": "priority:high",
+  "dcterms:created": "2026-12-17T12:01:26Z",
+  "dcterms:modified": "2026-12-17T12:01:26Z",
+  "dcterms:isPartOf": {
+    "@id": "../qou-dq3c/",
+    "dcterms:identifier": "qou-dq3c",
+    "dcterms:title": "Epic: Pullback results to vacuum ring & quadratic aether extension; clarify QU vs QOU axioms vs transcription functor and clean up hypotheses"
+  },
+  "dcterms:source": {
+    "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-690z--tranche-4-transcription-functor-boundary-cleanup-d.md"
+  },
+  "dcterms:description": "Pull back pre-fibre algebraic theorems currently typed in T3 (293 R-Mod/LinearMap files) or T4 (1,057 Matrix/Field files) to V1 (k, δ), V2 (k_q), or T2 (D_R), isolating the transcription fibre functor τ strictly to module rank n = rank_R τ(V_0) (N46), post-τ module trace tr_R (N14, N33), symmetric module flip & modular clock U_* = E^{-T}E, maximal torus R-points, and Λ^{even} R^5 state counting; lock gains with scripts/pre-transcription-audit.py --shrink."
+}

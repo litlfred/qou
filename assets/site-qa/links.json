@@ -1,47 +1,7 @@
 {
  "$schema": "site-link-report/v1",
- "pages": 101194,
+ "pages": 101201,
  "unresolved": [
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ar/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/assets/index.html",
-   "href": "../export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "en/quantum-observable-universe/index.hydrated.html",
-   "href": "export/quantum-observable-universe-public-comment-latest.pdf"
-  },
   {
    "page": "en/rust-api/borromean_recurrence_crt/index.html",
    "href": "q"
@@ -107,68 +67,12 @@
    "href": "qou_ring_mesh.html"
   },
   {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "es/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "fr/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
    "page": "index.html",
    "href": "branches/"
   },
   {
    "page": "index.html",
    "href": "decisions/"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "index.html",
-   "href": "en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "ru/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   },
   {
    "page": "simulators/bach2013-double-slit-sim/index.html",
@@ -1601,22 +1505,6 @@
   {
    "page": "v0/papers/quantum-observable-universe/blocks/tbl-notation-register-table7-data/index.html",
    "href": "../../../../../en/quantum-observable-universe/notation-collisions.md"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
-  },
-  {
-   "page": "zh/quantum-observable-universe/index.hydrated.html",
-   "href": "../../en/quantum-observable-universe/export/quantum-observable-universe-public-comment-latest.pdf"
   }
  ],
  "selfAddress": [
