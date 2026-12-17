@@ -339,7 +339,7 @@
 
 \title{The Mechanics and Elements of Quantum Observable Universes}
 \author{Frederick Leitner}
-\date{2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/a4470184a9e984af496913b59c1c231849d4e8f9}{\texttt{a4470184a}})}
+\date{2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/f9d84e34b66d3ac272d7735b9ab1422208ed675a}{\texttt{f9d84e34b}})}
 
 \definecolor{foliolink}{HTML}{2B4C7E}
 \hypersetup{
@@ -358,7 +358,7 @@
 \vspace*{0.2cm}
 {\LARGE\bfseries The Mechanics and Elements of Quantum Observable Universes}\\[0.8em]
 {\large Frederick Leitner\begingroup\renewcommand{\thefootnote}{\fnsymbol{footnote}}\footnote{\href{mailto:frederick.leitner@gmail.com}{\texttt{frederick.leitner@gmail.com}}}\endgroup\setcounter{footnote}{0}}\\[0.4em]
-{\large 2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/a4470184a9e984af496913b59c1c231849d4e8f9}{\texttt{a4470184a}})}
+{\large 2026-12-17 (commit \href{https://github.com/litlfred/qou/commit/f9d84e34b66d3ac272d7735b9ab1422208ed675a}{\texttt{f9d84e34b}})}
 \end{center}
 
 \vspace{0.8em}
@@ -699,6 +699,19 @@ and its trace is a \hyperref[def:categorical-action]{categorical action}. The \h
 \hyperref[chap:predicted-spectra]{\emph{Predicted Particle Spectra}} lists the fundamental fermions as knots and builds mesons, nucleons and atomic shells from them.
 
 \hyperref[chap:observations]{\emph{Physical Observations}} sets the numbers against measurement. Three inputs calibrate: the electron mass sets the scale, the proton-to-electron ratio fixes $q_0 \approx 1.10998$ (\hyperref[rem:epistemic-status-of-calibrations]{which pin the numbers use}), and the charged-pion mass sets the meson scale. Everything else is computed, and each result is reported against the target of one hundredth of the experimental error bar.
+
+As a concrete instance, the fine-structure constant $\alpha$ satisfies the conditional two-loop Bring–Schwinger fixed-point equation (\hyperref[prop:em-coupling-fixed-point]{EM coupling fixed point}, \hyperref[conj:alpha-em-two-loop-bloch-schwinger]{two-loop Bloch–Schwinger fixed point}). Writing $[n]_q :=\allowbreak{} (q^n -\allowbreak{} q^{-n})/(q -\allowbreak{} q^{-1})$ for the balanced quantum integer, $h := q - q^{-1}$ for the Hecke skein step, and $\mathrm{Li}_3(z) :=\allowbreak{} \sum_{m \ge 1} z^m/m^3$ for the trilogarithm, the self-consistent coupling relation reads
+
+\[
+  \frac{1}{\alpha}
+  \;=\;
+  q\,[9]_q\,[10]_q \;+\;
+  \frac{2}{3\pi} \;+\;
+  \alpha\,\frac{[2]_q}{8\pi}\bigl(1 - h^2\alpha\bigr) \;+\;
+  \frac{[2]_q\bigl(\zeta(3) - \mathrm{Li}_3(q^{-2})\bigr)}{64\pi^2}\,\alpha^2 .
+\]
+
+At the proton-pinned local ambient patch parameter $q_0 \approx 1.109978582751$ ($\mathrm{Cal}_q$, using zero electromagnetic input, where $[2]_{q_0} \approx 2.010897$ and $h_0 :=\allowbreak{} q_0 -\allowbreak{} q_0^{-1} \approx\allowbreak{} 0.209060$), the four terms evaluate in sequence: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \approx\allowbreak{} 136.823208854$ (with $[9]_{q_0} \approx 10.363518$ and $[10]_{q_0} \approx 11.894275$); the genus-$4$ Bring Gauss–Bonnet zero mode $b_1/\mathrm{Area} =\allowbreak{} 2g/(4\pi(g -\allowbreak{} 1)) =\allowbreak{} 2/(3\pi)$ adds $+0.212206591$, bringing tree plus zero mode to $137.035415444$; the one-loop Habiro self-energy $+\alpha([2]_{q_0}/(8\pi))(1 -\allowbreak{} h_0^2\alpha)$ adds $+0.000583683$, giving the one-loop Form-B fixed point $1/\alpha \approx 137.035999127$ ($-0.37\;\mathrm{ppb}$, $-2.38\sigma$ against CODATA 2022 \cite{codata2022}); and the two-loop weight-three Bloch defect $+c_2\alpha^2$ with $c_2 :=\allowbreak{} [2]_{q_0}(\zeta(3) -\allowbreak{} \mathrm{Li}_3(q_0^{-2}))/(64\pi^2)$ adds $+0.000000047$, giving the conditional two-loop Form-C fixed point $1/\alpha \approx 137.035999174$ against the CODATA 2022 measurement $137.035999177(21)$ ($-0.024\;\mathrm{ppb}$, $-0.16\sigma$, within $1\sigma$). Three algebraic ingredients in this equation are proved: the $[9]_q[10]_q$ Clebsch–Gordan parabolic index algebra, the zero-mode ratio $b_1/\mathrm{Area} = 2/(3\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, and the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still gate the full relation: the two-strand index selection $N = 9$ together with the leading factor $q$, the per-loop period share $\mu_1 = 1/(8\pi)$, the Dyson additive self-energy assembly, and the two-loop Bloch-defect coefficient $c_2$, alongside the integer $12$ in the proton pin fixing $q_0$.
 
 \hyperref[chap:molecular-construction]{\emph{Molecular Construction from Nucleon Braids}} and \hyperref[chap:organic-chemistry]{\emph{Organic Chemistry from Hopf Chains}} carry the braids up to molecules, from water's bond angle to the benzene ring.
 
