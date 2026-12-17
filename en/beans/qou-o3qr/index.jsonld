@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-o3qr",
   "dcterms:title": "Open conjecture conj:z-eq-n-rho-correction: settle or keep tracked",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-12-07T23:37:52Z",
-  "dcterms:modified": "2026-12-16T21:23:12Z",
+  "dcterms:modified": "2026-12-16T22:45:49Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
@@ -20,5 +20,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-o3qr--open-conjecture-conjz-eq-n-rho-correction-settle-o.md"
   },
-  "dcterms:description": "Tracking bean for the open conjecture conj:z-eq-n-rho-correction (folio/quantum-observable-universe/mass-theory/z-eq-n-rho-correction.ts), created by the mass-theory q-z result-completeness drain (qou-165j) so the conjecture is tracked (case (b) of skills/local/result-completeness.md). Done when the conjecture is proved with agreeing narrative and Lean, refuted, or cited to a paper that settles it."
+  "dcterms:description": "Tracking bean for the open conjecture conj:z-eq-n-rho-correction (folio/quantum-observable-universe/mass-theory/z-eq-n-rho-correction.ts), created by the mass-theory q-z result-completeness drain (qou-165j) so the conjecture is tracked (case (b) of skills/local/result-completeness.md). Done when the conjecture is proved with agreeing narrative and Lean, refuted, or cited to a paper that settles it.\n\n## 2026-12-16 — Closed in PR #15292 (main @ 3d60f559bc8e)\nStage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = \"none\"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15292` under owner Option-1 approval."
 }

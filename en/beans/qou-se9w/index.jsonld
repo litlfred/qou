@@ -8,10 +8,10 @@
   "dcterms:identifier": "qou-se9w",
   "dcterms:title": "m_tau structural route: tau mass through the muon-anchored Hecke-energy chain (canonical_mass facade shape, F-factor dressing) instead of raw volume — the guardrail-preferred form for absolute masses",
   "schema:additionalType": "task",
-  "schema:creativeWorkStatus": "in-progress",
+  "schema:creativeWorkStatus": "completed",
   "schema:keywords": "priority:normal",
   "dcterms:created": "2026-08-01T10:35:59Z",
-  "dcterms:modified": "2026-12-16T21:23:12Z",
+  "dcterms:modified": "2026-12-16T22:45:49Z",
   "dcterms:isPartOf": {
     "@id": "../qou-8lxd/",
     "dcterms:identifier": "qou-8lxd",
@@ -27,5 +27,5 @@
   "dcterms:source": {
     "@id": "https://github.com/litlfred/qou/blob/cat/cat-harness/beans/beans/defs/qou-se9w--m-tau-structural-route-tau-mass-through-the-muon-a.md"
   },
-  "dcterms:description": "## Progress (2026-11-16, PR #8200)\n- [x] Formalized `anchoredMassResidual`, `ChargedLeptonCrossingCount`, `anchoredMassResidual_scale_invariance`, and `charged_lepton_crossing_progression` in `folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean` + 50-dps mpmath witness (`qou_se9w_muon_anchored_tau_ratio_and_scale_invariance`) in PR #8200 (`ec7070e7f1b47f4548cd7f98fc2a7948b28854b0`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word."
+  "dcterms:description": "## Progress (2026-11-16, PR #8200)\n- [x] Formalized `anchoredMassResidual`, `ChargedLeptonCrossingCount`, `anchoredMassResidual_scale_invariance`, and `charged_lepton_crossing_progression` in `folio/quantum-observable-universe/lean/QOU/Eightfold/TauAnchoredRatioChiralBraidWritheAndSpectralCubicPowerSums.lean` + 50-dps mpmath witness (`qou_se9w_muon_anchored_tau_ratio_and_scale_invariance`) in PR #8200 (`ec7070e7f1b47f4548cd7f98fc2a7948b28854b0`).\n\n## 2026-11-20 — claim released (W4 batch-PR triage, owner instruction)\n\nStatus `in-progress` → `todo`. The claim came from batch PR(s) #8200, closed on the owner's instruction as vacuous or superseded (`docs/coordination/2026-11-20-batch-pr-triage.md`, PR #8531). `todo` is the status this bean had before that claim. Before the reset, nothing showed this bean completed: it is not completed or scrapped, no open PR outside those batches cites it, and no main commit since the claim names it with a closing word.\n\n## 2026-12-16 — Closed in PR #15289 (main @ 3d60f559bc8e)\nStage-`T2` `[CommRing R]` Lean formalisation (`0 sorryAx`), 85-dps `mpmath` witness (`selected = \"none\"`, `fitted_parameters = 0`), and 6-part audit report merged onto `main` in PR `#15289` under owner Option-1 approval."
 }

@@ -2,7 +2,7 @@
   "$schema": "folio-search-manifest/v1",
   "source": {
     "path": "assets/js/search-data.json",
-    "sha256": "530b2f7752b6c9a9cf4d36dc078ca9601ecbde7796d3899f984c81158e8e3fe2",
+    "sha256": "fc675dc170041df9edf0222f94a264c9187ed124eb35f94860cfa399915dc876",
     "entries": 12647,
     "bytes": 43957487
   },
@@ -22,7 +22,7 @@
       "bytes": 28595553,
       "index": {
         "path": "assets/js/search/cat-harness.idx.json",
-        "bytes": 74175258
+        "bytes": 74228729
       }
     },
     {
@@ -79,7 +79,7 @@
       "bytes": 3078616,
       "index": {
         "path": "assets/js/search/folio-assistant-core.idx.json",
-        "bytes": 9492991
+        "bytes": 9490466
       }
     },
     {
@@ -107,5 +107,5 @@
     "zh"
   ],
   "sourcePrefixed": true,
-  "base": "https://raw.githubusercontent.com/litlfred/qou/5142dd6e31e84c49e52936ddcb6e8ecec770997a/search-index/"
+  "base": "https://raw.githubusercontent.com/litlfred/qou/627801d76b7cdf406d78a29e3c1d4ddf6c67aa12/search-index/"
 }
