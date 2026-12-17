@@ -9,7 +9,7 @@ tags:
     - vacuum-ring
     - pre-transcription
 created_at: 2026-12-17T12:01:25Z
-updated_at: 2026-12-17T12:01:25Z
+updated_at: 2026-12-17T12:29:16Z
 parent: qou-ifwe
 ---
 
@@ -31,3 +31,10 @@ Sits under strangulation milestone `qou-ifwe` (sibling to `qou-dk7p` analytic/tr
 5. **Stratum T3/T4 (Post-Transcription Fibre `τ = F ∘ τ_D : C -> R-Mod`):** Restricted strictly to results depending on `ℕ`-valued module rank `n = rank_R τ(V_0)` (`N46` Bichon `B(E)` separation), post-`τ` module trace `tr_R` (`N14` Koide `2/3`, `N33` `1/dim W_s`), module symmetric flip `swap_{M,M}` & intrinsic modular clock `U_* = E^{-T}E`, maximal torus `R`-points `Hom_{R-Alg}(τ(A), R)`, and `Λ^{even} R^5` state-space dimension (`N34`, `N37`).
 
 Note: Any restatement of an existing monograph block's mathematical claim follows the ASK-FIRST owner card rule (`owner-rulings.md`); pure Lean hypothesis weakening/generalization with backward-compatible specialization lemmas and audit/ratchet tooling proceeds directly.
+
+
+## Measured Corpus Census (`origin/main` `c2cf25ba30d`, `vacuum-aether-axiom-audit.py`) & SM-27 Synthesis Pillar (`2026-12-17T12:29:16Z`)
+- **6-Stratum Census (`4,115` `T0..T4` Lean modules / `4,470` monograph `.md` blocks):**
+  `V0`: `749` Lean / `1,572` `.md`; `V1`: `1,416` Lean / `123` `.md`; `V2`: `569` Lean / `1,081` `.md`; `A1` (`QU`): `14` Lean / `57` `.md`; `A2` (`QOU`): `27` Lean / `739` `.md`; `T3_T4` (post-`τ`): `1,340` Lean (`T3=291`, `T4=1,049`) / `898` `.md`.
+- **Over-Hypothesis Debt Totals:** `field_on_ring_algebra = 705` (`593` Lean, `112` `.md`); `chiral_q_on_bar_even = 18` Lean; `overbundled_qou_axiom = 157` (`7` Lean, `150` `.md`); `gratuitous_post_tau_fibre = 1,148` Lean (`74 / 87` in `QOU/StandardModel/`, `22 / 24` in `QOU/EightfoldWay/`).
+- **Strategic Synthesis Pillar (`qou-sm5m`, owner directive 2026-12-17):** Strangulation is explicitly directed at exposing the **Five Universal Master Theorems** from which all 27 SM Lagrangian terms and 26 parameters descend.
