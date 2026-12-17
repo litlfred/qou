@@ -4,7 +4,10 @@ export default proposition({
   label: "prop:borromean-markov-trace-closed-form",
   title:
     "Borromean Markov trace $\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)/(h^2 + 4)$",
-  lean: { ref: "qou:QOU.MassTheory.Backing.BorromeanHeckeTrace.borromean_hecke_trace" },
+  lean: {
+    ref: "qou:QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete",
+    validation: "leanok",
+  },
   uses: [
     "thm:jones-markov-trace",
     "def:frobenius-hopf-aether",
@@ -15,6 +18,11 @@ export default proposition({
     "murasugi1996",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Lean (`qou-cphx`, `qou-pcit`): `QOU.BraidsAndKnots.CitedBorromeanConnectedSumAndCoendRibbon.borromean_markov_trace_closed_form_complete` proves the full cited Murasugi–Jones + normal-form $H_3(q)$ closure over any `[CommRing R]` with $q \\cdot q^{-1} = 1$, $h = q - q^{-1}$, and $(q^2 + 1) z = q^3$: (i) $[2]_q^2 = (q + q^{-1})^2 = h^2 + 4$; (ii) direct 6-crossing $H_3(q)$ expansion $(\\sigma_0^{-1}\\sigma_1)^3$ evaluating $(h^2 + 4)\\,\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}}) = 4 + h^2 - 3h^4 - h^6$; (iii) Murasugi's 3-component Jones polynomial relation $V(\\mathcal{B}_3, q^2) = [2]_q^2\\,\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}}) = 4 + h^2 - 3h^4 - h^6$; and (iv) exact quotient closed form $\\mathrm{tr}_M(\\beta_{\\mathrm{Bor}}) = (4 + h^2 - 3h^4 - h^6)\\,(h^2 + 4)^{-1}$ whenever $h^2 + 4$ is invertible in $R$. `QOU.MassTheory.Backing.BorromeanHeckeTrace.borromean_hecke_trace` remains the cleared $H_3(q)$ companion. Axioms: propext, Classical.choice, Quot.sound.",
+    },
     {
       kind: "status",
       date: "2026-12-14",
