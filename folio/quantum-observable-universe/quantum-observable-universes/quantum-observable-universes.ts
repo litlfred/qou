@@ -351,6 +351,8 @@ export default chapter({
         "odd-dirac-operator",
         "odd-dirac-square-laplacian",
         "odd-dirac-square-laplacian-proof",
+        "dirac-propagator",
+        "dirac-propagator-proof",
         "braiding-dirac-twist-defect",
         "braiding-dirac-twist-defect-proof",
         "categorical-dirac-operator",

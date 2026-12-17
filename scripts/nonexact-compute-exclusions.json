@@ -251,6 +251,9 @@
   },
   "computations/probes/fcc_wulff_stiffness/probe_window_fit.py": {
    "*": "Reproduces PR 14459's own quadratic+cubic least-squares window on the proved continuum curve, to compare like with like; diagnostic, no paper or Lean use of its numbers."
+  },
+  "computations/probes/helium_hylleraas/hylleraas.py": {
+   "precision": "Locates the lowest generalised eigenvalue of exact rational Hylleraas matrices at 50 digits to propose an interval and select zeta; every reported value is then certified as an exact rational interval of width 1e-12 by Sylvester inertia (exact LDL^T) in certify.py, recorded in the witness."
   }
  },
  "rust": {
