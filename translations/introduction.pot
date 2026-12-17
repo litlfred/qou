@@ -2823,6 +2823,10 @@ msgstr ""
 msgid "Model"
 msgstr ""
 
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
+msgid "Modular-clock tomographic completeness and polynomial growth of the fibre (<a0>fibre growth</a0>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ to contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ without unresolved internal multiplicity — equivalently, every simple sector $\\tau(V_k)$ is weight multiplicity-free under the <a1>maximal torus</a1> $T$, or the simple-object ranks $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite coend Gelfand–Kirillov dimension $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the $\\binom{n+1}{2} = \\tfrac12 n(n+1)$-generator symmetric square $\\mathrm{Sym}^2(R[U_*])$, so any commuting observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ against $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rank two</a2>, replacing <a3>fibre-rank naturality</a3>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ across every $m$-strand fibre (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at one level $k \\ge 2$ or the Kesten co-amenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-freely over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which has $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and satisfies all five <a4>quantum observable universe</a4> axioms at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture."
+msgstr ""
+
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
 msgid "Morphism in $\\mathbf{C}$ ($R$-linear)"
 msgstr ""
@@ -3240,10 +3244,6 @@ msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-classification.md:8
 msgid "polynomial growth of the fibre, :refterm[N46]{#named-choice-n46}"
-msgstr ""
-
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
-msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
 msgstr ""
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:109

@@ -488,6 +488,7 @@ msgid "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (rig
 msgstr "$g_3 \\sum_{i=1}^3 \\bar u_{Ri} \\gamma^\\mu T^A u_{Ri}\\, G_\\mu^A$ (corriente quark up derecho--gluón)"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:44
+#, python-brace-format
 msgid "$m_e$ exact ($\\mathrm{Cal}_e$); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ vs CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ bare $12$); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
 msgstr "$m_e$ exacta ($\\mathrm{Cal}_e$); $m_\\mu^{\\mathrm{hook}} = 105.65837539\\;\\mathrm{MeV}$ ($-1.0250\\;\\mathrm{ppb}$, $-0.0471\\sigma$ frente a CODATA; ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_rel_ppb | precision: 4}\\;\\mathrm{ppb}$ con $12$ desnudo); $m_\\tau/m_e \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$ ($+60.86\\;\\mathrm{ppm}$, $+0.92\\sigma$ CODATA / ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pull_pdg2024 | precision: 2}\\,\\sigma$ PDG)"
 
@@ -512,6 +513,7 @@ msgid "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+
 msgstr "$m_{\\nu_1} = 0$, $\\sqrt{\\Delta m_{31}^2} = 0.05053\\;\\mathrm{eV}$ ($+0.803\\%$), $\\Delta m_{21}^2/\\Delta m_{31}^2 = 0.03056$ ($+2.55\\%$), $\\sum m_\\nu = 0.0594\\;\\mathrm{eV} < 0.12\\;\\mathrm{eV}$; $\\theta_{13} = 8.4835^\\circ$ ($-0.36\\sigma$; $8.5011^\\circ$, $-0.22\\sigma$ con $h_0$ directo), $\\sin^2\\theta_{12} = 0.2978$ ($-0.85\\sigma$ Bring $\\mathbb{Z}_5$), $\\theta_{23} = 44.36^\\circ$, $\\delta_{\\mathrm{CP}}^{\\mathrm{PMNS}} = 270^\\circ$ \\cite{esteban-nufit2024,pdg2024}"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:9
+#, python-brace-format
 msgid "$m_{\\pi^\\pm}$ sets the meson scale; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>hadron spectrum</a0>)"
 msgstr "$m_{\\pi^\\pm}$ fija la escala de mesón; $m_{K^\\pm}/m_{\\pi^\\pm} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_pred | precision: 8}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, $< 0.002\\,\\sigma$; <a0>espectro de hadrones</a0>)"
 
@@ -528,6 +530,7 @@ msgid "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, found inside $\\gamma_+\\gamma_-$"
 msgstr "$V^3 = (\\sigma_0\\sigma_1^{-1})^3$, presente dentro de $\\gamma_+\\gamma_-$"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:42
+#, python-brace-format
 msgid "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ vs $G_F$ \\cite{codata2022})"
 msgstr "$v_{\\mathrm{weak}} \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pred_GeV | precision: 8}\\;\\mathrm{GeV}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_pull | precision: 2}\\,\\sigma$ frente a $G_F$ \\cite{codata2022})"
 
@@ -2200,6 +2203,7 @@ msgid "Deuteron binding, counit skein through $\\sigma^3$ (MeV)"
 msgstr "Energía de enlace del deuterón, madeja de counidad mediante $\\sigma^3$ (MeV)"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.md:10
+#, python-brace-format
 msgid "Deuteron bond ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$ (${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 msgstr "Enlace del deuterón ${lqd_qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_binding_keV | precision: 3}\\;\\mathrm{keV}$ (${{ qou.computations.accuracy.accuracy-headlines.data.ruled_trace_2h_rel_pct"
 
@@ -2715,6 +2719,7 @@ msgid "Mass tower (<a0>assumed principles</a0>; each relaxable)"
 msgstr "Torre de masas (<a0>principios supuestos</a0>; cada uno relajable)"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:11
+#, python-brace-format
 msgid "Masses from three measurements and no fits. Three measured inputs set the scale, and nothing else is tuned. The key one is $q_0 \\approx 1.10998$, which says how far the algebra is bent from the ordinary case $q = 1$; it is fixed by the proton-to-electron mass ratio. With that, the only loop-closing rule that does not care where the loop starts (<a0>generation weight</a0>) predicts the tau-to-electron mass ratio, about ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. The measured value is ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: a gap of ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ parts per million, inside the error bar. Two closer matches carry caveats. The muon mass misses by ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ parts per billion, conditional on two structural integers. The kaon-to-pion ratio is off by ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ parts per billion, but its fusion channel was picked from a finite scan. Not everything works yet: the neutron–proton mass difference comes out ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ too small, and why is still open."
 msgstr "Masas a partir de tres mediciones y sin ajustes. Tres datos medidos fijan la escala, y no se ajusta ningún parámetro adicional. El dato clave es $q_0 \\approx 1.10998$, que mide cuánto se aparta el álgebra del caso ordinario $q = 1$; queda fijado por el cociente de masas entre el protón y el electrón. Con ello, la única regla de cierre de lazos indiferente al punto de inicio del lazo (<a0>peso de generación</a0>) predice el cociente de masas entre el tau y el electrón, aproximadamente ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_pred | precision: 6}$. El valor medido es ${lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio} \\pm {lqd_folio-assistant-sci.library.codata-2022.tau-electron-mass-ratio.uncertainty}$: una diferencia de ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_tau_over_m_e_err_ppm | precision: 2}$ partes por millón, dentro de la barra de error. Otras dos concordancias aún más estrechas conllevan salvedades. La masa del muon difiere en ${lqd_qou.computations.accuracy.accuracy-headlines.data.m_mu_err_ppb | precision: 3}$ partes por mil millones, condicionalmente a dos enteros estructurales. El cociente kaón-pion se desvía en ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_err_ppb | precision: 2}$ partes por mil millones, pero su canal de fusión fue seleccionado en un barrido finito. No todo funciona todavía: la diferencia de masas neutrón–protón resulta un ${lqd_qou.computations.accuracy.accuracy-headlines.data.delta_m_np_err_pct | precision: 2}\\%$ demasiado pequeña, y el motivo sigue abierto."
 
@@ -2809,6 +2814,10 @@ msgstr "Producto exterior mixto $W \\otimes V \\subset \\Lambda^2 K^5$ ($\\dim =
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.md:3
 msgid "Model"
 msgstr "Modelo"
+
+#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
+msgid "Modular-clock tomographic completeness and polynomial growth of the fibre (<a0>fibre growth</a0>): every rigid duality pairing $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ on $\\tau(V) \\cong R^n$ canonically defines the intrinsic modular gauge character $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ over $R$ itself (one tick of the intrinsic modular clock, requiring no external torus, field or eigenvalue-splitting assumption, deformation parameter $q$, classical limit $q \\to 1$, or asymptotic limit $k \\to \\infty$ \\cite{woronowicz1987}), and :refterm[N46]{#named-choice-n46} requires the joint two-strand observer algebra $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ on $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ to contain a complete set of commuting observables resolving $\\tau(V \\otimes V)$ without unresolved internal multiplicity — equivalently, every simple sector $\\tau(V_k)$ is weight multiplicity-free under the <a1>maximal torus</a1> $T$, or the simple-object ranks $\\mathrm{rank}_R\\,\\tau(V_k)$ grow at most polynomially in $k$ (finite coend Gelfand–Kirillov dimension $\\mathrm{GKdim}\\,\\tau(A) = 3$). By Cayley–Hamilton on $R^n$, all two-strand clock powers $(U_* \\otimes U_*)^m$ lie in the $\\binom{n+1}{2} = \\tfrac12 n(n+1)$-generator symmetric square $\\mathrm{Sym}^2(R[U_*])$, so any commuting observable subalgebra of $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ has $R$-rank at most $1 + \\tfrac12 n(n+1)$ against $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, giving $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rank two</a2>, replacing <a3>fibre-rank naturality</a3>) and $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ across every $m$-strand fibre (also equivalent to $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ at one level $k \\ge 2$ or the Kesten co-amenability bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). Independence from the five axioms is witnessed division-freely over $\\mathbb Z[q, q^{-1}]$ by the unimodular companion form $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ with rows $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, which has $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ and satisfies all five <a4>quantum observable universe</a4> axioms at $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) while failing two-strand completeness ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ self-dual weights, leaving at least $3$ tomographically dark states, and fixing the neutral vector $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). This hypothesis remains a conjecture."
+msgstr "Completitud tomográfica del reloj modular y crecimiento polinómico de la fibra (<a0>crecimiento de la fibra</a0>): todo emparejamiento rígido de dualidad $(\\mathrm{ev}_E, \\mathrm{coev}_E)$ sobre $\\tau(V) \\cong R^n$ define canónicamente el carácter gauge modular intrínseco $U_* := E^{-\\mathsf{T}}E \\in \\mathrm{Aut}^{\\otimes}(\\tau)(R)$ sobre el propio anillo $R$ (un paso del reloj modular intrínseco, que no requiere ningún toro externo, hipótesis de cuerpo o de escisión de autovalores, parámetro de deformación $q$, límite clásico $q \\to 1$ ni límite asintótico $k \\to \\infty$ \\cite{woronowicz1987}), y :refterm[N46]{#named-choice-n46} exige que el álgebra conjunta del observador a dos hebras $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ sobre $\\tau(V \\otimes V) \\cong \\tau(\\mathbf 1) \\oplus \\tau(V_2)$ contenga un conjunto completo de observables conmutativos que resuelva $\\tau(V \\otimes V)$ sin multiplicidad interna sin resolver — equivalentemente, que todo sector simple $\\tau(V_k)$ sea libre de multiplicidad de pesos bajo el <a1>toro maximal</a1> $T$, o que los rangos de los objetos simples $\\mathrm{rank}_R\\,\\tau(V_k)$ crezcan a lo sumo polinómicamente en $k$ (dimensión finita de Gelfand–Kirillov del cofinal $\\mathrm{GKdim}\\,\\tau(A) = 3$). Por Cayley–Hamilton sobre $R^n$, todas las potencias del reloj a dos hebras $(U_* \\otimes U_*)^m$ yacen en el cuadrado simétrico $\\mathrm{Sym}^2(R[U_*])$ de $\\binom{n+1}{2} = \\tfrac12 n(n+1)$ generadores, de modo que toda subálgebra conmutativa de observables de $\\mathrm{TL}_2(\\delta)\\cdot R[U_* \\otimes U_*]$ tiene $R$-rango a lo sumo $1 + \\tfrac12 n(n+1)$ frente a $\\mathrm{rank}_R\\,\\tau(V \\otimes V) = n^2$ ($\\mathrm{rank}_R\\,\\tau(V_2) = n^2 - 1$): $2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) \\le 0 \\iff n = 2$, lo que da $\\mathrm{rank}_R\\,\\tau(V_k) = k + 1$ (<a2>rango dos</a2>, sustituyendo a la <a3>naturalidad del rango de la fibra</a3>) y $\\sum_k (k+1)\\mathrm{rank}_R\\,\\mathrm{Mult}_k(m) = 2^m$ en toda fibra de $m$ hebras (también equivalente a $\\mathrm{rank}_R\\,\\tau(V_k) < 2^k$ en un solo nivel $k \\ge 2$ o a la cota de coamenabilidad de Kesten $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$). La independencia respecto de los cinco axiomas queda atestiguada sin divisiones sobre $\\mathbb Z[q, q^{-1}]$ por la forma compañera unimodular $E \\in \\mathrm{SL}_3(\\mathbb Z[q, q^{-1}])$ de filas $(0,1,0)$, $(0,0,1)$, $(1,0,q + q^{-1})$, que cumple $\\mathrm{Tr}(E^{-1}E^{\\mathsf{T}}) = -(q + q^{-1})$ y satisface los cinco axiomas de un <a4>universo cuántico observable</a4> en $n = 3$ ($d_k = F_{2k+2}$ \\cite{bichon2003}) mientras falla la completitud a dos hebras ($\\mathrm{rank}\\,\\tau(V_2) = 8 > 5$ pesos autoduales, dejando al menos $3$ estados tomográficamente oscuros y fijando el vector neutro $U_*(1,1,1)^{\\mathsf{T}} = (1,1,1)^{\\mathsf{T}}$). Esta hipótesis sigue siendo una conjetura."
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:16
 msgid "Morphism in $\\mathbf{C}$ ($R$-linear)"
@@ -3046,6 +3055,7 @@ msgid "Nuclear shell and bond"
 msgstr "Capas nucleares y enlace"
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:15
+#, python-brace-format
 msgid "Nuclei as networks of strands. Picture a nucleus as a circuit of strands. For four nucleons or fewer, an ordinary resistor network provably cannot bind helium-4 tightly enough; loops whose order matters can. A three-dimensional network of tetrahedral cells, with no fitted parameter, gives binding energies across ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ nuclides (kinds of nucleus) with a ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$ median error. It reproduces the gaps at mass $5$ and mass $8$, where no stable nucleus exists, and it says ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ of ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ light fusion fuels release energy. The production model gets to ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$ median; it is conditional on a named conjecture and on several chosen constants. Decay energies are not there yet: ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ median error for $\\beta$ decay and ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ for $\\alpha$ decay."
 msgstr "Los núcleos como redes de hebras. Imagínese un núcleo como un circuito de hebras. Para cuatro nucleones o menos, puede demostrarse que una red ordinaria de resistencias no liga el helio-4 con firmeza suficiente; en cambio, los lazos en los que el orden importa sí pueden hacerlo. Una red tridimensional de celdas tetraédricas, sin ningún parámetro ajustado, proporciona energías de enlace a lo largo de ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_n_nuclides}$ núclidos (especies nucleares) con un error mediano del ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_3d_median_err_pct | precision: 2}\\%$. Reproduce los vacíos en masa $5$ y masa $8$, donde no existe ningún núcleo estable, y predice que ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_exothermic}$ de ${lqd_qou.computations.accuracy.accuracy-headlines.data.fusion_n_reactions}$ combustibles ligeros de fusión liberan energía. El modelo de producción alcanza un error mediano del ${lqd_qou.computations.accuracy.accuracy-headlines.data.binding_production_median_err_pct | precision: 2}\\%$; es condicional a una conjetura con nombre y a varias constantes elegidas. Las energías de desintegración aún no alcanzan ese nivel: un error mediano del ${lqd_qou.computations.accuracy.accuracy-headlines.data.qbeta_production_median_err_pct | precision: 2}\\%$ para la desintegración $\\beta$ y del ${lqd_qou.computations.accuracy.accuracy-headlines.data.qalpha_production_median_err_pct | precision: 2}\\%$ para la desintegración $\\alpha$."
 
@@ -3228,10 +3238,6 @@ msgstr "Par generador PMNS $(t_1, t_2)$, masas de Dirac $m_{D,i}$ y el patrón t
 msgid "polynomial growth of the fibre, :refterm[N46]{#named-choice-n46}"
 msgstr "crecimiento polinómico de la fibra, :refterm[N46]{#named-choice-n46}"
 
-#: folio/quantum-observable-universe/introduction/intro-named-choices.md:5
-msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
-msgstr "Crecimiento polinómico de la fibra: los rangos de los objetos simples transcritos $\\tau(V_k)$ crecen a lo sumo polinómicamente en $k$; de manera equivalente, $\\tau(A)$ tiene dimensión de Gelfand–Kirillov finita (<a0>crecimiento de la fibra</a0>). Los axiomas no fijan el rango de la fibra: los funtores fibra de cualquier rango $n \\ge 2$ los satisfacen \\cite{bichon2003}. Dada :refterm[N46]{#named-choice-n46}, el rango es dos y $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rango dos</a1>); no intervienen ni $q$ ni ningún límite clásico, con lo que sustituye a la <a2>naturalidad del rango de la fibra</a2> como hipótesis enunciada. Formas equivalentes demostradas: un nivel de rango $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, o la cota de Kesten (coamenabilidad) $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ con $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; ninguna de las dos es derivable únicamente de los axiomas, ya que todo rango $n \\ge 2$ se realiza \\cite{bichon2003}. Esta hipótesis permanece como conjetura."
-
 #: folio/quantum-observable-universe/introduction/intro-named-choices.md:109
 msgid "Positive slot-cost sign $\\lambda > 0$ from non-negative excitation passivity above the $\\sqcup$-unit unknot vacuum (former :refterm[N24]{#named-choice-n24}), the stretch criterion for binding (former :refterm[N22]{#named-choice-n22}), and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 msgstr "Signo positivo del coste de posición $\\lambda > 0$ a partir de la pasividad de excitaciones no negativas sobre el vacío del nudo trivial unidad de $\\sqcup$ (antigua :refterm[N24]{#named-choice-n24}), el criterio de estiramiento para la ligadura (antigua :refterm[N22]{#named-choice-n22}) y la fugacidad de fidelidad (antigua :refterm[N25]{#named-choice-n25})"
@@ -3265,6 +3271,7 @@ msgid "Pre-fibre chiral gerbe obstruction and categorical Dirac--Hecke identitie
 msgstr "Obstrucción de gerbe quiral previa a la fibra e identidades categóricas de Dirac--Hecke. Supóngase que $V, V_0, V_1, \\Omega_1 \\in \\mathbf{D}_R$ satisfacen la condición de autotrenzado quiral $\\beta_{V,V} \\circ \\beta_{V,V} \\neq \\mathrm{id}_{V \\otimes V}$, sean $q, q^{-1}, [2]_q^{-1} \\in R$ tales que $q \\cdot q^{-1} = 1$ y $(q + q^{-1}) \\cdot [2]_q^{-1} = 1$ con $\\hbar_q := 1 - q^{-1}$, sean $g_H, g_V \\colon V_0 \\to V_1$ y $x_- \\colon V_1 \\to V_0$ morfismos en $\\mathbf{D}_R$ que definen el endomorfismo impar de Dirac sobre el biproducto $D_{\\mathrm{odd}} := \\iota_1 \\circ x_- \\circ \\pi_2 + \\iota_2 \\circ g_H \\circ \\pi_1$ sobre $V_0 \\oplus V_1$, y supóngase que $\\beta_{\\Omega_1, \\Omega_1}$ verifica la relación de Hecke $\\beta_{\\Omega_1,\\Omega_1} \\circ \\beta_{\\Omega_1,\\Omega_1} = (q - q^{-1}) \\cdot \\beta_{\\Omega_1,\\Omega_1} + \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1}$ con $P_{\\wedge_q} := [2]_q^{-1} \\cdot (q \\cdot \\mathrm{id}_{\\Omega_1 \\otimes \\Omega_1} - \\beta_{\\Omega_1, \\Omega_1})$. Entonces:"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:36
+#, python-brace-format
 msgid "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$ Form B; ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$ Form C \\cite{codata2022})"
 msgstr "precision: 12 }}$ (${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_rel_ppb | precision: 3}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_b_pull | precision: 3}\\,\\sigma$ forma B; ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_rel_ppb | precision: 2}\\;\\mathrm{ppb}$, ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pull | precision: 2}\\,\\sigma$ forma C \\cite{codata2022})"
 
@@ -3277,6 +3284,7 @@ msgid "precision: 3 }}\\%$); with every bond filled, $4.293\\;\\mathrm{MeV}$ per
 msgstr "precision: 3 }}\\%$); con todos los enlaces ocupados, $4.293\\;\\mathrm{MeV}$ por nucleón ($\\approx 52\\%$ del valor $B/A$ de un núcleo pesado)"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.md:46
+#, python-brace-format
 msgid "precision: 4 }}\\%$ scored $T^3$); $\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$ ($-2.07\\%$), $\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$ ($+2.50\\%$); $m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$; $\\lvert V_{ud}\\rvert = 0.97429$ ($\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$), $\\lvert V_{us}\\rvert = 0.22527$ ($+0.38\\sigma$), $\\lvert V_{cb}\\rvert = 0.04190$ ($+0.09\\sigma$), $\\lvert V_{ub}\\rvert = 0.003719$ ($-0.15\\sigma$), $\\delta_{\\mathrm{CKM}} = 64.18^\\circ$ ($-0.94\\sigma$), $\\alpha = 84.60^\\circ$ ($-0.13\\sigma$ Bring $\\mathbb{Z}_5$), $J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$ ($+0.18\\sigma$ \\cite{pdg2024})"
 msgstr "precision: 4 }}\\%$ evaluado en $T^3$); $\\overline{m}_b = 4.0966\\;\\mathrm{GeV}$ ($-2.07\\%$), $\\overline{m}_s(2\\;\\mathrm{GeV}) = 95.84\\;\\mathrm{MeV}$ ($+2.50\\%$); $m_{K^\\pm}/m_{\\pi^\\pm}$ ${lqd_qou.computations.accuracy.accuracy-headlines.data.mk_over_mpi_rel_ppb | precision: 3}\\;\\mathrm{ppb}$; $\\lvert V_{ud}\\rvert = 0.97429$ ($\\mathcal{F}t^\\star$ $+57\\;\\mathrm{ppm}$), $\\lvert V_{us}\\rvert = 0.22527$ ($+0.38\\sigma$), $\\lvert V_{cb}\\rvert = 0.04190$ ($+0.09\\sigma$), $\\lvert V_{ub}\\rvert = 0.003719$ ($-0.15\\sigma$), $\\delta_{\\mathrm{CKM}} = 64.18^\\circ$ ($-0.94\\sigma$), $\\alpha = 84.60^\\circ$ ($-0.13\\sigma$ Bring $\\mathbb{Z}_5$), $J_{\\mathrm{CP}} = 3.108 \\times 10^{-5}$ ($+0.18\\sigma$ \\cite{pdg2024})"
 
@@ -3382,6 +3390,7 @@ msgid "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{2
 msgstr "Reclasificada como constante seleccionada: los saltos de apareamiento de dos niveles $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protones) y $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrones) por encima del ²⁰⁸Pb se leen en el punto de cámara $(\\omega, C, D) = (400, 26, 10)$. El punto $(400, 27, 10)$ pertenece a la misma cámara (<a0>capa espín–órbita por enmarcamiento</a0>) y no altera ninguna mediana comparada (la dispersión de semividas α pasa de $1.003$ a $0.991$ dex), de modo que la elección entre ambos es una constante seleccionada de la rama de producción, no una derivación, recogida aquí y ya no contabilizada como elección."
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Repeated dashes {code0} denote two independent arguments $A \\times A \\to R$, never the diagonal $x \\mapsto F(x, x)$"
 msgstr "Los guiones repetidos {code0} denotan dos argumentos independientes $A \\times A \\to R$, nunca la diagonal $x \\mapsto F(x, x)$"
 
@@ -3801,6 +3810,7 @@ msgid "The state space on which all of this lives is not free to take any shape.
 msgstr "El espacio de estados en el que vive todo esto no puede adoptar cualquier forma. Es una superficie de Riemann compacta, y su característica de Euler $\\chi = 2 - 2g$ registra su género $g$. Las obstrucciones al levantamiento de los capítulos fundamentales fuerzan $g \\geq 1$; la :refterm[condición de Descartes]{#archimedean-condition} $\\chi = -6$ fija $g = 4$. Entre los universos que satisfacen esa condición cuya superficie admite una acción fiel del grupo simétrico $S_5$, la superficie es siempre la curva de Bring de género cuatro, cuyo grupo de automorfismos es $S_5$ (<a0>teorema de Descartes</a0>; <a1>superficie de Bring</a1>). Que el universo de Bring sea entonces el universo terminal es condicional: presupone que la curva de Bring da efectivamente lugar a un universo observable cuántico (<a2>la superficie de Bring como QOU</a2>)."
 
 #: folio/quantum-observable-universe/introduction/intro-key-results.md:13
+#, python-brace-format
 msgid "The strength of electromagnetism. The fine-structure constant $\\alpha$ measures how strongly light couples to charge, and its inverse is close to $137$. Adding loop corrections on the genus-four surface gives $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ after two loops, against the measured ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: within ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ parts per billion. A companion equation gives the electroweak scale to ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ parts per billion. Both are conditional: they rest on named premises whose proofs are still open."
 msgstr "La intensidad del electromagnetismo. La constante de estructura fina $\\alpha$ mide con qué intensidad se acopla la luz a la carga, y su inversa es próxima a $137$. Sumar las correcciones de lazos sobre la superficie de género cuatro arroja $1/\\alpha \\approx {lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_pred | precision: 12}$ a dos lazos, frente al valor medido ${lqd_folio-assistant-sci.library.codata-2022.inverse-fine-structure-constant}$: dentro de ${lqd_qou.computations.accuracy.accuracy-headlines.data.alpha_inv_form_c_err_ppb | precision: 2}$ partes por mil millones. Una ecuación compañera proporciona la escala electrodébil con una precisión de ${lqd_qou.computations.accuracy.accuracy-headlines.data.v_weak_err_ppb | precision: 2}$ partes por mil millones. Ambos resultados son condicionales: descansan sobre premisas con nombre cuyas demostraciones siguen abiertas."
 
@@ -3861,96 +3871,115 @@ msgid "Three-strand colour submodule $W \\subset K^5$ (<a0>colour strand count</
 msgstr "Submódulo de color de tres hebras $W \\subset K^5$ (<a0>recuento de hebras de color</a0>, :refterm[N34]{#named-choice-n34}) que produce $N_c^2 - 1 = 8$ canales; portador gluónico $T(2,9)$, positividad del :refterm[emparejamiento de Frobenius]{#frobenius-pairing} en el <a1>SDP de confinamiento</a1> y <a2>compresión ascendente de QCD a dos lazos</a2>"
 
 #: folio/quantum-observable-universe/introduction/intro-worked-miniature.ts:1
+#. Title of prose block "prose:intro-worked-miniature"
 msgctxt "title"
 msgid "A worked miniature: the Solomon link from braid word to measurement"
 msgstr "Un ejemplo en miniatura desarrollado: el enlace de Salomón de la palabra de trenza a la medición"
 
 #: folio/quantum-observable-universe/introduction/accuracy-dashboard.ts:1
+#. Title of prose block "prose:accuracy-dashboard"
 msgctxt "title"
 msgid "Accuracy dashboard"
 msgstr "Panel de precisión"
 
 #: folio/quantum-observable-universe/introduction/intro-classification.ts:1
+#. Title of prose block "sec:introduction-classification"
 msgctxt "title"
 msgid "Classification"
 msgstr "Clasificación"
 
 #: folio/quantum-observable-universe/introduction/intro-eightfold-status.ts:1
+#. Title of table block "tbl:intro-eightfold-status"
 msgctxt "title"
 msgid "Derivation status of the Eightfold Way and first-generation multiplet structure"
 msgstr "Estado de la derivación de la vía óctuple y de la estructura de multipletes de primera generación"
 
 #: folio/quantum-observable-universe/introduction/intro-structure-to-numbers.ts:1
+#. Title of prose block "prose:intro-structure-to-numbers"
 msgctxt "title"
 msgid "From structure to numbers"
 msgstr "De la estructura a los números"
 
 #: folio/quantum-observable-universe/introduction/intro-gg-hadron-highlights.ts:1
+#. Title of table block "tbl:intro-gg-hadron-highlights"
 msgctxt "title"
 msgid "From two photons to nucleons and nuclei"
 msgstr "De dos fotones a nucleones y núcleos"
 
 #: folio/quantum-observable-universe/introduction/introduction.ts:1
+#. Title of block "chap:introduction"
 msgctxt "title"
 msgid "Introduction"
 msgstr "Introducción"
 
 #: folio/quantum-observable-universe/introduction/intro-model-and-measurement.ts:1
+#. Title of prose block "prose:intro-model-and-measurement"
 msgctxt "title"
 msgid "Mathematics and measurement"
 msgstr "Matemáticas y medición"
 
 #: folio/quantum-observable-universe/introduction/intro-named-choices.ts:1
+#. Title of prose block "sec:introduction-named-choices"
 msgctxt "title"
 msgid "Named choices"
 msgstr "Elecciones nominales"
 
 #: folio/quantum-observable-universe/introduction/intro-observation-as-cut.ts:1
+#. Title of prose block "prose:intro-observation-as-cut"
 msgctxt "title"
 msgid "Observation as a cut"
 msgstr "La observación como cortadura"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.ts:1
+#. Title of prose block "prose:intro-physics-notation-translation"
 msgctxt "title"
 msgid "Physics notation and partially applied slot operators"
 msgstr "Notación física y operadores de ranura parcialmente aplicados"
 
 #: folio/quantum-observable-universe/introduction/pre-transcription-functor-boundary-spine.ts:1
+#. Title of theorem block "thm:pre-transcription-functor-boundary-spine"
 msgctxt "title"
 msgid "Pre-transcription functor-boundary spine"
 msgstr "Columna vertebral de fronteras funtoriales previas a la transcripción"
 
 #: folio/quantum-observable-universe/introduction/intro-math-highlights.ts:1
+#. Title of prose block "prose:intro-math-highlights"
 msgctxt "title"
 msgid "Results for mathematicians"
 msgstr "Resultados para matemáticos"
 
 #: folio/quantum-observable-universe/introduction/intro-functor-boundary-architecture.ts:1
+#. Title of prose block "prose:intro-functor-boundary-architecture"
 msgctxt "title"
 msgid "Six-stage functor-boundary architecture"
 msgstr "Arquitectura de seis etapas con fronteras funtoriales"
 
 #: folio/quantum-observable-universe/introduction/intro-particles-as-knots.ts:1
+#. Title of prose block "prose:intro-particles-as-knots"
 msgctxt "title"
 msgid "State space and knots"
 msgstr "Espacio de estados y nudos"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-26-parameters.ts:1
+#. Title of table block "tbl:intro-sm-26-parameters"
 msgctxt "title"
 msgid "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)"
 msgstr "Estado de derivación término a término del lagrangiano del Modelo Estándar de 27 términos y de sus 26 parámetros (incluidos neutrinos masivos)"
 
 #: folio/quantum-observable-universe/introduction/intro-substrate-parameter.ts:1
+#. Title of prose block "prose:intro-aether-parameter"
 msgctxt "title"
 msgid "The aether parameter"
 msgstr "El parámetro del éter"
 
 #: folio/quantum-observable-universe/introduction/intro-sm-completeness-synopsis.ts:1
+#. Title of prose block "prose:intro-sm-completeness-synopsis"
 msgctxt "title"
 msgid "The model's operators compared with the Standard Model"
 msgstr "Los operadores del modelo comparados con el Modelo Estándar"
 
 #: folio/quantum-observable-universe/introduction/intro-why-not-the-reals.ts:1
+#. Title of prose block "prose:intro-why-not-the-reals"
 msgctxt "title"
 msgid "Working over a ring, not the real numbers"
 msgstr "Trabajar sobre un anillo, no sobre los números reales"
@@ -4008,6 +4037,7 @@ msgid "Two-strand word $\\sigma_0^2$ (the Hopf link) with baryon number $0$; the
 msgstr "Palabra de dos hebras $\\sigma_0^2$ (el enlace de Hopf) con número bariónico $0$; el kaón utiliza el canal de fusión $(3,4)$"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:24
+#, python-brace-format
 msgid "Unary {code0} vs binary {code1}"
 msgstr "{code0} unario frente a {code1} binario"
 
@@ -4112,6 +4142,7 @@ msgid "What it gives at $q_0^{(p)}$"
 msgstr "Qué produce en $q_0^{(p)}$"
 
 #: folio/quantum-observable-universe/introduction/intro-physics-notation-translation.md:7
+#, python-brace-format
 msgid "When physicists leave an empty slot {code0} inside a bra--ket expression (such as $\\langle - \\mid \\psi \\rangle$ or $\\langle \\phi \\mid - \\rangle$), the expression denotes a well-typed higher-order curried map on morphisms of $\\mathbf{C}$:"
 msgstr "Cuando en física se deja una ranura vacía {code0} dentro de una expresión bra--ket (como en $\\langle - \\mid \\psi \\rangle$ o $\\langle \\phi \\mid - \\rangle$), la expresión denota una aplicación currificada de orden superior bien tipada sobre morfismos de $\\mathbf{C}$:"
 
@@ -5383,3 +5414,6 @@ msgstr "Coeficiente órbita–órbita de Thomas sin parámetros en normalizació
 
 #~ msgid "The stretch criterion for binding (former :refterm[N22]{#named-choice-n22}) and fidelity fugacity (former :refterm[N25]{#named-choice-n25})"
 #~ msgstr "El criterio de estiramiento para la ligadura (antigua :refterm[N22]{#named-choice-n22}) y la fugacidad de fidelidad (antigua :refterm[N25]{#named-choice-n25})"
+
+#~ msgid "Polynomial growth of the fibre: the ranks of the transcribed simple objects $\\tau(V_k)$ grow at most polynomially in $k$, equivalently $\\tau(A)$ has finite Gelfand–Kirillov dimension (<a0>fibre growth</a0>). The axioms do not fix the fibre rank: fibre functors of every rank $n \\ge 2$ satisfy them \\cite{bichon2003}. Given :refterm[N46]{#named-choice-n46} the rank is two and $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rank two</a1>); no $q$ and no classical limit enter, replacing <a2>fibre-rank naturality</a2> as the stated hypothesis. Equivalent forms, proved: one level of rank $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, or the Kesten (co-amenability) bound $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ with $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; neither is derivable from the axioms alone, since every rank $n \\ge 2$ occurs \\cite{bichon2003}. This hypothesis remains a conjecture."
+#~ msgstr "Crecimiento polinómico de la fibra: los rangos de los objetos simples transcritos $\\tau(V_k)$ crecen a lo sumo polinómicamente en $k$; de manera equivalente, $\\tau(A)$ tiene dimensión de Gelfand–Kirillov finita (<a0>crecimiento de la fibra</a0>). Los axiomas no fijan el rango de la fibra: los funtores fibra de cualquier rango $n \\ge 2$ los satisfacen \\cite{bichon2003}. Dada :refterm[N46]{#named-choice-n46}, el rango es dos y $\\mathrm{rank}\\,\\tau(V_k) = k+1$ (<a1>rango dos</a1>); no intervienen ni $q$ ni ningún límite clásico, con lo que sustituye a la <a2>naturalidad del rango de la fibra</a2> como hipótesis enunciada. Formas equivalentes demostradas: un nivel de rango $\\mathrm{rank}\\,\\tau(V_k) < 2^k$, o la cota de Kesten (coamenabilidad) $n^{2k} \\le C(k+1)^m\\,\\mathrm{Cat}_k$ con $\\mathrm{Cat}_k = \\dim\\mathrm{Hom}(\\mathbf 1, V^{\\otimes 2k})$; ninguna de las dos es derivable únicamente de los axiomas, ya que todo rango $n \\ge 2$ se realiza \\cite{bichon2003}. Esta hipótesis permanece como conjetura."
