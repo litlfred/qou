@@ -12,6 +12,20 @@ export default introduction({
       kind: "status",
       date: "2026-12-17",
       body:
+        "Tier-2 monograph cross-link & proved-narrowing currency pass (issue #15375, honoring the 2026-12-11 anti-relabel rule — active count unchanged at `16` counted, `18` active IDs): " +
+        "linked all six newly wired Tier-2 monograph theorems into `intro-named-choices.md` and `decisions/records/DR-{1101,1102,1105,1107,1111,1120,1148,1154,1156}.json`: " +
+        "(1) `N46` (`DR-1101`) cross-links `thm:maximal-torus-kms-csco-and-sl3-modular`; " +
+        "(2) `N68` (`DR-1154`) records `q = 1` reducible rank-two independence (`End ≅ R^2`) and Drinfeld-Jimbo braiding-naturality scalar forcing `M = a I_2` away from `q = ±1` (`thm:braiding-naturality-simplicity-and-euler-divided-powers`); " +
+        "(3) `N26` (`DR-1102`) & `N5` (`DR-1120`) cross-link `thm:borromean-pure-braid-uniqueness-and-neutron-orientation` (1,457-word length-≤6 zero-linking `B_3` pure-braid census, reduced Burau defect `-(t-1)^4(t^2+t+1)t^-3`, and Galois trace difference `-P(q) = q^6 t(q,q^-1) > 0` across `1 < q ≤ 6/5` coupling `N5` and `N26` orientation bits) and `thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order`; " +
+        "(4) `N12` (`DR-1105`) records ungraded `Z ↔ H` swap invariance vs bar-involution `A = A_+ ⊕ A_-` separation on `T(2,8)` and Plancherel monotonicity `P_2 < P_4 < P_6 < P_8` (`thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order`); " +
+        "(5) `N20` (`DR-1107`) cross-links divided-power Euler positivity (`thm:braiding-naturality-simplicity-and-euler-divided-powers`); " +
+        "(6) `N47` (`DR-1111`), `N44` (`DR-1148`, closed-layer `α_dih(L_n) = (n-1)^2(2n+3)/[n(2n-1)(n+2)]` and `c_surf^3 = 16/3`), and `F4` (`72 = 2|S_3|^2` in `λ_Pl = [3]_q^2/72`) cross-link `thm:fcc-simplicial-dihedral-closure-and-geometric-ratios`; " +
+        "(7) `N64` (`DR-1156`) cross-links `thm:bring-s5-isotropy-and-lattice-greens-pole` (Schur quadratic isotropy on Bring's `S_5` hyperplane `W_4` with zero OS per-axis reflection premise and `N32` parity cubic cancellation to `O(a^2 k^4)`).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body:
         "Owner directive 2026-12-17 (\"keep pushing option 4\", Q2 card selection keeping N46 counted at 16 active choices, issue #15360, DR-1101): " +
         "upgraded N46 (`conj:fibre-polynomial-growth` and register row 1) to lead with the intrinsic modular gauge character `U_* := E^{-T}E = M_E^{-1} ∈ Aut^⊗(τ)(R)` (`M_E = E^{-1}E^T`) and two-strand `[process × clock]` CSCO tomographic completeness inside `TL_2(δ) · R[U_* ⊗ U_*]` (`2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) ≤ 0 ↔ n = 2` via Cayley-Hamilton `Sym^2(R[U_*])`), maximal-torus weight multiplicity-freeness across all m-strand fibres (`∑_k (k+1) rank_R Mult_k(m) = 2^m`), polynomial growth / `GKdim τ(A) = 3`, and the explicit division-free companion independence witness `E ∈ SL_3(ℤ[q,q^{-1}])` (`rows (0,1,0), (0,0,1), (1,0,q+q^{-1})`, `Tr(E^{-1}E^T) = -(q+q^{-1})`, `d_k = F_{2k+2}`, `rank τ(V_2) = 8 > 5`, fixed vector `U_*(1,1,1)^T = (1,1,1)^T`) proved in `QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46`. Active count unchanged (`16` counted, `18` active IDs).",
     },
