@@ -58,6 +58,11 @@ apart into an unlink).
    `t c - 6 = h (d + h³ s c)`: the observable `F = t · c` is congruent to `6` modulo `h`, so
    subtracting `F(1) = 6` is subtracting the filtration-degree-0 part of `F`.
 
+Relation to `QOU.MassTheory.MilnorOrderLawGeneral` / `MilnorExactCoefficient`: those files
+bound the order of the trace deficit through a tower of *ring* commutators and record that the
+Hecke image of the actual *group* word was not formalised. Items 1 and 3 here are that image:
+the group-commutator step with its exact quotient, and the three-strand word itself.
+
 -- Ref: [stanford1999] Brunnian braids and some of their generalizations
 -- Ref: [milnor1954] Link groups
 -- Ref: [jones1987] Hecke algebra representations of braid groups and link polynomials
