@@ -436,7 +436,6 @@ export default chapter({
         "hurwitz-dart-walk-and-chevalley-weil-a5-prior-art",
         "bring-s5-isotropy-and-lattice-greens-pole",
         "bring-s5-isotropy-and-lattice-greens-pole-proof",
-        "bring-s5-isotropy-and-lattice-greens-pole-comparison",
       ],
     }),
   ],
