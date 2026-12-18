@@ -1,12 +1,12 @@
 # Continuation of the signed Gibbs weight: findings (issue 13793; bean qou-m6pc)
 
-Preregistration `2026-12-13-w-continuation-preregistration.md` committed first. Probe `computations/probes/diatomic_w_continuation_probe.py`, output `2026-12-13-w-continuation-output.json`. Scope (a), Conditional, negative; nothing wired.
+Preregistration `2026-12-13-w-continuation-preregistration.md` committed first. Probe `computations/probes/diatomic_w_continuation_probe.py` (exact: sympy closed forms in q, log q, pi; every location a rational cut, no root finder), output `2026-12-13-w-continuation-output.json`. Scope (a), Conditional, negative; nothing wired.
 
 W(x) = q^x - cos(pi x) q^-x, N*(x) = -x W'(x)/W(x).
 
 | prediction | result |
 |---|---|
-| P1 single hump near x = 5 with max in 1.9 to 2.3 | **failed**: maximum N* = 5.48 at x = 3.63 (W there is 1.19, not a zero), positive on 3.05 to 7.9 |
+| P1 single hump near x = 5 with max in 1.9 to 2.3 | **failed**: maximum N* = 5.48 at x = 3.63 (W there is 1.19, not a zero); N* > 0 on three separate windows, (3.009, 3.965), (5.020, 5.953) and (7.035, 7.934) (certified sign-change cuts), not on one connected interval |
 | P2 N* = 2 roots with ratio near 2 | **failed**: roots 3.20 and 3.90, ratio 1.22 |
 | P3 weight giving peak exactly 2 within 10 percent of 1 | **failed**: |b/a| = 0.44 |
 | P4 no bound state at even x | held: N* from -1.01 (x = 2) to -1.63 (x = 14) |
