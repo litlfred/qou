@@ -125,6 +125,19 @@ A colour sector on T(2,9) and θ_W separate RA from RB; the Higgs quartic separa
 None becomes a test until the corpus fixes a carrier set, a scale-fixed observable, that the
 observable obeys tree + zero mode + loop with the same H and c, and the tree functional.
 
+
+### Higgs quartic test (owner's choice, Dec 18 2026; `/mnt/project-files/ew-vev-attack-2026-12-18/HQ/`)
+
+Predictions were frozen before any comparison. Observable: N_λ = 1/λ, with m_H² = 2λv², tree q·D^e·[8], zero mode 1/(3π), H = [2]/(8π), c = h².
+
+- Rules A, B, the doublet-loop rule and the sewing-forced weight coincide: N_λ = 9.97383, m_H/v = 0.44780. Rule D gives 0.44540, and the H†H-closure variant 0.44744.
+- Structural step, decided without data:
+  - the corpus does not force λ into a tree + zero mode + loop form (C_loop in `higgs-t28` is multiplicative);
+  - m_H/v = [3]/6 is itself a premise (`six_mHPl_eq`);
+  - every frozen fixed point differs from 72/[3]² by (q − 1)·(non-zero) in ℚ(q), so they agree only at q = 1.
+- Data column, which did not decide: every frozen rule misses m_H/v by about 12% (−136σ to −141σ; −5.4σ to −5.7σ with a ±5% scheme band). The Plancherel reference sits at −2.7σ.
+- Reading: transcribing the vev rules to the Higgs quartic is refuted. The rules on the vev are untouched, but nothing yet shows that they extend beyond the EM and EW sectors.
+
 ## Lean and doc hygiene in this PR
 
 - `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
