@@ -7,6 +7,9 @@ from mass_at_3A_proper import atom_braid_word_3A
 from flint import arb, arb_mat, ctx
 import mpmath as mp
 ctx.prec = 200
+# HELD non-exact (owner card 2026-12-18 "Exact where possible, hold rest"): the p-n letter
+# weight 1-2t = delta/2 carries delta = flavor_split_leading(q), a dilogarithm value
+# (mass_at_3A_proper.atom_braid_word_3A), not a closed form; arb balls at 200 bits.
 mp.mp.dps = 50
 from qou_substrate.constants import q_at
 q = q_at(); h = q - 1/q

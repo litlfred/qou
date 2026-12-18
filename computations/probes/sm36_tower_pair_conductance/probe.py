@@ -3,6 +3,10 @@ import mpmath as mp
 sys.path[:0] = ["computations", "computations/substrate", "tools/qou-substrate/python", "tools/pyhecke/python"]
 from y_lambda_su_n import schur_principal, f_lambda
 from qou_substrate.constants import q_at
+# HELD non-exact (owner card 2026-12-18 "Exact where possible, hold rest"): q0 enters as a
+# 30-digit rational, so the tower conductance is an exact rational in principle, but its size
+# explodes through the Schur-complement chain (A=8 already a 210k-bit numerator, 65 s with flint
+# fmpq_mat; A=30 out of reach). Kept at 30 dps.
 mp.mp.dps = 30
 q = mp.mpf(str(q_at(30)))
 def levelweights(n):
