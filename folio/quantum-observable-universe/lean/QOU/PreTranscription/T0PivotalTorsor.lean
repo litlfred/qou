@@ -1,5 +1,8 @@
 import MathlibExt.PivotalTrace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Stage `T0`: pivotal structures form a torsor under monoidal automorphisms of the identity
 
@@ -65,7 +68,7 @@ def twistPivotal (P : PivotalCategory C) (γ : 𝟭 C ≅ 𝟭 C) (hγ : IsMonoi
   pivotor_tensor X Y := by
     simp only [Iso.trans_hom, NatTrans.comp_app, Category.assoc]
     have h := P.pivotor_tensor X Y
-    simp only at h
+    try simp only at h
     rw [h, hγ X Y]
     rw [tensorHom_comp_tensorHom]
 
@@ -112,10 +115,12 @@ theorem pivotal_structures_torsor :
     simp
   · intro P γ hγ
     ext X
-    simp [pivotalDifference, twistPivotal]
+    change (γ.hom.app X ≫ P.pivotor.hom.app X) ≫ P.pivotor.inv.app X = γ.hom.app X
+    simp
   · intro P γ hγ X f
-    simp only [qTrRight, PivotalCategory.pivotorApp, twistPivotal, Iso.app_hom, Iso.trans_hom,
-      NatTrans.comp_app, Category.assoc]
+    change η_ X Xᘁ ≫ (f ≫ γ.hom.app X ≫ P.pivotor.hom.app X) ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ =
+      η_ X Xᘁ ≫ ((f ≫ γ.hom.app X) ≫ P.pivotor.hom.app X) ▷ Xᘁ ≫ ε_ Xᘁ Xᘁᘁ
+    simp only [Category.assoc]
 
 end Torsor
 
