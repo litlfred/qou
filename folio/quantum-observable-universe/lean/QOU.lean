@@ -2789,6 +2789,7 @@ import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
 import QOU.StandardModel.Sm36HookIdempotent
+import QOU.StandardModel.Sm36HookIdempotent.TwoDimRep
 import QOU.StandardModel.Sm36MobiusCumulant
 import QOU.StandardModel.Sm36FermionMultiplets
 import QOU.StandardModel.Sm36YangMillsNonAbelian
