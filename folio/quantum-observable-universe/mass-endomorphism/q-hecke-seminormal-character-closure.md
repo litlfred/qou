@@ -50,7 +50,7 @@ on the surviving shapes with $\sum_\lambda y_\lambda d_\lambda = 1$.
 
 **Numerical verification**
 
-| Atom | $|\mathrm{tr}_M|$ ($z = q^3/(q^2+1)$, calibrated $q_0$) |
+| Atom | $|\mathrm{tr}_M|$ ($z = q^3/(q^2+1)$, proton-anchored $q_0$) |
 |---|---:|
 | Proton | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.0.tr_M_at_q0_50dps | precision: 11 }}$ |
 | Neutron | ${{ qou.computations.atomic-tr-m-mpfr-50dps-proton.results.1.tr_M_at_q0_50dps | precision: 11 }}$ |
@@ -60,4 +60,4 @@ on the surviving shapes with $\sum_\lambda y_\lambda d_\lambda = 1$.
 
 **Evaluation paths**
 
-The values above come from the Hoefsmit seminormal + Wenzl bridge at $z = q^3/(q^2+1)$ and the calibrated $q_0$, where the Hoefsmit + Wenzl partition sum agrees with the recursive Markov peel across all recorded isotopes. Independently, the character-closure identity holds across abstract $B_3$ braids (identity, $\sigma_1$, the Coxeter element, the figure-eight word, and the full twist) for arbitrary $z$.
+The values above come from the Hoefsmit seminormal + Wenzl bridge at $z = q^3/(q^2+1)$ and the proton-anchored $q_0$, where the Hoefsmit + Wenzl partition sum agrees with the recursive Markov peel across all recorded isotopes. Independently, the character-closure identity holds across abstract $B_3$ braids (identity, $\sigma_1$, the Coxeter element, the figure-eight word, and the full twist) for arbitrary $z$.
