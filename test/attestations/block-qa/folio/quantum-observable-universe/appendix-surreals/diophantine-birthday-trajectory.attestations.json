@@ -403,6 +403,26 @@
         "reviewed_at": "2026-12-08T01:25:17.508Z",
         "reviewed_sha": "7c258d1083ad4a0851d1af5803aaf1b724fe3259",
         "notes": "diophantine_birthday_trajectory now takes runs of either sign (Or of value<alpha / alpha<=value, via liouvilleWith_of_frequent_sign_runs and the new minus-run chain freezing lo), matching the statement's 'run of k identical signs freezes one endpoint'; other clauses unchanged and faithful (Roth as explicit RothExponent hypothesis). Minor: t ranges over N in Lean, which the .md leaves implicit. Sorry-free, standard axioms."
+      },
+      {
+        "field_hash": {
+          "md": "9c41bbb235f6",
+          "ts": "f2d49beb7e05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-rereview-2026-12-08 at 2026-12-08T01:25:17.508Z (md hash 9c8f5b2e0f11) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-rereview-2026-12-08",
+          "reviewed_at": "2026-12-08T01:25:17.508Z",
+          "md": "9c8f5b2e0f11"
+        }
       }
     ]
   }

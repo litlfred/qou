@@ -24,6 +24,26 @@
         "reviewed_at": "2026-12-07T23:54:48.210Z",
         "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
         "notes": "Lean denominator_free_commring_formulations (QOU/Core/DenominatorFreeCommRingFormulations.lean, sorry-free, std axioms) proves all four parts over arbitrary CommRing R: HurwitzSeries CommRing with gamma_i*gamma_j = C(i+j,i) gamma_{i+j}, Leibniz, exp_DP addition law and unit, toHurwitz as a →+* with the integer lift [1,147,155919,627382323] matched to omega41Quad; the Picard–Fuchs identities, uniqueness without ℕ-torsion, ℤ-obstruction and ℚ-inhabitant; Chebyshev chord evaluation, u^m-divisibility, stabilisation, Kashaev-sum evaluation and the seven Habiro coefficients; the localisation identities and base change. Same routes as the narrative proof. Minor: the (4,4) projector ranks are literal constants in Lean, and the pi/3, Vol(4_1)/2 evaluation of the Q-inhabitant is not formalised (the proof says so)."
+      },
+      {
+        "field_hash": {
+          "md": "e9e8157c0c08",
+          "ts": "789863eed8c4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:surreals-agreement-review-2026-12-07 at 2026-12-07T23:54:48.210Z (md hash f4eac93bc7a6) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:surreals-agreement-review-2026-12-07",
+          "reviewed_at": "2026-12-07T23:54:48.210Z",
+          "md": "f4eac93bc7a6"
+        }
       }
     ]
   }
