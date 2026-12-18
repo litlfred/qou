@@ -3,7 +3,7 @@
  "epic": "qou-4ljd",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "tactic": 560,
+  "tactic": 551,
   "open": 88,
   "constant": 61
  },
@@ -14,10 +14,10 @@
   "brings-surface/brings-is-qou.lean": {
    "tactic": 1
   },
-  "information-theory/q-exponential-taylor.lean": {
+  "mechanics-of-the-aether/q-exponential-taylor.lean": {
    "open": 1
   },
-  "information-theory/q-heat-kernel-peter-weyl.lean": {
+  "mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean": {
    "open": 1
   },
   "knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean": {
@@ -190,12 +190,6 @@
   },
   "lean/BraidKnotOctonion/QuantumGLWeights.lean": {
    "tactic": 2
-  },
-  "lean/BraidKnotOctonion/QuantumSl2BraidAction.lean": {
-   "tactic": 8
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Decomposition.lean": {
-   "tactic": 1
   },
   "lean/BraidKnotOctonion/QuantumTrace.lean": {
    "tactic": 4

@@ -582,7 +582,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/joint-galois-braid-discharged.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -618,7 +618,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -636,7 +636,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -654,7 +654,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/two-filtration-bridge-small-cases.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/two-filtration-bridge-small-cases.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -918,7 +918,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md",
   "chapter": "information-theory"
  },
  {
@@ -927,7 +927,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/planck-time.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.md",
   "chapter": "information-theory"
  },
  {
@@ -936,7 +936,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.md",
   "chapter": "information-theory"
  },
  {
@@ -4946,7 +4946,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/skein-turing-machine.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-turing-machine.md",
   "chapter": "information-theory"
  },
  {
@@ -5657,7 +5657,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-computational-fallback.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-computational-fallback.md",
   "chapter": "information-theory"
  },
  {
@@ -6404,7 +6404,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction-interpretation.md",
   "chapter": "stochastic-mechanics"
  },
  {
@@ -6593,7 +6593,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl-interpretation.md",
   "chapter": "information-theory"
  },
  {
@@ -7043,7 +7043,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature-interpretation.md",
   "chapter": "information-theory"
  },
  {
@@ -7637,7 +7637,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/stochastic-mechanics/surreal-notation-cheat-sheet.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/surreal-notation-cheat-sheet.md",
   "chapter": "stochastic-mechanics"
  },
  {

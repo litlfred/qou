@@ -439,6 +439,7 @@ import MathlibExt.QBesselContiguityRecurrence
 import MathlibExt.QCharacter
 import MathlibExt.QuadraticIrrationalBadlyApproximable
 import MathlibExt.QuantumPlaneOpposite
+import MathlibExt.DeckInvolution
 import MathlibExt.QuantumTorus
 import MathlibExt.QuasitriangularYangBaxter
 import MathlibExt.RSZIsoformalInterfaceInstances
@@ -497,6 +498,7 @@ import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
 import MathlibExt.WronskianHeight
@@ -2612,6 +2614,10 @@ import QOU.PreTranscription.MolecularHybridizationAndBlochB3Jet
 import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
+import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
+import QOU.PreTranscription.T2BimoduleMetricRatio
+import QOU.PreTranscription.T2NoBicovariantQLC
+import QOU.PreTranscription.T2N44CellGluingLayers
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover
@@ -2736,6 +2742,7 @@ import QOU.StandardModel.HyperchargeSignIsBringOrientation
 import QOU.StandardModel.HyperchargeWittClass
 import QOU.StandardModel.HyperchargeWittOrientation
 import QOU.StandardModel.OneOrderingSignBits
+import QOU.StandardModel.SignBitsAreConventions
 import QOU.StandardModel.SignBitsRelativeSigns
 import QOU.StandardModel.HyperchargeZ16Count
 import QOU.StandardModel.InfinitesimalPureBraid
