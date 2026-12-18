@@ -67,6 +67,7 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "quantum-universe-model",
         "qu-axioms-as-diagrams",
         "closed-diagram-frame-coinvariant",
         "closed-diagram-frame-coinvariant-proof",

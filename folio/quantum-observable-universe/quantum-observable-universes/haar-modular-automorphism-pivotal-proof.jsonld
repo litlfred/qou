@@ -15,6 +15,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-haar-modular-automorphism-pivotal"
   ],
+  "leanVerified": true,
   "text": "haar-modular-automorphism-pivotal-proof.md",
   "provenance": "authored"
 }

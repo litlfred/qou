@@ -22,12 +22,14 @@ export default definition({
     "giacomini-castro-ruiz-brukner2019",
     "vanrietvelde-hohn-giroud-castro-ruiz2020",
     "pareigis1971",
-    "lack2004",
-    "cooper-long1997",
-    "bigelow1999",
   ],
   examples: ["ex:quantum-universe-su2"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body: "Owner card tap 2026-12-18 (\"Split into two blocks\", card cmsg_01CLiYvjTLE97k3bqmy2GDQMULMyZNk2DDPHSBh6ASWr66): the models `(C, A, τ)` over a commutative ring, with the transcription functor, the observable quotient and the counting-ring remarks, moved verbatim to `def:quantum-universe-model`. This block is the ring-free pair `(C, A)` only, so results that use no τ can cite it without inheriting τ.",
+    },
     {
       kind: "status",
       date: "2026-12-01",

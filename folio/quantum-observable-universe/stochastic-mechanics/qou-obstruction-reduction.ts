@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:qou-obstruction-reduction",
+  proofs: ["prf:qou-obstruction-reduction-sketch"],
   renamedFrom: ["thm:qou-obstruction-reduction"],
   title:
     "Conditional on the Wigner-axiom inputs: the obstruction is a single integer $\\chi_A$",

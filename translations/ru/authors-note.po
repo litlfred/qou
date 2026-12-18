@@ -1,12 +1,12 @@
+#
 msgid ""
 msgstr ""
-"Content-Type: text/plain; charset=UTF-8\n"
 "Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#. verbatim quotation q:cantor-1867, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-authoring.md:5
 msgid "— Georg Cantor, doctoral thesis (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
 msgstr "— Георг Кантор, докторская диссертация (1867): In re mathematica ars proponendi quaestionem pluris facienda est quam solvendi."
@@ -32,7 +32,6 @@ msgstr "Ресурсоёмкие результаты кэшируются в р
 msgid "In mathematics the art of proposing a question must be held of higher value than solving it."
 msgstr "В математике искусство постановки вопроса следует ценить выше, чем искусство его решения."
 
-#. verbatim quotation q:pascal-1657, do not translate (translations/quotations.json)
 #: folio/quantum-observable-universe/authors-note/authors-note-verification.md:7
 msgid "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Blaise Pascal, Lettres provinciales (XVI, 1657)"
 msgstr "Je n'ai fait celle-ci plus longue que parce que je n'ai pas eu le loisir de la faire plus courte. — Блез Паскаль, «Письма к провинциалу» (Lettres provinciales, XVI, 1657)"
@@ -66,19 +65,19 @@ msgid "This monograph is a work in progress. Many of its results are proved, som
 msgstr "Эта монография — незавершённая работа. Многие её результаты доказаны, некоторые обусловлены сформулированными гипотезами, а ряд сопоставлений с экспериментом далёк от завершения. Она публикуется для того, чтобы другие могли её проверить, исправить и развить. Содержательный вклад приветствуется. Правила участия изложены в разделе <a0>Вклад и авторство</a0>."
 
 #. Title of chapter block "chap:authors-note"
-#: folio/quantum-observable-universe/authors-note/authors-note.ts:4
+#: folio/quantum-observable-universe/authors-note/authors-note.ts:16
 msgctxt "title"
 msgid "Author's Note"
 msgstr "Примечание автора"
+
+#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
+msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
+msgstr "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке."
 
 #: folio/quantum-observable-universe/authors-note/authors-note.ts:20
 msgctxt "title"
 msgid "Status, machine verification, compute stack, and contributions"
 msgstr "Статус, машинная верификация, вычислительный стек и вклад"
-
-#: folio/quantum-observable-universe/authors-note/authors-note-status.md:3
-msgid "Where the gaps are. The open problems are collected where they arise. The two main collections are the <a0>open problems of the mass theory</a0> and the <a1>open problems of the Standard Model appendix</a1>. Each chapter also marks its conjectures as conjectures, and a theorem that depends on one states that dependence in its first line."
-msgstr "Где находятся пробелы. Открытые проблемы собраны там, где они возникают. Два основных собрания — <a0>открытые проблемы теории масс</a0> и <a1>открытые проблемы приложения о Стандартной модели</a1>. Кроме того, каждая глава помечает свои гипотезы как гипотезы, а теорема, зависящая от гипотезы, указывает эту зависимость в своей первой строке."
 
 #~ msgid "$-0.37$ ppb ($2.4\\sigma$)"
 #~ msgstr "$-0.37$ ppb ($2.4\\sigma$)"

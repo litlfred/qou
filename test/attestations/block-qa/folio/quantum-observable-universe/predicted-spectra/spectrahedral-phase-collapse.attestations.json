@@ -274,6 +274,26 @@
         "reviewed_at": "2026-12-09T23:27:22.646Z",
         "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
         "notes": "Extended QOU.Archimedean.spectrahedral_phase_collapse_statement (spectrahedral-phase-collapse.lean, verified exit 0, sorry-free) with global real SOS positivity of detFactor5 (S1) and detFactor6 (S2) on all of R and unique negative real root u = -psi of u^3 + u^2 + 1 = 0 given psi^3 - psi^2 - 1 = 0, completing the positive-zero, multiplicity-(5,1), kernel, u > 1 non-singularity, and canonical-Gram scope clauses."
+      },
+      {
+        "field_hash": {
+          "md": "00e2c7a2647a",
+          "ts": "0a8a2279b30b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:session at 2026-12-09T23:27:22.646Z (md hash b8e76cf33b75) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:session",
+          "reviewed_at": "2026-12-09T23:27:22.646Z",
+          "md": "b8e76cf33b75"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

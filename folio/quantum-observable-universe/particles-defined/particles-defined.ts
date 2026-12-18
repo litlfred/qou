@@ -1,0 +1,101 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter: The Particles, Defined. Opens Volume II, Elements.
+ *
+ * Owner ruling 2026-12-18 (17:31Z): "Vol II section begins with section that
+ * is essentially definitions... photon, hadron, electron, neutron, etc...";
+ * owner card tap 2026-12-18 ("Yes, move defs and add prose"). Each particle
+ * definition moves here with its label unchanged, so every `uses[]` edge
+ * keeps working, and gets a short plain-words paragraph before it for a
+ * reader with only a passing acquaintance with the Standard Model.
+ */
+export default chapter({
+  title: "The Particles, Defined",
+  label: "chap:particles-defined",
+  sections: [
+    section({
+      title: "How to read this chapter",
+      label: "sec:particles-defined-reading",
+      blocks: ["particles-defined-intro"],
+    }),
+    section({
+      title: "Antiparticles",
+      label: "sec:particles-defined-antiparticles",
+      blocks: ["pd-antiparticle-guide", "antiparticle"],
+    }),
+    section({
+      title: "The photon",
+      label: "sec:particles-defined-photon",
+      blocks: ["pd-photon-guide", "photon"],
+    }),
+    section({
+      title: "Leptons",
+      label: "sec:particles-defined-leptons",
+      blocks: [
+        "pd-leptons-guide",
+        "lepton",
+        "pd-electron-guide",
+        "electron-knot",
+        "pd-muon-tau-guide",
+        "muon",
+        "tau-lepton",
+        "pd-neutrino-guide",
+        "neutrino-knot",
+        "antineutrino-knot",
+      ],
+    }),
+    section({
+      title: "Quarks and gluons",
+      label: "sec:particles-defined-quarks-gluons",
+      blocks: [
+        "pd-quarks-guide",
+        "quark",
+        "up-quark",
+        "down-quark",
+        "strange-quark",
+        "pd-gluon-guide",
+        "gluon",
+      ],
+    }),
+    section({
+      title: "The weak bosons and the Higgs",
+      label: "sec:particles-defined-weak-higgs",
+      blocks: [
+        "pd-weak-bosons-guide",
+        "w-boson",
+        "z-boson",
+        "pd-higgs-guide",
+        "higgs-field",
+        "higgs-boson",
+      ],
+    }),
+    section({
+      title: "Hadrons: mesons and baryons",
+      label: "sec:particles-defined-hadrons",
+      blocks: [
+        "pd-hadrons-guide",
+        "hadron",
+        "pd-mesons-guide",
+        "categorical-meson",
+        "pion",
+        "kaon",
+        "pd-baryons-guide",
+        "borromean-baryon",
+        "categorical-proton",
+        "categorical-neutron",
+      ],
+    }),
+    section({
+      title: "Nuclei and atoms",
+      label: "sec:particles-defined-nuclei-atoms",
+      blocks: [
+        "pd-nuclei-atoms-guide",
+        "stable-nucleus",
+        "atom-word",
+        "isotope-word",
+        "stable-atom",
+      ],
+    }),
+  ],
+});

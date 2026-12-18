@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  interprets: "conj:unified-curvature-rank-mass-formula",
-  label: "rem:unified-curvature-rank-mass-formula-sketch",
-  renamedFrom: ["prf:unified-curvature-rank-mass-formula"],
+export default proof({
+  label: "prf:unified-curvature-rank-mass-formula-sketch",
+  sketch: true,
+  of: "conj:unified-curvature-rank-mass-formula",
+  renamedFrom: ["prf:unified-curvature-rank-mass-formula", "rem:unified-curvature-rank-mass-formula-sketch"],
   title: "Sketch towards the unified curvature-rank mass formula",
   uses: ["conj:unified-curvature-rank-mass-formula"],
   authorNotes: [
