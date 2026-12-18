@@ -1,14 +1,14 @@
 The categorical interpretation: $q = 1 + \sqrt{2}$ is the **trace degeneracy point** — the :refterm[aether]{#aether} value at which :refterm[proton]{#categorical-proton} and :refterm[neutron]{#categorical-neutron} are categorically indistinguishable. The null at $h = 2$ is the unique value where the bar-anti-symmetric kernel vanishes inside the empirical kinematic window.
 
-## Silver-mean self-similarity
+**Silver-mean self-similarity**
 
 At the silver-ratio limit, the Hecke quotient $\sigma^2 = 2\sigma + 1$ recovers the **silver-mean self-similarity**: the two eigenvalues are conjugate and are exactly the q-values at which the recursion generates the Pell-Lucas sequences. The Hoefsmit off-diagonal coupling $b^2$ becomes a clean rational: $7/8$.
 
-## $c_k$ closed forms at the silver ratio
+**$c_k$ closed forms at the silver ratio**
 
 Four of five $c_k$ values at the silver ratio are Pell-Lucas rationals. The single outlier is $c_5$, suggesting that the current empirical closed form $-(b^2 + 1/2)$ may not be the categorically correct form. The framework's true $c_5$ likely has a Pell-Lucas-clean silver-ratio value waiting to be identified.
 
-## Outlier status of $c_5$ — involution + Leibniz interpretation
+**Outlier status of $c_5$ — involution + Leibniz interpretation**
 
 The $c_5 = -(b^2 + 1/2)$ outlier has a clean categorical interpretation combining **involution** and **Leibniz** structure. The typed-$\mathbf{B}_3$ braid construction uses averaged crossings at specific positions. The $h/2$ is the involution fingerprint. The $h/2$ from averaging propagates through higher rungs of the precision ladder via the Leibniz combinatorics. At rung $k=5$, the contribution from averaged positions becomes the dominant non-pure-$\sigma$ structure.
 

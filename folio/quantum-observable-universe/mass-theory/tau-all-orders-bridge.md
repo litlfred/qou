@@ -3,7 +3,7 @@
 1. *(**Order-mixing**.) The fibre functor $\tau$ acts as a non-constant, order-mixing linear map converting $\alpha_\bullet$ to $\kappa_\bullet$ at every order.*
 2. *(**Distinct invariants**.) No such global relation exists. The algebraic trace and Markov trace evaluate categorically distinct invariants that coincidentally share only their $h^2$ coefficient.*
 
-### Empirical sharpening
+**Empirical sharpening**
 
 Computations up to $h^8$ resolve the structure. The algebraic series truncates precisely at $h^4$ ($\alpha_6 = \alpha_8 = 0$), whereas the Markov series continues infinitely. This abrupt asymmetry strongly supports hypothesis 2.
 

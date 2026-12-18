@@ -45,16 +45,28 @@ theorem three_mul_N_stair (m : ℕ) : 3 * N (stair (m + 1)) = m * (m + 1) * (m +
     rw [N_stair_succ, mul_add, ih]
     ring
 
+private instance instDecidableIsLowerSetFinset (s : Finset (ℕ × ℕ)) :
+    Decidable (IsLowerSet (s : Set (ℕ × ℕ))) :=
+  decidable_of_iff (∀ a ∈ s, ∀ b ∈ range (a.1 + 1) ×ˢ range (a.2 + 1), b ∈ s) <| by
+    constructor
+    · intro h a b hba ha
+      have hb : b ∈ range (a.1 + 1) ×ˢ range (a.2 + 1) := by
+        rcases hba with ⟨h1, h2⟩
+        simp only [mem_product, mem_range]
+        omega
+      exact h a ha b hb
+    · intro h a ha b hb
+      simp only [mem_product, mem_range] at hb
+      exact h (a := a) (b := b) ⟨by omega, by omega⟩ ha
+
 /-- Young diagrams with `n` cells, as lower sets of `ℕ × ℕ`. Every such set lies in
 `range n ×ˢ range n`. -/
-noncomputable def shapes (n : ℕ) : Finset (Finset (ℕ × ℕ)) := by
-  classical
-  exact ((range n ×ˢ range n).powerset).filter
+noncomputable def shapes (n : ℕ) : Finset (Finset (ℕ × ℕ)) :=
+  ((range n ×ˢ range n).powerset).filter
     (fun s => s.card = n ∧ IsLowerSet (s : Set (ℕ × ℕ)))
 
 theorem mem_shapes {n : ℕ} {s : Finset (ℕ × ℕ)} :
     s ∈ shapes n ↔ s ⊆ range n ×ˢ range n ∧ s.card = n ∧ IsLowerSet (s : Set (ℕ × ℕ)) := by
-  classical
   simp [shapes]
 
 /-- **The number of minimisers.** For `n = T_m + r` with `1 ≤ r ≤ m + 1`, exactly `C(m+1, r)`
@@ -62,7 +74,6 @@ Young diagrams with `n` cells have `N = N(stair m) + r m`, the minimum (`le_N_of
 theorem card_minimisers {m r : ℕ} (hr1 : 1 ≤ r) (hr : r ≤ m + 1) :
     ((shapes ((stair m).card + r)).filter (fun s => N s = N (stair m) + r * m)).card =
       (m + 1).choose r := by
-  classical
   rw [← card_choices m r]
   have hdisj : ∀ R : Finset (ℕ × ℕ), R ⊆ antidiagonal m → Disjoint (stair m) R := by
     intro R hR
@@ -109,7 +120,6 @@ theorem coeff_sum_eq_card_of_top {ι : Type*} (I : Finset ι) (Nf : ι → ℕ) 
     (M Nmin : ℕ) (hM : ∀ i ∈ I, Nf i ≤ M) (hmin : ∀ i ∈ I, Nmin ≤ Nf i)
     (hdeg : ∀ i ∈ I, (f i).natDegree ≤ M - Nf i) (htop : ∀ i ∈ I, (f i).coeff (M - Nf i) = 1) :
     (∑ i ∈ I, f i).coeff (M - Nmin) = ((I.filter (fun i => Nf i = Nmin)).card : ℤ) := by
-  classical
   rw [finset_sum_coeff, card_eq_sum_ones, Nat.cast_sum, sum_filter]
   refine sum_congr rfl (fun i hi => ?_)
   by_cases h : Nf i = Nmin

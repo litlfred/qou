@@ -15,7 +15,7 @@
       "*": "not calculable / measured"
     },
     "vendored_at": "2026-05-19",
-    "vendored_by": "computations/vendor_ame2020.py — repo-owner directive: provide AME 2020 mass data as the canonical reference for the recursive atom-knot atlas across all isotopes",
+    "vendored_by": "computations/vendor_ame2020.py — repo-owner directive: provide AME 2020 mass data as the canonical reference for the recursive atom-word atlas across all isotopes",
     "n_entries": 3558,
     "n_experimental": 2550,
     "n_estimated": 1008

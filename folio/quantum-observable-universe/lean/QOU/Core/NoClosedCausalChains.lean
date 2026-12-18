@@ -49,8 +49,9 @@ theorem not_closedChainAt_of_wellFounded {r : α → α → Prop}
 
 /-- A well-founded relation on a nonempty type is not totally chronological. -/
 theorem not_totalChronology_of_wellFounded {r : α → α → Prop} [Nonempty α]
-    (hwf : WellFounded r) : ¬ TotalChronology r := fun h =>
-  not_closedChainAt_of_wellFounded hwf (Classical.arbitrary α) (h _ _)
+    (hwf : WellFounded r) : ¬ TotalChronology r := by
+  obtain ⟨p⟩ := ‹Nonempty α›
+  exact fun h => not_closedChainAt_of_wellFounded hwf p (h p p)
 
 /-! ## Crossing-application order on states
 

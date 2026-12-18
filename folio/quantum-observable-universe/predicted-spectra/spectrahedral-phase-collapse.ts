@@ -19,7 +19,7 @@ export default proposition({
     "sdp",
     "aeon-initiation",
     "phase-collapse",
-    "convention-c",
+    "symmetric-markov-trace",
   ],
   authorNotes: [
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the voice-leak drain (qou-d4kh, option 3): — convention D is a root of the determinant as a polynomial in $z$, which is `QOU.Interactions.GramMatrixH3Symbolic.gramMatrixD_det_eq_zero` (with" },

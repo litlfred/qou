@@ -1,19 +1,17 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:20:34.859777+00:00",
-  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 163,
+  "computedAt": "2026-12-16T08:02:03.615270+00:00",
+  "commitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
+  "durationMs": 167,
   "computation": "delta-lambda-empirical-tabulation",
   "scriptFile": "delta_lambda_empirical_tabulation.py",
-  "scriptHash": "9c9461b469f9",
-  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "scriptHash": "647c5e7198ac",
+  "scriptCommitSha": "26d91a2087de852ffcbf9a942f299c41be3b4b34",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -25,7 +23,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

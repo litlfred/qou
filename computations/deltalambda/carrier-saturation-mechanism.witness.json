@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T16:20:36.335459+00:00",
-  "commitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "computedAt": "2026-12-16T00:55:19.783956+00:00",
+  "commitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "assertions": [
     {
       "name": "markov_normalization_all_atoms",
-      "computed": "2.92999999999999999999999999999986081186385692142224604656692e-51",
+      "computed": "2.92999999999999999999147539281865324438249497518806742618898e-51",
       "expected": "0",
       "passed": true,
       "tolerance": "1e-40",
@@ -14,7 +14,7 @@
     },
     {
       "name": "anchor_kappaD_reproduced",
-      "computed": "29.0753769711671342166609324029573728549335246006242810763135",
+      "computed": "29.0753769711671342166609324029573728549335246006243158303987",
       "expected": "29.075377",
       "passed": true,
       "tolerance": "0.01",
@@ -22,7 +22,7 @@
     },
     {
       "name": "anchor_kappa4He_reproduced",
-      "computed": "702.409002172966654741224527325656534447877320506672024373743",
+      "computed": "702.409002172966654741224527325656534447877320506672233332579",
       "expected": "702.409",
       "passed": true,
       "tolerance": "0.1",
@@ -30,7 +30,7 @@
     },
     {
       "name": "li6_amplification_reproduced",
-      "computed": "164.352983006293592331312890099908325913683372220789817097759",
+      "computed": "164.352983006293592331312890099908325913683372220789707810445",
       "expected": "164.35298",
       "passed": true,
       "tolerance": "0.05",
@@ -38,7 +38,7 @@
     },
     {
       "name": "anchor_kappa5Li_reproduced",
-      "computed": "143.396585178952926385201224106940520308588955949484035808426",
+      "computed": "143.396585178952926385201224106940520308588955949483995191766",
       "expected": "143.39659",
       "passed": true,
       "tolerance": "0.05",
@@ -54,7 +54,7 @@
     },
     {
       "name": "lr_free_path_validated_at_4He",
-      "computed": "6.15284602482393422030386767785619112445584396475384142176852e-49",
+      "computed": "6.15284602482393422029254972276769516737153766472749250159187e-49",
       "expected": "0",
       "passed": true,
       "tolerance": "1.000000000e-5",
@@ -73,24 +73,24 @@
       "computed": "0.380952446910421136074524531026089545684211915738322182652177",
       "expected": "0",
       "passed": true,
-      "tolerance": "3.141592653589793238462643383279502884197169399375105820974944592307816406286209",
+      "tolerance": "3.141592653589793238462643383279502884197169399375105820974944592307816",
       "source": "E_p[|Δθ|] < π for every atom — the structural rotation-channel ceiling of the normalized mean (growth-channel share ≤ its recorded per-atom value)"
     },
     {
       "name": "me_S_A_req_internal_identity_T",
-      "computed": "8.48179620000000000000000000000000000000000000000000958520993",
-      "expected": "8.48179620000000000000000000000000000000000000000000958520993",
+      "computed": "8.48179620000000000000000000000000000000000000000000000000000",
+      "expected": "8.4817962",
       "passed": true,
       "tolerance": "1e-40",
       "source": "m_e·S × 𝒜 = B_AME, the defining identity, checked at T. Replaces `erratum_T_me_S_matches_A_column`, which compared this convention-D m_e·S(T) against the 2026-07-13 audit's convention-C 𝒜 column — a CROSS-CONVENTION comparison, so its 5.7 %% gap measured the C→D re-derivation, not an erratum. The C-vs-D gap is still reported in the table and in data below; it is simply no longer asserted to be zero"
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 7,
   "computation": "carrier-saturation-mechanism",
   "scriptFile": "carrier_saturation_mechanism_probe.py",
-  "scriptHash": "001f58f61084",
-  "scriptCommitSha": "4d79fe902eeb9b1ee69a8c8e609b548228fc7cd1",
+  "scriptHash": "82133923455e",
+  "scriptCommitSha": "61e573f5e363fd04aae4d9caab8dd5e73b58c845",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -106,7 +106,7 @@
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "19a366969fc47ce0"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -131,8 +131,8 @@
       "D": {
         "A": 2,
         "n_blocks": 11,
-        "W_sum_p": "0.99999999999999999999999999999999999999999999999999999999999999999999999",
-        "abs_W_minus_1": "1.0e-71",
+        "W_sum_p": "0.99999999999999999999999999999999999999999999999999999999999999999999999094432092",
+        "abs_W_minus_1": "9.05568e-72",
         "S_y_dim": "0.149726947872",
         "me_S_MeV": "0.0765103132526",
         "A_required": "29.0753769712",
@@ -203,8 +203,8 @@
       "T": {
         "A": 3,
         "n_blocks": 30,
-        "W_sum_p": "0.999999999999999999999999999999999999999999999999999999999999999999999732",
-        "abs_W_minus_1": "2.68e-70",
+        "W_sum_p": "0.99999999999999999999999999999999999999999999999999999999999999999999974644098579",
+        "abs_W_minus_1": "2.53559e-70",
         "S_y_dim": "0.112549946247",
         "me_S_MeV": "0.0575129044326",
         "A_required": "147.476401752",
@@ -275,8 +275,8 @@
       "3He": {
         "A": 3,
         "n_blocks": 30,
-        "W_sum_p": "0.999999999999999999999999999999999999999999999999999999999999999999999732",
-        "abs_W_minus_1": "2.68e-70",
+        "W_sum_p": "0.99999999999999999999999999999999999999999999999999999999999999999999974644098579",
+        "abs_W_minus_1": "2.53559e-70",
         "S_y_dim": "0.138996543106",
         "me_S_MeV": "0.0710270876769",
         "A_required": "108.663350455",
@@ -348,7 +348,7 @@
         "A": 4,
         "n_blocks": 77,
         "W_sum_p": "1.0",
-        "abs_W_minus_1": "1.05422e-81",
+        "abs_W_minus_1": "0.0",
         "S_y_dim": "0.0788333147457",
         "me_S_MeV": "0.0402837411145",
         "A_required": "702.409002173",
@@ -419,7 +419,7 @@
       "5Li": {
         "A": 5,
         "n_blocks": 176,
-        "W_sum_p": "1.00000000000000000000000000000000000000000000000000293",
+        "W_sum_p": "1.0000000000000000000000000000000000000000000000000029299999999999999999914753928",
         "abs_W_minus_1": "2.93e-51",
         "S_y_dim": "0.359337853195",
         "me_S_MeV": "0.183621265926",
@@ -491,7 +491,7 @@
       "6Li": {
         "A": 6,
         "n_blocks": 385,
-        "W_sum_p": "0.999999999999999999999999999999999999999999999999999601",
+        "W_sum_p": "0.99999999999999999999999999999999999999999999999999960100000000000000000890609216",
         "abs_W_minus_1": "3.99e-52",
         "S_y_dim": "0.38095244691",
         "me_S_MeV": "0.194666300634",

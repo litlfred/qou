@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-10T17:36:21.148131+00:00",
-  "commitSha": "56e9680162560f9e3c8639adba2ffda1ade01318",
+  "engineVersion": "python 3.13.18",
+  "computedAt": "2026-12-15T20:57:02.172505+00:00",
+  "commitSha": "e2828de911518f18f15b860411c2114e2e99fa2c",
   "assertions": [
     {
       "name": "family_a_fit_recovers_truncated_coefficients",
@@ -14,24 +14,33 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 23,
+  "durationMs": 20,
   "computation": "borromean-markov-trace-h-expansion-50dps",
   "scriptFile": "borromean_markov_trace_h_expansion_50dps.py",
-  "scriptHash": "1b3920937fda",
-  "scriptCommitSha": "90140791dd7b29a05f48b107248b74875214d63c",
+  "scriptHash": "4efee68289e0",
+  "scriptCommitSha": "fdb0d329fae528c7f9c122a689aa16f0cdd0a5e5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 50,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -10,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
-    "sympy": "1.12",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0"
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
+  },
+  "invocation": {
+    "argv": [
+      "computations/borromean_markov_trace_h_expansion_50dps.py"
+    ],
+    "reproduce": "python3 -u computations/borromean_markov_trace_h_expansion_50dps.py"
   },
   "description": "Independent mp.mpf 50-dps verification of the Borromean Markov-trace h-expansion. Uses PR #1285's precision-fixed markov_trace_for_knot to compute tr_M(β_𝓑, q) at 5 sampled q values, then fits Σ_{j even} a_j · h^j via mpf-precision linear algebra. Compares against PR #1272's f64 'via_jones' coefficients and PR #1276's 'Bring + compact-q-dilog h⁴' candidate. EXPLORATORY — does not change production linking_weight or any blocks.",
   "auditOnly": "docs/canonical-derivation-cheat-sheet.md",
@@ -81,5 +90,8 @@
       "interpretation": "wenzl tr_M has a_0=1, via_jones has a_0=2.5; they use different normalizations. The factor 2.5 is the Family A h⁰ leading coefficient. Even after scaling, the a_4, a_6 do not match — different h-expansion structure.",
       "bring_faddeev_h_expansion_singular": "PR #1276's 1/(1−h·q^10) + 1/(1−h⁴) − 1 expands as a rational with wildly growing h-coefficients (a_0=1.35, a_2=-54, a_4=5149, a_6=-147206). The candidate is NOT an h-series modification of Family A; it's a rational evaluation matching at q_0 specifically."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

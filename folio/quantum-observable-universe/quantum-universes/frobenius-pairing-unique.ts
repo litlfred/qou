@@ -9,7 +9,7 @@ export default proposition({
   lean: { ref: "qou:QOU.frobenius_pairing_unique",
     validation: "not_checked",
   },
-  uses: ["prop:frobenius-pairing-exists"],
+  uses: ["def:quantum-universe-model", "prop:frobenius-pairing-exists"],
   proofs: ["prf:frobenius-pairing-unique"],
   tags: ["uniqueness", "frobenius-pairing", "quantum-universe"],
 });

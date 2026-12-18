@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "gannon-negron2021-quantum-sl2-log-voa",
+  "type": "article",
+  "title": "Quantum SL(2) and logarithmic vertex operator algebras at (p,1)-central charge",
+  "author": [
+    {
+      "family": "Gannon",
+      "given": "Terry"
+    },
+    {
+      "family": "Negron",
+      "given": "Cris"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2021
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/2104.12821",
+  "note": "ACCESS: light ingest. arXiv:2104.12821v1 [math.QA], 26 Apr 2021, identified from the first page; journal venue not verified here. Ribbon equivalence between small quantum SL(2) at q = e^(pi i/p) and the triplet vertex operator algebra. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 9ada33321 (uploads/2104.12821v1.pdf), not committed here."
+}

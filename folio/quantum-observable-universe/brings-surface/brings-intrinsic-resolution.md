@@ -4,4 +4,4 @@ At each branch point of the colour projection $\pi\colon\mathcal{S}\to\mathbb{P}
 
 This is what "intrinsic" means here. The projection to the $z$-line looks singular at $z_c$ because two sheets meet, but $\delta$ (equivalently $X-X_c$) is a holomorphic coordinate on the curve itself, in which the projection is the double cover $\delta\mapsto z_c+\tfrac c4\delta^2(1+O(\delta))$. The parameter one would introduce by blowing up the collision is already present as a difference of colour coordinates, so the smooth curve needs no further resolution.
 
-This argument uses the smoothness of the colour cubic, the squarefree discriminant and the implicit function theorem; it is not in Lean, which proves only the smoothness of $\mathcal{S}$.
+This argument uses the smoothness of the colour cubic, the squarefree discriminant and the implicit function theorem.

@@ -247,7 +247,7 @@ theorem whiskA_nil (f : PA R) : whiskA [] [] f = f := by
 /-- Whiskering maps `supp x y` into `supp (a ++ (x ++ b)) (a ++ (y ++ b))`. -/
 theorem whiskA_mem_supp (a b : Word) {x y : Word} {f : PA R} (hf : f ∈ supp R x y) :
     whiskA a b f ∈ supp R (a ++ (x ++ b)) (a ++ (y ++ b)) := by
-  classical
+  haveI : DecidableEq (FreeMonoid Step) := inferInstanceAs (DecidableEq (List Step))
   rw [supp, Finsupp.mem_supported] at hf ⊢
   intro m hm
   obtain ⟨m', hm', rfl⟩ := Finset.mem_image.mp (Finsupp.mapDomain_support hm)

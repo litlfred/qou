@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over $R$ with higher differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **:defterm[categorical Hodge star]{#categorical-hodge-star}** is the involution $\star \colon \Omega^k(A) \to \Omega^{n-k}(A)$ defined by
+Let $(\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\mathbf{C}$ is preadditive with biadditive $\otimes$, and let $R := \mathrm{End}_{\mathbf{C}}(\mathbf{1})$, a commutative ring, with higher differential forms $\Omega^k(A)$ ([higher forms](#def:higher-forms)). The **:defterm[categorical Hodge star]{#categorical-hodge-star}** is the involution $\star \colon \Omega^k(A) \to \Omega^{n-k}(A)$ defined by
 
 $$
   \alpha \wedge \star \beta

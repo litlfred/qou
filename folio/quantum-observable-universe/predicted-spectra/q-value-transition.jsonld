@@ -29,7 +29,7 @@
   "defines": [
     "q-value"
   ],
-  "leanRef": "qou:QOU.MassTheory.Archimedean.QqValue.value",
+  "leanRef": "qou:QOU.Archimedean.QqValue.value",
   "text": "q-value-transition.md",
   "leanSource": "q-value-transition.lean",
   "provenance": "authored"

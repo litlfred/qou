@@ -43,6 +43,19 @@ and its trace is a [categorical action](#def:categorical-action). The [canonical
 
 [*Physical Observations*](#chap:observations) sets the numbers against measurement. Three inputs calibrate: the electron mass sets the scale, the proton-to-electron ratio fixes $q_0 \approx 1.10998$ ([which pin the numbers use](#rem:epistemic-status-of-calibrations)), and the charged-pion mass sets the meson scale. Everything else is computed, and each result is reported against the target of one hundredth of the experimental error bar.
 
+As a concrete instance, the fine-structure constant $\alpha$ satisfies the conditional two-loop Bring–Schwinger fixed-point equation ([EM coupling fixed point](#prop:em-coupling-fixed-point), [two-loop Bloch–Schwinger fixed point](#conj:alpha-em-two-loop-bloch-schwinger)). Writing $[n]_q := (q^n - q^{-n})/(q - q^{-1})$ for the balanced quantum integer, $h := q - q^{-1}$ for the Hecke skein step, and $\mathrm{Li}_3(z) := \sum_{m \ge 1} z^m/m^3$ for the trilogarithm, the self-consistent coupling relation reads
+
+$$
+  \frac{1}{\alpha}
+  \;=\;
+  q\,[9]_q\,[10]_q \;+\;
+  \frac{2}{3\pi} \;+\;
+  \alpha\,\frac{[2]_q}{8\pi}\bigl(1 - h^2\alpha\bigr) \;+\;
+  \frac{[2]_q\bigl(\zeta(3) - \mathrm{Li}_3(q^{-2})\bigr)}{64\pi^2}\,\alpha^2 .
+$$
+
+At the proton-pinned local ambient patch parameter $q_0 \approx 1.109978582751$ ($\mathrm{Cal}_q$, using zero electromagnetic input, where $[2]_{q_0} \approx 2.010897$ and $h_0 := q_0 - q_0^{-1} \approx 0.209060$), the four terms evaluate in sequence: the bare $9/10$-strand holonomy gives $q_0[9]_{q_0}[10]_{q_0} \approx 136.823208854$ (with $[9]_{q_0} \approx 10.363518$ and $[10]_{q_0} \approx 11.894275$); the genus-$4$ Bring Gauss–Bonnet zero mode $b_1/\mathrm{Area} = 2g/(4\pi(g - 1)) = 2/(3\pi)$ adds $+0.212206591$, bringing tree plus zero mode to $137.035415444$; the one-loop Habiro self-energy $+\alpha([2]_{q_0}/(8\pi))(1 - h_0^2\alpha)$ adds $+0.000583683$, giving the one-loop Form-B fixed point $1/\alpha \approx 137.035999127$ ($-0.37\;\mathrm{ppb}$, $-2.38\sigma$ against CODATA 2022 \cite{codata2022}); and the two-loop weight-three Bloch defect $+c_2\alpha^2$ with $c_2 := [2]_{q_0}(\zeta(3) - \mathrm{Li}_3(q_0^{-2}))/(64\pi^2)$ adds $+0.000000047$, giving the conditional two-loop Form-C fixed point $1/\alpha \approx 137.035999174$ against the CODATA 2022 measurement $137.035999177(21)$ ($-0.024\;\mathrm{ppb}$, $-0.16\sigma$, within $1\sigma$). Three algebraic ingredients in this equation are proved: the $[9]_q[10]_q$ Clebsch–Gordan parabolic index algebra, the zero-mode ratio $b_1/\mathrm{Area} = 2/(3\pi)$ from the genus-$4$ Bring tiling and Gauss–Bonnet, and the bar-odd vertex-pair scalar $-h^2$. Named conditional premises still gate the full relation: the two-strand index selection $N = 9$ together with the leading factor $q$, the per-loop period share $\mu_1 = 1/(8\pi)$, the Dyson additive self-energy assembly, and the two-loop Bloch-defect coefficient $c_2$, alongside the integer $12$ in the proton pin fixing $q_0$.
+
 [*Molecular Construction from Nucleon Braids*](#chap:molecular-construction) and [*Organic Chemistry from Hopf Chains*](#chap:organic-chemistry) carry the braids up to molecules, from water's bond angle to the benzene ring.
 
 **Dynamics, information, emergence.**
@@ -55,7 +68,7 @@ and its trace is a [categorical action](#def:categorical-action). The [canonical
 [*Measurement and Observation*](#chap:measurement-observation) puts the observer inside the theory: a measurement is an open braid map.
 
 **Annexes.**
-The [Reference Atlas](#app:knot-periodic-table) tabulates braids, particles, nuclei and molecules. Further annexes hold the [algorithms](#app:mass-binding-algorithms), the [Standard Model ledger](#app:standard-model), the [non-Archimedean and surreal extensions](#app:surreals), the [Lean formalisation](#app:formalisation-notes), the [notation and glossary](#chap:notation) and the [classical results used by reference](#app:classical-results). Speculative readings of open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, P versus NP, Collatz) live in a companion paper, so that proved algebra here stays separate from unproved analogy.
+The [Reference Atlas](#app:knot-periodic-table) tabulates braids, particles, nuclei and molecules. Further annexes hold the [algorithms](#app:mass-binding-algorithms), the [Standard Model ledger](#app:standard-model), the [non-Archimedean and surreal extensions](#app:surreals), the [formal verification architecture](#app:formalisation-notes), the [notation and glossary](#chap:notation) and the [classical results used by reference](#app:classical-results). Analogical readings of open problems (Yang–Mills, the Riemann hypothesis, Birch and Swinnerton-Dyer, P versus NP, Collatz) live in a companion paper, so that proved algebra here stays separate from unproved analogy.
 
 **Reading routes.**
 For the particle and nuclear numbers, read [Braids and Knots](#chap:path-integrals-braiding), the [mass chapters](#chap:mass-theory) and [Physical Observations](#chap:observations) first, taking the axioms through the concrete example $\mathcal{C} = \mathrm{Rep}(U_q(\mathfrak{sl}_2))$, $A = \mathcal{O}_q(\mathrm{SU}(2))$. For the axiomatics, read the foundations in order. The calibration rules are in [Mathematics and measurement](#prose:intro-model-and-measurement).

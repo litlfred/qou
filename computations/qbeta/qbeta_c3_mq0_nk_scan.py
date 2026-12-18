@@ -76,10 +76,13 @@ for _p_qm in (_Path_qm(__file__).resolve().parent,
               _Path_qm(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qm) not in _sys_qm.path:
         _sys_qm.path.insert(0, str(_p_qm))
+import json  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q_MUON_LIVE_STR = str(_q_muon_at(50))
 
-set_compute_dps()
+set_compute_dps(85)
+Q_MUON_LIVE_STR = str(_q_muon_at(85))
 
 # ---- canonical constants (no fit) ---------------------------------------
 # Vol(4_1) EXACT = 2*Cl_2(pi/3); the literal printed 36 digits, correct to 17 (qou-ckbv)
@@ -88,10 +91,13 @@ Z0 = mp.e ** (mp.mpc(0, 1) * mp.pi / 3)                      # complete shape
 S_TARGET = {"muon": mp.mpf("0.00968298"), "proton": mp.mpf("-0.03945936")}
 A_PRIME = mp.mpf("2.37")                                     # G3 numerator slope
 U_LAD = mp.mpf("0.00852")                                    # ladder u = b·ℏ_q²
-# substrate anchors (50-dps proton; muon; q* the S=0 decay-sector point)
-Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+# substrate anchors (proton; muon; q* the S=0 decay-sector point from upstream witness)
+Q_PROTON = q_at(85)
 Q_MUON = mp.mpf(Q_MUON_LIVE_STR)
-Q_STAR = mp.mpf("1.10997859303152")
+_QSTAR_WIT = json.loads(
+    (Path(__file__).resolve().parent / "qbeta-magnitude-taylor-qstar.witness.json").read_text(encoding="utf-8")
+)
+Q_STAR = mp.mpf(str(_QSTAR_WIT["data"]["magnitude_taylor_qstar_readout"]["q_star"]))
 ANCHORS = {"proton": Q_PROTON, "muon": Q_MUON, "qstar": Q_STAR}
 
 # the eight named candidates (categorical pedigree fixed BEFORE evaluation)
@@ -232,17 +238,17 @@ def _validate(wb):
     # V3 — Murakami gluing equations hold on a mid-range real point.
     zt, wt = shapes_explicit(mp.mpf("0.15"))
     e_glue = gluing_residual(zt, wt, mp.mpf("0.15"))
-    wb.add_assertion("v1_complete_recovers_vol_4_1", computed=e_vol,
-                     expected=0.0, tolerance=1e-10,
+    wb.add_assertion("v1_complete_recovers_vol_4_1", computed=fmt(e_vol),
+                     expected="0", tolerance="1e-10",
                      source="V_of_u(u→0) Re = Vol(4₁); Im = 0")
-    wb.add_assertion("v1_complete_im_zero", computed=e_im0,
-                     expected=0.0, tolerance=1e-20,
+    wb.add_assertion("v1_complete_im_zero", computed=fmt(e_im0),
+                     expected="0", tolerance="1e-20",
                      source="Im 𝔙(u→0) = 0 (complete = amphichiral, CS=0)")
-    wb.add_assertion("v2_nz_leading_slope_2sqrt_minus_3", computed=e_slope,
-                     expected=0.0, tolerance=1e-6,
+    wb.add_assertion("v2_nz_leading_slope_2sqrt_minus_3", computed=fmt(e_slope),
+                     expected="0", tolerance="1e-6",
                      source="dv/du|₀ = 2√−3 (Hikami 2v = −2πi + 4√3 i u + …)")
-    wb.add_assertion("v3_murakami_gluing_residual", computed=e_glue,
-                     expected=0.0, tolerance=1e-20,
+    wb.add_assertion("v3_murakami_gluing_residual", computed=fmt(e_glue),
+                     expected="0", tolerance="1e-20",
                      source="Murakami gluing eqns log w+log(1−z)=u, Σ log = 0")
     return max(float(e_vol), float(e_slope), float(e_glue))
 
@@ -262,7 +268,7 @@ def scan_candidate(N, k, anchors, steps=8000):
             "Im_V_branch": mp.nstr(r["Im"], 10),
             "Im_V_nz_leading": mp.nstr(nz_leading_cs(u), 10),
             "winding": mp.nstr(mp.re(r["winding"]), 8),
-            "min_dist_zeta": float(r["min_dist_zeta"]),
+            "min_dist_zeta": fmt(r["min_dist_zeta"]),
         }
     return out
 
@@ -305,8 +311,8 @@ def main() -> int:
     print(f"\n[substrate contrast] merged Ohtsuki route: 2πb²=i·t, |·|={float(t):.4f} (SMALL)")
     print(f"    leading odd rung Im[κ₁·i·t] = {float(im_v_substrate):.5f}  "
           f"(Borel–Padé smooth Im 𝔙≈0.055) — target |S|~0.01–0.04 ORDER ✓")
-    wb.add_assertion("substrate_ohtsuki_kappa1_right_order", computed=im_v_substrate,
-                     expected=0.055, tolerance=0.02,
+    wb.add_assertion("substrate_ohtsuki_kappa1_right_order", computed=fmt(im_v_substrate),
+                     expected="0.055", tolerance="0.02",
                      source="Im[κ₁·(2πb²)] at 2πb²=i·t, κ₁=11√3π/108 (rem:ohtsuki-tower-bar-parity)")
 
     print(f"\n S targets: muon {float(S_TARGET['muon']):+.6f}   "

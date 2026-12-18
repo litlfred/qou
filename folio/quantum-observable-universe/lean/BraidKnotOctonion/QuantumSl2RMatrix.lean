@@ -35,8 +35,6 @@ open scoped Kronecker
 
 variable {𝕜 : Type*} [Field 𝕜]
 
-/-- The weight `m − 2p` of `v_p ∈ V_{m+1}`, as an integer. -/
-def wt (m p : ℕ) : ℤ := (m : ℤ) - 2 * p
 
 /-- The `K` eigenvalue `q^{m−2p}`, rewritten as a power of `s` when `q = s²`. -/
 theorem irrepKp_diag_eq (s : 𝕜) (hs : s ≠ 0) {m p : ℕ} (hp : p ≤ m) :
@@ -204,34 +202,6 @@ on `[n]!` makes it the true inverse).  Over a field with `q − q⁻¹ ≠ 0` th
 section RingForm
 
 variable {R : Type*} [CommRing R]
-
-/-- The quantum factorial over a commutative ring. -/
-def qfactOf (q qi : R) (n : ℕ) : R := ∏ k ∈ Finset.range n, qintOf q qi (k + 1)
-
-theorem qfactOf_succ (q qi : R) (n : ℕ) :
-    qfactOf q qi (n + 1) = qfactOf q qi n * qintOf q qi (n + 1) :=
-  Finset.prod_range_succ _ _
-
-/-- The R-matrix coefficient over a commutative ring, `si` standing for `s⁻¹`. -/
-noncomputable def rcoefOf (s si : R) (n : ℕ) : R :=
-  s ^ (n * (n - 1)) * (s ^ 2 - si ^ 2) ^ n * Ring.inverse (qfactOf (s ^ 2) (si ^ 2) n)
-
-/-- `c_{n+1} [n+1] = c_n q^n (q − qi)` over a commutative ring, when `[n+1]!` is a unit. -/
-theorem rcoefOf_succ (s si : R) (n : ℕ) (hn : IsUnit (qfactOf (s ^ 2) (si ^ 2) (n + 1))) :
-    rcoefOf s si (n + 1) * qintOf (s ^ 2) (si ^ 2) (n + 1)
-      = rcoefOf s si n * (s ^ 2) ^ n * (s ^ 2 - si ^ 2) := by
-  rw [qfactOf_succ] at hn
-  have h1 : IsUnit (qintOf (s ^ 2) (si ^ 2) (n + 1)) := isUnit_of_mul_isUnit_right hn
-  have hQ := Ring.inverse_mul_cancel _ h1
-  unfold rcoefOf
-  rw [qfactOf_succ, Ring.mul_inverse_rev]
-  have e : (n + 1) * (n + 1 - 1) = n * (n - 1) + 2 * n := by
-    cases n with
-    | zero => rfl
-    | succ k => simp only [Nat.add_sub_cancel]; ring
-  rw [e, pow_add, pow_succ, ← pow_mul]
-  linear_combination (s ^ (n * (n - 1)) * s ^ (2 * n) * (s ^ 2 - si ^ 2) ^ n * (s ^ 2 - si ^ 2)
-    * Ring.inverse (qfactOf (s ^ 2) (si ^ 2) n)) * hQ
 
 end RingForm
 
@@ -514,9 +484,6 @@ section RMatrix
 
 variable (s : 𝕜) (hs : s ≠ 0)
 
-/-- The truncation order `M = max m m'`, at which both `E` on `V_{m+1}` and `F` on `V_{m'+1}`
-are nilpotent. -/
-def rOrder (m m' : ℕ) : ℕ := max m m'
 
 /-- **The `U_q(sl₂)` R-matrix** `R = q^{H⊗H/2} Σ_n c_n Eⁿ ⊗ Fⁿ` on `V_{m+1} ⊗ V_{m'+1}`. -/
 def rMat (m m' : ℕ) : Matrix (Fin (m + 1) × Fin (m' + 1)) (Fin (m + 1) × Fin (m' + 1)) 𝕜 :=
@@ -608,17 +575,6 @@ field with `s² − s⁻² ≠ 0` they are the field objects at `si = s⁻¹` (`
 section RingForm
 
 variable {R : Type*} [CommRing R]
-
-/-- `sⁿ` for `n : ℤ` over a commutative ring: the power of the unit `s` with inverse `si`. -/
-def zpowOf (s si : R) (hsi : s * si = 1) (n : ℤ) : R := ((Units.mkOfMulEqOne s si hsi ^ n : Rˣ) : R)
-
-theorem zpowOf_add (s si : R) (hsi : s * si = 1) (a b : ℤ) :
-    zpowOf s si hsi (a + b) = zpowOf s si hsi a * zpowOf s si hsi b := by
-  simp only [zpowOf, zpow_add, Units.val_mul]
-
-theorem zpowOf_natCast (s si : R) (hsi : s * si = 1) (n : ℕ) :
-    zpowOf s si hsi n = s ^ n := by
-  simp only [zpowOf, zpow_natCast, Units.val_pow_eq_pow_val, Units.val_mkOfMulEqOne]
 
 /-- The Cartan factor `Θ = s^{H⊗H}` over a commutative ring. -/
 def cartanThetaOf (s si : R) (hsi : s * si = 1) (m m' : ℕ) :
