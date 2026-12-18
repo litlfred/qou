@@ -188,8 +188,8 @@ identification of F_pi/m_p = hbar_q, and a framework l4bar.
 ## 10. Two-loop running and the Λ invariant (Lean, 2026-12-13)
 
 Files: `QOU/StandardModel/TwoLoopRunningInvariant.lean` (`F_straightens`, over a commutative
-ring) and `QOU/Transcendental/StandardModel/TwoLoopRunningInvariant/{FOneLoop,HasDerivAtF,LambdaInvariant}.lean`
-(one archimedean step each) (lean-direct exit 0, axioms
+ring) and `QOU/Transcendental/StandardModel/TwoLoopRunningInvariant/{HasDerivAtF,LambdaInvariant}.lean`
+(one archimedean step each) and `QOU/StandardModel/TwoLoopRunningInvariant/FOneLoop.lean` (lean-direct exit 0, axioms
 `propext, Classical.choice, Quot.sound`). With `u = α⁻¹`, `t = ln μ`, and running
 `du/dt = b₀ + b₁/u`:
 
@@ -334,7 +334,7 @@ little q-Jacobi polynomials to the Hahn–Exton q-Bessel function. At `q₀ > 1`
 `p = q₀⁻¹ ∈ (0, 1)`.
 
 **Lean.** [`QOU/SpecialFunctions/QMehlerHeineTerm.lean`](../../folio/quantum-observable-universe/lean/QOU/SpecialFunctions/QMehlerHeineTerm.lean)
-proves, over any field, the exact termwise identity on which the proof rests. For `k ≤ n`:
+proves, over any commutative ring with `q` a unit, the exact termwise identity on which the proof rests. For `k ≤ n`:
 `(q⁻ⁿ;q)ₖ (qⁿ⁺¹ab;q)ₖ (qⁿx)ᵏ = (-1)ᵏ q^{k(k-1)/2} xᵏ ∏_{j<k}(1 − q^{n−j})(1 − q^{n+1+j}ab)`. It also
 proves that the `₂φ₁` term vanishes for `k > n`. The theorems are `term_identity`, `qPoch_inv_pow_mul`
 and `qPoch_inv_pow_eq_zero`. Lean-direct exits 0, with axioms `propext, Classical.choice, Quot.sound`

@@ -1,17 +1,20 @@
-import QOU.Transcendental.StandardModel.TwoLoopRunningInvariant.FOneLoop
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 /-!
-# `TwoLoopRunningInvariant`, archimedean step 2 of 3: `hasDerivAt_F`
+# `TwoLoopRunningInvariant`, archimedean step 1 of 2: `hasDerivAt_F`
 
-Split from `QOU.StandardModel.TwoLoopRunningInvariant` so that each module here carries one
-archimedean step (`qou-lean-rules` §7e). The overview is in
+Split from `QOU.StandardModel.TwoLoopRunningInvariant` so that the algebraic step stays over a
+commutative ring and each module here carries one archimedean step (`qou-lean-rules` §7e).
+It also holds the definition of the two-loop coordinate `F`. The overview is in
 `QOU/StandardModel/TwoLoopRunningInvariant.lean`.
 
 Archimedean step: T3 hasDerivAt_F
 -/
 
 namespace QOU.StandardModel.TwoLoopRunningInvariant
+
+/-- The two-loop conjugating coordinate. -/
+noncomputable def F (b0 b1 u : ℝ) : ℝ := u / b0 - b1 / b0 ^ 2 * Real.log (b0 * u + b1)
 
 /-- `F' = u/(b₀u + b₁)`, the reciprocal of `b₀ + b₁/u`. -/
 theorem hasDerivAt_F (b0 b1 u : ℝ) (hb0 : b0 ≠ 0) (hw : 0 < b0 * u + b1) :

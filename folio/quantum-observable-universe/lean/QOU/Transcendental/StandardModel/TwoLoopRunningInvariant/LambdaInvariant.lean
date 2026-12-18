@@ -3,7 +3,7 @@ import QOU.Transcendental.StandardModel.TwoLoopRunningInvariant.HasDerivAtF
 import Mathlib.Analysis.Calculus.MeanValue
 
 /-!
-# `TwoLoopRunningInvariant`, archimedean step 3 of 3: `lambda_invariant`
+# `TwoLoopRunningInvariant`, archimedean step 2 of 2: `lambda_invariant`
 
 Split from `QOU.StandardModel.TwoLoopRunningInvariant` so that each module here carries one
 archimedean step (`qou-lean-rules` §7e). It uses the algebraic step `F_straightens`

@@ -21,10 +21,11 @@ We show:
   invariant (`ln Λ = t − F(u)` up to convention);
 * at `b₁ = 0`, `F` is the one-loop coordinate `u/b₀` (`F_one_loop`).
 
-This module keeps the algebraic step. `log` and derivatives are archimedean (§7c), so `F` and
-the three statements about it sit behind the transcendental boundary, one archimedean step per
-module (`qou-lean-rules` §7e), in the chain
-`QOU.Transcendental.StandardModel.TwoLoopRunningInvariant.{FOneLoop, HasDerivAtF, LambdaInvariant}`.
+This module keeps the algebraic step. `log` and derivatives are archimedean (§7c), so `F`,
+`hasDerivAt_F` and `lambda_invariant` sit behind the transcendental boundary, one archimedean step
+per module (`qou-lean-rules` §7e), in the chain
+`QOU.Transcendental.StandardModel.TwoLoopRunningInvariant.{HasDerivAtF, LambdaInvariant}`.
+`F_one_loop` uses no property of `log` and is in `QOU.StandardModel.TwoLoopRunningInvariant.FOneLoop`.
 Importers import both. No measured value enters.
 -/
 

@@ -255,18 +255,17 @@ theorem laplacian_no_fixedPoint (ch : V → Finset V) (p : V → V → ℝ) (hp 
     (hpos : ∀ μ, ∀ l ∈ ch μ, 0 < 1 + p μ l - s l)
     {ν μ₀ l₁ l₂ : V} (hpar : μ₀ ∈ ch ν) (h1 : l₁ ∈ ch μ₀) (h2 : l₂ ∈ ch μ₀) (hne : l₁ ≠ l₂)
     (hp1 : 0 < p μ₀ l₁) (hp2 : 0 < p μ₀ l₂) : False := by
-  classical
   have hone := one_le_laplacian ch p hp hsum s hfix hpos
   have hge1 : ∀ l ∈ ch μ₀, 0 < p μ₀ l → 1 ≤ p μ₀ l / (1 + p μ₀ l - s l) := by
     intro l hl hpl
     rw [le_div_iff₀ (hpos μ₀ l hl)]; linarith [hone l]
-  have hsub : ({l₁, l₂} : Finset V) ⊆ ch μ₀ := by
-    intro x hx; simp only [mem_insert, mem_singleton] at hx; rcases hx with rfl | rfl <;> assumption
   have hs2 : 2 ≤ s μ₀ := by
     rw [← hfix, selfEnergy_real_apply]
+    have hsub : Finset.cons l₁ {l₂} (mem_singleton.not.mpr hne) ⊆ ch μ₀ :=
+      cons_subset.mpr ⟨h1, singleton_subset_iff.mpr h2⟩
     refine le_trans ?_ (sum_le_sum_of_subset_of_nonneg hsub
       (fun l hl _ => div_nonneg (hp μ₀ l) (hpos μ₀ l hl).le))
-    rw [sum_pair hne]
+    rw [sum_cons, sum_singleton]
     linarith [hge1 l₁ h1 hp1, hge1 l₂ h2 hp2]
   have hpν : p ν μ₀ ≤ 1 := by rw [← hsum ν]; exact single_le_sum (fun j _ => hp ν j) hpar
   linarith [hpos ν μ₀ hpar]
