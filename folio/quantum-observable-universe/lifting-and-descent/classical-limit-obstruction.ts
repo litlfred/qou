@@ -8,8 +8,7 @@ export default definition({
   lean: { ref: "qou:QOU.ClassicalLimitObstruction",
     validation: "not_checked",
   },
-  uses: [
-    "def:hochschild-homology",
+  uses: ["def:quantum-universe-model", "def:hochschild-homology",
     "def:classical-limit-functor",
     "def:quantum-characteristic-classes",
   ],

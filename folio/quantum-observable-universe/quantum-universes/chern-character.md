@@ -1,4 +1,4 @@
-Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum universe]{#quantum-universe} over $R$, with [Grothendieck group](#def:grothendieck-group-of-a-qou) $K_0(\mathbf{C})$ and degree-zero [Hochschild homology](#def:hochschild-homology) $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \cite{loday-1998}.
+Let $(\mathbf{C}, A, \tau)$ be a [model of a quantum universe](#def:quantum-universe-model) over $R$, with [Grothendieck group](#def:grothendieck-group-of-a-qou) $K_0(\mathbf{C})$ and degree-zero [Hochschild homology](#def:hochschild-homology) $HH_0(\mathbf{C})$, the direct sum of the endomorphism modules of the objects modulo the commutator relations $fg = gf$ \cite{loday-1998}.
 
 The **:defterm[Chern character]{#chern-character}** of $\mathbf{C}$ is the group homomorphism
 
