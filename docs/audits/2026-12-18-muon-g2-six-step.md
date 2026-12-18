@@ -128,3 +128,25 @@ Full list: `computations/probes/muon_g2_2026_12_18/literature.md`.
 | ρ(μ) formula; c(e) ≡ 0; c(1) = 0 for two-component leptons | exact computations in ℚ(q) (probes); not in Lean |
 | Sensitivity bounds; the muonium −929 Hz restatement | exact arithmetic (probe); uses measured values only as comparison targets, never in a proof |
 | g = 2 as the spin lift of the orbital holonomy | open research path; not stated as a result |
+
+## 7. Follow-ups (owner card 20:05Z, "Yes, one PR")
+
+Files: `computations/probes/muon_g2_2026_12_18/followups/` (the preregistration was written before
+any of these were computed) and `QOU/StandardModel/SpinLiftKinematics.lean` (lean-verify exit 0,
+sorry-free, T2).
+
+- **τ/μ lifetime.** In lepton-universality ratio form, the qou lepton masses enter τ_τ only
+  through m_τ/m_μ.
+  - qou's Koide-derived m_τ/m_e = 3477.442306, together with its m_μ/m_e, shifts the
+    predicted τ_τ by −304 ppm against CODATA m_τ (0.11σ) and by −110 ppm against PDG m_τ (0.04σ).
+  - It passes, but the test has little power: τ_τ and B_e are known only to about 0.2 %.
+- **g = 2 as a spin lift (miracles 2 and 3).**
+  - `precession_gamma_cancels`: ω_s − ω_c = −(g/2 − 1)·qB/m for every γ.
+  - `magic_gamma`: a(γ² − 1) = 1 is the condition that the electric-field term vanishes.
+  - `spin_vector_equivariant`: (Aψ)(Aψ)ᵀ = A(ψψᵀ)Aᵀ.
+  - `spin_vector_sign`: −A moves the spin vector as A does.
+
+  So the vector sees only the image of the lift, and the kinematics fixes no value of the
+  anomaly g/2 − 1.
+- **q-weight candidate g = [2]_q.** It gives a = w/2 = 5.448e-3 at q₀, which is 4.67× a_μ and
+  4.70× a_e. The value is not O(α) and is the same for every lepton. This is negative (preregistered).

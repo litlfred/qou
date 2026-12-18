@@ -491,6 +491,7 @@ import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
+import MathlibExt.SlotFockTrace
 import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
@@ -545,6 +546,7 @@ import QOU.BraidsAndKnots.ClosedFormInterfaceFactors
 import QOU.BraidsAndKnots.ColorFlavorIsospinSelection
 import QOU.BraidsAndKnots.ColorPairIsotypicDecomposition
 import QOU.BraidsAndKnots.ColourTubeMirrorReading
+import QOU.BraidsAndKnots.ColourVacuumRingGrowth
 import QOU.BraidsAndKnots.ColourWeightedChannelCollapse
 import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
@@ -667,6 +669,7 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
+import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
@@ -2830,6 +2833,7 @@ import QOU.StandardModel.markov_identification
 import QOU.StandardModel.su2_emergence_dagger_unitarity
 import QOU.StandardModel.su2_emergence_volume_determinant
 import QOU.StandardModel.N18MixedCableRecouplingDefect
+import QOU.StandardModel.SpinLiftKinematics
 import QOU.Transcendental.BirthdayAxiomAudit
 import QOU.Transcendental.BraidKnotOctonion.AngleStructureUniquenessTetVol
 import QOU.Transcendental.BraidKnotOctonion.BlochWignerNonneg
