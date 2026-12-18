@@ -96,6 +96,8 @@ cumulants (κ₂, κ₃) = (1, h); (E5) M_W = gv/2 and G_F = √2g²/(8M_W²) gi
 - With N12: a CP-self-conjugate Higgs in A₊ gives the wrong loop sign; the A₊ part of σ⁸ is a
   scalar (B and the N12 thread).
 
+- **W/Z dressing exponent (from the sin²θ_W(M_Z) thread, `/mnt/project-files/sin2-thetaw-2026-12-18/round3-report.md`).** Applied consistently, `BulkClassicalBoundaryQuantum` (cylinder-normalised, genus-blind) gives the W/Z dressing exponent e = 0, not the data-selected e = 2 used for m_Z/m_W. Every rule found that gives e = 2 counts fibre-surface crossings (2Δg = Δcrossings = Δb₁ = −Δχ) and needs four premises this attack does not make (`CarrierMassOnFibreSurface`, `RawEulerWeight`, `StepFromHeckeTrace`, `MassLinear`). The two countings (carriers here, fibre surfaces there) are incompatible: gluing fibre surfaces into the vev's S_{0,3} gives D¹³, not D¹. This is an open tension between two Conditional rows. Choosing between them by their miss is not allowed, so neither row changes here.
+
 ## Third sector and predictions
 
 The corpus has exactly two relations of the shape tree + zero mode + loop (EM and the vev);
