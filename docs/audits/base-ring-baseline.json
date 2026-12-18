@@ -155,8 +155,7 @@
    "field-tactic": 9
   },
   "BraidKnotOctonion/ColourTwistMarkov.lean": {
-   "field-class": 1,
-   "field-tactic": 15
+   "field-class": 1
   },
   "BraidKnotOctonion/ConditionalClasses.lean": {
    "field-tactic": 1
