@@ -3,6 +3,9 @@ import MathlibExt.OfModuleAsModule
 import HeckeTemperleyLieb.MaschkeSnSemisimple
 import Mathlib.RingTheory.SimpleModule.Basic
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.SpechtActionInjective — the Specht action map is injective
 
@@ -85,7 +88,7 @@ theorem asAlgebraHom_of_intertwiner {k G V W : Type*} [CommSemiring k] [Monoid G
     (ρV : Representation k G V) (ρW : Representation k G W) (e : V ≃ₗ[k] W)
     (he : ∀ (g : G) (v : V), e (ρV g v) = ρW g (e v)) (x : MonoidAlgebra k G) (v : V) :
     e (ρV.asAlgebraHom x v) = ρW.asAlgebraHom x (e v) := by
-  induction x using Finsupp.induction_linear with
+  induction x using MonoidAlgebra.induction_linear with
   | zero => simp
   | add a b ha hb =>
       rw [map_add, map_add, LinearMap.add_apply, LinearMap.add_apply, map_add, ha, hb]

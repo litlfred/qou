@@ -2,6 +2,9 @@ import QOU.FluidDynamics.AetherTLCellBranching
 import HeckeTemperleyLieb.TemperleyLiebMarkovNondegenerate
 import QOU.FluidDynamics.AetherJonesTrace
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # The branching rule for the Temperley–Lieb cell modules, and Jones's formula on `TLFin`
 

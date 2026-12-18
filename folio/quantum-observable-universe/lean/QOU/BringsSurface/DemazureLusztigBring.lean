@@ -212,7 +212,7 @@ theorem wK_swap {k l : Fin 5} (h : k ≠ l) : wK R l k = -wK R k l := by
 /-- The simple transposition `s_i = (i, i+1)`, `i : Fin 4`. -/
 def sTr (i : Fin 4) : Equiv.Perm (Fin 5) := Equiv.swap i.castSucc i.succ
 
-theorem castSucc_ne_succ (i : Fin 4) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ i).ne
+theorem castSucc_ne_succ (i : Fin 4) : i.castSucc ≠ i.succ := (Fin.castSucc_lt_succ (i := i)).ne
 
 theorem sTr_inv (i : Fin 4) (g : K) : permK R (sTr i) (permK R (sTr i) g) = g := by
   rw [permK_mul, sTr, Equiv.swap_mul_self, permK_one]

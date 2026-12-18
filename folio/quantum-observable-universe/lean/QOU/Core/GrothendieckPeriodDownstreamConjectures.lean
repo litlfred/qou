@@ -126,7 +126,7 @@ theorem linearIndependent_of_algebraicIndependent
     refine Finset.sum_congr rfl fun i _ => ?_
     rw [Algebra.algebraMap_eq_smul_one, smul_mul_assoc, one_mul]
   have hP0 : P = 0 := (algebraicIndependent_iff.mp halg) P hP_eval
-  have hcoeff := congrArg (MvPolynomial.coeff (Finsupp.single i₀ 1)) hP0
+  have hcoeff := congrArg (fun p : MvPolynomial ι ℚ => p.coeff (Finsupp.single i₀ 1)) hP0
   simp only [P, MvPolynomial.coeff_sum, MvPolynomial.coeff_C_mul, MvPolynomial.coeff_X',
     MvPolynomial.coeff_zero] at hcoeff
   rw [Finset.sum_eq_single i₀] at hcoeff
@@ -136,7 +136,7 @@ theorem linearIndependent_of_algebraicIndependent
       intro heq
       have h1 := Finsupp.ext_iff.mp heq j
       simp [hji₀] at h1
-    have hz : MvPolynomial.coeff (Finsupp.single i₀ 1) (MvPolynomial.X j : MvPolynomial ι ℚ) = 0 := by
+    have hz : (MvPolynomial.X j : MvPolynomial ι ℚ).coeff (Finsupp.single i₀ 1) = 0 := by
       rw [← MvPolynomial.notMem_support_iff, MvPolynomial.support_X]
       simpa using hne.symm
     rw [hz, mul_zero]

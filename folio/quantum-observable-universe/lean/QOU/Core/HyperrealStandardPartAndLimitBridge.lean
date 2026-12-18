@@ -46,10 +46,12 @@ open QOU.AppendixSurreals.JetAndHaloRigidity
 /-! ## §2 Coherence of QOU `IsFinite` & `standardPart` with Mathlib `Hyperreal.Infinite` & `Hyperreal.st` -/
 
 /-- On `ℝ*` (via `surrealBaseHyperreal`), QOU's `SurrealField.IsFinite x` holds if and only if
-`x` is not `Hyperreal.Infinite`. -/
+`x` is not infinite, i.e. lies strictly between two reals. (This is the characterisation
+`Hyperreal.not_infinite_iff_exist_lt_gt` of Mathlib's former `Hyperreal.Infinite`; current
+Mathlib dropped `Hyperreal.Infinite` in favour of `ArchimedeanClass`, so the bound is stated
+directly.) -/
 theorem qou_isFinite_iff_not_infinite (x : ℝ*) :
-    SurrealField.IsFinite x ↔ ¬ Hyperreal.Infinite x := by
-  rw [Hyperreal.not_infinite_iff_exist_lt_gt]
+    SurrealField.IsFinite x ↔ ∃ r s : ℝ, (r : ℝ*) < x ∧ x < s := by
   constructor
   · rintro ⟨n, hn⟩
     refine ⟨-(n : ℝ) - 1, (n : ℝ) + 1, ?_, ?_⟩
@@ -88,7 +90,7 @@ For every finite hyperreal `x : ℝ*`, QOU's Dedekind-cut `QOU.AppendixSurreals.
 equals Mathlib's standard part `ArchimedeanClass.stdPart x` (formerly `Hyperreal.st x`). -/
 theorem qou_standardPart_eq_hyperreal_st {x : ℝ*} (hx : SurrealField.IsFinite x) :
     QOU.AppendixSurreals.standardPart x = ArchimedeanClass.stdPart x := by
-  have hclose : IsClose x (SurrealField.ofReal (QOU.AppendixSurreals.standardPart x)) :=
+  have hclose : IsClose x (SurrealField.ofReal (K := ℝ*) (QOU.AppendixSurreals.standardPart x)) :=
     standardPart_spec hx
   exact (Hyperreal.stdPart_of_tendsto
     ((isClose_iff_isSt x (QOU.AppendixSurreals.standardPart x)).mp hclose)).symm
