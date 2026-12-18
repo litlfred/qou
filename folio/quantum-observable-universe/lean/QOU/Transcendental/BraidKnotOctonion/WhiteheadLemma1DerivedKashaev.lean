@@ -12,7 +12,6 @@ bean `qou-dk7p`): continuity and limits at `s = e^{πi/N}`.
 
 namespace QOU.Knot.FigureEightVolume
 
-open QOU.Mass.QuantumSl2 (qint)
 open QOU.Mass.QuantumSl2.Alg
 
 /-! ### The Kashaev-point value is the limit of the trace
