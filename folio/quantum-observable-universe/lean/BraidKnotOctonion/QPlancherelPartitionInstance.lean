@@ -140,6 +140,7 @@ theorem exists_measure_pos {q : ℝ} (hq : 1 < q) (k : ℕ) :
   letI := partitionPartitionFunction hq
   obtain ⟨p, hp⟩ := exists_qDim_ne_zero k hq
   refine ⟨⟨k, p⟩, mem_levelSet p, ?_⟩
-  exact div_pos (pow_two_pos_of_ne_zero hp) (qPlancherelZ_pos k hq)
+  rw [QPlancherel.measure, Ring.inverse_eq_inv']
+  exact mul_pos (pow_two_pos_of_ne_zero hp) (inv_pos.mpr (qPlancherelZ_pos k hq))
 
 end QOU.MathlibExt.QPlancherelPartitionInstance

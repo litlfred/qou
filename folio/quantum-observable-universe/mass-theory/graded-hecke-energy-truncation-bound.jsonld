@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/rem-mass-spectrum-generating-function",
     "papers/quantum-observable-universe/blocks/conj-gs-graded-markov-trace-existence"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-graded-hecke-energy-truncation-bound-sketch"
+  ],
   "cites": [
     "references/khovanovlauda2009",
     "references/brundankleshchev2009"

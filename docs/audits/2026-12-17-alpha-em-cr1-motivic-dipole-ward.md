@@ -41,7 +41,7 @@ together with the 95/85-dps `mpmath` + `SymPy` witness producer and committed wi
 3. **$S_5$ Character Orthogonality on Bring Holomorphic $1$-Forms (`s5_bring_holomorphic_character_orthogonality`):**
    - Across the $7$ conjugacy classes of $S_5$ of sizes $[1, 10, 15, 20, 20, 30, 24]$ ($\sum |C| = 120$), twisting the standard $4$-dimensional permutation-zero-sum character $\chi_{[4,1]} = [4, 2, 0, 1, -1, 0, -1]$ by $\mathrm{sgn} = [1, -1, 1, 1, -1, -1, 1]$ yields Bring's genus-$4$ holomorphic $1$-form character $H^0(\Sigma_4, \Omega^1) \cong [2, 1^3]$ ($\chi_{[2,1^3]} = [4, -2, 0, 1, 1, 0, -1]$):
      - $\sum_C |C|\,\chi_{[2,1^3]}(C)^2 = 120 = 1 \cdot |S_5|$: the abelian $S_5$-singlet photon vertex $\mathbf{1} \otimes [2, 1^3]^{\otimes 2}$ has exact multiplicity $1$.
-     - $\sum_C |C|\,\chi_{[2,1^3]}(C)^3 = 64 - 80 + 0 + 20 + 20 + 0 - 24 = 0$: every internal $3$-mode $[2, 1^3]^{\otimes 3}$ sunset vertex vanishes identically by $S_5$ symmetry, whereas untwisted $\sum_C |C|\,\chi_{[4,1]}(C)^3 = 120 \neq 0$, proving the chiral $\mathrm{sgn}$ twist of $[2, 1^3]$ is essential.
+     - $\sum_C |C|\,\chi_{[2,1^3]}(C)^3 = 64 - 80 + 0 + 20 + 20 + 0 - 24 = 0$: there is no $S_5$-invariant cubic vertex with three $H^0(\Sigma_4, \Omega^1)$ legs (on $[2, 1^3]^{\otimes 3}$); this does not cover sunsets whose lines carry other modes, such as the flat-torus sunset of FSC-4, whereas untwisted $\sum_C |C|\,\chi_{[4,1]}(C)^3 = 120 \neq 0$, proving the chiral $\mathrm{sgn}$ twist of $[2, 1^3]$ is essential.
 
 ### 1.2 Part 2 (`CR-A`, Gaps 1 & 3 — Trap-Fixed Without $\times 3/4$ on $\alpha_0^{-1}$): Sesquilinear Dipole Coset, Exterior-Derivation Trace Factor $4$, & 1PI Schur / Ward Identity
 
