@@ -348,6 +348,130 @@ theorem fkVV_F_cupV : (fkVV s si m).F (cupV hsi m) = 0 := by
   have h := cupA_rec hsi m p hp'
   rw [← mul_assoc, h, zero_smul]
 
+include hsi in
+theorem kappa_mul (i : ℕ) (hi : i ≤ m) :
+    ((si ^ 2) ^ (m - i) * (s ^ 2) ^ i) * ((si ^ 2) ^ (m - (m - i)) * (s ^ 2) ^ (m - i)) = 1 := by
+  rw [show m - (m - i) = i by omega]
+  have h2 : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
+  calc (si ^ 2) ^ (m - i) * (s ^ 2) ^ i * ((si ^ 2) ^ i * (s ^ 2) ^ (m - i))
+      = (s ^ 2 * si ^ 2) ^ (m - i) * (s ^ 2 * si ^ 2) ^ i := by ring
+    _ = 1 := by rw [h2, one_pow, one_pow, one_mul]
+
+/-- **`K⁻¹ ⊗ K⁻¹` fixes the cup.** -/
+theorem fkVV_Km_cupV : (fkVV s si m).Km (cupV hsi m) = cupV hsi m := by
+  unfold cupV
+  simp only [map_sum, LinearMap.map_smul]
+  refine Finset.sum_congr rfl fun p hp => ?_
+  have hp' : p ≤ m := Nat.lt_succ_iff.mp (Finset.mem_range.mp hp)
+  change cupA hsi m p • (irrepKm (s ^ 2) (si ^ 2) m (wv m p) ⊗ₜ irrepKm (s ^ 2) (si ^ 2) m
+    (wv m (m - p))) = _
+  rw [Km_wv, Km_wv, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul, smul_smul,
+    mul_assoc, kappa_mul hsi m p hp', mul_one]
+
+/-- The cup `R → V ⊗ V`. -/
+noncomputable def cupL : R →ₗ[R] V R m ⊗[R] V R m := LinearMap.toSpanSingleton R _ (cupV hsi m)
+
+theorem cupL_hom : FK.Hom FK.triv (fkVV s si m) (cupL hsi m) := by
+  constructor
+  · refine LinearMap.ext fun r => ?_
+    simp only [LinearMap.comp_apply, cupL, LinearMap.toSpanSingleton_apply, LinearMap.map_smul,
+      fkVV_F_cupV, smul_zero]
+    simp only [FK.triv, LinearMap.zero_apply, zero_smul]
+  · refine LinearMap.ext fun r => ?_
+    simp only [LinearMap.comp_apply, cupL, LinearMap.toSpanSingleton_apply, LinearMap.map_smul,
+      fkVV_Km_cupV]
+    rfl
+
+/-! ### The cap -/
+
+/-- The cap coefficient `b_x = a_{m−x}⁻¹`. -/
+noncomputable def capB (x : ℕ) : R := Ring.inverse (cupA hsi m (m - x))
+
+theorem isUnit_cupA (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m)) (p : ℕ) (hp : p ≤ m) :
+    IsUnit (cupA hsi m p) := by
+  unfold cupA
+  refine (((isUnit_neg_one.pow p).mul ?_).mul (isUnit_qfactOf_of_le hp hm)).mul
+    (isUnit_qfactOf_of_le (Nat.sub_le m p) hm)
+  rw [zpowOf]
+  exact Units.isUnit _
+
+theorem cupA_capB (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m)) (x : ℕ) :
+    cupA hsi m (m - x) * capB hsi m x = 1 :=
+  Ring.mul_inverse_cancel _ (isUnit_cupA hsi m hm _ (Nat.sub_le m x))
+
+/-- **The cap recursion** `κ_x [m−x] b_x + [x+1] b_{x+1} = 0`. -/
+theorem capB_rec (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m)) (x : ℕ) (hx : x < m) :
+    (si ^ 2) ^ (m - x) * (s ^ 2) ^ x * qintOf (s ^ 2) (si ^ 2) (m - x) * capB hsi m x
+      + qintOf (s ^ 2) (si ^ 2) (x + 1) * capB hsi m (x + 1) = 0 := by
+  obtain ⟨p, rfl⟩ := Nat.exists_eq_add_of_lt hx
+  have hrec := cupA_rec hsi (x + p + 1) p (by omega)
+  have ha := cupA_capB hsi (x + p + 1) hm x
+  have hb := cupA_capB hsi (x + p + 1) hm (x + 1)
+  have hk := kappa_mul hsi (x + p + 1) x (by omega)
+  rw [show x + p + 1 - x = p + 1 by omega] at ha hk ⊢
+  rw [show x + p + 1 - (x + 1) = p by omega] at hb
+  rw [show x + p + 1 - (p + 1) = x by omega, show x + p + 1 - p = x + 1 by omega] at hrec
+  rw [show x + p + 1 - (p + 1) = x by omega] at hk
+  linear_combination (capB hsi (x + p + 1) x * capB hsi (x + p + 1) (x + 1)
+      * ((si ^ 2) ^ (p + 1) * (s ^ 2) ^ x)) * hrec
+    - (qintOf (s ^ 2) (si ^ 2) (x + 1) * capB hsi (x + p + 1) (x + 1)) * ha
+    - (qintOf (s ^ 2) (si ^ 2) (x + 1) * capB hsi (x + p + 1) (x + 1)
+      * cupA hsi (x + p + 1) (p + 1) * capB hsi (x + p + 1) x) * hk
+    - ((si ^ 2) ^ (p + 1) * (s ^ 2) ^ x * qintOf (s ^ 2) (si ^ 2) (p + 1)
+      * capB hsi (x + p + 1) x) * hb
+
+theorem fkVV_F_wv (i j : ℕ) : (fkVV s si m).F (wv m i ⊗ₜ wv m j)
+    = ((si ^ 2) ^ (m - i) * (s ^ 2) ^ i * qintOf (s ^ 2) (si ^ 2) (j + 1))
+        • (wv m i ⊗ₜ wv m (j + 1))
+      + qintOf (s ^ 2) (si ^ 2) (i + 1) • (wv m (i + 1) ⊗ₜ wv m j) := by
+  change irrepKm (s ^ 2) (si ^ 2) m (wv m i) ⊗ₜ irrepF (s ^ 2) (si ^ 2) m (wv m j)
+    + irrepF (s ^ 2) (si ^ 2) m (wv m i) ⊗ₜ wv m j = _
+  rw [Km_wv, F_wv, F_wv, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul,
+    ← TensorProduct.smul_tmul']
+
+theorem fkVV_Km_wv (i j : ℕ) : (fkVV s si m).Km (wv m i ⊗ₜ wv m j)
+    = (((si ^ 2) ^ (m - i) * (s ^ 2) ^ i) * ((si ^ 2) ^ (m - j) * (s ^ 2) ^ j))
+        • (wv m i ⊗ₜ wv m j) := by
+  change irrepKm (s ^ 2) (si ^ 2) m (wv m i) ⊗ₜ irrepKm (s ^ 2) (si ^ 2) m (wv m j) = _
+  rw [Km_wv, Km_wv, ← TensorProduct.smul_tmul', TensorProduct.tmul_smul, smul_smul]
+
+/-- The cap `V ⊗ V → R`, `v_x ⊗ v_β ↦ b_x [x + β = m]`. -/
+noncomputable def capL : V R m ⊗[R] V R m →ₗ[R] R :=
+  (tbasis m m).constr R fun x => if (x.1 : ℕ) + x.2 = m then capB hsi m x.1 else 0
+
+theorem capL_wv (i j : ℕ) : capL hsi m (wv m i ⊗ₜ wv m j) = if i + j = m then capB hsi m i else 0 := by
+  by_cases h : i ≤ m ∧ j ≤ m
+  · have e1 : wv (R := R) m i = vb m ⟨i, by omega⟩ := wv_fin m ⟨i, by omega⟩
+    have e2 : wv (R := R) m j = vb m ⟨j, by omega⟩ := wv_fin m ⟨j, by omega⟩
+    rw [e1, e2, ← tbasis_apply m m (⟨i, by omega⟩, ⟨j, by omega⟩), capL,
+      (tbasis m m).constr_basis]
+  · rw [if_neg (by omega)]
+    rcases not_and_or.mp h with h | h
+    · rw [wv_of_gt (i := i) m (by omega), TensorProduct.zero_tmul, LinearMap.map_zero]
+    · rw [wv_of_gt (i := j) m (by omega), TensorProduct.tmul_zero, LinearMap.map_zero]
+
+theorem capL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m)) :
+    FK.Hom (fkVV s si m) FK.triv (capL hsi m) := by
+  constructor
+  · refine (tbasis m m).ext fun x => ?_
+    obtain ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ := x
+    rw [tbasis_apply, ← wv_fin, ← wv_fin]
+    simp only [LinearMap.comp_apply, fkVV_F_wv, LinearMap.map_add, LinearMap.map_smul, capL_wv,
+      smul_eq_mul, FK.triv, LinearMap.zero_apply]
+    by_cases h : i + (j + 1) = m
+    · rw [if_pos h, if_pos (by omega)]
+      rw [show j + 1 = m - i by omega]
+      exact capB_rec hsi m hm i (by omega)
+    · rw [if_neg h, if_neg (by omega), mul_zero, mul_zero, add_zero]
+  · refine (tbasis m m).ext fun x => ?_
+    obtain ⟨⟨i, hi⟩, ⟨j, hj⟩⟩ := x
+    rw [tbasis_apply, ← wv_fin, ← wv_fin]
+    simp only [LinearMap.comp_apply, fkVV_Km_wv, LinearMap.map_smul, capL_wv, smul_eq_mul,
+      FK.triv, LinearMap.id_apply]
+    by_cases h : i + j = m
+    · rw [if_pos h, show j = m - i by omega, kappa_mul hsi m i (by omega), one_mul]
+    · rw [if_neg h, mul_zero]
+
 end Cup
 
 end QOU.Mass.QuantumSl2.Alg
