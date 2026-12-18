@@ -22,3 +22,21 @@ Q2 = 2/[2]²: 6.676 % mean (production 6.107 %), underbinding in every band. Bot
 ## What stays open
 The two-ended energy count is a reading, not derived. Production's own shortfall (−5 to −11 % signed) is unchanged by
 this reading and is the cell-term question.
+
+## Step 2 diagnostic: where production's own shortfall sits (descriptive, no model)
+Residual R = B_AME − B_production per nucleon, from `binding_error_budget/rows_cache.json` (2542 nuclides), by A band and
+asymmetry I = (N − Z)/A (MeV per nucleon, medians):
+
+| A | I < 0.05 | 0.05–0.15 | ≥ 0.15 |
+|---|---|---|---|
+| 2–20 | 0.98 | 0.69 | −0.09 |
+| 21–40 | 1.11 | 0.94 | 0.43 |
+| 41–60 | 1.17 | 1.06 | 0.83 |
+| 61–100 | 0.61 | 0.71 | 0.61 |
+| 101–150 | 0.64 | 0.55 | 0.42 |
+| 151–300 | — | 0.32 | 0.24 |
+
+No cell count tracks R. Per face and per tetrahedron the ratios vary by 50–300 % across bands; face/edge and tet/edge
+are nearly constant above A = 20, so a cell term proportional to faces or tetrahedra behaves like the edge term and
+cannot produce this shape. R is largest at N ≈ Z and falls with |N − Z| and with A. That is the shape of an
+SU(4) (Wigner) quartet term, not of a geometric cell. This is a diagnostic. No term is proposed or fitted here.
