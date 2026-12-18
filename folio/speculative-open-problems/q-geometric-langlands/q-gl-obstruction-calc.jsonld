@@ -16,6 +16,9 @@
   "uses": [
     "papers/speculative-open-problems/blocks/def-q-flat-connection"
   ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-q-gl-obstruction-calc-sketch"
+  ],
   "cites": [
     "references/yekutieli2015",
     "references/frenkel2007"

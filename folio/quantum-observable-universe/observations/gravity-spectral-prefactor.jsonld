@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-confinement-categorical",
     "papers/quantum-observable-universe/blocks/conj-binding-scale-catalan"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-gravity-spectral-prefactor-sketch"
+  ],
   "tags": [
     "catalan-constant",
     "borromean-volume",

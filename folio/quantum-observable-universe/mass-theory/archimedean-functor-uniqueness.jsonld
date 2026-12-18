@@ -22,6 +22,9 @@
   "foreshadows": [
     "papers/quantum-observable-universe/blocks/conj-dilogarithm-archimedean-limit"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-archimedean-functor-uniqueness-sketch"
+  ],
   "cites": [
     "references/suslin1991",
     "references/bloch2000",

@@ -172,7 +172,10 @@ stated in. -/
 theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ1 : (1 : R) - Q ≠ 0) :
     Q ^ r * (1 - Q) / (1 - Q ^ r) = Q ^ r / levelBracket r Q := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (Q^r*(levelBracket r Q)⁻¹*(Q*(1 - Q)⁻¹ - (1 - Q)⁻¹
+      + 1)) * (mul_inv_cancel₀ hbr)
+      + ((levelBracket r Q)*Q^r*(levelBracket r Q)⁻¹^2) * (mul_inv_cancel₀ hQ1)
 
 /-! ## Recovering the level from the parameter -/
 
@@ -181,7 +184,8 @@ theorem wenzlMarkovParam_eq (r : ℕ) (Q : R) (hbr : levelBracket r Q ≠ 0) (hQ
 theorem wenzlMarkovParam_spec {Q : R} {r : ℕ} (hbr : levelBracket r Q ≠ 0) :
     Q ^ r / levelBracket r Q * (1 - Q ^ r) = Q ^ r * (1 - Q) := by
   rw [one_sub_pow_eq_mul_levelBracket r Q]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-Q^r*(Q - 1)) * (mul_inv_cancel₀ hbr)
 
 /-- **Equal level-`r` Markov parameters force equal levels.**
 
@@ -225,8 +229,8 @@ theorem wenzlMarkovParam_conventionD (q : R) (hq21 : q ^ 2 + 1 ≠ 0) :
     (q ^ 2) ^ 2 / levelBracket 2 (q ^ 2) = q * (q ^ 3 / (q ^ 2 + 1)) := by
   have h1 : (1 : R) + q ^ 2 ≠ 0 := by rwa [add_comm]
   rw [levelBracket_two]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The level-2 bracket is nonzero exactly under the hypothesis the convention-D chain already
 carries, so `wenzlWeight_eq_zero_iff` at `r = 2` needs nothing new. -/
