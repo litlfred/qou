@@ -13,9 +13,10 @@ The Standard Model ledger (`tbl:intro-sm-26-parameters`, rows 25 and 26) reports
 masses `m_t, m_c, m_b, m_s, m_d` and the ratio `m_u / m_d` as Conditional. Each row rests on
 one unproved hypothesis, stated here as a content-bearing class with no instance:
 
-* `HeavyQuarkYukawaBoundaryLocks` (`conj:heavy-quark-yukawa-boundary-locks`): the five
-  boundary locks of `HeavyQuarkGeorgiJarlskogBridgeClass` hold for the model's Yukawa
-  couplings, with the charm-step coefficient `c₁₀ = [3]_q²`.
+* `HeavyQuarkYukawaBoundaryLocks` (`conj:heavy-quark-yukawa-boundary-locks`): the boundary
+  locks hold for the model's Yukawa couplings with one Georgi–Jarlskog Clebsch, the
+  `q`-Clebsch `g = -q^{±4}[3]_q`, and charm coefficient `c₁₀ = g²`; at `q = 1` they are the
+  classical locks of `HeavyQuarkGeorgiJarlskogBridgeClass`.
 * `ChiralLightQuarkMassLaws` (`conj:chiral-light-quark-mass-laws`): the leading-order chiral
   meson mass laws (Gell-Mann–Oakes–Renner with Dashen's electromagnetic term) hold for the
   model's pion and kaon masses, with strange-to-average ratio `m_s / m̂ = 3 [3]_q²`.
@@ -36,44 +37,75 @@ open QOU.StandardModel.HeavyQuarkGeorgiJarlskogClebsch
 def qThree {R : Type*} [CommRing R] (q qinv : R) : R := q ^ 2 + 1 + qinv ^ 2
 
 /-- **Conjecture (`conj:heavy-quark-yukawa-boundary-locks`).** The model's ultraviolet Yukawa
-couplings satisfy the five boundary locks of `HeavyQuarkGeorgiJarlskogBridgeClass`
-(`y_t = g_U`, `y_b = y_τ`, `y_μ = 3 y_s`, `y_d = 3 y_e`, `y_b² y_c = c₁₀ y_s² y_t`), and the
-charm-step coefficient is `c₁₀ = [3]_q²`. No instance is registered. -/
+couplings satisfy the boundary locks with one Georgi–Jarlskog Clebsch `g`, the `q`-Clebsch
+`g = -q^{±4} [3]_q` (both signs of the exponent allowed):
+`y_t = g_U`, `y_b = y_τ`, `y_μ = -g y_s`, `y_d = -g y_e`, and the charm lock
+`y_b² y_c = g² y_s² y_t` (charm coefficient `c₁₀ = g²`). At `q = 1`, `g = -3` and these are the
+classical locks of `HeavyQuarkGeorgiJarlskogBridgeClass` with `c₁₀ = 9`. No instance is
+registered. -/
 class HeavyQuarkYukawaBoundaryLocks (R : Type*) [CommRing R]
-    (q qinv gU c10 yt yc yb ys yd ytau ymu ye : R) : Prop
-    extends HeavyQuarkGeorgiJarlskogBridgeClass R gU c10 yt yc yb ys yd ytau ymu ye where
+    (q qinv g gU yt yc yb ys yd ytau ymu ye : R) : Prop where
   /-- `q` is a unit with inverse `qinv`. -/
   q_unit : q * qinv = 1
-  /-- The charm-step coefficient is the square of the quantum integer `[3]_q`. -/
-  c10_eq : c10 = qThree q qinv ^ 2
+  /-- The Georgi–Jarlskog Clebsch is the `q`-Clebsch `-q^{±4} [3]_q`. -/
+  clebsch_eq : g = -(q ^ 4 * qThree q qinv) ∨ g = -(qinv ^ 4 * qThree q qinv)
+  /-- Top boundary `y_t = g_U`. -/
+  top_gauge_yukawa_eq : yt = gU
+  /-- Bottom–tau equality `y_b = y_τ`. -/
+  bottom_tau_eq : yb = ytau
+  /-- Generation-2 Clebsch `y_μ = -g y_s`. -/
+  muon_strange_eq : ymu = -g * ys
+  /-- Generation-1 Clebsch `y_d = -g y_e`. -/
+  down_electron_eq : yd = -g * ye
+  /-- Charm lock `y_b² y_c = g² y_s² y_t`. -/
+  charm_lock : yb ^ 2 * yc = g ^ 2 * ys ^ 2 * yt
 
-/-- Under the conjecture, the charm lock reads `9 y_τ² y_c = [3]_q² y_μ² g_U`, and the
-Fritzsch–Georgi–Jarlskog reciprocity `y_μ y_e = y_s y_d` holds. -/
+/-- Under the conjecture, the Fritzsch–Georgi–Jarlskog reciprocity `y_μ y_e = y_s y_d` holds, and
+the charm lock is the lepton-square lock `y_τ² y_c = y_μ² g_U` up to the factor `g²`. -/
 theorem heavyQuarkYukawaBoundaryLocks_consequences {R : Type*} [CommRing R]
-    (q qinv gU c10 yt yc yb ys yd ytau ymu ye : R)
-    [h : HeavyQuarkYukawaBoundaryLocks R q qinv gU c10 yt yc yb ys yd ytau ymu ye] :
-    9 * ytau ^ 2 * yc = qThree q qinv ^ 2 * ymu ^ 2 * gU ∧ ymu * ye = ys * yd := by
-  obtain ⟨h1, _, h3⟩ :=
-    heavyQuarkBridge_derived_identities gU c10 yt yc yb ys yd ytau ymu ye
-  exact ⟨by rw [h3, h.c10_eq], h1⟩
+    (q qinv g gU yt yc yb ys yd ytau ymu ye : R)
+    [h : HeavyQuarkYukawaBoundaryLocks R q qinv g gU yt yc yb ys yd ytau ymu ye] :
+    ymu * ye = ys * yd ∧ g ^ 2 * (ytau ^ 2 * yc) = g ^ 2 * (ymu ^ 2 * gU) := by
+  refine ⟨?_, ?_⟩
+  · rw [h.muon_strange_eq, h.down_electron_eq]; ring
+  · have hc := h.charm_lock
+    rw [h.bottom_tau_eq, h.top_gauge_yukawa_eq] at hc
+    rw [h.muon_strange_eq]
+    linear_combination g ^ 2 * hc
 
-/-- The conjecture is consistent: a rational model at `q = 1` (`[3]_1² = 9`) satisfies it.
+/-- At `g = -3` (the `q = 1` value) the conjecture gives the classical bridge class with
+`c₁₀ = 9`. -/
+theorem heavyQuarkYukawaBoundaryLocks_classical {R : Type*} [CommRing R]
+    (q qinv g gU yt yc yb ys yd ytau ymu ye : R)
+    [h : HeavyQuarkYukawaBoundaryLocks R q qinv g gU yt yc yb ys yd ytau ymu ye]
+    (hg : g = -3) :
+    HeavyQuarkGeorgiJarlskogBridgeClass R gU 9 yt yc yb ys yd ytau ymu ye where
+  top_gauge_yukawa_eq := h.top_gauge_yukawa_eq
+  bottom_tau_eq := h.bottom_tau_eq
+  muon_three_strange_eq := by rw [h.muon_strange_eq, hg]; ring
+  down_three_electron_eq := by rw [h.down_electron_eq, hg]; ring
+  charm_quadratic_step := by rw [h.charm_lock, hg]; ring
+
+/-- The `q`-Clebsch is `-3` at `q = 1`. -/
+theorem qClebsch_at_one : -((1 : ℚ) ^ 4 * qThree 1 1) = -3 := by norm_num [qThree]
+
+/-- The conjecture is consistent: a rational model at `q = 1` (`g = -3`) satisfies it.
 This is a satisfiability check only, not an instance. -/
 theorem heavyQuarkYukawaBoundaryLocks_consistent :
-    ∃ (q qinv gU c10 yt yc yb ys yd ytau ymu ye : ℚ),
+    ∃ (q qinv g gU yt yc yb ys yd ytau ymu ye : ℚ),
       0 < yt ∧ 0 < yc ∧ 0 < ys ∧ 0 < yd ∧ yt ≠ yc ∧
-      HeavyQuarkYukawaBoundaryLocks ℚ q qinv gU c10 yt yc yb ys yd ytau ymu ye := by
-  refine ⟨1, 1, 1 / 2, 9, 1 / 2, 1 / 200, 1 / 100, 1 / 3000, 3 / 100000,
+      HeavyQuarkYukawaBoundaryLocks ℚ q qinv g gU yt yc yb ys yd ytau ymu ye := by
+  refine ⟨1, 1, -3, 1 / 2, 1 / 2, 1 / 200, 1 / 100, 1 / 3000, 3 / 100000,
     1 / 100, 1 / 1000, 1 / 100000,
     by norm_num, by norm_num, by norm_num, by norm_num, by norm_num, ?_⟩
   exact {
+    q_unit := by norm_num
+    clebsch_eq := Or.inl (by norm_num [qThree])
     top_gauge_yukawa_eq := by norm_num
     bottom_tau_eq := by norm_num
-    muon_three_strange_eq := by norm_num
-    down_three_electron_eq := by norm_num
-    charm_quadratic_step := by norm_num
-    q_unit := by norm_num
-    c10_eq := by norm_num [qThree] }
+    muon_strange_eq := by norm_num
+    down_electron_eq := by norm_num
+    charm_lock := by norm_num }
 
 /-- **Conjecture (`conj:chiral-light-quark-mass-laws`).** The model's squared pion and kaon
 masses obey the leading-order chiral laws with condensate scale `B` and Dashen

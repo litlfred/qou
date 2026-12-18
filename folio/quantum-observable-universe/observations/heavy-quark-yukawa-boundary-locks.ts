@@ -22,7 +22,7 @@ export default conjecture({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Stated by owner card 2026-12-18 (\"Fix both\"): the ledger rows 25 and 26 said their quark-mass premises were \"not stated as a conjecture\". Lean: class `HeavyQuarkYukawaBoundaryLocks` extends `HeavyQuarkGeorgiJarlskogBridgeClass` with `c10 = [3]_q^2`; consequences `heavyQuarkYukawaBoundaryLocks_consequences`, satisfiability `heavyQuarkYukawaBoundaryLocks_consistent` (no instance).",
+        "Stated by owner card 2026-12-18 (\"Fix both\"): the ledger rows 25 and 26 said their quark-mass premises were \"not stated as a conjecture\". Lean: class `HeavyQuarkYukawaBoundaryLocks` with one q-Clebsch `g = -q^{±4}[3]_q` and `c10 = g^2` (aligned with PR 15476, owner card \"Fixes, citations and restatements\"); `heavyQuarkYukawaBoundaryLocks_classical` recovers `HeavyQuarkGeorgiJarlskogBridgeClass` at `g = -3`; consequences `heavyQuarkYukawaBoundaryLocks_consequences`, satisfiability `heavyQuarkYukawaBoundaryLocks_consistent` (no instance).",
     },
   ],
 });
