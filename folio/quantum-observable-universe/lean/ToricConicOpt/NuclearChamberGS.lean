@@ -122,6 +122,7 @@ def clusterReducedCost {R : Type*} [AddCommGroup R] (Bd Bt Bh Ba : R) (j : Fin 6
   | 5 => -Ba
   | _ => 0
 
+set_option maxHeartbeats 1600000 in
 /-- **5 Facet Walls Imply All 11 Gröbner Orientations (`gPhys_strict_cost_decrease_of_chamber`).**
 Over any linearly ordered additive commutative group `R` (§7c), if `(B_d, B_t, B_h, B_α)`
 lies in `inPhysicalChamber`, then every binomial `gPhys r` (`r : Fin 11`) has strictly
@@ -138,7 +139,7 @@ theorem gPhys_strict_cost_decrease_of_chamber
   intro r
   fin_cases r <;>
     simp only [ipObj, clusterReducedCost, gPhys, Fin.sum_univ_six,
-      zero_zsmul, one_zsmul, neg_one_zsmul, zsmul_zero, add_zero, zero_add, neg_neg]
+      zero_zsmul, one_zsmul, neg_one_zsmul, zsmul_zero, add_zero, zero_add, neg_neg, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
   · exact hBd
   · have : 0 < Bh - Bd := sub_pos.mpr hBh
     rwa [sub_eq_add_neg, add_comm] at this
@@ -151,14 +152,14 @@ theorem gPhys_strict_cost_decrease_of_chamber
     have : 0 < Ba - Bh := sub_pos.mpr hlt
     rwa [sub_eq_add_neg, add_comm] at this
   · have h2d_lt_Ba : Bd + Bd < Ba := lt_trans (add_lt_add hBt hBt) h2t
-    have hcalc : (2 : ℤ) • (-Bd) + Ba = Ba - (Bd + Bd) := by abel
+    have hcalc : (2 : ℤ) • (-Bd) + Ba = Ba - (Bd + Bd) := by rw [two_zsmul]; abel
     rw [hcalc]
     exact sub_pos.mpr h2d_lt_Ba
-  · have hsum : Bd + Bt < Ba := lt_trans (add_lt_add_right hBt Bt) h2t
+  · have hsum : Bd + Bt < Ba := lt_trans (add_lt_add_of_lt_of_le hBt le_rfl) h2t
     have hcalc : -Bd + -Bt + Ba = Ba - (Bd + Bt) := by abel
     rw [hcalc]
     exact sub_pos.mpr hsum
-  · have hsum : Bd + Bh < Ba := lt_trans (add_lt_add_right hBh Bh) h2h
+  · have hsum : Bd + Bh < Ba := lt_trans (add_lt_add_of_lt_of_le hBh le_rfl) h2h
     have hcalc : -Bd + -Bh + Ba = Ba - (Bd + Bh) := by abel
     rw [hcalc]
     exact sub_pos.mpr hsum
@@ -326,7 +327,7 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
       have hplus := (hcone ![1, 1]).1
       have hminus := (hcone ![1, -1]).1
       simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one,
-        Matrix.cons_val_zero, Matrix.cons_val_one] at hplus hminus
+        Matrix.cons_val_zero, Matrix.cons_val_one, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod] at hplus hminus
       have hp' : 0 ≤ 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * 1 +
           (1 * (2⁻¹ * c) * 1 + 1 * 2⁻¹ * 1)) := mul_nonneg (le_of_lt h2pos) hplus
       have hm' : 0 ≤ 2 * (1 * 2⁻¹ * 1 + 1 * (2⁻¹ * c) * -1 +
@@ -343,7 +344,7 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
     · rintro ⟨hc_low, hc_high⟩ v
       have hquadD : ∑ i : Fin 2, ∑ j : Fin 2, v i * symDoubletGram c i j * v j =
           (4 : R)⁻¹ * ((1 + c) * (v 0 + v 1) ^ 2 + (1 - c) * (v 0 - v 1) ^ 2) := by
-        simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one]
+        simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Fin.val_zero, Fin.val_one, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
         field_simp
         ring
       have hquadQ : ∑ i : Fin 2, ∑ j : Fin 2,
@@ -352,7 +353,7 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
         have h10 : ((1 : Matrix (Fin 2) (Fin 2) R) 0 1) = 0 := Matrix.one_apply_ne (by decide)
         have h01 : ((1 : Matrix (Fin 2) (Fin 2) R) 1 0) = 0 := Matrix.one_apply_ne (by decide)
         simp only [symDoubletGram, Fin.sum_univ_two, Fin.isValue, Matrix.sub_apply,
-          Matrix.one_apply_eq, h10, h01, Fin.val_zero, Fin.val_one]
+          Matrix.one_apply_eq, h10, h01, Fin.val_zero, Fin.val_one, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod]
         field_simp
         ring
       have h4inv : (0 : R) ≤ 4⁻¹ := inv_nonneg.mpr (by norm_num)
@@ -369,20 +370,20 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
     · intro hidem
       have h00 := congr_fun (congr_fun hidem 0) 0
       simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
-        Fin.val_zero] at h00
+        Fin.val_zero, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod] at h00
       have hc2 : c ^ 2 = 1 := by
         field_simp at h00
         linarith
       exact sq_eq_one_iff.mp hc2
     · rintro (rfl | rfl) <;>
       (ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
+        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod] <;>
         field_simp <;> ring)
   · constructor
     · rintro ⟨hidem, hpos⟩
       have h00 := congr_fun (congr_fun hidem 0) 0
       simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue,
-        Fin.val_zero] at h00
+        Fin.val_zero, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod] at h00
       have hc2 : c ^ 2 = 1 := by field_simp at h00; linarith
       rcases sq_eq_one_iff.mp hc2 with rfl | rfl
       · rfl
@@ -390,7 +391,7 @@ theorem dq_positivity_symmetric_pure_pins_unit_cross_coherence
     · rintro rfl
       refine ⟨?_, by norm_num⟩
       ext i j; fin_cases i <;> fin_cases j <;>
-        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two] <;>
+        simp only [symDoubletGram, Matrix.mul_apply, Fin.sum_univ_two, Fin.isValue, Fin.coe_ofNat_eq_mod, Nat.reduceMod] <;>
         field_simp <;> ring
 
 /-- **Exact Convention-D Axial Cross-Weight Identity (`wsymD_mul_gACross_eq_one`).**

@@ -2,6 +2,13 @@ import MathlibExt.Electrical.CellDiracDuality
 import Mathlib.CategoryTheory.Preadditive.Mat
 import MathlibExt.CategoryTheory.OddDirac
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+-- Lean v4.35 port: objects of `Mat R` are `FintypeCat` objects; use Mathlib's local `Fintype` instance.
+attribute [local instance] FintypeCat.fintype
+set_option backward.isDefEq.respectTransparency.types false
+
 /-!
 # The ring-level odd Dirac operator on a cell complex is the cellular Dirac operator
 
@@ -46,11 +53,24 @@ variable {R : Type} [CommRing R]
 /-- A finite type as an object of `Mat R`. -/
 abbrev obj (R : Type) (T : Type) [Fintype T] : Mat R := FintypeCat.of T
 
+/-- A sum over a finite type does not depend on its `Fintype` instance. -/
+theorem sum_univ_eq {R : Type} [CommRing R] {T : Type} (i1 i2 : Fintype T) (f : T → R) :
+    @Finset.sum T R _ (@Finset.univ T i1) f = @Finset.sum T R _ (@Finset.univ T i2) f :=
+  Finset.sum_congr (congrArg (@Finset.univ T) (Subsingleton.elim _ _)) (fun _ _ => rfl)
+
 /-- A matrix as a morphism of `Mat R`. -/
 def ofMatrix {X Y : Mat R} (M : Matrix X Y R) : X ⟶ Y := M
 
 /-- A morphism of `Mat R` as a matrix. -/
 def toMatrix {X Y : Mat R} (f : X ⟶ Y) : Matrix X Y R := f
+
+/-- Composition of matrices between `obj` objects is the matrix product. -/
+theorem ofMatrix_comp_obj {A B C : Type} [Fintype A] [Fintype B] [Fintype C]
+    (M : Matrix A B R) (N : Matrix B C R) :
+    ofMatrix (X := obj R A) (Y := obj R B) M ≫ ofMatrix (X := obj R B) (Y := obj R C) N =
+      ofMatrix (X := obj R A) (Y := obj R C) (M * N) := by
+  ext i k
+  exact sum_univ_eq _ _ _
 
 @[simp] theorem toMatrix_ofMatrix {X Y : Mat R} (M : Matrix X Y R) : toMatrix (ofMatrix M) = M :=
   rfl
@@ -86,7 +106,9 @@ noncomputable def blkInr : Y ⟶ obj R (X ⊕ Y) := ofMatrix (Matrix.fromCols 0 
 
 theorem blkInl_blkFst : blkInl X Y ≫ blkFst X Y = 𝟙 X := by
   ext i j
-  rw [Mat.comp_apply, Fintype.sum_sum_type]
+  rw [Mat.comp_apply]
+  refine (sum_univ_eq _ (instFintypeSum X.obj Y.obj) _).trans
+    ((Fintype.sum_sum_type (M := R) (α₁ := X.obj) (α₂ := Y.obj) _).trans ?_)
   simp only [blkInl, blkFst, ofMatrix_apply, Matrix.fromCols_apply_inl, Matrix.fromCols_apply_inr,
     Matrix.fromRows_apply_inl, Matrix.fromRows_apply_inr, Matrix.zero_apply, mul_zero,
     Finset.sum_const_zero, add_zero, toMatrix]
@@ -94,7 +116,9 @@ theorem blkInl_blkFst : blkInl X Y ≫ blkFst X Y = 𝟙 X := by
 
 theorem blkInl_blkSnd : blkInl X Y ≫ blkSnd X Y = 0 := by
   ext i j
-  rw [Mat.comp_apply, Fintype.sum_sum_type]
+  rw [Mat.comp_apply]
+  refine (sum_univ_eq _ (instFintypeSum X.obj Y.obj) _).trans
+    ((Fintype.sum_sum_type (M := R) (α₁ := X.obj) (α₂ := Y.obj) _).trans ?_)
   simp only [blkInl, blkSnd, ofMatrix_apply, Matrix.fromCols_apply_inl, Matrix.fromCols_apply_inr,
     Matrix.fromRows_apply_inl, Matrix.fromRows_apply_inr, Matrix.zero_apply, mul_zero,
     zero_mul, Finset.sum_const_zero, add_zero]
@@ -102,7 +126,9 @@ theorem blkInl_blkSnd : blkInl X Y ≫ blkSnd X Y = 0 := by
 
 theorem blkInr_blkFst : blkInr X Y ≫ blkFst X Y = 0 := by
   ext i j
-  rw [Mat.comp_apply, Fintype.sum_sum_type]
+  rw [Mat.comp_apply]
+  refine (sum_univ_eq _ (instFintypeSum X.obj Y.obj) _).trans
+    ((Fintype.sum_sum_type (M := R) (α₁ := X.obj) (α₂ := Y.obj) _).trans ?_)
   simp only [blkInr, blkFst, ofMatrix_apply, Matrix.fromCols_apply_inl, Matrix.fromCols_apply_inr,
     Matrix.fromRows_apply_inl, Matrix.fromRows_apply_inr, Matrix.zero_apply, mul_zero,
     zero_mul, Finset.sum_const_zero, add_zero]
@@ -110,7 +136,9 @@ theorem blkInr_blkFst : blkInr X Y ≫ blkFst X Y = 0 := by
 
 theorem blkInr_blkSnd : blkInr X Y ≫ blkSnd X Y = 𝟙 Y := by
   ext i j
-  rw [Mat.comp_apply, Fintype.sum_sum_type]
+  rw [Mat.comp_apply]
+  refine (sum_univ_eq _ (instFintypeSum X.obj Y.obj) _).trans
+    ((Fintype.sum_sum_type (M := R) (α₁ := X.obj) (α₂ := Y.obj) _).trans ?_)
   simp only [blkInr, blkSnd, ofMatrix_apply, Matrix.fromCols_apply_inl, Matrix.fromCols_apply_inr,
     Matrix.fromRows_apply_inl, Matrix.fromRows_apply_inr, Matrix.zero_apply, zero_mul,
     Finset.sum_const_zero, zero_add, toMatrix]
@@ -241,12 +269,15 @@ theorem cellDirac_hodge_sq (d0 : Matrix E V R) (d1 : Matrix F E R) (h : d1 * d0 
       d0 * d0ᵀ + d1ᵀ * d1 = (diracB d0 d1)ᵀ * diracB d0 d1 := by
   have hd : ofMatrix (X := obj R V) (Y := obj R E) d0ᵀ ≫
       ofMatrix (X := obj R E) (Y := obj R F) d1ᵀ = 0 := by
-    show d0ᵀ * d1ᵀ = 0
-    rw [← Matrix.transpose_mul, h, Matrix.transpose_zero]
+    rw [ofMatrix_comp_obj, ← Matrix.transpose_mul, h, Matrix.transpose_zero]
+    rfl
   have hδ : ofMatrix (X := obj R F) (Y := obj R E) d1 ≫
-      ofMatrix (X := obj R E) (Y := obj R V) d0 = 0 := h
+      ofMatrix (X := obj R E) (Y := obj R V) d0 = 0 := by
+    rw [ofMatrix_comp_obj, h]
+    rfl
   refine ⟨?_, (dirac_even_sq d0 d1 h).symm, (dirac_odd_sq d0 d1).symm⟩
   rw [oddDirac_hodge_sq _ _ _ _ _ _ hd hδ, blockBicone_diag, blockBicone_diag]
+  simp only [ofMatrix_comp_obj]
   rfl
 
 /-- **Proposition (the ring-level Dirac operator on a cell complex).** Bundles

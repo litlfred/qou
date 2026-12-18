@@ -88,6 +88,8 @@ theorem padicNorm_sum_pow_sub_le (hp5 : 5 ≤ p) (j k : ℕ) (hj : 1 ≤ j) (hk2
     have hnn := inv_nonneg' (p := p)
     calc _ ≤ ((p : ℚ)⁻¹) ^ j₁ * 1 * 1 * (((p : ℚ)⁻¹) ^ (j₁ * (k₀ + 1 - i)) * ((p : ℚ)⁻¹) ^ 2) := by
           gcongr
+          all_goals try exact padicNorm.nonneg _
+          all_goals try exact mul_nonneg (pow_nonneg hnn _) (padicNorm.nonneg _)
       _ = ((p : ℚ)⁻¹) ^ (j₁ + j₁ * (k₀ + 1 - i) + 2) := by rw [pow_add, pow_add]; ring
       _ ≤ _ := pow_le_pow_of_le_one hnn inv_le_one' (by nlinarith)
   · rw [show k₀ + 1 - k₀ = 1 by omega]
@@ -275,7 +277,8 @@ theorem padicNorm_voronoi_le (hp5 : 5 ≤ p) (e : ℕ) (he : 1 ≤ e) (c : ℕ) 
     have hd : ((p ^ (2 * e) : ℕ) : ℤ) ∣ V := by
       rw [show ((p ^ (2 * e) : ℕ) : ℤ) = ((p ^ e : ℕ) : ℤ) ^ 2 by push_cast; ring]; exact hV
     have := (padicNorm.dvd_iff_norm_le (p := p) (n := 2 * e) (z := V)).1 hd
-    simpa [zpow_neg, inv_pow] using this
+    rw [zpow_neg, zpow_natCast, ← inv_pow] at this
+    exact this
   have hcast : (V : ℚ) = ((c : ℚ) ^ (k + 1) - 1) * ∑ a ∈ U p e, (a : ℚ) ^ (k + 1) -
       ((k : ℚ) + 1) * (c : ℚ) ^ k * (p : ℚ) ^ e * (W p e c (k + 1) : ℚ) := by
     simp only [hVdef, W, Nat.add_sub_cancel, Int.cast_sub, Int.cast_mul, Int.cast_pow,
@@ -296,7 +299,9 @@ theorem padicNorm_voronoi_le (hp5 : 5 ≤ p) (e : ℕ) (he : 1 ≤ e) (c : ℕ) 
     rw [hid, ← pow_add, ← two_mul]
     refine padicNorm.sub.trans (max_le hVn ?_)
     rw [padicNorm.mul]
-    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ (2 * e) := by gcongr
+    calc _ ≤ 1 * ((p : ℚ)⁻¹) ^ (2 * e) := by
+          gcongr
+          all_goals try exact padicNorm.nonneg _
       _ = _ := one_mul _
   rw [padicNorm.mul, padicNorm_p_pow] at hmain
   exact le_of_mul_le_mul_left hmain (pow_pos inv_pos' e)

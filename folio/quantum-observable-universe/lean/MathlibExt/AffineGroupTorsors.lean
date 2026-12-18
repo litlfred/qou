@@ -45,14 +45,14 @@ variable (H) in
 /-- The functor of points of `Spec H` along a presheaf of `R`-algebras `X`. -/
 noncomputable def ptsPresheaf (X : Cᵒᵖ ⥤ CommAlgCat.{w} R) : Cᵒᵖ ⥤ Type w where
   obj T := Pts R H (X.obj T)
-  map f := (Pts.map (X.map f).hom : Pts R H _ →* Pts R H _)
+  map f := TypeCat.ofHom (Pts.map (X.map f).hom : Pts R H _ →* Pts R H _)
   map_id T := by
-    funext a
+    ext a
     have : (X.map (𝟙 T)).hom = AlgHom.id R _ := by simp
     show Pts.map (X.map (𝟙 T)).hom a = a
     rw [this]; exact Pts.map_id a
   map_comp f g := by
-    funext a
+    ext a
     show Pts.map (X.map (f ≫ g)).hom a = Pts.map (X.map g).hom (Pts.map (X.map f).hom a)
     rw [X.map_comp]
     exact Pts.map_comp _ _ a
@@ -98,6 +98,8 @@ theorem gm_natural {S S' : Type w} [CommRing S] [Algebra R S] [CommRing S'] [Alg
     (φ : S →ₐ[R] S') (u : Sˣ) :
     Pts.map φ (gm (R := R) u) = gm (R := R) (Units.map (φ : S →* S') u) := by
   apply MonoidAlgebra.algHom_ext
+  swap
+  · exact Subsingleton.elim _ _
   intro g
   show φ ((gm (R := R) u : Pts R (MonoidAlgebra R (Multiplicative ℤ)) S).toAlgHom
       (MonoidAlgebra.single g 1)) = (gm (R := R) (Units.map (φ : S →* S') u) :

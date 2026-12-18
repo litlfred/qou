@@ -117,11 +117,11 @@ theorem eps_Tw (w : Perm (Fin (N + 1))) :
 
 /-- The coefficient of `w` in `eps x` is the constant term of the `T_w`-coefficient of `x`. -/
 theorem eps_apply (x : HZ N) (w : Perm (Fin (N + 1))) :
-    eps N x w = ((twBasis N (X : ℤ[X]) 1).repr x w).eval 0 := by
+    (eps N x).coeff w = ((twBasis N (X : ℤ[X]) 1).repr x w).eval 0 := by
   conv_lhs => rw [← (twBasis N (X : ℤ[X]) 1).sum_repr x]
-  rw [map_sum, Finsupp.finset_sum_apply]
+  rw [map_sum, MonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   simp only [map_smul, twBasis_apply, eps_Tw, smul_cl, MonoidAlgebra.of_apply]
-  rw [Finset.sum_eq_single w (fun v _ hv => by simp [hv])
+  rw [Finset.sum_eq_single w (fun v _ hv => by simp [Finsupp.single_apply, hv])
     (by simp)]
   simp
 
@@ -131,7 +131,7 @@ theorem eps_eq_zero_iff (x : HZ N) : eps N x = 0 ↔ ∃ y, x = (X : ℤ[X]) •
   · intro hx
     set B := twBasis N (X : ℤ[X]) 1
     have hdvd : ∀ w, (X : ℤ[X]) ∣ B.repr x w := fun w => by
-      rw [X_dvd_iff, coeff_zero_eq_eval_zero, ← eps_apply, hx, Finsupp.zero_apply]
+      rw [X_dvd_iff, coeff_zero_eq_eval_zero, ← eps_apply, hx]; simp
     choose d hd using hdvd
     refine ⟨∑ w, d w • B w, ?_⟩
     conv_lhs => rw [← B.sum_repr x]
@@ -214,7 +214,7 @@ theorem eps_inv (i : ℕ) :
 
 theorem of_ne_zero (w : Perm (Fin (N + 1))) : MonoidAlgebra.of ℤ _ w ≠ (0 : Cl N) := by
   rw [MonoidAlgebra.of_apply]
-  exact Finsupp.single_ne_zero.mpr one_ne_zero
+  exact MonoidAlgebra.single_ne_zero.mpr one_ne_zero
 
 /-- The departure of `σᵢ⁻¹` from its classical section `σᵢ` is `−h`: order one, symbol `−1`. -/
 theorem departure_inv (i : ℕ) :
@@ -265,7 +265,7 @@ theorem departure_pow_four {i : ℕ} (hi : i < N) :
   · rw [map_add, map_add, map_add, map_mul, map_mul, eps_hh, eps_pgen N hi, clGen_of_lt N hi]
     simp only [zero_mul, add_zero]
     intro h
-    have := congrArg (fun f : Cl N => f (adjT (⟨i, hi⟩ : Fin N))) h
+    have := congrArg (fun f : Cl N => f.coeff (adjT (⟨i, hi⟩ : Fin N))) h
     simp [MonoidAlgebra.of_apply] at this
 
 /-- **A positive reduced word has departure zero**: it equals its classical section `T_w`

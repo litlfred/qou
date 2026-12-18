@@ -443,7 +443,8 @@ theorem seminormalRep_qJMInv {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 
     seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := by
   have h := seminormalRepOf_qJMInv q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
-  simpa only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
+  simp only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] at h ⊢
+  exact h
 
 
 /-! ## From the per-element eigenvalues to the block scalar
@@ -519,7 +520,8 @@ theorem seminormalRep_barSymJMSum {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) 
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   have h := seminormalRepOf_barSymJMSum q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
+  simp only [GenericParameter.rzpow_eq_zpow] at h
+  exact h
 end SeminormalRep
 
 /-! ## The block eigenvalue, packaged on `Fin (dLambda lam)`
