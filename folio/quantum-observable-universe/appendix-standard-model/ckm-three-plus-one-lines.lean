@@ -15,7 +15,7 @@ The conjecture is the zero-instance class
 fourth (charge `d`) is the coupling line, and the spurion carries charge `±d`. This file bundles
 what the class implies, with the class as an explicit instance hypothesis, together with the
 proved no-go (no `D₅`-stable or real triple) and uniqueness (one texture up to `S₅`). No
-instance is provided, no `sorry`.
+instance is provided, no proof holes.
 
 -- Ref: [grimus-joshipura-lavoura-tanimoto2004] abelian realisation of texture zeros
 -- Ref: [leitner2026] conj:ckm-three-plus-one-lines — content block

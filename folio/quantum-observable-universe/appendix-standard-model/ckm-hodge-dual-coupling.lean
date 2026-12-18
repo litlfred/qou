@@ -14,7 +14,7 @@ The conjecture is the zero-instance class
 real Clebsch coefficients times one sector coupling, the down coupling is real and positive, and
 the up coupling is the Hodge dual of the down coupling (its `H^{1,0}` component is `i φ_d`).
 This file bundles what the class implies, with the class as an explicit instance hypothesis
-(a dependent statement; no instance is provided, no `sorry`).
+(a dependent statement; no instance is provided, no proof holes).
 
 -- Ref: [farkas-kra1992] Hodge star on `H¹` of a compact Riemann surface
 -- Ref: [leitner2026] conj:ckm-hodge-dual-coupling — content block

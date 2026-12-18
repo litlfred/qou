@@ -63,7 +63,7 @@ Results.
    `cp_even_map_gives_no_cp`; `zmod5_units_simply_transitive`, `zmod5_doubling_orbit_full`,
    `zmod5_negation_does_not_mark` (marking the coupling line breaks all of `N_{S₅}(C₅)/C₅`).
 
-Ring-first: no `ℝ`, no `ℂ`, no `Field`, no `sorry`, no axioms beyond Lean's core three.
+Ring-first: no `ℝ`, no `ℂ`, no `Field`, no proof holes, no axioms beyond Lean's core three.
 
 -- Ref: [grimus-joshipura-lavoura-tanimoto2004]
 -- Ref: [branco-emmanuel-costa-simoes2010]
