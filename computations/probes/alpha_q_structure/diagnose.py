@@ -36,6 +36,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 mpf = mp.mpf
@@ -186,8 +187,8 @@ def main() -> int:
             return [ser(v) for v in x]
         return mp.nstr(x, 8) if isinstance(x, mp.mpf) else x
     out = ser(out)
-    (HERE / "diagnose.out.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
-    print(json.dumps(out, indent=1, ensure_ascii=False))
+    (HERE / "diagnose.out.json").write_text(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
+    print(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default))
     return 0
 
 

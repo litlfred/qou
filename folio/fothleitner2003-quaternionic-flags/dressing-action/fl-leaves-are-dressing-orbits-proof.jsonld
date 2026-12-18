@@ -1,0 +1,27 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/prf-fl-leaves-are-dressing-orbits",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fl-leaves-are-dressing-orbits",
+  "kind": "proof",
+  "title": "Proof of Theorem 7.2",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
+    "papers/fothleitner2003-quaternionic-flags/blocks/prop-fl-leaves-in-cells",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-bruhat-decomposition",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag"
+  ],
+  "cites": [
+    "references/fothleitner2003"
+  ],
+  "text": "fl-leaves-are-dressing-orbits-proof.md",
+  "provenance": "authored"
+}

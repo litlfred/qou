@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """
-Append a fresh agent QA verdict to a `<block>.qa.json` sidecar (latest-wins),
+Append a fresh agent QA verdict to the block's attestation store file
+(`test/attestations/block-qa/<block>.attestations.json`, latest-wins; story C4
+moved judgements out of the in-tree `<block>.qa.json` sidecar),
 used by the proof-QA judgment/rater **re-audit** fleet (PR follow-up to #2775).
 
 Each re-audit sub-agent reads a block's `.md` claim + resolved Lean and calls
@@ -8,7 +10,7 @@ this once per (criterion) to record its considered verdict, superseding the
 `n/a "pending canonical re-sweep"` placeholder left by the #2775 invalidation.
 
 Usage:
-  python3 scripts/reaudit_verdict.py <qa_path> <criterion> <result> \
+  python3 scripts/reaudit_verdict.py <block .md/.ts/.qa.json path> <criterion> <result> \
       --notes "<evidence-based one-liner>" [--score 0.85]
 
   result ∈ {pass, fail, warn, n/a}
@@ -19,6 +21,10 @@ never write the same sidecar — safe without locking.
 """
 from __future__ import annotations
 import argparse, datetime, hashlib, json, os, subprocess, sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
+import block_qa_store  # noqa: E402
 
 VALID_RESULTS = {"pass", "fail", "warn", "n/a"}
 VALID_CRITERIA = {
@@ -36,8 +42,7 @@ def file_hash(path: str) -> str | None:
         return hashlib.sha256(f.read()).hexdigest()[:12]
 
 
-def field_hash(qa: str) -> dict:
-    base = qa[: -len(".qa.json")]
+def field_hash(base: str) -> dict:
     out = {}
     for ext in ("md", "ts", "lean"):
         h = file_hash(f"{base}.{ext}")
@@ -61,19 +66,18 @@ def main() -> int:
     if args.criterion not in VALID_CRITERIA:
         print(f"bad criterion {args.criterion!r}; want one of {sorted(VALID_CRITERIA)}", file=sys.stderr)
         return 2
-    if not os.path.exists(args.qa):
-        print(f"no such sidecar: {args.qa}", file=sys.stderr)
+    block_root = block_qa_store.block_root_of(os.path.abspath(args.qa))
+    base = str(block_qa_store.ROOT / block_root)
+    if not any(os.path.exists(f"{base}.{ext}") for ext in ("md", "ts")):
+        print(f"no such block: {block_root}", file=sys.stderr)
         return 2
 
     head = subprocess.check_output(["git", "rev-parse", "HEAD"]).decode().strip()
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.000Z")
     today = now[:10]
 
-    with open(args.qa, encoding="utf-8") as f:
-        d = json.load(f)
-    crit = d.setdefault("criteria", {})
     entry = {
-        "field_hash": field_hash(args.qa),
+        "field_hash": field_hash(base),
         "result": args.result,
         "notes": args.notes,
         "reviewed_at": now,
@@ -88,14 +92,10 @@ def main() -> int:
     }
     if args.score is not None:
         entry["score"] = {"max": 1, "value": args.score}
-    crit.setdefault(args.criterion, []).append(entry)
-
-    with open(args.qa, "w", encoding="utf-8") as f:
-        json.dump(d, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    store = block_qa_store.append_judgement(block_root, args.criterion, entry)
     print(f"{args.criterion} <- {args.result}"
           + (f" ({args.score})" if args.score is not None else "")
-          + f"  [{os.path.basename(args.qa)}]")
+          + f"  [{os.path.relpath(store, block_qa_store.ROOT)}]")
     return 0
 
 

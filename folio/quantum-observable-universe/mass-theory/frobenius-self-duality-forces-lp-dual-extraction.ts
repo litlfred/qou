@@ -31,11 +31,16 @@ export default conjecture({
     {
       kind: "status",
       date: "2026-12-11",
+      body: "Split per bean qou-zyed: the radical description, H_n/I_n = TL_n(q), non-degeneracy of the descended pairing and the self-duality isomorphism Obs_tau : TL_n -> TL_n^* are now prop:markov-quotient-frobenius-self-duality, proved in Lean (QOU.MassTheory.MarkovQuotientFrobeniusSelfDuality.markov_quotient_frobenius_self_duality). The conjecture keeps only the LP shadow-price reading.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-11",
       body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-zyed. The Lean FrobeniusSelfDualityForcesLPDualExtraction is a structure taking the trace and the pairing as data; the radical, the quotient TL_n(q), non-degeneracy and the LP reading are not formalised. Its prf: block is kept as a proof sketch. Conjecture propagation: prop:jucys-murphy-central-elements-qou listed it in uses[] without using it (removed); prf:spin-involution-lp-dual-invariance now cites LP strong duality directly.",
     },
     { kind: "caveat", date: "2026-11-29", body: "The Lean declaration FrobeniusSelfDualityForcesLPDualExtraction is a structure carrying a cyclic, additive, non-degenerate trace; the radical I_n of the Markov trace at z = q³/(q²+1), the quotient H_n/I_n ≅ TL_n(q) and the extraction of the LP dual by Obs_τ are not formalised." },
   ],
-  uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity"],
+  uses: ["prop:operator-selection-lp", "prop:wedderburn-trace-identity", "prop:markov-quotient-frobenius-self-duality"],
   title:
     "Frobenius self-duality of $(H_n(R,q),\\tau)$ forces $\\tau$-extraction to produce LP-dual variables",
   lean: {

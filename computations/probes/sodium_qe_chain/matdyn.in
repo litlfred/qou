@@ -1,0 +1,4 @@
+ &input
+   asr='simple', amass(1)=23.1674, flfrc='na.fc', flfrq='na.freq', la2F=.true., dos=.true.,
+   fldos='phonon.dos', nk1=20, nk2=20, nk3=20, ndos=200
+ /

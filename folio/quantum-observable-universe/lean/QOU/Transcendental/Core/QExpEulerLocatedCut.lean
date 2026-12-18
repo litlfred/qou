@@ -42,6 +42,7 @@ theorem qExpEuler_convergesTo {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) :
     refine ⟨K₀, fun i hi => ?_⟩
     have hstep : eulerMajorant Q B (i + 1) = (Q ^ i * c) * eulerMajorant Q B i := by
       unfold eulerMajorant
+      simp only [Ring.inverse_eq_inv', ← div_eq_mul_inv]
       simp only [Nat.add_sub_cancel, tri_succ_eq, pow_add, pow_succ]
       ring
     have hm0 := eulerMajorant_nonneg hQ0 hQ1 hB i
@@ -57,7 +58,7 @@ theorem qExpEuler_convergesTo {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) :
     refine convergesTo_tsum_of_halving_majorant (K₀ := K₀) (g := eulerMajorant Q |w|)
       (fun i => ?_) hK
     rw [← Real.norm_eq_abs]
-    exact norm_qExpEulerTerm_le hQ0 hQ1 (abs_nonneg w) le_rfl i
+    exact ((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg w) le_rfl i))
   · set M := ∑' i : ℕ, eulerMajorant Q |b| i
     have hM : 0 ≤ M := tsum_nonneg (eulerMajorant_nonneg hQ0 hQ1 (abs_nonneg b))
     obtain ⟨K₀, hK⟩ := halving |z| (abs_nonneg z)
@@ -69,9 +70,9 @@ theorem qExpEuler_convergesTo {Q : ℝ} (hQ0 : 0 < Q) (hQ1 : Q < 1) :
       have hEj := norm_qExpEuler_le_majorant hQ0 hQ1 (abs_nonneg b) hbj
       have hfac : (-1 : ℝ) ^ j * Q ^ (j * (j - 1) / 2) * qExpEuler Q (b * Q ^ j) * z ^ j /
           qPoch Q Q j = qExpEuler Q (b * Q ^ j) * qExpEulerTerm Q z j := by
-        unfold qExpEulerTerm; ring
+        unfold qExpEulerTerm; simp only [Ring.inverse_eq_inv']; ring
       rw [hfac, ← Real.norm_eq_abs, norm_mul]
-      exact mul_le_mul hEj (norm_qExpEulerTerm_le hQ0 hQ1 (abs_nonneg z) le_rfl j)
+      exact mul_le_mul hEj (((Real.norm_eq_abs _).trans_le (norm_qExpEulerTerm_le hQ0 hQ1 (isUnit_iff_ne_zero.mpr (sub_pos.mpr hQ1).ne') (abs_nonneg z) le_rfl j)))
         (norm_nonneg _) hM
     · have := hK j hj
       simp only

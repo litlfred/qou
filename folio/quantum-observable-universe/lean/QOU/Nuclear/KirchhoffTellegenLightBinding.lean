@@ -675,4 +675,68 @@ theorem gershgorin_fcc_deg12_pos_def_of_twoQ_lt
 
 end LaplacianTellegenMatrices
 
+section Statement
+
+/-- **Proposition `prop:kirchhoff-tellegen-ckm-light-binding`, items 1–3** (resolving
+declaration). Item 1 over a linearly ordered commutative ring `K` with `q > 0`, `q ≠ 1` and
+`q`, `q + q⁻¹`, `q² + 1` units; items 2 and 3 over every commutative ring `R`, with the
+ordered consequences over `K`. The conditional light-binding signs are not part of the
+statement (`rem:kirchhoff-tellegen-light-binding-signs`). -/
+theorem kirchhoff_tellegen_light_binding_items
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] :
+    -- item 1: dineutron and Gershgorin
+    (∀ q : K, 0 < q → q ≠ 1 → IsUnit q → IsUnit (q + Ring.inverse q) → IsUnit (q ^ 2 + 1) →
+      (0 < chiNn q ∧ chiNn q < 1) ∧
+      deltaChiNn q = -(q - 1) ^ 2 * Ring.inverse (q ^ 2 + 1) ∧
+      deltaChiNn q < 0 ∧
+      (dineutronLaplacianMat (deltaChiNn q)).det = 1 + 2 * deltaChiNn q ∧
+      (dineutronLaplacianMat (deltaChiNn q)).det < 1 ∧
+      (23 * (q + Ring.inverse q) < 48 → ∀ d : ℕ, d ≤ 12 →
+        -1 < 24 * deltaChiNn q ∧ deltaChiNn q < 0 ∧
+        0 < (1 + (d : K) * deltaChiNn q) - (d : K) * (-deltaChiNn q))) ∧
+    -- item 2: deuteron gyrator
+    (∀ (R : Type) [CommRing R] (g δ : R) (x : Fin 2 → R),
+      (deuteronGyrator g)ᵀ = -deuteronGyrator g ∧
+      x 0 * (deuteronGyrator g *ᵥ x) 0 + x 1 * (deuteronGyrator g *ᵥ x) 1 = 0 ∧
+      (1 + deuteronGyrator g).det = 1 + g ^ 2 ∧
+      (deuteronLaplacianGyratorMat δ g).det = 1 + 2 * δ + g ^ 2) ∧
+    (∀ g δ : K, g ≠ 0 → 0 ≤ δ → 1 < (deuteronLaplacianGyratorMat δ g).det) ∧
+    -- item 3: P₃ versus K₃, and K₄
+    (∀ (R : Type) [CommRing R] (g12 g23 δ g δnn gTri g01 g02 g03 g13 : R),
+      (1 + openChainP3Gyrator g12 g23).det = 1 + g12 ^ 2 + g23 ^ 2 ∧
+      (1 + deuteronGyrator g12).det * (1 + deuteronGyrator g23).det -
+        (1 + openChainP3Gyrator g12 g23).det = g12 ^ 2 * g23 ^ 2 ∧
+      (openChainP3LaplacianGyratorMat δ g).det - (deuteronLaplacianGyratorMat δ g).det ^ 2
+        = -(δ + g ^ 2) ^ 2 ∧
+      (closedTriangleK3LaplacianGyratorMat δ δnn gTri).det
+        = (1 + 2 * δnn + δ) * (1 + 3 * δ) + 3 * gTri ^ 2 ∧
+      (1 + 2 * ((2 : R) * g ^ 2)) - (1 + g ^ 2) ^ 2 = g ^ 2 * (2 - g ^ 2) ∧
+      (1 + tetrahedralK4Gyrator g01 g02 g03 g12 g13 g23).det =
+        1 + (g01 ^ 2 + g02 ^ 2 + g03 ^ 2 + g12 ^ 2 + g13 ^ 2 + g23 ^ 2) +
+          tetrahedralK4Pfaffian g01 g02 g03 g12 g13 g23 ^ 2) ∧
+    (∀ g : K, 0 < g ^ 2 → g ^ 2 < 2 → 0 < g ^ 2 * (2 - g ^ 2)) := by
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro q hq hne hu hsum hq2
+    have hchi := chiNn_pos_and_lt_one hq hu hsum hne
+    have hneg : deltaChiNn q < 0 := by unfold deltaChiNn; linarith [hchi.2]
+    have hdet := det_dineutronLaplacianMat (deltaChiNn q)
+    refine ⟨hchi, deltaChiNn_eq_neg_sq_div hu hsum hq2, hneg, hdet, by rw [hdet]; linarith,
+      fun hlt d hd => gershgorin_fcc_deg12_pos_def_of_twoQ_lt hq hne hu hsum hlt hd⟩
+  · intro R _ g δ x
+    exact ⟨deuteronGyrator_transpose g, deuteronGyrator_zero_work g x,
+      det_one_add_deuteronGyrator g, det_deuteronLaplacianGyratorMat δ g⟩
+  · intro g δ hg hδ
+    rw [det_deuteronLaplacianGyratorMat]
+    have : 0 < g ^ 2 := by positivity
+    linarith
+  · intro R _ g12 g23 δ g δnn gTri g01 g02 g03 g13
+    obtain ⟨h1, h2⟩ := det_openChainP3LaplacianGyrator_sub_sq δ g
+    exact ⟨det_one_add_openChainP3Gyrator g12 g23, openChainP3_submultiplicative_deficit g12 g23,
+      h1.trans h2, det_closedTriangleK3LaplacianGyratorMat δ δnn gTri,
+      quadrature_cheek_k3_excess g, det_one_add_tetrahedralK4Gyrator g01 g02 g03 g12 g13 g23⟩
+  · intro g h0 h2
+    exact mul_pos h0 (by linarith)
+
+end Statement
+
 end QOU.Nuclear.KirchhoffTellegenLightBinding

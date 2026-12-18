@@ -1,9 +1,11 @@
-In the setting of the [conditional categorical Lichnerowicz identity](#prop:categorical-lichnerowicz), on the categorical-instanton saddle $\star_q F_\nabla = F_\nabla$:
+In the setting of the [conditional categorical Lichnerowicz identity](#rem:categorical-lichnerowicz-reduction), on the categorical-instanton saddle $\star_q F_\nabla = F_\nabla$:
 
 $$
-  \Delta_\nabla^q  =  \mathfrak{D}_\nabla^2  +  \tfrac{1}{4}\,\mathrm{Sc}_q,
+  \Delta_\nabla^q  =  \mathfrak{D}_\nabla^2  -  c\bigl(R^q_\nabla\bigr),
 $$
 
-where $\mathrm{Sc}_q$ is the $q$-scalar curvature, defined independently of this identity (for instance as a trace of $F_\nabla$ through the $q$-Hodge star). On any background where $\mathrm{Sc}_q = 0$, the identity simplifies to $\Delta_\nabla^q = \mathfrak{D}_\nabla^2$. The hyperbolic metric of Bring's surface is not such a background: there $R = -2$, and the identity is read through the Dolbeault–Dirac operator instead (see the [conditional identity](#prop:categorical-lichnerowicz)). The $q$-scalar curvature $\mathrm{Sc}_q = R + O(\hbar_q)$ encodes both the classical scalar curvature and the $q$-anomaly contribution from $d_q^2 \neq 0$.
+where $R^q_\nabla$ is the spinor curvature of $\nabla$ and $c(R^q_\nabla)$ is its Clifford image, a zeroth-order endomorphism of the spinor module defined independently of this identity, with $c(R^q_\nabla) \to \tfrac14 R\,\mathrm{Id}$ as $q \to 1$, where $R$ is the classical scalar curvature. On any background where $c(R^q_\nabla) = 0$, the identity simplifies to $\Delta_\nabla^q = \mathfrak{D}_\nabla^2$. The hyperbolic metric of Bring's surface is not such a background: there $R = -2$, so $c(R^q_\nabla) \to -\tfrac12\,\mathrm{Id}$ as $q \to 1$, and the identity is read through the Dolbeault–Dirac operator instead (see the [conditional identity](#rem:categorical-lichnerowicz-reduction)).
 
-The classical model is the Lichnerowicz formula $D^2 = \nabla^*\nabla + \tfrac14 R$ on a spin manifold \cite{lichnerowicz1963}. In the categorical setting the Reeb contraction $\iota_\xi$ squares to zero rather than to $-1$, so the Clifford step of the classical proof is not available, and neither the $q$-Weitzenböck identity nor an independent definition of $\mathrm{Sc}_q$ is derived.
+The curvature term is an endomorphism, not a scalar. On the Podleś sphere, where the $q$-deformed Weitzenböck formula is proved \cite{mesland-rennie2024}, $c(R^{S})$ keeps the classical trace $1$ but is a multiple of the identity only at $q = 1$ ([Podleś spinor curvature](#prop:podles-spinor-curvature-trace)). So a scalar $\tfrac14$ of a $q$-scalar curvature cannot be the curvature term for $q \neq 1$.
+
+The classical model is the Lichnerowicz formula $D^2 = \nabla^*\nabla + \tfrac14 R$ on a spin manifold \cite{lichnerowicz1963}. In the categorical setting the Reeb contraction $\iota_\xi$ squares to zero rather than to $-1$, so the Clifford step of the classical proof is not available, and neither the $q$-Weitzenböck identity nor the Clifford image of the curvature is derived.

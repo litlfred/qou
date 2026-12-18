@@ -1,0 +1,41 @@
+{
+ "p": 7,
+ "dimH1": 8,
+ "R0_involution": true,
+ "S": {
+  "index_states": 720,
+  "n_generators": 721,
+  "distinct_images": 1,
+  "image_group_size": 1,
+  "image_traces_mod7": [
+   1
+  ],
+  "commutes_with_deck": true,
+  "mirror_eq_R0_conj_fails": 0,
+  "mirror_eq_identity_fails": 0
+ },
+ "S_even": {
+  "index_states": 720,
+  "n_generators": 721,
+  "distinct_images": 1,
+  "image_group_size": 1,
+  "image_traces_mod7": [
+   1
+  ],
+  "commutes_with_deck": true,
+  "mirror_eq_R0_conj_fails": 0,
+  "mirror_eq_identity_fails": 0
+ },
+ "S_pure": {
+  "index_states": 720,
+  "n_generators": 721,
+  "distinct_images": 1,
+  "image_group_size": 1,
+  "image_traces_mod7": [
+   1
+  ],
+  "commutes_with_deck": true,
+  "mirror_eq_R0_conj_fails": 0,
+  "mirror_eq_identity_fails": 0
+ }
+}

@@ -2,7 +2,7 @@ The semi-empirical mass formula $M_q$ uses the 2$\times$2 **standard** irrep of 
 
 Compute the atomic mass for $Z = 1$--$10$ using the full regular representation of $H_3(q)$.
 
-## Three-channel decomposition
+**Three-channel decomposition**
 
 See [Table: Three-channel $H_3(q)$ decomposition](#tbl:atom-mass-full-hecke-table-data).
 
@@ -26,7 +26,7 @@ These weights depend on the loop parameter $z$:
 
 At $z = q^3/(q^2+1)$ the alternating weight $\hat y_{\mathrm{alt}}$ is **identically zero** rather than merely small. The $Z = 1\text{--}10$ numerical table below was evaluated at $z_{\mathrm{aux}} = \sqrt{q}/(q+1)$ ($q = 111/100$) and has not yet been regenerated at $z = q^3/(q^2+1)$; both rows above are shown so the tabulated channel weights are explicit.
 
-## Mass decomposition
+**Mass decomposition**
 
 The mass integrand splits into:
 
@@ -34,13 +34,13 @@ The mass integrand splits into:
 2. **Vertical**: $\mathfrak{m}_{\mathrm{vert}} = \mathrm{tr}_M^{\mathrm{full}}(\Phi_{\mathrm{mass}})$.
 3. **Mixed**: $\mathfrak{m}_{\mathrm{mix}} = \mathfrak{E}_{\mathrm{cross}} \cdot (q - 1)^2$.
 
-## Results for $Z = 1$--$10$
+**Results for $Z = 1$--$10$**
 
 Evaluate the traces at $q = 111/100$.
 
 See [Table](#tbl:atom-mass-full-hecke-table-data).
 
-## Key observations
+**Key observations**
 
 1. **Standard channel suppression.** The standard trace shrinks rapidly with $A$. The symmetric and alternating channels remain $O(1)$.
 2. **Alternating channel sign flips.** The alternating *trace* alternates in sign with $A$, as the table shows. Its *contribution* does not: under the canonical convention the alternating block is **absent**, because its Ocneanu weight is identically zero for any partition with three or more rows (for every $n$). So the sign variation is carried by a channel that is multiplied by $\hat y_{\mathrm{alt}} = 0$ and cannot reach $\mathrm{tr}_{\mathrm{full}}$ at all. The apparent sign variation in the *total* was a classical-weighting artifact.

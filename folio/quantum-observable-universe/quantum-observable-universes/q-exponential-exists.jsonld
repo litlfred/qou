@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Existence of the $q$-exponential grouplike",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-q-exponential"
   ],
   "proofs": [

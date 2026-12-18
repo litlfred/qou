@@ -1,6 +1,6 @@
 The $+1$ additive term in the Q-value formula is a parity-dependent offset $\delta_A$, required to match the evaluated character sum to the observed kinematics.
 
-## Statement
+**Statement**
 
 *The evaluated Q-value functional includes a formal parity-dependent trace offset:*
 
@@ -10,7 +10,7 @@ $$
 
 *where the offset $\delta_A$ depends on the parity regime.*
 
-## Applicability of the correction
+**Applicability of the correction**
 
 The offset $\delta_A$ is applied differently across two regimes:
 

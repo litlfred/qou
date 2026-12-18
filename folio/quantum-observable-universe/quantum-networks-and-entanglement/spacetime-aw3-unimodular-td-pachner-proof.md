@@ -1,4 +1,4 @@
-We verify each of the four items directly in the commutative ring $R$.
+Each of the four items is verified directly in the commutative ring $R$.
 
 1. *Temperley--Lieb, Iwahori--Hecke, and Zhedanov $\mathrm{AW}(3)$ identities.* Direct multiplication in $\mathrm{Mat}_2(R)$ gives
    $$

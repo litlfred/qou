@@ -36,6 +36,55 @@
           "ts": "f49d76a16dea",
           "lean": "1276f47e0406"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). The new section runs statement, induction, three cases, conclusion, scope; no amalgamated digressions."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). Statement now runs: algorithm, shared-strand law, conditional split form, one scope paragraph. No amalgamated digressions."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -63,6 +112,131 @@
           "agent_skill": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "71a346a4bee2",
+          "ts": "63118da6e57e",
+          "lean": "75782e0b7204",
+          "lean_statement": "bb40cec67c1d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:05:16.661Z",
+        "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
+        "severity": "major",
+        "evidence": "Self-assuming: the theorem projects ctx.claim_reducer_correct; correctness of the reducer is a class field, not derived."
+      },
+      {
+        "field_hash": {
+          "md": "c5f180e8cf1a",
+          "ts": "b9dcff39e653",
+          "lean": "255c28dd5e21",
+          "lean_statement": "3c3439ab7636"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:04:59.951Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "[full review 2026-11-21; md and sibling Lean substantially repaired] The sibling Lean is now an honest partial formalisation. IsMarkovTrace restricts strip, stable and cyclic to Supp-n words and adds the Hecke quadratic, braid and far-commutation relations. It proves tr(sigma_n^2) = hz + 1, the product law for an ascending run, non-vacuity via the trivial character, and the counter-model showing strip + cyclic + embed are not enough. It leaves the general law as the open proposition DisjointProductLaw (bean qou-tmmt). Termination is the constant 'some default' tracer and is labelled as shape only. But lean.ref still resolves to the library theorem QOU.BraidKnot.markovTraceRecursiveReducer. It returns ctx.claim_reducer_correct, a class field asserting termination, correctness and disjoint-product preservation, so it is self-assuming, as before. The statement still claims the general disjoint-product property, and its own 'Disjoint-product property' section still gives the z-factor induction argument. The new section below it says that argument is wrong for repeated generators and the general law is not formalised, so the md contradicts itself. A sibling docstring (about line 371) still says 'markovTrace_disjointProduct below now does ... the product law is proved'; no such declaration exists."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "severity": "major",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). The .md display says beta-up is beta 'with every generator index raised by k+1, so that alpha uses sigma_1..sigma_k and beta-up uses sigma_{k+1}'. The .md indexes generators from 1 (statement, sigma_1, bullets with top generator sigma_m, 'beta avoids sigma_1'), and under that reading raising sigma_1 by k+1 gives sigma_{k+2}: sigma_{k+1} is unused, which is the split case the next paragraph says is NOT proved. The Lean (DisjointProductLaw) is 0-indexed: alpha on sigma_0..sigma_k (Supp (k+1)), beta on sigma_0..sigma_{m-1} (Supp m) shifted to sigma_{k+1}..sigma_{k+m}; in 1-indexed terms alpha uses sigma_1..sigma_{k+1}. So the displayed statement, read in the block's own convention, states the unproved case. Introduced by this PR. Pre-existing and left: the Statement section still asserts, as one proposition, the algorithm's termination, correctness, the O(l(beta) n!) bound and the split-strand product law (strands {k+2..n}, sigma_{k+1} unused). lean.ref (now markovTrace_disjointProduct, which fixes the old self-assuming projection) proves only the shared-strand law; the gap is disclosed in the .ts authorNotes and, for the split case, in the proof section, but not in the Statement. Minor: the sibling's module doc '## Disjoint-product property' still gives the old 'strip sigma_{n-2}, ..., each contributing z' sketch that the .md now calls wrong for repeated generators, and the file header still says termination is formalised via well-founded recursion (the lemma is a constant tracer)."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). Indexing checked against DisjointProductLaw: alpha Supp (k+1) = sigma_0..sigma_k (0-idx) = sigma_1..sigma_{k+1} (1-idx); beta Supp m shifted by k+1 = sigma_{k+1}..sigma_{k+m} (0-idx) = sigma_{k+2}..sigma_{k+m+1} (1-idx); shared strand k+2 (1-idx). The .md Statement and proof section now agree with the Lean exactly. The displayed law is exactly the lean.ref target markovTrace_disjointProduct. The O(l n!) bound is gone; the split form is stated only under the shift-invariance hypothesis, and the Statement says termination/correctness are prose-only and unformalised. Previous major (off-by-one) resolved."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
+      },
+      {
+        "field_hash": {
+          "md": "d61381db2e8f",
+          "ts": "eb5e6ca61b5e",
+          "lean": "eacdf955df2c",
+          "lean_statement": "d7066df52995"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:session",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-09T23:26:57.020Z",
+        "reviewed_sha": "92cd9c46f945ebd32066dedbfed7e71e0ebf36ad",
+        "notes": "Verified 1-to-1 against QOU.BraidKnot.markovTrace_disjointProduct, markovTrace_shift, markovTrace_disjointProduct_split, trWord_isMarkovTrace, markovTrace_unique, and isMarkovTrace_eq_trWord (markov-trace-recursive-reducer.lean, sorry-free over [CommRing R]): structural-recursion Markov trace evaluator and shared-strand + split disjoint-product laws."
+      },
+      {
+        "field_hash": {
+          "md": "98c8707ad41e",
+          "ts": "eb5e6ca61b5e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:session at 2026-12-09T23:26:57.020Z (md hash d61381db2e8f) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:session",
+          "reviewed_at": "2026-12-09T23:26:57.020Z",
+          "md": "d61381db2e8f"
         }
       }
     ],
@@ -92,6 +266,59 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "severity": "major",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). Pre-existing and left: the Statement section still asserts, as one proposition, the algorithm's termination, correctness, the O(l(beta) n!) bound and the split-strand product law (strands {k+2..n}, sigma_{k+1} unused). lean.ref (now markovTrace_disjointProduct, which fixes the old self-assuming projection) proves only the shared-strand law; the gap is disclosed in the .ts authorNotes and, for the split case, in the proof section, but not in the Statement. "
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "severity": "minor",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). The Statement's displayed proposition now matches the lean.ref target. Residual (minor): the Statement still opens with 'There is a terminating algorithm that returns ... tr_M(beta)', which the Lean does not prove (markovTraceRecursiveReducer_terminates is a constant-tracer shape); this is disclosed in the Statement's own scope paragraph ('proved below in prose and are not formalised'). Previous major resolved."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. Fixed: the residual minor (the Statement opened with 'There is a terminating algorithm', which the Lean does not prove) is resolved by the scope clause in the Statement itself."
       }
     ],
     "proof-no-self-assuming-projection": [
@@ -120,6 +347,57 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). markovTrace_disjointProduct is derived: it uses the IsMarkovTrace fields strip, cyclic, stable, normalised, embed_disjoint, hecke, braid and far_comm through HeckeRel.reduce (induction on level, strong induction on length + count(top)). DisjointProductLaw is a def, not a field. scripts/lean-self-assuming-audit.py on the file: 0 candidates. The old projection QOU.BraidKnot.markovTraceRecursiveReducer is deleted and has no importers."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). lean.ref markovTrace_disjointProduct is a genuine induction via HeckeRel.reduce from the IsMarkovTrace axioms; no class field projected."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "proof-no-trivial-true": [
@@ -148,6 +426,57 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-07"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No ': True', sorry, native_decide or decide in the file."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). No : True conclusions; markovTraceRecursiveReducer_terminates is a shape lemma and is labelled as such in both its docstring and the module docstring."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "proof-no-false-premise": [
@@ -522,6 +851,58 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "severity": "major",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). Pre-existing and left: the Statement section still asserts, as one proposition, the algorithm's termination, correctness, the O(l(beta) n!) bound and the split-strand product law (strands {k+2..n}, sigma_{k+1} unused). lean.ref (now markovTrace_disjointProduct, which fixes the old self-assuming projection) proves only the shared-strand law; the gap is disclosed in the .ts authorNotes and, for the split case, in the proof section, but not in the Statement. Kind 'proposition' plus 'The algorithm is correct, terminates in O(...)' overclaims what is proved."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). O(l n!) claim removed (replaced by 'each basis expansion involves at most n! basis elements; no bound on the total number of evaluations is proved'). Split law now conditional on shift invariance, which is named as unproved. Termination/correctness disclosed as prose-only. Note: the empirical table's 'deuteron disjoint' row and the producer's H_6 check evaluate the split form numerically; that is an empirical check, consistent with the conditional statement. No new overclaim found in the rewrite."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "da-hidden-dof": [
@@ -606,6 +987,59 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da",
+          "lean": "334744511a7d",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "severity": "major",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). The .md display says beta-up is beta 'with every generator index raised by k+1, so that alpha uses sigma_1..sigma_k and beta-up uses sigma_{k+1}'. The .md indexes generators from 1 (statement, sigma_1, bullets with top generator sigma_m, 'beta avoids sigma_1'), and under that reading raising sigma_1 by k+1 gives sigma_{k+2}: sigma_{k+1} is unused, which is the split case the next paragraph says is NOT proved. The Lean (DisjointProductLaw) is 0-indexed: alpha on sigma_0..sigma_k (Supp (k+1)), beta on sigma_0..sigma_{m-1} (Supp m) shifted to sigma_{k+1}..sigma_{k+m}; in 1-indexed terms alpha uses sigma_1..sigma_{k+1}. So the displayed statement, read in the block's own convention, states the unproved case. Introduced by this PR. See proof-narrative-lean-equiv for the statement-scope gap."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da",
+          "lean": "fa33b8b7a29e",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "severity": "minor",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). Indexing checked against DisjointProductLaw: alpha Supp (k+1) = sigma_0..sigma_k (0-idx) = sigma_1..sigma_{k+1} (1-idx); beta Supp m shifted by k+1 = sigma_{k+1}..sigma_{k+m} (0-idx) = sigma_{k+2}..sigma_{k+m+1} (1-idx); shared strand k+2 (1-idx). The .md Statement and proof section now agree with the Lean exactly. Residual minor docstring drift in the sibling Lean: (1) the markovTraceRecursiveReducer_terminates docstring (about line 108) says the well-founded argument is 'delegated to the references above', while the module docstring (line 34) says termination 'is proved in the .md sibling'; (2) the DisjointProductLaw docstring (line 290) writes the shared-strand law as 'tr(alpha (x) beta)', the notation the .md now reserves for the split form. Neither changes a statement."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. Fixed: both docstring drifts recorded before are resolved. The _terminates docstring (line 111) and the FueledTracer docstring (line 88) now agree with the module doc (line 34); the product-law docstrings (lines 271, 294) use the shared-strand notation tr(alpha . beta-up) that the .md uses, and tr(alpha (x) beta) now appears only for the split form in the .md."
       }
     ],
     "da-citation-misuse": [
@@ -872,6 +1306,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Several negations, all load-bearing: \"no step below evaluates the Markov parameter\"; \"They are *not* nucleon mass inputs: these braid words are not the canonical nucleon words, so the values must not be used for mass predictions\"; \"The remainder ... need not lie in H_{n-1}\". Each prevents a real misreading and is stated directly rather than narrated.",
         "notes": "No change. The mass-input disclaimer in particular is exactly the load-bearing-disambiguation class."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -890,6 +1371,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No setup-then-reframe. The \"This is worth stating explicitly because ...\" sentence explains a past defect being corrected, which is content.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-em-dash": [
@@ -908,6 +1436,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Three em-dashes, all structural rather than prose punctuation: the section header \"## Proof - the algorithm\"; \"the closed forms the Markov axioms force - tr_M(sigma_i) = z, ...\" introducing a displayed list; and \"frame-general\" style usage in the parametric-z paragraph. None is substituting for a comma-vs-full-stop decision.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-triples": [
@@ -926,6 +1501,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "The axiom list has four bullets, the correctness argument three cases, the table three rows; counts follow content, not a reflex.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-closing-aphorism": [
@@ -944,6 +1566,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Ends on the References list.",
         "notes": "Noted, not a trap: the hand-written \"## References\" section duplicates cites: [jones1987, kassel1995, wenzl1988] from the .ts - the third instance of this in the batch."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-meta-commentary": [
@@ -962,6 +1631,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "\"This is worth stating explicitly because the statement previously fixed z to 1/(q^{1/2}+q^{-1/2}) inside a claim that never used it\" narrates an editorial history, which is borderline, but it is doing real work: it records WHY the parametric-z framing exists and prevents the convention being re-fixed. Judged content, not emphasis narration.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-thesis-restatement": [
@@ -980,6 +1696,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "Each section closes on new content; the final paragraph adds the nine-check inventory.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-performed-warmth": [
@@ -998,6 +1761,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No personal register.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-superlative": [
@@ -1016,6 +1826,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "No inflation, and the block is unusually disciplined about scope (\"These are the substantive checks ... whereas the two table entries above have no independent reference to be checked against\"). FULLY VERIFIED, so a later pass need not re-check any of it. I re-derived both table entries from scratch in sympy via the Hecke-power recurrence at q_0 = 1.1099785827513808 under z = q^3/(q^2+1): proton sigma_1^7 sigma_2^4 -> 1.88431946725 (printed 1.884319...) and neutron sigma_1^6 sigma_2^4 sigma_1^{-1} -> 1.46403413634 (printed 1.464034...), using sigma^{-1} = sigma - h for the neutron. Both match, and both are the convention-D values - under convention C the same words give 1.63315 and 1.24825, so this block's numbers genuinely track the convention it declares. The cited witness is real and non-vacuous: computations/markov/markov-trace-recursive.witness.json carries 9 assertions, all passed, with closed_form::sigma_1 = 0.6126880371464652 = z_D exactly; \"All nine agree\" is the right count.",
         "notes": "No change. IMPORTANT CROSS-BLOCK FINDING this block establishes: its 1.884319 for sigma_1^7 sigma_2^4 contradicts the 1.63315 printed for the SAME word in the sibling markov-trace-axiomatic-closed-form.md, which also declares convention D. This block is the one that is right for D; the sibling is carrying convention-C numbers under a D label. The .ts of THIS block already diagnoses that exact mechanism in a comment (\"A block citing a witness that disowns itself is how the convention-C values reached this proposition's table\"), so the fix has been applied here and not to the sibling."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ],
     "trap-nonspeakable": [
@@ -1034,6 +1891,53 @@
         "reviewed_sha": "57fb41eac0d2ac3ef7e22b4159a297c2999d10f7",
         "evidence": "The prose around the algorithm is plain; the pseudocode block is code, not prose.",
         "notes": "No change."
+      },
+      {
+        "field_hash": {
+          "md": "850ef6bb526c",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:00:00.000Z",
+        "reviewed_sha": "3393c8cfa85c439c108c6f980aa0d118c8533e2a",
+        "evidence": "Read at head 3393c8cfa8 (PR #8958): the rewritten 'Disjoint-product property' section, the edited 'Which axioms' paragraph, the two new .ts status notes, and the sibling Lean (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct and HeckeRel.reduce = propext, Classical.choice, Quot.sound). No instance in the new or edited text; the list 'quadratic, braid and far-commutation relations' names the three relations and is not a rhetorical triple; no new em-dashes."
+      },
+      {
+        "field_hash": {
+          "md": "336fb841ee5b",
+          "ts": "f227814e81da"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T22:30:00.000Z",
+        "reviewed_sha": "637e12bb469612ab56278a882c213c62fcd850d5",
+        "evidence": "Read at head 637e12bb46 (PR #8958): the narrowed Statement, the fixed 'Disjoint-product property' section and new split-form paragraph, the termination-paragraph edit, and the sibling Lean module docstring + DisjointProductLaw + markovTrace_disjointProduct (lean-direct -DautoImplicit=false -s 65536 exit 0; #print axioms on markovTrace_disjointProduct, HeckeRel.reduce, markovTrace_disjointProduct_ascendingRun = propext, Classical.choice, Quot.sound). New and edited prose (Statement, scope paragraph, termination sentence, split-form paragraph) checked; no instance introduced. Em-dashes at lines 26/96/130/133 are pre-existing and were passed last round."
+      },
+      {
+        "field_hash": {
+          "md": "7c3a20c0f017",
+          "ts": "f227814e81da",
+          "lean": "08c9b65d98ec",
+          "lean_statement": "791f3dc8eac8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T21:15:00.000Z",
+        "reviewed_sha": "c4b1ef208a8186da71efdd20590d5d28f6e54ed8",
+        "evidence": "Re-read at c4b1ef2. c4b1ef2 changes the Statement to 'There is a terminating algorithm (proved in prose below; not formalised in Lean) ...'; in the sibling Lean, the FueledTracer and _terminates docstrings now point to the .md proof instead of 'delegated to references', and the ascending-run and general product-law docstrings write tr(alpha . beta-up) instead of tr(alpha (x) beta). No statement changed. lean-direct -DautoImplicit=false -s 65536: exit 0, 0 errors; #print axioms on markovTrace_disjointProduct, markovTrace_disjointProduct_ascendingRun, lengthPow_isMarkovTrace, not_isMarkovTrace_two_pow_length, disjointProduct_independent_of_strip_cyclic_embed, markovTrace_strip_ascendingRun, markovTrace_sq_gen: propext, Classical.choice, Quot.sound; markovTraceRecursiveReducer_terminates: no axioms. No instance of this criterion."
       }
     ]
   }

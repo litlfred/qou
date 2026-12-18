@@ -52,8 +52,9 @@ import _path_bridge as _bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 from qou_substrate.constants import q_at  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
+from fivetwo_saddle_values import volume as _vol_5_2  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # --- the algebraic face: bar-odd(J_{5₂})(q) --------------------------------
 # J_{5₂}(q) = q⁻¹ − q⁻² + 2q⁻³ − q⁻⁴ + q⁻⁵ − q⁻⁶ ; bar-odd = ½(J(q) − J(q⁻¹)).
@@ -117,7 +118,7 @@ def main() -> int:
     ratio = im_L / bj
     print(f"\n[cmp]  Im 𝔏_odd / bar-odd(J) = {mp.nstr(ratio, 12)}")
     q3 = 1 + q0 + q0 ** 2                       # [3]_q
-    vol52 = mp.mpf("2.82812208833")             # Vol(5₂)
+    vol52 = _vol_5_2()                          # Vol(5₂) exact via CRootOf
     q3fac = q3 * (1 + q0)                        # [3]_q! = [3][2][1]
     candidates = {
         "1": mp.mpf(1), "2pi": 2 * mp.pi, "pi^2": mp.pi ** 2,

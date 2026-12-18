@@ -1,30 +1,48 @@
 {
   "engine": "python+sympy (exact in q)",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-30T08:08:23.372852+00:00",
-  "commitSha": "564041f3261f6798c3d2484c2758a32d98bd6cc5",
-  "assertions": [],
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:02:45.516924+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "assertions": [
+    {
+      "name": "bar_z_D_equals_q_minus4_z_D_and_z_D_minus_h",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Exact identity bar(z_D) = q^-4 z_D = z_D - h = 1/(q^3 + q) in Q(q)"
+    },
+    {
+      "name": "bar_homogeneity_forces_c_eq_1_in_C_and_c_eq_q2_in_D",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "Bar-weight matching on alpha = (z - c) h / 2 across conventions C and D (bean qou-cds1)"
+    }
+  ],
   "allPassed": true,
   "durationMs": 0,
   "computation": "qbeta-d-frame-ladder-bar-weight-prune",
   "scriptFile": "qbeta_d_frame_ladder_bar_weight_prune.py",
-  "scriptHash": "e0da94159989",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "095dcf4c9af3",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "110b330d42788fa0"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -78,10 +96,10 @@
     "q^3": "q**(-6)"
   },
   "numeric_at_q0": {
-    "z_D": "0.61268803714646440639",
-    "z_D_minus_1": "-0.38731196285353559361",
-    "z_D_minus_q2": "-0.61936441702029773206",
-    "alpha_D_pruned": "-0.064742255042824745248"
+    "z_D": "0.61268803714646525160",
+    "z_D_minus_1": "-0.38731196285353474840",
+    "z_D_minus_q2": "-0.61936441702029867967",
+    "alpha_D_pruned": "-0.064742255042825297391"
   },
   "does_not_establish": "that c = q^2 IS the D offset. Only that bar-homogeneity FORCES weight -4. What replaces tr_M(1) = 1 in the D normalisation is open; a q^2 reached by search would be a fit, this is reached by grading.",
   "context": {
@@ -93,5 +111,5 @@
     "scope": "conditional structural constraint; exact identity in q"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.10997858275138"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

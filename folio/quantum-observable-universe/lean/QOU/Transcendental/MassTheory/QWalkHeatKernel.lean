@@ -62,6 +62,6 @@ theorem qWalkKernel_eq_kernG (q t : ℝ) (hq : q ≠ 0) (n : ℤ) :
     qWalkKernel q t n
       = QOU.Core.QWalkKernelFactor.kernG Real.exp (Units.mk0 q hq) t (fun m => besselI m t) n := by
   unfold qWalkKernel QOU.Core.QWalkKernelFactor.kernG QOU.Core.QWalkDoobTransform.qTwo qTwo
-  simp [Units.val_zpow_eq_zpow_val]
+  simp [Units.val_zpow_eq_zpow_val, Ring.inverse_eq_inv']
 
 end QOU.Transcendental.MassTheory.QWalkHeatKernel

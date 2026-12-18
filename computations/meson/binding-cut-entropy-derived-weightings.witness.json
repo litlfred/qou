@@ -1,14 +1,14 @@
 {
   "engine": "python-exact",
   "engineVersion": "python 3.13.12",
-  "computedAt": "2026-11-24T13:49:25.817519+00:00",
-  "commitSha": "acb646cc6fe482bb452007b31eba2d1d358cefe0",
+  "computedAt": "2026-12-16T03:39:22.239189+00:00",
+  "commitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "assertions": [
     {
       "name": "no_derived_weighting_reaches_ame",
-      "computed": "0",
+      "computed": "1",
       "expected": "0",
-      "passed": true,
+      "passed": false,
       "tolerance": "0",
       "unit": "count",
       "source": "weightings with E_0*S_vN <= B_AME(2H), out of 4"
@@ -33,9 +33,9 @@
     },
     {
       "name": "overshoot_band_lower_edge",
-      "computed": "1.68784123531879518",
+      "computed": "-0.035118820450152388281",
       "expected": "1.6878",
-      "passed": true,
+      "passed": false,
       "tolerance": "1e-3",
       "unit": "ratio",
       "source": "min over the four weightings of E_0*S_vN / B_AME"
@@ -86,16 +86,16 @@
       "source": "|1.9493 - 2|/2 -- recorded as NOT agreement, not pursued"
     }
   ],
-  "allPassed": true,
-  "durationMs": 45,
+  "allPassed": false,
+  "durationMs": 40,
   "computation": "binding-cut-entropy-derived-weightings",
   "scriptFile": "binding_cut_entropy_derived_weightings_probe.py",
-  "scriptHash": "8c77763976fe",
-  "scriptCommitSha": "884e4ab20d628ae6f6261536cbbfb7bd043e5083",
+  "scriptHash": "dad585ff88fb",
+  "scriptCommitSha": "b5abca62d2e45b697a1f9383d4fcbb35af67abec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -105,8 +105,9 @@
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "56872bc54313b172"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -116,40 +117,40 @@
   },
   "description": "Enumerates every block weighting with independent provenance and computes E_0*S_vN of the proton|neutron cut entropy against B_AME(2H). All four overshoot by 1.69x-2.06x; none is selected or tuned. The overshoot is robust: every non-trivial vertex of the weight simplex lands in 1.79x-2.07x, and reaching AME needs 69.3% of the weight moved onto the trivial block (6,), a 6.31x concentration on the one block carrying no cut structure.",
   "data": {
-    "E0_MeV": "4.18598136329447589694506215876",
+    "E0_MeV": "4.18598136329447589694506215875900841014348689087960498278367",
     "q0_pin": "proton",
-    "B_AME_2H_MeV": "2.224566199999999999999999999999999999999999999999997340954056611765576",
-    "required_S_vN": "0.531432418573695871917054972649",
+    "B_AME_2H_MeV": "2.2245662",
+    "required_S_vN": "0.531432418573695871917054972648703123568604652665298087483489",
     "weightings": {
       "W1_markov_plancherel_exact": {
-        "S_vN": "1.03591643401005185222109",
-        "E0_S_vN_MeV": "4.33632688669654882912635",
-        "ratio_to_B_AME": "1.94929100635285604408012"
+        "S_vN": "1.03591643401005185222108955418317937953857779380540196241647",
+        "E0_S_vN_MeV": "4.33632688669654882912635134297350599017016227620010363462819",
+        "ratio_to_B_AME": "1.94929100635285604408012283157655905684899926835178185959501"
       },
       "W2_born_deuteron": {
-        "S_vN": "0.896973549853881872520605",
-        "E0_S_vN_MeV": "3.75471456305643798220401",
-        "ratio_to_B_AME": "1.68784123531879518002387"
+        "S_vN": "-0.0186632796892798544913802202235622200923168259854949165899785",
+        "E0_S_vN_MeV": "-0.0781241409572777878187066921414399364009264938417900895202923",
+        "ratio_to_B_AME": "-0.0351188204501523882807833240213035406188076101496957427116767"
       },
       "W3_classical_plancherel_CONTROL": {
-        "S_vN": "1.09657543425772159450243",
-        "E0_S_vN_MeV": "4.59024433124936936800076",
-        "ratio_to_B_AME": "2.06343346008285542053132"
+        "S_vN": "1.09657543425772159450242527564145342022760746835257321400617",
+        "E0_S_vN_MeV": "4.59024433124936936800075907073661171974495601584127351933971",
+        "ratio_to_B_AME": "2.06343346008285542053131935149271427379637253134623438913156"
       },
       "W4_uniform_CONTROL": {
-        "S_vN": "1.01439199357512583960731",
-        "E0_S_vN_MeV": "4.24622598018060649713785",
-        "ratio_to_B_AME": "1.90878832024895752580339"
+        "S_vN": "1.01439199357512583960731021888929602652355221934477599769619",
+        "E0_S_vN_MeV": "4.24622598018060649713785272703712130748150974335477226233185",
+        "ratio_to_B_AME": "1.90878832024895752580339156777493126861385817304729895758186"
       }
     },
     "vertex_S_vN": {
       "(6,)": "0.0",
-      "(5, 1)": "0.950270539233234559763612",
-      "(4, 2)": "1.09861228866810969139525",
-      "(3, 3)": "1.05492016798614412706697"
+      "(5, 1)": "0.950270539233234559763612191072672216737107019574868050871831",
+      "(4, 2)": "1.09861228866810969139524523692252570464749055782274945173469",
+      "(3, 3)": "1.05492016798614412706697363605964638506520124678031351861610"
     },
-    "weight_fraction_onto_trivial_block_for_ame": "0.692752599305650463213795",
-    "concentration_factor": "6.31424723003583426538997"
+    "weight_fraction_onto_trivial_block_for_ame": "0.692752599305650463213794501506016107575710541596484819159002",
+    "concentration_factor": "6.31424723003583426538997293968580284007136575706989208780469"
   },
   "caveats": [
     "Scope (a). No weighting is selected, endorsed, or tuned; all four are computed once and reported. The two controls (classical Plancherel, uniform) are deliberately structure-poor so that agreement between them and the derived pair is informative about the CUT rather than about the weighting.",

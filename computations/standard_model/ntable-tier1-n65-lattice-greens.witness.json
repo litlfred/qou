@@ -1,0 +1,182 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T03:38:29.729707+00:00",
+  "commitSha": "783cbb4f64d5fc057e27deb0b04c9bdc1239ddd8",
+  "assertions": [
+    {
+      "name": "n65_symbolic_characteristic_factorization_wronskian_and_dispersion_jets",
+      "computed": 1,
+      "expected": 1,
+      "passed": true,
+      "tolerance": 0,
+      "source": "LatticeGreensPoleAndCorrelationLengthN65.lattice_helmholtz_cleared_characteristic_factorization"
+    },
+    {
+      "name": "n65_five_patch_exact_lattice_greens_kronecker_delta_equation",
+      "computed": "2.10236528802896531128842362741091194717746516807726294549265e-95",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "LatticeGreensPoleAndCorrelationLengthN65.lattice_greens_function_homogeneous_and_wronskian_origin"
+    },
+    {
+      "name": "n65_exact_step_ratio_xi_over_a_eq_inv_ln_q_and_bernoulli_uniqueness",
+      "computed": "9.58807317440962217401517959958256961518596779785048743185849e-94",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "LatticeGreensPoleAndCorrelationLengthN65.decaying_greens_mode_step_ratio_and_uniqueness"
+    },
+    {
+      "name": "n65_row34_pressure_eq_four_sinh_sq_half_lambda_dispersion_reconciliation",
+      "computed": "1.46302386084131197723620294183083642809844479337318228635536e-98",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.00000000000000000000000000000000000000000000000000000000000e-85",
+      "source": "LatticeGreensPoleAndCorrelationLengthN65.half_step_sinh_square_and_dispersion_jet_reconciliation"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "ntable-tier1-n65-lattice-greens",
+  "scriptFile": "ntable_tier1_n65_lattice_greens_probe.py",
+  "scriptHash": "0f081e145f0b",
+  "scriptCommitSha": "783cbb4f64d5fc057e27deb0b04c9bdc1239ddd8",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_tier1_n65_lattice_greens_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_tier1_n65_lattice_greens_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification of N-Table Tier 1A retiring N65 (LatticeGreensPoleAndCorrelationLengthN65.lean) across 5 locally varying spacetime patches q(x) > 1 including our local ambient patch benchmark q_0 (xi/a = 1/ln q_0 = 9.5839859734...): (1) exact cleared and monic lattice Helmholtz characteristic factorizations q*(z^2 - 2z + 1) - (q - 1)^2*z = (z - q)*(q*z - 1) and (z - q)*(z - q^{-1}) = z^2 - (2 + |Q_Row34|)*z + 1; (2) exact discrete lattice Green's function (-Delta_lat + |Q_Row34|) G_n = (q - q^{-1}) G_0 delta_{n,0} for G_n = G_0 q^{-|n|} with zero truncation error and exact per-step decay G_n / G_{n+1} = q = exp(a/xi); (3) Bernoulli growing-mode exclusion and divided-power dispersion jet reconciliation |Q_Row34| = 4 sinh^2(lambda/2) = lambda^2 (1 + lambda^2/12 + lambda^4/360 + ...).",
+  "auditOnly": "docs/audits/2026-12-17-ntable-tier1-n65-lattice-greens-derivation.md",
+  "data": {
+    "substrate_field_and_calibration_scope": {
+      "q0Anchor": "proton",
+      "calibration_triple": "(Cal_e, Cal_q, Cal_pi)",
+      "fitted_parameters": 0,
+      "selected": "none",
+      "q_field_semantics": "q(x) > 1 is a locally varying substrate deformation field across spacetime patches (increasing in gravitational cusps and approaching 1+ toward horizon boundaries); q_0 is solely our local ambient solar/galactic patch benchmark."
+    },
+    "symbolic_ring_certificates": {
+      "cleared_characteristic_factorization_verified": true,
+      "monic_unit_inverse_pole_factorization_verified": true,
+      "exact_pole_roots_q_and_qi_verified": true,
+      "homogeneous_greens_recurrence_n_ne_0_verified": true,
+      "origin_wronskian_jump_q_minus_qi_verified": true,
+      "exact_step_ratio_gn_eq_q_gn1_verified": true,
+      "half_step_sinh_sq_and_deg4_deg6_dispersion_jets_verified": true
+    },
+    "five_patch_greens_and_correlation_length_evaluation": {
+      "fitted_parameters": 0,
+      "selected": "none",
+      "n65_retirement_status": "Derived exact ring-first theorem of N64 + Row-34 quantum pressure (owner tap 2026-12-17 retiring N65, 19 -> 18 active Named Choices)",
+      "local_ambient_patch_q0_summary": {
+        "q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+        "a_over_xi_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+        "xi_over_a_inv_ln_q0_85dps": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+        "row34_quantum_pressure_abs_Q_q0_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+        "leading_continuum_dispersion_shift_lam0_sq_over_12_85dps": "0.0009072488263996826700228146800348744975572352113456050962425320797381884419484378722644",
+        "n47_strand_pair_spacing_a_fm_85dps": "0.7069084655395118760178803261448259323745985934277191623390442413338469748317627472557",
+        "physical_correlation_length_xi_q0_fm_85dps": "6.775000818230571138832300822556175048094796434962148552207641736581119336562706162660",
+        "pdg2024_cal_pi_mass_mev": "139.57039"
+      },
+      "max_residuals_across_five_patches": {
+        "max_greens_kronecker_delta_residual_n_minus12_to_12_85dps": "2.102365288028965311288423627410911947177465168077262945492653870999178365181417967598e-95",
+        "max_per_step_decay_ratio_and_xi_inversion_residual_85dps": "9.588073174409622174015179599582569615185967797850487431858494369506064950628351282149e-94",
+        "max_four_sinh_sq_vs_row34_pressure_residual_85dps": "1.463023860841311977236202941830836428098444793373182286355361079331369773960624890465e-98"
+      },
+      "varying_patches_profile": [
+        {
+          "patch_label": "near_horizon_21_20",
+          "q_85dps": "1.050000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_xi_ln_q_85dps": "0.04879016416943200306537440422316465860797366441558241004007657311410792432363103881941",
+          "xi_over_a_inv_ln_q_85dps": "20.49593431428787151512474759855455191087489179515001853129105142723761465803109778274",
+          "row34_quantum_pressure_abs_Q_85dps": "0.002380952380952380952380952380952380952380952380952380952380952380952380952380952380952",
+          "exact_transfer_pole_z_eq_q_inv_85dps": "0.9523809523809523809523809523809523809523809523809523809523809523809523809523809523810",
+          "unit_source_origin_amplitude_G0_85dps": "10.24390243902439024390243902439024390243902439024390243902439024390243902439024390244",
+          "dispersion_ratio_abs_Q_over_lam_sq_85dps": "1.000198389084769147442428187144825934303291695979307559479794123316291905758149014119",
+          "leading_lattice_artefact_lam_sq_over_12_85dps": "0.0001983733433066772051269536224705028411810667108407107083022525173540376406547715727295",
+          "deg4_dispersion_jet_remainder_gap_85dps": "0.0000000000006691363697756735575685773234209428493555346546571020775898057383019213474181391751148",
+          "physical_xi_fm_under_n47_pion_spacing_85dps": "14.48874947591186679351475676376094585849386224704931822534448687689062978396996274481"
+        },
+        {
+          "patch_label": "sub_local_27_25",
+          "q_85dps": "1.080000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_xi_ln_q_85dps": "0.07696104113612832498421704431520183489126896493121291137878721796412490424051137136058",
+          "xi_over_a_inv_ln_q_85dps": "12.99358721292770373477420290685960904519866840571058363038212127189978920091913468679",
+          "row34_quantum_pressure_abs_Q_85dps": "0.005925925925925925925925925925925925925925925925925925925925925925925925925925925925926",
+          "exact_transfer_pole_z_eq_q_inv_85dps": "0.9259259259259259259259259259259259259259259259259259259259259259259259259259259259259",
+          "unit_source_origin_amplitude_G0_85dps": "6.490384615384615384615384615384615384615384615384615384615384615384615384615384615385",
+          "dispersion_ratio_abs_Q_over_lam_sq_85dps": "1.000493680947901224973238989129733279702280964638523033170742035810847403495857551593",
+          "leading_lattice_artefact_lam_sq_over_12_85dps": "0.0004935834877297363516061854553242284195909883363079652885649831596862020201830303764425",
+          "deg4_dispersion_jet_remainder_gap_85dps": "0.00000000001030774484131457751709766298785653028180807799416214700537836464510699288062693993974",
+          "physical_xi_fm_under_n47_pion_spacing_85dps": "9.185276798544545816572565369965287987538084167243035952438167306671669643364393599010"
+        },
+        {
+          "patch_label": "local_ambient_benchmark_q0",
+          "q_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "a_over_xi_ln_q_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+          "xi_over_a_inv_ln_q_85dps": "9.583985973431364818325232867608594331248481828498427398390365935091715194783851525278",
+          "row34_quantum_pressure_abs_Q_85dps": "0.01089686670712229975249197809186281588924074848413291676393242590462202823071613990755",
+          "exact_transfer_pole_z_eq_q_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+          "unit_source_origin_amplitude_G0_85dps": "4.783308958041432310259504672880825517912322201994866636764595997115611526104231800451",
+          "dispersion_ratio_abs_Q_over_lam_sq_85dps": "1.000907578130588361985964097931196996305046084351846033783400344431827302025829416617",
+          "leading_lattice_artefact_lam_sq_over_12_85dps": "0.0009072488263996826700228146800348744975572352113456050962425320797381884419484378722644",
+          "deg4_dispersion_jet_remainder_gap_85dps": "0.00000000006401547787532429875745809341660149079162010045259667889833186306452693581198894519001",
+          "physical_xi_fm_under_n47_pion_spacing_85dps": "6.775000818230571138832300822556175048094796434962148552207641736581119336562706162660"
+        },
+        {
+          "patch_label": "moderate_cusp_8_7",
+          "q_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "a_over_xi_ln_q_85dps": "0.1335313926245226231463436209313499745894156734989045739026498785426010031570148790299",
+          "xi_over_a_inv_ln_q_85dps": "7.488875689418617833530876847853417324443255191504567765969703727461352274452633634773",
+          "row34_quantum_pressure_abs_Q_85dps": "0.01785714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "exact_transfer_pole_z_eq_q_inv_85dps": "0.8750000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "unit_source_origin_amplitude_G0_85dps": "3.733333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "dispersion_ratio_abs_Q_over_lam_sq_85dps": "1.001486769492235331324959039357766117745489379981360017785606065507934268658288615758",
+          "leading_lattice_artefact_lam_sq_over_12_85dps": "0.001485886068020367899872822804013077510026986684023464980210778969870843965297196654985",
+          "deg4_dispersion_jet_remainder_gap_85dps": "0.0000000002812521086133336920307114495626387523574974983961887210939298569132900906566701306798",
+          "physical_xi_fm_under_n47_pion_spacing_85dps": "5.293949622223069247585873079100259899427414235360712761272916003975334471601965109929"
+        },
+        {
+          "patch_label": "deep_cusp_6_5",
+          "q_85dps": "1.200000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "a_over_xi_ln_q_85dps": "0.1823215567939546262117180251545146331973893379144869839427264516567089274806459178493",
+          "xi_over_a_inv_ln_q_85dps": "5.484814947747077138377568689306895030148742356810100844691737057022200846611151488163",
+          "row34_quantum_pressure_abs_Q_85dps": "0.03333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "exact_transfer_pole_z_eq_q_inv_85dps": "0.8333333333333333333333333333333333333333333333333333333333333333333333333333333333333",
+          "unit_source_origin_amplitude_G0_85dps": "2.727272727272727272727272727272727272727272727272727272727272727272727272727272727273",
+          "dispersion_ratio_abs_Q_over_lam_sq_85dps": "1.002773167034325750660955880131524359293128207483097188167239891514493511006147140483",
+          "leading_lattice_artefact_lam_sq_over_12_85dps": "0.002770095839314268526583465003485448641790133020967223883426187763650003932797319177410",
+          "deg4_dispersion_jet_remainder_gap_85dps": "0.000000001822627887645653721608322304545094507084926053858982855865713720738955459814914323179",
+          "physical_xi_fm_under_n47_pion_spacing_85dps": "3.877262118480064310197017513142526903056344009314743654022999050396117855428483420224"
+        }
+      ]
+    }
+  },
+  "q0Anchor": "proton",
+  "work_dps": 95,
+  "out_dps": 85,
+  "local_ambient_patch_q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "calibration_triple_scope": "(Cal_e, Cal_q, Cal_pi)",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

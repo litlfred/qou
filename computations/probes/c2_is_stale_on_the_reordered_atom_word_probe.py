@@ -172,7 +172,7 @@ def coeffs(Z, N, c0, c1, etas, dps):
         eta = mp.mpf(e)
         q = mp.exp(eta)
         hb = (q - 1) / q
-        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=dps, q=q)
+        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=dps, q=q, max_rows=2)
         d = abs(tf) - abs(ta)
         out.append(((d - fr(c0)) / hb, (d - fr(c0) - fr(c1) * hb) / hb ** 2))
     return out

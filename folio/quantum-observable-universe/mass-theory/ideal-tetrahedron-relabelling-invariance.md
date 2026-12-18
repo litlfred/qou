@@ -1,4 +1,4 @@
-## Relabelling an ideal tetrahedron
+**Relabelling an ideal tetrahedron**
 
 A shape parameter records a tetrahedron *together with a choice of which pair of opposite edges is called first*. The map
 
@@ -24,11 +24,11 @@ $$
 
 which say that the second edge parameter of the relabelled tetrahedron is the third of the original, and the third is the first.
 
-## Where this is load-bearing
+**Where this is load-bearing**
 
 It is what makes the $5_2$ volume expression a theorem rather than a coincidence. SnapPy's triangulation of $5_2$ has shapes $(y_1,\; 1/(1-y_1),\; y_1)$ — the middle tetrahedron carries the **second edge parameter** of $y_1$, not $y_1$ itself. An earlier model in this corpus took all three to be $y_1$ and obtained the right total for a reason it did not state. With relabelling invariance the total $3\,D(y_1)$ follows from the actual shapes, and the earlier agreement is explained rather than relied upon.
 
-## The law of sines
+**The law of sines**
 
 The same structure supplies the metric relation
 
