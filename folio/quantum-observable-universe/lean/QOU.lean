@@ -2627,6 +2627,7 @@ import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
 import QOU.StandardModel.BraidChiralityBlindToHyperchargeSign
 import QOU.StandardModel.BraidingNaturalitySimplicityN68AndEulerPositivityN20
 import QOU.StandardModel.CkmCyclicSelectionRuleTexture
+import QOU.StandardModel.CkmLinkingChargeLadder
 import QOU.StandardModel.N68ChiralityTranscribedSimplicity
 import QOU.StandardModel.BringA4SeesawPMNS
 import QOU.StandardModel.BringConjugationOnGm

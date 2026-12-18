@@ -1,0 +1,79 @@
+# S5: the CKM coupling line is the ladder rung that fails the S₅ test (2026-12-18)
+
+Thread "Derive CKM and PMNS mixing" (stability epic sibling S5, epic bean `qou-m9km`, parent
+`qou-5vkl`). Attack on `qou-juqp` (`conj:ckm-three-plus-one-lines`). Stacked on PR #15461
+(S2's CKM branch) and the even-ladder S₅ test of PR #11313 (on main). Lean:
+`folio/quantum-observable-universe/lean/QOU/StandardModel/CkmLinkingChargeLadder.lean`
+(no proof holes; axioms `propext, Classical.choice, Quot.sound`; ring-first, `ZMod 5` and any
+`CommRing`). No probe ran against data; nothing is scored; no measured value appears.
+
+## 1. Question
+
+PR #15461 names `ThreePlusOneLinesPremise`: three of the four non-trivial `C₅` lines of
+`H^{1,0}(Bring)` are generations, the fourth is the coupling line. Its dossier (R6, R10) proves
+no symmetry of Bring's curve marks the fourth line, and it labels "generation 2" as the middle
+of the selection path by convention. Dossier decision 5: "whether any corpus datum marks one of
+the four `C₅`-fixed face centres". Decision 1: `C₅` grading vs the `S₄` grading used by PMNS.
+
+## 2. Literature first
+
+- Branco, Lavoura, Mota, *Nearest-neighbor interactions and the physical content of Fritzsch
+  mass matrices*, Phys. Rev. D 39 (1989) 3443–3446, doi:10.1103/PhysRevD.39.3443. For fewer
+  than five generations a weak basis always exists in which both quark mass matrices are NNI.
+  **Consequence:** an NNI texture by itself is a basis choice. The physical content of the CKM
+  conjecture is in what fixes the basis (the `C₅` lines) together with the phase and positivity
+  premises, not in the zero alone. Not yet cited by #15461; recommended there.
+- Branco, Emmanuel-Costa, Simões, PLB (2010), doi:10.1016/j.physletb.2010.05.009,
+  arXiv:1001.5065: NNI from an abelian `ℤ₄` in a 2HDM (already in #15461).
+- Emmanuel-Costa, Simões, *Nearest-Neighbour-Interactions from a minimal discrete flavour
+  symmetry within SU(5) Grand Unification*, Phys. Rev. D 85, 016003 (2012) (from DOI),
+  arXiv:1102.3729: `ℤ₄` in SU(5) with two Higgs quintets.
+- Froggatt, Nielsen, Nucl. Phys. B147 (1979) 277: generation charges under an abelian
+  flavour group (the generic pattern behind an additive charge; not fetched this round).
+- No paper found that ties a flavour charge to the linking number of a torus-link carrier.
+
+## 3. Results
+
+**Standard (true of any `C₅`).**
+- `ladder_rung_five_trivial`, `ladder_rungs_distinct_nonzero`, `ladder_rungs_hit_every_line`,
+  `ladder_rung_has_line_iff`: for `u ≠ 0`, `k ↦ u·k` sends the five genus-admitted rungs
+  `T(2,2k)`, `k = 1..5`, bijectively onto `Ĉ₅`; rungs 1–4 onto the four lines of `H^{1,0}`,
+  rung 5 onto the trivial character, which has no line (`Bring/C₅ ≅ ℙ¹`).
+- `three_plus_one_middle_is_ladder`: every 3+1 configuration with the middle labelled
+  generation 2 is `(u, 2u, 3u)` with `u = −d`, up to reversing the ends.
+- `s4_singlet_is_sum_of_c5_lines`: the `S₄`-singlet `5e₀ − (1,…,1)` is the sum of the four
+  `C₅` eigenvectors, each with coefficient 1 (DFT on `ℤ/5`): the two gradings are mutually
+  unbiased. `s4_c5_joint_stabiliser_marks_no_line`: `C₄ = S₄ ∩ N(C₅)` permutes the lines
+  simply transitively. So the `S₄` grading cannot mark the coupling line (answers decision 1
+  in the strongest form).
+
+**Conditional on `LinkingChargeBridge` (new, zero instances) and `EquivariantGenerationBridge`
+(existing, zero instances).** `LinkingChargeBridge`: the `C₅` charge of `T(2,2k)` is additive
+in the linking number `k`, and the electron's charge is non-trivial.
+- `coupling_rung_unique`: among `1 ≤ k ≤ 5`, the rung that has a line and no generation is
+  exactly `k = 4` (`T(2,8)`: no element of order 8 in `S₅`).
+- `linking_charge_gives_three_plus_one`: `ThreePlusOneLinesPremise` holds with coupling line
+  `charge 4` (an instance of S2's premise from the ladder).
+- `linking_charge_middle_is_generation_two`, `linking_charge_one_three_not_adjacent`,
+  `linking_charge_gives_texture`: the middle of the path is generation 2 and the zero is the
+  1–3 entry, derived rather than labelled.
+
+## 4. Gap map (CKM/PMNS, S5 scope)
+
+| Item | Status |
+|---|---|
+| `qou-gen3`, `qou-y0mq`, `qou-x4qm` | completed on main (#15205, Dec 16) |
+| Coupling line = rung `T(2,8)` | conditional: `LinkingChargeBridge` + `EquivariantGenerationBridge` |
+| Generation 2 in the middle; 1–3 zero | conditional (same) |
+| `ThreePlusOneLinesPremise` | reduced to the two bridges above (not retired) |
+| `S₄` grading marks a `C₅` line | false (proved no-go) |
+| NNI zero has physical content alone | false (Branco–Lavoura–Mota 1989: weak-basis choice) |
+| Why charge is additive in linking number | open: needs a map from `T(2,2k)` to `C₅` characters of `H^{1,0}(Bring)` |
+| Phase `i·a_u`, magnitudes, `J ≠ 0` | S2's (#15461), not touched |
+| PMNS (TM₂, Majorana scale) | S2's (#15465), not touched |
+
+## 5. Decisions only Carl can make
+
+1. Whether to open this as a math PR (stacked on #15461).
+2. Whether `LinkingChargeBridge` should be named as a conjecture block that replaces
+   `conj:ckm-three-plus-one-lines` as the premise (content change; needs a card).
