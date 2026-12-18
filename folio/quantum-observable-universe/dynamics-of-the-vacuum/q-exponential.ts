@@ -8,5 +8,5 @@ export default definition({
   lean: { ref: "qou:QOU.QExponential",
     validation: "not_checked",
   },
-  uses: ["def:categorical-laplace", "def:habiro-ring"],
+  uses: ["def:aether-parameter"],
 });

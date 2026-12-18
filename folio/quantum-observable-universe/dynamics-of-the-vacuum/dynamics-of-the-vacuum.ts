@@ -85,6 +85,24 @@ export default chapter({
     }),
 
     section({
+      title: "The $q$-exponential and the $q$-logarithm",
+      label: "sec:vacuum-q-exp-log",
+      blocks: [
+        "vacuum-q-exp-log-intro",
+        "q-exponential",
+        "q-exponential-exists",
+        "q-exponential-exists-proof",
+        "q-exponential-unique",
+        "q-exponential-unique-proof",
+        "q-logarithm",
+        "q-logarithm-exists",
+        "q-logarithm-exists-proof",
+        "q-logarithm-unique",
+        "q-logarithm-unique-proof",
+      ],
+    }),
+
+    section({
       title: "The Dirac operator",
       label: "sec:vacuum-dirac",
       blocks: [

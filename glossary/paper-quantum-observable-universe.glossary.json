@@ -3905,10 +3905,10 @@
     {
       "id": "q-exponential",
       "prefLabel": "$q$-exponential",
-      "definition": "A grouplike of the $q$-shuffle Hopf algebra $\\mathcal{H}_q$ is an element $g \\in \\mathcal{H}_q$ satisfying $\\Delta_q(g) = g \\otimes g$ and $\\epsilon(g) = 1$. The **$q$-exponential** is the unique grouplike $\\exp_q \\in G(\\mathcal{H}_q)$ satisfying the categorical flow equation",
+      "definition": "Over an [aether algebra](#def:aether-parameter) $R$, let $\\mathcal{H}_q$ be the $q$-shuffle Hopf algebra on $R[[x]]$, with $q$-shuffle coproduct $\\Delta_q$, counit $\\epsilon$ and Jackson derivative $D_q$, as in the [existence statement](#prop:q-exponential-exists). A grouplike of $\\mathcal{H}_q$ is an element $g \\in \\mathcal{H}_q$ satisfying $\\Delta_q(g) = g \\otimes g$ and $\\epsilon(g) = 1$. The **$q$-exponential** is the unique grouplike $\\exp_q \\in G(\\mathcal{H}_q)$ satisfying the categorical flow equation",
       "notation": "q-exponential",
-      "scopeNote": "Defined at def:q-exponential (definition) in \"Quantum Observable Universes\", section \"Linear $q$-transforms: heat, Laplace, Fourier\"; Lean: qou:QOU.QExponential.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-exponential.md#def:q-exponential",
+      "scopeNote": "Defined at def:q-exponential (definition) in \"Dynamics of the Vacuum\", section \"The $q$-exponential and the $q$-logarithm\"; Lean: qou:QOU.QExponential.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-exponential.md#def:q-exponential",
       "status": "authored"
     },
     {
@@ -3952,8 +3952,8 @@
       "prefLabel": "$q$-logarithm",
       "definition": "A primitive of $\\mathcal{H}_q$ satisfies $\\Delta_q(p) = p \\otimes 1 + 1 \\otimes p$ and $\\epsilon(p) = 0$, so it has no component in degree $0$. Let every Jackson integer $[n]_q$, $n \\geq 1$, be a unit in the ground ring $R$, and let $\\widehat{\\mathcal{H}}_q = \\prod_{d \\geq 0} (\\mathcal{H}_q)_d$ be the completion of $\\mathcal{H}_q$ in its grading, in which the [$q$-exponential](#def:q-exponential) $\\exp_q$ lives. For an element $p$ with no component in degree $0$ the series $\\mathcal{E}_q(p) = \\sum_{n \\geq 0} p^n/[n]_q!$ converges in $\\widehat{\\mathcal{H}}_q$. A **$q$-logarithm** is a primitive $\\log_q \\in \\widehat{\\mathcal{H}}_q$ with",
       "notation": "q-logarithm",
-      "scopeNote": "Defined at def:q-logarithm (definition) in \"Quantum Observable Universes\", section \"$q$-Exponential and $q$-logarithm\"; Lean: qou:QOU.QLogarithm.inverse.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/q-logarithm.md#def:q-logarithm",
+      "scopeNote": "Defined at def:q-logarithm (definition) in \"Dynamics of the Vacuum\", section \"The $q$-exponential and the $q$-logarithm\"; Lean: qou:QOU.QLogarithm.inverse.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/q-logarithm.md#def:q-logarithm",
       "status": "authored"
     },
     {
