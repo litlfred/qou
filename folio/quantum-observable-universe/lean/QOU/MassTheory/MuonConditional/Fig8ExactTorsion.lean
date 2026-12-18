@@ -2,8 +2,8 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 Audit: docs/audits/2026-12-18-muon-conditional-six-step.md (§4c)
 -/
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.FinCases
@@ -37,22 +37,35 @@ over **any** commutative ring `R` containing a root `ω` of `ω² + ω + 1`, wit
 
 and, over the Eisenstein integers, `det(Φ(z) − 1) ≠ 0` (so `T_N` is the torsion itself).
 
+## How operators are represented
+
+The structural part (Fox calculus, the fundamental formula, naturality under ring maps) is
+stated for an arbitrary ring `M` of operators and an arbitrary ring map; nothing in it uses
+coordinates. The concrete operators are kernels `Kern n R = Fin n → Fin n → R` (the
+coefficients of an operator on `Fin n → R`), with composition
+`(A * B) i j = ∑ k, A i k * B k j` and unit `δ`, made into a ring here (`Kern.instRing`), and
+the determinant `Kern.det` is defined here as the cofactor expansion along the first row
+(Laplace), computed recursively over `R` with no division (fraction-free). That expansion is
+the usual (Leibniz) determinant; the identification is the textbook cofactor theorem and is
+not restated here. Every determinant in the theorems below is this `Kern.det`.
+
 ## What Lean checks and what is supplied as data
 
 *Checked in Lean (no data trusted):*
 * the knot-group relation `w x = y w` for the 2×2 holonomy, over any `R` with `ω² + ω + 1 = 0`
-  (`knot_relation`), and that the inverse matrices are inverses;
+  (`knot_relation`), and that the inverse kernels are inverses;
 * the Fox fundamental formula `∂w/∂x·(Φx − 1) + ∂w/∂z·(Φz − 1) = Φ(w) − 1` for every word
   and every representation into any ring (`fox_fundamental`), by induction on the word;
-* `Sym^{N−1}` is computed in Lean from the 2×2 matrices (`symMat`: coefficients of
+* `Sym^{N−1}` is computed in Lean from the 2×2 kernels (`symPow`: coefficients of
   `(pX + rY)^{d−i}(qX + sY)^i`), and the Fox derivative `∂r₂/∂x` is computed in Lean from the
   word (`foxD`);
-* that these computed matrices equal the printed literals, that `Φ(r₂) = 1` (the relator holds
+* that these computed kernels equal the printed literals, that `Φ(r₂) = 1` (the relator holds
   for `Sym^{N−1}`), the determinants, and the quotients, all by `decide +kernel` over the
   computable ring `Eis = ℤ[ω]` defined here (kernel evaluation; no `native_decide`);
-* transport to an arbitrary `R` along the ring map `ℤ[ω] → R`, `ω ↦ ω` (`Eis.toRing`).
+* transport to an arbitrary `R` along the ring map `ℤ[ω] → R`, `ω ↦ ω` (`Eis.toRing`), using
+  that `Kern.map`, `symPow`, `foxD`, `evalW` and `Kern.det` commute with ring maps.
 
-*Supplied as data:* the matrix literals `SX…`, `AP…`, `AM…` and the integers `T_N` were printed
+*Supplied as data:* the literal kernels `SX…`, `AP…`, `AM…` and the integers `T_N` were printed
 by an exact-arithmetic script (`lean-gen/gen_fig8.py` in the muon-conditional working folder).
 Lean does not trust them: each literal is proved equal to the Lean-computed object.
 
@@ -65,6 +78,136 @@ identifies `±` with Park's acyclic spin structures (arXiv 1712.08270, §5). `N 
 
 namespace QOU.MassTheory.MuonConditional.Fig8ExactTorsion
 
+open scoped BigOperators
+
+/-! ## Square kernels `Fin n → Fin n → R` as a ring -/
+
+/-- A square kernel of size `n` over `R`: the coefficients `A i j` of an operator on
+`Fin n → R` in the standard coordinates. Composition is `Kern.instMul`. -/
+def Kern (n : ℕ) (R : Type*) : Type _ := Fin n → Fin n → R
+
+namespace Kern
+
+variable {n : ℕ} {R S : Type*}
+
+/-- Two kernels are equal when all their entries are. -/
+@[ext] theorem ext {A B : Kern n R} (h : ∀ i j, A i j = B i j) : A = B :=
+  funext fun i => funext (h i)
+
+instance [DecidableEq R] : DecidableEq (Kern n R) :=
+  inferInstanceAs (DecidableEq (Fin n → Fin n → R))
+
+/-- Kernels add entrywise. -/
+instance [AddCommGroup R] : AddCommGroup (Kern n R) :=
+  inferInstanceAs (AddCommGroup (Fin n → Fin n → R))
+
+/-- A kernel from a list of rows (missing entries read as `0`). -/
+def ofRows [Zero R] (l : List (List R)) : Kern n R := fun i j => (l.getD i []).getD j 0
+
+section Ring
+
+variable [Ring R]
+
+/-- Composition of kernels: `(A * B) i j = ∑ k, A i k * B k j`. -/
+instance instMul : Mul (Kern n R) := ⟨fun A B i j => ∑ k, A i k * B k j⟩
+
+/-- The unit kernel `δ`. -/
+instance instOne : One (Kern n R) := ⟨fun i j => if i = j then 1 else 0⟩
+
+@[simp] theorem zero_apply (i j : Fin n) : (0 : Kern n R) i j = 0 := rfl
+@[simp] theorem add_apply (A B : Kern n R) (i j : Fin n) : (A + B) i j = A i j + B i j := rfl
+@[simp] theorem neg_apply (A : Kern n R) (i j : Fin n) : (-A) i j = -A i j := rfl
+@[simp] theorem sub_apply (A B : Kern n R) (i j : Fin n) : (A - B) i j = A i j - B i j := rfl
+theorem mul_apply (A B : Kern n R) (i j : Fin n) : (A * B) i j = ∑ k, A i k * B k j := rfl
+theorem one_apply (i j : Fin n) : (1 : Kern n R) i j = if i = j then 1 else 0 := rfl
+
+/-- `m` as the kernel `m·δ`. -/
+instance instNatCast : NatCast (Kern n R) := ⟨fun m i j => if i = j then (m : R) else 0⟩
+
+/-- `m` as the kernel `m·δ`. -/
+instance instIntCast : IntCast (Kern n R) := ⟨fun m i j => if i = j then (m : R) else 0⟩
+
+theorem natCast_apply (m : ℕ) (i j : Fin n) :
+    (m : Kern n R) i j = if i = j then (m : R) else 0 := rfl
+theorem intCast_apply (m : ℤ) (i j : Fin n) :
+    (m : Kern n R) i j = if i = j then (m : R) else 0 := rfl
+
+/-- Kernels over a ring form a ring under composition. Associativity is the exchange of two
+finite sums; the unit laws are `∑ k, δ i k · A k j = A i j`. -/
+instance instRing : Ring (Kern n R) :=
+  { (inferInstance : AddCommGroup (Kern n R)) with
+    mul := (· * ·)
+    one := 1
+    mul_assoc := fun A B C => by
+      ext i j
+      simp only [mul_apply, Finset.sum_mul, Finset.mul_sum, mul_assoc]
+      exact Finset.sum_comm
+    one_mul := fun A => by ext i j; simp [mul_apply, one_apply]
+    mul_one := fun A => by ext i j; simp [mul_apply, one_apply]
+    zero_mul := fun A => by ext i j; simp [mul_apply]
+    mul_zero := fun A => by ext i j; simp [mul_apply]
+    left_distrib := fun A B C => by
+      ext i j; simp [mul_apply, mul_add, Finset.sum_add_distrib]
+    right_distrib := fun A B C => by
+      ext i j; simp [mul_apply, add_mul, Finset.sum_add_distrib]
+    natCast_zero := by ext i j; simp [natCast_apply]
+    natCast_succ := fun m => by
+      ext i j; by_cases h : i = j <;> simp [h, natCast_apply, one_apply]
+    intCast_ofNat := fun m => by
+      ext i j; by_cases h : i = j <;> simp [h, natCast_apply, intCast_apply]
+    intCast_negSucc := fun m => by
+      ext i j; by_cases h : i = j <;> simp [h, natCast_apply, intCast_apply, Int.negSucc_eq]
+    npow := npowRec
+    zsmul := fun m A i j => m • A i j
+    zsmul_zero' := fun A => by ext i j; simp
+    zsmul_succ' := fun m A => by ext i j; simp [add_smul]
+    zsmul_neg' := fun m A => by ext i j; simp [Int.negSucc_eq, add_smul]
+    nsmul := fun m A i j => m • A i j
+    nsmul_zero := fun A => by ext i j; simp
+    nsmul_succ := fun m A => by ext i j; simp [add_smul] }
+
+/-- Entrywise image of a kernel under a ring map; it is a ring map of kernels. -/
+def map [Ring S] (f : R →+* S) : Kern n R →+* Kern n S where
+  toFun A := fun i j => f (A i j)
+  map_one' := by ext i j; by_cases h : i = j <;> simp [one_apply, h]
+  map_mul' A B := by ext i j; simp [mul_apply, map_sum]
+  map_zero' := by ext i j; simp
+  map_add' A B := by ext i j; simp
+
+@[simp] theorem map_apply [Ring S] (f : R →+* S) (A : Kern n R) (i j : Fin n) :
+    map f A i j = f (A i j) := rfl
+
+/-- The first-row minor: delete row `0` and column `j`. -/
+def minor (M : Kern (n + 1) R) (j : Fin (n + 1)) : Kern n R := fun a b => M a.succ (j.succAbove b)
+
+/-- Cofactor (Laplace) expansion along the first row, as a computable recursion with no
+division: `det M = ∑ j, (−1)^j · M 0 j · det (minor M j)`, and `det = 1` in size `0`. -/
+def detL : (n : ℕ) → Kern n R → R
+  | 0, _ => 1
+  | n + 1, M => ∑ j : Fin (n + 1), (-1) ^ (j : ℕ) * M 0 j * detL n (minor M j)
+
+/-- The determinant of a kernel (first-row cofactor expansion, `detL`). -/
+def det (M : Kern n R) : R := detL n M
+
+/-- **The determinant is natural in the ring:** `det (map f M) = f (det M)`. -/
+theorem det_map [Ring S] (f : R →+* S) (M : Kern n R) : (map f M).det = f M.det := by
+  unfold det
+  induction n with
+  | zero => simp [detL]
+  | succ n ih =>
+    simp only [detL, map_sum, map_mul, map_pow, map_neg, map_one]
+    refine Finset.sum_congr rfl fun j _ => ?_
+    rw [← ih]
+    rfl
+
+end Ring
+
+end Kern
+
+/-- A 2×2 kernel `[[a, b], [c, d]]`. -/
+def k2 {R : Type*} (a b c d : R) : Kern 2 R :=
+  fun i j => if i = 0 then (if j = 0 then a else b) else (if j = 0 then c else d)
+
 /-! ## The 2×2 holonomy over any commutative ring -/
 
 section Holonomy
@@ -72,41 +215,45 @@ section Holonomy
 variable {R : Type*} [CommRing R]
 
 /-- The meridian holonomy `X = [[1, 1], [0, 1]]`. -/
-def holX : Matrix (Fin 2) (Fin 2) R := !![1, 1; 0, 1]
+def holX : Kern 2 R := k2 1 1 0 1
 
 /-- Its inverse `X⁻¹ = [[1, −1], [0, 1]]`, written out (no division). -/
-def holXinv : Matrix (Fin 2) (Fin 2) R := !![1, -1; 0, 1]
+def holXinv : Kern 2 R := k2 1 (-1) 0 1
 
 /-- The second meridian `Y = [[1, 0], [u, 1]]` with `u = −ω`. -/
-def holY (ω : R) : Matrix (Fin 2) (Fin 2) R := !![1, 0; -ω, 1]
+def holY (ω : R) : Kern 2 R := k2 1 0 (-ω) 1
 
 /-- Its inverse `Y⁻¹ = [[1, 0], [ω, 1]]`. -/
-def holYinv (ω : R) : Matrix (Fin 2) (Fin 2) R := !![1, 0; ω, 1]
+def holYinv (ω : R) : Kern 2 R := k2 1 0 ω 1
 
 /-- The loxodromic generator `Z = X·Y`. -/
-def holZ (ω : R) : Matrix (Fin 2) (Fin 2) R := holX * holY ω
+def holZ (ω : R) : Kern 2 R := holX * holY ω
 
 /-- `Z⁻¹ = Y⁻¹·X⁻¹`. -/
-def holZinv (ω : R) : Matrix (Fin 2) (Fin 2) R := holYinv ω * holXinv
+def holZinv (ω : R) : Kern 2 R := holYinv ω * holXinv
 
 /-- `w = X⁻¹ Y X Y⁻¹`. -/
-def holW (ω : R) : Matrix (Fin 2) (Fin 2) R := holXinv * holY ω * holX * holYinv ω
+def holW (ω : R) : Kern 2 R := holXinv * holY ω * holX * holYinv ω
 
 /-- `X · X⁻¹ = 1`. -/
-theorem holX_mul_holXinv : (holX : Matrix (Fin 2) (Fin 2) R) * holXinv = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holX, holXinv, Matrix.mul_apply, Fin.sum_univ_two]
+theorem holX_mul_holXinv : (holX : Kern 2 R) * holXinv = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [holX, holXinv, k2, Kern.mul_apply, Kern.one_apply, Fin.sum_univ_two]
 
 /-- `X⁻¹ · X = 1`. -/
-theorem holXinv_mul_holX : (holXinv : Matrix (Fin 2) (Fin 2) R) * holX = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holX, holXinv, Matrix.mul_apply, Fin.sum_univ_two]
+theorem holXinv_mul_holX : (holXinv : Kern 2 R) * holX = 1 := by
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [holX, holXinv, k2, Kern.mul_apply, Kern.one_apply, Fin.sum_univ_two]
 
 /-- `Y · Y⁻¹ = 1`, for every `ω`. -/
 theorem holY_mul_holYinv (ω : R) : holY ω * holYinv ω = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holY, holYinv, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [holY, holYinv, k2, Kern.mul_apply, Kern.one_apply, Fin.sum_univ_two]
 
 /-- `Y⁻¹ · Y = 1`, for every `ω`. -/
 theorem holYinv_mul_holY (ω : R) : holYinv ω * holY ω = 1 := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holY, holYinv, Matrix.mul_apply, Fin.sum_univ_two]
+  ext i j; fin_cases i <;> fin_cases j <;>
+    simp [holY, holYinv, k2, Kern.mul_apply, Kern.one_apply, Fin.sum_univ_two]
 
 /-- **The figure-eight relation holds for the holonomy.** If `ω² + ω + 1 = 0`, then with
 `w = X⁻¹ Y X Y⁻¹` one has `w X = Y w`. (The defect `w X − Y w` has entries `ω² + ω + 1` and
@@ -114,7 +261,7 @@ theorem holYinv_mul_holY (ω : R) : holYinv ω * holY ω = 1 := by
 theorem knot_relation (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : holW ω * holX = holY ω * holW ω := by
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [holW, holX, holXinv, holY, holYinv, Matrix.mul_apply, Fin.sum_univ_two] <;>
+    simp [holW, holX, holXinv, holY, holYinv, k2, Kern.mul_apply, Fin.sum_univ_two] <;>
     first
       | linear_combination (0 : R) * hω
       | linear_combination hω
@@ -122,7 +269,6 @@ theorem knot_relation (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : holW ω * holX = ho
       | linear_combination ω * hω
 
 end Holonomy
-
 /-! ## The Eisenstein integers `ℤ[ω]` as a computable ring -/
 
 /-- An Eisenstein integer `re + im·ω` with `ω² = −1 − ω`, stored as a pair of integers so
@@ -220,7 +366,7 @@ def toRing {R : Type*} [CommRing R] (ω' : R) (h : ω' ^ 2 + ω' + 1 = 0) : Eis 
 
 end Eis
 
-/-! ## Symmetric powers, determinants and Fox calculus -/
+/-! ## Symmetric powers -/
 
 section Sym
 
@@ -242,11 +388,10 @@ def polyPow (p : List R) : ℕ → List R
   | 0 => [1]
   | n + 1 => polyMul (polyPow p n) p
 
-/-- `Sym^d` of a 2×2 matrix `g = [[p, q], [r, s]]` in the basis `X^{d−i} Y^i`: column `i` holds
+/-- `Sym^d` of a 2×2 kernel `g = [[p, q], [r, s]]` in the basis `X^{d−i} Y^i`: column `i` holds
 the coefficients of `(pX + rY)^{d−i} (qX + sY)^i`. -/
-def symMat (d : ℕ) (g : Matrix (Fin 2) (Fin 2) R) : Matrix (Fin (d + 1)) (Fin (d + 1)) R :=
-  Matrix.of fun j i =>
-    (polyMul (polyPow [g 0 0, g 1 0] (d - i)) (polyPow [g 0 1, g 1 1] i)).getD j 0
+def symPow (d : ℕ) (g : Kern 2 R) : Kern (d + 1) R :=
+  fun j i => (polyMul (polyPow [g 0 0, g 1 0] (d - i)) (polyPow [g 0 1, g 1 1] i)).getD j 0
 
 /-- Ring maps commute with coefficientwise addition. -/
 theorem addL_map (f : R →+* S) (p q : List R) :
@@ -281,25 +426,12 @@ theorem getD_map_hom (f : R →+* S) (l : List R) (n : ℕ) : (l.map f).getD n 0
   cases l[n]? <;> simp
 
 /-- **`Sym^d` is natural in the ring:** for a ring map `f`, `Sym^d(f g) = f (Sym^d g)`. -/
-theorem symMat_map (f : R →+* S) (d : ℕ) (g : Matrix (Fin 2) (Fin 2) R) :
-    symMat d (g.map f) = (symMat d g).map f := by
+theorem symPow_map (f : R →+* S) (d : ℕ) (g : Kern 2 R) :
+    symPow d (Kern.map f g) = Kern.map f (symPow d g) := by
   ext j i
-  simp only [symMat, Matrix.of_apply, Matrix.map_apply]
+  simp only [symPow, Kern.map_apply]
   rw [← getD_map_hom, polyMul_map, polyPow_map, polyPow_map]
   rfl
-
-/-- Laplace expansion along the first row, as a computable recursion. -/
-def detL : (n : ℕ) → Matrix (Fin n) (Fin n) R → R
-  | 0, _ => 1
-  | n + 1, M => ∑ j : Fin (n + 1),
-      (-1) ^ (j : ℕ) * M 0 j * detL n (M.submatrix Fin.succ j.succAbove)
-
-/-- `detL` is the determinant (Mathlib's `Matrix.det_succ_row_zero`, by induction). -/
-theorem detL_eq_det : ∀ (n : ℕ) (M : Matrix (Fin n) (Fin n) R), detL n M = M.det
-  | 0, M => by simp [detL]
-  | n + 1, M => by
-    rw [detL, Matrix.det_succ_row_zero]
-    simp [detL_eq_det n]
 
 end Sym
 
@@ -417,105 +549,109 @@ section Reps
 variable {R : Type*} [CommRing R]
 
 /-- `ρ_N⁺ = Sym^{d}` of the holonomy (`d = N − 1`). -/
-def rhoPlus (ω : R) (d : ℕ) : Rep (Matrix (Fin (d + 1)) (Fin (d + 1)) R) :=
-  ⟨symMat d holX, symMat d holXinv, symMat d (holZ ω), symMat d (holZinv ω)⟩
+def rhoPlus (ω : R) (d : ℕ) : Rep (Kern (d + 1) R) :=
+  ⟨symPow d holX, symPow d holXinv, symPow d (holZ ω), symPow d (holZinv ω)⟩
 
 /-- `ρ_N⁻`: the other spin lift, meridian `x ↦ −Sym^{d}(X)`; `z = x y` is unchanged. -/
-def rhoMinus (ω : R) (d : ℕ) : Rep (Matrix (Fin (d + 1)) (Fin (d + 1)) R) :=
-  ⟨-symMat d holX, -symMat d holXinv, symMat d (holZ ω), symMat d (holZinv ω)⟩
+def rhoMinus (ω : R) (d : ℕ) : Rep (Kern (d + 1) R) :=
+  ⟨-symPow d holX, -symPow d holXinv, symPow d (holZ ω), symPow d (holZinv ω)⟩
 
 section Transport
 
 variable (ω : R) (hω : ω ^ 2 + ω + 1 = 0)
 
 /-- `X` over `R` is the image of `X` over `ℤ[ω]`. -/
-theorem holX_map : (holX : Matrix (Fin 2) (Fin 2) Eis).map (Eis.toRing ω hω) = holX := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holX]
+theorem holX_map : Kern.map (Eis.toRing ω hω) (holX : Kern 2 Eis) = holX := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [holX, k2]
 
 /-- `X⁻¹` over `R` is the image of `X⁻¹` over `ℤ[ω]`. -/
-theorem holXinv_map :
-    (holXinv : Matrix (Fin 2) (Fin 2) Eis).map (Eis.toRing ω hω) = holXinv := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holXinv]
+theorem holXinv_map : Kern.map (Eis.toRing ω hω) (holXinv : Kern 2 Eis) = holXinv := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [holXinv, k2]
 
 /-- `Y` over `R` is the image of `Y` over `ℤ[ω]`. -/
-theorem holY_map : (holY Eis.ω).map (Eis.toRing ω hω) = holY ω := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holY]
+theorem holY_map : Kern.map (Eis.toRing ω hω) (holY Eis.ω) = holY ω := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [holY, k2]
 
 /-- `Y⁻¹` over `R` is the image of `Y⁻¹` over `ℤ[ω]`. -/
-theorem holYinv_map : (holYinv Eis.ω).map (Eis.toRing ω hω) = holYinv ω := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [holYinv]
+theorem holYinv_map : Kern.map (Eis.toRing ω hω) (holYinv Eis.ω) = holYinv ω := by
+  ext i j; fin_cases i <;> fin_cases j <;> simp [holYinv, k2]
 
 /-- `Z` over `R` is the image of `Z` over `ℤ[ω]`. -/
-theorem holZ_map : (holZ Eis.ω).map (Eis.toRing ω hω) = holZ ω := by
-  rw [holZ, Matrix.map_mul, holX_map, holY_map, holZ]
+theorem holZ_map : Kern.map (Eis.toRing ω hω) (holZ Eis.ω) = holZ ω := by
+  rw [holZ, map_mul, holX_map, holY_map, holZ]
 
 /-- `Z⁻¹` over `R` is the image of `Z⁻¹` over `ℤ[ω]`. -/
-theorem holZinv_map : (holZinv Eis.ω).map (Eis.toRing ω hω) = holZinv ω := by
-  rw [holZinv, Matrix.map_mul, holXinv_map, holYinv_map, holZinv]
+theorem holZinv_map : Kern.map (Eis.toRing ω hω) (holZinv Eis.ω) = holZinv ω := by
+  rw [holZinv, map_mul, holXinv_map, holYinv_map, holZinv]
 
 /-- `ρ_N⁺` over `R` is the image of `ρ_N⁺` over `ℤ[ω]`. -/
 theorem rhoPlus_eq_map (d : ℕ) :
-    rhoPlus ω d = (rhoPlus Eis.ω d).map (Eis.toRing ω hω).mapMatrix := by
-  simp only [rhoPlus, Rep.map, RingHom.mapMatrix_apply, ← symMat_map, holX_map, holXinv_map,
-    holZ_map, holZinv_map]
+    rhoPlus ω d = (rhoPlus Eis.ω d).map (Kern.map (Eis.toRing ω hω)) := by
+  simp only [rhoPlus, Rep.map, ← symPow_map, holX_map, holXinv_map, holZ_map, holZinv_map]
 
 /-- `ρ_N⁻` over `R` is the image of `ρ_N⁻` over `ℤ[ω]`. -/
 theorem rhoMinus_eq_map (d : ℕ) :
-    rhoMinus ω d = (rhoMinus Eis.ω d).map (Eis.toRing ω hω).mapMatrix := by
-  simp only [rhoMinus, Rep.map, map_neg, RingHom.mapMatrix_apply, ← symMat_map, holX_map,
-    holXinv_map, holZ_map, holZinv_map]
+    rhoMinus ω d = (rhoMinus Eis.ω d).map (Kern.map (Eis.toRing ω hω)) := by
+  simp only [rhoMinus, Rep.map, map_neg, ← symPow_map, holX_map, holXinv_map, holZ_map,
+    holZinv_map]
 
-/-- `Sym^d(Z) − 1` over `R` is the image of the same matrix over `ℤ[ω]`. -/
+/-- `Sym^d(Z) − 1` over `R` is the image of the same kernel over `ℤ[ω]`. -/
 theorem symZ_sub_one_eq_map (d : ℕ) :
-    symMat d (holZ ω) - 1 = (Eis.toRing ω hω).mapMatrix (symMat d (holZ Eis.ω) - 1) := by
-  rw [map_sub, map_one, RingHom.mapMatrix_apply, ← symMat_map, holZ_map]
+    symPow d (holZ ω) - 1 = Kern.map (Eis.toRing ω hω) (symPow d (holZ Eis.ω) - 1) := by
+  rw [map_sub, map_one, ← symPow_map, holZ_map]
 
 end Transport
 
 end Reps
 
-/-! ## Data: the literal matrices (printed by `gen_fig8.py`, each checked below) -/
+/-! ## Data: the literal kernels (printed by `gen_fig8.py`, each checked below) -/
 
 section Data
 
-open Eis
+open Eis Kern
 
 /-! ### N = 2 -/
 
 /-- Literal (checked below). -/
-def SX2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, 0⟩, ⟨1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩]
+def SX2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SXi2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩]
+def SXi2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZ2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, -1⟩, ⟨1, 0⟩;
-    ⟨0, -1⟩, ⟨1, 0⟩]
+def SZ2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, -1⟩, ⟨1, 0⟩],
+     [⟨0, -1⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZi2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 1⟩, ⟨1, -1⟩]
+def SZi2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 1⟩, ⟨1, -1⟩]]
 /-- Literal (checked below). -/
-def AP2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 1⟩;
-    ⟨0, -1⟩, ⟨1, 0⟩]
+def AP2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 1⟩],
+     [⟨0, -1⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def AM2 : Matrix (Fin 2) (Fin 2) Eis :=
-  !![⟨1, 2⟩, ⟨1, -1⟩;
-    ⟨0, -3⟩, ⟨1, 2⟩]
+def AM2 : Kern 2 Eis :=
+  ofRows
+    [[⟨1, 2⟩, ⟨1, -1⟩],
+     [⟨0, -3⟩, ⟨1, 2⟩]]
 
 /-- `Sym^1(X)` computed in Lean equals the literal `SX2`. -/
-theorem symX_two : symMat 1 (holX : Matrix (Fin 2) (Fin 2) Eis) = SX2 := by decide +kernel
+theorem symX_two : symPow 1 (holX : Kern 2 Eis) = SX2 := by decide +kernel
 /-- `Sym^1(X⁻¹)` computed in Lean equals the literal `SXi2`. -/
-theorem symXinv_two : symMat 1 (holXinv : Matrix (Fin 2) (Fin 2) Eis) = SXi2 := by
+theorem symXinv_two : symPow 1 (holXinv : Kern 2 Eis) = SXi2 := by
   decide +kernel
 /-- `Sym^1(Z)` computed in Lean equals the literal `SZ2`. -/
-theorem symZ_two : symMat 1 (holZ Eis.ω) = SZ2 := by decide +kernel
+theorem symZ_two : symPow 1 (holZ Eis.ω) = SZ2 := by decide +kernel
 /-- `Sym^1(Z⁻¹)` computed in Lean equals the literal `SZi2`. -/
-theorem symZinv_two : symMat 1 (holZinv Eis.ω) = SZi2 := by decide +kernel
+theorem symZinv_two : symPow 1 (holZinv Eis.ω) = SZi2 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^1(X⁻¹)·Sym^1(X) = 1`. -/
 theorem symXinv_mul_symX_two : SXi2 * SX2 = 1 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^1(Z⁻¹)·Sym^1(Z) = 1`. -/
@@ -533,72 +669,78 @@ theorem fox_plus_two : foxD (rhoPlus Eis.ω 1) .x r2 = AP2 := by
 theorem fox_minus_two : foxD (rhoMinus Eis.ω 1) .x r2 = AM2 := by
   rw [rhoMinus, symX_two, symXinv_two, symZ_two, symZinv_two]; decide +kernel
 /-- `det AP2 = ⟨0, -2⟩` in `ℤ[ω]`. -/
-theorem det_AP2 : (AP2).det = ⟨0, -2⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AP2 : (AP2).det = ⟨0, -2⟩ := by decide +kernel
 /-- `det AM2 = ⟨0, 6⟩` in `ℤ[ω]`. -/
-theorem det_AM2 : (AM2).det = ⟨0, 6⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AM2 : (AM2).det = ⟨0, 6⟩ := by decide +kernel
 /-- `det(Sym^1(Z) − 1) = ⟨0, 1⟩` in `ℤ[ω]`. -/
-theorem det_SZ2_sub_one : (SZ2 - 1).det = ⟨0, 1⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_SZ2_sub_one : (SZ2 - 1).det = ⟨0, 1⟩ := by decide +kernel
 /-- `det(Sym^1(Z) − 1) ≠ 0` in `ℤ[ω]`, so the Wada quotient is defined. -/
-theorem det_symZ_sub_one_ne_zero_two : (symMat 1 (holZ Eis.ω) - 1).det ≠ 0 := by
+theorem det_symZ_sub_one_ne_zero_two : (symPow 1 (holZ Eis.ω) - 1).det ≠ 0 := by
   rw [symZ_two, det_SZ2_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (-2)·det(Φ(z) − 1)` for `ρ_2⁺`. -/
 theorem torsion_plus_two_eis :
     (foxD (rhoPlus Eis.ω 1) .x r2).det =
-      ((-2 : ℤ) : Eis) * (symMat 1 (holZ Eis.ω) - 1).det := by
+      ((-2 : ℤ) : Eis) * (symPow 1 (holZ Eis.ω) - 1).det := by
   rw [fox_plus_two, symZ_two, det_AP2, det_SZ2_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (6)·det(Φ(z) − 1)` for `ρ_2⁻`. -/
 theorem torsion_minus_two_eis :
     (foxD (rhoMinus Eis.ω 1) .x r2).det =
-      ((6 : ℤ) : Eis) * (symMat 1 (holZ Eis.ω) - 1).det := by
+      ((6 : ℤ) : Eis) * (symPow 1 (holZ Eis.ω) - 1).det := by
   rw [fox_minus_two, symZ_two, det_AM2, det_SZ2_sub_one]; decide +kernel
 /-! ### N = 4 -/
 
 /-- Literal (checked below). -/
-def SX4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]
+def SX4 : Kern 4 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SXi4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩, ⟨-2, 0⟩, ⟨3, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]
+def SXi4 : Kern 4 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩, ⟨-2, 0⟩, ⟨3, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZ4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨-3, -6⟩, ⟨0, -3⟩, ⟨1, -1⟩, ⟨1, 0⟩;
-    ⟨-9, -9⟩, ⟨-2, -7⟩, ⟨2, -3⟩, ⟨3, 0⟩;
-    ⟨-6, -3⟩, ⟨-3, -5⟩, ⟨1, -3⟩, ⟨3, 0⟩;
-    ⟨-1, 0⟩, ⟨-1, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩]
+def SZ4 : Kern 4 Eis :=
+  ofRows
+    [[⟨-3, -6⟩, ⟨0, -3⟩, ⟨1, -1⟩, ⟨1, 0⟩],
+     [⟨-9, -9⟩, ⟨-2, -7⟩, ⟨2, -3⟩, ⟨3, 0⟩],
+     [⟨-6, -3⟩, ⟨-3, -5⟩, ⟨1, -3⟩, ⟨3, 0⟩],
+     [⟨-1, 0⟩, ⟨-1, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZi4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 3⟩, ⟨1, -3⟩, ⟨-2, 3⟩, ⟨3, -3⟩;
-    ⟨-3, -3⟩, ⟨3, 5⟩, ⟨-2, -7⟩, ⟨0, 9⟩;
-    ⟨1, 0⟩, ⟨-2, -1⟩, ⟨3, 3⟩, ⟨-3, -6⟩]
+def SZi4 : Kern 4 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 3⟩, ⟨1, -3⟩, ⟨-2, 3⟩, ⟨3, -3⟩],
+     [⟨-3, -3⟩, ⟨3, 5⟩, ⟨-2, -7⟩, ⟨0, 9⟩],
+     [⟨1, 0⟩, ⟨-2, -1⟩, ⟨3, 3⟩, ⟨-3, -6⟩]]
 /-- Literal (checked below). -/
-def AP4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩;
-    ⟨0, -9⟩, ⟨4, 12⟩, ⟨-5, -16⟩, ⟨-3, 24⟩;
-    ⟨-15, -9⟩, ⟨9, -2⟩, ⟨-8, 6⟩, ⟨33, 0⟩;
-    ⟨-1, 6⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨-11, -6⟩]
+def AP4 : Kern 4 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨0, 0⟩],
+     [⟨0, -9⟩, ⟨4, 12⟩, ⟨-5, -16⟩, ⟨-3, 24⟩],
+     [⟨-15, -9⟩, ⟨9, -2⟩, ⟨-8, 6⟩, ⟨33, 0⟩],
+     [⟨-1, 6⟩, ⟨-1, -1⟩, ⟨0, -3⟩, ⟨-11, -6⟩]]
 /-- Literal (checked below). -/
-def AM4 : Matrix (Fin 4) (Fin 4) Eis :=
-  !![⟨-3, 0⟩, ⟨3, -2⟩, ⟨-5, 2⟩, ⟨12, 0⟩;
-    ⟨6, 9⟩, ⟨-8, -4⟩, ⟨5, 4⟩, ⟨-9, -18⟩;
-    ⟨9, -3⟩, ⟨3, 6⟩, ⟨4, 2⟩, ⟨-27, -6⟩;
-    ⟨-3, -6⟩, ⟨-1, -3⟩, ⟨2, 3⟩, ⟨9, 6⟩]
+def AM4 : Kern 4 Eis :=
+  ofRows
+    [[⟨-3, 0⟩, ⟨3, -2⟩, ⟨-5, 2⟩, ⟨12, 0⟩],
+     [⟨6, 9⟩, ⟨-8, -4⟩, ⟨5, 4⟩, ⟨-9, -18⟩],
+     [⟨9, -3⟩, ⟨3, 6⟩, ⟨4, 2⟩, ⟨-27, -6⟩],
+     [⟨-3, -6⟩, ⟨-1, -3⟩, ⟨2, 3⟩, ⟨9, 6⟩]]
 
 /-- `Sym^3(X)` computed in Lean equals the literal `SX4`. -/
-theorem symX_four : symMat 3 (holX : Matrix (Fin 2) (Fin 2) Eis) = SX4 := by decide +kernel
+theorem symX_four : symPow 3 (holX : Kern 2 Eis) = SX4 := by decide +kernel
 /-- `Sym^3(X⁻¹)` computed in Lean equals the literal `SXi4`. -/
-theorem symXinv_four : symMat 3 (holXinv : Matrix (Fin 2) (Fin 2) Eis) = SXi4 := by
+theorem symXinv_four : symPow 3 (holXinv : Kern 2 Eis) = SXi4 := by
   decide +kernel
 /-- `Sym^3(Z)` computed in Lean equals the literal `SZ4`. -/
-theorem symZ_four : symMat 3 (holZ Eis.ω) = SZ4 := by decide +kernel
+theorem symZ_four : symPow 3 (holZ Eis.ω) = SZ4 := by decide +kernel
 /-- `Sym^3(Z⁻¹)` computed in Lean equals the literal `SZi4`. -/
-theorem symZinv_four : symMat 3 (holZinv Eis.ω) = SZi4 := by decide +kernel
+theorem symZinv_four : symPow 3 (holZinv Eis.ω) = SZi4 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^3(X⁻¹)·Sym^3(X) = 1`. -/
 theorem symXinv_mul_symX_four : SXi4 * SX4 = 1 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^3(Z⁻¹)·Sym^3(Z) = 1`. -/
@@ -616,84 +758,90 @@ theorem fox_plus_four : foxD (rhoPlus Eis.ω 3) .x r2 = AP4 := by
 theorem fox_minus_four : foxD (rhoMinus Eis.ω 3) .x r2 = AM4 := by
   rw [rhoMinus, symX_four, symXinv_four, symZ_four, symZinv_four]; decide +kernel
 /-- `det AP4 = ⟨-60, -32⟩` in `ℤ[ω]`. -/
-theorem det_AP4 : (AP4).det = ⟨-60, -32⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AP4 : (AP4).det = ⟨-60, -32⟩ := by decide +kernel
 /-- `det AM4 = ⟨-540, -288⟩` in `ℤ[ω]`. -/
-theorem det_AM4 : (AM4).det = ⟨-540, -288⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AM4 : (AM4).det = ⟨-540, -288⟩ := by decide +kernel
 /-- `det(Sym^3(Z) − 1) = ⟨-15, -8⟩` in `ℤ[ω]`. -/
-theorem det_SZ4_sub_one : (SZ4 - 1).det = ⟨-15, -8⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_SZ4_sub_one : (SZ4 - 1).det = ⟨-15, -8⟩ := by decide +kernel
 /-- `det(Sym^3(Z) − 1) ≠ 0` in `ℤ[ω]`, so the Wada quotient is defined. -/
-theorem det_symZ_sub_one_ne_zero_four : (symMat 3 (holZ Eis.ω) - 1).det ≠ 0 := by
+theorem det_symZ_sub_one_ne_zero_four : (symPow 3 (holZ Eis.ω) - 1).det ≠ 0 := by
   rw [symZ_four, det_SZ4_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (4)·det(Φ(z) − 1)` for `ρ_4⁺`. -/
 theorem torsion_plus_four_eis :
     (foxD (rhoPlus Eis.ω 3) .x r2).det =
-      ((4 : ℤ) : Eis) * (symMat 3 (holZ Eis.ω) - 1).det := by
+      ((4 : ℤ) : Eis) * (symPow 3 (holZ Eis.ω) - 1).det := by
   rw [fox_plus_four, symZ_four, det_AP4, det_SZ4_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (36)·det(Φ(z) − 1)` for `ρ_4⁻`. -/
 theorem torsion_minus_four_eis :
     (foxD (rhoMinus Eis.ω 3) .x r2).det =
-      ((36 : ℤ) : Eis) * (symMat 3 (holZ Eis.ω) - 1).det := by
+      ((36 : ℤ) : Eis) * (symPow 3 (holZ Eis.ω) - 1).det := by
   rw [fox_minus_four, symZ_four, det_AM4, det_SZ4_sub_one]; decide +kernel
 /-! ### N = 6 -/
 
 /-- Literal (checked below). -/
-def SX6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩, ⟨6, 0⟩, ⟨10, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨4, 0⟩, ⟨10, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨5, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]
+def SX6 : Kern 6 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩, ⟨1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩, ⟨2, 0⟩, ⟨3, 0⟩, ⟨4, 0⟩, ⟨5, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨3, 0⟩, ⟨6, 0⟩, ⟨10, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨4, 0⟩, ⟨10, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨5, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SXi6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 0⟩, ⟨1, 0⟩, ⟨-2, 0⟩, ⟨3, 0⟩, ⟨-4, 0⟩, ⟨5, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩, ⟨6, 0⟩, ⟨-10, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-4, 0⟩, ⟨10, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-5, 0⟩;
-    ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]
+def SXi6 : Kern 6 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 0⟩, ⟨1, 0⟩, ⟨-2, 0⟩, ⟨3, 0⟩, ⟨-4, 0⟩, ⟨5, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-3, 0⟩, ⟨6, 0⟩, ⟨-10, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-4, 0⟩, ⟨10, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩, ⟨-5, 0⟩],
+     [⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨0, 0⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZ6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨-18, -9⟩, ⟨-9, -9⟩, ⟨-3, -6⟩, ⟨0, -3⟩, ⟨1, -1⟩, ⟨1, 0⟩;
-    ⟨-45, 0⟩, ⟨-33, -21⟩, ⟨-15, -21⟩, ⟨-2, -13⟩, ⟨4, -5⟩, ⟨5, 0⟩;
-    ⟨-30, 30⟩, ⟨-42, -12⟩, ⟨-27, -27⟩, ⟨-7, -22⟩, ⟨6, -10⟩, ⟨10, 0⟩;
-    ⟨0, 30⟩, ⟨-22, 4⟩, ⟨-22, -15⟩, ⟨-9, -18⟩, ⟨4, -10⟩, ⟨10, 0⟩;
-    ⟨5, 10⟩, ⟨-4, 5⟩, ⟨-8, -3⟩, ⟨-5, -7⟩, ⟨1, -5⟩, ⟨5, 0⟩;
-    ⟨1, 1⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩]
+def SZ6 : Kern 6 Eis :=
+  ofRows
+    [[⟨-18, -9⟩, ⟨-9, -9⟩, ⟨-3, -6⟩, ⟨0, -3⟩, ⟨1, -1⟩, ⟨1, 0⟩],
+     [⟨-45, 0⟩, ⟨-33, -21⟩, ⟨-15, -21⟩, ⟨-2, -13⟩, ⟨4, -5⟩, ⟨5, 0⟩],
+     [⟨-30, 30⟩, ⟨-42, -12⟩, ⟨-27, -27⟩, ⟨-7, -22⟩, ⟨6, -10⟩, ⟨10, 0⟩],
+     [⟨0, 30⟩, ⟨-22, 4⟩, ⟨-22, -15⟩, ⟨-9, -18⟩, ⟨4, -10⟩, ⟨10, 0⟩],
+     [⟨5, 10⟩, ⟨-4, 5⟩, ⟨-8, -3⟩, ⟨-5, -7⟩, ⟨1, -5⟩, ⟨5, 0⟩],
+     [⟨1, 1⟩, ⟨0, 1⟩, ⟨-1, 0⟩, ⟨-1, -1⟩, ⟨0, -1⟩, ⟨1, 0⟩]]
 /-- Literal (checked below). -/
-def SZi6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩;
-    ⟨0, 5⟩, ⟨1, -5⟩, ⟨-2, 5⟩, ⟨3, -5⟩, ⟨-4, 5⟩, ⟨5, -5⟩;
-    ⟨-10, -10⟩, ⟨10, 14⟩, ⟨-9, -18⟩, ⟨7, 22⟩, ⟨-4, -26⟩, ⟨0, 30⟩;
-    ⟨10, 0⟩, ⟨-16, -6⟩, ⟨22, 15⟩, ⟨-27, -27⟩, ⟨30, 42⟩, ⟨-30, -60⟩;
-    ⟨0, 5⟩, ⟨4, -5⟩, ⟨-11, 2⟩, ⟨21, 6⟩, ⟨-33, -21⟩, ⟨45, 45⟩;
-    ⟨-1, -1⟩, ⟨1, 2⟩, ⟨0, -3⟩, ⟨-3, 3⟩, ⟨9, 0⟩, ⟨-18, -9⟩]
+def SZi6 : Kern 6 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩],
+     [⟨0, 5⟩, ⟨1, -5⟩, ⟨-2, 5⟩, ⟨3, -5⟩, ⟨-4, 5⟩, ⟨5, -5⟩],
+     [⟨-10, -10⟩, ⟨10, 14⟩, ⟨-9, -18⟩, ⟨7, 22⟩, ⟨-4, -26⟩, ⟨0, 30⟩],
+     [⟨10, 0⟩, ⟨-16, -6⟩, ⟨22, 15⟩, ⟨-27, -27⟩, ⟨30, 42⟩, ⟨-30, -60⟩],
+     [⟨0, 5⟩, ⟨4, -5⟩, ⟨-11, 2⟩, ⟨21, 6⟩, ⟨-33, -21⟩, ⟨45, 45⟩],
+     [⟨-1, -1⟩, ⟨1, 2⟩, ⟨0, -3⟩, ⟨-3, 3⟩, ⟨9, 0⟩, ⟨-18, -9⟩]]
 /-- Literal (checked below). -/
-def AP6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-2, -1⟩;
-    ⟨5, -5⟩, ⟨-4, 15⟩, ⟨-2, -30⟩, ⟨8, 50⟩, ⟨-10, -85⟩, ⟨15, 170⟩;
-    ⟨-10, -40⟩, ⟨50, 48⟩, ⟨-71, -28⟩, ⟨85, 11⟩, ⟨-136, -12⟩, ⟨270, -40⟩;
-    ⟨-80, -40⟩, ⟨40, -38⟩, ⟨16, 67⟩, ⟨-23, -64⟩, ⟨4, 100⟩, ⟨-70, -160⟩;
-    ⟨-5, 55⟩, ⟨-44, -41⟩, ⟨22, -3⟩, ⟨-15, 4⟩, ⟨84, 29⟩, ⟨-165, -80⟩;
-    ⟨21, 11⟩, ⟨-5, 9⟩, ⟨0, 0⟩, ⟨-3, -8⟩, ⟨-15, -9⟩, ⟨41, 50⟩]
+def AP6 : Kern 6 Eis :=
+  ofRows
+    [[⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-1, 0⟩, ⟨1, 0⟩, ⟨-2, -1⟩],
+     [⟨5, -5⟩, ⟨-4, 15⟩, ⟨-2, -30⟩, ⟨8, 50⟩, ⟨-10, -85⟩, ⟨15, 170⟩],
+     [⟨-10, -40⟩, ⟨50, 48⟩, ⟨-71, -28⟩, ⟨85, 11⟩, ⟨-136, -12⟩, ⟨270, -40⟩],
+     [⟨-80, -40⟩, ⟨40, -38⟩, ⟨16, 67⟩, ⟨-23, -64⟩, ⟨4, 100⟩, ⟨-70, -160⟩],
+     [⟨-5, 55⟩, ⟨-44, -41⟩, ⟨22, -3⟩, ⟨-15, 4⟩, ⟨84, 29⟩, ⟨-165, -80⟩],
+     [⟨21, 11⟩, ⟨-5, 9⟩, ⟨0, 0⟩, ⟨-3, -8⟩, ⟨-15, -9⟩, ⟨41, 50⟩]]
 /-- Literal (checked below). -/
-def AM6 : Matrix (Fin 6) (Fin 6) Eis :=
-  !![⟨-1, -2⟩, ⟨5, 2⟩, ⟨-9, 0⟩, ⟨15, -2⟩, ⟨-29, 2⟩, ⟨62, 1⟩;
-    ⟨-15, -5⟩, ⟨2, -15⟩, ⟨16, 26⟩, ⟨-30, -34⟩, ⟨58, 65⟩, ⟨-155, -160⟩;
-    ⟨10, 40⟩, ⟨-42, -28⟩, ⟨37, 6⟩, ⟨-45, -19⟩, ⟨92, 44⟩, ⟨-130, 20⟩;
-    ⟨60, 20⟩, ⟨-12, 34⟩, ⟨-8, -31⟩, ⟨-11, 42⟩, ⟨24, -108⟩, ⟨-10, 160⟩;
-    ⟨-5, -45⟩, ⟨28, 21⟩, ⟨-8, 1⟩, ⟨19, 6⟩, ⟨-86, -29⟩, ⟨185, 90⟩;
-    ⟨-17, -7⟩, ⟨3, -7⟩, ⟨-2, -2⟩, ⟨3, 8⟩, ⟨13, 7⟩, ⟨-41, -52⟩]
+def AM6 : Kern 6 Eis :=
+  ofRows
+    [[⟨-1, -2⟩, ⟨5, 2⟩, ⟨-9, 0⟩, ⟨15, -2⟩, ⟨-29, 2⟩, ⟨62, 1⟩],
+     [⟨-15, -5⟩, ⟨2, -15⟩, ⟨16, 26⟩, ⟨-30, -34⟩, ⟨58, 65⟩, ⟨-155, -160⟩],
+     [⟨10, 40⟩, ⟨-42, -28⟩, ⟨37, 6⟩, ⟨-45, -19⟩, ⟨92, 44⟩, ⟨-130, 20⟩],
+     [⟨60, 20⟩, ⟨-12, 34⟩, ⟨-8, -31⟩, ⟨-11, 42⟩, ⟨24, -108⟩, ⟨-10, 160⟩],
+     [⟨-5, -45⟩, ⟨28, 21⟩, ⟨-8, 1⟩, ⟨19, 6⟩, ⟨-86, -29⟩, ⟨185, 90⟩],
+     [⟨-17, -7⟩, ⟨3, -7⟩, ⟨-2, -2⟩, ⟨3, 8⟩, ⟨13, 7⟩, ⟨-41, -52⟩]]
 
 /-- `Sym^5(X)` computed in Lean equals the literal `SX6`. -/
-theorem symX_six : symMat 5 (holX : Matrix (Fin 2) (Fin 2) Eis) = SX6 := by decide +kernel
+theorem symX_six : symPow 5 (holX : Kern 2 Eis) = SX6 := by decide +kernel
 /-- `Sym^5(X⁻¹)` computed in Lean equals the literal `SXi6`. -/
-theorem symXinv_six : symMat 5 (holXinv : Matrix (Fin 2) (Fin 2) Eis) = SXi6 := by
+theorem symXinv_six : symPow 5 (holXinv : Kern 2 Eis) = SXi6 := by
   decide +kernel
 /-- `Sym^5(Z)` computed in Lean equals the literal `SZ6`. -/
-theorem symZ_six : symMat 5 (holZ Eis.ω) = SZ6 := by decide +kernel
+theorem symZ_six : symPow 5 (holZ Eis.ω) = SZ6 := by decide +kernel
 /-- `Sym^5(Z⁻¹)` computed in Lean equals the literal `SZi6`. -/
-theorem symZinv_six : symMat 5 (holZinv Eis.ω) = SZi6 := by decide +kernel
+theorem symZinv_six : symPow 5 (holZinv Eis.ω) = SZi6 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^5(X⁻¹)·Sym^5(X) = 1`. -/
 theorem symXinv_mul_symX_six : SXi6 * SX6 = 1 := by decide +kernel
 /-- The literal inverses are inverses: `Sym^5(Z⁻¹)·Sym^5(Z) = 1`. -/
@@ -711,23 +859,23 @@ theorem fox_plus_six : foxD (rhoPlus Eis.ω 5) .x r2 = AP6 := by
 theorem fox_minus_six : foxD (rhoMinus Eis.ω 5) .x r2 = AM6 := by
   rw [rhoMinus, symX_six, symXinv_six, symZ_six, symZinv_six]; decide +kernel
 /-- `det AP6 = ⟨73304, 109760⟩` in `ℤ[ω]`. -/
-theorem det_AP6 : (AP6).det = ⟨73304, 109760⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AP6 : (AP6).det = ⟨73304, 109760⟩ := by decide +kernel
 /-- `det AM6 = ⟨-543048, -813120⟩` in `ℤ[ω]`. -/
-theorem det_AM6 : (AM6).det = ⟨-543048, -813120⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_AM6 : (AM6).det = ⟨-543048, -813120⟩ := by decide +kernel
 /-- `det(Sym^5(Z) − 1) = ⟨-748, -1120⟩` in `ℤ[ω]`. -/
-theorem det_SZ6_sub_one : (SZ6 - 1).det = ⟨-748, -1120⟩ := by rw [← detL_eq_det]; decide +kernel
+theorem det_SZ6_sub_one : (SZ6 - 1).det = ⟨-748, -1120⟩ := by decide +kernel
 /-- `det(Sym^5(Z) − 1) ≠ 0` in `ℤ[ω]`, so the Wada quotient is defined. -/
-theorem det_symZ_sub_one_ne_zero_six : (symMat 5 (holZ Eis.ω) - 1).det ≠ 0 := by
+theorem det_symZ_sub_one_ne_zero_six : (symPow 5 (holZ Eis.ω) - 1).det ≠ 0 := by
   rw [symZ_six, det_SZ6_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (-98)·det(Φ(z) − 1)` for `ρ_6⁺`. -/
 theorem torsion_plus_six_eis :
     (foxD (rhoPlus Eis.ω 5) .x r2).det =
-      ((-98 : ℤ) : Eis) * (symMat 5 (holZ Eis.ω) - 1).det := by
+      ((-98 : ℤ) : Eis) * (symPow 5 (holZ Eis.ω) - 1).det := by
   rw [fox_plus_six, symZ_six, det_AP6, det_SZ6_sub_one]; decide +kernel
 /-- Over `ℤ[ω]`: `det Φ(∂r₂/∂x) = (726)·det(Φ(z) − 1)` for `ρ_6⁻`. -/
 theorem torsion_minus_six_eis :
     (foxD (rhoMinus Eis.ω 5) .x r2).det =
-      ((726 : ℤ) : Eis) * (symMat 5 (holZ Eis.ω) - 1).det := by
+      ((726 : ℤ) : Eis) * (symPow 5 (holZ Eis.ω) - 1).det := by
   rw [fox_minus_six, symZ_six, det_AM6, det_SZ6_sub_one]; decide +kernel
 
 end Data
@@ -742,9 +890,9 @@ variable {R : Type*} [CommRing R]
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^1` of the holonomy (lift ⁺):
 `det Φ(∂r₂/∂x) = (-2) · det(Φ(z) − 1)`, i.e. `T_2⁺ = -2`. -/
 theorem torsion_plus_two (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoPlus ω 1) .x r2).det = (-2 : R) * (symMat 1 (holZ ω) - 1).det := by
-  rw [rhoPlus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_plus_two_eis, map_mul, map_intCast]
+    (foxD (rhoPlus ω 1) .x r2).det = (-2 : R) * (symPow 1 (holZ ω) - 1).det := by
+  rw [rhoPlus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_plus_two_eis, map_mul, map_intCast]
   push_cast
   rfl
 
@@ -757,9 +905,9 @@ theorem relator_plus_two (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : evalW (rhoPlus �
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^1` of the holonomy (lift ⁻):
 `det Φ(∂r₂/∂x) = (6) · det(Φ(z) − 1)`, i.e. `T_2⁻ = 6`. -/
 theorem torsion_minus_two (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoMinus ω 1) .x r2).det = (6 : R) * (symMat 1 (holZ ω) - 1).det := by
-  rw [rhoMinus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_minus_two_eis, map_mul, map_intCast]
+    (foxD (rhoMinus ω 1) .x r2).det = (6 : R) * (symPow 1 (holZ ω) - 1).det := by
+  rw [rhoMinus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_minus_two_eis, map_mul, map_intCast]
   push_cast
   rfl
 
@@ -772,9 +920,9 @@ theorem relator_minus_two (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : evalW (rhoMinus
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^3` of the holonomy (lift ⁺):
 `det Φ(∂r₂/∂x) = (4) · det(Φ(z) − 1)`, i.e. `T_4⁺ = 4`. -/
 theorem torsion_plus_four (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoPlus ω 3) .x r2).det = (4 : R) * (symMat 3 (holZ ω) - 1).det := by
-  rw [rhoPlus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_plus_four_eis, map_mul, map_intCast]
+    (foxD (rhoPlus ω 3) .x r2).det = (4 : R) * (symPow 3 (holZ ω) - 1).det := by
+  rw [rhoPlus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_plus_four_eis, map_mul, map_intCast]
   push_cast
   rfl
 
@@ -787,9 +935,9 @@ theorem relator_plus_four (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : evalW (rhoPlus 
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^3` of the holonomy (lift ⁻):
 `det Φ(∂r₂/∂x) = (36) · det(Φ(z) − 1)`, i.e. `T_4⁻ = 36`. -/
 theorem torsion_minus_four (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoMinus ω 3) .x r2).det = (36 : R) * (symMat 3 (holZ ω) - 1).det := by
-  rw [rhoMinus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_minus_four_eis, map_mul, map_intCast]
+    (foxD (rhoMinus ω 3) .x r2).det = (36 : R) * (symPow 3 (holZ ω) - 1).det := by
+  rw [rhoMinus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_minus_four_eis, map_mul, map_intCast]
   push_cast
   rfl
 
@@ -802,9 +950,9 @@ theorem relator_minus_four (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : evalW (rhoMinu
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^5` of the holonomy (lift ⁺):
 `det Φ(∂r₂/∂x) = (-98) · det(Φ(z) − 1)`, i.e. `T_6⁺ = -98`. -/
 theorem torsion_plus_six (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoPlus ω 5) .x r2).det = (-98 : R) * (symMat 5 (holZ ω) - 1).det := by
-  rw [rhoPlus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_plus_six_eis, map_mul, map_intCast]
+    (foxD (rhoPlus ω 5) .x r2).det = (-98 : R) * (symPow 5 (holZ ω) - 1).det := by
+  rw [rhoPlus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_plus_six_eis, map_mul, map_intCast]
   push_cast
   rfl
 
@@ -817,9 +965,9 @@ theorem relator_plus_six (ω : R) (hω : ω ^ 2 + ω + 1 = 0) : evalW (rhoPlus �
 `R` with `ω² + ω + 1 = 0`, for `ρ = Sym^5` of the holonomy (lift ⁻):
 `det Φ(∂r₂/∂x) = (726) · det(Φ(z) − 1)`, i.e. `T_6⁻ = 726`. -/
 theorem torsion_minus_six (ω : R) (hω : ω ^ 2 + ω + 1 = 0) :
-    (foxD (rhoMinus ω 5) .x r2).det = (726 : R) * (symMat 5 (holZ ω) - 1).det := by
-  rw [rhoMinus_eq_map ω hω, foxD_map, ← RingHom.map_det, symZ_sub_one_eq_map ω hω,
-    ← RingHom.map_det, torsion_minus_six_eis, map_mul, map_intCast]
+    (foxD (rhoMinus ω 5) .x r2).det = (726 : R) * (symPow 5 (holZ ω) - 1).det := by
+  rw [rhoMinus_eq_map ω hω, foxD_map, Kern.det_map, symZ_sub_one_eq_map ω hω,
+    Kern.det_map, torsion_minus_six_eis, map_mul, map_intCast]
   push_cast
   rfl
 
