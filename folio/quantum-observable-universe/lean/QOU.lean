@@ -4877,6 +4877,7 @@ import QOU.StandardModel.KummerRootChoiceTorsor
 import QOU.StandardModel.LambVermaContinuum
 import QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65
 import QOU.StandardModel.CupLineWordArtefacts
+import QOU.StandardModel.ElectronVertexClassFunctionNoGo
 import QOU.StandardModel.LeptonFramedGNSAndStrainOrder
 import QOU.StandardModel.LeptonGFactorClass
 import QOU.StandardModel.LeptonGFactorTree
