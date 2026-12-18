@@ -2260,7 +2260,7 @@
   "QOUBlocks:FluidDynamics.HelicityConservation": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.HelicityConservation",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2282,7 +2282,7 @@
   "QOUBlocks:FluidDynamics.KelvinDispersionDerivation": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.KelvinDispersionDerivation",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2370,7 +2370,7 @@
   "QOUBlocks:FluidDynamics.QNavierStokes": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.QNavierStokes",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2381,7 +2381,7 @@
   "QOUBlocks:FluidDynamics.QnsUnitLayers": {
    "library": "QOUBlocks",
    "module": "FluidDynamics.QnsUnitLayers",
-   "source": "folio/quantum-observable-universe/fluid-dynamics/qns-unit-layers.lean",
+   "source": "folio/quantum-observable-universe/mechanics-of-the-aether/qns-unit-layers.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -7922,7 +7922,7 @@
   "QOUBlocks:Observations.ColorSuperconductivityBorromean": {
    "library": "QOUBlocks",
    "module": "Observations.ColorSuperconductivityBorromean",
-   "source": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8010,7 +8010,7 @@
   "QOUBlocks:Observations.GravitySpectralPrefactor": {
    "library": "QOUBlocks",
    "module": "Observations.GravitySpectralPrefactor",
-   "source": "folio/quantum-observable-universe/observations/gravity-spectral-prefactor.lean",
+   "source": "folio/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8054,7 +8054,7 @@
   "QOUBlocks:Observations.LocalSubstrateQ": {
    "library": "QOUBlocks",
    "module": "Observations.LocalSubstrateQ",
-   "source": "folio/quantum-observable-universe/observations/local-substrate-q.lean",
+   "source": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8208,7 +8208,7 @@
   "QOUBlocks:Observations.TerminalResolutionProof": {
    "library": "QOUBlocks",
    "module": "Observations.TerminalResolutionProof",
-   "source": "folio/quantum-observable-universe/observations/terminal-resolution-proof.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8219,7 +8219,7 @@
   "QOUBlocks:Observations.ThreeCalibrationDiscipline": {
    "library": "QOUBlocks",
    "module": "Observations.ThreeCalibrationDiscipline",
-   "source": "folio/quantum-observable-universe/observations/three-calibration-discipline.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8351,7 +8351,7 @@
   "QOUBlocks:PredictedSpectra.AntiparticleCrossingReversal": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.AntiparticleCrossingReversal",
-   "source": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8373,7 +8373,7 @@
   "QOUBlocks:PredictedSpectra.BarSelfDualConfinementBand": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BarSelfDualConfinementBand",
-   "source": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8384,7 +8384,7 @@
   "QOUBlocks:PredictedSpectra.BarTDualitySubstrate": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BarTDualitySubstrate",
-   "source": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8428,7 +8428,7 @@
   "QOUBlocks:PredictedSpectra.BreitWheelerPairProduction": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.BreitWheelerPairProduction",
-   "source": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8626,7 +8626,7 @@
   "QOUBlocks:PredictedSpectra.GoldenSkewDualNode": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.GoldenSkewDualNode",
-   "source": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8714,7 +8714,7 @@
   "QOUBlocks:PredictedSpectra.LeptonNumberCategorical": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.LeptonNumberCategorical",
-   "source": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8747,7 +8747,7 @@
   "QOUBlocks:PredictedSpectra.NuclearSpinParity": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.NuclearSpinParity",
-   "source": "folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8791,7 +8791,7 @@
   "QOUBlocks:PredictedSpectra.QValueTransition": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.QValueTransition",
-   "source": "folio/quantum-observable-universe/predicted-spectra/q-value-transition.lean",
+   "source": "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8802,7 +8802,7 @@
   "QOUBlocks:PredictedSpectra.QuantumDilogarithmVolume": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.QuantumDilogarithmVolume",
-   "source": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8846,7 +8846,7 @@
   "QOUBlocks:PredictedSpectra.ShellClosureNormalForm": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.ShellClosureNormalForm",
-   "source": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -8879,7 +8879,7 @@
   "QOUBlocks:PredictedSpectra.SkeinFinitenessBound": {
    "library": "QOUBlocks",
    "module": "PredictedSpectra.SkeinFinitenessBound",
-   "source": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,

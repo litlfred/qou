@@ -652,7 +652,7 @@
       "lean_sha": "1277c50bc568",
       "checked_at": "2026-06-13T03:15:38.236Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/helicity-conservation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/helicity-conservation.lean": {
       "errors": [],
       "lean_sha": "7097346a1187",
       "checked_at": "2026-06-13T03:15:38.237Z"
@@ -662,7 +662,7 @@
       "lean_sha": "fa6c1cf6a7b6",
       "checked_at": "2026-06-13T03:15:38.240Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/kelvin-dispersion-derivation.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/kelvin-dispersion-derivation.lean": {
       "errors": [],
       "lean_sha": "a20bed965170",
       "checked_at": "2026-06-13T03:15:38.241Z"
@@ -752,7 +752,7 @@
       "lean_sha": "e6d444bc9d4e",
       "checked_at": "2026-06-13T03:15:38.257Z"
     },
-    "content/quantum-observable-universe/fluid-dynamics/q-navier-stokes.lean": {
+    "content/quantum-observable-universe/mechanics-of-the-aether/q-navier-stokes.lean": {
       "errors": [],
       "lean_sha": "a2a33df3f718",
       "checked_at": "2026-06-13T03:15:38.258Z"
@@ -1622,7 +1622,7 @@
       "lean_sha": "bd8618214bc2",
       "checked_at": "2026-06-13T03:15:39.380Z"
     },
-    "content/quantum-observable-universe/observations/borromean-hopf-energy-crossover.lean": {
+    "content/quantum-observable-universe/mass-theory/borromean-hopf-energy-crossover.lean": {
       "errors": [],
       "lean_sha": "bbb1666aa3c0",
       "checked_at": "2026-06-13T03:15:39.383Z"
@@ -1647,7 +1647,7 @@
       "lean_sha": "ec2a04933560",
       "checked_at": "2026-06-13T03:15:39.396Z"
     },
-    "content/quantum-observable-universe/observations/color-superconductivity-borromean.lean": {
+    "content/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean": {
       "errors": [],
       "lean_sha": "919ad14fd43c",
       "checked_at": "2026-06-13T03:15:39.397Z"
@@ -1702,7 +1702,7 @@
       "lean_sha": "9cbe9cf9e203",
       "checked_at": "2026-06-13T03:15:39.409Z"
     },
-    "content/quantum-observable-universe/observations/gravity-spectral-prefactor.lean": {
+    "content/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean": {
       "errors": [],
       "lean_sha": "029bafd43a58",
       "checked_at": "2026-06-13T03:15:39.409Z"
@@ -1722,7 +1722,7 @@
       "lean_sha": "b95007fab2c2",
       "checked_at": "2026-06-13T03:15:39.416Z"
     },
-    "content/quantum-observable-universe/observations/local-substrate-q.lean": {
+    "content/quantum-observable-universe/information-theory/local-substrate-q.lean": {
       "errors": [],
       "lean_sha": "86b035eaf833",
       "checked_at": "2026-06-13T03:15:39.420Z"
@@ -1797,7 +1797,7 @@
       "lean_sha": "5216589859bd",
       "checked_at": "2026-06-13T03:15:39.444Z"
     },
-    "content/quantum-observable-universe/observations/strangelet-crossing-energy.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/strangelet-crossing-energy.lean": {
       "errors": [],
       "lean_sha": "f2e4b7c5d902",
       "checked_at": "2026-06-13T03:15:39.445Z"
@@ -1817,12 +1817,12 @@
       "lean_sha": "e02c9a2b74c5",
       "checked_at": "2026-06-13T03:15:39.447Z"
     },
-    "content/quantum-observable-universe/observations/terminal-resolution-proof.lean": {
+    "content/quantum-observable-universe/mass-theory/terminal-resolution-proof.lean": {
       "errors": [],
       "lean_sha": "ef0b58f90242",
       "checked_at": "2026-06-13T03:15:39.450Z"
     },
-    "content/quantum-observable-universe/observations/three-calibration-discipline.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.lean": {
       "errors": [],
       "lean_sha": "7d672ab6cae8",
       "checked_at": "2026-06-13T03:15:39.453Z"
@@ -2342,7 +2342,7 @@
       "lean_sha": "beb88684a2b2",
       "checked_at": "2026-06-13T03:15:39.665Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean": {
       "errors": [],
       "lean_sha": "871076a197b0",
       "checked_at": "2026-06-13T03:15:39.668Z"
@@ -2352,12 +2352,12 @@
       "lean_sha": "17c9ab683169",
       "checked_at": "2026-06-13T03:15:39.679Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean": {
+    "content/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean": {
       "errors": [],
       "lean_sha": "16ffa3d00535",
       "checked_at": "2026-06-13T03:15:39.681Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean": {
+    "content/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean": {
       "errors": [],
       "lean_sha": "6497091e635b",
       "checked_at": "2026-06-13T03:15:39.683Z"
@@ -2387,7 +2387,7 @@
       "lean_sha": "b1ce5282e38e",
       "checked_at": "2026-06-13T03:15:39.705Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean": {
       "errors": [],
       "lean_sha": "74a715867d9b",
       "checked_at": "2026-06-13T03:15:39.708Z"
@@ -2462,7 +2462,7 @@
       "lean_sha": "b0eef5a5f8f0",
       "checked_at": "2026-06-13T03:15:39.755Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean": {
+    "content/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean": {
       "errors": [],
       "lean_sha": "7078f8502e33",
       "checked_at": "2026-06-13T03:15:39.758Z"
@@ -2502,12 +2502,12 @@
       "lean_sha": "d6fc6b6c94b6",
       "checked_at": "2026-06-13T03:15:39.771Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean": {
       "errors": [],
       "lean_sha": "7aae58b1c87a",
       "checked_at": "2026-06-13T03:15:39.771Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/metallic-character-knot.lean": {
+    "content/quantum-observable-universe/organic-chemistry/metallic-character-knot.lean": {
       "errors": [],
       "lean_sha": "2b720a876aa6",
       "checked_at": "2026-06-13T03:15:39.773Z"
@@ -2522,12 +2522,12 @@
       "lean_sha": "a858612bb264",
       "checked_at": "2026-06-13T03:15:39.774Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/noble-gas-characterization.lean": {
+    "content/quantum-observable-universe/information-theory/noble-gas-characterization.lean": {
       "errors": [],
       "lean_sha": "5d045667b710",
       "checked_at": "2026-06-13T03:15:39.774Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean": {
       "errors": [],
       "lean_sha": "de1b586729a3",
       "checked_at": "2026-06-13T03:15:39.774Z"
@@ -2542,12 +2542,12 @@
       "lean_sha": "e74b6edf3cb4",
       "checked_at": "2026-06-13T03:15:39.777Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/q-value-transition.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/q-value-transition.lean": {
       "errors": [],
       "lean_sha": "23be3fc94f82",
       "checked_at": "2026-06-13T03:15:39.781Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean": {
+    "content/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean": {
       "errors": [],
       "lean_sha": "93bc2507bbb1",
       "checked_at": "2026-06-13T03:15:39.782Z"
@@ -2562,7 +2562,7 @@
       "lean_sha": "d972f68a6819",
       "checked_at": "2026-06-13T03:15:39.785Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean": {
+    "content/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean": {
       "errors": [],
       "lean_sha": "73868b508bef",
       "checked_at": "2026-06-13T03:15:39.788Z"
@@ -2582,7 +2582,7 @@
       "lean_sha": "3d77b9e01e14",
       "checked_at": "2026-06-13T03:15:39.795Z"
     },
-    "content/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.lean": {
+    "content/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean": {
       "errors": [],
       "lean_sha": "ca844b15b572",
       "checked_at": "2026-06-13T03:15:39.795Z"
