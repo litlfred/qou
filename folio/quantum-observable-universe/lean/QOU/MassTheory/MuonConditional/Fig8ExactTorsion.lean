@@ -9,6 +9,9 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NoncommRing
 import Mathlib.Tactic.FinCases
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Exact twisted torsions of the figure-eight knot exterior, N = 2, 4, 6
 
@@ -275,7 +278,7 @@ theorem liftPerm_bijective :
     have : Perm.decomposeFin.symm (0, (Perm.decomposeFin ρ).2) = ρ := by
       rw [← hρ0, Prod.mk.eta, Equiv.symm_apply_apply]
     rw [this, hρ, ← mul_assoc]
-    simp
+    simp only [← Equiv.Perm.inv_def, inv_mul_cancel, one_mul]
 
 /-- **The first-row cofactor expansion is the Leibniz determinant.** By induction on the
 size: split each permutation by where it sends row `0` (`liftPerm_bijective`); the factor
@@ -475,12 +478,15 @@ instance : CommRing Eis where
   zero_add a := by ext <;> simp
   add_zero a := by ext <;> simp
   nsmul n a := ⟨n * a.re, n * a.im⟩
-  nsmul_zero a := by ext <;> simp
-  nsmul_succ n a := by ext <;> simp <;> ring
+  nsmul_zero a := by ext <;> (change ((0 : ℕ) : ℤ) * _ = _; simp)
+  nsmul_succ n a := by
+    ext <;> (change ((n + 1 : ℕ) : ℤ) * _ = ((n : ℕ) : ℤ) * _ + _; push_cast; ring)
   zsmul n a := ⟨n * a.re, n * a.im⟩
-  zsmul_zero' a := by ext <;> simp
-  zsmul_succ' n a := by ext <;> simp <;> ring
-  zsmul_neg' n a := by ext <;> simp [Int.negSucc_eq] <;> ring
+  zsmul_zero' a := by ext <;> (change (0 : ℤ) * _ = _; simp)
+  zsmul_succ' n a := by
+    ext <;> (change ((n.succ : ℕ) : ℤ) * _ = ((n : ℕ) : ℤ) * _ + _; push_cast; ring)
+  zsmul_neg' n a := by
+    ext <;> (change (Int.negSucc n) * _ = -(((n.succ : ℕ) : ℤ) * _); simp [Int.negSucc_eq]; ring)
   add_comm a b := by ext <;> simp <;> ring
   mul_assoc a b c := by ext <;> simp <;> ring
   one_mul a := by ext <;> simp
