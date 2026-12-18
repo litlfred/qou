@@ -1,5 +1,5 @@
 {
- "P1_max_abs_err": "1.2446e-60",
+ "P1_max_abs_err": "0.0",
  "P1_v_over_p_is_h2": true,
  "P2_dilation_covariance": true,
  "P2_comm_value_over_f": "1.0",
