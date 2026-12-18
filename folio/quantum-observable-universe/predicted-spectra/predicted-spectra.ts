@@ -23,6 +23,14 @@ export default chapter({
   title: "Predicted Particle Spectra",
   label: "chap:predicted-spectra",
   sections: [
+    // Owner ruling 2026-12-18 (17:31Z): Volume III takes R = the real
+    // numbers and cites the lemma or definition that defines each model
+    // quantity. This opening says how.
+    section({
+      title: "Reading the model over the real numbers",
+      label: "sec:vol-iii-real-numbers",
+      blocks: ["vol-iii-real-numbers-intro"],
+    }),
     section({
       title: "Fundamental fermions",
       label: "sec:fundamental-fermions",
