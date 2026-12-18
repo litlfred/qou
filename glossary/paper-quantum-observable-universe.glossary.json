@@ -629,7 +629,7 @@
     {
       "id": "categorical-lagrangian",
       "prefLabel": "categorical Lagrangian",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with categorical Dirac operator $\\mathcal{D}_\\nabla$ and a state $\\psi \\colon \\mathbf{1} \\to A$. The **categorical Lagrangian** is the endomorphism",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category is preadditive with biadditive $\\otimes$, with categorical Dirac operator $\\mathcal{D}_\\nabla$ and a state $\\psi \\colon \\mathbf{1} \\to A$. The **categorical Lagrangian** is the endomorphism",
       "notation": "categorical-lagrangian",
       "scopeNote": "Defined at def:categorical-lagrangian (definition) in \"Dynamics of the Vacuum\", section \"The Lagrangian\"; Lean: qou:QOU.CategoricalLagrangian.",
       "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-lagrangian.md#def:categorical-lagrangian",
