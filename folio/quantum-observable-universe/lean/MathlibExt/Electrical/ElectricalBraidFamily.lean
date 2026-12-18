@@ -19,6 +19,9 @@ Over any commutative ring; the one division is by a unit `S`.
 
 namespace MathlibExt.Electrical.BraidFamily
 
+/-- Lam–Pylyavskyy, Remark 4.1: the one-parameter family joining Lusztig's relation (`t = 0`)
+to the electrical braid relation (`t = 1`, their Theorem 4.1 (3)).
+Ref: [lam-pylyavskyy2015] Rem. 4.1, p. 7. Cited result: arxiv-1103.3475v3#remark:4.1 -/
 theorem electrical_braid_deformed {k A : Type*} [CommRing k] [Ring A] [Algebra k A]
     (e f : A) (t : k) (he : e * e = 0) (hf : f * f = 0)
     (hefe : e * f * e = t • e) (hfef : f * e * f = t • f)
@@ -62,7 +65,8 @@ def phi23 (r : R) (v : R × R × R) : R × R × R :=
 
 /-- Gorbounov–Talalaev, Theorem 3.6: the Ohm-law operator solves the local Yang–Baxter
 equation `φ₁₂(x₁) φ₁₃(x₂) φ₂₃(x₃) = φ₂₃(x₃') φ₁₃(x₂') φ₁₂(x₁')`, with `x₂' = x₁ + x₃ - x₁x₂x₃`
-a unit, `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`. -/
+a unit, `x₁' = x₁x₂/x₂'`, `x₃' = x₃x₂/x₂'`.
+Ref: [gorbounov-talalaev2019] Thm. 3.6, p. 11. Cited result: arxiv-1905.03522v1#theorem:3.6 -/
 theorem ohm_local_yang_baxter (x1 x2 x3 Si : R) (hS : (x1 + x3 - x1 * x2 * x3) * Si = 1)
     (v : R × R × R) :
     phi12 x1 (phi13 x2 (phi23 x3 v))
