@@ -176,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "7645869d8a256b17633ece53d8fe30973f8719f0",
+          "ref": "0c7b1f09ba2b30341a98ee7f324a7bffafa36d40",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -195,7 +195,7 @@
             "consent": {
               "by": "litlfred",
               "on": "2026-12-18",
-              "ref": "7645869d8a256b17633ece53d8fe30973f8719f0",
+              "ref": "0c7b1f09ba2b30341a98ee7f324a7bffafa36d40",
               "evidence": "litlfred 2026-12-18T12:46:45Z tapped \"Merge both and re-pin\" on the card \"Merge the two platform PRs and re-pin qou to them?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgXj3nh8veK5FM6qW4t6LQry) in the project thread \"Build per-paper Lean overview pages\". Brings folio-assistant-sci#316 (d6b321e1c2e3: cited-result-audit --overview) and cat-harness-tools#2688 (7645869d8a25: the per-paper Lean overview on each library page). Bean qou-uipl."
             }
           }
