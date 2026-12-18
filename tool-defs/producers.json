@@ -443,7 +443,7 @@
         "folio/quantum-observable-universe/knots-particles-confinement/hadron-proton-example.ts",
         "folio/quantum-observable-universe/mass-theory/mass-ordering-corrected.ts",
         "folio/quantum-observable-universe/nuclear-interactions/neutron-qvalue-symbolic.ts",
-        "folio/quantum-observable-universe/observations/three-calibration-discipline.ts"
+        "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.ts"
       ],
       "scriptExists": true
     },
@@ -1896,7 +1896,7 @@
         "computations/probes/gauge-coupling-uniqueness-probe.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.ts"
+        "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.ts"
       ],
       "scriptExists": true
     },
@@ -2682,7 +2682,7 @@
         "folio/quantum-observable-universe/mass-theory/mass-from-generators.ts",
         "folio/quantum-observable-universe/mass-theory/thurston-volume-additivity.ts",
         "folio/quantum-observable-universe/mass-theory/topological-mass-trefoil.ts",
-        "folio/quantum-observable-universe/observations/local-substrate-q.ts",
+        "folio/quantum-observable-universe/information-theory/local-substrate-q.ts",
         "folio/quantum-observable-universe/observations/skein-mass-relation.ts",
         "folio/quantum-observable-universe/predicted-spectra/bring-hyperbolic-knot-bloch-decomposition.ts"
       ],
@@ -3051,7 +3051,7 @@
         "computations/sdp-gamma-gamma-to-qqbar.witness.json"
       ],
       "blocks": [
-        "folio/quantum-observable-universe/observations/photon-channel-wedderburn-chain.ts"
+        "folio/quantum-observable-universe/mass-theory/photon-channel-wedderburn-chain.ts"
       ],
       "scriptExists": true
     },

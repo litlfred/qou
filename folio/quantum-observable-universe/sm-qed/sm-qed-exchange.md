@@ -1,0 +1,5 @@
+**Charge, phase and the photon.** A charged particle's quantum state carries a phase, and electric charge measures how fast that phase turns under the $\mathrm{U}(1)$ symmetry. Asking that the phase may be chosen independently at every point of space forces a new field to exist, to compare phases between neighbouring points. That field is the electromagnetic field, and its quantum is the photon. This is the basic pattern of a gauge theory: a local symmetry demands a carrier.
+
+Charged particles interact by emitting and absorbing photons. The photon has no charge itself, so photons do not interact with each other directly, and the photon has no mass, so the force reaches arbitrarily far and falls off as the inverse square of distance.
+
+*Further reading:* \cite[Ch.~4]{klute2020-mit-8701} ([Chapter 4: QED](https://ocw.mit.edu/courses/8-701-introduction-to-nuclear-and-particle-physics-fall-2020/pages/video-lectures/chapter-4--qed/)); \cite[Ch.~1]{tong-sm-lectures} ([chapter PDF](https://davidtong.org/pdfs/teaching/standard-model/standardmodel1.pdf)).

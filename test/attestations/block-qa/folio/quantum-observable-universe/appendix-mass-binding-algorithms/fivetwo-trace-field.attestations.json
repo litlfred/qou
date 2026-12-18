@@ -233,6 +233,26 @@
         "reviewed_at": "2026-12-08T00:33:02.126Z",
         "reviewed_sha": "4fa608d4d90519b66373202df916c1c77731a822",
         "evidence": "Statement (Vieta e1=2,e2=3,e3=1 over any CommRing gives disc -23; f=X^3-2X^2+3X-1 irreducible over Q; -23 and (-7)(-23)=161 not squares in Q) matches FiveTwo.fiveTwo_trace_field conjunct by conjunct (lean/QOU/Nuclear/FiveTwoTraceFieldArithmetic.lean:79-87; disc via disc_eq_neg_23, FiveTwoSumRuleIntegrand.lean:249-253, from the ring identity disc_eq_symm :232-239). Hypotheses identical, not vacuous (complex roots exist). Narrative proof explains each step (symmetric-function reason, rational root theorem, degree-3 factor must be linear, sign and 12^2<161<13^2) and mirrors the Lean route. sympy: discriminant(f)=-23, f irreducible over Q, f(1)=1, f(-1)=-7, 36-108-32+108-27=-23. lean-verify exit 0 sorry-free; axioms propext, Classical.choice, Quot.sound. No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "0621d7ca2c7b",
+          "ts": "18fc20215340"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-review-13225 at 2026-12-08T00:33:02.126Z (md hash 0841eb6f4c4c) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:independent-review-13225",
+          "reviewed_at": "2026-12-08T00:33:02.126Z",
+          "md": "0841eb6f4c4c"
+        }
       }
     ]
   }

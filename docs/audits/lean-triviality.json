@@ -47,7 +47,7 @@
     "QOU.Archimedean.BreitWheelerPairProduction": {
       "skipped": "decl-not-found",
       "ref_decl": "BreitWheelerPairProduction",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean"
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean"
     },
     "QOU.Archimedean.descartes": {
       "skipped": "decl-not-found",
@@ -97,12 +97,12 @@
     "QOU.Archimedean.nuclear_spin_parity": {
       "skipped": "decl-not-found",
       "ref_decl": "nuclear_spin_parity",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/nuclear-spin-parity.lean"
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/nuclear-spin-parity.lean"
     },
     "QOU.Archimedean.Positron": {
       "skipped": "decl-not-found",
       "ref_decl": "Positron",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/positron-knot.lean"
+      "lean_path": "folio/quantum-observable-universe/particles-defined/positron-knot.lean"
     },
     "QOU.Archimedean.QMomentum": {
       "skipped": "decl-not-found",
@@ -112,7 +112,7 @@
     "QOU.Archimedean.QqValue.value": {
       "skipped": "decl-not-found",
       "ref_decl": "value",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/q-value-transition.lean"
+      "lean_path": "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.lean"
     },
     "QOU.Archimedean.shell_structure_eigenvalues": {
       "skipped": "decl-not-found",
@@ -122,7 +122,7 @@
     "QOU.Archimedean.skein_finiteness_bound": {
       "skipped": "decl-not-found",
       "ref_decl": "skein_finiteness_bound",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/skein-finiteness-bound.lean"
+      "lean_path": "folio/quantum-observable-universe/mass-theory/skein-finiteness-bound.lean"
     },
     "QOU.Archimedean.skein_polynomial_transfer_matrix": {
       "skipped": "decl-not-found",
@@ -1172,12 +1172,12 @@
     },
     "QOU.Archimedean.BarSelfDualConfBand.bar_self_dual_confinement_band": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/bar-self-dual-confinement-band.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/bar-self-dual-confinement-band.lean",
       "checked_at": "2026-11-21T22:10:27.142Z"
     },
     "QOU.Archimedean.BarTDualitySubstrate.bar_t_duality_substrate": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/bar-t-duality-substrate.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/bar-t-duality-substrate.lean",
       "checked_at": "2026-11-21T22:21:54.150Z"
     },
     "QOU.Archimedean.baryonProductFromAlt": {
@@ -1187,7 +1187,7 @@
     },
     "QOU.Archimedean.BetaDecaySkein": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.lean",
+      "lean_path": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.lean",
       "checked_at": "2026-11-21T22:05:10.976Z"
     },
     "QOU.Archimedean.BlochQuotient.BlochGroup": {
@@ -1282,7 +1282,7 @@
       "closed": true,
       "steps": 6,
       "tactic": "aesop",
-      "lean_path": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean",
       "checked_at": "2026-11-21T20:08:01.044Z"
     },
     "QOU.Archimedean.force_carrier_bring_uniqueness": {
@@ -1314,7 +1314,7 @@
     },
     "QOU.Archimedean.gauge_coupling_uniqueness": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/gauge-coupling-uniqueness.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/gauge-coupling-uniqueness.lean",
       "checked_at": "2026-11-21T22:05:10.813Z"
     },
     "QOU.Archimedean.generation_completeness": {
@@ -1346,7 +1346,7 @@
     },
     "QOU.Archimedean.golden_skew_dual_node": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/golden-skew-dual-node.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/golden-skew-dual-node.lean",
       "checked_at": "2026-11-21T22:09:06.997Z"
     },
     "QOU.Archimedean.GoldenQuartetGalois.golden_quartet_galois": {
@@ -1380,7 +1380,7 @@
     },
     "QOU.Archimedean.HopfDiquark": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/hopf-diquark.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean",
       "checked_at": "2026-11-21T20:07:28.774Z"
     },
     "QOU.Archimedean.integer_stability": {
@@ -1412,7 +1412,7 @@
     },
     "QOU.Archimedean.LeptonNumber": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean",
       "checked_at": "2026-11-21T22:06:01.708Z"
     },
     "QOU.Archimedean.metallic_character_knot": {
@@ -1469,7 +1469,7 @@
       "closed": true,
       "steps": 1,
       "tactic": "trivial",
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.lean",
       "checked_at": "2026-11-21T22:08:13.067Z"
     },
     "QOU.Archimedean.QuarkAntiquarkProduction": {
@@ -1504,7 +1504,7 @@
     },
     "QOU.Archimedean.sequential_build_always_normal_form": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/shell-closure-normal-form.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/shell-closure-normal-form.lean",
       "checked_at": "2026-11-21T22:05:23.016Z"
     },
     "QOU.Archimedean.SingleVolumeIrrationality": {
@@ -1702,7 +1702,7 @@
     },
     "QOU.Braiding.crossingEnergy_split": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean",
       "checked_at": "2026-11-21T20:07:45.885Z"
     },
     "QOU.Braiding.hecke_gen_poly_reduction": {
@@ -3273,7 +3273,7 @@
     },
     "QOU.Experimental.LocalSubstrateQ": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/local-substrate-q.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/local-substrate-q.lean",
       "checked_at": "2026-11-21T20:05:04.364Z"
     },
     "QOU.Fermion": {
@@ -4506,7 +4506,7 @@
     },
     "QOU.Observations.CalibrationTriple": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/three-calibration-discipline.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.lean",
       "checked_at": "2026-11-21T20:06:00.247Z"
     },
     "QOU.Observations.CPViolationSpectralForm": {
@@ -4516,7 +4516,7 @@
     },
     "QOU.Observations.gravity_spectral_prefactor": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/gravity-spectral-prefactor.lean",
+      "lean_path": "folio/quantum-observable-universe/information-theory/gravity-spectral-prefactor.lean",
       "checked_at": "2026-11-21T20:05:40.495Z"
     },
     "QOU.Observations.hecke_satisfies_blitvic_hypothesis": {
@@ -4531,7 +4531,7 @@
     },
     "QOU.Observations.NVBringAction": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/observations/n-v-bring-action.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean",
       "checked_at": "2026-11-21T20:06:08.498Z"
     },
     "QOU.Observations.QPlancherelAsymptoticSkeleton": {
@@ -5454,7 +5454,7 @@
     },
     "QOU.Torsion.antiparticle_crossing_reversal": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/predicted-spectra/antiparticle-crossing-reversal.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/antiparticle-crossing-reversal.lean",
       "checked_at": "2026-11-21T22:20:51.159Z"
     },
     "QOU.Torsion.ArchimedeanMassFormula": {

@@ -1,0 +1,25 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a8dd03df9060",
+          "ts": "63fdbe78e501",
+          "lean": "c4c68864dc95",
+          "lean_statement": "b8da94a64b05"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:skf0-thread",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T19:54:27.812Z",
+        "reviewed_sha": "1946b881345d673ca4baf539978dfdc89893f97d",
+        "evidence": "Step 4 counting (span of right-parity classes; wrong parity in L; orbit sum kills (1,...,1); rank-nullity) = QOU.BraidKnot.CyclotomicDimensionUpperBound.finrank_newSpan_le / finrank_newSpan_le_pred over any Q-vector space; Steps 2-3 enter as the hypotheses him / hsum, supplied by the cited propositions. Sorry-free on Lean v4.24.0."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T19:54:27.812Z"
+}
