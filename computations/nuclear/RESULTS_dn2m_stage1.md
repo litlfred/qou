@@ -510,3 +510,15 @@ arm_4 (stage-11 table; ref = main 0.5571 %, 17.93 %, 1.348 dex, ²¹⁰Po 0.509)
 | lamQ | 0.6582 % | 22.38 % | 19.86 % | 32.99 % | 3.51 | −2.60 |
 
 Reading **(b)** for both (lamQ Qα 22.38 % is inside 1.25 × 17.93 = 22.41 %, but WKB 3.51 > 2.70). The exact λ̃ moves the slopes off mid-gap mainly at 126 (λ̃ sits low in the gap, more so in q) and 184 (no closure). k_skew = 4 stays selected; nothing wired.
+
+## Stage 16: full q-sphere centroids (orbit-orbit and l·s through J_q²), chamber check (2026-12-18)
+
+Requested by Carl's tap "Also q-CG quadrupole split" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMHSka71WJGU16WaU19d9tgi), which covers stage 16 then 17. **Not preregistered as a scored run:** the spectrum was computed first, as the chamber check the stage-15 preregistration already states for q-spherical spectra; nothing was scored.
+
+Centroids e = N − C_K·(J_q²(j) − J_q²(l) − J_q²(½)) − D_Thomas·(J_q²(l) − ⟨J_q²(l)⟩_N), q = q₀, N = 0..9:
+
+- Spin-orbit through J_q² is much stronger at high l (l = 6, j = 13/2: 8.43 against the classical 6).
+- **The 126 closure collapses:** gap 0.0925 ħω (classical 0.352). The largest gaps above 82 are now at **152 (0.311)** and 142 (0.21); 184 is not a closure. Order differs from the production 30-subshell chamber list from N = 4 upward.
+- The orbit-only q-sphere (stage 15 lamQ) keeps 2…126 and adds a gap at 164 (0.346).
+
+Reading: with C_K as derived (against the classical l·s), the full q-sphere spectrum fails the 7-magic chamber, so it is not scored; the producer's fixed chamber order would not even apply. Whether C_K should be read against J_q² is a derivation question, not a probe.
