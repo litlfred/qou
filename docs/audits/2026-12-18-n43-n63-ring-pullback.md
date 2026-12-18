@@ -52,3 +52,18 @@ well is still scalar-channel only. N43 stays counted.
 ## Also checked, not pursued
 C-parity route: V_V is C-odd and V_S is C-even, so V_V − V_S = −(antiparticle well). Read through the deck
 (N32's bit), this only constrains Γ-coupled coefficients; it cannot create the missing identity-coupled term.
+
+## Follow-up: the factor 2 with a non-scalar well and a Reeb source
+
+File `QOU/MassTheory/SpinOrbitSplitWithReebSource.lean` (sorry-free, imports Mathlib only; axioms propext, Quot.sound). Added on the owner's card tap 2026-12-18 22:30Z, verbatim "Add to PR 15637" (#15637 had merged, so it lands in a follow-up PR). The N43 row is not reworded. Total leading σ·L coefficient
+c = −A + (k − s): A is the channel-blind Reeb source (P4 of PR 14181), and k, s are the vector and scalar slopes.
+* `total_balanced_eq_two_mul_iff`: balanced (s = −k) is exactly twice vector-only iff A = 0.
+* `total_split_ratio`: for s = σk, c = r·c_vector iff (r − 1)A = (r − 1 + σ)k. With no source the ratio is 1 − σ
+  (`split_ratio_no_source`); a nonzero A pulls the ratio away from it.
+* `poly_balanced_eq_two_mul_iff`: with the polynomial lift, A = a·p'(w), and the factor 2 holds iff p'(w) = 0.
+  That is exactly where the lift has no l·s source.
+
+Verdict: a non-scalar well (k ≠ 0) is needed for any well-borne factor, and the split sets the factor to 1 − σ.
+But the factor 2 can be the Lorentz split of the *total* strength only where the Reeb lift is locally constant.
+Where κ = q − 1 comes from the Reeb term, the split gives no exact 2. So N43's 1/2 cannot be the Lorentz split
+and also ride on a live Reeb source. The two readings exclude each other. N43 stays counted.
