@@ -68,8 +68,8 @@ lemma count_letters (J : σ →₀ ℕ) (γ : σ) : (letters J).count γ = J γ 
     Finset.sum_ite_eq']
   simp
 
-lemma sorted_letters (J : σ →₀ ℕ) : List.Sorted (· ≤ ·) (letters J) := by
-  unfold List.Sorted letters
+lemma sorted_letters (J : σ →₀ ℕ) : List.Pairwise (· ≤ ·) (letters J) := by
+  unfold letters
   rw [List.pairwise_flatMap]
   refine ⟨fun α _ => List.pairwise_replicate.mpr (Or.inr le_rfl), ?_⟩
   refine (Finset.pairwise_sort (· ≤ ·) _).imp ?_
@@ -111,13 +111,13 @@ lemma prod_letters_X (J : σ →₀ ℕ) :
   rw [prod_map_X, wexp_letters]
 
 /-- On a sorted word the ordered symbol is the product of its letters. -/
-lemma ordSym_sorted (x : σ → A) {w : List σ} (hw : List.Sorted (· ≤ ·) w) :
+lemma ordSym_sorted (x : σ → A) {w : List σ} (hw : List.Pairwise (· ≤ ·) w) :
     ordSym k x ((w.map fun a => (X a : MvPolynomial σ k)).prod) = (w.map x).prod := by
   rw [prod_map_X, ordSym_monomial, one_smul, word,
     (letters_wexp_perm w).eq_of_pairwise' (sorted_letters _) hw]
 
 lemma ordSym_X (x : σ → A) (a : σ) : ordSym k x (X a) = x a := by
-  have := ordSym_sorted (k := k) x (w := [a]) (List.sorted_singleton a)
+  have := ordSym_sorted (k := k) x (w := [a]) (List.pairwise_singleton _ a)
   simpa using this
 
 /-! ### Elements killed by commutators -/
@@ -328,14 +328,14 @@ lemma ordSym_mul_x (γ : σ) (p : MvPolynomial σ k) :
     simp only [map_smul, smul_mul_assoc, mul_smul_comm, h1, smul_add]
 
 /-- Proposition 3.2.3 against a sorted word. -/
-lemma ordSym_mul_sorted (a : MvPolynomial σ k) {w : List σ} (hw : List.Sorted (· ≤ ·) w) :
+lemma ordSym_mul_sorted (a : MvPolynomial σ k) {w : List σ} (hw : List.Pairwise (· ≤ ·) w) :
     ordSym k x a * (w.map x).prod =
       ordSym k x (a * (w.map fun b => (X b : MvPolynomial σ k)).prod) +
         ε * ordSym k x (skewedBracket br a ((w.map fun b => (X b : MvPolynomial σ k)).prod)) := by
   induction w using List.reverseRecOn with
   | nil => simp [skewedBracket_one]
   | append_singleton w γ ih =>
-    have hw' : List.Sorted (· ≤ ·) w := (List.pairwise_append.mp hw).1
+    have hw' : List.Pairwise (· ≤ ·) w := (List.pairwise_append.mp hw).1
     have hle : ∀ b ∈ w, b ≤ γ := fun b hb =>
       (List.pairwise_append.mp hw).2.2 b hb γ (List.mem_singleton_self γ)
     set W := (w.map fun b => (X b : MvPolynomial σ k)).prod

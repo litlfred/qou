@@ -1,4 +1,5 @@
 import HeckeTemperleyLieb.OcneanuWeight
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # The quantum involution on the Markov weights: `y_λ(h − z) = y_{λ′}(z)`

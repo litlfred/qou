@@ -44,7 +44,7 @@ formula. -/
 theorem S1_eq_seminormalParam (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     S1 q = seminormalBlock q (seminormalParam q (-2)) := by
   have h4 : (1 : ℝ) - q ^ (-2 * (-2 : ℤ)) = 1 - q ^ 4 := by
-    norm_num [← zpow_natCast]
+    rw [show (-2 * (-2 : ℤ)) = ((4 : ℕ) : ℤ) by norm_num, zpow_natCast]
   have hne4 : (1 : ℝ) - q ^ 4 ≠ 0 := by
     intro hcon
     apply hq2

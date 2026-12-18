@@ -124,9 +124,9 @@ variable {m : ℕ}
 /-- The row lengths `(4, 1^m)`. -/
 def firstRowLens (m : ℕ) : List ℕ := 4 :: List.replicate m 1
 
-theorem firstRowLens_sorted (m : ℕ) : (firstRowLens m).Sorted (· ≥ ·) := by
+theorem firstRowLens_sorted (m : ℕ) : (firstRowLens m).Pairwise (· ≥ ·) := by
   unfold firstRowLens
-  refine List.sorted_cons.2 ⟨fun b hb => ?_, List.pairwise_replicate.2 (Or.inr le_rfl)⟩
+  refine List.pairwise_cons.2 ⟨fun b hb => ?_, List.pairwise_replicate.2 (Or.inr le_rfl)⟩
   rw [List.eq_of_mem_replicate hb]
   norm_num
 

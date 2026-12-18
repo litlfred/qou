@@ -893,7 +893,7 @@ theorem y_lambda_recipe_n2_partition_2 {R : Type u} [Field R]
     (`ocneanuWeight_conventionD_eq_schurPrincipal`). -/
 theorem yLambdaRecipe_eq_ocneanuWeight {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
     (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n)
-    (hs : lam.Sorted (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
+    (hs : lam.Pairwise (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
     yLambdaRecipe lam q
       = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs) := by
   obtain ⟨_, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam

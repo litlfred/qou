@@ -36,7 +36,7 @@ theorem firstRow_insertWord_concat (w : List ℕ) (x : ℕ) :
     firstRow (insertWord (w ++ [x])) = (rowInsert (firstRow (insertWord w)) x).1 := by
   simp [insertWord, List.foldl_append, firstRow_insert]
 
-theorem firstRow_sorted (w : List ℕ) : (firstRow (insertWord w)).Sorted (· ≤ ·) := by
+theorem firstRow_sorted (w : List ℕ) : (firstRow (insertWord w)).Pairwise (· ≤ ·) := by
   induction w using List.reverseRecOn with
   | nil => simp [insertWord, firstRow]
   | append_singleton w x ih =>
@@ -95,7 +95,7 @@ theorem getD_eq_getElem' (r : List ℕ) (i : ℕ) (h : i < r.length) : r.getD i 
 
 /-- The first-row invariant of a row `r` against the letters `w` read so far. -/
 def RowInv (w r : List ℕ) : Prop :=
-  ∀ l : List ℕ, List.Sublist l w → l.Sorted (· < ·) → (hl : l ≠ []) →
+  ∀ l : List ℕ, List.Sublist l w → l.Pairwise (· < ·) → (hl : l ≠ []) →
     l.length ≤ r.length ∧ r.getD (l.length - 1) 0 ≤ l.getLast hl
 
 theorem rowInv_nil : RowInv [] [] := by
@@ -103,7 +103,7 @@ theorem rowInv_nil : RowInv [] [] := by
   exact absurd (List.sublist_nil.1 hl) hne
 
 /-- One letter of the invariant. -/
-theorem rowInv_concat (w r : List ℕ) (x : ℕ) (ih : RowInv w r) (hsort : r.Sorted (· ≤ ·)) :
+theorem rowInv_concat (w r : List ℕ) (x : ℕ) (ih : RowInv w r) (hsort : r.Pairwise (· ≤ ·)) :
     RowInv (w ++ [x]) (rowInsert r x).1 := by
   intro l hl hs hne
   have hpos : 0 < l.length := List.length_pos_iff.2 hne
@@ -126,7 +126,7 @@ theorem rowInv_concat (w r : List ℕ) (x : ℕ) (ih : RowInv w r) (hsort : r.So
     · subst h0
       obtain ⟨h', h''⟩ := rowInsert_getElem_le_of_lt r x 0 (Nat.zero_le _)
         (fun i hi => absurd hi (Nat.not_lt_zero _))
-      refine ⟨by simpa using h', ?_⟩
+      refine ⟨by simpa [Nat.one_le_iff_ne_zero, Nat.pos_iff_ne_zero] using h', ?_⟩
       rw [List.length_nil, getD_eq_getElem' _ _ h']
       exact h''
     · obtain ⟨hlen, hle⟩ := ih l₁ h₁ (hs.sublist (List.sublist_append_left _ _)) h0
@@ -154,7 +154,7 @@ theorem firstRow_inv (w : List ℕ) : RowInv w (firstRow (insertWord w)) := by
 
 /-- **The easy half of Schensted's theorem**: a strictly increasing subsequence of `w` is no
 longer than the first row of the insertion tableau `P(w)`. -/
-theorem length_le_firstRow (w l : List ℕ) (hl : List.Sublist l w) (hs : l.Sorted (· < ·)) :
+theorem length_le_firstRow (w l : List ℕ) (hl : List.Sublist l w) (hs : l.Pairwise (· < ·)) :
     l.length ≤ (firstRow (insertWord w)).length := by
   by_cases h : l = []
   · subst h; exact Nat.zero_le _

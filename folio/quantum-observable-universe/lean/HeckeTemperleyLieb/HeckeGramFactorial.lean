@@ -47,7 +47,7 @@ variable {K A : Type*} [Field K] [Ring A] [Algebra K A] [FiniteDimensional K A]
 theorem isSemisimpleRing_of_gram_det_eq_qFactorial
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A)
     {q c : K} (hq : q ≠ 1) (hc : c ≠ 0) {n : ℕ} (hgen : QGeneric q n)
-    (hdet : (BilinForm.toMatrix b (regTraceBilin K A)).det = c * qFactorial q n) :
+    (hdet : (LinearMap.BilinForm.toMatrix b (regTraceBilin K A)).det = c * qFactorial q n) :
     IsSemisimpleRing A :=
   isSemisimpleRing_of_regTraceGram_det_ne_zero b
     (by rw [hdet]; exact mul_ne_zero hc ((qFactorial_ne_zero_iff hq n).mpr hgen))
@@ -59,7 +59,7 @@ theorem isSemisimpleRing_of_gram_det_eq_qFactorial
 theorem isSemisimpleRing_of_gram_det_eq_qFactorial_one
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι K A)
     {q : K} (hq : q ≠ 1) {n : ℕ} (hgen : QGeneric q n)
-    (hdet : (BilinForm.toMatrix b (regTraceBilin K A)).det = qFactorial q n) :
+    (hdet : (LinearMap.BilinForm.toMatrix b (regTraceBilin K A)).det = qFactorial q n) :
     IsSemisimpleRing A :=
   isSemisimpleRing_of_gram_det_eq_qFactorial b hq one_ne_zero hgen
     (by rw [hdet, one_mul])
@@ -74,7 +74,7 @@ theorem isSemisimpleRing_of_gram_det_eq_qFactorial_one_lt
     {B : Type*} [Ring B] [Algebra ℝ B] [FiniteDimensional ℝ B]
     {ι : Type*} [Fintype ι] [DecidableEq ι] (b : Module.Basis ι ℝ B)
     {q c : ℝ} (hq : 1 < q) (hc : c ≠ 0) {n : ℕ}
-    (hdet : (BilinForm.toMatrix b (regTraceBilin ℝ B)).det = c * qFactorial q n) :
+    (hdet : (LinearMap.BilinForm.toMatrix b (regTraceBilin ℝ B)).det = c * qFactorial q n) :
     IsSemisimpleRing B :=
   isSemisimpleRing_of_gram_det_eq_qFactorial b hq.ne' hc
     (qGeneric_of_one_lt hq n) hdet

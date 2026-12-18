@@ -82,10 +82,11 @@ theorem root_quad :
     AdjoinRoot.root (heckePoly K q) * AdjoinRoot.root (heckePoly K q)
       = (q - 1) • AdjoinRoot.root (heckePoly K q)
         + q • (1 : AdjoinRoot (heckePoly K q)) := by
-  have h : aeval (AdjoinRoot.root (heckePoly K q)) (heckePoly K q) = 0 := by
-    rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]
-  simp only [heckePoly, map_sub, map_mul, map_pow, aeval_X, aeval_C] at h
-  simp only [heckePoly, Algebra.smul_def, map_sub, map_one] at h ⊢
+  have h : (heckePoly K q).eval₂ (AdjoinRoot.of (heckePoly K q))
+      (AdjoinRoot.root (heckePoly K q)) = 0 := AdjoinRoot.eval₂_root _
+  conv at h => lhs; arg 3; unfold heckePoly
+  rw [eval₂_sub, eval₂_sub, eval₂_mul, eval₂_X_pow, eval₂_C, eval₂_C, eval₂_X] at h
+  simp only [Algebra.smul_def, AdjoinRoot.algebraMap_eq, map_sub, map_one] at h ⊢
   linear_combination h
 
 /-- **The rank-1 comparison map (sorry-free).**  `H₂(q) = IwahoriHecke K q 1`
@@ -117,15 +118,18 @@ Built with `Polynomial.eval₂AlgHom'` (noncommutative target) and descended via
     **noncommutative-target** eval: the only hypothesis is that scalars commute
     with `σ₀`, which `Algebra.commutes` supplies. -/
 noncomputable def evalSigma : K[X] →ₐ[K] IwahoriHecke K q 1 :=
-  Polynomial.eval₂AlgHom' (Algebra.ofId K (IwahoriHecke K q 1)) (σ K q 1 0)
+  Polynomial.eval₂AlgHom (Algebra.ofId K (IwahoriHecke K q 1)) (σ K q 1 0)
     (fun a => Algebra.commutes a (σ K q 1 0))
 
 @[simp] theorem evalSigma_X : evalSigma K q X = σ K q 1 0 := by
-  simp [evalSigma]
+  show eval₂ (Algebra.ofId K (IwahoriHecke K q 1)).toRingHom (σ K q 1 0) X = _
+  rw [eval₂_X]
 
 @[simp] theorem evalSigma_C (a : K) :
     evalSigma K q (C a) = algebraMap K (IwahoriHecke K q 1) a := by
-  simp [evalSigma]
+  show eval₂ (Algebra.ofId K (IwahoriHecke K q 1)).toRingHom (σ K q 1 0) (C a) = _
+  rw [eval₂_C]
+  rfl
 
 /-- **The Hecke quadratic dies in `H` (sorry-free).**  This is what lets the
     evaluation descend through the quotient. -/

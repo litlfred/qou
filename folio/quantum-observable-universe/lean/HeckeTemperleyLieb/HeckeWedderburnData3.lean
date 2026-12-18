@@ -2,6 +2,9 @@ import HeckeTemperleyLieb.HeckeWedderburn3
 import HeckeTemperleyLieb.HeckeMarkov3
 import HeckeTemperleyLieb.QSchurWeyl
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # `QOU.SchurWeyl.HeckeWedderburnData3` — the `HeckeWedderburnData` instance at `n = 3`
 (bean `qou-tpl5`, part B)

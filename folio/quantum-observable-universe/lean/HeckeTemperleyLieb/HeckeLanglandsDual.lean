@@ -147,13 +147,16 @@ theorem isHeckeFamily_σInv : IsHeckeFamily (⅟q) n (σInv K q n) where
       Units.ext (σ_braid K q n i hi)
     have := congrArg (fun u : (IwahoriHecke K q n)ˣ => ((u⁻¹ : (IwahoriHecke K q n)ˣ) :
       IwahoriHecke K q n)) hb
-    simpa only [mul_inv_rev, Units.val_mul, mul_assoc] using this
+    simp only [mul_inv_rev, Units.val_mul, mul_assoc] at this
+    rw [mul_assoc, mul_assoc]
+    exact this
   commute i j hij := by
     have hc : σUnit K q n i * σUnit K q n j = σUnit K q n j * σUnit K q n i :=
       Units.ext (σ_commute K q n i j hij)
     have := congrArg (fun u : (IwahoriHecke K q n)ˣ => ((u⁻¹ : (IwahoriHecke K q n)ˣ) :
       IwahoriHecke K q n)) hc
-    simpa only [mul_inv_rev, Units.val_mul] using this.symm
+    simp only [mul_inv_rev, Units.val_mul] at this
+    exact this.symm
 
 end Families
 

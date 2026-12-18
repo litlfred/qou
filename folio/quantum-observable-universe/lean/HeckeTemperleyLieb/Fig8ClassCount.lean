@@ -174,7 +174,7 @@ theorem CellsRel.removeCorner {P : Archimedean.SkewSYT.Partition} (hP : CellsRel
     · exact hab'
   have hparts : (P.removeCorner i₀).parts = M := by
     show M.insertionSort (· ≥ ·) = M
-    exact List.Sorted.insertionSort_eq hsorted
+    exact List.Pairwise.insertionSort_eq hsorted
   intro i j
   rw [mem_cells_iff_part, mem_eraseCorner, hP.mem_iff]
   have : (P.removeCorner i₀).part i = M.getD i 0 := by

@@ -61,13 +61,13 @@ theorem decLen_lt {i j : Fin N} (hij : i < j) (hw : w j < w i) : decLen w i < de
 /-- A chain realising `decLen`, listed from its last position backwards: positions decrease and
 values increase along the list. -/
 theorem exists_decChain_aux (k : ℕ) (j : Fin N) (hj : (j : ℕ) = k) :
-    ∃ l : List (Fin N), l.head? = some j ∧ l.Sorted (· > ·) ∧ (l.map w).Sorted (· < ·) ∧
+    ∃ l : List (Fin N), l.head? = some j ∧ l.Pairwise (· > ·) ∧ (l.map w).Pairwise (· < ·) ∧
       l.length = decLen w j := by
   induction k using Nat.strong_induction_on generalizing j with
   | _ k ih =>
     set S := Finset.univ.filter fun i : Fin N => i < j ∧ w j < w i
     by_cases hS : S = ∅
-    · refine ⟨[j], rfl, List.sorted_singleton _, List.sorted_singleton _, ?_⟩
+    · refine ⟨[j], rfl, List.pairwise_singleton _ _, List.pairwise_singleton _ _, ?_⟩
       rw [decLen_eq w j]
       change 1 = 1 + (S.attach.sup fun i => decLen w i.1)
       simp [hS]
@@ -81,24 +81,24 @@ theorem exists_decChain_aux (k : ℕ) (j : Fin N) (hj : (j : ℕ) = k) :
         | nil => simp at hhead
         | cons a rest => simp only [List.head?_cons, Option.some.injEq] at hhead; exact ⟨rest, hhead ▸ rfl⟩
       refine ⟨j :: i :: rest, rfl, ?_, ?_, ?_⟩
-      · rw [List.sorted_cons]
+      · rw [List.pairwise_cons]
         refine ⟨fun b hb => ?_, hs⟩
         rcases List.mem_cons.1 hb with rfl | hb
         · exact hi'.1
-        · exact lt_trans ((List.sorted_cons.1 hs).1 b hb) hi'.1
-      · rw [List.map_cons, List.sorted_cons]
+        · exact lt_trans ((List.pairwise_cons.1 hs).1 b hb) hi'.1
+      · rw [List.map_cons, List.pairwise_cons]
         refine ⟨fun b hb => ?_, hv⟩
         rw [List.map_cons] at hv
         rcases List.mem_cons.1 hb with rfl | hb
         · exact hi'.2
-        · exact lt_trans hi'.2 ((List.sorted_cons.1 hv).1 b hb)
+        · exact lt_trans hi'.2 ((List.pairwise_cons.1 hv).1 b hb)
       · rw [decLen_eq w j, List.length_cons, hlen]
         change decLen w i + 1 = 1 + (S.attach.sup fun i => decLen w i.1)
         rw [← hsup]
         omega
 
 theorem exists_decChain (j : Fin N) :
-    ∃ l : List (Fin N), l.head? = some j ∧ l.Sorted (· > ·) ∧ (l.map w).Sorted (· < ·) ∧
+    ∃ l : List (Fin N), l.head? = some j ∧ l.Pairwise (· > ·) ∧ (l.map w).Pairwise (· < ·) ∧
       l.length = decLen w j :=
   exists_decChain_aux w j j rfl
 
@@ -107,7 +107,7 @@ theorem one_le_decLen (j : Fin N) : 1 ≤ decLen w j := by
 
 /-- If every decreasing chain has length at most `k`, so does `decLen`. -/
 theorem decLen_le {k : ℕ}
-    (hk : ∀ l : List (Fin N), l.Sorted (· > ·) → (l.map w).Sorted (· < ·) → l.length ≤ k)
+    (hk : ∀ l : List (Fin N), l.Pairwise (· > ·) → (l.map w).Pairwise (· < ·) → l.length ≤ k)
     (j : Fin N) : decLen w j ≤ k := by
   obtain ⟨l, -, hs, hv, hlen⟩ := exists_decChain w j
   exact hlen ▸ hk l hs hv
@@ -121,7 +121,7 @@ section Inc
 variable {N : ℕ}
 
 /-- A strictly increasing list of positions is a sublist of `finRange`. -/
-theorem sublist_finRange {L : List (Fin N)} (hL : L.Sorted (· < ·)) :
+theorem sublist_finRange {L : List (Fin N)} (hL : L.Pairwise (· < ·)) :
     List.Sublist L (List.finRange N) :=
   List.sublist_of_subperm_of_sorted
     (List.subperm_of_subset hL.nodup (fun a _ => List.mem_finRange a)) hL
@@ -129,11 +129,11 @@ theorem sublist_finRange {L : List (Fin N)} (hL : L.Sorted (· < ·)) :
 
 /-- An increasing subsequence of `π` is no longer than the first row of `P(π)`. -/
 theorem length_le_firstRow_of_perm (π : Perm (Fin N)) {L : List (Fin N)}
-    (hL : L.Sorted (· < ·)) (hv : (L.map π).Sorted (· < ·)) :
+    (hL : L.Pairwise (· < ·)) (hv : (L.map π).Pairwise (· < ·)) :
     L.length ≤ (Schensted.firstRow (Schensted.insertWord (Schensted.wordOfPerm π))).length := by
   have hsub : List.Sublist (L.map fun i => (π i : ℕ) + 1) (Schensted.wordOfPerm π) :=
     (sublist_finRange hL).map _
-  have hsort : (L.map fun i => (π i : ℕ) + 1).Sorted (· < ·) := by
+  have hsort : (L.map fun i => (π i : ℕ) + 1).Pairwise (· < ·) := by
     have : (L.map fun i => (π i : ℕ) + 1) = (L.map π).map fun v : Fin N => (v : ℕ) + 1 := by
       rw [List.map_map]; rfl
     rw [this]
@@ -163,7 +163,7 @@ theorem rskShape_eq {N : ℕ} (x : MurphyIndex N) :
   simp only [Schensted.rskEquiv_apply] at h2
   exact h2.trans rfl
 
-theorem headD_le_rowLen (T : List (List ℕ)) (h : (Schensted.tableauShape T).Sorted (· ≥ ·)) :
+theorem headD_le_rowLen (T : List (List ℕ)) (h : (Schensted.tableauShape T).Pairwise (· ≥ ·)) :
     (T.headD []).length ≤ (YoungDiagram.ofRowLens (Schensted.tableauShape T) h).rowLen 0 := by
   cases T with
   | nil => simp
@@ -186,8 +186,8 @@ variable {m : ℕ}
 /-- An increasing subsequence of the RSK permutation of an index in `lowIdx` has length at most
 `3`. -/
 theorem length_le_three_of_lowIdx (x : MurphyIndex (m + 3 + 1)) (hx : x ∈ lowIdx m)
-    {L : List (Fin (m + 3 + 1))} (hL : L.Sorted (· < ·))
-    (hv : (L.map (murphyIndexEquivPerm _ x)).Sorted (· < ·)) : L.length ≤ 3 := by
+    {L : List (Fin (m + 3 + 1))} (hL : L.Pairwise (· < ·))
+    (hv : (L.map (murphyIndexEquivPerm _ x)).Pairwise (· < ·)) : L.length ≤ 3 := by
   have h1 := length_le_firstRow_of_perm _ hL hv
   have h2 := firstRow_le_rowLen (Schensted.wordOfPerm (murphyIndexEquivPerm _ x))
   rw [rskShape_eq] at h2
@@ -205,11 +205,11 @@ theorem lowPerm_injective : Function.Injective (lowPerm (m := m)) := by
 
 /-- A decreasing subsequence of `lowPerm x` has length at most `3`. -/
 theorem decChain_le_three (x : MurphyIndex (m + 3 + 1)) (hx : x ∈ lowIdx m)
-    (l : List (Fin (m + 3 + 1))) (hs : l.Sorted (· > ·))
-    (hv : (l.map (lowPerm x)).Sorted (· < ·)) : l.length ≤ 3 := by
-  have hL : (l.map Fin.rev).Sorted (· < ·) :=
+    (l : List (Fin (m + 3 + 1))) (hs : l.Pairwise (· > ·))
+    (hv : (l.map (lowPerm x)).Pairwise (· < ·)) : l.length ≤ 3 := by
+  have hL : (l.map Fin.rev).Pairwise (· < ·) :=
     hs.map _ (fun a b h => Fin.rev_lt_rev.2 h)
-  have hv' : ((l.map Fin.rev).map (murphyIndexEquivPerm _ x)).Sorted (· < ·) := by
+  have hv' : ((l.map Fin.rev).map (murphyIndexEquivPerm _ x)).Pairwise (· < ·) := by
     rw [List.map_map]
     exact hv
   have := length_le_three_of_lowIdx x hx hL hv'

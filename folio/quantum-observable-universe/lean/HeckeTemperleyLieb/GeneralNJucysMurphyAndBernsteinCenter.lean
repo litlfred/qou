@@ -665,7 +665,7 @@ theorem subgroup_closure_mul_comm {G : Type*} [Group G] {s : Set G}
         _ = (y * u₁) * u₂ := by rw [hu₁]
         _ = y * (u₁ * u₂) := by simp only [mul_assoc])
     (fun u _ hu => by
-      dsimp only at hu ⊢
+      (try dsimp only at hu ⊢)
       calc u⁻¹ * y = u⁻¹ * (y * (u * u⁻¹)) := by rw [mul_inv_cancel, mul_one]
         _ = u⁻¹ * ((y * u) * u⁻¹) := by rw [mul_assoc]
         _ = u⁻¹ * ((u * y) * u⁻¹) := by rw [← hu]
@@ -676,14 +676,14 @@ theorem subgroup_closure_mul_comm {G : Type*} [Group G] {s : Set G}
     (fun b hb => hs a ha b hb)
     (by simp)
     (fun v₁ v₂ _ _ hv₁ hv₂ => by
-      dsimp only at hv₁ hv₂ ⊢
+      (try dsimp only at hv₁ hv₂ ⊢)
       calc a * (v₁ * v₂) = (a * v₁) * v₂ := by simp only [mul_assoc]
         _ = (v₁ * a) * v₂ := by rw [hv₁]
         _ = v₁ * (a * v₂) := by simp only [mul_assoc]
         _ = v₁ * (v₂ * a) := by rw [hv₂]
         _ = (v₁ * v₂) * a := by simp only [mul_assoc])
     (fun v _ hv => by
-      dsimp only at hv ⊢
+      (try dsimp only at hv ⊢)
       calc a * v⁻¹ = (v⁻¹ * v) * a * v⁻¹ := by rw [inv_mul_cancel, one_mul]
         _ = v⁻¹ * (v * a) * v⁻¹ := by simp only [mul_assoc]
         _ = v⁻¹ * (a * v) * v⁻¹ := by rw [← hv]
@@ -799,10 +799,10 @@ theorem adjoin_mul_comm_of_pairwise {A : Type*} [Ring A] [Algebra R A] {s : Set 
     (fun a ha => ?_)
     (fun r => (Algebra.commutes r y))
     (fun u₁ u₂ _ _ hu₁ hu₂ => by
-      dsimp only at hu₁ hu₂ ⊢
+      (try dsimp only at hu₁ hu₂ ⊢)
       rw [add_mul, mul_add, hu₁, hu₂])
     (fun u₁ u₂ _ _ hu₁ hu₂ => by
-      dsimp only at hu₁ hu₂ ⊢
+      (try dsimp only at hu₁ hu₂ ⊢)
       calc (u₁ * u₂) * y = u₁ * (u₂ * y) := by simp only [mul_assoc]
         _ = u₁ * (y * u₂) := by rw [hu₂]
         _ = (u₁ * y) * u₂ := by simp only [mul_assoc]
@@ -814,10 +814,10 @@ theorem adjoin_mul_comm_of_pairwise {A : Type*} [Ring A] [Algebra R A] {s : Set 
     (fun b hb => hs a ha b hb)
     (fun r => (Algebra.commutes r a).symm)
     (fun v₁ v₂ _ _ hv₁ hv₂ => by
-      dsimp only at hv₁ hv₂ ⊢
+      (try dsimp only at hv₁ hv₂ ⊢)
       rw [mul_add, add_mul, hv₁, hv₂])
     (fun v₁ v₂ _ _ hv₁ hv₂ => by
-      dsimp only at hv₁ hv₂ ⊢
+      (try dsimp only at hv₁ hv₂ ⊢)
       calc a * (v₁ * v₂) = (a * v₁) * v₂ := by simp only [mul_assoc]
         _ = (v₁ * a) * v₂ := by rw [hv₁]
         _ = v₁ * (a * v₂) := by simp only [mul_assoc]
