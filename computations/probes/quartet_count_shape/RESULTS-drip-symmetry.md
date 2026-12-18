@@ -19,3 +19,7 @@ Interpretation (fixed in the preregistration): the light excess is a symmetry co
 like weight cannot supply it, and a bulk D²/A term is the wrong form. It overshoots the light neutron-rich nuclei and
 double-counts in heavy ones, where the like weight w < 1 already carries the cost. A surface or drip-line form is needed.
 Neither arm is adopted.
+
+Correction (2026-12-18, after `LikeWeightSymmetryContent.lean`): the like weight carries only (3/2)(1 − w)b·D²/A = 0.724·D²/A,
+about 6 % of the kinetic term, so the double-counting reading above is not supported; the heavy-band balance includes a
+compensation not yet identified. See docs/audits/2026-12-18-like-weight-symmetry-content.md.
