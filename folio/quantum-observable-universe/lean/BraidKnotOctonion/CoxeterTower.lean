@@ -6,6 +6,7 @@ import BraidKnotOctonion.CoxeterCarrierEquiv
 import BraidKnotOctonion.HeckeColimitTensorTrace
 import MathlibExt.AlgebraTowerColimit
 
+
 /-!
 # The Coxeter-presentation Hecke tower, and its braided Markov trace
 
@@ -156,7 +157,7 @@ theorem skeinBalancedEquiv_heckeIncl {K : Type*} [Field K] (q : K) (hq : q ≠ 0
       = (coxIncl K (q * q) n).comp (skeinBalancedEquiv q hq n).toAlgHom := by
     apply QOU.SchurWeyl.Hecke.hom_ext
     intro i
-    simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe,
+    simp only [AlgHom.comp_apply, AlgEquiv.toAlgHom_eq_coe, AlgHom.coe_coe, AlgEquiv.coe_algHom,
       QOU.SchurWeyl.HeckeInclusion.heckeIncl_σ, skeinBalancedEquiv_σ, map_smul, coxIncl_T]
   exact AlgHom.congr_fun h x
 

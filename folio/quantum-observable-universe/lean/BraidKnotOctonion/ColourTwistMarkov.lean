@@ -82,6 +82,7 @@ import Mathlib.Tactic.FinCases
 import HeckeTemperleyLieb.OcneanuWeight
 import BraidKnotOctonion.FibreDimensionForcesTL
 
+
 namespace QOU.Braiding.ColourTwist
 
 open Matrix
@@ -104,8 +105,8 @@ theorem jimboR_hecke (q : R) (hq : q ≠ 0) :
     (jimboR q - q • (1 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R)) *
       (jimboR q + q⁻¹ • (1 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) R)) = 0 := by
   ext ⟨c, d⟩ ⟨a, b⟩
-  simp only [mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, sub_apply, add_apply,
-    smul_apply, one_apply, zero_apply, smul_eq_mul]
+  simp only [mul_apply, Fintype.sum_prod_type, Fin.sum_univ_three, sub_apply (A := _), add_apply (A := _),
+    smul_apply (A := _), one_apply, zero_apply (m := _), smul_eq_mul]
   fin_cases c <;> fin_cases d <;> fin_cases a <;> fin_cases b <;>
     simp [jimboR] <;> field_simp <;> ring
 

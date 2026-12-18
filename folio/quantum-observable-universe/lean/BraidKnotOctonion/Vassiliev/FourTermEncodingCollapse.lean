@@ -6,6 +6,7 @@ import BraidKnotOctonion.Vassiliev.WeightSystem
 import Mathlib.GroupTheory.Perm.Fin
 import Mathlib.Logic.Equiv.Fin.Rotate
 
+
 /-!
 # The former commutator-shaped 4T encoding collapses the chord-diagram space
 
@@ -58,7 +59,7 @@ noncomputable def slideRelator (D : ChordDiagram n) (i j : Fin (2 * n)) : CDModu
     + CDModule.of (D.conj (adjTransp i * adjTransp j))
 
 /-- The span of the former relators. -/
-def slideSubmodule : Submodule R (CDModule R n) :=
+noncomputable def slideSubmodule : Submodule R (CDModule R n) :=
   Submodule.span R {v | ∃ (D : ChordDiagram n) (i j : Fin (2 * n)), v = slideRelator R D i j}
 
 /-- The former relator with equal indices is twice a single endpoint slide. -/
@@ -92,7 +93,7 @@ theorem closure_adjTransp (N : ℕ) :
     rintro _ ⟨j, rfl⟩
     apply Submonoid.subset_closure
     refine ⟨j.castSucc, ?_⟩
-    simp only [finRotate_succ_apply, Fin.coeSucc_eq_succ]
+    simp only [finRotate_apply, Fin.coeSucc_eq_succ]
 
 /-- When `2` is a unit, `⟨D·g⟩ − ⟨D⟩` is a 4T relation for every relabelling `g`. -/
 theorem conj_sub_mem (h2 : IsUnit (2 : R)) (g : Perm (Fin (2 * n))) (D : ChordDiagram n) :
@@ -131,7 +132,7 @@ theorem exists_conj_hasAdjacentChord (k : ℕ) (D : ChordDiagram (k + 1)) :
     | zero => exact i.elim0
     | succ m =>
       have hm : 1 < m + 1 := by omega
-      rw [finRotate_succ_apply, Fin.val_add, Fin.val_one', Nat.mod_eq_of_lt hm,
+      rw [finRotate_apply, Fin.val_add, Fin.val_one', Nat.mod_eq_of_lt hm,
         Nat.mod_eq_of_lt hi]
   have hrot : finRotate (2 * (k + 1)) z = o := by
     ext

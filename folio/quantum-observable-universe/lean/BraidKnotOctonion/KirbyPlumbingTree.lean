@@ -1,6 +1,7 @@
 import BraidKnotOctonion.KirbyModularChainSurgery
 import BraidKnotOctonion.KirbyLinkingMatrix
 
+
 /-!
 # Plumbing trees: the RT surgery sum on weighted trees and Neumann's moves
 
@@ -514,7 +515,7 @@ theorem H1_e8_subsingleton : Subsingleton (LinkingMatrix.H1 (PTree.linkMat e8Tre
   have h : LinearMap.range (PTree.linkMat e8Tree 8).mulVecLin = ⊤ :=
     LinearMap.range_eq_top.mpr fun v =>
       ⟨e8Inv *ᵥ v, by simp [Matrix.mulVec_mulVec, e8_linkMat_mul_inv]⟩
-  exact Submodule.subsingleton_quotient_iff_eq_top.mpr h
+  exact Submodule.Quotient.subsingleton_iff.mpr h
 
 /-- The Seifert star `(−1; −2, −3, −5)`. -/
 def star235 : PTree := .node (-1) [.node (-2) [], .node (-3) [], .node (-5) []]

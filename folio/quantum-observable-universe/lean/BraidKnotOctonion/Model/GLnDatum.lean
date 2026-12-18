@@ -6,6 +6,7 @@ import BraidKnotOctonion.SkeinDatum
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 
+
 /-!
 # `QOU.OrientedSkein.Model.GLnDatum` — the `GL_n` vector representation is an oriented skein datum
 
@@ -115,7 +116,8 @@ theorem hom_ext_XU {W : ModuleCat.{u} R} {f g : X R n ⊗ 𝟙_ (ModuleCat.{u} R
   apply (basX R n).ext
   intro a
   apply LinearMap.ext_ring
-  simpa [basX_apply] using h a
+  simp only [basX_apply]
+  exact h a
 
 theorem hom_ext_UX {W : ModuleCat.{u} R} {f g : 𝟙_ (ModuleCat.{u} R) ⊗ X R n ⟶ W}
     (h : ∀ a, f.hom ((1 : R) ⊗ₜ e a : TensorProduct R R (X R n)) =
@@ -125,7 +127,8 @@ theorem hom_ext_UX {W : ModuleCat.{u} R} {f g : 𝟙_ (ModuleCat.{u} R) ⊗ X R 
   apply LinearMap.ext_ring
   apply (basX R n).ext
   intro a
-  simpa [basX_apply] using h a
+  simp only [basX_apply]
+  exact h a
 
 theorem zigzag_E : X R n ◁ coev ≫ (α_ (X R n) (X R n) (X R n)).inv ≫ ev ▷ X R n =
     (ρ_ (X R n)).hom ≫ (λ_ (X R n)).inv := by

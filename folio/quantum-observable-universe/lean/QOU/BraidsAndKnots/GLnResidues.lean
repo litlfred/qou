@@ -3,6 +3,7 @@ import Mathlib.RingTheory.Adjoin.Basic
 import Mathlib.Algebra.Algebra.Bilinear
 import Mathlib.LinearAlgebra.Matrix.ToLin
 
+
 /-!
 # The `𝔤𝔩_n` residues of the KZ system: infinitesimal braid relations and non-resonance
 
@@ -277,8 +278,9 @@ def casimirLeg (i j : Fin m) : TensorMat K m n :=
 theorem casimirLeg_eq_flipP {i j : Fin m} (hij : i ≠ j) :
     casimirLeg K n i j = flipP K n i j := by
   ext x z
-  simp only [casimirLeg, legE, sum_apply, mul_apply, of_apply, permP,
-    permMat, flipP]
+  rw [casimirLeg, sum_apply x z]
+  refine (Finset.sum_congr rfl fun a _ => sum_apply x z _ _).trans ?_
+  simp only [legE, mul_apply, of_apply, permP, permMat, flipP]
   simp only [mul_ite, mul_one, mul_zero, ite_and]
   simp only [Finset.sum_ite_irrel, Finset.sum_const_zero, Finset.sum_ite_eq, Finset.sum_ite_eq',
     Finset.mem_univ, if_true, Function.update_of_ne hij]

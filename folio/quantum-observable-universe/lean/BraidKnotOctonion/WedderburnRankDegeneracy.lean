@@ -2,6 +2,7 @@ import BraidKnotOctonion.Wedderburn
 import BraidKnotOctonion.SYTHookFormulaRows
 import HeckeTemperleyLieb.FullRank
 
+
 /-!
 # `WedderburnDecomp` does not characterise `H_n(q)` — an instance would prove nothing
 
@@ -211,6 +212,7 @@ noncomputable scoped instance rankOneWedderburn (n : ℕ) :
         simp [blockDim, h, lam0, QOU.Mathlib.SYTHookRows.dimHLF_column]
       simp only [h, if_pos, rankOneMarkov, Algebra.ofId_apply, htr, hb]
       simp
+      rfl
     · simp only [h, rankOneMarkov, Algebra.ofId_apply, htr]
       simp
 
@@ -248,7 +250,8 @@ unconditional-in-`λ` form was available only while `chi_lambda` was a free
 field that could itself vanish. -/
 theorem rankOne_yLambda_support_one (n : ℕ) :
     (rankOneWedderburn n).y_lambda (lam0 n) = 1 := by
-  simp [rankOneWedderburn]
+  show (if (lam0 n).parts = (lam0 n).parts then (1 : ℚ) else 0) = 1
+  rw [if_pos rfl]
 
 /-! ## The consequence, restated for the current class -/
 

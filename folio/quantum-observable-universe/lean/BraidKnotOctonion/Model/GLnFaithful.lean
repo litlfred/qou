@@ -5,6 +5,10 @@ import BraidKnotOctonion.Model.GLnRMatrix
 import BraidKnotOctonion.Model.GLnTrace
 import HeckeTemperleyLieb.HeckeStandardBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # `QOU.OrientedSkein.Model.GLnFaithful` — the Hecke action on `(R^n)^{⊗(m+1)}` is faithful for `m < n`
 
@@ -119,7 +123,7 @@ theorem gen_tvec (h : q * qi = 1) : ∀ (k : ℕ) (i : Fin (k + 1)) (a : Fin (k 
       change _ = (e ((a ∘ adjT ⟨j + 1, hj⟩) 0) ⊗ₜ tvec (k + 2) (Fin.tail (a ∘ adjT ⟨j + 1, hj⟩)) :
         TensorProduct R (X R n) (P R n (k + 2)))
       have e0 : (a ∘ adjT (⟨j + 1, hj⟩ : Fin (k + 2))) 0 = a 0 := by
-        simpa using congrArg a (adjT_succ_zero (k + 1) ⟨j, by omega⟩)
+        exact congrArg a (adjT_succ_zero (k + 1) ⟨j, by omega⟩)
       have et : Fin.tail (a ∘ adjT (⟨j + 1, hj⟩ : Fin (k + 2))) =
           Fin.tail a ∘ adjT (⟨j, by omega⟩ : Fin (k + 1)) := by
         funext x
@@ -179,10 +183,10 @@ theorem ninv_mul_adjT_of_gt {k : ℕ} (π : Perm (Fin (k + 1))) (i : Fin k)
 theorem action_word (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n) (hd : StrictAnti d) :
     ∀ (u : List (Fin m)) (π : Perm (Fin (m + 1))),
       ninv (π * (u.map adjT).prod) = ninv π + u.length →
-      ((crossing (n := n) q qi h).heckeAction m ((u.reverse.map (Hecke.σ R q qi m)).prod)).hom
+      ((crossing (n := n) q qi h).heckeAction m ((u.reverse.map (Hecke.σ R q qi m)).prod)).asHom.hom
           (tvec (m + 1) (d ∘ ⇑π)) = tvec (m + 1) (d ∘ ⇑(π * (u.map adjT).prod))
   | [], π, _ => by
-      rw [List.reverse_nil, List.map_nil, List.prod_nil, map_one, End.one_def, ModuleCat.hom_id,
+      rw [List.reverse_nil, List.map_nil, List.prod_nil, map_one, End.one_asHom, ModuleCat.hom_id,
         LinearMap.id_apply, List.map_nil, List.prod_nil, mul_one]
   | i :: u, π, hu => by
       rw [List.map_cons, List.prod_cons, ← mul_assoc, List.length_cons] at hu
@@ -195,7 +199,7 @@ theorem action_word (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n) (hd :
           omega
       have hih : ninv (π * adjT i * (u.map adjT).prod) = ninv (π * adjT i) + u.length := by omega
       rw [List.reverse_cons, List.map_append, List.prod_append, List.map_singleton,
-        List.prod_singleton, map_mul ((crossing (n := n) q qi h).heckeAction m), End.mul_def, ModuleCat.hom_comp, LinearMap.comp_apply,
+        List.prod_singleton, map_mul ((crossing (n := n) q qi h).heckeAction m), End.mul_asHom, ModuleCat.hom_comp, LinearMap.comp_apply,
         HeckeCrossing.heckeAction_σ, gen_tvec' q qi h m i (d ∘ π) (hd hasc)]
       rw [show (d ∘ ⇑π) ∘ ⇑(adjT i) = d ∘ ⇑(π * adjT i) from rfl, action_word h d hd u (π * adjT i) hih,
         List.map_cons, List.prod_cons, mul_assoc]
@@ -213,7 +217,7 @@ theorem prod_reverse_adjT {k : ℕ} : ∀ l : List (Fin k),
 /-- **`T_w` sends the strictly decreasing basis tensor `tvec d` to `tvec (d ∘ w⁻¹)`.** -/
 theorem stdElt_tvec (h : q * qi = 1) {m : ℕ} (d : Fin (m + 1) → Fin n) (hd : StrictAnti d)
     (w : Perm (Fin (m + 1))) :
-    ((crossing (n := n) q qi h).heckeAction m (stdElt (K := R) (q := q) (qi := qi) m w)).hom
+    ((crossing (n := n) q qi h).heckeAction m (stdElt (K := R) (q := q) (qi := qi) m w)).asHom.hom
         (tvec (m + 1) d) = tvec (m + 1) (d ∘ ⇑w⁻¹) := by
   have hw : ((stdWord m w).reverse.map adjT).prod = w⁻¹ := by
     rw [prod_reverse_adjT, stdWord_prod_eq]
@@ -280,7 +284,7 @@ theorem heckeAction_injective (h : q * qi = 1) {m : ℕ} (hm : m + 1 ≤ n) :
     rw [stdElt]
     exact congrArg _ ((permOfEquiv m).symm_apply_apply p).symm
   let evalV : End (P R n (m + 1)) →ₗ[R] P R n (m + 1) :=
-    { toFun := fun f => f.hom (tvec (m + 1) d)
+    { toFun := fun f => f.asHom.hom (tvec (m + 1) d)
       map_add' := fun _ _ => rfl
       map_smul' := fun _ _ => rfl }
   have hv := congrArg evalV hx
