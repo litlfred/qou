@@ -23,7 +23,9 @@
     "papers/quantum-observable-universe/blocks/rem-tl-is-the-xxz-chain",
     "papers/quantum-observable-universe/blocks/rem-channel-rotation-askey-lit",
     "papers/quantum-observable-universe/blocks/lem-hahn-exton-second-order-qdifference",
-    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term"
+    "papers/quantum-observable-universe/blocks/prop-markov-branching-three-term",
+    "papers/quantum-observable-universe/blocks/def-vertex-operator",
+    "papers/quantum-observable-universe/blocks/prop-vertex-operator-tower-graph"
   ],
   "cites": [
     "references/reshetikhin-turaev1990",

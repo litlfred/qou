@@ -105,7 +105,6 @@ theorem linearIndependent_of_gram_diagonal {ι : Type*} [Fintype ι]
     (hoff : ∀ i j, i ≠ j → B (v i) (v j) = 0)
     (hdiag : ∀ i, B (v i) (v i) ≠ 0) :
     LinearIndependent k v := by
-  classical
   refine Fintype.linearIndependent_iff.mpr (fun c hc j => ?_)
   -- pair the relation with `v j`: every cross term dies
   have h0 : B (∑ i, c i • v i) (v j) = 0 := by rw [hc]; simp

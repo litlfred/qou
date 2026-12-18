@@ -230,7 +230,7 @@ theorem tlKernelPulled_not_le_rad {q : ℝ} (hq0 : q ≠ 0)
 end Counterexample
 
 section Alg
-variable {K : Type*} [Field K] {A : Type*} [Ring A] [Algebra K A]
+variable {K : Type*} [CommRing K] {A : Type*} [Ring A] [Algebra K A]
 
 theorem twist_quad (c : K) {a : A} (ha : a * a = c • a + 1) :
     (c • 1 - a) * (c • 1 - a) = c • (c • 1 - a) + 1 := by

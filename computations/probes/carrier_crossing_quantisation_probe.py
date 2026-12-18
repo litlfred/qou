@@ -97,7 +97,7 @@ RULES = [
     ("canonical Brunnian (Hopf, Borromean L6a4)", 2, 6,
      "QOU.Mass.CountChannelCarrierLocus.canonical_carriers_b3_eq_zero"),
     ("census volume-match (6_2 ; avg of 8_11, L6a4)", 6, 7,
-     "AME-INVERTED tier -- recursive-atom-knot-atlas-registry.md"),
+     "AME-INVERTED tier -- recursive-atom-atlas-registry.md"),
 ]
 
 

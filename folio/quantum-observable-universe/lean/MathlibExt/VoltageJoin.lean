@@ -38,7 +38,6 @@ theorem hitcomp (t : Sys G E) (j : Tag) (e : E) (q : Tag × Lift G E) (h : t.hit
 theorem good_join (ha : s.τ a ≠ a) (hsep : ¬ (s.peel a).comp a (s.pb a))
     {La Lb : List (Tag × Lift G E)} (hLa : (s.peel a).Good a La)
     (hLb : (s.peel a).Good (s.pb a) Lb) : ∃ N, s.Good a N := by
-  classical
   have hsep' : ∀ j, ¬ ((s.peel a).base j).SameCycle a (s.pb a) :=
     fun j h => hsep ((s.peel a).comp_of_sameCycle j h)
   -- side `a`: the `M`-entry at a sheet over `a`, and the `T`-entry over `a`

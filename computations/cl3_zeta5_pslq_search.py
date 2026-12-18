@@ -230,6 +230,13 @@ def main() -> None:
         engine="mpmath",
         start_time=start,
     )
+    builder.add_assertion(
+        "pslq_no_q_linear_relation_across_3_weight3_bases",
+        computed=sum(int(r is not None) for r in (relation_1, relation_2, relation_3)),
+        expected=0,
+        tolerance=0,
+        source="PSLQ search up to integer coefficient norm 1e8 finds zero Q-linear relations for Cl_3(2pi/5) - Cl_3(4pi/5) across all 3 weight-3 candidate bases",
+    )
     out = builder.save()
     print(f"\nwitness: {out}")
 

@@ -473,14 +473,18 @@ namespace QOU.Mass.StaircaseMinimisers
 
 open Finset Polynomial
 
+private instance decIsLowerSetFinset (s : Finset (ℕ × ℕ)) :
+    Decidable (IsLowerSet (s : Set (ℕ × ℕ))) :=
+  decidable_of_iff (∀ a ∈ s, ∀ b ∈ Finset.Iic a, b ∈ s)
+    ⟨fun h _ _ hba ha => h _ ha _ (Finset.mem_Iic.mpr hba),
+     fun h _ ha _ hba => h (Finset.mem_Iic.mp hba) ha⟩
+
 /-- The `q`-hook quotient `[n]! / ∏_{c} [h(c)]`. -/
-noncomputable def qHookQuot (s : Finset (ℕ × ℕ)) : ℤ[X] := by
-  classical
-  exact if hs : IsLowerSet (s : Set (ℕ × ℕ)) then (hookProd_dvd_qfact hs).choose else 0
+noncomputable def qHookQuot (s : Finset (ℕ × ℕ)) : ℤ[X] :=
+  if hs : IsLowerSet (s : Set (ℕ × ℕ)) then (hookProd_dvd_qfact hs).choose else 0
 
 theorem qfact_eq_qHookQuot_mul {s : Finset (ℕ × ℕ)} (hs : IsLowerSet (s : Set (ℕ × ℕ))) :
     qfact s.card = qHookQuot s * hookProd s := by
-  classical
   rw [qHookQuot, dif_pos hs, mul_comm]
   exact (hookProd_dvd_qfact hs).choose_spec
 

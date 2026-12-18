@@ -1,6 +1,8 @@
 import QOU.Transcendental.MathlibExt.KZHolonomy.KZForm
 import QOU.Transcendental.MathlibExt.KZHolonomy.BraidGeometry
 import HeckeTemperleyLieb.BraidGroup
+import QOU.Core.KZHolonomyBraidRep
+import QOU.Core.CutLimit
 
 /-!
 # The KZ holonomy representation of the braid group
@@ -49,9 +51,6 @@ lemma IsFlatOn.mono {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (h : IsFlatOn ω ω' D) (hD : D' ⊆ D) : IsFlatOn ω ω' D' :=
   ⟨fun y hy => h.hasFDerivAt y (hD hy), h.continuousOn.mono hD, fun y hy => h.flat y (hD hy)⟩
 
-/-- The adjacent transposition `s_j = (j  j+1)` on `m + 1` strands. -/
-def adjSwap (j : Fin m) : Equiv.Perm (Fin (m + 1)) := Equiv.swap j.castSucc j.succ
-
 variable (ρ : Equiv.Perm (Fin (m + 1)) →* A) (κ c : ℂ)
 
 omit [CompleteSpace A] in
@@ -86,10 +85,6 @@ noncomputable def genImage (j : Fin m) : A := ρ (adjSwap j) * genFund ρ κ c j
 noncomputable def psi (σ : Equiv.Perm (Fin (m + 1))) : A :=
   ρ σ * radialTransport (kzForm ρ κ c) (kzCenter (m + 1)) (basePt σ)
 
-omit [NormedAlgebra ℂ A] [CompleteSpace A] in
-lemma rho_mul_inv (σ : Equiv.Perm (Fin (m + 1))) : ρ σ * ρ σ⁻¹ = 1 := by
-  rw [← map_mul, mul_inv_cancel, map_one]
-
 /-- **Key identity.** If `σ⁻¹ j < σ⁻¹ (j+1)` then `g_j Ψ(σ) = Ψ(s_j σ)`. -/
 theorem gen_mul_psi (j : Fin m) (σ : Equiv.Perm (Fin (m + 1)))
     (hσ : σ⁻¹ j.castSucc < σ⁻¹ j.succ) :
@@ -109,13 +104,6 @@ theorem gen_mul_psi (j : Fin m) (σ : Equiv.Perm (Fin (m + 1)))
         rw [rho_mul_inv, mul_one]
     _ = _ := by simp only [mul_assoc]
 
-omit [NormedAlgebra ℂ A] [CompleteSpace A] in
-lemma isUnit_rho_adjSwap (j : Fin m) : IsUnit (ρ (adjSwap j)) :=
-  by
-  have h : ρ (adjSwap j) * ρ (adjSwap j) = 1 := by
-    rw [← map_mul, adjSwap, Equiv.swap_mul_self, map_one]
-  exact ⟨⟨_, _, h, h⟩, rfl⟩
-
 lemma isUnit_genImage (j : Fin m) : IsUnit (genImage ρ κ c j) :=
   (isUnit_rho_adjSwap ρ j).mul
     (IsFundSol.isUnit (continuousOn_genCoeff ρ κ c j) (genFund_spec ρ κ c j) 1
@@ -126,62 +114,6 @@ lemma isUnit_psi_one : IsUnit (psi ρ κ c 1) := by
   rw [map_one, one_mul]
   exact isUnit_radialTransport (starConvex_kzRegion (m + 1)) (kz_isFlatOn_region ρ κ c)
     (basePt_mem 1)
-
-/-! ### Order conditions on strands -/
-
-/-- Evaluation of an adjacent transposition on values. -/
-lemma adjSwap_val (j : Fin m) (x : Fin (m + 1)) :
-    ((adjSwap j x : Fin (m + 1)) : ℕ) =
-      if (x : ℕ) = j then (j : ℕ) + 1 else if (x : ℕ) = (j : ℕ) + 1 then j else x := by
-  unfold adjSwap
-  rw [Equiv.swap_apply_def]
-  split_ifs with h1 h2 h3 h4 h3 h4 <;> simp_all [Fin.ext_iff]
-
-lemma adjSwap_inv (j : Fin m) : (adjSwap j)⁻¹ = adjSwap j := Equiv.swap_inv _ _
-
-lemma adjSwap_conj (i : Fin m) (a b : Fin (m + 1)) :
-    adjSwap i * Equiv.swap a b * adjSwap i = Equiv.swap (adjSwap i a) (adjSwap i b) := by
-  rw [Equiv.swap_apply_apply, adjSwap_inv]
-
-lemma adjSwap_braid (i k : Fin m) (hk : (k : ℕ) = i + 1) :
-    adjSwap i * adjSwap k * adjSwap i = adjSwap k * adjSwap i * adjSwap k := by
-  have hci : ((i.castSucc : Fin (m + 1)) : ℕ) = i := rfl
-  have hsi : ((i.succ : Fin (m + 1)) : ℕ) = i + 1 := rfl
-  have hck : ((k.castSucc : Fin (m + 1)) : ℕ) = k := rfl
-  have hsk : ((k.succ : Fin (m + 1)) : ℕ) = k + 1 := rfl
-  have e1 : adjSwap i k.castSucc = i.castSucc := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hck, hci]; split_ifs <;> omega
-  have e2 : adjSwap i k.succ = k.succ := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hsk]; split_ifs <;> omega
-  have e3 : adjSwap k i.castSucc = i.castSucc := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hci]; split_ifs <;> omega
-  have e4 : adjSwap k i.succ = k.succ := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hsi, hsk]; split_ifs <;> omega
-  conv_lhs => rw [show adjSwap k = Equiv.swap k.castSucc k.succ from rfl, adjSwap_conj, e1, e2]
-  conv_rhs => rw [show adjSwap i = Equiv.swap i.castSucc i.succ from rfl, adjSwap_conj, e3, e4]
-
-lemma adjSwap_comm (i j : Fin m) (h : (i : ℕ) + 2 ≤ j) :
-    adjSwap i * adjSwap j = adjSwap j * adjSwap i := by
-  have hci : ((i.castSucc : Fin (m + 1)) : ℕ) = i := rfl
-  have hsi : ((i.succ : Fin (m + 1)) : ℕ) = i + 1 := rfl
-  have hcj : ((j.castSucc : Fin (m + 1)) : ℕ) = j := rfl
-  have hsj : ((j.succ : Fin (m + 1)) : ℕ) = j + 1 := rfl
-  have e1 : adjSwap i j.castSucc = j.castSucc := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hcj]; split_ifs <;> omega
-  have e2 : adjSwap i j.succ = j.succ := by
-    rw [Fin.ext_iff, adjSwap_val]; simp only [hsj]; split_ifs <;> omega
-  have key : adjSwap i * adjSwap j * adjSwap i = adjSwap j := by
-    conv_lhs => rw [show adjSwap j = Equiv.swap j.castSucc j.succ from rfl, adjSwap_conj, e1, e2]
-    rfl
-  calc adjSwap i * adjSwap j = adjSwap i * adjSwap j * adjSwap i * adjSwap i := by
-        rw [mul_assoc _ (adjSwap i), show adjSwap i * adjSwap i = 1 from Equiv.swap_mul_self _ _,
-          mul_one]
-    _ = adjSwap j * adjSwap i := by rw [key]
-
-/-- Order test for `gen_mul_psi`, phrased on values. -/
-lemma order_of_val (j : Fin m) (σ : Equiv.Perm (Fin (m + 1)))
-    (h : ((σ⁻¹ j.castSucc : Fin (m + 1)) : ℕ) < ((σ⁻¹ j.succ : Fin (m + 1)) : ℕ)) :
-    σ⁻¹ j.castSucc < σ⁻¹ j.succ := h
 
 /-! ### The representation -/
 
@@ -291,5 +223,24 @@ theorem kzBraidRep_zero_σ (j : Fin m) :
       simpa [kzForm_zero] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
     hU.1 ⟨zero_le_one, le_rfl⟩
   rw [h1, mul_one]
+
+/-- Located-cut certificate routing `genFund`: for any rational functional `φ : A → ℚ`, the
+initial-time evaluation `φ (genFund ρ κ c j 0)` and the zero-coupling endpoint evaluation
+`φ (genFund ρ 0 c j 1)` of the KZ fundamental transport `genFund` converge as constant rational
+sequence cuts (`QOU.Core.CutLimit.ConvergesTo`) to `φ 1`. -/
+def genFund_endpoint_convergesTo (φ : A → ℚ) (j : Fin m) :
+    PLift (QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ κ c j 0)) (φ 1) ∧
+      QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => φ (genFund ρ 0 c j 1)) (φ 1)) :=
+  ⟨⟨QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [(genFund_spec ρ κ c j).1, sub_self, abs_zero, zero_div],
+    QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      have hU := genFund_spec ρ 0 c j
+      have hX : ContinuousOn (fun t => kzForm ρ 0 c (genPath j t) (genPath' j t)) (Icc 0 1) :=
+        continuousOn_genCoeff ρ 0 c j
+      have h1 := linear_eqOn_of_hasDerivWithinAt hX hU.2
+        (W' := fun _ => (1 : A)) (fun t _ => by
+          simpa [kzForm_zero] using (hasDerivWithinAt_const t (Icc (0:ℝ) 1) (1 : A)))
+        hU.1 ⟨zero_le_one, le_rfl⟩
+      rw [h1, sub_self, abs_zero, zero_div]⟩⟩
 
 end KZHolonomy

@@ -64,111 +64,107 @@ filename.
 
 namespace QOU.MassTheory.EmGermMomentVanishing
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- The bar-odd generator `h = q − q⁻¹`. Vanishes exactly on the bar-fixed
+/-- The bar-odd generator `h = q − q⁻¹` (`q : Rˣ`). Vanishes exactly on the bar-fixed
 locus `q² = 1`. -/
--- NAMED `barOddGen`, NOT `hbar` (bean `qou-u87j`). Everywhere else in the
--- corpus `hbar` / `hbar_q` / `hbarQ` is the quantum Planck constant
--- ℏ_q = 1 - q⁻¹. This is the Hecke structure constant of AGENTS.md §7a,
--- q - q⁻¹ — a different quantity, 2.11x larger at the substrate anchor
--- (0.2090602988 against 0.0990817160 at q₀ = 1.1099785827513808). The
--- docstring always said `h`; only the identifier read as ℏ.
-def barOddGen (q : R) : R := QStep.stepTwo q q⁻¹
-/-- The bar-even quantum integer `[2]_q = q + q⁻¹`. -/
-def qInt2 (q : R) : R := q + q⁻¹
+def barOddGen (q : Rˣ) : R := QStep.stepTwo (q : R) (↑q⁻¹ : R)
 
-/-- The EM-singlet moment of the germ curvature, in the closed form the probe
-measured: `m_F = −h/[2]_q`. -/
-def emMoment (q : R) : R := -(barOddGen q / qInt2 q)
+/-- The bar-even quantum integer `[2]_q = q + q⁻¹`. -/
+def qInt2 (q : Rˣ) : R := (q : R) + (↑q⁻¹ : R)
+
+/-- The EM-singlet moment of the germ curvature, `m_F = −h · [2]_q⁻¹`, for unit `q2 : Rˣ`
+witnessing `[2]_q`. -/
+def emMoment (q q2 : Rˣ) : R := -(barOddGen q * (↑q2⁻¹ : R))
 
 /-! ### The two spellings agree -/
 
-/-- `h = (q² − 1)/q`. -/
-theorem barOddGen_eq (q : R) (hq : q ≠ 0) : barOddGen q = (q ^ 2 - 1) / q := by
-  simp only [barOddGen]; field_simp
+/-- `h = (q² − 1) · q⁻¹`. -/
+theorem barOddGen_eq (q : Rˣ) : barOddGen q = ((q : R) ^ 2 - 1) * (↑q⁻¹ : R) := by
+  simp only [barOddGen, QStep.stepTwo]
+  linear_combination -(q : R) * q.mul_inv
 
-/-- `[2]_q = (q² + 1)/q`. -/
-theorem qInt2_eq (q : R) (hq : q ≠ 0) : qInt2 q = (q ^ 2 + 1) / q := by
-  simp only [qInt2]; field_simp
+/-- `[2]_q = (q² + 1) · q⁻¹`. -/
+theorem qInt2_eq (q : Rˣ) : qInt2 q = ((q : R) ^ 2 + 1) * (↑q⁻¹ : R) := by
+  simp only [qInt2]
+  linear_combination -(q : R) * q.mul_inv
 
 /-- The audit's two spellings of the moment are the same object:
-`−h/[2]_q = −(q² − 1)/(q² + 1)`. -/
-theorem emMoment_eq (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
-    emMoment q = -((q ^ 2 - 1) / (q ^ 2 + 1)) := by
-  have hq2 : qInt2 q ≠ 0 := by
-    rw [qInt2_eq q hq]; exact div_ne_zero h2 hq
-  rw [emMoment, neg_inj, div_eq_div_iff hq2 h2]
-  simp only [barOddGen, qInt2]
-  field_simp
+`−h · [2]_q⁻¹ = −(q² − 1) · (q² + 1)⁻¹`. -/
+theorem emMoment_eq (q q2 d : Rˣ) (hq2 : (q2 : R) = qInt2 q)
+    (hd : (d : R) = (q : R) ^ 2 + 1) :
+    emMoment q q2 = -(((q : R) ^ 2 - 1) * (↑d⁻¹ : R)) := by
+  unfold emMoment
+  rw [barOddGen_eq q]
+  have hrel : (q2 : R) = (d : R) * (↑q⁻¹ : R) := by rw [hq2, hd, qInt2_eq q]
+  congr 1
+  calc (((q : R) ^ 2 - 1) * (↑q⁻¹ : R)) * (↑q2⁻¹ : R)
+      = ((q : R) ^ 2 - 1) * (↑q⁻¹ : R) * (↑q2⁻¹ : R) * ((d : R) * (↑d⁻¹ : R)) := by
+        rw [d.mul_inv, mul_one]
+    _ = ((q : R) ^ 2 - 1) * (((d : R) * (↑q⁻¹ : R)) * (↑q2⁻¹ : R)) * (↑d⁻¹ : R) := by ring
+    _ = ((q : R) ^ 2 - 1) * (↑d⁻¹ : R) := by rw [← hrel, q2.mul_inv, mul_one]
 
 /-! ### Bar-oddness -/
 
 /-- `h` is bar-odd: `h(q⁻¹) = −h(q)`. -/
-theorem barOddGen_inv (q : R) : barOddGen q⁻¹ = -barOddGen q := by
-  simp [barOddGen]
+theorem barOddGen_inv (q : Rˣ) : barOddGen q⁻¹ = -barOddGen q := by
+  simp [barOddGen, QStep.stepTwo]
 
 /-- `[2]_q` is bar-even: `[2]_{q⁻¹} = [2]_q`. -/
-theorem qInt2_inv (q : R) : qInt2 q⁻¹ = qInt2 q := by
+theorem qInt2_inv (q : Rˣ) : qInt2 q⁻¹ = qInt2 q := by
   simp [qInt2, add_comm]
 
-/-- **The moment is bar-odd**: `m_F(q⁻¹) = −m_F(q)`. Bar-odd over bar-even is
-bar-odd, so the moment reverses under `q ↦ q⁻¹` — the signature of a genuine
-`q`-motion rather than a static invariant. -/
-theorem emMoment_bar_odd (q : R) : emMoment q⁻¹ = -emMoment q := by
-  simp [emMoment, barOddGen_inv, qInt2_inv, neg_div]
+/-- **The moment is bar-odd**: `m_F(q⁻¹) = −m_F(q)`. -/
+theorem emMoment_bar_odd (q q2 : Rˣ) : emMoment q⁻¹ q2 = -emMoment q q2 := by
+  simp [emMoment, barOddGen_inv]
 
 /-! ### Locus 1 — sterility at the self-dual point -/
 
-/-- `h = 0` exactly on the bar-fixed locus. -/
-theorem barOddGen_eq_zero_iff (q : R) (hq : q ≠ 0) : barOddGen q = 0 ↔ q ^ 2 = 1 := by
-  rw [barOddGen_eq q hq, div_eq_zero_iff]
+/-- `h = 0` exactly on the bar-fixed locus `q² = 1` over any commutative ring. -/
+theorem barOddGen_eq_zero_iff (q : Rˣ) : barOddGen q = 0 ↔ (q : R) ^ 2 = 1 := by
+  rw [barOddGen_eq q]
   constructor
-  · rintro (h | h)
-    · linear_combination h
-    · exact absurd h hq
-  · intro h; left; linear_combination h
+  · intro h
+    have := congrArg (· * (q : R)) h
+    simpa [mul_assoc, q.inv_mul, sub_eq_zero] using this
+  · intro h
+    rw [h, sub_self, zero_mul]
 
-/-- **The moment vanishes exactly at `q² = 1`.** Away from the degenerate locus
-`[2]_q = 0`, the germ's EM-singlet channel is sterile precisely at the
-classical / self-dual point and nowhere else — so non-sterility is generic, not
-a lucky sample point. -/
-theorem emMoment_eq_zero_iff (q : R) (hq : q ≠ 0) (h2 : qInt2 q ≠ 0) :
-    emMoment q = 0 ↔ q ^ 2 = 1 := by
-  rw [emMoment, neg_eq_zero, div_eq_zero_iff]
+/-- **The moment vanishes exactly at `q² = 1`** (over any commutative ring, because `q2` is a unit). -/
+theorem emMoment_eq_zero_iff (q q2 : Rˣ) :
+    emMoment q q2 = 0 ↔ (q : R) ^ 2 = 1 := by
+  unfold emMoment
+  rw [neg_eq_zero]
   constructor
-  · rintro (h | h)
-    · exact (barOddGen_eq_zero_iff q hq).mp h
-    · exact absurd h h2
-  · intro h; left; exact (barOddGen_eq_zero_iff q hq).mpr h
+  · intro h
+    have hb : barOddGen q = 0 := by
+      have := congrArg (· * (q2 : R)) h
+      simpa [mul_assoc, q2.inv_mul] using this
+    exact (barOddGen_eq_zero_iff q).mp hb
+  · intro h
+    rw [(barOddGen_eq_zero_iff q).mpr h, zero_mul]
 
-/-- **Sterility and symmetric braiding are the same condition.** The moment
-vanishes iff `h = 0`, which is the very factor whose vanishing makes
-`tr σ⁻¹ = tr σ` in `TraceSignFlipRegime.trace_sign_flip_iff_symmetric`. So the
-EM germ is non-sterile *because* the braiding is non-symmetric — the two facts
-are one fact, and the deuteron's single-generator sterility is a genuinely
-different mechanism (abelian transport), not this one. -/
-theorem sterile_iff_bar_fixed (q : R) (hq : q ≠ 0) (h2 : qInt2 q ≠ 0) :
-    emMoment q = 0 ↔ barOddGen q = 0 := by
-  rw [emMoment_eq_zero_iff q hq h2, barOddGen_eq_zero_iff q hq]
+/-- **Sterility and symmetric braiding are the same condition.** -/
+theorem sterile_iff_bar_fixed (q q2 : Rˣ) :
+    emMoment q q2 = 0 ↔ barOddGen q = 0 := by
+  rw [emMoment_eq_zero_iff q q2, barOddGen_eq_zero_iff q]
 
 /-! ### Locus 2 — the normalisation degenerates at `q² = −1` -/
 
-/-- **`[2]_q` vanishes exactly at `q² = −1`.** In particular `[2]_i = 0`, so the
-moment is undefined at the discrete `q = i` point rather than merely small
-there. Recorded as a coincidence of loci with the measure wall's stated
-`q = i` no-germ obstruction; the identification is not proved here. -/
-theorem qInt2_eq_zero_iff (q : R) (hq : q ≠ 0) : qInt2 q = 0 ↔ q ^ 2 = -1 := by
-  rw [qInt2_eq q hq, div_eq_zero_iff]
+/-- **`[2]_q` vanishes exactly at `q² = −1`** (over any commutative ring, for any unit `q : Rˣ`). -/
+theorem qInt2_eq_zero_iff (q : Rˣ) : qInt2 q = 0 ↔ (q : R) ^ 2 = -1 := by
+  rw [qInt2_eq q]
   constructor
-  · rintro (h | h)
-    · linear_combination h
-    · exact absurd h hq
-  · intro h; left; linear_combination h
+  · intro h
+    have h1 : (q : R) ^ 2 + 1 = 0 := by
+      have := congrArg (· * (q : R)) h
+      simpa [mul_assoc, q.inv_mul] using this
+    linear_combination h1
+  · intro h
+    have h1 : (q : R) ^ 2 + 1 = 0 := by linear_combination h
+    rw [h1, zero_mul]
 
-/-- The two distinguished loci are **distinct** whenever `2 ≠ 0`: the moment
-cannot vanish and degenerate at the same `q`. So "sterile" and "undefined" are
-genuinely different failure modes of the germ. -/
+/-- The two distinguished loci are **distinct** whenever `2 ≠ 0`. -/
 theorem loci_disjoint (q : R) (h2 : (2 : R) ≠ 0) :
     ¬(q ^ 2 = 1 ∧ q ^ 2 = -1) := by
   rintro ⟨h1, hm1⟩

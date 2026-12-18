@@ -17,6 +17,15 @@ export default proof({
     ref: "qou:QOU.StandardModel.BringA4SeesawPMNS.bring_a4_seesaw_pmns_package",
     validation: "leanok",
   },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/bring_ngen3_pmns_overlap_probe.py",
+    witness:
+      "computations/eightfold_way/bring-ngen3-pmns-overlap.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

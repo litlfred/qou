@@ -66,6 +66,32 @@ to `binding-via-interface-knot.witness.json` (PR #801) which
 omits T3.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
@@ -78,12 +104,17 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 import mpmath as mp
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
+
+set_compute_dps(85)
 
 from witness_base import WitnessBuilder  # noqa: E402
 from _li_2_q_util import li_2_q, load_q_50dps  # noqa: E402
-from _precision import set_compute_dps  # noqa: E402
+from codata_constants import M_E_MEV as _CODATA_M_E_MEV  # noqa: E402
 
-set_compute_dps()
+M_E_MEV = mp.mpf(fmt_datum(_CODATA_M_E_MEV, 11))
+AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
 
 # ── Pentagon reduction (algebraic identity, numerical evaluation) ─
@@ -305,9 +336,9 @@ def main() -> int:
 
         # Per the PR #801 convention, multiply by m_e to get MeV
         # (one of the calibration anchors). Compare to AME.
-        from codata_constants import M_E_MEV
         B_pred_MeV = B_dim * M_E_MEV
-        B_AME = mp.mpf(info["B_AME_MeV"])
+        B_AME_str = fmt_datum(info["B_AME_MeV"], AME_SIG[atom])
+        B_AME = mp.mpf(B_AME_str)
         ratio = B_pred_MeV / B_AME if B_AME else mp.mpf(0)
 
         print(f"{atom:6} {A:>2} {n_strands:>3}  {float(t2_atom):>14.6f}  "
@@ -318,16 +349,16 @@ def main() -> int:
         results.append({
             "atom": atom,
             "Z": Z, "N": N, "A": A, "n_strands": n_strands,
-            "T1_atom": str(t1_atom),
-            "T2_atom": str(t2_atom),
-            "T3_atom_pentagon": str(t3_atom),
-            "T1_free": str(t1_free),
-            "T2_free": str(t2_free),
-            "T3_free_pentagon": str(t3_free),
-            "B_dim_first_plus_T3": str(B_dim),
-            "B_MeV_first_plus_T3": str(B_pred_MeV),
-            "B_AME_MeV": str(B_AME),
-            "ratio_pred_over_AME": float(ratio),
+            "T1_atom": fmt(t1_atom),
+            "T2_atom": fmt(t2_atom),
+            "T3_atom_pentagon": fmt(t3_atom),
+            "T1_free": fmt(t1_free),
+            "T2_free": fmt(t2_free),
+            "T3_free_pentagon": fmt(t3_free),
+            "B_dim_first_plus_T3": fmt(B_dim),
+            "B_MeV_first_plus_T3": fmt(B_pred_MeV),
+            "B_AME_MeV": B_AME_str,
+            "ratio_pred_over_AME": fmt(ratio),
             "max_pair_product_atom": atom_cfg["max_pair_product"],
             "t3_divergent_pairs_atom": atom_cfg["t3_divergent_pairs"],
         })
@@ -352,9 +383,9 @@ def main() -> int:
             "~m_e/E_0 ≈ 0.65×. Both scalings are valid; choose per "
             "downstream convention."
         )
-        .add_parameter("q_0", str(q))
-        .add_parameter("z_markov", str(z_markov))
-        .add_parameter("convergence_radius_Li2q", str(q))
+        .add_parameter("q_0", fmt(q, dps=50))
+        .add_parameter("z_markov", fmt(z_markov, dps=50))
+        .add_parameter("convergence_radius_Li2q", fmt(q, dps=50))
         .add_parameter("method", "pentagon-identity-recursive")
         .add_data("per_atom", results)
     )
@@ -364,7 +395,7 @@ def main() -> int:
     ]:
         if u.exists():
             builder.add_upstream(u)
-    out = builder.save()
+    out = _save_silent_witness(builder)
 
     # Post-process: inject `observable_type: "raw_trace"` at the
     # TOP LEVEL of the witness JSON so `bound_state_observable_
@@ -376,7 +407,7 @@ def main() -> int:
     # the legitimate annotation for non-bound-state observables.
     out_data = json.loads(out.read_text())
     out_data["observable_type"] = "raw_trace"
-    out.write_text(json.dumps(out_data, indent=2) + "\n")
+    atomic_write_json(out, out_data, indent=2)
 
     print()
     print(f"  Witness: {out.name}")

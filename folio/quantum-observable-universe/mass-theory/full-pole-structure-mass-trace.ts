@@ -1,7 +1,12 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Proved in Lean (bean qou-3dh8, fill-lean wave): full_pole_structure_mass_trace in QOU/MassTheory/MarkovTracePoleStructure.lean, for every Markov trace on the Hecke tower over a commutative ring (the trace is unique given z, markovTrace_unique). Item 1 is markovTrace_mem_zSpan and markovTrace_cleared_laurent; item 2 uses the Habiro ring defined there as compatible families in the product of Z[q]/((q;q)_k) (habiroRing, isUnit_toHabiro_X, toHabiro_injective, habiro_cyclotomic_expansion); item 3 is not_exists_markov_param_habiro via the ring map evalI to Z[i]. Axioms: propext, Classical.choice, Quot.sound. It had been restated as a conjecture by the result-completeness drain of 2026-12-11 because its lean.ref was the class HabiroCompletion, which assumed the expansion.",
+    },
     {
       kind: "status",
       date: "2026-12-11",
@@ -16,13 +21,13 @@ export default conjecture({
     { kind: "note", body: "Lean sibling: archimedean specialisation over $\\mathbb{R}$ (AGENTS.md §7c). Underlying combinatorial content stays generic to any commutative ring with the same $q$-data." },
     { kind: "note", date: "2026-11-24", body: "Bean qou-f13w: re-pointed the Habiro-ring definition citation to `habiro2004cyclotomic` (Publ. RIMS 40(4), 1127-1146, 2004) alongside `habiro2008` (Invent. Math. 171, 1-81, 2008) and anchored `jones1987` in prose; `habiro2004` remains registered as a legacy alias for Lean `-- Ref:` sites." },
   ],
-  label: "conj:full-pole-structure-mass-trace",
-  tracking: ["qou-3dh8"],
-  uses: ["conj:gb-residue-spectral-sum"],
+  label: "prop:full-pole-structure-mass-trace",
+  uses: ["thm:jones-markov-trace", "def:habiro-ring"],
+  proofs: ["prf:full-pole-structure-mass-trace"],
   title:
     "Cyclotomic expansion of the cleared mass trace",
   lean: {
-    ref: "qou:QOU.BraidKnot.HabiroCompletion",
+    ref: "qou:QOU.MassTheory.MarkovTracePoleStructure.full_pole_structure_mass_trace",
     validation: "not_checked",
   },
   cites: ["habiro2004cyclotomic", "habiro2008", "jones1987"],

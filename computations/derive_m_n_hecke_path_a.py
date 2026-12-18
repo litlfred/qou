@@ -215,7 +215,7 @@ def main() -> int:
         engine="mpmath",
     )
     builder.add_data("lean_uniqueness_ref", lean_uniqueness_ref("neutron"))
-    out_path = builder.save()
+    out_path = _save_silent_witness(builder)
     print(f"\n  Wrote {Path(out_path).name}")
     return 0
 
@@ -224,6 +224,27 @@ def main() -> int:
 def m_n_hecke_path_a_at_q0() -> mp.mpf:
     """Returns the T1+T4 partial Path A m_n_Hecke at 50 dps. No fitting."""
     return mp.mpf(derive_m_n_hecke()["m_n_hecke_T1_plus_T4"])
+
+
+def _save_silent_witness(_wb):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import _check_raw_float64, atomic_write_json
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload)
 
 
 if __name__ == "__main__":

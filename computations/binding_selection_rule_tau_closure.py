@@ -53,6 +53,9 @@ from witness_base import WitnessBuilder  # noqa: E402
 from phase5_n8_dim_q_table import dim_q_via_quantum_hooks, partitions_of  # noqa: E402
 from sl2_tau_solver import verify_recurrence  # noqa: E402
 from _li_2_q_util import linking_weight_family_a  # noqa: E402  production VolDensity multiplier
+import certified_cut  # noqa: E402
+from flint import arb, ctx, fmpq  # noqa: E402
+from qou_substrate.exact import q0_ball  # noqa: E402
 
 
 def lw(c: int, q: sp.Symbol) -> sp.Expr:
@@ -63,8 +66,36 @@ def lw(c: int, q: sp.Symbol) -> sp.Expr:
     return sp.cancel(sp.together(s / n))
 
 
+#: Arb working precision (bits). No mpmath working precision is set (bean qou-sdx10): the
+#: anchors, τ and a_D⁵ are exact rational functions of q, evaluated on the certified
+#: proton-pin ball q₀; every printed digit and every comparison is certified.
+PREC = 400
+
+
+def _ns(x, n: int) -> str:
+    """`mp.nstr(x, n)`, emitted only when the whole ball rounds to it."""
+    return certified_cut.nstr(x, n, dps=COMPUTE_DPS)
+
+
+def _at(expr, q, qb):
+    """The rational function `expr` of q evaluated on the Arb ball `qb` (exact coefficients)."""
+    num, den = sp.fraction(sp.cancel(sp.together(expr)))
+
+    def horner(e):
+        acc = arb(0)
+        for c in sp.Poly(sp.expand(e), q).all_coeffs():
+            c = sp.Rational(c)
+            acc = acc * qb + arb(fmpq(int(c.p), int(c.q)))
+        return acc
+    return horner(num) / horner(den)
+
+
 def main() -> int:
-    mp.mp.dps = COMPUTE_DPS
+    with ctx.workprec(PREC):
+        return _main()
+
+
+def _main() -> int:
     q = sp.Symbol("q", positive=True)
 
     # The three anchors, each as lw(c) via the canonical dim_q.
@@ -85,24 +116,23 @@ def main() -> int:
     tau_sym = sp.simplify(sp.cancel((a2 + a4) / a3))
     a5_sym = sp.simplify(sp.cancel(tau_sym * a4 - a3))
 
-    # Numeric at the substrate q0, and the recurrence check.
-    q0 = sp.Float(Q0, 50)
+    # Numeric at the substrate q0 (certified ball), and the recurrence check.
+    q0b = +q0_ball(PREC)  # the certified proton pin (Q0 is its 50-digit cut)
 
     def num(e):
-        return mp.mpf(str(sp.N(e.subs(q, q0), 50)))
+        return _at(e, q, q0b)
 
     a2n, a3n, a4n, a5n = num(a2), num(a3), num(a4), num(a5_sym)
     taun = num(tau_sym)
-    # q0 is a 50-digit string ⇒ symbolic→numeric anchors are ~10⁻⁴⁸ accurate.
-    # Use the same 1e-40 tolerance as unified_tau_odd_partner_solve (NOT the
-    # COMPUTE_DPS-8 floor, which assumes pure-mpmath full-precision periods).
-    tol = mp.mpf("1e-40")
+    # The anchors are certified balls (radius ~1e-115); the 1e-40 tolerance of
+    # unified_tau_odd_partner_solve is kept, and every comparison below is certified.
+    tol = arb(fmpq(1, 10 ** 40))
     recur_ok = verify_recurrence([a2n, a3n, a4n, a5n], taun, tol)
 
     # MASS wire-up regression: lw(3) IS the production proton VolDensity linking
     # weight (linking_weight_family_a), bit-for-bit at q0. This ties the general
     # selection rule to the production mass path (m_p = m_e·VolDensity(𝓑₃)).
-    prod_fa = linking_weight_family_a(mp.mpf(Q0))
+    prod_fa = linking_weight_family_a(q0b)
     lw3_eq_prod = abs(a4n - prod_fa) < tol
 
     w = WitnessBuilder("binding-selection-rule-tau-closure", engine="python+sympy+mpmath")
@@ -120,9 +150,9 @@ def main() -> int:
     w.add_data("kernel", {
         "form": "R(q,x) = x^2 - tau*x + 1 (depth-2, det=1, proved)",
         "tau_symbolic": str(tau_sym),
-        "tau_at_q0": mp.nstr(taun, 16),
+        "tau_at_q0": _ns(taun, 16),
         "a_D5_predicted_symbolic": str(sp.factor(a5_sym)),
-        "a_D5_at_q0": mp.nstr(a5n, 16),
+        "a_D5_at_q0": _ns(a5n, 16),
     })
     w.add_data("residual_open",
                "geometric↔algebraic identification a_D^(n) = lw(n-1) (the SW "
@@ -159,7 +189,7 @@ def main() -> int:
         "anchors_satisfy_proved_depth2_recurrence",
         computed=1 if recur_ok else 0, expected=1, tolerance=0,
         source=f"a_{{n+2}} = τ·a_{{n+1}} − a_n on (a_D²,a_D³,a_D⁴,a_D⁵) at q0, "
-               f"τ={mp.nstr(taun, 12)} (det=1).",
+               f"τ={_ns(taun, 12)} (det=1).",
     )
     out = w.save()
 
@@ -170,7 +200,7 @@ def main() -> int:
     print(f"  lw(2) [c=2] = {a3}   (== (q+1)²/(3q): {ok3})   ← former gate, now derivation-tight")
     print(f"  lw(3) [c=3] = {a4}   (== Family-A: {ok4})")
     print(f"  τ(q)  = {tau_sym}")
-    print(f"  τ(q0) = {mp.nstr(taun, 14)}   a_D⁵(q0) = {mp.nstr(a5n, 14)}")
+    print(f"  τ(q0) = {_ns(taun, 14)}   a_D⁵(q0) = {_ns(a5n, 14)}")
     print(f"  depth-2 det=1 recurrence holds on (a_D²..a_D⁵): {recur_ok}")
     print(f"  RESIDUAL (open): a_D^(n) = lw(n−1) geometric↔algebraic ID (#1765 conj)")
     print(f"\n Witness: {out}")

@@ -24,6 +24,7 @@
     "quantum-circuit",
     "classical"
   ],
+  "leanRef": "qou:QOU.InformationTheory.ToffoliHadamard.toffoli_hadamard_computational_universality",
   "text": "toffoli-hadamard-universality.md",
   "provenance": "authored"
 }

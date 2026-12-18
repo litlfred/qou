@@ -57,6 +57,13 @@ a value indistinguishable from noise. At 212 bits they resolve to **exactly
 (the second is amphichiral) that f64 could not express.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
@@ -73,7 +80,8 @@ import mpmath as mp
 import snappy
 from _precision import set_compute_dps, fmt
 
-set_compute_dps()  # mp.mp.dps via QOU_COMPUTE_DPS (default 70)
+set_compute_dps(80)  # >=80 dps swarm compute precision
+from codata_constants import M_P_MEV_VALIDATION  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 
@@ -90,7 +98,7 @@ VOL_EPS = mp.mpf("1e-6")
 # --- observables (PDG 2024) — exact decimal strings, never f64 literals ---
 M_JPSI = mp.mpf("3096.900")   # J/ψ  1^--  (c̄c, ³S₁)
 M_ETAC = mp.mpf("2983.900")   # η_c  0^-+  (c̄c, ¹S₀)  — spin partner, hyperfine split
-M_PROTON = mp.mpf("938.272")  # calibration anchor (Borromean mass-knot)
+M_PROTON = +M_P_MEV_VALIDATION  # proton validation mass from codata_constants registry
 
 
 def _mpf(x) -> mp.mpf:
@@ -404,7 +412,7 @@ def main() -> None:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2, ensure_ascii=False))
+    atomic_write_json(out, witness, indent=2, ensure_ascii=False)
     print(f"\nwrote {out.relative_to(HERE.parent)}")
 
 

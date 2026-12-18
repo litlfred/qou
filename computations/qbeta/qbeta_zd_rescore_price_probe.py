@@ -33,6 +33,13 @@ long way.  These are therefore NOT "what convention D gives"; they are what the
 ruled base gives before any ladder exists.  Quoting them as D's accuracy would
 repeat exactly the mislabelling this bean already had to retract once.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import sys, json, pathlib
 
 # ROOT-ABSOLUTE, not cwd-relative.  A cwd-relative sys.path entry makes the probe
@@ -78,7 +85,7 @@ CELLS = {
 }
 
 print("CHECK 1 - the dashboard is still on the inadmissible base")
-adm = json.dumps(DASH).lower()
+adm = json.dumps(DASH, default=_mpf_strict_json_default).lower()
 knows = "inadmissible" in adm
 still_open = "open owner decision" in adm
 check("dashboard carries an admissibility annotation", knows)

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap",
+    "path": "folio/speculative-open-problems/yang-mills-framing/ym-two-strand-quantum-pressure-gap"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "bbf94fd23ffa",
+          "ts": "913df1169ec5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:research-64af9829",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T13:38:42.000Z",
+        "reviewed_sha": "4108d11a986",
+        "evidence": "PASS. Statement block prop:ym-two-strand-quantum-pressure-gap (ym-two-strand-quantum-pressure-gap.md:1-6, .ts:3-25) and proof block prf:ym-two-strand-quantum-pressure-gap (ym-two-strand-quantum-pressure-gap-proof.md:1-9, .ts:3-11) match QOU.GaugeGroups.TwoStrandQuantumPressureMassGap.quantum_pressure_determines_skein_and_mass_gap (TwoStrandQuantumPressureMassGap.lean:211-249) 1-for-1 with zero Class A/B/C/D/E drift: hypotheses match identically ([CommRing R], q q_inv : R, hq_unit : q * q_inv = 1 at .md:1 vs .lean:212); all six defined quantities match identically (hbar_q := 1 - q^-1 vs hbar_q at .lean:98-99; hbar_bar_q := 1 - q vs hbar_bar_q at .lean:102-103; Q_bulk := 2 - (q + q^-1) vs Q_bulk at .lean:106-107; P_press := (q + q^-1) - 2 vs P_press at .lean:110-111; h_q := q - q^-1 vs h_q at .lean:114-115; Delta_q^(2) := h_q(q - 1)^2 vs two_Delta_q at .lean:122-123); all eight conjuncts match in exact order—(1) P_press = -Q_bulk and (2) Q_bulk = hbar_q * hbar_bar_q (.md:3 vs h1, h2 at .lean:213-214, 221-225), (3) q * P_press = (q - 1)^2 and (4) P_press = q * hbar_q^2 (.md:4 vs h3, h4 at .lean:215-216, 226-231), (5) h_q^2 = P_press * (P_press + 4) (.md:5 vs h5 at .lean:217, 232-234), and (6) Delta_q^(2) = q * h_q * P_press, (7) (Delta_q^(2))^2 = q^2 * P_press^3 * (P_press + 4), (8) Delta_q^(2) = q^2 * h_q * hbar_q^2 (.md:6 vs h6, h7, h8 at .lean:218-220, 235-249)—and the narrative proof (ym-two-strand-quantum-pressure-gap-proof.md:1-9) faithfully unfolds every ring/linear_combination cancellation step of h1-h8 (including adding (2 - q^-1)(q * q^-1 - 1) = 0 at -proof.md:5 for h4 and subtracting 4(q * q^-1 - 1) = 0 at -proof.md:7 for h5). In-memory Lean 4.24.0 kernel verification confirms 0 sorry and only standard foundational axioms [propext, Classical.choice, Quot.sound], with non-vacuity witnessed by nontrivial units (q = 2, q_inv = 1/2 and positivity_and_classical_vanishing_dichotomy at .lean:329-373)."
+      }
+    ]
+  }
+}

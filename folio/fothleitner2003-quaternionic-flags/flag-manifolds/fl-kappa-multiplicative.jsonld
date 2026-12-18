@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/lem-fl-kappa-multiplicative",
+  "@type": [
+    "folio-assistant-sci:Lemma",
+    "doco:Section"
+  ],
+  "label": "lem:fl-kappa-multiplicative",
+  "kind": "lemma",
+  "title": "Lemma 5.3 ($\\kappa$ is multiplicative)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-flag-lambda"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/luweinstein1990",
+    "references/korogodskisoibelman1998"
+  ],
+  "text": "fl-kappa-multiplicative.md",
+  "provenance": "authored"
+}

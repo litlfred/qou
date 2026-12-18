@@ -5,6 +5,7 @@ Run directly: `python3 tools/pyhecke/tests/test_trace_formal.py`.
 """
 from __future__ import annotations
 
+import mpmath as mp
 import sympy as sp
 
 from pyhecke import gram
@@ -22,42 +23,53 @@ from pyhecke.trace_formal import (
     classical_limit,
 )
 
-# qou-substrate substrate q₀ (float) for specialization checks.
-from qou_substrate.constants import Q as Q0  # type: ignore
+# qou-substrate 50-dps substrate q₀ for specialization checks.
+from qou_substrate.constants import Q_50_DIGIT_STR  # type: ignore
 
-_SQRT_Q0 = float(Q0) ** 0.5
+with mp.workdps(85):
+    _Q0_MP = mp.mpf(Q_50_DIGIT_STR)
+    _SQRT_Q0_SYM = sp.Float(mp.nstr(mp.sqrt(_Q0_MP), 80), 80)
+    _H_MP = _Q0_MP - mp.mpf(1) / _Q0_MP
+    _Z_MP = _Q0_MP ** 3 / (_Q0_MP ** 2 + 1)
+    _TR_M_MP = [mp.mpf(1), _Z_MP, _Z_MP, _Z_MP ** 2, _Z_MP ** 2, _H_MP * (_Z_MP ** 2) + _Z_MP]
 
 
 def _close(a, b, tol=1e-10):
     return abs(complex(a) - complex(b)) < tol
 
 
+def _close_mp(a_sym, b_mp: mp.mpf, tol: mp.mpf) -> bool:
+    with mp.workdps(85):
+        return abs(mp.mpf(str(sp.N(a_sym, 75))) - b_mp) < tol
+
+
 def test_z_and_h_specialize_to_substrate():
-    """z, h symbolic specialized at s=√q₀ match the gram float values."""
-    z_num = float(specialize(z_formal, _SQRT_Q0))
-    h_num = float(specialize(h_formal, _SQRT_Q0))
-    assert _close(z_num, float(gram.z)), (z_num, gram.z)
-    # gram h = q - q⁻¹; reconstruct from gram constants
-    h_gram = float(Q0) - 1.0 / float(Q0)
-    assert _close(h_num, h_gram), (h_num, h_gram)
+    """z, h symbolic specialized at s=√q₀ match both 50-dps mpmath and gram float values."""
+    z_spec = specialize(z_formal, _SQRT_Q0_SYM)
+    h_spec = specialize(h_formal, _SQRT_Q0_SYM)
+    assert _close_mp(z_spec, _Z_MP, mp.mpf("1e-45")), (z_spec, _Z_MP)
+    assert _close_mp(h_spec, _H_MP, mp.mpf("1e-45")), (h_spec, _H_MP)
+    # Also verify cross-check against pyhecke.gram's float64 constants
+    assert _close_mp(z_spec, mp.mpf(gram.z), mp.mpf("1e-14"))
 
 
 def test_basis_word_traces_match_TR_M():
-    """nf_tr_formal of each basis word, at s=√q₀, equals gram.TR_M[i]."""
+    """nf_tr_formal of each basis word, at s=√q₀, equals both 50-dps TR_M and gram.TR_M[i]."""
     words = [(), (0,), (1,), (0, 1), (1, 0), (0, 1, 0)]
     for i, w in enumerate(words):
         tr_sym = nf_tr_formal(nf_of_word_formal(w))
-        val = float(specialize(tr_sym, _SQRT_Q0))
-        assert _close(val, float(gram.TR_M[i])), (w, val, gram.TR_M[i])
+        val_spec = specialize(tr_sym, _SQRT_Q0_SYM)
+        assert _close_mp(val_spec, _TR_M_MP[i], mp.mpf("1e-45")), (w, val_spec, _TR_M_MP[i])
+        assert _close_mp(val_spec, mp.mpf(float(gram.TR_M[i])), mp.mpf("1e-14"))
 
 
 def test_combo_matches_float_path_at_substrate():
     """markov_trace_combo_formal specialized at q₀ == float markov_trace_combo."""
     terms = [(2, (0, 1, 0)), (-1, (1,)), (5, ())]
     sym = markov_trace_combo_formal(terms)
-    val = float(specialize(sym, _SQRT_Q0))
+    val_spec = specialize(sym, _SQRT_Q0_SYM)
     flt = gram.markov_trace_combo([(2.0, (0, 1, 0)), (-1.0, (1,)), (5.0, ())])
-    assert _close(val, float(flt)), (val, flt)
+    assert _close_mp(val_spec, mp.mpf(flt), mp.mpf("1e-12")), (val_spec, flt)
 
 
 def test_hecke_relation_symbolic():

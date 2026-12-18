@@ -9,7 +9,7 @@ calibration: no parameter of the formula is fitted to these masses.
 
 The systematic under-prediction of binding is the formula's principal
 limitation. Closed-form corrections that bring specific
-:refterm[isotopes]{#isotope-knot} (D, T, $^3$He, $^4$He) to within 7% can be
+:refterm[isotopes]{#isotope-word} (D, T, $^3$He, $^4$He) to within 7% can be
 built from $H_q((2,1))$ and $[3]_q^2$, but each involves a discrete choice
 between several algebraically natural variants, and so is fitted by model
 selection.

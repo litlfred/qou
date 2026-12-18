@@ -88,10 +88,12 @@ for _p_qm in (_Path_qm(__file__).resolve().parent,
               _Path_qm(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qm) not in _sys_qm.path:
         _sys_qm.path.insert(0, str(_p_qm))
+from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 from q_parameter import q_muon_at as _q_muon_at  # noqa: E402
-Q_MUON_LIVE_STR = str(_q_muon_at(50))
 
-mp.mp.dps = 50
+set_compute_dps(85)
+Q_MUON_LIVE_STR = str(_q_muon_at(85))
 
 FAILURES: list[str] = []
 
@@ -102,9 +104,10 @@ def check(cond: bool, msg: str) -> None:
 
 
 # The two documented substrate pins.
-Q_PROTON = mp.mpf("1.1099785827513808075916690956107688798744991218736")
+Q_PROTON = q_at(85)
 Q_MUON = mp.mpf(Q_MUON_LIVE_STR)
 # The value the content block states.
+# reference-literal-intentional: quoted 15-digit q* landmark from rem-qstar-decay-sector-q0.md (not q0_muon); tested against c3_target_at.
 Q_STAR_BLOCK = mp.mpf("1.10997859303152")
 
 VOL41 = 2 * mp.clsin(2, mp.pi / 3)

@@ -10,6 +10,13 @@ normalisations are computed and reported side by side; neither is chosen by its 
 
 No ranking, no selection, no Q_beta / CODATA / mass input. mpmath 60 dps throughout.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -121,8 +128,8 @@ def main():
     for name in ("N-H", "N-B"):
         for k, v in out[name].items():
             print(name, k, v["type"], v.get("x"), v.get("ell"), v["det"])
-    print(json.dumps(checks))
-    (HERE / "results_b3.json").write_text(json.dumps(out, indent=1) + "\n")
+    print(json.dumps(checks, default=_mpf_strict_json_default))
+    atomic_write_json(HERE / "results_b3.json", out, indent=1, ensure_ascii=True)
     sys.exit(0 if all(checks.values()) else 1)
 
 

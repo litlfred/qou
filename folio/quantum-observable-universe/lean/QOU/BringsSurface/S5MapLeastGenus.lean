@@ -109,9 +109,10 @@ theorem s5_free_hypermap_least_genus_four {D : Type u} [Fintype D] [DecidableEq 
     (hτ : Equivariant τ S5) (hconn : numComp σ τ = 1) (g : ℕ)
     (hg : numCycles σ + numCycles τ + numCycles (σ * τ) + 2 * g = Nat.card D + 2) :
     4 ≤ g := by
-  classical
   let E := orbitRel.Quotient S5 D
-  letI : Fintype E := Fintype.ofFinite E
+  letI : DecidableRel (orbitRel S5 D).r := fun a b => decidable_of_iff (∃ g : S5, g • b = a) Iff.rfl
+  letI : DecidableEq E := Quotient.decidableEq
+  letI : Fintype E := Quotient.fintype (orbitRel S5 D)
   let s : Sys S5 E := ⟨quotPerm hσ, quotPerm hτ, voltage σ, voltage τ⟩
   let e := toLiftEquiv hfree
   have hlift : ∀ (π : Perm D) (hπ : Equivariant π S5),

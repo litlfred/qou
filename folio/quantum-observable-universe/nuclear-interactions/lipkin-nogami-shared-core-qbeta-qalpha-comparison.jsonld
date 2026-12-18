@@ -18,7 +18,8 @@
     "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-belt-scale",
     "papers/quantum-observable-universe/blocks/thm-nilsson-deformed-shell-and-oddodd-pairing",
     "papers/quantum-observable-universe/blocks/thm-composite-beta-shape-and-benchmark-upgrade",
-    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split"
+    "papers/quantum-observable-universe/blocks/prop-cottingham-np-split",
+    "papers/quantum-observable-universe/blocks/conj-decay-energy-scale"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/thm-lipkin-nogami-shared-core-qbeta-qalpha",
   "cites": [

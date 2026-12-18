@@ -1,0 +1,322 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T21:55:16.968525+00:00",
+  "commitSha": "426cdac2ca39b632e89d90b1739db740063be857",
+  "assertions": [
+    {
+      "name": "qou_k4l2_t29_three_colour_tube_harmonic_continuant_and_route_comparison",
+      "computed": "cr=9, g_T29=4, 3x3C2=12, continuant_bezout=True, ratio_monotone=True, b3_clasp_hyp=True",
+      "expected": "cr=9, g_T29=4, 3x3C2=12, continuant_bezout=True, ratio_monotone=True, b3_clasp_hyp=True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.T29ColourTubeThreeGenFilterDisagreementAndQBringOffset (qou-k4l2)"
+    },
+    {
+      "name": "qou_x4qm_three_generation_4_3_2_filter_disagreement_and_branch_pigeonhole",
+      "computed": "counts=[4, 3, 2], S1=[3, 5, 7, 9], S2=[3, 5, 7], S3=[3, 5], even_S5=[2, 4, 6], bij_F1=False, bij_F3=False",
+      "expected": "counts=[4, 3, 2], S1=[3, 5, 7, 9], S2=[3, 5, 7], S3=[3, 5], even_S5=[2, 4, 6], bij_F1=False, bij_F3=False",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.T29ColourTubeThreeGenFilterDisagreementAndQBringOffset (qou-x4qm)"
+    },
+    {
+      "name": "qou_vhv6_qbring_equivariant_phase_and_closed_form_cardano_branch_shift",
+      "computed": "RH=14, branches=6, symbolic_exact=True, tier1_phase=True, off_real=True, offset_monotone=True",
+      "expected": "RH=14, branches=6, symbolic_exact=True, tier1_phase=True, off_real=True, offset_monotone=True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.T29ColourTubeThreeGenFilterDisagreementAndQBringOffset (qou-vhv6)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 21,
+  "computation": "eightfold-t29tube-3genfilters-qbring",
+  "scriptFile": "eightfold_t29tube_3genfilters_qbring_probe.py",
+  "scriptHash": "7ae1af4841d7",
+  "scriptCommitSha": "426cdac2ca39b632e89d90b1739db740063be857",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_t29tube_3genfilters_qbring_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_t29tube_3genfilters_qbring_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Wave-12E Eightfold Way derivation-gap beans qou-k4l2 (T(2,9) 3-colour-tube cr=9=3*3, Seifert genus g=4=g(Bring), [9]_{q^2}=[3]_{q^2}(q^12+q^6+1) continuant factorization vs Bezout unit coprimality, and 3-route comparison against B_3 hyperbolic clasps and H_4 Y-junctions), qou-x4qm (exact 4 / 3 / 2 three-generation filter disagreement across Bring genus <= 4, continuant primitivity, and S_5-equivariance vs 3 branch-point conjugate pairs and even-link {2,4,6}), and qou-vhv6 (Tier-1 zeta_3/zeta_5 cyclic-stabilizer equivariant phase invariance and Tier-2 closed-form Cardano-radical branch-point tracking of the q-deformed colour-cubic discriminant across locally varying patches q(x) > 1).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "varying_field_semantics": "q(x) > 1 varies locally across patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local ambient patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_k4l2_t29_three_colour_tube_and_flux_routes": {
+      "crossing_number_t29": 9,
+      "harmonic_factorization_cr": "9 = 3 * 3",
+      "seifert_genus_t29": 4,
+      "bring_curve_genus": 4,
+      "casimir_fund_su3_exact_fraction": "4/3",
+      "three_tube_casimir_sum_exact_fraction": "4",
+      "cleared_three_tube_casimir_3x4": 12,
+      "cleared_singlet_casimir": 0,
+      "cleared_adjoint_octet_casimir": 9,
+      "continuant_symbolic_harmonic_and_bezout_exact": true,
+      "max_95dps_continuant_bezout_residual": "4.79403658720481e-94",
+      "harmonic_ratio_strictly_increasing_with_q": true,
+      "t29_seifert_fibred_hyperbolic_volume": "0",
+      "g2_opt1_b3_clasp_sl2z_traces": {
+        "(1,1)": 7,
+        "(1,2)": 10,
+        "(2,2)": 15,
+        "(2,3)": 20,
+        "(3,3)": 27,
+        "(3,5)": 41
+      },
+      "all_g2_opt1_clasps_hyperbolic_tr_gt_2": true,
+      "varying_patch_t29_harmonic_table_85dps": {
+        "near_horizon_38_37": {
+          "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "q_even_sum_3_85dps": "3.167354885732869267901743766944248653130654196731230668016248337255977474720688350681",
+          "q_even_sum_9_85dps": "11.24625059821622280521749494082831544624689214609194968859526280815750639290272031634",
+          "harmonic_ratio_9_over_3_q12_plus_q6_plus_1_85dps": "3.550675880645449545832147887487988645984434922770738883432595991329587854387520497064"
+        },
+        "sub_ambient_41_37": {
+          "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "q_even_sum_3_85dps": "3.735650779202000255047458569461214911632458470750378436004163996583004341676088660473",
+          "q_even_sum_9_85dps": "23.45589846617931006851340829768924283928120294426263642318728528838851220046191573291",
+          "harmonic_ratio_9_over_3_q12_plus_q6_plus_1_85dps": "6.278932334030938638660534271657513114361229591740944094031319122273489888267887434318"
+        },
+        "local_ambient_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "q_even_sum_3_85dps": "3.750005703985109868816914696311909824470461932430155014603903339702325781361215411331",
+          "q_even_sum_9_85dps": "23.87943139457716714974197095451950383117026119522068163218440972722426232374276891215",
+          "harmonic_ratio_9_over_3_q12_plus_q6_plus_1_85dps": "6.367838686005365367606735883303630490186116658010823454854951222022531154360268844847"
+        },
+        "cusp_8_7": {
+          "q_patch_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "q_even_sum_3_85dps": "4.012078300708038317367763431903373594335693461057892544773011245314452311536859641816",
+          "q_even_sum_9_85dps": "32.87097994012041535692071966819059156923481774168809609976366132864356960229790484804",
+          "harmonic_ratio_9_over_3_q12_plus_q6_plus_1_85dps": "8.193005588729276162355096846602886988241752039633875089331729559853961446602021129465"
+        },
+        "strong_cusp_9_7": {
+          "q_patch_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "q_even_sum_3_85dps": "5.385672636401499375260308204914618908788004997917534360683048729695960016659725114536",
+          "q_even_sum_9_85dps": "139.6075924866058067115010891703580787933795774616381793080968613940666577722228424122",
+          "harmonic_ratio_9_over_3_q12_plus_q6_plus_1_85dps": "25.92203461142529904217107069043614161185556921238831246761585060762153316148070873340"
+        }
+      },
+      "zero_instance_premise": "T29HyperbolicFluxTubeFillingPremise",
+      "selected": "none"
+    },
+    "qou_x4qm_three_generation_4_3_2_filter_disagreement": {
+      "s5_group_order": 120,
+      "s5_cycle_element_orders": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "filter_1_bring_seifert_genus_le_4": [
+        3,
+        5,
+        7,
+        9
+      ],
+      "filter_2_continuant_primitive": [
+        3,
+        5,
+        7
+      ],
+      "filter_3_s5_equivariant_odd_knots": [
+        3,
+        5
+      ],
+      "counts_4_3_2": [
+        4,
+        3,
+        2
+      ],
+      "strict_subset_nesting_S3_sub_S2_sub_S1": true,
+      "seven_divides_120": false,
+      "nine_divides_120": false,
+      "candidate_4_branch_point_conjugate_pairs": 3,
+      "bijection_possible_filter1_to_branch_pairs": false,
+      "bijection_possible_filter3_to_branch_pairs": false,
+      "even_link_genus_le_4_candidates": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "even_link_lagrange_divides_120": [
+        2,
+        4,
+        6,
+        8,
+        10
+      ],
+      "even_link_s5_element_order_rungs": [
+        2,
+        4,
+        6
+      ],
+      "zero_instance_premise": "PhysicalGenerationFilterSelectionPremise",
+      "selected": "none"
+    },
+    "qou_vhv6_qbring_equivariant_phase_and_saddle_offset": {
+      "riemann_hurwitz_total_ramification_deg4_bring": 14,
+      "branch_point_count": 6,
+      "branch_conjugate_pair_count": 3,
+      "symbolic_discriminant_sos_depressed_and_q_covariance_exact": true,
+      "tier1_trefoil_phase_angle_radians_2pi_over_3_85dps": "2.094395102393195492308428922186335256131446266250070547316629728205210937524139332419",
+      "tier1_cinquefoil_phase_angle_radians_2pi_over_5_85dps": "1.256637061435917295385057353311801153678867759750042328389977836923126562514483599451",
+      "tier1_joint_stabilizer_step_radians_2pi_over_15_85dps": "0.4188790204786390984616857844372670512262892532500141094633259456410421875048278664837",
+      "tier1_cyclic_equivariant_phase_identities_verified": true,
+      "all_six_branch_points_strictly_off_real_axis": true,
+      "max_95dps_cardano_sextic_root_residual": "6.69986980975691e-95",
+      "max_95dps_shifted_discriminant_and_offset_residual": "6.69986980975691e-95",
+      "max_95dps_reciprocal_modulus_residual": "1.87267054187688e-96",
+      "real_w_root_unit_circle_pair_85dps": "-1.949631065956077206142478187883793596722559956912727609586131789915007842524990339749",
+      "three_distinct_saddle_moduli_85dps": [
+        "0.9430955890717590295097785946927650149981720374749084969018239111651915621515815769298",
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "1.060337903800662544579912651617016780619404547981775369950224110682424202672451698537"
+      ],
+      "all_six_saddle_moduli_85dps": [
+        "0.9430955890717590295097785946927650149981720374749084969018239111651915621515815769298",
+        "0.9430955890717590295097785946927650149981720374749084969018239111651915621515815769298",
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "1.060337903800662544579912651617016780619404547981775369950224110682424202672451698537",
+        "1.060337903800662544579912651617016780619404547981775369950224110682424202672451698537"
+      ],
+      "hbar_q0_local_ambient_patch_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "offset_strictly_increasing_across_varying_q_patches": true,
+      "six_branch_points_and_q0_offsets_85dps": [
+        {
+          "branch_index": 1,
+          "re_z_star_q1_85dps": "0.1058295861882680209909387311570727599004692665665490827932180752509446727085376720303",
+          "im_z_star_q1_85dps": "0.9371389378389034369148781152522105760335158103183223144055810512920329410193523981859",
+          "modulus_z_star_q1_85dps": "0.9430955890717590295097785946927650149981720374749084969018239111651915621515815769298",
+          "arg_z_star_radians_85dps": "1.458344354125653676434099993816890035326860661140751477295351326424308008847965015523",
+          "offset_magnitude_at_local_q0_85dps": "0.09344352935900073530434931043413286156226357853169053557763122328220350495164775443074"
+        },
+        {
+          "branch_index": 2,
+          "re_z_star_q1_85dps": "0.1058295861882680209909387311570727599004692665665490827932180752509446727085376720303",
+          "im_z_star_q1_85dps": "-0.9371389378389034369148781152522105760335158103183223144055810512920329410193523981859",
+          "modulus_z_star_q1_85dps": "0.9430955890717590295097785946927650149981720374749084969018239111651915621515815769298",
+          "arg_z_star_radians_85dps": "-1.458344354125653676434099993816890035326860661140751477295351326424308008847965015523",
+          "offset_magnitude_at_local_q0_85dps": "0.09344352935900073530434931043413286156226357853169053557763122328220350495164775443074"
+        },
+        {
+          "branch_index": 3,
+          "re_z_star_q1_85dps": "-0.9748155329780386030712390939418967983612799784563638047930658949575039212624951698744",
+          "im_z_star_q1_85dps": "-0.2230127275846437709422265606405869739665319111893604593059896083639342810893487283947",
+          "modulus_z_star_q1_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "arg_z_star_radians_85dps": "-2.916688708251307352868199987633780070653721322281502954590702652848616017695930031047",
+          "offset_magnitude_at_local_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959"
+        },
+        {
+          "branch_index": 4,
+          "re_z_star_q1_85dps": "-0.9748155329780386030712390939418967983612799784563638047930658949575039212624951698744",
+          "im_z_star_q1_85dps": "0.2230127275846437709422265606405869739665319111893604593059896083639342810893487283947",
+          "modulus_z_star_q1_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "arg_z_star_radians_85dps": "2.916688708251307352868199987633780070653721322281502954590702652848616017695930031047",
+          "offset_magnitude_at_local_q0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959"
+        },
+        {
+          "branch_index": 5,
+          "re_z_star_q1_85dps": "0.1189859467897705820803003627848240384608107118898147219998478197065592485539574978440",
+          "im_z_star_q1_85dps": "1.053640742712109145029459350650498996145105945092223236371258229560316938147630128772",
+          "modulus_z_star_q1_85dps": "1.060337903800662544579912651617016780619404547981775369950224110682424202672451698537",
+          "arg_z_star_radians_85dps": "1.458344354125653676434099993816890035326860661140751477295351326424308008847965015523",
+          "offset_magnitude_at_local_q0_85dps": "0.1050600990953415402814425001937311785815828552535334726239324653261956611091043709932"
+        },
+        {
+          "branch_index": 6,
+          "re_z_star_q1_85dps": "0.1189859467897705820803003627848240384608107118898147219998478197065592485539574978440",
+          "im_z_star_q1_85dps": "-1.053640742712109145029459350650498996145105945092223236371258229560316938147630128772",
+          "modulus_z_star_q1_85dps": "1.060337903800662544579912651617016780619404547981775369950224110682424202672451698537",
+          "arg_z_star_radians_85dps": "-1.458344354125653676434099993816890035326860661140751477295351326424308008847965015523",
+          "offset_magnitude_at_local_q0_85dps": "0.1050600990953415402814425001937311785815828552535334726239324653261956611091043709932"
+        }
+      ],
+      "varying_patch_radial_offset_table_85dps": {
+        "classical_horizon_q_eq_1": {
+          "q_patch_85dps": "1.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "hbar_q_1_minus_q_inv_85dps": "0.0",
+          "inner_pair_offset_mag_85dps": "0.0",
+          "unit_circle_pair_offset_mag_85dps": "0.0",
+          "outer_pair_offset_mag_85dps": "0.0"
+        },
+        "near_horizon_38_37": {
+          "q_patch_85dps": "1.027027027027027027027027027027027027027027027027027027027027027027027027027027027027",
+          "hbar_q_1_minus_q_inv_85dps": "0.02631578947368421052631578947368421052631578947368421052631578947368421052631578947368",
+          "inner_pair_offset_mag_85dps": "0.02481830497557260603973101564980960565784663256512917097110062924118925163556793623499",
+          "unit_circle_pair_offset_mag_85dps": "0.02631578947368421052631578947368421052631578947368421052631578947368421052631578947368",
+          "outer_pair_offset_mag_85dps": "0.02790362904738585643631349083202675738472117231530987815658484501795853164927504469835"
+        },
+        "sub_ambient_41_37": {
+          "q_patch_85dps": "1.108108108108108108108108108108108108108108108108108108108108108108108108108108108108",
+          "hbar_q_1_minus_q_inv_85dps": "0.09756097560975609756097560975609756097560975609756097560975609756097560975609756097561",
+          "inner_pair_offset_mag_85dps": "0.09200932576309844190339303362856244048762654024145448750261696694294551825869088555413",
+          "unit_circle_pair_offset_mag_85dps": "0.09756097560975609756097560975609756097560975609756097560975609756097560975609756097561",
+          "outer_pair_offset_mag_85dps": "0.1034476003707963458126744050358065151823809315104171092634364986031633368460928486378"
+        },
+        "local_ambient_q0": {
+          "q_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+          "hbar_q_1_minus_q_inv_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+          "inner_pair_offset_mag_85dps": "0.09344352935900073530434931043413286156226357853169053557763122328220350495164775443074",
+          "unit_circle_pair_offset_mag_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+          "outer_pair_offset_mag_85dps": "0.1050600990953415402814425001937311785815828552535334726239324653261956611091043709932"
+        },
+        "cusp_8_7": {
+          "q_patch_85dps": "1.142857142857142857142857142857142857142857142857142857142857142857142857142857142857",
+          "hbar_q_1_minus_q_inv_85dps": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "inner_pair_offset_mag_85dps": "0.1178869486339698786887223243365956268747715046843635621127279888956489452689476971162",
+          "unit_circle_pair_offset_mag_85dps": "0.1250000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "outer_pair_offset_mag_85dps": "0.1325422379750828180724890814521270975774255684977219212437780138353030253340564623172"
+        },
+        "strong_cusp_9_7": {
+          "q_patch_85dps": "1.285714285714285714285714285714285714285714285714285714285714285714285714285714285714",
+          "hbar_q_1_minus_q_inv_85dps": "0.2222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "inner_pair_offset_mag_85dps": "0.2095767975715020065577285765983922255551493416610907770892942024811536804781292393177",
+          "unit_circle_pair_offset_mag_85dps": "0.2222222222222222222222222222222222222222222222222222222222222222222222222222222222222",
+          "outer_pair_offset_mag_85dps": "0.2356306452890361210177583670260037290265343439959500822111609134849831561494337107861"
+        }
+      },
+      "zero_instance_premise": "QBringOffsetToHeckeTransferPremise",
+      "selected": "none"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

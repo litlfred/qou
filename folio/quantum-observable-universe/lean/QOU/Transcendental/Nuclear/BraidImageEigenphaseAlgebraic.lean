@@ -145,7 +145,6 @@ theorem coeffs_zero_of_surjective_nonpos
     (heq : ∀ s : ℝ, 1 ≤ s →
       ∑ j ∈ Finset.range (d + 1), (p j).eval s * (2 * Real.cos (α s)) ^ j = 0) :
     ∀ j, j ≤ d → p j = 0 := by
-  classical
   -- STEP 1.  For every `c ∈ [−2,2]` the frozen-`Y` polynomial vanishes.
   have step1 : ∀ c : ℝ, -2 ≤ c → c ≤ 2 → sliceX p d c = 0 := by
     intro c hc1 hc2
@@ -218,7 +217,6 @@ theorem no_laurent_of_algebraic
     (P : ℝ[X]) (N : ℕ)
     (heq : ∀ s : ℝ, 1 ≤ s → 2 * Real.cos (α s) = P.eval s / s ^ N) :
     False := by
-  classical
   set p : ℕ → ℝ[X] := fun j => if j = 0 then -P else (X : ℝ[X]) ^ N with hp
   have hne : p 1 ≠ 0 := by
     simp only [hp, if_neg (one_ne_zero)]

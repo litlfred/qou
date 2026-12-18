@@ -5,7 +5,7 @@ the symmetric :refterm[Frobenius pairing]{#frobenius-pairing}
 $\langle x, y\rangle_F = \mathrm{tr}_M(xy)$, and the Markov trace $\mathrm{tr}_M$
 with tower stabilisation $\mathrm{tr}_M \circ \iota = \mathrm{tr}_M$—is constructed
 over an arbitrary commutative ring $R$ with a unit parameter $q \in R^\times$ (and,
-at the convention-D Markov parameter $z = q^3/(q^2 + 1)$, invertibility of $q^2 + 1$),
+at the two-row Markov parameter $z = q^3/(q^2 + 1)$, invertibility of $q^2 + 1$),
 without any ordering predicate on $R$ \cite{wenzl1988, jones1987}.
 
 For $q \in \mathbb{C}$ with $\lvert q \rvert > 1$, one has $\lvert q \rvert > 0$ so
