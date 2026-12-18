@@ -1139,6 +1139,7 @@ import QOU.Core.InterfaceVertexArity
 import QOU.Core.IntraOrderingInvarianceAlgebra
 import QOU.Core.IntraOrderingInvarianceConfinement
 import QOU.Core.InvSquareSeriesLocatedCut
+import QOU.Core.IsospinMirrorParity
 import QOU.Core.JetOrderIndependenceAlgebra
 import QOU.Core.KZLocalMonodromyAlgebra
 import QOU.Core.KashaevHabiroBridge
@@ -2646,6 +2647,7 @@ import QOU.StandardModel.ColourStabilizerAction
 import QOU.StandardModel.ColourStrandCount
 import QOU.StandardModel.ColourTripletCommutant
 import QOU.StandardModel.ComplexSkewCayleyJarlskog
+import QOU.StandardModel.ComplexVolumeMirrorConjugation
 import QOU.StandardModel.ComplexVolumeSignPlacement
 import QOU.StandardModel.ComptonHelicityTrace
 import QOU.StandardModel.ConstituentStrandFibreGrowthAndFatComplex
