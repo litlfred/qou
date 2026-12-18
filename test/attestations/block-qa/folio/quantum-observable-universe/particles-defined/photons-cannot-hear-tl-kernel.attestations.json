@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/brings-surface/photons-cannot-hear-tl-kernel",
-    "path": "folio/quantum-observable-universe/brings-surface/photons-cannot-hear-tl-kernel"
+    "id": "folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel",
+    "path": "folio/quantum-observable-universe/particles-defined/photons-cannot-hear-tl-kernel"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

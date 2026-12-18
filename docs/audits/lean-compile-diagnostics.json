@@ -352,7 +352,7 @@
       "lean_sha": "2089a435c191",
       "checked_at": "2026-06-13T03:15:38.030Z"
     },
-    "content/quantum-observable-universe/brings-surface/c-from-color-flavor-swap.lean": {
+    "content/quantum-observable-universe/nuclear-interactions/c-from-color-flavor-swap.lean": {
       "errors": [],
       "lean_sha": "b6450c0e8daa",
       "checked_at": "2026-06-13T03:15:38.031Z"
@@ -447,7 +447,7 @@
       "lean_sha": "5c7989d8d071",
       "checked_at": "2026-06-13T03:15:38.086Z"
     },
-    "content/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.lean": {
       "errors": [],
       "lean_sha": "9416cb857410",
       "checked_at": "2026-06-13T03:15:38.090Z"
@@ -612,7 +612,7 @@
       "lean_sha": "0afa6f0e4127",
       "checked_at": "2026-06-13T03:15:38.215Z"
     },
-    "content/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean": {
+    "content/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean": {
       "errors": [],
       "lean_sha": "7499b64a52aa",
       "checked_at": "2026-06-13T03:15:38.217Z"
@@ -3902,12 +3902,12 @@
       "lean_sha": "4ca1f1d51e95",
       "checked_at": "2026-06-13T03:15:38.496Z"
     },
-    "content/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean": {
+    "content/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean": {
       "errors": [],
       "lean_sha": "77a4aa48c22c",
       "checked_at": "2026-06-13T03:15:38.497Z"
     },
-    "content/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean": {
+    "content/quantum-observable-universe/mass-theory/homological-shell-condensation.lean": {
       "errors": [],
       "lean_sha": "9923400ebff9",
       "checked_at": "2026-06-13T03:15:38.501Z"

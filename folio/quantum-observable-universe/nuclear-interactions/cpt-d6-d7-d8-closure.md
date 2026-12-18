@@ -5,6 +5,6 @@
 
 CPT is therefore a symmetry of the Markov trace once the parameter moves with it: $q$ goes to $q^{-1}$, and $\mu$ goes to $\mu^{-1}$. At fixed $q$ it is not a symmetry. If $a \neq 0$, the one-crossing braid $\sigma_0 \in B_2$ has $\mathrm{tr}(\sigma_0) = z$ and $\mathrm{tr}(\sigma_0^{-1}) = z - a$. The three factors behave differently. $T$ preserves every Markov trace at fixed $q$ ([word reversal](../mass-endomorphism/t-from-trace-cyclicity.md)). $P$ carries the trace at $q$ to the trace at $q^{-1}$ ([the mirror law](p-from-braid-mirror.md)). $C$ does not touch the crossings. So the whole change of parameter comes from $P$.
 
-That $C$ acts on flavour labels, $P$ is parity and $T$ is time reversal are readings of these maps ([charge conjugation](../brings-surface/c-from-color-flavor-swap.md)). The identities above do not depend on those readings.
+That $C$ acts on flavour labels, $P$ is parity and $T$ is time reversal are readings of these maps ([charge conjugation](../nuclear-interactions/c-from-color-flavor-swap.md)). The identities above do not depend on those readings.
 
 The coefficient ring $R$ is arbitrary; canonically it is $\mathbb{Z}[q, q^{-1}]$. Nothing here uses an archimedean evaluation.

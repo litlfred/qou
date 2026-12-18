@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/brings-surface/electron-anomalous-moment-sum-rule",
-    "path": "folio/quantum-observable-universe/brings-surface/electron-anomalous-moment-sum-rule"
+    "id": "folio/quantum-observable-universe/particles-defined/electron-anomalous-moment-sum-rule",
+    "path": "folio/quantum-observable-universe/particles-defined/electron-anomalous-moment-sum-rule"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

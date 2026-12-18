@@ -4021,7 +4021,7 @@
    "type": 42,
    "literal": 5
   },
-  "mass-endomorphism/hecke-branching-trace-decomposition.lean": {
+  "mass-theory/hecke-branching-trace-decomposition.lean": {
    "type": 20
   },
   "mass-endomorphism/kz-connection-sl2.lean": {

@@ -86,7 +86,7 @@ The reading of the mirror as parity is a modelling choice. It is not settled at 
 **Cross-references**
 
 - The sibling $\mathbb{Z}/2$ factors — charge conjugation and word reversal:
-  [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../brings-surface/c-from-color-flavor-swap.md),
+  [Charge conjugation $C$ as the color-sheet flavor-swap $u \leftrightarrow \bar u$, $d \leftrightarrow \bar d$](../nuclear-interactions/c-from-color-flavor-swap.md),
   [Orientation reversal as Markov-trace word reversal (trace cyclicity dual)](../mass-endomorphism/t-from-trace-cyclicity.md)
 - Bar-involution: [Bar-involution and its $P_{\mathrm{avg}}$ / $P_{\mathrm{skew}}$ projections](../braids-and-knots/bar-involution.md) Tables 1-4
 

@@ -120,7 +120,7 @@ theorem eventually_zero_iff {f : ℝ → ℝ} {Q : Set ℝ} (hQ : IsOpen Q) (hf 
     `comp λ` (`‖e_λ(q) T_w‖`) continuous on `Q` (no poles, semisimple).  At
     `q ∈ Q ∖ (ℬ ∪ Z_K)` there is an open `U ∋ q` on which `ℓ(K, ·)` is
     constant. -/
--- Ref: [leitner2026] climax-volume-mass/confinement-local-constancy
+-- Ref: [leitner2026] knots-particles-confinement/confinement-local-constancy
 -- Ref: [leitner2026] knots-particles-confinement/confinement-level
 theorem ConfinementLocalConstancy (u comp : ι → ℝ → ℝ) (Q : Set ℝ) (hQ : IsOpen Q)
     (hu : ∀ l, ContinuousOn (u l) Q) (hc : ∀ l, ContinuousOn (comp l) Q)

@@ -3070,7 +3070,7 @@
         "witness": "computations/probes/hecke-branching-trace-decomposition-probe.witness.json",
         "label": "prop:hecke-branching-trace-decomposition",
         "witness_mtime_unix": 1797103007,
-        "md": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.md",
+        "md": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.md",
         "md_mtime_unix": 1797103007,
         "md_minus_witness_days": "0.0",
         "result": "ok"

@@ -1985,7 +1985,7 @@
   "QOUBlocks:ClimaxVolumeMass.ConfinementLocalConstancy": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.ConfinementLocalConstancy",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -1996,7 +1996,7 @@
   "QOUBlocks:ClimaxVolumeMass.CoulombStrongRatioQRational": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.CoulombStrongRatioQRational",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -2161,7 +2161,7 @@
   "QOUBlocks:ClimaxVolumeMass.SkeinCrossingAsymmetryProp": {
    "library": "QOUBlocks",
    "module": "ClimaxVolumeMass.SkeinCrossingAsymmetryProp",
-   "source": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+   "source": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4222,7 +4222,7 @@
   "QOUBlocks:MassEndomorphism.HeckeBranchingTraceDecomposition": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.HeckeBranchingTraceDecomposition",
-   "source": "folio/quantum-observable-universe/mass-endomorphism/hecke-branching-trace-decomposition.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/hecke-branching-trace-decomposition.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
@@ -4233,7 +4233,7 @@
   "QOUBlocks:MassEndomorphism.HomologicalShellCondensation": {
    "library": "QOUBlocks",
    "module": "MassEndomorphism.HomologicalShellCondensation",
-   "source": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+   "source": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
    "verdict": "green",
    "class": null,
    "exit": 0,
