@@ -36,10 +36,8 @@ strand `U = V ⊗ W`, compatible with the rank-2 fibre gauge on the `V` side and
 gauge on the `W` side, is a scalar multiple of a product crossing `λ · (X ⊗ Y)`.
 
 It is stated on tensor products of modules, so it is post-transcription (stage `T3`) and
-lives in the tracked `T3` module `QOU.BraidsAndKnots.ColourFlavourMirror`, beside the
-product braiding `Ř_colour ⊗ B` of the colour–flavour strand, under its own namespace
-`QOU.StandardModel.RankTwoColourJunction`. This file keeps §1, which needs only a
-commutative ring (stage `T2`).
+lives in its own module `QOU.StandardModel.RankTwoColourJunction.DeligneFactor`, under the
+same namespace. This file keeps §1, which needs only a commutative ring (stage `T2`).
 -/
 
 namespace QOU.StandardModel.RankTwoColourJunction
