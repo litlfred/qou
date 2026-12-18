@@ -490,6 +490,12 @@ amphichirality is not proved. As a Higgs reading it is a trefoil and its mirror 
 pair), joined, with a neutral loop bound between them topologically rather than only in the word.
 **Research lead; `4₁` and `T(2,8)` stay open (Carl's tap, 2026-12-04).**
 
+**Six strands, length 10 (complete, `higgs_lk0_tl_search.n6l10.txt`).** 50 two-component `lk = 0`
+Jones classes, 26 certainly non-split, 6 symmetric. All 6 symmetric classes pass both
+certificates as `K ⊔ O`. Five knot parts repeat (det `1, 5, 9, 13, 25`); one is new, with det `29`
+(consistent with the amphichiral `8₁₂`, not identified further). No new non-split candidate. So
+the belted square knot stays the only non-split one found.
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
