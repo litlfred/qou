@@ -3,16 +3,16 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction"
   },
   "criteria": {
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "ef44654f0a06",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -28,9 +28,9 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "ef44654f0a06",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -46,27 +46,27 @@
     "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z",
+          "agent_date": "2026-07-07T14:26:56.283115Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "The block content is well-aligned with the chapter scope."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -77,9 +77,9 @@
       },
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -95,19 +95,19 @@
     "wall-side-statement": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z",
+          "agent_date": "2026-07-07T14:26:56.283115Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement respects the chapter's base-ring regime."
       }
@@ -115,28 +115,28 @@
     "da-false-claim": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Checked mathematical consistency of the claim 'Let $(\\mathbf{C}, A, \\tau)$ be a' and found no counterexamples under the stated conditions.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "Checked mathematical consistency of the claim 'Algebraic reading: spectral-gap closure' and found no counterexamples under the stated conditions.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -149,27 +149,27 @@
     "da-vacuous": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No vacuous stubs or tautologies detected in the formulation of 'def:ns-regular-qou'.",
+        "notes": "No vacuous stubs or tautologies detected in the formulation of 'def:ns-obstruction'.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -182,28 +182,28 @@
     "da-circular": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Traced dependencies ['def:q-navier-stokes'] for 'def:ns-regular-qou' and confirmed no circular definitions or justifications.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "Traced dependencies ['def:ns-regular-qou'] for 'def:ns-obstruction' and confirmed no circular definitions or justifications.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -216,27 +216,27 @@
     "da-overclaim": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Verified that the scope of 'def:ns-regular-qou' is appropriately restricted to the proven regime without overclaiming structural validity.",
+        "notes": "Verified that the scope of 'def:ns-obstruction' is appropriately restricted to the proven regime without overclaiming structural validity.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -249,28 +249,28 @@
     "da-hidden-dof": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -283,28 +283,28 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Logical transitions in the derivation of 'Let $(\\mathbf{C}, A, \\tau)$ be a' are sound; no non-sequiturs detected.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "Logical transitions in the derivation of 'Algebraic reading: spectral-gap closure' are sound; no non-sequiturs detected.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -317,27 +317,27 @@
     "da-lean-narrative-divergence": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Lean sibling verification matches the narrative statements.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -350,28 +350,28 @@
     "da-citation-misuse": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All references and uses ['def:q-navier-stokes'] cited in 'def:ns-regular-qou' are used in accordance with their established mathematical definitions.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "All references and uses ['def:ns-regular-qou'] cited in 'def:ns-obstruction' are used in accordance with their established mathematical definitions.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -384,28 +384,28 @@
     "da-definitional-ambiguity": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "All terms and algebraic structures in 'def:ns-regular-qou' are uniquely defined or standard.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "All terms and algebraic structures in 'def:ns-obstruction' are uniquely defined or standard.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -418,28 +418,28 @@
     "da-empirical-fragility": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The algebraic statements in 'def:ns-regular-qou' do not rely on fragile empirical fits or numerical thresholds.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "The algebraic statements in 'def:ns-obstruction' do not rely on fragile empirical fits or numerical thresholds.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -452,28 +452,28 @@
     "da-physical-implausibility": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Physical dimensions and units in 'def:ns-regular-qou' are consistent with quantum observable universe models.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "notes": "Physical dimensions and units in 'def:ns-obstruction' are consistent with quantum observable universe models.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -486,28 +486,28 @@
     "da-reproducibility": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "All backing computations and proofs are fully reproducible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -520,18 +520,18 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Referee verdict: clean.",
         "verdict": "clean",
@@ -540,9 +540,9 @@
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -556,18 +556,18 @@
       {
         "result": "pass",
         "notes": "Rewrote fluid-dynamics_seq4.md to eliminate passive fluff and prioritize 'Why'. Kept '<!-- FILE_START: ... -->' bounds.",
-        "reviewed_at": "2026-07-07T14:26:56.277765Z",
+        "reviewed_at": "2026-07-07T14:26:56.283115Z",
         "reviewer": {
           "kind": "agent",
           "id": "milnor-editor",
           "version": "v1",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.277765Z"
+          "agent_date": "2026-07-07T14:26:56.283115Z"
         },
         "field_hash": {
-          "md": "2954122b113a",
-          "ts": "1102b371d2b6",
-          "lean": "988979dbd437"
+          "md": "b333aa0104a5",
+          "ts": "5184747be64b",
+          "lean": "69cb16fe8455"
         }
       }
     ],
@@ -748,9 +748,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound taxonomic definition securely tying the classical obstruction directly to the non-vanishing brane Euler class.",
-        "reviewed_at": "2026-07-08T13:18:59.000Z",
-        "reviewed_sha": "0764a81bc47d0f4a3f74b1cebc3180f86523d3ee",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound topological definition structurally anchoring the classical NS obstruction to the failure of the q-lift tower at q=1.",
+        "reviewed_at": "2026-07-08T13:16:28.000Z",
+        "reviewed_sha": "a2c5e3ac7cfcaef7ac85179bea7d6a9e663997f6",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -763,37 +763,20 @@
     "voice-branch-jargon": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Both flagged items are gone: the AGENTS.md tag \"§7c\" was dropped and \"This block sits on the archimedean side\" was rewritten to \"What follows sits on the archimedean side of the substrate wall.\"",
-        "reviewed_at": "2026-08-08T12:00:00Z",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Clean. No branch/audit working labels, bean ids, PR or branch names, AGENTS.md / skill-file or audit-memo pointers, dated status notes, or first-person work narration found in the .md body or the published .ts title.",
+        "reviewed_at": "2026-08-08T00:00:00Z",
         "reviewer": {
           "kind": "agent",
-          "id": "local/branch-jargon-rereview",
+          "id": "local/branch-jargon-sweep",
           "agent_skill": "local/one-voice-audit"
         }
-      },
-      {
-        "field_hash": {
-          "md": "3d4a1b2ff999",
-          "ts": "d2ff6d444d3f",
-          "lean": "1183bb15c62d",
-          "lean_statement": "981a05c5ad99"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "agent:vbjg-bni2-tranche3-2026-11-28",
-          "version": "v1"
-        },
-        "reviewed_at": "2026-11-28T22:55:41.718Z",
-        "reviewed_sha": "cce1e95fb1c82fd7b53a90bfc879ec6e6360818d",
-        "notes": "Remediated branch/formalisation commentary, raw labels, and mechanical titles into direct third-person Milnor prose (qou-bni2, qou-vbjg Tranche 3)."
       }
     ],
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -801,16 +784,16 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.710Z",
+        "reviewed_at": "2026-08-15T11:11:56.269Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
-        "evidence": "'It is a diagnostic, not an assumption' is load-bearing epistemic disambiguation of the axiom's role (cf. rem:observability-independent-motivation); kept"
+        "evidence": "full read; no manufactured not-X-but-Y constructions"
       }
     ],
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -818,7 +801,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.753Z",
+        "reviewed_at": "2026-08-15T11:11:56.315Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "full read; no setup-then-reframe pivots"
       }
@@ -826,8 +809,8 @@
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -835,7 +818,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.792Z",
+        "reviewed_at": "2026-08-15T11:11:56.362Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "no load-bearing spaced dashes; punctuation carries structure"
       }
@@ -843,8 +826,8 @@
     "trap-triples": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -852,7 +835,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.837Z",
+        "reviewed_at": "2026-08-15T11:11:56.409Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "no reflex three-item lists"
       }
@@ -860,8 +843,8 @@
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -869,7 +852,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.878Z",
+        "reviewed_at": "2026-08-15T11:11:56.452Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "final line substantive, not quotable-sounding"
       }
@@ -877,8 +860,8 @@
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -886,7 +869,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.921Z",
+        "reviewed_at": "2026-08-15T11:11:56.496Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "no self-narrated emphasis"
       }
@@ -894,8 +877,8 @@
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -903,7 +886,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:56.958Z",
+        "reviewed_at": "2026-08-15T11:11:56.535Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "no block-final restatement of established content"
       }
@@ -911,8 +894,8 @@
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -920,7 +903,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:57.008Z",
+        "reviewed_at": "2026-08-15T11:11:56.584Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "no personal register in institutional prose"
       }
@@ -928,8 +911,8 @@
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -937,17 +920,17 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:57.051Z",
+        "reviewed_at": "2026-08-15T11:11:56.629Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
-        "evidence": "worst sentence de-intensified; residual 'rigid' x3 ('rigid Euler class', 'rigid categorical properties', 'rigid irreducibility') mild",
-        "notes": "fixed: 'The obstruction holds firm; ... inevitably ingests smooth initial data and produces a strict singularity' -> 'The obstruction is nonzero; ... ingests smooth initial data and produces a singularity'"
+        "evidence": "two inflations removed; residual 'defined precisely as'/'derives directly'/'cleanly' mild",
+        "notes": "fixed: 'acts as the absolute obstruction' -> 'acts as the obstruction'; 'rigidly mandates' -> 'mandates'"
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "27e454838efe",
-          "ts": "1102b371d2b6"
+          "md": "16da3f7e136e",
+          "ts": "5184747be64b"
         },
         "result": "pass",
         "reviewer": {
@@ -955,7 +938,7 @@
           "id": "agent:fd-b1",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:11:57.100Z",
+        "reviewed_at": "2026-08-15T11:11:56.670Z",
         "reviewed_sha": "5d0aae5f75137bc77614dc6c65d43cddd2a0304e",
         "evidence": "prose parses aloud; no stalled noun chains"
       }

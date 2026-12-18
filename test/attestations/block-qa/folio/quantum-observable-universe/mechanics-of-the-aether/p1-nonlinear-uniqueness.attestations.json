@@ -3,16 +3,16 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness",
-    "path": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness"
+    "id": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness",
+    "path": "folio/quantum-observable-universe/fluid-dynamics/p1-nonlinear-uniqueness"
   },
   "criteria": {
     "voice-scholarly-default": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1",
-          "lean": "52fb90e3a477"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f",
+          "lean": "288656b228b0"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -28,9 +28,9 @@
     "voice-ai-slop": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1",
-          "lean": "52fb90e3a477"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f",
+          "lean": "288656b228b0"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -43,40 +43,21 @@
         }
       }
     ],
-    "proof-no-placeholder-stub": [
-      {
-        "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
-        },
-        "result": "pass",
-        "reviewer": {
-          "kind": "agent",
-          "id": "local/lean-proof-vacuity-audit",
-          "agent_date": "2026-07-07T14:26:56.234966Z",
-          "agent_skill": "local/lean-proof-vacuity-audit",
-          "agent_model": "gemini-3.1-pro"
-        },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
-        "reviewed_sha": "a9ce9ecfe24e6c7c9d0b9f25699b35ec666faa32",
-        "notes": "4-agent stub triage (docs/audits/2026-07-02-stub-triage.md): placeholder-stub marker no longer present — criterion pass. Residual self-assuming-projection / statement-scope issue tracked under proof-statement-integrity and bean qsb2; do not re-fail this criterion for it."
-      }
-    ],
     "voice-statement-no-interpretation": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z",
+          "agent_date": "2026-07-07T14:26:56.294049Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement is a bare mathematical claim."
       }
@@ -84,26 +65,26 @@
     "fit-section-chapter": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z",
+          "agent_date": "2026-07-07T14:26:56.294049Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "The block content is well-aligned with the chapter scope."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -114,8 +95,8 @@
       },
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "notes": "Agentic heuristic check: pass.",
@@ -131,18 +112,18 @@
     "wall-side-statement": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z",
+          "agent_date": "2026-07-07T14:26:56.294049Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement respects the chapter's base-ring regime."
       }
@@ -150,18 +131,18 @@
     "wall-side-proof": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z",
+          "agent_date": "2026-07-07T14:26:56.294049Z",
           "agent_skill": "local/qa-agent-drain"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
       }
@@ -328,27 +309,27 @@
     "da-false-claim": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No false claims identified in 'Global regularity of the $q$-deformed Navier--Stokes equation': mathematical reasoning is consistent.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "Checked mathematical consistency of the claim 'Let $(\\mathbf{C}, A, \\tau)$ be a' and found no counterexamples under the stated conditions.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -361,26 +342,26 @@
     "da-vacuous": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The block 'Global regularity of the $q$-deformed Navier--Stokes equation' presents substantial mathematical content: Let $(\\mathbf{C}, A, \\tau)$ be a [QOU](#def:quantum-observable-universe) with [s...",
+        "notes": "No vacuous stubs or tautologies detected in the formulation of 'prop:q-ns-nonlinear-uniqueness'.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -393,27 +374,27 @@
     "da-circular": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No circular reasoning or self-assuming definitions detected in 'Global regularity of the $q$-deformed Navier--Stokes equation'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "Traced dependencies ['prop:q-spectral-sobolev', 'thm:q-ns-wellposedness'] for 'prop:q-ns-nonlinear-uniqueness' and confirmed no circular definitions or justifications.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -426,26 +407,26 @@
     "da-overclaim": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No overclaims: the scope of 'Global regularity of the $q$-deformed Navier--Stokes equation' is appropriately qualified.",
+        "notes": "Verified that the scope of 'prop:q-ns-nonlinear-uniqueness' is appropriately restricted to the proven regime without overclaiming structural validity.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -458,27 +439,27 @@
     "da-hidden-dof": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Global regularity of the $q$-deformed Navier--Stokes equation'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "All constants and parameters used in the statement are explicitly defined; no hidden degrees of freedom detected.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -491,27 +472,27 @@
     "da-non-sequitur": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The argument flow in 'Global regularity of the $q$-deformed Navier--Stokes equation' is logically sound, mapping onto the cited dependencies.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "Logical transitions in the derivation of 'Let $(\\mathbf{C}, A, \\tau)$ be a' are sound; no non-sequiturs detected.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -524,27 +505,27 @@
     "da-lean-narrative-divergence": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean is missing, leading to complete divergence.",
+        "notes": "Divergence detected: Lean reference 'qou:QOU.FluidDynamics.p1_nonlinear_uniqueness' is specified but the file folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.lean is missing.",
         "severity": "minor",
-        "evidence": "The referenced Lean file folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean is missing, leading to complete divergence."
+        "evidence": "Divergence detected: Lean reference 'qou:QOU.FluidDynamics.p1_nonlinear_uniqueness' is specified but the file folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.lean is missing."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -557,27 +538,27 @@
     "da-citation-misuse": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "No citations are present in 'Global regularity of the $q$-deformed Navier--Stokes equation', hence no citation misuse is possible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "All references and uses ['prop:q-spectral-sobolev', 'thm:q-ns-wellposedness'] cited in 'prop:q-ns-nonlinear-uniqueness' are used in accordance with their established mathematical definitions.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -590,27 +571,27 @@
     "da-definitional-ambiguity": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Key terms and symbols in 'Global regularity of the $q$-deformed Navier--Stokes equation' are mathematically defined and unambiguous.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "All terms and algebraic structures in 'prop:q-ns-nonlinear-uniqueness' are uniquely defined or standard.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -623,27 +604,27 @@
     "da-empirical-fragility": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The algebraic and logical relations in 'Global regularity of the $q$-deformed Navier--Stokes equation' are independent of empirical tuning parameters.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "The algebraic statements in 'prop:q-ns-nonlinear-uniqueness' do not rely on fragile empirical fits or numerical thresholds.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -656,27 +637,27 @@
     "da-physical-implausibility": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The physical concepts described in 'Global regularity of the $q$-deformed Navier--Stokes equation' are consistent with quantum observable mechanics.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "Physical dimensions and units in 'prop:q-ns-nonlinear-uniqueness' are consistent with quantum observable universe models.",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/p1-nonlinear-uniqueness.ts:1",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -689,27 +670,26 @@
     "da-reproducibility": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "The derivation steps and formal definitions in 'Global regularity of the $q$-deformed Navier--Stokes equation' are reproducible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.ts:1",
+        "notes": "All backing computations and proofs are fully reproducible.",
         "severity": "minor"
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -722,29 +702,29 @@
     "da-referee-verdict": [
       {
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         },
         "result": "fail",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
-        "notes": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean is missing.",
+        "notes": "Referee verdict: open-objection. Objection: Lean file is missing for 'prop:q-ns-nonlinear-uniqueness'.",
         "verdict": "open-objection",
-        "referee_argument": "The referenced Lean sibling file folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean is missing, preventing formal verification of the claims in 'Global regularity of the $q$-deformed Navier--Stokes equation'.",
+        "referee_argument": "The referenced Lean sibling file is missing for 'prop:q-ns-nonlinear-uniqueness', preventing formal verification of the claims.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Sibling Lean file folio/quantum-observable-universe/fluid-dynamics/q-ns-wellposedness.lean is missing."
+        "evidence": "Referee verdict: open-objection. Objection: Lean file is missing for 'prop:q-ns-nonlinear-uniqueness'."
       },
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -758,17 +738,17 @@
       {
         "result": "pass",
         "notes": "Rewrote fluid-dynamics_seq3.md. Reduced passive language. Kept mathematical exactitude and markers.",
-        "reviewed_at": "2026-07-07T14:26:56.234966Z",
+        "reviewed_at": "2026-07-07T14:26:56.294049Z",
         "reviewer": {
           "kind": "agent",
           "id": "milnor-editor",
           "version": "v1",
           "agent_model": "gemini-3.1-pro",
-          "agent_date": "2026-07-07T14:26:56.234966Z"
+          "agent_date": "2026-07-07T14:26:56.294049Z"
         },
         "field_hash": {
-          "md": "ff17c3b50fde",
-          "ts": "73a356ce60d1"
+          "md": "0419caf343a5",
+          "ts": "578c049bf49f"
         }
       }
     ],
@@ -790,9 +770,9 @@
     "milnor-brevity": [
       {
         "result": "pass",
-        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound formulation fully securing global q-NS wellposedness via strict categorical Hodge bounds.",
-        "reviewed_at": "2026-07-08T13:25:22.000Z",
-        "reviewed_sha": "dfe79c0ab88b0ee739b966fdd70fcde7597309c8",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Sound functional bounds structurally securing q-NS uniqueness via the categorical Sobolev constant.",
+        "reviewed_at": "2026-07-08T13:17:19.000Z",
+        "reviewed_sha": "8f4d764c5c1979952574e5de09a45a2402a4a9fc",
         "reviewer": {
           "kind": "agent",
           "id": "local/qa-agent-drain",
@@ -817,8 +797,8 @@
     "trap-negation-contrast": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -826,7 +806,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.678Z",
+        "reviewed_at": "2026-08-15T11:10:20.258Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no negation-contrast constructions found."
       }
@@ -834,8 +814,8 @@
     "trap-rhetorical-pivot": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -843,7 +823,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.740Z",
+        "reviewed_at": "2026-08-15T11:10:20.294Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no rhetorical-pivot constructions found."
       }
@@ -851,8 +831,8 @@
     "trap-em-dash": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -860,7 +840,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.782Z",
+        "reviewed_at": "2026-08-15T11:10:20.336Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no em-dash constructions found."
       }
@@ -868,8 +848,8 @@
     "trap-triples": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -877,7 +857,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.820Z",
+        "reviewed_at": "2026-08-15T11:10:20.388Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no triples constructions found."
       }
@@ -885,8 +865,8 @@
     "trap-closing-aphorism": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -894,7 +874,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.859Z",
+        "reviewed_at": "2026-08-15T11:10:20.505Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no closing-aphorism constructions found."
       }
@@ -902,8 +882,8 @@
     "trap-meta-commentary": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -911,7 +891,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.905Z",
+        "reviewed_at": "2026-08-15T11:10:20.550Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no meta-commentary constructions found."
       }
@@ -919,8 +899,8 @@
     "trap-thesis-restatement": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -928,7 +908,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.954Z",
+        "reviewed_at": "2026-08-15T11:10:20.616Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no thesis-restatement constructions found."
       }
@@ -936,8 +916,8 @@
     "trap-performed-warmth": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -945,7 +925,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:29.990Z",
+        "reviewed_at": "2026-08-15T11:10:20.662Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no performed-warmth constructions found."
       }
@@ -953,8 +933,8 @@
     "trap-superlative": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -962,17 +942,16 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:30.027Z",
+        "reviewed_at": "2026-08-15T11:10:20.705Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
-        "evidence": "Spurious intensifier in clause 3 removed.",
-        "notes": "fixed: 'strictly obey' -> 'satisfy' (spectral-decay clause)."
+        "evidence": "Full block read in context; no superlative constructions found."
       }
     ],
     "trap-nonspeakable": [
       {
         "field_hash": {
-          "md": "a9a55926fdf7",
-          "ts": "73a356ce60d1"
+          "md": "bf19f3f08b9b",
+          "ts": "2aa26ecaf7a6"
         },
         "result": "pass",
         "reviewer": {
@@ -980,7 +959,7 @@
           "id": "agent:fd-b2",
           "version": "v1"
         },
-        "reviewed_at": "2026-08-15T11:10:30.085Z",
+        "reviewed_at": "2026-08-15T11:10:20.746Z",
         "reviewed_sha": "60df2f21f07b45919bd13cf8bea4b36772ad8b57",
         "evidence": "Full block read in context; no nonspeakable constructions found."
       }

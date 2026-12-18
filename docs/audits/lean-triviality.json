@@ -542,7 +542,7 @@
     "QOU.GaugeFieldFluidDynamics.BoundaryObservability": {
       "skipped": "decl-not-found",
       "ref_decl": "BoundaryObservability",
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-regular-qou.lean"
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-regular-qou.lean"
     },
     "QOU.Hadron.exists": {
       "skipped": "decl-not-found",
@@ -3416,7 +3416,7 @@
     },
     "QOU.FluidDynamics.NSObstruction": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/fluid-dynamics/ns-obstruction.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/ns-obstruction.lean",
       "checked_at": "2026-11-21T20:10:21.823Z"
     },
     "QOU.FluidDynamics.observability_q_independent": {

@@ -102,7 +102,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No false claims identified in 'Proof strategy: three mechanisms for $q$-deformed regularity': mathematical reasoning is consistent.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -163,7 +163,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Proof strategy: three mechanisms for $q$-deformed regularity'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -224,7 +224,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Proof strategy: three mechanisms for $q$-deformed regularity'.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -255,7 +255,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The argument flow in 'Proof strategy: three mechanisms for $q$-deformed regularity' is logically sound, mapping onto the cited dependencies.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -316,7 +316,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "No citations are present in 'Proof strategy: three mechanisms for $q$-deformed regularity', hence no citation misuse is possible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -347,7 +347,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "Key terms and symbols in 'Proof strategy: three mechanisms for $q$-deformed regularity' are mathematically defined and unambiguous.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -378,7 +378,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The algebraic and logical relations in 'Proof strategy: three mechanisms for $q$-deformed regularity' are independent of empirical tuning parameters.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -409,7 +409,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The physical concepts described in 'Proof strategy: three mechanisms for $q$-deformed regularity' are consistent with quantum observable mechanics.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
@@ -440,7 +440,7 @@
         "reviewed_at": "2026-06-28T07:55:42.658Z",
         "reviewed_sha": "4d54022746fd7e27f2a619d8a83ff0c3ce97906e",
         "notes": "The derivation steps and formal definitions in 'Proof strategy: three mechanisms for $q$-deformed regularity' are reproducible.",
-        "evidence": "folio/quantum-observable-universe/fluid-dynamics/q-ns-proof-strategy.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/q-ns-proof-strategy.ts:1",
         "severity": "minor"
       },
       {
