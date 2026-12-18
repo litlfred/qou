@@ -315,3 +315,29 @@ Bold marks the value inside the chamber (0.020137, 0.025560).
 - lighter nuclides: D_F is lower.
 
 Nothing is scored or adopted.
+
+## Stage 6⁗: why the proton l² strength runs high
+
+**Preregistration:** `PREREGISTRATION_dn2m_stage6fourth_proton_l2_decomposition.md`. **Probe:** `dn2m_stage6fourth_proton_l2_probe.py`. Carl tapped "Derive why protons run high" (card cmsg_01CLiYvjTLE97k3bqmy2GDQMKR3s1oohudHMnNmyJkyNnW).
+
+The first run was cut off before ²³⁸U, at 23:33Z on Dec 11. ²³⁸U was rerun alone on Dec 18 with the same code (`DN2M_S6_ONLY=92_146`). Both logs are committed as `dn2m-stage6fourth-proton-l2.run1.log` and `dn2m-stage6fourth-proton-l2.run2-U238.log`, and the ²³⁸U result json is `dn2m-stage6fourth-proton-l2-92_146.result.json`.
+
+| proton D_F | ¹²⁰Sn | ¹⁷⁰Yb | ²⁰⁸Pb | ²³⁸U |
+|---|---|---|---|---|
+| P0 corpus (Coulomb ball at q₀²λ̄_πA^{1/3}) | 0.0309 | 0.0392 | 0.0358 | 0.0380 |
+| P1 Coulomb flattened to V_C(0) | 0.0178 | 0.0297 | 0.0206 | 0.0256 |
+| P2 Coulomb ball at the well radius | 0.0358 | 0.0454 | 0.0419 | 0.0446 |
+| neutron, for reference | 0.0279 | 0.0258 | undefined (3s virtual) | 0.0251 |
+
+**Reading (attribution only):**
+- **P1 − P0 ≈ −0.010 to −0.015.** The Coulomb potential's shape inside the nucleus causes the whole proton excess. With the parabola removed, proton D_F (0.018–0.030) falls to the neutron scale.
+- **P2 − P0 ≈ +0.005 to +0.006.** Putting the charge at the well radius makes the parabola steeper and the excess larger. So the two corpus radii do not cause the excess.
+- **Mechanism.** Inside a charged ball the potential falls outward as a parabola. Added to the flat-bottomed nuclear well, it flattens the interior further, and a flatter well splits l more strongly.
+- **Law H** (`docs/audits/2026-12-05-one-radius-law-two-moments.md`, relayed by the Coulomb-radius thread) says c_fcc is the half-density radius for well geometry and q₀² is the rms-equivalent Coulomb moment. A Coulomb potential built from the well's own density would lie near P2, so the proton excess is robust under law H.
+
+**Comparison with main.** Since #15352, production uses the zero-fit Thomas value D_Thomas = (q₀ − 1)/(4q₀²) = 0.02232. That value is A- and species-independent, and it is proved inside the seven-magic chamber.
+- The well's neutron D_F (0.025–0.028, A ≥ 120) sits 12–25 % above it.
+- The well's proton D_F with Coulomb (0.031–0.039) sits 40–75 % above it.
+- Without the Coulomb parabola, the protons (0.018–0.030) bracket it.
+
+**Open question this raises.** Can one species-blind D, together with the chamber built from both species' magic numbers, absorb a Coulomb-driven proton l² term? Or should the proton oscillator carry its own D? The second would be a model change, and needs the owner's tap.
