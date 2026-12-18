@@ -32,15 +32,15 @@ open Finset
 
 section ZeroPoint
 
-variable {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+variable {R A : Type*} [CommRing R] [Ring A]
 
 /-- Excess action over the vacuum: `τ x - τ 1`. -/
-def excessAction (τ : A →ₗ[R] R) (x : A) : R := τ x - τ 1
+def excessAction (τ : A →+ R) (x : A) : R := τ x - τ 1
 
-theorem excessAction_one (τ : A →ₗ[R] R) : excessAction τ 1 = 0 := sub_self _
+theorem excessAction_one (τ : A →+ R) : excessAction τ 1 = 0 := sub_self _
 
 /-- With the Markov normalisation `τ 1 = 1`, the excess action is `τ x - 1`. -/
-theorem excessAction_eq_sub_one (τ : A →ₗ[R] R) (hτ : τ 1 = 1) (x : A) :
+theorem excessAction_eq_sub_one (τ : A →+ R) (hτ : τ 1 = 1) (x : A) :
     excessAction τ x = τ x - 1 := by
   rw [excessAction, hτ]
 
@@ -59,7 +59,7 @@ theorem anomalyFactor_zero (hbar dinv : R) : anomalyFactor hbar dinv 0 = 1 := by
   simp [anomalyFactor]
 
 /-- A gas of vacuum knots gets no correction. -/
-theorem anomalyFactor_vacuum {A : Type*} [Ring A] [Algebra R A] (τ : A →ₗ[R] R)
+theorem anomalyFactor_vacuum {A : Type*} [Ring A] (τ : A →+ R)
     (hbar dinv : R) : anomalyFactor hbar dinv (excessAction τ 1) = 1 := by
   rw [excessAction_one, anomalyFactor_zero]
 

@@ -1,15 +1,15 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-07-13T16:09:54.885958+00:00",
-  "commitSha": "74beedc68f4b918278fadbd57277596526b7461e",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T02:34:23.500128+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "assertions": [
     {
       "name": "hopf_bond_wplane_annihilated",
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "m_e·Vol(Hopf) = 0 identically — the W-plane (CAL-1×CAL-2) classes have zero support on the 2-body inter-nucleon bond channel (Hopf non-hyperbolic; ledger identification B = m_e·Vol)"
     },
     {
@@ -17,7 +17,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "the 4-scale selection table re-read: m_pi is the unique scale whose required coefficient is within 25% of 1 AND the unique non-W-plane calibration class — the 2-bit selection collapses to class selection"
     },
     {
@@ -25,7 +25,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "|1 − measured|/rms = 0.21σ < 1σ — coefficient 1 is consistent with the 8-pair systematics"
     },
     {
@@ -33,7 +33,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "8/9 simple Q(q0) candidates within 1.25σ of the measured coefficient — 'exactly 1' is NOT selected by the data at 7% scatter (honesty assertion; needs ~0.3% scatter to discriminate at 3σ)"
     },
     {
@@ -41,7 +41,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "hbar*c/B_D and hbar*c/mu0 are 60-90x lambda_pi — the packing length is not the inverse of a 2-body channel energy (scope-(a))"
     },
     {
@@ -49,7 +49,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "hbar*c/(lambda_pi*A^(1/3)) = m_pi*A^(-1/3) exactly — GAP 2 re-scopes to the A^(-1/3) energy exponent; no length object needed"
     },
     {
@@ -57,7 +57,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "Borromean maximal-cusp volume per cusp = 2 exactly (area 4, SnapPy unbiased policy) — the candidate Euclidean packing unit"
     },
     {
@@ -65,7 +65,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "8_11 (the corpus 3H binding link) is a knot: 1 cusp for A=3 — cusp-per-nucleon extensivity fails on the corpus's own links"
     },
     {
@@ -73,7 +73,7 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "maximal-cusp density spread x1.41 (0.604-0.853) across the corpus family — cusp volume is NOT more uniformly extensive than complement volume"
     },
     {
@@ -81,111 +81,122 @@
       "computed": "1",
       "expected": "1",
       "passed": true,
-      "tolerance": 0,
+      "tolerance": "0",
       "source": "both pinned cusp normalizations miss the measured packing coefficient (coefficient-space metric, same as the Q(q0) table): per-cusp 2.0 at 2.9 sigma, whole-B3 6.0 at 2.0 sigma (1.4 in ratio-space) — no post-hoc selection made"
     }
   ],
   "allPassed": true,
-  "durationMs": 69,
+  "durationMs": 16,
   "computation": "pion-radius-and-cusp-volume-gaps",
   "scriptFile": "pion_radius_and_cusp_volume_gap_probe.py",
-  "scriptHash": "2aaa49e457e1",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "75b98d546a81",
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py"
+    ],
+    "reproduce": "python3 -u computations/deltalambda/pion_radius_and_cusp_volume_gap_probe.py"
   },
   "description": "R2-e attack on the two underived steps of the continuum-EM mirror split. GAP 1 (pion packing radius): the scale-CLASS is derived by W-plane annihilation — the inter-nucleon bond is a Vol=0 Hopf sub-link, so m_e·Vol vanishes identically and q0 is dimensionless; CAL-3 ('the Vol(Hopf)=0 meson scale') is the unique class with nonzero support, giving bond unit hbar*c/(m_pi*Q(q0)) — the 2-bit mass-scale selection collapses to 0 bits (conditional on B = m_e*Vol). The COEFFICIENT Q=1 stays underived: measured 0.985 ± 0.069, consistent at 0.21 sigma but with 8/9 simple Q(q0) within 1.25 sigma. GAP 2 (volume->radius): no functorial transport exists (taxonomy audit); re-scoped to the A^(-1/3) energy exponent. Cusp route: Euclidean tori genuine, but cusp-count extensivity fails at 3H (8_11 = knot), density spread x1.41, and both pinned normalizations miss at >=1.6 sigma. Scope-(a); exploratory; nothing wired.",
   "data": {
-    "measured_coefficient_mean": 0.9852501763838704,
-    "measured_coefficient_rms": 0.06933959865155886,
+    "measured_coefficient_mean": "0.985250176383871211286381663937708730955107531200333231185632",
+    "measured_coefficient_rms": "0.0693395986515591644566606537326767375164892296030483936189358",
     "ratio_A_trend_monotone": false,
-    "lambda_pi_fm": 1.4138169306541308,
+    "lambda_pi_fm": "1.41381693065413086543642960372898578272941703465899894669636",
     "selection_table_required_coefficients": {
-      "m_e (CAL-1, W-plane)": 269.10378422457416,
-      "m_mu (CAL-2 proxy, W-plane a=1)": 1.301475161952169,
-      "m_pi (CAL-3, orthogonal class)": 0.9852501763838704,
-      "m_p (baryon c=0, W-plane a=1)": 0.14655850143533944
+      "m_e (CAL-1, W-plane)": "269.103784224574401873147397332544889038134926080091902754938",
+      "m_mu (CAL-2 proxy, W-plane a=1)": "1.30147516195217003567325044217280194020974163682431098144736",
+      "m_pi (CAL-3, orthogonal class)": "0.985250176383871211286381663937708730955107531200333231185632",
+      "m_p (baryon c=0, W-plane a=1)": "0.146558501435339551118009099750478701912131150263120831886322"
     },
     "q_coefficient_candidates_sigma": {
-      "1 (one CAL-3 quantum/bond)": 0.2127186182638512,
-      "q0": 1.7988048502312222,
-      "1/q0": 1.2162154680460209,
-      "sqrt(q0)": 0.9850797524691391,
-      "1/sqrt(q0)": 0.5203812004236826,
-      "[2]_q/2 = (q0+1/q0)/2": 0.2912946910926007,
-      "(1+1/q0)/2": 0.5017484248910848,
-      "1+hbar_q^2": 0.3542998596495679,
-      "1-hbar_q^2": 0.07113737687813448
+      "1 (one CAL-3 quantum/bond)": "0.212718618263838557778433192643162071637920270899909484715745",
+      "q0": "1.79880485023120282681846976200655876401989195051618844237065",
+      "1/q0": "1.21621546804602739355689239317330215793547092503207750388330",
+      "sqrt(q0)": "0.985079752469123233770853430429801820130310545390425384964671",
+      "1/sqrt(q0)": "0.520381200423692170843205477095117737327789260462952090438474",
+      "[2]_q/2 = (q0+1/q0)/2": "0.291294691092587716630788684416628303042210512742055469243671",
+      "(1+1/q0)/2": "0.501748424891094417889229600265070043148775327066084009583780",
+      "1+hbar_q^2": "0.354299859649554674427322337154823815463271739137318959002994",
+      "1-hbar_q^2": "0.0711373768781224411295440481315003278125688026625000104284956"
     },
-    "scatter_needed_for_3sigma_discrimination": 0.00181614445118705,
+    "scatter_needed_for_3sigma_discrimination": "0.00181614445118704995874866301531046931487345808068881946065540",
     "two_body_lengths_fm": {
-      "hbarc_over_B_D": 88.70357753345348,
-      "hbarc_over_mu0": 121.09585771309658
+      "hbarc_over_B_D": "88.7035775334534885947651276909628492961908708313557942218128",
+      "hbarc_over_mu0": "121.095857713096577556962443594407188856136086217096942052400"
     },
     "cusp_geometry": {
       "4_1": {
         "n_cusps": 1,
-        "vol": 2.029883212819307,
-        "cusp_vol": 1.7320508075688754,
-        "density": 0.85327608831408,
+        "vol": "2.02988321281931",
+        "cusp_vol": "1.73205080756888",
+        "density": "0.85327608831408",
         "A_assignment": 1,
-        "cusp_vol_per_A": 1.7320508075688754
+        "cusp_vol_per_A": "1.73205080756888"
       },
       "L6a4": {
         "n_cusps": 3,
-        "vol": 7.327724753417752,
-        "cusp_vol": 6.0,
-        "density": 0.8188080477779296,
+        "vol": "7.32772475341775",
+        "cusp_vol": "6",
+        "density": "0.81880804777793",
         "A_assignment": 3,
-        "cusp_vol_per_A": 2.0
+        "cusp_vol_per_A": "2"
       },
       "8_11": {
         "n_cusps": 1,
-        "vol": 8.286316817806592,
-        "cusp_vol": 5.006547349573503,
-        "density": 0.6041945365659755,
+        "vol": "8.28631681780659",
+        "cusp_vol": "5.0065473495735",
+        "density": "0.604194536565976",
         "A_assignment": 3,
-        "cusp_vol_per_A": 1.668849116524501
+        "cusp_vol_per_A": "1.6688491165245"
       },
       "L8a21": {
         "n_cusps": 4,
-        "vol": 10.149416064096537,
-        "cusp_vol": 6.928203230275514,
-        "density": 0.6826208706512651,
+        "vol": "10.1494160640965",
+        "cusp_vol": "6.92820323027551",
+        "density": "0.682620870651265",
         "A_assignment": 4,
-        "cusp_vol_per_A": 1.7320508075688785
+        "cusp_vol_per_A": "1.73205080756888"
       },
       "L8a20": {
         "n_cusps": 3,
-        "vol": 10.149416064096535,
-        "cusp_vol": 7.348469228349526,
-        "density": 0.7240287699254607,
+        "vol": "10.1494160640965",
+        "cusp_vol": "7.34846922834953",
+        "density": "0.724028769925461",
         "A_assignment": 4,
-        "cusp_vol_per_A": 1.8371173070873814
+        "cusp_vol_per_A": "1.83711730708738"
       },
       "L6a5": {
         "n_cusps": 3,
-        "vol": 5.333489566898119,
-        "cusp_vol": 3.9686269665968847,
-        "density": 0.7440957588494883,
+        "vol": "5.33348956689812",
+        "cusp_vol": "3.96862696659688",
+        "density": "0.744095758849488",
         "A_assignment": 3,
-        "cusp_vol_per_A": 1.322875655532295
+        "cusp_vol_per_A": "1.32287565553229"
       }
     },
-    "cusp_density_spread": 1.4122538961768745,
+    "cusp_density_spread": "1.41225389617687",
     "facevalue_radius_coefficients": {
-      "per_cusp_V2": 0.781592641796772,
-      "whole_B3_V6": 1.1272516517868265,
-      "required_V_for_coeff_1": 4.379747218049653
+      "per_cusp_V2": "0.781592641796772029527011402840010256780706150542895891078375",
+      "whole_B3_V6": "1.12725165178682661662260089857653340539469236754312544184212",
+      "required_V_for_coeff_1": "4.37974721804964178108047476745764359102314278691185267624393"
     }
   }
 }

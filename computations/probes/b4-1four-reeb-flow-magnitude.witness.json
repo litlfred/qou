@@ -1,8 +1,8 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-24T18:02:27.858510+00:00",
-  "commitSha": "6efb2b4d0f26c31bde0456850744681081cd7de8",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-15T23:58:16.635442+00:00",
+  "commitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "assertions": [
     {
       "name": "g_reeb_below_ceiling",
@@ -24,26 +24,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 4,
   "computation": "b4-1four-reeb-flow-magnitude",
   "scriptFile": "b4_1four_reeb_flow_magnitude.py",
-  "scriptHash": "f5054f1face8",
-  "scriptCommitSha": "f9ad94d75089235c9225b3e2598d6c1e3f81d839",
+  "scriptHash": "39c1115e11ac",
+  "scriptCommitSha": "202576f6d76349383769e4aceb2c86d0b9b0b41a",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -55,20 +56,20 @@
   "tier": "exploratory (consumes one landed constant; enumerates discrete signs)",
   "result": {
     "constants": {
-      "q0": "1.10997858275",
-      "g_reeb": "0.446727067906",
-      "g_ceiling_1/sqrt5": "0.4472135955",
-      "headroom_1-sqrt5*g": "0.0010879088",
-      "E0_MeV_m_e/(q(q-1))": "4.1859814"
+      "q0": "1.10997858275138080759166909561076887987449912187357873607281",
+      "g_reeb": "0.446727067905661380152533681323644424725253662282078698870678",
+      "g_ceiling_1/sqrt5": "0.447213595499957939281834733746255247088123671922305144854179",
+      "headroom_1-sqrt5*g": "0.00108790877377654518896524861637505334833599492529525060006994",
+      "E0_MeV_m_e/(q(q-1))": "4.18598136329447589694506215875900841014348689087960498278367"
     },
     "q1_deuteron_reconciliation": {
-      "g_reeb": "0.446727067906",
-      "det_I_plus_G2_(1-g^2)": "0.8004349268",
-      "B_det_form_MeV_E0*(-ln det)": "0.93179962",
-      "B_linear_5g_MeV_(landed law)": "2.2336353",
-      "B_AME_2H_MeV": "2.224566",
+      "g_reeb": "0.446727067905661380152533681323644424725253662282078698870678",
+      "det_I_plus_G2_(1-g^2)": "0.800434926800410606078350696347359168111799704645335095134083",
+      "B_det_form_MeV_E0*(-ln det)": "0.931799621179243806994842611882468866737991876297715537818731",
+      "B_linear_5g_MeV_(landed law)": "2.23363533952830690076266840661822212362626831141039349435339",
+      "B_AME_2H_MeV": "2.2245662",
       "err_det_form_pct": "-58.113",
-      "err_linear_5g_pct": "0.40769",
+      "err_linear_5g_pct": "0.40768",
       "finding": "The determinant form does NOT reproduce the deuteron at g_reeb (≈0.93 MeV, −58 %); the landed 5·g law (+0.41 %) is a DISTINCT linear assertion, not the A=2 case of b₄ = −ln det(I+G). Reconciling the two forms is open."
     },
     "q2_1four_enumeration_at_g_reeb": [
@@ -116,6 +117,6 @@
     "landed_source": "categorical_q_decay_ba_low_isotopes.py reeb-flow tier"
   },
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0Value": "1.10997858275138080759166909561076887987449912187357873607281",
   "auditOnly": true
 }

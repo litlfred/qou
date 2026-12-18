@@ -1,7 +1,7 @@
 import QOU.BraidsAndKnots.RationalAssociator.GRTComposite
+import Mathlib.Algebra.Module.Prod
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.LinearAlgebra.Dual.Lemmas
-import Mathlib.LinearAlgebra.Matrix.Notation
 
 /-!
 # Stage 4: the (5.16)-exponential, the `grt` predicate, and the doubling induction
@@ -47,37 +47,59 @@ open Polynomial
 
 section Leibniz
 
-/-- The algebra map `p ↦ [[p, D p], [0, p]]` with `D (ι i) = d i`. -/
-def triHom (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) :
-    FreeAlgebra ℚ (Fin 2) →ₐ[ℚ] Matrix (Fin 2) (Fin 2) (FreeAlgebra ℚ (Fin 2)) :=
-  FreeAlgebra.lift ℚ (fun i => !![FreeAlgebra.ι ℚ i, d i; 0, FreeAlgebra.ι ℚ i])
+/-- Upper-triangular `ℚ`-linear endomorphism `(u, v) ↦ (a * u + b * v, a * v)` on `F₂ × F₂`. -/
+def triEnd (a b : FreeAlgebra ℚ (Fin 2)) :
+    Module.End ℚ (FreeAlgebra ℚ (Fin 2) × FreeAlgebra ℚ (Fin 2)) where
+  toFun v := (a * v.1 + b * v.2, a * v.2)
+  map_add' u v := by ext; (simp [mul_add]; abel); simp [mul_add]
+  map_smul' r v := by ext <;> simp
 
-/-- The Leibniz map with `D (ι i) = d i`: the upper-right entry of `triHom d`. -/
+@[simp]
+theorem triEnd_apply (a b : FreeAlgebra ℚ (Fin 2))
+    (v : FreeAlgebra ℚ (Fin 2) × FreeAlgebra ℚ (Fin 2)) :
+    triEnd a b v = (a * v.1 + b * v.2, a * v.2) := rfl
+
+/-- The algebra map `p ↦ ((u, v) ↦ (p u + D(p) v, p v))` with `D (ι i) = d i`. -/
+def triHom (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) :
+    FreeAlgebra ℚ (Fin 2) →ₐ[ℚ]
+      Module.End ℚ (FreeAlgebra ℚ (Fin 2) × FreeAlgebra ℚ (Fin 2)) :=
+  FreeAlgebra.lift ℚ (fun i => triEnd (FreeAlgebra.ι ℚ i) (d i))
+
+/-- The Leibniz map with `D (ι i) = d i`: the first component of `triHom d p (0, 1)`. -/
 def leibD (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p : FreeAlgebra ℚ (Fin 2)) :
     FreeAlgebra ℚ (Fin 2) :=
-  triHom d p 0 1
+  (triHom d p (0, 1)).1
 
-theorem triHom_entries (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p : FreeAlgebra ℚ (Fin 2)) :
-    triHom d p 0 0 = p ∧ triHom d p 1 0 = 0 ∧ triHom d p 1 1 = p := by
-  induction p using FreeAlgebra.induction with
-  | grade0 r => simp [Matrix.algebraMap_matrix_apply]
-  | grade1 i => simp [triHom]
+theorem triHom_entries (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p : FreeAlgebra ℚ (Fin 2))
+    (u v : FreeAlgebra ℚ (Fin 2)) :
+    triHom d p (u, v) = (p * u + (triHom d p (0, 1)).1 * v, p * v) := by
+  induction p using FreeAlgebra.induction generalizing u v with
+  | grade0 r =>
+    simp [Module.algebraMap_end_apply, Algebra.smul_def]
+  | grade1 i =>
+    simp [triHom]
   | mul p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp only [map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, p1, p2, q0, q1, q2]
-    simp
+    have h1 : ∀ u' v', triHom d (p * q) (u', v') =
+        (p * (q * u' + (triHom d q (0, 1)).1 * v') + (triHom d p (0, 1)).1 * (q * v'), p * (q * v')) := by
+      intro u' v'
+      rw [map_mul, Module.End.mul_apply, hq u' v', hp (q * u' + (triHom d q (0, 1)).1 * v') (q * v')]
+    rw [h1 u v, h1 0 1]
+    ext <;> dsimp only <;> noncomm_ring
   | add p q hp hq =>
-    obtain ⟨p0, p1, p2⟩ := hp
-    obtain ⟨q0, q1, q2⟩ := hq
-    simp [map_add, p0, p1, p2, q0, q1, q2]
+    have h1 : ∀ u' v', triHom d (p + q) (u', v') =
+        (p * u' + (triHom d p (0, 1)).1 * v', p * v') + (q * u' + (triHom d q (0, 1)).1 * v', q * v') := by
+      intro u' v'
+      rw [map_add, LinearMap.add_apply, hp u' v', hq u' v']
+    rw [h1 u v, h1 0 1]
+    ext <;> simp only [Prod.fst_add, Prod.snd_add] <;> noncomm_ring
 
 /-- **Leibniz rule.** -/
 theorem leibD_mul (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p q : FreeAlgebra ℚ (Fin 2)) :
     leibD d (p * q) = p * leibD d q + leibD d p * q := by
-  obtain ⟨p0, -, -⟩ := triHom_entries d p
-  obtain ⟨-, -, q2⟩ := triHom_entries d q
-  simp only [leibD, map_mul, Matrix.mul_apply, Fin.sum_univ_two, p0, q2]
+  dsimp only [leibD]
+  rw [map_mul, Module.End.mul_apply, triHom_entries d q 0 1, triHom_entries d p]
+  dsimp only
+  noncomm_ring
 
 theorem leibD_add (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (p q : FreeAlgebra ℚ (Fin 2)) :
     leibD d (p + q) = leibD d p + leibD d q := by
@@ -89,7 +111,7 @@ theorem leibD_smul (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (r : ℚ) (p : FreeAl
 
 theorem leibD_algebraMap (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) (r : ℚ) :
     leibD d (algebraMap ℚ (FreeAlgebra ℚ (Fin 2)) r) = 0 := by
-  simp [leibD, Matrix.algebraMap_matrix_apply]
+  simp [leibD, Module.algebraMap_end_apply]
 
 theorem leibD_one (d : Fin 2 → FreeAlgebra ℚ (Fin 2)) : leibD d 1 = 0 := by
   simpa using leibD_algebraMap d 1

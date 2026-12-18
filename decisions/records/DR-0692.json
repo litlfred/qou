@@ -1,0 +1,112 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0692",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The Δ_λ value-vs-magnitude note no longer calls the weighted block sum intensive; it states the proved fact that the sum does not factor on split words",
+  "decides": "Restate the Δ_λ value-vs-magnitude note's 'intensive' claim?",
+  "statement": "The Δ_λ value-vs-magnitude note no longer calls the weighted block sum intensive; it states the proved fact that the sum does not factor on split words.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L807",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L807",
+      "quote": "Restate as not split-multiplicative"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM31g5KkWVGviSj2dU3nBJjz"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11669",
+      "url": "https://github.com/litlfred/qou/pull/11669"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-3q7t"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5m4f"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 807"
+    }
+  ],
+  "summary": "The Δ_λ value-vs-magnitude note no longer calls the weighted block sum intensive; it states the proved fact that the sum does not factor on split words",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L807",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11669",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

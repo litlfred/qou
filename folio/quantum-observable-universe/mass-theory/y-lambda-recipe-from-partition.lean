@@ -106,6 +106,7 @@ import BraidKnotOctonion.WenzlSchurElementBridge
 import BraidKnotOctonion.HookLengthFormula
 import BraidKnotOctonion.SYTEnumerationBridge
 import HeckeTemperleyLieb.SchurElementQFactorialProduct
+import HeckeTemperleyLieb.OcneanuWeightWenzl
 
 namespace QOU.BraidsAndKnots
 
@@ -264,7 +265,12 @@ structure MarkovTraceCoefficient (R : Type u) where
 
 /-! ## Main theorems -/
 
-/-- **Recipe correctness**: the algorithm `yLambdaRecipe` produces the
+/-- **Superseded 2026-12-15.** `JonesMarkovCoefficient` below is the constant `0`, so the class
+    `WenzlRecipeSpec` claims `0 = yLambdaRecipe λ q` and has no instance at a generic `q`. The
+    real statement is `yLambdaRecipe_eq_ocneanuWeight` at the end of this file: the recipe equals
+    the Ocneanu weight, which is the Markov-trace coefficient by `eq_wtrace_of_markov`.
+
+    **Recipe correctness**: the algorithm `yLambdaRecipe` produces the
     Jones-Markov central coefficient y_λ for the symmetric Hecke
     convention σ² = (q - q⁻¹)σ + 1 with parameter z = 1/(v + v⁻¹).
 
@@ -875,5 +881,26 @@ theorem y_lambda_recipe_n2_partition_2 {R : Type u} [Field R]
   rw [div_eq_div_iff hZne (pow_ne_zero 2 hp2), hs2, hs11, universalX]
   field_simp
   ring
+
+/-- **The recipe computes the Markov-trace weight.** For a partition `λ ⊢ n`, with `q ≠ 0`,
+    `q² + 1 ≠ 0` and `q^{2k} ≠ 1` for `1 ≤ k ≤ n`, the recipe value `y_λ(q) = s_{λ,2}(q²)/Z_n`
+    equals the Ocneanu weight of `λ` at `z_D = q³/(q² + 1)`. That weight is the coefficient of the
+    Markov trace: by `QOU.SchurWeyl.SeminormalRep.eq_wtrace_of_markov`, every Markov trace on the
+    Hecke tower with parameter `z_D` is `x ↦ ∑_ν W_ν · tr(ρ_ν x)` with `W_ν` this weight.
+    The chain: `Z_n = (1 + q²)^n` (`partitionFunctionZ_closed_form`), the list `s_λ` is the
+    Young-diagram `schurPrincipal 2 (q²)` (`schurPrincipal_eq_wenzl`), and
+    `ocneanuWeight q z_D μ = schurPrincipal 2 (q²) μ / (q² + 1)^{|μ|}`
+    (`ocneanuWeight_conventionD_eq_schurPrincipal`). -/
+theorem yLambdaRecipe_eq_ocneanuWeight {R : Type u} [Field R] (q : R) (hq : q ≠ 0)
+    (hq21 : q ^ 2 + 1 ≠ 0) (n : ℕ) (lam : List ℕ) (hlam : lam ∈ partitionsOf n)
+    (hs : lam.Sorted (· ≥ ·)) (hk : ∀ k : ℕ, 1 ≤ k → k ≤ n → q ^ (2 * k) ≠ 1) :
+    yLambdaRecipe lam q
+      = QOU.SchurWeyl.ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) (YoungDiagram.ofRowLens lam hs) := by
+  obtain ⟨_, hpos, hsum⟩ := QOU.Mathlib.PartitionsOfBridge.mem_partitionsOf.mp hlam
+  have hn : lam.foldr (· + ·) 0 = n := by rw [← hsum]; rfl
+  unfold yLambdaRecipe
+  rw [hn, (partitionFunctionZ_closed_form q n hk).2, schurPrincipal_eq_wenzl q hq lam hs hpos,
+    QOU.SchurWeyl.ocneanuWeight_conventionD_eq_schurPrincipal q hq hq21,
+    QOU.Mathlib.SYTEnum.card_cells_ofRowLens, hsum, add_comm (1 : R)]
 
 end QOU.BraidsAndKnots

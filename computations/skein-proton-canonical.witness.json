@@ -1,12 +1,12 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-09-13T11:53:16.540574+00:00",
-  "commitSha": "b1b7e4b259ecfe514ded4b0c52c5b415f7196cdb",
+  "computedAt": "2026-12-16T01:02:16.378749+00:00",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "assertions": [
     {
       "name": "atlas |tr_M| cross-check (this compute vs Layer-1 table)",
-      "computed": "1.62668461921715403020754201063925670296460776325873179669642543551311e-50",
+      "computed": "1.62668461921715403020754201063925670296460776325873179669643e-50",
       "expected": 0.0,
       "passed": true,
       "tolerance": "1e-12",
@@ -15,7 +15,7 @@
     },
     {
       "name": "Family_A_m_p_gap_within_5pct_of_CODATA",
-      "computed": "0.02960520231766938839569392117900430398468810370974706877210738785610658",
+      "computed": "0.0296052023176693883956939211790043039846881037097470687721078",
       "expected": 0.0,
       "passed": true,
       "tolerance": "0.05",
@@ -24,11 +24,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 387,
+  "durationMs": 364,
   "computation": "skein-proton-canonical",
   "scriptFile": "skein_proton_canonical.py",
-  "scriptHash": "5c356ce83ac5",
-  "scriptCommitSha": "613f9d8821ae2076c87b933a958cf85c2b092759",
+  "scriptHash": "7dd47fcd919f",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -36,14 +36,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "e87a23f8d6fd6732"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -51,8 +52,8 @@
     ],
     "reproduce": "python3 -u computations/skein_proton_canonical.py"
   },
-  "description": "Skein evaluator for the proton's canonical 11-crossing flavored braid. Computes three independent Skein values: (1) V(𝓑₃, t) closed-form Jones polynomial at t = q_0² / q_0 / -q_0⁻¹ conventions; (2) |tr_M(β_p, q_0)| from markov_peel.tr_M_atomic (existing canonical infrastructure); (3) cross-check vs the canonical Layer-1 |tr_M| atlas value 1.1457596925 (convention D at the proton pin). Closes the S(p) ≈ 0 assumed-zero gap in conj:borromean-baryon-mass-formula. CONVENTION FIX 2026-08-31 (bean qou-46ab): this string said 1.0653062286, the convention-C value, while calling it the canonical atlas value — 7.55 % from the canonical D one. The description is emitted into the witness, so the stale literal was being published as canonical on every run.",
-  "contentBlock": "conj:borromean-baryon-mass-formula",
+  "description": "Skein evaluator for the proton's canonical 11-crossing flavored braid. Computes three independent Skein values: (1) V(𝓑₃, t) closed-form Jones polynomial at t = q_0² / q_0 / -q_0⁻¹ conventions; (2) |tr_M(β_p, q_0)| from markov_peel.tr_M_atomic (existing canonical infrastructure); (3) cross-check vs the canonical Layer-1 |tr_M| atlas value 1.1457596925 (convention D at the proton pin). Closes the S(p) ≈ 0 assumed-zero gap in ident:borromean-baryon-mass-formula. CONVENTION FIX 2026-08-31 (bean qou-46ab): this string said 1.0653062286, the convention-C value, while calling it the canonical atlas value — 7.55 % from the canonical D one. The description is emitted into the witness, so the stale literal was being published as canonical on every run.",
+  "contentBlock": "ident:borromean-baryon-mass-formula",
   "parameters": {
     "compute_dps": "60"
   },
@@ -74,7 +75,7 @@
       "tr_M_q_0_canonical": "0.629328402202921918165345746778",
       "abs_tr_M": "0.629328402202921918165345746778",
       "compute_path": "markov_peel.tr_M_atomic(1, 0) symbolic, evaluated at q_0",
-      "wall_sec": "0.13"
+      "wall_sec": "0.15"
     },
     "atlas_cross_check": {
       "atlas_layer_1_value": "0.6293284022029219181653457",
@@ -111,7 +112,7 @@
     "lean_uniqueness_ref": {
       "nucleus": "proton",
       "theorem": "qou:QOU.BraidKnot.NucleusEmptySDPUniqueness.nucleus_uniqueness_closed (parameterised by crossing count n)",
-      "framework_doc": "content/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
+      "framework_doc": "folio/quantum-observable-universe/lean/QOU/BraidKnot/NucleusEmptySDPUniqueness.lean",
       "note": "T_w uniqueness at the abstract empty-constraint SDP level (PR #1537/#1542 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md."
     }
   },

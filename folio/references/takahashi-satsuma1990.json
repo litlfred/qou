@@ -1,0 +1,28 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "takahashi-satsuma1990",
+  "type": "article-journal",
+  "title": "A soliton cellular automaton",
+  "author": [
+    {
+      "family": "Takahashi",
+      "given": "Daisuke"
+    },
+    {
+      "family": "Satsuma",
+      "given": "Junkichi"
+    }
+  ],
+  "container-title": "Journal of the Physical Society of Japan",
+  "volume": "59",
+  "issue": "10",
+  "page": "3514-3519",
+  "issued": {
+    "date-parts": [
+      [
+        1990
+      ]
+    ]
+  },
+  "DOI": "10.1143/JPSJ.59.3514"
+}

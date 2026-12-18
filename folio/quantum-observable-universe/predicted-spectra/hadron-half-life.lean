@@ -27,8 +27,8 @@ what the older `BetaDecayData.halfLife = ln 2 / qPrefactor q` was: the
 formula with those four factors collapsed onto the Sargent shape
 `(q − q⁻¹)^5`. `hasDerivAt_qPrefactor` + `qSensitivity_eq_logDeriv` prove
 the manuscript's sensitivity `∂ln Γ/∂ln q = (q²−1)/(q²+1) + 5(q²+1)/(q²−1)`
-is the logarithmic derivative of that shape, and `qSensitivity_near_48`
-checks the quoted `≈ 48`. Before this the ref named an alias for
+is the logarithmic derivative of that shape, and `qSensitivity_gt_five`
+bounds it below by `5` for every `q > 1` (the quoted `≈ 48` at the substrate is prose). Before this the ref named an alias for
 `halfLife` and the rate formula had no Lean at all.
 
 LaTeX label: `def:hadron-half-life`
@@ -277,10 +277,18 @@ theorem qSensitivity_eq_logDeriv {q : ℝ} (hq : 1 < q) :
   unfold qSensitivity qPrefactor
   field_simp
 
-/-- The quoted `≈ 48`: at `q = 1.1097` the sensitivity lies in `(48, 49)`. -/
+/-- The sensitivity exceeds `5` for every `q > 1`: its second term `5(q² + 1)/(q² − 1)`
+    alone does, and the first is positive. Symbolic in `q` (owner card 2026-12-11, "Restate symbolic, retire windows"). The quoted
+    `≈ 48` at the substrate is prose; the decimal lemma `qSensitivity_near_48` (at the stale
+    `q = 1.1097`) is archived in fsh-guts `retired-lean/q-1-1097-literals-2026-12-11/`. -/
 -- Ref: [leitner2026] §6/hadron-half-life
-theorem qSensitivity_near_48 : 48 < qSensitivity 1.1097 ∧ qSensitivity 1.1097 < 49 := by
+theorem qSensitivity_gt_five {q : ℝ} (hq : 1 < q) : 5 < qSensitivity q := by
   unfold qSensitivity
-  norm_num
+  have hq2 : 0 < q ^ 2 - 1 := by nlinarith
+  have hp : 0 < q ^ 2 + 1 := by positivity
+  have h1 : 0 < (q ^ 2 - 1) / (q ^ 2 + 1) := div_pos hq2 hp
+  have h2 : 5 < 5 * (q ^ 2 + 1) / (q ^ 2 - 1) := by
+    rw [lt_div_iff₀ hq2]; linarith
+  linarith
 
 end QOU.Archimedean

@@ -22,7 +22,8 @@
      `QOU.PhotonTangent.borromean_weights_forced`, this removes the measured hypothesis for
      every such algebra (`borromean_weights_forced_of_rep`).
 
-  Field `K` with `q ≠ 0` and `(2 : K) ≠ 0` where division is needed; otherwise generic (§7c).
+  The reflection block is over a commutative ring with `q` and `2` units (`Ring.inverse`; over a
+  field: `q ≠ 0`, `(2 : K) ≠ 0`); the independence argument stays over a field (§7c).
 
   -- Ref: [leitner2026] predicted-spectra, def:photon
   -- Ref: [kassel2008] https://doi.org/10.1007/978-0-387-68548-9
@@ -79,86 +80,185 @@ end FlipReverse
 
 section Reflection
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `σ₀` in the reflection block. -/
-def reflA (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -q⁻¹]
+/-- `σ₀` in the reflection block (`q⁻¹` is `Ring.inverse q`; the field inverse over a field). -/
+noncomputable def reflA (q : K) : Matrix (Fin 2) (Fin 2) K := !![q, 1; 0, -Ring.inverse q]
 /-- `σ₁` in the reflection block. -/
-def reflB (q : K) : Matrix (Fin 2) (Fin 2) K := !![-q⁻¹, 0; 1, q]
+noncomputable def reflB (q : K) : Matrix (Fin 2) (Fin 2) K := !![-Ring.inverse q, 0; 1, q]
 /-- The vertex `σ₀σ₁⁻¹` in the reflection block. -/
-def reflV (q : K) : Matrix (Fin 2) (Fin 2) K :=
-  reflA q * (reflB q - (q - q⁻¹) • (1 : Matrix (Fin 2) (Fin 2) K))
+noncomputable def reflV (q : K) : Matrix (Fin 2) (Fin 2) K :=
+  reflA q * (reflB q - (q - Ring.inverse q) • (1 : Matrix (Fin 2) (Fin 2) K))
 
 /-- Trace-free part. -/
-def tl (M : Matrix (Fin 2) (Fin 2) K) : Matrix (Fin 2) (Fin 2) K :=
-  M - (M.trace / 2) • (1 : Matrix (Fin 2) (Fin 2) K)
+noncomputable def tl (M : Matrix (Fin 2) (Fin 2) K) : Matrix (Fin 2) (Fin 2) K :=
+  M - (M.trace * Ring.inverse 2) • (1 : Matrix (Fin 2) (Fin 2) K)
 
-theorem reflA_quad {q : K} (hq : q ≠ 0) :
-    reflA q * reflA q = (q - q⁻¹) • reflA q + 1 := by
+theorem reflA_quad {q : K} (hq : IsUnit q) :
+    reflA q * reflA q = (q - Ring.inverse q) • reflA q + 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [reflA, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [reflA, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
-theorem reflB_quad {q : K} (hq : q ≠ 0) :
-    reflB q * reflB q = (q - q⁻¹) • reflB q + 1 := by
+theorem reflB_quad {q : K} (hq : IsUnit q) :
+    reflB q * reflB q = (q - Ring.inverse q) • reflB q + 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [reflB, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [reflB, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (1) * e
+  · ring
+  · linear_combination (1) * e
 
-theorem refl_braid {q : K} (hq : q ≠ 0) :
+theorem refl_braid {q : K} (hq : IsUnit q) :
     reflA q * reflB q * reflA q = reflB q * reflA q * reflB q := by
+  have e := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [reflA, reflB, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [reflA, reflB, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q - Ring.inverse q) * e
+  · linear_combination (-1) * e
+  · linear_combination (1) * e
+  · linear_combination (q + Ring.inverse q) * e
 
-theorem reflV_eq {q : K} (hq : q ≠ 0) :
-    reflV q = !![1 - q ^ 2, q⁻¹; -q⁻¹, -(q⁻¹ ^ 2)] := by
+theorem reflV_eq {q : K} (hq : IsUnit q) :
+    reflV q = !![1 - q ^ 2, Ring.inverse q; -Ring.inverse q, -(Ring.inverse q ^ 2)] := by
+  have e := Ring.mul_inverse_cancel _ hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [reflV, reflA, reflB, Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [reflV, reflA, reflB, Matrix.mul_apply, Fin.sum_univ_two]
+  · ring
+  · ring
 
 /-- The vertex satisfies `V² + (1 + h²)V + 1 = 0` in the reflection block. -/
-theorem reflV_quad {q : K} (hq : q ≠ 0) :
-    reflV q * reflV q = -(1 + (q - q⁻¹) ^ 2) • reflV q - 1 := by
+theorem reflV_quad {q : K} (hq : IsUnit q) :
+    reflV q * reflV q = -(1 + (q - Ring.inverse q) ^ 2) • reflV q - 1 := by
+  have e := Ring.mul_inverse_cancel _ hq
   rw [reflV_eq hq]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [Matrix.mul_apply, Fin.sum_univ_two] <;> field_simp <;> ring
+    simp [Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (2*q^2 - q*Ring.inverse q - 3) * e
+  · linear_combination (-2*Ring.inverse q) * e
+  · linear_combination (2*Ring.inverse q) * e
+  · linear_combination (-q*Ring.inverse q + 2*Ring.inverse q^2 - 1) * e
 
 /-- `tr((A₀ + A₁)²) = 2` for the trace-free parts. -/
-theorem tl_sum_norm {q : K} (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+theorem tl_sum_norm {q : K} (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
     ((tl (reflA q) + tl (reflB q)) * (tl (reflA q) + tl (reflB q))).trace = 2 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
   simp [tl, reflA, reflB, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp
-  ring
+  · linear_combination (-2*(q - Ring.inverse q)^2*(2*Ring.inverse 2 - 1)^2*(q*Ring.inverse q
+      + 1)) * e + (2*q^2*Ring.inverse q^2*(q - Ring.inverse q)^2*(2*Ring.inverse 2 - 1)) * e2
 
 /-- `σ₀ + σ₁` is orthogonal to the vertex in the trace form on trace-free parts. -/
-theorem tl_sum_orth_vertex {q : K} (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
+theorem tl_sum_orth_vertex {q : K} (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
     ((tl (reflA q) + tl (reflB q)) * tl (reflV q)).trace = 0 := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
   rw [reflV_eq hq]
   simp [tl, reflA, reflB, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
-  field_simp
-  ring
+  · linear_combination ((q - Ring.inverse q)*(2*Ring.inverse 2 - 1)^2*(q^2
+      + Ring.inverse q^2 - 1)*(q^2*Ring.inverse q^2 + q*Ring.inverse q + 1)) * e
+      + (-q^3*Ring.inverse q^3*(q - Ring.inverse q)*(2*Ring.inverse 2 - 1)*(q^2
+      + Ring.inverse q^2 - 1)) * e2
 
 /-- The trace-free part of `σ₀` squares to a nonzero scalar: it is not nilpotent. -/
-theorem tl_A_sq {q : K} (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    tl (reflA q) * tl (reflA q) = ((q ^ 2 + 1) ^ 2 / (4 * q ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) K) := by
-  have h4 : (4 : K) ≠ 0 := by
-    rw [show (4 : K) = 2 * 2 by norm_num]; exact mul_ne_zero h2 h2
+theorem tl_A_sq {q : K} (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    tl (reflA q) * tl (reflA q) =
+      ((q ^ 2 + 1) ^ 2 * Ring.inverse (4 * q ^ 2)) • (1 : Matrix (Fin 2) (Fin 2) K) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have h4 : (4 : K) = 2 ^ 2 := by norm_num
+  rw [h4, ← mul_pow, ← Ring.inverse_pow, Ring.mul_inverse_rev]
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [tl, reflA, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two] <;>
-    field_simp <;> ring
+    simp [tl, reflA, Matrix.trace_fin_two, Matrix.mul_apply, Fin.sum_univ_two]
+  · linear_combination (-q*(q^2*Ring.inverse q*Ring.inverse 2^2
+      - 2*q^2*Ring.inverse q*Ring.inverse 2
+      + q^2*Ring.inverse q - 4*q*Ring.inverse q^2*Ring.inverse 2^2
+      + 2*q*Ring.inverse q^2*Ring.inverse 2 + q*Ring.inverse 2^2 - 2*q*Ring.inverse 2
+      + q - 2*Ring.inverse q*Ring.inverse 2^2 + 2*Ring.inverse q*Ring.inverse 2)) * e
+      + (-q^3*Ring.inverse q^2*(q + 2*Ring.inverse q*Ring.inverse 2)) * e2
+  · linear_combination ((q - Ring.inverse q)*(2*Ring.inverse 2 - 1)) * e
+      + (-q*Ring.inverse q*(q - Ring.inverse q)) * e2
+  · linear_combination (-q^3*Ring.inverse q*Ring.inverse 2^2
+      + 4*q^2*Ring.inverse q^2*Ring.inverse 2^2 - 2*q^2*Ring.inverse q^2*Ring.inverse 2
+      - q^2*Ring.inverse 2^2 + 2*q*Ring.inverse q^3*Ring.inverse 2 - q*Ring.inverse q^3
+      + 2*q*Ring.inverse q*Ring.inverse 2^2 - 2*q*Ring.inverse q*Ring.inverse 2
+      + 2*Ring.inverse q^2*Ring.inverse 2 - Ring.inverse q^2) * e
+      + (-q^2*Ring.inverse q^3*(2*q*Ring.inverse 2 + Ring.inverse q)) * e2
 
 
 /-- The trace-form Gram matrix of the trace-free parts of `σ₀, σ₁, V`. -/
-def reflGram (q : K) : Matrix (Fin 3) (Fin 3) K :=
+noncomputable def reflGram (q : K) : Matrix (Fin 3) (Fin 3) K :=
   Matrix.of fun i j =>
     ((![tl (reflA q), tl (reflB q), tl (reflV q)] i) * (![tl (reflA q), tl (reflB q), tl (reflV q)] j)).trace
 
 /-- **The three trace-free parts span `sl₂`**: their Gram determinant is
-`−(q² − q + 1)²(q² + q + 1)²/(2q⁴)`, nonzero when `q⁴ + q² + 1 ≠ 0`. -/
-theorem reflGram_det {q : K} (hq : q ≠ 0) (h2 : (2 : K) ≠ 0) :
-    (reflGram q).det = -((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) / (2 * q ^ 4) := by
-  rw [Matrix.det_fin_three]
+`−(q² − q + 1)²(q² + q + 1)²/(2q⁴)`, a unit when `q⁴ + q² + 1` is (over a field: nonzero). -/
+theorem reflGram_det {q : K} (hq : IsUnit q) (h2 : IsUnit (2 : K)) :
+    (reflGram q).det =
+      -((q ^ 2 - q + 1) ^ 2 * (q ^ 2 + q + 1) ^ 2) * Ring.inverse (2 * q ^ 4) := by
+  have e := Ring.mul_inverse_cancel _ hq
+  have e2 := Ring.mul_inverse_cancel _ h2
+  rw [Matrix.det_fin_three, Ring.mul_inverse_rev, ← Ring.inverse_pow]
   simp [reflGram, reflV_eq hq, tl, reflA, reflB, Matrix.trace_fin_two, Matrix.mul_apply,
     Fin.sum_univ_two]
-  field_simp
-  ring
+  · linear_combination (2*q^11*Ring.inverse q^7*Ring.inverse 2^2
+      - q^11*Ring.inverse q^7*Ring.inverse 2
+      + 2*q^10*Ring.inverse q^6*Ring.inverse 2^2 - q^10*Ring.inverse q^6*Ring.inverse 2
+      + 4*q^9*Ring.inverse q^7*Ring.inverse 2^2 - 2*q^9*Ring.inverse q^7*Ring.inverse 2
+      + 2*q^9*Ring.inverse q^5*Ring.inverse 2^2 - q^9*Ring.inverse q^5*Ring.inverse 2
+      + 4*q^8*Ring.inverse q^6*Ring.inverse 2^2 - 2*q^8*Ring.inverse q^6*Ring.inverse 2
+      + 2*q^8*Ring.inverse q^4*Ring.inverse 2^2 - q^8*Ring.inverse q^4*Ring.inverse 2
+      + 6*q^7*Ring.inverse q^7*Ring.inverse 2^2 - 3*q^7*Ring.inverse q^7*Ring.inverse 2
+      - 4*q^7*Ring.inverse q^5*Ring.inverse 2^2
+      + 6*q^7*Ring.inverse q^5*Ring.inverse 2 - 2*q^7*Ring.inverse q^5
+      + 2*q^7*Ring.inverse q^3*Ring.inverse 2^2 - 2*q^7*Ring.inverse q^3*Ring.inverse 2
+      + q^7*Ring.inverse q^3 - 10*q^6*Ring.inverse q^6*Ring.inverse 2^2
+      + 13*q^6*Ring.inverse q^6*Ring.inverse 2 - 4*q^6*Ring.inverse q^6
+      - 4*q^6*Ring.inverse q^4*Ring.inverse 2^2 - 2*q^6*Ring.inverse q^4*Ring.inverse 2
+      + 2*q^6*Ring.inverse q^4
+      + 2*q^6*Ring.inverse q^2*Ring.inverse 2^2 - 2*q^6*Ring.inverse q^2*Ring.inverse 2
+      + q^6*Ring.inverse q^2 - 4*q^5*Ring.inverse q^7*Ring.inverse 2^2
+      + 6*q^5*Ring.inverse q^7*Ring.inverse 2 - 2*q^5*Ring.inverse q^7
+      - 2*q^5*Ring.inverse q^5*Ring.inverse 2^2 - 7*q^5*Ring.inverse q^5*Ring.inverse 2
+      + 4*q^5*Ring.inverse q^5 - 4*q^5*Ring.inverse q^3*Ring.inverse 2^2
+      + 4*q^5*Ring.inverse q^3*Ring.inverse 2
+      + 2*q^5*Ring.inverse q*Ring.inverse 2^2 - 2*q^5*Ring.inverse q*Ring.inverse 2
+      + q^5*Ring.inverse q - 4*q^4*Ring.inverse q^6*Ring.inverse 2^2
+      - 2*q^4*Ring.inverse q^6*Ring.inverse 2
+      + 2*q^4*Ring.inverse q^6 - 2*q^4*Ring.inverse q^4*Ring.inverse 2^2
+      + q^4*Ring.inverse q^4*Ring.inverse 2 - 4*q^4*Ring.inverse q^2*Ring.inverse 2^2
+      + 4*q^4*Ring.inverse q^2*Ring.inverse 2 + 2*q^4*Ring.inverse 2^2 - 2*q^4*Ring.inverse 2
+      + q^4 + 2*q^3*Ring.inverse q^7*Ring.inverse 2^2 - 3*q^3*Ring.inverse q^7*Ring.inverse 2
+      + q^3*Ring.inverse q^7 - 4*q^3*Ring.inverse q^5*Ring.inverse 2^2
+      + 2*q^3*Ring.inverse q^5*Ring.inverse 2 - 2*q^3*Ring.inverse q^3*Ring.inverse 2^2
+      + 2*q^3*Ring.inverse q^3*Ring.inverse 2 + q^3*Ring.inverse q^3
+      + 4*q^3*Ring.inverse q*Ring.inverse 2^2 - 4*q^3*Ring.inverse q*Ring.inverse 2
+      + 2*q^3*Ring.inverse q
+      + 2*q^2*Ring.inverse q^6*Ring.inverse 2^2 - 3*q^2*Ring.inverse q^6*Ring.inverse 2
+      + q^2*Ring.inverse q^6 - 4*q^2*Ring.inverse q^4*Ring.inverse 2^2
+      + 2*q^2*Ring.inverse q^4*Ring.inverse 2
+      + 14*q^2*Ring.inverse q^2*Ring.inverse 2^2 - 14*q^2*Ring.inverse q^2*Ring.inverse 2
+      + 5*q^2*Ring.inverse q^2 - 4*q^2*Ring.inverse 2^2 + 4*q^2*Ring.inverse 2 - 2*q^2
+      + 2*q*Ring.inverse q^5*Ring.inverse 2^2 - 3*q*Ring.inverse q^5*Ring.inverse 2
+      + q*Ring.inverse q^5
+      + 4*q*Ring.inverse q^3*Ring.inverse 2^2 - 4*q*Ring.inverse q^3*Ring.inverse 2
+      + 2*q*Ring.inverse q^3 - 6*q*Ring.inverse q*Ring.inverse 2^2
+      + 6*q*Ring.inverse q*Ring.inverse 2 - 3*q*Ring.inverse q
+      + 2*Ring.inverse q^4*Ring.inverse 2^2 - 3*Ring.inverse q^4*Ring.inverse 2
+      + Ring.inverse q^4 - 4*Ring.inverse q^2*Ring.inverse 2^2
+      + 4*Ring.inverse q^2*Ring.inverse 2 - 2*Ring.inverse q^2
+      + 2*Ring.inverse 2^2 - 2*Ring.inverse 2 + 1) * e
+      + (-q^4*Ring.inverse q^4*(q^8*Ring.inverse q^4*Ring.inverse 2
+      + 2*q^6*Ring.inverse q^4*Ring.inverse 2
+      + 3*q^4*Ring.inverse q^4*Ring.inverse 2 - 4*q^4*Ring.inverse q^2*Ring.inverse 2
+      + 2*q^4*Ring.inverse q^2 - q^4 - 8*q^3*Ring.inverse q^3*Ring.inverse 2
+      + 4*q^3*Ring.inverse q^3 - 4*q^3*Ring.inverse q - 2*q^2*Ring.inverse q^4*Ring.inverse 2
+      + 2*q^2*Ring.inverse q^4 + 4*q^2*Ring.inverse q^2*Ring.inverse 2 - 8*q^2*Ring.inverse q^2
+      + 2*q^2 - 4*q*Ring.inverse q^3 + 4*q*Ring.inverse q
+      + Ring.inverse q^4*Ring.inverse 2 - Ring.inverse q^4 + 2*Ring.inverse q^2 - 1)) * e2
 
 end Reflection
 
@@ -182,7 +282,7 @@ theorem independent_of_rep {q : K} (hq : q ≠ 0) (h3 : (q - q⁻¹) ^ 2 + 3 ≠
   simp only [Prod.fst_add, Prod.smul_fst, Prod.fst_one, Prod.fst_mul, smul_eq_mul, mul_one,
     Prod.fst_zero] at h1
   simp only [Prod.snd_add, Prod.smul_snd, Prod.snd_one, Prod.snd_mul, Prod.snd_zero] at h2
-  rw [reflV_eq hq] at h2
+  rw [reflV_eq (isUnit_iff_ne_zero.mpr hq), Ring.inverse_eq_inv'] at h2
   have e01 := congrFun (congrFun h2 0) 1
   have e00 := congrFun (congrFun h2 0) 0
   simp [Matrix.mul_apply, Fin.sum_univ_two] at e01 e00

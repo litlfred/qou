@@ -134,7 +134,6 @@ counting argument needs no more than the resulting dimension bound. -/
 theorem center_le_span_classSum :
     Subalgebra.toSubmodule (Subalgebra.center k (MonoidAlgebra k G))
       ≤ Submodule.span k (Set.range (classSum (k := k) (G := G))) := by
-  classical
   intro z hz
   have hzc : z ∈ Subalgebra.center k (MonoidAlgebra k G) := hz
   refine (Submodule.mem_span_range_iff_exists_fun k).mpr ⟨fun c => z.coeff c.out, ?_⟩
@@ -171,7 +170,6 @@ and `finrank_range_le_card`. -/
 theorem finrank_center_le_card_conjClasses :
     Module.finrank k (Subalgebra.toSubmodule (Subalgebra.center k (MonoidAlgebra k G)))
       ≤ Fintype.card (ConjClasses G) := by
-  classical
   haveI : Module.Finite k (MonoidAlgebra k G) := by
     infer_instance
   exact (Submodule.finrank_mono center_le_span_classSum).trans
@@ -242,7 +240,6 @@ variable {k G : Type*} [Field k] [Group G] [Fintype G]
 determined by its values on classes. -/
 theorem finrank_classFunctions_le :
     Module.finrank k (classFunctions k G) ≤ Fintype.card (ConjClasses G) := by
-  classical
   haveI : Module.Finite k (G → k) := Module.Finite.pi
   have h := LinearMap.finrank_le_finrank_of_injective
     (f := onClasses (k := k) (G := G)) onClasses_injective

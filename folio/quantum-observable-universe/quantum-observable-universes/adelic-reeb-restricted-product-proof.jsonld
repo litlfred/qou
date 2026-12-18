@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-adelic-reeb-restricted-product"
   ],
+  "leanRef": "qou:QOU.AlgebraicSubstrate.adelic_reeb_squeeze_local_to_global",
   "text": "adelic-reeb-restricted-product-proof.md",
   "provenance": "authored"
 }

@@ -74,13 +74,11 @@ theorem prod_balancedNum_factor (q : K) (hq : q ≠ 0)
       = q ^ (-(∑ i ∈ s, (sz i : ℤ)))
         * (q ^ 2 - 1) ^ s.card
         * ∏ i ∈ s, qintU (q ^ 2) (sz i) := by
-  classical
-  induction s using Finset.induction with
+  induction s using Finset.cons_induction with
   | empty => simp
-  | @insert a t ha ih =>
-    rw [Finset.prod_insert ha, balancedNum_factor q hq, ih,
-      Finset.sum_insert ha, Finset.card_insert_of_notMem ha,
-      Finset.prod_insert ha]
+  | cons a t ha ih =>
+    rw [Finset.prod_cons, balancedNum_factor q hq, ih,
+      Finset.sum_cons, Finset.card_cons, Finset.prod_cons]
     rw [neg_add, zpow_add₀ hq]
     ring
 

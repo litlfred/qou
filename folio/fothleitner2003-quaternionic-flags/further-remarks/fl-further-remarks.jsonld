@@ -1,0 +1,29 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/fl-further-remarks",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "fl-further-remarks",
+  "kind": "prose",
+  "title": "Further remarks (§8)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/thm-fl-leaves-are-dressing-orbits",
+    "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-invariant-quatrisson",
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-intrinsic-derivative-setup"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/lu-ratiu1991",
+    "references/evens-lu1999",
+    "references/kostant1963"
+  ],
+  "text": "fl-further-remarks.md",
+  "provenance": "authored"
+}

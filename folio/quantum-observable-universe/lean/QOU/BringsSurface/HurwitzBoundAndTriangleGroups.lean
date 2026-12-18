@@ -708,8 +708,36 @@ theorem exists_branchedRH_of_orientable_surface
       (∀ m ∈ ms,
         ∃ v : Cycles (bary_sigma M.sigma M.alpha),
           IsCyclic (stabilizer G v) ∧ Nat.card (stabilizer G v) = m) := by
-  classical
   let B := barycentric_surface M
+  letI : DecidableEq (BaryDart D) := inferInstanceAs (DecidableEq (D × Bool × Fin 3))
+  letI : Fintype (BaryDart D) := inferInstanceAs (Fintype (D × Bool × Fin 3))
+  let decSC : ∀ (σ : Equiv.Perm (BaryDart D)), DecidableRel (Equiv.Perm.SameCycle.setoid σ).r :=
+    fun σ x y =>
+      decidable_of_iff (∃ n ∈ Finset.range (Fintype.card (Equiv.Perm (BaryDart D)) + 1), (σ ^ n) x = y)
+        ⟨fun ⟨n, _, hn⟩ => ⟨(n : ℤ), by simpa using hn⟩,
+         fun (h : σ.SameCycle x y) => by
+           let K : ℕ := Fintype.card (Equiv.Perm (BaryDart D))
+           have hK : 0 < K := Fintype.card_pos
+           have hpow : σ ^ K = 1 := pow_card_eq_one
+           obtain ⟨k, rfl⟩ := h
+           refine ⟨(k % (K : ℤ)).toNat, Finset.mem_range.mpr ?_, ?_⟩
+           · have := Int.emod_lt_of_pos k (Nat.cast_pos.mpr hK)
+             have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hK.ne')
+             omega
+           · have hk : k = (K : ℤ) * (k / (K : ℤ)) + (k % (K : ℤ)).toNat := by
+               have := Int.emod_nonneg k (Nat.cast_ne_zero.mpr hK.ne')
+               have hdiv := (Int.mul_ediv_add_emod k (K : ℤ)).symm
+               omega
+             conv_rhs => rw [hk, zpow_add, zpow_mul, zpow_natCast, hpow, one_zpow, one_mul, zpow_natCast]⟩
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid B.sigma).r := decSC B.sigma
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid B.alpha).r := decSC B.alpha
+  letI : DecidableRel (Equiv.Perm.SameCycle.setoid (B.sigma * B.alpha)).r := decSC (B.sigma * B.alpha)
+  letI : DecidableEq (Cycles B.sigma) := Quotient.decidableEq
+  letI : DecidableEq (Cycles B.alpha) := Quotient.decidableEq
+  letI : DecidableEq (Cycles (B.sigma * B.alpha)) := Quotient.decidableEq
+  letI : Fintype (Cycles B.sigma) := Quotient.fintype _
+  letI : Fintype (Cycles B.alpha) := Quotient.fintype _
+  letI : Fintype (Cycles (B.sigma * B.alpha)) := Quotient.fintype _
   haveI : Nonempty (BaryDart D) := B.nonempty_dart
   have hσB : Equivariant B.sigma G := bary_sigma_equivariant hσ hα
   have hαB : Equivariant B.alpha G := bary_alpha_equivariant hσ hα
@@ -731,6 +759,18 @@ theorem exists_branchedRH_of_orientable_surface
   letI iV := cycleAction (G := G) hσB
   letI iE := cycleAction (G := G) hαB
   letI iF := cycleAction (G := G) (hσB.mul hαB)
+  letI : DecidableRel (orbitRel G (Cycles B.sigma)).r := fun a b => decidable_of_iff (∃ g : G, g • b = a) Iff.rfl
+  letI : DecidableRel (orbitRel G (Cycles B.alpha)).r := fun a b => decidable_of_iff (∃ g : G, g • b = a) Iff.rfl
+  letI : DecidableRel (orbitRel G (Cycles (B.sigma * B.alpha))).r := fun a b => decidable_of_iff (∃ g : G, g • b = a) Iff.rfl
+  letI : Fintype (orbitRel.Quotient G (Cycles B.sigma)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient G (Cycles B.alpha)) := Quotient.fintype _
+  letI : Fintype (orbitRel.Quotient G (Cycles (B.sigma * B.alpha))) := Quotient.fintype _
+  letI : ∀ v : Cycles B.sigma, Fintype (stabilizer G v) := fun v =>
+    @Subtype.fintype G (fun g => g ∈ stabilizer G v) (fun g => decidable_of_iff (g • v = v) Iff.rfl) _
+  letI : ∀ e : Cycles B.alpha, Fintype (stabilizer G e) := fun e =>
+    @Subtype.fintype G (fun g => g ∈ stabilizer G e) (fun g => decidable_of_iff (g • e = e) Iff.rfl) _
+  letI : ∀ f : Cycles (B.sigma * B.alpha), Fintype (stabilizer G f) := fun f =>
+    @Subtype.fintype G (fun g => g ∈ stabilizer G f) (fun g => decidable_of_iff (g • f = f) Iff.rfl) _
   simp only [Nat.card_eq_fintype_card] at hX hY
   have hRH := rh_of_cellular G (Cycles B.sigma) (Cycles B.alpha) (Cycles (B.sigma * B.alpha))
     (fun e => card_stabilizer_eq_one e (hEB · e))

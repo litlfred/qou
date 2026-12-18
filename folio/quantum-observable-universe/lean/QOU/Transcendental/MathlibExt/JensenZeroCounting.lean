@@ -97,7 +97,6 @@ theorem jensen_entire_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 
     · exact log_le_log (norm_pos_iff.mpr hz0) (hbound z hz)
   linarith
 
-open Classical in
 /-- **The zero-counting bound.** Let `f` be entire with `f 0 ≠ 0`, `r > 0`, and
 `‖f z‖ ≤ M` (with `1 ≤ M`) on `‖z‖ = 2r`. Then the number of zeros of `f` in `‖z‖ ≤ r`,
 counted with multiplicity, `n(r) = ∑ᶠ u, ord_u f`, satisfies
@@ -117,12 +116,15 @@ theorem zero_count_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 0 �
   have hsub : closedBall (0 : ℂ) r ⊆ closedBall 0 (2 * r) :=
     closedBall_subset_closedBall (by linarith)
   -- `Dr` is the restriction of `D`.
-  have hDr : ∀ u, (Dr u : ℝ) = if u ∈ closedBall (0 : ℂ) r then (D u : ℝ) else 0 := by
-    intro u
-    simp only [Dr]
+  have hDr_in : ∀ u ∈ closedBall (0 : ℂ) r, Dr u = D u := by
+    intro u hur
+    simp only [Dr, D]
     rw [← MeromorphicOn.divisor_restrict hanD.meromorphicOn hsub,
-      Function.locallyFinsuppWithin.restrict_apply]
-    split_ifs <;> simp [D]
+      Function.locallyFinsuppWithin.restrict_apply, if_pos hur]
+  have hDr_out : ∀ u ∉ closedBall (0 : ℂ) r, Dr u = 0 := by
+    intro u hur
+    by_contra hne
+    exact hur (Dr.supportWithinDomain hne)
   have hDnn : ∀ u, (0 : ℝ) ≤ D u := fun u => by
     exact_mod_cast MeromorphicOn.AnalyticOnNhd.divisor_nonneg hanD u
   have hfin : D.support.Finite := D.finiteSupport (isCompact_closedBall 0 _)
@@ -130,17 +132,18 @@ theorem zero_count_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 0 �
     intro u hu; simp only [Set.Finite.coe_toFinset, mem_support]; intro h; simp_all
   have hsubDr : (fun u => (Dr u : ℝ)).support ⊆ hfin.toFinset := by
     intro u hu
-    simp only [Set.Finite.coe_toFinset, mem_support]
-    intro h; rw [mem_support, hDr] at hu; split_ifs at hu <;> simp_all [D]
+    simp only [Set.Finite.coe_toFinset, mem_support] at hu ⊢
+    by_cases hur : u ∈ closedBall (0 : ℂ) r
+    · rwa [hDr_in u hur, Int.cast_ne_zero] at hu
+    · exact absurd (by simp [hDr_out u hur]) hu
   rw [finsum_eq_sum_of_support_subset _ hsubD, finsum_eq_sum_of_support_subset _ hsubDr,
     Finset.sum_mul]
   refine Finset.sum_le_sum fun u hu => ?_
-  rw [hDr u]
   have hu' : u ∈ D.support := by simpa using hu
   have huball : u ∈ closedBall (0 : ℂ) (2 * r) := D.supportWithinDomain hu'
   rw [mem_closedBall, dist_zero_right] at huball
   by_cases hur : u ∈ closedBall (0 : ℂ) r
-  · rw [if_pos hur]
+  · rw [hDr_in u hur]
     rw [mem_closedBall, dist_zero_right] at hur
     refine mul_le_mul_of_nonneg_left ?_ (hDnn u)
     by_cases hu0 : u = 0
@@ -151,7 +154,7 @@ theorem zero_count_le {f : ℂ → ℂ} (hf : Differentiable ℂ f) (hf0 : f 0 �
       apply log_le_log (by norm_num)
       rw [le_mul_inv_iff₀ hn]
       linarith
-  · rw [if_neg hur, zero_mul]
+  · rw [hDr_out u hur, Int.cast_zero, zero_mul]
     refine mul_nonneg (hDnn u) (log_nonneg ?_)
     by_cases hu0 : u = 0
     · exact absurd (hu0 ▸ mem_closedBall_self hr.le) hur

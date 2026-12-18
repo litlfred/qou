@@ -200,8 +200,8 @@ end FrobeniusHopfData
 
 /-- **Quantum Universe** over a commutative ring `R`.
 
-    A triple `(C, A, ω)` where `C` is a `k`-linear **braided** monoidal
-    category, `A` is a Frobenius–Hopf object in `C`, and `ω` is a fibre
+    A triple `(C, A, τ)` where `C` is a `k`-linear **braided** monoidal
+    category, `A` is a Frobenius–Hopf object in `C`, and `τ` is a fibre
     functor.  The deformation parameter `q` is not part of the base
     definition; it enters via the substrate parameter
     (Definition 1.x, `ArchimedeanAetherField`).

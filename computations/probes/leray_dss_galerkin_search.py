@@ -34,6 +34,13 @@ Seeds (starting points for Newton) come from the scratch float64 exploration and
 read as decimal strings from the witness seed file; the converged values reported are
 those of the mpmath Newton iteration.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, sys, os, time, itertools
 from fractions import Fraction
 import mpmath as mp
@@ -455,7 +462,7 @@ def main():
             log(f"  periodic seed {cand.get('source')}: |F|={mp.nstr(rf,4)} S={mp.nstr(2*mp.pi/om,20)}")
             res['periodic_candidates'].append(rec)
         out['results'].append(res)
-        json.dump(out, open(outf, 'w'), indent=1)
+        atomic_write_json(outf, out, indent=1, ensure_ascii=True)
     log("WROTE", outf)
 
 if __name__ == '__main__':

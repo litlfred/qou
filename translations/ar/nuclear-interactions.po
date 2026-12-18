@@ -28,13 +28,38 @@ msgstr "انتقاء المؤثرات بالبرمجة الخطية"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Semidefinite selection and dual stability"
-msgstr "الانتقاء شبه المحدد والاستقرار الثنوي"
+msgid "Semidefinite selection, shell closure, and level sufficiency"
+msgstr "الانتقاء شبه المحدَّد، وإغلاق الأغلفة، وكفاية المستوى"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
-msgstr "انتقاء اللفّ النظيري، ومضاعفات فيغنر الفائقة $SU(4)$، وشريط الواجهة"
+msgid "Phase stratification, physical cluster chambers, and LP duality"
+msgstr "تطبّق الأطوار، وحجرات العناقيد الفيزيائية، وثنوية البرمجة الخطية"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Algebraic primality and Convention-D bar parity"
+msgstr "الأوّلية الجبرية وزوجية الشريط وفق الاصطلاح-D"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Two-Nucleon Isospin Selection and Cauchy Logarithmic Binding"
+msgstr "انتقاء اللفّ النظائري ثنائي النوكليون والارتباط اللوغاريتمي لكوشي"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The Interface Band, Wigner $\\mathrm{SU}(4)$ Supermultiplets, and $A_3 \\cong D_3$ Crystal Geometry"
+msgstr "نطاق الواجهة، والتعدديات الفائقة $\\mathrm{SU}(4)$ لفيغنر، والهندسة البلورية $A_3 \\cong D_3$"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Four-Row Jucys–Murphy Wigner Cusps, Monopole Drift, and Electroweak Running"
+msgstr "شرفات فيغنر رباعية الصفوف ليوسيس–مورفي، وانجراف أحادي القطب، والجريان الكهروضعيف"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Kirchhoff–Tellegen Port Reduction and Few-Body Primordial Binding"
+msgstr "اختزال المنافذ لكيرشهوف–تيليغن والارتباط البدائي قليل الأجسام"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -53,8 +78,23 @@ msgstr "عنصر غارسايد المنمَّط وقيمة $\\mathcal{Q}_q$ ا�
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Transfer Matrices and Beta-Decay Transitions"
-msgstr "مصفوفات النقل وانتقالات اضمحلال بيتا"
+msgid "Transfer Matrices, Symbolic Neutron $Q$-Values, and Counit Reduction"
+msgstr "مصفوفات النقل، وقيم-$Q$ الرمزية للنيوترون، واختزال الوحدة المصاحبة"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "The $\\mathfrak{Q}_\\beta$ Spectral Bridge, Silver-Ratio Degeneracy, and Deficit Observability"
+msgstr "الجسر الطيفي $\\mathfrak{Q}_\\beta$، وانحلال النسبة الفضية، وقابلية رصد العجز"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Gamow–Teller Selection, Type-B Boundary Poles, and Radiative Box Shifts"
+msgstr "انتقاء غاموف–تيلر، وأقطاب الحدّ من النمط-B، وإزاحات الصندوق الإشعاعية"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Cabibbo Exchange Moments, Behrens–Bühring Shape Factors, and Axial Meson-Exchange Currents"
+msgstr "عزوم التبادل لكابيبو، وعوامل الشكل لبيهرنز–بورينغ، وتيارات تبادل الميزونات المحورية"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -68,8 +108,18 @@ msgstr "كتلة الضفيرة الذرية: المحلية المدرَّجة 
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Branching $Q$-Value Factorisation"
-msgstr "تحليل قيمة $Q$ للتفرّع"
+msgid "Per-Nucleon Channel Decomposition, Spectator Normalisation, and Parity Dispatch"
+msgstr "تفكيك القنوات لكل نوكليون، وتطبيع المتفرّج، وتوزيع الزوجية"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Frobenius Positivity Filtering, Seniority Preformation, and Prolate $Q_\\alpha$ Tunneling"
+msgstr "ترشيح الإيجابية لفروبينيوس، والتشكّل المسبق للأقدمية، والنفق المتطاول $Q_\\alpha$"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Few-Body Halo Geometry, Simplicial Regime Boundaries, and Davies–Nix Droplet Slopes"
+msgstr "هندسة الهالة قليلة الأجسام، وحدود الأنظمة المبسطة، وميول القطرة لديفيز–نيكس"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
@@ -78,10 +128,35 @@ msgstr "إنتاج الأزواج وانهيار الأنيونات"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
-msgid "Beta-Stability Closure"
-msgstr "انغلاق استقرار بيتا"
+msgid "The Canonical Binding Lagrangian, Tetrahedral Mirror Framing, and Two-Row Isobaric Parabolas"
+msgstr "لاغرانجي الارتباط القانوني، والتأطير المرآتي رباعي الوجوه، والقطوع المكافئة متساوية الكتلة ثنائية الصفوف"
+
+#: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
+msgctxt "title"
+msgid "Extensive Color-Tube Channels, Exact $B^{**}$ Difference Laws, and Isobaric Rearrangement"
+msgstr "قنوات أنبوب اللون الشمولية، وقوانين الفروق المضبوطة لـ $B^{**}$، وإعادة الترتيب متساوي الكتلة"
 
 #: folio/quantum-observable-universe/nuclear-interactions/nuclear-interactions.ts
 msgctxt "title"
 msgid "Varying Euler Characteristic, Mirror Bundle, and Geometric Universality"
 msgstr "مميِّز أويلر المتغير، وحزمة المرآة، والشمولية الهندسية"
+
+#~ msgctxt "title"
+#~ msgid "Semidefinite selection and dual stability"
+#~ msgstr "الانتقاء شبه المحدد والاستقرار الثنوي"
+
+#~ msgctxt "title"
+#~ msgid "Isospin Selection, Wigner $SU(4)$ Supermultiplets, and the Interface Band"
+#~ msgstr "انتقاء اللفّ النظيري، ومضاعفات فيغنر الفائقة $SU(4)$، وشريط الواجهة"
+
+#~ msgctxt "title"
+#~ msgid "Transfer Matrices and Beta-Decay Transitions"
+#~ msgstr "مصفوفات النقل وانتقالات اضمحلال بيتا"
+
+#~ msgctxt "title"
+#~ msgid "Branching $Q$-Value Factorisation"
+#~ msgstr "تحليل قيمة $Q$ للتفرّع"
+
+#~ msgctxt "title"
+#~ msgid "Beta-Stability Closure"
+#~ msgstr "انغلاق استقرار بيتا"

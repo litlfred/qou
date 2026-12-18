@@ -142,13 +142,13 @@ product.  With every summand bounded by the same `∏_{a ∈ s} max(1,‖a‖)`,
 theorem _root_.Multiset.norm_esymm_le (s : Multiset ℂ) (j : ℕ) :
     ‖s.esymm j‖ ≤ ((Multiset.card s).choose j : ℝ)
       * (s.map (fun a => max 1 ‖a‖)).prod := by
-  classical
   set f : ℂ → ℝ := fun a => max 1 ‖a‖ with hf
   set P := (s.map f).prod with hPdef
   have hf1 : ∀ a : ℂ, (1 : ℝ) ≤ f a := fun a => le_max_left _ _
   have hsub : ∀ t ∈ s.powersetCard j, ‖t.prod‖ ≤ P := by
     intro t ht
     obtain ⟨hts, -⟩ := Multiset.mem_powersetCard.mp ht
+    obtain ⟨u, hsu⟩ := Multiset.le_iff_exists_add.mp hts
     have h1 : ‖t.prod‖ ≤ (t.map f).prod := by
       rw [Multiset.norm_prod']
       exact Multiset.prod_map_le_prod_map₀ _ _ (fun i _ => norm_nonneg i)
@@ -157,16 +157,15 @@ theorem _root_.Multiset.norm_esymm_le (s : Multiset ℂ) (j : ℕ) :
       Multiset.prod_nonneg (fun x hx => by
         obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hx
         exact le_trans zero_le_one (hf1 a))
-    have hone : (1 : ℝ) ≤ ((s - t).map f).prod :=
+    have hone : (1 : ℝ) ≤ (u.map f).prod :=
       Multiset.one_le_prod (fun x hx => by
         obtain ⟨a, -, rfl⟩ := Multiset.mem_map.mp hx
         exact hf1 a)
-    have hst : s - t + t = s := tsub_add_cancel_of_le hts
     refine le_trans h1 ?_
-    calc (t.map f).prod ≤ ((s - t).map f).prod * (t.map f).prod :=
-          le_mul_of_one_le_left hnn hone
-      _ = ((s - t + t).map f).prod := by rw [Multiset.map_add, Multiset.prod_add]
-      _ = P := by rw [hst]
+    calc (t.map f).prod ≤ (t.map f).prod * (u.map f).prod :=
+          le_mul_of_one_le_right hnn hone
+      _ = ((t + u).map f).prod := by rw [Multiset.map_add, Multiset.prod_add]
+      _ = P := by rw [← hsu]
   rw [Multiset.esymm]
   refine le_trans (norm_multiset_sum_le _) ?_
   rw [Multiset.map_map]
@@ -238,10 +237,9 @@ For a non-zero **integer** polynomial the distinction vanishes, since the leadin
 coefficient alone contributes at least one — that is `mahlerMeasure_le_sum_int`. -/
 theorem mahlerMeasure_le_max_one_sum_norm_coeff (p : ℂ[X]) :
     p.mahlerMeasure ≤ max 1 (∑ i ∈ range (p.natDegree + 1), ‖p.coeff i‖) := by
-  classical
   set S := ∑ i ∈ range (p.natDegree + 1), ‖p.coeff i‖ with hS
   have hmax : (0 : ℝ) < max 1 S := lt_of_lt_of_le one_pos (le_max_left _ _)
-  by_cases hp : p = 0
+  rcases eq_or_ne p 0 with hp | hp
   · simp [hp, mahlerMeasure_zero, le_of_lt hmax]
   have hci : CircleIntegrable (fun z : ℂ => log ‖p.eval z‖) 0 1 := by
     rw [circleIntegrable_def]
@@ -275,7 +273,6 @@ is non-negative. -/
 theorem one_le_sum_norm_coeff_map_int {q : ℤ[X]} (hq : q ≠ 0) :
     1 ≤ ∑ i ∈ range ((q.map (Int.castRingHom ℂ)).natDegree + 1),
       ‖(q.map (Int.castRingHom ℂ)).coeff i‖ := by
-  classical
   have hinj : Function.Injective (Int.castRingHom ℂ) := fun a b h => by simpa using h
   have hdeg : (q.map (Int.castRingHom ℂ)).natDegree = q.natDegree :=
     natDegree_map_eq_of_injective hinj q

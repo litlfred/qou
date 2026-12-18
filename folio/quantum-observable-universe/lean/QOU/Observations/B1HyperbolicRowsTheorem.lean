@@ -100,11 +100,10 @@ class B1PerRowConjecture : Prop where
 /-- There are exactly three hyperbolic rows on record. -/
 theorem card_hyperbolicRow : Fintype.card HyperbolicRow = 3 := rfl
 
-open scoped Classical in
 /-- **B1 holds at at least 3 hyperbolic rows** — *derived* from the per-row
     conjecture, not assumed. Conditional on the two external inputs, the set
     of rows carrying B1 is all of them, hence has cardinality `3`. -/
-theorem b1_hyperbolic_rows [B1PerRowConjecture]
+theorem b1_hyperbolic_rows [B1PerRowConjecture] [DecidablePred B1HoldsAt]
     (hbs : BlochSuslinRegulator) (hvdv : VanDerVeenVolumeConjecture) :
     3 ≤ (Finset.univ.filter fun r : HyperbolicRow => B1HoldsAt r).card := by
   have hall : ∀ r : HyperbolicRow, B1HoldsAt r := B1PerRowConjecture.b1_holds_at_row hbs hvdv

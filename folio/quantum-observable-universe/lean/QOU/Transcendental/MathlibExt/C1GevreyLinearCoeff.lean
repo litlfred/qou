@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Log.Base
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
+import QOU.Core.C1GevreyLinearCoeffAlgebra
 
 /-!
 # The linear coefficient of the C1 q-Gevrey decay, derived
@@ -52,61 +53,30 @@ No empirical input, no fitted constant: `q` is a free parameter `> 1` throughout
 namespace C1GevreyLinearCoeff
 
 open Filter Topology Real
+open QOU.Core.C1GevreyLinearCoeffAlgebra
+
+/-! The ring-level balanced `q`-integer and C1 recurrence inequalities live in
+`QOU.Core.C1GevreyLinearCoeffAlgebra` (over any strictly ordered commutative ring) and are
+re-exported here under their original names. -/
+export QOU.Core.C1GevreyLinearCoeffAlgebra
+  (qIntBalRing IsC1SolutionRing sub_inv_pos qInt_pos qInt_mul_le_succ qInt_eq ratio_two_step_le
+   pos_of_nonneg_init)
 
 /-- The symmetric q-integer `[n]_q = (qⁿ − q⁻ⁿ)/(q − q⁻¹)`, the convention of the
 C1 probe's `_q_int`. -/
-noncomputable def qIntBal (q : ℝ) (n : ℕ) : ℝ := (q ^ n - q⁻¹ ^ n) / (q - q⁻¹)
+noncomputable abbrev qIntBal (q : ℝ) (n : ℕ) : ℝ := qIntBalRing q q⁻¹ (q - q⁻¹)⁻¹ n
 
 section Basic
 
 variable {q : ℝ}
 
-theorem sub_inv_pos (hq : 1 < q) : 0 < q - q⁻¹ := by
-  have h1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
-  linarith
-
-theorem qInt_pos (hq : 1 < q) {n : ℕ} (hn : 1 ≤ n) : 0 < qIntBal q n := by
-  have hn0 : n ≠ 0 := by omega
-  have h1 : 1 < q ^ n := one_lt_pow₀ hq hn0
-  have hqi0 : 0 ≤ q⁻¹ := inv_nonneg.mpr (by linarith)
-  have h2 : q⁻¹ ^ n < 1 := pow_lt_one₀ hqi0 (inv_lt_one_of_one_lt₀ hq) hn0
-  exact div_pos (by linarith) (sub_inv_pos hq)
-
-/-- `[n]_q · q ≤ [n+1]_q`: consecutive q-integers grow by at least a factor `q`. -/
-theorem qInt_mul_le_succ (hq : 1 < q) (n : ℕ) : qIntBal q n * q ≤ qIntBal q (n + 1) := by
-  have hh := sub_inv_pos hq
-  have hq0 : 0 < q := by linarith
-  have hqi : q⁻¹ ≤ q := by
-    have := inv_lt_one_of_one_lt₀ hq
-    linarith
-  have hpow : 0 ≤ q⁻¹ ^ n := pow_nonneg (inv_nonneg.mpr hq0.le) n
-  unfold qIntBal
-  rw [div_mul_eq_mul_div, div_le_div_iff_of_pos_right hh]
-  have : q⁻¹ ^ (n + 1) ≤ q * q⁻¹ ^ n := by
-    rw [pow_succ']
-    exact mul_le_mul_of_nonneg_right hqi hpow
-  have e1 : (q ^ n - q⁻¹ ^ n) * q = q ^ n * q - q * q⁻¹ ^ n := by ring
-  rw [e1, pow_succ q n]
-  linarith
-
-/-- `[n]_q = qⁿ·(1 − (q⁻ⁿ)²)/(q − q⁻¹)`. -/
-theorem qInt_eq (hq : 1 < q) (n : ℕ) :
-    qIntBal q n = q ^ n * (1 - (q⁻¹ ^ n) ^ 2) / (q - q⁻¹) := by
-  have hq0 : q ≠ 0 := by positivity
-  have hqn : q ^ n * q⁻¹ ^ n = 1 := by
-    rw [← mul_pow, mul_inv_cancel₀ hq0, one_pow]
-  unfold qIntBal
-  congr 1
-  have : q ^ n * (q⁻¹ ^ n) ^ 2 = q⁻¹ ^ n := by
-    rw [sq, ← mul_assoc, hqn, one_mul]
-  rw [mul_sub, mul_one, this]
-
 theorem tendsto_qInt_atTop (hq : 1 < q) : Tendsto (qIntBal q) atTop atTop := by
-  have hh := sub_inv_pos hq
   have hq0 : 0 < q := by linarith
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hh := sub_inv_pos hq hqi
   have hlow : ∀ n : ℕ, (q ^ n - 1) / (q - q⁻¹) ≤ qIntBal q n := by
     intro n
-    unfold qIntBal
+    simp only [qIntBal, qIntBalRing, ← div_eq_mul_inv]
     have : q⁻¹ ^ n ≤ 1 := pow_le_one₀ (inv_nonneg.mpr hq0.le)
       (inv_lt_one_of_one_lt₀ hq).le
     gcongr
@@ -120,8 +90,9 @@ theorem tendsto_qInt_atTop (hq : 1 < q) : Tendsto (qIntBal q) atTop atTop := by
 theorem tendsto_log_qInt_sub (hq : 1 < q) :
     Tendsto (fun n : ℕ => Real.log (qIntBal q n) - n * Real.log q) atTop
       (𝓝 (-Real.log (q - q⁻¹))) := by
-  have hh := sub_inv_pos hq
   have hq0 : 0 < q := by linarith
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hh := sub_inv_pos hq hqi
   have hqi0 : 0 ≤ q⁻¹ := inv_nonneg.mpr hq0.le
   have hqi1 : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq
   -- (q⁻ⁿ)² → 0
@@ -142,8 +113,8 @@ theorem tendsto_log_qInt_sub (hq : 1 < q) :
       nlinarith
     have hA : 0 < q ^ n := pow_pos hq0 n
     have hB : 0 < 1 - (q⁻¹ ^ n) ^ 2 := by linarith
-    rw [qInt_eq hq n, Real.log_div (by positivity) hh.ne', Real.log_mul hA.ne' hB.ne',
-      Real.log_pow]
+    rw [qIntBal, qInt_eq (q - q⁻¹)⁻¹ hqi n, ← div_eq_mul_inv,
+      Real.log_div (by positivity) hh.ne', Real.log_mul hA.ne' hB.ne', Real.log_pow]
     ring
 
 end Basic
@@ -280,51 +251,16 @@ variable {q : ℝ} {k : ℕ} {b : ℕ → ℝ}
 
 /-- The C1-type recurrence with offset `k`: `[m+k]_q · b_{m+2} = b_{m+1} + b_m`.
 C1 is `k = 2`. -/
-def IsC1Solution (q : ℝ) (k : ℕ) (b : ℕ → ℝ) : Prop :=
-  ∀ m, qIntBal q (m + k) * b (m + 2) = b (m + 1) + b m
-
-/-- Step 1 of the proof: `r_{m+2} ≤ 1/[m+k+1]_q + q⁻¹ r_m` for `r_m = b_{m+1}/b_m`. -/
-theorem ratio_two_step_le (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
-    (hrec : IsC1Solution q k b) (m : ℕ) :
-    b (m + 3) / b (m + 2) ≤ 1 / qIntBal q (m + k + 1) + q⁻¹ * (b (m + 1) / b m) := by
-  have hq0 : 0 < q := by linarith
-  set Q := qIntBal q (m + k) with hQ
-  set Q' := qIntBal q (m + k + 1) with hQ'
-  have hQp : 0 < Q := qInt_pos hq (by omega)
-  have hQ'p : 0 < Q' := qInt_pos hq (by omega)
-  have hQQ : Q * q ≤ Q' := qInt_mul_le_succ hq (m + k)
-  have h0 := hrec m
-  have h1 := hrec (m + 1)
-  rw [show m + 1 + k = m + k + 1 by omega, show m + 1 + 2 = m + 3 by omega,
-    show m + 1 + 1 = m + 2 by omega] at h1
-  have hb0 := hb m; have hb1 := hb (m + 1); have hb2 := hb (m + 2); have hb3 := hb (m + 3)
-  -- b_{m+3} = (b_{m+2} + b_{m+1}) / Q'
-  have e3 : b (m + 3) = (b (m + 2) + b (m + 1)) / Q' := by
-    field_simp; linarith
-  -- b_{m+1}/b_{m+2} ≤ Q · b_{m+1}/b_m, from Q b_{m+2} ≥ b_m
-  have hkey : b (m + 1) / b (m + 2) ≤ Q * (b (m + 1) / b m) := by
-    rw [div_le_iff₀ hb2]
-    have : b m ≤ Q * b (m + 2) := by linarith
-    calc b (m + 1) = b (m + 1) / b m * b m := by field_simp
-      _ ≤ b (m + 1) / b m * (Q * b (m + 2)) := by
-          gcongr
-      _ = Q * (b (m + 1) / b m) * b (m + 2) := by ring
-  have hr0 : 0 ≤ b (m + 1) / b m := by positivity
-  have hcoef : Q / Q' ≤ q⁻¹ := by
-    rw [div_le_iff₀ hQ'p]
-    calc Q = q⁻¹ * (Q * q) := by field_simp
-      _ ≤ q⁻¹ * Q' := by gcongr
-  calc b (m + 3) / b (m + 2) = (1 + b (m + 1) / b (m + 2)) / Q' := by
-        rw [e3]; field_simp
-    _ ≤ (1 + Q * (b (m + 1) / b m)) / Q' := by gcongr
-    _ = 1 / Q' + Q / Q' * (b (m + 1) / b m) := by ring
-    _ ≤ 1 / Q' + q⁻¹ * (b (m + 1) / b m) := by gcongr
+abbrev IsC1Solution (q : ℝ) (k : ℕ) (b : ℕ → ℝ) : Prop :=
+  IsC1SolutionRing (qIntBal q) k b
 
 /-- **The consecutive ratio of a positive C1 solution tends to `0`.** -/
 theorem tendsto_ratio_zero (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
     (hrec : IsC1Solution q k b) :
     Tendsto (fun m => b (m + 1) / b m) atTop (𝓝 0) := by
   have hq0 : 0 < q := by linarith
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hd : (q - q⁻¹) * (q - q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ (sub_inv_pos hq hqi).ne'
   have hε : Tendsto (fun m : ℕ => 1 / qIntBal q (m + k + 1)) atTop (𝓝 0) := by
     have := (tendsto_qInt_atTop hq).comp (tendsto_add_atTop_nat (k + 1))
     simpa [Function.comp_def, Pi.inv_def, add_assoc] using this.inv_tendsto_atTop
@@ -332,8 +268,11 @@ theorem tendsto_ratio_zero (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
     (fun m => (div_pos (hb _) (hb _)).le) hε (inv_nonneg.mpr hq0.le)
     (inv_lt_one_of_one_lt₀ hq) ?_
   intro m
-  have := ratio_two_step_le hq hk hb hrec m
-  simpa [show m + 2 + 1 = m + 3 by omega] using this
+  have hQ1 : 0 < qIntBal q (m + k + 1) := qInt_pos hq hqi hd (by omega)
+  have hstep := ratio_two_step_le hq hqi hd hk hb hrec m
+    (mul_inv_cancel₀ (hb m).ne') (mul_inv_cancel₀ (hb (m + 2)).ne')
+    (mul_inv_cancel₀ hQ1.ne')
+  simpa [show m + 2 + 1 = m + 3 by omega, div_eq_mul_inv] using hstep
 
 /-- **Two-step log-increment (= the parity-free q-Borel radius).**
 `log_q b_m − log_q b_{m+2} − (m + k) → −log_q(q − q⁻¹)`. -/
@@ -358,7 +297,10 @@ theorem two_step_increment_tendsto (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < 
   rw [hlim] at hsum
   refine hsum.congr' ?_
   filter_upwards with m
-  have hQp : 0 < qIntBal q (m + k) := qInt_pos hq (by omega)
+  have hq0 : 0 < q := by linarith
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hd : (q - q⁻¹) * (q - q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ (sub_inv_pos hq hqi).ne'
+  have hQp : 0 < qIntBal q (m + k) := qInt_pos hq hqi hd (by omega)
   have hb0 := hb m; have hb1 := hb (m + 1); have hb2 := hb (m + 2)
   -- b_{m+2} = b_m (1 + r_m) / [m+k]_q
   have hrel : b (m + 2) = b m * (1 + b (m + 1) / b m) / qIntBal q (m + k) := by
@@ -437,49 +379,16 @@ theorem quad_coeff_tendsto (hq : 1 < q) (hk : 1 ≤ k) (hb : ∀ m, 0 < b m)
   field_simp
   ring
 
-/-- **Shift.** If `b` solves the offset-`k` recurrence then `m ↦ b (m+2)` solves the
-offset-`(k+2)` one. Used to reach the branches with `b₀ = 0` or `b₁ = 0`. -/
-theorem IsC1Solution.shift (hrec : IsC1Solution q k b) :
-    IsC1Solution q (k + 2) (fun m => b (m + 2)) := by
-  intro m
-  have := hrec (m + 2)
-  simpa [show m + 2 + k = m + (k + 2) by omega, add_assoc] using this
-
-/-- **Initial data with `b₁ ≥ 0` and `b₀ + b₁ > 0` give a solution positive from
-`m = 2`** (offset `k ≥ 1`). This covers the corpus branches `(1,0)`, `(0,1)`, `(1,1)`;
-`b₀` itself may be negative. -/
-theorem pos_of_nonneg_init (hq : 1 < q) (hk : 1 ≤ k) (hrec : IsC1Solution q k b)
-    (h1 : 0 ≤ b 1) (h01 : 0 < b 0 + b 1) : ∀ m, 0 < b (m + 2) := by
-  have hdiv : ∀ m, b (m + 2) = (b (m + 1) + b m) / qIntBal q (m + k) := by
-    intro m
-    have hQ := qInt_pos hq (n := m + k) (by omega)
-    have := hrec m
-    field_simp
-    linarith
-  -- b_2 > 0 and b_3 > 0, then induct
-  have hb2 : 0 < b 2 := by
-    rw [hdiv 0]; exact div_pos (by simpa [add_comm] using h01) (qInt_pos hq (by omega))
-  have hb3 : 0 < b 3 := by
-    rw [hdiv 1]; exact div_pos (by linarith) (qInt_pos hq (by omega))
-  intro m
-  induction m using Nat.strong_induction_on with
-  | _ m ih =>
-    rcases m with _ | _ | m
-    · exact hb2
-    · exact hb3
-    · rw [hdiv (m + 2)]
-      have := ih m (by omega)
-      have := ih (m + 1) (by omega)
-      exact div_pos (by simpa [add_assoc] using add_pos ‹0 < b (m + 1 + 2)› ‹0 < b (m + 2)›)
-        (qInt_pos hq (by omega))
-
 /-- **C1 with `b₁ ≥ 0`, `b₀ + b₁ > 0`** (covers the three corpus branches): the linear
 coefficient of `−log_q b_m − m²/4` is `B = (1 − log_q(q − q⁻¹))/2`. -/
 theorem c1_linear_coeff_of_nonneg_init (hq : 1 < q) (hrec : IsC1Solution q 2 b)
     (h1 : 0 ≤ b 1) (h01 : 0 < b 0 + b 1) :
     Tendsto (fun m : ℕ => (-logb q (b m) - (m : ℝ) ^ 2 / 4) / m) atTop
       (𝓝 ((1 - logb q (q - q⁻¹)) / 2)) := by
-  have hpos := pos_of_nonneg_init hq (by norm_num) hrec h1 h01
+  have hq0 : 0 < q := by linarith
+  have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq0.ne'
+  have hd : (q - q⁻¹) * (q - q⁻¹)⁻¹ = 1 := mul_inv_cancel₀ (sub_inv_pos hq hqi).ne'
+  have hpos := pos_of_nonneg_init (fun _ hn => qInt_pos hq hqi hd hn) (by norm_num) hrec h1 h01
   have hs := linear_coeff_tendsto hq (by norm_num) hpos hrec.shift
   -- shifted: (−L(m+2) − m²/4)/m → B + 2/2 ... rewrite to the unshifted sequence
   -- (−L(m+2) − (m+2)²/4)/(m+2) = [(−L(m+2) − m²/4)/m − (m+1)/m] · m/(m+2)

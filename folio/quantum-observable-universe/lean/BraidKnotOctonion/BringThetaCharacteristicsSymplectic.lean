@@ -974,7 +974,7 @@ theorem phiOrbit_seed {s : B8} (hs : s ∈ bOrbitFrom 14 [s])
 
 theorem ncard_image_ofB8 {L : List B8} (h : L.Nodup) :
     (ofB8 '' {b | b ∈ L}).ncard = L.length := by
-  classical
+  letI : DecidableEq B8 := b8Equiv.decidableEq
   have hinj : Function.Injective ofB8 := fun a b hab => by
     simpa [toB8_ofB8] using congrArg toB8 hab
   rw [Set.ncard_image_of_injective _ hinj]
@@ -1031,7 +1031,7 @@ theorem ofB8_injective : Function.Injective ofB8 := fun a b hab => by
 contains all of `A`. -/
 theorem mem_of_subset_of_length {F A : List B8} (hF : F.Nodup) (hA : A.Nodup)
     (hsub : ∀ b ∈ F, b ∈ A) (hlen : A.length ≤ F.length) : ∀ b ∈ A, b ∈ F := by
-  classical
+  letI : DecidableEq B8 := b8Equiv.decidableEq
   have h1 : F.toFinset ⊆ A.toFinset := fun b hb => by
     simpa using hsub b (by simpa using hb)
   have h2 : A.toFinset.card ≤ F.toFinset.card := by

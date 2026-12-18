@@ -15,7 +15,11 @@
   "title": "Proof of Descartes theorem",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-descartes",
-    "papers/quantum-observable-universe/blocks/prop-brings-is-qou"
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage"
+  ],
+  "cites": [
+    "references/edge1978",
+    "references/riera-rodriguez-1992"
   ],
   "text": "descartes-proof.md",
   "provenance": "authored"

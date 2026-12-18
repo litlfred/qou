@@ -85,7 +85,7 @@ chain step output."""
 #
 # Per `conj:lambda-scale-substrate-form` (formalised 2026-05-18 on
 # PR #683), the Borromean baryon mass formula
-# (`conj:borromean-baryon-mass-formula`) closes to 5.4 ppm for the
+# (`ident:borromean-baryon-mass-formula`) closes to 5.4 ppm for the
 # proton under the substrate ansatz
 #
 #   λ_scale = 5/2 − h²·G + O(h^4)

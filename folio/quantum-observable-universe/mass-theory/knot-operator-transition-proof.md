@@ -1,4 +1,4 @@
-**Idea.** Reducing modulo $h$ is setting $q = 1$, where the Hecke algebra becomes the group algebra of $S_3$. There a crossing, its inverse and a shifted crossing $\sigma - c\,h$ all become the same transposition. So each operator reduces to a single permutation, and its dominant term is the basis element of that permutation. The knot type is then the closure of a positive permutation braid, which a few Markov moves identify.
+**Idea.** Reducing modulo $h$ is setting $q = 1$, where the Hecke algebra becomes the group algebra of $S_3$. There a crossing, its inverse and a shifted crossing $\sigma - c\,h$ all become the same transposition. So each operator reduces to a single permutation, and its dominant term is the basis element of that permutation.
 
 **Step 1: every factor is a generator plus a multiple of $h$.** The quadratic relation $\sigma^2 = h\,\sigma + 1$ gives $\sigma^{-1} = \sigma - h$. So every factor that occurs in the five operators has the form $\sigma_i + h\,c$ with $c \in R$: $c = 0$ for $\sigma_i$, $c = -1$ for $\sigma_i^{-1}$, $c = -\tfrac12$ for $\sigma_i - h/2$, and $c = -(\tfrac12 - \tfrac{\delta}{4})$ for the colour-tube-weighted factor. This is the only place the choice of shift enters, and every choice is a multiple of $h$.
 
@@ -14,14 +14,4 @@ $$
 \end{aligned}
 $$
 
-Since Step 1 shows that the shift enters only through multiples of $h$, the same argument gives the same dominant terms for every $\delta$. No numerical margin is needed: the statement is about coefficients modulo $h$, not about their sizes at a particular $q$.
-
-**Step 3: the closures.** The knot type depends only on the dominant term, so it remains to close three positive permutation braids. Conjugation and stabilisation $\gamma \mapsto \gamma\,\sigma^{\pm1}$ change a closure only by an isotopy, which is the easy direction of [Markov's theorem](#prop:markov-theorem) \cite{markov1936,birman1974}.
-
-- $\sigma_0 \in B_2$ is the stabilisation of the trivial braid in $B_1$, so its closure is the unknot, drawn with one crossing.
-- $L_- = \sigma_1\sigma_0 \in B_3$ is conjugate to $\sigma_0\sigma_1$, the stabilisation of $\sigma_0 \in B_2$. Its closure is therefore that of $\sigma_0 \in B_2$, the unknot. This matches the count of components: the permutation $s_1 s_0$ is a $3$-cycle, so the closure has one component.
-- $e^- = \sigma_0\sigma_1\sigma_0 \in B_3$ is conjugate by $\sigma_0$ to $\sigma_0^2\,\sigma_1$, the stabilisation of $\sigma_0^2 \in B_2$. The closure of $\sigma_0^2$ is the torus link $T(2,2)$, the Hopf link: two components, since $s_0 s_1 s_0$ is a transposition fixing one strand, with linking number $1$ from its two positive crossings between them.
-
-The operators' own braid words, with the shifts dropped, close to the same links: $\sigma_1^{-1}\sigma_0$ is conjugate to $\sigma_0\sigma_1^{-1}$, a stabilisation of $\sigma_0$, and $\sigma_0\sigma_1^{-1}\sigma_0$ is conjugate to $\sigma_0^2\sigma_1^{-1}$, a stabilisation of $\sigma_0^2$. So the knot types do not depend on reading the operator through its dominant term rather than its word.
-
-**Step 4: the progression.** Reading the table down the rows, the closures are the unknot for the second and third nucleons and the Hopf link for the fourth. So the fourth nucleon is the first whose addition operator closes to a link that is not the unknot, and its dominant term is the word $\sigma_0\sigma_1\sigma_0$. ∎
+Since Step 1 shows that the shift enters only through multiples of $h$, the same argument gives the same dominant terms for every $\delta$. No numerical margin is needed: the statement is about coefficients modulo $h$, not about their sizes at a particular $q$. $\square$

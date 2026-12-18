@@ -1,4 +1,4 @@
-The Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)) degenerates at a value of $q$ determined by the golden ratio.
+The Descartes elliptic curve $\mathcal{E}_q$ ([Descartes elliptic curve](#prop:descartes-elliptic-curve)) has a distinguished fibre at a value of $q$ determined by the golden ratio: there its second Weierstrass coefficient vanishes and its $j$-invariant reaches $1728$.
 
 With $s = \sqrt{q}$, the second Weierstrass coefficient factors as:
 
@@ -25,11 +25,11 @@ $$
    \approx  0.382.
 $$
 
-At $q = q_{\mathrm{gold}}$, the constant term $r(q)$ vanishes and the Weierstrass equation reduces to $y^2 = x^3 + p(q_{\mathrm{gold}})x = x(x^2 + p)$. The curve acquires a node at the origin. The smooth elliptic fiber pinches to a rational curve with a double point. The chiral fibration of :refterm[Bring's surface]{#brings-surface} loses its elliptic structure — the three color tubes $(r, g, b)$ collapse to a degenerate configuration where two roots coincide.
+At $q = q_{\mathrm{gold}}$, the constant term $r(q)$ vanishes, and since $s^2 = 1 - s$ there, $p(q_{\mathrm{gold}}) = (1 - s)/s^2 = 1$. The Weierstrass equation reduces to $y^2 = x^3 + x = x(x^2 + 1)$, whose cubic has the three distinct roots $0, \pm i$. The curve stays smooth, with discriminant $-64$; indeed $\mathcal{E}_q$ is smooth for every $q > 0$, because $p(q) > 0$ makes the discriminant $-16(4p^3 + 27r^2)$ negative. What singles out the golden point is its $j$-invariant: $j(q) = 1728 \cdot 4p^3/(4p^3 + 27r^2)$ with $p > 0$, so $j \leq 1728$, with equality exactly where $r = 0$. The fibre at $q_{\mathrm{gold}}$ is the curve with the extra automorphism $(x, y) \mapsto (-x, iy)$ of order $4$, which fixes the real root $0$ and exchanges the two complex roots $\pm i$. The chiral fibration of :refterm[Bring's surface]{#brings-surface} stays elliptic through this point; what changes there is the sign of $r$, positive above $q_{\mathrm{gold}}$ and negative below.
 
 **Origin of the golden ratio.**
 
-The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. The $S_5$ symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, directly linking it to the $\zeta$-action on the :refterm[color tube coordinates]{#color-tube-coordinates}. The degeneration at $q = 1/\varphi^2$ occurs exactly when the :refterm[aether]{#aether} deformation resonates with the $S_5$ symmetry of Bring's surface.
+The polynomial $s^2 + s - 1$ is the minimal polynomial of $1/\varphi$ over $\mathbb{Q}$. Its appearance in the Weierstrass coefficient is mathematically rigid. The Bring's surface is defined by $\sum x_i = \sum x_i^2 = \sum x_i^3 = 0$ in $\mathbb{CP}^4$. The $S_5$ symmetry of this quintic acts on the Lagrange resolvents through fifth roots of unity $\zeta = e^{2\pi i/5}$. The golden ratio satisfies $\varphi = -2\cos(4\pi/5) = 2\cos(\pi/5)$, directly linking it to the $\zeta$-action on the :refterm[color tube coordinates]{#color-tube-coordinates}. The golden point $q = 1/\varphi^2$ occurs exactly when the :refterm[aether]{#aether} deformation resonates with the $S_5$ symmetry of Bring's surface.
 
 **Physical significance.**
 
@@ -37,11 +37,11 @@ The golden ratio threshold divides the $(q, \chi)$ parameter space into three re
 
 | Regime | $q$ | $\mathcal{E}_q$ | Chiral structure | Nuclear stability |
 | --- | --- | --- | --- | --- |
-| Sub-golden | $q < 1/\varphi^2$ | singular | degenerate | no stable hadrons |
-| Classical band | $1/\varphi^2 < q < 1$ | smooth | intact but sub-classical | symmetric nuclei ($n = p$) |
-| Physical | $q > 1$ | smooth, $\Delta < 0$ | one real component | full nuclear chart |
+| Sub-golden | $q < 1/\varphi^2$ | smooth, $\Delta < 0$, $r < 0$ | degenerate | no stable hadrons |
+| Classical band | $1/\varphi^2 < q < 1$ | smooth, $\Delta < 0$, $r > 0$ | intact but sub-classical | symmetric nuclei ($n = p$) |
+| Physical | $q > 1$ | smooth, $\Delta < 0$, $r > 0$ | one real component | full nuclear chart |
 
-The observed universe sits at $q = q_0$, well above the golden threshold. The distance from the degeneration,
+The observed universe sits at $q = q_0$, well above the golden threshold. The distance from the golden point,
 
 $$
   q_0 - q_{\mathrm{gold}}
@@ -49,14 +49,14 @@ $$
   =  0.728,
 $$
 
-measures the stability margin of the Descartes universe. It quantifies how far the chiral elliptic fiber is from collapsing.
+measures the stability margin of the Descartes universe. It quantifies how far the chiral elliptic fiber is from the golden point, where $r$ changes sign.
 
 **The golden ratio in other contexts.**
 
 The appearance of $\varphi$ in the Descartes universe connects to its role in related algebraic structures:
 
 * **Penrose tilings**: $\varphi$ governs the quasicrystalline order of Penrose tilings. These are projections of the $A_4$ root lattice, which shares the $S_5$ symmetry underlying Bring's surface.
-* **Fibonacci phyllotaxis**: The golden angle $2\pi/\varphi^2 \approx 137.5^\circ$ optimises packing on surfaces, reflecting the same algebraic constraint $(s^2 + s - 1 = 0)$ that governs the chiral degeneration.
+* **Fibonacci phyllotaxis**: The golden angle $2\pi/\varphi^2 \approx 137.5^\circ$ optimises packing on surfaces, reflecting the same algebraic constraint $(s^2 + s - 1 = 0)$ that governs the golden point of the chiral fibre.
 * **$E_8$ and the icosahedron**: The golden ratio arises in the McKay correspondence for the icosahedral group (order $60$), which is $A_5 \cong S_5/\mathbb{Z}_2$ (the quotient of the symmetry group of Bring's surface by its centre).
 
 The golden ratio is not an input to the QOU framework. It emerges strictly from the $S_5$ symmetry of the quintic and the requirement $\chi_{\mathrm{eu}}(M_0) = -6$.

@@ -157,7 +157,6 @@ theorem isLinearMap_frobeniusInner {n : ℕ} (w : HeckeElement n) :
 theorem exists_weight_of_isLinearMap {n : ℕ} {f : HeckeElement n → ℝ}
     (hf : IsLinearMap ℝ f) :
     ∃ w : HeckeElement n, ∀ x, f x = frobeniusInner w x := by
-  classical
   let L : HeckeElement n →ₗ[ℝ] ℝ := hf.mk' f
   let Lc : HeckeElement n →L[ℝ] ℝ := LinearMap.toContinuousLinearMap L
   refine ⟨(InnerProductSpace.toDual ℝ (HeckeElement n)).symm Lc, fun x => ?_⟩

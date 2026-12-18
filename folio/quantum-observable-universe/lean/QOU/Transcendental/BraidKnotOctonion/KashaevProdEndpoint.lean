@@ -63,7 +63,6 @@ The far endpoint of the Kashaev product in closed form, from
 `∏_{j=1}^{N-1} 2 sin(jπ/N) = N`.  Equivalently `s_{N-1} = −log N`. -/
 theorem kashaevProd_endpoint {N : ℕ} (hN : N ≠ 0) :
     kashaevProd N (N - 1) = (N : ℝ) ^ 2 := by
-  classical
   have hIcc : Finset.Icc 1 (N - 1) = Finset.Ico 1 N := by
     ext j
     simp only [Finset.mem_Icc, Finset.mem_Ico]
@@ -84,7 +83,6 @@ Euler–Maclaurin expansion must return at `k = N-1`. -/
 theorem sum_log_two_sin_endpoint {N : ℕ} (hN : N ≠ 0) :
     ∑ j ∈ Finset.Ico 1 N, Real.log (2 * Real.sin ((j : ℝ) * π / N))
       = Real.log N := by
-  classical
   have hpos : ∀ j ∈ Finset.Ico 1 N, (0 : ℝ) < 2 * Real.sin ((j : ℝ) * π / N) := by
     intro j hj
     rw [Finset.mem_Ico] at hj
@@ -139,7 +137,6 @@ theorem sum_log_two_sin_reflect {N k : ℕ} (hN : N ≠ 0) (hk : k < N) :
     (∑ j ∈ Finset.Ico 1 (k + 1), Real.log (2 * Real.sin ((j : ℝ) * π / N)))
       + (∑ j ∈ Finset.Ico 1 (N - k), Real.log (2 * Real.sin ((j : ℝ) * π / N)))
       = Real.log N := by
-  classical
   set g : ℕ → ℝ := fun j => Real.log (2 * Real.sin ((j : ℝ) * π / N)) with hg
   -- reflect the upper block `Ico (k+1) N` onto the lower block `Ico 1 (N-k)`
   have key := Finset.sum_Ico_reflect g 1 (n := N) (by omega : N - k ≤ N + 1)

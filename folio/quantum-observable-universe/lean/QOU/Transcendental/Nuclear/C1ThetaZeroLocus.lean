@@ -155,7 +155,6 @@ theorem qThetaC_factorisation_annulus (P : ℝ) (hP : 1 < P) (c d : ℝ) (hc : 0
       (∀ a ∈ S, 0 < m a) ∧ (∀ a ∈ S, c < ‖a‖ ∧ ‖a‖ < d) ∧
       Set.EqOn (qThetaC P) (fun z => (∏ a ∈ S, (z - a) ^ (m a)) * g z)
         {z : ℂ | c < ‖z‖ ∧ ‖z‖ < d} := by
-  classical
   set V : Set ℂ := {z : ℂ | c < ‖z‖ ∧ ‖z‖ < d} with hVdef
   set K : Set ℂ := closedBall (0:ℂ) d \ ball (0:ℂ) c with hKdef
   have hVopen : IsOpen V := isOpen_openAnnulus
@@ -207,7 +206,6 @@ because the multiplicities are positive and the cofactor never vanishes. -/
 theorem qThetaC_zeros_iff_annulus (P : ℝ) (hP : 1 < P) (c d : ℝ) (hc : 0 < c) (hcd : c < d) :
     ∃ S : Finset ℂ, (∀ a ∈ S, c < ‖a‖ ∧ ‖a‖ < d) ∧
       ∀ z : ℂ, c < ‖z‖ → ‖z‖ < d → (qThetaC P z = 0 ↔ z ∈ S) := by
-  classical
   obtain ⟨S, m, g, _, hgV, hmpos, hSb, hEq⟩ :=
     qThetaC_factorisation_annulus P hP c d hc hcd
   refine ⟨S, hSb, fun z hz1 hz2 => ⟨fun hzero => ?_, fun hzS => ?_⟩⟩
@@ -237,7 +235,6 @@ wants to reason about, a clean contour can always be placed on either side of
 it. -/
 theorem exists_clean_radius (P : ℝ) (hP : 1 < P) (c d : ℝ) (hc : 0 < c) (hcd : c < d) :
     ∃ ρ : ℝ, c < ρ ∧ ρ < d ∧ ∀ z : ℂ, ‖z‖ = ρ → qThetaC P z ≠ 0 := by
-  classical
   obtain ⟨S, _, hS⟩ := qThetaC_zeros_iff_annulus P hP c d hc hcd
   have hMfin : ((fun z : ℂ => ‖z‖) '' (S : Set ℂ)).Finite := S.finite_toSet.image _
   obtain ⟨ρ, hρ, hρM⟩ := ((Set.Ioo_infinite hcd).diff hMfin).nonempty
@@ -273,7 +270,6 @@ theorem qThetaC_zeros_annulus (P : ℝ) (hP : 1 < P) (r R : ℝ) (hr : 0 < r) (h
       (∮ z in C((0:ℂ), R), deriv (qThetaC P) z / qThetaC P z)
         - (∮ z in C((0:ℂ), r), deriv (qThetaC P) z / qThetaC P z)
         = (∑ a ∈ S, (m a : ℂ)) * (2 * Real.pi * Complex.I) := by
-  classical
   have hR : (0:ℝ) < R := lt_trans hr hrR
   obtain ⟨S, m, g, hg, hgV', hmpos, hSb, hEq⟩ :=
     qThetaC_factorisation_annulus P hP (r / 2) (2 * R) (by linarith) (by linarith)
@@ -367,7 +363,6 @@ theorem qThetaC_unique_zero_fundamental_annulus (P : ℝ) (hP : 1 < P) (ρ : ℝ
     (hne : ∀ z : ℂ, ‖z‖ = ρ → qThetaC P z ≠ 0) :
     ∃ a : ℂ, ρ < ‖a‖ ∧ ‖a‖ < P ^ 2 * ρ ∧ analyticOrderAt (qThetaC P) a = 1 ∧
       ∀ z : ℂ, ρ < ‖z‖ → ‖z‖ < P ^ 2 * ρ → (qThetaC P z = 0 ↔ z = a) := by
-  classical
   have hP2 : (1:ℝ) < P ^ 2 := by nlinarith
   have hrR : ρ < P ^ 2 * ρ := by nlinarith
   obtain ⟨S, m, hSb, hmpos, hmord, hSzero, hwind⟩ :=

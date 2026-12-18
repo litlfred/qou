@@ -296,7 +296,11 @@ theorem pathHom_append : ∀ (π π' : List Step) {x y z : Word} (h : Valid x (�
       simp only [List.cons_append, pathHom_cons, Category.assoc]
       rw [pathHom_append π π' h.2 h1.2 h2]
 
-open Classical in
+private instance decValid : (x : Word) → (π : List Step) → (y : Word) → Decidable (Valid x π y)
+  | x, [], y => inferInstanceAs (Decidable (x = y))
+  | x, s :: π, y =>
+      @instDecidableAnd _ _ (inferInstanceAs (Decidable (x = s.src))) (decValid s.tgt π y)
+
 variable (E F) in
 /-- The coefficient morphism of a basis element `m` of the path algebra, as a morphism
 `obj x ⟶ obj y`: its path if it is valid from `x` to `y`, and `0` otherwise. -/

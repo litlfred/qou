@@ -87,7 +87,6 @@ certifies linear independence. -/
 theorem genWronskian_eq_zero_of_dependent {m : ℕ} [IsDomain R] (f : Fin m → R[X])
     (c : Fin m → R) (hc : c ≠ 0) (h : ∑ j, C (c j) * f j = 0) :
     genWronskian f = 0 := by
-  classical
   -- the constant vector, viewed in `R[X]`
   set v : Fin m → R[X] := fun j => C (c j) with hv
   have hvne : v ≠ 0 := by
@@ -259,7 +258,6 @@ The transposition of the two factors is the only content: `mulVec` multiplies on
 the derivative systems above are written with the coefficient on the left. -/
 theorem mulVec_wronskianMatrix_eq_zero_iff {K : Type*} [Field K] {m : ℕ} (g v : Fin m → K[X]) :
     wronskianMatrix g *ᵥ v = 0 ↔ ∀ i : Fin m, ∑ j, v j * derivative^[(i : ℕ)] (g j) = 0 := by
-  classical
   rw [funext_iff]
   refine forall_congr' fun i => ?_
   simp only [mulVec, dotProduct, wronskianMatrix, Matrix.of_apply, Pi.zero_apply]
@@ -281,7 +279,6 @@ other direction. -/
 theorem exists_kernel_of_genWronskian_eq_zero {K : Type*} [Field K] {m : ℕ} (f : Fin m → K[X])
     (hW : genWronskian f = 0) :
     ∃ c : Fin m → K[X], c ≠ 0 ∧ ∀ i : ℕ, i < m → ∑ j, c j * derivative^[i] (f j) = 0 := by
-  classical
   obtain ⟨c, hc, hmul⟩ := Matrix.exists_mulVec_eq_zero_iff.mpr hW
   exact ⟨c, hc, fun i hi => (mulVec_wronskianMatrix_eq_zero_iff f c).mp hmul ⟨i, hi⟩⟩
 

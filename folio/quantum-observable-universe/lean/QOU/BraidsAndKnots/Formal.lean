@@ -232,7 +232,6 @@ theorem mul_right_ti_delta_one {R : Type*} [CommRing R] {n : ℕ} (q : LaurentPo
     (i : Fin (n - 1)) :
     mulRightTi q i (Pi.single (1 : Equiv.Perm (Fin n)) (1 : LaurentPolynomial R)) =
       Pi.single (adjSwap i) 1 := by
-  classical
   funext u
   have hs1 : adjSwap i ≠ (1 : Equiv.Perm (Fin n)) := by
     intro h1
@@ -442,7 +441,6 @@ noncomputable def heckeFormalSMul
 theorem to_perm_hecke_formal_one {R : Type*} [CommRing R] (n : ℕ) :
     (fun w => heckeFormalOne (R := R) n (permFinEquiv n w)) =
       Pi.single (1 : Equiv.Perm (Fin n)) 1 := by
-  classical
   funext w
   unfold heckeFormalOne
   rw [← perm_fin_equiv_one n]
@@ -454,7 +452,6 @@ theorem to_perm_hecke_formal_one {R : Type*} [CommRing R] (n : ℕ) :
 theorem to_perm_hecke_formal_generator {R : Type*} [CommRing R] {n : ℕ} (i : Fin (n - 1)) :
     (fun w => heckeFormalGenerator (R := R) (n := n) i (permFinEquiv n w)) =
       Pi.single (adjSwap i) 1 := by
-  classical
   funext w
   unfold heckeFormalGenerator
   by_cases hw : w = adjSwap i
@@ -466,7 +463,6 @@ theorem to_perm_hecke_formal_generator {R : Type*} [CommRing R] {n : ℕ} (i : F
 theorem hecke_formal_mul_one {R : Type*} [CommRing R] {n : ℕ}
     (x : HeckeFormalElement R n) :
     heckeFormalMul x (heckeFormalOne n) = x := by
-  classical
   funext k
   unfold heckeFormalMul heckePermMul
   rw [to_perm_hecke_formal_one]
@@ -491,7 +487,6 @@ theorem heckeFormalGenerator_T_relation :
                      (heckeFormalGenerator (R := R) (n := n) i) =
       (heckeFormalSMul (formalQ R - 1) (heckeFormalGenerator i)) +
         (heckeFormalSMul (formalQ R) (heckeFormalOne n)) := by
-  classical
   intro R _ n i
   funext k
   unfold heckeFormalMul heckePermMul

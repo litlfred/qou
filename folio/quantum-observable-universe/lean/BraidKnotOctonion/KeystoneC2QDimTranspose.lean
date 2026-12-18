@@ -11,41 +11,54 @@ dimension.
 
 Strategy: rather than rebuild the column-length duality in that file's `foldl` / `get?` model, we
 **bridge** to the merged `colLen`-based model and reuse the generic `cell_fubini_prod`.  The
-reusable core below is `qHookProd_conj` — the `qBracket`-weighted hook product is
+reusable core below is `hookProd_conj_map` (any hook weight; `qHookProd_conj` is its
 transpose-invariant — proved exactly as the merged `prodHooks_conj` with `qBracket q (·)` wrapping
 the hook.  The remaining bridges (`Partition.conjugate = conj`, `Partition.hookLength = ` the
 `colLen`-hook, `qDim`'s `foldl` ↔ `Finset.prod`) compose this into `qDim_conj`.
 
-Base ring: `ℝ` only via `qBracket`/`qDim` (the q-dimension is genuinely archimedean); the transpose
-combinatorics stays in `ℕ`.  No fit.
+Base ring (§7c): the transpose-invariance is proved ring-free, for any hook weight `f : ℕ → M`
+into a commutative monoid (`hookProd_conj_map`); the transpose combinatorics stays in `ℕ`.  The
+q-statements specialise it at `f = qBracket q`.  They stay at `q : ℝ` only because `qBracket` and
+`qDim` are defined by division in `QPartitionCombinatorics`, a field-bound stack; nothing here is
+archimedean.  No fit.
 -/
 
 namespace QOU.BraidKnot.IdentityI
 
 open Finset QOU.MathlibExt.QPartitionCombinatorics
 
-/-- **The `qBracket`-weighted hook product is transpose-invariant** (reusable core, ℝ).
-`∏_c [h_c]_q (λ') = ∏_c [h_c]_q (λ)`, with the hook in the merged `colLen` model.  Proof: identical
-to `prodHooks_conj` with `qBracket q (·)` wrapping the hook — the conjugate's hook at `(r,c)` equals
-`λ`'s hook at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` (at `M = ℝˣ`-style
-multiplicative `ℝ`) matches the cell sets. -/
-theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
+/-- **Any hook-weighted product is transpose-invariant** (ring-free core).
+For any function `f : ℕ → M` into a commutative monoid, `∏_c f(h_c)(λ') = ∏_c f(h_c)(λ)`, with
+the hook in the merged `colLen` model.  Proof: the conjugate's hook at `(r,c)` equals `λ`'s hook
+at `(c,r)` (`colLen_conj` + arm/leg commute), and `cell_fubini_prod` matches the cell sets.
+Nothing about `f` is used, so no ring, field or ordering enters. -/
+theorem hookProd_conj_map {M : Type*} [CommMonoid M] (f : ℕ → M) (l : List ℕ)
+    (hl : l.Sorted (· ≥ ·)) :
     (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
-        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+        f ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
       = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
-          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) := by
+          f (l.getD i 0 - j + (colLen l j - i) - 1) := by
   rw [conj_length]
   have hL : ∀ r ∈ Finset.range (l.headD 0),
       (∏ c ∈ Finset.range ((conj l).getD r 0),
-        qBracket q ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
+        f ((conj l).getD r 0 - c + (colLen (conj l) c - r) - 1))
         = ∏ c ∈ Finset.range (colLen l r),
-            qBracket q (l.getD c 0 - r + (colLen l r - c) - 1) := by
+            f (l.getD c 0 - r + (colLen l r - c) - 1) := by
     intro r hr
     rw [conj_getD l r (Finset.mem_range.mp hr)]
     apply Finset.prod_congr rfl; intro c _
     rw [colLen_conj l hl c, Nat.add_comm (colLen l r - c) (l.getD c 0 - r)]
   rw [Finset.prod_congr rfl hL,
-    cell_fubini_prod l hl (fun i j => qBracket q (l.getD i 0 - j + (colLen l j - i) - 1))]
+    cell_fubini_prod l hl (fun i j => f (l.getD i 0 - j + (colLen l j - i) - 1))]
+
+/-- **The `qBracket`-weighted hook product is transpose-invariant**: `hookProd_conj_map` at
+`f = qBracket q`. -/
+theorem qHookProd_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
+    (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
+        qBracket q ((conj l).getD i 0 - j + (colLen (conj l) j - i) - 1))
+      = ∏ i ∈ Finset.range l.length, ∏ j ∈ Finset.range (l.getD i 0),
+          qBracket q (l.getD i 0 - j + (colLen l j - i) - 1) :=
+  hookProd_conj_map (qBracket q) l hl
 
 /-! ## Bridge 1 — `Partition.conjugate = conj` (the two models' transpose agree on sorted partitions) -/
 
@@ -57,13 +70,13 @@ theorem foldl_max_eq_of_le : ∀ (a : ℕ) (t : List ℕ), (∀ x ∈ t, x ≤ a
     exact foldl_max_eq_of_le a s (fun x hx => h x (List.mem_cons_of_mem _ hx))
 
 /-- For a weakly-decreasing partition, `Partition.maxPart l = λ_1` (the head). -/
-theorem maxPart_eq_headD (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
+theorem maxPart_eq_headD (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     Partition.maxPart l = l.headD 0 := by
   unfold Partition.maxPart
   cases l with
   | nil => rfl
   | cons a t =>
-    obtain ⟨hat, _⟩ := List.pairwise_cons.mp hl
+    obtain ⟨hat, _⟩ := List.sorted_cons.mp hl
     simp only [List.foldl_cons, List.headD_cons]
     rw [show Nat.max (Nat.max 0 0) a = a from by simp]
     exact foldl_max_eq_of_le a t hat
@@ -71,7 +84,7 @@ theorem maxPart_eq_headD (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
 /-- **Bridge 1.** The `QPartitionCombinatorics` conjugate equals the merged `colLen`-conjugate on a
 weakly-decreasing partition: same range (`maxPart = headD`) and definitionally-equal map function
 (`(l.filter (· > j)).length = colLen l j`). -/
-theorem conjugate_eq_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
+theorem conjugate_eq_conj (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     Partition.conjugate l = conj l := by
   unfold Partition.conjugate conj
   rw [maxPart_eq_headD l hl]
@@ -81,7 +94,7 @@ theorem conjugate_eq_conj (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
 
 /-- For a weakly-decreasing partition with `λ_i > j` (so cell `(i,j)` exists), the leg count
 `#{i' > i : λ_{i'} > j}` equals `colLen l j − (i+1)`: the first `i+1` rows all exceed `j`. -/
-theorem leg_count (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (i j : ℕ)
+theorem leg_count (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (i j : ℕ)
     (hi : i < l.length) (hj : j < l.getD i 0) :
     colLen l j = (i + 1) + ((l.drop (i + 1)).filter (fun p => j < p)).length := by
   have htake : ∀ x ∈ l.take (i + 1), j < x := by
@@ -106,7 +119,7 @@ theorem leg_count (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (i j : ℕ)
 
 /-- **Bridge 2.** `Partition.hookLength l i j` equals the merged `colLen`-hook
 `(λ_i − j) + (colLen j − i) − 1` for a genuine cell of a weakly-decreasing partition. -/
-theorem hookLength_eq (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) (i j : ℕ)
+theorem hookLength_eq (l : List ℕ) (hl : l.Sorted (· ≥ ·)) (i j : ℕ)
     (hi : i < l.length) (hj : j < l.getD i 0) :
     Partition.hookLength l i j = (l.getD i 0 - j) + (colLen l j - i) - 1 := by
   have hget : l[i]? = some (l.getD i 0) := by
@@ -133,7 +146,7 @@ theorem colLen_antitone (l : List ℕ) {j₁ j₂ : ℕ} (h : j₁ ≤ j₂) :
 
 /-- The merged conjugate `conj l` is itself weakly decreasing: its rows are the column lengths
 `colLen l j`, which decrease in `j` (`colLen_antitone`). -/
-theorem conj_sorted (l : List ℕ) : (conj l).Pairwise (· ≥ ·) := by
+theorem conj_sorted (l : List ℕ) : (conj l).Sorted (· ≥ ·) := by
   show List.Pairwise (· ≥ ·) (conj l)
   rw [List.pairwise_iff_getElem]
   intro i j _ _ hij
@@ -172,7 +185,7 @@ theorem qDim_eq_prod (q : ℝ) (l : List ℕ) :
 `sz_conj`, and the `qBracket`-weighted hook product by `qHookProd_conj` (rewriting each genuine
 cell's `Partition.hookLength` to the merged `colLen`-hook via `hookLength_eq`, on both `conj l`
 — sorted by `conj_sorted` — and `l`).  So the q-dimension is too. -/
-theorem qDim_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
+theorem qDim_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     qDim q (Partition.conjugate l) = qDim q l := by
   have e1 : (∏ i ∈ Finset.range (conj l).length, ∏ j ∈ Finset.range ((conj l).getD i 0),
               qBracket q (Partition.hookLength (conj l) i j))
@@ -205,7 +218,7 @@ transpose-invariant — the direct corollary of `qDim_conj` (the q-dimension `d_
 invariant) and `sz_conj` (`|λ′| = |λ|`, so the `[n]_q!` normaliser is unchanged).  This is the
 keystone's chirality-blindness of the weight, now Lean-proved for the genuine q-weight at any real
 `q` (no fit, no `q₀`). -/
-theorem qPlancherelWeight_conj (q : ℝ) (l : List ℕ) (hl : l.Pairwise (· ≥ ·)) :
+theorem qPlancherelWeight_conj (q : ℝ) (l : List ℕ) (hl : l.Sorted (· ≥ ·)) :
     qPlancherelWeight q (Partition.conjugate l) = qPlancherelWeight q l := by
   unfold qPlancherelWeight
   rw [qDim_conj q l hl, conjugate_eq_conj l hl,

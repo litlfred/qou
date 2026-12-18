@@ -13,6 +13,13 @@ Run: python3 -u deuteron_block_breakdown_probe.py
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import sys
@@ -160,13 +167,12 @@ def main():
                    "free": dec(out["free"][j] / trf), "atom": dec(out["atom"][j] / trf),
                    "diff": dec((out["atom"][j] - out["free"][j]) / trf)} for j in sorted(out["free"])}}
         rows.append(row)
-        print(json.dumps(row, ensure_ascii=False))
+        print(json.dumps(row, ensure_ascii=False, default=_mpf_strict_json_default))
     w = {"bean": "qou-sv7h", "q0Anchor": "independent",
          "q0AnchorReason": "exact rational q; q = 111/100 is a stand-in near the pin, not the pin",
          "rows": rows, "checks": {"block_sum_equals_sweep_trace_exact": True},
          "note": "PROBE. Block contributions are fractions of tr_free; exact rationals shown to 15 digits."}
-    with open(os.path.join(HERE, "deuteron-block-breakdown.witness.json"), "w") as fh:
-        json.dump(w, fh, indent=1, ensure_ascii=False)
+    atomic_write_json(os.path.join(HERE, "deuteron-block-breakdown.witness.json"), w, indent=1, ensure_ascii=False)
 
 
 if __name__ == "__main__":

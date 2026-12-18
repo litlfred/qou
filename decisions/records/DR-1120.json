@@ -1,0 +1,120 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1120",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N5: The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of N26, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the…",
+  "decides": "Can named choice N5 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N5: The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of N26, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the electron $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ (lepton word ledger; absorbs former N6, N7). Proved without retiring the choice (lepton genus cutoff and boson bar-Plancherel order): the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of N1 (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on Bring's genus-$4$ surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state $g = 1$, which shifts fermion genera by $-1$ relative to the $g_{\\mathrm{Seifert}} > 0$ bosonic triple $\\{1,2,3\\}$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the single-stabilised word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, while $T(2,8)$ is occupied in the bosonic sector by the scalar Higgs) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three $S_3$ coset orbit of $V = \\sigma_0\\sigma_1^{-1}$), alongside the genus-$0$ single-component neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit: across $1 < q \\le \\tfrac65$, the Borromean Galois weight-sector trace difference $\\Delta_{\\mathrm{np}} = (q - q^{-1})t(q, q^{-1}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$) couples the N5 and N26 orientation bits (Borromean pure-braid uniqueness and orientation), and would tie that joint bit to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the multi-nucleon mass-direction map from the neutron–proton trace difference to the mass difference is derived; that mass-direction reading is open and part of the choice, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former N8): the neutrino is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the antineutrino is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by N26; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
+  "topics": [
+    "named-choices",
+    "lepton-words"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L8",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L8"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
+    },
+    {
+      "kind": "issue",
+      "ref": "#15375",
+      "url": "https://github.com/litlfred/qou/issues/15375"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 21"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "clean",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Enact",
+      "note": "Updated in-place under DR-1153 (issue #15349)."
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "clean",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Triage",
+      "note": "Cross-linked thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order and thm:borromean-pure-braid-uniqueness-and-neutron-orientation (issue #15375; active count 16 preserved)."
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 3,
+    "groupCell": "Lepton words",
+    "group": "Lepton words",
+    "idCell": ":defterm[N5]{#named-choice-n5}",
+    "statementCell": "The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of :refterm[N26]{#named-choice-n26}, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the [electron](#def:electron-knot) $g = 1$ has the word $\\sigma_0\\sigma_1\\sigma_0$ ([lepton word ledger](#rem:lepton-word-gauge-ledger); absorbs former :refterm[N6]{#named-choice-n6}, :refterm[N7]{#named-choice-n7}). Proved without retiring the choice ([lepton genus cutoff and boson bar-Plancherel order](#thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order)): the electron word is conjugate to the positive stabilisation $\\sigma_0^2\\sigma_1$ of $\\sigma_0^2$, both generation connectors shift and conjugate to the photon vertex $V = \\sigma_0\\sigma_1^{-1}$ of :refterm[N1]{#named-choice-n1} (whose permutation image in $S_3$ has order three), and the generation cutoff $g \\in \\{1, 2, 3\\}$ is derived: on Bring's genus-$4$ surface $\\Sigma_4$, strict sub-saturation $0 \\le g_{\\mathrm{Seifert}}(T(2, 2g)) = g - 1 < g(\\Sigma_4) = 4$ restricts all two-component pure matter rungs (including the genus-$0$ non-split Hopf ground state $g = 1$, which shifts fermion genera by $-1$ relative to the $g_{\\mathrm{Seifert}} > 0$ bosonic triple $\\{1,2,3\\}$) to $g \\in \\{1, 2, 3, 4\\}$, and on three strands the single-stabilised word $\\beta_g^{\\pm} = \\sigma_0^{2g}\\sigma_1^{\\pm 1} \\in B_3$ has crossing length $L(g) = 2g + 1 \\in \\{3, 5, 7, 9\\}$, where Chebyshev–Adams cabling indecomposability ($V_9 = V_3 \\circ V_3$ is composite at $g = 4$, while $T(2,8)$ is occupied in the bosonic sector by the scalar Higgs) uniquely selects $g \\in \\{1, 2, 3\\}$ ($L \\in \\{3, 5, 7\\}$, matching the order-three $S_3$ coset orbit of $V = \\sigma_0\\sigma_1^{-1}$), alongside the genus-$0$ single-component neutrino $\\sigma_0^{\\pm 1}$ ($g = 0$). What remains chosen is the particle-dictionary assignment of those words to the leptons and the positive-versus-mirror orientation bit. The orientation of the ladder, positive rather than mirror words with $q > 1$, is the $q$-versus-$q^{-1}$ sign bit: across $1 < q \\le \\tfrac65$, the Borromean Galois weight-sector trace difference $\\Delta_{\\mathrm{np}} = (q - q^{-1})t(q, q^{-1}) > 0$ ($-P(q) = q^6 t(q, q^{-1}) > 0$) couples the :refterm[N5]{#named-choice-n5} and :refterm[N26]{#named-choice-n26} orientation bits ([Borromean pure-braid uniqueness and orientation](#thm:borromean-pure-braid-uniqueness-and-neutron-orientation)), and would tie that joint bit to a binary observation, the $\\beta$ decay of the free neutron (the channel $n \\to p\\, e\\, \\bar\\nu$ together with the sign $m_n > m_p + m_e$), once the multi-nucleon mass-direction map from the neutron–proton trace difference to the mass difference is derived; that mass-direction reading is open and part of the choice, and the tie also assumes that the nucleon masses depend on the trace alone. The neutrino rung (former :refterm[N8]{#named-choice-n8}): the [neutrino](#def:neutrino-knot) is the unknot with framing $+1$, the closure of $\\sigma_0 \\in B_2$, and the [antineutrino](#def:antineutrino-knot) is $\\sigma_0^{-1}$ with framing $-1$; the framing, not the knot type, tells them apart. Among two-strand words of length at most two these are the only single-component closures with non-zero self-writhe, and they are mirror images. It is not a pure braid, so it is not given by :refterm[N26]{#named-choice-n26}; what is chosen is that the neutrino is such a closure. Which mirror closure is the neutrino would be tied to a binary observation if framing $+1$ is read as negative helicity, a sign dictionary, still pending, that depends on the orientation bit above: the neutrino has negative helicity (Goldhaber, Grodzins and Sunyar, 1958).",
+    "restsOnCell": ":refterm[N1]{#named-choice-n1}, :refterm[N26]{#named-choice-n26}",
+    "ids": [
+      "N5"
+    ],
+    "counted": true,
+    "epic": "qou-nt04",
+    "blockedBy": [
+      "qou-nq26"
+    ]
+  },
+  "context": "Rests on or refers to N1, N26, N6, N7, N8.",
+  "workItem": "qou-nq05",
+  "summary": "N5: The lepton ladder: the charged lepton of generation $g$ is the positive $T(2,2g)$ class of the pure-braid ladder of N26, so its linking number is $g$, for $g \\in \\{1, 2, 3\\}$; the…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L8",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq05"
+      }
+    ]
+  }
+}

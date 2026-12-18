@@ -118,10 +118,9 @@ def ofJs (js : Multiset (E × E × ℤ)) : Code E := ⟨0, js⟩
 def Occurs (D : Code E) (e : E) : Prop :=
   (∃ x ∈ D.xs, x.Mentions e) ∨ (∃ j ∈ D.js, j.1 = e ∨ j.2.1 = e)
 
-open Classical in
 /-- Each edge has exactly one head and one tail: it leaves exactly one crossing or join and enters
 exactly one. This is what makes a code describe a closed oriented 1-manifold. -/
-def WellFormed (D : Code E) : Prop :=
+def WellFormed [DecidableEq E] (D : Code E) : Prop :=
   ∀ e : E, Occurs D e →
     (D.xs.countP (fun x => x.uout = e ∨ x.oout = e) + D.js.countP (fun j => j.1 = e) = 1) ∧
     (D.xs.countP (fun x => x.uin = e ∨ x.oin = e) + D.js.countP (fun j => j.2.1 = e) = 1)

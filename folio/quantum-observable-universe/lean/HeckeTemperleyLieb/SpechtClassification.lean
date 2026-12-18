@@ -473,7 +473,6 @@ theorem dom_of_kapCross {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nOf �
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (ht : θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0) :
     partitionDom μ ν := by
-  classical
   set y : Specht.SpechtSubmodule (k := k) μ :=
     ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ with hy
   have heyne : θ y ≠ 0 := ht
@@ -549,7 +548,6 @@ theorem dom_of_nonzero_hom {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
         = Specht.Mtab.rep ν (SpechtCrossKappa.transportPerm h σ) (θ x))
     (hne : θ ≠ 0) :
     partitionDom μ ν := by
-  classical
   -- some polytabloid survives `θ`: they span `S^μ`
   obtain ⟨t, ht⟩ : ∃ t : Specht.Tableau μ,
       θ ⟨Specht.polytabloid (k := k) t, Specht.polytabloid_mem_specht t⟩ ≠ 0 := by
@@ -583,7 +581,6 @@ theorem dom_of_intertwiner {μ ν : YoungDiagram} (h : Specht.nOf μ = Specht.nO
     (he : ∀ (σ : Perm (Fin (Specht.nOf μ))) (x : Specht.SpechtSubmodule (k := k) μ),
       e (spechtRep (k := k) μ σ x) = spechtRepOn (k := k) h σ (e x)) :
     partitionDom μ ν := by
-  classical
   refine dom_of_nonzero_hom h ((Specht.SpechtSubmodule (k := k) ν).subtype ∘ₗ (e : _ →ₗ[k] _))
     (fun σ x => ?_) ?_
   · show ((e (spechtRep (k := k) μ σ x) : Specht.SpechtSubmodule (k := k) ν) :
@@ -796,7 +793,6 @@ theorem specht_exhausts_irreducibles {n : ℕ} {W : Type} [AddCommGroup W] [Modu
     ∃ (μ : YoungDiagram) (h : Specht.nOf μ = n),
       IsRepIso (k := k) ρ
         ((spechtRep (k := k) μ).comp (transportPermHom h.symm)) := by
-  classical
   by_contra hcon
   push_neg at hcon
   haveI := hsimple

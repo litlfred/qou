@@ -6,6 +6,6 @@ export default proposition({
     ref: "qou:QOU.MassTheory.Backing.ProlongedPeriodsFixedDepth.prolonged_periods_fixed_depth",
   },
   title: "A fixed-depth recurrence for the prolonged periods exists (Cayley–Hamilton)",
-  uses: ["prop:mi-sw-abelianisation"],
+  uses: ["conj:mi-sw-abelianisation"],
   proofs: ["prf:prolonged-periods-fixed-depth"],
 });

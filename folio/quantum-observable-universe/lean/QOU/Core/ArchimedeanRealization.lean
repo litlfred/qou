@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Polynomial.Eval.Defs
 import Mathlib.Data.Real.Basic
 import Mathlib.Tactic.NormNum
+import QOU.BraidsAndKnots.QSubstrate
 
 /-!
 # QOU.Mathlib.ArchimedeanRealization — scalar evaluation `q ↦ q₀`
@@ -57,18 +58,18 @@ namespace QOU.Mathlib.ArchimedeanRealization
 -- Ref: full-twist-delta-n2-verification.witness.json::q_0 (the literal source — proton-anchor re-pin, 2026-05-28)
 -- Ref: q-pinning-50-digit.witness.json (companion witness with the same q_0; canonical record of the pin)
 -- Ref: [leitner2026] def:m-mu-over-m-e-calibration
-noncomputable def q_zero : ℝ :=
-  1.10997858275138080759166909561076887987449912187357763605672
+-- One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it.
+noncomputable def q_zero : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0
 
 /-- `q_zero > 1`: the substrate is in the analytic-continuation
     regime where every `[k]_q` is positive and non-vanishing. -/
 theorem q_zero_gt_one : q_zero > 1 := by
-  unfold q_zero
+  unfold q_zero QOU.HeckeAlgebra.QSubstrate.q_0
   norm_num
 
 /-- `q_zero > 0`: positivity of the substrate parameter. -/
 theorem q_zero_pos : q_zero > 0 := by
-  unfold q_zero
+  unfold q_zero QOU.HeckeAlgebra.QSubstrate.q_0
   norm_num
 
 /-- `q_zero ≠ 0`: substrate parameter is non-zero. -/
@@ -186,6 +187,6 @@ theorem not_evaluationPoint_of_ne {q0 : ℝ} (h : q0 ≠ q_zero) :
 /-- **A concrete non-model (PROVED).**  `2` is not the QOU evaluation
     point, so the class is not satisfied by every real. -/
 theorem not_evaluationPoint_two : ¬ ArchimedeanEvaluationPoint 2 :=
-  not_evaluationPoint_of_ne (by unfold q_zero; norm_num)
+  not_evaluationPoint_of_ne (by unfold q_zero QOU.HeckeAlgebra.QSubstrate.q_0; norm_num)
 
 end QOU.Mathlib.ArchimedeanRealization

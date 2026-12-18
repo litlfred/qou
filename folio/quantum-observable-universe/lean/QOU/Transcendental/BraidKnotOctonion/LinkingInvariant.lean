@@ -4,6 +4,7 @@ Released under Apache 2.0 license.
 -/
 import QOU.Transcendental.BraidKnotOctonion.LinkingWellDefinedReal
 import BraidKnotOctonion.Topology.PL.HopfLink
+import QOU.Core.CutLimit
 
 set_option autoImplicit false
 
@@ -371,5 +372,20 @@ theorem hopfLink_not_deltaEquiv_unlink₂ : ¬ DeltaEquiv hopfLink unlink₂ := 
   have := lkL_deltaEquiv h
   rw [lkL_hopfLink, lkL_unlink₂] at this
   exact absurd this (by norm_num)
+
+/-- Finite-resolution located-cut certificate routing `lk`, `lkConeV`, `Near`, and `Polygon.withV`:
+for disjoint polygons `P, Q`, there exists a vertex-perturbation resolution `ε > 0` such that
+every general-position perturbation `c` within `Near P Q ε c` has its integer cone count
+`lkConeV P Q c = lkCone (c none) (P.withV fun i => c (some (.inl i))) (Q.withV fun j => c (some (.inr j)))`
+converging as a constant rational sequence cut (`QOU.Core.CutLimit.ConvergesTo`) to `(lk P Q : ℚ)`. -/
+def lk_withinResolution_convergesTo (h : Disjoint P.carrier Q.carrier) :
+    PLift (∃ ε > 0, ∀ c, GeneralPosition c → Near P Q ε c →
+      lkConeV P Q c = lkCone (c none) (P.withV fun i => c (some (.inl i)))
+        (Q.withV fun j => c (some (.inr j))) ∧
+      QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => (lkConeV P Q c : ℚ)) (lk P Q : ℚ)) :=
+  ⟨let ⟨ε, hε, hs⟩ := lk_spec P Q h
+   ⟨ε, hε, fun c hc hnear =>
+     ⟨rfl, QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+       rw [hs c hc hnear, sub_self, abs_zero, zero_div]⟩⟩⟩
 
 end QOU.MathlibExt.PL

@@ -290,7 +290,6 @@ theorem isRowStandard_swapLabels_of_noBetween {t : Tableau μ} (ht : IsRowStanda
 theorem eq_of_isRowStandard_of_rowPattern_eq {s t : Tableau μ}
     (hs : IsRowStandard s) (ht : IsRowStandard t) (hpat : rowPattern s = rowPattern t) :
     s = t := by
-  classical
   have hcol_card : ∀ (u : Tableau μ), IsRowStandard u → ∀ l : Fin (nOf μ),
       colPattern u l =
         (Finset.univ.filter fun l' : Fin (nOf μ) =>
@@ -430,7 +429,6 @@ theorem invCount_swap_mul_add_one {m : ℕ} (w : Perm (Fin m)) {x₁ x₂ : Fin 
     (hx : x₁ < x₂) (hw : w x₂ < w x₁)
     (hnobet : ∀ z : Fin m, x₁ < z → z < x₂ → ¬ (w x₂ < w z ∧ w z < w x₁)) :
     invCount (Equiv.swap (w x₂) (w x₁) * w) + 1 = invCount w := by
-  classical
   set a := w x₂
   set b := w x₁
   set w' := Equiv.swap a b * w
@@ -888,7 +886,15 @@ theorem exists_initial_activePair {s t : Tableau μ}
     by_contra hall
     push_neg at hall
     exact hnot_rev fun i m => by simpa [tabloidRowPattern_mk] using hall i m
-  classical
+  letI : DecidablePred (fun i : ℕ => ∃ m : ℕ,
+      domCount (rowPattern t) i m < domCount (rowPattern s) i m) := fun i =>
+    decidable_of_iff (∃ m ∈ Finset.range (nOf μ),
+      domCount (rowPattern t) i m < domCount (rowPattern s) i m)
+      ⟨fun ⟨m, _, hm⟩ => ⟨m, hm⟩, fun ⟨m, hm⟩ => ⟨m, Finset.mem_range.mpr (by
+        by_contra hge
+        rw [domCount_sat_m _ i m (not_lt.mp hge), domCount_sat_m _ i m (not_lt.mp hge),
+          domCount_rowPattern_nOf, domCount_rowPattern_nOf] at hm
+        exact lt_irrefl _ hm), hm⟩⟩
   let r : ℕ := Nat.find hex_i
   have hr_min : ∀ i < r, ∀ m : ℕ,
       domCount (rowPattern t) i m = domCount (rowPattern s) i m := by

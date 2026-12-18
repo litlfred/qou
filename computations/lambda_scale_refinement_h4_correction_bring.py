@@ -244,7 +244,7 @@ def main() -> int:
         "instanton. Coefficient ≈ 1 (no internal q-deformation) most "
         "consistent with partition-algebra origin per audit hint."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 80)
     w.add_data("lambda_bring_color_tube_base", mp.nstr(lambda_bring, 25))
     w.add_data("lambda_target_for_m_p_codata", mp.nstr(lambda_target_for_m_p, 25))

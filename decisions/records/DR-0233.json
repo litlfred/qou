@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0233",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Only the inputs and outputs of a normal-form calculation need be confined; the interior may be unconfined (tunnelling)",
+  "decides": "Only the inputs and outputs of a normal-form calculation need be confined; the interior may be unconfined (tunnelling)",
+  "statement": "Only the inputs and outputs of a normal-form calculation need be confined; the interior may be unconfined (tunnelling). Confined states are like local minima of an ILP or SDP, and a collision may or may not supply the energy gap between them.",
+  "topics": [
+    "lean",
+    "mass",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L438",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L438",
+      "quote": "Not every step of a normal form calculation needs to be confined, think of quantum tunneling and such. It's only the inputs and outputs should be in confined States … Like a local minimum of an ILP or sdp problem … during a particle collision, the momentum/energy of that collision allows larger jumps between confined States during the unconfined state in the reflow in the exceptional divisor … What we need to do is look all of the local minimum States/ solutions. There will be some energy Gap that may or may not be accommodated by the collision"
+    }
+  ],
+  "decidedAt": "2026-11-28",
+  "raisedAt": "2026-11-28",
+  "history": [
+    {
+      "at": "2026-11-28",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 438"
+    }
+  ],
+  "summary": "Only the inputs and outputs of a normal-form calculation need be confined; the interior may be unconfined (tunnelling)",
+  "createdAt": "2026-11-28",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L438",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

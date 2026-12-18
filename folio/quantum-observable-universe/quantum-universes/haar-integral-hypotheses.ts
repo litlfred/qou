@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:haar-integral-hypotheses",
-  title: "When a Haar integral exists",
+  title: "Existence of a Haar integral",
   tags: ["haar-integral", "cosemisimple", "root-of-unity", "pre-transcription"],
   interprets: "def:quantum-universe",
   uses: ["def:quantum-universe", "def:frobenius-hopf-aether"],

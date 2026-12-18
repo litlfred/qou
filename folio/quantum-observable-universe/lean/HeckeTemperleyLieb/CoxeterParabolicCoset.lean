@@ -117,13 +117,19 @@ def IsMinRep (u : W) : Prop :=
 well-ordering of the lengths). -/
 theorem exists_minRep (w : W) :
     ∃ u, SameCosetJ cs J w u ∧ IsMinRep cs J u := by
-  classical
-  have hne : ∃ n, ∃ x, SameCosetJ cs J w x ∧ ℓ x = n :=
-    ⟨ℓ w, w, sameCosetJ_refl cs J w, rfl⟩
-  obtain ⟨x, hx, hxlen⟩ := Nat.find_spec hne
-  refine ⟨x, hx, fun y hy => ?_⟩
-  rw [hxlen]
-  exact Nat.find_min' hne ⟨y, sameCosetJ_trans cs J hx hy, rfl⟩
+  suffices H : ∀ n : ℕ, ∀ x : W, ℓ x = n → SameCosetJ cs J w x →
+      ∃ u, SameCosetJ cs J w u ∧ IsMinRep cs J u from
+    H (ℓ w) w rfl (sameCosetJ_refl cs J w)
+  intro n
+  induction n using Nat.strong_induction_on with
+  | _ n ih =>
+  intro x hlen hwx
+  by_cases hmin : IsMinRep cs J x
+  · exact ⟨x, hwx, hmin⟩
+  · unfold IsMinRep at hmin
+    push_neg at hmin
+    obtain ⟨y, hxy, hyx⟩ := hmin
+    exact ih (ℓ y) (hlen ▸ hyx) y rfl (sameCosetJ_trans cs J hwx hxy)
 
 /-- A minimal representative has no right descent in `J` (unconditional —
 the length toggle plus coset closure). -/

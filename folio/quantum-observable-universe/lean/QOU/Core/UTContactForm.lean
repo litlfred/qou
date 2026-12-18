@@ -1,6 +1,7 @@
 import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Algebra.GroupWithZero.Units.Basic
 import Mathlib.Tactic.LinearCombination
+import BraidKnotOctonion.BringConeLinkEulerNumber
 
 /-!
 # QOU.Core.UTContactForm — the Liouville contact form on the unit tangent bundle, algebraically
@@ -24,6 +25,11 @@ The source file specialises them at `c = cos θ`, `s = sin θ`; its one archimed
 that `(cos θ, sin θ)` lies on the unit circle.
 Only `contact_volume_ne_zero` uses that `y` is a unit (and `K` nontrivial); the identities
 hold for every `y` once `1/y` is read as `Ring.inverse y` with `y · Ring.inverse y = 1`.
+
+The second namespace, `QOU.Brings.UTContactChirality`, holds the ring-level lemmas of the same
+source file (same names): `iota_lift_det`, `euler_chiral`, `bring_link_chiral` (integers),
+`fibre_contact_volume_coeff`, `eta_volume_neg_invariant` (any commutative ring, `1/y` as
+`Ring.inverse y`) and `fibre_positively_transverse` (any strictly ordered semiring).
 
 No `sorry`, no axiom, no empirical input.
 -/
@@ -59,3 +65,38 @@ theorem unit_speed_alpha {y c s : K} (κ : K) (hcs : s ^ 2 + c ^ 2 = 1) (hy : Is
   linear_combination (y * Ring.inverse y) * hcs + hi
 
 end QOU.Core.UTContactForm
+
+namespace QOU.Brings.UTContactChirality
+
+/-- The lift `(x, y, θ) ↦ (−x, y, π − θ)` has Jacobian `diag(−1, 1, −1)`, determinant `+1`. -/
+theorem iota_lift_det : ((-1 : ℤ) * 1 * (-1)) = 1 := by norm_num
+
+/-- **Orientation reversal negates the Euler number; a nonzero Euler number forbids a
+fibre-preserving orientation reversal.** -/
+theorem euler_chiral (e : ℤ) (he : e ≠ 0) : e ≠ -e := by
+  intro h; omega
+
+/-- **`UT(Σ₄)` is chiral**: Euler number `−6`, so `e ≠ −e`. -/
+theorem bring_link_chiral :
+    linkEulerNumber (canonicalDegree 4) ≠ -linkEulerNumber (canonicalDegree 4) := by
+  rw [bring_link_euler]; norm_num
+
+/-- **`η ∧ dη = +1/y²`.** With `η = (1/y, 0, 1)`, `dη_{xy} = ∂ₓη_y − ∂_yη_x = 1/y²` and
+`dη_{xθ} = dη_{yθ} = 0`, the coefficient `η_x dη_{yθ} − η_y dη_{xθ} + η_θ dη_{xy}` is `1/y²`.
+Over any commutative ring, `1/y` read as `Ring.inverse y`. -/
+theorem fibre_contact_volume_coeff {K : Type*} [CommRing K] (y : K) :
+    Ring.inverse y * 0 - 0 * 0 + 1 * (0 - (-Ring.inverse (y ^ 2))) = Ring.inverse (y ^ 2) := by
+  ring
+
+/-- **The orientation does not depend on the fibre direction**: `(−η) ∧ d(−η) = η ∧ dη`
+(each factor changes sign). -/
+theorem eta_volume_neg_invariant {K : Type*} [CommRing K] (c : K) : (-1 : K) * (-1) * c = c := by
+  ring
+
+/-- **Fibre strands are positively transverse**: `η(∂_θ) = 1 > 0` (at `y = 1`, where
+`η_x = 1/1 = Ring.inverse 1`). -/
+theorem fibre_positively_transverse {K : Type*} [CommSemiring K] [PartialOrder K]
+    [IsStrictOrderedRing K] : (0 : K) < Ring.inverse 1 * 0 + 0 * 0 + 1 * 1 := by
+  simp
+
+end QOU.Brings.UTContactChirality

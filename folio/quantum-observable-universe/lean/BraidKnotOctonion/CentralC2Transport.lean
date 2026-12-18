@@ -43,7 +43,6 @@ theorem mapDomain_centralC2 {a b : ℕ} (h : a = b) :
     MonoidAlgebra.mapDomainAlgHom R R (SpechtClassification.transportPermHom h)
         (RegularRepTrace.centralC2 (R := R) a)
       = RegularRepTrace.centralC2 (R := R) b := by
-  classical
   rw [RegularRepTrace.centralC2, RegularRepTrace.centralC2, map_sum]
   refine Finset.sum_equiv (finCongr h) (fun i => by simp) (fun kk _ => ?_)
   rw [map_pow, map_sum]

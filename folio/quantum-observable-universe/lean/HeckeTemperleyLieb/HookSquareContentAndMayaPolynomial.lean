@@ -221,7 +221,6 @@ theorem card_cells_four_quadrant_of_isAddableCell (ν : YoungDiagram) (s : ℕ �
       s.1 * s.2 +
         (∑ j ∈ Finset.range s.2, (ν.colLen j - s.1)) +
         (∑ i ∈ Finset.range s.1, (ν.rowLen i - s.2)) := by
-  classical
   set r := s.1
   set c := s.2
   have hc_eq : c = ν.rowLen r := rowLen_of_isAddableCell hs
@@ -322,7 +321,6 @@ theorem sum_hookSq_addCell (ν : YoungDiagram) (s : ℕ × ℕ) (hs : IsAddableC
     (∑ x ∈ (addCell ν s hs).cells, (hookLength (addCell ν s hs) x : ℤ) ^ 2) =
       (∑ x ∈ ν.cells, (hookLength ν x : ℤ) ^ 2) +
         ((s.2 : ℤ) - (s.1 : ℤ)) ^ 2 + (2 * (ν.cells.card : ℤ) + 1) := by
-  classical
   have hs_not : s ∉ ν.cells := fun h => hs.1 ((YoungDiagram.mem_cells s).mp h)
   have hcells : (addCell ν s hs).cells = insert s ν.cells := rfl
   rw [hcells, Finset.sum_insert hs_not, hookLength_addCell_self ν s hs]
@@ -748,7 +746,6 @@ theorem hookMultiplicity_eq_sum_mayaOcc (ν : YoungDiagram) (M L : ℕ)
     (hM : ν.colLen 0 ≤ M) (hL : ν.rowLen 0 + M ≤ L) (v : ℕ) (hv : 1 ≤ v) :
     hookMultiplicity ν v =
       ∑ a ∈ Finset.range L, (1 - mayaOcc ν M a) * mayaOcc ν M (a + v) := by
-  classical
   rw [hookMultiplicity_eq_maya_particle_hole ν M hM v hv]
   have hterm :
       ∀ a : ℕ,
@@ -933,16 +930,17 @@ theorem covW_smul_left {R Λ : Type*} [CommRing R] (S : Finset Λ) (w F G : Λ �
 theorem covW_sum_left {R Λ ι : Type*} [CommRing R] (S : Finset Λ) (T : Finset ι)
     (w : Λ → R) (f : ι → Λ → R) (G : Λ → R) :
     covW S w (fun l => ∑ i ∈ T, f i l) G = ∑ i ∈ T, covW S w (f i) G := by
-  classical
-  induction T using Finset.induction_on with
+  change covW S w (fun l => (T.val.map fun i => f i l).sum) G =
+    (T.val.map fun i => covW S w (f i) G).sum
+  induction T.val using Multiset.induction_on with
   | empty =>
     simpa using covW_const_left S w (fun _ => (0 : R)) G 0 (fun _ _ => rfl)
-  | @insert a T ha ih =>
+  | cons a m ih =>
     have hsum :
-        covW S w (fun l => ∑ i ∈ insert a T, f i l) G =
-          covW S w (fun l => f a l + ∑ i ∈ T, f i l) G := by
-      simp only [Finset.sum_insert ha]
-    rw [hsum, covW_add_left, ih, Finset.sum_insert ha]
+        covW S w (fun l => ((a ::ₘ m).map fun i => f i l).sum) G =
+          covW S w (fun l => f a l + (m.map fun i => f i l).sum) G := by
+      simp only [Multiset.map_cons, Multiset.sum_cons]
+    rw [hsum, covW_add_left, ih, Multiset.map_cons, Multiset.sum_cons]
 
 /-- **Lagrange / Cauchy–Schwarz Double-Sum Identity for Variance over `[CommRing R]`:**
 `2 * covW S w F F = ∑_{a ∈ S} ∑_{b ∈ S} w_a w_b (F_a - F_b)²`. -/

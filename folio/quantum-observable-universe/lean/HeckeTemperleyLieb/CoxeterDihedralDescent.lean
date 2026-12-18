@@ -134,7 +134,6 @@ theorem alternatingWord_reduced_of_both_descents
       π (alternatingWord i j (M i j)) = v ∧
       cs.IsReduced (alternatingWord j i (M i j)) ∧
       π (alternatingWord j i (M i j)) = v := by
-  classical
   set J : Set B := ({i, j} : Set B) with hJ
   have hiJ : i ∈ J := by simp [hJ]
   have hjJ : j ∈ J := by simp [hJ]
@@ -214,7 +213,6 @@ theorem exists_reduced_alternating_tail
         π (l₁ ++ alternatingWord i j (M i j)) = w ∧
         cs.IsReduced (l₁ ++ alternatingWord j i (M i j)) ∧
         π (l₁ ++ alternatingWord j i (M i j)) = w := by
-  classical
   set J : Set B := ({i, j} : Set B) with hJ
   have hiJ : i ∈ J := by simp [hJ]
   have hjJ : j ∈ J := by simp [hJ]

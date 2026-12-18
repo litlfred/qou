@@ -22,8 +22,18 @@ msgstr "膜的流体动力学"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "$q$-deformed hydrodynamics"
-msgstr "$q$-形变流体动力学"
+msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
+msgstr "$q$-形变流体力学与单纯形量子压强"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+msgstr "Madelung 声学几何与测地涡旋相位流"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
+msgstr "$q$-Navier–Stokes 系统与双涡旋散射通道"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
@@ -42,15 +52,46 @@ msgstr "$q > 1$ 时的整体正则性"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction: statement and observability"
-msgstr "NS 障碍：陈述与可观测性"
+msgid "Levi vorticity twist and NS-regular observability"
+msgstr "Levi 涡度扭转与 NS-正则的可观测性"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction tower, specialisations, and observable MTC"
-msgstr "NS 障碍塔、特化与可观测 MTC"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
+msgstr "$\\mathbb{G}_m$ 微分丛、曲面 Euler 阻碍与局部上同调提升"
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "Approaches and open problems"
-msgstr "研究途径与未决问题"
+msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+msgstr "阻碍塔、Kummer 特化与 Reeb–Beltrami 流"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
+msgstr "可观测模张量范畴与单位根处的非对称辫结构"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+msgstr "单位层、壳尾坍缩、Leray 剖面与临界指数普适性"
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
+msgstr "反平行涡丝碰撞、Biot–Savart 应变饱和与接触余度量各向同性"
+
+#~ msgctxt "title"
+#~ msgid "$q$-deformed hydrodynamics"
+#~ msgstr "$q$-形变流体动力学"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction: statement and observability"
+#~ msgstr "NS 障碍：陈述与可观测性"
+
+#~ msgctxt "title"
+#~ msgid "NS obstruction tower, specialisations, and observable MTC"
+#~ msgstr "NS 障碍塔、特化与可观测 MTC"
+
+#~ msgctxt "title"
+#~ msgid "Approaches and open problems"
+#~ msgstr "研究途径与未决问题"

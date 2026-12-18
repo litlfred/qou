@@ -51,7 +51,7 @@ export default conjecture({
     engine: "sympy",
     script: "computations/substrate/hecke_core.py",
     witness:
-      "computations/hecke-core-symbolic-migration.witness.json",
+      "computations/substrate/hecke-core-symbolic-migration.witness.json",
     status: "verified",
   },
   tags: [

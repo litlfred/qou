@@ -46,8 +46,6 @@ export default chapter({
         "pivotal-structures-torsor-proof",
         "closed-diagram-observer-independence",
         "closed-diagram-observer-independence-proof",
-        "closed-diagram-frame-coinvariant",
-        "closed-diagram-frame-coinvariant-proof",
         "braid-closure",
         "markov-moves-trace-identities",
         "markov-moves-trace-identities-proof",
@@ -57,8 +55,8 @@ export default chapter({
         "self-dual-loop-sign-proof",
         "full-twist-twists",
         "full-twist-twists-proof",
+        "ribbon-twist-jets-from-braiding",
         "coend-ribbon-functional",
-        "frame-vs-framing",
       ],
     }),
 
@@ -69,6 +67,10 @@ export default chapter({
         "quantum-universe-intro",
         "frobenius-hopf-substrate",
         "quantum-universe",
+        "qu-axioms-as-diagrams",
+        "closed-diagram-frame-coinvariant",
+        "closed-diagram-frame-coinvariant-proof",
+        "frame-vs-framing",
         "trace-prefix-causal-site",
         "trace-prefix-causal-site-proof",
         "trace-monoid-braid-words",
@@ -88,6 +90,7 @@ export default chapter({
         "quantum-universe-frobenius-pairing-unique-intro",
         "frobenius-pairing-unique",
         "frobenius-pairing-unique-proof",
+        "frobenius-pairing-unique-hypotheses",
         "frobenius-pairing-su2",
         "quantum-universe-su2",
         "quantum-universe-su2-table1-data",
@@ -127,6 +130,7 @@ export default chapter({
         "categorical-connection",
         "categorical-connection-exists",
         "categorical-connection-exists-proof",
+        "categorical-connection-exists-braided",
         "categorical-connection-unique",
         "categorical-connection-unique-proof",
         "categorical-jet",
@@ -141,7 +145,7 @@ export default chapter({
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: the structures of a quantum universe on $\\mathrm{SU}(2)$",
       label: "sec:qu-zadachi",
       blocks: [
         "higher-forms-su2",
@@ -156,7 +160,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: the axioms and Tannaka--Krein duality",
       label: "sec:qu-complements",
       blocks: [
         "monoidal-justification",

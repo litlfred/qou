@@ -552,15 +552,14 @@ end RingLevelLinchpin
 
 section CartanInnerDerivationAndTwoTerm
 
-/-- Inner derivation `δ_D(X) = [D, X] = D * X - X * D` on `n × n` matrices over a `CommRing`. -/
-def innerDeriv {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
-    (D X : Matrix n n R) : Matrix n n R :=
+/-- Inner derivation `δ_D(X) = [D, X] = D * X - X * D` in any ring: `n × n` matrices over a
+`CommRing`, `Module.End R M`, or an abstract ring (Matrix-to-End strangler, case 1). -/
+def innerDeriv {A : Type*} [Ring A] (D X : A) : A :=
   D * X - X * D
 
-/-- **Leibniz Derivation Law** for `innerDeriv D = [D, ·]`:
+/-- **Leibniz Derivation Law** for `innerDeriv D = [D, ·]`, in any ring:
 `[D, X Y] = [D, X] Y + X [D, Y]`. -/
-theorem innerDeriv_leibniz {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
-    (D X Y : Matrix n n R) :
+theorem innerDeriv_leibniz {A : Type*} [Ring A] (D X Y : A) :
     innerDeriv D (X * Y) = innerDeriv D X * Y + X * innerDeriv D Y := by
   unfold innerDeriv
   noncomm_ring
@@ -592,11 +591,11 @@ theorem innerDeriv_diagonal_apply {R : Type*} [CommRing R]
   simp [Matrix.sub_apply, Matrix.diagonal_mul, Matrix.mul_diagonal]
   ring
 
-/-- Scalar zero-point shift invariance of the inner derivation: `[D + c • 1, X] = [D, X]`. -/
-theorem innerDeriv_shift_scalar {R : Type*} [CommRing R]
-    {n : Type*} [Fintype n] [DecidableEq n]
-    (D X : Matrix n n R) (c : R) :
-    innerDeriv (D + c • (1 : Matrix n n R)) X = innerDeriv D X := by
+/-- Scalar zero-point shift invariance of the inner derivation, in any `R`-algebra:
+`[D + c • 1, X] = [D, X]`. -/
+theorem innerDeriv_shift_scalar {R A : Type*} [CommRing R] [Ring A] [Algebra R A]
+    (D X : A) (c : R) :
+    innerDeriv (D + c • (1 : A)) X = innerDeriv D X := by
   unfold innerDeriv
   simp [add_mul, mul_add]
 
@@ -607,6 +606,56 @@ open QOU.QBeta.WeakVertexTwoTerm (nrm vvT P3 Econn kappa twoTerm)
 /-- Quadratic form `xᵀ M x = ∑_{i,j} x_i M_{i,j} x_j` on `Fin 3 → F`. -/
 def quadForm {F : Type*} [CommRing F] (M : Matrix (Fin 3) (Fin 3) F) (x : Fin 3 → F) : F :=
   ∑ i : Fin 3, ∑ j : Fin 3, x i * M i j * x j
+
+/-- **Gauge Charge-Scaling Covariance of `twoTerm`:**
+Under charge-unit rescaling `Qp ↦ s • Qp`, `Qm ↦ s • Qm` (`s` a unit), `twoTerm` is strictly
+scale-invariant under `c_em ↦ s⁻¹ * c_em`:
+`twoTerm q (s⁻¹ * c_em) (s • Qp) (s • Qm) = twoTerm q c_em Qp Qm`, with `s⁻¹ = Ring.inverse s`.
+The content is the linearity of the trace in the charge operator: `E(s d)^conn = s E(d)^conn` on
+`Module.End R M` (`QOU.Core.RankOneTrace.econn_smul`), read on `W_{±1}` as
+`QOU.QBeta.WeakVertexTwoTerm.tTwo_smul`. -/
+theorem twoTerm_gauge_scale_invariance {R : Type*} [CommRing R]
+    (q c_em s : R) (hs : IsUnit s) (Qp Qm : Fin 3 → R) :
+    twoTerm q (Ring.inverse s * c_em) (fun i => s * Qp i) (fun i => s * Qm i) =
+      twoTerm q c_em Qp Qm := by
+  have es := Ring.inverse_mul_cancel s hs
+  rw [twoTerm, twoTerm, QOU.QBeta.WeakVertexTwoTerm.tTwo_smul]
+  linear_combination (c_em * QOU.QBeta.WeakVertexTwoTerm.tTwo q Qp Qm) * es
+
+/-- **Coordinate form of `Tr([diag(Q), X]²)` (case 3).** For a symmetric `X`, `[diag(Q), X]` is
+antisymmetric, so `Tr([diag(Q), X]²) = −∑_{i,j} ([diag(Q), X]_{i,j})²`. -/
+theorem trace_innerDeriv_diagonal_sq {R : Type*} [CommRing R]
+    {n : Type*} [Fintype n] [DecidableEq n]
+    (Q : n → R) (X : Matrix n n R) (hX : ∀ i j, X j i = X i j) :
+    (innerDeriv (diagonal Q) X * innerDeriv (diagonal Q) X).trace =
+      -∑ i, ∑ j, (innerDeriv (diagonal Q) X i j) ^ 2 := by
+  have hA : ∀ i j, innerDeriv (diagonal Q) X j i = -innerDeriv (diagonal Q) X i j := by
+    intro i j
+    rw [innerDeriv_diagonal_apply, innerDeriv_diagonal_apply, hX]
+    ring
+  have hB : ∀ i j, innerDeriv (diagonal Q) X i j * innerDeriv (diagonal Q) X j i =
+      -(innerDeriv (diagonal Q) X i j ^ 2) := fun i j => by rw [hA i j]; ring
+  simp only [Matrix.trace, Matrix.diag, Matrix.mul_apply, hB, Finset.sum_neg_distrib]
+
+/-- **Cartan Inner-Derivation Hilbert–Schmidt Variance Identity on `P₃`:**
+`-2⁻¹ Tr([diag(Q), P₃]²) = 2⁻¹ ∑_{i,j} ([diag(Q), P₃]_{i,j})² = Tr(diag(Q²) P₃) - (Tr(diag(Q) P₃))²`,
+with `2⁻¹ = Ring.inverse 2`. The second equality is the basis-free variance identity
+`-2⁻¹ tr([d, p]²) = tr(d² p) − tr(d p)²` for a rank-one idempotent `p` on `Module.End R M`
+(`QOU.Core.RankOneTrace.neg_inv_two_trace_commutator_sq`), read on `Fin 3 → R` with `p = P₃`
+(`QOU.QBeta.WeakVertexTwoTerm.neg_inv_two_trace_commutator_P3_sq`); the first is its coordinate
+form (`trace_innerDeriv_diagonal_sq`). -/
+theorem innerDeriv_P3_hilbert_schmidt_variance {R : Type*} [CommRing R]
+    (q : R) (Q : Fin 3 → R) (hn : IsUnit (nrm q)) (h2 : IsUnit (2 : R)) :
+    -(Ring.inverse 2 : R) * (innerDeriv (diagonal Q) (P3 q) * innerDeriv (diagonal Q) (P3 q)).trace =
+      (Ring.inverse 2 : R) * ∑ i : Fin 3, ∑ j : Fin 3, (innerDeriv (diagonal Q) (P3 q) i j) ^ 2 ∧
+    -(Ring.inverse 2 : R) * (innerDeriv (diagonal Q) (P3 q) * innerDeriv (diagonal Q) (P3 q)).trace =
+      (diagonal (fun i => (Q i) ^ 2) * P3 q).trace - (diagonal Q * P3 q).trace ^ 2 := by
+  have hsq := trace_innerDeriv_diagonal_sq Q (P3 q) (QOU.QBeta.WeakVertexTwoTerm.P3_symm q)
+  have hdd : diagonal (fun i => (Q i) ^ 2) = diagonal Q * diagonal Q := by
+    rw [Matrix.diagonal_mul_diagonal]; simp only [sq]
+  refine ⟨by rw [hsq]; ring, ?_⟩
+  rw [hdd]
+  exact QOU.QBeta.WeakVertexTwoTerm.neg_inv_two_trace_commutator_P3_sq q (diagonal Q) hn h2
 
 end WeakVertexGaugeAndPositivity
 

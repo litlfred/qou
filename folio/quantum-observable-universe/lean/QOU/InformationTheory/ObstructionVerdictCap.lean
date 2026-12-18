@@ -96,7 +96,7 @@ theorem verdict_cap {v A B : Prop} (hA : v ↔ A) (hB : v ↔ B) : A ↔ B :=
 theorem opposite_polarity {z A B : Prop} (hA : z ↔ A) (hB : ¬ z ↔ B) : A ↔ ¬ B := by
   constructor
   · intro ha hb; exact (hB.mpr hb) (hA.mpr ha)
-  · intro hnb; exact hA.mp (Classical.byContradiction fun hz => hnb (hB.mp hz))
+  · intro hnb; exact hA.mp (not_not.mp fun hz => hnb (hB.mp hz))
 
 /-! ### The single-verdict hypothesis, named rather than assumed
 

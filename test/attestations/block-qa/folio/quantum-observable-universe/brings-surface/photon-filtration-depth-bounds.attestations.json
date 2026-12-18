@@ -1,0 +1,117 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/photon-filtration-depth-bounds",
+    "path": "folio/quantum-observable-universe/brings-surface/photon-filtration-depth-bounds"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "field_hash": {
+          "md": "90eda80bbddd",
+          "ts": "45cfcbe4a69e"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:vbjg-9iqh-ch1-4-2026-11-28",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-28T22:22:54.992Z",
+        "reviewed_sha": "b60c4dd21aaf636ffd5a8859af8ddc34b7316619",
+        "notes": "Remediated raw labels / formalisation / branch commentary into direct third-person Milnor mathematical prose (qou-9iqh, qou-vbjg Ch1-4)."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "90eda80bbddd",
+          "ts": "ec53f48499ed",
+          "lean": "ca88d9195b6a",
+          "lean_statement": "243f629ccee4"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:07.628Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: depth_lower_bound (PhotonStoppingDepth.lean:62) proves an abstract lower bound with the Iwahori-Matsumoto facts as hypotheses; the upper bound n^2/4 is not formalised (.ts caveat admits it).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "5a8d4d4d2dc9",
+          "ts": "61631abd2980",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rr-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T16:30:15.260Z",
+        "reviewed_sha": "2f3d54f59759c61894e655fe38d5c046ab894e54",
+        "evidence": "Statement md:1-9 with IM facts as hypotheses vs photon_depth_lower_bound (photon-filtration-depth-bounds.lean:24): monotone multiplicative C, 1 in C0, F1 <= C2, x notin C(N-1) => x in F1^k or F1^k = top gives ceil(N/2) <= k. The step F1 <= C2 is derived in the proof (sigma_i = T_si in C1, sigma^-1 = sigma - h) and is a hypothesis of the Lean. Upper bound in rem:photon-filtration-depth-upper-bound. Compiled, standard axioms. Note: existence of L(n) and L(n) <= N are elementary (T_w = product of l(w) sigmas lies in F_l(w)), so 'whenever it exists' and the dependents' 'argued, not proved' about photons spanning H_n are over-cautious."
+      },
+      {
+        "field_hash": {
+          "md": "fe848f41be5d",
+          "ts": "61631abd2980",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r3-left-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T17:03:45.621Z",
+        "reviewed_sha": "2427dddc14dca24948c9add79a7ae402ebbf7094",
+        "evidence": "Lean photon_depth_lower_bound proves the lower bound from the stated Iwahori-Matsumoto hypotheses, matching the italic statement and proof. New paragraph (.md:9): T_w = sigma_{i1}...sigma_{il} with each sigma_i in F_1 (0<=i<=n-2), 1 in F_1, l(w)<=N, so T_w in F_N and the T_w span H_n(q) (iwahori1964): L(n) exists and L(n)<=N, correct, prose-only (not in Lean, not claimed to be). Dropping 'whenever it exists' is justified by it. Dependents photon-stopping-depth and bring-isospectrality-question reworded consistently. Compiled, axioms propext Classical.choice Quot.sound."
+      },
+      {
+        "field_hash": {
+          "md": "ac20dc70f8fc",
+          "ts": "e25c8470bc64",
+          "lean": "c192da759fce",
+          "lean_statement": "a00353a9174a"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14397",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:14:52.009Z",
+        "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
+        "notes": "Re-review after PR #14397. Only change (proof line 11): the closing Lean sentence naming photon_depth_lower_bound and depth_lower_bound moved to .ts. The proof steps (monotone filtration, F_1 in C_2, F_k in C_2k, hence k >= ceil(N/2)) are unchanged and are the steps of depth_lower_bound in lean/QOU/StandardModel/PhotonStoppingDepth.lean. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "5a33a2abc079",
+          "ts": "e25c8470bc64",
+          "lean": "c192da759fce"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14693",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:19:56.835Z",
+        "reviewed_sha": "cfa8b4375a896be11510c2b164f8dcffe0ac6276",
+        "evidence": "Only change: the sentence pointing to the sharper upper bound now cites prop:photon-stopping-depth-upper-bound (proved, Lean photonSpace_pow_eq_top) instead of the retired remark. Statement, hypotheses (the Iwahori-Matsumoto filtration facts, cited) and proof are unchanged and still match photon_depth_lower_bound (sibling .lean): multiplicative monotone C, 1 in C0, F1 <= C2, x notin C(N-1) give ceil(N/2) <= k whenever x in F1^k or F1^k = top. The retired remark was recycled (fsh-guts-deletion-guard OK).",
+        "notes": "Independent review, PR #14693 head cfa8b4375a896be11510c2b164f8dcffe0ac6276."
+      }
+    ]
+  }
+}

@@ -25,7 +25,7 @@
     "cartier-duality",
     "divided-powers"
   ],
-  "leanRef": "qou:QOU.FormalGroups.cartier",
+  "leanRef": "leitner2005:FormalGroup.CartierDuality.cartierDualityEquivalence",
   "text": "cartier-duality.md",
   "provenance": "authored"
 }

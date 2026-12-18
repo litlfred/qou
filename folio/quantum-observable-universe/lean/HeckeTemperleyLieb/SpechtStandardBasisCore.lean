@@ -424,7 +424,6 @@ theorem polytabloid_colStab_smul (t : Specht.Tableau μ)
     {σ : Equiv.Perm (Fin (Specht.nOf μ))} (hσ : σ ∈ Specht.colStab t) :
     Specht.polytabloid (k := k) (σ • t)
       = (Equiv.Perm.sign σ : ℤ) • Specht.polytabloid (k := k) t := by
-  classical
   have hEq : Specht.colStab (σ • t) = Specht.colStab t := colStab_smul_self t hσ
   have hs2 : (Equiv.Perm.sign σ : ℤ) * (Equiv.Perm.sign σ : ℤ) = 1 := by
     rcases Int.units_eq_one_or (Equiv.Perm.sign σ) with h | h <;> rw [h] <;> decide
@@ -483,7 +482,6 @@ theorem mtab_sum_sign_smul_of_eq_zero (t : Specht.Tableau μ)
     (hτrow : τ ∈ Specht.rowStab t)
     (hGclosed : ∀ g ∈ G, g * τ ∈ G) :
     ∑ g ∈ G, (Equiv.Perm.sign g : ℤ) • Specht.Mtab.of (k := k) (g • t) = 0 := by
-  classical
   -- `τ` fixes the tabloid of `t`: `{τ·t} = {t}`.
   have hrow : Specht.Tabloid.mk (τ • t) = Specht.Tabloid.mk t :=
     Quotient.sound (by
@@ -543,7 +541,6 @@ and sending `σ·(π·t)` to `(σπσ⁻¹)·(σ·t)`). -/
 theorem polytabloid_rep_smul (σ : Equiv.Perm (Fin (Specht.nOf μ))) (t : Specht.Tableau μ) :
     Specht.polytabloid (k := k) (σ • t)
       = Specht.Mtab.rep μ σ (Specht.polytabloid (k := k) t) := by
-  classical
   rw [Specht.polytabloid, Specht.polytabloid, map_sum]
   refine Finset.sum_bij'
     (i := fun (ρ : Specht.colStab (σ • t)) _ =>
@@ -610,7 +607,6 @@ theorem sum_sign_rep_polytabloid (t : Specht.Tableau μ)
     ∑ ρ ∈ H, (Equiv.Perm.sign ρ : ℤ) •
         Specht.Mtab.rep μ ρ (Specht.polytabloid (k := k) t)
       = H.card • Specht.polytabloid (k := k) t := by
-  classical
   have hterm : ∀ ρ ∈ H, (Equiv.Perm.sign ρ : ℤ) •
       Specht.Mtab.rep μ ρ (Specht.polytabloid (k := k) t)
         = Specht.polytabloid (k := k) t := by
@@ -639,7 +635,6 @@ theorem sum_sign_rep_eq_zero_of_fixed (t : Specht.Tableau μ)
     (hGclosed : ∀ g ∈ G, g * τ ∈ G) :
     ∑ g ∈ G, (Equiv.Perm.sign g : ℤ) •
         Specht.Mtab.rep μ g (Specht.polytabloid (k := k) t) = 0 := by
-  classical
   have hfix : ∀ g : Equiv.Perm (Fin (Specht.nOf μ)),
       Specht.Mtab.rep μ (g * τ) (Specht.polytabloid (k := k) t)
         = Specht.Mtab.rep μ g (Specht.polytabloid (k := k) t) := by
@@ -679,7 +674,6 @@ theorem sum_sign_rep_coset_collapse (t : Specht.Tableau μ)
         Specht.Mtab.rep μ (π * ρ) (Specht.polytabloid (k := k) t)
       = (Equiv.Perm.sign π : ℤ) • H.card •
           Specht.Mtab.rep μ π (Specht.polytabloid (k := k) t) := by
-  classical
   -- Rewrite each term `sgn(π*ρ) • rep(π*ρ) e_t` as `sgn π • rep π (sgn ρ • rep ρ e_t)`.
   have hterm : ∀ ρ ∈ H, (Equiv.Perm.sign (π * ρ) : ℤ) •
       Specht.Mtab.rep μ (π * ρ) (Specht.polytabloid (k := k) t)
@@ -716,7 +710,6 @@ theorem transversal_sum_eq_zero (t : Specht.Tableau μ)
         Specht.Mtab.rep μ (π * ρ) (Specht.polytabloid (k := k) t) = 0) :
     ∑ π ∈ T, (Equiv.Perm.sign π : ℤ) •
         Specht.Mtab.rep μ π (Specht.polytabloid (k := k) t) = 0 := by
-  classical
   set S := ∑ π ∈ T, (Equiv.Perm.sign π : ℤ) •
       Specht.Mtab.rep μ π (Specht.polytabloid (k := k) t) with hS
   -- Collapse each coset's inner sum, then pull the `|H|` factor out front.
@@ -753,7 +746,6 @@ theorem sum_sign_rep_polytabloid_eq_zero_of_family (t : Specht.Tableau μ)
           (σ • (ρ : Equiv.Perm (Fin (Specht.nOf μ))) • t) = 0) :
     ∑ σ ∈ G, (Equiv.Perm.sign σ : ℤ) •
         Specht.Mtab.rep μ σ (Specht.polytabloid (k := k) t) = 0 := by
-  classical
   simp only [Specht.polytabloid, map_sum, map_zsmul, Specht.Mtab.rep_of, Finset.smul_sum]
   rw [Finset.sum_comm]
   refine Finset.sum_eq_zero (fun ρ _ => ?_)
@@ -869,7 +861,6 @@ index), a cell in an EARLIER row is column-major-*before*, hence has strictly la
 theorem cmajSig_lt_of_col_row {c c' : ℕ × ℕ} (hc' : c' ∈ μ.cells)
     (hcol : c.2 = c'.2) (hrow : c.1 < c'.1) :
     cmajSig μ c' < cmajSig μ c := by
-  classical
   unfold cmajSig
   apply Finset.card_lt_card
   rw [Finset.ssubset_iff_of_subset]
@@ -893,7 +884,6 @@ Generalises `cmajSig_lt_of_col_row` to cells in different columns. -/
 theorem cmajSig_lt_of_before {c c' : ℕ × ℕ} (hc' : c' ∈ μ.cells)
     (hbefore : c.2 < c'.2 ∨ (c.2 = c'.2 ∧ c.1 < c'.1)) :
     cmajSig μ c' < cmajSig μ c := by
-  classical
   unfold cmajSig
   apply Finset.card_lt_card
   rw [Finset.ssubset_iff_of_subset]
@@ -985,7 +975,6 @@ theorem digit_bound_indexed {ι : Type*} (B K : ℕ) (hB : 1 ≤ B) (s : Finset 
     (e : ι → ℕ) (hinj : Set.InjOn e s) (he : ∀ i ∈ s, e i < K)
     (d : ι → ℕ) (hd : ∀ i, d i < B) :
     ∑ i ∈ s, d i * B ^ e i < B ^ K := by
-  classical
   have h1 : ∑ i ∈ s, d i * B ^ e i ≤ ∑ i ∈ s, (B - 1) * B ^ e i := by
     apply Finset.sum_le_sum; intro i _
     exact Nat.mul_le_mul_right _ (by have := hd i; omega)
@@ -1037,7 +1026,6 @@ theorem orderStat_le_of_count_ge {X Y : Finset ℕ} (h : X.card = Y.card)
     (hcount : ∀ w, (Y.filter (· ≤ w)).card ≤ (X.filter (· ≤ w)).card)
     (r : Fin X.card) :
     X.orderEmbOfFin rfl r ≤ Y.orderEmbOfFin h.symm r := by
-  classical
   set v := Y.orderEmbOfFin h.symm r with hv
   have hYcount : (r : ℕ) + 1 ≤ (Y.filter (· ≤ v)).card := by
     have hsub : (Finset.univ.filter (fun i : Fin X.card => (i : ℕ) ≤ (r:ℕ))).image
@@ -1108,7 +1096,6 @@ of `A∪B`) sorted-dominates `t`'s content `A`, because `B < A` makes `A` the to
 theorem count_dom_of_top {A B S : Finset ℕ} (hBA : ∀ b ∈ B, ∀ a ∈ A, b < a)
     (hS : S ⊆ A ∪ B) (hcard : S.card = A.card) (w : ℕ) :
     (A.filter (· ≤ w)).card ≤ (S.filter (· ≤ w)).card := by
-  classical
   have hgt : (S.filter (fun x => w < x)).card ≤ (A.filter (fun x => w < x)).card := by
     by_cases hb : ∃ b ∈ B, w < b
     · obtain ⟨b, hbB, hwb⟩ := hb
@@ -1144,7 +1131,6 @@ theorem filter_le_card_union_mono {P X Y : Finset ℕ}
     (hPX : Disjoint P X) (hPY : Disjoint P Y)
     (hXY : ∀ w, (X.filter (· ≤ w)).card ≤ (Y.filter (· ≤ w)).card) (w : ℕ) :
     ((P ∪ X).filter (· ≤ w)).card ≤ ((P ∪ Y).filter (· ≤ w)).card := by
-  classical
   have hX : ((P ∪ X).filter (· ≤ w)).card
       = (P.filter (· ≤ w)).card + (X.filter (· ≤ w)).card := by
     rw [Finset.filter_union, Finset.card_union_of_disjoint
@@ -1162,7 +1148,6 @@ top-most changed row of the Garnir column) together with its `habove` (agreement
 theorem exists_first_lt_of_le_of_ne {N : ℕ} (f g : Fin N → ℕ)
     (hle : ∀ r, f r ≤ g r) (hne : f ≠ g) :
     ∃ r₀ : Fin N, f r₀ < g r₀ ∧ ∀ r : Fin N, r < r₀ → f r = g r := by
-  classical
   have hne' : ∃ r, f r < g r := by
     by_contra h
     push_neg at h
@@ -1189,7 +1174,6 @@ theorem colWordNum_lt_of_first_diff (u v : Specht.Tableau μ) (c₀ : μ.cells)
         ((u.symm c : Fin (Specht.nOf μ)) : ℕ) = ((v.symm c : Fin (Specht.nOf μ)) : ℕ))
     (hlt : ((v.symm c₀ : Fin (Specht.nOf μ)) : ℕ) < ((u.symm c₀ : Fin (Specht.nOf μ)) : ℕ)) :
     colWordNum v < colWordNum u := by
-  classical
   set B := Specht.nOf μ + 1 with hB
   set K := cmajSig μ (c₀ : ℕ × ℕ) with hK
   set gu : μ.cells → ℕ :=
@@ -1294,7 +1278,6 @@ theorem colWordNum_swap_lt (t : Specht.Tableau μ) {a b : Fin (Specht.nOf μ)}
     (hcol : Specht.colPattern t a = Specht.colPattern t b)
     (hrow : Specht.rowPattern t b < Specht.rowPattern t a) :
     colWordNum (Equiv.swap a b • t) < colWordNum t := by
-  classical
   have hne : a ≠ b := fun h => (Nat.ne_of_lt hab) (by rw [h])
   set B := Specht.nOf μ + 1 with hB
   set w : Fin (Specht.nOf μ) → ℕ := fun m => B ^ (cmajSig μ ((t m : ℕ × ℕ))) with hw
@@ -1360,7 +1343,6 @@ theorem exists_colWordMin_form (s : Specht.Tableau μ) :
       colWordNum (ρ • s) ≤ colWordNum s ∧
       (∀ σ : Equiv.Perm (Fin (Specht.nOf μ)),
         σ ∈ Specht.colStab (ρ • s) → colWordNum (ρ • s) ≤ colWordNum (σ • (ρ • s))) := by
-  classical
   generalize hn : colWordNum s = n
   induction n using Nat.strong_induction_on generalizing s with
   | _ n IH =>
@@ -1410,7 +1392,6 @@ theorem colStab_swap_mem (t : Specht.Tableau μ) {a b : Fin (Specht.nOf μ)}
 `SpechtDominanceCore` resolves to this declaration through its
 `open QOU.BraidKnot.SpechtStandardBasis`. -/
 theorem row_lt_card (ν : YoungDiagram) (i j : ℕ) (h : (i, j) ∈ ν) : i < ν.card := by
-  classical
   have hsub : (Finset.range (i + 1)).image (fun i' => (i', 0)) ⊆ ν.cells := by
     intro c hc
     rw [Finset.mem_image] at hc
@@ -1443,7 +1424,6 @@ theorem domCount'_two_point (g : Fin (Specht.nOf μ) → ℕ) {a b : Fin (Specht
             if ((l : ℕ) < m ∧ g l ≤ i) then 1 else 0)
         + (if ((a : ℕ) < m ∧ g a ≤ i) then 1 else 0)
         + (if ((b : ℕ) < m ∧ g b ≤ i) then 1 else 0) := by
-  classical
   unfold domCount'
   rw [Finset.card_filter]
   have hb : b ∈ Finset.univ.erase a :=
@@ -1463,7 +1443,6 @@ theorem domWeight_swap_lt (t : Specht.Tableau μ) {a b : Fin (Specht.nOf μ)}
     (hab : (a : ℕ) < (b : ℕ))
     (hrow : Specht.rowPattern t b < Specht.rowPattern t a) :
     domWeight t < domWeight (Equiv.swap a b • t) := by
-  classical
   set f := Specht.rowPattern t
   have hne : a ≠ b := fun h => (Nat.ne_of_lt hab) (by rw [h])
   have hrp : Specht.rowPattern (Equiv.swap a b • t)
@@ -1670,7 +1649,6 @@ theorem garnir_assembly (t : Specht.Tableau μ)
     ∃ (s : Finset (Specht.Tableau μ)) (c : Specht.Tableau μ → k),
       (∀ t' ∈ s, domWeight t < domWeight t') ∧
       Specht.polytabloid (k := k) t = ∑ t' ∈ s, c t' • Specht.polytabloid (k := k) t' := by
-  classical
   -- Abbreviations: the non-identity part of the transversal, and the coefficient sum.
   set E := T.erase π₀ with hE
   -- Isolate the distinguished term of `hann`: `e_t + ∑_{π ∈ E} sgn(π)·(π·e_t) = 0`.
@@ -1732,7 +1710,6 @@ theorem garnir_assembly_gen (t : Specht.Tableau μ) (P : Specht.Tableau μ → P
     ∃ (s : Finset (Specht.Tableau μ)) (c : Specht.Tableau μ → k),
       (∀ t' ∈ s, P t') ∧
       Specht.polytabloid (k := k) t = ∑ t' ∈ s, c t' • Specht.polytabloid (k := k) t' := by
-  classical
   set E := T.erase π₀ with hE
   rw [← Finset.add_sum_erase T _ hπ₀] at hann
   rw [hfix, smul_smul] at hann
@@ -1782,7 +1759,6 @@ theorem poly_combo_reindex (t : Specht.Tableau μ) (s : Finset (Specht.Tableau �
     ∃ (s2 : Finset (Specht.Tableau μ)) (c2 : Specht.Tableau μ → k),
       (∀ t2 ∈ s2, colWordNum t2 < colWordNum t) ∧
       Specht.polytabloid (k := k) t = ∑ t2 ∈ s2, c2 t2 • Specht.polytabloid (k := k) t2 := by
-  classical
   choose! u hu ε hε using hsmall
   refine ⟨s.image u, fun t2 => ∑ t' ∈ s.filter (fun t' => u t' = t2), c t' * ε t', ?_, ?_⟩
   · intro t2 ht2
@@ -1808,7 +1784,6 @@ omit [CharZero k] in
 cells of `μ.col c` under the tableau equivalence `t`). -/
 theorem card_col_labels (t : Specht.Tableau μ) (c : ℕ) :
     (Finset.univ.filter (fun l => Specht.colPattern t l = c)).card = μ.colLen c := by
-  classical
   rw [YoungDiagram.colLen_eq_card]
   refine (Finset.card_image_of_injOn (fun a _ b _ h => t.injective (Subtype.ext h))).symm.trans
     (congrArg Finset.card ?_)
@@ -1841,7 +1816,6 @@ labels; `Fin.val` is injective, so the image keeps that count. Supplies the
 `s.card = k` hypothesis for `orderEmbOfFin`. -/
 theorem colContent_card (t : Specht.Tableau μ) (j : ℕ) :
     (colContent t j).card = μ.colLen j := by
-  classical
   rw [colContent, Finset.card_image_of_injOn (fun a _ b _ h => Fin.val_injective h)]
   exact card_col_labels t j
 
@@ -1858,7 +1832,6 @@ theorem labelAt_eq_orderStat (t : Specht.Tableau μ)
     (j : ℕ) (r : Fin (μ.colLen j)) :
     labelAt t (YoungDiagram.mem_iff_lt_colLen.mpr r.isLt) =
       (colContent t j).orderEmbOfFin (colContent_card t j) r := by
-  classical
   -- column/row pattern of the label sitting at cell `(m, j)`
   have hpat : ∀ (m : ℕ) (hm : (m, j) ∈ μ),
       Specht.colPattern t (t.symm ⟨(m, j), (YoungDiagram.mem_cells _).mpr hm⟩) = j ∧
@@ -1909,7 +1882,6 @@ t` sends the label at cell `c` to `σ` of the old label (`colPattern (σ•t) l 
 theorem colContent_smul (σ : Equiv.Perm (Fin (Specht.nOf μ))) (t : Specht.Tableau μ) (j : ℕ) :
     colContent (σ • t) j
       = (Finset.univ.filter (fun m => Specht.colPattern t m = j)).image (fun m => (σ m : ℕ)) := by
-  classical
   unfold colContent
   have hset : (Finset.univ.filter (fun l => Specht.colPattern (σ • t) l = j))
       = (Finset.univ.filter (fun m => Specht.colPattern t m = j)).image σ := by
@@ -1930,7 +1902,6 @@ the sorted image's cell labels off the (unsorted) fibre's column content. -/
 theorem colContent_colStab_eq {ρ : Equiv.Perm (Fin (Specht.nOf μ))} (t : Specht.Tableau μ)
     (hρ : ρ ∈ Specht.colStab t) (c : ℕ) :
     colContent (ρ • t) c = colContent t c := by
-  classical
   have hcol : ∀ l, Specht.colPattern t (ρ.symm l) = Specht.colPattern t l := fun l => by
     calc Specht.colPattern t (ρ.symm l)
         = (ρ • Specht.colPattern t) l := (Specht.arrow_smul_apply _ _ _ _).symm
@@ -1997,7 +1968,6 @@ theorem card_col_labels_row_lt_of_le (t : Specht.Tableau μ) (c m : ℕ)
     (hm : m ≤ μ.colLen c) :
     (Finset.univ.filter
       (fun l => Specht.colPattern t l = c ∧ Specht.rowPattern t l < m)).card = m := by
-  classical
   refine Eq.trans
     (Finset.card_bij (fun l _ => Specht.rowPattern t l) ?_ ?_ ?_) (Finset.card_range m)
   · intro l hl
@@ -2040,7 +2010,6 @@ theorem garnir_row_collision (t : Specht.Tableau μ) {i j : ℕ}
       (Specht.colPattern t a = j ∧ i ≤ Specht.rowPattern t a) ∧
       (Specht.colPattern t b = j + 1 ∧ Specht.rowPattern t b ≤ i) ∧
       Specht.rowPattern (ρ • t) a = Specht.rowPattern (ρ • t) b := by
-  classical
   set A := Finset.univ.filter
     (fun l => Specht.colPattern t l = j ∧ i ≤ Specht.rowPattern t l) with hA
   set B := Finset.univ.filter
@@ -2160,7 +2129,6 @@ theorem garnir_B_lt_A (t : Specht.Tableau μ) (i j : ℕ)
     {a b : Fin (Specht.nOf μ)}
     (ha : a ∈ garnirA t i j) (hb : b ∈ garnirB t i j) :
     (b : ℕ) < (a : ℕ) := by
-  classical
   -- the distinguished labels at the two descent cells
   set a₀ := t.symm ⟨(i, j), (YoungDiagram.mem_cells _).2 hij⟩ with ha0
   set b₀ := t.symm ⟨(i, j + 1), (YoungDiagram.mem_cells _).2 hij1⟩ with hb0
@@ -2214,7 +2182,6 @@ theorem garnir_full_annihilation (t : Specht.Tableau μ) {i j : ℕ}
     (hij : (i, j) ∈ μ) (hij1 : (i, j + 1) ∈ μ) :
     ∑ σ ∈ garnirG t i j, (Equiv.Perm.sign σ : ℤ) •
         Specht.Mtab.rep μ σ (Specht.polytabloid (k := k) t) = 0 := by
-  classical
   refine sum_sign_rep_polytabloid_eq_zero_of_family t (garnirG t i j) (fun ρ => ?_)
   obtain ⟨a, b, hab, haA, hbB, hcollide⟩ :=
     garnir_row_collision t hij hij1 (ρ : Equiv.Perm (Fin (Specht.nOf μ))) ρ.2
@@ -2279,7 +2246,6 @@ theorem garnir_H_sum_eq (t : Specht.Tableau μ) (i j : ℕ) :
     ∑ σ ∈ garnirH t i j, (Equiv.Perm.sign σ : ℤ) •
         Specht.Mtab.rep μ σ (Specht.polytabloid (k := k) t)
       = (garnirH t i j).card • Specht.polytabloid (k := k) t := by
-  classical
   have h1 : ∀ σ ∈ garnirH t i j,
       (Equiv.Perm.sign σ : ℤ) • Specht.Mtab.rep μ σ (Specht.polytabloid (k := k) t)
         = Specht.polytabloid (k := k) t := by
@@ -2349,7 +2315,6 @@ theorem garnir_transversal_exists (t : Specht.Tableau μ) (i j : ℕ) :
       garnirG t i j ⊆ (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) ∧
       (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) ⊆ garnirG t i j ∧
       (garnirG t i j).card = (T ×ˢ garnirH t i j).card := by
-  classical
   obtain ⟨S, hSH, hScard⟩ := Subgroup.exists_left_transversal_of_le (garnirHSub_le t i j)
   rw [garnirHSub_coe, garnirGSub_coe] at hSH
   have h1H : (1 : Equiv.Perm (Fin (Specht.nOf μ))) ∈ garnirH t i j := by
@@ -2405,7 +2370,6 @@ theorem garnir_transversal_with_pivot (t : Specht.Tableau μ) (i j : ℕ) :
       garnirG t i j ⊆ (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) ∧
       (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) ⊆ garnirG t i j ∧
       (garnirG t i j).card = (T ×ˢ garnirH t i j).card := by
-  classical
   obtain ⟨T, hcover, hclosed, hcard⟩ := garnir_transversal_exists t i j
   have himg : garnirG t i j = (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) :=
     Finset.Subset.antisymm hcover hclosed
@@ -2453,7 +2417,6 @@ theorem sum_over_garnirG_reindex {M : Type*} [AddCommMonoid M] (t : Specht.Table
     (hcard : (garnirG t i j).card = (T ×ˢ garnirH t i j).card)
     (F : Equiv.Perm (Fin (Specht.nOf μ)) → M) :
     ∑ σ ∈ garnirG t i j, F σ = ∑ π ∈ T, ∑ ρ ∈ garnirH t i j, F (π * ρ) := by
-  classical
   have himg : garnirG t i j = (T ×ˢ garnirH t i j).image (fun p => p.1 * p.2) :=
     Finset.Subset.antisymm hcover hclosed
   have hinj := Finset.injOn_of_card_image_eq (f := fun p => p.1 * p.2)
@@ -2476,7 +2439,6 @@ left of the Garnir columns. -/
 theorem colContent_garnirG_eq_of_lt {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (t : Specht.Tableau μ) (i j : ℕ) (hπ : π ∈ garnirG t i j) {c : ℕ} (hc : c < j) :
     colContent (π • t) c = colContent t c := by
-  classical
   simp only [garnirG, Finset.mem_filter, Finset.mem_univ, true_and] at hπ
   rw [colContent_smul]
   unfold colContent
@@ -2508,7 +2470,6 @@ theorem fibre_colContent_j_count_dom {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (hπG : π ∈ garnirG t i j) (w : ℕ) :
     ((colContent t j).filter (· ≤ w)).card
       ≤ ((colContent (π • t) j).filter (· ≤ w)).card := by
-  classical
   set P := Finset.univ.filter
     (fun l => Specht.colPattern t l = j ∧ Specht.rowPattern t l < i) with hPdef
   -- column j (label level) splits into the fixed above-descent part `P` and `garnirA`
@@ -2615,7 +2576,6 @@ theorem colContent_j_split (t : Specht.Tableau μ) (i j : ℕ) :
       = (Finset.univ.filter
           (fun l => Specht.colPattern t l = j ∧ Specht.rowPattern t l < i)).image Fin.val
         ∪ (garnirA t i j).image Fin.val := by
-  classical
   unfold colContent
   rw [← Finset.image_union, ← colj_labelset_split]
 
@@ -2628,7 +2588,6 @@ theorem colContent_smul_j_split {π : Equiv.Perm (Fin (Specht.nOf μ))}
       = (Finset.univ.filter
           (fun l => Specht.colPattern t l = j ∧ Specht.rowPattern t l < i)).image Fin.val
         ∪ ((garnirA t i j).image π).image Fin.val := by
-  classical
   rw [colContent_smul, colj_labelset_split t i j, Finset.image_union]
   simp only [garnirG, Finset.mem_filter, Finset.mem_univ, true_and] at hπG
   congr 1
@@ -2648,7 +2607,6 @@ outside `A∪B` and is a bijection, so it permutes `A∪B`. -/
 theorem garnirG_image_AB {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (t : Specht.Tableau μ) (i j : ℕ) (hπG : π ∈ garnirG t i j) :
     (garnirA t i j ∪ garnirB t i j).image π = garnirA t i j ∪ garnirB t i j := by
-  classical
   apply Finset.eq_of_subset_of_card_le
   · intro x hx
     rw [Finset.mem_image] at hx
@@ -2669,7 +2627,6 @@ is a column permutation, hence lies in `garnirH` (excluded for a genuine Garnir 
 theorem colStab_of_garnirA_image_eq {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (t : Specht.Tableau μ) (i j : ℕ) (hπG : π ∈ garnirG t i j)
     (hAeq : (garnirA t i j).image π = garnirA t i j) : π ∈ Specht.colStab t := by
-  classical
   have hfix : ∀ l, l ∉ garnirA t i j ∪ garnirB t i j → π l = l := by
     simpa only [garnirG, Finset.mem_filter, Finset.mem_univ, true_and] using hπG
   have hdisjAB : Disjoint (garnirA t i j) (garnirB t i j) := by
@@ -2732,7 +2689,6 @@ hence `π ∈ garnirH` — excluded. Supplies the strict row for `exists_first_l
 theorem fibre_colContent_j_ne {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (t : Specht.Tableau μ) (i j : ℕ) (hπG : π ∈ garnirG t i j) (hπH : π ∉ garnirH t i j) :
     colContent (π • t) j ≠ colContent t j := by
-  classical
   intro heq
   apply hπH
   rw [garnirH, Finset.mem_inter, Finset.mem_filter]
@@ -2784,7 +2740,6 @@ theorem fibre_colWordNum_decrease {π : Equiv.Perm (Fin (Specht.nOf μ))}
     (hπG : π ∈ garnirG t i j) (hπH : π ∉ garnirH t i j) :
     ∃ ρ : Equiv.Perm (Fin (Specht.nOf μ)), ρ ∈ Specht.colStab (π • t) ∧
       colWordNum (ρ • (π • t)) < colWordNum t := by
-  classical
   obtain ⟨ρ, hρmem, -, hρmin⟩ := exists_colWordMin_form (π • t)
   refine ⟨ρ, hρmem, ?_⟩
   have hmaxs : ∀ σ : Specht.colStab (ρ • (π • t)),
@@ -2891,7 +2846,6 @@ theorem straightening_step_colMax (t : Specht.Tableau μ)
   -- `e_{π•t}`; each non-pivot fibre's column-sorted image is strictly `colWordNum`-smaller
   -- (`fibre_colWordNum_decrease`), and `poly_combo_reindex` reindexes onto those sorted
   -- images to give the strictly-smaller conclusion.
-  classical
   -- 1. row descent from column-word-minimality
   obtain ⟨i, j, hij, hij1, hdesc⟩ := exists_row_descent_of_colWordMin t h hmax
   -- 2. transversal `T` of `H = garnirH` in `garnirG`, with its distinguished `H`-pivot `π₀`
@@ -2963,7 +2917,6 @@ theorem straightening_step (t : Specht.Tableau μ)
     ∃ (s : Finset (Specht.Tableau μ)) (c : Specht.Tableau μ → k),
       (∀ t' ∈ s, colWordNum t' < colWordNum t) ∧
       Specht.polytabloid (k := k) t = ∑ t' ∈ s, c t' • Specht.polytabloid (k := k) t' := by
-  classical
   by_cases hraise : ∃ σ : Specht.colStab t,
       colWordNum ((σ : Equiv.Perm (Fin (Specht.nOf μ))) • t) < colWordNum t
   · -- Column-lowering case (`colWordNum (σ•t) < colWordNum t`): fully proved via

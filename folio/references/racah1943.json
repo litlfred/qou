@@ -1,0 +1,25 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "racah1943",
+  "type": "article-journal",
+  "title": "Theory of Complex Spectra. III",
+  "author": [
+    {
+      "family": "Racah",
+      "given": "G."
+    }
+  ],
+  "container-title": "Physical Review",
+  "volume": "63",
+  "issue": "9-10",
+  "page": "367-382",
+  "issued": {
+    "date-parts": [
+      [
+        1943
+      ]
+    ]
+  },
+  "DOI": "10.1103/PhysRev.63.367",
+  "note": "Seniority quantum number; single-shell pairing energy. Citation only, no full text (added 2026-12-11 for prop:quasi-spin-pairing-gap)."
+}

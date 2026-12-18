@@ -188,7 +188,6 @@ intermediate words are not reduced, and `ReflStep` demands a *strict length incr
 and lifts. This lemma is not the route; it is kept because it is the honest atom. -/
 theorem reflStep_of_eraseIdx {ω : List B} (hred : cs.IsReduced ω) {j : ℕ} (hj : j < ω.length) :
     ReflStep cs (π (ω.eraseIdx j)) (π ω) := by
-  classical
   set t : W := (cs.rightInvSeq ω).getD j 1 with hts
   have hmem : t ∈ cs.rightInvSeq ω := by
     have hjlen : j < (cs.rightInvSeq ω).length := by

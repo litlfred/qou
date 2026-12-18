@@ -34,10 +34,10 @@ variable {R : Type*} [CommRing R]
 
 local notation "inv" => Ring.inverse
 
-/-- On the symmetric channel `s v = q v`, the Hecke square `s² v = q² v`. Unconditional. -/
-theorem sq_eigen {M : Type*} [AddCommGroup M] [Module R M] (s : M →ₗ[R] M) (q : R) (v : M)
-    (hv : s v = q • v) : s (s v) = q ^ 2 • v := by
-  rw [hv, map_smul, hv, smul_smul, sq]
+/-- On the symmetric channel `s * v = q • v`, the Hecke square `s * (s * v) = q² • v`. Unconditional. -/
+theorem sq_eigen {E : Type*} [Ring E] [Algebra R E] (s : E) (q : R) (v : E)
+    (hv : s * v = q • v) : s * (s * v) = q ^ 2 • v := by
+  rw [hv, mul_smul_comm, hv, smul_smul, sq]
 
 /-- The trace of `σ²` on the Hecke pair `{q², q⁻²}` is `2 + h²`: the 1-D massive lattice
 Laplacian with mass² `h² = (q − q⁻¹)²`. Unconditional. -/
@@ -71,40 +71,37 @@ theorem tetra_dihedral_at_one (h2 : IsUnit (2 : R)) :
   linear_combination (inv (3 : R)) * e2
 
 /-- **Conjecture (no instance).** The Coulomb cell coefficient is the eigenvalue of the pion
-letter `σ²` on the symmetric channel of a Hecke module. -/
+letter `σ²` on the symmetric channel of a pre-fibre Hecke `R`-algebra. -/
 class CellPionEigenvalue (R : Type*) [CommRing R] where
   /-- the aether parameter -/
   q : R
   q_ne : IsUnit q
-  /-- the Hecke module carrying the pion letter -/
-  M : Type*
-  [acg : AddCommGroup M]
-  [mod : Module R M]
-  /-- `M` is torsion-free over `R` (automatic over a field). -/
-  [nzsd : NoZeroSMulDivisors R M]
+  /-- the pre-fibre Hecke `R`-algebra carrying the pion letter -/
+  E : Type*
+  [ringE : Ring E]
+  [algE : Algebra R E]
   /-- the Hecke letter `σ` -/
-  s : M →ₗ[R] M
+  s : E
   /-- Hecke relation `σ² = (q − q⁻¹) σ + 1` -/
-  hecke : ∀ x, s (s x) = (q - Ring.inverse q) • s x + x
-  /-- a nonzero vector of the symmetric channel -/
-  v : M
-  v_ne : v ≠ 0
-  sym : s v = q • v
+  hecke : ∀ x : E, s * (s * x) = (q - Ring.inverse q) • (s * x) + x
+  /-- a regular (torsion-free) carrier element of the symmetric channel -/
+  v : E
+  v_reg : ∀ r : R, r • v = 0 → r = 0
+  sym : s * v = q • v
   /-- the cell coefficient in `R_A = c · λ̄_π · A^{1/3}` -/
   c : R
   /-- conjectured identification: `σ² v = c • v` -/
-  cell_eigen : s (s v) = c • v
+  cell_eigen : s * (s * v) = c • v
 
-attribute [instance] CellPionEigenvalue.acg CellPionEigenvalue.mod CellPionEigenvalue.nzsd
+attribute [instance] CellPionEigenvalue.ringE CellPionEigenvalue.algE
 
-/-- Under the conjecture, `c = q²` (derived from the eigenvector, using `v ≠ 0`). -/
+/-- Under the conjecture, `c = q²` (derived from the eigenvector, using `v_reg`). -/
 theorem c_eq_sq [h : CellPionEigenvalue R] : h.c = h.q ^ 2 := by
   have e1 := h.cell_eigen
   rw [sq_eigen h.s h.q h.v h.sym] at e1
-  have e2 : (h.q ^ 2 - h.c) • h.v = 0 := by rw [sub_smul, e1, sub_self]
-  rcases NoZeroSMulDivisors.eq_zero_or_eq_zero_of_smul_eq_zero e2 with h0 | h0
-  · exact (sub_eq_zero.mp h0).symm
-  · exact absurd h0 h.v_ne
+  have e2 : (h.q ^ 2 - h.c) • h.v = 0 := by
+    rw [Algebra.smul_def, map_sub, sub_mul, ← Algebra.smul_def, ← Algebra.smul_def, e1, sub_self]
+  exact (sub_eq_zero.mp (h.v_reg _ e2)).symm
 
 /-- The pion-eigenvalue cell is the two-step fibre holonomy of `CellFibreSteps`. -/
 theorem agrees_with_fibre_steps [h : CellPionEigenvalue R] :

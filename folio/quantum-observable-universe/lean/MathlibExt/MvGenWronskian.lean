@@ -106,7 +106,6 @@ of the matrix, so the determinant vanishes — and it works verbatim because
 theorem mvGenWronskian_eq_zero_of_dependent [IsDomain R] {m : ℕ} (D : Fin m → List σ)
     (f : Fin m → MvPolynomial σ R) (c : Fin m → R) (hc : c ≠ 0)
     (h : ∑ j, C (c j) * f j = 0) : mvGenWronskian D f = 0 := by
-  classical
   set v : Fin m → MvPolynomial σ R := fun j => C (c j) with hv
   have hvne : v ≠ 0 := by
     intro hzero
@@ -219,7 +218,6 @@ theorem exists_coeffMatrix_det_ne_zero :
 theorem linearIndependent_of_coeffMatrix_det_ne_zero {m : ℕ} (α : Fin m → (σ →₀ ℕ))
     (f : Fin m → MvPolynomial σ K) (h : (coeffMatrix α f).det ≠ 0) :
     LinearIndependent K f := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro c hc
   have hker : coeffMatrix α f *ᵥ c = 0 := by
@@ -317,7 +315,8 @@ theorem abs_coeff_pderiv_le {g : MvPolynomial σ ℤ} {B : ℤ} (hg : ∀ m, |g.
       rw [degreeOf_eq_sup]
       exact Finset.le_sup (f := fun m : σ →₀ ℕ => m j) hmem
     have hgj : γ j + 1 ≤ degreeOf j g := by
-      simpa [Finsupp.add_apply, Finsupp.single_eq_same] using hle
+      rw [Finsupp.add_apply, Finsupp.single_eq_same] at hle
+      exact hle
     have habs : |((γ j : ℤ) + 1)| = (γ j : ℤ) + 1 := abs_of_nonneg (by positivity)
     rw [habs]
     refine mul_le_mul ?_ (hg _) (abs_nonneg _) (by positivity)
@@ -330,7 +329,6 @@ above.  Same source, `coeff_pderiv'`: it makes `γ ↦ γ + eⱼ` a map from `su
 `supp(g)`, and that map is injective because addition cancels. -/
 theorem card_support_pderiv_le [DecidableEq σ] (j : σ) (g : MvPolynomial σ R) :
     (pderiv j g).support.card ≤ g.support.card := by
-  classical
   refine Finset.card_le_card_of_injOn (fun γ => γ + Finsupp.single j 1) ?_ ?_
   · intro γ hγ
     simp only [Finset.mem_coe, mem_support_iff] at hγ ⊢
@@ -416,7 +414,6 @@ degrees. A certificate with no degree bound carries no arithmetic information. -
 theorem degreeOf_mvGenWronskian_le [DecidableEq σ] {m : ℕ} (i : σ) (D : Fin m → List σ)
     (f : Fin m → MvPolynomial σ R) (d : ℕ) (hf : ∀ j, degreeOf i (f j) ≤ d) :
     degreeOf i (mvGenWronskian D f) ≤ m * d := by
-  classical
   rw [mvGenWronskian, Matrix.det_apply']
   refine le_trans (degreeOf_sum_le _ _ _) (Finset.sup_le fun s _ => ?_)
   refine le_trans (degreeOf_mul_le _ _ _) ?_
@@ -445,7 +442,6 @@ correction 10 turned out to hand over exactly what the next step was missing. -/
 theorem linearIndependent_of_mvGenWronskian_ne_zero [IsDomain R] {m : ℕ}
     (D : Fin m → List σ) (f : Fin m → MvPolynomial σ R)
     (h : mvGenWronskian D f ≠ 0) : LinearIndependent R f := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro c hc j
   by_contra hcj
@@ -529,7 +525,6 @@ theorem multiIndexOf_replicate (j : σ) (n : ℕ) :
 /-- **Every multi-index is realised by a list**, so an operator family can be built from any
 family of multi-indices. -/
 theorem exists_multiIndexOf_eq (α : σ →₀ ℕ) : ∃ l : List σ, multiIndexOf l = α := by
-  classical
   induction α using Finsupp.induction with
   | zero => exact ⟨[], rfl⟩
   | single_add a b f _ _ ih =>
@@ -579,7 +574,6 @@ face of the failure that makes the univariate converse false in characteristic `
 theorem exists_mvGenWronskian_ne_zero [CharZero K] [DecidableEq σ]
     {m : ℕ} (f : Fin m → MvPolynomial σ K) (hf : LinearIndependent K f) :
     ∃ D : Fin m → List σ, mvGenWronskian D f ≠ 0 := by
-  classical
   obtain ⟨α, hα⟩ := exists_coeffMatrix_det_ne_zero f hf
   choose D hD using fun i => exists_multiIndexOf_eq (α i)
   choose c hcpos hc using fun i => exists_coeff_pderivList (R := K) (D i) 0
@@ -635,7 +629,6 @@ zero — the certificate Roth's lemma consumes, in both directions. -/
 theorem linearIndependent_iff_exists_mvGenWronskian_ne_zero [CharZero K] [DecidableEq σ]
     {m : ℕ} (f : Fin m → MvPolynomial σ K) :
     LinearIndependent K f ↔ ∃ D : Fin m → List σ, mvGenWronskian D f ≠ 0 := by
-  classical
   refine ⟨exists_mvGenWronskian_ne_zero f, ?_⟩
   rintro ⟨D, hDne⟩
   rw [Fintype.linearIndependent_iff]

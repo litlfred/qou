@@ -9,13 +9,16 @@ arithmetic and is re-checked here by Lean.
 
 For each `N` listed: `kashaev_N*_value` reduces `⟨4₁⟩_N` modulo the minimal
 polynomial `Ψ_N` of `c = ζ_N + ζ_N⁻¹` (any commutative ring), and
-`kashaev_N*_floor` decides `n < ⟨4₁⟩_N < n + 1` over any ordered field.
+`kashaev_N*_floor` decides `n < ⟨4₁⟩_N < n + 1` over any strictly ordered
+commutative ring.
 
 The embedding `ζ_N = e^{2πi/N}` enters only as the hypothesis that `c` lies in
 the first Gonshor window holding no other root of `Ψ_N` (the *embedding
-depth*). Every later sign is one exclusion certificate (`lt_of_excluded`,
-`lt_of_excluded'` with `bernstein_pos`), and the floor is two Bernstein
-certificates on the final window (the *decision depth*). No cosine, no `π`, no
+depth*). Every later sign is one exclusion certificate (`bernstein_pos` on
+the window with no root), and the floor is two Bernstein certificates on the
+final window (the *decision depth*). A window end `p/2^j` is stated as
+`p < 2^j * c` and each certificate is evaluated at `2^k * c`, scaled to
+integer ends, so no division occurs and no field is needed. No cosine, no `π`, no
 `Coev`. The kashaev_chain theorem compares consecutive levels, which live in
 different fields, through their integer floors.
 
@@ -210,167 +213,235 @@ theorem kashaev_N17_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 8 + c ^ 7 -
     rw [sum_range_succ, hs16, hp16]; ring
   exact hs17
 
-/-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N17_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
-    (7 / 4 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3 / 2 : K)) (b := (7 / 4 : K)) (n := 8) (c := coeffs [25856, 508160, 2907520, 8124480, 12932480, 12287152, 6844904, 2030668, 239699]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3 / 2 : K) (7 / 4 : K) 8 (coeffs [25856, 508160, 2907520, 8124480, 12932480, 12287152, 6844904, 2030668, 239699]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(7 : K) < 4 * c`, given `3/2 < c < 2`. -/
+theorem kashaev_N17_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 : K) < 2 * c) (_hhi : c < (2 : K)) :
+    (7 : K) < 4 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (6 : K) ≤ 4 * c := by linarith [hlo, hcon]
+  have hx1 : 4 * c ≤ (7 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (6 : K)) (b := (7 : K)) (n := 8) (c := coeffs [25856, 508160, 2907520, 8124480, 12932480, 12287152, 6844904, 2030668, 239699]) (x := 4 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (6 : K) (7 : K) 8 (coeffs [25856, 508160, 2907520, 8124480, 12932480, 12287152, 6844904, 2030668, 239699]) (4 * c) = (-65536 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `c < (15 / 8 : K)`, given `7/4 < c < 2`. -/
-theorem kashaev_N17_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
-    c < (15 / 8 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (2 : K)) (n := 8) (c := coeffs [11409721, 240819960, 1463968192, 4389096448, 7618785280, 8073969664, 5178392576, 1853882368, 285212672]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (2 : K) 8 (coeffs [11409721, 240819960, 1463968192, 4389096448, 7618785280, 8073969664, 5178392576, 1853882368, 285212672]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `8 * c < (15 : K)`, given `7/4 < c < 2`. -/
+theorem kashaev_N17_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (7 : K) < 4 * c) (hhi : c < (2 : K)) :
+    8 * c < (15 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15 : K) ≤ 8 * c := by linarith [hhi, hcon]
+  have hx1 : 8 * c ≤ (16 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15 : K)) (b := (16 : K)) (n := 8) (c := coeffs [11409721, 240819960, 1463968192, 4389096448, 7618785280, 8073969664, 5178392576, 1853882368, 285212672]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15 : K) (16 : K) 8 (coeffs [11409721, 240819960, 1463968192, 4389096448, 7618785280, 8073969664, 5178392576, 1853882368, 285212672]) (8 * c) = (16777216 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `(29 / 16 : K) < c`, given `7/4 < c < 15/8`. -/
-theorem kashaev_N17_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (15 / 8 : K)) :
-    (29 / 16 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (29 / 16 : K)) (n := 8) (c := coeffs [15708913664, 123818672128, 424185135104, 824168722432, 992064366080, 756317415680, 355818757120, 94150534160, 10678172431]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (29 / 16 : K) 8 (coeffs [15708913664, 123818672128, 424185135104, 824168722432, 992064366080, 756317415680, 355818757120, 94150534160, 10678172431]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `(29 : K) < 16 * c`, given `7/4 < c < 15/8`. -/
+theorem kashaev_N17_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : 8 * c < (15 : K)) :
+    (29 : K) < 16 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (28 : K) ≤ 16 * c := by linarith [hlo, hcon]
+  have hx1 : 16 * c ≤ (29 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (28 : K)) (b := (29 : K)) (n := 8) (c := coeffs [15708913664, 123818672128, 424185135104, 824168722432, 992064366080, 756317415680, 355818757120, 94150534160, 10678172431]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (28 : K) (29 : K) 8 (coeffs [15708913664, 123818672128, 424185135104, 824168722432, 992064366080, 756317415680, 355818757120, 94150534160, 10678172431]) (16 * c) = (-4294967296 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `(59 / 32 : K) < c`, given `29/16 < c < 15/8`. -/
-theorem kashaev_N17_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (29 / 16 : K) < c) (_hhi : c < (15 / 8 : K)) :
-    (59 / 32 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (29 / 16 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (29 / 16 : K)) (b := (59 / 32 : K)) (n := 8) (c := coeffs [2733612142336, 20752077335552, 68451647511808, 127979711101184, 148093091914400, 108367769612608, 48819639647312, 12324023468656, 1325590302143]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (29 / 16 : K) (59 / 32 : K) 8 (coeffs [2733612142336, 20752077335552, 68451647511808, 127979711101184, 148093091914400, 108367769612608, 48819639647312, 12324023468656, 1325590302143]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `(59 : K) < 32 * c`, given `29/16 < c < 15/8`. -/
+theorem kashaev_N17_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (29 : K) < 16 * c) (_hhi : 8 * c < (15 : K)) :
+    (59 : K) < 32 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (58 : K) ≤ 32 * c := by linarith [hlo, hcon]
+  have hx1 : 32 * c ≤ (59 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (58 : K)) (b := (59 : K)) (n := 8) (c := coeffs [2733612142336, 20752077335552, 68451647511808, 127979711101184, 148093091914400, 108367769612608, 48819639647312, 12324023468656, 1325590302143]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (58 : K) (59 : K) 8 (coeffs [2733612142336, 20752077335552, 68451647511808, 127979711101184, 148093091914400, 108367769612608, 48819639647312, 12324023468656, 1325590302143]) (32 * c) = (-1099511627776 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `(119 / 64 : K) < c`, given `59/32 < c < 15/8`. -/
-theorem kashaev_N17_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (59 / 32 : K) < c) (_hhi : c < (15 / 8 : K)) :
-    (119 / 64 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (59 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (59 / 32 : K)) (b := (119 / 64 : K)) (n := 8) (c := coeffs [339351117348608, 2494738404195328, 7940089788516608, 14254011049703680, 15729963766132640, 10869358673660480, 4554732295400080, 1043367226351088, 97338386512639]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (59 / 32 : K) (119 / 64 : K) 8 (coeffs [339351117348608, 2494738404195328, 7940089788516608, 14254011049703680, 15729963766132640, 10869358673660480, 4554732295400080, 1043367226351088, 97338386512639]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `(119 : K) < 64 * c`, given `59/32 < c < 15/8`. -/
+theorem kashaev_N17_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (59 : K) < 32 * c) (_hhi : 8 * c < (15 : K)) :
+    (119 : K) < 64 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (118 : K) ≤ 64 * c := by linarith [hlo, hcon]
+  have hx1 : 64 * c ≤ (119 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (118 : K)) (b := (119 : K)) (n := 8) (c := coeffs [339351117348608, 2494738404195328, 7940089788516608, 14254011049703680, 15729963766132640, 10869358673660480, 4554732295400080, 1043367226351088, 97338386512639]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (118 : K) (119 : K) 8 (coeffs [339351117348608, 2494738404195328, 7940089788516608, 14254011049703680, 15729963766132640, 10869358673660480, 4554732295400080, 1043367226351088, 97338386512639]) (64 * c) = (-281474976710656 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `c < (239 / 128 : K)`, given `119/64 < c < 15/8`. -/
-theorem kashaev_N17_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (119 / 64 : K) < c) (hhi : c < (15 / 8 : K)) :
-    c < (239 / 128 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (15 / 8 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (239 / 128 : K)) (b := (15 / 8 : K)) (n := 8) (c := coeffs [10476573757086721, 120750114000551936, 553472854568018944, 1371796841857875968, 2049785398073098240, 1911064406192553984, 1092764759012409344, 351892601911115776, 49004378551484416]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (239 / 128 : K) (15 / 8 : K) 8 (coeffs [10476573757086721, 120750114000551936, 553472854568018944, 1371796841857875968, 2049785398073098240, 1911064406192553984, 1092764759012409344, 351892601911115776, 49004378551484416]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `128 * c < (239 : K)`, given `119/64 < c < 15/8`. -/
+theorem kashaev_N17_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (119 : K) < 64 * c) (hhi : 8 * c < (15 : K)) :
+    128 * c < (239 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (239 : K) ≤ 128 * c := by linarith [hhi, hcon]
+  have hx1 : 128 * c ≤ (240 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (239 : K)) (b := (240 : K)) (n := 8) (c := coeffs [10476573757086721, 120750114000551936, 553472854568018944, 1371796841857875968, 2049785398073098240, 1911064406192553984, 1092764759012409344, 351892601911115776, 49004378551484416]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (239 : K) (240 : K) 8 (coeffs [10476573757086721, 120750114000551936, 553472854568018944, 1371796841857875968, 2049785398073098240, 1911064406192553984, 1092764759012409344, 351892601911115776, 49004378551484416]) (128 * c) = (72057594037927936 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `(477 / 256 : K) < c`, given `119/64 < c < 239/128`. -/
-theorem kashaev_N17_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (119 / 64 : K) < c) (_hhi : c < (239 / 128 : K)) :
-    (477 / 256 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (119 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (119 / 64 : K)) (b := (477 / 256 : K)) (n := 8) (c := coeffs [6379168498492309504, 46697156348386869248, 148167679721305292800, 265598486469113569280, 293335910999448803840, 203545337448947463680, 86113780580038718528, 20102092342524559008, 1946532809687336543]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (119 / 64 : K) (477 / 256 : K) 8 (coeffs [6379168498492309504, 46697156348386869248, 148167679721305292800, 265598486469113569280, 293335910999448803840, 203545337448947463680, 86113780580038718528, 20102092342524559008, 1946532809687336543]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `(477 : K) < 256 * c`, given `119/64 < c < 239/128`. -/
+theorem kashaev_N17_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (119 : K) < 64 * c) (_hhi : 128 * c < (239 : K)) :
+    (477 : K) < 256 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (476 : K) ≤ 256 * c := by linarith [hlo, hcon]
+  have hx1 : 256 * c ≤ (477 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (476 : K)) (b := (477 : K)) (n := 8) (c := coeffs [6379168498492309504, 46697156348386869248, 148167679721305292800, 265598486469113569280, 293335910999448803840, 203545337448947463680, 86113780580038718528, 20102092342524559008, 1946532809687336543]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (476 : K) (477 : K) 8 (coeffs [6379168498492309504, 46697156348386869248, 148167679721305292800, 265598486469113569280, 293335910999448803840, 203545337448947463680, 86113780580038718528, 20102092342524559008, 1946532809687336543]) (256 * c) = (-18446744073709551616 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `c < (955 / 512 : K)`, given `477/256 < c < 239/128`. -/
-theorem kashaev_N17_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (477 / 256 : K) < c) (hhi : c < (239 / 128 : K)) :
-    c < (955 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (239 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (955 / 512 : K)) (b := (239 / 128 : K)) (n := 8) (c := coeffs [87798672754237281761, 1294817581094583895456, 6611701681106257809344, 17395790927292822644224, 26976137711299232458240, 25778785530367972302848, 14994720745510526500864, 4887557509659310555136, 686592737744435347456]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (955 / 512 : K) (239 / 128 : K) 8 (coeffs [87798672754237281761, 1294817581094583895456, 6611701681106257809344, 17395790927292822644224, 26976137711299232458240, 25778785530367972302848, 14994720745510526500864, 4887557509659310555136, 686592737744435347456]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `512 * c < (955 : K)`, given `477/256 < c < 239/128`. -/
+theorem kashaev_N17_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (477 : K) < 256 * c) (hhi : 128 * c < (239 : K)) :
+    512 * c < (955 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (955 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (956 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (955 : K)) (b := (956 : K)) (n := 8) (c := coeffs [87798672754237281761, 1294817581094583895456, 6611701681106257809344, 17395790927292822644224, 26976137711299232458240, 25778785530367972302848, 14994720745510526500864, 4887557509659310555136, 686592737744435347456]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (955 : K) (956 : K) 8 (coeffs [87798672754237281761, 1294817581094583895456, 6611701681106257809344, 17395790927292822644224, 26976137711299232458240, 25778785530367972302848, 14994720745510526500864, 4887557509659310555136, 686592737744435347456]) (512 * c) = (4722366482869645213696 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `(1909 / 1024 : K) < c`, given `477/256 < c < 955/512`. -/
-theorem kashaev_N17_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (477 / 256 : K) < c) (_hhi : c < (955 / 512 : K)) :
-    (1909 / 1024 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (477 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (477 / 256 : K)) (b := (1909 / 1024 : K)) (n := 8) (c := coeffs [127567974215669287682048, 946327061216770502033408, 3051984958967049147793408, 5582847250368692647895040, 6326150814096975297559040, 4538189345532093416481280, 2007326278709058105473600, 498615644376529586231008, 52949275505334314132639]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (477 / 256 : K) (1909 / 1024 : K) 8 (coeffs [127567974215669287682048, 946327061216770502033408, 3051984958967049147793408, 5582847250368692647895040, 6326150814096975297559040, 4538189345532093416481280, 2007326278709058105473600, 498615644376529586231008, 52949275505334314132639]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `(1909 : K) < 1024 * c`, given `477/256 < c < 955/512`. -/
+theorem kashaev_N17_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (477 : K) < 256 * c) (_hhi : 512 * c < (955 : K)) :
+    (1909 : K) < 1024 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1908 : K) ≤ 1024 * c := by linarith [hlo, hcon]
+  have hx1 : 1024 * c ≤ (1909 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1908 : K)) (b := (1909 : K)) (n := 8) (c := coeffs [127567974215669287682048, 946327061216770502033408, 3051984958967049147793408, 5582847250368692647895040, 6326150814096975297559040, 4538189345532093416481280, 2007326278709058105473600, 498615644376529586231008, 52949275505334314132639]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1908 : K) (1909 : K) 8 (coeffs [127567974215669287682048, 946327061216770502033408, 3051984958967049147793408, 5582847250368692647895040, 6326150814096975297559040, 4538189345532093416481280, 2007326278709058105473600, 498615644376529586231008, 52949275505334314132639]) (1024 * c) = (-1208925819614629174706176 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `(3819 / 2048 : K) < c`, given `1909/1024 < c < 955/512`. -/
-theorem kashaev_N17_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (1909 / 1024 : K) < c) (_hhi : c < (955 / 512 : K)) :
-    (3819 / 2048 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (1909 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1909 / 1024 : K)) (b := (3819 / 2048 : K)) (n := 8) (c := coeffs [13555014529365584417955584, 98837371872191225977897984, 312295371145355773187037440, 557268206340234996893861632, 612367462980216326928582560, 422468009543407601178288576, 177495149464717594495992208, 41065830520623441322691600, 3926420156801986343171999]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1909 / 1024 : K) (3819 / 2048 : K) 8 (coeffs [13555014529365584417955584, 98837371872191225977897984, 312295371145355773187037440, 557268206340234996893861632, 612367462980216326928582560, 422468009543407601178288576, 177495149464717594495992208, 41065830520623441322691600, 3926420156801986343171999]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `(3819 : K) < 2048 * c`, given `1909/1024 < c < 955/512`. -/
+theorem kashaev_N17_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (1909 : K) < 1024 * c) (_hhi : 512 * c < (955 : K)) :
+    (3819 : K) < 2048 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3818 : K) ≤ 2048 * c := by linarith [hlo, hcon]
+  have hx1 : 2048 * c ≤ (3819 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (3818 : K)) (b := (3819 : K)) (n := 8) (c := coeffs [13555014529365584417955584, 98837371872191225977897984, 312295371145355773187037440, 557268206340234996893861632, 612367462980216326928582560, 422468009543407601178288576, 177495149464717594495992208, 41065830520623441322691600, 3926420156801986343171999]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3818 : K) (3819 : K) 8 (coeffs [13555014529365584417955584, 98837371872191225977897984, 312295371145355773187037440, 557268206340234996893861632, 612367462980216326928582560, 422468009543407601178288576, 177495149464717594495992208, 41065830520623441322691600, 3926420156801986343171999]) (2048 * c) = (-309485009821345068724781056 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (7639 / 4096 : K)`, given `3819/2048 < c < 955/512`. -/
-theorem kashaev_N17_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (3819 / 2048 : K) < c) (hhi : c < (955 / 512 : K)) :
-    c < (7639 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (955 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7639 / 4096 : K)) (b := (955 / 512 : K)) (n := 8) (c := coeffs [232266889662383043672326209, 3097224748240664886134828864, 15178760305872521046947200768, 39037788741059220541985533952, 59651723029452692494892032000, 56408290457339189116952903680, 32549262820313039484895625216, 10541726395972715316691075072, 1473017297311153791357157376]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7639 / 4096 : K) (955 / 512 : K) 8 (coeffs [232266889662383043672326209, 3097224748240664886134828864, 15178760305872521046947200768, 39037788741059220541985533952, 59651723029452692494892032000, 56408290457339189116952903680, 32549262820313039484895625216, 10541726395972715316691075072, 1473017297311153791357157376]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `4096 * c < (7639 : K)`, given `3819/2048 < c < 955/512`. -/
+theorem kashaev_N17_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (3819 : K) < 2048 * c) (hhi : 512 * c < (955 : K)) :
+    4096 * c < (7639 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7639 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7640 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7639 : K)) (b := (7640 : K)) (n := 8) (c := coeffs [232266889662383043672326209, 3097224748240664886134828864, 15178760305872521046947200768, 39037788741059220541985533952, 59651723029452692494892032000, 56408290457339189116952903680, 32549262820313039484895625216, 10541726395972715316691075072, 1473017297311153791357157376]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7639 : K) (7640 : K) 8 (coeffs [232266889662383043672326209, 3097224748240664886134828864, 15178760305872521046947200768, 39037788741059220541985533952, 59651723029452692494892032000, 56408290457339189116952903680, 32549262820313039484895625216, 10541726395972715316691075072, 1473017297311153791357157376]) (4096 * c) = (79228162514264337593543950336 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `(15277 / 8192 : K) < c`, given `3819/2048 < c < 7639/4096`. -/
-theorem kashaev_N17_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3819 / 2048 : K) < c) (_hhi : c < (7639 / 4096 : K)) :
-    (15277 / 8192 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (3819 / 2048 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3819 / 2048 : K)) (b := (15277 / 8192 : K)) (n := 8) (c := coeffs [257321871396174976986120126464, 1900396146711855307230222090240, 6097654542353561962177271840768, 11087632945853151172088197799936, 12474680731142008565879719016960, 8871643976378624550931663396352, 3881665547367966641955936631360, 950686559210122472535807436064, 99036935894041355786843107039]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3819 / 2048 : K) (15277 / 8192 : K) 8 (coeffs [257321871396174976986120126464, 1900396146711855307230222090240, 6097654542353561962177271840768, 11087632945853151172088197799936, 12474680731142008565879719016960, 8871643976378624550931663396352, 3881665547367966641955936631360, 950686559210122472535807436064, 99036935894041355786843107039]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `(15277 : K) < 8192 * c`, given `3819/2048 < c < 7639/4096`. -/
+theorem kashaev_N17_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3819 : K) < 2048 * c) (_hhi : 4096 * c < (7639 : K)) :
+    (15277 : K) < 8192 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15276 : K) ≤ 8192 * c := by linarith [hlo, hcon]
+  have hx1 : 8192 * c ≤ (15277 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (15276 : K)) (b := (15277 : K)) (n := 8) (c := coeffs [257321871396174976986120126464, 1900396146711855307230222090240, 6097654542353561962177271840768, 11087632945853151172088197799936, 12474680731142008565879719016960, 8871643976378624550931663396352, 3881665547367966641955936631360, 950686559210122472535807436064, 99036935894041355786843107039]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15276 : K) (15277 : K) 8 (coeffs [257321871396174976986120126464, 1900396146711855307230222090240, 6097654542353561962177271840768, 11087632945853151172088197799936, 12474680731142008565879719016960, 8871643976378624550931663396352, 3881665547367966641955936631360, 950686559210122472535807436064, 99036935894041355786843107039]) (8192 * c) = (-20282409603651670423947251286016 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `(30555 / 16384 : K) < c`, given `15277/8192 < c < 7639/4096`. -/
-theorem kashaev_N17_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (15277 / 8192 : K) < c) (_hhi : c < (7639 / 4096 : K)) :
-    (30555 / 16384 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (15277 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15277 / 8192 : K)) (b := (30555 / 16384 : K)) (n := 8) (c := coeffs [25353455588874587081431835401984, 182553587487599368492598673007616, 567971561552244248127260380662016, 993997544234309044630859788640000, 1065047968732590203696297650174880, 710065614543154308793371400092608, 284039631044446728666473453160080, 60868473829512728550550619415696, 5072603176419682895917161756959]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15277 / 8192 : K) (30555 / 16384 : K) 8 (coeffs [25353455588874587081431835401984, 182553587487599368492598673007616, 567971561552244248127260380662016, 993997544234309044630859788640000, 1065047968732590203696297650174880, 710065614543154308793371400092608, 284039631044446728666473453160080, 60868473829512728550550619415696, 5072603176419682895917161756959]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `(30555 : K) < 16384 * c`, given `15277/8192 < c < 7639/4096`. -/
+theorem kashaev_N17_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (15277 : K) < 8192 * c) (_hhi : 4096 * c < (7639 : K)) :
+    (30555 : K) < 16384 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (30554 : K) ≤ 16384 * c := by linarith [hlo, hcon]
+  have hx1 : 16384 * c ≤ (30555 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (30554 : K)) (b := (30555 : K)) (n := 8) (c := coeffs [25353455588874587081431835401984, 182553587487599368492598673007616, 567971561552244248127260380662016, 993997544234309044630859788640000, 1065047968732590203696297650174880, 710065614543154308793371400092608, 284039631044446728666473453160080, 60868473829512728550550619415696, 5072603176419682895917161756959]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (30554 : K) (30555 : K) 8 (coeffs [25353455588874587081431835401984, 182553587487599368492598673007616, 567971561552244248127260380662016, 993997544234309044630859788640000, 1065047968732590203696297650174880, 710065614543154308793371400092608, 284039631044446728666473453160080, 60868473829512728550550619415696, 5072603176419682895917161756959]) (16384 * c) = (-5192296858534827628530496329220096 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `c < (61111 / 32768 : K)`, given `30555/16384 < c < 7639/4096`. -/
-theorem kashaev_N17_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (30555 / 16384 : K) < c) (hhi : c < (7639 / 4096 : K)) :
-    c < (61111 / 32768 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (7639 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61111 / 32768 : K)) (b := (7639 / 4096 : K)) (n := 8) (c := coeffs [1298667607129892689755934630302017, 12987029926239117840790202940672064, 54546951559081431399974731129227008, 127279466928879831144351895763709952, 181832376177455090638051293101056000, 163653205183555545319239338101047296, 90920689839897411916736449569882112, 28575774922403299738565021655891968, 3896791777513967398428050030854144]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61111 / 32768 : K) (7639 / 4096 : K) 8 (coeffs [1298667607129892689755934630302017, 12987029926239117840790202940672064, 54546951559081431399974731129227008, 127279466928879831144351895763709952, 181832376177455090638051293101056000, 163653205183555545319239338101047296, 90920689839897411916736449569882112, 28575774922403299738565021655891968, 3896791777513967398428050030854144]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `32768 * c < (61111 : K)`, given `30555/16384 < c < 7639/4096`. -/
+theorem kashaev_N17_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (30555 : K) < 16384 * c) (hhi : 4096 * c < (7639 : K)) :
+    32768 * c < (61111 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61111 : K) ≤ 32768 * c := by linarith [hhi, hcon]
+  have hx1 : 32768 * c ≤ (61112 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (61111 : K)) (b := (61112 : K)) (n := 8) (c := coeffs [1298667607129892689755934630302017, 12987029926239117840790202940672064, 54546951559081431399974731129227008, 127279466928879831144351895763709952, 181832376177455090638051293101056000, 163653205183555545319239338101047296, 90920689839897411916736449569882112, 28575774922403299738565021655891968, 3896791777513967398428050030854144]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61111 : K) (61112 : K) 8 (coeffs [1298667607129892689755934630302017, 12987029926239117840790202940672064, 54546951559081431399974731129227008, 127279466928879831144351895763709952, 181832376177455090638051293101056000, 163653205183555545319239338101047296, 90920689839897411916736449569882112, 28575774922403299738565021655891968, 3896791777513967398428050030854144]) (32768 * c) = (1329227995784915872903807060280344576 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `(122221 / 65536 : K) < c`, given `30555/16384 < c < 61111/32768`. -/
-theorem kashaev_N17_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (30555 / 16384 : K) < c) (_hhi : c < (61111 / 32768 : K)) :
-    (122221 / 65536 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (a := (30555 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (30555 / 16384 : K)) (b := (122221 / 65536 : K)) (n := 8) (c := coeffs [332438121769840338266827112904065024, 2327112142475666838096049780533886976, 6981489747989623834784624654262353920, 11636118314223457621587854643386769408, 11636501814032433925505644673581038080, 6982228906150355791318040565848358400, 2327600339080156643575316061628744256, 332588109488491355449832268171110176, 17449465916864319364755563923679]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (30555 / 16384 : K) (122221 / 65536 : K) 8 (coeffs [332438121769840338266827112904065024, 2327112142475666838096049780533886976, 6981489747989623834784624654262353920, 11636118314223457621587854643386769408, 11636501814032433925505644673581038080, 6982228906150355791318040565848358400, 2327600339080156643575316061628744256, 332588109488491355449832268171110176, 17449465916864319364755563923679]) x = -(x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `(122221 : K) < 65536 * c`, given `30555/16384 < c < 61111/32768`. -/
+theorem kashaev_N17_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (30555 : K) < 16384 * c) (_hhi : 32768 * c < (61111 : K)) :
+    (122221 : K) < 65536 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (122220 : K) ≤ 65536 * c := by linarith [hlo, hcon]
+  have hx1 : 65536 * c ≤ (122221 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (122220 : K)) (b := (122221 : K)) (n := 8) (c := coeffs [332438121769840338266827112904065024, 2327112142475666838096049780533886976, 6981489747989623834784624654262353920, 11636118314223457621587854643386769408, 11636501814032433925505644673581038080, 6982228906150355791318040565848358400, 2327600339080156643575316061628744256, 332588109488491355449832268171110176, 17449465916864319364755563923679]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (122220 : K) (122221 : K) 8 (coeffs [332438121769840338266827112904065024, 2327112142475666838096049780533886976, 6981489747989623834784624654262353920, 11636118314223457621587854643386769408, 11636501814032433925505644673581038080, 6982228906150355791318040565848358400, 2327600339080156643575316061628744256, 332588109488491355449832268171110176, 17449465916864319364755563923679]) (65536 * c) = (-340282366920938463463374607431768211456 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `c < (244443 / 131072 : K)`, given `122221/65536 < c < 61111/32768`. -/
-theorem kashaev_N17_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (122221 / 65536 : K) < c) (hhi : c < (61111 / 32768 : K)) :
-    c < (244443 / 131072 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1) (b := (61111 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (244443 / 131072 : K)) (b := (61111 / 32768 : K)) (n := 8) (c := coeffs [42550724631709065173184014960826325729, 382962770708976935695874909524635227808, 1489320887262070427816374524009705122752, 3276547718086379834962784728429547501056, 4468071532095401141858503752381798131200, 3872370297320729674477133728127370944512, 2085143466523185929426828777132509872128, 638315304697144766454942634334758764544, 85109480300864647315844931931472986112]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (244443 / 131072 : K) (61111 / 32768 : K) 8 (coeffs [42550724631709065173184014960826325729, 382962770708976935695874909524635227808, 1489320887262070427816374524009705122752, 3276547718086379834962784728429547501056, 4468071532095401141858503752381798131200, 3872370297320729674477133728127370944512, 2085143466523185929426828777132509872128, 638315304697144766454942634334758764544, 85109480300864647315844931931472986112]) x = x ^ 8 + x ^ 7 - 7 * x ^ 6 - 6 * x ^ 5 + 15 * x ^ 4 + 10 * x ^ 3 - 10 * x ^ 2 - 4 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `131072 * c < (244443 : K)`, given `122221/65536 < c < 61111/32768`. -/
+theorem kashaev_N17_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (_hlo : (122221 : K) < 65536 * c) (hhi : 32768 * c < (61111 : K)) :
+    131072 * c < (244443 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (244443 : K) ≤ 131072 * c := by linarith [hhi, hcon]
+  have hx1 : 131072 * c ≤ (244444 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (244443 : K)) (b := (244444 : K)) (n := 8) (c := coeffs [42550724631709065173184014960826325729, 382962770708976935695874909524635227808, 1489320887262070427816374524009705122752, 3276547718086379834962784728429547501056, 4468071532095401141858503752381798131200, 3872370297320729674477133728127370944512, 2085143466523185929426828777132509872128, 638315304697144766454942634334758764544, 85109480300864647315844931931472986112]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (244443 : K) (244444 : K) 8 (coeffs [42550724631709065173184014960826325729, 382962770708976935695874909524635227808, 1489320887262070427816374524009705122752, 3276547718086379834962784728429547501056, 4468071532095401141858503752381798131200, 3872370297320729674477133728127370944512, 2085143466523185929426828777132509872128, 638315304697144766454942634334758764544, 85109480300864647315844931931472986112]) (131072 * c) = (87112285931760246646623899502532662132736 : K) * (c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `122221/65536 < c < 244443/131072`, `13404 < r_17(c) < 13405`. -/
-theorem kashaev_N17_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (122221 / 65536 : K) < c) (hhi : c < (244443 / 131072 : K)) :
+theorem kashaev_N17_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (122221 : K) < 65536 * c) (hhi : 131072 * c < (244443 : K)) :
     (13404 : K) < 80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 ∧ 80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 < 13405 := by
-  have blo := bernstein_pos (a := (122221 / 65536 : K)) (b := (244443 / 131072 : K)) (n := 7) (c := coeffs [231158703108761242874327178542106624, 1926551050009028196013142133540758528, 6704977768565874845303339702153214464, 12717177701529038610523821539454008576, 14259399511831326511593676826658407808, 9480977027127059484835439967336265408, 3468772860339760126426999653400677344, 539603065180596434825939720423373808]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (122221 / 65536 : K) (244443 / 131072 : K) 7 (coeffs [231158703108761242874327178542106624, 1926551050009028196013142133540758528, 6704977768565874845303339702153214464, 12717177701529038610523821539454008576, 14259399511831326511593676826658407808, 9480977027127059484835439967336265408, 3468772860339760126426999653400677344, 539603065180596434825939720423373808]) c = 80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 - 13404 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (244442 : K) ≤ 131072 * c := by linarith
+  have hx1 : 131072 * c ≤ (244443 : K) := by linarith
+  have blo := bernstein_pos (a := (244442 : K)) (b := (244443 : K)) (n := 7) (c := coeffs [231158703108761242874327178542106624, 1926551050009028196013142133540758528, 6704977768565874845303339702153214464, 12717177701529038610523821539454008576, 14259399511831326511593676826658407808, 9480977027127059484835439967336265408, 3468772860339760126426999653400677344, 539603065180596434825939720423373808]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (244442 : K) (244443 : K) 7 (coeffs [231158703108761242874327178542106624, 1926551050009028196013142133540758528, 6704977768565874845303339702153214464, 12717177701529038610523821539454008576, 14259399511831326511593676826658407808, 9480977027127059484835439967336265408, 3468772860339760126426999653400677344, 539603065180596434825939720423373808]) (131072 * c) = (664613997892457936451903530140172288 : K) * (80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689 - 13404) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (122221 / 65536 : K)) (b := (244443 / 131072 : K)) (n := 7) (c := coeffs [433455294783696693577576351598065664, 2725746935238177359150182577440447488, 7251916187175741820186634430790403584, 10544312224706989165292802015452021504, 9002090414404701264222946728247622272, 4475916928614557180654534165607352640, 1183525124907445428736325057580528672, 125010932711861501625963809716798480]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (122221 / 65536 : K) (244443 / 131072 : K) 7 (coeffs [433455294783696693577576351598065664, 2725746935238177359150182577440447488, 7251916187175741820186634430790403584, 10544312224706989165292802015452021504, 9002090414404701264222946728247622272, 4475916928614557180654534165607352640, 1183525124907445428736325057580528672, 125010932711861501625963809716798480]) c = 13405 - (80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 664613997892457936451903530140172288)).mp blo
+  have bhi := bernstein_pos (a := (244442 : K)) (b := (244443 : K)) (n := 7) (c := coeffs [433455294783696693577576351598065664, 2725746935238177359150182577440447488, 7251916187175741820186634430790403584, 10544312224706989165292802015452021504, 9002090414404701264222946728247622272, 4475916928614557180654534165607352640, 1183525124907445428736325057580528672, 125010932711861501625963809716798480]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (244442 : K) (244443 : K) 7 (coeffs [433455294783696693577576351598065664, 2725746935238177359150182577440447488, 7251916187175741820186634430790403584, 10544312224706989165292802015452021504, 9002090414404701264222946728247622272, 4475916928614557180654534165607352640, 1183525124907445428736325057580528672, 125010932711861501625963809716798480]) (131072 * c) = (664613997892457936451903530140172288 : K) * (13405 - (80 * c ^ 7 + 509 * c ^ 6 + 275 * c ^ 5 - 1597 * c ^ 4 - 1181 * c ^ 3 + 1280 * c ^ 2 + 722 * c + 689)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 664613997892457936451903530140172288)).mp bhi
   constructor <;> linarith
 
 /-- **`13404 < ⟨4₁⟩_17 < 13405`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_17`.
 Decided after 16 more sign(s) (decision depth 20); signs `++-++-+++-+-++-++-+-`. -/
-theorem kashaev_N17_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N17_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 8 + c ^ 7 - 7 * c ^ 6 - 6 * c ^ 5 + 15 * c ^ 4 + 10 * c ^ 3 - 10 * c ^ 2 - 4 * c + 1 = 0) (hlo : (3 : K) < 2 * c) (hhi : c < (2 : K)) :
     (13404 : K) < kashaevFigureEight c 17 ∧ kashaevFigureEight c 17 < 13405 := by
   have s1 := kashaev_N17_sign1 hc hlo hhi
   have s2 := kashaev_N17_sign2 hc s1 hhi
@@ -586,184 +657,260 @@ theorem kashaev_N18_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 3 - 3 * c -
     rw [sum_range_succ, hs17, hp17]; ring
   exact hs18
 
-/-- Sign 1 after the embedding window: `(3 / 2 : K) < c`, given `1 < c < 2`. -/
-theorem kashaev_N18_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Sign 1 after the embedding window: `(3 : K) < 2 * c`, given `1 < c < 2`. -/
+theorem kashaev_N18_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (1 : K) < c) (_hhi : c < (2 : K)) :
-    (3 / 2 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (1 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1 : K)) (b := (3 / 2 : K)) (n := 3) (c := coeffs [24, 72, 66, 17]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1 : K) (3 / 2 : K) 3 (coeffs [24, 72, 66, 17]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+    (3 : K) < 2 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (2 : K) ≤ 2 * c := by linarith [hlo, hcon]
+  have hx1 : 2 * c ≤ (3 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (2 : K)) (b := (3 : K)) (n := 3) (c := coeffs [24, 72, 66, 17]) (x := 2 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (2 : K) (3 : K) 3 (coeffs [24, 72, 66, 17]) (2 * c) = (-8 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N18_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
-    (7 / 4 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3 / 2 : K)) (b := (7 / 4 : K)) (n := 3) (c := coeffs [136, 348, 270, 57]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3 / 2 : K) (7 / 4 : K) 3 (coeffs [136, 348, 270, 57]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `(7 : K) < 4 * c`, given `3/2 < c < 2`. -/
+theorem kashaev_N18_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (3 : K) < 2 * c) (_hhi : c < (2 : K)) :
+    (7 : K) < 4 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (6 : K) ≤ 4 * c := by linarith [hlo, hcon]
+  have hx1 : 4 * c ≤ (7 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (6 : K)) (b := (7 : K)) (n := 3) (c := coeffs [136, 348, 270, 57]) (x := 4 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (6 : K) (7 : K) 3 (coeffs [136, 348, 270, 57]) (4 * c) = (-64 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N18_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 3) (c := coeffs [456, 972, 534, 17]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 3 (coeffs [456, 972, 534, 17]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N18_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 3) (c := coeffs [456, 972, 534, 17]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 3 (coeffs [456, 972, 534, 17]) (8 * c) = (-512 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N18_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 3) (c := coeffs [1887, 7776, 9984, 4096]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 3 (coeffs [1887, 7776, 9984, 4096]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N18_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 3) (c := coeffs [1887, 7776, 9984, 4096]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 3 (coeffs [1887, 7776, 9984, 4096]) (16 * c) = (4096 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N18_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (61 / 32 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (31 / 16 : K)) (n := 3) (c := coeffs [6821, 28554, 36828, 15096]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (31 / 16 : K) 3 (coeffs [6821, 28554, 36828, 15096]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `32 * c < (61 : K)`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N18_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : 16 * c < (31 : K)) :
+    32 * c < (61 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61 : K) ≤ 32 * c := by linarith [hhi, hcon]
+  have hx1 : 32 * c ≤ (62 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (61 : K)) (b := (62 : K)) (n := 3) (c := coeffs [6821, 28554, 36828, 15096]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61 : K) (62 : K) 3 (coeffs [6821, 28554, 36828, 15096]) (32 * c) = (32768 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `c < (121 / 64 : K)`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N18_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (61 / 32 : K)) :
-    c < (121 / 64 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (121 / 64 : K)) (b := (61 / 32 : K)) (n := 3) (c := coeffs [22569, 99342, 131340, 54568]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (121 / 64 : K) (61 / 32 : K) 3 (coeffs [22569, 99342, 131340, 54568]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `64 * c < (121 : K)`, given `15/8 < c < 61/32`. -/
+theorem kashaev_N18_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : 32 * c < (61 : K)) :
+    64 * c < (121 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (121 : K) ≤ 64 * c := by linarith [hhi, hcon]
+  have hx1 : 64 * c ≤ (122 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (121 : K)) (b := (122 : K)) (n := 3) (c := coeffs [22569, 99342, 131340, 54568]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (121 : K) (122 : K) 3 (coeffs [22569, 99342, 131340, 54568]) (64 * c) = (262144 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `c < (241 / 128 : K)`, given `15/8 < c < 121/64`. -/
-theorem kashaev_N18_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (121 / 64 : K)) :
-    c < (241 / 128 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (121 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (241 / 128 : K)) (b := (121 / 64 : K)) (n := 3) (c := coeffs [54737, 289302, 415116, 180552]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (241 / 128 : K) (121 / 64 : K) 3 (coeffs [54737, 289302, 415116, 180552]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `128 * c < (241 : K)`, given `15/8 < c < 121/64`. -/
+theorem kashaev_N18_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : 64 * c < (121 : K)) :
+    128 * c < (241 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (241 : K) ≤ 128 * c := by linarith [hhi, hcon]
+  have hx1 : 128 * c ≤ (242 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (241 : K)) (b := (242 : K)) (n := 3) (c := coeffs [54737, 289302, 415116, 180552]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (241 : K) (242 : K) 3 (coeffs [54737, 289302, 415116, 180552]) (128 * c) = (2097152 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `(481 / 256 : K) < c`, given `15/8 < c < 241/128`. -/
-theorem kashaev_N18_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (241 / 128 : K)) :
-    (481 / 256 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (481 / 256 : K)) (n := 3) (c := coeffs [557056, 1176576, 680544, 61023]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (481 / 256 : K) 3 (coeffs [557056, 1176576, 680544, 61023]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `(481 : K) < 256 * c`, given `15/8 < c < 241/128`. -/
+theorem kashaev_N18_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 128 * c < (241 : K)) :
+    (481 : K) < 256 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (480 : K) ≤ 256 * c := by linarith [hlo, hcon]
+  have hx1 : 256 * c ≤ (481 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (480 : K)) (b := (481 : K)) (n := 3) (c := coeffs [557056, 1176576, 680544, 61023]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (480 : K) (481 : K) 3 (coeffs [557056, 1176576, 680544, 61023]) (256 * c) = (-16777216 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `c < (963 / 512 : K)`, given `481/256 < c < 241/128`. -/
-theorem kashaev_N18_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (241 / 128 : K)) :
-    c < (963 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (241 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (963 / 512 : K)) (b := (241 / 128 : K)) (n := 3) (c := coeffs [1504603, 6509484, 8508048, 3503168]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (963 / 512 : K) (241 / 128 : K) 3 (coeffs [1504603, 6509484, 8508048, 3503168]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `512 * c < (963 : K)`, given `481/256 < c < 241/128`. -/
+theorem kashaev_N18_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 : K) < 256 * c) (hhi : 128 * c < (241 : K)) :
+    512 * c < (963 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (963 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (964 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (963 : K)) (b := (964 : K)) (n := 3) (c := coeffs [1504603, 6509484, 8508048, 3503168]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (963 : K) (964 : K) 3 (coeffs [1504603, 6509484, 8508048, 3503168]) (512 * c) = (134217728 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (1925 / 1024 : K)`, given `481/256 < c < 963/512`. -/
-theorem kashaev_N18_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (963 / 512 : K)) :
-    c < (1925 / 1024 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (963 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1925 / 1024 : K)) (b := (963 / 512 : K)) (n := 3) (c := coeffs [4059901, 20150850, 28127772, 12036824]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1925 / 1024 : K) (963 / 512 : K) 3 (coeffs [4059901, 20150850, 28127772, 12036824]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `1024 * c < (1925 : K)`, given `481/256 < c < 963/512`. -/
+theorem kashaev_N18_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 : K) < 256 * c) (hhi : 512 * c < (963 : K)) :
+    1024 * c < (1925 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1925 : K) ≤ 1024 * c := by linarith [hhi, hcon]
+  have hx1 : 1024 * c ≤ (1926 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1925 : K)) (b := (1926 : K)) (n := 3) (c := coeffs [4059901, 20150850, 28127772, 12036824]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1925 : K) (1926 : K) 3 (coeffs [4059901, 20150850, 28127772, 12036824]) (1024 * c) = (1073741824 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (3849 / 2048 : K)`, given `481/256 < c < 1925/1024`. -/
-theorem kashaev_N18_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 / 256 : K) < c) (hhi : c < (1925 / 1024 : K)) :
-    c < (3849 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (1925 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3849 / 2048 : K)) (b := (1925 / 1024 : K)) (n := 3) (c := coeffs [606169, 33679998, 65553036, 32479208]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3849 / 2048 : K) (1925 / 1024 : K) 3 (coeffs [606169, 33679998, 65553036, 32479208]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `2048 * c < (3849 : K)`, given `481/256 < c < 1925/1024`. -/
+theorem kashaev_N18_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (481 : K) < 256 * c) (hhi : 1024 * c < (1925 : K)) :
+    2048 * c < (3849 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3849 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3850 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3849 : K)) (b := (3850 : K)) (n := 3) (c := coeffs [606169, 33679998, 65553036, 32479208]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3849 : K) (3850 : K) 3 (coeffs [606169, 33679998, 65553036, 32479208]) (2048 * c) = (8589934592 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `(7697 / 4096 : K) < c`, given `481/256 < c < 3849/2048`. -/
-theorem kashaev_N18_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (481 / 256 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
-    (7697 / 4096 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (481 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (481 / 256 : K)) (b := (7697 / 4096 : K)) (n := 3) (c := coeffs [249950208, 622497024, 495120336, 122573519]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (481 / 256 : K) (7697 / 4096 : K) 3 (coeffs [249950208, 622497024, 495120336, 122573519]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `(7697 : K) < 4096 * c`, given `481/256 < c < 3849/2048`. -/
+theorem kashaev_N18_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (481 : K) < 256 * c) (_hhi : 2048 * c < (3849 : K)) :
+    (7697 : K) < 4096 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7696 : K) ≤ 4096 * c := by linarith [hlo, hcon]
+  have hx1 : 4096 * c ≤ (7697 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (7696 : K)) (b := (7697 : K)) (n := 3) (c := coeffs [249950208, 622497024, 495120336, 122573519]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7696 : K) (7697 : K) 3 (coeffs [249950208, 622497024, 495120336, 122573519]) (4096 * c) = (-68719476736 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `(15395 / 8192 : K) < c`, given `7697/4096 < c < 3849/2048`. -/
-theorem kashaev_N18_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7697 / 4096 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
-    (15395 / 8192 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (7697 / 4096 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7697 / 4096 : K)) (b := (15395 / 8192 : K)) (n := 3) (c := coeffs [980588152, 2432165340, 1922520042, 470942853]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7697 / 4096 : K) (15395 / 8192 : K) 3 (coeffs [980588152, 2432165340, 1922520042, 470942853]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `(15395 : K) < 8192 * c`, given `7697/4096 < c < 3849/2048`. -/
+theorem kashaev_N18_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (7697 : K) < 4096 * c) (_hhi : 2048 * c < (3849 : K)) :
+    (15395 : K) < 8192 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15394 : K) ≤ 8192 * c := by linarith [hlo, hcon]
+  have hx1 : 8192 * c ≤ (15395 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (15394 : K)) (b := (15395 : K)) (n := 3) (c := coeffs [980588152, 2432165340, 1922520042, 470942853]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15394 : K) (15395 : K) 3 (coeffs [980588152, 2432165340, 1922520042, 470942853]) (8192 * c) = (-549755813888 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `(30791 / 16384 : K) < c`, given `15395/8192 < c < 3849/2048`. -/
-theorem kashaev_N18_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15395 / 8192 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
-    (30791 / 16384 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (15395 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15395 / 8192 : K)) (b := (30791 / 16384 : K)) (n := 3) (c := coeffs [3767542824, 9263862540, 7225004238, 1728684521]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15395 / 8192 : K) (30791 / 16384 : K) 3 (coeffs [3767542824, 9263862540, 7225004238, 1728684521]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `(30791 : K) < 16384 * c`, given `15395/8192 < c < 3849/2048`. -/
+theorem kashaev_N18_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (15395 : K) < 8192 * c) (_hhi : 2048 * c < (3849 : K)) :
+    (30791 : K) < 16384 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (30790 : K) ≤ 16384 * c := by linarith [hlo, hcon]
+  have hx1 : 16384 * c ≤ (30791 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (30790 : K)) (b := (30791 : K)) (n := 3) (c := coeffs [3767542824, 9263862540, 7225004238, 1728684521]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (30790 : K) (30791 : K) 3 (coeffs [3767542824, 9263862540, 7225004238, 1728684521]) (16384 * c) = (-4398046511104 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `(61583 / 32768 : K) < c`, given `30791/16384 < c < 3849/2048`. -/
-theorem kashaev_N18_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (30791 / 16384 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
-    (61583 / 32768 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (30791 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (30791 / 16384 : K)) (b := (61583 / 32768 : K)) (n := 3) (c := coeffs [13829476168, 33332625804, 25176638358, 5673488721]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (30791 / 16384 : K) (61583 / 32768 : K) 3 (coeffs [13829476168, 33332625804, 25176638358, 5673488721]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `(61583 : K) < 32768 * c`, given `30791/16384 < c < 3849/2048`. -/
+theorem kashaev_N18_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (30791 : K) < 16384 * c) (_hhi : 2048 * c < (3849 : K)) :
+    (61583 : K) < 32768 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61582 : K) ≤ 32768 * c := by linarith [hlo, hcon]
+  have hx1 : 32768 * c ≤ (61583 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (61582 : K)) (b := (61583 : K)) (n := 3) (c := coeffs [13829476168, 33332625804, 25176638358, 5673488721]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61582 : K) (61583 : K) 3 (coeffs [13829476168, 33332625804, 25176638358, 5673488721]) (32768 * c) = (-35184372088832 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(123167 / 65536 : K) < c`, given `61583/32768 < c < 3849/2048`. -/
-theorem kashaev_N18_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (61583 / 32768 : K) < c) (_hhi : c < (3849 / 2048 : K)) :
-    (123167 / 65536 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (61583 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61583 / 32768 : K)) (b := (123167 / 65536 : K)) (n := 3) (c := coeffs [45387909768, 103539040524, 70913982246, 12762851489]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61583 / 32768 : K) (123167 / 65536 : K) 3 (coeffs [45387909768, 103539040524, 70913982246, 12762851489]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(123167 : K) < 65536 * c`, given `61583/32768 < c < 3849/2048`. -/
+theorem kashaev_N18_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (61583 : K) < 32768 * c) (_hhi : 2048 * c < (3849 : K)) :
+    (123167 : K) < 65536 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (123166 : K) ≤ 65536 * c := by linarith [hlo, hcon]
+  have hx1 : 65536 * c ≤ (123167 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (123166 : K)) (b := (123167 : K)) (n := 3) (c := coeffs [45387909768, 103539040524, 70913982246, 12762851489]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (123166 : K) (123167 : K) 3 (coeffs [45387909768, 103539040524, 70913982246, 12762851489]) (65536 * c) = (-281474976710656 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `c < (246335 / 131072 : K)`, given `123167/65536 < c < 3849/2048`. -/
-theorem kashaev_N18_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (123167 / 65536 : K) < c) (hhi : c < (3849 / 2048 : K)) :
-    c < (246335 / 131072 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 3 - 3 * x - 1) (b := (3849 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (246335 / 131072 : K)) (b := (3849 / 2048 : K)) (n := 3) (c := coeffs [28399638207, 215702103744, 346206031872, 158903566336]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (246335 / 131072 : K) (3849 / 2048 : K) 3 (coeffs [28399638207, 215702103744, 346206031872, 158903566336]) x = x ^ 3 - 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `131072 * c < (246335 : K)`, given `123167/65536 < c < 3849/2048`. -/
+theorem kashaev_N18_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (_hlo : (123167 : K) < 65536 * c) (hhi : 2048 * c < (3849 : K)) :
+    131072 * c < (246335 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (246335 : K) ≤ 131072 * c := by linarith [hhi, hcon]
+  have hx1 : 131072 * c ≤ (246336 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (246335 : K)) (b := (246336 : K)) (n := 3) (c := coeffs [28399638207, 215702103744, 346206031872, 158903566336]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (246335 : K) (246336 : K) 3 (coeffs [28399638207, 215702103744, 346206031872, 158903566336]) (131072 * c) = (2251799813685248 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `(492669 / 262144 : K) < c`, given `123167/65536 < c < 246335/131072`. -/
-theorem kashaev_N18_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (123167 / 65536 : K) < c) (_hhi : c < (246335 / 131072 : K)) :
-    (492669 / 262144 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 3 - 3 * x - 1) (a := (123167 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123167 / 65536 : K)) (b := (492669 / 262144 : K)) (n := 3) (c := coeffs [816822495296, 1928460641424, 1406452318956, 294814172827]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123167 / 65536 : K) (492669 / 262144 : K) 3 (coeffs [816822495296, 1928460641424, 1406452318956, 294814172827]) x = -(x ^ 3 - 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `(492669 : K) < 262144 * c`, given `123167/65536 < c < 246335/131072`. -/
+theorem kashaev_N18_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (123167 : K) < 65536 * c) (_hhi : 131072 * c < (246335 : K)) :
+    (492669 : K) < 262144 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (492668 : K) ≤ 262144 * c := by linarith [hlo, hcon]
+  have hx1 : 262144 * c ≤ (492669 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (492668 : K)) (b := (492669 : K)) (n := 3) (c := coeffs [816822495296, 1928460641424, 1406452318956, 294814172827]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (492668 : K) (492669 : K) 3 (coeffs [816822495296, 1928460641424, 1406452318956, 294814172827]) (262144 * c) = (-18014398509481984 : K) * (c ^ 3 - 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `492669/262144 < c < 246335/131072`, `20128 < r_18(c) < 20129`. -/
-theorem kashaev_N18_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (492669 / 262144 : K) < c) (hhi : c < (246335 / 131072 : K)) :
+theorem kashaev_N18_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (492669 : K) < 262144 * c) (hhi : 131072 * c < (246335 : K)) :
     (20128 : K) < 2539 * c ^ 2 + 4775 * c + 2186 ∧ 2539 * c ^ 2 + 4775 * c + 2186 < 20129 := by
-  have blo := bernstein_pos (a := (492669 / 262144 : K)) (b := (246335 / 131072 : K)) (n := 2) (c := coeffs [505958467, 4765427716, 4259471788]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (492669 / 262144 : K) (246335 / 131072 : K) 2 (coeffs [505958467, 4765427716, 4259471788]) c = 2539 * c ^ 2 + 4775 * c + 2186 - 20128 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (492669 : K) ≤ 262144 * c := by linarith
+  have hx1 : 262144 * c ≤ (492670 : K) := by linarith
+  have blo := bernstein_pos (a := (492669 : K)) (b := (492670 : K)) (n := 2) (c := coeffs [505958467, 4765427716, 4259471788]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (492669 : K) (492670 : K) 2 (coeffs [505958467, 4765427716, 4259471788]) (262144 * c) = (68719476736 : K) * (2539 * c ^ 2 + 4775 * c + 2186 - 20128) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (492669 / 262144 : K)) (b := (246335 / 131072 : K)) (n := 2) (c := coeffs [68213518269, 132673525756, 64460004948]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (492669 / 262144 : K) (246335 / 131072 : K) 2 (coeffs [68213518269, 132673525756, 64460004948]) c = 20129 - (2539 * c ^ 2 + 4775 * c + 2186) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 68719476736)).mp blo
+  have bhi := bernstein_pos (a := (492669 : K)) (b := (492670 : K)) (n := 2) (c := coeffs [68213518269, 132673525756, 64460004948]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (492669 : K) (492670 : K) 2 (coeffs [68213518269, 132673525756, 64460004948]) (262144 * c) = (68719476736 : K) * (20129 - (2539 * c ^ 2 + 4775 * c + 2186)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 68719476736)).mp bhi
   constructor <;> linarith
 
 /-- **`20128 < ⟨4₁⟩_18 < 20129`.** Embedding: the Gonshor window after
 3 signs, `1 < c < 2`, which holds only the largest root of `Ψ_18`.
 Decided after 18 more sign(s) (decision depth 21); signs `++-+++----+---+++++-+`. -/
-theorem kashaev_N18_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem kashaev_N18_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 3 - 3 * c - 1 = 0) (hlo : (1 : K) < c) (hhi : c < (2 : K)) :
     (20128 : K) < kashaevFigureEight c 18 ∧ kashaevFigureEight c 18 < 20129 := by
   have s1 := kashaev_N18_sign1 hc hlo hhi
@@ -993,203 +1140,287 @@ theorem kashaev_N19_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 9 + c ^ 8 -
     rw [sum_range_succ, hs18, hp18]; ring
   exact hs19
 
-/-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N19_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 9) (c := coeffs [534768128, 5004824832, 20456237568, 47799895296, 70071707328, 66367720672, 40132847648, 14608401552, 2762000378, 176718697]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 9 (coeffs [534768128, 5004824832, 20456237568, 47799895296, 70071707328, 66367720672, 40132847648, 14608401552, 2762000378, 176718697]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N19_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 9) (c := coeffs [534768128, 5004824832, 20456237568, 47799895296, 70071707328, 66367720672, 40132847648, 14608401552, 2762000378, 176718697]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 9 (coeffs [534768128, 5004824832, 20456237568, 47799895296, 70071707328, 66367720672, 40132847648, 14608401552, 2762000378, 176718697]) (8 * c) = (-134217728 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N19_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 9) (c := coeffs [378883537199, 4076167725360, 19195921569792, 52096733122560, 89994434641920, 102786113994752, 77716695023616, 37548214714368, 10526964842496, 1305670057984]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 9 (coeffs [378883537199, 4076167725360, 19195921569792, 52096733122560, 89994434641920, 102786113994752, 77716695023616, 37548214714368, 10526964842496, 1305670057984]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N19_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 9) (c := coeffs [378883537199, 4076167725360, 19195921569792, 52096733122560, 89994434641920, 102786113994752, 77716695023616, 37548214714368, 10526964842496, 1305670057984]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 9 (coeffs [378883537199, 4076167725360, 19195921569792, 52096733122560, 89994434641920, 102786113994752, 77716695023616, 37548214714368, 10526964842496, 1305670057984]) (16 * c) = (68719476736 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N19_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (61 / 32 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (31 / 16 : K)) (n := 9) (c := coeffs [50454685479293, 572497007719182, 2786917222165968, 7718448690051168, 13488039307354720, 15488070241126464, 11720397786859776, 5648148763344384, 1575344071427328, 193988371045888]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (31 / 16 : K) 9 (coeffs [50454685479293, 572497007719182, 2786917222165968, 7718448690051168, 13488039307354720, 15488070241126464, 11720397786859776, 5648148763344384, 1575344071427328, 193988371045888]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `32 * c < (61 : K)`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N19_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : 16 * c < (31 : K)) :
+    32 * c < (61 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61 : K) ≤ 32 * c := by linarith [hhi, hcon]
+  have hx1 : 32 * c ≤ (62 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (61 : K)) (b := (62 : K)) (n := 9) (c := coeffs [50454685479293, 572497007719182, 2786917222165968, 7718448690051168, 13488039307354720, 15488070241126464, 11720397786859776, 5648148763344384, 1575344071427328, 193988371045888]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61 : K) (62 : K) 9 (coeffs [50454685479293, 572497007719182, 2786917222165968, 7718448690051168, 13488039307354720, 15488070241126464, 11720397786859776, 5648148763344384, 1575344071427328, 193988371045888]) (32 * c) = (35184372088832 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `(121 / 64 : K) < c`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N19_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (61 / 32 : K)) :
-    (121 / 64 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (121 / 64 : K)) (n := 9) (c := coeffs [23718782006460416, 193813990881624064, 694274951296843776, 1425414742950805504, 1837729523443367936, 1528636918002032640, 807129801887705088, 252500372602789632, 39118081955529096, 1605116152654471]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (121 / 64 : K) 9 (coeffs [23718782006460416, 193813990881624064, 694274951296843776, 1425414742950805504, 1837729523443367936, 1528636918002032640, 807129801887705088, 252500372602789632, 39118081955529096, 1605116152654471]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `(121 : K) < 64 * c`, given `15/8 < c < 61/32`. -/
+theorem kashaev_N19_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 32 * c < (61 : K)) :
+    (121 : K) < 64 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (120 : K) ≤ 64 * c := by linarith [hlo, hcon]
+  have hx1 : 64 * c ≤ (121 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (120 : K)) (b := (121 : K)) (n := 9) (c := coeffs [23718782006460416, 193813990881624064, 694274951296843776, 1425414742950805504, 1837729523443367936, 1528636918002032640, 807129801887705088, 252500372602789632, 39118081955529096, 1605116152654471]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (120 : K) (121 : K) 9 (coeffs [23718782006460416, 193813990881624064, 694274951296843776, 1425414742950805504, 1837729523443367936, 1528636918002032640, 807129801887705088, 252500372602789632, 39118081955529096, 1605116152654471]) (64 * c) = (-18014398509481984 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `c < (243 / 128 : K)`, given `121/64 < c < 61/32`. -/
-theorem kashaev_N19_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (61 / 32 : K)) :
-    c < (243 / 128 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (243 / 128 : K)) (b := (61 / 32 : K)) (n := 9) (c := coeffs [5841418807144835027, 59589973819867151252, 266789514957525922496, 689693418897334591744, 1136600530024209865216, 1239954992847874693120, 896409379696258301952, 414453822992586964992, 111277758142808260608, 13226393070283784192]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (243 / 128 : K) (61 / 32 : K) 9 (coeffs [5841418807144835027, 59589973819867151252, 266789514957525922496, 689693418897334591744, 1136600530024209865216, 1239954992847874693120, 896409379696258301952, 414453822992586964992, 111277758142808260608, 13226393070283784192]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `128 * c < (243 : K)`, given `121/64 < c < 61/32`. -/
+theorem kashaev_N19_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 : K) < 64 * c) (hhi : 32 * c < (61 : K)) :
+    128 * c < (243 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (243 : K) ≤ 128 * c := by linarith [hhi, hcon]
+  have hx1 : 128 * c ≤ (244 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (243 : K)) (b := (244 : K)) (n := 9) (c := coeffs [5841418807144835027, 59589973819867151252, 266789514957525922496, 689693418897334591744, 1136600530024209865216, 1239954992847874693120, 896409379696258301952, 414453822992586964992, 111277758142808260608, 13226393070283784192]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (243 : K) (244 : K) 9 (coeffs [5841418807144835027, 59589973819867151252, 266789514957525922496, 689693418897334591744, 1136600530024209865216, 1239954992847874693120, 896409379696258301952, 414453822992586964992, 111277758142808260608, 13226393070283784192]) (128 * c) = (9223372036854775808 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `c < (485 / 256 : K)`, given `121/64 < c < 243/128`. -/
-theorem kashaev_N19_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (243 / 128 : K)) :
-    c < (485 / 256 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (243 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (485 / 256 : K)) (b := (243 / 128 : K)) (n := 9) (c := coeffs [1240145086264663159621, 12866661541722844235094, 58332939472069125801936, 152236673610359072516064, 252703080316014582659936, 277210151901620485059392, 201251254221355104409856, 93343979109842027673088, 25120853497099108986112, 2990806429258155533824]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (485 / 256 : K) (243 / 128 : K) 9 (coeffs [1240145086264663159621, 12866661541722844235094, 58332939472069125801936, 152236673610359072516064, 252703080316014582659936, 277210151901620485059392, 201251254221355104409856, 93343979109842027673088, 25120853497099108986112, 2990806429258155533824]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `256 * c < (485 : K)`, given `121/64 < c < 243/128`. -/
+theorem kashaev_N19_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 : K) < 64 * c) (hhi : 128 * c < (243 : K)) :
+    256 * c < (485 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (485 : K) ≤ 256 * c := by linarith [hhi, hcon]
+  have hx1 : 256 * c ≤ (486 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (485 : K)) (b := (486 : K)) (n := 9) (c := coeffs [1240145086264663159621, 12866661541722844235094, 58332939472069125801936, 152236673610359072516064, 252703080316014582659936, 277210151901620485059392, 201251254221355104409856, 93343979109842027673088, 25120853497099108986112, 2990806429258155533824]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (485 : K) (486 : K) 9 (coeffs [1240145086264663159621, 12866661541722844235094, 58332939472069125801936, 152236673610359072516064, 252703080316014582659936, 277210151901620485059392, 201251254221355104409856, 93343979109842027673088, 25120853497099108986112, 2990806429258155533824]) (256 * c) = (4722366482869645213696 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `c < (969 / 512 : K)`, given `121/64 < c < 485/256`. -/
-theorem kashaev_N19_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 / 64 : K) < c) (hhi : c < (485 / 256 : K)) :
-    c < (969 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (485 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (969 / 512 : K)) (b := (485 / 256 : K)) (n := 9) (c := coeffs [204098939977531246978313, 2262057664699923533974682, 10754560092176097015178640, 29088644450429944834382368, 49644867619654034500693216, 55676704476250488882127552, 41152345755980279558485248, 19371529013820381168241152, 5278017481580303635116288, 634954284167507537725952]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (969 / 512 : K) (485 / 256 : K) 9 (coeffs [204098939977531246978313, 2262057664699923533974682, 10754560092176097015178640, 29088644450429944834382368, 49644867619654034500693216, 55676704476250488882127552, 41152345755980279558485248, 19371529013820381168241152, 5278017481580303635116288, 634954284167507537725952]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `512 * c < (969 : K)`, given `121/64 < c < 485/256`. -/
+theorem kashaev_N19_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (121 : K) < 64 * c) (hhi : 256 * c < (485 : K)) :
+    512 * c < (969 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (969 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (970 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (969 : K)) (b := (970 : K)) (n := 9) (c := coeffs [204098939977531246978313, 2262057664699923533974682, 10754560092176097015178640, 29088644450429944834382368, 49644867619654034500693216, 55676704476250488882127552, 41152345755980279558485248, 19371529013820381168241152, 5278017481580303635116288, 634954284167507537725952]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (969 : K) (970 : K) 9 (coeffs [204098939977531246978313, 2262057664699923533974682, 10754560092176097015178640, 29088644450429944834382368, 49644867619654034500693216, 55676704476250488882127552, 41152345755980279558485248, 19371529013820381168241152, 5278017481580303635116288, 634954284167507537725952]) (512 * c) = (2417851639229258349412352 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `(1937 / 1024 : K) < c`, given `121/64 < c < 969/512`. -/
-theorem kashaev_N19_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (121 / 64 : K) < c) (_hhi : c < (969 / 512 : K)) :
-    (1937 / 1024 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (121 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (121 / 64 : K)) (b := (1937 / 1024 : K)) (n := 9) (c := coeffs [110302742110916744530886656, 886759088754396175880159232, 3122459928470691416018780160, 6293393611161294020825579520, 7949066631232713273901056000, 6455535778384671420641837056, 3306330160892412512308346880, 988840686031361054420327424, 139991045470446804062973936, 3621343845458079054140399]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (121 / 64 : K) (1937 / 1024 : K) 9 (coeffs [110302742110916744530886656, 886759088754396175880159232, 3122459928470691416018780160, 6293393611161294020825579520, 7949066631232713273901056000, 6455535778384671420641837056, 3306330160892412512308346880, 988840686031361054420327424, 139991045470446804062973936, 3621343845458079054140399]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `(1937 : K) < 1024 * c`, given `121/64 < c < 969/512`. -/
+theorem kashaev_N19_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (121 : K) < 64 * c) (_hhi : 512 * c < (969 : K)) :
+    (1937 : K) < 1024 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1936 : K) ≤ 1024 * c := by linarith [hlo, hcon]
+  have hx1 : 1024 * c ≤ (1937 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1936 : K)) (b := (1937 : K)) (n := 9) (c := coeffs [110302742110916744530886656, 886759088754396175880159232, 3122459928470691416018780160, 6293393611161294020825579520, 7949066631232713273901056000, 6455535778384671420641837056, 3306330160892412512308346880, 988840686031361054420327424, 139991045470446804062973936, 3621343845458079054140399]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1936 : K) (1937 : K) 9 (coeffs [110302742110916744530886656, 886759088754396175880159232, 3122459928470691416018780160, 6293393611161294020825579520, 7949066631232713273901056000, 6455535778384671420641837056, 3306330160892412512308346880, 988840686031361054420327424, 139991045470446804062973936, 3621343845458079054140399]) (1024 * c) = (-1237940039285380274899124224 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `c < (3875 / 2048 : K)`, given `1937/1024 < c < 969/512`. -/
-theorem kashaev_N19_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (969 / 512 : K)) :
-    c < (3875 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (969 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3875 / 2048 : K)) (b := (969 / 512 : K)) (n := 9) (c := coeffs [25732185674535839258843234563, 259268279158362950587565451972, 1147879955477145174673630596288, 2937151580764472477544481965312, 4794198657511825763447493401088, 5182993871698255446177160116224, 3714742121471447327485456924672, 1703301930745156041714451415040, 453666054752762762366117675008, 53503312521469951207882883072]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3875 / 2048 : K) (969 / 512 : K) 9 (coeffs [25732185674535839258843234563, 259268279158362950587565451972, 1147879955477145174673630596288, 2937151580764472477544481965312, 4794198657511825763447493401088, 5182993871698255446177160116224, 3714742121471447327485456924672, 1703301930745156041714451415040, 453666054752762762366117675008, 53503312521469951207882883072]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `2048 * c < (3875 : K)`, given `1937/1024 < c < 969/512`. -/
+theorem kashaev_N19_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 : K) < 1024 * c) (hhi : 512 * c < (969 : K)) :
+    2048 * c < (3875 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3875 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3876 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3875 : K)) (b := (3876 : K)) (n := 9) (c := coeffs [25732185674535839258843234563, 259268279158362950587565451972, 1147879955477145174673630596288, 2937151580764472477544481965312, 4794198657511825763447493401088, 5182993871698255446177160116224, 3714742121471447327485456924672, 1703301930745156041714451415040, 453666054752762762366117675008, 53503312521469951207882883072]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3875 : K) (3876 : K) 9 (coeffs [25732185674535839258843234563, 259268279158362950587565451972, 1147879955477145174673630596288, 2937151580764472477544481965312, 4794198657511825763447493401088, 5182993871698255446177160116224, 3714742121471447327485456924672, 1703301930745156041714451415040, 453666054752762762366117675008, 53503312521469951207882883072]) (2048 * c) = (633825300114114700748351602688 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (7749 / 4096 : K)`, given `1937/1024 < c < 3875/2048`. -/
-theorem kashaev_N19_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (3875 / 2048 : K)) :
-    c < (7749 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (3875 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7749 / 4096 : K)) (b := (3875 / 2048 : K)) (n := 9) (c := coeffs [6100976247660127388055888307621, 61970875370216586756719036961206, 276143664548295788879048463559632, 710303153447374034146320496806368, 1164447978699166931190034115901280, 1263482582265592107786178857350976, 908372367756505349221870249515264, 417621685020933923895970271663616, 111488187917850805606707681594624, 13174879065362349700527736096256]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7749 / 4096 : K) (3875 / 2048 : K) 9 (coeffs [6100976247660127388055888307621, 61970875370216586756719036961206, 276143664548295788879048463559632, 710303153447374034146320496806368, 1164447978699166931190034115901280, 1263482582265592107786178857350976, 908372367756505349221870249515264, 417621685020933923895970271663616, 111488187917850805606707681594624, 13174879065362349700527736096256]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `4096 * c < (7749 : K)`, given `1937/1024 < c < 3875/2048`. -/
+theorem kashaev_N19_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 : K) < 1024 * c) (hhi : 2048 * c < (3875 : K)) :
+    4096 * c < (7749 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7749 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7750 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7749 : K)) (b := (7750 : K)) (n := 9) (c := coeffs [6100976247660127388055888307621, 61970875370216586756719036961206, 276143664548295788879048463559632, 710303153447374034146320496806368, 1164447978699166931190034115901280, 1263482582265592107786178857350976, 908372367756505349221870249515264, 417621685020933923895970271663616, 111488187917850805606707681594624, 13174879065362349700527736096256]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7749 : K) (7750 : K) 9 (coeffs [6100976247660127388055888307621, 61970875370216586756719036961206, 276143664548295788879048463559632, 710303153447374034146320496806368, 1164447978699166931190034115901280, 1263482582265592107786178857350976, 908372367756505349221870249515264, 417621685020933923895970271663616, 111488187917850805606707681594624, 13174879065362349700527736096256]) (4096 * c) = (324518553658426726783156020576256 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (15497 / 8192 : K)`, given `1937/1024 < c < 7749/4096`. -/
-theorem kashaev_N19_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (7749 / 4096 : K)) :
-    c < (15497 / 8192 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (7749 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15497 / 8192 : K)) (b := (7749 / 4096 : K)) (n := 9) (c := coeffs [1317315792000513783625958008713673, 13660715860304160576965572678415706, 61863868226123406480914146715645328, 161201560481114040364302733967400480, 267086428523130739166561800141800672, 292375802884035819553140382988593856, 211780309661787301486800294746010880, 97991546867837309497331121684466176, 26305403729051354296522226520207616, 3123699838801985222684614813501952]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15497 / 8192 : K) (7749 / 4096 : K) 9 (coeffs [1317315792000513783625958008713673, 13660715860304160576965572678415706, 61863868226123406480914146715645328, 161201560481114040364302733967400480, 267086428523130739166561800141800672, 292375802884035819553140382988593856, 211780309661787301486800294746010880, 97991546867837309497331121684466176, 26305403729051354296522226520207616, 3123699838801985222684614813501952]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `8192 * c < (15497 : K)`, given `1937/1024 < c < 7749/4096`. -/
+theorem kashaev_N19_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 : K) < 1024 * c) (hhi : 4096 * c < (7749 : K)) :
+    8192 * c < (15497 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15497 : K) ≤ 8192 * c := by linarith [hhi, hcon]
+  have hx1 : 8192 * c ≤ (15498 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15497 : K)) (b := (15498 : K)) (n := 9) (c := coeffs [1317315792000513783625958008713673, 13660715860304160576965572678415706, 61863868226123406480914146715645328, 161201560481114040364302733967400480, 267086428523130739166561800141800672, 292375802884035819553140382988593856, 211780309661787301486800294746010880, 97991546867837309497331121684466176, 26305403729051354296522226520207616, 3123699838801985222684614813501952]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15497 : K) (15498 : K) 9 (coeffs [1317315792000513783625958008713673, 13660715860304160576965572678415706, 61863868226123406480914146715645328, 161201560481114040364302733967400480, 267086428523130739166561800141800672, 292375802884035819553140382988593856, 211780309661787301486800294746010880, 97991546867837309497331121684466176, 26305403729051354296522226520207616, 3123699838801985222684614813501952]) (8192 * c) = (166153499473114484112975882535043072 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (30993 / 16384 : K)`, given `1937/1024 < c < 15497/8192`. -/
-theorem kashaev_N19_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 / 1024 : K) < c) (hhi : c < (15497 / 8192 : K)) :
-    c < (30993 / 16384 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (15497 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (30993 / 16384 : K)) (b := (15497 / 8192 : K)) (n := 9) (c := coeffs [212611242210211471825811287417841041, 2375162420365165727731101179315067554, 11347487816822893871522808950807129232, 30787211322542755930235671374501946784, 52646102803940631982289142464037972448, 59112064863288151066126971684888262080, 43719135470591634662607538935232247040, 20584576535934722371654502048882999808, 5608143494069686164719435150554487040, 674465685504263057216490500461400576]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (30993 / 16384 : K) (15497 / 8192 : K) 9 (coeffs [212611242210211471825811287417841041, 2375162420365165727731101179315067554, 11347487816822893871522808950807129232, 30787211322542755930235671374501946784, 52646102803940631982289142464037972448, 59112064863288151066126971684888262080, 43719135470591634662607538935232247040, 20584576535934722371654502048882999808, 5608143494069686164719435150554487040, 674465685504263057216490500461400576]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `16384 * c < (30993 : K)`, given `1937/1024 < c < 15497/8192`. -/
+theorem kashaev_N19_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (1937 : K) < 1024 * c) (hhi : 8192 * c < (15497 : K)) :
+    16384 * c < (30993 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (30993 : K) ≤ 16384 * c := by linarith [hhi, hcon]
+  have hx1 : 16384 * c ≤ (30994 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (30993 : K)) (b := (30994 : K)) (n := 9) (c := coeffs [212611242210211471825811287417841041, 2375162420365165727731101179315067554, 11347487816822893871522808950807129232, 30787211322542755930235671374501946784, 52646102803940631982289142464037972448, 59112064863288151066126971684888262080, 43719135470591634662607538935232247040, 20584576535934722371654502048882999808, 5608143494069686164719435150554487040, 674465685504263057216490500461400576]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (30993 : K) (30994 : K) 9 (coeffs [212611242210211471825811287417841041, 2375162420365165727731101179315067554, 11347487816822893871522808950807129232, 30787211322542755930235671374501946784, 52646102803940631982289142464037972448, 59112064863288151066126971684888262080, 43719135470591634662607538935232247040, 20584576535934722371654502048882999808, 5608143494069686164719435150554487040, 674465685504263057216490500461400576]) (16384 * c) = (85070591730234615865843651857942052864 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `(61985 / 32768 : K) < c`, given `1937/1024 < c < 30993/16384`. -/
-theorem kashaev_N19_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (1937 / 1024 : K) < c) (_hhi : c < (30993 / 16384 : K)) :
-    (61985 / 32768 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (1937 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1937 / 1024 : K)) (b := (61985 / 32768 : K)) (n := 9) (c := coeffs [127414709320198780326016017181827923968, 1028645988598819932663538756686018772992, 3642213658327794056706072645040223551488, 7396243508546509226023972781245392224256, 9440896213584178651963281182858871308288, 7787340653623697887263210617655558930432, 4089132386747616246959749065914919026688, 1279991425788682714558220578755236032512, 201868205801682375049124587136080927968, 9303597223760350495300763789716778207]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1937 / 1024 : K) (61985 / 32768 : K) 9 (coeffs [127414709320198780326016017181827923968, 1028645988598819932663538756686018772992, 3642213658327794056706072645040223551488, 7396243508546509226023972781245392224256, 9440896213584178651963281182858871308288, 7787340653623697887263210617655558930432, 4089132386747616246959749065914919026688, 1279991425788682714558220578755236032512, 201868205801682375049124587136080927968, 9303597223760350495300763789716778207]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `(61985 : K) < 32768 * c`, given `1937/1024 < c < 30993/16384`. -/
+theorem kashaev_N19_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (1937 : K) < 1024 * c) (_hhi : 16384 * c < (30993 : K)) :
+    (61985 : K) < 32768 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61984 : K) ≤ 32768 * c := by linarith [hlo, hcon]
+  have hx1 : 32768 * c ≤ (61985 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (61984 : K)) (b := (61985 : K)) (n := 9) (c := coeffs [127414709320198780326016017181827923968, 1028645988598819932663538756686018772992, 3642213658327794056706072645040223551488, 7396243508546509226023972781245392224256, 9440896213584178651963281182858871308288, 7787340653623697887263210617655558930432, 4089132386747616246959749065914919026688, 1279991425788682714558220578755236032512, 201868205801682375049124587136080927968, 9303597223760350495300763789716778207]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61984 : K) (61985 : K) 9 (coeffs [127414709320198780326016017181827923968, 1028645988598819932663538756686018772992, 3642213658327794056706072645040223551488, 7396243508546509226023972781245392224256, 9440896213584178651963281182858871308288, 7787340653623697887263210617655558930432, 4089132386747616246959749065914919026688, 1279991425788682714558220578755236032512, 201868205801682375049124587136080927968, 9303597223760350495300763789716778207]) (32768 * c) = (-43556142965880123323311949751266331066368 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `c < (123971 / 65536 : K)`, given `61985/32768 < c < 30993/16384`. -/
-theorem kashaev_N19_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (30993 / 16384 : K)) :
-    c < (123971 / 65536 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (30993 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123971 / 65536 : K)) (b := (30993 / 16384 : K)) (n := 9) (c := coeffs [25482495256204251787238530021234339691299, 259591558813891855141207140686108487770340, 1159365805881269427455555825318268874260672, 2987526596021277097044430684139365726076160, 4904810543917215054270088143359929805150720, 5328342270420654641960575313256685072873472, 3834590049148366742865143129172095873171456, 1764411129715205560819858152722618187317248, 471357422245927354658351137062111103614976, 55734761477953676070305474128862521851904]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123971 / 65536 : K) (30993 / 16384 : K) 9 (coeffs [25482495256204251787238530021234339691299, 259591558813891855141207140686108487770340, 1159365805881269427455555825318268874260672, 2987526596021277097044430684139365726076160, 4904810543917215054270088143359929805150720, 5328342270420654641960575313256685072873472, 3834590049148366742865143129172095873171456, 1764411129715205560819858152722618187317248, 471357422245927354658351137062111103614976, 55734761477953676070305474128862521851904]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `65536 * c < (123971 : K)`, given `61985/32768 < c < 30993/16384`. -/
+theorem kashaev_N19_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 : K) < 32768 * c) (hhi : 16384 * c < (30993 : K)) :
+    65536 * c < (123971 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (123971 : K) ≤ 65536 * c := by linarith [hhi, hcon]
+  have hx1 : 65536 * c ≤ (123972 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (123971 : K)) (b := (123972 : K)) (n := 9) (c := coeffs [25482495256204251787238530021234339691299, 259591558813891855141207140686108487770340, 1159365805881269427455555825318268874260672, 2987526596021277097044430684139365726076160, 4904810543917215054270088143359929805150720, 5328342270420654641960575313256685072873472, 3834590049148366742865143129172095873171456, 1764411129715205560819858152722618187317248, 471357422245927354658351137062111103614976, 55734761477953676070305474128862521851904]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (123971 : K) (123972 : K) 9 (coeffs [25482495256204251787238530021234339691299, 259591558813891855141207140686108487770340, 1159365805881269427455555825318268874260672, 2987526596021277097044430684139365726076160, 4904810543917215054270088143359929805150720, 5328342270420654641960575313256685072873472, 3834590049148366742865143129172095873171456, 1764411129715205560819858152722618187317248, 471357422245927354658351137062111103614976, 55734761477953676070305474128862521851904]) (65536 * c) = (22300745198530623141535718272648361505980416 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `c < (247941 / 131072 : K)`, given `61985/32768 < c < 123971/65536`. -/
-theorem kashaev_N19_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (123971 / 65536 : K)) :
-    c < (247941 / 131072 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (123971 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (247941 / 131072 : K)) (b := (123971 / 65536 : K)) (n := 9) (c := coeffs [5303672645388173033376265112726081008847333, 55476013681701677487501791682131665811722742, 252876299264526516317124188471674346014401488, 662314213984338064303569772306096381341857248, 1101877012207355753401882942464157794732892000, 1210284121129928251635892079786425643254091584, 879128431837176091993281810099483144648857856, 407743597741829437840879126493643677152433664, 109679568154527473437243691491127983077051648, 13047037571176576915066127370871981921945088]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (247941 / 131072 : K) (123971 / 65536 : K) 9 (coeffs [5303672645388173033376265112726081008847333, 55476013681701677487501791682131665811722742, 252876299264526516317124188471674346014401488, 662314213984338064303569772306096381341857248, 1101877012207355753401882942464157794732892000, 1210284121129928251635892079786425643254091584, 879128431837176091993281810099483144648857856, 407743597741829437840879126493643677152433664, 109679568154527473437243691491127983077051648, 13047037571176576915066127370871981921945088]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `131072 * c < (247941 : K)`, given `61985/32768 < c < 123971/65536`. -/
+theorem kashaev_N19_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 : K) < 32768 * c) (hhi : 65536 * c < (123971 : K)) :
+    131072 * c < (247941 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (247941 : K) ≤ 131072 * c := by linarith [hhi, hcon]
+  have hx1 : 131072 * c ≤ (247942 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (247941 : K)) (b := (247942 : K)) (n := 9) (c := coeffs [5303672645388173033376265112726081008847333, 55476013681701677487501791682131665811722742, 252876299264526516317124188471674346014401488, 662314213984338064303569772306096381341857248, 1101877012207355753401882942464157794732892000, 1210284121129928251635892079786425643254091584, 879128431837176091993281810099483144648857856, 407743597741829437840879126493643677152433664, 109679568154527473437243691491127983077051648, 13047037571176576915066127370871981921945088]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (247941 : K) (247942 : K) 9 (coeffs [5303672645388173033376265112726081008847333, 55476013681701677487501791682131665811722742, 252876299264526516317124188471674346014401488, 662314213984338064303569772306096381341857248, 1101877012207355753401882942464157794732892000, 1210284121129928251635892079786425643254091584, 879128431837176091993281810099483144648857856, 407743597741829437840879126493643677152433664, 109679568154527473437243691491127983077051648, 13047037571176576915066127370871981921945088]) (131072 * c) = (11417981541647679048466287755595961091061972992 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `c < (495881 / 262144 : K)`, given `61985/32768 < c < 247941/131072`. -/
-theorem kashaev_N19_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 / 32768 : K) < c) (hhi : c < (247941 / 131072 : K)) :
-    c < (495881 / 262144 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (247941 / 131072 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (495881 / 262144 : K)) (b := (247941 / 131072 : K)) (n := 9) (c := coeffs [733334512150701209491665401164756636679072329, 8582104646883458838961124011435288771297957338, 42256846581910984986439491119130625150660122000, 117099094981791284284448225430303122157100430880, 203398503365102365917953876565532639305882572000, 231148545714673273517105644134405708680717998784, 172599179681425439436989181271336757022220432640, 81899764225210152887166858831841870515147721216, 22457125822407422569896285788536965485351743744, 2715480394438744593088647737715753476529834496]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (495881 / 262144 : K) (247941 / 131072 : K) 9 (coeffs [733334512150701209491665401164756636679072329, 8582104646883458838961124011435288771297957338, 42256846581910984986439491119130625150660122000, 117099094981791284284448225430303122157100430880, 203398503365102365917953876565532639305882572000, 231148545714673273517105644134405708680717998784, 172599179681425439436989181271336757022220432640, 81899764225210152887166858831841870515147721216, 22457125822407422569896285788536965485351743744, 2715480394438744593088647737715753476529834496]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `262144 * c < (495881 : K)`, given `61985/32768 < c < 247941/131072`. -/
+theorem kashaev_N19_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (61985 : K) < 32768 * c) (hhi : 131072 * c < (247941 : K)) :
+    262144 * c < (495881 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (495881 : K) ≤ 262144 * c := by linarith [hhi, hcon]
+  have hx1 : 262144 * c ≤ (495882 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (495881 : K)) (b := (495882 : K)) (n := 9) (c := coeffs [733334512150701209491665401164756636679072329, 8582104646883458838961124011435288771297957338, 42256846581910984986439491119130625150660122000, 117099094981791284284448225430303122157100430880, 203398503365102365917953876565532639305882572000, 231148545714673273517105644134405708680717998784, 172599179681425439436989181271336757022220432640, 81899764225210152887166858831841870515147721216, 22457125822407422569896285788536965485351743744, 2715480394438744593088647737715753476529834496]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (495881 : K) (495882 : K) 9 (coeffs [733334512150701209491665401164756636679072329, 8582104646883458838961124011435288771297957338, 42256846581910984986439491119130625150660122000, 117099094981791284284448225430303122157100430880, 203398503365102365917953876565532639305882572000, 231148545714673273517105644134405708680717998784, 172599179681425439436989181271336757022220432640, 81899764225210152887166858831841870515147721216, 22457125822407422569896285788536965485351743744, 2715480394438744593088647737715753476529834496]) (262144 * c) = (5846006549323611672814739330865132078623730171904 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `(991761 / 524288 : K) < c`, given `61985/32768 < c < 495881/262144`. -/
-theorem kashaev_N19_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (61985 / 32768 : K) < c) (_hhi : c < (495881 / 262144 : K)) :
-    (991761 / 524288 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (61985 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61985 / 32768 : K)) (b := (991761 / 524288 : K)) (n := 9) (c := coeffs [639338332979313592301026914570473336024808292352, 5246655467094262963762973375401181388505337561088, 18957057113621493933998105520551144577187134308352, 39497466686941927447633689218599256750245646696448, 52142676937485405337740180708531373982903332503552, 45039130618845507830650412740189426717643258331136, 25290374049630623425380183226605334788076372410368, 8809133801211263906568472389882329936021775129600, 1694882307727050698107083957862212008854160262512, 131942167350924838911032604048343900629790058863]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61985 / 32768 : K) (991761 / 524288 : K) 9 (coeffs [639338332979313592301026914570473336024808292352, 5246655467094262963762973375401181388505337561088, 18957057113621493933998105520551144577187134308352, 39497466686941927447633689218599256750245646696448, 52142676937485405337740180708531373982903332503552, 45039130618845507830650412740189426717643258331136, 25290374049630623425380183226605334788076372410368, 8809133801211263906568472389882329936021775129600, 1694882307727050698107083957862212008854160262512, 131942167350924838911032604048343900629790058863]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `(991761 : K) < 524288 * c`, given `61985/32768 < c < 495881/262144`. -/
+theorem kashaev_N19_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (61985 : K) < 32768 * c) (_hhi : 262144 * c < (495881 : K)) :
+    (991761 : K) < 524288 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (991760 : K) ≤ 524288 * c := by linarith [hlo, hcon]
+  have hx1 : 524288 * c ≤ (991761 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (991760 : K)) (b := (991761 : K)) (n := 9) (c := coeffs [639338332979313592301026914570473336024808292352, 5246655467094262963762973375401181388505337561088, 18957057113621493933998105520551144577187134308352, 39497466686941927447633689218599256750245646696448, 52142676937485405337740180708531373982903332503552, 45039130618845507830650412740189426717643258331136, 25290374049630623425380183226605334788076372410368, 8809133801211263906568472389882329936021775129600, 1694882307727050698107083957862212008854160262512, 131942167350924838911032604048343900629790058863]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (991760 : K) (991761 : K) 9 (coeffs [639338332979313592301026914570473336024808292352, 5246655467094262963762973375401181388505337561088, 18957057113621493933998105520551144577187134308352, 39497466686941927447633689218599256750245646696448, 52142676937485405337740180708531373982903332503552, 45039130618845507830650412740189426717643258331136, 25290374049630623425380183226605334788076372410368, 8809133801211263906568472389882329936021775129600, 1694882307727050698107083957862212008854160262512, 131942167350924838911032604048343900629790058863]) (524288 * c) = (-2993155353253689176481146537402947624255349848014848 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `c < (1983523 / 1048576 : K)`, given `991761/524288 < c < 495881/262144`. -/
-theorem kashaev_N19_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (991761 / 524288 : K) < c) (hhi : c < (495881 / 262144 : K)) :
-    c < (1983523 / 1048576 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (495881 / 262144 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1983523 / 1048576 : K)) (b := (495881 / 262144 : K)) (n := 9) (c := coeffs [62341576924333697961417346669211382760459734365699, 690971008335440153653496966609710690795930120912836, 3283472146817954352428013552060605773141635690212544, 8873809255979403389148210375856547382525279530845440, 15129278227017981597755009686570436210506448506231296, 16947845543012494673926166745986642860114614516070400, 12510943887970446141975076323182638298471191171153920, 5881425455385865747996563729776640775125515052318720, 1600254666335721592465904044669584007447202854797312, 192239242353233417860983134922933963765598736613376]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1983523 / 1048576 : K) (495881 / 262144 : K) 9 (coeffs [62341576924333697961417346669211382760459734365699, 690971008335440153653496966609710690795930120912836, 3283472146817954352428013552060605773141635690212544, 8873809255979403389148210375856547382525279530845440, 15129278227017981597755009686570436210506448506231296, 16947845543012494673926166745986642860114614516070400, 12510943887970446141975076323182638298471191171153920, 5881425455385865747996563729776640775125515052318720, 1600254666335721592465904044669584007447202854797312, 192239242353233417860983134922933963765598736613376]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `1048576 * c < (1983523 : K)`, given `991761/524288 < c < 495881/262144`. -/
+theorem kashaev_N19_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (991761 : K) < 524288 * c) (hhi : 262144 * c < (495881 : K)) :
+    1048576 * c < (1983523 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1983523 : K) ≤ 1048576 * c := by linarith [hhi, hcon]
+  have hx1 : 1048576 * c ≤ (1983524 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1983523 : K)) (b := (1983524 : K)) (n := 9) (c := coeffs [62341576924333697961417346669211382760459734365699, 690971008335440153653496966609710690795930120912836, 3283472146817954352428013552060605773141635690212544, 8873809255979403389148210375856547382525279530845440, 15129278227017981597755009686570436210506448506231296, 16947845543012494673926166745986642860114614516070400, 12510943887970446141975076323182638298471191171153920, 5881425455385865747996563729776640775125515052318720, 1600254666335721592465904044669584007447202854797312, 192239242353233417860983134922933963765598736613376]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1983523 : K) (1983524 : K) 9 (coeffs [62341576924333697961417346669211382760459734365699, 690971008335440153653496966609710690795930120912836, 3283472146817954352428013552060605773141635690212544, 8873809255979403389148210375856547382525279530845440, 15129278227017981597755009686570436210506448506231296, 16947845543012494673926166745986642860114614516070400, 12510943887970446141975076323182638298471191171153920, 5881425455385865747996563729776640775125515052318720, 1600254666335721592465904044669584007447202854797312, 192239242353233417860983134922933963765598736613376]) (1048576 * c) = (1532495540865888858358347027150309183618739122183602176 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 19 after the embedding window: `(3967045 / 2097152 : K) < c`, given `991761/524288 < c < 1983523/1048576`. -/
-theorem kashaev_N19_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (991761 / 524288 : K) < c) (_hhi : c < (1983523 / 1048576 : K)) :
-    (3967045 / 2097152 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (a := (991761 / 524288 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (991761 / 524288 : K)) (b := (3967045 / 2097152 : K)) (n := 9) (c := coeffs [34587847518040840971493730955649063486695685190582272, 278037477658759466378158618988594038013060211430064128, 979137201896842706980281675266512652675750586053754880, 1974290230347935470368358082245995574835483408092086272, 2495890103871300130316208931227495129194116430783842304, 2030344481686946656302638802206216372258592987211033088, 1043198985979099460677178170228622519290227189220922112, 314072027347489754823667939353085921073559965448209088, 45264666566389136875314060625989740347095029022278172, 1334588790540927947653125510377198813188348089987163]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (991761 / 524288 : K) (3967045 / 2097152 : K) 9 (coeffs [34587847518040840971493730955649063486695685190582272, 278037477658759466378158618988594038013060211430064128, 979137201896842706980281675266512652675750586053754880, 1974290230347935470368358082245995574835483408092086272, 2495890103871300130316208931227495129194116430783842304, 2030344481686946656302638802206216372258592987211033088, 1043198985979099460677178170228622519290227189220922112, 314072027347489754823667939353085921073559965448209088, 45264666566389136875314060625989740347095029022278172, 1334588790540927947653125510377198813188348089987163]) x = -(x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 19 after the embedding window: `(3967045 : K) < 2097152 * c`, given `991761/524288 < c < 1983523/1048576`. -/
+theorem kashaev_N19_sign19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (991761 : K) < 524288 * c) (_hhi : 1048576 * c < (1983523 : K)) :
+    (3967045 : K) < 2097152 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3967044 : K) ≤ 2097152 * c := by linarith [hlo, hcon]
+  have hx1 : 2097152 * c ≤ (3967045 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (3967044 : K)) (b := (3967045 : K)) (n := 9) (c := coeffs [34587847518040840971493730955649063486695685190582272, 278037477658759466378158618988594038013060211430064128, 979137201896842706980281675266512652675750586053754880, 1974290230347935470368358082245995574835483408092086272, 2495890103871300130316208931227495129194116430783842304, 2030344481686946656302638802206216372258592987211033088, 1043198985979099460677178170228622519290227189220922112, 314072027347489754823667939353085921073559965448209088, 45264666566389136875314060625989740347095029022278172, 1334588790540927947653125510377198813188348089987163]) (x := 2097152 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3967044 : K) (3967045 : K) 9 (coeffs [34587847518040840971493730955649063486695685190582272, 278037477658759466378158618988594038013060211430064128, 979137201896842706980281675266512652675750586053754880, 1974290230347935470368358082245995574835483408092086272, 2495890103871300130316208931227495129194116430783842304, 2030344481686946656302638802206216372258592987211033088, 1043198985979099460677178170228622519290227189220922112, 314072027347489754823667939353085921073559965448209088, 45264666566389136875314060625989740347095029022278172, 1334588790540927947653125510377198813188348089987163]) (2097152 * c) = (-784637716923335095479473677900958302012794430558004314112 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 20 after the embedding window: `c < (7934091 / 4194304 : K)`, given `3967045/2097152 < c < 1983523/1048576`. -/
-theorem kashaev_N19_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (3967045 / 2097152 : K) < c) (hhi : c < (1983523 / 1048576 : K)) :
-    c < (7934091 / 4194304 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1) (b := (1983523 / 1048576 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7934091 / 4194304 : K)) (b := (1983523 / 1048576 : K)) (n := 9) (c := coeffs [7829566523531817458365764301894316660860759774876742059, 78978988612782841172956983402881886244876864746555203948, 349967527971833272326267973970619531354187718089255001280, 896044602621594279909937473367744681516704199611328474880, 1463247508671897066541956463760475773711180937039349312000, 1582428162119945783127196771507316328907571235687831496704, 1134405909517699973051459696009980682670522760509226598400, 520225604326206281671700429045144332299766854169857294336, 138569315336819589422139548205370673294524935408426614784, 16342470341252532918397788925253748722357956605561798656]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7934091 / 4194304 : K) (1983523 / 1048576 : K) 9 (coeffs [7829566523531817458365764301894316660860759774876742059, 78978988612782841172956983402881886244876864746555203948, 349967527971833272326267973970619531354187718089255001280, 896044602621594279909937473367744681516704199611328474880, 1463247508671897066541956463760475773711180937039349312000, 1582428162119945783127196771507316328907571235687831496704, 1134405909517699973051459696009980682670522760509226598400, 520225604326206281671700429045144332299766854169857294336, 138569315336819589422139548205370673294524935408426614784, 16342470341252532918397788925253748722357956605561798656]) x = x ^ 9 + x ^ 8 - 8 * x ^ 7 - 7 * x ^ 6 + 21 * x ^ 5 + 15 * x ^ 4 - 20 * x ^ 3 - 10 * x ^ 2 + 5 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 20 after the embedding window: `4194304 * c < (7934091 : K)`, given `3967045/2097152 < c < 1983523/1048576`. -/
+theorem kashaev_N19_sign20 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (_hlo : (3967045 : K) < 2097152 * c) (hhi : 1048576 * c < (1983523 : K)) :
+    4194304 * c < (7934091 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7934091 : K) ≤ 4194304 * c := by linarith [hhi, hcon]
+  have hx1 : 4194304 * c ≤ (7934092 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7934091 : K)) (b := (7934092 : K)) (n := 9) (c := coeffs [7829566523531817458365764301894316660860759774876742059, 78978988612782841172956983402881886244876864746555203948, 349967527971833272326267973970619531354187718089255001280, 896044602621594279909937473367744681516704199611328474880, 1463247508671897066541956463760475773711180937039349312000, 1582428162119945783127196771507316328907571235687831496704, 1134405909517699973051459696009980682670522760509226598400, 520225604326206281671700429045144332299766854169857294336, 138569315336819589422139548205370673294524935408426614784, 16342470341252532918397788925253748722357956605561798656]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7934091 : K) (7934092 : K) 9 (coeffs [7829566523531817458365764301894316660860759774876742059, 78978988612782841172956983402881886244876864746555203948, 349967527971833272326267973970619531354187718089255001280, 896044602621594279909937473367744681516704199611328474880, 1463247508671897066541956463760475773711180937039349312000, 1582428162119945783127196771507316328907571235687831496704, 1134405909517699973051459696009980682670522760509226598400, 520225604326206281671700429045144332299766854169857294336, 138569315336819589422139548205370673294524935408426614784, 16342470341252532918397788925253748722357956605561798656]) (4194304 * c) = (401734511064747568885490523085290650630550748445698208825344 : K) * (c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `3967045/2097152 < c < 7934091/4194304`, `30092 < r_19(c) < 30093`. -/
-theorem kashaev_N19_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (3967045 / 2097152 : K) < c) (hhi : c < (7934091 / 4194304 : K)) :
+theorem kashaev_N19_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (3967045 : K) < 2097152 * c) (hhi : 4194304 * c < (7934091 : K)) :
     (30092 : K) < 289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 ∧ 289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 < 30093 := by
-  have blo := bernstein_pos (a := (3967045 / 2097152 : K)) (b := (7934091 / 4194304 : K)) (n := 8) (c := coeffs [91253329431998412280350734688467809395573086244110592, 734211329548065675561947476428887075494442087224851456, 2584386085144638683318404204546040181380695684380763904, 5198065038550364703691041257849392467526814935486941440, 6534197389524653053722870572027415706594971867510623328, 5256650789497351287380633268091294466874034719818263104, 2642971836091625969890102316142241038594842353786783344, 759319508525346443294179596655073200301057547959107312, 95438025928211990716073771620482474230266298566882433]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (3967045 / 2097152 : K) (7934091 / 4194304 : K) 8 (coeffs [91253329431998412280350734688467809395573086244110592, 734211329548065675561947476428887075494442087224851456, 2584386085144638683318404204546040181380695684380763904, 5198065038550364703691041257849392467526814935486941440, 6534197389524653053722870572027415706594971867510623328, 5256650789497351287380633268091294466874034719818263104, 2642971836091625969890102316142241038594842353786783344, 759319508525346443294179596655073200301057547959107312, 95438025928211990716073771620482474230266298566882433]) c = 289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 - 30092 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (7934090 : K) ≤ 4194304 * c := by linarith
+  have hx1 : 4194304 * c ≤ (7934091 : K) := by linarith
+  have blo := bernstein_pos (a := (7934090 : K)) (b := (7934091 : K)) (n := 8) (c := coeffs [91253329431998412280350734688467809395573086244110592, 734211329548065675561947476428887075494442087224851456, 2584386085144638683318404204546040181380695684380763904, 5198065038550364703691041257849392467526814935486941440, 6534197389524653053722870572027415706594971867510623328, 5256650789497351287380633268091294466874034719818263104, 2642971836091625969890102316142241038594842353786783344, 759319508525346443294179596655073200301057547959107312, 95438025928211990716073771620482474230266298566882433]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (7934090 : K) (7934091 : K) 8 (coeffs [91253329431998412280350734688467809395573086244110592, 734211329548065675561947476428887075494442087224851456, 2584386085144638683318404204546040181380695684380763904, 5198065038550364703691041257849392467526814935486941440, 6534197389524653053722870572027415706594971867510623328, 5256650789497351287380633268091294466874034719818263104, 2642971836091625969890102316142241038594842353786783344, 759319508525346443294179596655073200301057547959107312, 95438025928211990716073771620482474230266298566882433]) (4194304 * c) = (95780971304118053647396689196894323976171195136475136 : K) * (289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964 - 30092) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (3967045 / 2097152 : K)) (b := (7934091 / 4194304 : K)) (n := 8) (c := coeffs [4527641872119641367045954508426514580598108892364544, 32036440884878753617226037146267516314927473866949632, 97481111370666818808703092967000889952097779440539904, 165669354480246300563173337176689675138771992155666176, 170470601763610701594897671755186971737011792042636192, 107083603533259716873581326934787675791552207824344512, 38895360423679532237004981370800032737951110034520464, 6928261907597985884993916920081391508312013132693776, 342945375906062931322917576411849745904896569592703]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (3967045 / 2097152 : K) (7934091 / 4194304 : K) 8 (coeffs [4527641872119641367045954508426514580598108892364544, 32036440884878753617226037146267516314927473866949632, 97481111370666818808703092967000889952097779440539904, 165669354480246300563173337176689675138771992155666176, 170470601763610701594897671755186971737011792042636192, 107083603533259716873581326934787675791552207824344512, 38895360423679532237004981370800032737951110034520464, 6928261907597985884993916920081391508312013132693776, 342945375906062931322917576411849745904896569592703]) c = 30093 - (289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 95780971304118053647396689196894323976171195136475136)).mp blo
+  have bhi := bernstein_pos (a := (7934090 : K)) (b := (7934091 : K)) (n := 8) (c := coeffs [4527641872119641367045954508426514580598108892364544, 32036440884878753617226037146267516314927473866949632, 97481111370666818808703092967000889952097779440539904, 165669354480246300563173337176689675138771992155666176, 170470601763610701594897671755186971737011792042636192, 107083603533259716873581326934787675791552207824344512, 38895360423679532237004981370800032737951110034520464, 6928261907597985884993916920081391508312013132693776, 342945375906062931322917576411849745904896569592703]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (7934090 : K) (7934091 : K) 8 (coeffs [4527641872119641367045954508426514580598108892364544, 32036440884878753617226037146267516314927473866949632, 97481111370666818808703092967000889952097779440539904, 165669354480246300563173337176689675138771992155666176, 170470601763610701594897671755186971737011792042636192, 107083603533259716873581326934787675791552207824344512, 38895360423679532237004981370800032737951110034520464, 6928261907597985884993916920081391508312013132693776, 342945375906062931322917576411849745904896569592703]) (4194304 * c) = (95780971304118053647396689196894323976171195136475136 : K) * (30093 - (289 * c ^ 8 + 769 * c ^ 7 - 620 * c ^ 6 - 3045 * c ^ 5 - 747 * c ^ 4 + 3415 * c ^ 3 + 1528 * c ^ 2 - 930 * c + 964)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 95780971304118053647396689196894323976171195136475136)).mp bhi
   constructor <;> linarith
 
 /-- **`30092 < ⟨4₁⟩_19 < 30093`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_19`.
 Decided after 20 more sign(s) (decision depth 25); signs `++-+++--+---+----+---+-+-`. -/
-theorem kashaev_N19_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N19_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 9 + c ^ 8 - 8 * c ^ 7 - 7 * c ^ 6 + 21 * c ^ 5 + 15 * c ^ 4 - 20 * c ^ 3 - 10 * c ^ 2 + 5 * c + 1 = 0) (hlo : (7 : K) < 4 * c) (hhi : c < (2 : K)) :
     (30092 : K) < kashaevFigureEight c 19 ∧ kashaevFigureEight c 19 < 30093 := by
   have s1 := kashaev_N19_sign1 hc hlo hhi
   have s2 := kashaev_N19_sign2 hc s1 hhi
@@ -1431,167 +1662,235 @@ theorem kashaev_N20_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 4 - 5 * c ^
     rw [sum_range_succ, hs19, hp19]; ring
   exact hs20
 
-/-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N20_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
-    (7 / 4 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3 / 2 : K)) (b := (7 / 4 : K)) (n := 4) (c := coeffs [304, 1312, 1976, 1208, 239]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3 / 2 : K) (7 / 4 : K) 4 (coeffs [304, 1312, 1976, 1208, 239]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(7 : K) < 4 * c`, given `3/2 < c < 2`. -/
+theorem kashaev_N20_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 : K) < 2 * c) (_hhi : c < (2 : K)) :
+    (7 : K) < 4 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (6 : K) ≤ 4 * c := by linarith [hlo, hcon]
+  have hx1 : 4 * c ≤ (7 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (6 : K)) (b := (7 : K)) (n := 4) (c := coeffs [304, 1312, 1976, 1208, 239]) (x := 4 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (6 : K) (7 : K) 4 (coeffs [304, 1312, 1976, 1208, 239]) (4 * c) = (-256 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N20_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 4) (c := coeffs [3824, 13280, 16040, 7480, 895]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 4 (coeffs [3824, 13280, 16040, 7480, 895]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N20_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 4) (c := coeffs [3824, 13280, 16040, 7480, 895]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 4 (coeffs [3824, 13280, 16040, 7480, 895]) (8 * c) = (-4096 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N20_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 4) (c := coeffs [21121, 124288, 250624, 212992, 65536]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 4 (coeffs [21121, 124288, 250624, 212992, 65536]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N20_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 4) (c := coeffs [21121, 124288, 250624, 212992, 65536]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 4 (coeffs [21121, 124288, 250624, 212992, 65536]) (16 * c) = (65536 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `c < (61 / 32 : K)`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N20_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (61 / 32 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (31 / 16 : K)) (n := 4) (c := coeffs [37201, 432088, 1090264, 1033312, 337936]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (31 / 16 : K) 4 (coeffs [37201, 432088, 1090264, 1033312, 337936]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `32 * c < (61 : K)`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N20_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (15 : K) < 8 * c) (hhi : 16 * c < (31 : K)) :
+    32 * c < (61 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (61 : K) ≤ 32 * c := by linarith [hhi, hcon]
+  have hx1 : 32 * c ≤ (62 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (61 : K)) (b := (62 : K)) (n := 4) (c := coeffs [37201, 432088, 1090264, 1033312, 337936]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (61 : K) (62 : K) 4 (coeffs [37201, 432088, 1090264, 1033312, 337936]) (32 * c) = (1048576 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `(121 / 64 : K) < c`, given `15/8 < c < 61/32`. -/
-theorem kashaev_N20_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (61 / 32 : K)) :
-    (121 / 64 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (121 / 64 : K)) (n := 4) (c := coeffs [3665920, 12666880, 15939200, 8540960, 1602719]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (121 / 64 : K) 4 (coeffs [3665920, 12666880, 15939200, 8540960, 1602719]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `(121 : K) < 64 * c`, given `15/8 < c < 61/32`. -/
+theorem kashaev_N20_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 32 * c < (61 : K)) :
+    (121 : K) < 64 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (120 : K) ≤ 64 * c := by linarith [hlo, hcon]
+  have hx1 : 64 * c ≤ (121 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (120 : K)) (b := (121 : K)) (n := 4) (c := coeffs [3665920, 12666880, 15939200, 8540960, 1602719]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (120 : K) (121 : K) 4 (coeffs [3665920, 12666880, 15939200, 8540960, 1602719]) (64 * c) = (-16777216 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `(243 / 128 : K) < c`, given `121/64 < c < 61/32`. -/
-theorem kashaev_N20_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (121 / 64 : K) < c) (_hhi : c < (61 / 32 : K)) :
-    (243 / 128 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (121 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (121 / 64 : K)) (b := (243 / 128 : K)) (n := 4) (c := coeffs [25643504, 85533344, 102469544, 50912104, 8332399]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (121 / 64 : K) (243 / 128 : K) 4 (coeffs [25643504, 85533344, 102469544, 50912104, 8332399]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `(243 : K) < 128 * c`, given `121/64 < c < 61/32`. -/
+theorem kashaev_N20_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (121 : K) < 64 * c) (_hhi : 32 * c < (61 : K)) :
+    (243 : K) < 128 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (242 : K) ≤ 128 * c := by linarith [hlo, hcon]
+  have hx1 : 128 * c ≤ (243 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (242 : K)) (b := (243 : K)) (n := 4) (c := coeffs [25643504, 85533344, 102469544, 50912104, 8332399]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (242 : K) (243 : K) 4 (coeffs [25643504, 85533344, 102469544, 50912104, 8332399]) (128 * c) = (-268435456 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `c < (487 / 256 : K)`, given `243/128 < c < 61/32`. -/
-theorem kashaev_N20_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (243 / 128 : K) < c) (hhi : c < (61 / 32 : K)) :
-    c < (487 / 256 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (61 / 32 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (487 / 256 : K)) (b := (61 / 32 : K)) (n := 4) (c := coeffs [8433121, 176577376, 480228736, 464459776, 152375296]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (487 / 256 : K) (61 / 32 : K) 4 (coeffs [8433121, 176577376, 480228736, 464459776, 152375296]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `256 * c < (487 : K)`, given `243/128 < c < 61/32`. -/
+theorem kashaev_N20_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (243 : K) < 128 * c) (hhi : 32 * c < (61 : K)) :
+    256 * c < (487 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (487 : K) ≤ 256 * c := by linarith [hhi, hcon]
+  have hx1 : 256 * c ≤ (488 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (487 : K)) (b := (488 : K)) (n := 4) (c := coeffs [8433121, 176577376, 480228736, 464459776, 152375296]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (487 : K) (488 : K) 4 (coeffs [8433121, 176577376, 480228736, 464459776, 152375296]) (256 * c) = (4294967296 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `(973 / 512 : K) < c`, given `243/128 < c < 487/256`. -/
-theorem kashaev_N20_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (243 / 128 : K) < c) (_hhi : c < (487 / 256 : K)) :
-    (973 / 512 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (243 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (243 / 128 : K)) (b := (973 / 512 : K)) (n := 4) (c := coeffs [2133094144, 7407096064, 9418365344, 5147815184, 1003451759]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (243 / 128 : K) (973 / 512 : K) 4 (coeffs [2133094144, 7407096064, 9418365344, 5147815184, 1003451759]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `(973 : K) < 512 * c`, given `243/128 < c < 487/256`. -/
+theorem kashaev_N20_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (243 : K) < 128 * c) (_hhi : 256 * c < (487 : K)) :
+    (973 : K) < 512 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (972 : K) ≤ 512 * c := by linarith [hlo, hcon]
+  have hx1 : 512 * c ≤ (973 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (972 : K)) (b := (973 : K)) (n := 4) (c := coeffs [2133094144, 7407096064, 9418365344, 5147815184, 1003451759]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (972 : K) (973 : K) 4 (coeffs [2133094144, 7407096064, 9418365344, 5147815184, 1003451759]) (512 * c) = (-68719476736 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `(1947 / 1024 : K) < c`, given `973/512 < c < 487/256`. -/
-theorem kashaev_N20_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (973 / 512 : K) < c) (_hhi : c < (487 / 256 : K)) :
-    (1947 / 1024 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (973 / 512 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (973 / 512 : K)) (b := (1947 / 1024 : K)) (n := 4) (c := coeffs [16055228144, 55148847392, 69097694696, 36969752008, 6965676559]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (973 / 512 : K) (1947 / 1024 : K) 4 (coeffs [16055228144, 55148847392, 69097694696, 36969752008, 6965676559]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `(1947 : K) < 1024 * c`, given `973/512 < c < 487/256`. -/
+theorem kashaev_N20_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (973 : K) < 512 * c) (_hhi : 256 * c < (487 : K)) :
+    (1947 : K) < 1024 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1946 : K) ≤ 1024 * c := by linarith [hlo, hcon]
+  have hx1 : 1024 * c ≤ (1947 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1946 : K)) (b := (1947 : K)) (n := 4) (c := coeffs [16055228144, 55148847392, 69097694696, 36969752008, 6965676559]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1946 : K) (1947 : K) 4 (coeffs [16055228144, 55148847392, 69097694696, 36969752008, 6965676559]) (1024 * c) = (-1099511627776 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `(3895 / 2048 : K) < c`, given `1947/1024 < c < 487/256`. -/
-theorem kashaev_N20_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (1947 / 1024 : K) < c) (_hhi : c < (487 / 256 : K)) :
-    (3895 / 2048 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (1947 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1947 / 1024 : K)) (b := (3895 / 2048 : K)) (n := 4) (c := coeffs [111450824944, 372946933600, 450065843240, 227094169880, 38524435295]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1947 / 1024 : K) (3895 / 2048 : K) 4 (coeffs [111450824944, 372946933600, 450065843240, 227094169880, 38524435295]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `(3895 : K) < 2048 * c`, given `1947/1024 < c < 487/256`. -/
+theorem kashaev_N20_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (1947 : K) < 1024 * c) (_hhi : 256 * c < (487 : K)) :
+    (3895 : K) < 2048 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3894 : K) ≤ 2048 * c := by linarith [hlo, hcon]
+  have hx1 : 2048 * c ≤ (3895 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (3894 : K)) (b := (3895 : K)) (n := 4) (c := coeffs [111450824944, 372946933600, 450065843240, 227094169880, 38524435295]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3894 : K) (3895 : K) 4 (coeffs [111450824944, 372946933600, 450065843240, 227094169880, 38524435295]) (2048 * c) = (-17592186044416 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `(7791 / 4096 : K) < c`, given `3895/2048 < c < 487/256`. -/
-theorem kashaev_N20_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3895 / 2048 : K) < c) (_hhi : c < (487 / 256 : K)) :
-    (7791 / 4096 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (3895 / 2048 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3895 / 2048 : K)) (b := (7791 / 4096 : K)) (n := 4) (c := coeffs [616390964720, 1881592429280, 1946151281000, 713089101880, 32139285439]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3895 / 2048 : K) (7791 / 4096 : K) 4 (coeffs [616390964720, 1881592429280, 1946151281000, 713089101880, 32139285439]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `(7791 : K) < 4096 * c`, given `3895/2048 < c < 487/256`. -/
+theorem kashaev_N20_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3895 : K) < 2048 * c) (_hhi : 256 * c < (487 : K)) :
+    (7791 : K) < 4096 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7790 : K) ≤ 4096 * c := by linarith [hlo, hcon]
+  have hx1 : 4096 * c ≤ (7791 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (7790 : K)) (b := (7791 : K)) (n := 4) (c := coeffs [616390964720, 1881592429280, 1946151281000, 713089101880, 32139285439]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7790 : K) (7791 : K) 4 (coeffs [616390964720, 1881592429280, 1946151281000, 713089101880, 32139285439]) (4096 * c) = (-281474976710656 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (15583 / 8192 : K)`, given `7791/4096 < c < 487/256`. -/
-theorem kashaev_N20_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (487 / 256 : K)) :
-    c < (15583 / 8192 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (487 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15583 / 8192 : K)) (b := (487 / 256 : K)) (n := 4) (c := coeffs [4163148424321, 21331092061312, 39015507073024, 30690331721728, 8842768285696]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15583 / 8192 : K) (487 / 256 : K) 4 (coeffs [4163148424321, 21331092061312, 39015507073024, 30690331721728, 8842768285696]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `8192 * c < (15583 : K)`, given `7791/4096 < c < 487/256`. -/
+theorem kashaev_N20_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 : K) < 4096 * c) (hhi : 256 * c < (487 : K)) :
+    8192 * c < (15583 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15583 : K) ≤ 8192 * c := by linarith [hhi, hcon]
+  have hx1 : 8192 * c ≤ (15584 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15583 : K)) (b := (15584 : K)) (n := 4) (c := coeffs [4163148424321, 21331092061312, 39015507073024, 30690331721728, 8842768285696]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15583 : K) (15584 : K) 4 (coeffs [4163148424321, 21331092061312, 39015507073024, 30690331721728, 8842768285696]) (8192 * c) = (4503599627370496 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `c < (31165 / 16384 : K)`, given `7791/4096 < c < 15583/8192`. -/
-theorem kashaev_N20_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (15583 / 8192 : K)) :
-    c < (31165 / 16384 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (15583 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31165 / 16384 : K)) (b := (15583 / 8192 : K)) (n := 4) (c := coeffs [29186873492305, 154166509775320, 287382773738200, 229013512244320, 66610374789136]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31165 / 16384 : K) (15583 / 8192 : K) 4 (coeffs [29186873492305, 154166509775320, 287382773738200, 229013512244320, 66610374789136]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `16384 * c < (31165 : K)`, given `7791/4096 < c < 15583/8192`. -/
+theorem kashaev_N20_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 : K) < 4096 * c) (hhi : 8192 * c < (15583 : K)) :
+    16384 * c < (31165 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31165 : K) ≤ 16384 * c := by linarith [hhi, hcon]
+  have hx1 : 16384 * c ≤ (31166 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31165 : K)) (b := (31166 : K)) (n := 4) (c := coeffs [29186873492305, 154166509775320, 287382773738200, 229013512244320, 66610374789136]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31165 : K) (31166 : K) 4 (coeffs [29186873492305, 154166509775320, 287382773738200, 229013512244320, 66610374789136]) (16384 * c) = (72057594037927936 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `c < (62329 / 32768 : K)`, given `7791/4096 < c < 31165/16384`. -/
-theorem kashaev_N20_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (31165 / 16384 : K)) :
-    c < (62329 / 32768 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (31165 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (62329 / 32768 : K)) (b := (31165 / 16384 : K)) (n := 4) (c := coeffs [167655790643041, 969939406840360, 1903901417379160, 1568607777058720, 466989975876880]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (62329 / 32768 : K) (31165 / 16384 : K) 4 (coeffs [167655790643041, 969939406840360, 1903901417379160, 1568607777058720, 466989975876880]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `32768 * c < (62329 : K)`, given `7791/4096 < c < 31165/16384`. -/
+theorem kashaev_N20_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 : K) < 4096 * c) (hhi : 16384 * c < (31165 : K)) :
+    32768 * c < (62329 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (62329 : K) ≤ 32768 * c := by linarith [hhi, hcon]
+  have hx1 : 32768 * c ≤ (62330 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (62329 : K)) (b := (62330 : K)) (n := 4) (c := coeffs [167655790643041, 969939406840360, 1903901417379160, 1568607777058720, 466989975876880]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (62329 : K) (62330 : K) 4 (coeffs [167655790643041, 969939406840360, 1903901417379160, 1568607777058720, 466989975876880]) (32768 * c) = (1152921504606846976 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `c < (124657 / 65536 : K)`, given `7791/4096 < c < 62329/32768`. -/
-theorem kashaev_N20_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 / 4096 : K) < c) (hhi : c < (62329 / 32768 : K)) :
-    c < (124657 / 65536 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (b := (62329 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (124657 / 65536 : K)) (b := (62329 / 32768 : K)) (n := 4) (c := coeffs [288034458509761, 3546524263949896, 8911437802160536, 8335440647009056, 2682492650288656]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (124657 / 65536 : K) (62329 / 32768 : K) 4 (coeffs [288034458509761, 3546524263949896, 8911437802160536, 8335440647009056, 2682492650288656]) x = x ^ 4 - 5 * x ^ 2 + 5 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `65536 * c < (124657 : K)`, given `7791/4096 < c < 62329/32768`. -/
+theorem kashaev_N20_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (_hlo : (7791 : K) < 4096 * c) (hhi : 32768 * c < (62329 : K)) :
+    65536 * c < (124657 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (124657 : K) ≤ 65536 * c := by linarith [hhi, hcon]
+  have hx1 : 65536 * c ≤ (124658 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (124657 : K)) (b := (124658 : K)) (n := 4) (c := coeffs [288034458509761, 3546524263949896, 8911437802160536, 8335440647009056, 2682492650288656]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (124657 : K) (124658 : K) 4 (coeffs [288034458509761, 3546524263949896, 8911437802160536, 8335440647009056, 2682492650288656]) (65536 * c) = (18446744073709551616 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(249313 / 131072 : K) < c`, given `7791/4096 < c < 124657/65536`. -/
-theorem kashaev_N20_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7791 / 4096 : K) < c) (_hhi : c < (124657 / 65536 : K)) :
-    (249313 / 131072 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 5 * x ^ 2 + 5) (a := (7791 / 4096 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7791 / 4096 : K)) (b := (249313 / 131072 : K)) (n := 4) (c := coeffs [33700483368484864, 115647990204596224, 144740783363385344, 77339529585924224, 14546253058650239]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7791 / 4096 : K) (249313 / 131072 : K) 4 (coeffs [33700483368484864, 115647990204596224, 144740783363385344, 77339529585924224, 14546253058650239]) x = -(x ^ 4 - 5 * x ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(249313 : K) < 131072 * c`, given `7791/4096 < c < 124657/65536`. -/
+theorem kashaev_N20_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (7791 : K) < 4096 * c) (_hhi : 65536 * c < (124657 : K)) :
+    (249313 : K) < 131072 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (249312 : K) ≤ 131072 * c := by linarith [hlo, hcon]
+  have hx1 : 131072 * c ≤ (249313 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (249312 : K)) (b := (249313 : K)) (n := 4) (c := coeffs [33700483368484864, 115647990204596224, 144740783363385344, 77339529585924224, 14546253058650239]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (249312 : K) (249313 : K) 4 (coeffs [33700483368484864, 115647990204596224, 144740783363385344, 77339529585924224, 14546253058650239]) (131072 * c) = (-295147905179352825856 : K) * (c ^ 4 - 5 * c ^ 2 + 5) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `249313/131072 < c < 124657/65536`, `44814 < r_20(c) < 44815`. -/
-theorem kashaev_N20_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (249313 / 131072 : K) < c) (hhi : c < (124657 / 65536 : K)) :
+theorem kashaev_N20_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (249313 : K) < 131072 * c) (hhi : 65536 * c < (124657 : K)) :
     (44814 : K) < 5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 ∧ 5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 < 44815 := by
-  have blo := bernstein_pos (a := (249313 / 131072 : K)) (b := (124657 / 65536 : K)) (n := 3) (c := coeffs [507198527441313, 2980197898565670, 4438805298706700, 1965805927587464]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (249313 / 131072 : K) (124657 / 65536 : K) 3 (coeffs [507198527441313, 2980197898565670, 4438805298706700, 1965805927587464]) c = 5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 - 44814 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (249313 : K) ≤ 131072 * c := by linarith
+  have hx1 : 131072 * c ≤ (249314 : K) := by linarith
+  have blo := bernstein_pos (a := (249313 : K)) (b := (249314 : K)) (n := 3) (c := coeffs [507198527441313, 2980197898565670, 4438805298706700, 1965805927587464]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (249313 : K) (249314 : K) 3 (coeffs [507198527441313, 2980197898565670, 4438805298706700, 1965805927587464]) (131072 * c) = (2251799813685248 : K) * (5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588 - 44814) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (249313 / 131072 : K)) (b := (124657 / 65536 : K)) (n := 3) (c := coeffs [1744601286243935, 3775201542490074, 2316594142349044, 285993886097784]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (249313 / 131072 : K) (124657 / 65536 : K) 3 (coeffs [1744601286243935, 3775201542490074, 2316594142349044, 285993886097784]) c = 44815 - (5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 2251799813685248)).mp blo
+  have bhi := bernstein_pos (a := (249313 : K)) (b := (249314 : K)) (n := 3) (c := coeffs [1744601286243935, 3775201542490074, 2316594142349044, 285993886097784]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (249313 : K) (249314 : K) 3 (coeffs [1744601286243935, 3775201542490074, 2316594142349044, 285993886097784]) (131072 * c) = (2251799813685248 : K) * (44815 - (5121 * c ^ 3 + 9565 * c ^ 2 - 7069 * c - 11588)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 2251799813685248)).mp bhi
   constructor <;> linarith
 
 /-- **`44814 < ⟨4₁⟩_20 < 44815`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_20`.
 Decided after 16 more sign(s) (decision depth 20); signs `++-+++--++-++++----+`. -/
-theorem kashaev_N20_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N20_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 5 * c ^ 2 + 5 = 0) (hlo : (3 : K) < 2 * c) (hhi : c < (2 : K)) :
     (44814 : K) < kashaevFigureEight c 20 ∧ kashaevFigureEight c 20 < 44815 := by
   have s1 := kashaev_N20_sign1 hc hlo hhi
   have s2 := kashaev_N20_sign2 hc s1 hhi
@@ -1840,212 +2139,300 @@ theorem kashaev_N21_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 6 - c ^ 5 -
     rw [sum_range_succ, hs20, hp20]; ring
   exact hs21
 
-/-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N21_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 6) (c := coeffs [80576, 546240, 1455632, 1950880, 1370612, 463292, 53591]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 6 (coeffs [80576, 546240, 1455632, 1950880, 1370612, 463292, 53591]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N21_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 6) (c := coeffs [80576, 546240, 1455632, 1950880, 1370612, 463292, 53591]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 6 (coeffs [80576, 546240, 1455632, 1950880, 1370612, 463292, 53591]) (8 * c) = (-262144 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N21_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 6) (c := coeffs [3623761, 31569744, 106531840, 183181312, 171704320, 83886080, 16777216]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 6 (coeffs [3623761, 31569744, 106531840, 183181312, 171704320, 83886080, 16777216]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N21_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 6) (c := coeffs [3623761, 31569744, 106531840, 183181312, 171704320, 83886080, 16777216]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 6 (coeffs [3623761, 31569744, 106531840, 183181312, 171704320, 83886080, 16777216]) (16 * c) = (16777216 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N21_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (61 / 32 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (61 / 32 : K)) (n := 6) (c := coeffs [219508736, 1171904512, 2530543872, 2791415040, 1617357712, 440175320, 36084551]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (61 / 32 : K) 6 (coeffs [219508736, 1171904512, 2530543872, 2791415040, 1617357712, 440175320, 36084551]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `(61 : K) < 32 * c`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N21_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 16 * c < (31 : K)) :
+    (61 : K) < 32 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (60 : K) ≤ 32 * c := by linarith [hlo, hcon]
+  have hx1 : 32 * c ≤ (61 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (60 : K)) (b := (61 : K)) (n := 6) (c := coeffs [219508736, 1171904512, 2530543872, 2791415040, 1617357712, 440175320, 36084551]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (60 : K) (61 : K) 6 (coeffs [219508736, 1171904512, 2530543872, 2791415040, 1617357712, 440175320, 36084551]) (32 * c) = (-1073741824 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `c < (123 / 64 : K)`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N21_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (123 / 64 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123 / 64 : K)) (b := (31 / 16 : K)) (n := 6) (c := coeffs [5540506441, 41802189880, 126629440240, 199323007232, 173106845440, 78994520064, 14842925056]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123 / 64 : K) (31 / 16 : K) 6 (coeffs [5540506441, 41802189880, 126629440240, 199323007232, 173106845440, 78994520064, 14842925056]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `64 * c < (123 : K)`, given `61/32 < c < 31/16`. -/
+theorem kashaev_N21_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 : K) < 32 * c) (hhi : 16 * c < (31 : K)) :
+    64 * c < (123 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (123 : K) ≤ 64 * c := by linarith [hhi, hcon]
+  have hx1 : 64 * c ≤ (124 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (123 : K)) (b := (124 : K)) (n := 6) (c := coeffs [5540506441, 41802189880, 126629440240, 199323007232, 173106845440, 78994520064, 14842925056]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (123 : K) (124 : K) 6 (coeffs [5540506441, 41802189880, 126629440240, 199323007232, 173106845440, 78994520064, 14842925056]) (64 * c) = (68719476736 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `c < (245 / 128 : K)`, given `61/32 < c < 123/64`. -/
-theorem kashaev_N21_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (123 / 64 : K)) :
-    c < (245 / 128 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (123 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (245 / 128 : K)) (b := (123 / 64 : K)) (n := 6) (c := coeffs [92181492649, 804152785620, 2649254446108, 4399253316704, 3961039385200, 1853661633856, 354592412224]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (245 / 128 : K) (123 / 64 : K) 6 (coeffs [92181492649, 804152785620, 2649254446108, 4399253316704, 3961039385200, 1853661633856, 354592412224]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `128 * c < (245 : K)`, given `61/32 < c < 123/64`. -/
+theorem kashaev_N21_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (61 : K) < 32 * c) (hhi : 64 * c < (123 : K)) :
+    128 * c < (245 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (245 : K) ≤ 128 * c := by linarith [hhi, hcon]
+  have hx1 : 128 * c ≤ (246 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (245 : K)) (b := (246 : K)) (n := 6) (c := coeffs [92181492649, 804152785620, 2649254446108, 4399253316704, 3961039385200, 1853661633856, 354592412224]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (245 : K) (246 : K) 6 (coeffs [92181492649, 804152785620, 2649254446108, 4399253316704, 3961039385200, 1853661633856, 354592412224]) (128 * c) = (4398046511104 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `(489 / 256 : K) < c`, given `61/32 < c < 245/128`. -/
-theorem kashaev_N21_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (245 / 128 : K)) :
-    (489 / 256 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (489 / 256 : K)) (n := 6) (c := coeffs [9459348537344, 49426937741312, 105071402094592, 115202153969664, 67557196140096, 19414941264400, 1956086203343]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (489 / 256 : K) 6 (coeffs [9459348537344, 49426937741312, 105071402094592, 115202153969664, 67557196140096, 19414941264400, 1956086203343]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `(489 : K) < 256 * c`, given `61/32 < c < 245/128`. -/
+theorem kashaev_N21_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (61 : K) < 32 * c) (_hhi : 128 * c < (245 : K)) :
+    (489 : K) < 256 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (488 : K) ≤ 256 * c := by linarith [hlo, hcon]
+  have hx1 : 256 * c ≤ (489 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (488 : K)) (b := (489 : K)) (n := 6) (c := coeffs [9459348537344, 49426937741312, 105071402094592, 115202153969664, 67557196140096, 19414941264400, 1956086203343]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (488 : K) (489 : K) 6 (coeffs [9459348537344, 49426937741312, 105071402094592, 115202153969664, 67557196140096, 19414941264400, 1956086203343]) (256 * c) = (-281474976710656 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `c < (979 / 512 : K)`, given `489/256 < c < 245/128`. -/
-theorem kashaev_N21_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (489 / 256 : K) < c) (hhi : c < (245 / 128 : K)) :
-    c < (979 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (245 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (979 / 512 : K)) (b := (245 / 128 : K)) (n := 6) (c := coeffs [123348000680569, 991461954502376, 3109934689763440, 4992087732669184, 4381054604539648, 2008363001702400, 377575393890304]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (979 / 512 : K) (245 / 128 : K) 6 (coeffs [123348000680569, 991461954502376, 3109934689763440, 4992087732669184, 4381054604539648, 2008363001702400, 377575393890304]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `512 * c < (979 : K)`, given `489/256 < c < 245/128`. -/
+theorem kashaev_N21_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (489 : K) < 256 * c) (hhi : 128 * c < (245 : K)) :
+    512 * c < (979 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (979 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (980 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (979 : K)) (b := (980 : K)) (n := 6) (c := coeffs [123348000680569, 991461954502376, 3109934689763440, 4992087732669184, 4381054604539648, 2008363001702400, 377575393890304]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (979 : K) (980 : K) 6 (coeffs [123348000680569, 991461954502376, 3109934689763440, 4992087732669184, 4381054604539648, 2008363001702400, 377575393890304]) (512 * c) = (18014398509481984 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `(1957 / 1024 : K) < c`, given `489/256 < c < 979/512`. -/
-theorem kashaev_N21_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (489 / 256 : K) < c) (_hhi : c < (979 / 512 : K)) :
-    (1957 / 1024 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (489 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (489 / 256 : K)) (b := (1957 / 1024 : K)) (n := 6) (c := coeffs [8012129088892928, 40210068311951360, 80823293640632576, 81435005509744384, 41284001430474512, 8578593867836232, 104243529531959]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (489 / 256 : K) (1957 / 1024 : K) 6 (coeffs [8012129088892928, 40210068311951360, 80823293640632576, 81435005509744384, 41284001430474512, 8578593867836232, 104243529531959]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `(1957 : K) < 1024 * c`, given `489/256 < c < 979/512`. -/
+theorem kashaev_N21_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (489 : K) < 256 * c) (_hhi : 512 * c < (979 : K)) :
+    (1957 : K) < 1024 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1956 : K) ≤ 1024 * c := by linarith [hlo, hcon]
+  have hx1 : 1024 * c ≤ (1957 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1956 : K)) (b := (1957 : K)) (n := 6) (c := coeffs [8012129088892928, 40210068311951360, 80823293640632576, 81435005509744384, 41284001430474512, 8578593867836232, 104243529531959]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1956 : K) (1957 : K) 6 (coeffs [8012129088892928, 40210068311951360, 80823293640632576, 81435005509744384, 41284001430474512, 8578593867836232, 104243529531959]) (1024 * c) = (-1152921504606846976 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `c < (3915 / 2048 : K)`, given `1957/1024 < c < 979/512`. -/
-theorem kashaev_N21_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (979 / 512 : K)) :
-    c < (3915 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (979 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3915 / 2048 : K)) (b := (979 / 512 : K)) (n := 6) (c := coeffs [248554242831337129, 1747277411663876120, 5008800085302116208, 7533511624859399424, 6292194837098858240, 2773993539496646656, 505233410787610624]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3915 / 2048 : K) (979 / 512 : K) 6 (coeffs [248554242831337129, 1747277411663876120, 5008800085302116208, 7533511624859399424, 6292194837098858240, 2773993539496646656, 505233410787610624]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `2048 * c < (3915 : K)`, given `1957/1024 < c < 979/512`. -/
+theorem kashaev_N21_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 512 * c < (979 : K)) :
+    2048 * c < (3915 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3915 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3916 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3915 : K)) (b := (3916 : K)) (n := 6) (c := coeffs [248554242831337129, 1747277411663876120, 5008800085302116208, 7533511624859399424, 6292194837098858240, 2773993539496646656, 505233410787610624]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3915 : K) (3916 : K) 6 (coeffs [248554242831337129, 1747277411663876120, 5008800085302116208, 7533511624859399424, 6292194837098858240, 2773993539496646656, 505233410787610624]) (2048 * c) = (73786976294838206464 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (7829 / 4096 : K)`, given `1957/1024 < c < 3915/2048`. -/
-theorem kashaev_N21_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (3915 / 2048 : K)) :
-    c < (7829 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (3915 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7829 / 4096 : K)) (b := (3915 / 2048 : K)) (n := 6) (c := coeffs [7728631354177893097, 54539010297481948564, 156777194842026391964, 236291307823513551456, 197671387081191789168, 87254366697606150464, 15907471541205576256]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7829 / 4096 : K) (3915 / 2048 : K) 6 (coeffs [7728631354177893097, 54539010297481948564, 156777194842026391964, 236291307823513551456, 197671387081191789168, 87254366697606150464, 15907471541205576256]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `4096 * c < (7829 : K)`, given `1957/1024 < c < 3915/2048`. -/
+theorem kashaev_N21_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 2048 * c < (3915 : K)) :
+    4096 * c < (7829 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7829 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7830 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7829 : K)) (b := (7830 : K)) (n := 6) (c := coeffs [7728631354177893097, 54539010297481948564, 156777194842026391964, 236291307823513551456, 197671387081191789168, 87254366697606150464, 15907471541205576256]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7829 : K) (7830 : K) 6 (coeffs [7728631354177893097, 54539010297481948564, 156777194842026391964, 236291307823513551456, 197671387081191789168, 87254366697606150464, 15907471541205576256]) (4096 * c) = (4722366482869645213696 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (15657 / 8192 : K)`, given `1957/1024 < c < 7829/4096`. -/
-theorem kashaev_N21_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (7829 / 4096 : K)) :
-    c < (15657 / 8192 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (7829 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15657 / 8192 : K)) (b := (7829 / 4096 : K)) (n := 6) (c := coeffs [233467081055955653809, 1661782062809415988700, 4807089812580035970780, 7279880278107920429856, 6112916371101003705584, 2706443330487044069824, 494632406667385158208]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15657 / 8192 : K) (7829 / 4096 : K) 6 (coeffs [233467081055955653809, 1661782062809415988700, 4807089812580035970780, 7279880278107920429856, 6112916371101003705584, 2706443330487044069824, 494632406667385158208]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `8192 * c < (15657 : K)`, given `1957/1024 < c < 7829/4096`. -/
+theorem kashaev_N21_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 4096 * c < (7829 : K)) :
+    8192 * c < (15657 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15657 : K) ≤ 8192 * c := by linarith [hhi, hcon]
+  have hx1 : 8192 * c ≤ (15658 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15657 : K)) (b := (15658 : K)) (n := 6) (c := coeffs [233467081055955653809, 1661782062809415988700, 4807089812580035970780, 7279880278107920429856, 6112916371101003705584, 2706443330487044069824, 494632406667385158208]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15657 : K) (15658 : K) 6 (coeffs [233467081055955653809, 1661782062809415988700, 4807089812580035970780, 7279880278107920429856, 6112916371101003705584, 2706443330487044069824, 494632406667385158208]) (8192 * c) = (302231454903657293676544 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (31313 / 16384 : K)`, given `1957/1024 < c < 15657/8192`. -/
-theorem kashaev_N21_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (15657 / 8192 : K)) :
-    c < (31313 / 16384 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (15657 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31313 / 16384 : K)) (b := (15657 / 8192 : K)) (n := 6) (c := coeffs [6593517892287934698721, 47906511775237758463660, 140632761087581858751740, 215336284721769002346912, 182374637007884950471920, 81300012678329144955584, 14941893187581161843776]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31313 / 16384 : K) (15657 / 8192 : K) 6 (coeffs [6593517892287934698721, 47906511775237758463660, 140632761087581858751740, 215336284721769002346912, 182374637007884950471920, 81300012678329144955584, 14941893187581161843776]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `16384 * c < (31313 : K)`, given `1957/1024 < c < 15657/8192`. -/
+theorem kashaev_N21_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 8192 * c < (15657 : K)) :
+    16384 * c < (31313 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31313 : K) ≤ 16384 * c := by linarith [hhi, hcon]
+  have hx1 : 16384 * c ≤ (31314 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31313 : K)) (b := (31314 : K)) (n := 6) (c := coeffs [6593517892287934698721, 47906511775237758463660, 140632761087581858751740, 215336284721769002346912, 182374637007884950471920, 81300012678329144955584, 14941893187581161843776]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31313 : K) (31314 : K) 6 (coeffs [6593517892287934698721, 47906511775237758463660, 140632761087581858751740, 215336284721769002346912, 182374637007884950471920, 81300012678329144955584, 14941893187581161843776]) (16384 * c) = (19342813113834066795298816 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `c < (62625 / 32768 : K)`, given `1957/1024 < c < 31313/16384`. -/
-theorem kashaev_N21_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (31313 / 16384 : K)) :
-    c < (62625 / 32768 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (31313 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (62625 / 32768 : K)) (b := (31313 / 16384 : K)) (n := 6) (c := coeffs [154979730925054865446849, 1196836274649149705300300, 3659532932228120702805948, 5769363603146398226031264, 4994559998686186657986800, 2264857929150242115626176, 421985145106427820718144]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (62625 / 32768 : K) (31313 / 16384 : K) 6 (coeffs [154979730925054865446849, 1196836274649149705300300, 3659532932228120702805948, 5769363603146398226031264, 4994559998686186657986800, 2264857929150242115626176, 421985145106427820718144]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `32768 * c < (62625 : K)`, given `1957/1024 < c < 31313/16384`. -/
+theorem kashaev_N21_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 16384 * c < (31313 : K)) :
+    32768 * c < (62625 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (62625 : K) ≤ 32768 * c := by linarith [hhi, hcon]
+  have hx1 : 32768 * c ≤ (62626 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (62625 : K)) (b := (62626 : K)) (n := 6) (c := coeffs [154979730925054865446849, 1196836274649149705300300, 3659532932228120702805948, 5769363603146398226031264, 4994559998686186657986800, 2264857929150242115626176, 421985145106427820718144]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (62625 : K) (62626 : K) 6 (coeffs [154979730925054865446849, 1196836274649149705300300, 3659532932228120702805948, 5769363603146398226031264, 4994559998686186657986800, 2264857929150242115626176, 421985145106427820718144]) (32768 * c) = (1237940039285380274899124224 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `c < (125249 / 65536 : K)`, given `1957/1024 < c < 62625/32768`. -/
-theorem kashaev_N21_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 / 1024 : K) < c) (hhi : c < (62625 / 32768 : K)) :
-    c < (125249 / 65536 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (62625 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (125249 / 65536 : K)) (b := (62625 / 32768 : K)) (n := 6) (c := coeffs [1376810675978024742938497, 16801995828951049614754444, 63358579317433446648268604, 112950572517577632575292576, 106068039797972511338017008, 50969564224058811927775424, 9918702779203511388598336]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (125249 / 65536 : K) (62625 / 32768 : K) 6 (coeffs [1376810675978024742938497, 16801995828951049614754444, 63358579317433446648268604, 112950572517577632575292576, 106068039797972511338017008, 50969564224058811927775424, 9918702779203511388598336]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `65536 * c < (125249 : K)`, given `1957/1024 < c < 62625/32768`. -/
+theorem kashaev_N21_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (1957 : K) < 1024 * c) (hhi : 32768 * c < (62625 : K)) :
+    65536 * c < (125249 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (125249 : K) ≤ 65536 * c := by linarith [hhi, hcon]
+  have hx1 : 65536 * c ≤ (125250 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (125249 : K)) (b := (125250 : K)) (n := 6) (c := coeffs [1376810675978024742938497, 16801995828951049614754444, 63358579317433446648268604, 112950572517577632575292576, 106068039797972511338017008, 50969564224058811927775424, 9918702779203511388598336]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (125249 : K) (125250 : K) 6 (coeffs [1376810675978024742938497, 16801995828951049614754444, 63358579317433446648268604, 112950572517577632575292576, 106068039797972511338017008, 50969564224058811927775424, 9918702779203511388598336]) (65536 * c) = (79228162514264337593543950336 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `(250497 / 131072 : K) < c`, given `1957/1024 < c < 125249/65536`. -/
-theorem kashaev_N21_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (1957 / 1024 : K) < c) (_hhi : c < (125249 / 65536 : K)) :
-    (250497 / 131072 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (1957 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1957 / 1024 : K)) (b := (250497 / 131072 : K)) (n := 6) (c := coeffs [458467891363199070016372736, 2477539789722662274714304512, 5510668414021836701110894592, 6436633585982360071350255616, 4144269800594696030303436800, 1384420898895541697525027072, 185188168620832242158883071]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1957 / 1024 : K) (250497 / 131072 : K) 6 (coeffs [458467891363199070016372736, 2477539789722662274714304512, 5510668414021836701110894592, 6436633585982360071350255616, 4144269800594696030303436800, 1384420898895541697525027072, 185188168620832242158883071]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `(250497 : K) < 131072 * c`, given `1957/1024 < c < 125249/65536`. -/
+theorem kashaev_N21_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (1957 : K) < 1024 * c) (_hhi : 65536 * c < (125249 : K)) :
+    (250497 : K) < 131072 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (250496 : K) ≤ 131072 * c := by linarith [hlo, hcon]
+  have hx1 : 131072 * c ≤ (250497 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (250496 : K)) (b := (250497 : K)) (n := 6) (c := coeffs [458467891363199070016372736, 2477539789722662274714304512, 5510668414021836701110894592, 6436633585982360071350255616, 4144269800594696030303436800, 1384420898895541697525027072, 185188168620832242158883071]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (250496 : K) (250497 : K) 6 (coeffs [458467891363199070016372736, 2477539789722662274714304512, 5510668414021836701110894592, 6436633585982360071350255616, 4144269800594696030303436800, 1384420898895541697525027072, 185188168620832242158883071]) (131072 * c) = (-5070602400912917605986812821504 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(500995 / 262144 : K) < c`, given `250497/131072 < c < 125249/65536`. -/
-theorem kashaev_N21_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (250497 / 131072 : K) < c) (_hhi : c < (125249 / 65536 : K)) :
-    (500995 / 262144 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (250497 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (250497 / 131072 : K)) (b := (500995 / 262144 : K)) (n := 6) (c := coeffs [11852042791733263498168516544, 62366916360942037162715782592, 134053745295582772142035924880, 149586673406437202246683262752, 90326070179236390346519212292, 27384776267181657696561778332, 3106507768008471119237169959]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (250497 / 131072 : K) (500995 / 262144 : K) 6 (coeffs [11852042791733263498168516544, 62366916360942037162715782592, 134053745295582772142035924880, 149586673406437202246683262752, 90326070179236390346519212292, 27384776267181657696561778332, 3106507768008471119237169959]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(500995 : K) < 262144 * c`, given `250497/131072 < c < 125249/65536`. -/
+theorem kashaev_N21_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (250497 : K) < 131072 * c) (_hhi : 65536 * c < (125249 : K)) :
+    (500995 : K) < 262144 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (500994 : K) ≤ 262144 * c := by linarith [hlo, hcon]
+  have hx1 : 262144 * c ≤ (500995 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (500994 : K)) (b := (500995 : K)) (n := 6) (c := coeffs [11852042791733263498168516544, 62366916360942037162715782592, 134053745295582772142035924880, 149586673406437202246683262752, 90326070179236390346519212292, 27384776267181657696561778332, 3106507768008471119237169959]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (500994 : K) (500995 : K) 6 (coeffs [11852042791733263498168516544, 62366916360942037162715782592, 134053745295582772142035924880, 149586673406437202246683262752, 90326070179236390346519212292, 27384776267181657696561778332, 3106507768008471119237169959]) (262144 * c) = (-324518553658426726783156020576256 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `c < (1001991 / 524288 : K)`, given `500995/262144 < c < 125249/65536`. -/
-theorem kashaev_N21_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (500995 / 262144 : K) < c) (hhi : c < (125249 / 65536 : K)) :
-    c < (1001991 / 524288 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (125249 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1001991 / 524288 : K)) (b := (125249 / 65536 : K)) (n := 6) (c := coeffs [81049966133472115644662640529, 766169374289785022122752037712, 2615100493658891832806140447680, 4419707554416269829557536659456, 4014463952191226989177210793984, 1885660141121119404160594542592, 360922657843583318212869357568]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1001991 / 524288 : K) (125249 / 65536 : K) 6 (coeffs [81049966133472115644662640529, 766169374289785022122752037712, 2615100493658891832806140447680, 4419707554416269829557536659456, 4014463952191226989177210793984, 1885660141121119404160594542592, 360922657843583318212869357568]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `524288 * c < (1001991 : K)`, given `500995/262144 < c < 125249/65536`. -/
+theorem kashaev_N21_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (500995 : K) < 262144 * c) (hhi : 65536 * c < (125249 : K)) :
+    524288 * c < (1001991 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1001991 : K) ≤ 524288 * c := by linarith [hhi, hcon]
+  have hx1 : 524288 * c ≤ (1001992 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1001991 : K)) (b := (1001992 : K)) (n := 6) (c := coeffs [81049966133472115644662640529, 766169374289785022122752037712, 2615100493658891832806140447680, 4419707554416269829557536659456, 4014463952191226989177210793984, 1885660141121119404160594542592, 360922657843583318212869357568]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1001991 : K) (1001992 : K) 6 (coeffs [81049966133472115644662640529, 766169374289785022122752037712, 2615100493658891832806140447680, 4419707554416269829557536659456, 4014463952191226989177210793984, 1885660141121119404160594542592, 360922657843583318212869357568]) (524288 * c) = (20769187434139310514121985316880384 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `(2003981 / 1048576 : K) < c`, given `500995/262144 < c < 1001991/524288`. -/
-theorem kashaev_N21_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (500995 / 262144 : K) < c) (_hhi : c < (1001991 / 524288 : K)) :
-    (2003981 / 1048576 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (500995 / 262144 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (500995 / 262144 : K)) (b := (2003981 / 1048576 : K)) (n := 6) (c := coeffs [12724255817762697704395448152064, 67389907735626215301686600128512, 146085651584735134117481853085952, 164928645337859454632715603045632, 101307266594989246601054628448400, 31567199743785775491829537398232, 3768578819784367003299810885959]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (500995 / 262144 : K) (2003981 / 1048576 : K) 6 (coeffs [12724255817762697704395448152064, 67389907735626215301686600128512, 146085651584735134117481853085952, 164928645337859454632715603045632, 101307266594989246601054628448400, 31567199743785775491829537398232, 3768578819784367003299810885959]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `(2003981 : K) < 1048576 * c`, given `500995/262144 < c < 1001991/524288`. -/
+theorem kashaev_N21_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (500995 : K) < 262144 * c) (_hhi : 524288 * c < (1001991 : K)) :
+    (2003981 : K) < 1048576 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (2003980 : K) ≤ 1048576 * c := by linarith [hlo, hcon]
+  have hx1 : 1048576 * c ≤ (2003981 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (2003980 : K)) (b := (2003981 : K)) (n := 6) (c := coeffs [12724255817762697704395448152064, 67389907735626215301686600128512, 146085651584735134117481853085952, 164928645337859454632715603045632, 101307266594989246601054628448400, 31567199743785775491829537398232, 3768578819784367003299810885959]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (2003980 : K) (2003981 : K) 6 (coeffs [12724255817762697704395448152064, 67389907735626215301686600128512, 146085651584735134117481853085952, 164928645337859454632715603045632, 101307266594989246601054628448400, 31567199743785775491829537398232, 3768578819784367003299810885959]) (1048576 * c) = (-1329227995784915872903807060280344576 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 19 after the embedding window: `c < (4007963 / 2097152 : K)`, given `2003981/1048576 < c < 1001991/524288`. -/
-theorem kashaev_N21_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (2003981 / 1048576 : K) < c) (hhi : c < (1001991 / 524288 : K)) :
-    c < (4007963 / 2097152 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (b := (1001991 / 524288 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (4007963 / 2097152 : K)) (b := (1001991 / 524288 : K)) (n := 6) (c := coeffs [45395011171715940650239504277833, 558954919904163215510763519387192, 2113850229181612175712118973976304, 3773751941119718426082167308073216, 3546778479735375269500372404033280, 1705297520347523529950338230433792, 331980661282701785680538175606784]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (4007963 / 2097152 : K) (1001991 / 524288 : K) 6 (coeffs [45395011171715940650239504277833, 558954919904163215510763519387192, 2113850229181612175712118973976304, 3773751941119718426082167308073216, 3546778479735375269500372404033280, 1705297520347523529950338230433792, 331980661282701785680538175606784]) x = x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 19 after the embedding window: `2097152 * c < (4007963 : K)`, given `2003981/1048576 < c < 1001991/524288`. -/
+theorem kashaev_N21_sign19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (_hlo : (2003981 : K) < 1048576 * c) (hhi : 524288 * c < (1001991 : K)) :
+    2097152 * c < (4007963 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (4007963 : K) ≤ 2097152 * c := by linarith [hhi, hcon]
+  have hx1 : 2097152 * c ≤ (4007964 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (4007963 : K)) (b := (4007964 : K)) (n := 6) (c := coeffs [45395011171715940650239504277833, 558954919904163215510763519387192, 2113850229181612175712118973976304, 3773751941119718426082167308073216, 3546778479735375269500372404033280, 1705297520347523529950338230433792, 331980661282701785680538175606784]) (x := 2097152 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (4007963 : K) (4007964 : K) 6 (coeffs [45395011171715940650239504277833, 558954919904163215510763519387192, 2113850229181612175712118973976304, 3773751941119718426082167308073216, 3546778479735375269500372404033280, 1705297520347523529950338230433792, 331980661282701785680538175606784]) (2097152 * c) = (85070591730234615865843651857942052864 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 20 after the embedding window: `(8015925 / 4194304 : K) < c`, given `2003981/1048576 < c < 4007963/2097152`. -/
-theorem kashaev_N21_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (2003981 / 1048576 : K) < c) (_hhi : c < (4007963 / 2097152 : K)) :
-    (8015925 / 4194304 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (2003981 / 1048576 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (2003981 / 1048576 : K)) (b := (8015925 / 4194304 : K)) (n := 6) (c := coeffs [15436098845836767245516025388888064, 83445928806139120237736744120870912, 185688148587387516298942790586169600, 217015283204889543211553269200759552, 139834763464183225534939958123793552, 46763220707572888915403702675059432, 6265421821194043285294941897838679]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (2003981 / 1048576 : K) (8015925 / 4194304 : K) 6 (coeffs [15436098845836767245516025388888064, 83445928806139120237736744120870912, 185688148587387516298942790586169600, 217015283204889543211553269200759552, 139834763464183225534939958123793552, 46763220707572888915403702675059432, 6265421821194043285294941897838679]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 20 after the embedding window: `(8015925 : K) < 4194304 * c`, given `2003981/1048576 < c < 4007963/2097152`. -/
+theorem kashaev_N21_sign20 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (2003981 : K) < 1048576 * c) (_hhi : 2097152 * c < (4007963 : K)) :
+    (8015925 : K) < 4194304 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (8015924 : K) ≤ 4194304 * c := by linarith [hlo, hcon]
+  have hx1 : 4194304 * c ≤ (8015925 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (8015924 : K)) (b := (8015925 : K)) (n := 6) (c := coeffs [15436098845836767245516025388888064, 83445928806139120237736744120870912, 185688148587387516298942790586169600, 217015283204889543211553269200759552, 139834763464183225534939958123793552, 46763220707572888915403702675059432, 6265421821194043285294941897838679]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (8015924 : K) (8015925 : K) 6 (coeffs [15436098845836767245516025388888064, 83445928806139120237736744120870912, 185688148587387516298942790586169600, 217015283204889543211553269200759552, 139834763464183225534939958123793552, 46763220707572888915403702675059432, 6265421821194043285294941897838679]) (4194304 * c) = (-5444517870735015415413993718908291383296 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 21 after the embedding window: `(16031851 / 8388608 : K) < c`, given `8015925/4194304 < c < 4007963/2097152`. -/
-theorem kashaev_N21_sign21 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (8015925 / 4194304 : K) < c) (_hhi : c < (4007963 / 2097152 : K)) :
-    (16031851 / 8388608 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) (a := (8015925 / 4194304 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (8015925 / 4194304 : K)) (b := (16031851 / 8388608 : K)) (n := 6) (c := coeffs [400986996556418770258876281461675456, 2112459906365436487036968047553177280, 4547494379388571765099225187297979792, 5085118385028260279045292898898406816, 3080182994061433563024303160288535140, 938610798103703535678045823990132844, 107524719490976203377902141393526551]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (8015925 / 4194304 : K) (16031851 / 8388608 : K) 6 (coeffs [400986996556418770258876281461675456, 2112459906365436487036968047553177280, 4547494379388571765099225187297979792, 5085118385028260279045292898898406816, 3080182994061433563024303160288535140, 938610798103703535678045823990132844, 107524719490976203377902141393526551]) x = -(x ^ 6 - x ^ 5 - 6 * x ^ 4 + 6 * x ^ 3 + 8 * x ^ 2 - 8 * x + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 21 after the embedding window: `(16031851 : K) < 8388608 * c`, given `8015925/4194304 < c < 4007963/2097152`. -/
+theorem kashaev_N21_sign21 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (8015925 : K) < 4194304 * c) (_hhi : 2097152 * c < (4007963 : K)) :
+    (16031851 : K) < 8388608 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (16031850 : K) ≤ 8388608 * c := by linarith [hlo, hcon]
+  have hx1 : 8388608 * c ≤ (16031851 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (16031850 : K)) (b := (16031851 : K)) (n := 6) (c := coeffs [400986996556418770258876281461675456, 2112459906365436487036968047553177280, 4547494379388571765099225187297979792, 5085118385028260279045292898898406816, 3080182994061433563024303160288535140, 938610798103703535678045823990132844, 107524719490976203377902141393526551]) (x := 8388608 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (16031850 : K) (16031851 : K) 6 (coeffs [400986996556418770258876281461675456, 2112459906365436487036968047553177280, 4547494379388571765099225187297979792, 5085118385028260279045292898898406816, 3080182994061433563024303160288535140, 938610798103703535678045823990132844, 107524719490976203377902141393526551]) (8388608 * c) = (-348449143727040986586495598010130648530944 : K) * (c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `16031851/8388608 < c < 4007963/2097152`, `66501 < r_21(c) < 66502`. -/
-theorem kashaev_N21_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (16031851 / 8388608 : K) < c) (hhi : c < (4007963 / 2097152 : K)) :
+theorem kashaev_N21_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (16031851 : K) < 8388608 * c) (hhi : 2097152 * c < (4007963 : K)) :
     (66501 : K) < 8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 ∧ 8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 < 66502 := by
-  have blo := bernstein_pos (a := (16031851 / 8388608 : K)) (b := (4007963 / 2097152 : K)) (n := 5) (c := coeffs [1011472649636984834748529234002488, 6848102657614921365343719782552160, 17277684456796169717809101384893184, 20859163921068852999186136136928256, 12220321854023958132577950232549376, 2802212381773338320605724931973120]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (16031851 / 8388608 : K) (4007963 / 2097152 : K) 5 (coeffs [1011472649636984834748529234002488, 6848102657614921365343719782552160, 17277684456796169717809101384893184, 20859163921068852999186136136928256, 12220321854023958132577950232549376, 2802212381773338320605724931973120]) c = 8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 - 66501 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (16031851 : K) ≤ 8388608 * c := by linarith
+  have hx1 : 8388608 * c ≤ (16031852 : K) := by linarith
+  have blo := bernstein_pos (a := (16031851 : K)) (b := (16031852 : K)) (n := 5) (c := coeffs [1011472649636984834748529234002488, 6848102657614921365343719782552160, 17277684456796169717809101384893184, 20859163921068852999186136136928256, 12220321854023958132577950232549376, 2802212381773338320605724931973120]) (x := 8388608 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (16031851 : K) (16031852 : K) 5 (coeffs [1011472649636984834748529234002488, 6848102657614921365343719782552160, 17277684456796169717809101384893184, 20859163921068852999186136136928256, 12220321854023958132577950232549376, 2802212381773338320605724931973120]) (8388608 * c) = (41538374868278621028243970633760768 : K) * (8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922 - 66501) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (16031851 / 8388608 : K)) (b := (4007963 / 2097152 : K)) (n := 5) (c := coeffs [40526902218641636193495441399758280, 200843771683778183775876133386251680, 398106064225990040564630604952714496, 394524584761717357283253570200679424, 195471552487369147008641902936254464, 38736162486505282707638245701787648]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (16031851 / 8388608 : K) (4007963 / 2097152 : K) 5 (coeffs [40526902218641636193495441399758280, 200843771683778183775876133386251680, 398106064225990040564630604952714496, 394524584761717357283253570200679424, 195471552487369147008641902936254464, 38736162486505282707638245701787648]) c = 66502 - (8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 41538374868278621028243970633760768)).mp blo
+  have bhi := bernstein_pos (a := (16031851 : K)) (b := (16031852 : K)) (n := 5) (c := coeffs [40526902218641636193495441399758280, 200843771683778183775876133386251680, 398106064225990040564630604952714496, 394524584761717357283253570200679424, 195471552487369147008641902936254464, 38736162486505282707638245701787648]) (x := 8388608 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (16031851 : K) (16031852 : K) 5 (coeffs [40526902218641636193495441399758280, 200843771683778183775876133386251680, 398106064225990040564630604952714496, 394524584761717357283253570200679424, 195471552487369147008641902936254464, 38736162486505282707638245701787648]) (8388608 * c) = (41538374868278621028243970633760768 : K) * (66502 - (8488 * c ^ 5 + 8197 * c ^ 4 - 36025 * c ^ 3 - 18901 * c ^ 2 + 33575 * c - 2922)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 41538374868278621028243970633760768)).mp bhi
   constructor <;> linarith
 
 /-- **`66501 < ⟨4₁⟩_21 < 66502`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_21`.
 Decided after 21 more sign(s) (decision depth 26); signs `++-+++-+--+-+------++-+-++`. -/
-theorem kashaev_N21_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N21_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 6 - c ^ 5 - 6 * c ^ 4 + 6 * c ^ 3 + 8 * c ^ 2 - 8 * c + 1 = 0) (hlo : (7 : K) < 4 * c) (hhi : c < (2 : K)) :
     (66501 : K) < kashaevFigureEight c 21 ∧ kashaevFigureEight c 21 < 66502 := by
   have s1 := kashaev_N21_sign1 hc hlo hhi
   have s2 := kashaev_N21_sign2 hc s1 hhi
@@ -2310,194 +2697,274 @@ theorem kashaev_N22_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 5 - c ^ 4 -
     rw [sum_range_succ, hs21, hp21]; ring
   exact hs22
 
-/-- Sign 1 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N22_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
-    (7 / 4 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3 / 2 : K)) (b := (7 / 4 : K)) (n := 5) (c := coeffs [736, 4496, 10288, 11048, 5510, 989]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3 / 2 : K) (7 / 4 : K) 5 (coeffs [736, 4496, 10288, 11048, 5510, 989]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(7 : K) < 4 * c`, given `3/2 < c < 2`. -/
+theorem kashaev_N22_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 : K) < 2 * c) (_hhi : c < (2 : K)) :
+    (7 : K) < 4 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (6 : K) ≤ 4 * c := by linarith [hlo, hcon]
+  have hx1 : 4 * c ≤ (7 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (6 : K)) (b := (7 : K)) (n := 5) (c := coeffs [736, 4496, 10288, 11048, 5510, 989]) (x := 4 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (6 : K) (7 : K) 5 (coeffs [736, 4496, 10288, 11048, 5510, 989]) (4 * c) = (-1024 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N22_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 5) (c := coeffs [31648, 149200, 271504, 234536, 93058, 12473]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 5 (coeffs [31648, 149200, 271504, 234536, 93058, 12473]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N22_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 5) (c := coeffs [31648, 149200, 271504, 234536, 93058, 12473]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 5 (coeffs [31648, 149200, 271504, 234536, 93058, 12473]) (8 * c) = (-32768 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N22_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 5) (c := coeffs [201871, 1726608, 5010432, 6696960, 4259840, 1048576]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 5 (coeffs [201871, 1726608, 5010432, 6696960, 4259840, 1048576]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N22_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 5) (c := coeffs [201871, 1726608, 5010432, 6696960, 4259840, 1048576]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 5 (coeffs [201871, 1726608, 5010432, 6696960, 4259840, 1048576]) (16 * c) = (1048576 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N22_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (61 / 32 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (61 / 32 : K)) (n := 5) (c := coeffs [12772352, 56004352, 95464064, 78065376, 29893940, 4060627]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (61 / 32 : K) 5 (coeffs [12772352, 56004352, 95464064, 78065376, 29893940, 4060627]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `(61 : K) < 32 * c`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N22_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 16 * c < (31 : K)) :
+    (61 : K) < 32 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (60 : K) ≤ 32 * c := by linarith [hlo, hcon]
+  have hx1 : 32 * c ≤ (61 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (60 : K)) (b := (61 : K)) (n := 5) (c := coeffs [12772352, 56004352, 95464064, 78065376, 29893940, 4060627]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (60 : K) (61 : K) 5 (coeffs [12772352, 56004352, 95464064, 78065376, 29893940, 4060627]) (32 * c) = (-33554432 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `c < (123 / 64 : K)`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N22_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (61 / 32 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (123 / 64 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123 / 64 : K)) (b := (31 / 16 : K)) (n := 5) (c := coeffs [30847499, 322462060, 988913120, 1340545408, 849962752, 206715904]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123 / 64 : K) (31 / 16 : K) 5 (coeffs [30847499, 322462060, 988913120, 1340545408, 849962752, 206715904]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `64 * c < (123 : K)`, given `61/32 < c < 31/16`. -/
+theorem kashaev_N22_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (61 : K) < 32 * c) (hhi : 16 * c < (31 : K)) :
+    64 * c < (123 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (123 : K) ≤ 64 * c := by linarith [hhi, hcon]
+  have hx1 : 64 * c ≤ (124 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (123 : K)) (b := (124 : K)) (n := 5) (c := coeffs [30847499, 322462060, 988913120, 1340545408, 849962752, 206715904]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (123 : K) (124 : K) 5 (coeffs [30847499, 322462060, 988913120, 1340545408, 849962752, 206715904]) (64 * c) = (1073741824 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `(245 / 128 : K) < c`, given `61/32 < c < 123/64`. -/
-theorem kashaev_N22_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (123 / 64 : K)) :
-    (245 / 128 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (245 / 128 : K)) (n := 5) (c := coeffs [4158082048, 18335164160, 31701972864, 26675349216, 10795025148, 1644566683]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (245 / 128 : K) 5 (coeffs [4158082048, 18335164160, 31701972864, 26675349216, 10795025148, 1644566683]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `(245 : K) < 128 * c`, given `61/32 < c < 123/64`. -/
+theorem kashaev_N22_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (61 : K) < 32 * c) (_hhi : 64 * c < (123 : K)) :
+    (245 : K) < 128 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (244 : K) ≤ 128 * c := by linarith [hlo, hcon]
+  have hx1 : 128 * c ≤ (245 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (244 : K)) (b := (245 : K)) (n := 5) (c := coeffs [4158082048, 18335164160, 31701972864, 26675349216, 10795025148, 1644566683]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (244 : K) (245 : K) 5 (coeffs [4158082048, 18335164160, 31701972864, 26675349216, 10795025148, 1644566683]) (128 * c) = (-34359738368 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `(491 / 256 : K) < c`, given `245/128 < c < 123/64`. -/
-theorem kashaev_N22_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (245 / 128 : K) < c) (_hhi : c < (123 / 64 : K)) :
-    (491 / 256 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (245 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (245 / 128 : K)) (b := (491 / 256 : K)) (n := 5) (c := coeffs [52626133856, 221975601552, 361168391280, 277911265992, 97089092878, 10996750469]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (245 / 128 : K) (491 / 256 : K) 5 (coeffs [52626133856, 221975601552, 361168391280, 277911265992, 97089092878, 10996750469]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `(491 : K) < 256 * c`, given `245/128 < c < 123/64`. -/
+theorem kashaev_N22_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (245 : K) < 128 * c) (_hhi : 64 * c < (123 : K)) :
+    (491 : K) < 256 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (490 : K) ≤ 256 * c := by linarith [hlo, hcon]
+  have hx1 : 256 * c ≤ (491 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (490 : K)) (b := (491 : K)) (n := 5) (c := coeffs [52626133856, 221975601552, 361168391280, 277911265992, 97089092878, 10996750469]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (490 : K) (491 : K) 5 (coeffs [52626133856, 221975601552, 361168391280, 277911265992, 97089092878, 10996750469]) (256 * c) = (-1099511627776 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `c < (983 / 512 : K)`, given `491/256 < c < 123/64`. -/
-theorem kashaev_N22_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (491 / 256 : K) < c) (hhi : c < (123 / 64 : K)) :
-    c < (983 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (123 / 64 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (983 / 512 : K)) (b := (123 / 64 : K)) (n := 5) (c := coeffs [325616828087, 2309430970424, 5985396184448, 7355777612800, 4365006417920, 1010810847232]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (983 / 512 : K) (123 / 64 : K) 5 (coeffs [325616828087, 2309430970424, 5985396184448, 7355777612800, 4365006417920, 1010810847232]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `512 * c < (983 : K)`, given `491/256 < c < 123/64`. -/
+theorem kashaev_N22_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (491 : K) < 256 * c) (hhi : 64 * c < (123 : K)) :
+    512 * c < (983 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (983 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (984 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (983 : K)) (b := (984 : K)) (n := 5) (c := coeffs [325616828087, 2309430970424, 5985396184448, 7355777612800, 4365006417920, 1010810847232]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (983 : K) (984 : K) 5 (coeffs [325616828087, 2309430970424, 5985396184448, 7355777612800, 4365006417920, 1010810847232]) (512 * c) = (35184372088832 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `(1965 / 1024 : K) < c`, given `491/256 < c < 983/512`. -/
-theorem kashaev_N22_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (491 / 256 : K) < c) (_hhi : c < (983 / 512 : K)) :
-    (1965 / 1024 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (491 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (491 / 256 : K)) (b := (1965 / 1024 : K)) (n := 5) (c := coeffs [11260672480256, 45524395224832, 69460289643648, 47841196050400, 13095741659108, 451112507779]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (491 / 256 : K) (1965 / 1024 : K) 5 (coeffs [11260672480256, 45524395224832, 69460289643648, 47841196050400, 13095741659108, 451112507779]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `(1965 : K) < 1024 * c`, given `491/256 < c < 983/512`. -/
+theorem kashaev_N22_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (491 : K) < 256 * c) (_hhi : 512 * c < (983 : K)) :
+    (1965 : K) < 1024 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1964 : K) ≤ 1024 * c := by linarith [hlo, hcon]
+  have hx1 : 1024 * c ≤ (1965 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1964 : K)) (b := (1965 : K)) (n := 5) (c := coeffs [11260672480256, 45524395224832, 69460289643648, 47841196050400, 13095741659108, 451112507779]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1964 : K) (1965 : K) 5 (coeffs [11260672480256, 45524395224832, 69460289643648, 47841196050400, 13095741659108, 451112507779]) (1024 * c) = (-1125899906842624 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (3931 / 2048 : K)`, given `1965/1024 < c < 983/512`. -/
-theorem kashaev_N22_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (983 / 512 : K)) :
-    c < (3931 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (983 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3931 / 2048 : K)) (b := (983 / 512 : K)) (n := 5) (c := coeffs [159252535235243, 970196186733580, 2288504875185120, 2636862963053952, 1492733371328256, 333431631961088]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3931 / 2048 : K) (983 / 512 : K) 5 (coeffs [159252535235243, 970196186733580, 2288504875185120, 2636862963053952, 1492733371328256, 333431631961088]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `2048 * c < (3931 : K)`, given `1965/1024 < c < 983/512`. -/
+theorem kashaev_N22_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 : K) < 1024 * c) (hhi : 512 * c < (983 : K)) :
+    2048 * c < (3931 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3931 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3932 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3931 : K)) (b := (3932 : K)) (n := 5) (c := coeffs [159252535235243, 970196186733580, 2288504875185120, 2636862963053952, 1492733371328256, 333431631961088]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3931 : K) (3932 : K) 5 (coeffs [159252535235243, 970196186733580, 2288504875185120, 2636862963053952, 1492733371328256, 333431631961088]) (2048 * c) = (36028797018963968 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (7861 / 4096 : K)`, given `1965/1024 < c < 3931/2048`. -/
-theorem kashaev_N22_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (3931 / 2048 : K)) :
-    c < (7861 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (3931 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7861 / 4096 : K)) (b := (3931 / 2048 : K)) (n := 5) (c := coeffs [2315108381280421, 14354551652099118, 34269085374057672, 39831030444432240, 22697469468721040, 5096081127527776]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7861 / 4096 : K) (3931 / 2048 : K) 5 (coeffs [2315108381280421, 14354551652099118, 34269085374057672, 39831030444432240, 22697469468721040, 5096081127527776]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `4096 * c < (7861 : K)`, given `1965/1024 < c < 3931/2048`. -/
+theorem kashaev_N22_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 : K) < 1024 * c) (hhi : 2048 * c < (3931 : K)) :
+    4096 * c < (7861 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7861 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7862 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7861 : K)) (b := (7862 : K)) (n := 5) (c := coeffs [2315108381280421, 14354551652099118, 34269085374057672, 39831030444432240, 22697469468721040, 5096081127527776]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7861 : K) (7862 : K) 5 (coeffs [2315108381280421, 14354551652099118, 34269085374057672, 39831030444432240, 22697469468721040, 5096081127527776]) (4096 * c) = (1152921504606846976 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (15721 / 8192 : K)`, given `1965/1024 < c < 7861/4096`. -/
-theorem kashaev_N22_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (7861 / 4096 : K)) :
-    c < (15721 / 8192 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (7861 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15721 / 8192 : K)) (b := (7861 / 4096 : K)) (n := 5) (c := coeffs [29635011209416073, 192607815787101010, 474096846617792424, 562993758912849168, 325953185073715152, 74083468200973472]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15721 / 8192 : K) (7861 / 4096 : K) 5 (coeffs [29635011209416073, 192607815787101010, 474096846617792424, 562993758912849168, 325953185073715152, 74083468200973472]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `8192 * c < (15721 : K)`, given `1965/1024 < c < 7861/4096`. -/
+theorem kashaev_N22_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 : K) < 1024 * c) (hhi : 4096 * c < (7861 : K)) :
+    8192 * c < (15721 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15721 : K) ≤ 8192 * c := by linarith [hhi, hcon]
+  have hx1 : 8192 * c ≤ (15722 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15721 : K)) (b := (15722 : K)) (n := 5) (c := coeffs [29635011209416073, 192607815787101010, 474096846617792424, 562993758912849168, 325953185073715152, 74083468200973472]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15721 : K) (15722 : K) 5 (coeffs [29635011209416073, 192607815787101010, 474096846617792424, 562993758912849168, 325953185073715152, 74083468200973472]) (8192 * c) = (36893488147419103232 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `c < (31441 / 16384 : K)`, given `1965/1024 < c < 15721/8192`. -/
-theorem kashaev_N22_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 / 1024 : K) < c) (hhi : c < (15721 / 8192 : K)) :
-    c < (31441 / 16384 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (15721 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31441 / 16384 : K)) (b := (15721 / 8192 : K)) (n := 5) (c := coeffs [237521760617848849, 1898281850167232154, 5218035338744671272, 6639632528160214992, 4030677637666241360, 948320358701314336]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31441 / 16384 : K) (15721 / 8192 : K) 5 (coeffs [237521760617848849, 1898281850167232154, 5218035338744671272, 6639632528160214992, 4030677637666241360, 948320358701314336]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `16384 * c < (31441 : K)`, given `1965/1024 < c < 15721/8192`. -/
+theorem kashaev_N22_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1965 : K) < 1024 * c) (hhi : 8192 * c < (15721 : K)) :
+    16384 * c < (31441 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31441 : K) ≤ 16384 * c := by linarith [hhi, hcon]
+  have hx1 : 16384 * c ≤ (31442 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31441 : K)) (b := (31442 : K)) (n := 5) (c := coeffs [237521760617848849, 1898281850167232154, 5218035338744671272, 6639632528160214992, 4030677637666241360, 948320358701314336]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31441 : K) (31442 : K) 5 (coeffs [237521760617848849, 1898281850167232154, 5218035338744671272, 6639632528160214992, 4030677637666241360, 948320358701314336]) (16384 * c) = (1180591620717411303424 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `(62881 / 32768 : K) < c`, given `1965/1024 < c < 31441/16384`. -/
-theorem kashaev_N22_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (1965 / 1024 : K) < c) (_hhi : c < (31441 / 16384 : K)) :
-    (62881 / 32768 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (1965 / 1024 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1965 / 1024 : K)) (b := (62881 / 32768 : K)) (n := 5) (c := coeffs [15136823966619926528, 64317368171943165952, 105900228829559324672, 83164717096216074240, 30214100558426924000, 3769068086446935007]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1965 / 1024 : K) (62881 / 32768 : K) 5 (coeffs [15136823966619926528, 64317368171943165952, 105900228829559324672, 83164717096216074240, 30214100558426924000, 3769068086446935007]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `(62881 : K) < 32768 * c`, given `1965/1024 < c < 31441/16384`. -/
+theorem kashaev_N22_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (1965 : K) < 1024 * c) (_hhi : 16384 * c < (31441 : K)) :
+    (62881 : K) < 32768 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (62880 : K) ≤ 32768 * c := by linarith [hlo, hcon]
+  have hx1 : 32768 * c ≤ (62881 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (62880 : K)) (b := (62881 : K)) (n := 5) (c := coeffs [15136823966619926528, 64317368171943165952, 105900228829559324672, 83164717096216074240, 30214100558426924000, 3769068086446935007]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (62880 : K) (62881 : K) 5 (coeffs [15136823966619926528, 64317368171943165952, 105900228829559324672, 83164717096216074240, 30214100558426924000, 3769068086446935007]) (32768 * c) = (-37778931862957161709568 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `c < (125763 / 65536 : K)`, given `62881/32768 < c < 31441/16384`. -/
-theorem kashaev_N22_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (62881 / 32768 : K) < c) (hhi : c < (31441 / 16384 : K)) :
-    c < (125763 / 65536 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (31441 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (125763 / 65536 : K)) (b := (31441 / 16384 : K)) (n := 5) (c := coeffs [61298017544965983539, 488406318436304051860, 1340653132803777475808, 1704501663351183388288, 1034179114311421202176, 243222282872677221376]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (125763 / 65536 : K) (31441 / 16384 : K) 5 (coeffs [61298017544965983539, 488406318436304051860, 1340653132803777475808, 1704501663351183388288, 1034179114311421202176, 243222282872677221376]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `65536 * c < (125763 : K)`, given `62881/32768 < c < 31441/16384`. -/
+theorem kashaev_N22_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (62881 : K) < 32768 * c) (hhi : 16384 * c < (31441 : K)) :
+    65536 * c < (125763 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (125763 : K) ≤ 65536 * c := by linarith [hhi, hcon]
+  have hx1 : 65536 * c ≤ (125764 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (125763 : K)) (b := (125764 : K)) (n := 5) (c := coeffs [61298017544965983539, 488406318436304051860, 1340653132803777475808, 1704501663351183388288, 1034179114311421202176, 243222282872677221376]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (125763 : K) (125764 : K) 5 (coeffs [61298017544965983539, 488406318436304051860, 1340653132803777475808, 1704501663351183388288, 1034179114311421202176, 243222282872677221376]) (65536 * c) = (1208925819614629174706176 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(251525 / 131072 : K) < c`, given `62881/32768 < c < 125763/65536`. -/
-theorem kashaev_N22_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (62881 / 32768 : K) < c) (_hhi : c < (125763 / 65536 : K)) :
-    (251525 / 131072 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (62881 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (62881 / 32768 : K)) (b := (251525 / 131072 : K)) (n := 5) (c := coeffs [3859525720521661447168, 16387226010303091500800, 26953582562522326143360, 21132648830532991162848, 7655825412103061536428, 949058854310966463307]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (62881 / 32768 : K) (251525 / 131072 : K) 5 (coeffs [3859525720521661447168, 16387226010303091500800, 26953582562522326143360, 21132648830532991162848, 7655825412103061536428, 949058854310966463307]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(251525 : K) < 131072 * c`, given `62881/32768 < c < 125763/65536`. -/
+theorem kashaev_N22_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (62881 : K) < 32768 * c) (_hhi : 65536 * c < (125763 : K)) :
+    (251525 : K) < 131072 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (251524 : K) ≤ 131072 * c := by linarith [hlo, hcon]
+  have hx1 : 131072 * c ≤ (251525 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (251524 : K)) (b := (251525 : K)) (n := 5) (c := coeffs [3859525720521661447168, 16387226010303091500800, 26953582562522326143360, 21132648830532991162848, 7655825412103061536428, 949058854310966463307]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (251524 : K) (251525 : K) 5 (coeffs [3859525720521661447168, 16387226010303091500800, 26953582562522326143360, 21132648830532991162848, 7655825412103061536428, 949058854310966463307]) (131072 * c) = (-38685626227668133590597632 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `c < (503051 / 262144 : K)`, given `251525/131072 < c < 125763/65536`. -/
-theorem kashaev_N22_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (251525 / 131072 : K) < c) (hhi : c < (125763 / 65536 : K)) :
-    c < (503051 / 262144 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (125763 / 65536 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (503051 / 262144 : K)) (b := (125763 / 65536 : K)) (n := 5) (c := coeffs [16199129110705694705179, 127565172203798282537084, 348269911911477606297312, 441409993620428308694912, 267275294768088457373440, 62769169966045167143936]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (503051 / 262144 : K) (125763 / 65536 : K) 5 (coeffs [16199129110705694705179, 127565172203798282537084, 348269911911477606297312, 441409993620428308694912, 267275294768088457373440, 62769169966045167143936]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `262144 * c < (503051 : K)`, given `251525/131072 < c < 125763/65536`. -/
+theorem kashaev_N22_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (251525 : K) < 131072 * c) (hhi : 65536 * c < (125763 : K)) :
+    262144 * c < (503051 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (503051 : K) ≤ 262144 * c := by linarith [hhi, hcon]
+  have hx1 : 262144 * c ≤ (503052 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (503051 : K)) (b := (503052 : K)) (n := 5) (c := coeffs [16199129110705694705179, 127565172203798282537084, 348269911911477606297312, 441409993620428308694912, 267275294768088457373440, 62769169966045167143936]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (503051 : K) (503052 : K) 5 (coeffs [16199129110705694705179, 127565172203798282537084, 348269911911477606297312, 441409993620428308694912, 267275294768088457373440, 62769169966045167143936]) (262144 * c) = (1237940039285380274899124224 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `(1006101 / 524288 : K) < c`, given `251525/131072 < c < 503051/262144`. -/
-theorem kashaev_N22_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (251525 / 131072 : K) < c) (_hhi : c < (503051 / 262144 : K)) :
-    (1006101 / 524288 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (a := (251525 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (251525 / 131072 : K)) (b := (1006101 / 524288 : K)) (n := 5) (c := coeffs [971836266814429658426368, 4114085362091801611839232, 6737974666637656080706432, 5247774495499542239502560, 1878785105381174387604700, 226736181241916275395707]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (251525 / 131072 : K) (1006101 / 524288 : K) 5 (coeffs [971836266814429658426368, 4114085362091801611839232, 6737974666637656080706432, 5247774495499542239502560, 1878785105381174387604700, 226736181241916275395707]) x = -(x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `(1006101 : K) < 524288 * c`, given `251525/131072 < c < 503051/262144`. -/
+theorem kashaev_N22_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (251525 : K) < 131072 * c) (_hhi : 262144 * c < (503051 : K)) :
+    (1006101 : K) < 524288 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1006100 : K) ≤ 524288 * c := by linarith [hlo, hcon]
+  have hx1 : 524288 * c ≤ (1006101 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1006100 : K)) (b := (1006101 : K)) (n := 5) (c := coeffs [971836266814429658426368, 4114085362091801611839232, 6737974666637656080706432, 5247774495499542239502560, 1878785105381174387604700, 226736181241916275395707]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1006100 : K) (1006101 : K) 5 (coeffs [971836266814429658426368, 4114085362091801611839232, 6737974666637656080706432, 5247774495499542239502560, 1878785105381174387604700, 226736181241916275395707]) (524288 * c) = (-39614081257132168796771975168 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 19 after the embedding window: `c < (2012203 / 1048576 : K)`, given `1006101/524288 < c < 503051/262144`. -/
-theorem kashaev_N22_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1006101 / 524288 : K) < c) (hhi : c < (503051 / 262144 : K)) :
-    c < (2012203 / 1048576 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1) (b := (503051 / 262144 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (2012203 / 1048576 : K)) (b := (503051 / 262144 : K)) (n := 5) (c := coeffs [4666142295879759557521339, 35252444483923122111460380, 94348387885825788586814688, 118191919712763880438424448, 71017742224344085783652096, 16587908209362631378103296]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (2012203 / 1048576 : K) (503051 / 262144 : K) 5 (coeffs [4666142295879759557521339, 35252444483923122111460380, 94348387885825788586814688, 118191919712763880438424448, 71017742224344085783652096, 16587908209362631378103296]) x = x ^ 5 - x ^ 4 - 4 * x ^ 3 + 3 * x ^ 2 + 3 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 19 after the embedding window: `1048576 * c < (2012203 : K)`, given `1006101/524288 < c < 503051/262144`. -/
+theorem kashaev_N22_sign19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (_hlo : (1006101 : K) < 524288 * c) (hhi : 262144 * c < (503051 : K)) :
+    1048576 * c < (2012203 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (2012203 : K) ≤ 1048576 * c := by linarith [hhi, hcon]
+  have hx1 : 1048576 * c ≤ (2012204 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (2012203 : K)) (b := (2012204 : K)) (n := 5) (c := coeffs [4666142295879759557521339, 35252444483923122111460380, 94348387885825788586814688, 118191919712763880438424448, 71017742224344085783652096, 16587908209362631378103296]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (2012203 : K) (2012204 : K) 5 (coeffs [4666142295879759557521339, 35252444483923122111460380, 94348387885825788586814688, 118191919712763880438424448, 71017742224344085783652096, 16587908209362631378103296]) (1048576 * c) = (1267650600228229401496703205376 : K) * (c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `1006101/524288 < c < 2012203/1048576`, `98361 < r_22(c) < 98362`. -/
-theorem kashaev_N22_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (1006101 / 524288 : K) < c) (hhi : c < (2012203 / 1048576 : K)) :
+theorem kashaev_N22_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (1006101 : K) < 524288 * c) (hhi : 1048576 * c < (2012203 : K)) :
     (98361 : K) < 9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 ∧ 9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 < 98362 := by
-  have blo := bernstein_pos (a := (1006101 / 524288 : K)) (b := (2012203 / 1048576 : K)) (n := 4) (c := coeffs [870054268819876915026448, 3798913088760970715231200, 6176413918704621266758424, 4436305646405923853299960, 1188750547642396386755745]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (1006101 / 524288 : K) (2012203 / 1048576 : K) 4 (coeffs [870054268819876915026448, 3798913088760970715231200, 6176413918704621266758424, 4436305646405923853299960, 1188750547642396386755745]) c = 9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 - 98361 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (2012202 : K) ≤ 1048576 * c := by linarith
+  have hx1 : 1048576 * c ≤ (2012203 : K) := by linarith
+  have blo := bernstein_pos (a := (2012202 : K)) (b := (2012203 : K)) (n := 4) (c := coeffs [870054268819876915026448, 3798913088760970715231200, 6176413918704621266758424, 4436305646405923853299960, 1188750547642396386755745]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (2012202 : K) (2012203 : K) 4 (coeffs [870054268819876915026448, 3798913088760970715231200, 6176413918704621266758424, 4436305646405923853299960, 1188750547642396386755745]) (1048576 * c) = (1208925819614629174706176 : K) * (9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568 - 98361) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (1006101 / 524288 : K)) (b := (2012203 / 1048576 : K)) (n := 4) (c := coeffs [338871550794752259679728, 1036790189697545983593504, 1077140998983153781478632, 399397632052592845524744, 20175271972232787950431]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (1006101 / 524288 : K) (2012203 / 1048576 : K) 4 (coeffs [338871550794752259679728, 1036790189697545983593504, 1077140998983153781478632, 399397632052592845524744, 20175271972232787950431]) c = 98362 - (9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 1208925819614629174706176)).mp blo
+  have bhi := bernstein_pos (a := (2012202 : K)) (b := (2012203 : K)) (n := 4) (c := coeffs [338871550794752259679728, 1036790189697545983593504, 1077140998983153781478632, 399397632052592845524744, 20175271972232787950431]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (2012202 : K) (2012203 : K) 4 (coeffs [338871550794752259679728, 1036790189697545983593504, 1077140998983153781478632, 399397632052592845524744, 20175271972232787950431]) (1048576 * c) = (1208925819614629174706176 : K) * (98362 - (9457 * c ^ 4 + 9239 * c ^ 3 - 20815 * c ^ 2 - 13074 * c + 6568)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 1208925819614629174706176)).mp bhi
   constructor <;> linarith
 
 /-- **`98361 < ⟨4₁⟩_22 < 98362`.** Embedding: the Gonshor window after
 4 signs, `3/2 < c < 2`, which holds only the largest root of `Ψ_22`.
 Decided after 19 more sign(s) (decision depth 23); signs `++-+++-+-++-+----+-+-+-`. -/
-theorem kashaev_N22_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 / 2 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N22_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 5 - c ^ 4 - 4 * c ^ 3 + 3 * c ^ 2 + 3 * c - 1 = 0) (hlo : (3 : K) < 2 * c) (hhi : c < (2 : K)) :
     (98361 : K) < kashaevFigureEight c 22 ∧ kashaevFigureEight c 22 < 98362 := by
   have s1 := kashaev_N22_sign1 hc hlo hhi
   have s2 := kashaev_N22_sign2 hc s1 hhi
@@ -2771,203 +3238,287 @@ theorem kashaev_N23_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 11 + c ^ 10
     rw [sum_range_succ, hs22, hp22]; ring
   exact hs23
 
-/-- Sign 1 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N23_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 11) (c := coeffs [15608195072, 221037227008, 1352846456320, 4786845265152, 10958619945216, 17109516706688, 18621002249920, 14126319942560, 7307240455880, 2444672966300, 472479847678, 39405042377]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 11 (coeffs [15608195072, 221037227008, 1352846456320, 4786845265152, 10958619945216, 17109516706688, 18621002249920, 14126319942560, 7307240455880, 2444672966300, 472479847678, 39405042377]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 1 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N23_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 11) (c := coeffs [15608195072, 221037227008, 1352846456320, 4786845265152, 10958619945216, 17109516706688, 18621002249920, 14126319942560, 7307240455880, 2444672966300, 472479847678, 39405042377]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 11 (coeffs [15608195072, 221037227008, 1352846456320, 4786845265152, 10958619945216, 17109516706688, 18621002249920, 14126319942560, 7307240455880, 2444672966300, 472479847678, 39405042377]) (8 * c) = (-8589934592 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N23_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 11) (c := coeffs [36051993037679, 611703551427952, 4256902166669824, 16761349342359552, 42352756843610112, 72929791505858560, 87930029140344832, 74564393844604928, 43718253062651904, 16916604868624384, 3894470185582592, 404620279021568]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 11 (coeffs [36051993037679, 611703551427952, 4256902166669824, 16761349342359552, 42352756843610112, 72929791505858560, 87930029140344832, 74564393844604928, 43718253062651904, 16916604868624384, 3894470185582592, 404620279021568]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N23_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 11) (c := coeffs [36051993037679, 611703551427952, 4256902166669824, 16761349342359552, 42352756843610112, 72929791505858560, 87930029140344832, 74564393844604928, 43718253062651904, 16916604868624384, 3894470185582592, 404620279021568]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 11 (coeffs [36051993037679, 611703551427952, 4256902166669824, 16761349342359552, 42352756843610112, 72929791505858560, 87930029140344832, 74564393844604928, 43718253062651904, 16916604868624384, 3894470185582592, 404620279021568]) (16 * c) = (17592186044416 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N23_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (61 / 32 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (61 / 32 : K)) (n := 11) (c := coeffs [165276726862020608, 1777123965593976832, 8651437205297561600, 25158760098397880320, 48531614047659786240, 65158545190215393280, 62074245055039322112, 41912707155755707904, 19626846413139901248, 6058562164156826960, 1106502844356556332, 90223718235362843]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (61 / 32 : K) 11 (coeffs [165276726862020608, 1777123965593976832, 8651437205297561600, 25158760098397880320, 48531614047659786240, 65158545190215393280, 62074245055039322112, 41912707155755707904, 19626846413139901248, 6058562164156826960, 1106502844356556332, 90223718235362843]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `(61 : K) < 32 * c`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N23_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 16 * c < (31 : K)) :
+    (61 : K) < 32 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (60 : K) ≤ 32 * c := by linarith [hlo, hcon]
+  have hx1 : 32 * c ≤ (61 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (60 : K)) (b := (61 : K)) (n := 11) (c := coeffs [165276726862020608, 1777123965593976832, 8651437205297561600, 25158760098397880320, 48531614047659786240, 65158545190215393280, 62074245055039322112, 41912707155755707904, 19626846413139901248, 6058562164156826960, 1106502844356556332, 90223718235362843]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (60 : K) (61 : K) 11 (coeffs [165276726862020608, 1777123965593976832, 8651437205297561600, 25158760098397880320, 48531614047659786240, 65158545190215393280, 62074245055039322112, 41912707155755707904, 19626846413139901248, 6058562164156826960, 1106502844356556332, 90223718235362843]) (32 * c) = (-36028797018963968 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `(123 / 64 : K) < c`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N23_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (123 / 64 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (123 / 64 : K)) (n := 11) (c := coeffs [184778174946023102464, 1915780973988267506688, 8972399288301949073920, 25028440267067027910912, 46138023314331685209856, 58904887444382764772736, 53010468306241053000512, 33504130693014447006240, 14495205346581405679928, 4053395572844599957804, 649696170067400626034, 43935649172409538333]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (123 / 64 : K) 11 (coeffs [184778174946023102464, 1915780973988267506688, 8972399288301949073920, 25028440267067027910912, 46138023314331685209856, 58904887444382764772736, 53010468306241053000512, 33504130693014447006240, 14495205346581405679928, 4053395572844599957804, 649696170067400626034, 43935649172409538333]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `(123 : K) < 64 * c`, given `61/32 < c < 31/16`. -/
+theorem kashaev_N23_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (61 : K) < 32 * c) (_hhi : 16 * c < (31 : K)) :
+    (123 : K) < 64 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (122 : K) ≤ 64 * c := by linarith [hlo, hcon]
+  have hx1 : 64 * c ≤ (123 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (122 : K)) (b := (123 : K)) (n := 11) (c := coeffs [184778174946023102464, 1915780973988267506688, 8972399288301949073920, 25028440267067027910912, 46138023314331685209856, 58904887444382764772736, 53010468306241053000512, 33504130693014447006240, 14495205346581405679928, 4053395572844599957804, 649696170067400626034, 43935649172409538333]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (122 : K) (123 : K) 11 (coeffs [184778174946023102464, 1915780973988267506688, 8972399288301949073920, 25028440267067027910912, 46138023314331685209856, 58904887444382764772736, 53010468306241053000512, 33504130693014447006240, 14495205346581405679928, 4053395572844599957804, 649696170067400626034, 43935649172409538333]) (64 * c) = (-73786976294838206464 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `c < (247 / 128 : K)`, given `123/64 < c < 31/16`. -/
-theorem kashaev_N23_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (123 / 64 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (247 / 128 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (247 / 128 : K)) (b := (31 / 16 : K)) (n := 11) (c := coeffs [94708871725324481760103, 1241197609915568367526312, 7218124938516758811937856, 24736627994634791344117248, 55730318061003962905550848, 86913138122852804232544256, 95935873864396458192011264, 75065641830093939460276224, 40850881217658801012867072, 14739148190189935281569792, 3175531056490635283398656, 309684262104902001491968]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (247 / 128 : K) (31 / 16 : K) 11 (coeffs [94708871725324481760103, 1241197609915568367526312, 7218124938516758811937856, 24736627994634791344117248, 55730318061003962905550848, 86913138122852804232544256, 95935873864396458192011264, 75065641830093939460276224, 40850881217658801012867072, 14739148190189935281569792, 3175531056490635283398656, 309684262104902001491968]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `128 * c < (247 : K)`, given `123/64 < c < 31/16`. -/
+theorem kashaev_N23_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (123 : K) < 64 * c) (hhi : 16 * c < (31 : K)) :
+    128 * c < (247 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (247 : K) ≤ 128 * c := by linarith [hhi, hcon]
+  have hx1 : 128 * c ≤ (248 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (247 : K)) (b := (248 : K)) (n := 11) (c := coeffs [94708871725324481760103, 1241197609915568367526312, 7218124938516758811937856, 24736627994634791344117248, 55730318061003962905550848, 86913138122852804232544256, 95935873864396458192011264, 75065641830093939460276224, 40850881217658801012867072, 14739148190189935281569792, 3175531056490635283398656, 309684262104902001491968]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (247 : K) (248 : K) 11 (coeffs [94708871725324481760103, 1241197609915568367526312, 7218124938516758811937856, 24736627994634791344117248, 55730318061003962905550848, 86913138122852804232544256, 95935873864396458192011264, 75065641830093939460276224, 40850881217658801012867072, 14739148190189935281569792, 3175531056490635283398656, 309684262104902001491968]) (128 * c) = (151115727451828646838272 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `(493 / 256 : K) < c`, given `123/64 < c < 247/128`. -/
-theorem kashaev_N23_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (123 / 64 : K) < c) (_hhi : c < (247 / 128 : K)) :
-    (493 / 256 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (123 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123 / 64 : K)) (b := (493 / 256 : K)) (n := 11) (c := coeffs [184279469066434016268255232, 1852586888438873044844281856, 8383392561637014598838910976, 22490131220827119042633859072, 39617118587918025891905044480, 47894999242877005719619739648, 40265171888932356720815233024, 23267276906762979602761035264, 8864910423650152141302938688, 2024709277497380192404951760, 217412244812069063264869052, 2581639612694830131383851]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123 / 64 : K) (493 / 256 : K) 11 (coeffs [184279469066434016268255232, 1852586888438873044844281856, 8383392561637014598838910976, 22490131220827119042633859072, 39617118587918025891905044480, 47894999242877005719619739648, 40265171888932356720815233024, 23267276906762979602761035264, 8864910423650152141302938688, 2024709277497380192404951760, 217412244812069063264869052, 2581639612694830131383851]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `(493 : K) < 256 * c`, given `123/64 < c < 247/128`. -/
+theorem kashaev_N23_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (123 : K) < 64 * c) (_hhi : 128 * c < (247 : K)) :
+    (493 : K) < 256 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (492 : K) ≤ 256 * c := by linarith [hlo, hcon]
+  have hx1 : 256 * c ≤ (493 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (492 : K)) (b := (493 : K)) (n := 11) (c := coeffs [184279469066434016268255232, 1852586888438873044844281856, 8383392561637014598838910976, 22490131220827119042633859072, 39617118587918025891905044480, 47894999242877005719619739648, 40265171888932356720815233024, 23267276906762979602761035264, 8864910423650152141302938688, 2024709277497380192404951760, 217412244812069063264869052, 2581639612694830131383851]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (492 : K) (493 : K) 11 (coeffs [184279469066434016268255232, 1852586888438873044844281856, 8383392561637014598838910976, 22490131220827119042633859072, 39617118587918025891905044480, 47894999242877005719619739648, 40265171888932356720815233024, 23267276906762979602761035264, 8864910423650152141302938688, 2024709277497380192404951760, 217412244812069063264869052, 2581639612694830131383851]) (256 * c) = (-309485009821345068724781056 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `c < (987 / 512 : K)`, given `493/256 < c < 247/128`. -/
-theorem kashaev_N23_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (247 / 128 : K)) :
-    c < (987 / 512 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (247 / 128 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (987 / 512 : K)) (b := (247 / 128 : K)) (n := 11) (c := coeffs [192091522464979013157716872387, 2314241338808484283535108889044, 12581263327601595985145462573008, 40785638815555396535696357789888, 87678389077597978615620169760256, 131332558455432318122688649250816, 139948308497255513232373375279104, 106140766823306757570748335357952, 56171047316253728966450193825792, 19761186226846958316621366820864, 4160529718289134391687226851328, 397237799513015375144327053312]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (987 / 512 : K) (247 / 128 : K) 11 (coeffs [192091522464979013157716872387, 2314241338808484283535108889044, 12581263327601595985145462573008, 40785638815555396535696357789888, 87678389077597978615620169760256, 131332558455432318122688649250816, 139948308497255513232373375279104, 106140766823306757570748335357952, 56171047316253728966450193825792, 19761186226846958316621366820864, 4160529718289134391687226851328, 397237799513015375144327053312]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `512 * c < (987 : K)`, given `493/256 < c < 247/128`. -/
+theorem kashaev_N23_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 128 * c < (247 : K)) :
+    512 * c < (987 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (987 : K) ≤ 512 * c := by linarith [hhi, hcon]
+  have hx1 : 512 * c ≤ (988 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (987 : K)) (b := (988 : K)) (n := 11) (c := coeffs [192091522464979013157716872387, 2314241338808484283535108889044, 12581263327601595985145462573008, 40785638815555396535696357789888, 87678389077597978615620169760256, 131332558455432318122688649250816, 139948308497255513232373375279104, 106140766823306757570748335357952, 56171047316253728966450193825792, 19761186226846958316621366820864, 4160529718289134391687226851328, 397237799513015375144327053312]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (987 : K) (988 : K) 11 (coeffs [192091522464979013157716872387, 2314241338808484283535108889044, 12581263327601595985145462573008, 40785638815555396535696357789888, 87678389077597978615620169760256, 131332558455432318122688649250816, 139948308497255513232373375279104, 106140766823306757570748335357952, 56171047316253728966450193825792, 19761186226846958316621366820864, 4160529718289134391687226851328, 397237799513015375144327053312]) (512 * c) = (633825300114114700748351602688 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `c < (1973 / 1024 : K)`, given `493/256 < c < 987/512`. -/
-theorem kashaev_N23_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (987 / 512 : K)) :
-    c < (1973 / 1024 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (987 / 512 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1973 / 1024 : K)) (b := (987 / 512 : K)) (n := 11) (c := coeffs [189320526819150008501643644714477, 2284634513250082796463814464030978, 12435683245812970901375580564774956, 40350490132650176918429464403057016, 86799691964767438745030297708482592, 130074348295400924631509986302727488, 138645730916838478614515331904347520, 105166954674762944511751251822014208, 55656566116795664345380018714263808, 19578535313157979643986968439425536, 4121373596196682906285617049320448, 393403438008277018947004154648576]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1973 / 1024 : K) (987 / 512 : K) 11 (coeffs [189320526819150008501643644714477, 2284634513250082796463814464030978, 12435683245812970901375580564774956, 40350490132650176918429464403057016, 86799691964767438745030297708482592, 130074348295400924631509986302727488, 138645730916838478614515331904347520, 105166954674762944511751251822014208, 55656566116795664345380018714263808, 19578535313157979643986968439425536, 4121373596196682906285617049320448, 393403438008277018947004154648576]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `1024 * c < (1973 : K)`, given `493/256 < c < 987/512`. -/
+theorem kashaev_N23_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 512 * c < (987 : K)) :
+    1024 * c < (1973 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1973 : K) ≤ 1024 * c := by linarith [hhi, hcon]
+  have hx1 : 1024 * c ≤ (1974 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1973 : K)) (b := (1974 : K)) (n := 11) (c := coeffs [189320526819150008501643644714477, 2284634513250082796463814464030978, 12435683245812970901375580564774956, 40350490132650176918429464403057016, 86799691964767438745030297708482592, 130074348295400924631509986302727488, 138645730916838478614515331904347520, 105166954674762944511751251822014208, 55656566116795664345380018714263808, 19578535313157979643986968439425536, 4121373596196682906285617049320448, 393403438008277018947004154648576]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1973 : K) (1974 : K) 11 (coeffs [189320526819150008501643644714477, 2284634513250082796463814464030978, 12435683245812970901375580564774956, 40350490132650176918429464403057016, 86799691964767438745030297708482592, 130074348295400924631509986302727488, 138645730916838478614515331904347520, 105166954674762944511751251822014208, 55656566116795664345380018714263808, 19578535313157979643986968439425536, 4121373596196682906285617049320448, 393403438008277018947004154648576]) (1024 * c) = (1298074214633706907132624082305024 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `c < (3945 / 2048 : K)`, given `493/256 < c < 1973/1024`. -/
-theorem kashaev_N23_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (1973 / 1024 : K)) :
-    c < (3945 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (1973 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3945 / 2048 : K)) (b := (1973 / 1024 : K)) (n := 11) (c := coeffs [181774446967432166723865716938606393, 2204469385124626623573011351362383854, 12048100981148628680387654010042000220, 39224572058041371255372243488911471880, 84615699860360580470465648091522126240, 127103587436633462909130260645597158592, 135753629730270412575088597840843406208, 103151508399382685626187137891814584576, 54671085214036426937776330269776829696, 19256478015380347502476672398086006272, 4058053500704632303708596031023885312, 387728438925619217411366184375248896]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3945 / 2048 : K) (1973 / 1024 : K) 11 (coeffs [181774446967432166723865716938606393, 2204469385124626623573011351362383854, 12048100981148628680387654010042000220, 39224572058041371255372243488911471880, 84615699860360580470465648091522126240, 127103587436633462909130260645597158592, 135753629730270412575088597840843406208, 103151508399382685626187137891814584576, 54671085214036426937776330269776829696, 19256478015380347502476672398086006272, 4058053500704632303708596031023885312, 387728438925619217411366184375248896]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `2048 * c < (3945 : K)`, given `493/256 < c < 1973/1024`. -/
+theorem kashaev_N23_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 1024 * c < (1973 : K)) :
+    2048 * c < (3945 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3945 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3946 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3945 : K)) (b := (3946 : K)) (n := 11) (c := coeffs [181774446967432166723865716938606393, 2204469385124626623573011351362383854, 12048100981148628680387654010042000220, 39224572058041371255372243488911471880, 84615699860360580470465648091522126240, 127103587436633462909130260645597158592, 135753629730270412575088597840843406208, 103151508399382685626187137891814584576, 54671085214036426937776330269776829696, 19256478015380347502476672398086006272, 4058053500704632303708596031023885312, 387728438925619217411366184375248896]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3945 : K) (3946 : K) 11 (coeffs [181774446967432166723865716938606393, 2204469385124626623573011351362383854, 12048100981148628680387654010042000220, 39224572058041371255372243488911471880, 84615699860360580470465648091522126240, 127103587436633462909130260645597158592, 135753629730270412575088597840843406208, 103151508399382685626187137891814584576, 54671085214036426937776330269776829696, 19256478015380347502476672398086006272, 4058053500704632303708596031023885312, 387728438925619217411366184375248896]) (2048 * c) = (2658455991569831745807614120560689152 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (7889 / 4096 : K)`, given `493/256 < c < 3945/2048`. -/
-theorem kashaev_N23_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (3945 / 2048 : K)) :
-    c < (7889 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (3945 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7889 / 4096 : K)) (b := (3945 / 2048 : K)) (n := 11) (c := coeffs [162917201966906478511965980050850415089, 2000934135348507254321524169622485006790, 11049406734635431459283026580630825015132, 36283963307740762416438067520077583579112, 78842483608006747463919724449373156079264, 119168157234206455366077398023491310071744, 127961139105628401931560177664087618409344, 97684588543384949624256708987658249002240, 51985718962536479570648726129138829825280, 18376893786259841280773551797135692357120, 3885145461555850115394106682994306165760, 372274067389301077450476988290265892864]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7889 / 4096 : K) (3945 / 2048 : K) 11 (coeffs [162917201966906478511965980050850415089, 2000934135348507254321524169622485006790, 11049406734635431459283026580630825015132, 36283963307740762416438067520077583579112, 78842483608006747463919724449373156079264, 119168157234206455366077398023491310071744, 127961139105628401931560177664087618409344, 97684588543384949624256708987658249002240, 51985718962536479570648726129138829825280, 18376893786259841280773551797135692357120, 3885145461555850115394106682994306165760, 372274067389301077450476988290265892864]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `4096 * c < (7889 : K)`, given `493/256 < c < 3945/2048`. -/
+theorem kashaev_N23_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 2048 * c < (3945 : K)) :
+    4096 * c < (7889 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7889 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7890 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7889 : K)) (b := (7890 : K)) (n := 11) (c := coeffs [162917201966906478511965980050850415089, 2000934135348507254321524169622485006790, 11049406734635431459283026580630825015132, 36283963307740762416438067520077583579112, 78842483608006747463919724449373156079264, 119168157234206455366077398023491310071744, 127961139105628401931560177664087618409344, 97684588543384949624256708987658249002240, 51985718962536479570648726129138829825280, 18376893786259841280773551797135692357120, 3885145461555850115394106682994306165760, 372274067389301077450476988290265892864]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7889 : K) (7890 : K) 11 (coeffs [162917201966906478511965980050850415089, 2000934135348507254321524169622485006790, 11049406734635431459283026580630825015132, 36283963307740762416438067520077583579112, 78842483608006747463919724449373156079264, 119168157234206455366077398023491310071744, 127961139105628401931560177664087618409344, 97684588543384949624256708987658249002240, 51985718962536479570648726129138829825280, 18376893786259841280773551797135692357120, 3885145461555850115394106682994306165760, 372274067389301077450476988290265892864]) (4096 * c) = (5444517870735015415413993718908291383296 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (15777 / 8192 : K)`, given `493/256 < c < 7889/4096`. -/
-theorem kashaev_N23_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (7889 / 4096 : K)) :
-    c < (15777 / 8192 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (7889 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15777 / 8192 : K)) (b := (7889 / 4096 : K)) (n := 11) (c := coeffs [120059002236828405020837401757504460128737, 1533982806005655275246397938847992814267254, 8736844464789894285400912775621087565743068, 29412109400135763075059592685200586044270248, 65228940451202600323928546709882983464073376, 100289324769195075201647047164719695816680896, 109260331064002302892991659285427697591022464, 84452525605165428339228038819107664436827392, 45431764089302735553227469462115037005055232, 16212683595673047394846956347969141903609344, 3456341534268832293451113648184912579734528, 333654429628224467992506327144141650102272]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15777 / 8192 : K) (7889 / 4096 : K) 11 (coeffs [120059002236828405020837401757504460128737, 1533982806005655275246397938847992814267254, 8736844464789894285400912775621087565743068, 29412109400135763075059592685200586044270248, 65228940451202600323928546709882983464073376, 100289324769195075201647047164719695816680896, 109260331064002302892991659285427697591022464, 84452525605165428339228038819107664436827392, 45431764089302735553227469462115037005055232, 16212683595673047394846956347969141903609344, 3456341534268832293451113648184912579734528, 333654429628224467992506327144141650102272]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `8192 * c < (15777 : K)`, given `493/256 < c < 7889/4096`. -/
+theorem kashaev_N23_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 4096 * c < (7889 : K)) :
+    8192 * c < (15777 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15777 : K) ≤ 8192 * c := by linarith [hhi, hcon]
+  have hx1 : 8192 * c ≤ (15778 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (15777 : K)) (b := (15778 : K)) (n := 11) (c := coeffs [120059002236828405020837401757504460128737, 1533982806005655275246397938847992814267254, 8736844464789894285400912775621087565743068, 29412109400135763075059592685200586044270248, 65228940451202600323928546709882983464073376, 100289324769195075201647047164719695816680896, 109260331064002302892991659285427697591022464, 84452525605165428339228038819107664436827392, 45431764089302735553227469462115037005055232, 16212683595673047394846956347969141903609344, 3456341534268832293451113648184912579734528, 333654429628224467992506327144141650102272]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15777 : K) (15778 : K) 11 (coeffs [120059002236828405020837401757504460128737, 1533982806005655275246397938847992814267254, 8736844464789894285400912775621087565743068, 29412109400135763075059592685200586044270248, 65228940451202600323928546709882983464073376, 100289324769195075201647047164719695816680896, 109260331064002302892991659285427697591022464, 84452525605165428339228038819107664436827392, 45431764089302735553227469462115037005055232, 16212683595673047394846956347969141903609344, 3456341534268832293451113648184912579734528, 333654429628224467992506327144141650102272]) (8192 * c) = (11150372599265311570767859136324180752990208 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (31553 / 16384 : K)`, given `493/256 < c < 15777/8192`. -/
-theorem kashaev_N23_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 / 256 : K) < c) (hhi : c < (15777 / 8192 : K)) :
-    c < (31553 / 16384 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (15777 / 8192 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31553 / 16384 : K)) (b := (15777 / 8192 : K)) (n := 11) (c := coeffs [27560916382582500028326109457767027718650817, 521356158704470134739095255282048152546522838, 3697844997455219350832747493461784729592454876, 14367129068768244371338312183678905719811946536, 35282249280045759422088475633808455007547907232, 58563460861862285984544730889030074643410227648, 67732897086650173574605315717410548672309326720, 54931041250812186803334206550643045211850048768, 30741122478584714374093955034320398931475981568, 11339041992627351814821626101834757581542534656, 2486235410237114460611825990809246074860612608, 245880836581024573482674998799369134343653376]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31553 / 16384 : K) (15777 / 8192 : K) 11 (coeffs [27560916382582500028326109457767027718650817, 521356158704470134739095255282048152546522838, 3697844997455219350832747493461784729592454876, 14367129068768244371338312183678905719811946536, 35282249280045759422088475633808455007547907232, 58563460861862285984544730889030074643410227648, 67732897086650173574605315717410548672309326720, 54931041250812186803334206550643045211850048768, 30741122478584714374093955034320398931475981568, 11339041992627351814821626101834757581542534656, 2486235410237114460611825990809246074860612608, 245880836581024573482674998799369134343653376]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `16384 * c < (31553 : K)`, given `493/256 < c < 15777/8192`. -/
+theorem kashaev_N23_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (493 : K) < 256 * c) (hhi : 8192 * c < (15777 : K)) :
+    16384 * c < (31553 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31553 : K) ≤ 16384 * c := by linarith [hhi, hcon]
+  have hx1 : 16384 * c ≤ (31554 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31553 : K)) (b := (31554 : K)) (n := 11) (c := coeffs [27560916382582500028326109457767027718650817, 521356158704470134739095255282048152546522838, 3697844997455219350832747493461784729592454876, 14367129068768244371338312183678905719811946536, 35282249280045759422088475633808455007547907232, 58563460861862285984544730889030074643410227648, 67732897086650173574605315717410548672309326720, 54931041250812186803334206550643045211850048768, 30741122478584714374093955034320398931475981568, 11339041992627351814821626101834757581542534656, 2486235410237114460611825990809246074860612608, 245880836581024573482674998799369134343653376]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31553 : K) (31554 : K) 11 (coeffs [27560916382582500028326109457767027718650817, 521356158704470134739095255282048152546522838, 3697844997455219350832747493461784729592454876, 14367129068768244371338312183678905719811946536, 35282249280045759422088475633808455007547907232, 58563460861862285984544730889030074643410227648, 67732897086650173574605315717410548672309326720, 54931041250812186803334206550643045211850048768, 30741122478584714374093955034320398931475981568, 11339041992627351814821626101834757581542534656, 2486235410237114460611825990809246074860612608, 245880836581024573482674998799369134343653376]) (16384 * c) = (22835963083295358096932575511191922182123945984 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `(63105 / 32768 : K) < c`, given `493/256 < c < 31553/16384`. -/
-theorem kashaev_N23_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (493 / 256 : K) < c) (_hhi : c < (31553 / 16384 : K)) :
-    (63105 / 32768 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (493 / 256 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (493 / 256 : K)) (b := (63105 / 32768 : K)) (n := 11) (c := coeffs [390126348090836417273561870800765147491149545472, 4068241237571765631735908810288656713721166430208, 19225394765705501649290930390324026718059736596480, 54328544627868607486795476638700704212433409933312, 101961399096186209511211283749073005073786455719936, 133371417340140237589159949552854709097410003468288, 123996300752798351666475308197389701521565600972800, 81871863536401446158080660582532347651997365698560, 37587264968913434536653507728305086728302839726080, 11412797573465578490397511700428434473292670976000, 2059287667660639405356659753507254581531780147328, 166909283907337830091744404594987621882946201727]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (493 / 256 : K) (63105 / 32768 : K) 11 (coeffs [390126348090836417273561870800765147491149545472, 4068241237571765631735908810288656713721166430208, 19225394765705501649290930390324026718059736596480, 54328544627868607486795476638700704212433409933312, 101961399096186209511211283749073005073786455719936, 133371417340140237589159949552854709097410003468288, 123996300752798351666475308197389701521565600972800, 81871863536401446158080660582532347651997365698560, 37587264968913434536653507728305086728302839726080, 11412797573465578490397511700428434473292670976000, 2059287667660639405356659753507254581531780147328, 166909283907337830091744404594987621882946201727]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `(63105 : K) < 32768 * c`, given `493/256 < c < 31553/16384`. -/
+theorem kashaev_N23_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (493 : K) < 256 * c) (_hhi : 16384 * c < (31553 : K)) :
+    (63105 : K) < 32768 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (63104 : K) ≤ 32768 * c := by linarith [hlo, hcon]
+  have hx1 : 32768 * c ≤ (63105 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (63104 : K)) (b := (63105 : K)) (n := 11) (c := coeffs [390126348090836417273561870800765147491149545472, 4068241237571765631735908810288656713721166430208, 19225394765705501649290930390324026718059736596480, 54328544627868607486795476638700704212433409933312, 101961399096186209511211283749073005073786455719936, 133371417340140237589159949552854709097410003468288, 123996300752798351666475308197389701521565600972800, 81871863536401446158080660582532347651997365698560, 37587264968913434536653507728305086728302839726080, 11412797573465578490397511700428434473292670976000, 2059287667660639405356659753507254581531780147328, 166909283907337830091744404594987621882946201727]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (63104 : K) (63105 : K) 11 (coeffs [390126348090836417273561870800765147491149545472, 4068241237571765631735908810288656713721166430208, 19225394765705501649290930390324026718059736596480, 54328544627868607486795476638700704212433409933312, 101961399096186209511211283749073005073786455719936, 133371417340140237589159949552854709097410003468288, 123996300752798351666475308197389701521565600972800, 81871863536401446158080660582532347651997365698560, 37587264968913434536653507728305086728302839726080, 11412797573465578490397511700428434473292670976000, 2059287667660639405356659753507254581531780147328, 166909283907337830091744404594987621882946201727]) (32768 * c) = (-46768052394588893382517914646921056628989841375232 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `(126211 / 65536 : K) < c`, given `63105/32768 < c < 31553/16384`. -/
-theorem kashaev_N23_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (63105 / 32768 : K) < c) (_hhi : c < (31553 / 16384 : K)) :
-    (126211 / 65536 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (63105 / 32768 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (63105 / 32768 : K)) (b := (126211 / 65536 : K)) (n := 11) (c := coeffs [341830213442227876027892540610534649616273821136896, 3531487950112265203375007332482393027179975177894912, 16514182695822654579256934077301590968011589842444800, 46112671723337794199898478203774564868800933286877440, 85365380314623356564984396736324777508830579624528640, 109907289484741829030469508619332931553350349972921728, 100302751952604037051701289423557261101448427701808192, 64784228456078618949850921655041345813636755845754144, 28961711834610921514458006615075127585417867081715160, 8510401409792400054662083172417451301890629306342636, 1473372760690412118092334876302993717444482165351034, 113150747730702266264855286123598965910576647193861]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (63105 / 32768 : K) (126211 / 65536 : K) 11 (coeffs [341830213442227876027892540610534649616273821136896, 3531487950112265203375007332482393027179975177894912, 16514182695822654579256934077301590968011589842444800, 46112671723337794199898478203774564868800933286877440, 85365380314623356564984396736324777508830579624528640, 109907289484741829030469508619332931553350349972921728, 100302751952604037051701289423557261101448427701808192, 64784228456078618949850921655041345813636755845754144, 28961711834610921514458006615075127585417867081715160, 8510401409792400054662083172417451301890629306342636, 1473372760690412118092334876302993717444482165351034, 113150747730702266264855286123598965910576647193861]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `(126211 : K) < 65536 * c`, given `63105/32768 < c < 31553/16384`. -/
+theorem kashaev_N23_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (63105 : K) < 32768 * c) (_hhi : 16384 * c < (31553 : K)) :
+    (126211 : K) < 65536 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (126210 : K) ≤ 65536 * c := by linarith [hlo, hcon]
+  have hx1 : 65536 * c ≤ (126211 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (126210 : K)) (b := (126211 : K)) (n := 11) (c := coeffs [341830213442227876027892540610534649616273821136896, 3531487950112265203375007332482393027179975177894912, 16514182695822654579256934077301590968011589842444800, 46112671723337794199898478203774564868800933286877440, 85365380314623356564984396736324777508830579624528640, 109907289484741829030469508619332931553350349972921728, 100302751952604037051701289423557261101448427701808192, 64784228456078618949850921655041345813636755845754144, 28961711834610921514458006615075127585417867081715160, 8510401409792400054662083172417451301890629306342636, 1473372760690412118092334876302993717444482165351034, 113150747730702266264855286123598965910576647193861]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (126210 : K) (126211 : K) 11 (coeffs [341830213442227876027892540610534649616273821136896, 3531487950112265203375007332482393027179975177894912, 16514182695822654579256934077301590968011589842444800, 46112671723337794199898478203774564868800933286877440, 85365380314623356564984396736324777508830579624528640, 109907289484741829030469508619332931553350349972921728, 100302751952604037051701289423557261101448427701808192, 64784228456078618949850921655041345813636755845754144, 28961711834610921514458006615075127585417867081715160, 8510401409792400054662083172417451301890629306342636, 1473372760690412118092334876302993717444482165351034, 113150747730702266264855286123598965910576647193861]) (65536 * c) = (-95780971304118053647396689196894323976171195136475136 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `c < (252423 / 131072 : K)`, given `126211/65536 < c < 31553/16384`. -/
-theorem kashaev_N23_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (126211 / 65536 : K) < c) (hhi : c < (31553 / 16384 : K)) :
-    c < (252423 / 131072 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (b := (31553 / 16384 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (252423 / 131072 : K)) (b := (31553 / 16384 : K)) (n := 11) (c := coeffs [2488910487896254467037295772697202137691471997835927, 261617615046660884741482877496525272564952284447006936, 2479304031979154577723134874166142875013880804436684864, 10951613841722952869834557086201053722344521428595264000, 28930738927127607716025211815693515503703123052340862976, 50341701093508841953674840098079105792573291132165226496, 60180518544835646994222249960182330317334468500526727168, 50013919180985629809977963320579286849311865240081661952, 28520930721629418674212400987193918753580761563088814080, 10678318577119518461384348134812925154385286153054978048, 2369935641345844686250316011648343493887452342470574080, 236746469021964923287159427488051354477461496517361664]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (252423 / 131072 : K) (31553 / 16384 : K) 11 (coeffs [2488910487896254467037295772697202137691471997835927, 261617615046660884741482877496525272564952284447006936, 2479304031979154577723134874166142875013880804436684864, 10951613841722952869834557086201053722344521428595264000, 28930738927127607716025211815693515503703123052340862976, 50341701093508841953674840098079105792573291132165226496, 60180518544835646994222249960182330317334468500526727168, 50013919180985629809977963320579286849311865240081661952, 28520930721629418674212400987193918753580761563088814080, 10678318577119518461384348134812925154385286153054978048, 2369935641345844686250316011648343493887452342470574080, 236746469021964923287159427488051354477461496517361664]) x = x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `131072 * c < (252423 : K)`, given `126211/65536 < c < 31553/16384`. -/
+theorem kashaev_N23_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (_hlo : (126211 : K) < 65536 * c) (hhi : 16384 * c < (31553 : K)) :
+    131072 * c < (252423 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (252423 : K) ≤ 131072 * c := by linarith [hhi, hcon]
+  have hx1 : 131072 * c ≤ (252424 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (252423 : K)) (b := (252424 : K)) (n := 11) (c := coeffs [2488910487896254467037295772697202137691471997835927, 261617615046660884741482877496525272564952284447006936, 2479304031979154577723134874166142875013880804436684864, 10951613841722952869834557086201053722344521428595264000, 28930738927127607716025211815693515503703123052340862976, 50341701093508841953674840098079105792573291132165226496, 60180518544835646994222249960182330317334468500526727168, 50013919180985629809977963320579286849311865240081661952, 28520930721629418674212400987193918753580761563088814080, 10678318577119518461384348134812925154385286153054978048, 2369935641345844686250316011648343493887452342470574080, 236746469021964923287159427488051354477461496517361664]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (252423 : K) (252424 : K) 11 (coeffs [2488910487896254467037295772697202137691471997835927, 261617615046660884741482877496525272564952284447006936, 2479304031979154577723134874166142875013880804436684864, 10951613841722952869834557086201053722344521428595264000, 28930738927127607716025211815693515503703123052340862976, 50341701093508841953674840098079105792573291132165226496, 60180518544835646994222249960182330317334468500526727168, 50013919180985629809977963320579286849311865240081661952, 28520930721629418674212400987193918753580761563088814080, 10678318577119518461384348134812925154385286153054978048, 2369935641345844686250316011648343493887452342470574080, 236746469021964923287159427488051354477461496517361664]) (131072 * c) = (196159429230833773869868419475239575503198607639501078528 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(504845 / 262144 : K) < c`, given `126211/65536 < c < 252423/131072`. -/
-theorem kashaev_N23_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (126211 / 65536 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
-    (504845 / 262144 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (126211 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (126211 / 65536 : K)) (b := (504845 / 262144 : K)) (n := 11) (c := coeffs [474588633809875438203747586009355637114595273631799967744, 4980650398972077698160741172374352070062619681422123728896, 23704119936283419676304043613150601165330031818925620854784, 67514936051306836119001450191393319864255208754850911682560, 127834969423642008835011135580981221318454303977534937399296, 168896016212736039158948726679599598883805958021571621265408, 158822998002207120354605619029278926086222488941732746565632, 106249930400820252491875979330660156494769474448055831375360, 49527403531855726705244651494254579441225736350772059024960, 15309938093569816560414944986281127288956419702564340942800, 2822146496456093334827565967205312994293736195805400877148, 234754866849222315794920910571442040791211949937735694539]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (126211 / 65536 : K) (504845 / 262144 : K) 11 (coeffs [474588633809875438203747586009355637114595273631799967744, 4980650398972077698160741172374352070062619681422123728896, 23704119936283419676304043613150601165330031818925620854784, 67514936051306836119001450191393319864255208754850911682560, 127834969423642008835011135580981221318454303977534937399296, 168896016212736039158948726679599598883805958021571621265408, 158822998002207120354605619029278926086222488941732746565632, 106249930400820252491875979330660156494769474448055831375360, 49527403531855726705244651494254579441225736350772059024960, 15309938093569816560414944986281127288956419702564340942800, 2822146496456093334827565967205312994293736195805400877148, 234754866849222315794920910571442040791211949937735694539]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(504845 : K) < 262144 * c`, given `126211/65536 < c < 252423/131072`. -/
+theorem kashaev_N23_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (126211 : K) < 65536 * c) (_hhi : 131072 * c < (252423 : K)) :
+    (504845 : K) < 262144 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (504844 : K) ≤ 262144 * c := by linarith [hlo, hcon]
+  have hx1 : 262144 * c ≤ (504845 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (504844 : K)) (b := (504845 : K)) (n := 11) (c := coeffs [474588633809875438203747586009355637114595273631799967744, 4980650398972077698160741172374352070062619681422123728896, 23704119936283419676304043613150601165330031818925620854784, 67514936051306836119001450191393319864255208754850911682560, 127834969423642008835011135580981221318454303977534937399296, 168896016212736039158948726679599598883805958021571621265408, 158822998002207120354605619029278926086222488941732746565632, 106249930400820252491875979330660156494769474448055831375360, 49527403531855726705244651494254579441225736350772059024960, 15309938093569816560414944986281127288956419702564340942800, 2822146496456093334827565967205312994293736195805400877148, 234754866849222315794920910571442040791211949937735694539]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (504844 : K) (504845 : K) 11 (coeffs [474588633809875438203747586009355637114595273631799967744, 4980650398972077698160741172374352070062619681422123728896, 23704119936283419676304043613150601165330031818925620854784, 67514936051306836119001450191393319864255208754850911682560, 127834969423642008835011135580981221318454303977534937399296, 168896016212736039158948726679599598883805958021571621265408, 158822998002207120354605619029278926086222488941732746565632, 106249930400820252491875979330660156494769474448055831375360, 49527403531855726705244651494254579441225736350772059024960, 15309938093569816560414944986281127288956419702564340942800, 2822146496456093334827565967205312994293736195805400877148, 234754866849222315794920910571442040791211949937735694539]) (262144 * c) = (-401734511064747568885490523085290650630550748445698208825344 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `(1009691 / 524288 : K) < c`, given `504845/262144 < c < 252423/131072`. -/
-theorem kashaev_N23_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (504845 / 262144 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
-    (1009691 / 524288 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (504845 / 262144 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (504845 / 262144 : K)) (b := (1009691 / 524288 : K)) (n := 11) (c := coeffs [480777967307207302747998024850313299540402073472482702415872, 5042958448197880920478539859611928936259848347791234091662336, 23986791572609056171045794151928600397718655512361719513684480, 68276358590232815791914829571317346917499820362211919451377920, 129184656680303804607663196781192593966671607435078291623868160, 170543195109143289016955317971146569663869368355121450184019328, 160227831322712662227282125413619182036048338513511138106097472, 107080305709314525874370715675525831877935806889227254131492384, 49856066114297571778944936932000883493779118534141720816148664, 15390655083761684083668092873659737887174696905405946454811948, 2832523351039096710127050469802717669213255239075627359979858, 235174067619203110423605822132875580231836447883175808830589]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (504845 / 262144 : K) (1009691 / 524288 : K) 11 (coeffs [480777967307207302747998024850313299540402073472482702415872, 5042958448197880920478539859611928936259848347791234091662336, 23986791572609056171045794151928600397718655512361719513684480, 68276358590232815791914829571317346917499820362211919451377920, 129184656680303804607663196781192593966671607435078291623868160, 170543195109143289016955317971146569663869368355121450184019328, 160227831322712662227282125413619182036048338513511138106097472, 107080305709314525874370715675525831877935806889227254131492384, 49856066114297571778944936932000883493779118534141720816148664, 15390655083761684083668092873659737887174696905405946454811948, 2832523351039096710127050469802717669213255239075627359979858, 235174067619203110423605822132875580231836447883175808830589]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `(1009691 : K) < 524288 * c`, given `504845/262144 < c < 252423/131072`. -/
+theorem kashaev_N23_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (504845 : K) < 262144 * c) (_hhi : 131072 * c < (252423 : K)) :
+    (1009691 : K) < 524288 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1009690 : K) ≤ 524288 * c := by linarith [hlo, hcon]
+  have hx1 : 524288 * c ≤ (1009691 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (1009690 : K)) (b := (1009691 : K)) (n := 11) (c := coeffs [480777967307207302747998024850313299540402073472482702415872, 5042958448197880920478539859611928936259848347791234091662336, 23986791572609056171045794151928600397718655512361719513684480, 68276358590232815791914829571317346917499820362211919451377920, 129184656680303804607663196781192593966671607435078291623868160, 170543195109143289016955317971146569663869368355121450184019328, 160227831322712662227282125413619182036048338513511138106097472, 107080305709314525874370715675525831877935806889227254131492384, 49856066114297571778944936932000883493779118534141720816148664, 15390655083761684083668092873659737887174696905405946454811948, 2832523351039096710127050469802717669213255239075627359979858, 235174067619203110423605822132875580231836447883175808830589]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1009690 : K) (1009691 : K) 11 (coeffs [480777967307207302747998024850313299540402073472482702415872, 5042958448197880920478539859611928936259848347791234091662336, 23986791572609056171045794151928600397718655512361719513684480, 68276358590232815791914829571317346917499820362211919451377920, 129184656680303804607663196781192593966671607435078291623868160, 170543195109143289016955317971146569663869368355121450184019328, 160227831322712662227282125413619182036048338513511138106097472, 107080305709314525874370715675525831877935806889227254131492384, 49856066114297571778944936932000883493779118534141720816148664, 15390655083761684083668092873659737887174696905405946454811948, 2832523351039096710127050469802717669213255239075627359979858, 235174067619203110423605822132875580231836447883175808830589]) (524288 * c) = (-822752278660603021077484591278675252491367932816789931674304512 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `(2019383 / 1048576 : K) < c`, given `1009691/524288 < c < 252423/131072`. -/
-theorem kashaev_N23_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (1009691 / 524288 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
-    (2019383 / 1048576 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (1009691 / 524288 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1009691 / 524288 : K)) (b := (2019383 / 1048576 : K)) (n := 11) (c := coeffs [481636490484127970147544723728129188314801045264744056485046272, 5046498181524076476264388260436148713919843882054834515383888896, 23974972428336293089045227896500029453074473694878285325597574656, 68152354616315798480845329405100055900518579559868923139124591872, 128759569433546783628735286249499995496688644701901994190067155200, 169700181241844809609921034917994784772502870937179396698675035008, 159136945030298336974185109262570976986718410375981077942989320384, 106124063265930173421538922016124155997166187867235631180012653984, 49289432809940246661911290282979893156659258905968233570408388488, 15172275585341171921153387864102555524165136092934179848413710940, 2782947564747092066558727208028158985835908314446192567385075342, 230130866396850480860123159549482359018878699167562271322679641]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1009691 / 524288 : K) (2019383 / 1048576 : K) 11 (coeffs [481636490484127970147544723728129188314801045264744056485046272, 5046498181524076476264388260436148713919843882054834515383888896, 23974972428336293089045227896500029453074473694878285325597574656, 68152354616315798480845329405100055900518579559868923139124591872, 128759569433546783628735286249499995496688644701901994190067155200, 169700181241844809609921034917994784772502870937179396698675035008, 159136945030298336974185109262570976986718410375981077942989320384, 106124063265930173421538922016124155997166187867235631180012653984, 49289432809940246661911290282979893156659258905968233570408388488, 15172275585341171921153387864102555524165136092934179848413710940, 2782947564747092066558727208028158985835908314446192567385075342, 230130866396850480860123159549482359018878699167562271322679641]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `(2019383 : K) < 1048576 * c`, given `1009691/524288 < c < 252423/131072`. -/
+theorem kashaev_N23_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (1009691 : K) < 524288 * c) (_hhi : 131072 * c < (252423 : K)) :
+    (2019383 : K) < 1048576 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (2019382 : K) ≤ 1048576 * c := by linarith [hlo, hcon]
+  have hx1 : 1048576 * c ≤ (2019383 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (2019382 : K)) (b := (2019383 : K)) (n := 11) (c := coeffs [481636490484127970147544723728129188314801045264744056485046272, 5046498181524076476264388260436148713919843882054834515383888896, 23974972428336293089045227896500029453074473694878285325597574656, 68152354616315798480845329405100055900518579559868923139124591872, 128759569433546783628735286249499995496688644701901994190067155200, 169700181241844809609921034917994784772502870937179396698675035008, 159136945030298336974185109262570976986718410375981077942989320384, 106124063265930173421538922016124155997166187867235631180012653984, 49289432809940246661911290282979893156659258905968233570408388488, 15172275585341171921153387864102555524165136092934179848413710940, 2782947564747092066558727208028158985835908314446192567385075342, 230130866396850480860123159549482359018878699167562271322679641]) (x := 1048576 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (2019382 : K) (2019383 : K) 11 (coeffs [481636490484127970147544723728129188314801045264744056485046272, 5046498181524076476264388260436148713919843882054834515383888896, 23974972428336293089045227896500029453074473694878285325597574656, 68152354616315798480845329405100055900518579559868923139124591872, 128759569433546783628735286249499995496688644701901994190067155200, 169700181241844809609921034917994784772502870937179396698675035008, 159136945030298336974185109262570976986718410375981077942989320384, 106124063265930173421538922016124155997166187867235631180012653984, 49289432809940246661911290282979893156659258905968233570408388488, 15172275585341171921153387864102555524165136092934179848413710940, 2782947564747092066558727208028158985835908314446192567385075342, 230130866396850480860123159549482359018878699167562271322679641]) (1048576 * c) = (-1684996666696914987166688442938726917102321526408785780068975640576 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 19 after the embedding window: `(4038767 / 2097152 : K) < c`, given `2019383/1048576 < c < 252423/131072`. -/
-theorem kashaev_N23_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (2019383 / 1048576 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
-    (4038767 / 2097152 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (2019383 / 1048576 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (2019383 / 1048576 : K)) (b := (4038767 / 2097152 : K)) (n := 11) (c := coeffs [471308014380749784801532230757339871270663575895167531668847904768, 4926843930981349173069145146475273074469978888277363083533673278464, 23346497284797131750478098227328795475677615486715764291372990963200, 66176321041835008124107350678868128297308455179273357129816088073472, 124626293054097793757463235064353670724240993046777329984491055447296, 163659911268086470101184486334265684532915363924640166040862715859840, 152843001894180597125266929329231417773733986193565262775791789365184, 101447201538580850132491563397324357227708761078537533582781385060000, 46860411445563623975669446152986521352459469949131285144823026394344, 14332406139865400691867350980564865012290959628409110156560343834972, 2608934779425732001652761311836777395265446577819638087708254156550, 213762553096550172612105778996214447954656130766917822301758124593]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (2019383 / 1048576 : K) (4038767 / 2097152 : K) 11 (coeffs [471308014380749784801532230757339871270663575895167531668847904768, 4926843930981349173069145146475273074469978888277363083533673278464, 23346497284797131750478098227328795475677615486715764291372990963200, 66176321041835008124107350678868128297308455179273357129816088073472, 124626293054097793757463235064353670724240993046777329984491055447296, 163659911268086470101184486334265684532915363924640166040862715859840, 152843001894180597125266929329231417773733986193565262775791789365184, 101447201538580850132491563397324357227708761078537533582781385060000, 46860411445563623975669446152986521352459469949131285144823026394344, 14332406139865400691867350980564865012290959628409110156560343834972, 2608934779425732001652761311836777395265446577819638087708254156550, 213762553096550172612105778996214447954656130766917822301758124593]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 19 after the embedding window: `(4038767 : K) < 2097152 * c`, given `2019383/1048576 < c < 252423/131072`. -/
+theorem kashaev_N23_sign19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (2019383 : K) < 1048576 * c) (_hhi : 131072 * c < (252423 : K)) :
+    (4038767 : K) < 2097152 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (4038766 : K) ≤ 2097152 * c := by linarith [hlo, hcon]
+  have hx1 : 2097152 * c ≤ (4038767 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (4038766 : K)) (b := (4038767 : K)) (n := 11) (c := coeffs [471308014380749784801532230757339871270663575895167531668847904768, 4926843930981349173069145146475273074469978888277363083533673278464, 23346497284797131750478098227328795475677615486715764291372990963200, 66176321041835008124107350678868128297308455179273357129816088073472, 124626293054097793757463235064353670724240993046777329984491055447296, 163659911268086470101184486334265684532915363924640166040862715859840, 152843001894180597125266929329231417773733986193565262775791789365184, 101447201538580850132491563397324357227708761078537533582781385060000, 46860411445563623975669446152986521352459469949131285144823026394344, 14332406139865400691867350980564865012290959628409110156560343834972, 2608934779425732001652761311836777395265446577819638087708254156550, 213762553096550172612105778996214447954656130766917822301758124593]) (x := 2097152 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (4038766 : K) (4038767 : K) 11 (coeffs [471308014380749784801532230757339871270663575895167531668847904768, 4926843930981349173069145146475273074469978888277363083533673278464, 23346497284797131750478098227328795475677615486715764291372990963200, 66176321041835008124107350678868128297308455179273357129816088073472, 124626293054097793757463235064353670724240993046777329984491055447296, 163659911268086470101184486334265684532915363924640166040862715859840, 152843001894180597125266929329231417773733986193565262775791789365184, 101447201538580850132491563397324357227708761078537533582781385060000, 46860411445563623975669446152986521352459469949131285144823026394344, 14332406139865400691867350980564865012290959628409110156560343834972, 2608934779425732001652761311836777395265446577819638087708254156550, 213762553096550172612105778996214447954656130766917822301758124593]) (2097152 * c) = (-3450873173395281893717377931138512726225554486085193277581262111899648 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 20 after the embedding window: `(8077535 / 4194304 : K) < c`, given `4038767/2097152 < c < 252423/131072`. -/
-theorem kashaev_N23_sign20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (4038767 / 2097152 : K) < c) (_hhi : c < (252423 / 131072 : K)) :
-    (8077535 / 4194304 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) (a := (4038767 / 2097152 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (4038767 / 2097152 : K)) (b := (8077535 / 4194304 : K)) (n := 11) (c := coeffs [437785708741734753509592635384247189411135755810647700074000639166464, 4551914980106673863215850900519218572531922675188377649407758289939456, 21440935188421517355661758581036899784643761676003476257117691295747584, 60366884533379008773711857780865370760930211473300521450187716815095040, 112821923211885840313355186642728645365614574741507118948330413731271936, 146874102992276039251245117813025169387292089246288210410102328056247168, 135797508180367250850456871281981720861531640045246885721268059880961472, 89086362900651606487427538827872743168755958037585577763011874509875360, 40587250940681954211707904401941187162048283705188320060618107577147560, 12210439511828256765114940836195093552255679489665866507817734901057500, 2178358948982246238808392780755827417627222215393622182495506558494198, 174057260838958582784400165350932339110757217121517089376367110574689]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (4038767 / 2097152 : K) (8077535 / 4194304 : K) 11 (coeffs [437785708741734753509592635384247189411135755810647700074000639166464, 4551914980106673863215850900519218572531922675188377649407758289939456, 21440935188421517355661758581036899784643761676003476257117691295747584, 60366884533379008773711857780865370760930211473300521450187716815095040, 112821923211885840313355186642728645365614574741507118948330413731271936, 146874102992276039251245117813025169387292089246288210410102328056247168, 135797508180367250850456871281981720861531640045246885721268059880961472, 89086362900651606487427538827872743168755958037585577763011874509875360, 40587250940681954211707904401941187162048283705188320060618107577147560, 12210439511828256765114940836195093552255679489665866507817734901057500, 2178358948982246238808392780755827417627222215393622182495506558494198, 174057260838958582784400165350932339110757217121517089376367110574689]) x = -(x ^ 11 + x ^ 10 - 10 * x ^ 9 - 9 * x ^ 8 + 36 * x ^ 7 + 28 * x ^ 6 - 56 * x ^ 5 - 35 * x ^ 4 + 35 * x ^ 3 + 15 * x ^ 2 - 6 * x - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 20 after the embedding window: `(8077535 : K) < 4194304 * c`, given `4038767/2097152 < c < 252423/131072`. -/
+theorem kashaev_N23_sign20 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (4038767 : K) < 2097152 * c) (_hhi : 131072 * c < (252423 : K)) :
+    (8077535 : K) < 4194304 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (8077534 : K) ≤ 4194304 * c := by linarith [hlo, hcon]
+  have hx1 : 4194304 * c ≤ (8077535 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (8077534 : K)) (b := (8077535 : K)) (n := 11) (c := coeffs [437785708741734753509592635384247189411135755810647700074000639166464, 4551914980106673863215850900519218572531922675188377649407758289939456, 21440935188421517355661758581036899784643761676003476257117691295747584, 60366884533379008773711857780865370760930211473300521450187716815095040, 112821923211885840313355186642728645365614574741507118948330413731271936, 146874102992276039251245117813025169387292089246288210410102328056247168, 135797508180367250850456871281981720861531640045246885721268059880961472, 89086362900651606487427538827872743168755958037585577763011874509875360, 40587250940681954211707904401941187162048283705188320060618107577147560, 12210439511828256765114940836195093552255679489665866507817734901057500, 2178358948982246238808392780755827417627222215393622182495506558494198, 174057260838958582784400165350932339110757217121517089376367110574689]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (8077534 : K) (8077535 : K) 11 (coeffs [437785708741734753509592635384247189411135755810647700074000639166464, 4551914980106673863215850900519218572531922675188377649407758289939456, 21440935188421517355661758581036899784643761676003476257117691295747584, 60366884533379008773711857780865370760930211473300521450187716815095040, 112821923211885840313355186642728645365614574741507118948330413731271936, 146874102992276039251245117813025169387292089246288210410102328056247168, 135797508180367250850456871281981720861531640045246885721268059880961472, 89086362900651606487427538827872743168755958037585577763011874509875360, 40587250940681954211707904401941187162048283705188320060618107577147560, 12210439511828256765114940836195093552255679489665866507817734901057500, 2178358948982246238808392780755827417627222215393622182495506558494198, 174057260838958582784400165350932339110757217121517089376367110574689]) (4194304 * c) = (-7067388259113537318333190002971674063309935587502475832486424805170479104 : K) * (c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `8077535/4194304 < c < 252423/131072`, `145056 < r_23(c) < 145057`. -/
-theorem kashaev_N23_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (8077535 / 4194304 : K) < c) (hhi : c < (252423 / 131072 : K)) :
+theorem kashaev_N23_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (8077535 : K) < 4194304 * c) (hhi : 131072 * c < (252423 : K)) :
     (145056 : K) < 731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 ∧ 731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 < 145057 := by
-  have blo := bernstein_pos (a := (8077535 / 4194304 : K)) (b := (252423 / 131072 : K)) (n := 10) (c := coeffs [325743177306038418217363808653430615476756284439058389020850438811, 3803650029221171466100841770136055965407121612895942660941423311808, 19574407752429660163617609602094975007563197917146984506588543138816, 58753042244199926128024291381372971298051501295336731948658795479040, 114288413861679333641755420577022862779991570062057387018786929901568, 150910807177192598986678158923036425606312603557482111594816170098688, 137229600285293730237736675381167554570797870805986354974046828888064, 84971541014045365634622411551010795574645990647610785627733405728768, 34322313310468108784963445426715107767917562537329452521068559335424, 8173399824195687934184985874481899183723581538851584547666052251648, 871961901677878903320174704384216886393841045217918970304135168000]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (8077535 / 4194304 : K) (252423 / 131072 : K) 10 (coeffs [325743177306038418217363808653430615476756284439058389020850438811, 3803650029221171466100841770136055965407121612895942660941423311808, 19574407752429660163617609602094975007563197917146984506588543138816, 58753042244199926128024291381372971298051501295336731948658795479040, 114288413861679333641755420577022862779991570062057387018786929901568, 150910807177192598986678158923036425606312603557482111594816170098688, 137229600285293730237736675381167554570797870805986354974046828888064, 84971541014045365634622411551010795574645990647610785627733405728768, 34322313310468108784963445426715107767917562537329452521068559335424, 8173399824195687934184985874481899183723581538851584547666052251648, 871961901677878903320174704384216886393841045217918970304135168000]) c = 731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 - 145056 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (8077535 : K) ≤ 4194304 * c := by linarith
+  have hx1 : 4194304 * c ≤ (8077536 : K) := by linarith
+  have blo := bernstein_pos (a := (8077535 : K)) (b := (8077536 : K)) (n := 10) (c := coeffs [325743177306038418217363808653430615476756284439058389020850438811, 3803650029221171466100841770136055965407121612895942660941423311808, 19574407752429660163617609602094975007563197917146984506588543138816, 58753042244199926128024291381372971298051501295336731948658795479040, 114288413861679333641755420577022862779991570062057387018786929901568, 150910807177192598986678158923036425606312603557482111594816170098688, 137229600285293730237736675381167554570797870805986354974046828888064, 84971541014045365634622411551010795574645990647610785627733405728768, 34322313310468108784963445426715107767917562537329452521068559335424, 8173399824195687934184985874481899183723581538851584547666052251648, 871961901677878903320174704384216886393841045217918970304135168000]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (8077535 : K) (8077536 : K) 10 (coeffs [325743177306038418217363808653430615476756284439058389020850438811, 3803650029221171466100841770136055965407121612895942660941423311808, 19574407752429660163617609602094975007563197917146984506588543138816, 58753042244199926128024291381372971298051501295336731948658795479040, 114288413861679333641755420577022862779991570062057387018786929901568, 150910807177192598986678158923036425606312603557482111594816170098688, 137229600285293730237736675381167554570797870805986354974046828888064, 84971541014045365634622411551010795574645990647610785627733405728768, 34322313310468108784963445426715107767917562537329452521068559335424, 8173399824195687934184985874481899183723581538851584547666052251648, 871961901677878903320174704384216886393841045217918970304135168000]) (4194304 * c) = (1684996666696914987166688442938726917102321526408785780068975640576 : K) * (731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512 - 145056) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (8077535 / 4194304 : K)) (b := (252423 / 131072 : K)) (n := 10) (c := coeffs [1359253489390876568949324634285296301625565241969727391048125201765, 13046316637747978405566042659251213205616093651191915139748333093952, 56250442248931514258883370330147736262041270771248375596515360687104, 143446557759429872331978321771274258754227081873717561659618281390080, 239560886144672813663249152440109789811495950483787626795697954619392, 273708352830429977779327328697522757503472421097531904982565691326464, 216619699721058417067267897635965098020689649739858658840438055632896, 117228058989584432825380201601636434477632592521443507980543671140352, 41502536690893065637537534505527603501686906151065907582035344490496, 8676566842773461937481898554905369987299633725236273253023704154112, 813034765019036083846513738554510030708480481190866809764840472576]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (8077535 / 4194304 : K) (252423 / 131072 : K) 10 (coeffs [1359253489390876568949324634285296301625565241969727391048125201765, 13046316637747978405566042659251213205616093651191915139748333093952, 56250442248931514258883370330147736262041270771248375596515360687104, 143446557759429872331978321771274258754227081873717561659618281390080, 239560886144672813663249152440109789811495950483787626795697954619392, 273708352830429977779327328697522757503472421097531904982565691326464, 216619699721058417067267897635965098020689649739858658840438055632896, 117228058989584432825380201601636434477632592521443507980543671140352, 41502536690893065637537534505527603501686906151065907582035344490496, 8676566842773461937481898554905369987299633725236273253023704154112, 813034765019036083846513738554510030708480481190866809764840472576]) c = 145057 - (731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 1684996666696914987166688442938726917102321526408785780068975640576)).mp blo
+  have bhi := bernstein_pos (a := (8077535 : K)) (b := (8077536 : K)) (n := 10) (c := coeffs [1359253489390876568949324634285296301625565241969727391048125201765, 13046316637747978405566042659251213205616093651191915139748333093952, 56250442248931514258883370330147736262041270771248375596515360687104, 143446557759429872331978321771274258754227081873717561659618281390080, 239560886144672813663249152440109789811495950483787626795697954619392, 273708352830429977779327328697522757503472421097531904982565691326464, 216619699721058417067267897635965098020689649739858658840438055632896, 117228058989584432825380201601636434477632592521443507980543671140352, 41502536690893065637537534505527603501686906151065907582035344490496, 8676566842773461937481898554905369987299633725236273253023704154112, 813034765019036083846513738554510030708480481190866809764840472576]) (x := 4194304 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (8077535 : K) (8077536 : K) 10 (coeffs [1359253489390876568949324634285296301625565241969727391048125201765, 13046316637747978405566042659251213205616093651191915139748333093952, 56250442248931514258883370330147736262041270771248375596515360687104, 143446557759429872331978321771274258754227081873717561659618281390080, 239560886144672813663249152440109789811495950483787626795697954619392, 273708352830429977779327328697522757503472421097531904982565691326464, 216619699721058417067267897635965098020689649739858658840438055632896, 117228058989584432825380201601636434477632592521443507980543671140352, 41502536690893065637537534505527603501686906151065907582035344490496, 8676566842773461937481898554905369987299633725236273253023704154112, 813034765019036083846513738554510030708480481190866809764840472576]) (4194304 * c) = (1684996666696914987166688442938726917102321526408785780068975640576 : K) * (145057 - (731 * c ^ 10 + 2286 * c ^ 9 - 2361 * c ^ 8 - 13338 * c ^ 7 - 2924 * c ^ 6 + 24825 * c ^ 5 + 13594 * c ^ 4 - 15995 * c ^ 3 - 8701 * c ^ 2 + 2497 * c + 2512)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 1684996666696914987166688442938726917102321526408785780068975640576)).mp bhi
   constructor <;> linarith
 
 /-- **`145056 < ⟨4₁⟩_23 < 145057`.** Embedding: the Gonshor window after
 5 signs, `7/4 < c < 2`, which holds only the largest root of `Ψ_23`.
 Decided after 20 more sign(s) (decision depth 25); signs `++-+++-++-+------++-+++++`. -/
-theorem kashaev_N23_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 / 4 : K) < c) (hhi : c < (2 : K)) :
+theorem kashaev_N23_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 11 + c ^ 10 - 10 * c ^ 9 - 9 * c ^ 8 + 36 * c ^ 7 + 28 * c ^ 6 - 56 * c ^ 5 - 35 * c ^ 4 + 35 * c ^ 3 + 15 * c ^ 2 - 6 * c - 1 = 0) (hlo : (7 : K) < 4 * c) (hhi : c < (2 : K)) :
     (145056 : K) < kashaevFigureEight c 23 ∧ kashaevFigureEight c 23 < 145057 := by
   have s1 := kashaev_N23_sign1 hc hlo hhi
   have s2 := kashaev_N23_sign2 hc s1 hhi
@@ -3253,193 +3804,273 @@ theorem kashaev_N24_value {R : Type*} [CommRing R] (c : R) (hc : c ^ 4 - 4 * c ^
     rw [sum_range_succ, hs23, hp23]; ring
   exact hs24
 
-/-- Sign 1 after the embedding window: `(3 / 2 : K) < c`, given `1 < c < 2`. -/
-theorem kashaev_N24_sign1 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+/-- Sign 1 after the embedding window: `(3 : K) < 2 * c`, given `1 < c < 2`. -/
+theorem kashaev_N24_sign1 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (1 : K) < c) (_hhi : c < (2 : K)) :
-    (3 / 2 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (1 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1 : K)) (b := (3 / 2 : K)) (n := 4) (c := coeffs [32, 160, 280, 200, 47]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1 : K) (3 / 2 : K) 4 (coeffs [32, 160, 280, 200, 47]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+    (3 : K) < 2 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (2 : K) ≤ 2 * c := by linarith [hlo, hcon]
+  have hx1 : 2 * c ≤ (3 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (2 : K)) (b := (3 : K)) (n := 4) (c := coeffs [32, 160, 280, 200, 47]) (x := 2 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (2 : K) (3 : K) 4 (coeffs [32, 160, 280, 200, 47]) (2 * c) = (-16 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 2 after the embedding window: `(7 / 4 : K) < c`, given `3/2 < c < 2`. -/
-theorem kashaev_N24_sign2 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (3 / 2 : K) < c) (_hhi : c < (2 : K)) :
-    (7 / 4 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (3 / 2 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3 / 2 : K)) (b := (7 / 4 : K)) (n := 4) (c := coeffs [752, 2912, 4072, 2392, 479]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3 / 2 : K) (7 / 4 : K) 4 (coeffs [752, 2912, 4072, 2392, 479]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 2 after the embedding window: `(7 : K) < 4 * c`, given `3/2 < c < 2`. -/
+theorem kashaev_N24_sign2 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (3 : K) < 2 * c) (_hhi : c < (2 : K)) :
+    (7 : K) < 4 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (6 : K) ≤ 4 * c := by linarith [hlo, hcon]
+  have hx1 : 4 * c ≤ (7 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (6 : K)) (b := (7 : K)) (n := 4) (c := coeffs [752, 2912, 4072, 2392, 479]) (x := 4 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (6 : K) (7 : K) 4 (coeffs [752, 2912, 4072, 2392, 479]) (4 * c) = (-256 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 3 after the embedding window: `(15 / 8 : K) < c`, given `7/4 < c < 2`. -/
-theorem kashaev_N24_sign3 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (7 / 4 : K) < c) (_hhi : c < (2 : K)) :
-    (15 / 8 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (7 / 4 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7 / 4 : K)) (b := (15 / 8 : K)) (n := 4) (c := coeffs [7664, 26848, 33640, 17336, 2879]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7 / 4 : K) (15 / 8 : K) 4 (coeffs [7664, 26848, 33640, 17336, 2879]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 3 after the embedding window: `(15 : K) < 8 * c`, given `7/4 < c < 2`. -/
+theorem kashaev_N24_sign3 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (7 : K) < 4 * c) (_hhi : c < (2 : K)) :
+    (15 : K) < 8 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (14 : K) ≤ 8 * c := by linarith [hlo, hcon]
+  have hx1 : 8 * c ≤ (15 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (14 : K)) (b := (15 : K)) (n := 4) (c := coeffs [7664, 26848, 33640, 17336, 2879]) (x := 8 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (14 : K) (15 : K) 4 (coeffs [7664, 26848, 33640, 17336, 2879]) (8 * c) = (-4096 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 4 after the embedding window: `c < (31 / 16 : K)`, given `15/8 < c < 2`. -/
-theorem kashaev_N24_sign4 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (15 / 8 : K) < c) (hhi : c < (2 : K)) :
-    c < (31 / 16 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (2 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31 / 16 : K)) (b := (2 : K)) (n := 4) (c := coeffs [4993, 75648, 201728, 196608, 65536]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31 / 16 : K) (2 : K) 4 (coeffs [4993, 75648, 201728, 196608, 65536]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 4 after the embedding window: `16 * c < (31 : K)`, given `15/8 < c < 2`. -/
+theorem kashaev_N24_sign4 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (15 : K) < 8 * c) (hhi : c < (2 : K)) :
+    16 * c < (31 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31 : K) ≤ 16 * c := by linarith [hhi, hcon]
+  have hx1 : 16 * c ≤ (32 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (31 : K)) (b := (32 : K)) (n := 4) (c := coeffs [4993, 75648, 201728, 196608, 65536]) (x := 16 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31 : K) (32 : K) 4 (coeffs [4993, 75648, 201728, 196608, 65536]) (16 * c) = (65536 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 5 after the embedding window: `(61 / 32 : K) < c`, given `15/8 < c < 31/16`. -/
-theorem kashaev_N24_sign5 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15 / 8 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (61 / 32 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (15 / 8 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15 / 8 : K)) (b := (61 / 32 : K)) (n := 4) (c := coeffs [737024, 2575616, 3287200, 1795408, 346799]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15 / 8 : K) (61 / 32 : K) 4 (coeffs [737024, 2575616, 3287200, 1795408, 346799]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 5 after the embedding window: `(61 : K) < 32 * c`, given `15/8 < c < 31/16`. -/
+theorem kashaev_N24_sign5 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15 : K) < 8 * c) (_hhi : 16 * c < (31 : K)) :
+    (61 : K) < 32 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (60 : K) ≤ 32 * c := by linarith [hlo, hcon]
+  have hx1 : 32 * c ≤ (61 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (60 : K)) (b := (61 : K)) (n := 4) (c := coeffs [737024, 2575616, 3287200, 1795408, 346799]) (x := 32 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (60 : K) (61 : K) 4 (coeffs [737024, 2575616, 3287200, 1795408, 346799]) (32 * c) = (-1048576 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 6 after the embedding window: `(123 / 64 : K) < c`, given `61/32 < c < 31/16`. -/
-theorem kashaev_N24_sign6 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (61 / 32 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (123 / 64 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (61 / 32 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (61 / 32 : K)) (b := (123 / 64 : K)) (n := 4) (c := coeffs [5548784, 18929440, 23422696, 12251720, 2209679]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (61 / 32 : K) (123 / 64 : K) 4 (coeffs [5548784, 18929440, 23422696, 12251720, 2209679]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 6 after the embedding window: `(123 : K) < 64 * c`, given `61/32 < c < 31/16`. -/
+theorem kashaev_N24_sign6 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (61 : K) < 32 * c) (_hhi : 16 * c < (31 : K)) :
+    (123 : K) < 64 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (122 : K) ≤ 64 * c := by linarith [hlo, hcon]
+  have hx1 : 64 * c ≤ (123 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (122 : K)) (b := (123 : K)) (n := 4) (c := coeffs [5548784, 18929440, 23422696, 12251720, 2209679]) (x := 64 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (122 : K) (123 : K) 4 (coeffs [5548784, 18929440, 23422696, 12251720, 2209679]) (64 * c) = (-16777216 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 7 after the embedding window: `(247 / 128 : K) < c`, given `123/64 < c < 31/16`. -/
-theorem kashaev_N24_sign7 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (123 / 64 : K) < c) (_hhi : c < (31 / 16 : K)) :
-    (247 / 128 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (123 / 64 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (123 / 64 : K)) (b := (247 / 128 : K)) (n := 4) (c := coeffs [35354864, 114115424, 129919528, 58911256, 7752287]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (123 / 64 : K) (247 / 128 : K) 4 (coeffs [35354864, 114115424, 129919528, 58911256, 7752287]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 7 after the embedding window: `(247 : K) < 128 * c`, given `123/64 < c < 31/16`. -/
+theorem kashaev_N24_sign7 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (123 : K) < 64 * c) (_hhi : 16 * c < (31 : K)) :
+    (247 : K) < 128 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (246 : K) ≤ 128 * c := by linarith [hlo, hcon]
+  have hx1 : 128 * c ≤ (247 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (246 : K)) (b := (247 : K)) (n := 4) (c := coeffs [35354864, 114115424, 129919528, 58911256, 7752287]) (x := 128 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (246 : K) (247 : K) 4 (coeffs [35354864, 114115424, 129919528, 58911256, 7752287]) (128 * c) = (-268435456 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 8 after the embedding window: `c < (495 / 256 : K)`, given `247/128 < c < 31/16`. -/
-theorem kashaev_N24_sign8 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (247 / 128 : K) < c) (hhi : c < (31 / 16 : K)) :
-    c < (495 / 256 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (31 / 16 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (495 / 256 : K)) (b := (31 / 16 : K)) (n := 4) (c := coeffs [100384321, 627164224, 1280394752, 1080836096, 327221248]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (495 / 256 : K) (31 / 16 : K) 4 (coeffs [100384321, 627164224, 1280394752, 1080836096, 327221248]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 8 after the embedding window: `256 * c < (495 : K)`, given `247/128 < c < 31/16`. -/
+theorem kashaev_N24_sign8 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (247 : K) < 128 * c) (hhi : 16 * c < (31 : K)) :
+    256 * c < (495 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (495 : K) ≤ 256 * c := by linarith [hhi, hcon]
+  have hx1 : 256 * c ≤ (496 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (495 : K)) (b := (496 : K)) (n := 4) (c := coeffs [100384321, 627164224, 1280394752, 1080836096, 327221248]) (x := 256 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (495 : K) (496 : K) 4 (coeffs [100384321, 627164224, 1280394752, 1080836096, 327221248]) (256 * c) = (4294967296 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 9 after the embedding window: `(989 / 512 : K) < c`, given `247/128 < c < 495/256`. -/
-theorem kashaev_N24_sign9 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (247 / 128 : K) < c) (_hhi : c < (495 / 256 : K)) :
-    (989 / 512 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (247 / 128 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (247 / 128 : K)) (b := (989 / 512 : K)) (n := 4) (c := coeffs [1984585472, 6152606976, 6545499808, 2571516624, 194038319]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (247 / 128 : K) (989 / 512 : K) 4 (coeffs [1984585472, 6152606976, 6545499808, 2571516624, 194038319]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 9 after the embedding window: `(989 : K) < 512 * c`, given `247/128 < c < 495/256`. -/
+theorem kashaev_N24_sign9 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (247 : K) < 128 * c) (_hhi : 256 * c < (495 : K)) :
+    (989 : K) < 512 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (988 : K) ≤ 512 * c := by linarith [hlo, hcon]
+  have hx1 : 512 * c ≤ (989 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (988 : K)) (b := (989 : K)) (n := 4) (c := coeffs [1984585472, 6152606976, 6545499808, 2571516624, 194038319]) (x := 512 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (988 : K) (989 : K) 4 (coeffs [1984585472, 6152606976, 6545499808, 2571516624, 194038319]) (512 * c) = (-68719476736 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 10 after the embedding window: `c < (1979 / 1024 : K)`, given `989/512 < c < 495/256`. -/
-theorem kashaev_N24_sign10 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (495 / 256 : K)) :
-    c < (1979 / 1024 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (495 / 256 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1979 / 1024 : K)) (b := (495 / 256 : K)) (n := 4) (c := coeffs [11277582193, 59511820496, 110889272672, 88353420544, 25698386176]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1979 / 1024 : K) (495 / 256 : K) 4 (coeffs [11277582193, 59511820496, 110889272672, 88353420544, 25698386176]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 10 after the embedding window: `1024 * c < (1979 : K)`, given `989/512 < c < 495/256`. -/
+theorem kashaev_N24_sign10 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 : K) < 512 * c) (hhi : 256 * c < (495 : K)) :
+    1024 * c < (1979 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1979 : K) ≤ 1024 * c := by linarith [hhi, hcon]
+  have hx1 : 1024 * c ≤ (1980 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1979 : K)) (b := (1980 : K)) (n := 4) (c := coeffs [11277582193, 59511820496, 110889272672, 88353420544, 25698386176]) (x := 1024 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1979 : K) (1980 : K) 4 (coeffs [11277582193, 59511820496, 110889272672, 88353420544, 25698386176]) (1024 * c) = (1099511627776 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 11 after the embedding window: `c < (3957 / 2048 : K)`, given `989/512 < c < 1979/1024`. -/
-theorem kashaev_N24_sign11 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (1979 / 1024 : K)) :
-    c < (3957 / 2048 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (1979 / 1024 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (3957 / 2048 : K)) (b := (1979 / 1024 : K)) (n := 4) (c := coeffs [65306582833, 376283877880, 737089306520, 606553326560, 180441315088]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (3957 / 2048 : K) (1979 / 1024 : K) 4 (coeffs [65306582833, 376283877880, 737089306520, 606553326560, 180441315088]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 11 after the embedding window: `2048 * c < (3957 : K)`, given `989/512 < c < 1979/1024`. -/
+theorem kashaev_N24_sign11 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 : K) < 512 * c) (hhi : 1024 * c < (1979 : K)) :
+    2048 * c < (3957 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (3957 : K) ≤ 2048 * c := by linarith [hhi, hcon]
+  have hx1 : 2048 * c ≤ (3958 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (3957 : K)) (b := (3958 : K)) (n := 4) (c := coeffs [65306582833, 376283877880, 737089306520, 606553326560, 180441315088]) (x := 2048 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (3957 : K) (3958 : K) 4 (coeffs [65306582833, 376283877880, 737089306520, 606553326560, 180441315088]) (2048 * c) = (17592186044416 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 12 after the embedding window: `c < (7913 / 4096 : K)`, given `989/512 < c < 3957/2048`. -/
-theorem kashaev_N24_sign12 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 / 512 : K) < c) (hhi : c < (3957 / 2048 : K)) :
-    c < (7913 / 4096 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (3957 / 2048 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (7913 / 4096 : K)) (b := (3957 / 2048 : K)) (n := 4) (c := coeffs [124753600801, 1418857511528, 3508359514328, 3259160928928, 1044905325328]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (7913 / 4096 : K) (3957 / 2048 : K) 4 (coeffs [124753600801, 1418857511528, 3508359514328, 3259160928928, 1044905325328]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 12 after the embedding window: `4096 * c < (7913 : K)`, given `989/512 < c < 3957/2048`. -/
+theorem kashaev_N24_sign12 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (989 : K) < 512 * c) (hhi : 2048 * c < (3957 : K)) :
+    4096 * c < (7913 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (7913 : K) ≤ 4096 * c := by linarith [hhi, hcon]
+  have hx1 : 4096 * c ≤ (7914 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (7913 : K)) (b := (7914 : K)) (n := 4) (c := coeffs [124753600801, 1418857511528, 3508359514328, 3259160928928, 1044905325328]) (x := 4096 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (7913 : K) (7914 : K) 4 (coeffs [124753600801, 1418857511528, 3508359514328, 3259160928928, 1044905325328]) (4096 * c) = (281474976710656 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 13 after the embedding window: `(15825 / 8192 : K) < c`, given `989/512 < c < 7913/4096`. -/
-theorem kashaev_N24_sign13 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (989 / 512 : K) < c) (_hhi : c < (7913 / 4096 : K)) :
-    (15825 / 8192 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (989 / 512 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (989 / 512 : K)) (b := (15825 / 8192 : K)) (n := 4) (c := coeffs [12716495273984, 43512172822528, 54236312865280, 28802088295616, 5361452978879]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (989 / 512 : K) (15825 / 8192 : K) 4 (coeffs [12716495273984, 43512172822528, 54236312865280, 28802088295616, 5361452978879]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 13 after the embedding window: `(15825 : K) < 8192 * c`, given `989/512 < c < 7913/4096`. -/
+theorem kashaev_N24_sign13 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (989 : K) < 512 * c) (_hhi : 4096 * c < (7913 : K)) :
+    (15825 : K) < 8192 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (15824 : K) ≤ 8192 * c := by linarith [hlo, hcon]
+  have hx1 : 8192 * c ≤ (15825 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (15824 : K)) (b := (15825 : K)) (n := 4) (c := coeffs [12716495273984, 43512172822528, 54236312865280, 28802088295616, 5361452978879]) (x := 8192 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (15824 : K) (15825 : K) 4 (coeffs [12716495273984, 43512172822528, 54236312865280, 28802088295616, 5361452978879]) (8192 * c) = (-4503599627370496 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 14 after the embedding window: `(31651 / 16384 : K) < c`, given `15825/8192 < c < 7913/4096`. -/
-theorem kashaev_N24_sign14 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15825 / 8192 : K) < c) (_hhi : c < (7913 / 4096 : K)) :
-    (31651 / 16384 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (15825 / 8192 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (15825 / 8192 : K)) (b := (31651 / 16384 : K)) (n := 4) (c := coeffs [85783247662064, 284282779607456, 338143916256808, 166572484212904, 26928099901487]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (15825 / 8192 : K) (31651 / 16384 : K) 4 (coeffs [85783247662064, 284282779607456, 338143916256808, 166572484212904, 26928099901487]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 14 after the embedding window: `(31651 : K) < 16384 * c`, given `15825/8192 < c < 7913/4096`. -/
+theorem kashaev_N24_sign14 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (15825 : K) < 8192 * c) (_hhi : 4096 * c < (7913 : K)) :
+    (31651 : K) < 16384 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (31650 : K) ≤ 16384 * c := by linarith [hlo, hcon]
+  have hx1 : 16384 * c ≤ (31651 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (31650 : K)) (b := (31651 : K)) (n := 4) (c := coeffs [85783247662064, 284282779607456, 338143916256808, 166572484212904, 26928099901487]) (x := 16384 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (31650 : K) (31651 : K) 4 (coeffs [85783247662064, 284282779607456, 338143916256808, 166572484212904, 26928099901487]) (16384 * c) = (-72057594037927936 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 15 after the embedding window: `c < (63303 / 32768 : K)`, given `31651/16384 < c < 7913/4096`. -/
-theorem kashaev_N24_sign15 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (31651 / 16384 : K) < c) (hhi : c < (7913 / 4096 : K)) :
-    c < (63303 / 32768 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (7913 / 4096 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (63303 / 32768 : K)) (b := (7913 / 4096 : K)) (n := 4) (c := coeffs [40050826576993, 631123479707104, 1653085228310912, 1573003324061696, 510990748880896]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (63303 / 32768 : K) (7913 / 4096 : K) 4 (coeffs [40050826576993, 631123479707104, 1653085228310912, 1573003324061696, 510990748880896]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 15 after the embedding window: `32768 * c < (63303 : K)`, given `31651/16384 < c < 7913/4096`. -/
+theorem kashaev_N24_sign15 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (31651 : K) < 16384 * c) (hhi : 4096 * c < (7913 : K)) :
+    32768 * c < (63303 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (63303 : K) ≤ 32768 * c := by linarith [hhi, hcon]
+  have hx1 : 32768 * c ≤ (63304 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (63303 : K)) (b := (63304 : K)) (n := 4) (c := coeffs [40050826576993, 631123479707104, 1653085228310912, 1573003324061696, 510990748880896]) (x := 32768 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (63303 : K) (63304 : K) 4 (coeffs [40050826576993, 631123479707104, 1653085228310912, 1573003324061696, 510990748880896]) (32768 * c) = (1152921504606846976 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 16 after the embedding window: `(126605 / 65536 : K) < c`, given `31651/16384 < c < 63303/32768`. -/
-theorem kashaev_N24_sign16 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (31651 / 16384 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
-    (126605 / 65536 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (31651 / 16384 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (31651 / 16384 : K)) (b := (126605 / 65536 : K)) (n := 4) (c := coeffs [6893593574780672, 23807328884277504, 30060346212580768, 16273080070945296, 3126469167861359]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (31651 / 16384 : K) (126605 / 65536 : K) 4 (coeffs [6893593574780672, 23807328884277504, 30060346212580768, 16273080070945296, 3126469167861359]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 16 after the embedding window: `(126605 : K) < 65536 * c`, given `31651/16384 < c < 63303/32768`. -/
+theorem kashaev_N24_sign16 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (31651 : K) < 16384 * c) (_hhi : 32768 * c < (63303 : K)) :
+    (126605 : K) < 65536 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (126604 : K) ≤ 65536 * c := by linarith [hlo, hcon]
+  have hx1 : 65536 * c ≤ (126605 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (126604 : K)) (b := (126605 : K)) (n := 4) (c := coeffs [6893593574780672, 23807328884277504, 30060346212580768, 16273080070945296, 3126469167861359]) (x := 65536 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (126604 : K) (126605 : K) 4 (coeffs [6893593574780672, 23807328884277504, 30060346212580768, 16273080070945296, 3126469167861359]) (65536 * c) = (-18446744073709551616 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 17 after the embedding window: `(253211 / 131072 : K) < c`, given `126605/65536 < c < 63303/32768`. -/
-theorem kashaev_N24_sign17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (126605 / 65536 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
-    (253211 / 131072 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (126605 / 65536 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (126605 / 65536 : K)) (b := (253211 / 131072 : K)) (n := 4) (c := coeffs [50023506685781744, 169956399547128096, 209727842554345960, 109680513209421768, 19885563516422159]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (126605 / 65536 : K) (253211 / 131072 : K) 4 (coeffs [50023506685781744, 169956399547128096, 209727842554345960, 109680513209421768, 19885563516422159]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 17 after the embedding window: `(253211 : K) < 131072 * c`, given `126605/65536 < c < 63303/32768`. -/
+theorem kashaev_N24_sign17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (126605 : K) < 65536 * c) (_hhi : 32768 * c < (63303 : K)) :
+    (253211 : K) < 131072 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (253210 : K) ≤ 131072 * c := by linarith [hlo, hcon]
+  have hx1 : 131072 * c ≤ (253211 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (253210 : K)) (b := (253211 : K)) (n := 4) (c := coeffs [50023506685781744, 169956399547128096, 209727842554345960, 109680513209421768, 19885563516422159]) (x := 131072 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (253210 : K) (253211 : K) 4 (coeffs [50023506685781744, 169956399547128096, 209727842554345960, 109680513209421768, 19885563516422159]) (131072 * c) = (-295147905179352825856 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 18 after the embedding window: `(506423 / 262144 : K) < c`, given `253211/131072 < c < 63303/32768`. -/
-theorem kashaev_N24_sign18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (253211 / 131072 : K) < c) (_hhi : c < (63303 / 32768 : K)) :
-    (506423 / 262144 : K) < c := by
-  exact lt_of_excluded' (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (a := (253211 / 131072 : K)) hc hlo.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (253211 / 131072 : K)) (b := (506423 / 262144 : K)) (n := 4) (c := coeffs [318169016262754544, 1031569991901153120, 1185694614225386536, 549355317796306200, 77061679209318239]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (253211 / 131072 : K) (506423 / 262144 : K) 4 (coeffs [318169016262754544, 1031569991901153120, 1185694614225386536, 549355317796306200, 77061679209318239]) x = -(x ^ 4 - 4 * x ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 18 after the embedding window: `(506423 : K) < 262144 * c`, given `253211/131072 < c < 63303/32768`. -/
+theorem kashaev_N24_sign18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (253211 : K) < 131072 * c) (_hhi : 32768 * c < (63303 : K)) :
+    (506423 : K) < 262144 * c := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (506422 : K) ≤ 262144 * c := by linarith [hlo, hcon]
+  have hx1 : 262144 * c ≤ (506423 : K) := by linarith [hlo, hcon]
+  have h := bernstein_pos (a := (506422 : K)) (b := (506423 : K)) (n := 4) (c := coeffs [318169016262754544, 1031569991901153120, 1185694614225386536, 549355317796306200, 77061679209318239]) (x := 262144 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (506422 : K) (506423 : K) 4 (coeffs [318169016262754544, 1031569991901153120, 1185694614225386536, 549355317796306200, 77061679209318239]) (262144 * c) = (-4722366482869645213696 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
-/-- Sign 19 after the embedding window: `c < (1012847 / 524288 : K)`, given `506423/262144 < c < 63303/32768`. -/
-theorem kashaev_N24_sign19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (506423 / 262144 : K) < c) (hhi : c < (63303 / 32768 : K)) :
-    c < (1012847 / 524288 : K) := by
-  exact lt_of_excluded (p := fun x => x ^ 4 - 4 * x ^ 2 + 1) (b := (63303 / 32768 : K)) hc hhi.le (fun x hx0 hx1 => by
-    have h := bernstein_pos (a := (1012847 / 524288 : K)) (b := (63303 / 32768 : K)) (n := 4) (c := coeffs [695886995957716033, 4712426902776265280, 9961963788225144320, 8570194851956408320, 2624770970549813248]) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-    have e : bernstein (1012847 / 524288 : K) (63303 / 32768 : K) 4 (coeffs [695886995957716033, 4712426902776265280, 9961963788225144320, 8570194851956408320, 2624770970549813248]) x = x ^ 4 - 4 * x ^ 2 + 1 := by simp [bernstein, coeffs, sum_range_succ]; ring
-    intro h'; (try simp only at h'); rw [e] at h; linarith)
+/-- Sign 19 after the embedding window: `524288 * c < (1012847 : K)`, given `506423/262144 < c < 63303/32768`. -/
+theorem kashaev_N24_sign19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (_hlo : (506423 : K) < 262144 * c) (hhi : 32768 * c < (63303 : K)) :
+    524288 * c < (1012847 : K) := by
+  by_contra hcon
+  rw [not_lt] at hcon
+  have hx0 : (1012847 : K) ≤ 524288 * c := by linarith [hhi, hcon]
+  have hx1 : 524288 * c ≤ (1012848 : K) := by linarith [hhi, hcon]
+  have h := bernstein_pos (a := (1012847 : K)) (b := (1012848 : K)) (n := 4) (c := coeffs [695886995957716033, 4712426902776265280, 9961963788225144320, 8570194851956408320, 2624770970549813248]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have e : bernstein (1012847 : K) (1012848 : K) 4 (coeffs [695886995957716033, 4712426902776265280, 9961963788225144320, 8570194851956408320, 2624770970549813248]) (524288 * c) = (75557863725914323419136 : K) * (c ^ 4 - 4 * c ^ 2 + 1) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  rw [e, hc, mul_zero] at h
+  exact lt_irrefl 0 h
 
 /-- On the decision window `506423/262144 < c < 1012847/524288`, `213336 < r_24(c) < 213337`. -/
-theorem kashaev_N24_window {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {c : K} (hlo : (506423 / 262144 : K) < c) (hhi : c < (1012847 / 524288 : K)) :
+theorem kashaev_N24_window {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {c : K} (hlo : (506423 : K) < 262144 * c) (hhi : 524288 * c < (1012847 : K)) :
     (213336 : K) < 15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 ∧ 15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 < 213337 := by
-  have blo := bernstein_pos (a := (506423 / 262144 : K)) (b := (1012847 / 524288 : K)) (n := 3) (c := coeffs [14668629701906080, 123535174794276208, 203064523984007288, 94197978891652788]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have elo : bernstein (506423 / 262144 : K) (1012847 / 524288 : K) 3 (coeffs [14668629701906080, 123535174794276208, 203064523984007288, 94197978891652788]) c = 15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 - 213336 := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have hx0 : (1012846 : K) ≤ 524288 * c := by linarith
+  have hx1 : 524288 * c ≤ (1012847 : K) := by linarith
+  have blo := bernstein_pos (a := (1012846 : K)) (b := (1012847 : K)) (n := 3) (c := coeffs [14668629701906080, 123535174794276208, 203064523984007288, 94197978891652788]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have elo : bernstein (1012846 : K) (1012847 : K) 3 (coeffs [14668629701906080, 123535174794276208, 203064523984007288, 94197978891652788]) (524288 * c) = (144115188075855872 : K) * (15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251 - 213336) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [elo] at blo
-  have bhi := bernstein_pos (a := (506423 / 262144 : K)) (b := (1012847 / 524288 : K)) (n := 3) (c := coeffs [129446558373949792, 308810389433291408, 229281040243560328, 49917209184203084]) (x := c) (by norm_num) hlo.le hhi.le (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
-  have ehi : bernstein (506423 / 262144 : K) (1012847 / 524288 : K) 3 (coeffs [129446558373949792, 308810389433291408, 229281040243560328, 49917209184203084]) c = 213337 - (15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251) := by simp [bernstein, coeffs, sum_range_succ]; ring
+  have plo := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 144115188075855872)).mp blo
+  have bhi := bernstein_pos (a := (1012846 : K)) (b := (1012847 : K)) (n := 3) (c := coeffs [129446558373949792, 308810389433291408, 229281040243560328, 49917209184203084]) (x := 524288 * c) (by norm_num) hx0 hx1 (by intro i hi; interval_cases i <;> norm_num [coeffs]) (by norm_num [coeffs]) (by norm_num [coeffs])
+  have ehi : bernstein (1012846 : K) (1012847 : K) 3 (coeffs [129446558373949792, 308810389433291408, 229281040243560328, 49917209184203084]) (524288 * c) = (144115188075855872 : K) * (213337 - (15628 * c ^ 3 + 30546 * c ^ 2 - 3668 * c - 6251)) := by simp [bernstein, coeffs, sum_range_succ]; ring
   rw [ehi] at bhi
+  have phi := (mul_pos_iff_of_pos_left (by norm_num : (0 : K) < 144115188075855872)).mp bhi
   constructor <;> linarith
 
 /-- **`213336 < ⟨4₁⟩_24 < 213337`.** Embedding: the Gonshor window after
 3 signs, `1 < c < 2`, which holds only the largest root of `Ψ_24`.
 Decided after 19 more sign(s) (decision depth 22); signs `++-+++-+++-+---++-+++-`. -/
-theorem kashaev_N24_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+theorem kashaev_N24_floor {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     {c : K} (hc : c ^ 4 - 4 * c ^ 2 + 1 = 0) (hlo : (1 : K) < c) (hhi : c < (2 : K)) :
     (213336 : K) < kashaevFigureEight c 24 ∧ kashaevFigureEight c 24 < 213337 := by
   have s1 := kashaev_N24_sign1 hc hlo hhi
@@ -3467,8 +4098,8 @@ theorem kashaev_N24_floor {K : Type*} [Field K] [LinearOrder K] [IsStrictOrdered
 /-! ### The levels increase -/
 
 /-- `⟨4₁⟩_16 < ⟨4₁⟩_17`, through the integer separator `8884`. -/
-theorem kashaev_chain_16_17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 4 - 4 * ca ^ 2 + 2 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 8 + cb ^ 7 - 7 * cb ^ 6 - 6 * cb ^ 5 + 15 * cb ^ 4 + 10 * cb ^ 3 - 10 * cb ^ 2 - 4 * cb + 1 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_16_17 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 4 - 4 * ca ^ 2 + 2 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 8 + cb ^ 7 - 7 * cb ^ 6 - 6 * cb ^ 5 + 15 * cb ^ 4 + 10 * cb ^ 3 - 10 * cb ^ 2 - 4 * cb + 1 = 0) (hblo : (3 : K) < 2 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 16 < kashaevFigureEight cb 17 := by
   have u : kashaevFigureEight ca 16 < 8884 := (kashaev_N16_floor ha halo hahi).2
   have l : (13404 : K) ≤ kashaevFigureEight cb 17 := (kashaev_N17_floor hb hblo hbhi).1.le
@@ -3476,8 +4107,8 @@ theorem kashaev_chain_16_17 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_17 < ⟨4₁⟩_18`, through the integer separator `13405`. -/
-theorem kashaev_chain_17_18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 8 + ca ^ 7 - 7 * ca ^ 6 - 6 * ca ^ 5 + 15 * ca ^ 4 + 10 * ca ^ 3 - 10 * ca ^ 2 - 4 * ca + 1 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 3 - 3 * cb - 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_17_18 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 8 + ca ^ 7 - 7 * ca ^ 6 - 6 * ca ^ 5 + 15 * ca ^ 4 + 10 * ca ^ 3 - 10 * ca ^ 2 - 4 * ca + 1 = 0) (halo : (3 : K) < 2 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 3 - 3 * cb - 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 17 < kashaevFigureEight cb 18 := by
   have u : kashaevFigureEight ca 17 < 13405 := (kashaev_N17_floor ha halo hahi).2
   have l : (20128 : K) ≤ kashaevFigureEight cb 18 := (kashaev_N18_floor hb hblo hbhi).1.le
@@ -3485,8 +4116,8 @@ theorem kashaev_chain_17_18 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_18 < ⟨4₁⟩_19`, through the integer separator `20129`. -/
-theorem kashaev_chain_18_19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 3 - 3 * ca - 1 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 9 + cb ^ 8 - 8 * cb ^ 7 - 7 * cb ^ 6 + 21 * cb ^ 5 + 15 * cb ^ 4 - 20 * cb ^ 3 - 10 * cb ^ 2 + 5 * cb + 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_18_19 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 3 - 3 * ca - 1 = 0) (halo : (1 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 9 + cb ^ 8 - 8 * cb ^ 7 - 7 * cb ^ 6 + 21 * cb ^ 5 + 15 * cb ^ 4 - 20 * cb ^ 3 - 10 * cb ^ 2 + 5 * cb + 1 = 0) (hblo : (7 : K) < 4 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 18 < kashaevFigureEight cb 19 := by
   have u : kashaevFigureEight ca 18 < 20129 := (kashaev_N18_floor ha halo hahi).2
   have l : (30092 : K) ≤ kashaevFigureEight cb 19 := (kashaev_N19_floor hb hblo hbhi).1.le
@@ -3494,8 +4125,8 @@ theorem kashaev_chain_18_19 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_19 < ⟨4₁⟩_20`, through the integer separator `30093`. -/
-theorem kashaev_chain_19_20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 9 + ca ^ 8 - 8 * ca ^ 7 - 7 * ca ^ 6 + 21 * ca ^ 5 + 15 * ca ^ 4 - 20 * ca ^ 3 - 10 * ca ^ 2 + 5 * ca + 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 5 * cb ^ 2 + 5 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_19_20 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 9 + ca ^ 8 - 8 * ca ^ 7 - 7 * ca ^ 6 + 21 * ca ^ 5 + 15 * ca ^ 4 - 20 * ca ^ 3 - 10 * ca ^ 2 + 5 * ca + 1 = 0) (halo : (7 : K) < 4 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 5 * cb ^ 2 + 5 = 0) (hblo : (3 : K) < 2 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 19 < kashaevFigureEight cb 20 := by
   have u : kashaevFigureEight ca 19 < 30093 := (kashaev_N19_floor ha halo hahi).2
   have l : (44814 : K) ≤ kashaevFigureEight cb 20 := (kashaev_N20_floor hb hblo hbhi).1.le
@@ -3503,8 +4134,8 @@ theorem kashaev_chain_19_20 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_20 < ⟨4₁⟩_21`, through the integer separator `44815`. -/
-theorem kashaev_chain_20_21 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 4 - 5 * ca ^ 2 + 5 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 6 - cb ^ 5 - 6 * cb ^ 4 + 6 * cb ^ 3 + 8 * cb ^ 2 - 8 * cb + 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_20_21 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 4 - 5 * ca ^ 2 + 5 = 0) (halo : (3 : K) < 2 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 6 - cb ^ 5 - 6 * cb ^ 4 + 6 * cb ^ 3 + 8 * cb ^ 2 - 8 * cb + 1 = 0) (hblo : (7 : K) < 4 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 20 < kashaevFigureEight cb 21 := by
   have u : kashaevFigureEight ca 20 < 44815 := (kashaev_N20_floor ha halo hahi).2
   have l : (66501 : K) ≤ kashaevFigureEight cb 21 := (kashaev_N21_floor hb hblo hbhi).1.le
@@ -3512,8 +4143,8 @@ theorem kashaev_chain_20_21 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_21 < ⟨4₁⟩_22`, through the integer separator `66502`. -/
-theorem kashaev_chain_21_22 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 6 - ca ^ 5 - 6 * ca ^ 4 + 6 * ca ^ 3 + 8 * ca ^ 2 - 8 * ca + 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 5 - cb ^ 4 - 4 * cb ^ 3 + 3 * cb ^ 2 + 3 * cb - 1 = 0) (hblo : (3 / 2 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_21_22 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 6 - ca ^ 5 - 6 * ca ^ 4 + 6 * ca ^ 3 + 8 * ca ^ 2 - 8 * ca + 1 = 0) (halo : (7 : K) < 4 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 5 - cb ^ 4 - 4 * cb ^ 3 + 3 * cb ^ 2 + 3 * cb - 1 = 0) (hblo : (3 : K) < 2 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 21 < kashaevFigureEight cb 22 := by
   have u : kashaevFigureEight ca 21 < 66502 := (kashaev_N21_floor ha halo hahi).2
   have l : (98361 : K) ≤ kashaevFigureEight cb 22 := (kashaev_N22_floor hb hblo hbhi).1.le
@@ -3521,8 +4152,8 @@ theorem kashaev_chain_21_22 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_22 < ⟨4₁⟩_23`, through the integer separator `98362`. -/
-theorem kashaev_chain_22_23 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 5 - ca ^ 4 - 4 * ca ^ 3 + 3 * ca ^ 2 + 3 * ca - 1 = 0) (halo : (3 / 2 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 11 + cb ^ 10 - 10 * cb ^ 9 - 9 * cb ^ 8 + 36 * cb ^ 7 + 28 * cb ^ 6 - 56 * cb ^ 5 - 35 * cb ^ 4 + 35 * cb ^ 3 + 15 * cb ^ 2 - 6 * cb - 1 = 0) (hblo : (7 / 4 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_22_23 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 5 - ca ^ 4 - 4 * ca ^ 3 + 3 * ca ^ 2 + 3 * ca - 1 = 0) (halo : (3 : K) < 2 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 11 + cb ^ 10 - 10 * cb ^ 9 - 9 * cb ^ 8 + 36 * cb ^ 7 + 28 * cb ^ 6 - 56 * cb ^ 5 - 35 * cb ^ 4 + 35 * cb ^ 3 + 15 * cb ^ 2 - 6 * cb - 1 = 0) (hblo : (7 : K) < 4 * cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 22 < kashaevFigureEight cb 23 := by
   have u : kashaevFigureEight ca 22 < 98362 := (kashaev_N22_floor ha halo hahi).2
   have l : (145056 : K) ≤ kashaevFigureEight cb 23 := (kashaev_N23_floor hb hblo hbhi).1.le
@@ -3530,8 +4161,8 @@ theorem kashaev_chain_22_23 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrder
   linarith
 
 /-- `⟨4₁⟩_23 < ⟨4₁⟩_24`, through the integer separator `145057`. -/
-theorem kashaev_chain_23_24 {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ca cb : K} (ha : ca ^ 11 + ca ^ 10 - 10 * ca ^ 9 - 9 * ca ^ 8 + 36 * ca ^ 7 + 28 * ca ^ 6 - 56 * ca ^ 5 - 35 * ca ^ 4 + 35 * ca ^ 3 + 15 * ca ^ 2 - 6 * ca - 1 = 0) (halo : (7 / 4 : K) < ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 4 * cb ^ 2 + 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
+theorem kashaev_chain_23_24 {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    {ca cb : K} (ha : ca ^ 11 + ca ^ 10 - 10 * ca ^ 9 - 9 * ca ^ 8 + 36 * ca ^ 7 + 28 * ca ^ 6 - 56 * ca ^ 5 - 35 * ca ^ 4 + 35 * ca ^ 3 + 15 * ca ^ 2 - 6 * ca - 1 = 0) (halo : (7 : K) < 4 * ca) (hahi : ca < (2 : K)) (hb : cb ^ 4 - 4 * cb ^ 2 + 1 = 0) (hblo : (1 : K) < cb) (hbhi : cb < (2 : K)) :
     kashaevFigureEight ca 23 < kashaevFigureEight cb 24 := by
   have u : kashaevFigureEight ca 23 < 145057 := (kashaev_N23_floor ha halo hahi).2
   have l : (213336 : K) ≤ kashaevFigureEight cb 24 := (kashaev_N24_floor hb hblo hbhi).1.le

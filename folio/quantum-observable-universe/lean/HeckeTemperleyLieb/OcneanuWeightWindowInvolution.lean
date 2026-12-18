@@ -200,20 +200,34 @@ theorem sum_hookLength (mu : YoungDiagram) :
   omega
 
 
-variable {R : Type*} [Field R]
+section Ring
 
-/-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
-theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
-    ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu := by
-  rw [ocneanuWeight_eq_div, ocneanuWeight_eq_div]
+variable {R : Type*} [CommRing R]
+
+/-- **Sign-transpose identity over a commutative ring.** `w_{μ'}(q, h − z) = w_μ(q, z)` with
+`h = q − qi` and `q · qi = 1`.  No unit hypothesis on the hook factors: the two weights have the
+same denominator product (`hookLength_transpose`), and the numerators agree cell by cell. -/
+theorem ocneanuWeight_transpose_reflect_of_mul_eq_one (q qi z : R) (hqi : q * qi = 1)
+    (mu : YoungDiagram) :
+    ocneanuWeight q (q - qi - z) mu.transpose = ocneanuWeight q z mu := by
+  unfold ocneanuWeight
   rw [prod_cells_transpose, prod_cells_transpose]
   congr 1
   · refine Finset.prod_congr rfl fun c _ => ?_
     simp only [Prod.fst_swap, Prod.snd_swap]
-    field_simp
-    ring
-  · refine Finset.prod_congr rfl fun c hc => ?_
+    linear_combination (q ^ (2 * c.2) - q ^ (2 * c.1)) * hqi
+  · congr 1
+    refine Finset.prod_congr rfl fun c hc => ?_
     rw [hookLength_transpose mu hc]
+
+end Ring
+
+variable {R : Type*} [Field R]
+
+/-- **Sign-transpose identity.** `w_{μ'}(q, h − z) = w_μ(q, z)`, `h = q − q⁻¹`. -/
+theorem ocneanuWeight_transpose_reflect (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :
+    ocneanuWeight q (q - q⁻¹ - z) mu.transpose = ocneanuWeight q z mu :=
+  ocneanuWeight_transpose_reflect_of_mul_eq_one q q⁻¹ z (mul_inv_cancel₀ hq) mu
 
 /-- **Bar identity.** `w_μ(q⁻¹, z − h) = w_μ(q, z)`, `h = q − q⁻¹`. -/
 theorem ocneanuWeight_bar (q z : R) (hq : q ≠ 0) (mu : YoungDiagram) :

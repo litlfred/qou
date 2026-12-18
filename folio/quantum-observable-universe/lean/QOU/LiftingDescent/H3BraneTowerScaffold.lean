@@ -4,6 +4,7 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Data.Real.Basic
 import QOU.Core.QStep
+import QOU.BraidsAndKnots.QSubstrate
 
 /-!
 # QOU.LiftingDescent.H3BraneTowerScaffold
@@ -66,8 +67,8 @@ open scoped LinearMap
     (the symbolic `findroot` evaluation in `qou_substrate.constants`). -/
 -- Ref: [leitner2026] §6, Definition: Substrate parameter
 -- Ref: q-pinning-50-digit.witness.json (proton-anchor re-pin, 2026-05-28)
-noncomputable def q0 : ℝ :=
-  1.10997858275138080759166909561076887987449912187357763605672
+-- One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it.
+noncomputable def q0 : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0
 
 /-- Markov parameter `z = 1/(q_0^{1/2} + q_0^{-1/2}) = √q_0 / (q_0+1)`.
     Bound here to the 50-dps literal value computed from `q0` via
@@ -95,20 +96,20 @@ noncomputable def h_hecke : ℝ := QStep.stepTwo q0 q0⁻¹
 def A0 : Type := Fin 6 → ℝ  -- 6-dim ℝ-module
 
 instance : AddCommGroup A0 := by unfold A0; infer_instance
-instance : Module ℝ A0 := by unfold A0; infer_instance
+noncomputable instance : Module ℝ A0 := by unfold A0; infer_instance
 
 /-- The Kähler differentials `Ω¹(A_0) = ker(m: A_0 ⊗ A_0 → A_0)`.
     Has dimension 30 = 36 - 6 by the Python computation. -/
 def Omega1 : Type := Fin 30 → ℝ
 
 instance : AddCommGroup Omega1 := by unfold Omega1; infer_instance
-instance : Module ℝ Omega1 := by unfold Omega1; infer_instance
+noncomputable instance : Module ℝ Omega1 := by unfold Omega1; infer_instance
 
 /-- The level-1 module: `A_1 = A_0 ⊗ Ω¹(A_0)`, dimension 180. -/
 def A1 : Type := Fin 180 → ℝ
 
 instance : AddCommGroup A1 := by unfold A1; infer_instance
-instance : Module ℝ A1 := by unfold A1; infer_instance
+noncomputable instance : Module ℝ A1 := by unfold A1; infer_instance
 
 /-- The ascent embedding `ℓ_0 : A_0 → A_1`, `ℓ_0(a) := a ⊗ d(σ_1)`
     in the universal connection (PR #533).  Concrete 180×6 matrix in

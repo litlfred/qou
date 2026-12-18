@@ -1,4 +1,5 @@
 import QOU.Transcendental.BraidsAndKnots.KZComplex
+import QOU.Core.KZHalfMonodromy
 import Mathlib.Analysis.Analytic.IsolatedZeros
 import Mathlib.Analysis.Complex.CauchyIntegral
 
@@ -12,7 +13,7 @@ Step 1 of `docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md` (hexagon groun
   agree near `0`, provided `X ↦ kX − (AX − XA)` is injective for every `k ≥ 1`.  Proof: the
   difference is `z^n g(z)` with `g 0 ≠ 0`; dividing by `z^n` and letting `z → 0` gives
   `n g(0) − [A, g(0)] = 0`.
-* `rho`, `hasDerivAt_comp_rho` — the Möbius map `ρ(v) = 1 − 1/v` (order three, cycling
+* `rho` (in `QOU.Core.KZHalfMonodromy`, over any commutative ring), `hasDerivAt_comp_rho` — the Möbius map `ρ(v) = 1 − 1/v` (order three, cycling
   `0 → ∞ → 1 → 0`) pulls a solution of `KZ(X, Y)` back to a solution of `KZ(−X − Y, X)`.
 * `log_neg_div` — `log(−z/(1−z)) = log z − iπ − log(1−z)` for `Im z > 0`.
 * `half_monodromy` — with `C = −A − B`, the solution of `KZ(C, A)` normalised at `1`, read
@@ -25,11 +26,6 @@ Step 1 of `docs/audits/2026-10-11-drinfeld-kohno-sl2-via-emvz.md` (hexagon groun
 namespace QOU.KZ.KZHalfMonodromy
 open Set Filter Topology QOU.KZ.FuchsianFormal QOU.KZ.FuchsianAnalytic QOU.KZ.KZComplex
 variable {R : Type*} [NormedRing R] [NormedAlgebra ℂ R] [CompleteSpace R]
-
-/-- Mathlib's `NormedSpace.exp` API now takes a `ℚ`-normed-algebra structure; it is the
-restriction of scalars from `ℂ`. -/
-noncomputable local instance (priority := 10) normedAlgebraRatOfC1 : NormedAlgebra ℚ R :=
-  NormedAlgebra.restrictScalars ℚ ℂ R
 
 theorem eventuallyEq_of_gauge {A : R}
     (hinj : ∀ k : ℕ, 0 < k → Function.Injective (indicial A k))
@@ -69,8 +65,6 @@ theorem eventuallyEq_of_gauge {A : R}
     have := ((hasDerivAt_pow (m + 1) z).smul hgz.differentiableAt.hasDerivAt)
     simp only [sub_zero]
     convert this.deriv using 2
-    all_goals (try (funext _; simp only [sub_zero]))
-    all_goals (try simp only [Nat.add_sub_cancel])
   -- the reduced equation, off 0
   set E : ℂ → R := fun z =>
     ((m + 1 : ℕ) : ℂ) • g z + z • deriv g z + g z * A - M z * g z with hEdef
@@ -106,22 +100,20 @@ theorem eventuallyEq_of_gauge {A : R}
   abel
 
 
-/-- The order-three Möbius map `ρ(v) = 1 − 1/v`, permuting `0 → ∞ → 1 → 0`. -/
-noncomputable def rho (v : ℂ) : ℂ := 1 - v⁻¹
-
 theorem hasDerivAt_rho {v : ℂ} (hv : v ≠ 0) : HasDerivAt rho ((v ^ 2)⁻¹) v := by
   have := (hasDerivAt_inv hv).const_sub 1
-  have h2 : HasDerivAt (fun x : ℂ => 1 - x⁻¹) ((v ^ 2)⁻¹) v := by simpa using this
-  exact h2
+  have e : (rho : ℂ → ℂ) = fun x => 1 - x⁻¹ := by
+    funext x; simp [rho, Ring.inverse_eq_inv']
+  rw [e]; simpa using this
 
 omit [CompleteSpace R] in
 theorem kzΩ_rho (X Y : R) {v : ℂ} (hv0 : v ≠ 0) (hv1 : v ≠ 1) :
     (v ^ 2)⁻¹ • kzΩ X Y (rho v) = kzΩ (-X - Y) X v := by
   have h1 : v - 1 ≠ 0 := sub_ne_zero.mpr hv1
   have e1 : (v ^ 2)⁻¹ * (rho v)⁻¹ = -v⁻¹ + (v - 1)⁻¹ := by
-    simp only [rho]; field_simp; ring
+    simp only [rho, Ring.inverse_eq_inv']; field_simp; ring
   have e2 : (v ^ 2)⁻¹ * (rho v - 1)⁻¹ = -v⁻¹ := by
-    simp only [rho]; field_simp; ring
+    simp only [rho, Ring.inverse_eq_inv']; field_simp; ring
   simp only [kzΩ, smul_add, smul_smul, e1, e2, smul_sub, add_smul, neg_smul, smul_neg]
   abel
 
@@ -133,20 +125,6 @@ theorem hasDerivAt_comp_rho {X Y : R} {G : ℂ → R} {v : ℂ} (hv0 : v ≠ 0) 
   have := h.scomp v (hasDerivAt_rho hv0)
   rw [← kzΩ_rho X Y hv0 hv1, smul_mul_assoc]
   exact this
-
-theorem rho_ne_zero {v : ℂ} (hv1 : v ≠ 1) : rho v ≠ 0 := by
-  intro h; apply hv1
-  have : v⁻¹ = 1 := by simp only [rho] at h; linear_combination -h
-  simpa using congrArg (·⁻¹) this
-
-theorem rho_ne_one (v : ℂ) (hv0 : v ≠ 0) : rho v ≠ 1 := by
-  simp [rho, hv0]
-
-theorem one_sub_rho_rho {z : ℂ} (hz0 : z ≠ 0) (hz1 : z ≠ 1) :
-    1 - rho (rho z) = -z / (1 - z) := by
-  have h1 : 1 - z ≠ 0 := sub_ne_zero.mpr (Ne.symm hz1)
-  have h2 : z - 1 ≠ 0 := sub_ne_zero.mpr hz1
-  simp only [rho]; field_simp; ring
 
 /-- **Logarithm of `−z/(1−z)`** in the upper half plane. -/
 theorem log_neg_div {z : ℂ} (hz : 0 < z.im) :
@@ -171,7 +149,7 @@ theorem log_neg_div {z : ℂ} (hz : 0 < z.im) :
 
 theorem cpowA_neg_div (A : R) {z : ℂ} (hz : 0 < z.im) :
     cpowA A (-z / (1 - z)) =
-      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) := by
+      cpowA (-A) (1 - z) * (cpowA A z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) := by
   have hc : ∀ a b : ℂ, Commute (a • A) (b • A) := fun a b =>
     ((Commute.refl A).smul_left a).smul_right b
   unfold cpowA
@@ -213,11 +191,14 @@ theorem rho_rho_mem_D₁ {z : ℂ} (hz : z ∈ T) : rho (rho z) ∈ D₁ := by
   obtain ⟨⟨him, -⟩, hre⟩ := hz
   have hz0 := ne_zero_of_im_pos him
   have hz1 := ne_one_of_im_pos him
+  have hos : 1 - rho (rho z) = -z / (1 - z) := by
+    rw [one_sub_rho_rho hz0.isUnit (sub_ne_zero.mpr (Ne.symm hz1)).isUnit,
+      Ring.inverse_eq_inv', ← div_eq_mul_inv]
   refine ⟨?_, ?_⟩
   · show ‖1 - rho (rho z)‖ < 1
-    rw [one_sub_rho_rho hz0 hz1]; exact norm_neg_div_lt_one hre
+    rw [hos]; exact norm_neg_div_lt_one hre
   · show 1 - rho (rho z) ∈ Complex.slitPlane
-    rw [one_sub_rho_rho hz0 hz1, Complex.mem_slitPlane_iff]
+    rw [hos, Complex.mem_slitPlane_iff]
     right; rw [im_neg_div]
     have : 0 < Complex.normSq (1 - z) := Complex.normSq_pos.mpr (sub_ne_zero.mpr (Ne.symm hz1))
     have him' : 0 < z.im := him
@@ -232,7 +213,7 @@ theorem isKZSolOn_pullback (A B : R) (H : ℕ → R) (h0 : H 0 = 1)
   have hz0 := ne_zero_of_im_pos him
   have hz1 := ne_one_of_im_pos him
   have h1 := isKZSolOn_G₁ (-A - B) A H h0 hH _ (rho_rho_mem_D₁ hz)
-  have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0) h1
+  have h2 := hasDerivAt_comp_rho (rho_ne_zero hz1) (rho_ne_one z hz0.isUnit) h1
   have h3 := hasDerivAt_comp_rho (G := fun u => G₁ A H (rho u)) hz0 hz1 h2
   have e1 : -(-(-A - B) - A) - (-A - B) = A := by abel
   have e2 : -(-A - B) - A = B := by abel
@@ -247,15 +228,19 @@ theorem half_monodromy (A B : R)
     (H₀ H : ℕ → R) (h₀ : H₀ 0 = 1) (hH₀ : IsFormalGauge (kzM0 A B) H₀)
     (h0 : H 0 = 1) (hH : IsFormalGauge (kzM0 A (-A - B)) H) :
     EqOn (fun z => G₁ A H (rho (rho z)))
-      (fun z => G₀ A H₀ z * NormedSpace.exp ((-(Real.pi * Complex.I)) • A)) T := by
-  set E := NormedSpace.exp ((-(Real.pi * Complex.I)) • A) with hE
+      (fun z => G₀ A H₀ z * NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A)) T := by
+  set E := NormedSpace.exp ℂ ((-(Real.pi * Complex.I)) • A) with hE
   set K : ℂ → R := fun z => cseries H (-z / (1 - z)) * cpowA (-A) (1 - z) with hK
   set M : ℂ → R := fun z => A + (z * (z - 1)⁻¹) • B with hM
   have hbH := boundedOn_kz_solution A (-A - B) H h0 hH
   have hbH₀ := boundedOn_kz_solution A B H₀ h₀ hH₀
   have hXK : ∀ z, 0 < z.im → G₁ A H (rho (rho z)) = K z * (cpowA A z * E) := by
     intro z hz
-    simp only [G₁, one_sub_rho_rho (ne_zero_of_im_pos hz) (ne_one_of_im_pos hz),
+    have hos : 1 - rho (rho z) = -z / (1 - z) := by
+      rw [one_sub_rho_rho (ne_zero_of_im_pos hz).isUnit
+        (sub_ne_zero.mpr (Ne.symm (ne_one_of_im_pos hz))).isUnit, Ring.inverse_eq_inv',
+        ← div_eq_mul_inv]
+    simp only [G₁, hos,
       cpowA_neg_div A hz, hK, mul_assoc]
     rfl
   have hball : ∀ z ∈ Metric.ball (0 : ℂ) (1 / 2), z.re < 1 / 2 ∧ z ≠ 1 ∧ 1 - z ≠ 0 := by
@@ -309,7 +294,7 @@ theorem half_monodromy (A B : R)
     have hP := (hasDerivAt_cpowA A hslit).mul_const E
     have hKd := (hKan z hzB).differentiableAt.hasDerivAt
     have hu := (hKd.mul hP).unique hX'
-    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp _)
+    have hunit : IsUnit (cpowA A z * E) := (isUnit_cpowA A z).mul (NormedSpace.isUnit_exp ℂ _)
     have hzΩ : z • kzΩ A B z = M z := by
       simp only [kzΩ, hM, smul_add, smul_smul, mul_inv_cancel₀ hz0, one_smul]
     rw [← hunit.mul_left_eq_zero]
@@ -374,10 +359,10 @@ theorem half_monodromy (A B : R)
   have hcim : 0 < c.im := by simp [hc, hδ]
   have hcT : c ∈ T := by
     refine ⟨⟨hcim, ?_⟩, ?_⟩
-    · rw [Metric.mem_ball, dist_zero_right, hcn]; linarith
+    · show ‖c - 0‖ < 1; rw [sub_zero, hcn]; linarith
     · show c.re < 1 / 2; simp [hc]
   have hKc : K c = cseries H₀ c := hεb (by
-    rw [Metric.mem_ball, dist_zero_right, hcn]; exact hδε)
+    show ‖c - 0‖ < ε; rw [sub_zero, hcn]; exact hδε)
   refine eqOn_of_convex convex_T ?_ (isKZSolOn_pullback A B H h0 hH) ?_ hcT ?_
   · intro z hz
     have hz0 := ne_zero_of_im_pos hz.1.1

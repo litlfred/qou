@@ -31,7 +31,7 @@
     "e-infinity",
     "convergence"
   ],
-  "leanRef": "qou:QOU.BraidKnot.gb_spectral_sequence",
+  "leanRef": "qou:QOU.BraidKnot.gb_spectral_sequence_filtration",
   "text": "gb-spectral-sequence.md",
   "provenance": "authored"
 }

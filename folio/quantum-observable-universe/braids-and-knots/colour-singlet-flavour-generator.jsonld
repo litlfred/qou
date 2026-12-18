@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-braid-action-tensor",
     "papers/quantum-observable-universe/blocks/thm-markov-trace-ring-level"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-colour-singlet-flavour-generator"
+  ],
   "tags": [
     "braid-group",
     "colour",
@@ -24,7 +27,7 @@
     "quantum-group",
     "markov-trace"
   ],
-  "leanRef": "qou:QOU.Braiding.HopfColourTensorBraid.singlet_rescale",
+  "leanRef": "qou:QOU.Braiding.JimboGl3Singlet.colour_singlet_flavour_generator",
   "text": "colour-singlet-flavour-generator.md",
   "provenance": "authored"
 }

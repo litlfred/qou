@@ -171,7 +171,6 @@ about the hyperreals.  `ℝ*` is used only because it supplies the *other* thing
 (`omegaSurreal_gt_natCast` is false in any archimedean field, so `ℝ` itself is not a
 counter-model and the axiom does do that much work). -/
 
-open scoped Classical in
 /-! ### `flatBirthday` is provably not Conway's birthday
 
 Two witnesses, so the claim is a theorem rather than a reading of the definition.

@@ -26,6 +26,7 @@ Ref: docs/audits/2026-05-18-lambda-scale-derivation-search.md §93–104
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+import json
 import sys
 from pathlib import Path
 
@@ -36,12 +37,12 @@ if str(HERE) not in sys.path:
 import mpmath as mp  # noqa: E402
 
 from witness_base import WitnessBuilder  # noqa: E402
-from _precision import fmt  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from lean_uniqueness_refs import lean_uniqueness_ref  # noqa: E402
 
 
 def main() -> int:
-    mp.mp.dps = 80
+    set_compute_dps(85)
 
     w = WitnessBuilder(
         "borromean-volume-propagation-to-m-p",
@@ -75,9 +76,12 @@ def main() -> int:
     M_P_CODATA = M_P_MEV_VALIDATION
 
     # ── The two Vol(𝓑₃) candidates ─────────────────────────
-    VOL_STALE = mp.mpf("7.327722906465")
+    _vol100_wit = json.loads((HERE / "borromean-volume-100dps.witness.json").read_text(encoding="utf-8"))
+    _mp_verif_wit = json.loads((HERE / "m-p-borromean-verification-50dps.witness.json").read_text(encoding="utf-8"))
+    _lam_raw = str(_mp_verif_wit["parameters"]["linking_weight_proton_fitted_from_codata_AUDIT_ONLY"])
+    VOL_STALE = mp.mpf(str(_vol100_wit["data"]["vs_audit_literature_value"]["audit_literature_value"]))
     VOL_8G_EXACT = 8 * mp.catalan
-    LAMBDA_HARDCODED = mp.mpf("2.4599527869")
+    LAMBDA_HARDCODED = mp.mpf(_lam_raw)
 
     w.add_data("substrate", {
         "Q_50dps": mp.nstr(Q, 50),
@@ -107,7 +111,7 @@ def main() -> int:
     delta_8G = m_p_8G - M_P_CODATA
 
     w.add_data("m_p_prediction_with_hardcoded_lambda", {
-        "hardcoded_λ_p_scale": "2.4599527869",
+        "hardcoded_λ_p_scale": _lam_raw,
         "via_stale_Vol(𝓑₃)": {
             "m_p_pred_MeV": mp.nstr(m_p_stale, 12),
             "delta_vs_CODATA_MeV": mp.nstr(delta_stale, 10),
@@ -132,7 +136,7 @@ def main() -> int:
         "definition": "λ implied = m_p_CODATA / (m_e · Vol/ℏ_q²)",
         "via_stale_Vol(𝓑₃)": mp.nstr(lambda_implied_stale, 20),
         "via_exact_8G_Vol(𝓑₃)": mp.nstr(lambda_implied_8G, 20),
-        "hardcoded_lambda_in_script": "2.4599527869",
+        "hardcoded_lambda_in_script": _lam_raw,
         "diff_implied_stale_vs_hardcoded": mp.nstr(
             lambda_implied_stale - LAMBDA_HARDCODED, 12,
         ),

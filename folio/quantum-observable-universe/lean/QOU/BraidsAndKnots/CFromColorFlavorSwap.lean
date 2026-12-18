@@ -151,4 +151,74 @@ theorem signedWeightSum_conj_invariant
   simp only [CFromColorFlavorSwap.weight_conj_invariant,
     chiralitySign_conj_invariant]
 
+
+/-! ## The conjecture as a typed statement (owner card 2026-12-14)
+
+The weight tensor of `conj:inter-nucleon-channel-color-tube` is not constructed in the corpus:
+that block is itself open, and `uniformColorTubeData` is a satisfiability witness, not the
+tensor. So `conj:c-from-color-flavor-swap` cannot yet be stated on *the* weight tensor. It is
+stated here as a typed predicate of a weight tensor, `CFromColorFlavorSwapStatement W`, which
+is what the class field says for the tensor its upstream instance supplies
+(`cFromColorFlavorSwapStatement_of_class`).
+
+Non-vacuity, both sides: the uniform tensor satisfies it
+(`cFromColorFlavorSwapStatement_uniform`), and a normalised, non-negative tensor that puts all
+proton–proton weight on the pair `(r, r)` does not (`not_cFromColorFlavorSwapStatement_skew`).
+What must exist first, for the statement to be about the corpus object: an instance of
+`InterNucleonChannelColorTube` built from the fiber data. The block's kind and prose are
+unchanged.
+
+-- Ref: [leitner2026] conj:c-from-color-flavor-swap -/
+
+/-- **`conj:c-from-color-flavor-swap` for a weight tensor `W`**: `W` is unchanged when both
+nucleons' flavor content is conjugated. -/
+def CFromColorFlavorSwapStatement
+    (W : ColorSheet → ColorSheet → NucleonColorContent → NucleonColorContent → ℚ) : Prop :=
+  ∀ (c₁ c₂ : ColorSheet) (F₁ F₂ : NucleonColorContent), W c₁ c₂ F₁.conj F₂.conj = W c₁ c₂ F₁ F₂
+
+/-- The class field is the statement for the tensor of the upstream instance. -/
+theorem cFromColorFlavorSwapStatement_of_class
+    [BringFiberAction] [InterNucleonChannelColorTube] [CFromColorFlavorSwap] :
+    CFromColorFlavorSwapStatement InterNucleonChannelColorTube.weight :=
+  CFromColorFlavorSwap.weight_conj_invariant
+
+/-- The uniform tensor `W = 1/9` satisfies the statement. -/
+theorem cFromColorFlavorSwapStatement_uniform :
+    CFromColorFlavorSwapStatement uniformWeight :=
+  fun _ _ _ _ => rfl
+
+/-- Whether a flavor is the up quark. -/
+def QuarkFlavor.isUp : QuarkFlavor → Bool
+  | .u => true
+  | _ => false
+
+/-- A normalised non-negative tensor that puts all weight on the pair `(r, r)` when the first
+nucleon carries an up quark on the red sheet, and is uniform otherwise. -/
+def skewWeight (c₁ c₂ : ColorSheet) (F₁ _F₂ : NucleonColorContent) : ℚ :=
+  if (F₁.flavorAt .r).isUp = true then (if c₁ = .r ∧ c₂ = .r then 1 else 0) else 1 / 9
+
+theorem skewWeight_nonneg (c₁ c₂ : ColorSheet) (F₁ F₂ : NucleonColorContent) :
+    0 ≤ skewWeight c₁ c₂ F₁ F₂ := by
+  unfold skewWeight
+  by_cases h : (F₁.flavorAt .r).isUp = true
+  · by_cases hc : c₁ = .r ∧ c₂ = .r <;> simp [h, hc]
+  · simp [h]
+
+theorem skewWeight_normalized (F₁ F₂ : NucleonColorContent) :
+    (colorPairs.map (fun p => skewWeight p.1 p.2 F₁ F₂)).sum = 1 := by
+  unfold skewWeight
+  by_cases h : (F₁.flavorAt .r).isUp = true
+  · simp [colorPairs, h]
+  · simp [colorPairs, h]; norm_num
+
+/-- **Non-vacuity witness.** The skewed tensor is normalised and non-negative, and it fails the
+statement: conjugation sends the proton's red-sheet `u` to `ū`, so the proton pair has
+`(r, r)` weight `1` while the antiproton pair has `1/9`. -/
+theorem not_cFromColorFlavorSwapStatement_skew :
+    ¬ CFromColorFlavorSwapStatement skewWeight := by
+  intro h
+  have := h .r .r proton proton
+  simp only [skewWeight, conj_proton_neutron.1] at this
+  norm_num [antiproton, proton, NucleonColorContent.flavorAt, QuarkFlavor.isUp] at this
+
 end QOU.BraidsAndKnots
