@@ -67,7 +67,6 @@ theorem exponent_selection_brackets {R : Type*} [CommRing R] [LinearOrder R]
     [IsStrictOrderedRing R] (a r T : R) (hr : 0 < r) (hTa : T < a)
     (hArch : ∃ k : ℕ, a * r ^ k ≤ T) :
     ∃ k : ℕ, r * T < a * r ^ k ∧ a * r ^ k ≤ T := by
-  classical
   refine ⟨Nat.find hArch, ?_, Nat.find_spec hArch⟩
   have hk : a * r ^ Nat.find hArch ≤ T := Nat.find_spec hArch
   have hpos : 0 < Nat.find hArch := by
@@ -82,17 +81,26 @@ theorem exponent_selection_brackets {R : Type*} [CommRing R] [LinearOrder R]
   calc r * T < r * (a * r ^ (Nat.find hArch - 1)) := mul_lt_mul_of_pos_left hlt hr
     _ = a * r ^ Nat.find hArch := by rw [hpow]; ring
 
-/-- Instantiation: over an Archimedean ordered field the Archimedean step holds, so for
-`0 < r < 1`, `0 < T < a`, some exponent `k` brackets `T` within the factor `r`. -/
-theorem exponent_selection_brackets_archimedean {K : Type*} [Field K] [LinearOrder K]
-    [IsStrictOrderedRing K] [Archimedean K] (a r T : K) (hr0 : 0 < r) (hr1 : r < 1)
-    (hT : 0 < T) (hTa : T < a) :
+/-- Instantiation: in an Archimedean ordered ring the Archimedean step holds. For `0 < r` with
+inverse `s` (`r · s = 1`, `1 < s`) and `0 < T < a`, some exponent `k` brackets `T` within the
+factor `r`. -/
+theorem exponent_selection_brackets_archimedean {R : Type*} [CommRing R] [LinearOrder R]
+    [IsStrictOrderedRing R] [Archimedean R] (a r s T : R) (hr0 : 0 < r) (hrs : r * s = 1)
+    (hs1 : 1 < s) (hT : 0 < T) (hTa : T < a) :
     ∃ k : ℕ, r * T < a * r ^ k ∧ a * r ^ k ≤ T := by
-  have ha : 0 < a := hT.trans hTa
-  obtain ⟨k, hk⟩ := exists_pow_lt_of_lt_one (div_pos hT ha) hr1
+  obtain ⟨n, hn⟩ := Archimedean.arch a hT
+  obtain ⟨k, hk⟩ := pow_unbounded_of_one_lt (n : R) hs1
+  have hk' : a < T * s ^ k := by
+    rw [nsmul_eq_mul] at hn
+    have := mul_lt_mul_of_pos_left hk hT
+    nlinarith
   refine exponent_selection_brackets a r T hr0 hTa ⟨k, ?_⟩
-  have := (lt_div_iff₀' ha).1 hk
-  exact this.le
+  have hrk : r ^ k * s ^ k = 1 := by rw [← mul_pow, hrs, one_pow]
+  have hrkpos : 0 < r ^ k := pow_pos hr0 k
+  have := mul_lt_mul_of_pos_left hk' hrkpos
+  have e : r ^ k * (T * s ^ k) = T := by linear_combination T * hrk
+  rw [e] at this
+  linarith [show a * r ^ k = r ^ k * a by ring]
 
 /-! ## §3. `A₄` residual symmetry forces `TM₂`, not TBM -/
 
@@ -217,15 +225,17 @@ theorem hecke2_inverse_unique {R : Type*} [CommRing R] (h : R) (x : R × R) :
     simp only [hecke2Mul, Prod.mk.injEq]
     constructor <;> ring
 
-/-- Framing is not a grading of `H₂`: no `R`-linear map kills `1` (framing `0`) and `g`
-(framing `+1`) while fixing `g⁻¹ = (-h, 1)` (framing `-1`). -/
+/-- Framing is not a grading of `H₂`: no `R`-linear map (an additive map `P` commuting with
+scalars) kills `1` (framing `0`) and `g` (framing `+1`) while fixing `g⁻¹ = (-h, 1)`
+(framing `-1`). -/
 theorem no_framing_projector {R : Type*} [CommRing R] [Nontrivial R] (h : R)
-    (P : (R × R) →ₗ[R] (R × R)) (h0 : P (1, 0) = 0) (h1 : P (0, 1) = 0) :
+    (P : R × R → R × R) (hadd : ∀ x y, P (x + y) = P x + P y)
+    (hsmul : ∀ (c : R) x, P (c • x) = c • P x) (h0 : P (1, 0) = 0) (h1 : P (0, 1) = 0) :
     P (-h, 1) ≠ (-h, 1) := by
   have hdecomp : ((-h, 1) : R × R) = (-h) • ((1, 0) : R × R) + ((0, 1) : R × R) := by
     ext <;> simp
   intro hP
-  rw [hdecomp, map_add, map_smul, h0, h1, smul_zero, add_zero] at hP
+  rw [hdecomp, hadd, hsmul, h0, h1, smul_zero, add_zero] at hP
   have := congrArg Prod.snd hP
   simp at this
 

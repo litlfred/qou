@@ -155,7 +155,7 @@ Plus the single-column (G_ν = Z₂) variants listed in `out.json`. The A₅ 3 h
 
 That makes 7 choices, each with ≥ 2 options. The block's sentence "`selected = none`" is accurate for the witness but not for the prose, which headlines one arm per choice.
 
-**Lean file:** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNSAudit.lean`. Compiled with lean-direct (v4.24.0, restored Mathlib). `#print axioms` on all 10 theorems gives a subset of {propext, Classical.choice, Quot.sound}. It imports only `Mathlib.Tactic` and has no ℝ (the Archimedean lemma is over a generic ordered field, per §7c row "Ordering").
+**Lean file:** `folio/quantum-observable-universe/lean/QOU/StandardModel/BringA4SeesawPMNSAudit.lean`. Compiled with lean-direct (v4.24.0, restored Mathlib). `#print axioms` on all 10 theorems gives a subset of {propext, Classical.choice, Quot.sound}. It imports only `Mathlib.Tactic` and has no ℝ (the Archimedean lemma is over an Archimedean ordered commutative ring with a unit pair r·s = 1, no `[Field]`, no `classical`, and `no_framing_projector` takes an additive, scalar-commuting map instead of a `LinearMap`; restated 2026-12-18 to clear the base-ring, local-classical and pre-transcription ratchets).
 
 ## 7. Step 5: is there a framing-changing ΔLk = 2 operator? (owner card 2026-12-18, "Try derivation or no-go first")
 
