@@ -377,6 +377,12 @@ theorem T_add (i : Fin 4) (f g : P) : T Q i (f + g) = T Q i f + T Q i g := by
   apply algebraMap_injective
   rw [T_spec, map_add, map_add, T_spec, T_spec]; exact dl_add _ _ _ _ _ _ _
 
+/-- `T_i` commutes with multiplication by each elementary symmetric polynomial. -/
+theorem T_esymm_mul (i : Fin 4) (k : ℕ) (f : P) :
+    T Q i (esymm (Fin 5) R k * f) = esymm (Fin 5) R k * T Q i f := by
+  apply algebraMap_injective
+  rw [T_spec, map_mul, DL_esymm_mul, map_mul, T_spec]
+
 /-- `T_i` preserves the ideal `(e₁, e₂, e₃)`, so `H₅(Q)` acts on the coordinate ring of the cone
 over Bring's curve. -/
 theorem T_bringIdeal (i : Fin 4) {f : P} (hf : f ∈ bringIdeal R) : T Q i f ∈ bringIdeal R := by
