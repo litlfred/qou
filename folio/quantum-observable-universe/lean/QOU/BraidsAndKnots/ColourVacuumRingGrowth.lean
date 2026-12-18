@@ -435,6 +435,93 @@ theorem eps3_threeRegular (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
 
 end Epsilon
 
+/-! ### The q-antisymmetric colour form is 3-regular
+
+The quantum volume form `w_q = Σ_σ (−q)^{ℓ(σ)} x_{σ 0} x_{σ 1} x_{σ 2}` on `R³`
+(`ℓ` = number of inversions) has derivation-quotient algebra the quantum
+3-space `x_j x_k = q x_k x_j` (`j < k`): its left derivatives are
+`∂_i w_q = x_j x_k − q x_k x_j` up to a unit. Over any commutative ring in which `q` is a
+unit it is one-site nondegenerate, twisted cyclic with
+`Q_w = diag(q², 1, q⁻²)` (Dubois-Violette, Definition 2), and 3-regular
+(Definition 3). Quantum 3-space is an iterated Ore extension, hence Noetherian,
+and has a PBW basis, hence Koszul (cited), so clause 4 is satisfiable by the
+`q`-deformed colour form, not only at `q = 1`. -/
+
+section QEpsilon
+
+variable {R : Type*} [CommRing R]
+
+/-- The `q`-antisymmetric symbol: `(−q)^{ℓ(σ)}` on permutations, `0` otherwise. -/
+def epsq (q : R) (i j k : Fin 3) : R :=
+  match i.val, j.val, k.val with
+  | 0, 1, 2 => 1 | 0, 2, 1 => -q | 1, 0, 2 => -q
+  | 1, 2, 0 => q ^ 2 | 2, 0, 1 => q ^ 2 | 2, 1, 0 => -q ^ 3
+  | _, _, _ => 0
+
+/-- At `q = 1` it is the Levi-Civita symbol. -/
+theorem epsq_one (i j k : Fin 3) : epsq (1 : R) i j k = (eps3 i j k : R) := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [epsq, eps3]
+
+/-- The twist `Q_w = diag(q², 1, q⁻²)`, written with `q⁻¹ = qi`. -/
+def twistq (q qi : R) : Fin 3 → R := ![q ^ 2, 1, qi ^ 2]
+
+/-- **Twisted cyclic:** `w_q(X₀, X₁, X₂) = w_q(Q_w X₂, X₀, X₁)` on basis vectors. -/
+theorem epsq_twisted_cyclic (q qi : R) (hq : q * qi = 1) (i j k : Fin 3) :
+    epsq q i j k = twistq q qi k * epsq q k i j := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> simp [epsq, twistq] <;> grind
+
+/-- **One-site nondegenerate** for `q` a unit. -/
+theorem epsq_nondegenerate (q qi : R) (hq : q * qi = 1) (X : Fin 3 → R)
+    (h : ∀ j k, ∑ i, X i * epsq q i j k = 0) : X = 0 := by
+  have h0 := h 1 2
+  have h1 := h 2 0
+  have h2 := h 0 1
+  simp [Fin.sum_univ_three, epsq] at h0 h1 h2
+  funext i; fin_cases i <;> simp
+  · exact h0
+  · have : X 1 = X 1 * q ^ 2 * qi ^ 2 := by grind
+    rw [this, h1]; ring
+  · have : X 2 = X 2 * q ^ 2 * qi ^ 2 := by grind
+    rw [this, h2]; ring
+
+/-- **Condition (iii)** for `w_q`, `q` a unit: `L₀ = L₁` is a scalar. -/
+theorem epsq_threeRegular (q qi : R) (hq : q * qi = 1) (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
+    (h : ∀ i j k, ∑ a, L₀ a i * epsq q a j k = ∑ b, L₁ b j * epsq q i b k) :
+    L₀ = L₁ ∧ ∀ a b, L₀ a b = if a = b then L₀ 0 0 else 0 := by
+  have q000 := h 0 0 0
+  have q001 := h 0 0 1
+  have q002 := h 0 0 2
+  have q010 := h 0 1 0
+  have q011 := h 0 1 1
+  have q012 := h 0 1 2
+  have q020 := h 0 2 0
+  have q021 := h 0 2 1
+  have q022 := h 0 2 2
+  have q100 := h 1 0 0
+  have q101 := h 1 0 1
+  have q102 := h 1 0 2
+  have q110 := h 1 1 0
+  have q111 := h 1 1 1
+  have q112 := h 1 1 2
+  have q120 := h 1 2 0
+  have q121 := h 1 2 1
+  have q122 := h 1 2 2
+  have q200 := h 2 0 0
+  have q201 := h 2 0 1
+  have q202 := h 2 0 2
+  have q210 := h 2 1 0
+  have q211 := h 2 1 1
+  have q212 := h 2 1 2
+  have q220 := h 2 2 0
+  have q221 := h 2 2 1
+  have q222 := h 2 2 2
+  simp [Fin.sum_univ_three, epsq] at q000 q001 q002 q010 q011 q012 q020 q021 q022 q100 q101 q102 q110 q111 q112 q120 q121 q122 q200 q201 q202 q210 q211 q212 q220 q221 q222
+  refine ⟨?_, ?_⟩
+  · ext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+  · intro a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+
+end QEpsilon
+
 /-! ### Non-vacuity: the recurrence exists at every `n` -/
 
 /-- The cubic rank sequence, the coefficients of `1/(1 − n t + n t² − t³)`. -/
