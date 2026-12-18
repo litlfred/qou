@@ -9,6 +9,9 @@ import BraidKnotOctonion.PLCollinear
 import BraidKnotOctonion.PLDropVertex
 import QOU.Transcendental.BraidKnotOctonion.PLPerturb
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 set_option autoImplicit false
 
 /-!
@@ -77,6 +80,7 @@ theorem PolygonalLink.deltaEquiv_single_dropLast (M : Polygon ℝ E) (c : E)
   change DeltaEquiv L L' at this
   rw [L'.eq_single hk] at this
   convert this using 2
+  all_goals exact hm.symm
 
 theorem PolygonalLink.deltaEquiv_single_dropCollinear (M : Polygon ℝ E) (c : E)
     (hQ : (M.subdivideLast c).IsSimple) (hc : c ∈ segment ℝ (M.v (Fin.last M.n)) (M.v 0)) :
