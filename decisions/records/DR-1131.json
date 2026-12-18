@@ -28,8 +28,8 @@
   "sources": [
     {
       "kind": "file",
-      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L36",
-      "url": "https://github.com/litlfred/qou/blob/03e0257ae/folio/quantum-observable-universe/introduction/intro-named-choices.md#L36"
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L34",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L34"
     }
   ],
   "history": [
@@ -43,7 +43,7 @@
   ],
   "extensions": {
     "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
-    "order": 31,
+    "order": 29,
     "groupCell": "",
     "group": "Retired",
     "idCell": ":defterm[N21]{#named-choice-n21}",
@@ -62,7 +62,7 @@
   "createdAt": "2026-12-11",
   "priority": "high",
   "origin": "human",
-  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L36",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L34",
   "tags": {
     "roles": [
       "adjudicator",

@@ -9,4 +9,7 @@ export default proof({
   lean: { ref: "qou:QOU.Braiding.two_strand_decomposition",
     validation: "not_checked",
   },
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "The Lean sibling checks n = 2 outright; the general case is cited (moved from prose)." },
+  ],
 });

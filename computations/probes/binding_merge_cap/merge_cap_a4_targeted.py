@@ -16,6 +16,13 @@ Usage: merge_cap_a4_targeted.py L MERGES COMPONENTS [A=4]
 -- Ref: [leitner2026] bean qou-brng; computations/probes/binding_ceiling_q0/binding_ceiling_q0_a4_probe.py
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import itertools, json, sys, time
 from pathlib import Path
 import mpmath as mp
@@ -137,7 +144,7 @@ def main():
                      for (m, mu), v in lc.items() if v < -b.TOL}
             rec = {"word": "".join(f"V{s}" for s in w), "gens": list(w), "pass_q0": not fails,
                    "fails_q0": fails, "merges": MERGES, "components": NCOMP, "A": A}
-            fh.write(json.dumps(rec) + "\n"); fh.flush()
+            fh.write(json.dumps(rec, default=_mpf_strict_json_default) + "\n"); fh.flush()
             print(f"  {k}/{len(todo)} {rec['word']} {'PASS' if rec['pass_q0'] else 'fail'}", flush=True)
     print("done", flush=True)
 

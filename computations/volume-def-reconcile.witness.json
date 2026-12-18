@@ -1,15 +1,13 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-08-23T07:52:34.698683+00:00",
-  "commitSha": "52114432e8670fe758007aabd5170142f7185bcd",
-  "assertions": [],
-  "allPassed": true,
+  "computedAt": "2026-12-16T06:44:02.701874+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "durationMs": 0,
   "computation": "volume-def-reconcile",
   "scriptFile": "volume_def_reconcile.py",
-  "scriptHash": "d17d42f2c102",
-  "scriptCommitSha": "7768c9d262ae5510c126e523f063aabfe3474f17",
+  "scriptHash": "7c6007393021",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -17,14 +15,15 @@
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "30fd920c241a54fa"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [

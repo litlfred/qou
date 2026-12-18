@@ -29,6 +29,32 @@ Exploratory; no fit.
 Run:  python3 -u computations/emitted_particle_tracker.py 2>&1 | tee /tmp/emit.log
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402
 from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
@@ -64,8 +90,8 @@ def main() -> int:
     rows = []
     prev_emit = mp.mpf(0)
     for name, Z, N in SEQUENCE:
-        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0)
-        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi)
+        ta0, tf0, _, _ = tr_m_atom_zn(Z, N, q=q0, max_rows=2)
+        tai, tfi, _, _ = tr_m_atom_zn(Z, N, q=qi, max_rows=2)
         bar_even = (ta0 + tai) / 2
         bar_odd = (ta0 - tai) / 2
         retained = E0 * bar_even
@@ -112,7 +138,7 @@ def main() -> int:
         w.add_parameter("q_0", float(q0))
         for r in rows:
             w.add_data(f"step_{r['name']}", r)
-        w.save()
+        _save_silent_witness(w)
         print("\n  witness written: emitted-particle-tracker.witness.json")
     except Exception as e:
         print(f"\n  (witness skipped: {e})")

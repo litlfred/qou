@@ -85,7 +85,7 @@ beauty labels come from `E_W`, not from the braid.
 
 ## 5. Inconsistencies this exposes (owner decisions)
 
-1. **N26 electron migration against Finding 2.** The 2026-12-13 ruling makes the electron the class
+1. **N26 electron migration against Finding 2 (resolved 2026-12-18: the owner relaxed N26, the electron stays in `B₃`).** The 2026-12-13 ruling makes the electron the class
    of `σ₀²` in `B₂`. In `B₂` the electron and the pion are the same element of `H₂(q)`, and the
    boundary property (`χ_(2,1) = 0`, "never deconfines") is lost: it lives only at `n₀ = 3`. If
    confinement is the basis of the lepton label, the electron's `n₀` must stay 3 (the class of

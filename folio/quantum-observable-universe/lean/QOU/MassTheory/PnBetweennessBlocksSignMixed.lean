@@ -30,13 +30,13 @@ are identities rather than measurements.
 -- Ref: [leitner2026] bean qou-q8vl; probe
 --      `the_pn_bond_is_an_average_and_cannot_be_extremal_probe`
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Defs
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Ring
 
 namespace QOU.MassTheory.PnBetweennessBlocksSignMixed
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- A strict convex combination of two values, with both weights strictly
 positive and summing to one. -/
@@ -107,24 +107,31 @@ theorem signMixed_impossible_of_combo
   rintro ⟨h1, hpp, hnn⟩
   exact pn_not_strict_max hw0 hw1 ⟨by linarith, by linarith⟩
 
-/-- The corpus weight.  With colour parameter `delta` the pn offset is
-`d_pn = (1/2 + delta/4) * d_pp + (1/2 - delta/4) * d_nn`, so the weight is
-`w = 1/2 + delta/4`, strictly inside `(0,1)` exactly when `|delta| < 2`. -/
-def corpusWeight (delta : R) : R := 1/2 + delta/4
+/-- The corpus weight.  With colour parameter `delta` and `4 * quarter = 1`, the pn
+offset is `d_pn = (2 * quarter + delta * quarter) * d_pp + (1 - ...) * d_nn`, so the
+weight `w = (2 + delta) * quarter` lies strictly inside `(0, 1)` whenever `|delta| < 2`. -/
+def corpusWeight (quarter delta : R) : R := (2 + delta) * quarter
 
-lemma corpusWeight_pos {delta : R} (h : -2 < delta) : 0 < corpusWeight delta := by
-  unfold corpusWeight; linarith
+lemma corpusWeight_pos {quarter delta : R} (hq : 4 * quarter = 1) (h : -2 < delta) :
+    0 < corpusWeight quarter delta := by
+  have hqpos : 0 < quarter := by linarith
+  unfold corpusWeight
+  exact mul_pos (by linarith) hqpos
 
-lemma corpusWeight_lt_one {delta : R} (h : delta < 2) : corpusWeight delta < 1 := by
-  unfold corpusWeight; linarith
+lemma corpusWeight_lt_one {quarter delta : R} (hq : 4 * quarter = 1) (h : delta < 2) :
+    corpusWeight quarter delta < 1 := by
+  have hqpos : 0 < quarter := by linarith
+  have hmul : (2 + delta) * quarter < 4 * quarter := mul_lt_mul_of_pos_right (by linarith) hqpos
+  unfold corpusWeight
+  linarith
 
 /-- **The corpus instance.**  For every colour parameter strictly inside
 `(-2, 2)` — the range in which the averaged interface is defined — the sign-mixed
 pattern is unreachable. -/
 theorem signMixed_impossible_corpus
-    {z delta dpp dnn : R} (hlo : -2 < delta) (hhi : delta < 2) :
-    ¬ signMixedPattern (z + dpp) (z + combo (corpusWeight delta) dpp dnn) (z + dnn) :=
-  signMixed_impossible_of_combo (corpusWeight_pos hlo) (corpusWeight_lt_one hhi)
+    {z quarter delta dpp dnn : R} (hq : 4 * quarter = 1) (hlo : -2 < delta) (hhi : delta < 2) :
+    ¬ signMixedPattern (z + dpp) (z + combo (corpusWeight quarter delta) dpp dnn) (z + dnn) :=
+  signMixed_impossible_of_combo (corpusWeight_pos hq hlo) (corpusWeight_lt_one hq hhi)
 
 #print axioms combo_not_gt_both
 #print axioms combo_not_lt_both

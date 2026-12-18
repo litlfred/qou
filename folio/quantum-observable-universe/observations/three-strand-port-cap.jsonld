@@ -16,7 +16,7 @@
   "tags": [
     "nuclear-binding"
   ],
-  "leanRef": "qou:QOU.Nuclear.ProductionBindingHypotheses.ThreeStrandPortCap",
+  "leanRef": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
   "text": "three-strand-port-cap.md",
   "provenance": "authored"
 }

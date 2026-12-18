@@ -1,4 +1,4 @@
-**Proof.** Smoothness is a Jacobian computation, and it reduces to a fact about Vandermonde determinants: the three power sums can fail to be transverse only at a point whose coordinates take at most two values, and the equations rule such points out.
+Smoothness is a Jacobian computation, and it reduces to a fact about Vandermonde determinants: the three power sums can fail to be transverse only at a point whose coordinates take at most two values, and the equations rule such points out.
 
 By the Jacobian criterion, $\mathcal{S}=\{p_1=p_2=p_3=0\}\subset\mathbb{P}^4$ is a smooth curve at a point $x\neq0$ as soon as the $3\times5$ Jacobian $\partial(p_1,p_2,p_3)/\partial(x_0,\dots,x_4)$ has rank $3$ there. Its columns are $(1,2x_i,3x_i^2)^{\mathsf T}$, so the minor on columns $i,j,k$ is $6$ times a Vandermonde determinant,
 $$

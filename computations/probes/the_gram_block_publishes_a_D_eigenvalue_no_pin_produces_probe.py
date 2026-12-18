@@ -74,17 +74,19 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
+from qou_substrate.constants import Q_50_DIGIT_STR, q_muon_at  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 40
+set_compute_dps(85)
 
-BLOCK = ROOT / ("folio/quantum-observable-universe/mass-theory/"
-                "frobenius-gram-matrix.md")
+BLOCK = ROOT / ("folio/quantum-observable-universe/mass-endomorphism/"
+                "frobenius-gram-matrix-spectra.md")
 DECLARED_WITNESS = COMP / "probes/frobenius-gram-matrix-probe.witness.json"
 
 PINS = {
-    "proton": "1.1099785827513808075916690956107688798744991218736",
-    "muon_live": ("1.109978595642739046681795129380001752700065561029011"
-                  "556974045769999095"),
+    "proton": Q_50_DIGIT_STR,
+    "muon_live": mp.nstr(q_muon_at(90), 70, strip_zeros=True),
+    # reference-literal-intentional: retired CODATA-2018 muon pin is this 3-pin comparison's historical arm
     "retired": "1.1099785955541805752815940796095093779932822799587",
 }
 

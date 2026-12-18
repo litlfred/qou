@@ -8,8 +8,7 @@ turns the bridge number into curvature.
 so it acts on strands $3k, 3k+1, 3k+2$. Nucleon $k$ is joined to nucleon $k+1$
 by the single interface letter $\sigma_{3k+2}^{\pm 1}$, and each interface
 lies between the last strand of one block and the first strand of the next.
-The Lean of the [component count](#prop:canonical-nuclear-word-components)
-records this shape (`block_support`, `signedWord_gens`).
+The [component count](#prop:canonical-nuclear-word-components) rests on this shape.
 
 **Step 2: components.** By the [component count](#prop:canonical-nuclear-word-components),
 every branch closure has $\mu = A+1$ components. This is proved, for every $A$.
@@ -44,8 +43,8 @@ the $A-1$ interface bands leaves a closed braid on $2A + 1$ strands.
 \cite{milnor1950} states that the infimum of total curvature over the isotopy
 class is $2\pi\,b(L)$. With Step 5 this gives $2\pi(2A+1)$.
 
-Steps 1 and 2 are proved in Lean. Steps 3 to 6 rest on inputs that are not
-proved here, which is why the result is a conjecture (bean qou-72du): the
+Steps 1 and 2 are proved. Steps 3 to 6 rest on inputs that are not
+proved here, which is why the result is a conjecture: the
 shared-strand decomposition, whose locator in the cited source is unchecked;
 the identification of the four nucleon links and their non-two-bridge status,
 which is computational; the fact that two-bridge links are alternating;

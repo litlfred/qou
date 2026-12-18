@@ -12,4 +12,7 @@ export default definition({
     "rem:adjoint-trace",
     "def:q-heat-equation",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"That $\\mathcal{L}$ is a :refterm[monoidal functor]{#monoidal-functor}, turning $q$-convolution $\\ast_q$ into the pointwise product, is [a conjecture](#conj:categorical-laplace-monoidal).\" (forward link to the conjecture three blocks later.)" },
+  ],
 });

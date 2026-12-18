@@ -56,7 +56,6 @@ theorem cyclic_reverse_two (hs : HeckeFamily 2 a b s) (t : A →ₗ[R] R)
     rw [← Subalgebra.mem_toSubmodule, adjoin_eq_level (pres_heckeFamily 2 a b) le_rfl] at hx
     induction hx using Submodule.span_induction with
     | mem y hy =>
-      classical
       simp only [words, Finset.coe_image₂, Set.mem_image2, Finset.mem_coe,
         Finset.mem_image, Finset.mem_range, Finset.mem_singleton] at hy
       obtain ⟨y', ⟨_, rfl, d', ⟨j', hj', rfl⟩, rfl⟩, d, ⟨j, hj, rfl⟩, rfl⟩ := hy

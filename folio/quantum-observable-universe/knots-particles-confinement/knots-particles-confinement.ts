@@ -126,6 +126,7 @@ export default chapter({
             "knot-particle-dictionary-table2-data",
             "knot-particle-dictionary-table3-data",
             "knot-particle-dictionary-table4-data",
+            "linking-number-ladder-figure",
             "antiparticle",
             "lepton",
             "muon",
@@ -145,6 +146,7 @@ export default chapter({
             "w-boson",
             "z-boson",
             "higgs-boson",
+            "higgs-field",
             "nuclide",
             "deuteron",
             "triton",
@@ -324,27 +326,27 @@ export default chapter({
       ],
     }),
 
-    // ── §10. Atom and isotope knots ────────────────────────────────
+    // ── §10. Atom and isotope words ────────────────────────────────
     section({
-      title: "Atom and isotope knots",
-      label: "sec:atom-isotope-knots",
+      title: "Atom and isotope words",
+      label: "sec:atom-isotope-words",
       blocks: [
-        "intro-atom-isotope-knots",
-        "atom-knot",
-        "atom-knot-remark",
-        "atom-knot-exists",
-        "atom-knot-exists-proof",
-        "atom-knot-unique",
-        "atom-knot-unique-proof",
-        "isotope-knot",
-        "isotope-knot-properties",
-        "isotope-knot-equivalence",
-        "isotope-knot-equivalence-proof",
+        "intro-atom-isotope-words",
+        "atom-word",
+        "atom-word-remark",
+        "atom-word-exists",
+        "atom-word-exists-proof",
+        "atom-word-unique",
+        "atom-word-unique-proof",
+        "isotope-word",
+        "isotope-word-properties",
+        "isotope-word-equivalence",
+        "isotope-word-equivalence-proof",
         // Relocated from braids-and-knots sec:knot-fundamental-groups
         // 2026-08-09 (decision 5), where it had landed as a 2026-07-12
         // Ledger §5 orphan integration. The conjecture is stated over
-        // isotopes (Z, N), so it belongs after the isotope-knot arc and
-        // before the stability arc; its dep def:atom-knot is at the head of
+        // isotopes (Z, N), so it belongs after the isotope-word arc and
+        // before the stability arc; its dep def:atom-word is at the head of
         // this section, so the edge is now backward and intra-chapter.
         "jsj-decomposition-linearity",
         "stable-atom",
@@ -401,11 +403,12 @@ export default chapter({
         "gamma-gamma-endpoint-selection",
         "gamma-gamma-endpoint-selection-proof",
         "live-blocks-audible",
+        "twist-block-constraints",
       ],
     }),
 
     section({
-      title: "Задачи: Worked Problems",
+      title: "Задачи: Hecke elements and normal form of the proton and neutron",
       label: "sec:kpc-zadachi",
       blocks: [
         "nucleon-hecke-element-examples",
@@ -415,7 +418,7 @@ export default chapter({
     }),
 
     section({
-      title: "Notes et remarques: Notes and Remarks",
+      title: "Notes et remarques: quarks, hadrons and binding knots",
       label: "sec:kpc-complements",
       blocks: [
         "two-particle-sufficiency",
@@ -441,6 +444,12 @@ export default chapter({
         "confinement-level-unique-local-constancy",
         "cemetery-group-remark",
         "confinement-grading-correspondence-conditional-witness",
+        "lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+        "lepton-seifert-cutoff-and-boson-bar-plancherel-order-proof",
+        "lepton-seifert-cutoff-and-boson-bar-plancherel-order-comparison",
+        "borromean-pure-braid-uniqueness-and-neutron-orientation",
+        "borromean-pure-braid-uniqueness-and-neutron-orientation-proof",
+        "borromean-pure-braid-uniqueness-and-neutron-orientation-comparison",
         "ontological-agnosticism",
       ],
     }),

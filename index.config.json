@@ -60,6 +60,9 @@
             "site:repo-files",
             "site:simulations"
           ],
+          "finalSteps": [
+            "site:deploy-exclude"
+          ],
           "links": "report",
           "coverage": "report",
           "keep": [
@@ -74,7 +77,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-sci",
-          "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
+          "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
           "overrides": {
             "folio-assistant-sci": {
               "whole": true
@@ -98,9 +101,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "bafe8d30d29450a121b1251e72ea40c1da2ee920",
-              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-sci #293 (qou PDF skill forks become overlays), the Lean strangler skills and #301 (their slash commands)."
+              "on": "2026-12-16",
+              "ref": "6cdde994b3ae67283c3fb6e4c2357429d2f90d1b",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directives on schema-compliant .ts + proof-block tutorial, user proof-sketch prompting, interactive Knowledge-Graph BPMN process/skill links, and bold content-block titles alongside kind labels. Brings folio-assistant-sci#323 (6cdde994b3ae: schema-compliant TS + proof-block tutorial, KG BPMN task-panel links, and bold LaTeX block titles) and folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels)."
             }
           }
         }
@@ -111,7 +114,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/folio-assistant-core",
-          "ref": "b6c228cb7630f9e748d4ff43474e497156bdbd8a",
+          "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
           "overrides": {
             "folio-assistant-core": {
               "whole": true
@@ -132,9 +135,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "b6c228cb7630f9e748d4ff43474e497156bdbd8a",
-              "evidence": "litlfred 2026-12-14T16:36Z tapped \"Yes, all four to main\" on the card \"Also move qou's core and cat-harness pins to main in this re-pin?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXoCdBuLGmNJQWwodDUJgF) in the project thread \"Finish the cat-harness migration\". Brings folio-assistant-core glossary Used-in excerpts and the Source link on the download line."
+              "on": "2026-12-16",
+              "ref": "13cad35b2b5e8c8d630e148ed2c01f017cb13e2e",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and 2026-12-16 owner directive on bold content-block titles alongside kind labels. Brings folio-assistant-core#994 (13cad35b2b5e: bold HTML content-block titles alongside kind labels) and folio-assistant-sci#323 (6cdde994b3ae: bold LaTeX block titles + schema-compliant .ts proof-block tutorial and KG BPMN overlay)."
             }
           }
         }
@@ -145,7 +148,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness",
-          "ref": "a53a9177518f8c30e3464f961165b0a2657ebe75",
+          "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
           "overrides": {
             "cat-harness": {
               "whole": true
@@ -160,9 +163,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "a53a9177518f8c30e3464f961165b0a2657ebe75",
-              "evidence": "litlfred 2026-12-14T16:36Z tapped \"Yes, all four to main\" on the card \"Also move qou's core and cat-harness pins to main in this re-pin?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgJXoCdBuLGmNJQWwodDUJgF) in the project thread \"Finish the cat-harness migration\". Brings cat-harness #1494 (swarm manager handover duties) and the code strangulation process and skill."
+              "on": "2026-12-16",
+              "ref": "2d875da6f8662f7fc7824be1a45f916e25b9ca8d",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and owner directive 2026-12-16T16:33:15Z (\"make needed fixes to skills/processes inKG to avoid encountering same issues in future\"). Brings cat-harness#1516 (2d875da6f866: req:agent-workflow#shallow-refspec-and-scratch-hygiene, req:agent-workflow#fictional-example-identifiers, paginated READY_FOR_REVIEW_EVENT discovery, 429/404 subagent revival, core.quotePath=false beans pushes, and atomic same-turn decision cards) and folio-assistant-sci#321 (a87a1270cfae: tutorial handle CI guard)."
             }
           }
         }
@@ -173,7 +176,7 @@
       "source": {
         "remote": {
           "repository": "litlfred/cat-harness-tools",
-          "ref": "425f07262c425f695761cfa15760ad280d27f0dc",
+          "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
           "overrides": {
             "cat-harness-tools": {
               "whole": true
@@ -191,9 +194,9 @@
           "trust": {
             "consent": {
               "by": "litlfred",
-              "on": "2026-12-14",
-              "ref": "425f07262c425f695761cfa15760ad280d27f0dc",
-              "evidence": "litlfred 2026-12-14T16:26Z tapped \"Yes, re-pin and merge #13049\" on the card \"Re-pin sci and cat-harness-tools in qou so #13049 can merge?\" (cmsg_01H9cBvdoT3vcjHkS7QAyTqgHSpRiN9zPnTRsMFuaK4FRS) in the project thread \"Finish the cat-harness migration\". Brings cat-harness-tools #2648 (detangler-no-xchapter-fwd implemented, archimedean-wall retired), #2649 (git output buffer) and #2661/#2662."
+              "on": "2026-12-16",
+              "ref": "041517b3e1f2067d0fb05c32059eee6e71b0d87a",
+              "evidence": "litlfred 2026-12-16T11:09:48Z standing merge and platform-repin grant (\"+12 hrs merge + reping window\", recorded in docs/coordination/owner-rulings.md via #15152) and project thread \"Site and PDF status\" (qou#15153, qou-uist; plus 2026-12-11 card \"Fix the false macro warnings\" for folio-assistant-sci#298). Brings cat-harness-tools#2686 (041517b3e1f2: root publish writes build.json), cat-harness#1514 (ea653517fe84: footer PDF build/failure stamp from papers/status.json), and folio-assistant-sci#298 (b658176a74b8: LaTeX preflight drops false undefined-macro and Cyrillic findings)."
             }
           }
         }

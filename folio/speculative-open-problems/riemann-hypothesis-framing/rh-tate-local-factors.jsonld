@@ -27,6 +27,7 @@
     "tate-thesis",
     "algebraic"
   ],
+  "leanRef": "qou:MathlibExt.TateLocalFiniteFourier.local_functional_equation_sum",
   "text": "rh-tate-local-factors.md",
   "provenance": "authored"
 }

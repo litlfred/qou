@@ -23,7 +23,7 @@ $$
    = -\frac{(q^2 + 1)^2 (q^2 - 1)}{4 q^5}.
 $$
 
-## Conjugate-partition symmetry to V_(3)
+**Conjugate-partition symmetry to V_(3)**
 
 The closed forms for V_(3) and V_(1,1,1) share the **same numerator
 polynomial** $-(q^2 + 1)^2(q^2 - 1)$; they differ only by the

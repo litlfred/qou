@@ -80,7 +80,6 @@ theorem inner_spokes {m : ℕ} {c : ℝ} (p : Fin (m + 1) → E)
 theorem linearIndependent_spokes {m : ℕ} {c : ℝ} (hc : 0 < c) (p : Fin (m + 1) → E)
     (h : ∀ i j, i ≠ j → ‖p i - p j‖ = c) :
     LinearIndependent ℝ (fun i : Fin m => p i.succ - p 0) := by
-  classical
   rw [Fintype.linearIndependent_iff]
   intro g hg
   set v : Fin m → E := fun i => p i.succ - p 0 with hv

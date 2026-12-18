@@ -16,6 +16,11 @@ This producer moves the label out of the renderer. Each row gets exactly one of
                  a fit by AGENTS.md "NO FITTING", even with no continuous parameter
     Conditional  derived given a named, unproved hypothesis (a section-3b-cond class,
                  a conjecture, or an inherited conditional input)
+    Identification  computed from the model, every hypothesis it names an identification
+                 block (ident:, a reading of proved algebra as a physical quantity), resting on
+                 no inventory item and depending only on Calibration, Derived or Identification
+                 rows; assigned here from a Conditional row, never written in ROWS (owner
+                 ruling 2026-12-15, card option "New kind, ident: labels")
     Unclassified no corpus artefact decides it yet; shown as a visible gap
 
 and a BASIS: a repository file plus a verbatim excerpt that must occur in it. The
@@ -41,7 +46,7 @@ sys.path.insert(0, str(HERE))
 import _path_bridge  # noqa: E402, F401
 from witness_base import WitnessBuilder  # noqa: E402
 
-STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Unclassified")
+STATUSES = ("Calibration", "Derived", "Selected", "Conditional", "Identification", "Unclassified")
 
 # Two-axis vocabulary (owner card "Two axes", 2026-11-29; litlfred/folio-assistant-sci#253):
 # the label above is the DERIVATION axis (how the value was made). The AGREEMENT axis (how
@@ -296,10 +301,11 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
     # is expected false and not needed, since 2/(3pi) is derived from the tiling and
     # Gauss-Bonnet. What stays conditional is the additive form itself.
     "alpha_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
-                     "one-loop truncation of Form C (owner, 2026-12-04): 1/alpha = q[9][10] + 2/(3pi) + "
-                     "alpha*H*(1 - h^2 alpha) with the two-loop term c2 dropped; not a separate conjecture "
-                     "(formB_formC_exclusive). Its pieces are proved: 2/(3pi) from the tiling and Gauss-Bonnet, "
-                     "the 1-loop factor by EmFermionLoopFourTopology"),
+                     "rival zero-defect statement, shown beside the canonical Form C (owner, 2026-12-15): "
+                     "1/alpha = q[9][10] + 2/(3pi) + alpha*H*(1 - h^2 alpha) with nothing added at order alpha^2; "
+                     "Form B and Form C cannot both hold (formB_formC_exclusive). Proved: 2/(3pi) from the tiling "
+                     "and Gauss-Bonnet, and the vertex-pair scalar -h^2 (EmFermionLoopFourTopology); conditional or "
+                     "open: mu1 = 1/(8pi), the index 9 and the additive assembly"),
     "alpha_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                      "conditional on AlphaEmTwoLoopBlochSchwingerClass"),
     # Owner tap 2026-12-04 ("Retire both to backups"): parameter-free and refuted as exact
@@ -311,7 +317,7 @@ ROWS: dict[str, tuple[str, str, str, str]] = {
                         "retired backup (owner, 2026-12-04): legacy Witten 2x2 baseline, refuted as exact at -3052 sigma"),
     "rydberg_form_b": ("Conditional", BRING_ZERO_MODE, "theorem bringZeroMode_fully_tiling_derived",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form B alpha, so its error is "
-                       "-2x the alpha^-1 error; one-loop truncation of Form C"),
+                       "-2x the alpha^-1 error; rival zero-defect statement of Form C"),
     "rydberg_form_c": ("Conditional", ALPHA_LADDER, "AlphaEmTwoLoopBlochSchwingerClass",
                        "dependent row, not an independent test: (1/2) m_e alpha^2 with Form C alpha, so its error is "
                        "-2x the alpha^-1 error; inherits its hypothesis"),
@@ -546,19 +552,19 @@ CONJECTURES: dict[str, list[str]] = {
     # Owner tap 2026-12-04 ("Relabel both"): the proton assembly is the q0 calibration; the muon
     # row tests the lepton relation.
     "m_mu": ["conj:muon-lepton-relation"],
-    "m_mu_type_b": ["conj:type-b-higgs-pole-split"],
-    "delta_m_np_strong_type_b": ["conj:type-b-higgs-pole-split"],
-    "m_n_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
-    "delta_m_np_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
-    "q_beta_borromean_quadrupole": ["conj:borromean-diquark-quadrupole-split"],
+    "m_mu_type_b": ["ident:type-b-higgs-pole-split"],
+    "delta_m_np_strong_type_b": ["ident:type-b-higgs-pole-split"],
+    "m_n_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
+    "delta_m_np_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
+    "q_beta_borromean_quadrupole": ["ident:borromean-diquark-quadrupole-split"],
     "gamma_p_kms": ["conj:baryon-number-superselection"],
-    "tau_n_inner_sym3": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_inner_sym3": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_inner_sharedg": ["conj:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
+    "tau_n_inner_sharedg": ["ident:electroweak-vev-fixed-point", "conj:shared-g-within-large-nc-band",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing",
                     "conj:inner-gamma-w-radiative-box-beta-shift"],
-    "tau_n_outer": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_outer": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                     "conj:neutron-lifetime-weak-bridge", "conj:neutron-outer-radiative-dressing"],
     "ruled_trace_2h": ["conj:ruled-trace-deuteron-bond", "conj:bridge-a-factorizable-action"],
     "deuteron_counit_skein": ["conj:deuteron-counit-skein-binding", "conj:bridge-a-factorizable-action"],
@@ -579,21 +585,21 @@ CONJECTURES: dict[str, list[str]] = {
     "q_beta_nine_strand": ["conj:nine-strand-saddle-factorises", "conj:nine-strand-hopf-quantum",
                            "conj:nine-strand-electron-anchor"],
     "q_beta_tritium_15_strand": ["conj:weyl-balanced-finite-qdilog-scale", "conj:tritium-mirror-coulomb-closure"],
-    "v_weak": ["conj:electroweak-vev-fixed-point"],
+    "v_weak": ["ident:electroweak-vev-fixed-point"],
     "g_a_zero": ["conj:weak-axial-cabibbo-cayley"],
     "v_ud_cayley": ["conj:weak-axial-cabibbo-cayley"],
     "mu_p_mu_n": ["conj:shared-spin-isospin-element"],
     "g_a_shared_g": ["conj:shared-g-within-large-nc-band"],
-    "tau_n_bare": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_bare": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                    "conj:neutron-lifetime-weak-bridge"],
-    "tau_n_coulomb": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "tau_n_coulomb": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                       "conj:neutron-lifetime-weak-bridge"],
     "beta_tm_rows": ["conj:beta-transfer-matrix-per-quark-scale"],
-    "ft_00_superallowed": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "ft_00_superallowed": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                            "conj:fcc-gamow-teller-halflife-selection"],
-    "t_half_3h_mirror": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "t_half_3h_mirror": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                          "conj:fcc-gamow-teller-halflife-selection"],
-    "t_half_137cs_1u": ["conj:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
+    "t_half_137cs_1u": ["ident:electroweak-vev-fixed-point", "conj:weak-axial-cabibbo-cayley",
                         "conj:fcc-gamow-teller-halflife-selection"],
 }
 # Hypotheses a row names that have no paper conjecture yet (shown as such, never hidden).
@@ -793,7 +799,7 @@ DEPENDS_ON: dict[str, list[tuple[str, bool, str]]] = {
     "binding_turnback_bulk_share": [("binding_one_cell_edge_share", True, "same one-cell rule with the bulk 1/2 replaced by tr E = 1/[2]")],
     "binding_light_full_bond_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share 1 (the cap3Strand occupancy) on every A<=4 edge")],
     "binding_pauli_ladder_edge_share": [("tetrahedral_3d_simplicial", True, "production binding with bond share Markov parameter to the power n_t/n_e and minus the ladder energy")],
-    "alpha_form_b": [("alpha_form_c", True, "one-loop truncation of Form C")],
+    "alpha_form_b": [("alpha_form_c", True, "rival zero-defect statement of Form C")],
     "rydberg_form_b": [("alpha_form_b", True, "uses the Form B alpha")],
     "rydberg_form_c": [("alpha_form_c", True, "uses the Form C alpha")],
     "be8_wkb_width": [("alpha_form_b", True, "uses the Form B fine-structure constant")],
@@ -854,14 +860,14 @@ def _unescape(s: str) -> str:
 
 
 def _conjecture_index() -> dict[str, dict[str, str]]:
-    """conj: label -> {md, lean_ref, title} for every conjecture block in the qou folio."""
+    """conj:/ident: label -> {md, lean_ref, title} for every conjecture or identification block."""
     import re
     out: dict[str, dict[str, str]] = {}
     for ts in sorted((REPO / "folio/quantum-observable-universe").rglob("*.ts")):
         txt = ts.read_text(encoding="utf-8")
-        if "conjecture(" not in txt:
+        if "conjecture(" not in txt and "identification(" not in txt:
             continue
-        lab = re.search(r'label:\s*"(conj:[^"]+)"', txt)
+        lab = re.search(r'label:\s*"((?:conj|ident):[^"]+)"', txt)
         if not lab:
             continue
         ref = re.search(r'ref:\s*"([^"]+)"', txt)
@@ -904,7 +910,7 @@ def main() -> int:
         for lab in CONJECTURES.get(rid, []):
             c = conj_index.get(lab)
             if c is None:
-                failures.append(f"{rid}: {lab} is not a conjecture block in the folio")
+                failures.append(f"{rid}: {lab} is not a conjecture or identification block in the folio")
             elif not c["lean_ref"]:
                 failures.append(f"{rid}: {lab} has no lean.ref (a Conditional row needs a Lean class)")
             else:
@@ -933,6 +939,21 @@ def main() -> int:
             if i not in INVENTORY:
                 failures.append(f"{rid}: unknown inventory item {i}")
         rows_out[rid]["rests_on"] = list(ids)
+    # Identification: a Conditional row whose every named hypothesis is an ident: block, with no
+    # missing conjecture, no inventory item, and only Calibration/Derived/Identification rows
+    # under it. Iterate to a fixed point so a chain of such rows is promoted together.
+    _settled = ("Calibration", "Derived", "Identification")
+    changed = True
+    while changed:
+        changed = False
+        for rid, r in rows_out.items():
+            labs = CONJECTURES.get(rid, [])
+            if (r["status"] == "Conditional" and labs and all(lab.startswith("ident:") for lab in labs)
+                    and "conjecture_missing" not in r and not r.get("rests_on")
+                    and all(rows_out.get(d["row"], {}).get("status") in _settled for d in r.get("depends_on", []))):
+                r["status"], r["derivation_status"] = "Identification", "identification"
+                r["derivation_status_iri"] = f"{SKOS_SCHEME}/identification"
+                changed = True
     for rid in NAMES:
         if rid not in rows_out:
             failures.append(f"NAMES names an unknown row {rid}")
@@ -944,7 +965,7 @@ def main() -> int:
     counts = {s: sum(1 for r in rows_out.values() if r["status"] == s) for s in STATUSES}
     wb = WitnessBuilder("scorecard-epistemic-status", engine="python (no arithmetic)", output_dir=HERE)
     wb.set_description(
-        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Unclassified), "
+        "Per-row derivation status (Calibration / Derived / Selected / Conditional / Identification / Unclassified), "
         "the first of two axes of the estimate-status SKOS scheme; the second, agreement, is read off "
         "each row's pull by the rule in data.vocabulary.agreement_rule. "
         "for ACCURACY.md, each with a basis file and a verbatim excerpt that must still occur in it. "

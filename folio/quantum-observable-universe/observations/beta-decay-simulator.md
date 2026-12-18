@@ -1,6 +1,6 @@
 This simulator computes nuclear beta-decay half-lives from the :refterm[aether parameter]{#aether-parameter} $q$. It evaluates the :refterm[transfer matrix]{#transfer-matrix-operator} Skein polynomial.
 
-## Computed quantities
+**Computed quantities**
 
 For a nucleus $\mathcal{N}(Z, N)$, the simulator determines:
 
@@ -9,12 +9,12 @@ For a nucleus $\mathcal{N}(Z, N)$, the simulator determines:
 3. **Phase-space integral.** It evaluates $f(Z, Q)$ with the Skein-Coulomb Fermi function $F_q(Z, E)$.
 4. **Half-life.** It computes $t_{1/2} = \ln 2 / \Gamma_\beta$.
 
-## Operating modes
+**Operating modes**
 
 - **From $q$.** The simulator predicts the $Q$-value from the transfer matrix ratio.
 - **From $Q_{\mathrm{exp}}$.** The simulator isolates the $q$-dependent prefactors and Coulomb enhancement using experimental $Q$-values.
 
-## Physical regimes
+**Physical regimes**
 
 The plot illustrates three regimes:
 
@@ -22,6 +22,6 @@ The plot illustrates three regimes:
 - **Descartes** ($q = q_0$). Recovers observed nuclear lifetimes.
 - **Deep quantum** ($q \to \infty$). $\Gamma_\beta \to \infty$. Instantaneous decay.
 
-## Benchmark nuclei
+**Benchmark nuclei**
 
 The verification nuclei and data are tabulated in [Table: Verification nuclei](#tbl:beta-decay-simulator-table-data).

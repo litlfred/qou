@@ -1,4 +1,4 @@
-**Proof.** The colour cubic of [color elliptic](#prop:color-elliptic) at spacetime ratio $z$ is $F(X,z)=X^3 + (z + 1)X^2 + (z^2 + z + 1)X + (z^3 + z^2 + z + 1)$. Any monic cubic $X^3+aX^2+bX+c$ loses its quadratic term under $X = x - a/3$ and becomes $x^3+(b-a^2/3)x+(c-ab/3+2a^3/27)$. Here $a=z+1$, $b=z^2+z+1$, $c=z^3+z^2+z+1$, which gives
+The colour cubic of [color elliptic](#prop:color-elliptic) at spacetime ratio $z$ is $F(X,z)=X^3 + (z + 1)X^2 + (z^2 + z + 1)X + (z^3 + z^2 + z + 1)$. Any monic cubic $X^3+aX^2+bX+c$ loses its quadratic term under $X = x - a/3$ and becomes $x^3+(b-a^2/3)x+(c-ab/3+2a^3/27)$. Here $a=z+1$, $b=z^2+z+1$, $c=z^3+z^2+z+1$, which gives
 
 $$
   p(z) = \tfrac{2}{3}z^2 + \tfrac{1}{3}z + \tfrac{2}{3},\qquad

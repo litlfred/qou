@@ -5,7 +5,7 @@ export default corollary({
   title: "The one-photon response tells $q$ from $q^{-1}$",
   lean: { ref: "qou:QOU.PhotonAudibilityRing.response_hears_bar" },
   uses: ["prop:photon-response-determines-q", "def:bar-involution", "prop:q-integers-over-vacuum-ring"],
-  tags: ["photon", "markov-trace", "convention-d", "bar-invariance", "chirality", "vacuum-ring", "ring-first"],
+  tags: ["photon", "markov-trace", "two-row-markov-trace", "bar-invariance", "chirality", "vacuum-ring", "ring-first"],
   authorNotes: [
     {
       kind: "note",

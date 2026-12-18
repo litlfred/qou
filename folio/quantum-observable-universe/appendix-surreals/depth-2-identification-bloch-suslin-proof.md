@@ -35,7 +35,7 @@ $$
   \mathfrak{B}(F) \otimes \mathbb{Q}
 $$
 
-cited \cite{suslin1991}; Lean statement pending. The composed map
+cited \cite{suslin1991} and used here as an input. The composed map
 
 $$
   \mathrm{reg}_2 \;\colon\;
@@ -104,7 +104,7 @@ to the regulator $\mathrm{reg}_2$ with all $r_2$ complex places
 as coordinates; the top arrow is read place by place, $\tau_{\mathrm{arch}}$
 being taken at each embedding $\sigma_j$.
 
-### Scope of the argument
+**Scope of the argument**
 
 **Given Step 3**:
 - $G^{(2)}(\mathcal{H}_q)\big|_F \big/ \mathcal{P}_1$ has dimension
@@ -127,7 +127,7 @@ being taken at each embedding $\sigma_j$.
  generation, expected but technical (compatibility across
  $F$'s).
 
-### Generalisations (depth $\geq 3$, conditional)
+**Generalisations (depth $\geq 3$, conditional)**
 
 The same proof chain at depth 3 requires:
 

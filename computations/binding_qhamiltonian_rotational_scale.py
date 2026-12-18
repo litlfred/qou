@@ -169,7 +169,10 @@ def main():
         "note": "Certifies T_w uniqueness at the abstract empty-constraint SDP level (PR #1537 parameterised module). Workplan: docs/workplans/2026-05-31-witness-lean-uniqueness-ref-wiring.md.",
     })
 
-    wb.save()
+    import q_parameter as _qp  # anchor of every q this run read (qou-po7i)
+    _a = "muon" if _qp._anchor in ("ideal", "muon") else "proton"
+    wb.save({"q0Anchor": _a, "q0Value": _qp.Q_50_DIGIT_STR,
+             "q0AnchorReason": "reads q through q_parameter"})
 
 
 if __name__ == "__main__":

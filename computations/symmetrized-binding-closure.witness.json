@@ -1,31 +1,29 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-20T16:13:43.967120+00:00",
-  "commitSha": "4a121127e76f8e04a03c941f92d80787356bf07d",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 6,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T07:31:02.957933+00:00",
+  "commitSha": "02033f2463ed5165eb4a90969977499107d90616",
+  "durationMs": 4,
   "computation": "symmetrized-binding-closure",
   "scriptFile": "symmetrized_binding_closure.py",
-  "scriptHash": "ead62dcaef68",
-  "scriptCommitSha": "68cf6abfe6a35ebe3fdc40a84c2740ee1f30740e",
+  "scriptHash": "d76bcfba0251",
+  "scriptCommitSha": "02033f2463ed5165eb4a90969977499107d90616",
   "precisionMetadata": {
-    "compute_dps": 70,
-    "output_dps": 60,
+    "compute_dps": 95,
+    "output_dps": 85,
     "guard_digits": 10,
-    "truncation_bound": "1e-60"
+    "truncation_bound": "1e-85"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "ae1028699afd20c5"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -50,13 +48,13 @@
       },
       {
         "scale": "E_0",
-        "scale_MeV": 4.2274833556290305,
-        "B_log_naive_MeV": 6.213124478614479,
-        "B_log_sym_MeV": 4.392744767635955,
-        "symmetrization_shift_MeV": -1.8203797109785238,
-        "gap_to_AME_naive_MeV": 22.08253792138552,
-        "gap_to_AME_sym_MeV": 23.902917632364044,
-        "shift_over_gap": 0.08243525800608284
+        "scale_MeV": 4.545031763484319,
+        "B_log_naive_MeV": 6.679824787052992,
+        "B_log_sym_MeV": 4.722706825374179,
+        "symmetrization_shift_MeV": -1.9571179616788126,
+        "gap_to_AME_naive_MeV": 21.615837612947008,
+        "gap_to_AME_sym_MeV": 23.57295557462582,
+        "shift_over_gap": 0.09054092636718267
       }
     ],
     "verdict": "Symmetrization does NOT close the ⁴He gate: the shift scale·log(S_free/S_atom) is O(0.3–1.5 MeV) — only a few %% of the O(20–26 MeV) gap to AME — and (sign-only) it points the WRONG way (S_free<S_atom ⇒ negative shift, deepening the under-prediction). The binding-form / trace-convention is the dominant gap, NOT the identical-particle symmetrization. The symmetrization is a real but sub-dominant O(1 MeV) correction; the averaged-convention sign/magnitude is the slow-path refinement, but the order-of-magnitude verdict (shift ≪ gap) is convention-robust.",

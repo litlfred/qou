@@ -1,51 +1,31 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
 /**
- * Per-new-nucleon additive linearity of the atomic Markov-trace
- * denominator shift exponent: shift(Z+1, N) - shift(Z, N) = 18,
- * shift(Z, N+1) - shift(Z, N) = 21, fixing shift = 18Z + 21N + 1
- * for A >= 2 in the canonical pppnnn ordering.
+ * Per-nucleon additivity of the pole order of the atom-word Markov trace.
  *
- * Verified at A = 2..6 (D, T, ³He, ⁴He, ⁵Li, ⁶Li) via the
- * markov_peel symbolic pipeline. Witness:
- *   computations/per-nucleon-shift-derivation.witness.json
- *
- * Conjecture: the increments are established only for the computed
- * transitions (A <= 6); the general step is not derived.
- *
- * Generator decomposition: each new nucleon adds 12 generators
- * (11 nucleon + 1 interface), DP-max increment 12, with
- * cancellation 3 (proton) or 1.5 (neutron) yielding shift 18 or 21.
- *
- * Use cases: closed-form D(u) prediction for ⁷Li, ⁸Be, ¹²C, etc.
- * without Hecke NF computation.
+ * The trace factorises over nucleons and bonds (AtomTraceFactorisation.
+ * tr_atomWord); an additive valuation turns the product into a sum
+ * (AtomTracePoleOrder.v_tr_atomWord_canonical). In convention D the five
+ * factor orders at q = 0 are -9, -9 (nucleons; NucleonWordTraceClosedForm)
+ * and 3, -5, -1 (pp, pn, nn bonds; AtomTracePoleOrder.bond_*_conventionD).
  */
-export default conjecture({
-  authorNotes: [
-    { kind: "status", date: "2026-12-07", body: "Open conjecture; the work to prove, refute or narrow it is tracked by bean qou-ihlj." },
-    { kind: "status", date: "2026-12-07", body: "Conjecture: the increments 18 and 21 are checked only for A <= 6 and the inductive step is not derived; the checked cases are the Evidence paragraph." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration per_nucleon_shift_additive_linearity returns the two step increments, which are fields of its context; the increments $18$ and $21$ and the closed form $18Z + 21N + 1$ for the canonical atomic braid are not derived." },
-  ],
-  label: "conj:per-nucleon-shift-additive-linearity",
-  renamedFrom: ["prop:per-nucleon-shift-additive-linearity"],
-  lean: { ref: "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity", validation: "leanok" },
+export default proposition({
+  label: "prop:per-nucleon-shift-additive-linearity",
+  renamedFrom: ["conj:per-nucleon-shift-additive-linearity"],
+  proofs: ["prf:per-nucleon-shift-additive-linearity"],
+  lean: { ref: "qou:QOU.MassTheory.AtomTracePoleOrder" },
   title:
-    "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
+    "Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$",
   uses: ["prop:alpha-shift-torus-knot"],
-  computation: {
-    engine: "python",
-    script: "computations/per_nucleon_shift_derivation.py",
-    witness: "computations/per-nucleon-shift-derivation.witness.json",
-    status: "verified",
-    requires: ["numpy"],
-  },
+  authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "Proved and restated as a proposition (bean qou-ihlj). Owner card tap 19:34:20Z 2026-12-15, verbatim option \"Proposition, 12Z+20N+14\" on \"Restate the per-nucleon pole-order conjecture how?\" (thread \"Prove the nuclear pole-order pullbacks\"). The former closed form 18Z + 21N + 1 was computed on a word and a Markov parameter that have since been replaced; under the production word and convention D it fails already at the deuteron (46, not 40). It and its two tables are in fsh-guts. Lean: QOU.Mass.AtomTracePoleOrder (v_tr_atomWord, v_tr_atomWord_canonical, the per-nucleon increments and the convention-D bond factors), with the nucleon closed forms of QOU.Mass.NucleonWordTraceClosedForm." },
+  ],
   tags: [
     "atomic-markov-trace",
-    "shift-exponent",
+    "pole-order",
     "per-nucleon-decomposition",
     "additive-linearity",
     "canonical-pppnnn-ordering",
-    "d-u-closed-form",
-    "isotope-prediction",
+    "valuation",
   ],
 });

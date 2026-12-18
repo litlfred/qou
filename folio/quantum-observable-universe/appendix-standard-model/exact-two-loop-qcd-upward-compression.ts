@@ -24,6 +24,15 @@ export default proposition({
     "renormalization-group",
     "asymptotic-freedom",
   ],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/eightfold_way/eightfold_quark_mass_gates_alphas_scale_probe.py",
+    witness:
+      "computations/eightfold_way/eightfold-quark-mass-gates-alphas-scale.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

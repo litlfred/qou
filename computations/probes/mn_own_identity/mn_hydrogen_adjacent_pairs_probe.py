@@ -11,6 +11,13 @@ Hecke engine over the exact field Q(q) (sympy frac_field) for residues in a fait
 Exact: Q(q), fractions.Fraction at q = 3 and at the exact rational proton pin; mpmath (80 dps) at q0 for the
 character sweeps, signs certified against a 1e-45 band. No float64.
 Gluon stays OPEN (owner 2026-11-22): every candidate below is a measurement, not a selection."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, time
 from fractions import Fraction as Fr
 import sympy as sp
@@ -303,13 +310,13 @@ check("P3 L2: R involves s0, s1, s2", all(len(M2[f"L2|T{t}S{s}"]["generator_supp
 def cc(key): return M1[key]["class_counts"]
 check("P1 L1: 6 gathering letters, none intra-pair; cross-pair quark-quark = 6 core letters",
       out["gathered_frame"]["L1"]["n_letters"] == 6 and cc("L1|T+S+|A|G0").get("intra-pair", 0) == 0 and cc("L1|T+S+|A|G0").get("cross-pair quark-quark") == 6,
-      json.dumps(cc("L1|T+S+|A|G0")))
+      json.dumps(cc("L1|T+S+|A|G0"), default=_mpf_strict_json_default))
 check("P1 L2: 10 gathering letters, 3 q_k-qb_k and 1 e- e+ (intra-pair 4 per pass, 8 in Z)",
       out["gathered_frame"]["L2"]["n_letters"] == 10 and cc("L2|T+S+|A|G0").get("intra-pair", 0) == 8 and cc("L2|T+S+|A|G0").get("cross-pair quark-quark") == 6,
-      json.dumps(cc("L2|T+S+|A|G0")))
+      json.dumps(cc("L2|T+S+|A|G0"), default=_mpf_strict_json_default))
 check("P1 L3: 6 gathering letters, none intra-pair; cross-pair quark-quark = 6 core letters",
       out["gathered_frame"]["L3"]["n_letters"] == 6 and cc("L3|T+S+|A|G0").get("intra-pair", 0) == 0 and cc("L3|T+S+|A|G0").get("cross-pair quark-quark") == 6,
-      json.dumps(cc("L3|T+S+|A|G0")))
+      json.dumps(cc("L3|T+S+|A|G0"), default=_mpf_strict_json_default))
 out["M1_bookkeeping"] = M1; out["M2_residues"] = M2
 # letters joining quarks after disposal: the kept element is Y.R; R's letters joining two quark labels
 q_pairs = {}

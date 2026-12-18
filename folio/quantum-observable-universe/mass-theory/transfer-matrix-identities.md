@@ -4,7 +4,7 @@ $T_{pp} = \begin{pmatrix} h & 1 \\ 1 & 0 \end{pmatrix}$,
 $T_{nn} = \begin{pmatrix} 0 & 1 \\ 1 & -h \end{pmatrix}$ and
 $T_{pn} = \begin{pmatrix} h/2 & 1 \\ 1 & -h/2 \end{pmatrix}$.
 
-## Statement
+**Statement**
 
 **(i)** In $\mathrm{M}_2(\mathbb{Z}[q^{\pm 1}])$,
 $T_{pp} \cdot T_{nn} = T_{nn} \cdot T_{pp} = I$.

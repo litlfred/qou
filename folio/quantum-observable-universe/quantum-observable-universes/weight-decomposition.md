@@ -11,4 +11,4 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 \end{equation}
 ```
 
-The weight-zero component $\alpha_0 = \mathrm{wt}_0(\alpha)$ is invariant under $T$. The component $\alpha_{\neq 0} = \mathrm{wt}_{\neq 0}(\alpha)$ carries non-zero weight. A form is *$T$-invariant* if and only if $\alpha_{\neq 0} = 0$. The weight projections are distinct from the contact projections $\pi_H$ and $\pi_V = \varTheta_A \wedge \iota_\xi$ of the [categorical Reeb derivation](#def:categorical-reeb).
+The weight-zero component $\alpha_0 = \mathrm{wt}_0(\alpha)$ is invariant under $T$. The component $\alpha_{\neq 0} = \mathrm{wt}_{\neq 0}(\alpha)$ carries non-zero weight. A form is *$T$-invariant* if and only if $\alpha_{\neq 0} = 0$.
