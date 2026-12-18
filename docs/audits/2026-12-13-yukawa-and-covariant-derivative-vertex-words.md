@@ -160,13 +160,13 @@ the standard Mathlib ones (`propext`, `Classical.choice`, `Quot.sound`).
   * So J₂ is the ratio of the full twists of two consecutive tower levels. Its commuting with the old strand
     follows from the centrality of the full twist.
 * **Okounkov–Vershik count in Lean.** `centraliser_H2_in_H3`: given that the six reduced words form a basis
-  and h ≠ 0, every element commuting with s₀ is α + β s₀ + γ J₂ + δ s₀J₂. With
+  and h a unit of the scalar ring, every element commuting with s₀ is α + β s₀ + γ J₂ + δ s₀J₂. With
   `centraliser_classical_zero_form`, the classically vanishing ones are (c + d s₀)(J₂ − 1). The "six words
   are a basis" input is a hypothesis; it is standard for H₃ and is not built here.
 * **The chirality split is forced by one crossing.**
   * `lineL_eigen` and `lineR_eigen`: Π_L and Π_R are the q and −q⁻¹ eigenprojectors of the crossing.
-  * `lineIdempotent_classify`: over a field, with 1 and s independent and 2 ≠ 0, the only idempotents
-    a + b s with b ≠ 0 are Π_L/[2] and Π_R/[2].
+  * `lineIdempotent_classify`: over a domain of scalars, with 1 and s independent, 2 ≠ 0 and [2] = q + q⁻¹
+    a unit, the only idempotents a + b s with b ≠ 0 are Π_L/[2] and Π_R/[2].
   * So the grading needs no NCG input. Only the label "left" for the q-eigenspace is a convention, and so is
     the choice of which crossing.
 * **What still keeps the rows Conditional.**
