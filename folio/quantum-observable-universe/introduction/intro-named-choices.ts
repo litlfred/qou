@@ -6,8 +6,22 @@ import { introduction } from "../../schema/builders";
 export default introduction({
   label: "sec:introduction-named-choices",
   title: "Named choices",
+  cites: ["heckenberger-schmudgen1998", "heckenberger-schmudgen1997"],
   defines: ["named-choice-n1", "named-choice-n2", "named-choice-n3", "named-choice-n4", "named-choice-n5", "named-choice-n6", "named-choice-n7", "named-choice-n8", "named-choice-n9", "named-choice-n10", "named-choice-n11", "named-choice-n12", "named-choice-n13", "named-choice-n14", "named-choice-n15", "named-choice-n16", "named-choice-n17", "named-choice-n18", "named-choice-n19", "named-choice-n20", "named-choice-n21", "named-choice-n22", "named-choice-n23", "named-choice-n24", "named-choice-n25", "named-choice-n26", "named-choice-n27", "named-choice-n28", "named-choice-n29", "named-choice-n30", "named-choice-n31", "named-choice-n32", "named-choice-n33", "named-choice-n34", "named-choice-n35", "named-choice-n36", "named-choice-n37", "named-choice-n38", "named-choice-n39", "named-choice-n40", "named-choice-n41", "named-choice-n42", "named-choice-n43", "named-choice-n44", "named-choice-n45", "named-choice-n46", "named-choice-n47", "named-choice-n48", "named-choice-n49", "named-choice-n50", "named-choice-n51", "named-choice-n52", "named-choice-n53", "named-choice-n54", "named-choice-n63", "named-choice-n64", "named-choice-n65", "named-choice-n66", "named-choice-n67", "named-choice-n68"],
   authorNotes: [
+    { kind: "status", date: "2026-12-18", body: "One root choice (owner card tap 21:07Z, decision cmsg_01CLiYvjTLE97k3bqmy2GDQMSmVSMMww6Mgga3JGTNMXCN, option \"PR and reword the three rows\"): N32 states the deck bit q ↦ q⁻¹ once; N5's positive-versus-mirror bit and N66's root sign cite it. Lean MathlibExt/DeckInvolution.lean (ring-first, std axioms): DeckInvolution.IsHecke.mir / IsHecke.deck (T⁻¹ = T − h is Hecke at q⁻¹), mir_mir, jones_param_deck (sl₂ Markov parameter q²/[2] ↦ q⁻²/[2]), sym_deck (S(q⁻¹,z) = −S(q,z⁻¹)), hq_sq (h² = |Q|(|Q|+4), quantum pressure), sym_mul_sym and sym_mul_sym_deck (deck-invariant dispersion). Not covered: colour sl₃ trace; N28's ζ is a centre twist, not the deck. Count unchanged (14). Audit docs/audits/2026-12-18-deck-involution-one-bit.md." },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card tap 2026-12-18 23:22Z (\"Both, in a new PR\"): N28 narrowed to the soldering (curvature of the Heckenberger-Schmudgen Levi-Civita connection on Gamma_1(u)) plus the real form; bimodule metric ratio beta = -q^4 alpha and the Ricci lift derived; no bicovariant strict QLC (Lean T2BimoduleMetricRatio, T2NoBicovariantQLC). N44 narrowed to one number, the tetrahedral/octahedral factor split; open share z_2 and bulk 1/[2]_q ends corrected; K4 unit share is the port-cap override (Lean T2N44CellGluingLayers). Audit docs/audits/2026-12-18-n28-n44-sibling-narrowing.md. Count unchanged at 14.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Owner card tap 2026-12-18 21:11Z (\"Lean PR plus reword N28 and N44\"): N28 narrowed to the soldering plus the Ricci lift; the coframe Gamma_1(u) (dim 4, zeta = 1, sl2 + inner theta) is derived from Heckenberger-Schmudgen 1998 with a classical limit (Lean T2FundamentalCalculusClassicalLimit). N44 unchanged: the simplex-dilate narrowing was withdrawn before merge (the closed layers L_n are truncated tetrahedra, and s_3 never occurs on them); a corrected N44 narrowing goes on a separate card. Count unchanged at 14.",
+    },
     {
       kind: "status",
       date: "2026-12-18",
