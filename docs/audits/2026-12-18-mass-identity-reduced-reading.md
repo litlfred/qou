@@ -11,6 +11,9 @@ Braid-class mass: `(1+q²)ⁿ q^{−n−2w} ∫ρ(β)` → `(1+q²)^{n−c} q^{�
 The unknot's old mass is `[2]`; its energy `−q ∂_q log [2] = −tanh(log q)` is negative for `q > 1`,
 and the same term appears once per component in every particle. It is the vacuum loop, not a mass.
 
+## Ring
+For a knot the result is a Laurent polynomial (Jones: the unnormalised form is `[2]·V_K`). For `c ≥ 2` it is `V_L/[2]^{c−1}`, which needs `1 + q²` to be a unit (Hopf: `(q⁴+1) q⁻⁴ (1+q²)⁻¹`).
+
 ## Effect (checked on main 1d2cf7ba4)
 - Production compute: none. Neither production mass table reads the braid-class ring mass or `U`.
 - Energy reading: `Ũ = U + c·tanh(log q)`; the leading `3·lk` is unchanged.
