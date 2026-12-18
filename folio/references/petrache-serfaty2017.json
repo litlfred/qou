@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "petrache-serfaty2017",
+  "type": "article-journal",
+  "title": "Next Order Asymptotics and Renormalized Energy for Riesz Interactions",
+  "author": [
+    {
+      "family": "Petrache",
+      "given": "Mircea"
+    },
+    {
+      "family": "Serfaty",
+      "given": "Sylvia"
+    }
+  ],
+  "container-title": "Journal of the Institute of Mathematics of Jussieu",
+  "volume": "16",
+  "issue": "3",
+  "page": "501-569",
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "DOI": "10.1017/S1474748015000201",
+  "note": "Next-order (N^{1+s/d}) term of Coulomb and Riesz point energies for minimisers; prop:fcc-site-sum-ball-limit treats fixed lattice points, where the estimate is elementary.",
+  "URL": "https://arxiv.org/abs/1409.7534"
+}

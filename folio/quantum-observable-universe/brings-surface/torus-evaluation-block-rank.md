@@ -1,4 +1,4 @@
-Write $M$ for the character matrix whose rows are the torus knots $T_{r_i, s_i}$ with $r_i \in \{2, 3\}$ available at a given genus and whose columns are the five irreducibles of $H_2(q) \oplus H_3(q)$.
+Write $M$ for the character matrix whose rows are the torus knots $T_{r_i, s_i}$ with $r_i \in \{2, 3\}$ available at a given genus and whose columns are the five irreducibles of $H_2(q) \oplus H_3(q)$. The argument below is step (iii) of the proof of [the cohomological embedding](#prop:cohomological-embedding).
 
 A torus knot $T_{r,s}$ is the closure of a braid word on $r$ strands, so its evaluation is supported in the $H_r(q)$ columns alone: a row with $r_i = 2$ vanishes on the three $H_3(q)$ columns, and a row with $r_i = 3$ vanishes on the two $H_2(q)$ columns. So $M$ is block-diagonal, and rank is additive over the blocks. Each block is bounded by the smaller of its two dimensions, giving
 

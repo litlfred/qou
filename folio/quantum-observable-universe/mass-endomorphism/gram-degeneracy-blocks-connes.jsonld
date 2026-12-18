@@ -47,7 +47,7 @@
     "connes-distance",
     "spectral-triple",
     "radical",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention"
   ],
   "leanRef": "qou:QOU.MassTheory.Backing.GramDegeneracyBlocksConnes.connes_sup_unbounded",

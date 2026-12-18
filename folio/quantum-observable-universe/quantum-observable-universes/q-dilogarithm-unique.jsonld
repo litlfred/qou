@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-q-dilogarithm",
     "papers/quantum-observable-universe/blocks/prop-q-dilogarithm-exists"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-q-dilogarithm-unique-sketch"
+  ],
   "tags": [
     "uniqueness",
     "q-dilogarithm"

@@ -6,4 +6,4 @@ The idea is that of any GNS construction: a positive trace turns the algebra int
 
 **The action.** Since $\mathcal{N}$ is a left ideal, $x - x' \in \mathcal{N}$ implies $a x - a x' \in \mathcal{N}$, so $[x] \mapsto [a x]$ is well defined on $V$. The adjoint identity $\mathrm{tr}_M((a x)^* y) = \mathrm{tr}_M(x^* (a^* y))$ is $(ax)^* = x^* a^*$. Finally the action of $a$ is zero exactly when $[ab] = 0$ for all $b$; taking $b = 1$ gives $a \in \mathcal{N}$, and conversely $a \in \mathcal{N}$ gives $ab \in \mathcal{N}$ for every $b$, since $\mathcal{N}$ is a right ideal. So the action is faithful on the trace-quotient.
 
-The formal check is `QOU.Observations.AlgebraicGnsEmbedding.algebraic_gns_construction`, which proves all of this for every positive, tracial, hermitian real-linear functional on a real unital $*$-algebra. $\square$
+All of this holds for every positive, tracial, hermitian real-linear functional on a real unital $*$-algebra. $\square$

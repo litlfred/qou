@@ -1,4 +1,4 @@
-**Proof.** Each item is one short computation; what ties them together is that they are exactly the inputs that [the passage to a quantum observable universe](#thm:qu-to-qou) asks of a surface and a quantum group, and the hypothesis $30 \in R^\times$ is what makes the arithmetic work over a general ring.
+Each item is one short computation; what ties them together is that they are exactly the inputs that [the passage to a quantum observable universe](#thm:qu-to-qou) asks of a surface and a quantum group, and the hypothesis $30 \in R^\times$ is what makes the arithmetic work over a general ring.
 
 *Item 1.* $30 = 2\cdot3\cdot5$, so a unit $30$ makes each of $2$, $3$, $5$ a unit (each divides a unit), hence also $6 = 2\cdot 3$ and $120 = 2^3\cdot3\cdot5$, the order of the automorphism group $S_5$ of $\Sigma_4$.
 

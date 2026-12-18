@@ -12,7 +12,7 @@ Connects the new `QOU.Mathlib.*` upstream-shaped scaffolding
 (`SpectralSequence`, `HeckeAlgebra`, `WenzlBridgeConcrete`,
 `RSKBridge`, `ArchimedeanRealization`, `NonAbelianStokes`,
 `PermutationEnumeration`) to the QOU substrate axioms in
-`atom-knot-mass-derivation.lean`:
+`atom-word-mass-derivation.lean`:
 
   S-Yekutieli-finite-slice  ← NonAbelianStokes.YekutieliFiniteSliceMultTrace
   S-GB-spectral-collapse    ← SpectralSequence.GBFiltrationCollapsesAtE2

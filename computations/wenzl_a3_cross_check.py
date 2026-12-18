@@ -36,12 +36,16 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+from _precision import set_compute_dps  # noqa: E402
 from canonical_tr_m_via_branching import evaluate_word_matrix_np  # noqa: E402
 from canonical_braid_crossings import atom_canonical_crossings  # noqa: E402
 from lr_coefficients import partitions_of, lr_coef  # noqa: E402
 from wedderburn_jones_markov import y_lambda_at  # noqa: E402
-from hecke_core import h as H_VAL  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+set_compute_dps(85)
+Q0 = q_at(85)
+H_VAL = float(Q0 - 1 / Q0)
 
 CANONICAL_TRM = {"tritium": 0.1040521067420517, "3He": 0.2065408170207396}
 

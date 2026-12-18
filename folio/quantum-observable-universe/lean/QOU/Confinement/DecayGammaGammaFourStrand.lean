@@ -195,8 +195,9 @@ theorem roundTrip_V3 :
   rw [hc, flip_V3 hq hn, flip_V3_back hq hn, smul_mul_smul_comm, Matrix.trace_smul,
     F.eS_eq hq hn, F.fS_eq hq hn]
   simp [Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three, hh]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^4*(QStep.stepTwo q q⁻¹)^6*(q ^ 2 + 1)⁻¹^2*(q^4
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-! ### The weak vertex on the left line -/
 
@@ -250,12 +251,14 @@ variable {K : Type*} [Field K]
 /-- The `T³ = −½` sector is `q⁻²` times the `T³ = +½` sector, for every element. -/
 theorem sector_ratio (q t D : K) (hq : q ≠ 0) :
     q⁻¹ * t / D = (q ^ 2)⁻¹ * (q * t / D) := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-t*q⁻¹*D⁻¹) * (mul_inv_cancel₀ hq)
 
 /-- Normalised by their own quantum dimensions (`3q`, `3q⁻¹`) the sectors agree. -/
 theorem sector_dimnorm_eq (q t : K) (hq : q ≠ 0) (h3 : (3 : K) ≠ 0) :
     q * t / (3 * q) = q⁻¹ * t / (3 * q⁻¹) := by
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- The full `K`-weighted trace is unchanged by `u ↔ d`. -/
 theorem full_flip_eq (q t D : K) :

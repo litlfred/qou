@@ -26,7 +26,7 @@
     "buchberger",
     "s-polynomial"
   ],
-  "leanRef": "leitner2005:Leitner2005.DistPresentation.compositionDiamond_of_unit_lc",
+  "leanRef": "leitner2005:GroebnerShirshov.buchberger_criterion_unital",
   "text": "buchberger.md",
   "provenance": "authored"
 }

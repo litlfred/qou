@@ -1,7 +1,7 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:lepton-mass-tower-canonical",
+export default identification({
+  label: "ident:lepton-mass-tower-canonical",
   lean: {
     ref: "qou:QOU.BraidKnot.LeptonMassTowerCanonical.lepton_mass_ratio",
     validation: "not_checked",

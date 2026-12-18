@@ -1,0 +1,45 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-restriction-braided",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/vacuum-restriction-braided"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "8b9fa9868258",
+          "ts": "92d561b5c25b",
+          "lean": "a19e617f6b11",
+          "lean_statement": "394921e60239"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:blind-reviewer",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-13T22:58:14.047Z",
+        "reviewed_sha": "2a5e998e02e1a45fc611b3e2be8595b060a3385b",
+        "evidence": "Lean MathlibExt.MugerCentre.vacuum_restriction (MugerCentre.lean:216-224) matches the .md item by item. vacIn=(rho_X)^-1 >> X◁eta = iota, vacOut = X◁eps >> rho_X = pi, vacuumRestrict F = vacIn>>F>>vacOut = pi∘F∘iota. Split vacuum eta>>eps=𝟙 = eps∘eta=id. Item 2: Lean r((f▷Y)>>F>>(g▷Y)) = f>>rF>>g is .md r((g⊗Y)∘F∘(f⊗Y)) = g∘r(F)∘f (left/right placement correct). Item 3: StabilisesVacuum (vacIn>>F = g>>vacIn) is F∘iota = iota∘h; conclusion r(F>>G)=rF>>rG is r(G∘F)=r(G)∘r(F). Item 4: doubleBraiding = (β_X Y).hom>>(β_Y X).hom = β_{Y,X}∘β_{X,Y}. Non-vacuous: genuine equations, no sorry/axiom/native_decide in file; item 2 needs no hv in Lean and none in prose. Narrative proof explains via retract pi∘iota=id, interchange slides, stabiliser, braiding-with-unit = unitor; no wrong step (minor: in (4) the appeal to (3) is redundant since r(D)=pi∘D∘iota=pi∘iota directly, but not incorrect). Not compiled in this review."
+      },
+      {
+        "field_hash": {
+          "md": "bd00f1319239",
+          "ts": "92d561b5c25b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs1-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:41:48.766777Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Change since last verdict: notation only (f ⊗ Y -> f ⊗ id_Y, X ⊗ eta -> id_X ⊗ eta), 335b8a7db81. lean/MathlibExt/MugerCentre.lean compiles (EXIT 0); vacuum_restriction :216 axioms propext/Classical.choice/Quot.sound. Definitions vacIn :139 = rho^-1 ≫ X◁eta (iota), vacOut :143 = X◁eps ≫ rho (pi), vacuumRestrict :147 = iota ≫ F ≫ pi, StabilisesVacuum :178 = ∃h, iota ≫ F = h ≫ iota, doubleBraiding :49 = beta_XY ≫ beta_YX match the statement after translating diagrammatic ≫ to ∘: (1) r(f▷Y)=f, (2) r((f▷Y)≫F≫(g▷Y)) = f≫r(F)≫g i.e. r((g⊗id)∘F∘(f⊗id)) = g∘r(F)∘f, (3) r(F≫G)=r(F)≫r(G) for vacuum-stabilising F i.e. r(G∘F)=r(G)∘r(F), (4) r(double braiding)=id, under eta≫eps=id only; braided monoidal, no linearity, no transparency. Proof .md explains via pi∘iota=id, interchange/unitor naturality and braiding naturality with the unit."
+      }
+    ]
+  }
+}

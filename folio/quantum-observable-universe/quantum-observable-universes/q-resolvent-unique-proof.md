@@ -1,4 +1,4 @@
-**Proof.** A right inverse of an element that already has a two-sided inverse is forced to be that inverse: compose it on the left with the two-sided inverse and associativity does the rest. Only composition and the identity are used, so the argument runs in any monoid, here $\mathrm{End}_{\mathbf{C}}(A)$ under composition.
+A right inverse of an element that already has a two-sided inverse is forced to be that inverse: compose it on the left with the two-sided inverse and associativity does the rest. Only composition and the identity are used, so the argument runs in any monoid, here $\mathrm{End}_{\mathbf{C}}(A)$ under composition.
 
 *Existence.* By hypothesis $s + \widehat{\Delta_q}$ has a two-sided inverse, which is $R_q(s)$ by the definition of the [$q$-resolvent](#def:q-resolvent). In particular $(s + \widehat{\Delta_q}) \circ R_q(s) = \mathrm{id}$, so $R_q(s)$ satisfies the condition.
 

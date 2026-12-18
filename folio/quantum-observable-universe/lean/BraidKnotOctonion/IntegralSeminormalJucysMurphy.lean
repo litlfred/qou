@@ -238,7 +238,6 @@ theorem seminormalVector_data_step_integral {k : Type} [CommRing k] [NoZeroSMulD
         ∀ s : Fin (Specht.nOf μ),
           (Specht.Mtab.rep μ).asAlgebraHom (jucysMurphy (k := k) (Specht.nOf μ) s) v
             = (cellContent ((tableauCellEquiv μ T' s : ℕ × ℕ))) • v := by
-  classical
   obtain ⟨a, b, hab, hca', hcb', hother, _hne, hsq⟩ := hstep
   obtain ⟨v, hmem, hnz, heig⟩ := h
   set S : Module.End k (Specht.Mtab (k := k) μ) :=
@@ -328,13 +327,12 @@ eliminates the unnecessary `[Field k]` binder from `linearIndependent_of_joint_e
 theorem linearIndependent_of_joint_eigenvectors_domain
     {k : Type} [CommRing k] [IsDomain k]
     {V : Type*} [AddCommGroup V] [Module k V] [NoZeroSMulDivisors k V]
-    {ι S : Type*}
+    {ι S : Type*} [DecidableEq ι]
     (A : S → V →ₗ[k] V) (v : ι → V) (c : ι → S → k)
     (hnz : ∀ i, v i ≠ 0)
     (heig : ∀ i s, A s (v i) = c i s • v i)
     (hinj : Function.Injective c) :
     LinearIndependent k v := by
-  classical
   rw [linearIndependent_iff']
   intro t
   induction t using Finset.strongInduction with
@@ -415,6 +413,8 @@ theorem exists_indep_integral_seminormal_family
     · exact Or.inr hx
   choose v hmem hnz hisEig using
     fun T : QOU.BraidKnot.StandardYoungTableau μ => seminormalVector_data_exists_integral (k := k) μ T
+  haveI : DecidableEq (QOU.BraidKnot.StandardYoungTableau μ) :=
+    QOU.BraidKnot.StandardYoungTableau.encode_injective.decidableEq
   refine ⟨fun T => { T := T, v := v T, mem := hmem T, nz := hnz T,
                      cellOf := tableauCellEquiv μ T, isEig := hisEig T }, ?_⟩
   refine linearIndependent_of_joint_eigenvectors_domain

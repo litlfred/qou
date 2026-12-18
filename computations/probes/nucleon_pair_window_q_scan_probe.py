@@ -17,6 +17,13 @@ probe's dps. Model units. Mathematics only: no measured value is read.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -87,7 +94,7 @@ def main() -> int:
     mp.mp.dps = 50
     rows = [scan_row(qs) for qs in QS]
     for r in rows:
-        print(json.dumps(r), flush=True)
+        print(json.dumps(r, default=_mpf_strict_json_default), flush=True)
 
     def v3_ok(q):
         setq(mp.nstr(q, 40))
@@ -105,7 +112,7 @@ def main() -> int:
            "q_N_exact_from_h2_eq_sqrt3_minus_1": mp.nstr(qn_exact, 20),
            "q_D_bisect_m_le_%d" % MMAX: [mp.nstr(qd[0], 20), mp.nstr(qd[1], 20)],
            "golden_ratio_edge_h_eq_1": mp.nstr((1 + mp.sqrt(5)) / 2, 20)}
-    print(json.dumps(out), flush=True)
+    print(json.dumps(out, default=_mpf_strict_json_default), flush=True)
     return 0
 
 

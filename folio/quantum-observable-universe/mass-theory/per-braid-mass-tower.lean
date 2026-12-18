@@ -22,7 +22,7 @@ quantum dilogarithm Φ_q, and the algebraic-JSJ stratification —
 all currently formalised at the prop-class level in upstream
 modules.
 
-Ref: [jones1985] https://doi.org/10.2307/1971403
+Ref: [jones1987] https://doi.org/10.2307/1971403
 Ref: [wenzl1988] https://doi.org/10.1007/BF01393378
 Ref: [kassel1995] https://doi.org/10.1007/978-1-4612-0783-2
 -/
@@ -55,7 +55,7 @@ structure JSJStratification (W : Braid) where
     The class is left abstract (`trM`, `phiQ`, `mark_z` are supplied
     by an instance); its purpose is to record the *per-braid*
     discipline that supersedes the per-generator
-    `conj:mass-endomorphism-tower`. -/
+    `ident:mass-endomorphism-tower`. -/
 class PerBraidMassTower (W : Braid) where
   /-- Markov trace of a sub-braid as a real value. -/
   trM : Braid → ℝ

@@ -186,12 +186,12 @@
   {
    "slug": "atom",
    "term": "atom",
-   "definedBy": "def:atom-knot"
+   "definedBy": "def:atom-word"
   },
   {
    "slug": "isotope",
    "term": "isotope",
-   "definedBy": "def:isotope-knot"
+   "definedBy": "def:isotope-word"
   },
   {
    "slug": "graviton",
@@ -719,6 +719,16 @@
    "aliases": [
     "Iwahori-Hecke algebra",
     "Iwahori–Hecke algebra"
+   ]
+  },
+  {
+   "term": "Markov trace",
+   "slug": "markov-trace",
+   "mathlib": null,
+   "aliases": [
+    "Markov traces",
+    "Jones–Ocneanu trace",
+    "Ocneanu–Jones trace"
    ]
   },
   {

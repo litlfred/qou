@@ -1,6 +1,13 @@
 """Pre-registered: PREREGISTRATION-placement.md (commit ab4a8c43cc2).
 Reflection Π = X^{⊗4}∘P_rev on the 4-strand hydrogen capture: checks P1–P4. Exact sympy over Q(q);
 mpmath 60 dps only for display. No float64."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, random, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 mp.mp.dps = 60
@@ -82,5 +89,5 @@ out["at_q0"] = {k: ev(v) for k, v in out["S_B2_minus_identity"].items()}
 out["at_q0"].update({f"{n}:{k}": ev(v) for n, d in out["words"].items() if n.startswith("cap") for k, v in d.items() if k.startswith("S_")})
 out["checks"] = ok
 open(__file__.replace('.py', '.out.json'), 'w').write(json.dumps(out, indent=1, default=str) + "\n")
-print(json.dumps(ok)); print(json.dumps(out["S_B2_minus_identity"], indent=1)); print(json.dumps(out["at_q0"], indent=1))
-print(json.dumps(out["capR_vs_flip_capL"])); print(out["P4"])
+print(json.dumps(ok, default=_mpf_strict_json_default)); print(json.dumps(out["S_B2_minus_identity"], indent=1, default=_mpf_strict_json_default)); print(json.dumps(out["at_q0"], indent=1, default=_mpf_strict_json_default))
+print(json.dumps(out["capR_vs_flip_capL"], default=_mpf_strict_json_default)); print(out["P4"])

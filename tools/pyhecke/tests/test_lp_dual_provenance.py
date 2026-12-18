@@ -58,6 +58,33 @@ def test_provenance_omits_absent_fields_rather_than_emitting_null():
     assert provenance(bare) == {}
 
 
+def test_provenance_sdp_result_gets_lp_named_companions():
+    """SDP strings are aliased under the LP names the producers use."""
+    from pyhecke.lp_dual_solver import SdpDualResult
+    r = SdpDualResult(
+        X_star=[1.0, 0.0], Z_star=[2.0, 0.0, 3.0],
+        primal_obj=2.0, dual_obj=2.0, duality_gap=0.0,
+        eigenvalues=[0.0, 1.0], feasible=True,
+        X_star_str=["1", "0"], Z_star_str=["2", "0", "3"],
+    )
+    row = provenance(r)
+    assert row["x_star_str"] == ["1", "0"]
+    assert row["y0_star_str"] == "2"
+    assert row["y_star_str"] == ["0", "3"]
+    assert row["X_star_str"] == ["1", "0"]
+
+
+def test_provenance_sdp_aliases_absent_without_strings():
+    """An f64 SDP solve carries no strings, so no alias is invented."""
+    from pyhecke.lp_dual_solver import SdpDualResult
+    r = SdpDualResult(
+        X_star=[1.0], Z_star=[2.0, 0.0], primal_obj=2.0, dual_obj=2.0,
+        duality_gap=0.0, eigenvalues=[1.0], feasible=True,
+    )
+    row = provenance(r)
+    assert "x_star_str" not in row and "y_star_str" not in row
+
+
 def test_provenance_accepts_dataclass_and_its_to_dict_identically():
     """Producers hold both forms; a helper that silently returned {} for the
     dict form would be exactly the absent check this exists to prevent."""

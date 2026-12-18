@@ -10,5 +10,5 @@ export default proposition({
     validation: "not_checked",
   },
   uses: ["prop:content-keyed-interface-refuted"],
-  tags: ["interface-scalar", "markov-trace", "convention-d", "deuteron"],
+  tags: ["interface-scalar", "markov-trace", "two-row-markov-trace", "deuteron"],
 });

@@ -7,7 +7,7 @@ export default proposition({
   ],
   label: "prop:frobenius-relation",
   lean: { ref: "qou:QOU.frobenius_relation",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "Frobenius relation",
   uses: ["def:frobenius-pairing"],
@@ -16,7 +16,7 @@ export default proposition({
   examples: ["ex:frobenius-su2", "ex:frobenius-relation-su2"],
   tags: ["category-theory", "frobenius"],
   rendered: [
-    { mime: "image/svg+xml", url: "rendered/frobenius-relation-0.svg", blockIndex: 0, hash: "d6fa534adf36" },
+    { mime: "image/svg+xml", url: "rendered/frobenius-relation-0.svg", blockIndex: 0, hash: "d842661147f3" },
   ],
 
 });

@@ -10,6 +10,8 @@
 > applied mechanically to the 45 documents in this arc that reference the ladder;
 > it asserts dependence on the ladder, not that any particular conclusion changes
 > under D.
+>
+> **Re-checked under convention D (2026-12-15, `qou-3qla`): stays C-conditional.** The conclusion uses C-frame ladder values or the C-frame product ansatz. The D-frame rungs are in another variable (`x = ℏ_q`), so they are not comparable index by index. Per-document verdict: [`2026-12-15-resurgence-arc-convention-d-recheck.md`](2026-12-15-resurgence-arc-convention-d-recheck.md).
 
 
 **Axis:** Q_β c₃ (bar-odd `S`) — the single open link `u(q₀)` (`qou-82w7`). **Distinct-angle

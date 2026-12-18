@@ -5,7 +5,7 @@ Runs AFTER the platform's `build-folio-site.ts` (folio-assistant-core) and
 before `rail-standalone-pages.ts`, on the built tree. It adds, per block:
 
   * a [QA] badge that opens the block's QA report: every criterion in the
-    block's committed `<block>.qa.json` sidecar (Milnor exposition, voice,
+    block's QA record (attestation store + derived report, scripts/lib/block_qa_store.py) (Milnor exposition, voice,
     devil's-advocate, proof, canonical, …), latest verdict, reviewer, date,
     notes, and whether the verdict is STALE (its recorded field hash no longer
     matches the current source);
@@ -37,6 +37,9 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "lib"))
+import block_qa_store  # noqa: E402
 
 REPO = Path(__file__).resolve().parents[2]
 ASSETS = Path(__file__).resolve().parent / "assets"
@@ -145,12 +148,11 @@ def has_sorry(path: str) -> bool:
 
 # ── QA sidecar → report ───────────────────────────────────────────────────
 def qa_report(md: Path) -> dict | None:
-    side = md.with_suffix(".qa.json")
-    if not side.exists():
-        return None
-    try:
-        d = json.loads(side.read_text())
-    except (OSError, json.JSONDecodeError):
+    # The block's record from the attestation store plus the derived report
+    # (story C4: the in-tree `<block>.qa.json` sidecar is leaving main).
+    br = block_qa_store.block_root_of(md, REPO)
+    d = block_qa_store.read_block(br, REPO)
+    if d is None:
         return None
     cur = {k: sha12(REPO / v) for k, v in (d.get("paths") or {}).items()}
     rows = []
@@ -193,7 +195,7 @@ def qa_report(md: Path) -> dict | None:
             counts["stale"] += 1
     milnor = [r for r in rows if r["group"] == "Milnor exposition"]
     return {
-        "label": d.get("label"), "kind": d.get("kind"), "sidecar": str(side.relative_to(REPO)),
+        "label": d.get("label"), "kind": d.get("kind"), "sidecar": str(block_qa_store.store_path(br, REPO).relative_to(REPO)),
         "counts": counts, "criteria": rows,
         "milnor": {r["id"]: r["result"] for r in milnor},
     }
