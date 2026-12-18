@@ -2917,6 +2917,8 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
 import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.EpsConjDivEpsLead
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.TendstoCutCentre
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
