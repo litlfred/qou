@@ -192,7 +192,7 @@ from a block).
 ## Files
 
 - `folio/quantum-observable-universe/lean/QOU/StandardModel/WeakAxialCabibboCayleyStructure.lean` (new; imported from `QOU.lean`)
-- `computations/probes/vud_ga_cabibbo_cayley/PREREGISTRATION.md`, `probe.py`, `result.json`, `groebner_elim.py`, `groebner_elim.out`
+- `computations/probes/vud_ga_cabibbo_cayley/PREREGISTRATION.md`, `probe.py`, `result.json`, `groebner_elim.py` (its output, the three generators, is quoted in F3)
 - this dossier
 
 ## Decisions only Carl can make
