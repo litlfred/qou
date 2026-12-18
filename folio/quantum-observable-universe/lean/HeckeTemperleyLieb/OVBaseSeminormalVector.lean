@@ -53,7 +53,6 @@ theorem rep_colStab_polytabloid (t : Specht.Tableau μ)
     {σ : Equiv.Perm (Fin (Specht.nOf μ))} (hσ : σ ∈ Specht.colStab t) :
     Specht.Mtab.rep (k := k) μ σ (Specht.polytabloid (k := k) t)
       = (Equiv.Perm.sign σ : ℤ) • Specht.polytabloid (k := k) t := by
-  classical
   rw [Specht.polytabloid, map_sum, Finset.smul_sum]
   refine Fintype.sum_equiv (Equiv.mulLeft (⟨σ, hσ⟩ : Specht.colStab t)) _ _ (fun π => ?_)
   rw [map_zsmul, Specht.Mtab.rep_of]
@@ -94,7 +93,6 @@ theorem colStab_subset_sum_rep_polytabloid (t : Specht.Tableau μ)
     ∑ σ ∈ H, (Equiv.Perm.sign σ : ℤ) •
         Specht.Mtab.rep (k := k) μ σ (Specht.polytabloid (k := k) t)
       = H.card • Specht.polytabloid (k := k) t := by
-  classical
   rw [← Finset.sum_const]
   refine Finset.sum_congr rfl (fun σ hσ => ?_)
   rw [rep_colStab_polytabloid t (hH σ hσ), smul_smul, ← Units.val_mul,
@@ -112,7 +110,6 @@ theorem starSum_rep_polytabloid (t : Specht.Tableau μ)
         Specht.Mtab.rep (k := k) μ (Equiv.swap x s) (Specht.polytabloid (k := k) t)
       = Specht.polytabloid (k := k) t
         - ∑ j ∈ C, Specht.polytabloid (k := k) ((Equiv.swap j s) • t) := by
-  classical
   rw [Finset.sum_insert hs]
   have hid : (Equiv.Perm.sign (Equiv.swap s s) : ℤ) •
       Specht.Mtab.rep (k := k) μ (Equiv.swap s s) (Specht.polytabloid (k := k) t)
@@ -165,7 +162,6 @@ theorem colGarnir_fullgroup_sum (t : Specht.Tableau μ)
       = (permFixingOutside (μ := μ) C).card •
           (Specht.polytabloid (k := k) t
             - ∑ j ∈ C, Specht.polytabloid (k := k) ((Equiv.swap j s) • t)) := by
-  classical
   set SC := permFixingOutside (μ := μ) C with hSC
   set SCs := permFixingOutside (μ := μ) (insert s C) with hSCs
   -- membership helper: any σ ∈ SCs maps s into `insert s C`
@@ -302,7 +298,6 @@ theorem sameColumn_sum_polytabloid (s : Fin (Specht.nOf μ)) (t : Specht.Tableau
       = (Finset.univ.filter (fun j : Fin (Specht.nOf μ) =>
           j.val < s.val ∧ Equiv.swap j s ∈ Specht.colStab t)).card
             • (- Specht.polytabloid (k := k) t) := by
-  classical
   rw [← Finset.sum_const]
   refine Finset.sum_congr rfl (fun j hj => ?_)
   rw [Finset.mem_filter] at hj
@@ -322,7 +317,6 @@ theorem jm_polytabloid_split (s : Fin (Specht.nOf μ)) (t : Specht.Tableau μ) :
         + ∑ j ∈ Finset.univ.filter (fun j : Fin (Specht.nOf μ) =>
             j.val < s.val ∧ Equiv.swap j s ∉ Specht.colStab t),
               Specht.polytabloid (k := k) ((Equiv.swap j s) • t) := by
-  classical
   rw [jm_smul_polytabloid,
     ← Finset.sum_filter_add_sum_filter_not
         (Finset.univ.filter (fun j : Fin (Specht.nOf μ) => j.val < s.val))
@@ -400,7 +394,6 @@ theorem exists_sameRow_earlier_col (t : Specht.Tableau μ) {c c' : ℕ} (hcc : c
     {s : Fin (Specht.nOf μ)} (hs : Specht.colPattern t s = c') :
     ∃ x : Fin (Specht.nOf μ),
       Specht.colPattern t x = c ∧ Specht.rowPattern t x = Specht.rowPattern t s := by
-  classical
   -- `colPattern`/`rowPattern` are the projections, but only *definitionally*; name the
   -- projection form explicitly so `rw` has something to match.
   have hs' : ((t s : ℕ × ℕ)).2 = c' := hs

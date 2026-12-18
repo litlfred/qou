@@ -6,7 +6,11 @@ data:*
 1. *an antisymmetrisation $\pi_3 \colon W \otimes W \otimes W \twoheadrightarrow \Lambda^3 W$,
    an epimorphism;*
 2. *a flavour volume constraint, an isomorphism $\varepsilon_3 \colon \Lambda^3 W \cong \mathbf{1}$;*
-3. *non-self-duality: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$.*
+3. *non-self-duality: $\mathrm{Hom}(\mathbf{1}, W \otimes W) = 0$;*
+4. *(colour vacuum ring, the colour case of condition 3(b)) with $w = \tau(\varepsilon_3^{-1}) \in \tau(W)^{\otimes 3}$ the
+   transcribed volume form, the :defterm[colour vacuum ring]{#colour-vacuum-ring}
+   $R\langle \tau(W)\rangle/(\partial_1 w, \dots, \partial_n w)$, the derivation-quotient algebra of $w$
+   \cite{dubois-violette2007-multilinear}, is Noetherian and Koszul.*
 
 *Condition (iii) of the definition of a quantum observable universe, $\Lambda^2 V \cong \mathbf{1}$,
 is kept unchanged for the fundamental $V$.*
@@ -21,7 +25,7 @@ is kept unchanged for the fundamental $V$.*
 
 **Why each clause is there.** At the level of a fibre of dimension $n$, the volume constraint
 $\Lambda^3 W \cong \mathbf{1}$ is consistent only with $n = 3$ under the classical count, as $\Lambda^2 V \cong \mathbf{1}$ is
-with $\dim V = 2$ (for $V$ the rank is carried by :refterm[N46]{#named-choice-n46}, for $W$ by the datum :refterm[N34]{#named-choice-n34}); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
+with $\dim V = 2$ (for $V$ the rank is carried by the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former :refterm[N46]{#named-choice-n46}), for $W$ by clause 4, as explained below); the two constraints cannot hold on one fibre, so $V$ and $W$ are different
 objects. The constraint alone is not enough: inside the fibre's own category the spin-$1$
 object $\mathrm{Sym}^2 V$ is, at $q = 1$, three-dimensional with $\Lambda^3 \cong \mathbf{1}$, but it is
 self-dual and yields $\mathrm{SO}(3)$, not $\mathrm{SU}(3)$. Clause 3 excludes it, and since
@@ -91,3 +95,5 @@ $$
 (c^2 t)^3 = 1 ,
 $$
 so the twist fixes the braiding scalar only up to a cube root of unity. That ambiguity is the $\mathbb{Z}/3$ phase above, and no field of the structure chooses the root. The Drinfeld–Jimbo normalisation is the choice $c^2 t = 1$.
+
+**Rank three from the colour vacuum ring.** Clause 4 fixes $\mathrm{rank}_R\,\tau(W) = 3$ without the classical exterior count. Write $n$ for the rank and $a_k$ for the rank of the degree-$k$ part of the colour vacuum ring, which has $n$ generators and $n$ quadratic relations. Degree $k + 2$ is $\tau(W) \otimes A_{k+1}$ modulo the image of the relations tensored with $A_k$, so $a_{k+2} \ge n\,a_{k+1} - n\,a_k$, the count of Golod and Shafarevich. For $n \ge 4$ this forces $a_{k+1} \ge 2 a_k$, hence $a_k \ge 2^k$. A connected graded Noetherian algebra has subexponential growth \cite{stephenson-zhang1997}, so $n \le 3$. Koszulity gives the minimal resolution $0 \to A \otimes w \to A \otimes R \to A \otimes \tau(W) \to A \to R \to 0$ of the trivial module \cite{dubois-violette2007-multilinear} \cite{artin-tate-vandenbergh1991}, whose Euler characteristic in each degree is the Hilbert series $1/((1-t)(1 - (n-1)t + t^2))$. At $n = 1$ the ring vanishes in degree two, and at $n = 2$ its ranks run $1, 2, 2, 1, 0, 0, 1$, so a zero degree is followed by a non-zero one, which is impossible for an algebra generated in degree one; Dubois-Violette makes this observation \cite{dubois-violette2007-multilinear}. So $n = 3$, and the ranks $a_k = \binom{k+2}{2}$ are those of a polynomial ring in three variables. Conversely, the antisymmetric form $\varepsilon$ on $R^3$ is nondegenerate, cyclic and 3-regular over every commutative ring, and its derivation-quotient algebra is the polynomial ring, which is Noetherian and Koszul, so clause 4 is satisfiable at rank three. The same holds for the $q$-antisymmetric form $w_q = \sum_\sigma (-q)^{\ell(\sigma)} x_{\sigma(1)} x_{\sigma(2)} x_{\sigma(3)}$ whenever $q$ is a unit: it is nondegenerate, twisted cyclic with twist $\mathrm{diag}(q^2, 1, q^{-2})$, and 3-regular, and its derivation-quotient algebra is quantum three-space $x_j x_k = q\,x_k x_j$ ($j < k$), an iterated Ore extension with a PBW basis, hence Noetherian and Koszul. Lean: `QOU.BraidsAndKnots.ColourVacuumRingGrowth` (`two_pow_le_of_presentation`, `cubicHilbert_of_koszul`, `eq_three_of_koszul`, `eps3_threeRegular`, `epsq_threeRegular`).

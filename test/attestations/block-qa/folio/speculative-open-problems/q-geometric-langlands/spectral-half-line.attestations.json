@@ -215,6 +215,38 @@
         "reviewed_at": "2026-12-18T14:40:45.282355Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "Structural: no narrative proof (no prf:spectral-half-line, no Proof. paragraph). Lean OK: spectral-half-line.lean compiles (lean-direct exit 0), spectral_half_line and reeb_spectrum_sum_re axioms [propext, Classical.choice, Quot.sound]. lean.ref spectral_half_line takes the coordinate relation α_i = q^ρ_i and |α_i| = q^(1/2) as hypotheses and concludes Re ρ_i = 1/2; the Reeb identification is HasReebSpectralCoords (no instance, bean qou-qspc) via reeb_spectrum_on_critical_line; Σ Re ρ_i = 4 is reeb_spectrum_sum_re (functional equation only). Needs fix: add prf:spectral-half-line (|q^ρ| = q^Re ρ for real q>0; injectivity of t ↦ q^t for q>1; reflection ρ ↦ 1-ρ summed over the Weil pairing for Σ Re = 4) and state the Reeb identification as the hypothesis it is."
+      },
+      {
+        "field_hash": {
+          "md": "366608745415",
+          "ts": "0ac4c62ad2f5",
+          "lean": "8c4d52bf0659"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:13.176033Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Lean OK (spectral-half-line.lean lean-direct exit 0 with rebuilt WeilZeta/LocalQZetaFunction deps; spectral_half_line_package and reeb_spectrum_sum_re_witness axioms propext/Classical.choice/Quot.sound). Hidden hypothesis now stated: Weil inputs (IsWeilZeta) and Reeb identification alpha_i = q^{rho_i} (HasReebSpectralCoords, no instance) are in the statement; items Re=1/2 and sum=4 are exactly the two conjuncts (spectral-half-line.lean:628); non-vacuity witness reeb_spectrum_sum_re_witness compiles. FLAG: bean qou-qspc, cited as tracking the open identification, has status completed on cat/cat-harness/beans although its text says the identification stays open; reopen it or file an open successor bean."
+      },
+      {
+        "field_hash": {
+          "md": "f4e3d610635e",
+          "ts": "0ad115dba5d8",
+          "lean": "40a0346a7313"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.331120Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "spectral-half-line.md:1-12 Reeb identification is an explicit hypothesis, cites qou-rsid; bean qou-rsid exists on cat/cat-harness/beans (commit 9aa383d), status todo, linked from qou-qspc (completed). spectral_half_line_package compiles, axioms propext/Classical.choice/Quot.sound; HasReebSpectralCoords has no instance (ReebSpectrum.lean:64-72)."
       }
     ],
     "proof-rater-strategy-clarity": [

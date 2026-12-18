@@ -43,107 +43,102 @@ open Matrix
 open QOU.BraidsAndKnots.NucleonWeightSpaceTraces
 open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+local notation "ri" => Ring.inverse
 
 /-! ## 0. The commutant generators `M` and `N` -/
 
 /-- The non-scalar generator of the commutant of `{A₁, A₂}` on `(2,1)`. -/
-def M (q : R) : Matrix (Fin 3) (Fin 3) R :=
-  !![-q + q⁻¹ ^ 3, q⁻¹ ^ 2, q⁻¹; q⁻¹ ^ 2, -q + q⁻¹, 1; q⁻¹, 1, 0]
+noncomputable def M (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![-q + (ri q) ^ 3, (ri q) ^ 2, (ri q); (ri q) ^ 2, -q + (ri q), 1; (ri q), 1, 0]
 
 /-- `N_{ij} = q^{i+j-3}`: the rank-one operator on the trivial `(3)` summand. -/
-def N (q : R) : Matrix (Fin 3) (Fin 3) R :=
-  !![q⁻¹ ^ 3, q⁻¹ ^ 2, q⁻¹; q⁻¹ ^ 2, q⁻¹, 1; q⁻¹, 1, q]
+noncomputable def N (q : R) : Matrix (Fin 3) (Fin 3) R :=
+  !![(ri q) ^ 3, (ri q) ^ 2, (ri q); (ri q) ^ 2, (ri q), 1; (ri q), 1, q]
 
 theorem M_eq_N_sub (q : R) : M q = N q - q • (1 : Matrix (Fin 3) (Fin 3) R) := by
   ext i j; fin_cases i <;> fin_cases j <;> simp [M, N, Matrix.one_apply] <;> ring
 
-theorem N_mul_A₁ (q : R) (hq : q ≠ 0) : N q * A₁ q = q • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem N_mul_A₁ (q : R) (hq : IsUnit q) : N q * A₁ q = q • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try simp only [← inv_pow]
   · ring
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · ring
   · ring
   · linear_combination (-1) * e
   · ring
   · linear_combination (-1) * e
 
-theorem N_mul_A₂ (q : R) (hq : q ≠ 0) : N q * A₂ q = q • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem N_mul_A₂ (q : R) (hq : IsUnit q) : N q * A₂ q = q • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try simp only [← inv_pow]
-  · linear_combination (-q⁻¹^2) * e
+  · linear_combination (-(ri q)^2) * e
   · ring
   · ring
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · ring
   · linear_combination (-1) * e
 
-theorem A₁_mul_N (q : R) (hq : q ≠ 0) : A₁ q * N q = q • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem A₁_mul_N (q : R) (hq : IsUnit q) : A₁ q * N q = q • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [N, A₁, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try simp only [← inv_pow]
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · linear_combination (-1) * e
   · ring
   · linear_combination (-1) * e
 
-theorem A₂_mul_N (q : R) (hq : q ≠ 0) : A₂ q * N q = q • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem A₂_mul_N (q : R) (hq : IsUnit q) : A₂ q * N q = q • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [N, A₂, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try simp only [← inv_pow]
-  · linear_combination (-q⁻¹^2) * e
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)^2) * e
+  · linear_combination (-(ri q)) * e
   · linear_combination (-1) * e
   · ring
   · ring
 
-theorem N_mul_A₁Inv (q : R) (hq : q ≠ 0) : N q * A₁Inv q = q⁻¹ • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem N_mul_A₁Inv (q : R) (hq : IsUnit q) : N q * A₁Inv q = (ri q) • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
-  all_goals try simp only [← inv_pow]
+    simp [N, A₁Inv, Matrix.mul_apply, Fin.sum_univ_three]
   · ring
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · ring
   · ring
   · linear_combination (-1) * e
   · linear_combination (-1) * e
 
-theorem N_mul_A₂Inv (q : R) (hq : q ≠ 0) : N q * A₂Inv q = q⁻¹ • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem N_mul_A₂Inv (q : R) (hq : IsUnit q) : N q * A₂Inv q = (ri q) • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [N, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
-  all_goals try simp only [← inv_pow]
-  · linear_combination (-q⁻¹^2) * e
+    simp [N, A₂Inv, Matrix.mul_apply, Fin.sum_univ_three]
+  · linear_combination (-(ri q)^2) * e
   · ring
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · ring
   · linear_combination (-1) * e
   · ring
 
-theorem N_mul_N (q : R) (hq : q ≠ 0) : N q * N q = (q⁻¹ ^ 3 + q⁻¹ + q) • N q := by
-  have e := mul_inv_cancel₀ hq
+theorem N_mul_N (q : R) (hq : IsUnit q) : N q * N q = ((ri q) ^ 3 + (ri q) + q) • N q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
     simp [N, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try simp only [← inv_pow]
-  · linear_combination (-q⁻¹^2) * e
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)^2) * e
+  · linear_combination (-(ri q)) * e
   · ring
-  · linear_combination (-q⁻¹) * e
+  · linear_combination (-(ri q)) * e
   · linear_combination (-1) * e
   · ring
   · ring
   · ring
-  · linear_combination (-q⁻¹^2 - 1) * e
+  · linear_combination (-(ri q)^2 - 1) * e
 
-theorem trace_N (q : R) : trace (N q) = q⁻¹ ^ 3 + q⁻¹ + q := by
+theorem trace_N (q : R) : trace (N q) = (ri q) ^ 3 + (ri q) + q := by
   simp [N, Matrix.trace_fin_three] <;> ring
 
 /-- `B₁ = A₂` and `B₂ = A₁` entrywise. -/
@@ -151,11 +146,10 @@ theorem B₁_eq_A₂ (q : R) : B₁ q = A₂ q := rfl
 theorem B₂_eq_A₁ (q : R) : B₂ q = A₁ q := rfl
 
 /-- `P(q)` commutes with `N` (the trivial-summand operator is the same on both weight spaces). -/
-theorem P_mul_N (q : R) (hq : q ≠ 0) : P q * N q = N q * P q := by
-  have e := mul_inv_cancel₀ hq
+theorem P_mul_N (q : R) (hq : IsUnit q) : P q * N q = N q * P q := by
+  have e := Ring.mul_inverse_cancel q hq
   ext i j; fin_cases i <;> fin_cases j <;>
-    simp [P, N, Matrix.mul_apply, Fin.sum_univ_three, Ring.inverse_eq_inv']
-  all_goals try simp only [← inv_pow]
+    simp [P, N, Matrix.mul_apply, Fin.sum_univ_three]
   · ring
   · ring
   · ring
@@ -165,11 +159,11 @@ theorem P_mul_N (q : R) (hq : q ≠ 0) : P q * N q = N q * P q := by
 
 /-! ## T1. The commutant of `{A₁, A₂}` is `span{1, M}` -/
 
-theorem M_comm_A₁ (q : R) (hq : q ≠ 0) : M q * A₁ q = A₁ q * M q := by
+theorem M_comm_A₁ (q : R) (hq : IsUnit q) : M q * A₁ q = A₁ q * M q := by
   rw [M_eq_N_sub, Matrix.sub_mul, Matrix.mul_sub, N_mul_A₁ q hq, A₁_mul_N q hq,
     Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
-theorem M_comm_A₂ (q : R) (hq : q ≠ 0) : M q * A₂ q = A₂ q * M q := by
+theorem M_comm_A₂ (q : R) (hq : IsUnit q) : M q * A₂ q = A₂ q * M q := by
   rw [M_eq_N_sub, Matrix.sub_mul, Matrix.mul_sub, N_mul_A₂ q hq, A₂_mul_N q hq,
     Matrix.smul_mul, Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one]
 
@@ -181,12 +175,12 @@ theorem span_comm (q : R) (a b : R) (X : Matrix (Fin 3) (Fin 3) R)
     Matrix.mul_smul, Matrix.one_mul, Matrix.mul_one, hX]
 
 /-- **T1.** `O` commutes with `A₁ q` and `A₂ q` iff `O ∈ span{1, M q}`. -/
-theorem commutant_A_iff (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R) :
+theorem commutant_A_iff (q : R) (hq : IsUnit q) (O : Matrix (Fin 3) (Fin 3) R) :
     (O * A₁ q = A₁ q * O ∧ O * A₂ q = A₂ q * O) ↔
       ∃ a b : R, O = a • (1 : Matrix (Fin 3) (Fin 3) R) + b • M q := by
   constructor
   · rintro ⟨h1, h2⟩
-    have hqi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+    have hqi : q * (ri q) = 1 := Ring.mul_inverse_cancel q hq
     have k11 : O 1 2 - O 2 1 = 0 := by
       have e := congrFun (congrFun h1 1) 1
       simp [A₁, Matrix.mul_apply, Fin.sum_univ_three] at e
@@ -199,7 +193,7 @@ theorem commutant_A_iff (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R) :
       have e := congrFun (congrFun h1 1) 0
       simp [A₁, Matrix.mul_apply, Fin.sum_univ_three] at e
       first | linear_combination e | linear_combination -e
-    have k12 : O 1 1 + (q - q⁻¹) * O 1 2 - O 2 2 = 0 := by
+    have k12 : O 1 1 + (q - (ri q)) * O 1 2 - O 2 2 = 0 := by
       have e := congrFun (congrFun h1 1) 2
       simp [A₁, Matrix.mul_apply, Fin.sum_univ_three] at e
       first | linear_combination e | linear_combination -e
@@ -211,22 +205,22 @@ theorem commutant_A_iff (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R) :
       have e := congrFun (congrFun h2 0) 2
       simp [A₂, Matrix.mul_apply, Fin.sum_univ_three] at e
       first | linear_combination e | linear_combination -e
-    have l01 : O 0 0 + (q - q⁻¹) * O 0 1 - O 1 1 = 0 := by
+    have l01 : O 0 0 + (q - (ri q)) * O 0 1 - O 1 1 = 0 := by
       have e := congrFun (congrFun h2 0) 1
       simp [A₂, Matrix.mul_apply, Fin.sum_univ_three] at e
       first | linear_combination e | linear_combination -e
     refine ⟨O 2 2, O 2 1, ?_⟩
     ext i j; fin_cases i <;> fin_cases j
-    · simp [M] <;> linear_combination (-q + q⁻¹ ^ 3) * k11 + (1 - q⁻¹ ^ 2) * k01 + k12 +
-        (q⁻¹ ^ 3 - q⁻¹) * l02 + l01 + (-O 0 1 * q⁻¹ - O 0 2 * q⁻¹ ^ 2 + O 0 2) * hqi
-    · simp [M] <;> linear_combination (q⁻¹ ^ 2) * k11 + (-q⁻¹) * k01 + (q⁻¹ ^ 2) * l02 +
-        (-O 0 1 - O 0 2 * q⁻¹) * hqi
-    · simp [M] <;> linear_combination q⁻¹ * k11 + q⁻¹ * l02 + (-O 0 2) * hqi
-    · simp [M] <;> linear_combination (q⁻¹ ^ 2) * k11 + (-q⁻¹) * k01 - l00 +
-        (q⁻¹ ^ 2) * l02 + (-O 0 1 - O 0 2 * q⁻¹) * hqi
-    · simp [M] <;> linear_combination (-q + q⁻¹) * k11 + k12
+    · simp [M] <;> linear_combination (-q + (ri q) ^ 3) * k11 + (1 - (ri q) ^ 2) * k01 + k12 +
+        ((ri q) ^ 3 - (ri q)) * l02 + l01 + (-O 0 1 * (ri q) - O 0 2 * (ri q) ^ 2 + O 0 2) * hqi
+    · simp [M] <;> linear_combination ((ri q) ^ 2) * k11 + (-(ri q)) * k01 + ((ri q) ^ 2) * l02 +
+        (-O 0 1 - O 0 2 * (ri q)) * hqi
+    · simp [M] <;> linear_combination (ri q) * k11 + (ri q) * l02 + (-O 0 2) * hqi
+    · simp [M] <;> linear_combination ((ri q) ^ 2) * k11 + (-(ri q)) * k01 - l00 +
+        ((ri q) ^ 2) * l02 + (-O 0 1 - O 0 2 * (ri q)) * hqi
+    · simp [M] <;> linear_combination (-q + (ri q)) * k11 + k12
     · simp [M] <;> linear_combination k11
-    · simp [M] <;> linear_combination q⁻¹ * k11 - k01 - k10 - q * l00 + q⁻¹ * l02 +
+    · simp [M] <;> linear_combination (ri q) * k11 - k01 - k10 - q * l00 + (ri q) * l02 +
         (-O 0 2) * hqi
     · simp [M]
     · simp [M]
@@ -234,7 +228,7 @@ theorem commutant_A_iff (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R) :
     exact ⟨span_comm q a b _ (M_comm_A₁ q hq), span_comm q a b _ (M_comm_A₂ q hq)⟩
 
 /-- **T1 (neutron).** The commutant of `{B₁, B₂}` on `(1,2)` is the same `span{1, M q}`. -/
-theorem commutant_B_iff (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R) :
+theorem commutant_B_iff (q : R) (hq : IsUnit q) (O : Matrix (Fin 3) (Fin 3) R) :
     (O * B₁ q = B₁ q * O ∧ O * B₂ q = B₂ q * O) ↔
       ∃ a b : R, O = a • (1 : Matrix (Fin 3) (Fin 3) R) + b • M q := by
   rw [B₁_eq_A₂, B₂_eq_A₁, and_comm]
@@ -258,12 +252,12 @@ theorem QAdjp_comm_A₁_defect (q : R) :
   ring
 
 /-- **T2.** `Q₁₂ + Q₂₃` on `(2,1)` does not commute with `σ₁`. -/
-theorem QAdjp_not_comm_A₁ (q : R) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem QAdjp_not_comm_A₁ [Nontrivial R] (q : R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Q12p + Q23p) * A₁ q ≠ A₁ q * (Q12p + Q23p) := by
   intro h
   have e := QAdjp_comm_A₁_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
+  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact (h2.mul h3).ne_zero
   exact (neg_ne_zero.mpr h6) e.symm
 
 theorem QAdjp_comm_A₂_defect (q : R) :
@@ -273,12 +267,12 @@ theorem QAdjp_comm_A₂_defect (q : R) :
   ring
 
 /-- **T2.** `Q₁₂ + Q₂₃` on `(2,1)` does not commute with `σ₂`. -/
-theorem QAdjp_not_comm_A₂ (q : R) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem QAdjp_not_comm_A₂ [Nontrivial R] (q : R) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     (Q12p + Q23p) * A₂ q ≠ A₂ q * (Q12p + Q23p) := by
   intro h
   have e := QAdjp_comm_A₂_defect q
   rw [sub_eq_zero.mpr h, Matrix.zero_apply] at e
-  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact mul_ne_zero h2 h3
+  have h6 : (6 : R) ≠ 0 := by rw [show (6 : R) = 2 * 3 by norm_num]; exact (h2.mul h3).ne_zero
   exact h6 e.symm
 
 theorem QAdjn_comm_B₁_defect (q : R) :
@@ -310,7 +304,7 @@ theorem QAdjn_not_comm_B₂ (q : R) (h3 : (3 : R) ≠ 0) :
   exact (neg_ne_zero.mpr h3) e.symm
 
 /-- **T2, commutant form.** `Q₁₂ + Q₂₃` on `(2,1)` is not in `span{1, M q}`. -/
-theorem QAdjp_not_mem_span (q : R) (hq : q ≠ 0) (h2 : (2 : R) ≠ 0) (h3 : (3 : R) ≠ 0) :
+theorem QAdjp_not_mem_span [Nontrivial R] (q : R) (hq : IsUnit q) (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
     ¬ ∃ a b : R, (Q12p + Q23p : Matrix (Fin 3) (Fin 3) R) = a • 1 + b • M q := by
   intro h
   exact QAdjp_not_comm_A₁ q h2 h3 ((commutant_A_iff q hq _).mpr h).1
@@ -361,24 +355,24 @@ theorem N_mul_word_gen (q : R) (X Y : Matrix (Fin 3) (Fin 3) R)
     · simp only [if_true]
       rw [hX, Matrix.smul_mul, ih, smul_smul, pow_succ, mul_comm]
 
-theorem trace_N_word (q : R) (hq : q ≠ 0) (w : List Bool) :
+theorem trace_N_word (q : R) (hq : IsUnit q) (w : List Bool) :
     trace (N q * word (A₁ q) (A₂ q) w) = q ^ w.length * trace (N q) := by
   rw [N_mul_word_gen q _ _ (N_mul_A₁ q hq) (N_mul_A₂ q hq), Matrix.trace_smul, smul_eq_mul]
 
-theorem trace_N_wordB (q : R) (hq : q ≠ 0) (w : List Bool) :
+theorem trace_N_wordB (q : R) (hq : IsUnit q) (w : List Bool) :
     trace (N q * word (B₁ q) (B₂ q) w) = q ^ w.length * trace (N q) := by
   rw [B₁_eq_A₂, B₂_eq_A₁, N_mul_word_gen q _ _ (N_mul_A₂ q hq) (N_mul_A₁ q hq),
     Matrix.trace_smul, smul_eq_mul]
 
 /-- `N V = N` for the Borromean letter `V = σ₁ σ₂⁻¹`, hence `N V³ = N`. -/
-theorem N_mul_borromeanV3A (q : R) (hq : q ≠ 0) : N q * borromeanV3A q = N q := by
+theorem N_mul_borromeanV3A (q : R) (hq : IsUnit q) : N q * borromeanV3A q = N q := by
   have hV : N q * borromeanVA q = N q := by
     rw [borromeanVA, ← Matrix.mul_assoc, N_mul_A₁ q hq, Matrix.smul_mul, N_mul_A₂Inv q hq,
-      smul_smul, mul_inv_cancel₀ hq, one_smul]
+      smul_smul, Ring.mul_inverse_cancel q hq, one_smul]
   rw [borromeanV3A, ← Matrix.mul_assoc, ← Matrix.mul_assoc, hV, hV, hV]
 
 /-- **T4.** Every braid-covariant insertion `O` contributes `a · tr X + b · tr(M X)`. -/
-theorem covariant_trace (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R)
+theorem covariant_trace (q : R) (hq : IsUnit q) (O : Matrix (Fin 3) (Fin 3) R)
     (h1 : O * A₁ q = A₁ q * O) (h2 : O * A₂ q = A₂ q * O) :
     ∃ a b : R, ∀ X : Matrix (Fin 3) (Fin 3) R,
       trace (O * X) = a * trace X + b * trace (M q * X) := by
@@ -388,7 +382,7 @@ theorem covariant_trace (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R)
     Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul]
 
 /-- **T4, positive words.** A covariant insertion gives `a · tr(w) + b · q^{|w|} · tr N`. -/
-theorem covariant_trace_word (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R)
+theorem covariant_trace_word (q : R) (hq : IsUnit q) (O : Matrix (Fin 3) (Fin 3) R)
     (h1 : O * A₁ q = A₁ q * O) (h2 : O * A₂ q = A₂ q * O) :
     ∃ a b : R, ∀ w : List Bool,
       trace (O * word (A₁ q) (A₂ q) w) =
@@ -401,7 +395,7 @@ theorem covariant_trace_word (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) 
   ring
 
 /-- **T4, Borromean.** A covariant insertion gives `a · tr(V³) + b · tr N` on `V³`. -/
-theorem covariant_trace_borromeanV3 (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (Fin 3) R)
+theorem covariant_trace_borromeanV3 (q : R) (hq : IsUnit q) (O : Matrix (Fin 3) (Fin 3) R)
     (h1 : O * A₁ q = A₁ q * O) (h2 : O * A₂ q = A₂ q * O) :
     ∃ a b : R, trace (O * borromeanV3A q) = a * trace (borromeanV3A q) + b * trace (N q) := by
   obtain ⟨a, b, rfl⟩ := (commutant_A_iff q hq O).mp ⟨h1, h2⟩
@@ -414,7 +408,7 @@ theorem covariant_trace_borromeanV3 (q : R) (hq : q ≠ 0) (O : Matrix (Fin 3) (
 
 /-- **T4, `n − p`.** For covariant insertions `O_p` (on `(2,1)`) and `O_n` (on `(1,2)`), the
 `n − p` trace difference depends on the positive word only through `tr(w)` and `q^{|w|}`. -/
-theorem covariant_trace_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem covariant_trace_diff_word (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (Op On : Matrix (Fin 3) (Fin 3) R)
     (hp1 : Op * A₁ q = A₁ q * Op) (hp2 : Op * A₂ q = A₂ q * Op)
     (hn1 : On * B₁ q = B₁ q * On) (hn2 : On * B₂ q = B₂ q * On) :
@@ -427,28 +421,33 @@ theorem covariant_trace_diff_word (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
   rw [M_eq_N_sub]
   simp only [Matrix.add_mul, Matrix.sub_mul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_add, Matrix.trace_sub, Matrix.trace_smul, smul_eq_mul, smul_sub]
-  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq.isUnit hq2.isUnit w]
+  rw [trace_N_word q hq w, trace_N_wordB q hq w, ← trace_word_eq q hq hq2 w]
   ring
 
 /-! ## T5. Isotypic idempotents and the trace-preserving expectation onto the commutant -/
 
 /-- The central idempotent of the trivial summand `(3)`. -/
-def P3 (q : R) : Matrix (Fin 3) (Fin 3) R := (q ^ 3 / (q ^ 4 + q ^ 2 + 1)) • N q
+noncomputable def P3 (q : R) : Matrix (Fin 3) (Fin 3) R := (q ^ 3 * ri (q ^ 4 + q ^ 2 + 1)) • N q
 
 /-- The central idempotent of the `(2,1)` summand. -/
-def P21 (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - P3 q
+noncomputable def P21 (q : R) : Matrix (Fin 3) (Fin 3) R := 1 - P3 q
 
 section Idempotents
 
-variable (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0)
+variable (q : R) (hq : IsUnit q) (hs : IsUnit (q ^ 4 + q ^ 2 + 1))
 include hq hs
+
+/-- The normalising coefficient of `P3`: `(q⁻³ + q⁻¹ + q) · q³ / (q⁴ + q² + 1) = 1`. -/
+theorem P3_coeff : (ri q ^ 3 + ri q + q) * (q ^ 3 * ri (q ^ 4 + q ^ 2 + 1)) = 1 := by
+  have e := Ring.mul_inverse_cancel q hq
+  have f := Ring.mul_inverse_cancel _ hs
+  linear_combination
+    (ri (q ^ 4 + q ^ 2 + 1) * ((ri q) ^ 2 * q ^ 2 + ri q * q + 1 + q ^ 2)) * e + f
 
 theorem P3_mul_P3 : P3 q * P3 q = P3 q := by
   rw [P3, Matrix.smul_mul, Matrix.mul_smul, N_mul_N q hq, smul_smul, smul_smul]
   congr 1
-  generalize hS : q ^ 4 + q ^ 2 + 1 = S at hs ⊢
-  field_simp
-  rw [← hS]; ring
+  linear_combination (q ^ 3 * ri (q ^ 4 + q ^ 2 + 1)) * P3_coeff q hq hs
 
 theorem P3_mul_P21 : P3 q * P21 q = 0 := by
   rw [P21, Matrix.mul_sub, Matrix.mul_one, P3_mul_P3 q hq hs, sub_self]
@@ -461,9 +460,8 @@ theorem P21_mul_P21 : P21 q * P21 q = P21 q := by
     P3_mul_P3 q hq hs, sub_self, sub_zero]
 
 theorem trace_P3 : trace (P3 q) = 1 := by
-  rw [P3, Matrix.trace_smul, trace_N, smul_eq_mul, div_mul_eq_mul_div, div_eq_one_iff_eq hs]
-  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-  · linear_combination (q^2*q⁻¹^2 + q^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
+  rw [P3, Matrix.trace_smul, trace_N, smul_eq_mul]
+  linear_combination P3_coeff q hq hs
 
 theorem trace_P21 : trace (P21 q) = 2 := by
   rw [P21, Matrix.trace_sub, trace_P3 q hq hs, Matrix.trace_one]
@@ -475,41 +473,41 @@ end Idempotents
 theorem P3_add_P21 (q : R) : P3 q + P21 q = 1 := by
   rw [P21]; abel
 
-theorem P3_comm_A₁ (q : R) (hq : q ≠ 0) : P3 q * A₁ q = A₁ q * P3 q := by
+theorem P3_comm_A₁ (q : R) (hq : IsUnit q) : P3 q * A₁ q = A₁ q * P3 q := by
   rw [P3, Matrix.smul_mul, Matrix.mul_smul, N_mul_A₁ q hq, A₁_mul_N q hq]
 
-theorem P3_comm_A₂ (q : R) (hq : q ≠ 0) : P3 q * A₂ q = A₂ q * P3 q := by
+theorem P3_comm_A₂ (q : R) (hq : IsUnit q) : P3 q * A₂ q = A₂ q * P3 q := by
   rw [P3, Matrix.smul_mul, Matrix.mul_smul, N_mul_A₂ q hq, A₂_mul_N q hq]
 
-theorem P21_comm_A₁ (q : R) (hq : q ≠ 0) : P21 q * A₁ q = A₁ q * P21 q := by
+theorem P21_comm_A₁ (q : R) (hq : IsUnit q) : P21 q * A₁ q = A₁ q * P21 q := by
   rw [P21, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, P3_comm_A₁ q hq]
 
-theorem P21_comm_A₂ (q : R) (hq : q ≠ 0) : P21 q * A₂ q = A₂ q * P21 q := by
+theorem P21_comm_A₂ (q : R) (hq : IsUnit q) : P21 q * A₂ q = A₂ q * P21 q := by
   rw [P21, Matrix.sub_mul, Matrix.mul_sub, Matrix.one_mul, Matrix.mul_one, P3_comm_A₂ q hq]
 
 /-- The trace-preserving expectation onto the commutant:
 `E(Q) = tr(Q P_(3))/tr(P_(3)) • P_(3) + tr(Q P_(2,1))/tr(P_(2,1)) • P_(2,1)`. -/
-def E (q : R) (Q : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
-  trace (Q * P3 q) • P3 q + (trace (Q * P21 q) / 2) • P21 q
+noncomputable def E (q : R) (Q : Matrix (Fin 3) (Fin 3) R) : Matrix (Fin 3) (Fin 3) R :=
+  trace (Q * P3 q) • P3 q + (trace (Q * P21 q) * ri 2) • P21 q
 
-theorem E_comm_A₁ (q : R) (hq : q ≠ 0) (Q : Matrix (Fin 3) (Fin 3) R) :
+theorem E_comm_A₁ (q : R) (hq : IsUnit q) (Q : Matrix (Fin 3) (Fin 3) R) :
     E q Q * A₁ q = A₁ q * E q Q := by
   rw [E, Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.mul_smul, P3_comm_A₁ q hq, P21_comm_A₁ q hq]
 
-theorem E_comm_A₂ (q : R) (hq : q ≠ 0) (Q : Matrix (Fin 3) (Fin 3) R) :
+theorem E_comm_A₂ (q : R) (hq : IsUnit q) (Q : Matrix (Fin 3) (Fin 3) R) :
     E q Q * A₂ q = A₂ q * E q Q := by
   rw [E, Matrix.add_mul, Matrix.mul_add, Matrix.smul_mul, Matrix.smul_mul, Matrix.mul_smul,
     Matrix.mul_smul, P3_comm_A₂ q hq, P21_comm_A₂ q hq]
 
 /-- **T5.** `E(Q)` lies in the commutant `span{1, M q}`. -/
-theorem E_mem_span (q : R) (hq : q ≠ 0) (Q : Matrix (Fin 3) (Fin 3) R) :
+theorem E_mem_span (q : R) (hq : IsUnit q) (Q : Matrix (Fin 3) (Fin 3) R) :
     ∃ a b : R, E q Q = a • (1 : Matrix (Fin 3) (Fin 3) R) + b • M q :=
   (commutant_A_iff q hq _).mp ⟨E_comm_A₁ q hq Q, E_comm_A₂ q hq Q⟩
 
 section Expectation
 
-variable (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0)
+variable (q : R) (hq : IsUnit q) (hs : IsUnit (q ^ 4 + q ^ 2 + 1)) (h2 : IsUnit (2 : R))
 include hq hs h2
 
 /-- **T5.** `E` preserves the matrix trace. -/
@@ -519,7 +517,7 @@ theorem trace_E (Q : Matrix (Fin 3) (Fin 3) R) : trace (E q Q) = trace Q := by
   rw [E, Matrix.trace_add, Matrix.trace_smul, Matrix.trace_smul, smul_eq_mul, smul_eq_mul,
     trace_P3 q hq hs, trace_P21 q hq hs]
   rw [← hsum]
-  field_simp
+  linear_combination trace (Q * P21 q) * Ring.inverse_mul_cancel (2 : R) h2
 
 theorem trace_E_mul_P3 (Q : Matrix (Fin 3) (Fin 3) R) :
     trace (E q Q * P3 q) = trace (Q * P3 q) := by
@@ -532,7 +530,7 @@ theorem trace_E_mul_P21 (Q : Matrix (Fin 3) (Fin 3) R) :
   rw [E, Matrix.add_mul, Matrix.smul_mul, Matrix.smul_mul, P3_mul_P21 q hq hs,
     P21_mul_P21 q hq hs, smul_zero, zero_add, Matrix.trace_smul, trace_P21 q hq hs,
     smul_eq_mul]
-  field_simp
+  linear_combination trace (Q * P21 q) * Ring.inverse_mul_cancel (2 : R) h2
 
 /-- **T5.** `E` is idempotent. -/
 theorem E_idem (Q : Matrix (Fin 3) (Fin 3) R) : E q (E q Q) = E q Q := by
@@ -543,29 +541,25 @@ theorem E_idem (Q : Matrix (Fin 3) (Fin 3) R) : E q (E q Q) = E q Q := by
 theorem E_smul_one (c : R) : E q (c • (1 : Matrix (Fin 3) (Fin 3) R)) = c • 1 := by
   rw [E, Matrix.smul_mul, Matrix.one_mul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_smul, Matrix.trace_smul, trace_P3 q hq hs, trace_P21 q hq hs,
-    smul_eq_mul, smul_eq_mul, mul_one, mul_div_assoc, div_self h2, mul_one, ← smul_add,
-    P3_add_P21]
+    smul_eq_mul, smul_eq_mul, mul_one, mul_assoc, Ring.mul_inverse_cancel _ h2, mul_one,
+    ← smul_add, P3_add_P21]
 
 /-- **T5.** `E` fixes `N`, hence (with `E_smul_one`) every covariant insertion. -/
 theorem E_N : E q (N q) = N q := by
-  have hN : N q = (q⁻¹ ^ 3 + q⁻¹ + q) • P3 q := by
+  have hN : N q = ((ri q) ^ 3 + (ri q) + q) • P3 q := by
     rw [P3, smul_smul]
-    have : (q⁻¹ ^ 3 + q⁻¹ + q) * (q ^ 3 / (q ^ 4 + q ^ 2 + 1)) = 1 := by
-      rw [mul_div_assoc', div_eq_one_iff_eq hs]
-      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
-      · linear_combination (q^2*q⁻¹^2 + q^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
-    rw [this, one_smul]
+    rw [P3_coeff q hq hs, one_smul]
   rw [E, hN, Matrix.smul_mul, Matrix.smul_mul, P3_mul_P3 q hq hs,
-    P3_mul_P21 q hq hs, smul_zero, Matrix.trace_zero, zero_div, zero_smul, add_zero,
+    P3_mul_P21 q hq hs, smul_zero, Matrix.trace_zero, zero_mul, zero_smul, add_zero,
     Matrix.trace_smul, trace_P3 q hq hs, smul_eq_mul, mul_one]
 
 theorem E_add (Q Q' : Matrix (Fin 3) (Fin 3) R) : E q (Q + Q') = E q Q + E q Q' := by
-  simp only [E, Matrix.add_mul, Matrix.trace_add, add_smul, add_div]
+  simp only [E, Matrix.trace_add, add_smul, add_mul]
   abel
 
 theorem E_smul (c : R) (Q : Matrix (Fin 3) (Fin 3) R) : E q (c • Q) = c • E q Q := by
   simp only [E, Matrix.smul_mul, Matrix.trace_smul, smul_eq_mul, smul_add, smul_smul,
-    mul_div_assoc]
+    mul_assoc]
 
 /-- **T5.** `E` restricts to the identity on the commutant. -/
 theorem E_of_comm (O : Matrix (Fin 3) (Fin 3) R)
@@ -602,48 +596,49 @@ theorem E_QPair_Mcoeff_zero (a b : R) :
 
 /-- **T6.** The derived two-term splitting with the projected permutation-complete Coulomb
 term: `(q⁻¹ - q - 3 c_em) · tr(w)` on every positive word `w` (`c_em` per ninth-unit). -/
-theorem trace_twoTerm_E_QPair_diff_word (c_em : R) (hq2 : q ^ 2 + 1 ≠ 0) (w : List Bool) :
+theorem trace_twoTerm_E_QPair_diff_word (c_em : R) (hq2 : IsUnit (q ^ 2 + 1)) (w : List Bool) :
     trace ((Kn q + c_em • E q QPairN) * word (B₁ q) (B₂ q) w) -
       trace ((Kp q + c_em • E q QPairP) * word (A₁ q) (A₂ q) w) =
-      (q⁻¹ - q - 3 * c_em) * trace (word (A₁ q) (A₂ q) w) := by
+      ((ri q) - q - 3 * c_em) * trace (word (A₁ q) (A₂ q) w) := by
   rw [E_QPairN q hq hs h2, E_QPairP q hq hs h2]
-  simpa only [Ring.inverse_eq_inv'] using
-    trace_twoTerm_QPair_diff_word q c_em hq.isUnit hq2.isUnit w
+  exact trace_twoTerm_QPair_diff_word q c_em hq hq2 w
 
 end Expectation
 
 /-! ## T6, contrast: the pair subset `Q₁₂ + Q₂₃` has a nonzero `M`-coefficient -/
 
-theorem trace_QAdjp_P3 (q : R) (hq : q ≠ 0) :
-    trace ((Q12p + Q23p) * P3 q) = 2 * (q ^ 2 - 1) ^ 2 / (q ^ 4 + q ^ 2 + 1) := by
-  simp [Q12p, Q23p, P3, N, Matrix.trace_fin_three, Matrix.mul_apply, Fin.sum_univ_three]
-  field_simp; ring
+theorem trace_QAdjp_P3 (q : R) (hq : IsUnit q) :
+    trace ((Q12p + Q23p) * P3 q) = 2 * (q ^ 2 - 1) ^ 2 * ri (q ^ 4 + q ^ 2 + 1) := by
+  have e := Ring.mul_inverse_cancel q hq
+  simp [Q12p, Q23p, P3, N, Matrix.trace_fin_three, Fin.sum_univ_three]
+  linear_combination (2*(ri (q ^ 4 + q ^ 2 + 1))*((ri q) ^ 2*q ^ 2 + (ri q)*q - 2*q ^ 2 + 1)) * e
 
 /-- `E(Q₁₂ + Q₂₃)` on `(2,1)`, in the coordinates of `span{1, M q}`. -/
 theorem trace_QAdjp_zero : trace ((Q12p + Q23p : Matrix (Fin 3) (Fin 3) R)) = 0 := by
   rw [Matrix.trace_add, trace_Q12p_zero, trace_Q23p_zero, add_zero]
 
-theorem E_QAdjp_eq (q : R) (hq : q ≠ 0) (hs : q ^ 4 + q ^ 2 + 1 ≠ 0) (h2 : (2 : R) ≠ 0) :
+theorem E_QAdjp_eq (q : R) (hq : IsUnit q) (hs : IsUnit (q ^ 4 + q ^ 2 + 1))
+    (h2 : IsUnit (2 : R)) :
     E q (Q12p + Q23p) =
-      ((q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 2 + 1) / (q ^ 4 + q ^ 2 + 1) ^ 2) • 1 +
-      (3 * q ^ 3 * (q ^ 2 - 1) ^ 2 / (q ^ 4 + q ^ 2 + 1) ^ 2) • M q := by
+      ((q - 1) ^ 3 * (q + 1) ^ 3 * (2 * q ^ 2 + 1) * ri ((q ^ 4 + q ^ 2 + 1) ^ 2)) • 1 +
+      (3 * q ^ 3 * (q ^ 2 - 1) ^ 2 * ri ((q ^ 4 + q ^ 2 + 1) ^ 2)) • M q := by
   have hP21 : trace ((Q12p + Q23p) * P21 q) = -trace ((Q12p + Q23p) * P3 q) := by
     rw [P21, Matrix.mul_sub, Matrix.mul_one, Matrix.trace_sub, trace_QAdjp_zero, zero_sub]
   have key : E q (Q12p + Q23p) =
-      (-(trace ((Q12p + Q23p) * P3 q) / 2)) • (1 : Matrix (Fin 3) (Fin 3) R) +
-      (trace ((Q12p + Q23p) * P3 q) * (q ^ 3 / (q ^ 4 + q ^ 2 + 1)) +
-        trace ((Q12p + Q23p) * P3 q) / 2 * (q ^ 3 / (q ^ 4 + q ^ 2 + 1))) • N q := by
+      (-(trace ((Q12p + Q23p) * P3 q) * ri 2)) • (1 : Matrix (Fin 3) (Fin 3) R) +
+      (trace ((Q12p + Q23p) * P3 q) * (q ^ 3 * ri (q ^ 4 + q ^ 2 + 1)) +
+        trace ((Q12p + Q23p) * P3 q) * ri 2 * (q ^ 3 * ri (q ^ 4 + q ^ 2 + 1))) • N q := by
     rw [E, hP21, P21, P3]; module
   have hrhs : ∀ α β : R, α • (1 : Matrix (Fin 3) (Fin 3) R) + β • M q =
       (α - β * q) • 1 + β • N q := by
     intro α β; rw [M_eq_N_sub]; module
-  rw [key, hrhs, trace_QAdjp_P3 q hq]
+  have e := Ring.mul_inverse_cancel q hq
+  have f := Ring.mul_inverse_cancel _ hs
+  have g := Ring.mul_inverse_cancel _ h2
+  rw [key, hrhs, trace_QAdjp_P3 q hq, ← Ring.inverse_pow]
   congr 2
-  · generalize hS : q ^ 4 + q ^ 2 + 1 = S at hs ⊢
-    field_simp
-    rw [← hS]; ring
-  · generalize hS : q ^ 4 + q ^ 2 + 1 = S at hs ⊢
-    field_simp
-    ring
+  · linear_combination (q ^ 4*(ri (q ^ 4 + q ^ 2 + 1)) - 2*q ^ 2*(ri (q ^ 4 + q ^ 2 + 1)) - 2*(ri 2) + (ri (q ^ 4 + q ^ 2 + 1)) + 1) * f + (3*q ^ 2*(ri (q ^ 4 + q ^ 2 + 1)) - 1) * g
+  · linear_combination (-q*(ri (q ^ 4 + q ^ 2 + 1))*(q ^ 2 + 1)*(2*(ri 2) - 1)) * e + ((2*(ri 2) - 1)*((ri q) + q ^ 3*(ri (q ^ 4 + q ^ 2 + 1)) - 3*q*(ri (q ^ 4 + q ^ 2 + 1)))) * f +
+      (-(ri q)*(ri (q ^ 4 + q ^ 2 + 1)) + (ri q) + 3*q ^ 3*(ri (q ^ 4 + q ^ 2 + 1)) ^ 2 + 3*q*(ri (q ^ 4 + q ^ 2 + 1)) ^ 2 - 4*q*(ri (q ^ 4 + q ^ 2 + 1))) * g
 
 end QOU.BraidsAndKnots.NucleonQEDCovariance
