@@ -61,121 +61,116 @@ definitions of the objects named — they are the corpus's own closed forms, val
 for the SHORT model (`qbeta_delta_element_fork_pricing_probe.py`), and this file
 inherits that scope rather than re-establishing it.
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Algebra.Order.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
-variable {F : Type*} [Field F] [CharZero F]
+variable {F : Type*} [CommRing F] [Invertible (2 : F)]
 
-/-- The substrate variable `h = q − 1/q`. -/
-def hOf (q : F) : F := q - 1 / q
+/-- The substrate variable `h = q − q⁻¹` (`q : Fˣ`). -/
+def hOf (q : Fˣ) : F := (q : F) - (↑q⁻¹ : F)
 
-/-- The counit (augmentation) of the short decay element, `ε(Δ_S) = h²/2 − h`.
-Corpus closed form; `qbeta-counit-closed-form.md`. -/
-def counitDelta (q : F) : F := (hOf q) ^ 2 / 2 - hOf q
+/-- The counit (augmentation) of the short decay element, `ε(Δ_S) = h²/2 − h`. -/
+def counitDelta (q : Fˣ) : F := (hOf q) ^ 2 * ⅟(2 : F) - hOf q
 
 /-- The Markov trace of the short decay element at Markov parameter `z`,
-`tr_M^z(Δ_S) = h²/2 − h·z`. Corpus closed form. -/
-def traceDelta (q z : F) : F := (hOf q) ^ 2 / 2 - hOf q * z
+`tr_M^z(Δ_S) = h²/2 − h·z`. -/
+def traceDelta (q : Fˣ) (z : F) : F := (hOf q) ^ 2 * ⅟(2 : F) - hOf q * z
 
-/-- The canonical hadronic energy scale `𝔈₀ = m_e/(q(q−1))` — the corpus's
-derived trace→MeV conversion, fixed by CAL-1 and CAL-2 alone. -/
-def E0 (me q : F) : F := me / (q * (q - 1))
+/-- The canonical hadronic energy scale `𝔈₀ = m_e/(q(q−1))` (`q1 : Fˣ` witnessing `q − 1`). -/
+def E0 (me : F) (q q1 : Fˣ) : F := me * (↑q⁻¹ : F) * (↑q1⁻¹ : F)
 
-/-- The ladder's leading term `Q_A = m_e·|q²−2q−1|·(q+1)/(2q³)`, written with the
-sign it carries on the substrate branch (`q² − 2q − 1 < 0` for `q` near `q₀`), so
-the identity below is an equation and not an equation-up-to-sign. -/
-def QA (me q : F) : F := me * (-(q ^ 2 - 2 * q - 1)) * (q + 1) / (2 * q ^ 3)
+/-- The ladder's leading term `Q_A = m_e·(−(q²−2q−1))·(q+1)/(2q³)`. -/
+def QA (me : F) (q : Fˣ) : F :=
+  me * (-((q : F) ^ 2 - 2 * (q : F) - 1)) * ((q : F) + 1) * ⅟(2 : F) * (↑q⁻¹ : F) ^ 3
 
 /-- The ladder phase `α = (z−1)h/2`. -/
-def alphaOf (q z : F) : F := (z - 1) * hOf q / 2
+def alphaOf (q : Fˣ) (z : F) : F := (z - 1) * hOf q * ⅟(2 : F)
 
-omit [CharZero F] in
-/-- The trace evaluated at `z = 1` **is** the counit. The two corpus closed
-forms are one object at the augmentation point. -/
-theorem traceDelta_one (q : F) : traceDelta q 1 = counitDelta q := by
+/-- The trace evaluated at `z = 1` **is** the counit. -/
+theorem traceDelta_one (q : Fˣ) : traceDelta q 1 = counitDelta q := by
   simp [traceDelta, counitDelta]
 
-/-- **The bridge.** `𝔈₀ · (−ε(Δ_S)) = Q_A`, identically in `q` and `m_e`.
+/-- **The bridge.** `𝔈₀ · (−ε(Δ_S)) = Q_A`, identically in `q` and `m_e` over `[CommRing F]`. -/
+theorem E0_mul_counit_eq_QA (me : F) (q q1 : Fˣ) (hq1 : (q1 : F) = (q : F) - 1) :
+    E0 me q q1 * (-counitDelta q) = QA me q := by
+  have hcounit : -counitDelta q = hOf q * (2 - hOf q) * ⅟(2 : F) := by
+    unfold counitDelta
+    linear_combination -(hOf q) * mul_invOf_self (2 : F)
+  rw [hcounit]
+  unfold E0 QA hOf
+  have h1 : (q : F) - (↑q⁻¹ : F) = ((q : F) - 1) * ((q : F) + 1) * (↑q⁻¹ : F) := by
+    linear_combination -(q : F) * q.mul_inv
+  have h2 : 2 - ((q : F) - (↑q⁻¹ : F)) = (-((q : F) ^ 2 - 2 * (q : F) - 1)) * (↑q⁻¹ : F) := by
+    linear_combination ((q : F) - 2) * q.mul_inv
+  rw [h2, h1, ← hq1]
+  calc me * (↑q⁻¹ : F) * (↑q1⁻¹ : F) *
+        (((q1 : F) * ((q : F) + 1) * (↑q⁻¹ : F)) *
+          ((-((q : F) ^ 2 - 2 * (q : F) - 1)) * (↑q⁻¹ : F)) * ⅟(2 : F))
+      = ((↑q1⁻¹ : F) * (q1 : F)) *
+          (me * (-((q : F) ^ 2 - 2 * (q : F) - 1)) * ((q : F) + 1) * ⅟(2 : F) * (↑q⁻¹ : F) ^ 3) := by
+        ring
+    _ = me * (-((q : F) ^ 2 - 2 * (q : F) - 1)) * ((q : F) + 1) * ⅟(2 : F) * (↑q⁻¹ : F) ^ 3 := by
+        rw [q1.inv_mul, one_mul]
 
-So the ladder's leading term is the trace functional at `z = 1` with the scale
-`K = 𝔈₀`. This is `prop:neutron-qvalue-symbolic` stated as an identity: the two
-decay readings do not merely agree numerically at leading order, they are the
-same expression. -/
-theorem E0_mul_counit_eq_QA (me q : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    E0 me q * (-counitDelta q) = QA me q := by
-  have h2 : (2 : F) ≠ 0 := by norm_num
-  unfold E0 counitDelta QA hOf
-  field_simp
-  ring
-
-/-- **The correction factor is affine in `z`**, in cross-multiplied form so no
-non-vanishing hypothesis on the counit is needed:
+/-- **The correction factor is affine in `z`**, in cross-multiplied form over `[CommRing F]`:
 `tr_M^z(Δ_S)·(2q − q² + 1) = ε(Δ_S)·(2qz − q² + 1)`. -/
-theorem traceDelta_cross_mul (q z : F) (hq : q ≠ 0) :
-    traceDelta q z * (2 * q - q ^ 2 + 1) = counitDelta q * (2 * q * z - q ^ 2 + 1) := by
+theorem traceDelta_cross_mul (q : Fˣ) (z : F) :
+    traceDelta q z * (2 * (q : F) - (q : F) ^ 2 + 1)
+      = counitDelta q * (2 * (q : F) * z - (q : F) ^ 2 + 1) := by
   unfold traceDelta counitDelta hOf
-  field_simp
-  ring
+  linear_combination
+    ((q : F) - (↑q⁻¹ : F)) * (1 - z) *
+      ((((q : F) ^ 2 - (q : F) * (↑q⁻¹ : F)) * mul_invOf_self (2 : F)) - q.mul_inv)
 
-omit [CharZero F] in
-/-- The affine correction departs from `1` linearly in `z − 1` with slope `2q`,
-stated on the numerators so no non-vanishing hypothesis is needed. Non-zero slope
-(`q ≠ 0`) is why the trace inversion for `z` is exact and unique rather than a
-fit — and, since the ladder's cosine has a different slope at `z = 1`, why the
-two routes report different `z` for one measured correction. -/
+omit [Invertible (2 : F)] in
+/-- The affine correction departs from `1` linearly in `z − 1` with slope `2q`. -/
 theorem traceNum_sub_denom (q z : F) :
     (2 * q * z - q ^ 2 + 1) - (2 * q - q ^ 2 + 1) = (z - 1) * (2 * q) := by
   ring
 
-omit [CharZero F] in
-/-- The same statement as a ratio, given a non-vanishing denominator. -/
-theorem traceRatio_sub_one (q z : F) (hden : 2 * q - q ^ 2 + 1 ≠ 0) :
-    (2 * q * z - q ^ 2 + 1) / (2 * q - q ^ 2 + 1) - 1
-      = (z - 1) * (2 * q) / (2 * q - q ^ 2 + 1) := by
-  rw [eq_div_iff hden, sub_mul, div_mul_cancel₀ _ hden, one_mul]
-  exact traceNum_sub_denom q z
+omit [Invertible (2 : F)] in
+/-- The same statement as a unit ratio, given `d : Fˣ` witnessing `2q − q² + 1`. -/
+theorem traceRatio_sub_one (q z : F) (d : Fˣ) (hd : (d : F) = 2 * q - q ^ 2 + 1) :
+    (2 * q * z - q ^ 2 + 1) * (↑d⁻¹ : F) - 1
+      = (z - 1) * (2 * q) * (↑d⁻¹ : F) := by
+  have hnum := traceNum_sub_denom q z
+  rw [← hd] at hnum
+  calc (2 * q * z - q ^ 2 + 1) * (↑d⁻¹ : F) - 1
+      = (2 * q * z - q ^ 2 + 1) * (↑d⁻¹ : F) - (d : F) * (↑d⁻¹ : F) := by rw [d.mul_inv]
+    _ = ((2 * q * z - q ^ 2 + 1) - (d : F)) * (↑d⁻¹ : F) := by ring
+    _ = (z - 1) * (2 * q) * (↑d⁻¹ : F) := by rw [hnum]
 
-omit [CharZero F] in
-/-- The affine correction is `1` exactly at `z = 1`, matching `traceDelta_one`. -/
-theorem traceRatio_at_one (q : F) (hden : 2 * q - q ^ 2 + 1 ≠ 0) :
-    (2 * q * (1 : F) - q ^ 2 + 1) / (2 * q - q ^ 2 + 1) = 1 := by
-  rw [show 2 * q * (1 : F) - q ^ 2 + 1 = 2 * q - q ^ 2 + 1 by ring]
-  exact div_self hden
+omit [Invertible (2 : F)] in
+/-- The affine correction is `1` at `z = 1`. -/
+theorem traceRatio_at_one (q : F) (d : Fˣ) (hd : (d : F) = 2 * q - q ^ 2 + 1) :
+    (2 * q * (1 : F) - q ^ 2 + 1) * (↑d⁻¹ : F) = 1 := by
+  rw [show 2 * q * (1 : F) - q ^ 2 + 1 = 2 * q - q ^ 2 + 1 by ring, ← hd, d.mul_inv]
 
-/-- The trace functional, with `K = 𝔈₀`, is `Q_A` times the affine correction:
-`𝔈₀·(−tr_M^z(Δ_S))·(2q − q² + 1) = Q_A·(2qz − q² + 1)`.
+/-- The trace functional, with `K = 𝔈₀`, is `Q_A` times the affine correction. -/
+theorem traceFunctional_eq_QA_mul_affine (me : F) (q q1 : Fˣ) (z : F)
+    (hq1 : (q1 : F) = (q : F) - 1) :
+    E0 me q q1 * (-traceDelta q z) * (2 * (q : F) - (q : F) ^ 2 + 1)
+      = QA me q * (2 * (q : F) * z - (q : F) ^ 2 + 1) := by
+  have hcross := traceDelta_cross_mul q z
+  have hbridge := E0_mul_counit_eq_QA me q q1 hq1
+  calc E0 me q q1 * (-traceDelta q z) * (2 * (q : F) - (q : F) ^ 2 + 1)
+      = -(E0 me q q1 * (traceDelta q z * (2 * (q : F) - (q : F) ^ 2 + 1))) := by ring
+    _ = -(E0 me q q1 * (counitDelta q * (2 * (q : F) * z - (q : F) ^ 2 + 1))) := by rw [hcross]
+    _ = (E0 me q q1 * (-counitDelta q)) * (2 * (q : F) * z - (q : F) ^ 2 + 1) := by ring
+    _ = QA me q * (2 * (q : F) * z - (q : F) ^ 2 + 1) := by rw [hbridge]
 
-This is the unification in one line. The ladder asserts the same left-hand side
-equals `Q_A · cos(α − u/2) · Π_k(1 + c_k u^k)`; equating the two therefore
-*defines* the `c_k` as the ratio of an affine function of `z` to a cosine of an
-affine function of `z`, with no independent content. -/
-theorem traceFunctional_eq_QA_mul_affine (me q z : F) (hq : q ≠ 0) (hq1 : q - 1 ≠ 0) :
-    E0 me q * (-traceDelta q z) * (2 * q - q ^ 2 + 1)
-      = QA me q * (2 * q * z - q ^ 2 + 1) := by
-  have hcross := traceDelta_cross_mul q z hq
-  have hbridge := E0_mul_counit_eq_QA me q hq hq1
-  calc E0 me q * (-traceDelta q z) * (2 * q - q ^ 2 + 1)
-      = -(E0 me q * (traceDelta q z * (2 * q - q ^ 2 + 1))) := by ring
-    _ = -(E0 me q * (counitDelta q * (2 * q * z - q ^ 2 + 1))) := by rw [hcross]
-    _ = (E0 me q * (-counitDelta q)) * (2 * q * z - q ^ 2 + 1) := by ring
-    _ = QA me q * (2 * q * z - q ^ 2 + 1) := by rw [hbridge]
-
-/-- The ladder phase is the counit-minus-trace discrepancy, `2α = ε − tr_M^z`.
-The corpus's *"α is neither free nor fitted: it IS the discrepancy"*, recorded
-here so both coordinates sit in one file. -/
-theorem alpha_two_mul (q z : F) : 2 * alphaOf q z = counitDelta q - traceDelta q z := by
+/-- The ladder phase is the counit-minus-trace discrepancy, `2α = ε − tr_M^z`. -/
+theorem alpha_two_mul (q : Fˣ) (z : F) : 2 * alphaOf q z = counitDelta q - traceDelta q z := by
   unfold alphaOf counitDelta traceDelta
-  ring
+  linear_combination ((z - 1) * hOf q) * mul_invOf_self (2 : F)
 
-omit [CharZero F] in
-/-- `α = 0` exactly at `z = 1`, so both coordinates are anchored at the same
-point — which is why leading-order agreement is automatic and carries no
-information about which reading is correct. -/
-theorem alpha_at_one (q : F) : alphaOf q 1 = 0 := by
+/-- `α = 0` at `z = 1`. -/
+theorem alpha_at_one (q : Fˣ) : alphaOf q 1 = 0 := by
   simp [alphaOf]
 
 end QOU.QBeta

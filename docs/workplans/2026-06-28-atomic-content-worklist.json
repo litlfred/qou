@@ -339,7 +339,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/observations/hopf-diquark.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md",
   "chapter": "observations"
  },
  {
@@ -3427,7 +3427,7 @@
    "clarity-defterm-bold",
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/predicted-spectra/beta-decay-skein.md",
+  "mdPath": "folio/quantum-observable-universe/particles-defined/beta-decay-skein.md",
   "chapter": "predicted-spectra"
  },
  {

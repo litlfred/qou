@@ -150,7 +150,7 @@ def richardson_trace_limits(Z: int, N: int) -> tuple[mp.mpf, mp.mpf]:
     rows = []
     for e in ["1e-5", "1e-6"]:
         q = mp.exp(mp.mpf(e))
-        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=q)
+        ta, tf, _chi, _w = TR.tr_m_atom_zn(Z, N, dps=60, q=q, max_rows=2)
         rows.append((ta, tf, (q - 1) / q))
     (a1, f1, h1), (a2, f2, h2) = rows
     rich = lambda v1, v2: (v2 * h1 - v1 * h2) / (h1 - h2)  # noqa: E731
@@ -282,7 +282,7 @@ def main() -> int:
     contamination = []
     for name, (Z, N) in TRACE_ISOTOPES:
         A = Z + N
-        ta, tf, _c, _w2 = TR.tr_m_atom_zn(Z, N, dps=60, q=q0)
+        ta, tf, _c, _w2 = TR.tr_m_atom_zn(Z, N, dps=60, q=q0, max_rows=2)
         dtr = tf - ta
         contamination.append({
             "isotope": name, "A": A,

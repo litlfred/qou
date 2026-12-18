@@ -1,4 +1,4 @@
-**Proof.** The lemma has one substantive input and one piece of algebra. The input is the
+The lemma has one substantive input and one piece of algebra. The input is the
 identification of the diagonal contact coefficient $C(\varrho)$ of the
 two-point kernel with the fundamental Markov trace of the braid presenting the
 knot; the algebra is that once $C$ is known, the renormalization identity can

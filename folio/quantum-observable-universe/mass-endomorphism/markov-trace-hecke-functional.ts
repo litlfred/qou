@@ -26,7 +26,7 @@ export default proposition({
   uses: ["prop:markov-trace-recursive-reducer"],
   cites: ["jones1987"],
   lean: {
-    ref: "qou:QOU.BraidKnot.HeckeFunctional.markov_trace_hecke_functional",
+    ref: "qou:QOU.BraidKnot.HeckeFunctional.Canonical.markov_trace_hecke_functional_canonical",
     validation: "not_checked",
   },
   tags: ["markov-trace", "connected-sum", "linear-functional", "knot-factor"],

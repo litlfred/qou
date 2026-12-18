@@ -12,7 +12,7 @@
   ],
   "label": "conj:miyazawa-mec-twostage-mb-and-cat6-pion-scales-conjecture",
   "kind": "conjecture",
-  "title": "Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps",
+  "title": "Physical-bridge assignments for two-body isovector pion magnetic exchange, Sweedler heavy-doublet decoupling, and pion-Compton Category-6 scale maps (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-miyazawa-mec-twostage-mb-and-cat6-pion-scales",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",

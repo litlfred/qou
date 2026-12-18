@@ -1,0 +1,68 @@
+{
+ "positive_band_k1": {
+  "n": 6,
+  "letters": 5,
+  "r_matching": [
+   1
+  ],
+  "tests": 12
+ },
+ "negative_band_k1": {
+  "n": 6,
+  "letters": 5,
+  "r_matching": [
+   1
+  ],
+  "tests": 12
+ },
+ "positive_band_k2": {
+  "n": 9,
+  "letters": 14,
+  "r_matching": [
+   2
+  ],
+  "tests": 12
+ },
+ "negative_band_k2": {
+  "n": 9,
+  "letters": 14,
+  "r_matching": [
+   2
+  ],
+  "tests": 12
+ },
+ "positive_band_k3": {
+  "n": 12,
+  "letters": 27,
+  "r_matching": [
+   3
+  ],
+  "tests": 12
+ },
+ "negative_band_k3": {
+  "n": 12,
+  "letters": 27,
+  "r_matching": [
+   3
+  ],
+  "tests": 12
+ },
+ "positive_band_k4": {
+  "n": 15,
+  "letters": 50,
+  "r_matching": [
+   4
+  ],
+  "tests": 12
+ },
+ "negative_band_k4": {
+  "n": 15,
+  "letters": 50,
+  "r_matching": [
+   4
+  ],
+  "tests": 12
+ },
+ "q0Anchor": "independent",
+ "q0AnchorReason": "Markov traces at random residues q mod primes; no q0"
+}

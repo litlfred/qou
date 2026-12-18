@@ -14,7 +14,7 @@
   "kind": "table",
   "title": "Structural dictionary between electromagnetic and electroweak–Higgs force-carrier sectors",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-electroweak-higgs-torus-link-triplet"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
   ],
   "tags": [
     "extracted-table"

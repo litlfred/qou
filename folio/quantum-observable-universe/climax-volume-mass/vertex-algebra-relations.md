@@ -12,4 +12,4 @@ $$
   \sum_{i=1}^{n-1} \bigl(\tau(\sigma_i) - \tau(\sigma_i^{-1})\bigr) = (n-1)(q - q^{-1})\,\tau(1).
 $$
 
-*The full list of the QU and QUO axioms as relations on Hecke generators is [the catalogue](#rem:vertex-algebra-relations-catalogue), and that the list presents the :refterm[vertex operator algebra]{#vertex-operator} of a QUO is [a conjecture](#conj:vertex-algebra-presentation).*
+*The full list of the QU and QUO axioms as relations on Hecke generators is [the catalogue](#rem:vertex-algebra-relations-catalogue), and that the list presents the :refterm[vertex operator algebra]{#vertex-operator} of a QUO is conjectural.*

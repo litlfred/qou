@@ -21,7 +21,7 @@ $K^\vee = \sum_{i,j} c_i (G^{-1})_{ij} b_j$.
 > Proved: a zero-weight block lies in the radical, hence $\det G = 0$, and
 > the pairing descends to the quotient by the radical.
 
-## Markov trace of NF basis elements
+**Markov trace of NF basis elements**
 
 Write $h = q - q^{-1}$ and $z = q^{3}/(q^{2}+1)$.
 
@@ -43,7 +43,7 @@ At the proton-pinned $q_0 \approx 1.1099785828$ with $z = q^3/(q^2+1)$,
 $hz^2 + z \approx 0.6912$, and the naive $z^3 \approx 0.2300$ is off by a
 factor of 3.0.
 
-## Operator identification via the dual
+**Operator identification via the dual**
 
 The Frobenius dual
 ([Frobenius dual $K^\vee$ in $H_3(q)$](#def:frobenius-dual-h3)) exactly
@@ -61,7 +61,7 @@ The electron dual $e^{-\vee}$ pairs with $T_{2,3}$ (trefoil)
 with coefficient $1$ — the Frobenius dual selects the trefoil
 operator for the electron.*
 
-## Annihilation identity (symbolic)
+**Annihilation identity (symbolic)**
 
 **Proposition.**
 *$e^- \cdot e^+ = 1$ (the identity), for all $q$.*

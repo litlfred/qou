@@ -5,6 +5,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 import QOU.Transcendental.MathlibExt.CechChernClassH2
 import MathlibExt.CechH2ColimitAndBundleClassification
 import QOU.Transcendental.MathlibExt.CechLocalLog
+import QOU.Core.CutLimit
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Topology.Homotopy.Basic
 import Mathlib.Topology.Homotopy.Equiv
@@ -957,6 +958,29 @@ theorem principalCircleChernCechH2Hom_eq_zero_iff {U : I → Opens X} (hU : IsGo
     apply ContinuousMap.ext
     intro x
     exact hη i j ⟨x.1, a.le x.2, b.le x.2⟩
+
+/-- Located-cut certificate routing `nullHomotopicRealLift`: its induced integer Čech 2-cocycle
+class agrees with `chernH2 γ ξ hξ` for every real lift `(ξ, hξ)`, and on every triple overlap point
+`x ∈ U i ⊓ U j ⊓ U k` its exact integer 2-cocycle value converges as a constant rational sequence
+cut (`QOU.Core.CutLimit.ConvergesTo`). -/
+def nullHomotopicRealLift_chernCocycle_convergesTo {U : I → Opens X}
+    (hU : IsGoodOverlapCover U)
+    (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) U) :
+    PLift
+      ((∀ (ξ : PresheafOfGroups.OneCochain (contPresheaf X (Multiplicative ℝ)) U)
+          (hξ : IsRealLift γ ξ),
+          chernH2 γ (nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
+            (isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ) =
+            chernH2 γ ξ hξ) ∧
+        ∀ (i j k : I) (x : (U i ⊓ U j ⊓ U k : Opens X)),
+          let v : ℤ :=
+            (twoCocycleToCechTwoCocycleInt
+              (chernCocycle γ (nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ)
+                (isRealLift_nullHomotopicRealLift hU.hasNullHomotopicOverlaps γ))).1 i j k x
+          QOU.Core.CutLimit.ConvergesTo (fun _ : ℕ => (v : ℚ)) (v : ℚ)) :=
+  ⟨⟨fun ξ hξ => chernH2OfGoodOverlapCover_eq_chernH2 hU γ ξ hξ,
+    fun _ _ _ _ => QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+      rw [sub_self, abs_zero, zero_div]⟩⟩
 
 end PrincipalCircleChernBridge
 

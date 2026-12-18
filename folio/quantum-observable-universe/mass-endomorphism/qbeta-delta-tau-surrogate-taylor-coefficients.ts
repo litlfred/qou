@@ -27,4 +27,8 @@ export default proposition({
       date: "2026-12-07",
     },
   ],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/qbeta-delta-tau-surrogate-taylor-coefficients-0.svg", blockIndex: 0, hash: "f8d5dee8ee93" },
+  ],
+
 });

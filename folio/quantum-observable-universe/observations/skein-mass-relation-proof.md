@@ -28,7 +28,7 @@ $b\,\mathfrak{m}(4_1) = 0$.
 Since $(a, b) \neq (0, 0)$, $\mathfrak{m}(4_1) = 0$. But the complement of
 $4_1$ is hyperbolic with $\mathrm{Vol}(4_1) = 2\,\mathrm{Cl}_2(\pi/3) > 0$,
 and $m_e$, $\rho(4_1)$ are non-zero, so $\mathfrak{m}(4_1) \neq 0$. Hence no
-such relation exists. In Lean this step is `QOU.Experimental.no_skein_relation_volume`, over any field, with the three volumes as inputs.
+such relation exists. The step holds over any field, with the three volumes as inputs.
 
 For $\mathfrak{m} = |\mathrm{tr}_M(\cdot)|$, the Hecke skein relation gives
 $\mathrm{tr}_M(L_+) - \mathrm{tr}_M(L_-) = (q - q^{-1})\,\mathrm{tr}_M(L_0)$ up

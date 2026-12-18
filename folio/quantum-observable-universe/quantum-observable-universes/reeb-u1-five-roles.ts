@@ -2,7 +2,7 @@ import { remark } from "../../schema/builders";
 
 export default remark({
   label: "rem:reeb-u1-five-roles",
-  interprets: "prop:reeb-u1-chart-swap",
+  interprets: "conj:reeb-u1-chart-swap",
   title:
     "Five roles of the Reeb $U(1)$: Wick rotation, $i$, chart-swap, knot framing, OS reflection",
   tags: [
@@ -14,7 +14,7 @@ export default remark({
     "knot-operator",
   ],
   uses: [
-    "prop:reeb-u1-chart-swap",
+    "conj:reeb-u1-chart-swap",
     "rem:affine-chart-origin-of-i-and-q",
     "def:frobenius-hopf-aether",
     "def:reeb-thermal-circle",

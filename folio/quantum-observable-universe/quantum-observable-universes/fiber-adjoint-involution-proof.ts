@@ -9,4 +9,7 @@ export default proof({
     "def:frobenius-pairing",
     "lem:qou-exists-axiom-2",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"This is [axiom 2](#lem:qou-exists-axiom-2).\" (forward link; lem:qou-exists-axiom-2 now links back to this step.)" },
+  ],
 });

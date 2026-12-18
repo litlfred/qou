@@ -5,13 +5,13 @@ and $8 = (\dim V)^2 - 1$ at $\dim V = 3$: the flavor singlet and the octet.
 That the octet is irreducible, so that the splitting is
 $\mathbf{3} \otimes \bar{\mathbf{3}} = \mathbf{8} \oplus \mathbf{1}$
 into irreducibles, is the classical decomposition of $\mathrm{SU}(3)$
-representation theory \cite{fulton-harris1991}, cited and not proved here.*
+representation theory \cite{fulton-harris1991}, a cited input.*
 
-> **Scope.** The machine-checked part is the idempotent algebra of the
+> **Scope.** The part proved in full generality is the idempotent algebra of the
 > splitting, valid in any $k$-linear category, together with $[3]_q \neq 0$
 > for real $q \neq 0$ and the count $9 = 8 + 1$. The dimension
 > $\dim \ker e = 8$ (by rank--nullity, since $e$ is onto) and the weight
-> table below are the narrative argument of the proof, not formalised.
+> table below follow from the narrative argument of the proof.
 
 A meson is a quark--antiquark bound state.  In the flavor
 $\mathrm{SU}(3)_{\mathrm{f}}$ classification, a quark transforms in the fundamental

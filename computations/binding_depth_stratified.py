@@ -57,6 +57,7 @@ Ref: PR #814 (silver-ratio + Pell-Lucas c_k benchmark)
 from __future__ import annotations
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import os
 import sys
 from pathlib import Path
@@ -66,7 +67,9 @@ sys.path.insert(0, str(HERE))
 
 import mpmath as mp
 
-from _precision import set_compute_dps, fmt
+from _precision import set_compute_dps, fmt, fmt_datum
+set_compute_dps(85)
+
 from witness_base import WitnessBuilder
 from codata_constants import (
     AME_B_DEUTERON_MEV_VALIDATION,
@@ -88,8 +91,9 @@ B_AME = {
     "3He": AME_B_HE3_MEV_VALIDATION,
     "4He": AME_B_HE4_MEV_VALIDATION,
 }
+_AME_SIG = {"D": 8, "T": 8, "3He": 9, "4He": 9}
 
-ZN = {"D": (1, 1), "T": (1, 2), "3He": (2, 1), "4He": (2, 2)}
+ZN = {_lab: _nuclide(_lab).zn for _lab in ("D", "T", "3He", "4He")}
 
 
 def alpha_k(k: int) -> mp.mpf:
@@ -216,7 +220,7 @@ def compute_atom_binding(Z: int, N: int) -> dict:
 
 
 def main() -> int:
-    set_compute_dps()
+    set_compute_dps(85)
     builder = WitnessBuilder("binding-depth-stratified")
     builder.set_description(
         "Depth-stratified α_k · Φ_k binding via prop:plancherel-term-7-"
@@ -225,9 +229,9 @@ def main() -> int:
         "H_{3A}; binding is the categorical difference Φ_k(β_K) − "
         "Φ_k(T_constit^K) summed with structural α_k weights."
     )
-    builder.add_parameter("m_e_CAL1_MeV", str(M_E_MEV))
+    builder.add_parameter("m_e_CAL1_MeV", fmt_datum(M_E_MEV, 11))
     builder.add_parameter("alpha_k_geq_4_MeV",
-                           str(mp.mpf(str(M_E_MEV)) * 8 * mp.catalan))
+                           fmt(M_E_MEV * 8 * mp.catalan))
 
     # 4He deferred unless INCLUDE_4HE=1 (H_12 character > 12 GB RAM)
     include_4he = os.environ.get("INCLUDE_4HE") == "1"
@@ -242,7 +246,7 @@ def main() -> int:
         B_pred = mp.mpf(r["B_MeV"])
         B_emp = B_AME[atom]
         ratio = B_pred / B_emp if B_emp > 0 else mp.mpf("nan")
-        r["B_AME_MeV"] = fmt(B_emp)
+        r["B_AME_MeV"] = fmt_datum(B_emp, _AME_SIG[atom])
         r["ratio_pred_over_AME"] = float(ratio)
         results[atom] = r
         print(f"  {atom:<6} {Z:>3} {N:>3} {3*(Z+N):>6} "
@@ -286,9 +290,9 @@ def main() -> int:
 
     builder.add_assertion(
         "data_loaded",
-        computed=B_AME["D"],
-        expected=AME_B_DEUTERON_MEV_VALIDATION,
-        tolerance=1e-10,
+        computed=fmt_datum(B_AME["D"], 8),
+        expected=fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8),
+        tolerance="1e-10",
         unit="B(D) MeV",
         source="AME 2020 deuteron binding",
     )

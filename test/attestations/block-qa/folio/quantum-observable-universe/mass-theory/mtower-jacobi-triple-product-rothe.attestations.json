@@ -1,0 +1,46 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe",
+    "path": "folio/quantum-observable-universe/mass-theory/mtower-jacobi-triple-product-rothe"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4b8f22abe3d1",
+          "ts": "0ac1a9bded85",
+          "lean": "2a6583d72c97",
+          "lean_statement": "07264441573b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:lean-backing-mass-theory",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:31:40.994Z",
+        "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
+        "severity": "major",
+        "evidence": "New bundle QOU.MassTheory.Backing.MtowerJacobiTripleProductRothe.mtower_jacobi_triple_product_rothe over any CommRing: both finite bilateral Rothe identities in R[x,x^-1], p^(N-|r-N|+1) divides [2N,r]_p (p;p)_N - 1, and both formal Jacobi triple products in (R[x,x^-1])[[u]] (infinite products as stabilised coefficient limits)."
+      },
+      {
+        "field_hash": {
+          "md": "b07aea5f79ff",
+          "ts": "b6e0947a9baa"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:34.132390Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "mtower-jacobi-triple-product-rothe.md:19 retargeted to rem:mtower-q-base-product-form with ranges 0<=y<q and 1/q<x<q for x and 1/x together (correct); identity -Li2^q(-x)-Li2^q(-1/x)=h ln sum q^{-n^2}x^n - h ln(q^-2;q^-2)_inf verified q=1.3, x=0.8,1.2 (resid <3e-41). Lean mtower_jacobi_triple_product_rothe is formal/ring-level, uses no Li2, compiles, standard axioms."
+      }
+    ]
+  }
+}

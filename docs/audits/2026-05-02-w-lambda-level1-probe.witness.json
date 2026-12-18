@@ -1,8 +1,8 @@
 {
   "computation": "volume-shell-w-lambda-level1-probe",
-  "computedAt": "2026-05-02T22:48:12.818946+00:00",
-  "q0": 1.1099785955541805,
-  "ansatz": "w_\u03bb^(1) = (d_q(\u03bb)\u00b2 / [n]_q!) \u00b7 \u03b4(c(\u03bb)=0)",
+  "computedAt": "2026-12-15T23:32:27.557813+00:00",
+  "q0": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+  "ansatz": "w_λ^(1) = (d_q(λ)² / [n]_q!) · δ(c(λ)=0)",
   "atoms": [
     {
       "Z": 1,
@@ -10,12 +10,12 @@
       "A": 2,
       "n_strands": 6,
       "n_self_conj_partitions": 1,
-      "total_level1": 0.0,
-      "abs_level1": 0.0,
+      "total_level1": "0.0",
+      "abs_level1": "0.0",
       "top_contributions": [],
       "atom": "D",
-      "binding_per_nucleon_AME": 0.4655287150000049,
-      "time_s": 0.0002598762512207031
+      "binding_per_nucleon_AME": "1.1122831",
+      "time_s": "0.00121971"
     },
     {
       "Z": 2,
@@ -23,8 +23,8 @@
       "A": 3,
       "n_strands": 9,
       "n_self_conj_partitions": 2,
-      "total_level1": 0.00586727064782439,
-      "abs_level1": 0.00586727064782439,
+      "total_level1": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+      "abs_level1": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
       "top_contributions": [
         {
           "partition": [
@@ -32,14 +32,14 @@
             3,
             3
           ],
-          "weight": 0.00586727064782439,
+          "weight": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
           "character": 1,
-          "contribution": 0.00586727064782439
+          "contribution": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792"
         }
       ],
       "atom": "3He",
-      "binding_per_nucleon_AME": 2.141506243333424,
-      "time_s": 0.0003650188446044922
+      "binding_per_nucleon_AME": "2.57268044",
+      "time_s": "0.000850083"
     },
     {
       "Z": 1,
@@ -47,8 +47,8 @@
       "A": 3,
       "n_strands": 9,
       "n_self_conj_partitions": 2,
-      "total_level1": 0.00586727064782439,
-      "abs_level1": 0.00586727064782439,
+      "total_level1": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
+      "abs_level1": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
       "top_contributions": [
         {
           "partition": [
@@ -56,14 +56,14 @@
             3,
             3
           ],
-          "weight": 0.00586727064782439,
+          "weight": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792",
           "character": 1,
-          "contribution": 0.00586727064782439
+          "contribution": "0.005867270413480227833234981021278302311340558305936220512475360841551949911511700840792"
         }
       ],
       "atom": "3H",
-      "binding_per_nucleon_AME": 1.9649556733334066,
-      "time_s": 0.0002837181091308594
+      "binding_per_nucleon_AME": "2.8272654",
+      "time_s": "0.000768708"
     },
     {
       "Z": 2,
@@ -71,12 +71,12 @@
       "A": 4,
       "n_strands": 12,
       "n_self_conj_partitions": 3,
-      "total_level1": 0.0,
-      "abs_level1": 0.0,
+      "total_level1": "0.0",
+      "abs_level1": "0.0",
       "top_contributions": [],
       "atom": "4He",
-      "binding_per_nucleon_AME": 6.427226477500085,
-      "time_s": 0.00031280517578125
+      "binding_per_nucleon_AME": "7.0739156",
+      "time_s": "0.000631375"
     },
     {
       "Z": 3,
@@ -84,12 +84,12 @@
       "A": 6,
       "n_strands": 18,
       "n_self_conj_partitions": 5,
-      "total_level1": 0.0,
-      "abs_level1": 0.0,
+      "total_level1": "0.0",
+      "abs_level1": "0.0",
       "top_contributions": [],
       "atom": "6Li",
-      "binding_per_nucleon_AME": 4.430030000000102,
-      "time_s": 0.00047326087951660156
+      "binding_per_nucleon_AME": "5.3323312",
+      "time_s": "0.000789959"
     },
     {
       "Z": 4,
@@ -97,8 +97,8 @@
       "A": 9,
       "n_strands": 27,
       "n_self_conj_partitions": 14,
-      "total_level1": 1.7804150868669415,
-      "abs_level1": 1.7804150868669415,
+      "total_level1": "1.780412444693587528835156949118524312943492768097676695599449562312085499288738155999",
+      "abs_level1": "1.780412444693587528835156949118524312943492768097676695599449562312085499288738155999",
       "top_contributions": [
         {
           "partition": [
@@ -109,14 +109,14 @@
             3,
             3
           ],
-          "weight": 0.037091980976394615,
+          "weight": "0.03709192593111640685073243643996925651965609933536826449165519921483511475717535905888",
           "character": 48,
-          "contribution": 1.7804150868669415
+          "contribution": "1.780412444693587528835156949118524312943492768097676695599449562312085499288738155999"
         }
       ],
       "atom": "9Be",
-      "binding_per_nucleon_AME": 5.744320000000016,
-      "time_s": 0.001737833023071289
+      "binding_per_nucleon_AME": "6.4626693",
+      "time_s": "0.00219892"
     },
     {
       "Z": 6,
@@ -124,8 +124,8 @@
       "A": 12,
       "n_strands": 36,
       "n_self_conj_partitions": 33,
-      "total_level1": 0.1352378668436294,
-      "abs_level1": 0.1352378668436294,
+      "total_level1": "0.1352374105017211086559064212892490500029961847329240753010014643008038354689762702623",
+      "abs_level1": "0.1352374105017211086559064212892490500029961847329240753010014643008038354689762702623",
       "top_contributions": [
         {
           "partition": [
@@ -136,14 +136,14 @@
             6,
             6
           ],
-          "weight": 0.0010245292942699198,
+          "weight": "0.001024525837134250823150806221888250378810577157067606631068192911369726024136259841280",
           "character": 132,
-          "contribution": 0.1352378668436294
+          "contribution": "0.1352374105017211086559064212892490500029961847329240753010014643008038354689762702623"
         }
       ],
       "atom": "12C",
-      "binding_per_nucleon_AME": 6.777900000000045,
-      "time_s": 0.004755973815917969
+      "binding_per_nucleon_AME": "7.6801446",
+      "time_s": "0.00444658"
     },
     {
       "Z": 8,
@@ -151,14 +151,23 @@
       "A": 16,
       "n_strands": 48,
       "n_self_conj_partitions": 87,
-      "total_level1": 0.0,
-      "abs_level1": 0.0,
+      "total_level1": "0.0",
+      "abs_level1": "0.0",
       "top_contributions": [],
       "atom": "16O",
-      "binding_per_nucleon_AME": 7.0739825000000565,
-      "time_s": 0.019532442092895508
+      "binding_per_nucleon_AME": "7.9762072",
+      "time_s": "0.0137978"
     }
   ],
-  "correlation_level1_vs_binding": 0.24591686759589867,
-  "interpretation": "Tests whether the Plancherel weight restricted to self-conjugate partitions of 3A captures the level-1 binding-energy structure. \u03b4(c=0) is the simplest shell-aware enrichment from conj:categorical-neutrality-saturated-shells. If correlation > 0.7 and 4He shows spike vs neighbours, ansatz captures Volume+Shell. Negative or noisy result \u2192 need full BB-spectral-sequence weight, not bare Plancherel restriction."
+  "correlation_level1_vs_binding": "0.2347746204684345320210713296831609758774846367387341043947771417050223541965658219256",
+  "interpretation": "Tests in 85-dps mpmath whether the Plancherel weight restricted to self-conjugate partitions of 3A captures level-1 binding-energy structure (informative negative result: exact MN cancellation at magic shells requires full spectral-sequence weights rather than bare self-conjugate Plancherel).",
+  "scriptFile": "audit_2026_05_02_w_lambda_level1_probe.py",
+  "durationMs": 0,
+  "scriptHash": "c8ec7066f215",
+  "scriptCommitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "commitSha": "83ff78b382a099b538b43e8fc3876f95422e2105",
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

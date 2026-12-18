@@ -928,14 +928,54 @@ function fileHeadAliases(decls: Decl[]): Map<string, string> {
   return out;
 }
 
+/**
+ * Class names bound by an ANONYMOUS instance binder `[C …]` (no `name :`).
+ *
+ * With no binder name there is nothing to project through, so the proof writes
+ * the projection as `C.field` instead of `ctx.field`, and every pattern above
+ * (all keyed on a lowercase binder variable) misses it. Bean `qou-1ccx`: the
+ * Python rule-2 audit was taught this shape in PR #8919; this is the same
+ * teaching for the TS audit. The key is the class's last name component, so
+ * `[QOU.Foo.HasClaim X]` and `HasClaim.claim` meet.
+ */
+function anonymousInstanceClasses(sig: string): Set<string> {
+  const out = new Set<string>();
+  let depth = 0;
+  let start = -1;
+  for (let i = 0; i < sig.length; i++) {
+    const c = sig[i];
+    if (c === "[" ) {
+      if (depth === 0) start = i;
+      depth++;
+    } else if (c === "]") {
+      depth--;
+      if (depth === 0 && start >= 0) {
+        const inner = sig.slice(start + 1, i).trim();
+        // A named binder has a depth-0 `name :`; an anonymous one starts with the class.
+        if (!/^[a-z_][\w']*\s*:/.test(inner)) {
+          const m = inner.match(/^([A-Za-z_][\w'.]*)/);
+          if (m) out.add(m[1].split(".").pop()!);
+        }
+        start = -1;
+      }
+    }
+  }
+  return out;
+}
+
+/** `C.field` / `by exact C.field`, where `C` (possibly namespaced) starts with a capital. */
+const ANON_PROJECTION_BODY =
+  /^(?:by\s+exact\s+)?((?:[A-Za-z_][\w']*\.)*[A-Z][\w']*)\.([A-Za-z_][\w']*)\s*$/;
+
 function projectionTypeMatchesConclusion(
   d: Decl,
   carriers: Map<string, Decl>,
   variable: string,
   fields: string[],
   aliases: Map<string, string>,
+  carrierOverride?: string,
 ): boolean {
-  const carrierName = binderCarriers(d.sig).get(variable);
+  const carrierName = carrierOverride ?? binderCarriers(d.sig).get(variable);
   if (!carrierName) return false;
   const carrier = carriers.get(carrierName);
   if (!carrier) return false; // declared in another file — stay conservative
@@ -964,7 +1004,12 @@ function projectionTypeMatchesConclusion(
   };
   const concl = conclusionTypeAscription(d.sig);
   if (!concl) return false;
-  const nc = ws(concl.replace(new RegExp(`\\b${variable}\\.`, "g"), ""));
+  const nc = ws(
+    concl.replace(
+      new RegExp(`\\b${variable.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\.`, "g"),
+      "",
+    ),
+  );
   if (types.length === 1) return ws(types[0]!) === nc;
   // A tuple splits a conjunction across one field per conjunct.
   const bare = ws(types.join(" ∧ "));
@@ -1011,7 +1056,27 @@ function detectSelfAssuming(
     pat = "applied-tuple-projection";
     field = body.match(/\.([A-Za-z_][\w']*)/)?.[1];
   }
-  if (!pat) return undefined;
+  if (!pat) {
+    // qou-1ccx: anonymous instance binder `[HasClaim X]` proved by
+    // `HasClaim.claim`. Reported only on a character-exact type match of the
+    // field against the conclusion (the under-count rule), and EXEMPT like the
+    // other type-matched route, so it enters the review ledger as needs-agent
+    // without turning the gate red in the commit that finds it.
+    const am = body.match(ANON_PROJECTION_BODY);
+    if (!am) return undefined;
+    const cls = am[1].split(".").pop()!;
+    if (!anonymousInstanceClasses(d.sig).has(cls)) return undefined;
+    if (!projectionTypeMatchesConclusion(d, carriers, am[1], [am[2]], aliases, cls))
+      return undefined;
+    const h = mk(d, "proof-no-self-assuming-projection", "anonymous-binder-projection", true);
+    h.exempt_reason =
+      "type-matched projection through an anonymous instance binder (qou-1ccx; tracked, triage pending)";
+    h.detail =
+      `the proof is \`${am[1]}.${am[2]}\`, a field of the anonymous instance ` +
+      `binder \`[${cls} …]\` whose declared type is character-identical to the ` +
+      "conclusion — the theorem returns its own claim.";
+    return h;
+  }
   if (
     pat !== "tuple-projection" &&
     pat !== "applied-tuple-projection" &&
@@ -2339,6 +2404,103 @@ function detectSelfDischargedPropField(d: Decl, doc: string): Hit | undefined {
   return h;
 }
 
+/** Two free **data** fields that occur in the carrier's equations only as
+ * factors of one product with each other — `y_λ : Partition n → R` and
+ * `χ : Partition n → A → R` appearing only as `… y_λ λ * χ λ x …`.
+ *
+ * An equation on the PRODUCT pins neither factor: an instance can rescale
+ * `y ↦ c·y`, `χ ↦ χ/c` for any unit `c` and still satisfy every field, so a
+ * conditional result that reads off `y` alone is unconstrained. Machine-checked
+ * on the exemplar by `yLambda_not_pinned` (PR #6097): every nonzero rational is
+ * realised as the weight at every partition by a witness satisfying the whole
+ * class. `WedderburnDecomp` was later repaired by turning `χ` into an algebra
+ * map `ρ_λ` (so `χ^λ(1) = f^λ` is forced); that is the honest fix this hit
+ * asks for — or a normalisation field on one factor.
+ *
+ * Neither `proof-no-empty-prop-carrier`, `proof-claims-unencoded` nor the
+ * trivial-true detector sees this: every field can be a true sentence about a
+ * genuine object. It is a property of the class's FIELD GRAPH, which is why it
+ * is a separate detector from `detectSelfDischargedPropField` (statement shape)
+ * and the projection detectors (proof term). Bean `qou-qcy6`.
+ *
+ * HIGH-RECALL, agent-confirmed, and NOT a verdict: the regex reads a product as
+ * `a args… * b args…` (either order) and cannot see a normalisation imposed
+ * elsewhere (an `extends`, a typeclass on the codomain, a lemma in another
+ * file). A hit means "check whether anything pins one factor", nothing more. */
+function detectProductOnlyFields(d: Decl, doc: string): Hit | undefined {
+  if (d.kind !== "class" && d.kind !== "structure") return undefined;
+  const fields = classFields(d);
+  const clean = (s: string) =>
+    s.replace(/--.*$/, "").replace(/\s+/g, " ").trim();
+  const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // SCALAR data fields only: not a proposition, and the codomain (after the
+  // last `→`) is a scalar ring — ℝ, ℚ, ℂ, ℤ or a one-letter ring variable.
+  // A product of OPERATORS (`E * F`, `d₁ * d₀`) is composition, and an
+  // equation on it (a commutator, `d² = 0`) is genuine structure; the
+  // unit-rescaling argument is about scalar coefficients. Measured on qou
+  // main 2026-12-15: without this filter, 49 candidates, dominated by
+  // operator-valued fields (QuantumSu2, Complex2, CategoricalQExtDeriv).
+  // One-letter ring variables only by the corpus's ring names (`R`, `K`, `S`);
+  // `A` is the algebra, whose elements are operators.
+  const SCALAR = /^(ℝ|ℚ|ℂ|ℤ|R|K|S|𝕜)$/;
+  const data = fields.filter((f) => {
+    const t = clean(f.type);
+    if (t === "" || PROP_CONCLUSION.test(t) || /^(Prop|Type|Sort)\b/.test(t)) return false;
+    const cod = t.split("→").pop()!.trim();
+    return SCALAR.test(cod);
+  });
+  if (data.length < 2) return undefined;
+  // An argument token: an identifier, numeral or parenthesised group without `*`.
+  const ARG = String.raw`(?:\s+(?:[^\s*+\-=,;()⟨⟩]+|\([^()*]*\)))*`;
+  const pairs: string[] = [];
+  for (let i = 0; i < data.length; i++) {
+    for (let j = i + 1; j < data.length; j++) {
+      const a = data[i].name, b = data[j].name;
+      const word = (x: string) => new RegExp(`(^|[^\\w.'])${esc(x)}(?![\\w'])`, "g");
+      const prodAB = new RegExp(
+        `(^|[^\\w.'])${esc(a)}${ARG}\\s*\\*\\s*\\(?\\s*${esc(b)}(?![\\w'])`, "g");
+      const prodBA = new RegExp(
+        `(^|[^\\w.'])${esc(b)}${ARG}\\s*\\*\\s*\\(?\\s*${esc(a)}(?![\\w'])`, "g");
+      let occA = 0, occB = 0, prods = 0;
+      for (const g of fields) {
+        if (g.name === a || g.name === b) continue;
+        const t = clean(g.type);
+        occA += (t.match(word(a)) ?? []).length;
+        occB += (t.match(word(b)) ?? []).length;
+        prods += (t.match(prodAB) ?? []).length + (t.match(prodBA) ?? []).length;
+      }
+      // An inverse pair (`q * q_inv = 1`) is a unit encoded honestly, not an
+      // unpinned coefficient: skip a pair whose product only ever equals 1.
+      const unitEq = new RegExp(`=\\s*1\\s*$`);
+      const inverseOnly = fields
+        .filter((g) => g.name !== a && g.name !== b)
+        .map((g) => clean(g.type))
+        .filter((t) => word(a).test(t))
+        .every((t) => unitEq.test(t));
+      // Every occurrence of each is inside one of their mutual products.
+      if (prods > 0 && occA === prods && occB === prods && !inverseOnly)
+        pairs.push(`${a} · ${b}`);
+    }
+  }
+  if (pairs.length === 0) return undefined;
+  const names = pairs.join(", ");
+  if (MARKER_OPT_OUT.test(doc)) {
+    const h = mk(d, "proof-claims-unencoded", "product-underdetermined-fields", true);
+    h.exempt_reason = "explicit @marker / opaque-tag opt-out";
+    h.detail = `free data fields occurring only as a product (${names}) — honestly framed; tracked not counted`;
+    return h;
+  }
+  const h = mk(d, "proof-claims-unencoded", "product-underdetermined-fields", false);
+  h.detail =
+    `free data fields that occur in the class's equations only as factors of ` +
+    `one product (${names}) — rescaling one factor by a unit and the other by ` +
+    `its inverse satisfies every field, so neither is pinned and an ` +
+    `[${d.name}]-conditional result about one factor alone is unconstrained. ` +
+    `Normalise one factor (a field, or a structured type such as an AlgHom), ` +
+    `or state results only about the product`;
+  return h;
+}
+
 /** A class/structure field whose Prop is a **tautology about the subject** —
  * neither empty (`proof-no-empty-prop-carrier`) nor literally `: True`
  * (`true-class-field`), but provable for an *arbitrary* substitution of the
@@ -2948,6 +3110,7 @@ function scanFile(absPath: string, onlyCat: Category | undefined): Hit[] {
     push(detectTrueClassField(d, doc + "\n" + rawSpan));
     push(detectPropUniverseField(d, doc + "\n" + rawSpan));
     push(detectSelfDischargedPropField(d, doc + "\n" + rawSpan));
+    push(detectProductOnlyFields(d, doc + "\n" + rawSpan));
     push(detectTautologicalField(d, doc + "\n" + rawSpan));
   }
   const importHit = detectImportOrder(origLines);

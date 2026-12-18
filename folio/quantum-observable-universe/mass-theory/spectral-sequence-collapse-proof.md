@@ -1,4 +1,3 @@
-*Proof.*
 A separable algebra has $\mathrm{HH}^k(A, M) = 0$ for $k \geq 1$ and
 every bimodule $M$ (Hochschild 1945; this is the associative analogue
 of Whitehead's lemma, not Whitehead's lemma itself).  A semisimple

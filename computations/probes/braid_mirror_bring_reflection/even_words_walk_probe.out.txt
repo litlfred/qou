@@ -1,0 +1,14 @@
+('s0', 's0') 84
+('s0', 's1') 56
+('s0', 's1Inv') 42
+('s0Inv', 's0Inv') 84
+('s0Inv', 's1') 42
+('s0Inv', 's1Inv') 136
+('s1', 's0') 136
+('s1', 's0Inv') 42
+('s1', 's1') 84
+('s1Inv', 's0') 42
+('s1Inv', 's0Inv') 56
+('s1Inv', 's1Inv') 84
+even pair orbit 360
+even: mirror vs r equal 26 vs alpha 54

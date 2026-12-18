@@ -3,12 +3,12 @@
   "description": "Computes the deferred genus-4 Epstein det'\u0394 measures on Jac(Bring) at the principally polarized period \u03c4\u2080\u00b7M (Thm 2.12) and the diagonal period \u03c4\u2080\u00b7diag(5,5,5,1), via Fincke\u2013Pohst norm-cutoff enumeration (unblocks the thin Bring modulus that stalled the 2026-07-18 box enumeration). Validated genus-1 exact (\u03b7-form) + independent factorized-theta cross-checks at genus 2 and genus 4. No q\u2080; no 8\u03c0; nothing wired.",
   "auditOnly": "docs/audits/2026-07-19-bring-genus4-polarized-epstein-detprime.md",
   "tier": "structural-exact machinery (genus-1 exact + factorized-theta cross-checks) + scope-(a) genus-4 numbers",
-  "computedAt": "2026-08-23T08:52:46.728742+00:00",
-  "commitSha": "aa25078f38b2dfcb42a871fd0ca409896790dbfe",
+  "computedAt": "2026-12-16T02:34:22.721683+00:00",
+  "commitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
   "engine": "numpy+mpmath",
-  "engineVersion": "2.4.6/1.4.1",
+  "engineVersion": "2.5.0/1.4.1",
   "scriptFile": "bring_genus4_polarized_epstein_detprime_probe.py",
-  "scriptHash": "a9bd0b89dd9d",
+  "scriptHash": "1be201c08fdc",
   "assertions": [
     {
       "name": "genus1_fp_reproduces_eta_form",
@@ -28,7 +28,7 @@
     {
       "name": "genus4_diag_fp_eq_factorized_theta",
       "passed": true,
-      "detail": "FP=1472396096180.93847656 vs factorized=1472396096170.22558594 (pts 22106/1032604)"
+      "detail": "FP=1472396096180.93896484 vs factorized=1472396096181.33105469 (pts 22106/1032604)"
     },
     {
       "name": "genus4_polarized_cutoff_converged",
@@ -38,14 +38,14 @@
   ],
   "allPassed": true,
   "result": {
-    "measure_polarized_M": 1.3875799110753446,
-    "measure_diagonal": 1472396096180.9385,
-    "polarization_theta_factor_ratio_pol_over_diag": 9.42395809574891e-13,
-    "retracted_naive_product": 8.226285221978587,
-    "ratio_pol_over_naive": 0.16867636772039904,
-    "ratio_pol_over_8pi": 0.05521005044566342,
-    "ratio_pol_over_8": 0.17344748888441808,
-    "ratio_diag_over_naive": 178986754829.14966,
+    "measure_polarized_M": "1.38757991107534",
+    "measure_diagonal": "1472396096180.94",
+    "polarization_theta_factor_ratio_pol_over_diag": "9.42395809574889e-13",
+    "retracted_naive_product": "8.22628522197859",
+    "ratio_pol_over_naive": "0.168676367720399",
+    "ratio_pol_over_8pi": "0.0552100504456633",
+    "ratio_pol_over_8": "0.173447488884418",
+    "ratio_diag_over_naive": "178986754829.15",
     "verdict": "GENUS-4 POLARIZED EPSTEIN det'\u0394 \u2014 DEFERRED PIECE COMPUTED (scope-(a); no q\u2080, no 8\u03c0 manufactured, nothing wired): Fincke\u2013Pohst norm-cutoff enumeration unblocks the thin Bring modulus. measure(\u03c4\u2080\u00b7M, principally polarized) = 1.38757991 (O(1)); measure(\u03c4\u2080\u00b7diag(5,5,5,1)) = 1.472396e+12 (the product-period BLOW-UP); polarization theta-factor = 9.424e-13 \u2014 the integer M-lattice theta is precisely what removes the ~12-orders blow-up of the near-degenerate product period. Both differ from the retracted naive product 8.226 (pol/naive = 0.168676) and neither is 8\u03c0 (pol/8\u03c0 = 0.055210). Machinery validated genus-1 exact + genus-2/genus-4 factorized-theta cross-checks. \u03c0 stays RT/Front-2; NO tier change."
   },
   "context": {
@@ -53,5 +53,9 @@
     "structure_source": "\u03c4_B=\u03c4\u2080\u00b7M, M=[[4,1,-1,1],[1,4,1,-1],[-1,1,4,1],[1,-1,1,4]] (Braden\u2013Disney-Hogg arXiv:2208.13692 Thm 2.12) + Prop 4.6 diag(5,5,5,1); PDF library/arxiv-2208.13692v1/2208.13692v1.pdf",
     "method": "Fincke\u2013Pohst exact norm-cutoff (Q=14, tail<8.5e-20) + Chowla\u2013Selberg heat-kernel split identical to the 2026-07-18 sibling",
     "scope_guard": "no q\u2080, no 8\u03c0 manufactured, nothing wired, no tier change; scope-(a)"
-  }
+  },
+  "scriptCommitSha": "5511ca9899c934274520bb81fbbaa325216054bf",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

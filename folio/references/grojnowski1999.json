@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "grojnowski1999",
+  "type": "article",
+  "title": "Affine $\\mathfrak{sl}_p$ controls the representation theory of the symmetric group and related Hecke algebras",
+  "author": [
+    {
+      "family": "Grojnowski",
+      "given": "Ian"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        1999
+      ]
+    ]
+  },
+  "number": "arXiv:math/9907129",
+  "URL": "https://arxiv.org/abs/math/9907129"
+}

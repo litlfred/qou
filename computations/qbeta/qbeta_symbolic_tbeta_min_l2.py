@@ -201,11 +201,11 @@ def main() -> int:
     print("=" * 78)
     print("Numeric sanity check at q_0  (vs witness T_beta_nf_coefficients)")
     print("=" * 78)
-    with open(
-        _pb.witness_path("q-pinning-50-digit.witness.json", HERE),
-        encoding="utf-8",
-    ) as f:
-        q0_str = json.load(f)["derived_50_digit"]["q"]
+    # q0 from q_parameter (proton by default, muon under QOU_Q0_ANCHOR=muon),
+    # the anchor of the knot-operator witness compared against below. It used
+    # to read q-pinning-50-digit.witness.json:derived_50_digit.q, the muon pin,
+    # against a proton witness (qou-aj91).
+    from q_parameter import Q_50_DIGIT_STR as q0_str
     q0 = sp.Float(q0_str, 50)
 
     with open(

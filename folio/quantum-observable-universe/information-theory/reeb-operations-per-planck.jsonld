@@ -14,8 +14,10 @@
   "kind": "proposition",
   "title": "Discrete iterations per Reeb circuit",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-planck-time",
-    "papers/quantum-observable-universe/blocks/rem-discrete-planck-step"
+    "papers/quantum-observable-universe/blocks/def-planck-time"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-reeb-operations-per-planck"
   ],
   "tags": [
     "planck-time",

@@ -14,7 +14,7 @@ Every element $(f_m)$ of the Habiro ring expands cyclotomically \cite{habiro2004
 
 *Part 3: evaluation at $q = i$.* The factor $1 - q^4$ of $(q;q)_4$ vanishes at $q = i$, so evaluation at $i$ is defined on $\mathbb{Z}[q]/((q;q)_4)$, and composing with the projection to level $4$ gives a ring map $\widehat{\mathbb{Z}[q]} \to \mathbb{Z}[i]$ sending $q$ to $i$. If $(1+q^2)\,y = q^3$ held in the Habiro ring, applying this map would give $0 = (1 + i^2)\,y(i) = i^3 = -i$, which is false. $\square$
 
-## Remark: no global $\mathbb{C}$-meromorphic continuation
+**Remark: no global $\mathbb{C}$-meromorphic continuation**
 
 Two specific obstructions exclude a single meromorphic continuation across $S^1$ of a general element of the Habiro ring:
 
