@@ -87,6 +87,7 @@ export default chapter({
       label: "sec:vacuum-calculus",
       blocks: [
         "vacuum-calculus-intro",
+        "universal-calculus-karoubi",
         "categorical-q-ext-deriv",
         "categorical-q-ext-deriv-exists",
         "categorical-q-ext-deriv-exists-proof",
