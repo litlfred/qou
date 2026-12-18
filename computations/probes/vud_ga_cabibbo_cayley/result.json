@@ -1,0 +1,84 @@
+{
+ "checks": {
+  "U^2=[2]U n=2": true,
+  "tr(1)=1 n=2": true,
+  "tr(U1)=1/[2] n=2": true,
+  "U^2=[2]U n=3": true,
+  "tr(1)=1 n=3": true,
+  "tr(U1)=1/[2] n=3": true,
+  "Markov tr(U1U2)=1/[2]^2": true,
+  "TL relation U1U2U1=U1": true,
+  "idempotent f2": true,
+  "idempotent e1 (TL2)": true,
+  "idempotent f3": true,
+  "idempotent e1 (TL3, minimal (2,1))": true,
+  "idempotent z_(2,1) central": true
+ },
+ "S1": {
+  "tr f2 = [3]/[2]^2": {
+   "expr": "(q**2 - q + 1)*(q**2 + q + 1)/(q**2 + 1)**2",
+   "at_q1": "3/4",
+   "equals_[3]/[2]^2": true
+  },
+  "tr e1 = 1/[2]^2 (= minimal (2,1) in TL3)": {
+   "expr": "q**2/(q**2 + 1)**2",
+   "at_q1": "1/4",
+   "equals_[3]/[2]^2": false
+  },
+  "tr f3 = [4]/[2]^3": {
+   "expr": "(q**4 + 1)/(q**2 + 1)**2",
+   "at_q1": "1/2",
+   "equals_[3]/[2]^2": false
+  },
+  "tr z_(2,1) = 2/[2]^2 (whole (2,1) block)": {
+   "expr": "2*q**2/(q**2 + 1)**2",
+   "at_q1": "1/2",
+   "equals_[3]/[2]^2": false
+  },
+  "1 - tr f3": {
+   "expr": "2*q**2/(q**2 + 1)**2",
+   "at_q1": "1/2",
+   "equals_[3]/[2]^2": false
+  },
+  "1 - tr z_(2,1)": {
+   "expr": "(q**4 + 1)/(q**2 + 1)**2",
+   "at_q1": "1/2",
+   "equals_[3]/[2]^2": false
+  },
+  "identity 1-[2]^-2 = tr f2": true,
+  "identity tr f2 = tr f3 + tr(min (2,1))": true,
+  "distinct functions in census": 4
+ },
+ "S2": {
+  "target 4h^2/[2]^2 at q=1": "0",
+  "min positive trace at q=1 for n<=4": "1/16",
+  "h^2/[2]^2 == tr(f2) - 3 tr(e1)": true,
+  "h^2 == [3] - 3": true,
+  "verdict": "no-go: a ratio of traces of nonzero idempotents is positive at q=1; target is 0 there"
+ },
+ "S3": {
+  "vud*(48gnum-55gden) == 5gden": true,
+  "vus*(48gnum-55gden) == 20(gden-4)": true,
+  "48gnum-55gden == 5D": true,
+  "g_A^(0) = 5/4 + 5h^2/(12[2]^2)": true,
+  "tan theta_C = 2h/[2] = 2 tanh(log q)": false
+ },
+ "S4": {
+  "V unitary": true,
+  "V_ub": "0",
+  "V_cb": "exp(-I*delta)*sin(phi)",
+  "V_td": "exp(I*delta)*sin(phi)*sin(theta)",
+  "Jarlskog quartet Im": "0",
+  "row-1 norm with A weights forces |V_ub|^2": "1 - (|V_ud|^2+|V_us|^2) = 0"
+ },
+ "C_comparison": {
+  "g_A0(q0)": 1.254503522086609,
+  "|V_ud|(q0)": 0.9790596960504208,
+  "|V_us|(q0)": 0.2035733567283735,
+  "|V_us| vs PDG 0.2243 rel %": -9.240589956141987,
+  "implied g_A0 from sum rule at PDG |V_ud|": 1.2556963869251996,
+  "implied |V_ud| from sum rule at g_A FLAG 1.246": 1.0197712705600053,
+  "implied |V_ud| from sum rule at g_A PDG lambda 1.2754": 0.8966392386926093,
+  "framework |V_ub|, J": "0, 0 (forced) vs PDG |V_ub| = 3.82e-3, J = 3.08e-5"
+ }
+}
