@@ -23,8 +23,11 @@ memory; neither is ingested in `library/`.
 Production gives every contact share 1/2, so an FCC bulk nucleon (12 contacts) carries load 6. S6
 keeps load ≤ 6 per nucleon and chooses the occupancy x_e ∈ [0, 1] to maximise Σ w_e x_e on the
 production complex, placement and weights. Cells, Coulomb and shell are production's. The 6 is
-production's own bulk load. HiGHS proposes, mpmath certifies a half-integral primal against a
-snapped dual: 20 of 24 rows certified; C13, N13, Si28, S32 carry the HiGHS value, labelled.
+production's own bulk load. HiGHS proposes, and a half-integral primal is certified exactly
+(rational arithmetic, no tolerance) against a snapped dual: 20 of 24 rows certified; C13, N13,
+Si28, S32 carry the HiGHS value, labelled. The probes are exact where possible and hold the rest
+(`exact_held.py`): production's outputs enter as the exact rationals of their floats, y2 is an
+exact sympy expression, and the measured inputs (CODATA m_e, AME2020 B) sit in one labelled table.
 
 ## Result
 
