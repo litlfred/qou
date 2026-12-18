@@ -237,3 +237,17 @@ P54 (t = 1 spread < 25 %) failed; P55 (t = 1 median r in [0.67, 1.5]) failed; P5
 - Next on this route, if wanted: t = 3 and more through the Richardson–Gaudin equations, which are algebraic, so a certified polynomial root isolation would replace the dimension cap without a numeric solver.
 
 Scope (a). Nothing wired, no Lean class, no measured value in any proof.
+
+## Addendum 20 — A-shape across the three bands (prereg 20, scope (a))
+
+Prereg [PREREGISTRATION_ASHAPE.md](../../computations/probes/pairing_strand_scale/PREREGISTRATION_ASHAPE.md) before [ashape_probe.py](../../computations/probes/pairing_strand_scale/ashape_probe.py). Literature (comparison only): Bohr-Mottelson 12/sqrt(A); Madland-Nix; Jensen et al.; Dobaczewski et al. A^(-1/3). Observed AME Delta3 band medians at A = 38, 108, 192: ratios to band 1 = 0.89716, 0.6862.
+
+| trial | predicted ratios (band2, band3) | max rel dev | pass (10 %) |
+|---|---|---|---|
+| S1 A^(-1/2) | 0.593, 0.445 | 35 % | no |
+| S2 A^(-1/3) | 0.706, 0.583 | 21 % | no |
+| S3 flat (Omega ~ A) | 1, 1 | 46 % | no |
+| S4 seniority gap, Delta ~ omega(A)/A (HO shell capacity, G*A const) | 0.880, 0.693 | 1.95 % | yes |
+| S5 g-thread numbers, Delta ~ g(A) | 0.701, 0.396 | 42 % | no |
+
+Result (scope (a), tentative): the structure-derived candidate S4 reproduces both band-to-band ratios to 2 %, while the literature power laws and the g-numbers miss by 21-46 %. Caveats, stated plainly: (1) two observed numbers against five trials, so the pass is weak evidence; (2) omega(A) is a step function and the pass is fragile: a post-hoc shift of all three band-median A by +10 % or more fails (0.53, 0.42; 41 % off), while -20 % to 0 % passes ([ashape_robust_posthoc.py](../../computations/probes/pairing_strand_scale/ashape_robust_posthoc.py), not preregistered); (3) the earlier finer-bin tests (Addendum 5) still show a +25 % bump at A 100-150 and a drop above 220 that S4 does not explain; (4) this fixes the shape only, the level still rests on dim_q(27) and eps (Addendum 19). Nothing wired; no Lean class.
