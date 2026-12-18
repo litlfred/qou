@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T11:59:17.933846+00:00",
-  "commitSha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
+  "computedAt": "2026-12-16T21:47:26.661212+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "stage_t2_symbolic_commring_identities_zero_defects",
@@ -46,15 +46,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 26,
+  "durationMs": 28,
   "computation": "weinberg-dim5-rg-and-chiral-ckm-alpha",
   "scriptFile": "weinberg_dim5_rg_and_chiral_ckm_alpha_probe.py",
   "scriptHash": "a39ebe872323",
-  "scriptCommitSha": "unknown",
+  "scriptCommitSha": "8ec7f2ade681d3d1a21c8342dba3d6c335ba2453",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {

@@ -1,0 +1,82 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0490",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Photon: identify it also as a tangent space?",
+  "decides": "Photon: identify it also as a tangent space?",
+  "statement": "Photon: identify it also as a tangent space?",
+  "topics": [
+    "decision-cards",
+    "terminology"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L663",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L663",
+      "quote": "e photon is placed in H₃(q).--> identfyit also as a tangent space?"
+    }
+  ],
+  "decidedAt": "2026-12-01",
+  "raisedAt": "2026-12-01",
+  "history": [
+    {
+      "at": "2026-12-01",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 663"
+    }
+  ],
+  "summary": "Photon: identify it also as a tangent space?",
+  "createdAt": "2026-12-01",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L663",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

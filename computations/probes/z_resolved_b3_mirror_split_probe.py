@@ -144,6 +144,7 @@ for _p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, _p)
 
 import _path_bridge  # noqa: E402, F401
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 
 import mass_binding_dashboard as mbd  # noqa: E402
@@ -154,7 +155,7 @@ from witness_base import WitnessBuilder  # noqa: E402
 mp.mp.dps = 60
 
 AME_PATH = _ROOT / "qou-mass/src/qou_mass/data/ame2020.json"
-NUCLIDES = [("2H", 1, 1), ("3H", 1, 2), ("3He", 2, 1), ("4He", 2, 2)]
+NUCLIDES = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He")]
 MIRROR_PAIRS = [("3H/3He", (1, 2), (2, 1)), ("7Li/7Be", (3, 4), (4, 3)),
                 ("13C/13N", (6, 7), (7, 6))]
 
@@ -261,7 +262,7 @@ def main() -> int:
     traces = {}
     for lbl, Z, N in NUCLIDES:
         t0 = time.time()
-        ta, tf, _chi, _wall = tr_m_atom_zn(Z, N, dps=50)
+        ta, tf, _chi, _wall = tr_m_atom_zn(Z, N, dps=50, max_rows=2)
         traces[lbl] = (ta, tf)
         forms["exact"][lbl] = alpha * mp.log(tf / ta)
         forms["can0"][lbl] = alpha * (tf - ta)
@@ -354,8 +355,8 @@ def main() -> int:
         rows[lbl] = (chain, ame, chain / ame)
         extra = ""
         if Z1 + N1 == 7:
-            ta1, tf1, _, _ = tr_m_atom_zn(Z1, N1, dps=50)
-            ta2, tf2, _, _ = tr_m_atom_zn(Z2, N2, dps=50)
+            ta1, tf1, _, _ = tr_m_atom_zn(Z1, N1, dps=50, max_rows=2)
+            ta2, tf2, _, _ = tr_m_atom_zn(Z2, N2, dps=50, max_rows=2)
             ex = alpha * (mp.log(tf1 / ta1) - mp.log(tf2 / ta2))
             rows[lbl] = (chain, ame, chain / ame, ex)
             extra = f"   exact trace (un-normalised) {fmt(ex, 8)} MeV"

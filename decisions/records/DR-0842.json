@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0842",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Surface-braid and q-geodesic probes go to a draft PR, probes only (no paper content, no Lean)",
+  "decides": "Open a draft PR for surface braids and q-geodesics?",
+  "statement": "Surface-braid and q-geodesic probes go to a draft PR, probes only (no paper content, no Lean).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Draft PR: probes only",
+      "chosen": true
+    },
+    {
+      "label": "PR + Lean q-Fricke",
+      "chosen": false
+    },
+    {
+      "label": "Hold on the branch",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L905",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L905",
+      "quote": "Draft PR: probes only"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgXqXekf5ABBjM9q59WLNSMP"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-pzsi"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-pzsi`; `computations/probes/bring_surface_braids/`, `computations/probes/bring_q_geodesics/`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 905"
+    }
+  ],
+  "summary": "Surface-braid and q-geodesic probes go to a draft PR, probes only (no paper content, no Lean)",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L905",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

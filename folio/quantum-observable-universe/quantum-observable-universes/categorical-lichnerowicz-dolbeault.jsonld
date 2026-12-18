@@ -14,10 +14,10 @@
   "kind": "remark",
   "title": "The Dolbeault reading of the categorical Dirac operator on Bring's surface",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+    "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
     "papers/quantum-observable-universe/blocks/def-categorical-dirac-operator"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-categorical-lichnerowicz",
+  "interprets": "papers/quantum-observable-universe/blocks/rem-categorical-lichnerowicz-reduction",
   "cites": [
     "references/huybrechts2005-complex-geometry"
   ],

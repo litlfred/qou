@@ -223,7 +223,7 @@ def main(argv: list[str] | None = None) -> int:
                 "computations/vendor_ame2020.py — "
                 "repo-owner directive: provide AME 2020 mass data "
                 "as the canonical reference for the recursive "
-                "atom-knot atlas across all isotopes"
+                "atom-word atlas across all isotopes"
             ),
             "n_entries": n_total,
             "n_experimental": n_experimental,

@@ -43,6 +43,32 @@ Delta_lambda-gate: no fitted forms; nothing wired; scope-(a)/(b) framing per
 AGENTS.md. Expected outcome is decisive either way (T1 is margin-4 exact).
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import sys
 import time
@@ -192,10 +218,10 @@ def main() -> int:
             "two_rung_carrier_plus_G_eta_sq": bool(t1_pass),
         },
     }
-    out = WitnessBuilder.wrap_legacy(
+    out = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "qbeta-eta-square-functional-g-probe", witness,
         script_path=__file__, engine="sympy", start_time=t0,
-    ).save()
+    ))
     print(f"\n  Witness: {out}  ({time.monotonic()-t0:.0f}s total)")
     return 0
 

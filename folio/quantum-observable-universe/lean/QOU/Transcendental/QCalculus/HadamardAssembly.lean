@@ -57,7 +57,6 @@ theorem exp_neg_le_norm_canonicalProduct (p : ℕ) {σ : ℝ}
     (hsep : ∀ i, ‖a i‖ ^ (-σ) ≤ ‖z - a i‖) :
     Real.exp (-(minModConst p σ ‖z‖ * (∑' i, ‖a i‖ ^ (-σ)) * ‖z‖ ^ σ))
       ≤ ‖∏' i, weierstrassFactor p (z / a i)‖ := by
-  classical
   set K := minModConst p σ ‖z‖
   have hK : 0 ≤ K := le_trans (by norm_num) (two_le_minModConst p hσ0.le hz)
   have hmult := QOU.Mathlib.HadamardQuotient.multipliable_canonicalProduct p ha hσ0 hσp hs z

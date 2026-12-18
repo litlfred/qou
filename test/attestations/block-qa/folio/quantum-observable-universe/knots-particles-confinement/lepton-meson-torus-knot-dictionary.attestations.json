@@ -198,6 +198,61 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "723e3623327b",
+          "ts": "6075026c3c00",
+          "lean": "19294c152ec2",
+          "lean_statement": "751a9058ae5c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:56:00.679Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "major",
+        "evidence": "Lean is two hard-coded lookup tables (`Fin 3 → ℕ`) plus `rfl`, so the claimed values are taken as definitions. The narrative's \"n = 3,5,7,…\" is reduced to Fin 3. The proof asserts the physical identifications (electron = trefoil, d ↔ T(2,3), s ↔ T(2,5)) and cites jones1987, which does not contain them. The proof file (after □) carries CAL-2/CAL-3 proxies (m_μ/m_e, m_π) and an unchecked \"(3) carries 62% of the Markov trace\" with no q or z specified"
+      },
+      {
+        "field_hash": {
+          "md": "b20e526fe400",
+          "ts": "b3fec1d90fed",
+          "lean": "940fa49b4fac",
+          "lean_statement": "751a9058ae5c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:43:54.350Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "severity": "major",
+        "evidence": "[full review 2026-11-21] Since the 2026-11-15 fail, the md and Lean were reworded for the 2026-11-20 ruling that a quark is an unknot strand: a quark's index n is now the generation label of its lepton partner T(2,n), and a meson's count is the sum of the two labels. The Lean is still two hard-coded Fin 3 -> N tables (3,5,7 and 6,8,10) plus rfl theorems, so the correspondence is a definition, not a result. lepton_meson_crossing_match also states index(g) = meson(g) - 3, an arithmetic offset that the new docstring admits is not a constituent's label in row 3. New conflict with the 2026-11-21 electron ruling: the md says 'the lepton at generation k is the closure of sigma_1^(2k+1) in H_2(q)' and its table makes the electron the trefoil T(2,3). The ruling makes the electron sigma_0 sigma_1 sigma_0 in B_3, with Hopf-link closure, and keeps the trefoil only as backup, so the first row and the H_2 placement of the electron do not match the current framework."
+      },
+      {
+        "field_hash": {
+          "md": "f491b69cd7af",
+          "ts": "043a9f14e636",
+          "lean": "4b0cfaa0b3e3",
+          "lean_statement": "2299a8721363"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:44:48.000Z",
+        "reviewed_sha": "fbd57e3a7e3e6d5338bee15d283b7e35b988b7c6",
+        "severity": "major",
+        "evidence": "Re-review after the electron relabel. The ruling conflict in the previous entry is fixed: the electron row is σ₀σ₁σ₀ ∈ B₃ with Hopf-link closure, the trefoil T(2,3) is named only as backup, and muon/tau are explicitly marked as having no three-strand word. The Lean change is comments only: leptonTorusKnotIndex / meson tables are still hard-coded Fin 3 → ℕ data with rfl theorems, so the correspondence remains a definition, not a result. Pre-existing finding, unchanged in substance.",
+        "notes": "Advisory (minor): the electron's closure is now the Hopf link while the meson column is a 'Hopf-bound quark pair'; the block should say whether the two Hopf links are the same object or only share the name."
       }
     ],
     "proof-rater-strategy-clarity": [

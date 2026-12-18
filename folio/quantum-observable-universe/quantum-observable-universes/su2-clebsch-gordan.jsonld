@@ -23,6 +23,7 @@
     "classical",
     "spin"
   ],
+  "leanRef": "qou:Sl2Mod.su2_clebsch_gordan",
   "text": "su2-clebsch-gordan.md",
   "provenance": "authored"
 }

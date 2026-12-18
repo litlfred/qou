@@ -1,4 +1,4 @@
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Order.Ring.Abs
 import Mathlib.Tactic.Linarith
 
 /-!
@@ -15,14 +15,14 @@ as exact the term vanishes there outright (`additive_correction_zero_of_exact`).
 energy can only live where predictions do *not* already saturate observation — the
 binding / convolution-defect sector.
 
-Both statements are elementary order-field algebra, stated over a generic
-linearly ordered field (`[Field K] [LinearOrder K] [IsStrictOrderedRing K]`;
-§7c: the ordering is the entire content; no `ℝ`-specific construct is used).
+All three statements are elementary ordered-ring algebra, stated over a generic
+strictly linearly ordered commutative ring (`[CommRing K] [LinearOrder K] [IsStrictOrderedRing K]`;
+§7c: the ordering is the entire content; no division or `ℝ`-specific construct is used).
 -/
 
 namespace QOU.Mass.AdditiveCorrectionConfinement
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- **Confinement bound.** If a predicted mass already matches observation within `ε`,
 then any modified prediction `m_pred + δ` that also matches within `ε` has `|δ| ≤ 2ε`:

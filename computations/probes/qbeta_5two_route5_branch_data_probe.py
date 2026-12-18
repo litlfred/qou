@@ -62,6 +62,13 @@ No fitting: every quantity is parameter-free.  All near-misses are reported.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 from pathlib import Path
 
@@ -389,7 +396,7 @@ def main() -> None:
             "ingredient is structurally excluded by any gate below."
         ),
     }
-    print(json.dumps(result, indent=2))
+    print(json.dumps(result, indent=2, default=_mpf_strict_json_default))
     out = Path(__file__).resolve().parents[1] / "qbeta-5two-route5-branch-data.witness.json"
     # Provenance stamp (bean qou-4un2): this producer writes its
     # witness directly, so nothing else records which script made
@@ -400,7 +407,7 @@ def main() -> None:
     result.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         result, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(result, indent=2) + "\n")
+    atomic_write_json(out, result, indent=2, ensure_ascii=True)
     print(f"\nwrote {out}")
 
 

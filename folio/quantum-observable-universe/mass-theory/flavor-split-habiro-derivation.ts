@@ -1,4 +1,4 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
 /**
  * Habiro element for the nucleon flavor split.
@@ -15,8 +15,8 @@ import { conjecture } from "../../schema/builders";
  * expansion q² = 1 + h·q. Neither of these proves the conjectured
  * closure; the exact H_4 alternating projection polynomial is open.
  */
-export default conjecture({
-  label: "conj:flavor-split-habiro-derivation",
+export default identification({
+  label: "ident:flavor-split-habiro-derivation",
   title:
     "Habiro element for the flavor split $\\mathfrak{m}_{\\mathfrak{n}} - \\mathfrak{m}_{\\mathfrak{p}}$ via the $H_4$ alternating channel",
   lean: { ref: "qou:QOU.FlavorSplit.topological_flavor_split" },

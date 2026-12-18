@@ -1,6 +1,6 @@
 The idea is that every set in the union is the zero set of a single real rational function that is not identically zero, and such a function has only finitely many zeros. A finite union of finite sets is finite, and a finite subset of $\mathbb{R}$ is both Zariski-closed and Lebesgue-null.
 
-*Each shadow price is a rational function without poles on $Q$.* By [shadow-price continuity](#prop:shadow-price-continuity), $u_\lambda(q) = w_\lambda(q)/d_\lambda(q) - 1/[k]_q!$ is a rational function of $q$ with denominator $[k]_q! \cdot d_\lambda(q)$. By the choice of $Q$ this denominator does not vanish on $Q$, so on $Q$ one may write $u_\lambda = P_\lambda / D_\lambda$ with real polynomials $P_\lambda$ and $D_\lambda$, and $D_\lambda(q) \neq 0$ for every $q \in Q$.
+*Each shadow price is a rational function without poles on $Q$.* By [the rationality of shadow prices](#rem:shadow-price-rationality), $u_\lambda(q) = w_\lambda(q)/d_\lambda(q) - 1/[k]_q!$ is a rational function of $q$ with denominator $[k]_q! \cdot d_\lambda(q)$. By the choice of $Q$ this denominator does not vanish on $Q$, so on $Q$ one may write $u_\lambda = P_\lambda / D_\lambda$ with real polynomials $P_\lambda$ and $D_\lambda$, and $D_\lambda(q) \neq 0$ for every $q \in Q$.
 
 *The pairwise loci.* For real numbers $|a| = |b|$ holds exactly when $a^2 = b^2$, so
 

@@ -1,30 +1,29 @@
 {
   "engine": "python+mpmath",
-  "engineVersion": "python 3.11.15",
-  "computedAt": "2026-08-29T11:36:24.179001+00:00",
-  "commitSha": "a63a9642b80badff001cfa418f19df3b61104d40",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 22,
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T06:44:07.922315+00:00",
+  "commitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
+  "durationMs": 9,
   "computation": "theta_jet_gb_grading_probe",
   "scriptFile": "theta_jet_gb_grading_probe.py",
-  "scriptHash": "78bf71b05c73",
-  "scriptCommitSha": "ab8268c14522a812f28d3da419909e8321ed8c5f",
+  "scriptHash": "ceadad0ea272",
+  "scriptCommitSha": "3515a679c787ecc0c7fdaec2dbb08851ee1c15fa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 60,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 0,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "pyhecke_native_build": "825fe60e51bf0442"
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,7 +33,7 @@
   },
   "description": "theta-order (slope-1/2 Gaussian exponent of the C1 q-lift kernel) vs jet/body order m vs Groebner-Shirshov (Hecke) Poincare q-degree deg_q[m]_q! = C(m,2). Tests whether the theta-order is constant across m (intrinsic) or jet-graded, and whether the m^2/4 Gaussian = (1/2) cumulative GS degree.",
   "computation_method": "mpmath dps=60; C1 recurrence [m+2]_q b_{m+2}=b_{m+1}+b_m seeded b_0=b_1=1; theta_m=-log_q|b_m|; s_m=theta_m/C(m,2); bridge=theta_m/(m(m-1)/4); involution effective Gevrey order 2 log I(m)/log(m!); flatness via window means/drift.",
-  "generated": "2026-08-29T11:36:24+00:00",
+  "generated": "2026-12-16T06:44:07+00:00",
   "parameters": {
     "dps": 60,
     "m_max": 200,
@@ -83,8 +82,8 @@
     "bean": "qou-mlog",
     "audit_doc": "docs/audits/2026-07-20-theta-jet-gb-filtration.md",
     "consumers": [
-      "content/quantum-observable-universe/lean/QOU/Mass/BindingGevreyHalf.lean",
-      "content/unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean",
+      "folio/quantum-observable-universe/lean/QOU/Mass/BindingGevreyHalf.lean",
+      "folio/unital-groebner-bases/lean/UGB/GrobnerShirshov/JetOrder.lean",
       "computations/gb-filtration-jet-order.witness.json"
     ],
     "route_b": "computations/probes/qlift_routeB_connection_matrix_probe.py (measured C1 decay leg gamma ~ -1/4)",

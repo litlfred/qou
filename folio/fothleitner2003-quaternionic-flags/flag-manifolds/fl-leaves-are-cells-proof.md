@@ -1,0 +1,1 @@
+The important point is that any tetraplectic leaf in $\mathrm{Sp}(n)$ under the quotient map $\mathrm{Sp}(n)\to\Sigma\backslash\mathrm{Sp}(n)$ maps tetraplectomorphically onto a Bruhat cell, as follows from the results in this section. $\square$

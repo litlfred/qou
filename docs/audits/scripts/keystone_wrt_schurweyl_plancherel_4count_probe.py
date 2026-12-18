@@ -182,7 +182,7 @@ def main():
                        "(B) the ordered 4<->4 identification is NOT a numerical identity (no fit); "
                        "(C) the #2364 SU(2) Schur-Weyl row-bound annihilates the (3,1,1) peak block. No fit; nothing wired.",
         "computation": "docs/audits/scripts/keystone_wrt_schurweyl_plancherel_4count_probe.py",
-        "q0": repr(Q0),
+        "q0_frozen_codata2018_muon": repr(Q0),  # deliberate frozen pin (see Q0 above); the key says so for q0_value_drift_audit
         "convention": "balanced q-integers [k]=(q^k-q^-k)/(q-q^-1); W_lambda=d_q(lambda)^2/[5]_q!",
         "W_lambda": {str(lam): W[lam] for lam in PARTITIONS_5},
         "W_lambda_cross_check_max_abs_err_vs_canonical": max_err,

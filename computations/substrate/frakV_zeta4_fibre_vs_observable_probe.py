@@ -31,12 +31,13 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
-import json, os, sys
+import os, sys
 
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
 import sympy as sp
 import mpmath as mp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 eta = sp.symbols("eta", real=True)
 I = sp.I
@@ -124,9 +125,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "frakV-zeta4-fibre-vs-observable-probe.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 print(f"(1) observable-level Re(ζ₄-rotate) = {re_part_real_eta}  (degenerate: {observable_real_part_zero})")
 print(f"    numeric Re at q₀ = {results['observable_level']['Re(zeta4_rotate)_numeric_at_q0']}")

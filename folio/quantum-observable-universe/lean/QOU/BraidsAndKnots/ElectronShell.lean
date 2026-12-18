@@ -87,24 +87,8 @@ instance nobleGasMultiOperator_of_fact
     NobleGasMultiOperator S q h :=
   ⟨hf.out⟩
 
-/-- **Multi-operator regime at noble-gas `Z`** (per-instance form).
-    Backed by `NobleGasMultiOperator`.
-
-    **Assumed, not derived here** — the body projects
-    `NobleGasMultiOperator.multi`, so the multiplicity inequality
-    `bindingMultiplicity S q ≥ 2` is carried as a context-class hypothesis
-    (§3b-conditional, derivation pending), not derived below.
-    Boyd–Vandenberghe is cited for the convex-duality / KKT background of the
-    multi-operator regime, not for a proof performed here; since `S` and `q`
-    are arbitrary, this projection may not be converted to a global `axiom`. -/
--- Ref: [leitner2026] braids-and-knots/electron-shell
--- Ref: [boyd-vandenberghe-2004] §5.2.3 (Slater's condition) + §5.3
---      (strong duality for convex problems) + §5.5 (KKT optimality)
-theorem noble_gas_multi_operator
-    (S : ElectronShell) [HasBindingMultiplicity S] (q : R_q)
-    (h : S.nElectrons ∈ nobleGasMagic)
-    [hi : NobleGasMultiOperator S q h] :
-    bindingMultiplicity S q ≥ 2 :=
-  hi.multi
+-- `noble_gas_multi_operator` restated the hypothesis `NobleGasMultiOperator.multi` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `NobleGasMultiOperator.multi`.
 
 end QOU.BraidKnot

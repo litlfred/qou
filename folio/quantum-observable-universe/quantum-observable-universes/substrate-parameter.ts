@@ -2,22 +2,28 @@ import { definition } from "../../schema/builders";
 
 export default definition({
   label: "def:aether-parameter",
-  defines: ["aether-parameter"],
+  defines: ["aether-parameter", "aether-ring", "aether-algebra"],
   renamedFrom: ["def:substrate-parameter"],
-  cites: ["lusztig1993"],
-  title: "Aether parameter",
-  tags: ["substrate", "deformation", "fibre-coordinate"],
-  lean: { ref: "qou:QOU.AetherParameterRing.aether_parameter_ring",
+  cites: ["lusztig1993", "turaev1994"],
+  title: "The aether ring, the aether parameter, and aether algebras",
+  tags: ["substrate", "vacuum-ring", "aether-ring", "deformation", "chirality"],
+  lean: {
+    ref: "qou:QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt",
     validation: "leanok",
   },
-  uses: ["def:rigid-monoidal-category"],
+  uses: [
+    "cor:vacuum-ring",
+    "def:categorical-trace",
+    "ex:universal-temperley-lieb-vacuum-ring",
+    "thm:su2-emergence",
+  ],
   examples: ["ex:aether-parameter-su2"],
   authorNotes: [
     {
       kind: "note",
-      date: "2026-12-10",
+      date: "2026-12-16",
       body:
-        "Re-based at ring level (owner card 2026-12-10, \"Follow-up PR now (Recommended)\" on re-basing def:aether-parameter as a unit q with any vertical splitting). The contact projection of the Reeb generator and the archimedean value q0 are realisations, in rem:aether-parameter-limits-and-lusztig. Ring-level Lean: QOU/Core/AetherParameterRing.lean (aether_parameter_ring, reusing QOU.QExtDeriv.dq_universal). Cone before 14 (through thm:su2-emergence), after 3.",
+        "Owner Q1 Option 2 on the Foundational Aether-Parameter Decision Card (#15279): moved def:aether-parameter into Chapter I.2 immediately after categorical SU(2) emergence (keeping Chapter I.1 completely q-free) and anchored it on the quadratic extension k_q = k[x]/(x^2 - \\delta x + 1) of the vacuum ring k = End(1) over the loop scalar \\delta \\in k (`QOU.StandardModel.HeckeRelationsFromBraiding.QuadExt` / `qRoot`). The horizontal-vertical first-order operator deformation d_q = q^{-1} d + (1 - q^{-1}) \\pi_V \\circ d is stated immediately afterward in prop:aether-horizontal-vertical-operator (`QOU.AetherParameterRing.aether_parameter_ring`).",
     },
     {
       kind: "note",
@@ -28,7 +34,7 @@ export default definition({
     {
       kind: "note",
       body:
-        "Lean sibling is the AGENTS.md §7c exemplar: the categorical indeterminate lives in `R_q` (generic base ring), and the **archimedean** predicates (`0 < q`, `q ≥ 1`, \"not a root of unity\") live on a separate `ArchimedeanAetherField M` with `field : M → ℝ`, reached through the specialisation `ι : R_q → ℝ, q ↦ q₀`. The `Mathlib.Data.Real.Basic` import and `ℝ` usage are confined to that archimedean field on the far side of the substrate→archimedean wall — not a gratuitous specialisation of the categorical content.",
+        "Lean sibling is the AGENTS.md §7c exemplar: the categorical indeterminate lives in `QuadExt \\delta` / `R_q` (generic base ring), and the **archimedean** predicates (`0 < q`, `q ≥ 1`, \"not a root of unity\") live on a separate `ArchimedeanAetherField M` with `field : M → ℝ`, reached through the specialisation `ι : R_q → ℝ, q ↦ q₀`.",
     },
   ],
 });

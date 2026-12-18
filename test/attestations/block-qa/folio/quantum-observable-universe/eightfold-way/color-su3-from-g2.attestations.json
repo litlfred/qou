@@ -190,6 +190,75 @@
         "reviewed_sha": "2ae8b6c0421cd48887030461faefa3c8d3ee05cd",
         "evidence": "Verified: |PSL(2,7)|=168=1+9+9+36+49+64, Hurwitz 84(3-1), Fermat Aut order 96, S4 order profile 1/9/8/6 sums to 24, genus arithmetic 3+1=4; all correct."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "86083d60daea",
+          "ts": "1d0e9de8a304",
+          "lean": "b199e1485ef4",
+          "lean_statement": "ed51a1df5a1b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:41.581Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "[disagree] Headline (.md:1-7): PSL(2,7) arises from G_2 via the Fano plane; the S_4 bridge facts; exclusion of the genus degeneration; PSL(2,7) irreps {1,3,3̄,6,7,8}. The ref proves only: given Passes S fs m dual (defined as sym2Singlets = 0, where 'def sym2Singlets ... | .real => (m i + 1).choose 2 | .quaternionic => (m i).choose 2 | .complex => m i * m (dual i)' (:126-130) is 'the model, cited not derived'), QuaternionicEvenDim (a hypothesis) and dimOf = 3, some summand is complex. That is the Frobenius–Schur singlet-count model, not anything about G_2, Fano, PSL(2,7), S_4 or plane quartics. The ts itself concedes 'the headline ... has no Lean formalisation anywhere in the corpus' and the marked-pair obstruction is Python-only. Cross-block inconsistency: color-su3-from-g2-proof.md:76-77 'That the Günaydin--Gürsey triple is of complex type is the cited input' whereas schur-weyl-eightfold.md:131 says it is 'now proved rather than cited', and QOU/StandardModel/OctonionColourTripletComplexType.lean (colourTriple_sym2_singlet_eq_zero, colourTriple_not_selfConjugate, sorry-free) does prove it. Narrative mathematics checked: point stabiliser of order 24 ≅ S_4, orbit facts, A_4 character norm (9+3)/12 = 1 — correct.",
+        "notes": "Proposed fix: Narrow the italic statement to scope the Lean-backed part (the Sym^2 gate at dim 3 forces complex type; GG triple is complex type) and mark the Fano/PSL(2,7)/S_4/degeneration content as exact-arithmetic computation, not Lean. Update the proof to cite OctonionColourTripletComplexType.colourTriple_not_selfConjugate instead of calling GG complex type a cited input. Missing Lean for a pass: S_4 3-dim rep absolutely irreducible / no invariant line (finite check)."
+      },
+      {
+        "field_hash": {
+          "md": "d81acd8156d1",
+          "ts": "596f70ab51fe",
+          "lean": "b199e1485ef4",
+          "lean_statement": "ed51a1df5a1b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-agreement-rereview-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:03:08.074Z",
+        "reviewed_sha": "d492e6a3e46898bc2ecdfe13c7f96cf13f371a08",
+        "notes": "Re-review after statement scoping. The Scope note (.md:9-19) names exactly the two machine-checked steps. (1) gate_forces_complex_of_dim_three (:196) in the Frobenius-Schur singlet-count model (:126 sym2Singlets, docstring 'the count is the model', cited), with QuaternionicEvenDim carried as a hypothesis, which the proof states as 'an irreducible symplectic representation has even dimension'. (2) colourTriple_not_selfConjugate and colourTriple_sym2_singlet_eq_zero (StandardModel/OctonionColourTripletComplexType.lean:241, :231). There su3 is the kernel of evaluation at e1 in Der(O) (Core/OctonionSU3Stabilizer.lean:78), and J6-co"
+      },
+      {
+        "field_hash": {
+          "md": "6563df732acf",
+          "ts": "0b07e205a65b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14398",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:55.394Z",
+        "reviewed_sha": "afa7b7c2b03b5c4b5fba4d0bfd96712a5cd1b34e",
+        "notes": "Re-review after PR #14398 (jargon and one-voice fixes, issue #14394). .md:9,19 Scope note: 'machine-checked' became 'proved in full' and 'not in Lean' was dropped (moved to the .ts note). The note still separates the two fully proved steps (the Sym^2 gate at dimension three forces complex type, Sym2GateFSTrichotomy.lean:196 gate_forces_complex_of_dim_three; the colour triple is complex type) from the rest, which it marks as resting on a standard input, the arguments of the proof and exact-arithmetic computation. proof.md:23 'cited; its Lean statement is pending' became 'cited'. Statement and Lean unchanged; the agreement holds."
+      },
+      {
+        "field_hash": {
+          "md": "997e20372b40",
+          "ts": "1708838d1181",
+          "lean": "b199e1485ef4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-15325",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-17T02:17:07.272Z",
+        "reviewed_sha": "af84e275b8978e8ff8aebb23d6817ac79281c312",
+        "notes": "Re-review after jargon purge (#15325): .md:108,138 replaced 'scope-(a) negative' and 'scope-(b) *structural exclusion*' with 'route-specific negative' and '*structural exclusion*'. Scope boundary, hypotheses, and QOU/EightfoldWay/Sym2GateFSTrichotomy.lean (gate_forces_complex_of_dim_three) / OctonionColourTripletComplexType.lean are unchanged; agreement holds."
+      }
     ]
   }
 }

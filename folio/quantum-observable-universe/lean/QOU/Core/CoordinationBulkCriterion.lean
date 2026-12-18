@@ -30,7 +30,8 @@ noncomputable def affineBondCount (α β A : ℝ) : ℝ := α * A + β
 theorem affine_perNucleon (ε α β A : ℝ) (hA : A ≠ 0) :
     ε * affineBondCount α β A / A = ε * α + ε * β / A := by
   unfold affineBondCount
-  field_simp
+  have e := mul_inv_cancel₀ hA
+  linear_combination ε * α * e
 
 /-- The production word's chain is affine at `α = 1, β = −1`. -/
 theorem chain_is_affine (A : ℝ) :
@@ -52,7 +53,7 @@ def UnboundedAtTop {K : Type*} [LinearOrder K] (Asurf : K → K) : Prop :=
 
 /-- `f` vanishes at infinity in an ordered field `K`:
 for every tolerance `ε > 0`, there exists `A₀ > 0` with `|f A| < ε` for all `A ≥ A₀`. -/
-def VanishesAtTop {K : Type*} [Field K] [LinearOrder K] (f : K → K) : Prop :=
+def VanishesAtTop {K : Type*} [CommRing K] [LinearOrder K] (f : K → K) : Prop :=
   ∀ ε : K, 0 < ε → ∃ A₀ : K, 0 < A₀ ∧ ∀ A : K, A₀ ≤ A → |f A| < ε
 
 /-- **An edge set has a bulk** when its surface count grows without bound — there *is* a

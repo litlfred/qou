@@ -26,7 +26,7 @@ from `QOU.CategoricalDiracOperator` and `QOU.CategoricalLagrangian` (`QOU.Core.Q
      exact cancellation of the degree-`1` gyroscopic/Berry and Reeb-matter terms:
      `CategoricalHamiltonianVel L = reebSqTerm L - spatialZeroTerm L`.
 
-2. **Phase-Space Canonical Reeb-Momentum Legendre Transform (`[Field K]` & Ordered Field):**
+2. **Phase-Space Canonical Reeb-Momentum Legendre Transform (`[CommRing K]` & ordered ring):**
    - `lagrangianClock` & `canonicalHamiltonian`: for traced Reeb clock polynomial
      `L_clock(ω) = a₂ ω² + a₁ ω + a₀`, proves `p_reeb = 2 a₂ ω + a₁ ↔ ω = (p_reeb - a₁) / (2 a₂)` and
      `p_reeb * ω - L_clock(ω) = (p_reeb - a₁)² / (4 a₂) - a₀`.
@@ -130,7 +130,7 @@ theorem trace_categoricalHamiltonianVel_eq
 
 end OperatorVelocityLegendre
 
-/-! ## 2. Phase-Space Canonical Reeb-Momentum Legendre Transform (`[Field K]` & Ordered Field) -/
+/-! ## 2. Phase-Space Canonical Reeb-Momentum Legendre Transform (`[CommRing K]` & Ordered Ring) -/
 
 section PhaseSpaceCanonicalLegendre
 
@@ -142,8 +142,8 @@ def lagrangianClock {R : Type*} [CommRing R] (a₂ a₁ a₀ ω : R) : R :=
 /-- **Phase-Space Canonical Categorical Hamiltonian (`def:categorical-hamiltonian`):**
 `H_can(a₂, a₁, a₀; p_reeb) = (p_reeb - a₁)² / (4 a₂) - a₀`, where `p_reeb = ∂L_clock/∂ω = 2 a₂ ω + a₁`
 is the canonical Reeb conjugate momentum (retaining `a₁` inside the minimal-coupling shift `p_reeb - a₁`). -/
-def canonicalHamiltonian {K : Type*} [Field K] (a₂ a₁ a₀ p_reeb : K) : K :=
-  (p_reeb - a₁) ^ 2 / (4 * a₂) - a₀
+noncomputable def canonicalHamiltonian {K : Type*} [CommRing K] (a₂ a₁ a₀ p_reeb : K) : K :=
+  (p_reeb - a₁) ^ 2 * Ring.inverse (4 * a₂) - a₀
 
 /-- Scaling `L.dirac.reeb` by a clock rate `ω : R` produces `lagrangianClock` under any
 `R`-linear trace functional `τ`. -/
@@ -158,82 +158,108 @@ theorem trace_scaled_reeb_eq_lagrangianClock
   simp only [map_add, LinearMap.map_smul, smul_eq_mul]
   ring
 
-/-- **Conjugate Reeb Momentum Inversion (`2 ≠ 0`, `a₂ ≠ 0`):**
+/-- **Conjugate Reeb Momentum Inversion (`2`, `a₂` units; over a field: nonzero):**
 `p_reeb = 2 a₂ ω + a₁ ↔ ω = (p_reeb - a₁) / (2 a₂)`. -/
-theorem conjugate_momentum_iff {K : Type*} [Field K]
-    (a₂ a₁ p_reeb ω : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
-    p_reeb = 2 * a₂ * ω + a₁ ↔ ω = (p_reeb - a₁) / (2 * a₂) := by
-  have h2a : 2 * a₂ ≠ 0 := mul_ne_zero h2 ha₂
+theorem conjugate_momentum_iff {K : Type*} [CommRing K]
+    (a₂ a₁ p_reeb ω : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂) :
+    p_reeb = 2 * a₂ * ω + a₁ ↔ ω = (p_reeb - a₁) * Ring.inverse (2 * a₂) := by
+  have e := Ring.mul_inverse_cancel _ (h2.mul ha₂)
   constructor
   · intro hp
-    rw [eq_div_iff h2a]
-    linear_combination -hp
+    linear_combination -Ring.inverse (2 * a₂) * hp - ω * e
   · intro hω
-    have hmul : ω * (2 * a₂) = p_reeb - a₁ := (eq_div_iff h2a).mp hω
-    linear_combination -hmul
+    linear_combination -2 * a₂ * hω - (p_reeb - a₁) * e
 
-/-- **Exact Phase-Space Legendre Identity (`2 ≠ 0`, `a₂ ≠ 0`):**
+/-- **Exact Phase-Space Legendre Identity (`2`, `a₂` units; over a field: nonzero):**
 At `p_reeb = 2 a₂ ω + a₁`, `p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω = canonicalHamiltonian a₂ a₁ a₀ p_reeb`. -/
-theorem phase_space_legendre_identity {K : Type*} [Field K]
-    (a₂ a₁ a₀ p_reeb ω : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0)
+theorem phase_space_legendre_identity {K : Type*} [CommRing K]
+    (a₂ a₁ a₀ p_reeb ω : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂)
     (hp : p_reeb = 2 * a₂ * ω + a₁) :
     p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω = canonicalHamiltonian a₂ a₁ a₀ p_reeb := by
-  have h4 : (4 : K) ≠ 0 := by
-    have h4eq : (4 : K) = 2 * 2 := by ring
+  have h4 : IsUnit (4 : K) := by
+    have h4eq : (4 : K) = 2 * 2 := by norm_num
     rw [h4eq]
-    exact mul_ne_zero h2 h2
-  have h4a : 4 * a₂ ≠ 0 := mul_ne_zero h4 ha₂
+    exact h2.mul h2
+  have e4 := Ring.mul_inverse_cancel _ (h4.mul ha₂)
   unfold lagrangianClock canonicalHamiltonian
   subst hp
-  field_simp [h4, ha₂, h4a]
-  ring
+  linear_combination -a₂ * ω ^ 2 * e4
 
-/-- **Exact Fenchel–Legendre Quadratic Deficit Identity (`2 ≠ 0`, `a₂ ≠ 0`):**
+/-- **Exact Fenchel–Legendre Quadratic Deficit Identity (`2`, `a₂` units; over a field: nonzero):**
 For every trial clock velocity `ω : K`,
 `canonicalHamiltonian a₂ a₁ a₀ p_reeb - (p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω) = a₂ * (ω - (p_reeb - a₁) / (2 * a₂))²`. -/
-theorem fenchel_legendre_gap_eq_sq {K : Type*} [Field K]
-    (a₂ a₁ a₀ p_reeb ω : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
+theorem fenchel_legendre_gap_eq_sq {K : Type*} [CommRing K]
+    (a₂ a₁ a₀ p_reeb ω : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂) :
     canonicalHamiltonian a₂ a₁ a₀ p_reeb - (p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω) =
-      a₂ * (ω - (p_reeb - a₁) / (2 * a₂)) ^ 2 := by
-  have h2a : 2 * a₂ ≠ 0 := mul_ne_zero h2 ha₂
-  have h4 : (4 : K) ≠ 0 := by
-    have h4eq : (4 : K) = 2 * 2 := by ring
+      a₂ * (ω - (p_reeb - a₁) * Ring.inverse (2 * a₂)) ^ 2 := by
+  have e2 := Ring.mul_inverse_cancel _ h2
+  have ea := Ring.mul_inverse_cancel _ ha₂
+  have h4 : IsUnit (4 : K) := by
+    have h4eq : (4 : K) = 2 * 2 := by norm_num
     rw [h4eq]
-    exact mul_ne_zero h2 h2
-  have h4a : 4 * a₂ ≠ 0 := mul_ne_zero h4 ha₂
+    exact h2.mul h2
+  have e4 := Ring.mul_inverse_cancel _ h4
   unfold canonicalHamiltonian lagrangianClock
-  field_simp [h2, h4, ha₂, h2a, h4a]
-  ring
+  simp only [Ring.mul_inverse_rev]
+  · linear_combination ((p_reeb
+      - a₁)*(16*a₂^2*ω*Ring.inverse 2^2*Ring.inverse a₂^2*Ring.inverse 4
+      - 8*a₂*p_reeb*Ring.inverse 2^3*Ring.inverse a₂^2*Ring.inverse 4
+      + 2*a₂*p_reeb*Ring.inverse 2^3*Ring.inverse a₂^2
+      - 4*a₂*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^2*Ring.inverse 4
+      + a₂*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^2
+      + 8*a₂*a₁*Ring.inverse 2^3*Ring.inverse a₂^2*Ring.inverse 4
+      - 2*a₂*a₁*Ring.inverse 2^3*Ring.inverse a₂^2
+      + 4*a₂*a₁*Ring.inverse 2^2*Ring.inverse a₂^2*Ring.inverse 4
+      - a₂*a₁*Ring.inverse 2^2*Ring.inverse a₂^2 - 4*a₂*ω*Ring.inverse 2^2*Ring.inverse a₂
+      - 2*a₂*ω*Ring.inverse 2*Ring.inverse a₂
+      - 2*p_reeb*Ring.inverse 2*Ring.inverse a₂*Ring.inverse 4
+      - p_reeb*Ring.inverse a₂*Ring.inverse 4
+      + 2*a₁*Ring.inverse 2*Ring.inverse a₂*Ring.inverse 4 + a₁*Ring.inverse a₂*Ring.inverse 4
+      + 2*ω*Ring.inverse 2 + ω)) * e2
+      + (-4*Ring.inverse 2^2*(p_reeb
+      - a₁)*(4*a₂^2*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^3*Ring.inverse 4
+      - a₂^2*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^3
+      - 4*a₂^2*a₁*Ring.inverse 2^2*Ring.inverse a₂^3*Ring.inverse 4
+      + a₂^2*a₁*Ring.inverse 2^2*Ring.inverse a₂^3
+      - 8*a₂^2*ω*Ring.inverse 2*Ring.inverse a₂^2*Ring.inverse 4
+      + 2*a₂^2*ω*Ring.inverse 2*Ring.inverse a₂^2
+      + 4*a₂*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^2*Ring.inverse 4
+      - a₂*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^2
+      - 4*a₂*a₁*Ring.inverse 2^2*Ring.inverse a₂^2*Ring.inverse 4
+      + a₂*a₁*Ring.inverse 2^2*Ring.inverse a₂^2
+      + 2*a₂*ω*Ring.inverse 2*Ring.inverse a₂ - a₂*ω*Ring.inverse a₂
+      + p_reeb*Ring.inverse a₂*Ring.inverse 4 - a₁*Ring.inverse a₂*Ring.inverse 4 - ω)) * ea
+      + (4*a₂^2*Ring.inverse 2^2*Ring.inverse a₂^2*(p_reeb
+      - a₁)*(a₂*p_reeb*Ring.inverse 2^2*Ring.inverse a₂^2
+      - a₂*a₁*Ring.inverse 2^2*Ring.inverse a₂^2 - 2*a₂*ω*Ring.inverse 2*Ring.inverse a₂ + ω)) * e4
 
 /-- **Fenchel–Legendre Supremum Inequality (`0 < a₂`):**
-Over any ordered field `K` with `0 < a₂`,
+Over any ordered commutative ring `K` in which `2` and `a₂` are units (automatic over an ordered
+field) with `0 < a₂`,
 `p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω ≤ canonicalHamiltonian a₂ a₁ a₀ p_reeb` for every `ω : K`. -/
 theorem fenchel_legendre_le_canonicalHamiltonian
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (a₂ a₁ a₀ p_reeb ω : K) (ha₂ : 0 < a₂) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (a₂ a₁ a₀ p_reeb ω : K) (h2 : IsUnit (2 : K)) (ha₂u : IsUnit a₂) (ha₂ : 0 < a₂) :
     p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω ≤ canonicalHamiltonian a₂ a₁ a₀ p_reeb := by
-  have h2 : (2 : K) ≠ 0 := by linarith [one_pos (α := K)]
-  have ha₂_ne : a₂ ≠ 0 := ne_of_gt ha₂
-  have hgap := fenchel_legendre_gap_eq_sq a₂ a₁ a₀ p_reeb ω h2 ha₂_ne
-  have hnonneg : 0 ≤ a₂ * (ω - (p_reeb - a₁) / (2 * a₂)) ^ 2 :=
+  have hgap := fenchel_legendre_gap_eq_sq a₂ a₁ a₀ p_reeb ω h2 ha₂u
+  have hnonneg : 0 ≤ a₂ * (ω - (p_reeb - a₁) * Ring.inverse (2 * a₂)) ^ 2 :=
     mul_nonneg (le_of_lt ha₂) (sq_nonneg _)
   linarith
 
 /-- **Fenchel–Legendre Supremum Attainment Characterization (`0 < a₂`):**
 Equality `p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω = canonicalHamiltonian a₂ a₁ a₀ p_reeb` holds if and
-only if `ω = (p_reeb - a₁) / (2 * a₂)`. -/
+only if `ω = (p_reeb - a₁) / (2 * a₂)` (here `(p_reeb - a₁) * Ring.inverse (2 * a₂)`). -/
 theorem fenchel_legendre_eq_iff
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    (a₂ a₁ a₀ p_reeb ω : K) (ha₂ : 0 < a₂) :
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+    (a₂ a₁ a₀ p_reeb ω : K) (h2 : IsUnit (2 : K)) (ha₂u : IsUnit a₂) (ha₂ : 0 < a₂) :
     p_reeb * ω - lagrangianClock a₂ a₁ a₀ ω = canonicalHamiltonian a₂ a₁ a₀ p_reeb ↔
-      ω = (p_reeb - a₁) / (2 * a₂) := by
-  have h2 : (2 : K) ≠ 0 := by linarith [one_pos (α := K)]
+      ω = (p_reeb - a₁) * Ring.inverse (2 * a₂) := by
   have ha₂_ne : a₂ ≠ 0 := ne_of_gt ha₂
-  have hgap := fenchel_legendre_gap_eq_sq a₂ a₁ a₀ p_reeb ω h2 ha₂_ne
+  have hgap := fenchel_legendre_gap_eq_sq a₂ a₁ a₀ p_reeb ω h2 ha₂u
   constructor
   · intro heq
-    have hzero : a₂ * (ω - (p_reeb - a₁) / (2 * a₂)) ^ 2 = 0 := by linarith
-    have hsq : (ω - (p_reeb - a₁) / (2 * a₂)) ^ 2 = 0 :=
+    have hzero : a₂ * (ω - (p_reeb - a₁) * Ring.inverse (2 * a₂)) ^ 2 = 0 := by linarith
+    have hsq : (ω - (p_reeb - a₁) * Ring.inverse (2 * a₂)) ^ 2 = 0 :=
       (mul_eq_zero.mp hzero).resolve_left ha₂_ne
     exact sub_eq_zero.mp (sq_eq_zero_iff.mp hsq)
   · intro hω
@@ -246,31 +272,31 @@ Evaluating `canonicalHamiltonian` at the canonical unit-clock momentum `p_reeb =
 `a₂ - a₁ + a₁² / (4 * a₂) - a₀`, exhibiting why `-a₁` (spin-orbit & Reeb-matter Coulomb coupling)
 and `+a₁² / (4 a₂)` (second-order recoil) survive in canonical momentum variables even though `a₁`
 cancelled in velocity variables. -/
-theorem canonicalHamiltonian_unit_clock {K : Type*} [Field K]
-    (a₂ a₁ a₀ : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
-    canonicalHamiltonian a₂ a₁ a₀ (2 * a₂) = a₂ - a₁ + a₁ ^ 2 / (4 * a₂) - a₀ := by
-  have h4 : (4 : K) ≠ 0 := by
-    have h4eq : (4 : K) = 2 * 2 := by ring
+theorem canonicalHamiltonian_unit_clock {K : Type*} [CommRing K]
+    (a₂ a₁ a₀ : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂) :
+    canonicalHamiltonian a₂ a₁ a₀ (2 * a₂) =
+      a₂ - a₁ + a₁ ^ 2 * Ring.inverse (4 * a₂) - a₀ := by
+  have h4 : IsUnit (4 : K) := by
+    have h4eq : (4 : K) = 2 * 2 := by norm_num
     rw [h4eq]
-    exact mul_ne_zero h2 h2
-  have h4a : 4 * a₂ ≠ 0 := mul_ne_zero h4 ha₂
+    exact h2.mul h2
+  have e4 := Ring.mul_inverse_cancel _ (h4.mul ha₂)
   unfold canonicalHamiltonian
-  field_simp [h4, ha₂, h4a]
-  ring
+  linear_combination (a₂ - a₁) * e4
 
 /-- **Specialization (i) — Pure Rest-Frame Recovery (`a₁ = 0`, `a₀ = 0`):**
 `canonicalHamiltonian a₂ 0 0 (2 * a₂) = a₂`. -/
-theorem canonicalHamiltonian_unit_clock_rest {K : Type*} [Field K]
-    (a₂ : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
+theorem canonicalHamiltonian_unit_clock_rest {K : Type*} [CommRing K]
+    (a₂ : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂) :
     canonicalHamiltonian a₂ 0 0 (2 * a₂) = a₂ := by
   rw [canonicalHamiltonian_unit_clock a₂ 0 0 h2 ha₂]
   ring
 
 /-- **Specialization (ii) — Minimal Reeb Coupling + Darwin/Recoil (`a₀ = 0`):**
 `canonicalHamiltonian a₂ a₁ 0 (2 * a₂) = a₂ - a₁ + a₁² / (4 * a₂)`. -/
-theorem canonicalHamiltonian_unit_clock_minimal_coupling {K : Type*} [Field K]
-    (a₂ a₁ : K) (h2 : (2 : K) ≠ 0) (ha₂ : a₂ ≠ 0) :
-    canonicalHamiltonian a₂ a₁ 0 (2 * a₂) = a₂ - a₁ + a₁ ^ 2 / (4 * a₂) := by
+theorem canonicalHamiltonian_unit_clock_minimal_coupling {K : Type*} [CommRing K]
+    (a₂ a₁ : K) (h2 : IsUnit (2 : K)) (ha₂ : IsUnit a₂) :
+    canonicalHamiltonian a₂ a₁ 0 (2 * a₂) = a₂ - a₁ + a₁ ^ 2 * Ring.inverse (4 * a₂) := by
   rw [canonicalHamiltonian_unit_clock a₂ a₁ 0 h2 ha₂]
   ring
 
@@ -279,11 +305,12 @@ When two configurations share the horizontal/spatial background `a₀`, it cance
 `canonicalHamiltonian a₂n a₁n a₀ (2 * a₂n) - canonicalHamiltonian a₂p a₁p a₀ (2 * a₂p)`, leaving the
 Reeb-spin difference `a₂n - a₂p`, the minimal-coupling Reeb-matter difference `-(a₁n - a₁p)`, and
 the second-order recoil difference `a₁n² / (4 a₂n) - a₁p² / (4 a₂p)`. -/
-theorem canonicalHamiltonian_unit_clock_shared_spatial_diff {K : Type*} [Field K]
+theorem canonicalHamiltonian_unit_clock_shared_spatial_diff {K : Type*} [CommRing K]
     (a₂n a₁n a₂p a₁p a₀ : K)
-    (h2 : (2 : K) ≠ 0) (ha₂n : a₂n ≠ 0) (ha₂p : a₂p ≠ 0) :
+    (h2 : IsUnit (2 : K)) (ha₂n : IsUnit a₂n) (ha₂p : IsUnit a₂p) :
     canonicalHamiltonian a₂n a₁n a₀ (2 * a₂n) - canonicalHamiltonian a₂p a₁p a₀ (2 * a₂p) =
-      (a₂n - a₂p) - (a₁n - a₁p) + (a₁n ^ 2 / (4 * a₂n) - a₁p ^ 2 / (4 * a₂p)) := by
+      (a₂n - a₂p) - (a₁n - a₁p) +
+        (a₁n ^ 2 * Ring.inverse (4 * a₂n) - a₁p ^ 2 * Ring.inverse (4 * a₂p)) := by
   rw [canonicalHamiltonian_unit_clock a₂n a₁n a₀ h2 ha₂n,
     canonicalHamiltonian_unit_clock a₂p a₁p a₀ h2 ha₂p]
   ring
@@ -314,8 +341,14 @@ theorem dirac_lightcone_speed_eq_cq {K : Type*} [Field K] {q : K}
     intro h
     have hqinv : q⁻¹ = 1 := by linear_combination -h
     exact hq1 (inv_eq_one.mp hqinv)
+  have e := mul_inv_cancel₀ hq0
+  have es := mul_inv_cancel₀ hsub
+  have et := mul_inv_cancel₀ htime
   unfold diracSpaceWeight diracTimeWeight lightconeSpeed
-  field_simp [hq0, hsub, htime]
+  simp only [QStep.stepBwd, div_eq_mul_inv, one_mul]
+  generalize (1 - q⁻¹)⁻¹ = T at *
+  generalize (q - 1)⁻¹ = C at *
+  linear_combination T * C * e - q⁻¹ * T * es + C * et
 
 /-- Direct instantiation on a `CategoricalDiracOperator K C fh` (`D.q ≠ 0`, `D.q ≠ 1`):
 `D.qinv / (1 - D.qinv) = lightconeSpeed D.q` follows from `D.q_unit` alone. -/
@@ -362,44 +395,45 @@ section KantorovichShadowPriceAndUnitCharts
 
 /-- Reduced cost / LP-dual shadow price `u_i = H_i / d_i - y₀` of sector `i` relative to dual
 threshold `y₀` (`def:knot-operator-energy`). -/
-def lpShadowPrice {K : Type*} [Field K] {ι : Type*} (H d : ι → K) (y₀ : K) (i : ι) : K :=
-  H i / d i - y₀
+noncomputable def lpShadowPrice {K : Type*} [CommRing K] {ι : Type*} (H d : ι → K) (y₀ : K)
+    (i : ι) : K :=
+  H i * Ring.inverse (d i) - y₀
 
 /-- Dual feasibility `y₀ ≤ H_i / d_i` is equivalent to non-negativity of the shadow price `0 ≤ u_i`. -/
-theorem lpShadowPrice_nonneg_iff {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
-    {ι : Type*} (H d : ι → K) (y₀ : K) (i : ι) :
-    0 ≤ lpShadowPrice H d y₀ i ↔ y₀ ≤ H i / d i :=
+theorem lpShadowPrice_nonneg_iff {K : Type*} [CommRing K] [LinearOrder K]
+    [IsStrictOrderedRing K] {ι : Type*} (H d : ι → K) (y₀ : K) (i : ι) :
+    0 ≤ lpShadowPrice H d y₀ i ↔ y₀ ≤ H i * Ring.inverse (d i) :=
   sub_nonneg
 
 /-- **Exact Kantorovich–Fenchel Duality-Gap Decomposition:**
-For any finite sector set `s : Finset ι` with `d i ≠ 0` (`∀ i ∈ s`) and normalized density weights
+For any finite sector set `s : Finset ι` with `d i` a unit (`∀ i ∈ s`; over a field: `d i ≠ 0`) and normalized density weights
 `∑ i ∈ s, d i * ρ i = 1`, the primal–dual gap decomposes into the convex combination of shadow prices:
 `∑ i ∈ s, ρ i * H i - y₀ = ∑ i ∈ s, (d i * ρ i) * lpShadowPrice H d y₀ i`. -/
-theorem kantorovich_lp_duality_gap_decomp {K : Type*} [Field K] {ι : Type*}
+theorem kantorovich_lp_duality_gap_decomp {K : Type*} [CommRing K] {ι : Type*}
     (s : Finset ι) (ρ d H : ι → K) (y₀ : K)
-    (hd : ∀ i ∈ s, d i ≠ 0)
+    (hd : ∀ i ∈ s, IsUnit (d i))
     (hnorm : ∑ i ∈ s, d i * ρ i = 1) :
     ∑ i ∈ s, ρ i * H i - y₀ = ∑ i ∈ s, (d i * ρ i) * lpShadowPrice H d y₀ i := by
   have hterm : ∀ i ∈ s, (d i * ρ i) * lpShadowPrice H d y₀ i = ρ i * H i - y₀ * (d i * ρ i) := by
     intro i hi
     unfold lpShadowPrice
-    have hdi : d i ≠ 0 := hd i hi
-    field_simp [hdi]
+    have e := Ring.mul_inverse_cancel _ (hd i hi)
+    linear_combination ρ i * H i * e
   rw [Finset.sum_congr rfl hterm, Finset.sum_sub_distrib, ← Finset.mul_sum, hnorm, mul_one]
 
 /-- **Kantorovich / Fenchel LP Weak Duality Theorem:**
-Over any ordered field `K`, if `ρ_i ≥ 0`, `d_i > 0`, `∑ d_i ρ_i = 1`, and `y₀ ≤ H_i / d_i` on `s`,
+Over any ordered commutative ring `K`, if `ρ_i ≥ 0`, `d_i > 0` is a unit (automatic over an ordered
+field), `∑ d_i ρ_i = 1`, and `y₀ ≤ H_i / d_i` on `s`,
 then `y₀ ≤ ∑ i ∈ s, ρ i * H i`. -/
 theorem kantorovich_lp_weak_duality
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] {ι : Type*}
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K] {ι : Type*}
     (s : Finset ι) (ρ d H : ι → K) (y₀ : K)
     (hρ : ∀ i ∈ s, 0 ≤ ρ i)
-    (hd : ∀ i ∈ s, 0 < d i)
+    (hd : ∀ i ∈ s, 0 < d i) (hdu : ∀ i ∈ s, IsUnit (d i))
     (hnorm : ∑ i ∈ s, d i * ρ i = 1)
-    (hdual : ∀ i ∈ s, y₀ ≤ H i / d i) :
+    (hdual : ∀ i ∈ s, y₀ ≤ H i * Ring.inverse (d i)) :
     y₀ ≤ ∑ i ∈ s, ρ i * H i := by
-  have hd_ne : ∀ i ∈ s, d i ≠ 0 := fun i hi => ne_of_gt (hd i hi)
-  have hgap := kantorovich_lp_duality_gap_decomp s ρ d H y₀ hd_ne hnorm
+  have hgap := kantorovich_lp_duality_gap_decomp s ρ d H y₀ hdu hnorm
   have hsum_nonneg : 0 ≤ ∑ i ∈ s, (d i * ρ i) * lpShadowPrice H d y₀ i := by
     apply Finset.sum_nonneg
     intro i hi
@@ -410,11 +444,11 @@ theorem kantorovich_lp_weak_duality
 /-- **Complementary-Slackness Zero-Gap Theorem:**
 When every active sector (`ρ_i ≠ 0`) attains zero shadow price (`H_i / d_i = y₀`) under
 `∑ d_i ρ_i = 1`, primal energy equals the dual bound: `∑ i ∈ s, ρ i * H i = y₀`. -/
-theorem kantorovich_lp_eq_of_complementary_slackness {K : Type*} [Field K] {ι : Type*}
+theorem kantorovich_lp_eq_of_complementary_slackness {K : Type*} [CommRing K] {ι : Type*}
     (s : Finset ι) (ρ d H : ι → K) (y₀ : K)
-    (hd : ∀ i ∈ s, d i ≠ 0)
+    (hd : ∀ i ∈ s, IsUnit (d i))
     (hnorm : ∑ i ∈ s, d i * ρ i = 1)
-    (hslack : ∀ i ∈ s, ρ i ≠ 0 → H i / d i = y₀) :
+    (hslack : ∀ i ∈ s, ρ i ≠ 0 → H i * Ring.inverse (d i) = y₀) :
     ∑ i ∈ s, ρ i * H i = y₀ := by
   have hgap := kantorovich_lp_duality_gap_decomp s ρ d H y₀ hd hnorm
   have hzero : ∑ i ∈ s, (d i * ρ i) * lpShadowPrice H d y₀ i = 0 := by
@@ -429,25 +463,26 @@ theorem kantorovich_lp_eq_of_complementary_slackness {K : Type*} [Field K] {ι :
 
 /-- **Minimum-Sector Attainment Witness (`def:knot-operator-energy`):**
 Concentrating density `ρ_min(i) := if i = i₀ then (d i₀)⁻¹ else 0` on an attaining minimum sector
-`i₀ ∈ s` (`y₀ = H i₀ / d i₀`, `d i₀ ≠ 0`) satisfies `∑ d_i ρ_i = 1` and achieves `∑ ρ_i H_i = y₀`. -/
-theorem kantorovich_lp_attained_on_min_sector {K : Type*} [Field K] {ι : Type*} [DecidableEq ι]
+`i₀ ∈ s` (`y₀ = H i₀ / d i₀`, `d i₀` a unit; over a field: `d i₀ ≠ 0`) satisfies `∑ d_i ρ_i = 1` and achieves `∑ ρ_i H_i = y₀`. -/
+theorem kantorovich_lp_attained_on_min_sector {K : Type*} [CommRing K] {ι : Type*}
+    [DecidableEq ι]
     (s : Finset ι) (d H : ι → K) (y₀ : K) (i₀ : ι)
-    (hi₀ : i₀ ∈ s) (hdi₀ : d i₀ ≠ 0) (hy₀ : y₀ = H i₀ / d i₀) :
-    let ρ : ι → K := fun i => if i = i₀ then (d i₀)⁻¹ else 0
+    (hi₀ : i₀ ∈ s) (hdi₀ : IsUnit (d i₀)) (hy₀ : y₀ = H i₀ * Ring.inverse (d i₀)) :
+    let ρ : ι → K := fun i => if i = i₀ then Ring.inverse (d i₀) else 0
     ∑ i ∈ s, d i * ρ i = 1 ∧ ∑ i ∈ s, ρ i * H i = y₀ := by
   dsimp only
   refine ⟨?_, ?_⟩
-  · have hsum : ∑ i ∈ s, d i * (if i = i₀ then (d i₀)⁻¹ else 0) =
-        ∑ i ∈ s, if i = i₀ then d i * (d i₀)⁻¹ else 0 := by
+  · have hsum : ∑ i ∈ s, d i * (if i = i₀ then Ring.inverse (d i₀) else 0) =
+        ∑ i ∈ s, if i = i₀ then d i * Ring.inverse (d i₀) else 0 := by
       refine Finset.sum_congr rfl fun i _ => ?_
       split_ifs <;> ring
-    rw [hsum, Finset.sum_ite_eq' s i₀, if_pos hi₀, mul_inv_cancel₀ hdi₀]
-  · have hsum : ∑ i ∈ s, (if i = i₀ then (d i₀)⁻¹ else 0) * H i =
-        ∑ i ∈ s, if i = i₀ then (d i₀)⁻¹ * H i else 0 := by
+    rw [hsum, Finset.sum_ite_eq' s i₀, if_pos hi₀, Ring.mul_inverse_cancel _ hdi₀]
+  · have hsum : ∑ i ∈ s, (if i = i₀ then Ring.inverse (d i₀) else 0) * H i =
+        ∑ i ∈ s, if i = i₀ then Ring.inverse (d i₀) * H i else 0 := by
       refine Finset.sum_congr rfl fun i _ => ?_
       split_ifs <;> ring
     rw [hsum, Finset.sum_ite_eq' s i₀, if_pos hi₀, hy₀]
-    field_simp [hdi₀]
+    ring
 
 /-- Full Reeb-circuit Planck tick `t_P(q) = q / (q - 1) = ħ_q⁻¹`. -/
 def planckTickChart {K : Type*} [Field K] (q : K) : K := q / (q - 1)
@@ -467,11 +502,17 @@ theorem three_unit_chart_bridge {K : Type*} [Field K] (m_e q : K)
       m_e * lightconeSpeed q ^ 2 * hbarQ q = hadronicScaleChart m_e q ∧
       hadronicScaleChart m_e q = QOU.CategoricalLagrangianTwoTermBridge.hadronicScale m_e q := by
   have hsub : q - 1 ≠ 0 := sub_ne_zero.mpr hq1
+  have e := mul_inv_cancel₀ hq0
+  have es := mul_inv_cancel₀ hsub
   refine ⟨?_, ?_, rfl⟩
   · unfold lightconeSpeed planckTickChart hbarQ
-    field_simp [hq0, hsub]
+    simp only [QStep.stepBwd, div_eq_mul_inv, one_mul, mul_inv, inv_inv]
+    generalize (q - 1)⁻¹ = C at *
+    · linear_combination (C^2*m_e) * e
   · unfold lightconeSpeed hbarQ hadronicScaleChart
-    field_simp [hq0, hsub]
+    simp only [QStep.stepBwd, div_eq_mul_inv, one_mul, mul_inv]
+    generalize (q - 1)⁻¹ = C at *
+    · linear_combination (-C^2*m_e) * e + (C*m_e*q⁻¹) * es
 
 end KantorovichShadowPriceAndUnitCharts
 

@@ -1,17 +1,17 @@
-### Strand count
+**Strand count**
 
 - 6 carbon atoms: $6 \times 18 = 108$ strands
 - 6 hydrogen atoms: $6 \times 2 = 12$ strands
 - Total: $N_{\mathrm{mol}} = 120$ strands, living in $H_{120}(q)$
 
-### Bond structure
+**Bond structure**
 
 Each carbon has valence 4. In benzene:
 - 2 electrons shared with adjacent carbons (C--C bonds)
 - 1 electron shared with hydrogen (C--H bond)
 - 1 electron participates in $\pi$ delocalization
 
-### Iterative construction
+**Iterative construction**
 
 1. Build C$_1$--H$_1$ unit: $\mathcal{A}_{C_1}$ + covalent bond with $H_1$, reduce to NF in $H_{20}(q)$.
 2. Add C$_2$--H$_2$: embed, apply C$_1$--C$_2$ $\sigma$ bond and C$_2$--H$_2$ bond, reduce in $H_{40}(q)$.

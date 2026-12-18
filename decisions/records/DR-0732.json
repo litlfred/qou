@@ -1,0 +1,113 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0732",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded…",
+  "decides": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded…",
+  "statement": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded: drafts, who-iris, settings/secrets, PRs needing the user's tap, #10883. Never close beans qou-99qc, qou-g0jn, qou-r75d.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "beans",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L886",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L886"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10883",
+      "url": "https://github.com/litlfred/qou/pull/10883"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-99qc"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-g0jn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-r75d"
+    },
+    {
+      "kind": "file",
+      "ref": "`topics/merge-authority-2026-12-03.md`"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 886"
+    }
+  ],
+  "summary": "Merge delegation windows (09:26Z 12-05 +24h; 12:04Z 12-06 +12h, to ~00:04Z 12-07): the merge thread merges green, functionally complete PRs on qou and platform repos; excluded…",
+  "createdAt": "2026-12-05",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L886",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10883",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -183,6 +183,37 @@
         "reviewed_at": "2026-11-21T20:15:00.000Z",
         "reviewed_sha": "85c994b4d891a5975521c1761a995390eb48a623",
         "evidence": "Re-read at 85c994b. The only change is the shadow-price sentence: it no longer attributes the bound to LP duality, and says prop:lp-dual-stability states only feasibility and strong duality and that the bound is the one recorded, unconfirmed, in rem:lp-dual-stability-confinement-reading. That fixes the mis-citation. The earlier verdict stands and is the same on the PR base 94ba3eb: the Lean ref toffoli_lp_stable concerns the retired convention-C diagonal q + sqrt(q) - 1, the statement keeps item 3's bound with kappa = lambda_max/|lambda_min| while saying the convention-D Gram is singular, and the proof says its reduction step is open."
+      },
+      {
+        "field_hash": {
+          "md": "4d765b3656df",
+          "ts": "c275cd295ba7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:32:37Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "The 2026-11-21 objections no longer apply (lean.ref is now toffoli_all_eight_orderings_cone_pos_of_one_lt, item 3 uses the quotient condition number, no open reduction step). Re-derivation (sympy, H_3 Markov trace at z = q^3/(q^2+1)) confirms the radical vector, the eigenvalues and kappa_quot, (G t)_5, the (z, h) and degree-2 identities, the curve relation and the bounds p(1/4) < 0 < p(81/100). New finding: statement item 4 says five of the six components of G t(q) are strictly positive for all q > 0; rows 1 and 4 equal q^2(q^6+q^2-1)/(q^2+1)^2 and (q^4+1)(q^6+q^2-1)/(q(q^2+1)^2), negative at q = 1/2 (root q ~ 0.826). The proof is corrected (rows 0,2,3 positive on (0,inf); rows 1,4 positive for q >= 9/10; the threshold q_c is still set by row 5 alone) and now proves the eight-ordering claim for every q > 1 (48 positive-coefficient polynomials in u = q - 1, checked), but the statement sentence is false and needs the owner.",
+        "notes": "The 2026-11-21 objections no longer apply (lean.ref is now toffoli_all_eight_orderings_cone_pos_of_one_lt, item 3 uses the quotient condition number, no open reduction step). Re-derivation (sympy, H_3 Markov trace at z = q^3/(q^2+1)) confirms the radical vector, the eigenvalues and kappa_quot, (G t)_5, the (z, h) and degree-2 identities, the curve relation and the bounds p(1/4) < 0 < p(81/100). New finding: statement item 4 says five of the six components of G t(q) are strictly positive for all q > 0; rows 1 and 4 equal q^2(q^6+q^2-1)/(q^2+1)^2 and (q^4+1)(q^6+q^2-1)/(q(q^2+1)^2), negative at q = 1/2 (root q ~ 0.826). The proof is corrected (rows 0,2,3 positive on (0,inf); rows 1,4 positive for q >= 9/10; the threshold q_c is still set by row 5 alone) and now proves the eight-ordering claim for every q > 1 (48 positive-coefficient polynomials in u = q - 1, checked), but the statement sentence is false and needs the owner."
+      },
+      {
+        "field_hash": {
+          "md": "4d765b3656df",
+          "ts": "c275cd295ba7"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T19:04:13.006Z",
+        "reviewed_sha": "1a9f91891e6ef84b50d66e7753a0f10ba120a59f",
+        "notes": "Statement item 4 fixed (statement fix 9): rows 0, 2, 3 positive for all q > 0; rows 1 and 4 carry q^6+q^2-1 and are positive for q >= 9/10; feasibility holds exactly for q >= q_c, set by row 5; the eight-ordering positivity is stated for every q > 1. Part 4 of the proof proves each of these (row factorisations, monotone u^3+u-1 and p(u), 48 positive-coefficient expansions in u = q - 1)."
       }
     ],
     "da-lean-narrative-divergence": [
@@ -523,6 +554,24 @@
         "reviewed_at": "2026-08-15T12:04:32.825Z",
         "reviewed_sha": "8e47117bbb5ff870fa9c5597b1456fdab3141d7e",
         "evidence": "full-block agent read; no such construction present"
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4d765b3656df",
+          "ts": "c275cd295ba7"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:proof-qa-rerun-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T18:32:37Z",
+        "reviewed_sha": "ae11d419412a623369d97ec2f4c402240226bd54",
+        "evidence": "Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q > 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4.",
+        "notes": "Partial. lean.ref toffoli_all_eight_orderings_cone_pos_of_one_lt proves the eight-ordering cone positivity for every q > 1 over an ordered field, which the narrative now gives as the same 48 positive-coefficient expansions in u = q - 1; the same file proves the radical vector (gramConvDCleared_mul_antisymVec_eq_zero) and the antisymmetry-defect identity. Not in Lean: the amplitude sign analysis of item 1, the eigenvalues and kappa_quot of item 3, the all-proton threshold q_c, and the degree-2 and curve identities of item 4."
       }
     ]
   }

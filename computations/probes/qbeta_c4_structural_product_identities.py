@@ -72,6 +72,13 @@ EXPLORATORY. No production wiring. No fit.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import sys
 from fractions import Fraction
@@ -197,7 +204,7 @@ def main() -> int:
     from witness_base import WitnessBuilder  # noqa: E402
     WitnessBuilder.stamp_staleness_metadata(out, script_path=__file__, engine="mpmath")
     out["scriptFile"] = _os.path.basename(__file__)
-    out_path.write_text(json.dumps(out, indent=2))
+    atomic_write_json(out_path, out, indent=2, ensure_ascii=True)
     print(f"\n  Witness: {out_path.name}")
     return 0
 

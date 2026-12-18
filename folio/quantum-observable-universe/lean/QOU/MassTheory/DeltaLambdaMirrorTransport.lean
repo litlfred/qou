@@ -1,5 +1,6 @@
 import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Data.Matrix.Mul
+import Mathlib.Algebra.Module.LinearMap.End
+import Mathlib.Algebra.Module.Pi
 import Mathlib.Tactic
 
 /-!
@@ -103,18 +104,38 @@ end Interface
 
 section DiagonalConjugation
 
-variable {K : Type*} [Field K]
+variable {R : Type*} [CommRing R] [IsDomain R]
+
+/-- Diagonal linear endomorphism `(d₀ v₀, d₁ v₁)` on `Fin 2 → R`. -/
+def diagEnd (d : Fin 2 → R) : Module.End R (Fin 2 → R) where
+  toFun v i := d i * v i
+  map_add' v w := by funext i; simp [mul_add]
+  map_smul' c v := by funext i; simp [mul_left_comm]
+
+/-- Coordinate `(i, j)` of an endomorphism of `Fin 2 → R` in the standard basis. -/
+def endEntry (f : Module.End R (Fin 2 → R)) (i j : Fin 2) : R :=
+  f (Pi.single j (1 : R)) i
 
 /-- Diagonal conjugation in a 2-dim representation preserves the diagonal and the product of
 the off-diagonal entries. (In the irrep `(2,1)` of `H_3` with `σ_a` diagonal, the elements
 commuting with the interface letter act diagonally, so these are necessary conditions for a
 nucleon to be mirror-fixed up to that centraliser.) -/
-theorem diag_conj_necessary (P Q : Matrix (Fin 2) (Fin 2) K) (d : Fin 2 → K)
-    (hd0 : d 0 ≠ 0) (hd1 : d 1 ≠ 0) (h : P * Matrix.diagonal d = Matrix.diagonal d * Q) :
-    P 0 0 = Q 0 0 ∧ P 1 1 = Q 1 1 ∧ P 0 1 * P 1 0 = Q 0 1 * Q 1 0 := by
-  have e : ∀ i j, P i j * d j = d i * Q i j := fun i j => by
-    have := congrFun (congrFun h i) j
-    simpa [Matrix.mul_diagonal, Matrix.diagonal_mul] using this
+theorem diag_conj_necessary (P Q : Module.End R (Fin 2 → R)) (d : Fin 2 → R)
+    (hd0 : d 0 ≠ 0) (hd1 : d 1 ≠ 0) (h : P * diagEnd d = diagEnd d * Q) :
+    endEntry P 0 0 = endEntry Q 0 0 ∧
+      endEntry P 1 1 = endEntry Q 1 1 ∧
+      endEntry P 0 1 * endEntry P 1 0 = endEntry Q 0 1 * endEntry Q 1 0 := by
+  have hsingle : ∀ j : Fin 2,
+      diagEnd d (Pi.single j (1 : R) : Fin 2 → R) = d j • (Pi.single j (1 : R) : Fin 2 → R) := by
+    intro j
+    funext k
+    by_cases hkj : k = j
+    · subst hkj; simp [diagEnd]
+    · simp [diagEnd, Pi.single_eq_of_ne hkj]
+  have e : ∀ i j, endEntry P i j * d j = d i * endEntry Q i j := fun i j => by
+    have hij := congrArg (fun f : Module.End R (Fin 2 → R) => f (Pi.single j (1 : R)) i) h
+    simp only [Module.End.mul_apply, hsingle j, map_smul, Pi.smul_apply, smul_eq_mul] at hij
+    simpa [endEntry, diagEnd, mul_comm] using hij
   refine ⟨?_, ?_, ?_⟩
   · have := e 0 0
     exact mul_right_cancel₀ hd0 (by rw [this, mul_comm])
@@ -124,9 +145,10 @@ theorem diag_conj_necessary (P Q : Matrix (Fin 2) (Fin 2) K) (d : Fin 2 → K)
     have h10 := e 1 0
     have hdd : d 0 * d 1 ≠ 0 := mul_ne_zero hd0 hd1
     apply mul_right_cancel₀ hdd
-    calc P 0 1 * P 1 0 * (d 0 * d 1) = (P 0 1 * d 1) * (P 1 0 * d 0) := by ring
-      _ = (d 0 * Q 0 1) * (d 1 * Q 1 0) := by rw [h01, h10]
-      _ = Q 0 1 * Q 1 0 * (d 0 * d 1) := by ring
+    calc endEntry P 0 1 * endEntry P 1 0 * (d 0 * d 1)
+        = (endEntry P 0 1 * d 1) * (endEntry P 1 0 * d 0) := by ring
+      _ = (d 0 * endEntry Q 0 1) * (d 1 * endEntry Q 1 0) := by rw [h01, h10]
+      _ = endEntry Q 0 1 * endEntry Q 1 0 * (d 0 * d 1) := by ring
 
 end DiagonalConjugation
 

@@ -8,15 +8,15 @@ import QOU.StandardModel.ElectroweakBringSchwingerBridge
 # `QOU.StandardModel.WeakDecayKMSPassivityAndCouplings` — Reflection-Depleted Axial Charge,
 # Unitary Cayley Cabibbo Identity, and Pusz–Woronowicz KMS Ground-State Passivity
 
-Pure commutative-ring, field, and ordered-ring formalization (`0 ℝ`, `0 sorry`, `0` custom axioms,
+Pure commutative-ring and ordered-ring formalization (`0 ℝ`, `0 sorry`, `0` custom axioms,
 `0` global instances) for the conditional weak-decay coupling and passivity bridge:
 
-1. **Section 1 (`[CommRing R]` / `[Field F]`):** Division-free Laurent identity
+1. **Section 1 (`[CommRing R]`):** Division-free Laurent identity
    `(q + q⁻¹)^2 - 1 = q^2 + 1 + q⁻²` (`[2]_q^2 - 1 = [3]_q`), combining with
    `QOU.QFTMath.SpinFlavour.axial_charge` (`5/3` on `Sym³(ℚ⁴)`) so subtracting the `(2,1)`
    reflection-block Markov weight `[2]_q⁻²` gives `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²) =
    (5/3)([3]_q / [2]_q^2)`.
-2. **Section 2 (`[CommRing R]` / `[Field F]`):** Cleared-denominator unitary Cayley / Padé Cabibbo
+2. **Section 2 (`[CommRing R]`, ordered results over `[IsStrictOrderedRing R]`):** Cleared-denominator unitary Cayley / Padé Cabibbo
    identity `([2]_q^2 + 4 h_A^2) V_{ud}^2 = [2]_q^2` and exact two-generation unitarity
    `V_{ud}^2 + V_{us}^2 = 1` with `V_{ud}^2 (1 + 4 P_q^{\mathrm{coll}}) = 1`.
 3. **Section 3 (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`):** Constructive
@@ -100,35 +100,40 @@ theorem axial_reflection_depletion_cleared {R : Type*} [CommRing R] (q : Rˣ) :
     _ = (5 * (spinFlavourNormSq : R)) * qThreeUnit q := by rw [three_mul_spinFlavourAxial_cast]
     _ = 5 * (spinFlavourNormSq : R) * qThreeUnit q := by ring
 
-/-- Reflection-depleted axial charge `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²)` over `[Field F]`. -/
-def gAZero {F : Type*} [Field F] (q : Fˣ) : F :=
-  (5 / 3 : F) * (1 - ((qTwoUnit q) ^ 2)⁻¹)
+/-- Reflection-depleted axial charge `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²)` over `[CommRing R]`
+(`Ring.inverse`; over a field it is `(5/3)(1 - [2]_q⁻²)` by `Ring.inverse_eq_inv'`). -/
+noncomputable def gAZero {R : Type*} [CommRing R] (q : Rˣ) : R :=
+  5 * Ring.inverse 3 * (1 - Ring.inverse ((qTwoUnit q) ^ 2))
 
-/-- Equivalence `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²) = (5/3)([3]_q / [2]_q^2)` over `[Field F]`. -/
-theorem gAZero_eq_five_thirds_qThree_div_qTwo_sq {F : Type*} [Field F] (q : Fˣ)
-    (hq2 : qTwoUnit q ≠ 0) :
-    gAZero q = (5 / 3 : F) * (qThreeUnit q / (qTwoUnit q) ^ 2) := by
+/-- Equivalence `g_A^{(0)}(q) = (5/3)(1 - [2]_q⁻²) = (5/3)([3]_q / [2]_q^2)` for a unit `[2]_q`. -/
+theorem gAZero_eq_five_thirds_qThree_div_qTwo_sq {R : Type*} [CommRing R] (q : Rˣ)
+    (hq2 : IsUnit (qTwoUnit q)) :
+    gAZero q = 5 * Ring.inverse 3 * (qThreeUnit q * Ring.inverse ((qTwoUnit q) ^ 2)) := by
   unfold gAZero
   rw [← qTwoUnit_sq_sub_one]
-  field_simp [hq2]
+  have e := Ring.mul_inverse_cancel _ (hq2.pow 2)
+  linear_combination (-5 * Ring.inverse (3 : R)) * e
 
-/-- Normalised spin-flavour expectation times `(1 - [2]_q⁻²)` equals `gAZero q` in `[Field F]`. -/
-theorem spinFlavour_reflection_eq_gAZero {F : Type*} [Field F] [CharZero F] (q : Fˣ) :
-    ((spinFlavourAxialSum : F) / (spinFlavourNormSq : F)) * (1 - ((qTwoUnit q) ^ 2)⁻¹) =
-      gAZero q := by
+/-- Normalised spin-flavour expectation times `(1 - [2]_q⁻²)` equals `gAZero q`, for units `2`, `3`. -/
+theorem spinFlavour_reflection_eq_gAZero {R : Type*} [CommRing R] (q : Rˣ)
+    (h2 : IsUnit (2 : R)) (h3 : IsUnit (3 : R)) :
+    ((spinFlavourAxialSum : R) * Ring.inverse (spinFlavourNormSq : R)) *
+        (1 - Ring.inverse ((qTwoUnit q) ^ 2)) = gAZero q := by
   unfold gAZero
   have hnorm_int : spinFlavourNormSq = 18 := pUp_normSq
-  have hnorm_ne : (spinFlavourNormSq : F) ≠ 0 := by
-    rw [hnorm_int]; norm_num
-  have hax : 3 * (spinFlavourAxialSum : F) = 5 * (spinFlavourNormSq : F) :=
+  have hax : 3 * (spinFlavourAxialSum : R) = 5 * (spinFlavourNormSq : R) :=
     three_mul_spinFlavourAxial_cast
-  have hdiv : (spinFlavourAxialSum : F) / (spinFlavourNormSq : F) = (5 / 3 : F) := by
-    field_simp [hnorm_ne]
-    linear_combination hax
-  rw [hdiv]
+  have hn : (spinFlavourNormSq : R) = 2 * 3 * 3 := by rw [hnorm_int]; norm_num
+  have hnu : IsUnit (spinFlavourNormSq : R) := by rw [hn]; exact (h2.mul h3).mul h3
+  have en := Ring.mul_inverse_cancel _ hnu
+  have e3 := Ring.mul_inverse_cancel _ h3
+  linear_combination (1 - Ring.inverse ((qTwoUnit q) ^ 2)) *
+    (Ring.inverse (3 : R) * Ring.inverse (spinFlavourNormSq : R) * hax
+      - (spinFlavourAxialSum : R) * Ring.inverse (spinFlavourNormSq : R) * e3
+      + 5 * Ring.inverse (3 : R) * en)
 
 /-- Bar-symmetry `g_A^{(0)}(q⁻¹) = g_A^{(0)}(q)`. -/
-theorem gAZero_inv_eq {F : Type*} [Field F] (q : Fˣ) :
+theorem gAZero_inv_eq {R : Type*} [CommRing R] (q : Rˣ) :
     gAZero q⁻¹ = gAZero q := by
   unfold gAZero qTwoUnit
   simp [add_comm]
@@ -146,43 +151,47 @@ theorem cabibboCayleyDen_eq_five_hSkein_sq_add_four {R : Type*} [CommRing R] (q 
   have hsq := qInt2_sq_eq_h_sq_add_four (q : R) (↑q⁻¹ : R) (Units.mul_inv q)
   linear_combination hsq
 
-/-- Single-crossing collision probability `P_q^coll = (h_A / [2]_q)^2` over `[Field F]`. -/
-def pColl {F : Type*} [Field F] (q : Fˣ) : F :=
-  (hSkeinUnit q / qTwoUnit q) ^ 2
+/-- Single-crossing collision probability `P_q^coll = (h_A / [2]_q)^2` over `[CommRing R]`. -/
+noncomputable def pColl {R : Type*} [CommRing R] (q : Rˣ) : R :=
+  (hSkeinUnit q * Ring.inverse (qTwoUnit q)) ^ 2
 
 /-- Squared Cabibbo-favoured matrix element `V_{ud}^2 = [2]_q^2 / ([2]_q^2 + 4 h_A^2)`. -/
-def vUdSq {F : Type*} [Field F] (q : Fˣ) : F :=
-  (qTwoUnit q) ^ 2 / cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)
+noncomputable def vUdSq {R : Type*} [CommRing R] (q : Rˣ) : R :=
+  (qTwoUnit q) ^ 2 * Ring.inverse (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q))
 
 /-- Squared Cabibbo-suppressed matrix element `V_{us}^2 = 4 h_A^2 / ([2]_q^2 + 4 h_A^2)`. -/
-def vUsSq {F : Type*} [Field F] (q : Fˣ) : F :=
-  (4 * (hSkeinUnit q) ^ 2) / cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)
+noncomputable def vUsSq {R : Type*} [CommRing R] (q : Rˣ) : R :=
+  (4 * (hSkeinUnit q) ^ 2) * Ring.inverse (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q))
 
 /-- **Cleared-Denominator Unitarity & Padé Identity (`|V_{ud}|^2 + |V_{us}|^2 = 1`):**
 1. `([2]_q^2 + 4 h_A^2) * V_{ud}^2 = [2]_q^2`;
 2. `V_{ud}^2 + V_{us}^2 = 1`;
-3. `V_{ud}^2 * (1 + 4 * P_q^coll) = 1`. -/
-theorem cabibbo_cayley_unitarity {F : Type*} [Field F] (q : Fˣ)
-    (hden : cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q) ≠ 0)
-    (hq2 : qTwoUnit q ≠ 0) :
+3. `V_{ud}^2 * (1 + 4 * P_q^coll) = 1`,
+for a unit Cayley denominator and a unit `[2]_q` (over a field: both nonzero). -/
+theorem cabibbo_cayley_unitarity {R : Type*} [CommRing R] (q : Rˣ)
+    (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)))
+    (hq2 : IsUnit (qTwoUnit q)) :
     cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q) * vUdSq q = (qTwoUnit q) ^ 2 ∧
       vUdSq q + vUsSq q = 1 ∧
       vUdSq q * (1 + 4 * pColl q) = 1 := by
+  have e1 := Ring.mul_inverse_cancel _ hden
+  have e2 := Ring.mul_inverse_cancel _ hq2
+  unfold vUdSq vUsSq pColl
+  unfold cabibboCayleyDen at e1 ⊢
   refine ⟨?_, ?_, ?_⟩
-  · unfold vUdSq
-    exact mul_div_cancel₀ _ hden
-  · unfold vUdSq vUsSq
-    rw [← add_div]
-    exact div_self hden
-  · unfold vUdSq pColl
-    unfold cabibboCayleyDen at hden ⊢
-    field_simp [hq2, hden]
+  · linear_combination (qTwoUnit q) ^ 2 * e1
+  · linear_combination e1
+  · linear_combination e1 + 4 * (hSkeinUnit q) ^ 2 *
+      Ring.inverse ((qTwoUnit q) ^ 2 + 4 * (hSkeinUnit q) ^ 2) *
+      (qTwoUnit q * Ring.inverse (qTwoUnit q) + 1) * e2
 
-/-- Over any strict ordered field, `0 < q` automatically discharges non-vanishing denominators and
-places `vUdSq q ∈ (0, 1]` with `vUdSq q + vUsSq q = 1`. -/
+/-- Over a strict ordered commutative ring, `0 < q` makes `[2]_q` and the Cayley denominator
+positive, and for a unit denominator places `vUdSq q ∈ (0, 1]` with `vUdSq q + vUsSq q = 1`.
+(Over an ordered field the denominator is a unit because it is positive.) -/
 theorem cabibbo_cayley_ordered_unitarity
-    {F : Type*} [Field F] [LinearOrder F] [IsStrictOrderedRing F]
-    (q : Fˣ) (hq : 0 < (q : F)) :
+    {F : Type*} [CommRing F] [LinearOrder F] [IsStrictOrderedRing F]
+    (q : Fˣ) (hq : 0 < (q : F))
+    (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q))) :
     0 < qTwoUnit q ∧
       0 < cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q) ∧
       0 < vUdSq q ∧
@@ -199,13 +208,18 @@ theorem cabibbo_cayley_ordered_unitarity
     rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]
     have hsq_nonneg : 0 ≤ (hSkeinUnit q) ^ 2 := sq_nonneg _
     linarith
-  have hunit := cabibbo_cayley_unitarity q hden_pos.ne' hq2_pos.ne'
-  have hvud_pos : 0 < vUdSq q := div_pos (sq_pos_of_pos hq2_pos) hden_pos
-  have hvus_nonneg : 0 ≤ vUsSq q := by
-    unfold vUsSq
-    exact div_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hden_pos.le
-  have hvud_le_one : vUdSq q ≤ 1 := by linarith [hunit.2.1]
-  exact ⟨hq2_pos, hden_pos, hvud_pos, hvud_le_one, hunit.2.1⟩
+  have e1 := Ring.mul_inverse_cancel _ hden
+  have hinv_pos : 0 < Ring.inverse (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)) :=
+    pos_of_mul_pos_right (e1 ▸ one_pos) hden_pos.le
+  have hsum : vUdSq q + vUsSq q = 1 := by
+    unfold vUdSq vUsSq
+    unfold cabibboCayleyDen at e1 ⊢
+    linear_combination e1
+  have hvud_pos : 0 < vUdSq q := mul_pos (pow_pos hq2_pos 2) hinv_pos
+  have hvus_nonneg : 0 ≤ vUsSq q :=
+    mul_nonneg (mul_nonneg (by norm_num) (sq_nonneg _)) hinv_pos.le
+  have hvud_le_one : vUdSq q ≤ 1 := by linarith
+  exact ⟨hq2_pos, hden_pos, hvud_pos, hvud_le_one, hsum⟩
 
 /-! ## Section 3: Pusz–Woronowicz KMS Ground-State Passivity & Exact Proton Stability (`Γ_p = 0`) -/
 
@@ -359,7 +373,7 @@ encodes the Behrens–Bühring / Feshbach Fermi golden-rule rate relation
 with `radCorr = (1 + δ_R′)(1 + Δ_R^V)` the radiative factor of the standard law, and the
 reciprocal lifetime relation `tau_n * gamma_n = 1`.
 -- Ref: [behrens-buhring1982] Behrens & Buhring, Electron Radial Wave Functions and Nuclear Beta-decay, Clarendon Press (1982) -/
-class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+class NeutronLifetimeWeakBridgeClass (K : Type*) [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
     [ElectroweakVevFixedPointClassP p (q : K) α_v] : Prop where
   period_pos : 0 < p
@@ -382,8 +396,9 @@ class NeutronLifetimeWeakBridgeClass (K : Type*) [Field K] [LinearOrder K] [IsSt
 3. Cleared inverse-lifetime identity
    `tau_n * (α_v^4 m_e^5 vUdSq(q) (1 + 3 gAZero(q)^2) phaseSpace) = 4 p^3 hbar m_p^4`. -/
 theorem neutron_lifetime_weak_bridge_derived
-    {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+    {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
     (p : K) (q : Kˣ) (α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n : K)
+    (hα : IsUnit α_v) (hden : IsUnit (cabibboCayleyDen (qTwoUnit q) (hSkeinUnit q)))
     [ew : ElectroweakVevFixedPointClassP p (q : K) α_v]
     [inst : NeutronLifetimeWeakBridgeClass K p q α_v m_e m_p phaseSpace radCorr hbar tau_n gamma_n] :
     ewFixedPointCubicP p (q : K) α_v = 0 ∧
@@ -392,8 +407,8 @@ theorem neutron_lifetime_weak_bridge_derived
       tau_n * (α_v ^ 4 * m_e ^ 5 * vUdSq q * (1 + 3 * (gAZero q) ^ 2) * phaseSpace * radCorr) =
         4 * p ^ 3 * hbar * m_p ^ 4 := by
   have hcub : ewFixedPointCubicP p (q : K) α_v = 0 :=
-    (ew_vev_is_fixed_point_rootP p (q : K) α_v inst.period_pos.ne').1
-  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos).2.2.1
+    (ewFixedPoint_iff_cubicP p (q : K) α_v hα).mp ew.fixed_point
+  have hvud : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q inst.q_pos hden).2.2.1
   have hgA_pos : 0 < 1 + 3 * (gAZero q) ^ 2 := by
     have hsq : 0 ≤ (gAZero q) ^ 2 := sq_nonneg _
     linarith
@@ -446,28 +461,30 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   have hnumP_pos : 0 < numP := by
     dsimp only [numP, α_v, q]
     unfold hbarQ QStep.stepBwd
-    rw [QOU.QInteger.qIntBal_def]
+    rw [QOU.QInteger.qIntBal_def, Ring.inverse_eq_inv']
     norm_num
   have hdenP_pos : 0 < denP := by
     dsimp only [denP, α_v, q]
     unfold ewDressedTreeComplexity ewBareCrossingComplexity
     rw [QOU.QInteger.qIntBal_def, QOU.QInteger.qIntBal_def,
-        QOU.QInteger.qIntBal_def, QOU.QInteger.qIntBal_def]
+        QOU.QInteger.qIntBal_def, QOU.QInteger.qIntBal_def, Ring.inverse_eq_inv']
     norm_num
   have hp_pos : 0 < p := div_pos hnumP_pos hdenP_pos
   have hp_ne : p ≠ 0 := hp_pos.ne'
   have hfp : IsElectroweakVevFixedPointP p (q : ℚ) α_v := by
     unfold IsElectroweakVevFixedPointP ewFixedPointConstP ewHabiroNormP
-    rw [ewBringZeroModeP_eq_one_div_p hp_ne]
+    rw [ewBringZeroModeP_eq_inverse p (isUnit_iff_ne_zero.mpr two_ne_zero)
+      (isUnit_iff_ne_zero.mpr three_ne_zero), Ring.inverse_eq_inv', ← div_eq_mul_inv, inv_eq_one_div,
+      inv_eq_one_div]
     have hdiv : 1 / p = denP / numP := by
       dsimp only [p]
-      field_simp [hnumP_pos.ne', hdenP_pos.ne']
+      exact one_div_div numP denP
     have h1 :
         1 / p - α_v * (QOU.QInteger.qIntBal (q : ℚ) 2 / (8 * p)) *
             (1 - (hbarQ (q : ℚ)) ^ 2 * α_v) =
           (1 / p) * numP := by
       dsimp only [numP]
-      field_simp [hp_ne]
+      ring_nf
     calc
       1 / α_v = ewDressedTreeComplexity (q : ℚ) + denP := by
         dsimp only [denP]; ring
@@ -487,7 +504,8 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
   let gamma_n : ℚ := rhs / lhsDen
   let tau_n : ℚ := lhsDen / rhs
   have hq_pos : 0 < (q : ℚ) := by dsimp only [q]; norm_num
-  have hvud_pos : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q hq_pos).2.2.1
+  have hvud_pos : 0 < vUdSq q := (cabibbo_cayley_ordered_unitarity q hq_pos
+    (isUnit_iff_ne_zero.mpr (by rw [cabibboCayleyDen_eq_five_hSkein_sq_add_four]; positivity))).2.2.1
   have hrhs_pos : 0 < rhs := by
     dsimp only [rhs]
     have ha4 : 0 < α_v ^ 4 := by dsimp only [α_v]; norm_num
@@ -510,6 +528,7 @@ noncomputable def trivialModelNeutronLifetimeWeakBridge :
         exact div_mul_cancel₀ rhs hlhsDen_pos.ne'
       lifetime_inv_rate := by
         dsimp only [tau_n, gamma_n]
-        field_simp [hrhs_pos.ne', hlhsDen_pos.ne'] }
+        rw [div_mul_div_comm, mul_comm lhsDen rhs]
+        exact div_self (mul_ne_zero hrhs_pos.ne' hlhsDen_pos.ne') }
 
 end QOU.StandardModel

@@ -1,0 +1,25 @@
+{
+  "E1_sectors_R2": [
+    "1",
+    "(q**4 + 1)/q**2",
+    "q**4"
+  ],
+  "E1_S_uu=1,S_dd=q^4": true,
+  "E1_q^-2_S_bar_paired": true,
+  "E1_q^-2(S_dd-S_uu)=q^2 m_rw": true,
+  "E2_middle=2+h^2": true,
+  "E2_middle_bar_even": true,
+  "E3_ratio": "-(q**12 - 3*q**10 + 3*q**8 - 5*q**6 + 3*q**4 - 3*q**2 + 1)/(q**5*(q**2 + 1))",
+  "E3_ratio=t/[2]": true,
+  "E3_ratio_bar_even": true,
+  "E3_cell=[2]^2 (t/3)/([2]q^-2) T": true,
+  "E4_sectors_s0s1s0": [
+    "1",
+    "q**2",
+    "q**4",
+    "q**6"
+  ],
+  "E4_Tr0=1,Tr3=q^6": true,
+  "E4_extremal_odd=q^3 h[3]": true,
+  "E4_nucleon_odd_over_h": "q**3"
+}
