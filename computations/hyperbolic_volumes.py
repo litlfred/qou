@@ -148,7 +148,10 @@ def main() -> int:
         "computed value at 15 dps.  Both volumes are now 50-dps "
         "(Clausen identity / SnapPy ManifoldHP).",
     )
-    w.save()
+    import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+    _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                 "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+    w.save(_Q0_STAMP)
 
     ok = (
         in_window

@@ -1,7 +1,7 @@
 The normal-form basis of $H_3(q)$ admits two Gram matrices, and they do not have the
 same signature. Which one is meant has to be said.
 
-## The bilinear pairing
+**The bilinear pairing**
 
 Dropping the star and pairing $G_{ij} = \mathrm{tr}_M(b_i b_j)$ gives, block by block,
 the *bilinear* trace form $\mathrm{tr}(AB)$ on each matrix algebra. Parametrise
@@ -30,7 +30,7 @@ one such direction, so $G$ is indefinite for every $q$ and for every convention 
 $y_{(2,1)} > 0$. The indefiniteness is a property of the *pairing*, not of the
 aether.
 
-## The star pairing versus the bilinear trace form
+**The star pairing versus the bilinear trace form**
 
 An earlier reading took the single negative eigenvalue of $G$ as a physical
 signature: the trace pairing was said to be a spacetime form, and the framework's

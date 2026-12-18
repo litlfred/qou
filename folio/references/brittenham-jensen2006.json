@@ -1,0 +1,27 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "brittenham-jensen2006",
+  "type": "article",
+  "title": "Canonical genus and the Whitehead doubles of pretzel knots",
+  "author": [
+    {
+      "family": "Brittenham",
+      "given": "Mark"
+    },
+    {
+      "family": "Jensen",
+      "given": "Jacqueline"
+    }
+  ],
+  "container-title": "arXiv",
+  "number": "arXiv:math/0608765",
+  "issued": {
+    "date-parts": [
+      [
+        2006
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/math/0608765",
+  "note": "ACCESS: owner-supplied PDF read for this ingest 2026-12-13, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Uploaded copy is arXiv:math/0608765v1 (30 Aug 2006); licence not checked; no journal version found by web search 2026-12-13. Depth: abstract, introduction, Sec. 1. Result: for an alternating pretzel knot K the canonical (Seifert-algorithm) genus of its Whitehead doubles equals c(K) (Tripp's conjecture for these knots), using Morton's inequality s(D) bound to bound Seifert circles from below. Worked example of Morton 1986 used as a lower bound on Seifert circles. Nothing wired."
+}

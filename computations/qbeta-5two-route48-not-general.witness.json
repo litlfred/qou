@@ -4,7 +4,7 @@
     "qou-xblo",
     "qou-0yqu"
   ],
-  "dps": 70,
+  "dps": 85,
   "follows": "Route 47 (the closed form)",
   "gates": [
     {
@@ -62,10 +62,10 @@
       "claim": "two exact values turned up by falsifying the general form, neither predicted and neither explained: the Rogers-L Galois sum over X^3-X^2+1 is exactly pi^2/6, and P(c^5) = 2*P(w) exactly. Gated here rather than left in scrollback",
       "sum_L_over_X3-X2+1": "1.64493406684822643647241516665",
       "pi_sq_over_6": "1.64493406684822643647241516665",
-      "residual_a": "0.0",
+      "residual_a": "3.21722349342e-86",
       "P_c5": "4.31453554913312849070941603132",
       "two_P_w": "4.31453554913312849070941603132",
-      "residual_b": "7.24454326306e-71",
+      "residual_b": "0.0",
       "pass": true
     },
     {
@@ -110,5 +110,14 @@
     "new": "sum L over X^3-X^2+1 = pi^2/6 exactly; P(c^5) = 2*P(w) exactly. Unexplained.",
     "unchanged": "a fourth alphabet, now including non-units, leaves the rank gap at exactly 1. Four independent alphabets, same gap.",
     "sum_rule_status": "verified to 80 dps, unproved"
-  }
+  },
+  "scriptFile": "qbeta_5two_route48_not_general_probe.py",
+  "scriptHash": "8cc6521e09fa",
+  "scriptCommitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "commitSha": "d2a2e76094a62264a79632a6ca506059a1344c3e",
+  "engine": "python",
+  "computedAt": "2026-12-16T01:00:52.465898+00:00",
+  "durationMs": 0,
+  "q0Anchor": "independent",
+  "q0AnchorReason": "producer declared q0-independent at the stamp site (q0_anchor=False): no q0-dependent field in this witness"
 }

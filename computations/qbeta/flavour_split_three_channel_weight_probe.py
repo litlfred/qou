@@ -4,7 +4,7 @@
 WHAT THIS ESTABLISHES
 ---------------------
 Two prior probes on this arc identified the `(q^2 - q^-2)` factor of
-`conj:flavor-split-habiro-derivation`'s baseline as a Markov trace, and
+`ident:flavor-split-habiro-derivation`'s baseline as a Markov trace, and
 constrained the `hbar_q^2` by bar-parity and vanishing order.  Both recorded that
 **the `/3` was untouched** -- parity cannot see it (3 is bar-invariant) and
 neither can the order argument.  This probe identifies it.

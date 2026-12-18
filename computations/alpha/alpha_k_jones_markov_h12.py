@@ -167,12 +167,15 @@ def main() -> int:
 
     print(f"Computing 77×77 χ-matrix via pyhecke_native.chi_lambda_braid...")
     t_start = time.time()
-    # A[i, j] = χ_{λ_j}(rep_braid for λ_i)
+    # A[i, j] = χ_{λ_j}(rep_braid for λ_i) — batch all 77 shapes per row in 1 GP pass
     A = np.zeros((len(shapes), len(shapes)), dtype=np.float64)
+    shape_idx = {tuple(sh): j for j, sh in enumerate(shapes)}
     for i, row_lam in enumerate(shapes):
         word = rep_braids[tuple(row_lam)]
-        for j, col_lam in enumerate(shapes):
-            A[i, j] = pn.chi_lambda_braid(col_lam, word, q0_f64)
+        for part, val in pn.chi_lambda_all_partitions_f64(n, word, q0_f64):
+            j = shape_idx.get(tuple(part))
+            if j is not None:
+                A[i, j] = val
         if (i + 1) % 20 == 0:
             print(f"  row {i+1}/{len(shapes)}  ({time.time() - t_start:.1f}s)")
     elapsed = time.time() - t_start
@@ -288,6 +291,7 @@ def main() -> int:
     # Snap to exact 0 and keep the residue as a solver-quality diagnostic, so
     # no information is lost.
     _dead_residue = [abs(float(yv)) for sh, yv in zip(shapes, y) if len(sh) >= 3]
+    w.add_data("weight_family", "markov_y_lambda_convention_D")
     w.add_data("y_lambda_table", [
         {"partition": sh, "dim_S_lambda": d,
          "y_lambda": _f(0.0) if len(sh) >= 3 else _f(yv)}

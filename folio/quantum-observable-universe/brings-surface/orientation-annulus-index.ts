@@ -11,7 +11,7 @@ export default definition({
     {
       kind: "status",
       date: "2026-11-28",
-      body: "Candidate generation criterion, proposed after the charged-lepton ladder was fixed (owner ruling 2026-11-28). It is recorded as a definition so the classification and the conjecture can cite it; adopting it as the generation count is the owner's decision (conj:annulus-index-generation-count). The formal sibling encodes the index on the pair of oriented Seifert genera, which is what the ladder computation needs.",
+      body: "Candidate generation criterion, proposed after the charged-lepton ladder was fixed (owner ruling 2026-11-28). It is recorded as a definition so the classification and the conjecture can cite it; adopting it as the generation count is the owner's decision (ident:annulus-index-generation-count). The formal sibling encodes the index on the pair of oriented Seifert genera, which is what the ladder computation needs.",
       see: "https://github.com/litlfred/qou/pull/10137",
     },
   ],

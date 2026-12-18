@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import HeckeTemperleyLieb.HeckeH3AlgebraInstance
+import HeckeTemperleyLieb.HeckeLanglandsDual
 
 /-!
 # QOU.Conjectures.QuantumLanglandsDual — quantum Langlands duality (D19)
@@ -201,5 +202,53 @@ def langlandsDualH3InvEquiv (q : R) :
     (h3AlgEquivOfEq R (by rw [inv_inv]; ring))
 
 end UnconditionalQuantumLanglands
+
+
+/-! ## The conjecture on the corpus objects (owner card 2026-12-14)
+
+`QuantumLanglandsDual` carries the Hecke algebra as an abstract type family. On the corpus
+object `QOU.Hecke.IwahoriHecke K q n` (any commutative ring, `q` a unit, every `n`) item 1 of
+the block reads: the duality `θ : T_i ↦ (q − 1) − T_i` is a non-trivial involution, and no map
+linear over the ground ring inverts the parameter as the bar involution does.
+
+`QuantumLanglandsDualItem1Statement K q n` is that typed `Prop`. It is **proved** for `n ≥ 1`,
+`q + 1 ≠ 0` and `q ≠ q⁻¹` (`quantumLanglandsDualItem1Statement_holds`, from
+`IwahoriHecke.theta_ne_refl` and `IwahoriHecke.not_algHom_of_inverts_param`), and it **fails**
+at `n = 0`, where `H_0(q) = K` and `θ` is the identity (`not_quantumLanglandsDualItem1_zero`):
+that is the non-vacuity witness. Items 2 (the reverse limit `q → ∞`) and 3 (non-simply-laced
+folding) stay open and are not stated: the corpus has the `q → ∞` boundary maps of
+`HeckeReverseLimitZeroHeckeDuality` but no statement of "coincides" to prove, and no
+two-parameter type-`B` Hecke algebra. The block's kind and prose are unchanged.
+
+-- Ref: [leitner2026] conj:quantum-langlands-dual -/
+
+section OnCorpus
+
+open QOU.Hecke QOU.Hecke.IwahoriHecke
+
+/-- **Item 1 of `conj:quantum-langlands-dual` on `H_n(q)`.** The duality `θ` is not the
+identity, and no `K`-linear endomorphism sends `q • 1` to `q⁻¹ • 1`. -/
+def QuantumLanglandsDualItem1Statement (K : Type*) [CommRing K] (q : K) [Invertible q]
+    (n : ℕ) : Prop :=
+  theta q n ≠ AlgEquiv.refl ∧
+    ∀ φ : IwahoriHecke K q n →+* IwahoriHecke K q n,
+      φ (q • (1 : IwahoriHecke K q n)) = ⅟q • (1 : IwahoriHecke K q n) →
+        ¬ ∃ f : IwahoriHecke K q n →ₐ[K] IwahoriHecke K q n, f.toRingHom = φ
+
+/-- Item 1 holds for `n ≥ 1`, `q + 1 ≠ 0` and `q ≠ q⁻¹`. -/
+theorem quantumLanglandsDualItem1Statement_holds {K : Type*} [CommRing K] (q : K)
+    [Invertible q] {n : ℕ} (hn : 0 < n) (hq : q + 1 ≠ 0) (hinv : q ≠ ⅟q) :
+    QuantumLanglandsDualItem1Statement K q n :=
+  ⟨theta_ne_refl q n hn hq, fun φ hφ => not_algHom_of_inverts_param q n φ hφ hinv⟩
+
+/-- **Non-vacuity witness.** With no strands, `θ` is the identity, so item 1 fails. -/
+theorem not_quantumLanglandsDualItem1_zero {K : Type*} [CommRing K] (q : K) [Invertible q] :
+    ¬ QuantumLanglandsDualItem1Statement K q 0 := by
+  rintro ⟨h, -⟩
+  apply h
+  apply AlgEquiv.coe_algHom_injective
+  exact algHom_ext (fun i => Fin.elim0 i)
+
+end OnCorpus
 
 end QOU.Conjectures

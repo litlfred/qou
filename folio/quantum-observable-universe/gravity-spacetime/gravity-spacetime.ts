@@ -39,10 +39,10 @@ export default chapter({
       label: "sec:gravitational-coupling-routes",
       blocks: [
         "gravitational-coupling-routes-intro",
-        "gravitational-coupling-conjecture",
-        "gravitational-coupling-routes",
         "gravity-trace-equation-dim3",
         "gravity-trace-equation-dim3-proof",
+        "gravitational-coupling-conjecture",
+        "gravitational-coupling-routes",
         "outro-gravity-spacetime",
       ],
     }),

@@ -1,4 +1,4 @@
-## Making exponential growth and all-orders saddle jets purely rational
+**Making exponential growth and all-orders saddle jets purely rational**
 
 Informal statements that a quantum invariant "grows exponentially like $\exp\bigl(\mathrm{Vol}(K) N / (2\pi)\bigr)$" conflate three distinct levels of asymptotic precision: a crude linear slope bracket up to $o(N)$ error, a sharp one-loop saddle formula pinning the logarithmic exponent and constant term up to $O(N^{-1})$, and a full Poincaré expansion in powers of $N^{-1}$ \cite{zagier2010,bettin-drappeau2019}. Formulated directly over $\mathbb{Q}$ atop [staged rational Lawvere cuts](#thm:staged-surreal-lawvere-cuts), all three tiers admit constructive uniqueness proofs without invoking real limits, while separating canonical knots and links pairwise by strict volume-bracket gaps.
 
@@ -48,13 +48,13 @@ $$
 
 *the five canonical knot and link cuts $(K_0, K_1, K_2, K_3, K_4) = (3_1, 4_1, 5_2, 5^2_1, \mathcal{B}_3)$ satisfy $\mathrm{Hom}_{\mathrm{unit}}(K_i, K_j) = \varnothing$ for every $0 \le i < j \le 4$ and are pairwise non-isomorphic.*
 
-## Constructive uniqueness of loop coefficients and amphichiral cancellation
+**Constructive uniqueness of loop coefficients and amphichiral cancellation**
 
 If two Poincaré expansions agree on $L(N)$ through order $K - 1$ and differ first at index $K$ with gap $\Delta = \lvert\omega_K - \omega'_K\rvert > 0$, multiplying the triangle inequality by $N^K$ yields $\Delta \le (C_K + C'_K)/N$ for all large $N$; evaluating at any integer $N > (C_K + C'_K)/\Delta$ contradicts $\Delta > 0$ inside $\mathbb{Q}$. Every coefficient $\omega_k$ is therefore a canonical invariant of the rational sequence $L(N)$ prior to any Borel resummation.
 
 For an amphichiral knot such as $4_1$, orientation reversal exchanges the two geometric conjugate saddles $\sigma_\pm$ with opposite signs of $\sqrt{-3}$ while inverting $\hbar \mapsto -\hbar$. Summing or subtracting the conjugate saddle expansions cancels alternating powers of $\hbar$, which is why the odd cumulants $\widehat{\omega}_{2m+1}$ lie purely in $\mathbb{Q}\sqrt{3}$ (anti-invariant under $\tau$) while the even cumulants $\widehat{\omega}_{2m}$ lie purely in $\mathbb{Q}_{>0}$ (invariant under $\tau$). In particular, amphichirality never forces the even loop coefficients $\omega_{2m}(4_1)$ to vanish: $\omega_2(4_1) = 2\pi^2/27$ is strictly positive and satisfies $288\,\omega_1(4_1)^2 = 121\,\omega_2(4_1)$, since $288\,(11\sqrt{3}/108)^2 \pi^2 = (242/27)\pi^2 = 121\,(2/27)\pi^2$.
 
-## Scope
+**Scope**
 
 The all-orders saddle expansion of $J_N(4_1)$ and its modular properties are due to Zagier \cite{zagier2010} and Bettin and Drappeau \cite{bettin-drappeau2019}, with enriched cut categories due to Lawvere \cite{lawvere1973} and Diophantine root exclusion to Bugeaud \cite{bugeaud2004}. What is supplied here is the $\mathbb{Q}$-valued asymptotic hierarchy with constructive uniqueness of $(V, c_0, \omega_k)$, the exact Galois parity of $\widehat{\omega}_1, \dots, \widehat{\omega}_8 \in \mathbb{Q}[\sqrt{3}]$, and the categorical non-isomorphism of $(3_1, 4_1, 5_2, 5^2_1, \mathcal{B}_3)$ from strict rational slope gaps.
 

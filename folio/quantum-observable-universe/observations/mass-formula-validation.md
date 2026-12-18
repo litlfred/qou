@@ -1,12 +1,12 @@
 The atomic mass formula recombines CODATA \cite{codata2022} nucleon masses and AME2020 \cite{ame2020} binding energies tautologically.
 
-## The ruler: $m_e$ as external scaling parameter
+**The ruler: $m_e$ as external scaling parameter**
 
 Converting dimensionless mass ratios into physical units requires one external input: $m_e \approx 0.511$ MeV. This fixes the absolute energy scale.
 
 The hadronic scale is $E_0 = m_e/(q_0(q_0 - 1)) \approx 4.186$ MeV. This agrees with the calibrated scale $E_0^{(\mathrm{cal})} \approx 4.155$ MeV to $0.75\%$. The neutron $Q$-value is a prediction: $\mathfrak{Q}_\beta = |\Delta\mathrm{net}| \times E_0 \approx 0.788$ MeV.
 
-## Genuine predictions of the aether parameter $q$
+**Genuine predictions of the aether parameter $q$**
 
 The derivation chain yields:
 
@@ -34,17 +34,17 @@ See [Table 4](#tbl:mass-formula-validation-table4-data).
 
 MAE is $4.4\%$ across all benchmarks.
 
-## BW mass table
+**BW mass table**
 
 See [Table 5](#tbl:mass-formula-validation-table5-data).
 
 All $\beta$-stable nuclei satisfy $|\Delta/M| < 0.04\%$. For $Z = N$ odd-odd nuclei, entanglement imbalance produces a residual $0.05\%$ error.
 
-### What $\Delta/M$ measures, and what it does not
+**What $\Delta/M$ measures, and what it does not**
 
 The denominator in Table 5 is the **atomic mass**, which is not a quantity
 this framework predicts: absolute mass is $m_e$ times a dimensionless ratio,
-and $m_e$ fixes the MeV scale by fiat as CAL-1, so a MeV figure carries no
+and $m_e$ fixes the MeV scale by fiat as $\mathrm{Cal}_e$, so a MeV figure carries no
 content beyond the ratio. Normalising a residual by it therefore divides a
 binding-scale error by a nucleon-scale mass, and the ratio is small for that
 reason rather than because the prediction is close.
@@ -72,19 +72,19 @@ agreement to $10^{-6}\%$ is the $m_e$ scale returning the value that was put
 in, the same round-trip for which the per-observable dashboard excludes
 $m_p$ from scoring.
 
-## Q-value table
+**Q-value table**
 
 See [Table 6](#tbl:mass-formula-validation-table6-data).
 
-## Hecke-engine certificate validation
+**Hecke-engine certificate validation**
 
 Compute exact Gröbner--Shirshov certificates for 47 isotopes. Each certificate contains $\mathrm{net}(q_0)$, $\mathrm{tr\_alt}(q_0)$, and $F_\mathrm{Pauli}(q_0)$. The fields encode combinatorial crossing structure, not direct mass.
 
-## Certificate fields and the $6 \times 6$ transfer matrix
+**Certificate fields and the $6 \times 6$ transfer matrix**
 
 The certificate fields evaluate polynomials from the $6 \times 6$ transfer matrix of $H_3(q)$. This matrix captures all three irreps. The adjoint representation requires all three channels to compute $F_\mathrm{Pauli}$.
 
-## Nucleon NF structure and binding receptivity
+**Nucleon NF structure and binding receptivity**
 
 Negative coefficients indicate a deficit.
 
@@ -98,11 +98,11 @@ See [Table 8](#tbl:mass-formula-validation-table8-data).
 
 Both nucleons demand identity and trefoil content. The neutron demands Hopf link content.
 
-## The open problem: $B/A$ from $q$
+**The open problem: $B/A$ from $q$**
 
 Deriving $B/A$ directly from the certificate polynomial $P(q_0)$ remains open. Current approaches include evaluating the nuclear Skein volume integral, spectral decomposition, identifying a binding operator from normal form receptivity, and exploring certificate polynomial roots.
 
-## Isotope coverage
+**Isotope coverage**
 
 See [Table 9](#tbl:mass-formula-validation-table9-data).
 

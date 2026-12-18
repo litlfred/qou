@@ -51,7 +51,6 @@ assembly into `uniqueUpToScalar`.
 -/
 
 open Filter Topology
-open scoped Classical
 
 /-- Translation `z ↦ z + c` tends within punctured neighborhoods:
 `𝓝[≠] x → 𝓝[≠] (x + c)`. -/

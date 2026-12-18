@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:gravity-spectral-prefactor",
+  proofs: ["prf:gravity-spectral-prefactor-sketch"],
   renamedFrom: ["prop:gravity-spectral-prefactor"],
   title:
     "Catalan's $G$ as the universal-residue prefactor of the unified mass formula",

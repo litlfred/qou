@@ -1,4 +1,4 @@
-**Proof.** The Riemann--Hurwitz formula compares the Euler characteristic of a branched cover with that of its target. If $\pi\colon X\to Y$ is a non-constant map of compact Riemann surfaces of degree $d$, and $e_p$ is the local degree of $\pi$ at $p\in X$, then away from the finitely many points with $e_p>1$ the map is a $d$-sheeted covering, so Euler characteristics multiply by $d$; each ramification point is counted $e_p-1$ times too few, and correcting for it gives
+The Riemann--Hurwitz formula compares the Euler characteristic of a branched cover with that of its target. If $\pi\colon X\to Y$ is a non-constant map of compact Riemann surfaces of degree $d$, and $e_p$ is the local degree of $\pi$ at $p\in X$, then away from the finitely many points with $e_p>1$ the map is a $d$-sheeted covering, so Euler characteristics multiply by $d$; each ramification point is counted $e_p-1$ times too few, and correcting for it gives
 $$
   2g(X)-2=d\,\bigl(2g(Y)-2\bigr)+R_{\mathrm{tot}},\qquad R_{\mathrm{tot}}=\sum_{p\in X}(e_p-1)
 $$

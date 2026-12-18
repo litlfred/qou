@@ -1,0 +1,34 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-bring-s5-isotropy-and-lattice-greens-pole-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:bring-s5-isotropy-and-lattice-greens-pole-comparison",
+  "kind": "remark",
+  "title": "Five-patch varying-$q(x) > 1$ rotational anisotropy profile on $W_4$ and exact physical correlation length $\\xi(q_0)$",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
+    "papers/quantum-observable-universe/blocks/def-aether-parameter"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
+  "cites": [
+    "references/conway-sloane1997",
+    "references/codata2022",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "brings-surface",
+    "a4-lattice",
+    "correlation-length",
+    "benchmarks"
+  ],
+  "text": "bring-s5-isotropy-and-lattice-greens-pole-comparison.md",
+  "provenance": "authored"
+}

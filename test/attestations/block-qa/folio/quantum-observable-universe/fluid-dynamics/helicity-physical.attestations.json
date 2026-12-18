@@ -22,6 +22,21 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). Scholarly register in the added paragraph(s)."
       }
     ],
     "voice-ai-slop": [
@@ -39,6 +54,21 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No filler or hype in the added paragraph(s)."
       }
     ],
     "fit-section-chapter": [
@@ -126,6 +156,21 @@
           "agent_model": "gemini-3.1-pro",
           "agent_date": "2026-07-08"
         }
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). Closes with 'These are statements about smooth fields; they bound the classical helicity and say nothing about the quantised labels', which correctly limits the claim."
       }
     ],
     "da-hidden-dof": [
@@ -321,6 +366,21 @@
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "redundant negation closer removed; discreteness already asserted positively in preceding sentence",
         "notes": "fixed: deleted 'It is not a continuous conserved variable.'"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). 'geometric, not topological' and 'cubic in the fluxes, not quadratic' state the content of the cited bounds; acceptable."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -338,6 +398,21 @@
         "reviewed_at": "2026-08-15T11:12:22.379Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-em-dash": [
@@ -355,6 +430,21 @@
         "reviewed_at": "2026-08-15T11:12:22.418Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-triples": [
@@ -372,6 +462,21 @@
         "reviewed_at": "2026-08-15T11:12:22.466Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-closing-aphorism": [
@@ -389,6 +494,21 @@
         "reviewed_at": "2026-08-15T11:12:22.508Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-meta-commentary": [
@@ -406,6 +526,22 @@
         "reviewed_at": "2026-08-15T11:12:22.567Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). New text: 'That note states it gives only a hint of the proofs in S^3 and H^3, so its constants are to be checked against the journal version before any use.' is a work instruction to the author in paper prose; belongs in authorNotes.",
+        "severity": "minor"
       }
     ],
     "trap-thesis-restatement": [
@@ -423,6 +559,21 @@
         "reviewed_at": "2026-08-15T11:12:22.612Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-performed-warmth": [
@@ -440,6 +591,21 @@
         "reviewed_at": "2026-08-15T11:12:22.664Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-superlative": [
@@ -457,6 +623,21 @@
         "reviewed_at": "2026-08-15T11:12:22.709Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ],
     "trap-nonspeakable": [
@@ -474,6 +655,21 @@
         "reviewed_at": "2026-08-15T11:12:22.753Z",
         "reviewed_sha": "1f2643a68d4525a515ecfeb0706af55395824109",
         "evidence": "full text read; no instances of this construction"
+      },
+      {
+        "field_hash": {
+          "md": "76f42b1354fc",
+          "ts": "9597e992700b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T13:30:28.000Z",
+        "reviewed_sha": "027d229622e6dc44603823bdd1d73544bcb7839c",
+        "evidence": "Full read at 027d2296 (rebased onto main cf14745a; main's sidecar was taken in the rebase, so entries re-made against the merged text). No instance in the new text; pre-existing text as judged on main."
       }
     ]
   }

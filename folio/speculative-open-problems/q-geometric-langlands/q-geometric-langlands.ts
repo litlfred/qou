@@ -134,11 +134,8 @@ export default chapter({
       label: "sec:q-gl-weil-bound-stability",
       blocks: [
         "weil-bound-intro",
-        "local-q-zeta-function",
-        "local-q-zeta-function-remark",
-        "hasse-weil-bound",
-        "hasse-weil-bound-proof",
         "spectral-half-line",
+        "spectral-half-line-proof",
         // P3 reorder (2026-05-19): unitary-stability moved before
         // geometric-rh-exposition. unitary-stability uses
         // cor:spectral-half-line and conj:explicit-formula (both
@@ -157,6 +154,7 @@ export default chapter({
       blocks: [
         "intro-orphan-reconnect",
         "cyclotomic-l-value-decomposition",
+        "cyclotomic-l-value-decomposition-proof",
         "cyclotomic-l-value-decomposition-details",
         "mirror-3d-3d-correspondence",
         "modular-s-transform-q-q-tilde",

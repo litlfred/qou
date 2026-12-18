@@ -27,7 +27,7 @@
     "papers/quantum-observable-universe/blocks/prop-exact-two-loop-qcd-upward-compression",
     "papers/quantum-observable-universe/blocks/prop-heavy-quark-pendleton-ross-georgi-jarlskog",
     "papers/quantum-observable-universe/blocks/thm-bring-a4-seesaw-pmns-weinberg-lock",
-    "papers/quantum-observable-universe/blocks/conj-bring-a4-seesaw-pmns-weinberg-lock"
+    "papers/quantum-observable-universe/blocks/ident-bring-a4-seesaw-pmns-weinberg-lock"
   ],
   "cites": [
     "references/codata2022",

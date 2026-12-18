@@ -1,4 +1,4 @@
-## Setting — the $A \ge 3$ binding gap
+**Setting — the $A \ge 3$ binding gap**
 
 The binding-endomorphism analogy closes the deuteron via
 $B = m_e \cdot \mathrm{Vol}(\mathcal{B}_3) \cdot \Delta\mathrm{tr}$
@@ -15,7 +15,7 @@ boundary holonomy of the Yekutieli non-abelian Stokes integral
 around the column cycle.  This is the **same boundary holonomy**
 that the per-rep q-Reeb rotation phase records.
 
-## The unification
+**The unification**
 
 Per nucleus A, identify the aether-specific force-carrier torus
 knot $T(p_A, k_A)$ whose α_shift sets the per-rep Reeb eigenvalue.
@@ -70,7 +70,7 @@ This is the $A\ge3$ analogue of:
 - the $T(2, 2m)$ electroweak torus-link sequence
   ($W$ at $2m = 4$, $Z$ at $2m = 6$, $H$ at $2m = 8$).
 
-## Structure of the statement
+**Structure of the statement**
 
 - **Hypothesis 1 (per-rep Reeb phase factorisation).**
   $B(A) = m_e \cdot \rho_0 \cdot \alpha_{\text{shift}}(A)$, where
@@ -82,7 +82,7 @@ This is the $A\ge3$ analogue of:
   evaluators sharing $(m_e, \rho_0, \alpha_{\text{shift}})$ agree
   pointwise.
 
-### Light-nuclei candidate assignment
+**Light-nuclei candidate assignment**
 
 The candidate table above is a single assignment covering the light
 nuclei $A \in \{2, 3, 4\}$: $D \mapsto T(2, 3)$,
@@ -95,7 +95,7 @@ Hypothesis 2 by construction. The identification pattern is stated once
 for all light nuclei; identifying $(p_A, k_A)$ from first principles is
 the open question below.
 
-## Remaining open math
+**Remaining open math**
 
 What is open is to identify the specific $(p_A, k_A)$ for each light
 nucleus A.  The candidate hypotheses in the table above are

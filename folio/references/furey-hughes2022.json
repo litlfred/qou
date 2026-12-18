@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "furey-hughes2022",
+  "library": {
+    "docId": "furey-hughes-2022-plb-831-137186",
+    "dir": "library/furey-hughes-2022-plb-831-137186",
+    "pdf": "library/furey-hughes-2022-plb-831-137186/furey-hughes-2022-plb-831-137186.pdf",
+    "stage": "sections",
+    "pages": 7,
+    "sections": 16,
+    "arxiv": "2210.10126"
+  },
+  "type": "article-journal",
+  "title": "Division algebraic symmetry breaking",
+  "author": [
+    { "family": "Furey", "given": "N." },
+    { "family": "Hughes", "given": "M. J." }
+  ],
+  "container-title": "Physics Letters B",
+  "volume": "831",
+  "page": "137186",
+  "issued": { "date-parts": [[2022]] },
+  "DOI": "10.1016/j.physletb.2022.137186",
+  "URL": "https://doi.org/10.1016/j.physletb.2022.137186",
+  "note": "arXiv:2210.10126. ACCESS: open access, CC BY 4.0 (stated on page 1), so the full text is held in library/. Section 3: the SM Higgs rewritten as one quaternion h (eq. 19; real dimension 4, so ONE complex doublet), which transforms as a (2,2,1) left-right symmetric bidoublet under tri(H) = su(2)_L + su(2)_R + su(2)_spin; the su(2)_R is restored when the isospin-pair Yukawas are set equal (f = b, g = d). The fermions are taken in C tensor H, the Higgs in H. Cited in thread 'Settle weak carrier and EM exponent' for the second-doublet Reading (owner card 2026-12-13); NOTE it supplies a custodial bidoublet of ONE doublet, not two doublets."
+}

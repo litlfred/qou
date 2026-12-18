@@ -13,10 +13,18 @@ msgstr "Гравитация и возникновение пространст�
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Введение"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
+msgstr "Кинематика и сопоставление с каноническими программами квантовой гравитации"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
-msgstr "Позиционирование относительно канонических программ квантовой гравитации"
+msgid "Routes to a gravitational coupling"
+msgstr "Пути к гравитационной константе связи"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Введение"
+
+#~ msgctxt "title"
+#~ msgid "Positioning against canonical quantum-gravity programmes"
+#~ msgstr "Позиционирование относительно канонических программ квантовой гравитации"

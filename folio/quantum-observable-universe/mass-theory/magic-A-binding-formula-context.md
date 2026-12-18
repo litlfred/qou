@@ -1,4 +1,4 @@
-## Necessity of a separate doubly-magic formula
+**Necessity of a separate doubly-magic formula**
 
 The framework's two binding paths apply to **distinct categorical
 regimes**:
@@ -34,7 +34,7 @@ $H_q(\lambda)$ factorises"*
 ([Schur-Weyl justification of shell-operator self-duality](../knots-particles-confinement/shell-schur-weyl-self-duality.md)).
 The doubly-magic case is exactly this rectangular-spike limit.
 
-## $\rho_F$ for $^4_2\mathrm{He}$
+**$\rho_F$ for $^4_2\mathrm{He}$**
 
 The aether-determined prefactor for $^4_2\mathrm{He}$ is
 $\rho_F = 2$, sourced from the canonical
@@ -44,7 +44,8 @@ $2$ — vs. $[2]_q$, $2\cos(\pi/3)$, or another natural candidate — is
 not closed in this conjecture; the value is consumed as an input
 hypothesis of the
 [doubly-magic light-nucleus binding formula](#conj:magic-A-binding-formula).
-## canonical witness
+
+**canonical witness**
 
 the canonical formalism
 emits a comparison witness showing the alpha-shift vs.

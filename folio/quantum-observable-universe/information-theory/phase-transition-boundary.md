@@ -2,9 +2,9 @@ Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-
 
 The **$S^3$ boundary action** dictates the critical temperatures. It restricts the :refterm[categorical action]{#categorical-action} $\mathfrak{S}_q$ to the Hopf base $S^2$ of the fibration $S^1 \hookrightarrow S^3_q \to S^2$:
 $$
-  \mathfrak{S}_q^{(\partial)} = \mathrm{tr}_{\mathrm{Ad}} \!\oint_{S^2} \omega_{\mathcal{F}} \,\wedge\, *\eta_q,
+  \mathfrak{S}_q^{(\partial)} = \mathrm{tr}_{M} \!\oint_{S^2} \omega_{\mathcal{F}} \,\wedge\, *\eta_q.
 $$
-This is the non-abelian Stokes surface integral of the adjoint connection.
+This boundary action is an ansatz; it is not derived from $Z_q$, and its integrand is not constructed. As written, $\omega_{\mathcal{F}} \wedge *\eta_q$ is a $3$-form on the surface $S^2$ and so vanishes, and the trace of an $\mathfrak{su}(2)$-valued integral is zero; a nonzero $\mathfrak{S}_q^{(\partial)}$ needs a construction of the boundary integrand, as does the boundary term of the [bulk and boundary pressure](#rem:quantum-pressure-remark). The critical temperatures below are therefore stated in terms of this parameter.
 
 The gas--liquid critical temperature is
 $$

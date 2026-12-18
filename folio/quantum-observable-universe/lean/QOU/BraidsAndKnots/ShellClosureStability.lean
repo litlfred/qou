@@ -206,16 +206,9 @@ theorem marginalPeak_compatible_with_monotone
     s0 ≤ s1 ∧ s1 < s2 ∧ s2 ≤ s3 ∧ (s3 - 2 * s2 + s1 < 0) := by
   refine ⟨by linarith, by linarith, by linarith, by linarith⟩
 
-/-- **Shell-closure stability, claim (2) — noble-gas multiplicity.**
-At `Z ∈ nobleGasMagic`, the binding multiplicity satisfies `μ(S, q) ≥ 2`,
-placing the closed shell in the multi-operator SDP regime. -/
--- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
-theorem shell_closure_noble_multiplicity
-    (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
-    (h : D.shell.nElectrons ∈ nobleGasMagic)
-    [NobleGasMultiOperator D.shell q h] :
-    bindingMultiplicity D.shell q ≥ 2 :=
-  noble_gas_multi_operator D.shell q h
+-- `shell_closure_noble_multiplicity` restated the hypothesis `NobleGasMultiOperator.multi` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `NobleGasMultiOperator.multi`.
 
 /-! ## §3  Claim (3) — Multi-block terminality barrier -/
 
@@ -233,7 +226,7 @@ theorem shell_closure_terminality_barrier
     (hbarrier : emScale < 2 * deltaEshell) :
     emScale < (bindingMultiplicity D.shell q : ℝ) * deltaEshell := by
   have hmu_nat : 2 ≤ bindingMultiplicity D.shell q :=
-    shell_closure_noble_multiplicity D q h_noble
+    NobleGasMultiOperator.multi (_h := h_noble)
   have hmu_real : (2 : ℝ) ≤ (bindingMultiplicity D.shell q : ℝ) := by
     exact_mod_cast hmu_nat
   calc
@@ -258,20 +251,14 @@ theorem shell_closure_terminality
     bindingMultiplicity D.shell q ≥ 2 ∧
     D'.shell.nStrandsTotal = D.shell.nStrandsTotal + 1 :=
   ⟨shell_closure_monotone D D' q h_step hi,
-   shell_closure_noble_multiplicity D q h_noble,
+   NobleGasMultiOperator.multi (_h := h_noble),
    isOneStepDressing_cabling_succ D D' h_step⟩
 
 /-! ## §4  Headline theorem -/
 
-/-- **Shell-closure stability (headline).** For a noble-gas-dressed particle,
-active-block multiplicity satisfies `μ ≥ 2`. -/
--- Ref: [leitner2026] nuclear-interactions/shell-closure-stability
-theorem shell_closure_stability
-    (D : DressedParticle) [HasBindingMultiplicity D.shell] (q : R_q)
-    (h : D.shell.nElectrons ∈ nobleGasMagic)
-    [NobleGasMultiOperator D.shell q h] :
-    bindingMultiplicity D.shell q ≥ 2 :=
-  shell_closure_noble_multiplicity D q h
+-- `shell_closure_stability` restated the hypothesis `NobleGasMultiOperator.multi` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `NobleGasMultiOperator.multi`.
 
 /-! ## The dual-lift argument of claim 1, and the statement -/
 

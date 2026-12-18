@@ -100,10 +100,12 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]
                         / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import _q0_value_for_anchor as _q0_for  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from q_parameter import q_at as _q_at  # noqa: E402
 
 ANCHORS = {
-    "proton": mp.mpf("1.10997858275138080759166909561076887987449912187357873607281"),
+    "proton": _q_at(85),
     "muon": mp.mpf(_q0_for("muon")),
 }
 
@@ -144,14 +146,14 @@ def main() -> int:
             print(f"  {nm:<26} bar-ratio = {mp.nstr(ratio, 12)}   "
                   f"(bar-ODD requires -1)")
             # the constraint is violated, and not marginally
-            ok &= abs(ratio + 1) > mp.mpf("2")
+            ok &= abs(ratio + 1) > mp.mpf(2)
 
         r_a = qa_over_me(1 / q) / qa_over_me(q)
         r_c = qbeta_C_over_me(1 / q) / qbeta_C_over_me(q)
         moved = abs(r_c - r_a) / abs(r_a)
         print(f"  ladder moves the bar-ratio by {mp.nstr(moved*100, 6)} %")
         # the ladder does essentially nothing to the parity
-        ok &= moved < mp.mpf("0.01")
+        ok &= moved < (mp.mpf(1) / mp.mpf(100))
         print()
 
     print("SETTLED: the 'bar-odd sinh partner' is Im(frak V), the")
