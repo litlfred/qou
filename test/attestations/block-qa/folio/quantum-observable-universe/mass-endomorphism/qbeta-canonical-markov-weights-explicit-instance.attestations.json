@@ -99,6 +99,26 @@
         "reviewed_at": "2026-12-07T19:19:36.847Z",
         "reviewed_sha": "b01730556f1525975cab76be163ffa1dc99b0218",
         "notes": "Supersedes the warn entry of the same run (the Markov-axiom derivation is already in Lean). lean.ref repointed from the def CanonicalMarkovWeightsH3.explicitInstance to new QOU.BraidKnot.canonicalMarkovWeightsH3_explicitInstance_spec (lean/QOU/Transcendental/BraidsAndKnots/QBetaCanonicalMarkovWeightsExplicitSpec.lean): weights (z, 1/2 − z, z) with z = √q/(1+q), normalisation for q > 0, z = 1/(√q + 1/√q), class inhabited. Same file: canonicalMarkovWeightsH3_canonical_spec (canonical weights (q^4+1)/(q^2+1)^2, q^2/(q^2+1)^2, 0 equal HeckeMarkov3.markovWeight0/2/1 at z_D, the n = 3 weights solved from the Markov axioms, via canonicalInstance_eq_markovWeights) and canonical_weights_normalisation_generic. All sorry-free, axioms propext/Classical.choice/Quot.sound. Scope: the class has one field (normalisation), so inhabitation is weak (explicitInstanceOfZ inhabits it for every z)."
+      },
+      {
+        "field_hash": {
+          "md": "ff79a162e674",
+          "ts": "45785e27320b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:lean-backing-mass-endo-2026-12-07 at 2026-12-07T19:19:36.847Z (md hash b43fd879d47e) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:lean-backing-mass-endo-2026-12-07",
+          "reviewed_at": "2026-12-07T19:19:36.847Z",
+          "md": "b43fd879d47e"
+        }
       }
     ],
     "proof-statement-integrity": [

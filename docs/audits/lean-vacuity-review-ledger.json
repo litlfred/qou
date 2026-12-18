@@ -4085,7 +4085,7 @@
         "agent_date": "2026-08-30"
       }
     },
-    "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean::first_order_transition::proof-borrowed-name": {
+    "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean::first_order_transition::proof-borrowed-name": {
       "category": "proof-borrowed-name",
       "pattern": "borrowed-name",
       "line": 17,

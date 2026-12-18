@@ -200,6 +200,23 @@
         "severity": "minor",
         "evidence": "Full read (remark, 4 sub-sections + cross-refs); all ten categories judged in context. Numerics recomputed at 60 dps with mpmath."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a48663eafc14",
+          "ts": "e37fa1906232"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rc-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T17:18:33.916453Z",
+        "reviewed_sha": "fe4ba1761898f10e15bfcc7f1673a3f7c708ad8b",
+        "evidence": "cyclotomic-l-value-decomposition-details.md:29 field restated as F_{K,n} 'as in the proposition' (sufficiency only); K=5 n=3 identity Cl3(2pi/5)-Cl3(4pi/5)=(sqrt5/2)L((./5),3)=0.9557231435 verified (resid 3e-41); beta(3)=pi^3/32 verified (resid 1e-41)."
+      }
     ]
   }
 }

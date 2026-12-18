@@ -58,6 +58,21 @@
         "reviewed_at": "2026-12-14T21:15:00.641Z",
         "reviewed_sha": "2eb62a75dd0d980d63944773b5404c201b515f78",
         "notes": "Re-review after PR #14397. Only changes (lines 11, 17): 'cited, not proved here' became 'cited' for H_3(q)/(e) = TL_3 and for the converse (non-degeneracy); 'Lean statement pending' moved to .ts. Both stay marked as cited; items 1-3 proved by QOU.PhotonInaudibleTL.trace_factors_through_TL (lean/QOU/StandardModel/PhotonInaudibleTL.lean) are unchanged. Earlier pass carries over."
+      },
+      {
+        "field_hash": {
+          "md": "e93decece443",
+          "ts": "072275aa3820"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.493154Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/StandardModel/PhotonInaudibleTL.lean; trace_factors_through_TL axioms [propext, Classical.choice, Quot.sound]. Hypotheses of md (R-algebra, HeckeH3Rel (q-qi), q*qi=1, t R-linear via hsmul, t(1)=1, t(σi)=z, t(σ0σ1)=t(σ1σ0)=z^2, t(σ0σ1σ0)=(hz+1)z, z(q+qi)=q^2, cyclic t) = Lean args exactly; items 1-3 = a_mul_antisym/b_mul_antisym/adjoin_mul_antisym, trace_antisym_eq_zero/photons_cannot_hear_antisym, trace_factors_through_TL (x,y in adjoin). TL_3 identification and converse are marked cited, not claimed by Lean. Inline proof explains mechanism (second eigenvalue, 1-q^-1 h = q^-2, braid swap, cyclicity)."
       }
     ],
     "proof-substantive": [

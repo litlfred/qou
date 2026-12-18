@@ -3,6 +3,7 @@ Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved
 Released under CC BY 4.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Order.Ring.Defs
+import Mathlib.Algebra.Polynomial.Laurent
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
@@ -53,14 +54,21 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
    - Proves the Ramis–Sauloy–Zhang (RSZ) Newton-polygon slope sum rule `s₁ + s₂ + s₃ = v₃ - v₀`
      (`= 0` when unimodular `v₀ = v₃ = 0`), proves scalar rank-3 operators `(σ_q - α)³` collapse to
      a single repeated slope `s₁ = s₂ = s₃ = -v(α)` (`0` splitting), and proves every palindromic
-     unimodular rank-3 companion system with valuations `(0, -r, -r, 0)` (`r ≥ 1`: `r = 1`
-     `z`-graded `A`-polynomial companion, `r = 2` `H_3(R, q)` gluon unit `g`, `r = 4` figure-eight
-     `4₁` square `g²`) splits into **three strictly distinct symmetric RSZ slopes `(-r, 0, +r)`**
+     unimodular rank-3 companion system with valuations `(0, -r, -r, 0)` (`r ≥ 1`; Section 3
+     realises `r = 2` by the `H_3(R, q)` gluon unit `g` and `r = 4` by the figure-eight `4₁`
+     square `g²`) splits into **three strictly distinct symmetric RSZ slopes `(-r, 0, +r)`**
      with `s₁ < s₂ < s₃` and `s₁ + s₂ + s₃ = 0`.
    - Proves unimodularity `det = 1`, fixed slope-`0` vector `(1, 1, 1)`, and the unipotent Stokes
      commutant dichotomy (`[U(α, β, γ), c I₃] = 0` identically vs `[U(α, β, γ), diag(q⁻ʳ, 1, qʳ)] = 0 ↔ α = β = γ = 0`
      for `1 < q`), isolating zero-instance `ModularCurveJInvariantPinPremise` and
      `RankThreeQDiffStokesSlopePremise` (`selected = "none"`).
+
+3. **Section 3 (Laurent `q`-order valuations of the gluon and figure-eight companions):**
+   defines the lowest `q`-order `HasLowestQOrder a n` of `a ∈ R[T;T⁻¹]` (`q^{-n} a` a polynomial
+   with non-zero constant term), proves it unique, and computes the coefficient valuations of
+   `gluonCompanion3` as `(0, -2, -2, 0) = palindromicCompanionValuations 2` and of `fig8Companion3`
+   as `(0, -4, -4, 0) = palindromicCompanionValuations 4`; also factors the aether quadratic
+   `(X - q)(X - q⁻¹) = X² - (q + q⁻¹) X + 1` in `R[X]`.
 
 Across the framework `q(x) > 1` varies locally across spacetime patches; `q_0` enters only in the
 companion 85-dps witness as our local proton-pinned ambient patch benchmark.
@@ -575,8 +583,9 @@ def scalarRszValuations (vAlpha : Int) : RszValuationQuad :=
   ⟨3 * vAlpha, 2 * vAlpha, vAlpha, 0⟩
 
 /-- Valuation profile `(0, -r, -r, 0)` of a palindromic unimodular rank-3 companion system of
-Laurent radius `r ≥ 1` (`r = 1` `z`-graded `A`-polynomial companion, `r = 2` `H_3(R, q)` gluon
-cubic, `r = 4` figure-eight `4₁` square `g²` cubic). -/
+Laurent radius `r ≥ 1`; `r = 2` (`H_3(R, q)` gluon cubic) and `r = 4` (figure-eight `4₁` square
+`g²` cubic) are realised by `gluonCompanion3_laurent_valuations` and
+`fig8Companion3_laurent_valuations`. -/
 def palindromicCompanionValuations (r : Int) : RszValuationQuad :=
   ⟨0, -r, -r, 0⟩
 
@@ -716,6 +725,124 @@ theorem gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy
       exact ⟨ha, hb, hg⟩
     · rintro ⟨rfl, rfl, rfl⟩
       ext <;> dsimp [Wall6End3.stokesUnip3, Wall6End3.diag3, Wall6End3.mul] <;> ring
+
+/-! ## Section 3: Laurent `q`-order valuations of the gluon and figure-eight companion coefficients
+
+The RSZ valuation quadruple of `A₃ σ_q³ + A₂ σ_q² + A₁ σ_q + A₀` records the lowest `q`-order of
+each coefficient `A_k` as an element of the Laurent ring `R[T;T⁻¹]` (`q = T 1`, `q⁻¹ = T (-1)`).
+A Laurent polynomial `a` has lowest `q`-order `n` when `T (-n) * a` is an honest polynomial in
+`q` with non-zero constant term; this order is unique (`hasLowestQOrder_unique`). The theorems
+below compute it for the coefficients of `gluonCompanion3` and `fig8Companion3`, read off the
+companion's last row `(-A₀, -A₁, -A₂)` with `A₃ = 1`, and identify the resulting quadruples with
+`palindromicCompanionValuations 2` and `palindromicCompanionValuations 4`. -/
+
+open LaurentPolynomial in
+/-- `a ∈ R[T;T⁻¹]` has lowest `q`-order `n`: `q^{-n} a` is a polynomial in `q` whose constant
+term is non-zero. -/
+def HasLowestQOrder {R : Type*} [CommRing R] (a : R[T;T⁻¹]) (n : ℤ) : Prop :=
+  ∃ P : Polynomial R, P.coeff 0 ≠ 0 ∧ T (-n) * a = Polynomial.toLaurent P
+
+open LaurentPolynomial in
+/-- The lowest `q`-order of a Laurent polynomial is unique. -/
+theorem hasLowestQOrder_unique {R : Type*} [CommRing R] {a : R[T;T⁻¹]} {n m : ℤ}
+    (hn : HasLowestQOrder a n) (hm : HasLowestQOrder a m) : n = m := by
+  have key : ∀ {n m : ℤ}, HasLowestQOrder a n → HasLowestQOrder a m → n < m → False := by
+    intro n m ⟨P, hP0, hP⟩ ⟨Q, hQ0, hQ⟩ hlt
+    obtain ⟨k, hk⟩ : ∃ k : ℕ, m - n = (k + 1 : ℕ) := ⟨(m - n - 1).toNat, by omega⟩
+    have hT : (T ((k + 1 : ℕ) : ℤ) : R[T;T⁻¹]) * T (-m) = T (-n) := by
+      rw [← T_add, show ((k + 1 : ℕ) : ℤ) + -m = -n by omega]
+    have hrel : Polynomial.toLaurent (Polynomial.X ^ (k + 1) * Q) = Polynomial.toLaurent P := by
+      rw [map_mul, Polynomial.toLaurent_X_pow, ← hP, ← hQ, ← mul_assoc, hT]
+    have hPX : P = Polynomial.X ^ (k + 1) * Q := (Polynomial.toLaurent_injective hrel).symm
+    apply hP0
+    rw [hPX, Polynomial.coeff_X_pow_mul', if_neg (by omega)]
+  rcases lt_trichotomy n m with h | h | h
+  · exact (key hn hm h).elim
+  · exact h
+  · exact (key hm hn h).elim
+
+open LaurentPolynomial in
+private theorem laurent_q_mul_qinv {R : Type*} [CommRing R] :
+    (T 1 : R[T;T⁻¹]) * T (-1) = 1 := by
+  rw [← T_add]; simp
+
+open LaurentPolynomial in
+private theorem laurent_T_eq_pow (n : ℕ) {R : Type*} [CommRing R] :
+    (T (n : ℤ) : R[T;T⁻¹]) = T 1 ^ n := by
+  rw [T_pow, mul_one]
+
+open LaurentPolynomial in
+/-- **Gluon-unit companion valuations `(0, -2, -2, 0)`.** Over any nontrivial `[CommRing R]`, the
+coefficients `A₀ = -1`, `A₁ = 2 - q² - q⁻²`, `A₂ = -(2 - q² - q⁻²)`, `A₃ = 1` of
+`gluonCompanion3 q q⁻¹` in `R[T;T⁻¹]` have lowest `q`-orders `(0, -2, -2, 0)`, which is
+`palindromicCompanionValuations 2`; hence its RSZ slopes are `(-2, 0, +2)`. -/
+theorem gluonCompanion3_laurent_valuations {R : Type*} [CommRing R] [Nontrivial R] :
+    let C := gluonCompanion3 (T 1 : R[T;T⁻¹]) (T (-1))
+    HasLowestQOrder (-C.e20) (palindromicCompanionValuations 2).v0 ∧
+    HasLowestQOrder (-C.e21) (palindromicCompanionValuations 2).v1 ∧
+    HasLowestQOrder (-C.e22) (palindromicCompanionValuations 2).v2 ∧
+    HasLowestQOrder (1 : R[T;T⁻¹]) (palindromicCompanionValuations 2).v3 := by
+  have h := (laurent_q_mul_qinv : (T 1 : R[T;T⁻¹]) * T (-1) = 1)
+  dsimp only [gluonCompanion3, Wall6End3.companion3, palindromicCompanionValuations]
+  refine ⟨⟨-1, by simp, ?_⟩, ⟨2 * Polynomial.X ^ 2 - Polynomial.X ^ 4 - 1, ?_, ?_⟩,
+    ⟨Polynomial.X ^ 4 - 2 * Polynomial.X ^ 2 + 1, ?_, ?_⟩, ⟨1, by simp, ?_⟩⟩
+  · simp
+  · simp [Polynomial.coeff_X_pow, Polynomial.coeff_one]
+  · rw [neg_neg, show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, laurent_T_eq_pow 2]
+    simp only [map_sub, map_mul, map_pow, map_one, map_ofNat,
+      Polynomial.toLaurent_X]
+    linear_combination (-(T 1 * T (-1)) - 1 : R[T;T⁻¹]) * h
+  · simp [Polynomial.coeff_X_pow, Polynomial.coeff_one]
+  · rw [neg_neg, show (2 : ℤ) = ((2 : ℕ) : ℤ) from rfl, laurent_T_eq_pow 2]
+    simp only [map_add, map_sub, map_mul, map_pow, map_one, map_ofNat,
+      Polynomial.toLaurent_X]
+    linear_combination (T 1 * T (-1) + 1 : R[T;T⁻¹]) * h
+  · simp
+
+open LaurentPolynomial in
+/-- **Figure-eight `g²` companion valuations `(0, -4, -4, 0)`.** Over any nontrivial
+`[CommRing R]`, with `u = 1 - q² - q⁻²`, the coefficients `A₀ = -1`, `A₁ = u² - 1`,
+`A₂ = -(u² - 1)`, `A₃ = 1` of `fig8Companion3 q q⁻¹` in `R[T;T⁻¹]` have lowest `q`-orders
+`(0, -4, -4, 0)`, which is `palindromicCompanionValuations 4`; here
+`q⁴ (u² - 1) = q⁸ - 2q⁶ + 2q⁴ - 2q² + 1`. -/
+theorem fig8Companion3_laurent_valuations {R : Type*} [CommRing R] [Nontrivial R] :
+    let C := fig8Companion3 (T 1 : R[T;T⁻¹]) (T (-1))
+    HasLowestQOrder (-C.e20) (palindromicCompanionValuations 4).v0 ∧
+    HasLowestQOrder (-C.e21) (palindromicCompanionValuations 4).v1 ∧
+    HasLowestQOrder (-C.e22) (palindromicCompanionValuations 4).v2 ∧
+    HasLowestQOrder (1 : R[T;T⁻¹]) (palindromicCompanionValuations 4).v3 := by
+  have h := (laurent_q_mul_qinv : (T 1 : R[T;T⁻¹]) * T (-1) = 1)
+  dsimp only [fig8Companion3, Wall6End3.companion3, palindromicCompanionValuations]
+  refine ⟨⟨-1, by simp, ?_⟩,
+    ⟨Polynomial.X ^ 8 - 2 * Polynomial.X ^ 6 + 2 * Polynomial.X ^ 4 - 2 * Polynomial.X ^ 2 + 1,
+      ?_, ?_⟩,
+    ⟨2 * Polynomial.X ^ 6 - Polynomial.X ^ 8 - 2 * Polynomial.X ^ 4 + 2 * Polynomial.X ^ 2 - 1,
+      ?_, ?_⟩, ⟨1, by simp, ?_⟩⟩
+  · simp
+  · simp [Polynomial.coeff_X_pow, Polynomial.coeff_one]
+  · rw [neg_neg, show (4 : ℤ) = ((4 : ℕ) : ℤ) from rfl, laurent_T_eq_pow 4]
+    simp only [map_add, map_sub, map_mul, map_pow, map_one, map_ofNat,
+      Polynomial.toLaurent_X]
+    linear_combination ((T 1 * T (-1) + 1) * (2 * T 1 ^ 4 + T 1 ^ 2 * T (-1) ^ 2 - 2 * T 1 ^ 2 + 1)
+      : R[T;T⁻¹]) * h
+  · simp [Polynomial.coeff_X_pow, Polynomial.coeff_one]
+  · rw [neg_neg, show (4 : ℤ) = ((4 : ℕ) : ℤ) from rfl, laurent_T_eq_pow 4]
+    simp only [map_add, map_sub, map_mul, map_pow, map_one, map_ofNat,
+      Polynomial.toLaurent_X]
+    linear_combination (-((T 1 * T (-1) + 1) *
+      (2 * T 1 ^ 4 + T 1 ^ 2 * T (-1) ^ 2 - 2 * T 1 ^ 2 + 1)) : R[T;T⁻¹]) * h
+  · simp
+
+/-- **Factorisation of the aether quadratic in `R[X]`.** For `q * qi = 1` in a commutative ring,
+`(X - q)(X - qi) = X² - (q + qi) X + 1` as polynomials, i.e. `k_q = R[X]/(X² - δ X + 1)` with
+`δ = q + qi` has the two roots `q`, `qi`. -/
+theorem aether_quadratic_factorisation {R : Type*} [CommRing R] {q qi : R} (h : q * qi = 1) :
+    (Polynomial.X - Polynomial.C q) * (Polynomial.X - Polynomial.C qi) =
+      Polynomial.X ^ 2 - Polynomial.C (q + qi) * Polynomial.X + 1 := by
+  have hC : Polynomial.C q * Polynomial.C qi = (1 : Polynomial R) := by
+    rw [← Polynomial.C_mul, h, Polynomial.C_1]
+  rw [Polynomial.C_add]
+  linear_combination hC
 
 /-- Explicit zero-instance class carrier isolating any physical identification of the 3 RSZ
 companion slopes `(-r, 0, +r)` or unipotent Stokes multipliers with Standard Model generation

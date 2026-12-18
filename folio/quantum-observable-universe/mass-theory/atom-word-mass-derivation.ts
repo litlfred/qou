@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:atom-word-mass-derivation",
+  proofs: ["prf:atom-word-mass-derivation-sketch"],
   title:
     "End-to-end derivation of atomic binding energies $B = m_e \\cdot \\nu_{\\mathrm{SDP}} \\cdot \\mathrm{tr}_M(T_w)|_{q_0}$ from the categorical action",
   lean: {
