@@ -248,3 +248,32 @@ Written 2026-12-18 before any computation or Lean for this step. Front (ii) is t
 - **No-go:** the threshold structure leaves t_IR free given ring data.
 
 **Not done in this step.** No k is computed from measured couplings. That would be a fit, and it is excluded by the calibration-and-fitting rule. No conjecture statement, master parameter or production wiring is changed. If the result would require any of these, the step stops and reports for a card.
+
+### 9.1 Results (after the preregistration above)
+
+Lean: `folio/quantum-observable-universe/lean/QOU/StandardModel/MajoranaScaleThresholdMatching.lean`. It imports `TwoStageWeinbergThresholdRG` and `MajoranaCondensateScale`, works over `CommRing R` with no `sorry`, no `[Field]`, no `classical` and no `Matrix`/`LinearMap`, and uses no measured values. `#print axioms` gives a subset of {propext, Classical.choice, Quot.sound}.
+
+| Theorem | Content |
+|---|---|
+| `threshold_coupling_differences` | Δ₁₂ = a·t_UV + b·t_IR and Δ₂₃ = c·t_UV + d·t_IR, with a = 88 − 4N_Φ + 4N_χ + 28N_Δ, b = 220 − 2N_H, c = 110 + 10N_Φ + 5N_χ + 20N_Δ, d = 110 + 5N_H. Both u_U and N_g cancel. |
+| `threshold_cramer` | D·t_IR = aΔ₂₃ − cΔ₁₂ and D·t_UV = dΔ₁₂ − bΔ₂₃ |
+| `threshold_determinant_eq` | D = 30(6N_ΔN_H − 44N_Δ + N_HN_χ + 22N_H − 88N_Φ − 22N_χ − 484) |
+| `threshold_tIR_unique` | if D is regular, the content together with (Δ₁₂, Δ₂₃) determines t_IR and t_UV |
+| `threshold_tIR_realised` | every t_IR = k·ℓ, for every k, is realised by the IR differences it generates |
+
+**Outcome against the decision rule: conditional, with a no-go from ring data alone.** Steps (a) to (d):
+- **(a) Ring data alone.** The threshold structure does not fix t_IR (`threshold_tIR_realised`).
+- **(b) What does fix it.** t_IR is fixed exactly by two IR coupling differences once the content is given (`threshold_tIR_unique`, valid wherever D ≠ 0; D = −13860 at N_H = 1 with no LR scalars, and −16800 at (N_Φ, N_χ, N_Δ, N_H) = (1, 0, 1, 2), but D vanishes on a quadric in the content, for example at N_H = 22 with no LR scalars). The two differences need three IR couplings. None of the three is a corpus-derived, non-circular input:
+  - α_s(M_Z) is not derived (`prose:sm-params-strong-coupling`).
+  - α_em is a conjecture (`conj:alpha-em-two-loop-bloch-schwinger`) at low energy, not at M_Z.
+  - The corpus value of sin²θ_W(M_Z) is an *output* of the two-stage comparison that already used M_R^{(k=14)} as input, so using it would be circular.
+  - Taking the measured couplings would make k a fit, which is excluded and was not computed.
+- **(c) Scalar content.** (N_Φ, N_χ, N_Δ, N_H) is not ruled: the two-stage block records `selected = none`.
+- **(d) Integrality.** Nothing forces t_IR/ℓ ∈ ℕ, so k ∈ ℕ is an extra condition the matching does not supply.
+
+**What would turn this into a derivation:**
+1. Two IR coupling differences derived in the corpus at M_Z: α_s and either α_em or sin²θ_W, independently of k.
+2. A ruled LR scalar content.
+3. A reason for integrality, such as an exact relation between the log interval and the r-adic scale of the premise.
+
+No conjecture statement, master parameter or production value was changed, and nothing here requires such a change.
