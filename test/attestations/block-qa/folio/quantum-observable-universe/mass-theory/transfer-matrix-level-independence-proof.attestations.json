@@ -588,6 +588,23 @@
         "reviewed_sha": "e3012ac62d21edf6e1f51ff1bef07691cf7e6ce1",
         "evidence": "Reads aloud cleanly."
       }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "2d93274dfa7a",
+          "ts": "a82df2bbcfa3"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R10-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:46:09.054Z",
+        "reviewed_sha": "d0c7581be9feb242ccf044616fb37b6c4ab4c010",
+        "evidence": "R10 on d0c7581be9: opening paragraph names the mechanism (one Hecke element through a trace; normalised trace depends only on the closure). (1) constituent agreement + rotation = conjugation (tr_chainWord, tr_mul_comm/stabWord_add); (2) explains each Markov move: conjugation via cyclicity and exponent sum a homomorphism (tr_rep_conj, writhe_mul/inv), positive/negative stabilisation via the Markov rule and the exponent shift N-1+e / N-1-e by two giving s^-2=z^-1 / t^-2=z_-^-1 (normTr_step), then Markov's theorem; (3) associativity. Explanatory, matches MarkovMoveInvariance.lean; conditional S_p step stated."
+      }
     ]
   }
 }
