@@ -3,7 +3,7 @@
  "owner": "2026-12-12 Matrix to End",
  "note": "drain-only; never raise. Lower with --shrink.",
  "totals": {
-  "type": 32074,
+  "type": 32056,
   "literal": 1883
  },
  "files": {
@@ -409,9 +409,6 @@
   "lean/BraidKnotOctonion/QuantumSl2Fundamental.lean": {
    "type": 57,
    "literal": 17
-  },
-  "lean/BraidKnotOctonion/QuantumSl2Irrep.lean": {
-   "type": 18
   },
   "lean/BraidKnotOctonion/QuantumSl2Irreps.lean": {
    "type": 7
