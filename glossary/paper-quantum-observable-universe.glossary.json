@@ -901,8 +901,8 @@
       "prefLabel": "classical Riemann zeta function",
       "definition": "The **classical Riemann zeta function** $\\zeta(s)$ is the convergent Dirichlet series and Euler product",
       "notation": "classical-riemann-zeta",
-      "scopeNote": "Defined at def:classical-riemann-zeta (definition) in \"Stochastic Mechanics\", section \"Classical limit: implications\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.md#def:classical-riemann-zeta",
+      "scopeNote": "Defined at def:classical-riemann-zeta (definition) in \"Mechanics of the Aether\", section \"The classical limit\"; Lean: qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.md#def:classical-riemann-zeta",
       "status": "authored"
     },
     {
@@ -3583,8 +3583,8 @@
       "prefLabel": "one-dimensional channel",
       "definition": "A **one-dimensional channel** over a commutative ring $R$ is a bounded braid carrier along a line, conveying a braid word $\\beta \\in B_n$. The transmitted datum is the Markov trace $\\mathrm{tr}_M(\\beta) \\in R$.",
       "notation": "one-dim-qou-channel",
-      "scopeNote": "Defined at def:one-dim-qou-channel (definition) in \"Information-Theoretic Perspectives\", section \"Optical Fibres and 1D Quantum Channels\"; Lean: qou:QOU.Information.OneDimChannel.",
-      "source": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.md#def:one-dim-qou-channel",
+      "scopeNote": "Defined at def:one-dim-qou-channel (definition) in \"Mechanics of the Aether\", section \"Computation and channels\"; Lean: qou:QOU.Information.OneDimChannel.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.md#def:one-dim-qou-channel",
       "status": "authored"
     },
     {
@@ -4942,8 +4942,8 @@
       "prefLabel": "Skein resolution obstruction",
       "definition": "Let $L = \\hat{\\beta}$ be a link with $c$ crossings, and let $\\mathcal{R}(L)$ be its Skein resolution tree. The **Skein resolution obstruction** is the restriction of the universal class to the resolution tree: $$ \\kappa_c^{\\mathrm{comp}}(L, q) \\;=\\; \\mathrm{res}_{\\mathcal{R}}\\!\\bigl(w(A)\\bigr) \\;\\in\\; H^2(\\mathcal{R}, \\mathbb{G}_m). $$ This class is proportional to the spectral, collision, and elliptic restrictions. Under the axiom a single integer, $\\chi_{\\mathrm{eu}}(M_0) = -6$, controls whether these computational problems persist through the classical limit.",
       "notation": "skein-resolution-obstruction",
-      "scopeNote": "Defined at def:skein-resolution-obstruction (definition) in \"Stochastic Mechanics\", section \"Wigner obstruction reduction and twisted Hochschild tables\"; Lean: qou:QOU.BraidsAndKnots.SkeinResolutionObstruction.",
-      "source": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.md#def:skein-resolution-obstruction",
+      "scopeNote": "Defined at def:skein-resolution-obstruction (definition) in \"Mechanics of the Aether\", section \"The classical limit\"; Lean: qou:QOU.BraidsAndKnots.SkeinResolutionObstruction.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.md#def:skein-resolution-obstruction",
       "status": "authored"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T20:55:18.415Z",
+  "generated": "2026-12-18T20:58:47.040Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -895,9 +895,9 @@
     },
     {
       "slug": "classical-riemann-zeta",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Classical limit: implications",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:classical-riemann-zeta",
       "kind": "definition",
       "lean": "qou:QOU.AlgebraicSubstrate.ClassicalRiemannZeta"
@@ -3577,9 +3577,9 @@
     },
     {
       "slug": "one-dim-qou-channel",
-      "chapter": "information-theory",
-      "chapterTitle": "Information-Theoretic Perspectives",
-      "section": "Optical Fibres and 1D Quantum Channels",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "Computation and channels",
       "block": "def:one-dim-qou-channel",
       "kind": "definition",
       "lean": "qou:QOU.Information.OneDimChannel"
@@ -4954,9 +4954,9 @@
     },
     {
       "slug": "skein-resolution-obstruction",
-      "chapter": "stochastic-mechanics",
-      "chapterTitle": "Stochastic Mechanics",
-      "section": "Wigner obstruction reduction and twisted Hochschild tables",
+      "chapter": "mechanics-of-the-aether",
+      "chapterTitle": "Mechanics of the Aether",
+      "section": "The classical limit",
       "block": "def:skein-resolution-obstruction",
       "kind": "definition",
       "lean": "qou:QOU.BraidsAndKnots.SkeinResolutionObstruction"

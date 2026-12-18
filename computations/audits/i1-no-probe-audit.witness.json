@@ -1683,7 +1683,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/parallel-fibre-noninteraction.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/parallel-fibre-noninteraction.ts",
         "label": "prop:parallel-fibre-noninteraction",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -9232,7 +9232,7 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/stochastic-mechanics/joint-galois-braid-discharged.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/joint-galois-braid-discharged.ts",
         "label": "prop:joint-galois-braid-discharged",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -9284,12 +9284,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.ts",
         "label": "prop:polynomial-bar-involution",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -9297,7 +9297,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/stochastic-mechanics/qou-obstruction-reduction.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/qou-obstruction-reduction.ts",
         "label": "thm:qou-obstruction-reduction",
         "kind": "theorem",
         "sibling_lean_exists": false,
@@ -9323,7 +9323,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/stochastic-mechanics/two-filtration-bridge-small-cases.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/two-filtration-bridge-small-cases.ts",
         "label": "prop:two-filtration-bridge-small-cases",
         "kind": "proposition",
         "sibling_lean_exists": false,

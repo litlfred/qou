@@ -2065,7 +2065,7 @@
     "QOU.AlgebraicSubstrate.ClassicalRiemannZeta": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.lean",
       "lean_sha": "72246541a67c",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2089,7 +2089,7 @@
     "QOU.SkeinResolutionObstruction": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/skein-resolution-obstruction.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/skein-resolution-obstruction.lean",
       "lean_sha": "6d55d9614b29",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2145,7 +2145,7 @@
     "QOU.BraidKnot.PolynomialBarInvolution.barPoly_involutive": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/stochastic-mechanics/polynomial-bar-involution.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/polynomial-bar-involution.lean",
       "lean_sha": "016a0795cd51",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -2624,7 +2624,7 @@
         "QOU.Information.OneDimChannel.ParallelNonInteraction.parallel_noninteraction"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/information-theory/one-dim-qou-channel.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/one-dim-qou-channel.lean",
       "lean_sha": "9302a714d4a3",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

@@ -133,7 +133,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "No false claims identified in 'Define the classical Riemann zeta function \\zeta(s) as the adelic': mathematical reasoning is consistent."
       },
       {
@@ -168,7 +168,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "The claims in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are non-vacuous as they present substantial mathematical content."
       },
       {
@@ -203,7 +203,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Define the classical Riemann zeta function \\zeta(s) as the adelic'."
       },
       {
@@ -238,7 +238,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "No overclaims: the scope of 'Define the classical Riemann zeta function \\zeta(s) as the adelic' is appropriately qualified."
       },
       {
@@ -273,7 +273,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Define the classical Riemann zeta function \\zeta(s) as the adelic'."
       },
       {
@@ -308,7 +308,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "The argument flow in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' is logically sound, mapping onto the cited dependencies."
       },
       {
@@ -343,7 +343,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.lean:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.lean:1",
         "notes": "No narrative divergence: the Lean sibling implements the structure claimed in 'Define the classical Riemann zeta function \\zeta(s) as the adelic'."
       },
       {
@@ -378,7 +378,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "Citations to weil1948 are correct and contextually appropriate."
       },
       {
@@ -413,7 +413,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "Key terms and symbols in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are mathematically defined and unambiguous."
       },
       {
@@ -448,7 +448,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "The algebraic and logical relations in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are independent of empirical tuning parameters."
       },
       {
@@ -483,7 +483,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "The physical concepts described in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are consistent with quantum observable mechanics."
       },
       {
@@ -518,7 +518,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.ts:1",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.ts:1",
         "notes": "The derivation steps and formal definitions in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are reproducible."
       },
       {
@@ -553,7 +553,7 @@
         "reviewed_at": "2026-07-07T14:26:56.053770Z",
         "reviewed_sha": "7293b650900574726bcc2e510c6061c3bb0e76e9",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/stochastic-mechanics/classical-riemann-zeta.md:1 — Define the classical Riemann zeta function \\zeta(s) as the adelic",
+        "evidence": "folio/quantum-observable-universe/mechanics-of-the-aether/classical-riemann-zeta.md:1 — Define the classical Riemann zeta function \\zeta(s) as the adelic",
         "notes": "Referee verdict: clean.",
         "verdict": "clean",
         "referee_argument": "No significant objections; the mathematical claims in 'Define the classical Riemann zeta function \\zeta(s) as the adelic' are consistent."
