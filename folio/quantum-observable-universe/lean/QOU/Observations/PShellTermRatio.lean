@@ -1,6 +1,3 @@
-import Mathlib.LinearAlgebra.Matrix.Trace
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.NormNum
@@ -47,32 +44,56 @@ theorem one_config_ratio_shift (F₀ F₂ c : R) :
     2 * ((F₀ + 10 * F₂ + c) - (F₀ + F₂ + c)) = 3 * ((F₀ + F₂ + c) - (F₀ - 5 * F₂ + c)) := by
   ring
 
+/-- A real-symmetric `2 × 2` block `[[a, b], [b, d]]` on `{2s²2p², 2p⁴}`, recorded by its
+three independent entries (no basis-indexed `Matrix`: the statements below only use
+the entries, the trace `a + d` and the determinant `a d - b²`). -/
+structure SymBlock where
+  a : ℤ
+  b : ℤ
+  d : ℤ
+  deriving DecidableEq
+
+namespace SymBlock
+
+/-- Trace `a + d`. -/
+def tr (M : SymBlock) : ℤ := M.a + M.d
+
+/-- Determinant `a d - b²`. -/
+def det (M : SymBlock) : ℤ := M.a * M.d - M.b ^ 2
+
+/-- Conjugation by `diag(1, -1)` (sign change of the second basis vector) plus a scalar
+shift `c`: `[[a, b], [b, d]] ↦ [[a + c, -b], [-b, d + c]]`. -/
+def flipShift (c : ℤ) (M : SymBlock) : SymBlock := ⟨M.a + c, -M.b, M.d + c⟩
+
+/-- A scalar shift moves the trace by `2c`. -/
+theorem tr_flipShift (c : ℤ) (M : SymBlock) : (flipShift c M).tr = M.tr + 2 * c := by
+  simp only [tr, flipShift]; ring
+
+/-- A scalar shift moves the determinant as for eigenvalues `λᵢ + c`. -/
+theorem det_flipShift (c : ℤ) (M : SymBlock) :
+    (flipShift c M).det = M.det + c * M.tr + c ^ 2 := by
+  simp only [det, tr, flipShift]; ring
+
+end SymBlock
+
 /-- Carbon `³P` block on `{2s²2p², 2p⁴}`, scaled by `16796160`, unit `Z` hartree. -/
-def carbonP : Matrix (Fin 2) (Fin 2) ℤ := !![54788395, -492075; -492075, 59394815]
+def carbonP : SymBlock := ⟨54788395, -492075, 59394815⟩
 
 /-- Carbon `¹D` block on `{2s²2p², 2p⁴}`, same scale. -/
-def carbonD : Matrix (Fin 2) (Fin 2) ℤ := !![55142689, 492075; 492075, 59749109]
+def carbonD : SymBlock := ⟨55142689, 492075, 59749109⟩
 
-/-- The sign change of the second basis vector. -/
-def flip : Matrix (Fin 2) (Fin 2) ℤ := !![1, 0; 0, -1]
-
-/-- `¹D = flip · ³P · flip + 2·3¹¹ · 1`. -/
-theorem carbon_D_eq_shift :
-    carbonD = flip * carbonP * flip + (2 * 3 ^ 11 : ℤ) • (1 : Matrix (Fin 2) (Fin 2) ℤ) := by
-  ext i j
-  fin_cases i <;> fin_cases j <;>
-    simp only [carbonD, carbonP, flip, Matrix.smul_apply, Matrix.one_apply, Matrix.add_apply,
-      Matrix.mul_apply, Fin.sum_univ_two, Matrix.of_apply, Matrix.cons_val', Matrix.cons_val_zero,
-      Matrix.cons_val_one, Matrix.empty_val', Matrix.cons_val_fin_one] <;> decide
+/-- `¹D = diag(1,-1) · ³P · diag(1,-1) + 2·3¹¹ · 1`. -/
+theorem carbon_D_eq_shift : carbonD = SymBlock.flipShift (2 * 3 ^ 11) carbonP := by
+  decide
 
 /-- Trace moves by twice the shift. -/
-theorem carbon_trace_shift : carbonD.trace = carbonP.trace + 2 * (2 * 3 ^ 11) := by
-  simp [carbonD, carbonP, Matrix.trace_fin_two]
+theorem carbon_trace_shift : carbonD.tr = carbonP.tr + 2 * (2 * 3 ^ 11) := by
+  rw [carbon_D_eq_shift, SymBlock.tr_flipShift]
 
 /-- Determinant moves as for eigenvalues `λᵢ + c`: `det' = det + c·tr + c²`. -/
 theorem carbon_det_shift :
-    carbonD.det = carbonP.det + (2 * 3 ^ 11) * carbonP.trace + (2 * 3 ^ 11) ^ 2 := by
-  simp [carbonD, carbonP, Matrix.det_fin_two, Matrix.trace_fin_two]
+    carbonD.det = carbonP.det + (2 * 3 ^ 11) * carbonP.tr + (2 * 3 ^ 11) ^ 2 := by
+  rw [carbon_D_eq_shift, SymBlock.det_flipShift]
 
 /-- Fock's chordal identity at the pole: `s · 2(1 - u₄) = 4k²`. -/
 theorem fock_pole_chordal (P k u₄ s : R) (hs : s = P ^ 2 + k ^ 2)
@@ -88,9 +109,13 @@ theorem chordal_to_pole (u₁ u₂ u₃ u₄ : R) (h : u₁ ^ 2 + u₂ ^ 2 + u�
 theorem p_shell_term_ratio_statement :
     (∀ F₀ F₂ c : R,
       2 * ((F₀ + 10 * F₂ + c) - (F₀ + F₂ + c)) = 3 * ((F₀ + F₂ + c) - (F₀ - 5 * F₂ + c))) ∧
-    carbonD = flip * carbonP * flip + (2 * 3 ^ 11 : ℤ) • (1 : Matrix (Fin 2) (Fin 2) ℤ) ∧
+    carbonD = SymBlock.flipShift (2 * 3 ^ 11) carbonP ∧
     (∀ P k u₄ s : R, s = P ^ 2 + k ^ 2 → u₄ * s = P ^ 2 - k ^ 2 →
-      s * (2 * (1 - u₄)) = 4 * k ^ 2) :=
-  ⟨one_config_ratio_shift, carbon_D_eq_shift, fun P k u₄ s hs hu => fock_pole_chordal P k u₄ s hs hu⟩
+      s * (2 * (1 - u₄)) = 4 * k ^ 2) ∧
+    (∀ u₁ u₂ u₃ u₄ : R, u₁ ^ 2 + u₂ ^ 2 + u₃ ^ 2 + u₄ ^ 2 = 1 →
+      u₁ ^ 2 + u₂ ^ 2 + u₃ ^ 2 + (u₄ - 1) ^ 2 = 2 * (1 - u₄)) :=
+  ⟨one_config_ratio_shift, carbon_D_eq_shift,
+    fun P k u₄ s hs hu => fock_pole_chordal P k u₄ s hs hu,
+    fun u₁ u₂ u₃ u₄ h => chordal_to_pole u₁ u₂ u₃ u₄ h⟩
 
 end QOU.Observations.PShellTermRatio

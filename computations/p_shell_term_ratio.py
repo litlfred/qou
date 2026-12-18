@@ -18,10 +18,7 @@ Usage: python3 computations/p_shell_term_ratio.py [--kernel-check] [--write]
 """
 import functools, itertools, json, pathlib, sys
 import sympy as sp
-import mpmath as mp
 from sympy.physics.wigner import wigner_3j
-
-mp.mp.dps = 50
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 WITNESS = ROOT / "computations" / "p-shell-term-ratio.witness.json"
@@ -121,7 +118,9 @@ def sector(nval, ML, twoMS):
 
 
 def lowest_root(poly, lam):
-    return min(sp.solve(poly, lam), key=lambda e: float(sp.re(sp.N(e, 30))))
+    # Exact: the blocks are real symmetric, so every root is real; real_roots()
+    # lists them in increasing order as radicals or exact CRootOf objects.
+    return sp.Poly(poly, lam).real_roots()[0]
 
 
 def route_z():
@@ -145,17 +144,18 @@ def route_z():
             "E1D_over_Z": str(ED),
             "E1S_over_Z": str(ES),
             "R_exact": str(R),
-            "R_40": mp.nstr(mp.mpf(str(sp.N(R, 50))), 40),
+            "R_40": str(sp.N(R, 40)),
         }
     return out
 
 
 def qint(n, q):
-    return (q**n - q**-n) / (q - 1 / q) if q != 1 else mp.mpf(n)
+    # Exact balanced q-integer [n] = q^{n-1} + q^{n-3} + ... + q^{1-n}.
+    return sum((q ** (n - 1 - 2 * i) for i in range(int(n))), sp.Integer(0))
 
 
 def qfact(n, q):
-    r = mp.mpf(1)
+    r = sp.Integer(1)
     for i in range(1, int(n) + 1):
         r *= qint(i, q)
     return r
@@ -163,33 +163,35 @@ def qfact(n, q):
 
 def q6j(j1, j2, j3, j4, j5, j6, q):
     def tri(a, b, c):
-        return mp.sqrt(qfact(a + b - c, q) * qfact(a - b + c, q) * qfact(-a + b + c, q) / qfact(a + b + c + 1, q))
+        return sp.sqrt(qfact(a + b - c, q) * qfact(a - b + c, q) * qfact(-a + b + c, q) / qfact(a + b + c + 1, q))
 
     pre = tri(j1, j2, j3) * tri(j1, j5, j6) * tri(j4, j2, j6) * tri(j4, j5, j3)
-    s = 0
+    s = sp.Integer(0)
     for z in range(20):
         a = [z - j1 - j2 - j3, z - j1 - j5 - j6, z - j4 - j2 - j6, z - j4 - j5 - j3]
         b = [j1 + j2 + j4 + j5 - z, j2 + j3 + j5 + j6 - z, j3 + j1 + j6 + j4 - z]
         if min(a + b) < 0:
             continue
-        s += (-1) ** z * qfact(z + 1, q) / (mp.fprod([qfact(x, q) for x in a]) * mp.fprod([qfact(x, q) for x in b]))
+        s += (-1) ** z * qfact(z + 1, q) / (sp.prod([qfact(x, q) for x in a]) * sp.prod([qfact(x, q) for x in b]))
     return pre * s
 
 
 def route_q():
-    mp.mp.dps = 40
-    q0 = mp.mpf(json.loads(Q0_SOURCE.read_text())["q0Value"])
+    # Exact: q0 is read as the exact rational of its recorded decimal; the q-6j
+    # values are exact algebraic numbers, evaluated to 30 digits only for display.
+    q0_text = str(json.loads(Q0_SOURCE.read_text())["q0Value"])
+    q0 = sp.Rational(q0_text)
     res = {}
-    for lab, q in (("classical", mp.mpf(1)), ("q0", q0), ("sqrt_q0", mp.sqrt(q0))):
+    for lab, q in (("classical", sp.Integer(1)), ("q0", q0), ("sqrt_q0", sp.sqrt(q0))):
         f = {L: (-1) ** L * q6j(1, 1, L, 1, 1, 2, q) for L in (0, 1, 2)}
-        res[lab] = mp.nstr((f[0] - f[2]) / (f[2] - f[1]), 30)
-    return {"q0": str(q0), "q0_source": str(Q0_SOURCE.relative_to(ROOT)), "R": res}
+        res[lab] = str(sp.N(sp.radsimp((f[0] - f[2]) / (f[2] - f[1])), 30))
+    return {"q0": q0_text, "q0_source": str(Q0_SOURCE.relative_to(ROOT)), "R": res}
 
 
 def kernel_check():
     """Slater integrals through Fock's omega on S^3 of scale 2 p0 (exact agreement)."""
-    mp.mp.dps = 30
     r, k, x = sp.symbols("r k x", positive=True)
+    t = sp.Symbol("t", real=True)
     Pr = {key: v.subs(r1, r) for key, v in P.items()}
     jl = {
         0: sp.sin(k * r) / (k * r),
@@ -212,17 +214,18 @@ def kernel_check():
         direct = sp.nsimplify(sp.integrate(f, (k, 0, sp.oo)) * 2 / sp.pi)
         g = sp.cancel((f * Pscale / (sp.pi**2 * (1 + x) ** 2)).subs(k, Pscale * sp.sqrt((1 - x) / (1 + x))))
         poly = sp.Poly(sp.expand(g), x)
-        gf = sp.lambdify(x, g, "mpmath")
-        tot = 0
+        # Exact Chebyshev-U coefficients: g is a polynomial, so each projection
+        # (2/pi) * int_{-1}^{1} g U_{n-1} sqrt(1 - t^2) dt is a rational number.
+        tot = sp.Integer(0)
         for n in range(1, poly.degree() + 2):
-            tot += mp.quad(lambda t: gf(t) * mp.chebyu(n - 1, t) * mp.sqrt(1 - t * t), [-1, 1]) * 2 / mp.pi
-        omega_sum = 2 * mp.pi**2 * tot
+            tot += sp.integrate(sp.expand(g.subs(x, t) * sp.chebyshevu(n - 1, t)) * sp.sqrt(1 - t * t), (t, -1, 1)) * 2 / sp.pi
+        omega_sum = sp.simplify(2 * sp.pi**2 * tot)
         slater = sp.Rational(2 * L + 1, 16) * direct / sp.pi**2
         out[name] = {
             "slater_integral": str(sp.nsimplify(slater)),
             "g_degree_in_u4": poly.degree(),
             "direct": str(direct),
-            "omega_sum_minus_direct": mp.nstr(omega_sum - mp.mpf(str(sp.N(direct, 40))), 5),
+            "omega_sum_minus_direct": str(sp.simplify(omega_sum - direct)),
         }
     return out
 

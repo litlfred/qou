@@ -51,10 +51,10 @@
     }
   },
   "route_Q": {
-    "q0": "1.109978582751380807591669095610768879874",
+    "q0": "1.1099785827513808075916690956107688798744991218736",
     "q0_source": "qou-mass/src/qou_mass/mass-endomorphism.witness.json",
     "R": {
-      "classical": "1.5",
+      "classical": "1.50000000000000000000000000000",
       "q0": "1.55439908805455101933267689093",
       "sqrt_q0": "1.51360632110220674375665274643"
     }
@@ -64,25 +64,25 @@
       "slater_integral": "5/8",
       "g_degree_in_u4": 2,
       "direct": "10*pi**2",
-      "omega_sum_minus_direct": "0.0"
+      "omega_sum_minus_direct": "0"
     },
     "F2(2p,2p)": {
       "slater_integral": "45/512",
       "g_degree_in_u4": 6,
       "direct": "9*pi**2/32",
-      "omega_sum_minus_direct": "0.0"
+      "omega_sum_minus_direct": "0"
     },
     "F0(2s,2p)": {
       "slater_integral": "83/512",
       "g_degree_in_u4": 6,
       "direct": "83*pi**2/32",
-      "omega_sum_minus_direct": "0.0"
+      "omega_sum_minus_direct": "0"
     },
     "G1(2s,2p)": {
       "slater_integral": "45/512",
       "g_degree_in_u4": 6,
       "direct": "15*pi**2/32",
-      "omega_sum_minus_direct": "0.0"
+      "omega_sum_minus_direct": "0"
     }
   }
 }
