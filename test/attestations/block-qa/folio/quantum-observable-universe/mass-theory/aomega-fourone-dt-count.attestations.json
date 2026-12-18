@@ -212,6 +212,21 @@
         "reviewed_sha": "d50009fafca9118136a879e02183749809a8f2c4",
         "severity": "major",
         "evidence": "QOU.MassTheory.Backing.AomegaFouroneDtCount.aomega_fourone_dt_count: conditional on the bridge class (two identifications, no value) and the cited GGM eq-(59a) extraction -2*S(4_1) = (A W B W^T C)_01, it computes S(4_1) = 3 from the actual integer matrix product and transports it to dtInvariant = bpsDim = 3. The old theorem took the value 3 as a hypothesis (and Splus0 0 1 = 3 was a table lookup)."
+      },
+      {
+        "field_hash": {
+          "md": "0ce69ac50105",
+          "ts": "072b89405b5f"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs2-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:36:57.659608Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "lean-direct exit 0 on QOU/MassTheory/Backing/AomegaFouroneDtCount.lean; aomega_fourone_dt_count axioms [propext, Quot.sound]. Conditional on StokesDTBPSBridge (fields stokes_eq_dt, dt_eq_bps; no value field) as md says; hypothesis hGGM (-2·S(4_1) = sandwich 0 1) is the cited GGM eq.(59a) extraction, stated in the proof's Scope and Step 1. ggm_sandwich_qzero by decide; I rechecked the four 2x2 products in the proof by hand (AW, ·B, ·W^T, ·C = [[-2,-6],[0,-2]]). Conclusion stokes=dt=bpsDim=3 = md display. Proof explains non-circularity."
       }
     ]
   }
