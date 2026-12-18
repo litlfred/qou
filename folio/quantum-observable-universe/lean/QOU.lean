@@ -2604,7 +2604,6 @@ import QOU.PreTranscription.T0RingFree
 import QOU.PreTranscription.T1ObservableQuotient
 import QOU.PreTranscription.T2BraidedPreFibre
 import QOU.PreTranscription.T2FundamentalCalculusClassicalLimit
-import QOU.PreTranscription.T2SimplexDilateTranslates
 import QOU.PreTranscription.T2ChebyshevKineticErrorOrder
 import QOU.PreTranscription.T2SlotLevelShiftDual
 import QOU.PreTranscription.T2VacuumRingChebyshevDoubleCover

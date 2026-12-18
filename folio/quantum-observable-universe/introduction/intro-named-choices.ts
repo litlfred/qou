@@ -13,7 +13,7 @@ export default introduction({
       kind: "status",
       date: "2026-12-18",
       body:
-        "Owner card tap 2026-12-18 21:11Z (\"Lean PR plus reword N28 and N44\"): N28 narrowed to the soldering plus the Ricci lift; the coframe Gamma_1(u) (dim 4, zeta = 1, sl2 + inner theta) is derived from Heckenberger-Schmudgen 1998 with a classical limit (Lean T2FundamentalCalculusClassicalLimit). N44 narrowed to the two boundary shares s_2, s_3: on simplex-dilate layers the edge energy is cubic in n (Lean T2SimplexDilateTranslates). Count unchanged at 14.",
+        "Owner card tap 2026-12-18 21:11Z (\"Lean PR plus reword N28 and N44\"): N28 narrowed to the soldering plus the Ricci lift; the coframe Gamma_1(u) (dim 4, zeta = 1, sl2 + inner theta) is derived from Heckenberger-Schmudgen 1998 with a classical limit (Lean T2FundamentalCalculusClassicalLimit). N44 unchanged: the simplex-dilate narrowing was withdrawn before merge (the closed layers L_n are truncated tetrahedra, and s_3 never occurs on them); a corrected N44 narrowing goes on a separate card. Count unchanged at 14.",
     },
     {
       kind: "status",
