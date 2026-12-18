@@ -153,3 +153,7 @@ The 2026-11-28 "still open" item is done on main: `TLGluedRibbon.lean` gives `ri
 Still open (the whole of what remains): no `ModularCategory` notion exists in MathlibExt, and nothing ties the categorical (ribbon) trace of the double braiding on the JW simples of `TLMonObj` at a root of unity to S = [(i+1)(j+1)]. Remaining tranche: (1) categorical trace on `TLMonObj` and its value on JW objects = quantum dimension; (2) categorical S on simples = [(i+1)(j+1)]; (3) a `ModularCategory` Prop (ribbon + finite simple list + det S ≠ 0) and the instance.
 - 2026-12-18: step 1 PR #15442 (ribbon trace `trR`, `dimR`, cyclicity) opened.
 - 2026-12-18: step 2a PR #15456 (dimR strand = δ, trR_eq_pairing).
+- 2026-12-18 18:15Z: #15456 merged (dimR [0] = δ). Plan for step 2b, two routes:
+  (a) generic MathlibExt: dimR (X ⊗ Y) = dimR X * dimR Y and dimR additive on biproduct retracts; then the JW fusion [n]⊗[0] ≅ JW_{n+1} ⊕ JW_{n-1} (MvN corners, TLTensorCorner) gives dimR JW_n = [n+1] by recursion;
+  (b) level-wise: trR (gl φ) on inclG [n] = τ_n(φ)·δ^{n+1}·𝟙 via vpowIso and nested cups.
+  (a) reuses existing corner isos and keeps the hard work generic; prefer it. Then S_ij = trR of the double braiding on JW_i ⊗ JW_j via TLCableLoop.cable_row_eq_sMatrix.
