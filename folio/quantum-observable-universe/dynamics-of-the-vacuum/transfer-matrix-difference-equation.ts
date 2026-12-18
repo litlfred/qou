@@ -4,7 +4,7 @@ export default proposition({
   label: "prop:transfer-matrix-difference-equation",
   title: "A transfer matrix solves a second-order linear difference equation",
   lean: { ref: "qou:QOU.TransferMatrixLie.transfer_matrix_difference_equation" },
-  uses: ["def:transfer-matrix-operator"],
+  uses: ["prop:hecke-relations-from-braiding"],
   cites: ["iwahori1964"],
   tags: ["transfer-matrix", "hecke-algebra", "difference-equation", "cayley-hamilton"],
   authorNotes: [

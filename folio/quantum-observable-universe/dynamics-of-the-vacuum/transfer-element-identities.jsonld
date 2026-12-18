@@ -1,0 +1,30 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-transfer-element-identities",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:transfer-element-identities",
+  "kind": "proposition",
+  "title": "Transfer-element identities in the Hecke algebra",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding",
+    "papers/quantum-observable-universe/blocks/prop-transfer-matrix-difference-equation"
+  ],
+  "tags": [
+    "transfer-matrix",
+    "hecke-algebra",
+    "identity",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.DynamicsOfTheVacuum.TransferElements.transfer_element_identities",
+  "text": "transfer-element-identities.md",
+  "leanSource": "transfer-element-identities.lean",
+  "provenance": "authored"
+}

@@ -14,7 +14,7 @@
   "kind": "proposition",
   "title": "A transfer matrix solves a second-order linear difference equation",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-transfer-matrix-operator"
+    "papers/quantum-observable-universe/blocks/prop-hecke-relations-from-braiding"
   ],
   "cites": [
     "references/iwahori1964"
