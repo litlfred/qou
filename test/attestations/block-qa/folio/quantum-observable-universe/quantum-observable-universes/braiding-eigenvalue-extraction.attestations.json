@@ -288,6 +288,24 @@
         "reviewed_sha": "cfc1c8ecbfb0f4b9db9da179f30ae9e3c5b370c8",
         "severity": "minor",
         "notes": "Compared .md items 1-3 (q unit with inverse q-a, spectrum = {q,-q^-1}, Hecke relation) and the ring-generality paragraph with BraidingHecke.braiding_hecke_extraction (braiding-eigenvalue-extraction.lean L337-368: Field R, finrank A = 2, non-scalar beta, Hecke normalisation, q in spectrum R beta => exists qinv, q*qinv=1, beta^2=(q-qinv)•beta+1, spectrum = {q,-qinv}, (beta-q)(beta+qinv)=0), built on the proved exists_quadratic_of_finrank_eq_two (Core/BraidingQuadraticOfFinrankTwo.lean) and the CommRing-layer lemmas root_mul_sub, hecke_of_quadratic, root_mem_spectrum, spectrum_not_isUnit. Substantive, no sorry/axiom. Minor: .md asserts the coefficients a,b are unique, which Lean does not prove (hnorm quantifies over all a,b instead); beta is an abstract element of a 2-dim algebra, the identification with c_{V,V} is deferred to the conjecture as the .md says; the .ts authorNote 'archimedean specialisation over R' is stale (Lean is over a generic field). Proof .md explains the argument."
+      },
+      {
+        "field_hash": {
+          "md": "f43be88e4ab2",
+          "ts": "d7becb426c27",
+          "lean": "518cd865d94f",
+          "lean_statement": "410ffbeb302c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pnle-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:42:59.621Z",
+        "reviewed_sha": "a62fc235ffae6852406265aae5702b6dd2e8bf59",
+        "evidence": "Reviewer independent of the author. QOU/PreTranscription/T2BraidingEigenvalue.lean braiding_eigenvalue_extraction (CommRing R, R-algebra E, hβ: β²=a·β+1, hq: q²=a·q+1) gives items 1-4 conjunct by conjunct: q_mul_sub (q(q−a)=1, item 1), relation_q (β²=(q−(q−a))β+1), hecke_relation ((β−q)(β+q⁻¹)=0 with q⁻¹=q−a, item 2), isUnit_sub_of_isUnit (item 3 consequence; the two-sided factorisation is sub_mul_factor/factor_mul_sub in the same file), not_isUnit_sub_q/not_isUnit_add_qinv (item 4, hypotheses β≠−q⁻¹ / β≠q as nonzero differences). Item 5 is root_cases [IsDomain R]. Field paragraph: exists_quadratic_of_finrank_eq_two via spectral_decomposition_of_braiding and BraidingHecke.braiding_hecke_extraction (spectrum = {q, −qinv}) in the co-located braiding-eigenvalue-extraction.lean. Lean is at least as general as the narrative (E any R-algebra rather than End(W⊗W)); no True/trivial skeleton, no sorry/axiom in T2BraidingEigenvalue.lean. Narrative proof opens with the mechanism (scalar polynomial X²−aX−1 controls invertibility, constant term −1 forces q a unit) and each step follows the Lean route.",
+        "notes": "Lean not rebuilt by this reviewer (no Lean toolchain in this container); minor: item 3 'factors commute' and item 5 are separate theorems, not conjuncts of the bundled ref, as the .ts authorNote says."
       }
     ],
     "proof-rater-strategy-clarity": [

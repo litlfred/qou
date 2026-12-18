@@ -319,6 +319,24 @@
         "reviewed_at": "2026-12-16T21:52:06.295Z",
         "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
         "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated over any aether algebra R (with unit q in R^x); exact equivalence with QOU.ContactProjection.q_ext_deriv_exists preserved."
+      },
+      {
+        "field_hash": {
+          "md": "61067ac92676",
+          "ts": "d934489f4024",
+          "lean": "6c03fe68958d",
+          "lean_statement": "103a10a6e6ab"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-pnle-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:42:59.733Z",
+        "reviewed_sha": "a62fc235ffae6852406265aae5702b6dd2e8bf59",
+        "evidence": "Reviewer independent of the author. QOU.ContactProjection.q_ext_deriv_exists (QOU/Core/ContactProjection.lean): part (i) for any CommRing R, R-linear preadditive C, d : X⟶Y, idempotent πV and any qinv: dq≫horiz πV = qinv•(d≫horiz πV) and dq≫πV = d≫πV, i.e. items 1 and 2 (diagrammatic order; QExtDeriv.dq = qinv•d + (1−qinv)•(d≫πV) is the narrative d_q). Part (ii): for ι, θ with ι²=0 and Cartan ιθ+θι=1, piV=θ∘ι is idempotent (piV_idem) and (i) holds; exterior-algebra model exterior_dq_conditions in the block file. Lean is more general (qinv need not be a unit). Non-vacuous, no sorry. Narrative proof explains the mechanism (correction term is vertical; idempotence makes the coefficients add to 1) and the contact idempotence via Leibniz + Θ(ξ)=1 + ι²=0.",
+        "notes": "Contact case: Lean takes the Cartan relation as hypothesis rather than deriving it from a graded derivation on Ω(A); the .ts caveat records this and the exterior-algebra model. The old CategoricalQExtDeriv.exists inhabitation theorem in the block file is kept but is not the ref. Lean not rebuilt by this reviewer."
       }
     ],
     "proof-rater-strategy-clarity": [
