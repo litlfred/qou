@@ -497,6 +497,7 @@ import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
 import MathlibExt.TauRhoHodgeLiftInterface
+import MathlibExt.UnitGtOneDichotomy
 import MathlibExt.UqSl2Classification
 import MathlibExt.UqSl2Modules
 import MathlibExt.WronskianHeight
