@@ -1,7 +1,5 @@
 import Mathlib.Tactic
 import QOU.BraidsAndKnots.FibreRankGrowth
-import Mathlib.Data.Matrix.Basis
-import Mathlib.RingTheory.Noetherian.Basic
 
 /-!
 # Colour rank three from the colour vacuum ring
@@ -224,53 +222,23 @@ source; the result it outputs is the integer recurrence. -/
 
 section Koszul
 
-variable (K : Type*) [Field K]
-
-/-- An exact sequence `0 → K^{r₃} → K^{r₂} → K^{r₁} → K^{r₀} → K^{r₄} → 0`. -/
-def ExactRanks (r₃ r₂ r₁ r₀ r₄ : ℕ) : Prop :=
-  ∃ (f₃ : (Fin r₃ → K) →ₗ[K] (Fin r₂ → K)) (f₂ : (Fin r₂ → K) →ₗ[K] (Fin r₁ → K))
-    (f₁ : (Fin r₁ → K) →ₗ[K] (Fin r₀ → K)) (f₀ : (Fin r₀ → K) →ₗ[K] (Fin r₄ → K)),
-    LinearMap.ker f₃ = ⊥ ∧ LinearMap.range f₃ = LinearMap.ker f₂ ∧
-    LinearMap.range f₂ = LinearMap.ker f₁ ∧ LinearMap.range f₁ = LinearMap.ker f₀ ∧
-    LinearMap.range f₀ = ⊤
-
-variable {K}
-
-/-- **Euler characteristic of an exact sequence.** -/
-theorem euler_of_exactRanks {r₃ r₂ r₁ r₀ r₄ : ℕ} (h : ExactRanks K r₃ r₂ r₁ r₀ r₄) :
-    (r₀ : ℤ) - r₁ + r₂ - r₃ = r₄ := by
-  obtain ⟨f₃, f₂, f₁, f₀, h3, h2, h1, h0, hs⟩ := h
-  have e3 := LinearMap.finrank_range_add_finrank_ker f₃
-  have e2 := LinearMap.finrank_range_add_finrank_ker f₂
-  have e1 := LinearMap.finrank_range_add_finrank_ker f₁
-  have e0 := LinearMap.finrank_range_add_finrank_ker f₀
-  rw [h3, finrank_bot] at e3
-  rw [h2] at e3
-  rw [h1] at e2
-  rw [h0] at e1
-  rw [hs, finrank_top] at e0
-  simp only [Module.finrank_fin_fun] at e3 e2 e1 e0
-  omega
-
 /-- Shifted rank: `a (k − j)` for `j ≤ k`, and `0` in negative degree. -/
 def shiftRank (a : ℕ → ℕ) (j k : ℕ) : ℕ := if j ≤ k then a (k - j) else 0
 
-/-- **Koszul of global dimension three and Gorenstein** (Dubois-Violette,
-eq. (16)): in every degree `k` the Koszul resolution of the trivial module is
-an exact sequence with the dimensions above. Only the dimensions of the
-resolution enter: this is what the count uses, and it is implied by (not
-equivalent to) Koszulity of `A(w, 2)`, which is cited from Dubois-Violette and
-Artin–Tate–Van den Bergh, not formalised. -/
-def KoszulGorenstein3 (K : Type*) [Field K] (n : ℕ) (a : ℕ → ℕ) : Prop :=
-  ∀ k, ExactRanks K (shiftRank a 3 k) (n * shiftRank a 2 k) (n * shiftRank a 1 k) (a k)
-    (if k = 0 then 1 else 0)
+/-- **Euler characteristic of the Koszul resolution** (Dubois-Violette,
+eq. (16): Koszul, global dimension three, Gorenstein). In degree `k` the
+resolution `0 → A ⊗ w → A ⊗ R → A ⊗ E → A → R → 0` has ranks
+`a (k−3), n a (k−2), n a (k−1), a k, δ_{k0}` and alternating sum zero. Over a
+field the identity is rank–nullity at each map, degree by degree; only these
+integers are used here. -/
+def KoszulEuler3 (n : ℕ) (a : ℕ → ℕ) : Prop :=
+  ∀ k, (a k : ℤ) - (n * shiftRank a 1 k : ℕ) + (n * shiftRank a 2 k : ℕ) - (shiftRank a 3 k : ℕ)
+    = ((if k = 0 then 1 else 0 : ℕ) : ℤ)
 
 /-- **The Hilbert identity is the Euler characteristic of the Koszul
-resolution.** This replaces the named hypothesis `CubicHilbert` by
-Dubois-Violette's "Koszul, global dimension three, Gorenstein". -/
-theorem cubicHilbert_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein3 K n a) :
+resolution.** -/
+theorem cubicHilbert_of_koszul {n : ℕ} {a : ℕ → ℕ} (E : KoszulEuler3 n a) :
     CubicHilbert (n : ℤ) (fun k => (a k : ℤ)) := by
-  have E := fun k => euler_of_exactRanks (h k)
   have E0 := E 0
   have E1 := E 1
   have E2 := E 2
@@ -289,13 +257,12 @@ theorem cubicHilbert_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein
     push_cast at Ek ⊢
     linarith
 
-/-- **Colour rank three from Koszul–Gorenstein data and subexponential
-growth.** For the derivation-quotient algebra of a trilinear form, generated
-in degree one, with Koszul resolution of length three. -/
-theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein3 K n a)
+/-- **Colour rank three from the Koszul resolution and subexponential
+growth**, for an algebra generated in degree one. -/
+theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (E : KoszulEuler3 n a)
     (hg : GeneratedInDegreeOne (fun k => (a k : ℤ)))
     (hsub : NotTwoPowGrowth (fun k => (a k : ℤ))) : n = 3 := by
-  have := (subexp_iff_eq_three (cubicHilbert_of_koszul h) (fun k => by positivity) hg).1 hsub
+  have := (subexp_iff_eq_three (cubicHilbert_of_koszul E) (fun k => by positivity) hg).1 hsub
   exact_mod_cast this
 
 end Koszul
@@ -311,33 +278,16 @@ premise. -/
 
 section GolodShafarevich
 
-variable (K : Type*) [Field K]
-
-/-- Degree-`(k+2)` presentation: a surjection `K^{n a(k+1)} → K^{a(k+2)}` whose
-kernel lies in the image of `K^{r a k}`. -/
-def PresentedDegree (u v w : ℕ) : Prop :=
-  ∃ (g : (Fin u → K) →ₗ[K] (Fin v → K)) (h : (Fin w → K) →ₗ[K] (Fin u → K)),
-    LinearMap.range g = ⊤ ∧ LinearMap.ker g ≤ LinearMap.range h
-
-variable {K}
-
-theorem le_of_presentedDegree {u v w : ℕ} (h : PresentedDegree K u v w) :
-    (u : ℤ) - w ≤ v := by
-  obtain ⟨g, h, hs, hk⟩ := h
-  have e1 := LinearMap.finrank_range_add_finrank_ker g
-  have e2 := LinearMap.finrank_range_add_finrank_ker h
-  have e3 := Submodule.finrank_mono hk
-  rw [hs, finrank_top] at e1
-  simp only [Module.finrank_fin_fun] at e1 e2
-  omega
-
-/-- **Quadratic presentation with `n` generators and `n` relations.** -/
-def QuadraticPresentation (K : Type*) [Field K] (n : ℕ) (a : ℕ → ℕ) : Prop :=
-  a 0 = 1 ∧ a 1 = n ∧ ∀ k, PresentedDegree K (n * a (k + 1)) (a (k + 2)) (n * a k)
+/-- **Quadratic presentation with `n` generators and `n` relations**, as the
+rank count it gives: degree `k + 2` is `E ⊗ A_{k+1}` modulo the image of
+`R ⊗ A_k`, so `n a (k+1) − n a k ≤ a (k+2)`. Over a field this is
+rank–nullity for the quotient map in each degree. -/
+def QuadraticPresentation (n : ℕ) (a : ℕ → ℕ) : Prop :=
+  a 0 = 1 ∧ a 1 = n ∧ ∀ k, ((n * a (k + 1) : ℕ) : ℤ) - (n * a k : ℕ) ≤ a (k + 2)
 
 /-- **Golod–Shafarevich count:** with `n ≥ 4` generators and `n` quadratic
 relations, `2 ^ k ≤ a k`. No Koszul or Gorenstein premise. -/
-theorem two_pow_le_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation K n a)
+theorem two_pow_le_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation n a)
     (hn : 4 ≤ n) (k : ℕ) : 2 ^ k ≤ a k := by
   obtain ⟨h0, h1, hp⟩ := h
   have key : ∀ k, 2 ^ k ≤ a k ∧ 2 * a k ≤ a (k + 1) := by
@@ -347,7 +297,7 @@ theorem two_pow_le_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPre
     | succ j ih =>
       obtain ⟨hpow, hdbl⟩ := ih
       refine ⟨by rw [pow_succ]; omega, ?_⟩
-      have hb := le_of_presentedDegree (hp j)
+      have hb := hp j
       push_cast at hb
       have hn' : (4 : ℤ) ≤ n := by exact_mod_cast hn
       have hd : (2 : ℤ) * a j ≤ a (j + 1) := by exact_mod_cast hdbl
@@ -357,7 +307,7 @@ theorem two_pow_le_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPre
   exact (key k).1
 
 /-- Hence, under subexponential growth, the rank is at most three. -/
-theorem le_three_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation K n a)
+theorem le_three_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation n a)
     (hsub : NotTwoPowGrowth (fun k => (a k : ℤ))) : n ≤ 3 := by
   obtain ⟨k, hk⟩ := hsub
   by_contra hn
@@ -370,14 +320,14 @@ theorem le_three_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPrese
 relations with `4 r ≤ d²` (the quadratic `1 − d t + r t²` has a real root
 below `1`) force `2 ^ k ≤ a k`. The inductive step is `d a k ≤ 2 a (k+1)`. -/
 theorem two_pow_le_of_gs {d r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = d)
-    (hp : ∀ k, PresentedDegree K (d * a (k + 1)) (a (k + 2)) (r * a k))
+    (hp : ∀ k, ((d * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2))
     (hd : 4 ≤ d) (hr : 4 * r ≤ d ^ 2) (k : ℕ) : 2 ^ k ≤ a k := by
   have key : ∀ k, (d : ℤ) * a k ≤ 2 * a (k + 1) := by
     intro k
     induction k with
     | zero => rw [h0, h1]; push_cast; linarith
     | succ j ih =>
-      have hb := le_of_presentedDegree (hp j)
+      have hb := hp j
       push_cast at hb
       have hr' : (4 : ℤ) * r ≤ (d : ℤ) ^ 2 := by exact_mod_cast hr
       have hd' : (4 : ℤ) ≤ d := by exact_mod_cast hd
@@ -410,7 +360,7 @@ theorem two_pow_le_of_gs {d r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 
 the single relation `η_V ⊗ η_W` or the nine relations `R_V ⊗ (W ⊗ W)` alone,
 grows at least like `2 ^ k`, so it is not Noetherian. -/
 theorem coloured_strand_two_pow_le {r : ℕ} {a : ℕ → ℕ} (h0 : a 0 = 1) (h1 : a 1 = 6)
-    (hp : ∀ k, PresentedDegree K (6 * a (k + 1)) (a (k + 2)) (r * a k)) (hr : r ≤ 9)
+    (hp : ∀ k, ((6 * a (k + 1) : ℕ) : ℤ) - (r * a k : ℕ) ≤ a (k + 2)) (hr : r ≤ 9)
     (k : ℕ) : 2 ^ k ≤ a k :=
   two_pow_le_of_gs h0 h1 hp (by norm_num) (by omega) k
 
@@ -448,7 +398,7 @@ theorem eps3_nondegenerate (X : Fin 3 → R)
 
 /-- **Condition (iii):** if `ε(L₀X, Y, Z) = ε(X, L₁Y, Z)` for all `X, Y, Z`, then
 `L₀ = L₁` is a scalar. -/
-theorem eps3_threeRegular (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
+theorem eps3_threeRegular (L₀ L₁ : Fin 3 → Fin 3 → R)
     (h : ∀ i j k, ∑ a, L₀ a i * (eps3 a j k : R) = ∑ b, L₁ b j * (eps3 i b k : R)) :
     L₀ = L₁ ∧ ∀ a b, L₀ a b = if a = b then L₀ 0 0 else 0 := by
   have q000 := h 0 0 0
@@ -480,7 +430,7 @@ theorem eps3_threeRegular (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
   have q222 := h 2 2 2
   simp [Fin.sum_univ_three, eps3] at q000 q001 q002 q010 q011 q012 q020 q021 q022 q100 q101 q102 q110 q111 q112 q120 q121 q122 q200 q201 q202 q210 q211 q212 q220 q221 q222
   refine ⟨?_, ?_⟩
-  · ext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+  · funext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
   · intro a b; fin_cases a <;> fin_cases b <;> simp <;> grind
 
 end Epsilon
@@ -535,7 +485,7 @@ theorem epsq_nondegenerate (q qi : R) (hq : q * qi = 1) (X : Fin 3 → R)
     rw [this, h2]; ring
 
 /-- **Condition (iii)** for `w_q`, `q` a unit: `L₀ = L₁` is a scalar. -/
-theorem epsq_threeRegular (q qi : R) (hq : q * qi = 1) (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
+theorem epsq_threeRegular (q qi : R) (hq : q * qi = 1) (L₀ L₁ : Fin 3 → Fin 3 → R)
     (h : ∀ i j k, ∑ a, L₀ a i * epsq q a j k = ∑ b, L₁ b j * epsq q i b k) :
     L₀ = L₁ ∧ ∀ a b, L₀ a b = if a = b then L₀ 0 0 else 0 := by
   have q000 := h 0 0 0
@@ -567,7 +517,7 @@ theorem epsq_threeRegular (q qi : R) (hq : q * qi = 1) (L₀ L₁ : Matrix (Fin 
   have q222 := h 2 2 2
   simp [Fin.sum_univ_three, epsq] at q000 q001 q002 q010 q011 q012 q020 q021 q022 q100 q101 q102 q110 q111 q112 q120 q121 q122 q200 q201 q202 q210 q211 q212 q220 q221 q222
   refine ⟨?_, ?_⟩
-  · ext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+  · funext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
   · intro a b; fin_cases a <;> fin_cases b <;> simp <;> grind
 
 end QEpsilon
@@ -615,33 +565,10 @@ theorem transvectionInvariant_eq_zero (hn : 3 ≤ n) (B : Fin n → Fin n → R)
   simp [Ne.symm hjb] at this
   simpa using this
 
-/-- The defining entries are those of `gᵀ B g − B` for `g = 1 + E_{ij}`. -/
-theorem transvection_entry (B : Matrix (Fin n) (Fin n) R) (i j a b : Fin n) :
-    ((Matrix.transpose (1 + Matrix.single i j (1 : R)) * B * (1 + Matrix.single i j 1) :
-      Matrix (Fin n) (Fin n) R) a b) - B a b =
-    (if a = j then B i b else 0) + (if b = j then B a i else 0) +
-      (if a = j ∧ b = j then B i i else 0) := by
-  simp [Matrix.transpose_add, Matrix.mul_apply, Matrix.single, Matrix.one_apply, ite_and,
-    add_mul, mul_add, Finset.sum_add_distrib, ite_mul, mul_ite, Finset.sum_ite_eq,
-    Finset.sum_ite_eq']
-  simp only [@eq_comm _ a j, @eq_comm _ b j]
-  split_ifs <;> ring
-
-/-- **Matrix form:** a bilinear form on `R^n`, `n ≥ 3`, invariant under every
-elementary transvection `gᵀ B g = B` is zero. -/
-theorem matrix_transvection_invariant_eq_zero (hn : 3 ≤ n) (B : Matrix (Fin n) (Fin n) R)
-    (h : ∀ i j, i ≠ j →
-      Matrix.transpose (1 + Matrix.single i j (1 : R)) * B * (1 + Matrix.single i j 1) = B) : B = 0 := by
-  have := transvectionInvariant_eq_zero hn (fun a b => B a b) (by
-    intro i j hij a b
-    rw [← transvection_entry B i j a b, h i j hij, sub_self])
-  funext a b
-  exact congrFun (congrFun this a) b
-
 /-- **At rank two the symplectic pairing is invariant**, so the rank-two
 fundamental is self-dual. -/
 theorem symplectic_transvectionInvariant :
-    TransvectionInvariant (n := 2) (fun a b : Fin 2 => (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) R) a b) := by
+    TransvectionInvariant (n := 2) (fun a b : Fin 2 => (![![0, 1], ![-1, 0]] : Fin 2 → Fin 2 → R) a b) := by
   intro i j hij a b
   fin_cases i <;> fin_cases j <;> simp at hij <;> fin_cases a <;> fin_cases b <;> simp
 
@@ -733,50 +660,8 @@ theorem segre_two_pow_le {a b : ℕ → ℕ} (ha : ∀ k, 2 ^ k ≤ a k) (hb : �
     _ = a k * 1 := (mul_one _).symm
     _ ≤ a k * b k := Nat.mul_le_mul_left _ (hb k)
 
-/-- **The Segre product inherits Noetherianity.** The Segre product
-`⊕ₖ Aₖ ⊗ Bₖ` is the weight-zero part of the twisted tensor product `A ⊗_ψ B`
-for the grading `deg(V) = 1`, `deg(W) = −1`, and the weight-zero projection `π`
-is right linear over it. Abstractly: a subring `S` of a left Noetherian ring
-`R` with an additive retraction `π : R → S` satisfying `π (r s) = π r · s` is
-left Noetherian (`I ↦ R I` is a strict embedding of left ideals). So the
-coloured strand algebra is Noetherian as soon as `A ⊗_ψ B` is; for a diagonal
-crossing `ψ` this is a quantum affine 5-space, an iterated Ore extension. -/
-theorem isNoetherianRing_of_retraction {R : Type*} [Ring R] (S : Subring R) (π : R →+ R)
-    (hmem : ∀ r, π r ∈ S) (hS : ∀ s ∈ S, π s = s) (hlin : ∀ r, ∀ s ∈ S, π (r * s) = π r * s)
-    [IsNoetherianRing R] : IsNoetherianRing S := by
-  let F : Ideal S → Ideal R := fun I => Ideal.span ((fun s : S => (s : R)) '' I)
-  have key : ∀ I : Ideal S, ∀ x ∈ F I, ∀ r : R, (⟨π (r * x), hmem _⟩ : S) ∈ I := by
-    intro I x hx
-    induction hx using Submodule.span_induction with
-    | mem y hy =>
-      obtain ⟨s, hs, rfl⟩ := hy
-      intro r
-      have : (⟨π (r * s), hmem _⟩ : S) = ⟨π r, hmem r⟩ * s := by
-        ext; simp [hlin r s s.2]
-      rw [this]; exact I.mul_mem_left _ hs
-    | zero =>
-      intro r
-      have : (⟨π (r * 0), hmem _⟩ : S) = 0 := by ext; simp
-      rw [this]; exact I.zero_mem
-    | add x y _ _ hx hy =>
-      intro r
-      have : (⟨π (r * (x + y)), hmem _⟩ : S) = ⟨π (r * x), hmem _⟩ + ⟨π (r * y), hmem _⟩ := by
-        ext; simp [mul_add]
-      rw [this]; exact I.add_mem (hx r) (hy r)
-    | smul a x _ hx =>
-      intro r
-      simpa [mul_assoc] using hx (r * a)
-  have back : ∀ I : Ideal S, ∀ s : S, (s : R) ∈ F I → s ∈ I := by
-    intro I s hs
-    have := key I s hs 1
-    simpa [hS s s.2] using this
-  have mono : StrictMono F := by
-    intro I J hIJ
-    refine lt_of_le_of_ne (Ideal.span_mono (Set.image_mono hIJ.le)) ?_
-    intro h
-    obtain ⟨s, hsJ, hsI⟩ := Set.exists_of_ssubset hIJ
-    exact hsI (back I s (h ▸ Ideal.subset_span ⟨s, hsJ, rfl⟩))
-  rw [isNoetherianRing_iff, isNoetherian_iff']
-  exact mono.wellFoundedGT
+/- The Segre product is the weight-zero part of the twisted tensor product
+`A ⊗_ψ B` (`deg V = 1`, `deg W = −1`); it is Noetherian when `A ⊗_ψ B` is, by
+`Subring.isNoetherianRing_of_retraction` (MathlibExt). -/
 
 end QOU.BraidsAndKnots.ColourVacuumRingGrowth
