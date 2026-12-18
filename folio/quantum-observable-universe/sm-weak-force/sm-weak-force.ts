@@ -14,7 +14,7 @@ export default chapter({
   label: "chap:sm-weak-force",
   sections: [
     section({
-      title: "Reading this chapter",
+      title: "Reading guide",
       label: "sec:sm-wk-reading-guide",
       blocks: ["sm-wk-intro"],
     }),
@@ -24,12 +24,12 @@ export default chapter({
       blocks: ["sm-wk-carriers"],
     }),
     section({
-      title: "Only the left",
+      title: "Handedness",
       label: "sec:sm-wk-handedness",
       blocks: ["sm-wk-handedness"],
     }),
     section({
-      title: "Where the mass comes from",
+      title: "Mass",
       label: "sec:sm-wk-higgs",
       blocks: ["sm-wk-higgs"],
     }),
