@@ -336,14 +336,8 @@ theorem InG_smul {j : ℕ} (a : R) {y : V R m ⊗[R] V R m} (hy : InG m j y) : I
   exact ⟨_, smul_gv m a c j⟩
 
 theorem InG_sum {j : ℕ} {ι : Type*} (S : Finset ι) (f : ι → V R m ⊗[R] V R m)
-    (h : ∀ i ∈ S, InG m j (f i)) : InG m j (∑ i ∈ S, f i) := by
-  classical
-  induction S using Finset.induction_on with
-  | empty => rw [Finset.sum_empty]; exact InG_zero m j
-  | insert a S ha ih =>
-    rw [Finset.sum_insert ha]
-    exact InG_add m (h a (Finset.mem_insert_self _ _))
-      (ih fun i hi => h i (Finset.mem_insert_of_mem hi))
+    (h : ∀ i ∈ S, InG m j (f i)) : InG m j (∑ i ∈ S, f i) :=
+  Finset.sum_induction f (InG m j) (fun _ _ => InG_add m) (InG_zero m j) h
 
 theorem InG_tmul (p r : ℕ) : InG m (p + r) (vbN m p ⊗ₜ vbN m r : V R m ⊗[R] V R m) := by
   refine ⟨fun x => if x = p then 1 else 0, ?_⟩
