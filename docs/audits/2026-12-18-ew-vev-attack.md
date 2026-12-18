@@ -146,6 +146,17 @@ Predictions were frozen before any comparison. Observable: N_λ = 1/λ, with m_H
 - Data column, which did not decide: every frozen rule misses m_H/v by about 12% (−136σ to −141σ; −5.4σ to −5.7σ with a ±5% scheme band). The Plancherel reference sits at −2.7σ.
 - Reading: transcribing the vev rules to the Higgs quartic is refuted. The rules on the vev are untouched, but nothing yet shows that they extend beyond the EM and EW sectors.
 
+
+### Round 3: the remaining premises (`/mnt/project-files/ew-vev-attack-2026-12-18/P1`–`P4`)
+
+| premise before | result | premise now |
+|---|---|---|
+| `DoubletSectorEulerCounterterm` | Euler counterterm = classical Migdal bulk d^χ × 1/[2]², the Markov/Ocneanu singlet weight, which the corpus already has. The classical half is forced (Witten's Z(S²) = 1 at q = 1 gives 1/d²). Pivotal, pure Markov, Z(S²) = 1 at q, the N18 mean and Buffenoir–Roche t_α are refuted. | `MarkovSingletCounterterm` |
+| `CarrierStateNotSewn` | Its form is derived: a Wilson loop is a labelled empty cylinder, χ = 0 (Oeckl eq. (36)). Genuine spin labels give 0 for c = 4, 6, 8, 9, 10. Only the principal-holonomy character [c] works. | `CarrierLabelPrincipalHolonomy` |
+| `P_rate` | Equal weight per harmonic form is PROVED: H⁰(Ω_Bring) = std⊗sgn is irreducible and real. The 1/π needs the Cauchy-kernel pairing, because other natural kernels differ by 2. Gauss–Bonnet is refuted. The heat-kernel route agrees only at g = 4. [2] and the EW sign both come from the ε-closure (−[2]) of the doublet. | `ArakelovCauchyPairing` + `EwLoopContentIsDoublet` |
+| `OneAbelianUnitTwist` | Hypercharge/electric ribbon twists are REFUTED: no single invariant form gives q¹ in both sectors. Magnitude 1 is structural (one ordered Haar weight). Its sign is the χ bit (time/mirror), not C (qou-h0zz). χ is owner-open, so it must not be fixed by fit. | `TreeOrderedSingletWeight` (χ = +1) |
+| `AbelianZeroModeCoupling` | e² = 1/(2g) is not derived and depends on the readout (−∂_t vs −∂_A). The zero mode and H do not unify. Reducible-connection term refuted as the 1/π source. g = 4 makes μ₁ = 1/(8π) and 1/(πb₁) coincide. | `JacobianModeEquipartition` |
+
 ## Lean and doc hygiene in this PR
 
 - `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
