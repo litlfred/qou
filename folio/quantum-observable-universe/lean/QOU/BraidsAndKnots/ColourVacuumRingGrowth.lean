@@ -298,6 +298,143 @@ theorem eq_three_of_koszul {n : ℕ} {a : ℕ → ℕ} (h : KoszulGorenstein3 K 
 
 end Koszul
 
+/-! ### Rank `≥ 4` is excluded without Koszulity
+
+In any quadratic algebra `A = T(E)/(R)` with `dim E = n` and `dim R = r`,
+degree `k + 2` is `E ⊗ A_{k+1}` modulo the image of `R ⊗ A_k` (relations at
+the left end). So `a (k+2) ≥ n a (k+1) − r a k`, the Golod–Shafarevich count.
+For the colour ring `r = n`; at `n ≥ 4` this alone gives `a k ≥ 2 ^ k`, so
+Noetherian (via Stephenson–Zhang) excludes every rank `≥ 4` with no Koszul
+premise. -/
+
+section GolodShafarevich
+
+variable (K : Type*) [Field K]
+
+/-- Degree-`(k+2)` presentation: a surjection `K^{n a(k+1)} → K^{a(k+2)}` whose
+kernel lies in the image of `K^{r a k}`. -/
+def PresentedDegree (u v w : ℕ) : Prop :=
+  ∃ (g : (Fin u → K) →ₗ[K] (Fin v → K)) (h : (Fin w → K) →ₗ[K] (Fin u → K)),
+    LinearMap.range g = ⊤ ∧ LinearMap.ker g ≤ LinearMap.range h
+
+variable {K}
+
+theorem le_of_presentedDegree {u v w : ℕ} (h : PresentedDegree K u v w) :
+    (u : ℤ) - w ≤ v := by
+  obtain ⟨g, h, hs, hk⟩ := h
+  have e1 := LinearMap.finrank_range_add_finrank_ker g
+  have e2 := LinearMap.finrank_range_add_finrank_ker h
+  have e3 := Submodule.finrank_mono hk
+  rw [hs, finrank_top] at e1
+  simp only [Module.finrank_fin_fun] at e1 e2
+  omega
+
+/-- **Quadratic presentation with `n` generators and `n` relations.** -/
+def QuadraticPresentation (K : Type*) [Field K] (n : ℕ) (a : ℕ → ℕ) : Prop :=
+  a 0 = 1 ∧ a 1 = n ∧ ∀ k, PresentedDegree K (n * a (k + 1)) (a (k + 2)) (n * a k)
+
+/-- **Golod–Shafarevich count:** with `n ≥ 4` generators and `n` quadratic
+relations, `2 ^ k ≤ a k`. No Koszul or Gorenstein premise. -/
+theorem two_pow_le_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation K n a)
+    (hn : 4 ≤ n) (k : ℕ) : 2 ^ k ≤ a k := by
+  obtain ⟨h0, h1, hp⟩ := h
+  have key : ∀ k, 2 ^ k ≤ a k ∧ 2 * a k ≤ a (k + 1) := by
+    intro k
+    induction k with
+    | zero => rw [h0, h1]; omega
+    | succ j ih =>
+      obtain ⟨hpow, hdbl⟩ := ih
+      refine ⟨by rw [pow_succ]; omega, ?_⟩
+      have hb := le_of_presentedDegree (hp j)
+      push_cast at hb
+      have hn' : (4 : ℤ) ≤ n := by exact_mod_cast hn
+      have hd : (2 : ℤ) * a j ≤ a (j + 1) := by exact_mod_cast hdbl
+      have ha : (0 : ℤ) ≤ a j := by positivity
+      have : (2 : ℤ) * a (j + 1) ≤ a (j + 2) := by nlinarith
+      exact_mod_cast this
+  exact (key k).1
+
+/-- Hence, under subexponential growth, the rank is at most three. -/
+theorem le_three_of_presentation {n : ℕ} {a : ℕ → ℕ} (h : QuadraticPresentation K n a)
+    (hsub : NotTwoPowGrowth (fun k => (a k : ℤ))) : n ≤ 3 := by
+  obtain ⟨k, hk⟩ := hsub
+  by_contra hn
+  have := two_pow_le_of_presentation h (by omega) k
+  have : ((2 : ℕ) ^ k : ℤ) ≤ a k := by exact_mod_cast this
+  push_cast at this
+  linarith
+
+end GolodShafarevich
+
+/-! ### The antisymmetric form `ε` on `R³` is 3-regular
+
+Dubois-Violette, Definitions 2–3 and §6.3: `ε` is preregular (one-site
+nondegenerate, cyclic) and satisfies the two-site condition (iii). Over any
+commutative ring, with no division. -/
+
+section Epsilon
+
+/-- The Levi-Civita symbol on `Fin 3`. -/
+def eps3 (i j k : Fin 3) : ℤ :=
+  match i.val, j.val, k.val with
+  | 0, 1, 2 => 1 | 1, 2, 0 => 1 | 2, 0, 1 => 1
+  | 0, 2, 1 => -1 | 2, 1, 0 => -1 | 1, 0, 2 => -1
+  | _, _, _ => 0
+
+/-- Cyclic (twisted cyclic with `Q = 1`). -/
+theorem eps3_cyclic (i j k : Fin 3) : eps3 i j k = eps3 k i j := by
+  fin_cases i <;> fin_cases j <;> fin_cases k <;> rfl
+
+variable {R : Type*} [CommRing R]
+
+/-- One-site nondegenerate. -/
+theorem eps3_nondegenerate (X : Fin 3 → R)
+    (h : ∀ j k, ∑ i, X i * (eps3 i j k : R) = 0) : X = 0 := by
+  have h0 := h 1 2
+  have h1 := h 2 0
+  have h2 := h 0 1
+  simp [Fin.sum_univ_three, eps3] at h0 h1 h2
+  funext i; fin_cases i <;> simp [h0, h1, h2]
+
+/-- **Condition (iii):** if `ε(L₀X, Y, Z) = ε(X, L₁Y, Z)` for all `X, Y, Z`, then
+`L₀ = L₁` is a scalar. -/
+theorem eps3_threeRegular (L₀ L₁ : Matrix (Fin 3) (Fin 3) R)
+    (h : ∀ i j k, ∑ a, L₀ a i * (eps3 a j k : R) = ∑ b, L₁ b j * (eps3 i b k : R)) :
+    L₀ = L₁ ∧ ∀ a b, L₀ a b = if a = b then L₀ 0 0 else 0 := by
+  have q000 := h 0 0 0
+  have q001 := h 0 0 1
+  have q002 := h 0 0 2
+  have q010 := h 0 1 0
+  have q011 := h 0 1 1
+  have q012 := h 0 1 2
+  have q020 := h 0 2 0
+  have q021 := h 0 2 1
+  have q022 := h 0 2 2
+  have q100 := h 1 0 0
+  have q101 := h 1 0 1
+  have q102 := h 1 0 2
+  have q110 := h 1 1 0
+  have q111 := h 1 1 1
+  have q112 := h 1 1 2
+  have q120 := h 1 2 0
+  have q121 := h 1 2 1
+  have q122 := h 1 2 2
+  have q200 := h 2 0 0
+  have q201 := h 2 0 1
+  have q202 := h 2 0 2
+  have q210 := h 2 1 0
+  have q211 := h 2 1 1
+  have q212 := h 2 1 2
+  have q220 := h 2 2 0
+  have q221 := h 2 2 1
+  have q222 := h 2 2 2
+  simp [Fin.sum_univ_three, eps3] at q000 q001 q002 q010 q011 q012 q020 q021 q022 q100 q101 q102 q110 q111 q112 q120 q121 q122 q200 q201 q202 q210 q211 q212 q220 q221 q222
+  refine ⟨?_, ?_⟩
+  · ext a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+  · intro a b; fin_cases a <;> fin_cases b <;> simp <;> grind
+
+end Epsilon
+
 /-! ### Non-vacuity: the recurrence exists at every `n` -/
 
 /-- The cubic rank sequence, the coefficients of `1/(1 − n t + n t² − t³)`. -/
