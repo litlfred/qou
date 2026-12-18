@@ -183,12 +183,13 @@ def _alpha_em_inv_cs_seifert_at(q: mpf) -> mpf:
 def _n_v_ew_at(q: mpf) -> mpf:
     """Conditional Bring-Schwinger electroweak crossing fixed point N_v = v / m_p
     (QOU.StandardModel.ElectroweakBringSchwingerBridge):
-    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - hbar_q^2 * alpha_v)."""
-    hbar_q: mpf = mpf(1) - mpf(1) / q
+    1/alpha_v = T_EW(q) - alpha_v * H(q) * (1 - h^2 * alpha_v), h = q - 1/q, the corpus
+    skein contraction (owner ruling 2026-12-18; the former c = hbar_q^2 is excluded)."""
+    h_skein: mpf = q - mpf(1) / q
     q2: mpf = _q_int(2, q)
     t_ew: mpf = q * _q_int(4, q) * _q_int(6, q) * _q_int(8, q) * (q2 / mpf(2)) + mpf(1) / mp.pi
     h_hab: mpf = q2 / (mpf(8) * mp.pi)
-    c3: mpf = (hbar_q ** 2) * h_hab
+    c3: mpf = (h_skein ** 2) * h_hab
     a_val: mpf = mpf(1) / t_ew
     for _ in range(30):
         f_val: mpf = c3 * (a_val ** 3) - h_hab * (a_val ** 2) + t_ew * a_val - mpf(1)
