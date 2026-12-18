@@ -16,10 +16,17 @@ export default definition({
     "def:quantum-universe", "def:quantum-universe-model",
     "def:rigid-monoidal-category",
     "def:snake-identity",
+    "def:fundamental-object",
     "unital-groebner-bases:def:admissible-system",
   ],
-  cites: ["reshetikhin-turaev1990"],
+  cites: ["reshetikhin-turaev1990", "zhang1998", "walton-wang2016", "bichon2003"],
   examples: ["ex:qou-su2", "ex:c-quantum-observable-universe", "ex:c-quantum-universe", "rem:yekutieli-stokes"],  authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-18",
+      body:
+        "Condition 3(b) added on the owner's instruction (thread 'Find what is tractable in the N table', 2026-12-18 18:47Z, verbatim: \"Add that as the axiom. that is PERFECT!! the vacuum ring R⟨τ(V)⟩/(τ(coev)) is Noetherian.\"; 18:48Z: \"thats an observaibility axiom\"). It retires named choice N46 as derived. Lean: QOU.BraidsAndKnots.VacuumRingCupHilbert (finite GK dimension iff n = 2, given the Koszul Hilbert identity as a named hypothesis); Noetherian iff n = 2 is cited (Zhang 1998; Walton–Wang 2016), not formalised. The Lean structure QuantumObservableUniverse does not yet carry the field.",
+    },
     {
       kind: "note",
       date: "2026-11-20",
