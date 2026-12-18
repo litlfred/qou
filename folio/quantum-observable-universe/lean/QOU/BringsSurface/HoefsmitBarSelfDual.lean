@@ -4,6 +4,8 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.LinearCombination
+import Mathlib.Data.Fintype.Basic
+
 
 /-!
 # Bar self-duality of the Hoefsmit seminormal generators of `H₄(q)`
@@ -92,7 +94,7 @@ theorem bar_equivariant {ι X : Type*} (β : X → X) (ρ : FreeGroup ι →* Eq
     (hgen : ∀ i x, β (ρ (FreeGroup.of i) x) = (ρ (FreeGroup.of i))⁻¹ (β x))
     (w : FreeGroup ι) (x : X) : β (ρ w x) = ρ (braidBar w) (β x) := by
   induction w using FreeGroup.induction_on generalizing x with
-  | C1 => simp
+  | one => simp
   | of i => simpa [braidBar] using hgen i x
   | inv_of i =>
       have e := hgen i ((ρ (FreeGroup.of i))⁻¹ x)

@@ -34,6 +34,7 @@
 import QOU.BraidsAndKnots.DeltaLambdaSignRule
 import BraidKnotOctonion.HookProductHLF
 
+
 namespace QOU.BraidKnot
 
 open List DeltaLambdaSignRule
@@ -121,7 +122,7 @@ theorem hookProduct_eq_prodHooks {n : ℕ} (Λ : Partition n) :
 
 /-- The `YoungDiagram` of a custom `Partition n` (its parts are its row lengths). -/
 def toYoungDiagram {n : ℕ} (Λ : Partition n) : YoungDiagram :=
-  YoungDiagram.ofRowLens Λ.parts Λ.sorted
+  YoungDiagram.ofRowLens Λ.parts (List.sortedGE_iff_pairwise.2 Λ.sorted)
 
 @[simp] theorem rowLens_toYoungDiagram {n : ℕ} (Λ : Partition n) :
     (toYoungDiagram Λ).rowLens = Λ.parts :=
