@@ -34,6 +34,24 @@ idempotent half of N68. End(V₀) = R on the nose also needs semisimplicity (no 
 existence witness, which violates N68 (`docs/audits/2026-12-15-n68-independent-of-axioms.md`), is
 not Hecke: its braiding on `V ⊗ V` has the eigenvalues `q`, `q⁻¹` and `−q⁻¹`.
 
+## Result 1b (Lean, 2026-12-18): H also leaves no nilpotents
+
+Owner, 2026-12-18, verbatim: *"Try"*, then *"Pull back to braided monoidal"*. Same file:
+`tensor_self_eq_zero_of_sq_zero` shows, in any braided `R`-linear monoidal preadditive category,
+that a Hecke self-braiding with unit parameter gives `n ⊗ n = 0` whenever `n ≫ n = 0` (with
+`P = n ⊗ 𝟙`, `Q = 𝟙 ⊗ n`: `Pβ²P = β²P² = 0` and, by the Hecke relation, `= s·β(n ⊗ n)`).
+`idempotent_trivial_and_sq_zero_trivial`: if the category has no tensor zero divisors
+(`f ⊗ g = 0 → f = 0 ∨ g = 0`, true whenever a faithful monoidal fibre into vector spaces over a
+field exists), `End(X)` has no nontrivial idempotent and no nonzero nilpotent. A finite-dimensional
+algebra with neither is a division algebra (Wedderburn; cited), so over an algebraically closed
+field `End(X) = K·𝟙`. Cross-check (exact, q = 2): the 4×4 braid + Hecke + invertible system with
+`R̂(n ⊗ 1) = (1 ⊗ n)R̂` for `n = E₀₁` has Gröbner basis `[1]`, no solution.
+
+So **H, stated in the braided monoidal category, gives all of N68** (simple fundamental object), up to
+the cited division-algebra step and the base field. Over ℝ the division algebra could a priori be ℂ;
+excluding that needs one more input (for example a real eigenvector, or working over the
+algebraic closure).
+
 ## Result 2 (exact probe): H does not give I1 beyond two levels
 
 [`computations/probes/hecke_principle_i1/`](../../computations/probes/hecke_principle_i1/),
@@ -47,7 +65,7 @@ preregistered (commit 1fd623bd1) before the run. Summary in its `RESULTS.md`:
 
 ## Verdict
 
-H is a single principle that would derive the idempotent half of N68, and exclusion on the rank-two
+H is a single principle that would derive N68 (Result 1b), and exclusion on the rank-two
 object V. It does not merge N68 and N20: the slot's exclusion on many levels needs, beyond H, that
 every `v_m ⊗ v_m` is a braiding eigenvector, which is I1 itself. No register change is proposed.
 Whether to adopt H in place of N68's idempotent clause is an owner decision.
