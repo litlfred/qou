@@ -24,7 +24,6 @@ variable {K : Type*} [Field K] [NumberField K] {m : ℕ}
 
 section Integral
 
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **All seven clauses of `Γ_m`, at the auxiliary polynomial's own height.**  Not an implication:
 the height clause is discharged here, so what comes out is `RothGammaFull` itself, instantiated at
 `b = ⌈siegelHeight r α μ⌉` — the very bound Siegel's lemma hands step 1. -/
@@ -35,7 +34,7 @@ theorem exists_rothGammaFull_auxiliary [DecidableEq (K →+* ℂ)] {S : Set ℕ}
     (α : Fin m → 𝓞 K) {ε : ℚ} (hε : 0 < ε)
     (hm2 : 2 * ((Module.finrank ℚ K : ℕ) : ℚ) < 4 * ε ^ 2 * (m : ℚ))
     {B : ℝ} (hB1 : 1 ≤ B) (hα : ∀ h, house ((algebraMap (𝓞 K) K) (α h)) ≤ B)
-    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : c K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
+    {C₀ W : ℤ} (hC₀1 : 1 ≤ C₀) (hC₀ : houseReprConst K ≤ (C₀ : ℝ)) (hW1 : 1 ≤ W) (hW : 4 * B ≤ (W : ℝ))
     (T : ℕ) (hT : C₀ ^ (m * q) * W ^ (2 * m * m * q) ≤ (T : ℤ)) :
     ∃ (H : Fin m → ℕ) (N : ℕ), (∀ h, H h ∈ S) ∧ N ≠ 0 ∧ (∀ h, 2 ≤ H h) ∧ (∀ h, T ≤ H h) ∧
       (∀ h : Fin m, rothDegrees H N h ≠ 0) ∧ (∀ h : Fin m, (H h) ^ k ≤ N) ∧

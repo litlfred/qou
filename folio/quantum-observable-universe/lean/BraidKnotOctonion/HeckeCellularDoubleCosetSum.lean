@@ -69,7 +69,7 @@ theorem sum_Tw_eq_sum_xComp_mul_Tw (c : Composition (n + 1))
     rw [Finset.mem_product] at hp
     exact hsub p.1 hp.1 p.2 ((hmemY _).1 hp.2)
   · intro p hp p' hp' heq
-    simp only at heq
+    try simp only at heq
     rw [Finset.mem_product] at hp hp'
     have hv := (hmemY _).1 hp.2
     have hv' := (hmemY _).1 hp'.2
@@ -108,7 +108,7 @@ theorem sum_Tw_eq_sum_Tw_mul_xComp (c : Composition (n + 1))
     rw [Finset.mem_product] at hp
     exact hsub p.1 hp.1 p.2 ((hmemY _).1 hp.2)
   · intro p hp p' hp' heq
-    simp only at heq
+    try simp only at heq
     rw [Finset.mem_product] at hp hp'
     have hv := (hmemY _).1 hp.2
     have hv' := (hmemY _).1 hp'.2

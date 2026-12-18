@@ -18,7 +18,6 @@ variable {K : Type*} [Field K] [NumberField K] {m : ℕ}
 
 section Exponent
 
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **`Γ_m`'s height clause, reduced to a checkable inequality.**  The clause is about
 `⌈siegelHeight⌉`, which is opaque; this replaces it by the explicit bound of `siegelHeight_le_pow`,
 so what a parameter choice has to verify is an inequality between named quantities.
@@ -34,13 +33,13 @@ theorem hbound_of_ceil_le [DecidableEq (K →+* ℂ)]
             × Module.Free.ChooseBasisIndex ℤ (𝓞 K))
           ≤ Fintype.card {n // n ∈ idxBoxF r})
     (D : ℤ) (e : ℕ)
-    (hY : (⌈(2 : ℝ) ^ (∑ h, r h) * max 1 (c K * (2 * B) ^ (∑ h, r h))⌉ : ℤ) ^ e ≤ D) :
+    (hY : (⌈(2 : ℝ) ^ (∑ h, r h) * max 1 (houseReprConst K * (2 * B) ^ (∑ h, r h))⌉ : ℤ) ^ e ≤ D) :
     (⌈siegelHeight r α μ⌉ : ℤ) ^ e ≤ D := by
   have h0 : (0 : ℝ) ≤ siegelHeight r α μ := by
     rw [siegelHeight]
     exact Real.rpow_nonneg (by positivity) _
   have hceil : (⌈siegelHeight r α μ⌉ : ℤ)
-      ≤ ⌈(2 : ℝ) ^ (∑ h, r h) * max 1 (c K * (2 * B) ^ (∑ h, r h))⌉ :=
+      ≤ ⌈(2 : ℝ) ^ (∑ h, r h) * max 1 (houseReprConst K * (2 * B) ^ (∑ h, r h))⌉ :=
     Int.ceil_le_ceil (siegelHeight_le_pow r α μ hB1 hα hE)
   refine le_trans (pow_le_pow_left₀ (Int.ceil_nonneg h0) hceil e) hY
 

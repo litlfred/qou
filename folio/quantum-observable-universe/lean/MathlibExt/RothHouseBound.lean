@@ -38,6 +38,7 @@ number-field dependency is opt-in.
 import MathlibExt.RothAuxiliaryPolynomial
 import MathlibExt.RothAuxiliaryConstruction
 import Mathlib.NumberTheory.NumberField.House
+import MathlibExt.HouseConstants
 
 namespace MvPolynomial
 
@@ -116,14 +117,13 @@ theorem card_prod_pos {m : ℕ} (r : Fin m → ℕ) {ε : ℚ} (hε2 : ε ≤ 1 
   rw [card_chooseBasisIndex_eq_finrank]
   exact Module.finrank_pos
 
-open private c from Mathlib.NumberTheory.NumberField.House in
 /-- **The coordinate comparison, discharged from Mathlib.** An integral-basis coordinate of `x`
 is at most a constant of `K` times the `house` of `x`. -/
 theorem abs_basis_repr_le [DecidableEq (K →+* ℂ)]
     (x : 𝓞 K) (l : Module.Free.ChooseBasisIndex ℤ (𝓞 K)) :
     |(((RingOfIntegers.basis K).repr x l : ℤ) : ℝ)|
-      ≤ c K * house ((algebraMap (𝓞 K) K) x) := by
-  have h := NumberField.house.basis_repr_norm_le_const_mul_house K x ((equivReindex K).symm l)
+      ≤ houseReprConst K * house ((algebraMap (𝓞 K) K) x) := by
+  have h := basis_repr_norm_le_houseReprConst_mul_house K x ((equivReindex K).symm l)
   have hrepr : ((integralBasis K).reindex (equivReindex K).symm).repr
       ((algebraMap (𝓞 K) K) x) ((equivReindex K).symm l)
       = (((RingOfIntegers.basis K).repr x l : ℤ) : ℚ) := by

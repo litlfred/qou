@@ -120,7 +120,7 @@ theorem pembed_mul (hij : i ≠ j) (M N : Matrix (ι × ι) (ι × ι) R) :
   ext a b
   rw [Matrix.mul_apply]
   rw [sum_collapse hij a (fun c => pembed i j M a c * pembed i j N c b)
-    (fun c hc => by dsimp only; rw [pembed_apply, if_neg hc, zero_mul])]
+    (fun c hc => by (try dsimp only); rw [pembed_apply, if_neg hc, zero_mul])]
   simp only [pembed_apply_update hij, pembed_update_apply hij]
   by_cases hab : ∀ k, k ≠ i → k ≠ j → a k = b k
   · simp only [if_pos hab]
@@ -184,7 +184,7 @@ private theorem pembed_mul_apply_of_disjoint (hij : i ≠ j) (hki : k ≠ i) (hk
   classical
   rw [Matrix.mul_apply,
     sum_collapse hij a (fun c => pembed i j M a c * pembed k l N c b)
-      (fun c hc => by dsimp only; rw [pembed_apply, if_neg hc, zero_mul])]
+      (fun c hc => by (try dsimp only); rw [pembed_apply, if_neg hc, zero_mul])]
   have hval : ∀ x : ι × ι,
       pembed i j M a (Function.update (Function.update a i x.1) j x.2)
           * pembed k l N (Function.update (Function.update a i x.1) j x.2) b
@@ -304,7 +304,7 @@ theorem tembed_mul (hij : i ≠ j) (hik : i ≠ k) (hjk : j ≠ k)
   ext a b
   rw [Matrix.mul_apply,
     sum_collapse3 hij hik hjk a (fun c => tembed i j k M a c * tembed i j k N c b)
-      (fun c hc => by dsimp only; rw [tembed_apply, if_neg hc, zero_mul])]
+      (fun c hc => by (try dsimp only); rw [tembed_apply, if_neg hc, zero_mul])]
   simp only [tembed_apply_update hij hik hjk, tembed_update_apply hij hik hjk]
   by_cases hab : ∀ m, m ≠ i → m ≠ j → m ≠ k → a m = b m
   · simp only [if_pos hab]
@@ -464,7 +464,7 @@ section Rsl2
 
 variable {𝕜 : Type*} [Field 𝕜] (s : 𝕜) (hs : s ≠ 0) (d : ℕ)
 
-private theorem IsUnit.of_mul_eq_one (a := ') {κ : Type*} [Fintype κ] [DecidableEq κ]
+private theorem isUnit_of_mul_eq_one' {κ : Type*} [Fintype κ] [DecidableEq κ]
     {A B : Matrix κ κ 𝕜} (h : A * B = 1) : IsUnit A :=
   ⟨⟨A, B, h, mul_eq_one_comm.mp h⟩, rfl⟩
 
@@ -494,7 +494,7 @@ theorem isUnit_rSum :
 /-- The `U_q(sl₂)` R-matrix on `V_{d+1} ⊗ V_{d+1}` is invertible. -/
 theorem isUnit_rMat : IsUnit (rMat s hs d d) := by
   refine IsUnit.mul ?_ (isUnit_rSum s hs d)
-  refine IsUnit.of_mul_eq_one (a := ') (B := diagonal fun x => (s ^ (wt d x.1 * wt d x.2))⁻¹) ?_
+  refine isUnit_of_mul_eq_one' (B := diagonal fun x => (s ^ (wt d x.1 * wt d x.2))⁻¹) ?_
   rw [cartanTheta, diagonal_mul_diagonal]
   conv_rhs => rw [← diagonal_one]
   congr 1
@@ -504,7 +504,7 @@ theorem isUnit_rMat : IsUnit (rMat s hs d d) := by
 /-- The braiding `Ř = P R` on `V_{d+1} ⊗ V_{d+1}` is invertible. -/
 theorem isUnit_rCheckMat : IsUnit (rCheckMat s hs d d) := by
   obtain ⟨u, hu⟩ := isUnit_rMat s hs d
-  refine IsUnit.of_mul_eq_one (a := ') 
+  refine isUnit_of_mul_eq_one' 
     (B := ((u⁻¹ : (Matrix _ _ 𝕜)ˣ) : Matrix _ _ 𝕜).submatrix id Prod.swap) ?_
   rw [rCheckMat, ← hu, ← submatrix_mul _ _ _ _ _ Function.bijective_id, Units.mul_inv]
   exact submatrix_one_equiv (Equiv.prodComm _ _)

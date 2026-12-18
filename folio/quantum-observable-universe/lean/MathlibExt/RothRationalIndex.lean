@@ -8,7 +8,7 @@ contradict each other: it shows the index at the rational point is **large**, be
 approximations are good.
 
 The mechanism is arithmetic, not analytic, and that is the part this file proves.  A translated
-coefficient `coeff i (translate β P)` at a rational point `β_h = p_h/q_h` is a rational number
+coefficient `(translate β P).coeff i` at a rational point `β_h = p_h/q_h` is a rational number
 whose denominator divides `∏_h q_h^{r_h}` — `exists_int_mul_coeff_translate`.  A rational with
 that denominator is either `0` or at least `1/∏ q_h^{r_h}` in absolute value —
 `eq_zero_of_abs_lt_of_den`.  So *any* bound placing it strictly below `1/∏ q_h^{r_h}` forces it to
@@ -148,14 +148,14 @@ theorem exists_int_mul_translateMatrix {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
             * translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1) := by
         rw [hmono, translate, map_mul, aeval_X, ← translate]
       have hcoeff : translateMatrix (fun h => (pn h : ℚ) / (qd h : ℚ)) i n
-          = coeff i (X j * translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1))
+          = (X j * translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1)).coeff i
             + ((pn j : ℚ) / (qd j : ℚ))
-              * coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1)) := by
-        rw [translateMatrix, htr, add_mul, coeff_add, coeff_C_mul]
+              * (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1)).coeff i := by
+        rw [translateMatrix, htr, add_mul, MvPolynomial.coeff_add, coeff_C_mul]
       obtain ⟨zB, hzB⟩ := ih n' hsum' i
       rw [translateMatrix] at hzB
       obtain ⟨zA, hzA⟩ : ∃ zA : ℤ, (∏ h, (qd h : ℚ) ^ (n' h)) *
-          coeff i (X j * translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1))
+          (X j * translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1)).coeff i
             = zA := by
         rw [coeff_X_mul']
         split_ifs
@@ -169,7 +169,7 @@ theorem exists_int_mul_translateMatrix {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
       push_cast
       linear_combination (qd j : ℚ) * hzA + (pn j : ℚ) * hzB
         + ((∏ h, (qd h : ℚ) ^ (n' h))
-            * coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1))) * hqα
+            * (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (monomial n' 1)).coeff i) * hqα
 
 /-- **The scaling of `exists_int_mul_translateMatrix` is attained.**  At `β = 1/2` the translated
 constant term of `x²` is `1/4`, so the `∏ q_h^{n_h}` really is needed and cannot be lowered. -/
@@ -191,7 +191,7 @@ theorem exists_int_mul_coeff_translate {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
     (hq : ∀ h, qd h ≠ 0) (r : Fin m → ℕ) (P : MvPolynomial (Fin m) ℤ)
     (hdeg : ∀ h, degreeOf h P ≤ r h) (i : Fin m →₀ ℕ) :
     ∃ z : ℤ, (∏ h, (qd h : ℚ) ^ (r h)) *
-      coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P))
+      (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P)).coeff i
         = (z : ℚ) := by
   classical
   rw [coeff_translate_eq_sum, Finset.mul_sum]
@@ -201,7 +201,7 @@ theorem exists_int_mul_coeff_translate {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
   have hnr : ∀ h, n h ≤ r h := fun h => le_trans (monomial_le_degreeOf h hnP) (hdeg h)
   obtain ⟨zn, hzn⟩ :=
     exists_int_mul_translateMatrix pn qd hq (n.sum fun _ e => e) n rfl i
-  have hcn : coeff n (map (Int.castRingHom ℚ) P) = ((coeff n P : ℤ) : ℚ) := by
+  have hcn : (map (Int.castRingHom ℚ) P).coeff n = ((P.coeff n : ℤ) : ℚ) := by
     rw [coeff_map]; rfl
   have hD : (∏ h, (qd h : ℚ) ^ (r h))
       = (∏ h, (qd h : ℚ) ^ (r h - n h)) * (∏ h, (qd h : ℚ) ^ (n h)) := by
@@ -211,20 +211,20 @@ theorem exists_int_mul_coeff_translate {m : ℕ} (pn : Fin m → ℤ) (qd : Fin 
     congr 1
     have := hnr h
     omega
-  refine ⟨coeff n P * (∏ h, (qd h : ℤ) ^ (r h - n h)) * zn, ?_⟩
+  refine ⟨P.coeff n * (∏ h, (qd h : ℤ) ^ (r h - n h)) * zn, ?_⟩
   rw [hcn, hD]
   push_cast
   linear_combination
-    ((((coeff n P : ℤ) : ℚ)) * (∏ h, (qd h : ℚ) ^ (r h - n h))) * hzn
+    ((((P.coeff n : ℤ) : ℚ)) * (∏ h, (qd h : ℚ) ^ (r h - n h))) * hzn
 
 /-- **Small forces vanishing.**  A translated coefficient at the rational point that is strictly
 below `1/∏ q_h^{r_h}` in absolute value is exactly `0`. -/
 theorem coeff_translate_eq_zero_of_abs_lt {m : ℕ} (pn : Fin m → ℤ) (qd : Fin m → ℕ)
     (hq : ∀ h, qd h ≠ 0) (r : Fin m → ℕ) (P : MvPolynomial (Fin m) ℤ)
     (hdeg : ∀ h, degreeOf h P ≤ r h) (i : Fin m →₀ ℕ)
-    (hlt : |coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P))|
+    (hlt : |(translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P)).coeff i|
       < 1 / (∏ h, (qd h : ℚ) ^ (r h))) :
-    coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P)) = 0 := by
+    (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P)).coeff i = 0 := by
   have hDpos : (0 : ℤ) < ∏ h, (qd h : ℤ) ^ (r h) :=
     Finset.prod_pos (fun h _ => pow_pos (Int.natCast_pos.mpr (Nat.pos_of_ne_zero (hq h))) _)
   have hcast : (((∏ h, (qd h : ℤ) ^ (r h) : ℤ)) : ℚ) = ∏ h, (qd h : ℚ) ^ (r h) := by
@@ -243,7 +243,7 @@ theorem le_index_of_abs_lt {m : ℕ} (pn : Fin m → ℤ) (qd : Fin m → ℕ)
     (hq : ∀ h, qd h ≠ 0) (r : Fin m → ℕ) (P : MvPolynomial (Fin m) ℤ)
     (hdeg : ∀ h, degreeOf h P ≤ r h) (μ : ℚ)
     (hsmall : ∀ i : Fin m →₀ ℕ, idxWeight r i < μ →
-      |coeff i (translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P))|
+      |(translate (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P)).coeff i|
         < 1 / (∏ h, (qd h : ℚ) ^ (r h))) :
     ((μ : ℚ) : WithTop ℚ)
       ≤ index r (fun h => (pn h : ℚ) / (qd h : ℚ)) (map (Int.castRingHom ℚ) P) := by

@@ -171,8 +171,8 @@ theorem exists_reach_of_comp {e e' : E} (h : s.comp e e') :
       · have h2 := hg.trans (Reach.of_mem (s.H.inv_mem (s.lift_mem j)) (sheet g d))
         have h3 : ((s.lift j)⁻¹ (sheet g d)).2 = (s.base j)⁻¹ d := by
           apply (s.base j).injective
-          have := congrArg Prod.snd ((s.lift j).apply_inv_self (sheet g d))
-          rw [Equiv.Perm.coe_inv, Equiv.apply_symm_apply]
+          have := congrArg Prod.snd ((s.lift j).apply_symm_apply (sheet g d))
+          rw [show (s.base j) ((s.base j)⁻¹ d) = d from (s.base j).apply_symm_apply d]
           exact this
         rwa [← h3]
     rintro p (rfl | rfl) d hd
@@ -207,6 +207,7 @@ theorem good_of_compRel {e e' : E} {L : List (Tag × Lift G E)} (hL : s.Good e L
   · intro j d hd
     rw [List.countP_map]
     convert hcov j d (rt hee' hd) using 2
+    funext q; rfl
   · rw [List.map_map]
     have : (s.val ∘ fun q : Tag × Lift G E => (q.1, h⁻¹ • q.2)) =
         (MulAut.conj h⁻¹) ∘ s.val := by

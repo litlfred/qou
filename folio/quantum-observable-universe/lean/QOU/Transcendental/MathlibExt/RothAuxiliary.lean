@@ -25,8 +25,9 @@ found and stated rather than assumed.
 **Siegel's height bound is stated with a `private` constant.**  `c₁` in
 `Mathlib/NumberTheory/NumberField/House.lean` is `private def`, so the bound in
 `exists_ne_zero_int_vec_house_le`'s conclusion cannot be named by a downstream statement in the
-ordinary way.  `open private c₁ from …` reaches it, and `auxHeightBound` below is that
-expression given a name.  Without it the height clause would have had to be dropped or weakened
+ordinary way.  `MathlibExt.HouseConstants` gives it the public name `houseSiegelConst`
+(definitionally Mathlib's `c₁`; Lean v4.35 removed `open private`), and `auxHeightBound` below is
+that expression given a name.  Without it the height clause would have had to be dropped or weakened
 to a contentless `∃ C`.
 
 ⚠ Not Mathlib-only, and **not in the default closure**: imports
@@ -35,15 +36,15 @@ to a contentless `∃ C`.
 -/
 import MathlibExt.RothAuxiliaryConstruction
 import Mathlib.NumberTheory.NumberField.House
+import MathlibExt.HouseConstants
 
 namespace MvPolynomial
 open NumberField Finset
 
-open private c₁ from Mathlib.NumberTheory.NumberField.House in
 /-- Siegel's height bound, named so the statement below can mention it. -/
 noncomputable def auxHeightBound (K : Type*) [Field K] [NumberField K]
     [DecidableEq (K →+* ℂ)] (p q : ℕ) (A : ℝ) : ℝ :=
-  c₁ K * ((c₁ K * q * A) ^ ((p : ℝ) / (q - p)))
+  houseSiegelConst K * ((houseSiegelConst K * q * A) ^ ((p : ℝ) / (q - p)))
 
 variable {K : Type*} [Field K] [NumberField K] [DecidableEq (K →+* ℂ)]
 
@@ -56,7 +57,7 @@ theorem exists_auxiliary_polynomial {m : ℕ} (r : Fin m → ℕ) (hr : ∀ h, r
       ((((m : ℚ) / 2 - ε * (m : ℚ) : ℚ)) : WithTop ℚ)
         ≤ index r (fun h => ((algebraMap (𝓞 K) K) (α h)))
             (map (algebraMap (𝓞 K) K) P) ∧
-      ∀ n, house ((algebraMap (𝓞 K) K) (coeff n P))
+      ∀ n, house ((algebraMap (𝓞 K) K) (P.coeff n))
         ≤ auxHeightBound K
             (Fintype.card {i // i ∈ (idxBoxF r).filter
               (fun i => idxWeight r i ≤ (m : ℚ) / 2 - ε * (m : ℚ))})
