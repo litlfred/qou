@@ -91,6 +91,7 @@ import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, be
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
+import json
 import sys
 from pathlib import Path
 
@@ -104,7 +105,7 @@ import _path_bridge  # noqa: E402, F401
 
 import mpmath as mp  # noqa: E402
 
-from _precision import set_compute_dps  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
 from codata_constants import (  # noqa: E402
     _ame_binding_mev,
     M_E_MEV,
@@ -129,7 +130,11 @@ except ImportError:
     WitnessBuilder = None
     _HAVE_WB = False
 
-set_compute_dps()
+set_compute_dps(85)
+
+_VOL4_CANDS = json.loads(
+    (_HERE / "he4-vol4-prediction-test.witness.json").read_text(encoding="utf-8")
+)["candidates"]
 
 # ── Baked SnapPy 3.3.2 cusp geometry (2026-07-13; --live reproduces) ─────────
 # cusp areas via Manifold(name).cusp_areas(policy='unbiased'); maximal-cusp
@@ -142,9 +147,9 @@ CUSP = {
               "3He binding link / B3 nucleon (Borromean)", 3),
     "8_11":  (1, _NI.VOL_8_11_15DP, 10.013094699147005,  # single cusp
               "3H binding link (knot!)", 3),
-    "L8a21": (4, 10.149416064096537, 3.464101615137757,  # 2√3 per cusp
+    "L8a21": (4, float(_VOL4_CANDS["L8a21"]["volume"]), 3.464101615137757,  # 2√3 per cusp
               "linear 4-chain (vol4 probe family)", 4),
-    "L8a20": (3, 10.149416064096535, 4.898979485566350,  # 2√6 per cusp
+    "L8a20": (3, float(_VOL4_CANDS["L8a20"]["volume"]), 4.898979485566350,  # 2√6 per cusp
               "3-component 8-crossing chain (vol4 family)", 4),
     "L6a5":  (3, 5.333489566898119, 2.645751311064590,   # √7 per cusp
               "3-chain link (magic manifold)", 3),
@@ -216,13 +221,15 @@ def main() -> int:
 
     # selection table recompute (the parent's 4-scale table, reread as (a)):
     sel = {}
+    sel_mpf = {}
     for lbl, m in [("m_e (CAL-1, W-plane)", m_e),
                    ("m_mu (CAL-2 proxy, W-plane a=1)", M_MU_MEV),
                    ("m_pi (CAL-3, orthogonal class)", m_pi),
                    ("m_p (baryon c=0, W-plane a=1)", M_P_MEV)]:
         rs = [split_ame(Z1, Z2, A) / pred_continuum(A, Z1, Z2, a_der, m)
               for _, Z1, Z2, A in PAIRS]
-        sel[lbl] = float(sum(rs) / len(rs))
+        sel_mpf[lbl] = sum(rs) / len(rs)
+        sel[lbl] = float(sel_mpf[lbl])
         print(f"    {lbl:<34}: coefficient needed = {sel[lbl]:>9.3f}")
     only_pi_near_1 = sum(1 for v in sel.values() if abs(v - 1) < 0.25) == 1 \
         and abs(sel["m_pi (CAL-3, orthogonal class)"] - 1) < 0.25
@@ -441,32 +448,34 @@ def main() -> int:
                 "normalizations miss at >=1.6 sigma. Scope-(a); exploratory; "
                 "nothing wired." % (float(mean_r), float(rms), float(d_one),
                                     n_within, dens_spread))
-            wb.add_data("measured_coefficient_mean", float(mean_r))
-            wb.add_data("measured_coefficient_rms", float(rms))
+            wb.add_data("measured_coefficient_mean", fmt(mean_r))
+            wb.add_data("measured_coefficient_rms", fmt(rms))
             wb.add_data("ratio_A_trend_monotone", bool(monotone))
-            wb.add_data("lambda_pi_fm", float(lam_pi_fm))
-            wb.add_data("selection_table_required_coefficients", sel)
+            wb.add_data("lambda_pi_fm", fmt(lam_pi_fm))
+            wb.add_data("selection_table_required_coefficients",
+                        {lbl: fmt(v) for lbl, v in sel_mpf.items()})
             wb.add_data("q_coefficient_candidates_sigma",
-                        {lbl: float(abs(v - mean_r) / rms)
+                        {lbl: fmt(abs(v - mean_r) / rms)
                          for lbl, v in cands.items()})
             wb.add_data("scatter_needed_for_3sigma_discrimination",
-                        float(scatter_needed))
+                        fmt(scatter_needed))
             wb.add_data("two_body_lengths_fm",
-                        {"hbarc_over_B_D": float(len_BD),
-                         "hbarc_over_mu0": float(len_mu0)})
+                        {"hbarc_over_B_D": fmt(len_BD),
+                         "hbarc_over_mu0": fmt(len_mu0)})
             wb.add_data("cusp_geometry", {
-                nm: {"n_cusps": nc, "vol": vol, "cusp_vol": nc * area / 2,
-                     "density": dens[nm], "A_assignment": A,
-                     "cusp_vol_per_A": per_nuc[nm]}
+                nm: {"n_cusps": nc, "vol": f"{vol:.15g}",
+                     "cusp_vol": f"{nc * area / 2:.15g}",
+                     "density": f"{dens[nm]:.15g}", "A_assignment": A,
+                     "cusp_vol_per_A": f"{per_nuc[nm]:.15g}"}
                 for nm, (nc, vol, area, _r, A) in CUSP.items()})
-            wb.add_data("cusp_density_spread", float(dens_spread))
+            wb.add_data("cusp_density_spread", f"{dens_spread:.15g}")
             wb.add_data("facevalue_radius_coefficients",
-                        {"per_cusp_V2": float(c_percusp),
-                         "whole_B3_V6": float(c_b3total),
-                         "required_V_for_coeff_1": float(V_required)})
+                        {"per_cusp_V2": fmt(c_percusp),
+                         "whole_B3_V6": fmt(c_b3total),
+                         "required_V_for_coeff_1": fmt(V_required)})
             for name, comp, exp, src in asserts:
                 wb.add_assertion(name=name, computed=str(comp),
-                                 expected=str(exp), tolerance=0, source=src)
+                                 expected=str(exp), tolerance="0", source=src)
             out = wb.save()
             print(f"\nWitness: {out}")
         except Exception as e:  # pragma: no cover

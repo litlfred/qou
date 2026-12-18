@@ -22,7 +22,7 @@ Promoting that observation to a theorem closes the open
 subconjecture
 [uniform per-level binding bound](#conj:jet-tower-uniform-delta-max).
 
-## Engineering consequence
+**Engineering consequence**
 
 Combined with the empirical level-1 residual $\varepsilon^{(1)} =
 |\Delta^{(1)}|$ reported by the engine, the proposition gives a
@@ -32,7 +32,7 @@ extra jet level gives $O(\hbar_q^2)$ further reduction.  The jet
 loop is therefore **not the bottleneck for sub-ppm precision** —
 the level-1 $\hat{V}$ model is.
 
-## Relation to confinement SDP
+**Relation to confinement SDP**
 
 The level-1 $\hat V^{(1)}$ baseline entering this proposition is
 produced by the SDP-feasible confinement operator of

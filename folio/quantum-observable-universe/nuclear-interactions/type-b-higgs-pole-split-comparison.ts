@@ -32,7 +32,7 @@ export default remark({
       kind: "status",
       date: "2026-12-08",
       body:
-        "85-dps proton-anchored comparison witness (`computations/probes/type-b-higgs-pole-split-probe.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64) packaging the conditional hypothesis `TypeBHiggsPoleSplitClass` (`QOU/Nuclear/TypeBHiggsPoleSplit.lean` and `conj:type-b-higgs-pole-split`) across Gap 4 (`Delta m_np^strong = +2.72065 MeV` vs BMW lattice `+2.52 +- 0.17 +- 0.24 MeV`) and Gap 6 (`Delta E_pole = +0.229873 keV` on `Lambda_q = 8 G m_e`, moving `m_mu` from `+211.206 ppb` to `-1.025 ppb`, `-0.047 sigma`, with explicit factor-1000 keV-vs-MeV unit audit), addressing beans `qou-v3oz`, `qou-694w`, and `qou-sd9s`.",
+        "85-dps proton-anchored comparison witness (`computations/probes/type-b-higgs-pole-split-probe.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64) packaging the conditional hypothesis `TypeBHiggsPoleSplitClass` (`QOU/Nuclear/TypeBHiggsPoleSplit.lean` and `ident:type-b-higgs-pole-split`) across Gap 4 (`Delta m_np^strong = +2.72065 MeV` vs BMW lattice `+2.52 +- 0.17 +- 0.24 MeV`) and Gap 6 (`Delta E_pole = +0.229873 keV` on `Lambda_q = 8 G m_e`, moving `m_mu` from `+211.206 ppb` to `-1.025 ppb`, `-0.047 sigma`, with explicit factor-1000 keV-vs-MeV unit audit), addressing beans `qou-v3oz`, `qou-694w`, and `qou-sd9s`.",
     },
   ],
 });

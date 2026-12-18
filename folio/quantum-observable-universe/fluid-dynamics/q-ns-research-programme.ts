@@ -5,6 +5,10 @@ export default remark({
   label: "rem:q-ns-research-programme",
   title: "Open problems in the $q$-deformed Navier--Stokes programme",
   uses: [
+    "def:qns-unit-layers",
+    "conj:ns-obstruction-tower",
+    "conj:ns-obstruction-computation",
+    "prop:q-bkm-criterion",
     "rem:berry-vortex-moduli",
     "rem:vortex-reconnection",
     "rem:acoustic-horizon-conditions",

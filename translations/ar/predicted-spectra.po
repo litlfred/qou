@@ -43,8 +43,13 @@ msgstr "النواة المستقرة والعقد الطوقية"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "EM completeness and gauge coupling"
-msgstr "الاكتمال الكهرومغناطيسي والاقتران المعياري"
+msgid "Gauge-coupling uniqueness and Chern--Simons Gram projection"
+msgstr "وحدانية اقتران المعايرة وإسقاط غرام لتشيرن–سايمونز"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Bring infrared zero-mode and the self-consistent $\\alpha_{\\mathrm{EM}}$ fixed point"
+msgstr "النمط الصفري تحت الأحمر لبرينغ والنقطة الثابتة المتسقة ذاتياً لـ $\\alpha_{\\mathrm{EM}}$"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
@@ -73,23 +78,53 @@ msgstr "استقرار الأعداد الصحيحة والوادي الديوف
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Nuclear stability and decay"
-msgstr "الاستقرار النووي والاضمحلال"
+msgid "Beta-decay skein surgery and the lepton continuant tower"
+msgstr "جراحة الخصل لاضمحلال بيتا وبرج المحدِّدات المستمرة للبتونات"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Hadron half-life and Gröbner–Shirshov normal form"
-msgstr "عمر النصف للهادرونات والصيغة الناظمية لغروبنر–شيرشوف"
+msgid "Tau-leptonic universality, chiral parity non-conservation, and spin parity"
+msgstr "كونية التاو اللبتونية، وعدم انحفاظ الزوجية الكيرالية، وزوجية اللف المغزلي"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Atomic shells: construction foundations"
-msgstr "القشرات الذرية: أسس البناء"
+msgid "Hadron half-life, KMS passivity, and linking-density self-deformation"
+msgstr "نصف عمر الهادرون، وسلبية KMS، والتشوّه الذاتي لكثافة التشابك"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
-msgid "Skein finiteness and shell construction"
-msgstr "تناهي السكين وبناء القشرات"
+msgid "Skein--Coulomb enhancement and Gröbner--Shirshov normal-form reduction"
+msgstr "تعزيز الخصل–كولوم والاختزال إلى الصيغة الطبيعية لغروبنر–شيرشوف"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume"
+msgstr "القيم الذاتية للأغلفة الذرية، وتدريج ريدبرغ، وحجم ثنائي اللوغاريتم الكمومي"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Reidemeister move accounting and sequential nuclear normal forms"
+msgstr "محاسبة حركات رايدمايستر والصيغ الطبيعية النووية المتتابعة"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Quotient ideals $I_8, I_9$ and palindromic valley histograms"
+msgstr "مثاليا خارج القسمة $I_8, I_9$ والمدرّجات التكرارية للوديان المتناظرة قرائياً"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Chebyshev crossing coefficients and inter-shell torus operators"
+msgstr "معاملات التقاطع لتشيبيشيف ومؤثرات الطور بين الأغلفة"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Skein polynomial zeros and nuclear-chart finiteness"
+msgstr "أصفار كثيرات حدود الخصل وتناهي مخطّط النويدات"
+
+#: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
+msgctxt "title"
+msgid "Spectral $\\mathcal{Q}_q$-value decomposition and shell construction rules"
+msgstr "التفكيك الطيفي لقيمة-$\\mathcal{Q}_q$ وقواعد بناء الأغلفة"
 
 #: folio/quantum-observable-universe/predicted-spectra/predicted-spectra.ts
 msgctxt "title"
@@ -115,3 +150,23 @@ msgstr "الكتلة الطوبولوجية: الثنوية الجبرية-ال�
 msgctxt "title"
 msgid "Spectrahedral Phase Collapse, Tilting Rigidity, and Conformal Invariance"
 msgstr "انهيار الطور الطيفي المجسَّم، وصلابة الإمالة، واللا تغيّر التطابقي"
+
+#~ msgctxt "title"
+#~ msgid "EM completeness and gauge coupling"
+#~ msgstr "الاكتمال الكهرومغناطيسي والاقتران المعياري"
+
+#~ msgctxt "title"
+#~ msgid "Nuclear stability and decay"
+#~ msgstr "الاستقرار النووي والاضمحلال"
+
+#~ msgctxt "title"
+#~ msgid "Hadron half-life and Gröbner–Shirshov normal form"
+#~ msgstr "عمر النصف للهادرونات والصيغة الناظمية لغروبنر–شيرشوف"
+
+#~ msgctxt "title"
+#~ msgid "Atomic shells: construction foundations"
+#~ msgstr "القشرات الذرية: أسس البناء"
+
+#~ msgctxt "title"
+#~ msgid "Skein finiteness and shell construction"
+#~ msgstr "تناهي السكين وبناء القشرات"

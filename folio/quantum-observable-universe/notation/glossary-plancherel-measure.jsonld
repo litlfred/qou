@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-glossary-plancherel-measure",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:glossary-plancherel-measure",
+  "kind": "remark",
+  "title": "Plancherel measure",
+  "cites": [
+    "references/vershik-kerov1977"
+  ],
+  "tags": [
+    "glossary",
+    "combinatorics"
+  ],
+  "defines": [
+    "plancherel-measure"
+  ],
+  "text": "glossary-plancherel-measure.md",
+  "provenance": "authored"
+}

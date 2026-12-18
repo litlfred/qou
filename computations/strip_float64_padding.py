@@ -34,6 +34,13 @@ change (useful once the corpus is clean).
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import argparse
 import json
 import re
@@ -148,7 +155,7 @@ def main() -> int:
 
     if args.apply:
         for p, new, n in changed_files:
-            p.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            atomic_write_json(p, new, indent=2, ensure_ascii=False)
         print(f"\n  wrote {len(changed_files)} file(s)")
     else:
         print("\n  (dry run — pass --apply to write)")

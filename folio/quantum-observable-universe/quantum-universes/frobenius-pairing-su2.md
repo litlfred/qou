@@ -16,7 +16,7 @@ $$
   =  \frac{1}{2j+1}\delta_{jj'}\delta_{mm'}\delta_{nn'}.
 $$
 
-(On the non-symmetric quantum deformation of $\mathcal{O}(\mathrm{SU}(2))$ constructed in the next chapter, Woronowicz's Peter--Weyl orthogonality replaces $2j + 1$ by the categorical dimension $\dim_q(V_j)$ and weights each row index $m$ by the modular Nakayama factor of the Haar state.) The isomorphism $A \xrightarrow{\sim} A^{\vee}$ sends $\overline{D^j_{mn}}$ to the dual coordinate functional of $D^j_{mn}$ scaled by $1/(2j+1)$.
+(On the non-symmetric chiral deformation of $\mathcal{O}(\mathrm{SU}(2))$ constructed in the next chapter, Woronowicz's Peter--Weyl orthogonality replaces $2j + 1$ by the categorical dimension $\operatorname{dim}_{\mathbf{C}}(V_j)$ and weights each row index $m$ by the modular Nakayama factor of the Haar state.) The isomorphism $A \xrightarrow{\sim} A^{\vee}$ sends $\overline{D^j_{mn}}$ to the dual coordinate functional of $D^j_{mn}$ scaled by $1/(2j+1)$.
 
 **Concrete calculation on $\mathbb{C}^2$.** The matrix generators of $\mathcal{O}(\mathrm{SU}(2))$ are $\alpha, \beta, \bar{\alpha}, \bar{\beta}$ with $|\alpha|^2 + |\beta|^2 = 1$. The spin-$\tfrac{1}{2}$ coefficients are $D^{1/2}_{mn} \in \{\alpha, \beta, -\bar{\beta}, \bar{\alpha}\}$, and the bilinear pairing evaluates to
 

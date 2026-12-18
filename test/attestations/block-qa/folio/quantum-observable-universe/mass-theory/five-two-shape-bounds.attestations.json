@@ -1,0 +1,47 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-theory/five-two-shape-bounds",
+    "path": "folio/quantum-observable-universe/mass-theory/five-two-shape-bounds"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "1a91584b4234",
+          "ts": "6b224f7f5936",
+          "lean": "750fcb13ef95",
+          "lean_statement": "16c222108a77"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:ah-drain-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:38:32.174Z",
+        "reviewed_sha": "dff81ab26e4444b824776e740a1e8c3330b879a5",
+        "evidence": "Statement: y₁ = (2−t)/2 + i√(3t² − 4t + 8)/2, 2/5 < t < 9/20, 31/40 < Re y₁ < 4/5, 13/10 < Im y₁ < 33/25, |y₁| > 1. Lean FiveTwoShapeBounds: realRoot_cubic, realRoot_gt, realRoot_lt, fiveTwoShape_re_bounds, radicand_bounds, fiveTwoShape_im_bounds (lean.ref), fiveTwoShape_normSq_gt_one. Inline proof (deflate by X − t, monotone g, sign changes at 2/5 and 9/20) is the module's route. Sorry-free.",
+        "notes": "Independent statement/narrative/Lean agreement review, thread 'Drain mass-theory proofs, blocks a–h' (bean qou-9x7j); the reviewer did not write this proof."
+      },
+      {
+        "field_hash": {
+          "md": "3f368bd0ff98",
+          "ts": "6b224f7f5936"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14457",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T23:09:00.424Z",
+        "reviewed_sha": "f548b88b33fcfc4a6fc2007edd566e056eabf03c",
+        "evidence": "Only change: the closing sentence gains a back-reference ('which is why item 1 of the 5_2 volume constant uses the continued function'), moved here from that block. Statement and proof unchanged.",
+        "notes": "Re-review after PR #14457 (narrative QA drain wave 2: forward links dropped or turned into back-links, Lean names moved to authorNotes). Statement, hypotheses and proof steps are unchanged from the version whose agreement passed; the .ts changes are authorNotes only and the .lean is untouched. The earlier pass carries over."
+      }
+    ]
+  }
+}

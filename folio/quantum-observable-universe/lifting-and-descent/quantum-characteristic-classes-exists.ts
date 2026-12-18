@@ -3,6 +3,11 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   authorNotes: [
     {
+      kind: "status",
+      date: "2026-12-15",
+      body: "Lean target is now `QOU.QuantumCharClasses.defect_is_band_cocycle`, not `QuantumCharClasses.exists` (kept): for a central extension and local lifts `ξ` of a cocycle `g`, the defect is band-valued, is a Čech 2-cocycle, and is a band-valued coboundary exactly when some lifts of `g` have trivial defect (`defect_coboundary_iff_lift`), so its class obstructs the lift. `defect_change_of_lift` gives well-definedness. The passage from gerbes to the Čech model is cited, not formalised. The two caveats below describe the old target (bean `qou-m0bv`).",
+    },
+    {
       kind: "caveat",
       date: "2026-11-29",
       body: "The Lean declaration QuantumCharClasses.exists exhibits the zero element of $\\mathbb{Z}$ as an instance of the class structure; the class $\\kappa_n \\in H^2(\\mathcal{S}, \\mathcal{B})$ and its obstruction property for lifting an object of $\\mathfrak{G}_n$ are not formalised.",

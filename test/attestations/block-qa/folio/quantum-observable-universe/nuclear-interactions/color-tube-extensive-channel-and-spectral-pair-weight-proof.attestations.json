@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight-proof",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/color-tube-extensive-channel-and-spectral-pair-weight-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "0c74c8be97de",
+          "ts": "ff25528a298b"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:38:13.117435Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Proof agrees with colorTube_extensive_and_spectralPairWeight_package (compiled, axioms propext/Classical.choice/Quot.sound); item 2 monotonicity numerator corrected and verified by hand (x=0,y=1/2 gives 11/8 over a^3b^3, matching the sympy check in fix-f2); opening paragraph explains the mechanism."
+      }
+    ]
+  }
+}

@@ -9,5 +9,7 @@ export default proposition({
   ],
   tags: ["multiplicative-basis", "change-of-basis", "algorithm"],
   uses: ["def:multiplicative-basis", "def:additive-basis"],
+  provedIn: { cite: "dieudonne1973", locator: "Ch. II, §2" },
+  tracking: ["qou-l513"],
   cites: ["leitner2005", "dieudonne1973"],
 });

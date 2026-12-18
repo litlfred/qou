@@ -37,7 +37,7 @@ infrastructure:
 
   KNOT ATLAS CROSS-REFERENCE:
     Each entry carries the methodology tag from the recursive atom
-    knot atlas (prop:recursive-atom-knot-atlas) — principled-derivation,
+    knot atlas (prop:recursive-atom-atlas) — principled-derivation,
     manual-historical-volume-match, magic-A-formula, recursive-on-⁴He,
     or not-computed.
 
@@ -58,6 +58,7 @@ for _v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS"):
     _os.environ.setdefault(_v, "1")
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import _path_bridge as _pb  # noqa: E402 — cross-cluster witness lookup
 import json
 import os
@@ -230,7 +231,7 @@ CODATA_MASS = {
     "4He": M_HE4_MEV_VALIDATION,
 }
 
-# Atlas methodology tags (from recursive-atom-knot-atlas.md)
+# Atlas methodology tags (from recursive-atom-atlas.md)
 ATLAS_TAG = {
     "p": "principled-derivation",
     "n": "principled-derivation",
@@ -260,7 +261,7 @@ ELEMENTS = [
     "Rg", "Cn", "Nh", "Fl", "Mc", "Lv", "Ts", "Og"
 ]
 
-ISOTOPES = [("p", 1, 0), ("n", 0, 1), ("D", 1, 1), ("T", 1, 2)]
+ISOTOPES = [(_lab, *_nuclide(_lab).zn) for _lab in ("p", "n", "D", "T")]
 # Add grid of theoretical isotopes up to Z=118, roughly spanning from proton to neutron drip line
 for z in range(2, 119):
     n_min = max(0, (z // 2) - 2)
@@ -685,7 +686,7 @@ def main() -> int:
         "1D Q-CLT and ruled-bond diagnostic columns (B_sym_1d_MeV, B_qCLT_MeV, "
         "B_ruled_MeV) are retained in each row for schema compatibility."
     )
-    builder.set_content_block("prop:recursive-atom-knot-atlas")
+    builder.set_content_block("prop:recursive-atom-atlas")
     builder.add_parameter("q_str", Q_50_DIGIT_STR)
     builder.add_parameter("work_dps", WORK_DPS)
     # dps is captured authoritatively in precisionMetadata.compute_dps;

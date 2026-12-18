@@ -18,14 +18,14 @@
       "symbols": ["q", "p", "m"],
       "expect": "fail",
       "correct_parts": ["(p-m)*(q + 1/q)/2", "(p+m)*(q - 1/q)/2"],
-      "correct_doc": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.md:20-24",
+      "correct_doc": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.md:20-24",
       "lean_witness": "QOU.Braiding.crossingEnergy_split (crossing-energy-decomposition.lean, sorry-free)",
       "comment": "Multiplicities (p+m) and (p-m) are swapped between the cosh and sinh channels. The stated split reconstructs p*q + m/q, flipping the sign on every negative crossing. Agrees with truth iff m=0, which is why the quoted tanh(ln q) ~ 0.104 spot-check passed."
     },
     {
       "id": "R1-em-coulomb-decomposition-corrected",
       "channel": "EM",
-      "doc": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.md:20-24",
+      "doc": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.md:20-24",
       "names": "crossing-energy split into symmetric (cosh) + antisymmetric (sinh) channels",
       "whole": "p*q - m/q",
       "parts": ["(p-m)*(q + 1/q)/2", "(p+m)*(q - 1/q)/2"],

@@ -119,7 +119,8 @@ def main() -> int:
     # If the normalized Markov trace of the identity were the Casimir
     # mode-count weight, ξ_k = 0 — but this holds for ALL q, so it is a
     # normalization tautology, not Casimir physics.
-    q_sweep = ["1.05", "1.1099785955573347", "1.3", "1.7", "2.0"]
+    from q_parameter import q_str  # noqa: E402  (q0 point: proton pin; was the retired muon pin A)
+    q_sweep = ["1.05", q_str(17), "1.3", "1.7", "2.0"]
     normalized_across_q = []
     max_dev_from_1 = mp.mpf(0)
     for qs in q_sweep:

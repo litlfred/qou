@@ -1,0 +1,3259 @@
+{
+ "$schema": "folio-document-footnotes/v1",
+ "entry": "arxiv-1805.06739v2",
+ "status": "determined",
+ "body_size": 12.0,
+ "footnotes": [
+  {
+   "id": "fn-p001-1",
+   "page": 1,
+   "mark": "1",
+   "text": "ExtendedversionoflecturespresentedbyI.T.attheInstituteforNuclearResearch and Nuclear Energy during the spring of 2017 (see [TD17]) and in May 2018 (published in: Adv. Appl. Cliﬀord Alg. 28 (2018) 82).",
+   "marks": [
+    {
+     "page": 1,
+     "context": "roleofthegroupF4inparticlephysics"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-front-matter"
+  },
+  {
+   "id": "fn-p003-1",
+   "page": 3,
+   "mark": "2",
+   "text": "ForrelatedattemptstoprovideanalgebraiccounterpartoftheStandardModelof particle physics see [D04, D10, D14, CGKK, F16, S18, F18] and references therein.",
+   "marks": [
+    {
+     "page": 3,
+     "context": "we feel that it is worth pursuing."
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-front-matter"
+  },
+  {
+   "id": "fn-p008-1",
+   "page": 8,
+   "mark": "3",
+   "text": "Weadoptthesignconventionof[L],[G],[T]; the opposite sign convention, Cℓ(n−1) for the positive deﬁnite N(x), is used e.g. in [B].",
+   "marks": [
+    {
+     "page": 7,
+     "context": "ispositivedeﬁnitethen"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-002"
+  },
+  {
+   "id": "fn-p015-1",
+   "page": 15,
+   "mark": "4",
+   "text": "Wenotethattheconventione1e2=e3(ratherthanoure1e2=e4whichfollowss [B, CS]) is used in [M89, Y] so that our formulas relating G and F (Appendix B) diﬀer from theirs.",
+   "marks": [
+    {
+     "page": 15,
+     "context": "Weshallintroduce,following"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-006"
+  },
+  {
+   "id": "fn-p026-1",
+   "page": 26,
+   "mark": "5",
+   "text": "This fact has been discovered by Isaiah Kantor (1964) - see the emotional essay [Z] by Eﬁm Zelmanov.",
+   "marks": [
+    {
+     "page": 26,
+     "context": "arises"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-011"
+  },
+  {
+   "id": "fn-p027-1",
+   "page": 27,
+   "mark": "6",
+   "text": "This was proven by Claude Chevalley and Richard Schafer in 1950.The result was pre- pared by Ruth Moufang’s study in 1933 of the octonionic projective plane, then Jordan’s construction in 1949 of OP2 in terms of 1-dimensional projections in H3(O) and Armand Borel’s observation that F4 is the isometry group of OP2; for a review and references - see [B] (Sect. 4.2). Octonionic quantum mechanics in the Moufang plane was considered in [GPR].",
+   "marks": [
+    {
+     "page": 27,
+     "context": "group"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-011"
+  },
+  {
+   "id": "fn-p038-1",
+   "page": 38,
+   "mark": "7",
+   "text": "TheelementX(ξ, 0)=ξ1Λ3carriestotalisospinI=1whileξ2Λ8correspondsto I = 0, both having I3 = 0.",
+   "marks": [
+    {
+     "page": 38,
+     "context": "diagonalmatricesX(ξ, 0)correspondtoI3=Y=0(I=0, 1)"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-015"
+  },
+  {
+   "id": "fn-p044-1",
+   "page": 44,
+   "mark": "8",
+   "text": "Theaetetus,acontemporaryofPlato,gavetheﬁrstmathematicaldescriptionofthe ﬁve regular solids. Plato in the dialog Timaeus (c. 360 B.C.) related the four classical elements, earth, air, water and ﬁre to the four regular solids, cube, octahedron, icosahedron and tetrahedron, respectively, while, according to him \"God used the dodecahedron for arranging the constellations on the whole heaven\". In the 20th century special structures became part of the excitement with the A-D-E classiﬁcation that includes the exceptional Lie groups - see [McKay] and references therein.",
+   "marks": [
+    {
+     "page": 43,
+     "context": "8Ωa"
+    },
+    {
+     "page": 43,
+     "context": "8Ωa"
+    },
+    {
+     "page": 43,
+     "context": "8, a"
+    },
+    {
+     "page": 43,
+     "context": "8, a"
+    },
+    {
+     "page": 44,
+     "context": "ﬁrstcontemplatedthePlatonicsolids"
+    },
+    {
+     "page": 44,
+     "context": "plicationoftheexceptionalJordanalgebraJ=J"
+    },
+    {
+     "page": 44,
+     "context": "H16(C)ofJ"
+    }
+   ],
+   "block": "library/arxiv-1805.06739v2/blocks/prose-sec-020"
+  }
+ ],
+ "uncalled_notes": [],
+ "unlinked_marks": [
+  {
+   "page": 1,
+   "mark": "8",
+   "context": "gebraJ"
+  },
+  {
+   "page": 2,
+   "mark": "8",
+   "context": "EuclideanextensionofJ"
+  },
+  {
+   "page": 3,
+   "mark": "8",
+   "context": "n a possible application of the automorphism group F4of J= J"
+  },
+  {
+   "page": 3,
+   "mark": "8",
+   "context": "tothespinfactorJ"
+  },
+  {
+   "page": 3,
+   "mark": "a",
+   "context": "2andputforward"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "N(λx) = λ"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "< x"
+  },
+  {
+   "page": 4,
+   "mark": "2",
+   "context": "x"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "yx"
+  },
+  {
+   "page": 5,
+   "mark": "2",
+   "context": "x"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "e"
+  },
+  {
+   "page": 6,
+   "mark": "2",
+   "context": "e2= −µ,µ ∈{1, −1}(µ"
+  },
+  {
+   "page": 7,
+   "mark": "1",
+   "context": "2(x −x∗) = x−< x,"
+  },
+  {
+   "page": 7,
+   "mark": "0",
+   "context": "2(x −x∗) = x−< x, 1 >⇛< x"
+  },
+  {
+   "page": 7,
+   "mark": "1",
+   "context": "2(x −x∗) = x−< x, 1 >⇛< x0,"
+  },
+  {
+   "page": 7,
+   "mark": "2",
+   "context": "x0∈A0⇒x"
+  },
+  {
+   "page": 7,
+   "mark": "0",
+   "context": "0= −N(x"
+  },
+  {
+   "page": 8,
+   "mark": "2",
+   "context": "S5= H"
+  },
+  {
+   "page": 8,
+   "mark": "4",
+   "context": "S6= C"
+  },
+  {
+   "page": 8,
+   "mark": "8",
+   "context": "S7= R"
+  },
+  {
+   "page": 8,
+   "mark": "8",
+   "context": "8= R"
+  },
+  {
+   "page": 8,
+   "mark": "8",
+   "context": "8= R"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "casewedealwiththeactionofCℓ(p, p−1)onthedirectsumR"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "casewedealwiththeactionofCℓ(p, p−1)onthedirectsumRn⊕R"
+  },
+  {
+   "page": 8,
+   "mark": "n",
+   "context": "irreduciblesubspaceR"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "A(µ)thealgebraA(µ) = A ⊕eAwithe"
+  },
+  {
+   "page": 9,
+   "mark": "j",
+   "context": "overCofdimension2"
+  },
+  {
+   "page": 9,
+   "mark": "1",
+   "context": "j,(j=0,"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "j,(j=0, 1,"
+  },
+  {
+   "page": 9,
+   "mark": "x",
+   "context": "j,(j=0, 1, 2, 3)withN(x)≥0and"
+  },
+  {
+   "page": 9,
+   "mark": "x",
+   "context": "N(x)for"
+  },
+  {
+   "page": 9,
+   "mark": "s",
+   "context": "N(x)forx̸ = 0,andthesplitalgebrasA"
+  },
+  {
+   "page": 9,
+   "mark": "j",
+   "context": "j,"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "j,j= 1,"
+  },
+  {
+   "page": 9,
+   "mark": "3",
+   "context": "j,j= 1, 2,"
+  },
+  {
+   "page": 9,
+   "mark": "j",
+   "context": "j,j= 1, 2, 3ofsignature(2"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "j,j= 1, 2, 3ofsignature(2j−1,"
+  },
+  {
+   "page": 9,
+   "mark": "j",
+   "context": "j,j= 1, 2, 3ofsignature(2j−1, 2"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "thesignofµ,aswesete"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)2+ (xv + yu)"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)2+ (xv + yu)2= (x"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)2+ (xv + yu)2= (x2+ y"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)2+ (xv + yu)2= (x2+ y2)(u"
+  },
+  {
+   "page": 9,
+   "mark": "2",
+   "context": "(xu −yv)2+ (xv + yu)2= (x2+ y2)(u2+ v"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)2−D(xv + yu)"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)2−D(xv + yu)2= (x"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)2−D(xv + yu)2= (x2−Dy"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)2−D(xv + yu)2= (x2−Dy2)(u"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "(xu + Dyv)2−D(xv + yu)2= (x2−Dy2)(u2−Dv"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "equationsi"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "equationsi2=j"
+  },
+  {
+   "page": 10,
+   "mark": "2",
+   "context": "equationsi2=j2=k"
+  },
+  {
+   "page": 11,
+   "mark": "e",
+   "context": "j= ρϵ"
+  },
+  {
+   "page": 11,
+   "mark": "j",
+   "context": "j= ρϵe"
+  },
+  {
+   "page": 11,
+   "mark": "7",
+   "context": "2(1 + iϵe"
+  },
+  {
+   "page": 11,
+   "mark": "j",
+   "context": "2(e"
+  },
+  {
+   "page": 11,
+   "mark": "3",
+   "context": "2(ej+ iϵe"
+  },
+  {
+   "page": 11,
+   "mark": "j",
+   "context": "2(ej+ iϵe3"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "(ρϵ)"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "j)"
+  },
+  {
+   "page": 11,
+   "mark": "a",
+   "context": "x"
+  },
+  {
+   "page": 11,
+   "mark": "a",
+   "context": "s˜e"
+  },
+  {
+   "page": 11,
+   "mark": "s",
+   "context": "s˜ea⇒N(x"
+  },
+  {
+   "page": 11,
+   "mark": "s",
+   "context": "s˜ea⇒N(xs) = x"
+  },
+  {
+   "page": 11,
+   "mark": "x",
+   "context": "s˜ea⇒N(xs) = xs"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "s)"
+  },
+  {
+   "page": 11,
+   "mark": "7",
+   "context": "s)2 −(x"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "s)"
+  },
+  {
+   "page": 11,
+   "mark": "3",
+   "context": "s)2 −(x"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "s)"
+  },
+  {
+   "page": 11,
+   "mark": "6",
+   "context": "s)2 −(x"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "s)"
+  },
+  {
+   "page": 11,
+   "mark": "5",
+   "context": "s)2 −(x"
+  },
+  {
+   "page": 11,
+   "mark": "2",
+   "context": "s)"
+  },
+  {
+   "page": 12,
+   "mark": "3",
+   "context": "O = C ⊕C"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "O = C ⊕C3;x = a + ze = a + z"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "O = C ⊕C3;x = a + ze = a + z1e1 + z"
+  },
+  {
+   "page": 12,
+   "mark": "4",
+   "context": "O = C ⊕C3;x = a + ze = a + z1e1 + z2e2 + z"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "a = x"
+  },
+  {
+   "page": 12,
+   "mark": "7",
+   "context": "a = x0+ x"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "a = x0+ x7e7,z"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "a = x0+ x7e7,zj= x"
+  },
+  {
+   "page": 12,
+   "mark": "3",
+   "context": "a = x0+ x7e7,zj= xj+ x"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "a = x0+ x7e7,zj= xj+ x3"
+  },
+  {
+   "page": 12,
+   "mark": "12",
+   "context": "a = x0+ x7e7,zj= xj+ x3j(mod7)e7(x"
+  },
+  {
+   "page": 12,
+   "mark": "5",
+   "context": "a = x0+ x7e7,zj= xj+ x3j(mod7)e7(x12≡x"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "O = H ⊕H : x = u + e7v,u = x"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "O = H ⊕H : x = u + e7v,u = x0+ x"
+  },
+  {
+   "page": 12,
+   "mark": "7",
+   "context": "O = H ⊕H : x = u + e7v,u = x0+ xjej,v= x"
+  },
+  {
+   "page": 12,
+   "mark": "3",
+   "context": "O = H ⊕H : x = u + e7v,u = x0+ xjej,v= x7+ x"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "O = H ⊕H : x = u + e7v,u = x0+ xjej,v= x7+ x3"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "withthe\"up-\"and\"down-\",leptonsandquarks:u=(ν; u"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "(1.16)anditsexpressionintermsofthecomplexvariablear, z"
+  },
+  {
+   "page": 12,
+   "mark": "7",
+   "context": "1+ e"
+  },
+  {
+   "page": 12,
+   "mark": "v",
+   "context": "1"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "1v"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "1v2+ u"
+  },
+  {
+   "page": 12,
+   "mark": "v",
+   "context": "1v2+ u2"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "1v2+ u2v"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "achangeofthesignofe7(¯z"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "achangeofthesignofe7(¯zj=x"
+  },
+  {
+   "page": 12,
+   "mark": "3",
+   "context": "achangeofthesignofe7(¯zj=xj−e7x"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "achangeofthesignofe7(¯zj=xj−e7x3"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "p"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "p0+ p"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "q= q"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "q= q0+ q"
+  },
+  {
+   "page": 12,
+   "mark": "0",
+   "context": "N(p) = (p"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "N(p) = (p0)"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "N(p) = (p0)2+ p"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "U: x = a + z"
+  },
+  {
+   "page": 12,
+   "mark": "i",
+   "context": "U: x = a + zjej→a + U"
+  },
+  {
+   "page": 12,
+   "mark": "z",
+   "context": "j"
+  },
+  {
+   "page": 12,
+   "mark": "j",
+   "context": "jz"
+  },
+  {
+   "page": 12,
+   "mark": "e",
+   "context": "jzj"
+  },
+  {
+   "page": 12,
+   "mark": "i",
+   "context": "jzje"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "jzjeithenU(x"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "jzjeithenU(x1)U(x"
+  },
+  {
+   "page": 12,
+   "mark": "1",
+   "context": "jzjeithenU(x1)U(x2) = U(x"
+  },
+  {
+   "page": 12,
+   "mark": "x",
+   "context": "jzjeithenU(x1)U(x2) = U(x1"
+  },
+  {
+   "page": 12,
+   "mark": "2",
+   "context": "jzjeithenU(x1)U(x2) = U(x1x"
+  },
+  {
+   "page": 13,
+   "mark": "x",
+   "context": "a"
+  },
+  {
+   "page": 13,
+   "mark": "2",
+   "context": "ax"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "0= η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "1= η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "2= η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "4= 1 = −η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "7= −η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "3= −η"
+  },
+  {
+   "page": 13,
+   "mark": "s",
+   "context": "6= −η"
+  },
+  {
+   "page": 14,
+   "mark": "e",
+   "context": "isspannedbyL"
+  },
+  {
+   "page": 14,
+   "mark": "e",
+   "context": "isspannedbyLeiand[L"
+  },
+  {
+   "page": 14,
+   "mark": "e",
+   "context": "isspannedbyLeiand[Lej, L"
+  },
+  {
+   "page": 15,
+   "mark": "3",
+   "context": "ν"
+  },
+  {
+   "page": 15,
+   "mark": "2",
+   "context": "νRα(= ν"
+  },
+  {
+   "page": 15,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 15,
+   "mark": "2",
+   "context": "aninvolution(κ"
+  },
+  {
+   "page": 15,
+   "mark": "2",
+   "context": "νπ= πν"
+  },
+  {
+   "page": 15,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 15,
+   "mark": "a",
+   "context": "2e"
+  },
+  {
+   "page": 15,
+   "mark": "x",
+   "context": "b"
+  },
+  {
+   "page": 15,
+   "mark": "x",
+   "context": "bx) = −Fba"
+  },
+  {
+   "page": 15,
+   "mark": "0",
+   "context": "0= e"
+  },
+  {
+   "page": 15,
+   "mark": "e",
+   "context": "UsingtheidentityL"
+  },
+  {
+   "page": 15,
+   "mark": "k",
+   "context": "UsingtheidentityLek=2F"
+  },
+  {
+   "page": 15,
+   "mark": "0",
+   "context": "UsingtheidentityLek=2Fk"
+  },
+  {
+   "page": 16,
+   "mark": "7",
+   "context": ", F"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "astraightforwardcalculationgivesX"
+  },
+  {
+   "page": 16,
+   "mark": "7",
+   "context": "7= 1I,det X"
+  },
+  {
+   "page": 16,
+   "mark": "a",
+   "context": "dtB"
+  },
+  {
+   "page": 16,
+   "mark": "t",
+   "context": "dtBa"
+  },
+  {
+   "page": 16,
+   "mark": "x",
+   "context": "dtBat"
+  },
+  {
+   "page": 16,
+   "mark": "x",
+   "context": "dtBatx = Tα"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "κ"
+  },
+  {
+   "page": 16,
+   "mark": "2",
+   "context": "κ2= π"
+  },
+  {
+   "page": 16,
+   "mark": "3",
+   "context": "κ2= π2= ν"
+  },
+  {
+   "page": 17,
+   "mark": "t",
+   "context": "2"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "2t(x, y, z) =< xyz,"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "g−= ν"
+  },
+  {
+   "page": 17,
+   "mark": "1",
+   "context": "(The factor"
+  },
+  {
+   "page": 17,
+   "mark": "2",
+   "context": "dimensionalrealvectorspaceO.Itfollowsfrome"
+  },
+  {
+   "page": 17,
+   "mark": "0",
+   "context": "0=e"
+  },
+  {
+   "page": 17,
+   "mark": "e",
+   "context": "0=e0=1and"
+  },
+  {
+   "page": 17,
+   "mark": "k",
+   "context": "k=−e"
+  },
+  {
+   "page": 18,
+   "mark": "7",
+   "context": "so(7) ≊g2 ⊕7(= g2 ⊕R"
+  },
+  {
+   "page": 18,
+   "mark": "6",
+   "context": "Moreover,thegroupG2actstransitivelyontheunitsphereS"
+  },
+  {
+   "page": 18,
+   "mark": "7",
+   "context": "Moreover,thegroupG2actstransitivelyontheunitsphereS6inR"
+  },
+  {
+   "page": 18,
+   "mark": "6",
+   "context": "pointofS"
+  },
+  {
+   "page": 18,
+   "mark": "6",
+   "context": "SU(3)≊S"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "(G"
+  },
+  {
+   "page": 18,
+   "mark": "e",
+   "context": "(G2)"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "γx = γ(u + e7v) = u −e7v,γ"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "2= {g∈G"
+  },
+  {
+   "page": 18,
+   "mark": "j",
+   "context": "ωx = a + ω7z"
+  },
+  {
+   "page": 18,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 18,
+   "mark": "7",
+   "context": "2e"
+  },
+  {
+   "page": 18,
+   "mark": "3",
+   "context": "2e7(ω"
+  },
+  {
+   "page": 18,
+   "mark": "3",
+   "context": "7= 1 = ω"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "2:= {ω∈G"
+  },
+  {
+   "page": 18,
+   "mark": "2",
+   "context": "2:= {ω∈G2|ωg= gω} = SU(3) (= (G"
+  },
+  {
+   "page": 18,
+   "mark": "e",
+   "context": "2:= {ω∈G2|ωg= gω} = SU(3) (= (G2)"
+  },
+  {
+   "page": 19,
+   "mark": "16",
+   "context": "+= 2δab1I"
+  },
+  {
+   "page": 19,
+   "mark": "e",
+   "context": "abˆ"
+  },
+  {
+   "page": 19,
+   "mark": "e",
+   "context": "c= δbc"
+  },
+  {
+   "page": 19,
+   "mark": "e",
+   "context": "a−δac"
+  },
+  {
+   "page": 19,
+   "mark": "j",
+   "context": "[P"
+  },
+  {
+   "page": 19,
+   "mark": "k",
+   "context": "[Pj, P"
+  },
+  {
+   "page": 19,
+   "mark": "1",
+   "context": "[Pj, Pk]+= −2δjk,P"
+  },
+  {
+   "page": 19,
+   "mark": "2",
+   "context": "[Pj, Pk]+= −2δjk,P1P"
+  },
+  {
+   "page": 19,
+   "mark": "6",
+   "context": "[Pj, Pk]+= −2δjk,P1P2 . . . P"
+  },
+  {
+   "page": 19,
+   "mark": "7",
+   "context": "[Pj, Pk]+= −2δjk,P1P2 . . . P6= P"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "2( ˆP"
+  },
+  {
+   "page": 20,
+   "mark": "7",
+   "context": "2( ˆP0 + iϵ ˆP"
+  },
+  {
+   "page": 20,
+   "mark": "3",
+   "context": "2( ˆPj + iϵ ˆP"
+  },
+  {
+   "page": 20,
+   "mark": "j",
+   "context": "2( ˆPj + iϵ ˆP3"
+  },
+  {
+   "page": 20,
+   "mark": "j",
+   "context": "2( ˆPj + iϵ ˆP3j),"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "2( ˆPj + iϵ ˆP3j),j= 1,"
+  },
+  {
+   "page": 20,
+   "mark": "4",
+   "context": "2( ˆPj + iϵ ˆP3j),j= 1, 2,"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "µ)"
+  },
+  {
+   "page": 20,
+   "mark": "2",
+   "context": "µ)"
+  },
+  {
+   "page": 20,
+   "mark": "16",
+   "context": "µ= 1I"
+  },
+  {
+   "page": 20,
+   "mark": "0",
+   "context": "µ),Λ"
+  },
+  {
+   "page": 20,
+   "mark": "4",
+   "context": "µνistheD"
+  },
+  {
+   "page": 21,
+   "mark": "4",
+   "context": "(αs, αs)= 2Λ"
+  },
+  {
+   "page": 21,
+   "mark": "2",
+   "context": "2s= (α"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "(i) :A ◦B= B ◦A;(ii) :A"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "(i) :A ◦B= B ◦A;(ii) :A2◦(B ◦A) = (A"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "whereA"
+  },
+  {
+   "page": 22,
+   "mark": "m",
+   "context": "A"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "Am◦A"
+  },
+  {
+   "page": 22,
+   "mark": "m",
+   "context": "Am◦An= A"
+  },
+  {
+   "page": 22,
+   "mark": "0",
+   "context": "(Jordan algebras are assumed to contain a unit and A"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "jointoperators)forwhichA"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "A"
+  },
+  {
+   "page": 22,
+   "mark": "2",
+   "context": "1+ · · · + A"
+  },
+  {
+   "page": 22,
+   "mark": "1",
+   "context": "n= 0 =⇒A"
+  },
+  {
+   "page": 22,
+   "mark": "n",
+   "context": "n= 0 =⇒A1= 0 = · · · = A"
+  },
+  {
+   "page": 22,
+   "mark": "3",
+   "context": "3) = H"
+  },
+  {
+   "page": 22,
+   "mark": "8",
+   "context": "J (= J"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "inthatcase.)JSpinnisanalgebraofelements(ξ, x; ξ∈R, x∈R"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "R"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "ofthe2"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "x=x"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "x=x0+ xwherex=P"
+  },
+  {
+   "page": 23,
+   "mark": "x",
+   "context": "k=1"
+  },
+  {
+   "page": 23,
+   "mark": "k",
+   "context": "k=1x"
+  },
+  {
+   "page": 23,
+   "mark": "e",
+   "context": "k=1xk"
+  },
+  {
+   "page": 23,
+   "mark": "k",
+   "context": "k=1xke"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "k=1xkek∈Cℓ"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "det X= ξ"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "det X= ξ2−x"
+  },
+  {
+   "page": 23,
+   "mark": "0",
+   "context": "xx∗= x∗x = (x"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "xx∗= x∗x = (x0)"
+  },
+  {
+   "page": 23,
+   "mark": "1",
+   "context": "xx∗= x∗x = (x0)2+ (x"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "xx∗= x∗x = (x0)2+ (x1)"
+  },
+  {
+   "page": 23,
+   "mark": "n",
+   "context": "xx∗= x∗x = (x0)2+ (x1)2+ ... + (x"
+  },
+  {
+   "page": 23,
+   "mark": "2",
+   "context": "xx∗= x∗x = (x0)2+ (x1)2+ ... + (xn−2)"
+  },
+  {
+   "page": 24,
+   "mark": "j",
+   "context": "2F"
+  },
+  {
+   "page": 24,
+   "mark": "i",
+   "context": "2Fj(x),if"
+  },
+  {
+   "page": 24,
+   "mark": "i",
+   "context": "2F"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "1−ξ"
+  },
+  {
+   "page": 24,
+   "mark": "x",
+   "context": "1−ξ2"
+  },
+  {
+   "page": 24,
+   "mark": "2",
+   "context": "1−ξ2x"
+  },
+  {
+   "page": 24,
+   "mark": "x",
+   "context": "1−ξ2x2"
+  },
+  {
+   "page": 24,
+   "mark": "3",
+   "context": "2−ξ"
+  },
+  {
+   "page": 24,
+   "mark": "x",
+   "context": "2−ξ3"
+  },
+  {
+   "page": 24,
+   "mark": "3",
+   "context": "2−ξ3x"
+  },
+  {
+   "page": 24,
+   "mark": "x",
+   "context": "2−ξ3x3"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "Pux = u ◦(u ◦x) −u"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "Pu= 2L"
+  },
+  {
+   "page": 25,
+   "mark": "u",
+   "context": "u−L"
+  },
+  {
+   "page": 25,
+   "mark": "2",
+   "context": "u−Lu"
+  },
+  {
+   "page": 25,
+   "mark": "u",
+   "context": "2(P"
+  },
+  {
+   "page": 25,
+   "mark": "u",
+   "context": "2(Pu+w−P"
+  },
+  {
+   "page": 25,
+   "mark": "w",
+   "context": "2(Pu+w−Pu−P"
+  },
+  {
+   "page": 25,
+   "mark": "v",
+   "context": "2(Pu+w−Pu−Pw)"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "x"
+  },
+  {
+   "page": 26,
+   "mark": "2",
+   "context": "1+ · · · + x"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "preservesX"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "OP"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "dim Spin(9) + dim O"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "1= H"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "2= H"
+  },
+  {
+   "page": 27,
+   "mark": "0",
+   "context": "2(Λ"
+  },
+  {
+   "page": 27,
+   "mark": "1",
+   "context": "2(Λ0 −Λ"
+  },
+  {
+   "page": 27,
+   "mark": "2",
+   "context": "2(Λ0 −Λ1 −Λ"
+  },
+  {
+   "page": 27,
+   "mark": "4",
+   "context": "2(Λ0 −Λ1 −Λ2 −Λ"
+  },
+  {
+   "page": 27,
+   "mark": "4",
+   "context": "4= 2Λ"
+  },
+  {
+   "page": 27,
+   "mark": "s",
+   "context": "4= 2Λ4= H"
+  },
+  {
+   "page": 27,
+   "mark": "s",
+   "context": "Λ0 −Λ1 −Λ2 −Λ4= H"
+  },
+  {
+   "page": 28,
+   "mark": "f",
+   "context": "(c"
+  },
+  {
+   "page": 28,
+   "mark": "j",
+   "context": "i, α"
+  },
+  {
+   "page": 28,
+   "mark": "2",
+   "context": ",A"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "2[A"
+  },
+  {
+   "page": 28,
+   "mark": "a",
+   "context": "2[Ai(e"
+  },
+  {
+   "page": 28,
+   "mark": "i",
+   "context": "2[Ai(ea), X],"
+  },
+  {
+   "page": 28,
+   "mark": "2",
+   "context": "2[Ai(ea), X],i = 1,"
+  },
+  {
+   "page": 28,
+   "mark": "3",
+   "context": "2[Ai(ea), X],i = 1, 2."
+  },
+  {
+   "page": 28,
+   "mark": "a",
+   "context": "2[Ai(ea), X],i = 1, 2.3,"
+  },
+  {
+   "page": 28,
+   "mark": "1",
+   "context": "2[Ai(ea), X],i = 1, 2.3,a = 0,"
+  },
+  {
+   "page": 28,
+   "mark": "7",
+   "context": "2[Ai(ea), X],i = 1, 2.3,a = 0, 1, ...,"
+  },
+  {
+   "page": 29,
+   "mark": "3",
+   "context": "(ω"
+  },
+  {
+   "page": 29,
+   "mark": "3",
+   "context": "(ω3= 1 = ω"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "ω(a + z"
+  },
+  {
+   "page": 29,
+   "mark": "0",
+   "context": "(a = a"
+  },
+  {
+   "page": 29,
+   "mark": "7",
+   "context": "(a = a0+ a"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "z"
+  },
+  {
+   "page": 29,
+   "mark": "1",
+   "context": "zjej= z"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "zjej= z1e1 + z"
+  },
+  {
+   "page": 29,
+   "mark": "4",
+   "context": "zjej= z1e1 + z2e2 + z"
+  },
+  {
+   "page": 29,
+   "mark": "3",
+   "context": "tend the splitting of the octonions O = C⊕C"
+  },
+  {
+   "page": 29,
+   "mark": "0",
+   "context": "x"
+  },
+  {
+   "page": 29,
+   "mark": "7",
+   "context": "r+ x"
+  },
+  {
+   "page": 29,
+   "mark": "e",
+   "context": "r"
+  },
+  {
+   "page": 29,
+   "mark": "7",
+   "context": "re"
+  },
+  {
+   "page": 29,
+   "mark": "a",
+   "context": "re7,"
+  },
+  {
+   "page": 29,
+   "mark": "r",
+   "context": "re7,a"
+  },
+  {
+   "page": 29,
+   "mark": "0",
+   "context": "re7,ar= x"
+  },
+  {
+   "page": 29,
+   "mark": "7",
+   "context": "r−x"
+  },
+  {
+   "page": 29,
+   "mark": "e",
+   "context": "r"
+  },
+  {
+   "page": 29,
+   "mark": "7",
+   "context": "re"
+  },
+  {
+   "page": 29,
+   "mark": "r",
+   "context": "re7,"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "re7,r= 1,"
+  },
+  {
+   "page": 29,
+   "mark": "1",
+   "context": "z"
+  },
+  {
+   "page": 29,
+   "mark": "e",
+   "context": "r"
+  },
+  {
+   "page": 29,
+   "mark": "1",
+   "context": "re"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "re1+ z"
+  },
+  {
+   "page": 29,
+   "mark": "e",
+   "context": "r"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "re"
+  },
+  {
+   "page": 29,
+   "mark": "4",
+   "context": "re2+ z"
+  },
+  {
+   "page": 29,
+   "mark": "e",
+   "context": "r"
+  },
+  {
+   "page": 29,
+   "mark": "4",
+   "context": "re"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "re4, z"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "r= x"
+  },
+  {
+   "page": 29,
+   "mark": "3",
+   "context": "r+ x"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "r+ x3"
+  },
+  {
+   "page": 29,
+   "mark": "r",
+   "context": "r,"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "r,r= 1,"
+  },
+  {
+   "page": 29,
+   "mark": "3",
+   "context": "r,r= 1, 2,"
+  },
+  {
+   "page": 29,
+   "mark": "2",
+   "context": "r,r= 1, 2, 3,= 1,"
+  },
+  {
+   "page": 29,
+   "mark": "j",
+   "context": "X(0, ze) ←→Z= (z"
+  },
+  {
+   "page": 30,
+   "mark": "1",
+   "context": "X(ξ, a) × X(0, we) = X(ξ, a) ◦X(0, we) −ξ"
+  },
+  {
+   "page": 30,
+   "mark": "2",
+   "context": "X(ξ, a) × X(0, we) = X(ξ, a) ◦X(0, we) −ξ1 + ξ"
+  },
+  {
+   "page": 30,
+   "mark": "3",
+   "context": "X(ξ, a) × X(0, we) = X(ξ, a) ◦X(0, we) −ξ1 + ξ2 + ξ"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "2WX(ξ, a),forW= (w"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "whereZ × W= (ϵrst(zs × wt)"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "Thus,ifwesetV= (v"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "(z"
+  },
+  {
+   "page": 30,
+   "mark": "w",
+   "context": "r"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "rw"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "r+ w"
+  },
+  {
+   "page": 30,
+   "mark": "z",
+   "context": "r"
+  },
+  {
+   "page": 30,
+   "mark": "j",
+   "context": "rz"
+  },
+  {
+   "page": 31,
+   "mark": "2",
+   "context": "Z3= {(1, 1), (ω7, ω7), (ω"
+  },
+  {
+   "page": 31,
+   "mark": "2",
+   "context": "7, ω"
+  },
+  {
+   "page": 32,
+   "mark": "2",
+   "context": "⇒X"
+  },
+  {
+   "page": 32,
+   "mark": "2",
+   "context": "⇒X2= (ξ"
+  },
+  {
+   "page": 32,
+   "mark": "4",
+   "context": "R[2"
+  },
+  {
+   "page": 32,
+   "mark": "1",
+   "context": "stabilizestheprojectorE"
+  },
+  {
+   "page": 32,
+   "mark": "4",
+   "context": "stabilizestheprojectorE1:Spin(9) = (F"
+  },
+  {
+   "page": 32,
+   "mark": "4",
+   "context": "stabilizestheprojectorE1:Spin(9) = (F4)E1⊂F"
+  },
+  {
+   "page": 32,
+   "mark": "j",
+   "context": "u"
+  },
+  {
+   "page": 32,
+   "mark": "j",
+   "context": "d"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2σ3 ⊗1I ⊗1I ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ3, σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ3, σ3, −σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ3, σ3, −σ3, −σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "2diag (σ3, σ3, σ3, σ3, −σ3, −σ3, −σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗σ3 ⊗1I ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, σ3, −σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗1I ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗1I ⊗σ3 ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ3, σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗σ3 ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗σ3 ⊗σ3 ⊗σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ3, −σ"
+  },
+  {
+   "page": 33,
+   "mark": "3",
+   "context": "21I ⊗diag (σ3, −σ3, −σ3, σ"
+  },
+  {
+   "page": 33,
+   "mark": "1",
+   "context": "4"
+  },
+  {
+   "page": 33,
+   "mark": "16",
+   "context": "41"
+  },
+  {
+   "page": 33,
+   "mark": "2",
+   "context": "Λ"
+  },
+  {
+   "page": 33,
+   "mark": "1",
+   "context": "4tr(ΛµΛν) = δµν, µ, ν= 0,"
+  },
+  {
+   "page": 33,
+   "mark": "2",
+   "context": "4tr(ΛµΛν) = δµν, µ, ν= 0, 1,"
+  },
+  {
+   "page": 33,
+   "mark": "4",
+   "context": "4tr(ΛµΛν) = δµν, µ, ν= 0, 1, 2,"
+  },
+  {
+   "page": 33,
+   "mark": "a",
+   "context": "2[ ˆP"
+  },
+  {
+   "page": 33,
+   "mark": "b",
+   "context": "2[ ˆPa,ˆP"
+  },
+  {
+   "page": 33,
+   "mark": "1",
+   "context": "2[ ˆPa,ˆPb],a, b=0,"
+  },
+  {
+   "page": 33,
+   "mark": "8",
+   "context": "2[ ˆPa,ˆPb],a, b=0, 1, . . . ,"
+  },
+  {
+   "page": 33,
+   "mark": "4",
+   "context": "2[ ˆPa,ˆPb],a, b=0, 1, . . . , 8.ThephysicalmeaningofB"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "WithoursplittingoftheoctonionsO=C+C"
+  },
+  {
+   "page": 34,
+   "mark": "1",
+   "context": "3 (Λ"
+  },
+  {
+   "page": 34,
+   "mark": "2",
+   "context": "3 (Λ1 + Λ"
+  },
+  {
+   "page": 34,
+   "mark": "4",
+   "context": "3 (Λ1 + Λ2 + Λ"
+  },
+  {
+   "page": 34,
+   "mark": "4",
+   "context": "= 1I"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "= 1I4 ⊗diag(−3σ"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "= 1I4 ⊗diag(−3σ3, σ"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "= 1I4 ⊗diag(−3σ3, σ3, σ"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "= 1I4 ⊗diag(−3σ3, σ3, σ3, σ"
+  },
+  {
+   "page": 34,
+   "mark": "8",
+   "context": "0ˆP"
+  },
+  {
+   "page": 34,
+   "mark": "3",
+   "context": "2withthethirdcomponentI"
+  },
+  {
+   "page": 35,
+   "mark": "8",
+   "context": "µ(2.40) andˆP"
+  },
+  {
+   "page": 35,
+   "mark": "0",
+   "context": "appearsastheneutralcomponent,W"
+  },
+  {
+   "page": 35,
+   "mark": "0",
+   "context": " the photon can be associated with appropriate mixtures of W"
+  },
+  {
+   "page": 36,
+   "mark": "5",
+   "context": "Werecallthataccordingtotheidentiﬁcationofthe2"
+  },
+  {
+   "page": 36,
+   "mark": "5",
+   "context": "Fock space with the exterior algebra ΛC"
+  },
+  {
+   "page": 36,
+   "mark": "3",
+   "context": "L(I"
+  },
+  {
+   "page": 36,
+   "mark": "3",
+   "context": "L(I"
+  },
+  {
+   "page": 36,
+   "mark": "j",
+   "context": "u"
+  },
+  {
+   "page": 36,
+   "mark": "d",
+   "context": "3) = ϵjkl"
+  },
+  {
+   "page": 36,
+   "mark": "k",
+   "context": "3) = ϵjkld"
+  },
+  {
+   "page": 36,
+   "mark": "l",
+   "context": "R∧d"
+  },
+  {
+   "page": 36,
+   "mark": "j",
+   "context": "u"
+  },
+  {
+   "page": 36,
+   "mark": "j",
+   "context": "L∧d"
+  },
+  {
+   "page": 36,
+   "mark": "3",
+   "context": "R(I"
+  },
+  {
+   "page": 36,
+   "mark": "j",
+   "context": "L∧d"
+  },
+  {
+   "page": 36,
+   "mark": "124",
+   "context": "(Hereϵijkisthefullyantisymmetricunittensorwithϵ"
+  },
+  {
+   "page": 37,
+   "mark": "2",
+   "context": "i(i = 1,"
+  },
+  {
+   "page": 37,
+   "mark": "3",
+   "context": "i(i = 1, 2,"
+  },
+  {
+   "page": 37,
+   "mark": "1",
+   "context": "1, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "3",
+   "context": "3, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "2",
+   "context": "2, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "8",
+   "context": "whichcommuteswiththecorrespondingsubalgebraJ"
+  },
+  {
+   "page": 37,
+   "mark": "8",
+   "context": "2⊂J"
+  },
+  {
+   "page": 37,
+   "mark": "i",
+   "context": "i−1, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "i",
+   "context": "i, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "i",
+   "context": "i+1, ϵ"
+  },
+  {
+   "page": 37,
+   "mark": "3",
+   "context": "τ"
+  },
+  {
+   "page": 38,
+   "mark": "j",
+   "context": "(z"
+  },
+  {
+   "page": 38,
+   "mark": "j",
+   "context": "Z2= (0, z"
+  },
+  {
+   "page": 38,
+   "mark": "j",
+   "context": "Z3= (0, 0, z"
+  },
+  {
+   "page": 38,
+   "mark": "0",
+   "context": "1,"
+  },
+  {
+   "page": 38,
+   "mark": "2",
+   "context": "2Z"
+  },
+  {
+   "page": 38,
+   "mark": "3",
+   "context": "2Z"
+  },
+  {
+   "page": 38,
+   "mark": "1",
+   "context": "3Z"
+  },
+  {
+   "page": 38,
+   "mark": "2",
+   "context": "3Z"
+  },
+  {
+   "page": 38,
+   "mark": "3",
+   "context": "3Z2,"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "ω"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "UY= e"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "U"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "I,(I"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "1+I"
+  },
+  {
+   "page": 39,
+   "mark": "2",
+   "context": "2+I"
+  },
+  {
+   "page": 39,
+   "mark": "1",
+   "context": "3=I(I+1))andthechiralityγ(whichhaseigenvalue"
+  },
+  {
+   "page": 39,
+   "mark": "8",
+   "context": "sion of the special Jordan algebra J"
+  },
+  {
+   "page": 39,
+   "mark": "9",
+   "context": "2= JSpin"
+  },
+  {
+   "page": 39,
+   "mark": "8",
+   "context": "algebra [D-V.T] as applied to J"
+  },
+  {
+   "page": 39,
+   "mark": "8",
+   "context": "construction of the complexiﬁed associative envelope Cℓ9of J"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "EuclideanextensionofJ"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "TheassociativeenvelopeofthespinfactorJ"
+  },
+  {
+   "page": 40,
+   "mark": "2",
+   "context": "ra Cℓ9(C) is euclidean (and has the same real dimension 2×16"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "sionofthe10-dimensionalJordanalgebraJ"
+  },
+  {
+   "page": 40,
+   "mark": "9",
+   "context": "2.ThesplittingofCℓ"
+  },
+  {
+   "page": 40,
+   "mark": "0",
+   "context": "spinors.IndeedtheLiealgebraso(9, 1)belongstotheevenpartCℓ"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "topresent(following[BH09])themappingΓfromJ"
+  },
+  {
+   "page": 40,
+   "mark": "1",
+   "context": "µ= σ"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "8, a"
+  },
+  {
+   "page": 40,
+   "mark": "7",
+   "context": "0= iΓ"
+  },
+  {
+   "page": 40,
+   "mark": "3",
+   "context": "j= Γ"
+  },
+  {
+   "page": 40,
+   "mark": "j",
+   "context": "j= Γ3"
+  },
+  {
+   "page": 40,
+   "mark": "2",
+   "context": "satisfyingΓ"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "−1=−1([Γ−1, Γ"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "1"
+  },
+  {
+   "page": 40,
+   "mark": "1",
+   "context": "1a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "2"
+  },
+  {
+   "page": 40,
+   "mark": "2",
+   "context": "2a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "4"
+  },
+  {
+   "page": 40,
+   "mark": "4",
+   "context": "4a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "8"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "8a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "1"
+  },
+  {
+   "page": 40,
+   "mark": "1",
+   "context": "1a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "2"
+  },
+  {
+   "page": 40,
+   "mark": "2",
+   "context": "2a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "4"
+  },
+  {
+   "page": 40,
+   "mark": "4",
+   "context": "4a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "0"
+  },
+  {
+   "page": 40,
+   "mark": "0",
+   "context": "0a"
+  },
+  {
+   "page": 40,
+   "mark": "a",
+   "context": "8"
+  },
+  {
+   "page": 40,
+   "mark": "8",
+   "context": "8a"
+  },
+  {
+   "page": 40,
+   "mark": "1",
+   "context": "1, a"
+  },
+  {
+   "page": 40,
+   "mark": "2",
+   "context": "2, a"
+  },
+  {
+   "page": 40,
+   "mark": "4",
+   "context": "4, a"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "µ"
+  },
+  {
+   "page": 41,
+   "mark": "2",
+   "context": "π"
+  },
+  {
+   "page": 41,
+   "mark": "2",
+   "context": "(π"
+  },
+  {
+   "page": 41,
+   "mark": "5",
+   "context": "exactly2"
+  },
+  {
+   "page": 41,
+   "mark": "0",
+   "context": "0, a"
+  },
+  {
+   "page": 41,
+   "mark": "1",
+   "context": "1, a"
+  },
+  {
+   "page": 41,
+   "mark": "2",
+   "context": "2, a"
+  },
+  {
+   "page": 41,
+   "mark": "4",
+   "context": "4, a"
+  },
+  {
+   "page": 41,
+   "mark": "8",
+   "context": "8, a"
+  },
+  {
+   "page": 41,
+   "mark": "a",
+   "context": "2[Γ"
+  },
+  {
+   "page": 41,
+   "mark": "b",
+   "context": "2[Γa, Γ"
+  },
+  {
+   "page": 41,
+   "mark": "0",
+   "context": "2[Γa, Γb],a, b=−1,"
+  },
+  {
+   "page": 41,
+   "mark": "8",
+   "context": "2[Γa, Γb],a, b=−1, 0, . . . ,"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "µ"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "so(5, 5)withgenerators"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "µ"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "νΩ"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "νΩaν"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "µ,µ = 0,"
+  },
+  {
+   "page": 42,
+   "mark": "2",
+   "context": "µ,µ = 0, 1,"
+  },
+  {
+   "page": 42,
+   "mark": "4",
+   "context": "µ,µ = 0, 1, 2,"
+  },
+  {
+   "page": 42,
+   "mark": "8",
+   "context": "µ,µ = 0, 1, 2, 4,"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "ν"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "µΩ"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "µΩaµ,µ = 0,"
+  },
+  {
+   "page": 42,
+   "mark": "2",
+   "context": "µΩaµ,µ = 0, 1,"
+  },
+  {
+   "page": 42,
+   "mark": "4",
+   "context": "µΩaµ,µ = 0, 1, 2,"
+  },
+  {
+   "page": 42,
+   "mark": "8",
+   "context": "µΩaµ,µ = 0, 1, 2, 4,"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "0Ω"
+  },
+  {
+   "page": 42,
+   "mark": "0",
+   "context": "0Ωa"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "8Ω"
+  },
+  {
+   "page": 42,
+   "mark": "8",
+   "context": "8Ωa"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "0"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "R| = a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "R| = a1"
+  },
+  {
+   "page": 42,
+   "mark": "2",
+   "context": "R| = a1a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "R| = a1a2"
+  },
+  {
+   "page": 42,
+   "mark": "4",
+   "context": "R| = a1a2a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "R| = a1a2a4Ω"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "4"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "2"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "8Ω"
+  },
+  {
+   "page": 42,
+   "mark": "8",
+   "context": "8Ωa"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "8Ωa8"
+  },
+  {
+   "page": 42,
+   "mark": "0",
+   "context": "8Ωa8a"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "R| ⇔(1,"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "1"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "2"
+  },
+  {
+   "page": 42,
+   "mark": "0",
+   "context": "L| = a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "L| = a0"
+  },
+  {
+   "page": 42,
+   "mark": "8",
+   "context": "L| = a0a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "L| = a0a8Ω"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "8"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "4Ω"
+  },
+  {
+   "page": 42,
+   "mark": "4",
+   "context": "4Ωa"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "4Ωa4"
+  },
+  {
+   "page": 42,
+   "mark": "2",
+   "context": "4Ωa4a"
+  },
+  {
+   "page": 42,
+   "mark": "a",
+   "context": "4Ωa4a2"
+  },
+  {
+   "page": 42,
+   "mark": "1",
+   "context": "4Ωa4a2a"
+  },
+  {
+   "page": 42,
+   "mark": "2",
+   "context": "0⇔(1,"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "1Ω"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "1Ωa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "2Ω"
+  },
+  {
+   "page": 43,
+   "mark": "2",
+   "context": "2Ωa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "jΩ"
+  },
+  {
+   "page": 43,
+   "mark": "j",
+   "context": "jΩa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "4Ω"
+  },
+  {
+   "page": 43,
+   "mark": "4",
+   "context": "4Ωa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "0"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "jΩ"
+  },
+  {
+   "page": 43,
+   "mark": "j",
+   "context": "jΩa"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "jΩaj"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "jΩaja"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "j"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8Ω"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8Ωa8"
+  },
+  {
+   "page": 43,
+   "mark": "j",
+   "context": "8Ωa8a"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "0"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "j"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8Ω"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8Ωa8"
+  },
+  {
+   "page": 43,
+   "mark": "j",
+   "context": "8Ωa8a"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8Ωa8aj"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "8Ωa8aja"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "j"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8"
+  },
+  {
+   "page": 43,
+   "mark": "4",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "1",
+   "context": "3,"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "8"
+  },
+  {
+   "page": 43,
+   "mark": "a",
+   "context": "j"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "0, a"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "0, a"
+  },
+  {
+   "page": 43,
+   "mark": "0",
+   "context": "0, a"
+  },
+  {
+   "page": 46,
+   "mark": "3",
+   "context": "ProjectiveplaneinZ"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "a",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "b",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "4",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "7",
+   "context": "2e4jmod"
+  },
+  {
+   "page": 47,
+   "mark": "0",
+   "context": "2e4jmod7(= −F"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e4jmod7(= −F0"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2e4jmod7(= −F0j"
+  },
+  {
+   "page": 47,
+   "mark": "2",
+   "context": "2e4jmod7(= −F0je"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e4jmod7(= −F0je2"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "7",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "3",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e3"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "5",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e5"
+  },
+  {
+   "page": 47,
+   "mark": "e",
+   "context": "2"
+  },
+  {
+   "page": 47,
+   "mark": "6",
+   "context": "2e"
+  },
+  {
+   "page": 47,
+   "mark": "j",
+   "context": "2e6"
+  },
+  {
+   "page": 48,
+   "mark": "2",
+   "context": ", G"
+  },
+  {
+   "page": 48,
+   "mark": "4",
+   "context": ", G"
+  },
+  {
+   "page": 48,
+   "mark": "3",
+   "context": ", G"
+  },
+  {
+   "page": 48,
+   "mark": "5",
+   "context": ", G"
+  },
+  {
+   "page": 48,
+   "mark": "6",
+   "context": ", G"
+  },
+  {
+   "page": 48,
+   "mark": "2",
+   "context": ", X"
+  },
+  {
+   "page": 48,
+   "mark": "5",
+   "context": ", X2= X"
+  },
+  {
+   "page": 48,
+   "mark": "3",
+   "context": ", X"
+  },
+  {
+   "page": 48,
+   "mark": "2",
+   "context": "X"
+  },
+  {
+   "page": 48,
+   "mark": "k",
+   "context": "k= 1I,det X"
+  },
+  {
+   "page": 48,
+   "mark": "k",
+   "context": "k= 1I,det Xk= −1,"
+  },
+  {
+   "page": 48,
+   "mark": "2",
+   "context": "k= 1I,det Xk= −1,k= 1,"
+  },
+  {
+   "page": 48,
+   "mark": "3",
+   "context": "k= 1I,det Xk= −1,k= 1, 2,"
+  },
+  {
+   "page": 48,
+   "mark": "4",
+   "context": "k= 1I,det Xk= −1,k= 1, 2, 3,"
+  },
+  {
+   "page": 48,
+   "mark": "3",
+   "context": "= −X"
+  },
+  {
+   "page": 48,
+   "mark": "4",
+   "context": "= −X3X"
+  },
+  {
+   "page": 48,
+   "mark": "1",
+   "context": "= −X3X4, X"
+  },
+  {
+   "page": 48,
+   "mark": "3",
+   "context": "= −X3X4, X1X"
+  },
+  {
+   "page": 48,
+   "mark": "2",
+   "context": "= −X"
+  },
+  {
+   "page": 48,
+   "mark": "4",
+   "context": "= −X2X"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-pnp-transseries-grade-vs-cancelled-surreal",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:pnp-transseries-grade-vs-cancelled-surreal",
+  "kind": "remark",
+  "title": "Exponential transseries bandwidth separation ($3^{3n} \\succ n^k$) versus cancelled $2^n$ surreal ratios",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-p-vs-np-event-horizon",
+    "papers/quantum-observable-universe/blocks/prop-p-bandwidth-bound",
+    "papers/quantum-observable-universe/blocks/thm-geometry-of-incompleteness",
+    "papers/quantum-observable-universe/blocks/prop-skein-transseries-grade-and-counting-decision-barrier"
+  ],
+  "interprets": "papers/speculative-open-problems/blocks/rem-p-vs-np-event-horizon",
+  "cites": [
+    "references/conway1976"
+  ],
+  "tags": [
+    "P-vs-NP",
+    "transseries",
+    "surreal",
+    "bandwidth-bound",
+    "rung-1b"
+  ],
+  "leanRef": "qou:QOU.InformationTheory.SurrealBudgetGrade",
+  "text": "pnp-transseries-grade-vs-cancelled-surreal.md",
+  "provenance": "authored"
+}

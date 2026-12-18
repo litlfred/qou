@@ -116,6 +116,7 @@ inside a bracketed one.
 """
 from __future__ import annotations
 
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -133,6 +134,7 @@ import _path_bridge  # noqa: F401,E402
 import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -142,12 +144,14 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 25
+set_compute_dps(85)
 H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
 B_P = (0.0, 0.5, 0.5)
 B_N = (0.5, 0.5, 1.0)
-# transitions from the dual-support bisection, previous probe
-DUAL_P, DUAL_N = 0.47718474189158, 0.56984029056366
+# transitions from the dual-support bisection / gap window, previous probe
+_GAP_WIT = json.loads((HERE / "nfold_ip_coupling_duality_gap_probe.witness.json").read_text(encoding="utf-8"))
+DUAL_P = float(_GAP_WIT["data"]["window_h"]["lower"])
+DUAL_N = float(_GAP_WIT["data"]["window_h"]["upper"])
 
 _CACHE: dict = {}
 

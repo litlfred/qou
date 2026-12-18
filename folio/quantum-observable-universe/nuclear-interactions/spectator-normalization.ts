@@ -15,7 +15,7 @@ export default definition({
     "factorization",
   ],
   lean: { ref: "qou:QOU.Confinement.SpectatorNormalization",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:per-nucleon-channel-decomposition",

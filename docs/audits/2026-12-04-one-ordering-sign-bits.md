@@ -80,3 +80,27 @@ word it acts by (−1)^length (`word_neg`). So:
 So the second bit sees the pion only through its product with χ, as a word-level
 **grading** (strand count fixed), not a link invariant and not an energy. A chiral energy term built on this grading (as GMOR does with the
 condensate) would be a new definition, so it needs the owner's tap. Its size is not derived here.
+
+## Relative signs, row by row (2026-12-11)
+
+Lean: `QOU/StandardModel/SignBitsRelativeSigns.lean` (sorry-free). Every open sign is one of
+s₀, s₀·χ, s₀·C, s₀·χ·C (`two_bit_sign_eq`, `two_bit_sign_eq_C`, `two_bit_sign_eq_prod`). The
+relative signs s₀ below are derived; the values of χ and C stay unadopted (owner ruling 2026-12-04).
+
+| Row | Character | Relative sign (derived) | Source |
+|---|---|---|---|
+| sign of GMO ε | χ | GMO > 0 ⇔ χ = σ (forward) | `MurphyOctetQDeformedGmo.signs_of_orientation` |
+| Λ vs Σ⁰ order | χ | locked to ε: Λ > Σ⁰ ⇔ GMO > 0 | same theorem |
+| Gm orientation, crossing | χ | by definition (q ↦ q⁻¹, σ ↦ σ⁻¹) | `GmAutomorphisms`, `HelicityCommonSource.flip_hecke` |
+| chirality γ, Stokes ±i, Clifford order | C | γ fixed by (reverse order, ι ↦ −ι) together | `OneOrderingSignBits.gamma_reorder_conj` |
+| Bring orientation | C | by definition (c = complex conjugation) | `HyperchargeSignIsBringOrientation` |
+| sign of Y | C, relative to the T₃ order | yQ = +1/6 ⇔ upper (T₃ = +½) lepton is the neutrino; c flips Y | `hypercharge_sign_is_neutrino_isospin`, `minus_copy_c_flips` |
+| Witt factor orientations (Y vs colour, colour vs isospin) | none | **+1, forced** by the glue | `witt_relative_bits_derived` (`glue_orientations_iff`, PR #11752) |
+| common Witt orientation of the glue | χ·C | flipped by each bit, fixed by the product | `witt_common_orientation_sign`, `conj_zpow_eq_inv` |
+| sign of Y as seen by the glue | none | invisible in both orientations | `witt_blind_to_Y_sign` |
+
+**Answer to the Witt-class lead (PR #11752):** the two relative orientation bits of the
+hypercharge glue are **not** χ and C. They are not free at all: the glue forces them to +1. The one
+orientation left (the common one) lives on twists, which sit on the unit circle, where
+conjugation is inversion, so χ and C act on it the same way: it reads the product χ·C. The sign
+of Y is not seen by the glue; its bit is C relative to the T₃ order.

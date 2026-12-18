@@ -33,7 +33,7 @@ comparison reading, the logarithm taken after evaluation
 of $kT$, per-interface additive, and positive because every factor $z + d$ lies
 in $(0,1)$ at $q_0$.*
 
-## This part is settled
+**This part is settled**
 
 The bond log-ratio $L$ is exact for $z = q^{3}/(q^{2}+1)$ and applies wherever the canonical Markov trace appears. The
 three constants are closed forms:
@@ -54,7 +54,7 @@ is exactly the $\sigma$ / $\sigma^{-1}$ split — the $p$/$n$ distinction itself
 Convexity intuitions imported from ordinary statistical mechanics need checking
 rather than assuming.
 
-## The separate claim, which is open
+**The separate claim, which is open**
 
 **That $B = \alpha L$ is the nuclear binding energy is an interpretation, not a
 result.** It remains open, with the following evidence bearing on it:
@@ -81,16 +81,16 @@ binding formulation is a different one (the Layer-1 canonical
 $|\mathrm{tr}_M(q_0)|$ table, which reaches $-0.16\,\%$ to $+5.87\,\%$ on
 $\mathrm{D}$, $\mathrm{T}$, $^3$He and $^4$He).
 
-## Scope
+**Scope**
 
 No number changes. Every computation of $L$ stands as a correct free-energy
 difference; only the identification of that difference with the binding energy
 is open. The all-pairs extension is a separate
 matter and is retired for a separate reason: its bond multiset does not
 determine a braid word at all
-([the ordering ambiguity](#prop:canonical-closure-torus-chain)).
+([the ordering ambiguity](#conj:canonical-closure-torus-chain)).
 
-## Why the reading cannot supply the identification — prior to all three misses
+**Why the reading cannot supply the identification — prior to all three misses**
 
 The three bullets above are evidence about a formula. There is a prior fact
 about the *reading*, and it is an identity in $q$ rather than a measurement at

@@ -16,9 +16,11 @@
     "QOU.BraidKnot.SpechtFinrankWired.specht_finrank_sub_numSYT_wired_eq_zero"
   ],
   "scriptPath": "computations/probes/qou_round118_spechtbase_spechtdim_spechtc2_spechtdom_spechtfinrank_43c1_probe.py",
-  "scriptCommitSha": "fb22be2b5457264b1d92d434bc28eb32a8fc4a86",
-  "scriptHash": "a0b365729a1af83ccb3de545f521506272edeb9877895cfb600f90ae64b1af00",
-  "scriptSha256": "a0b365729a1af83ccb3de545f521506272edeb9877895cfb600f90ae64b1af00",
+  "scriptCommitSha": "e5a2ec54987b73a447ff2c0d8c05fdcfaa02584f",
+  "scriptHash": "874b0b0f7c4fe18247b1f1933671e324df2437c650b26abd85acc72e9d4d58df",
+  "scriptSha256": "874b0b0f7c4fe18247b1f1933671e324df2437c650b26abd85acc72e9d4d58df",
+  "q0Anchor": "independent",
+  "q0AnchorReason": "pure symmetric-group Specht/SYT combinatorics; no substrate q_0 dependence",
   "mpmathDps": 80,
   "metrics": {
     "baseChangeResidual": "1.686751670916883715895771848203203041234e-80",

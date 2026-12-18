@@ -47,7 +47,7 @@ cells of the map, and integer matrices. **No eigenvalue appears.** The analytic 
    (`no_genus_le_one_quotient_sees_all`).
 
    Also: the 19 rows are pairwise distinct (`fixedDim_rows_nodup`), so `S₅` has no Sunada
-   pair (bears on `conj:bring-isospectrality-question`, item 1, previously a probe only).
+   pair (bears on `rem:bring-isospectrality-question`, item 1, previously a probe only).
 
 5. **The harmonic 1-cochains of the Bring map are `2 × [2,1,1,1]`, with no analysis**
    (`hopf_trace_h1`). The cells of the map are the cosets of `⟨S⟩ ≅ C₄` (30 vertices),

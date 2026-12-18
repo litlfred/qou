@@ -11,6 +11,7 @@ export default remark({
   ],
   cites: ["cima-matheson-ross2006"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"The Lean sibling of the conjecture reduces the resolvent step to a single hypothesis\"" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): | [fine-structure observation](#rem:fine-structure-observation) | $1/\\alpha_{\\rm EM} = q \\cdot [9]_q \\cdot [10]_q + 2/(3\\pi)$ | $9$ and $10$ (genus-4 pair) |" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict): of the [Bring zero mode](#conj:em-coupling-bring-zero-mode),\n   identifying the contour integral with a specific Bloch-group\n   class on Bring's surface (the open computational sub-problem\n   already scoped there)" },
     { kind: "note", date: "2026-11-20", body: "Relocated from the block prose by the reading-order drain (qou-d4kh, owner ruling: every chapter strict):   - pole order 9, used by 1/α_EM\n    ([fine-structure observation](#rem:fine-structure-observation));" },

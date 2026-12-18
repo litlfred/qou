@@ -1,0 +1,694 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/observations/local-substrate-q-proof",
+    "path": "folio/quantum-observable-universe/observations/local-substrate-q-proof"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No branch/audit working labels, agent status markers or first-person work narration found in the .md body or the .ts title.",
+        "reviewed_at": "2026-08-08T08:22:01Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-sweep",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies fit-section-chapter. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {},
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-false-claim. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-vacuous. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-circular. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-overclaim. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. Resolved: the hadronic-mass alignment claim is removed."
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-hidden-dof. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-non-sequitur. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "ac65f258f53c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:14.200Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "severity": "minor",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Library ref `QOU.Experimental.LocalSubstrateQ` is a `def … : Prop` (\\ | q − q_measured\\ | ≤ Δq), never asserted. The sibling structure carries `defining_eq` and `q_approx` as fields; no theorem states existence or uniqueness of the root. Checked: the unique root of (1−q⁻¹)² = Vol(4₁)/(m_μ/m_e) with CODATA-2022 206.7682827 is 1.109978595642739… (matches the live anchor). The md's \"q = 1.1097 ± 0.001\" contains it (difference 2.8e−4), but 1.10998 does not round to 1.1097. prf: uniqueness argument (f(q) = (1−q⁻¹)² strictly increasing) is correct. \"The ±0.001 propagates from the CODATA uncertainty (2.2e−8)\" is wrong: that propagates to ~1e−9 on q; ±0.001 is a chosen tolerance. \"Aligns with hadronic mass predictions\" is an empirical remark inside a proof."
+      },
+      {
+        "field_hash": {
+          "md": "8e4e3b2362ab",
+          "ts": "f804984ed74c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:47:47.949Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "severity": "minor",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: the CAL-2 definition sentence was clarified; the unsupported +/-0.001 propagation claim and the 'aligns with hadronic predictions' remark are still present. No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Library ref `QOU.Experimental.LocalSubstrateQ` is a `def … : Prop` (\\ | q − q_measured\\ | ≤ Δq), never asserted. The sibling structure carries `defining_eq` and `q_approx` as fields; no theorem states existence or uniqueness of the root. Checked: the unique root of (1−q⁻¹)² = Vol(4₁)/(m_μ/m_e) with CODATA-2022 206.7682827 is 1.109978595642739… (matches the live anchor). The md's \"q = 1.1097 ± 0.001\" contains it (difference 2.8e−4), but 1.10998 does not round to 1.1097. prf: uniqueness argument (f(q) = (1−q⁻¹)² strictly increasing) is correct. \"The ±0.001 propagates from the CODATA uncertainty (2.2e−8)\" is wrong: that propagates to ~1e−9 on q; ±0.001 is a chosen tolerance. \"Aligns with hadronic mass predictions\" is an empirical remark inside a proof."
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-lean-narrative-divergence. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-citation-misuse. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-definitional-ambiguity. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-empirical-fragility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-physical-implausibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-reproducibility. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Block satisfies da-referee-verdict. No issues found.",
+        "reviewed_at": "2026-07-07T23:34:02Z",
+        "reviewed_sha": "df5c56d8df947b8e58b34838d46b988c7e7098d3",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-08T19:53:15.000Z",
+        "reviewed_sha": "37a749f046494ff4637b1c85cf6725287cdaa97f",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.498Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no negation contrast construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.564Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no rhetorical pivot construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.674Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no em dash construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.725Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no triples construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.770Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no closing aphorism construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.821Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no meta commentary construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.869Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no thesis restatement construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.931Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no performed warmth construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:22.983Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no superlative construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "2bab516f519c",
+          "ts": "f2f3cbd53af5"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:obs-b4",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-15T11:26:23.064Z",
+        "reviewed_sha": "0f9e02182b25b9691476d4545c85c32a243eb5cb",
+        "evidence": "Read full block in context; no nonspeakable construction present."
+      },
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:terminal-resolution-citations-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T17:55:08.000Z",
+        "reviewed_sha": "5d946066acee0ea26cd843f8b9a9a8c3df021b86",
+        "evidence": "Re-read of the last sentence: the claim that q aligns with hadronic mass predictions of terminal resolution is removed, since that proposition no longer predicts masses. No instance."
+      }
+    ],
+    "uses-editorial-completeness": [
+      {
+        "field_hash": {
+          "md": "a3f9fd79dabe",
+          "ts": "f804984ed74c"
+        },
+        "result": "warn",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T18:30:00.000Z",
+        "reviewed_sha": "f60933ebae4cd2c93b4ac5af617b31b3737edb2f",
+        "severity": "minor",
+        "evidence": "Independent QA of #8908 at f60933ebae. The PR removed the terminal-resolution alignment claim correctly. Pre-existing: the .md links rem:photonic-hall, conj:topological-mass-formula, def:algebraic-quantum-volume and prop:topological-mass-formula-algebraic, none of which is in uses[]."
+      }
+    ]
+  }
+}
