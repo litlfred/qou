@@ -197,13 +197,15 @@ theorem six_smul_pretzelClass_add_fiveTwo {y : F} (hy : y ^ 3 - 2 * y ^ 2 + 3 * 
 
 /-- **Bundled statement of `prop:pre-archimedean-pretzel-237-bloch-class`.** For `ε` a root
 of `w³ + w² − 1` in a commutative ring: (1) the saddle equation `w = (1 + w)²(1 − w)` of
-the pretzel potential is that cubic; (2) the pretzel class `2[−ε] + [ε²]` lies in `B(F)`;
+the pretzel potential is that cubic, and the other sign gives `w³ + w² − 2w − 1`; (2) the pretzel class `2[−ε] + [ε²]` lies in `B(F)`;
 (3) `6 · (2[−ε] + [ε²] + 6[ε]) = 0` in `P(F)`. -/
 theorem pretzel_bloch_class_statement {ε : F} (h : ε ^ 3 + ε ^ 2 - 1 = 0) :
     (∀ w : F, w = (1 + w) ^ 2 * (1 - w) → w ^ 3 + w ^ 2 - 1 = 0) ∧
+    (∀ w : F, w = -((1 + w) ^ 2 * (1 - w)) → w ^ 3 + w ^ 2 - 2 * w - 1 = 0) ∧
     pretzelClass ε ∈ BlochGroup F ∧
     (6 : ℕ) • (pretzelClass ε + (6 : ℕ) • cls ε) = 0 :=
-  ⟨fun _ hw => pretzel_saddle_cubic hw, pretzelClass_mem_blochGroup h,
+  ⟨fun _ hw => pretzel_saddle_cubic hw, fun _ hw => pretzel_saddle_cubic_neg hw,
+    pretzelClass_mem_blochGroup h,
     six_smul_pretzelClass_add h⟩
 
 end
