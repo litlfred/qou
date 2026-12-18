@@ -2291,6 +2291,7 @@ import QOU.Nuclear.NucleonEMMagneticSign
 import QOU.Nuclear.NucleonEMSharedCell
 import QOU.Nuclear.NPSelfPairingForced
 import QOU.Nuclear.NPBoundElectronVacuumRing
+import QOU.Nuclear.NPBoundElectronMarkovRatios
 import QOU.Nuclear.NPPremiseNSuperselection
 import QOU.Nuclear.NPChargeSymmetryTheta
 import QOU.Nuclear.NPSectorTracialState

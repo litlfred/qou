@@ -45,5 +45,10 @@ Electron-normalised units give m_n − m_p → 2m_e at q = 1 with the Hopf loop,
 (2 + 4u + 7u²). Comparison only: main 1.2761, CODATA 1.29333.
 
 ## Open
-Which coupling "Hopf link ⊕ e⁻" (nucleon-from-photons) denotes. Which unit and which divisor are derived. Lean of the
-Markov ratios themselves (8×8 / 16×16 matrices). The probes compute them exactly in sympy.
+Which coupling "Hopf link ⊕ e⁻" (nucleon-from-photons) denotes. Which unit and which divisor are derived.
+
+## 5. Markov ratios in Lean (Carl 16:27Z "prove in lean")
+`QOU.Nuclear.NPBoundElectronMarkovRatios`: V^{⊗4} splits into weight spaces W_m (dims 1,4,6,4,1) preserved by every σ_k;
+scaled generators q·σ_k, q·σ_k⁻¹ are matrices over ℤ[q] (checked against the 16×16 action by `check16.py`). Step lemmas
+for every prefix product, weight-space traces, and `clasp_ratio`, `loop_ratio` (pure `ring`, CommRing, no native_decide).
+The 2- vs 3-strand electron (stabilisation) equality remains probe-only (6 strands).
