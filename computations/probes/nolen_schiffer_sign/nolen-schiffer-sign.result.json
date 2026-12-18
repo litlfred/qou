@@ -1,5 +1,5 @@
 {
- "source": "/tmp/orl.json",
+ "source": "computations/probes/one_radius_law/one-radius-law.witness.json",
  "n_pairs": 8,
  "overshoot_count": {
   "err_q0sq": 2,
