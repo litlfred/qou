@@ -1,8 +1,8 @@
 {
   "engine": "python (no arithmetic)",
   "engineVersion": "python 3.13.18",
-  "computedAt": "2026-12-18T19:47:23.206792+00:00",
-  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
+  "computedAt": "2026-12-18T21:48:59.161762+00:00",
+  "commitSha": "81bfb4264907a39027ba134cfc17e01adc732e4a",
   "assertions": [
     {
       "name": "every_basis_present_and_quoting",
@@ -14,11 +14,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 4,
+  "durationMs": 8,
   "computation": "scorecard-epistemic-status",
   "scriptFile": "scorecard_epistemic_status.py",
   "scriptHash": "5bd5e79146f0",
-  "scriptCommitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
+  "scriptCommitSha": "6f48568c4b31e868534fa8d1261dd2489acfd11e",
   "precisionMetadata": {
     "compute_dps": 15,
     "output_dps": 60,
@@ -31,8 +31,10 @@
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "1.9.4"
+    "cvxpy": "1.9.4",
+    "pyhecke_native_build": "635ff02405e50b2e"
   },
   "invocation": {
     "argv": [
@@ -237,7 +239,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
@@ -289,7 +291,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
@@ -490,19 +492,19 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -541,7 +543,7 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
@@ -553,13 +555,13 @@
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -638,19 +640,19 @@
         "conjectures": [
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           }
@@ -699,19 +701,19 @@
         "conjectures": [
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -750,25 +752,25 @@
         "conjectures": [
           {
             "label": "conj:t1-interface-pairing",
-            "md": "folio/quantum-observable-universe/observations/t1-interface-pairing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/t1-interface-pairing.md",
             "lean_ref": "qou:QOU.Nuclear.T1InterfacePairing.PairBonus",
             "title": "Like-pair pairing from the isospin-triplet interface"
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -867,7 +869,7 @@
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -905,19 +907,19 @@
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -976,19 +978,19 @@
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -1040,19 +1042,19 @@
           },
           {
             "label": "conj:strong-charge-symmetric",
-            "md": "folio/quantum-observable-universe/observations/strong-charge-symmetric.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/strong-charge-symmetric.md",
             "lean_ref": "qou:QOU.Nuclear.MirrorPlacement.StrongChargeSymmetric",
             "title": "The strong part of the binding is charge symmetric"
           },
           {
             "label": "conj:three-strand-port-cap",
-            "md": "folio/quantum-observable-universe/observations/three-strand-port-cap.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/three-strand-port-cap.md",
             "lean_ref": "qou:QOU.Nuclear.PortCapBudget.SaturatedBudgetPlacement",
             "title": "Three-strand port cap of the production binding"
           },
           {
             "label": "conj:linear-spectral-measure",
-            "md": "folio/quantum-observable-universe/observations/linear-spectral-measure.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/linear-spectral-measure.md",
             "lean_ref": "qou:QOU.Nuclear.ProductionBindingHypotheses.LinearSpectralMeasure",
             "title": "Linear spectral measure of the production pair weight"
           },
@@ -1272,7 +1274,7 @@
         "conjectures": [
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
@@ -1309,7 +1311,7 @@
         "conjectures": [
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           }
@@ -1329,13 +1331,13 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
@@ -1366,13 +1368,13 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
@@ -1406,13 +1408,13 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
@@ -1444,19 +1446,19 @@
         "conjectures": [
           {
             "label": "conj:one-nuclear-density",
-            "md": "folio/quantum-observable-universe/observations/one-nuclear-density.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/one-nuclear-density.md",
             "lean_ref": "qou:QOU.Nuclear.OneDensityThreeReadings.OneDensity",
             "title": "Coulomb, shell term and Pauli ladder read one nuclear density"
           },
           {
             "label": "conj:site-packed-charge",
-            "md": "folio/quantum-observable-universe/observations/site-packed-charge.md",
+            "md": "folio/quantum-observable-universe/nuclear-interactions/site-packed-charge.md",
             "lean_ref": "qou:QOU.Nuclear.CoulombSiteSum.SitePackedCharge",
             "title": "Nuclear charge sits on packed sites one bond apart"
           },
           {
             "label": "conj:pauli-ladder-fermi-spacing",
-            "md": "folio/quantum-observable-universe/observations/pauli-ladder-fermi-spacing.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/pauli-ladder-fermi-spacing.md",
             "lean_ref": "qou:QOU.Nuclear.PauliLadderFermiSpacing.FermiSpacing",
             "title": "Pauli-ladder spacing at the radius-law Fermi energy"
           },
@@ -1540,7 +1542,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },
@@ -1606,7 +1608,7 @@
         "conjectures": [
           {
             "label": "conj:decay-energy-scale",
-            "md": "folio/quantum-observable-universe/observations/decay-energy-scale.md",
+            "md": "folio/quantum-observable-universe/fluid-dynamics/decay-energy-scale.md",
             "lean_ref": "qou:QOU.Nuclear.SplitScale.NucleonSplitScale",
             "title": "C3: the nucleon mass-split scale"
           },

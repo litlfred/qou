@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev"
   ],
-  "proofSketch": true,
   "text": "p1-spectral-sobolev-proof.md",
   "provenance": "authored"
 }

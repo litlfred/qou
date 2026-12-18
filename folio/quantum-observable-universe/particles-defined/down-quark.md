@@ -5,3 +5,5 @@
 $$
   \mathfrak{d} =  \nu \big|_{\mathcal{B}_3,\, +}^{\,\downarrow}
 $$
+
+*Strand and generation.* The restriction $\nu|$ fixes what the strand is: an unknot, the closure type of the neutrino. The generation index is a separate datum, the generation of the charged lepton the quark descends from ([Table 4](#tbl:knot-particle-dictionary-table4-data)). The two readings do not compete, and the [up](#def:up-quark) and down quark of one generation share both.
