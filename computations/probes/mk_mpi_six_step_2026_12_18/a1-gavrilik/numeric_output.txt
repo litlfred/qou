@@ -1,0 +1,21 @@
+[2],[3],[4] at q0: 2.010896866707122299754061072656312324779 3.043706208532521989408329910363825698167 4.109682411207941161776465472263548563266
+R=[3][4] = 12.50866587009051554645063523688271841918  measured mK±²/mπ±² = 12.51120685113764675494353357581313801243
+
+--- PRIMARY (preregistered) ---
+F1  q-GMO(q0) + [3][4], m_pi±                              m_eta^2/m_pi^2=   16.2069474204  m_eta= 561.8804268 MeV  dev=  2.55875 %
+
+--- reported variants (not decisive) ---
+F1' same, m_pi0 scale                                      m_eta^2/m_pi^2=   16.2069474204  m_eta= 543.3876196 MeV  dev=-0.816698 %
+F2  linear-mass eq.(2) at q0                               m_eta^2/m_pi^2=   18.9393869013  m_eta= 607.4020454 MeV  dev=  10.8677 %
+F3  eq.20 at q=e^{i pi/5} ([2]=phi), R=[3][4](q0)          m_eta^2/m_pi^2=   24.0173317402  m_eta= 683.9993208 MeV  dev=  24.8488 %
+F0  q=1 GMO, R=[3][4](q0)                                  m_eta^2/m_pi^2=   16.3448878268  m_eta=  564.266496 MeV  dev=  2.99428 %
+F1m q-GMO(q0), measured R (charged)                        m_eta^2/m_pi^2=   16.2103049395  m_eta= 561.9386249 MeV  dev=  2.56937 %
+F0m q=1 GMO, measured R (charged)                          m_eta^2/m_pi^2=   16.3482758015  m_eta= 564.3249736 MeV  dev=  3.00495 %
+
+[diag] [2] needed for exact eta with R=[3][4]: 2.078595090376559417796968956054378884601 -> real q = 1.322386554926178759500575116544278948396
+
+[D1] eq.21 f_K/f_pi at q0 = 1.013890470190323721023626523458223891112  vs FLAG 1.1932
+  [2]_+ = 2.12041474079 -> real q=1.41240002824;  m_eta pred with R=[3][4]: 539.832135 MeV, measured R: 539.8877429 MeV
+  [2]_- = -0.4716058518 -> unit-circle q, h=1.808841037;  m_eta pred with R=[3][4]: 539.832135 MeV, measured R: 539.8877429 MeV
+
+VERDICT F1: PASS | informative (closer than q=1 GMO)? True

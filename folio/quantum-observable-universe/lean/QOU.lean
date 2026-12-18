@@ -1438,6 +1438,7 @@ import QOU.EightfoldWay.LightQuarkSplitWeakIsospinAndBruhatPsl27
 import QOU.EightfoldWay.LinkingDoesNotFixCharge
 import QOU.EightfoldWay.MarkovTraceKeepsBothChannels
 import QOU.EightfoldWay.MesonCableAverageReadings
+import QOU.EightfoldWay.MesonCasimirJet
 import QOU.EightfoldWay.MesonEmEndpointNotQDim
 import QOU.EightfoldWay.MesonFusionReadingNotSelected
 import QOU.EightfoldWay.MesonGammaGammaRatioEquivalence
@@ -2726,6 +2727,7 @@ import QOU.StandardModel.QuarkBraidChargeObstruction
 import QOU.StandardModel.QuarkHyperchargeFromDeterminant
 import QOU.StandardModel.QuarkTopRowFromWeightSymmetry
 import QOU.StandardModel.QuarkWordMassDeterminant
+import QOU.StandardModel.CharmStrangeLabelCollapse
 import QOU.StandardModel.QuaternionicElectroweak
 import QOU.StandardModel.QuaternionicSpectralResolvents
 import QOU.StandardModel.RankFourReadingsDiffer
