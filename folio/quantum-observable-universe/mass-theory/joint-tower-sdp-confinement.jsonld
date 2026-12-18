@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Joint mass-tower confinement SDP at $q_0$ with GB-filtration + jet-order tracking",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-atom-knot-mass-derivation"
+    "papers/quantum-observable-universe/blocks/conj-atom-word-mass-derivation"
   ],
   "tags": [
     "sdp",

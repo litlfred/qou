@@ -270,7 +270,7 @@ abbrev TwoRowIdx (n : ℕ) : Type :=
   {lam : Nat.Partition (n + 1) // (partitionShape lam).rowLen 2 = 0}
 
 /-- The target of the two-row projection over `K`. -/
-abbrev TwoRowBlocks (K : Type*) [Field K] (n : ℕ) : Type _ :=
+abbrev TwoRowBlocks (K : Type*) [CommRing K] (n : ℕ) : Type _ :=
   ∀ lam : TwoRowIdx n, Matrix (StandardYoungTableau (partitionShape lam.1))
     (StandardYoungTableau (partitionShape lam.1)) K
 
@@ -488,12 +488,13 @@ theorem twoRowDim_eq {m k : ℕ} (h : k ≤ m) :
     twoRowDim m k = numStandardYoungTableaux (twoRow m k h) := by
   rw [twoRowDim, dif_pos h]
 
-theorem finrank_traceQuot_eq_range_sum {q : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    Module.finrank K (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+/-- The two-row block sizes, summed in squares, reindexed by second-row length.  No field. -/
+theorem sum_twoRow_card_sq_eq_range_sum (n : ℕ) :
+    ∑ lam : TwoRowIdx n,
+        Fintype.card (StandardYoungTableau (partitionShape lam.1))
+          * Fintype.card (StandardYoungTableau (partitionShape lam.1))
       = ∑ k ∈ Finset.range ((n + 1) / 2 + 1), twoRowDim (n + 1 - k) k ^ 2 := by
-  rw [finrank_traceQuot hq0 hq2 n,
-    ← Fin.sum_univ_eq_sum_range (fun k => twoRowDim (n + 1 - k) k ^ 2) ((n + 1) / 2 + 1)]
+  rw [← Fin.sum_univ_eq_sum_range (fun k => twoRowDim (n + 1 - k) k ^ 2) ((n + 1) / 2 + 1)]
   refine Fintype.sum_equiv (twoRowIdxEquiv n) _ _ ?_
   intro lam
   have hle : (partitionShape lam.1).rowLen 1 ≤ n + 1 - (partitionShape lam.1).rowLen 1 := by
@@ -510,6 +511,12 @@ theorem finrank_traceQuot_eq_range_sum {q : K} (hq0 : q ≠ 0)
       = Fintype.card (StandardYoungTableau (partitionShape lam.1)) :=
     (QOU.Mathlib.numStandardYoungTableaux_eq_natCard _).trans Nat.card_eq_fintype_card
   rw [twoRowIdxEquiv_apply, twoRowDim_eq hle, hshape, hnum, sq]
+
+theorem finrank_traceQuot_eq_range_sum {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    Module.finrank K (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n))
+      = ∑ k ∈ Finset.range ((n + 1) / 2 + 1), twoRowDim (n + 1 - k) k ^ 2 := by
+  rw [finrank_traceQuot hq0 hq2 n, sum_twoRow_card_sq_eq_range_sum]
 
 /-! ### Two-row tableau count = ballot number (field-free; copied from `TwoRowSYTBallot`) -/
 
@@ -636,13 +643,13 @@ theorem numSYT_twoRow_eq_ballot (m k : ℕ) (h : k ≤ m) :
 
 end Ballot
 
-/-- **`dim_K (H_n(q)/rad(wtrace)) = catalan (n+1)`**, over any `CharZero` field `K`, for
-`q ≠ 0` not a root of unity.  🛑 A dimension, **not** an isomorphism with `TL_n(δ)`. -/
-theorem finrank_traceQuot_eq_catalan {q : K} (hq0 : q ≠ 0)
-    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
-    (Module.finrank K (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) : ℤ)
+/-- **`Σ_{ℓ(λ) ≤ 2} (f^λ)² = catalan (n+1)`.**  Pure combinatorics, no field. -/
+theorem sum_twoRow_card_sq_eq_catalan (n : ℕ) :
+    ((∑ lam : TwoRowIdx n,
+        Fintype.card (StandardYoungTableau (partitionShape lam.1))
+          * Fintype.card (StandardYoungTableau (partitionShape lam.1)) : ℕ) : ℤ)
       = catalan (n + 1) := by
-  rw [finrank_traceQuot_eq_range_sum hq0 hq2 n, ← dimHLF_two_row_sq_sum (n + 1)]
+  rw [sum_twoRow_card_sq_eq_range_sum n, ← dimHLF_two_row_sq_sum (n + 1)]
   push_cast
   refine Finset.sum_congr rfl fun k hk => ?_
   have hkr : k < (n + 1) / 2 + 1 := Finset.mem_range.mp hk
@@ -652,6 +659,15 @@ theorem finrank_traceQuot_eq_catalan {q : K} (hq0 : q ≠ 0)
   rw [numSYT_twoRow_eq_ballot (n + 1 - k) k h1,
     show (n + 1 - k + k : ℕ) = n + 1 from by omega,
     ← dimHLF_two_row_eq_ballot (n + 1) k hk2]
+
+/-- **`dim_K (H_n(q)/rad(wtrace)) = catalan (n+1)`**, over any `CharZero` field `K`, for
+`q ≠ 0` not a root of unity.  🛑 A dimension, **not** an isomorphism with `TL_n(δ)`. -/
+theorem finrank_traceQuot_eq_catalan {q : K} (hq0 : q ≠ 0)
+    (hq2 : GenericParameter.NotRootOfUnity q) (n : ℕ) :
+    (Module.finrank K (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) : ℤ)
+      = catalan (n + 1) := by
+  rw [finrank_traceQuot hq0 hq2 n]
+  exact sum_twoRow_card_sq_eq_catalan n
 
 /-! ## The `ℝ` and `ℂ` instances
 
@@ -682,5 +698,229 @@ theorem finrank_traceQuot_eq_catalan_complex {q : ℂ} (hq0 : q ≠ 0)
     (Module.finrank ℂ (TraceQuot (wtrace q hq0 hq2 n) (wtrace_cyclic q hq0 hq2 n)) : ℤ)
       = catalan (n + 1) :=
   finrank_traceQuot_eq_catalan hq0 hq2 n
+
+/-! ## Over a commutative ring
+
+The three theorems hold over any commutative ring with `q * qi = 1`, `GenericUnits q`, and block
+separation by **unit** differences of the content power sums (the hypothesis of
+`heckeProductOf_surjective`).  Nothing else changes: "nonzero" becomes "unit" for the two-row
+Ocneanu weights, and that is what `GenericUnits q` gives. -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- `GenericUnits q` makes every `1 − (q²)^k` with `k > 0` a unit. -/
+theorem hgen_of_genericUnits {q : R} (hq2 : GenericParameter.GenericUnits q) :
+    ∀ k : ℕ, 0 < k → IsUnit (1 - (q ^ 2 : R) ^ k) := by
+  intro k hk
+  have h := hq2.isUnit (m := ((2 * k : ℕ) : ℤ)) (by omega)
+  rwa [GenericParameter.rzpow_natCast, pow_mul] at h
+
+/-- `GenericUnits q` makes `q² + 1` a unit: it divides `1 − q⁴`. -/
+theorem hq21_of_genericUnits {q : R} (hq2 : GenericParameter.GenericUnits q) :
+    IsUnit (q ^ 2 + 1) := by
+  have h := hgen_of_genericUnits hq2 2 (by norm_num)
+  have he : 1 - (q ^ 2) ^ 2 = (q ^ 2 + 1) * (1 - q ^ 2) := by ring
+  rw [he] at h
+  exact isUnit_of_mul_isUnit_left h
+
+/-- **The convention-D Ocneanu weight of an at-most-two-row shape is a unit**, over any
+commutative ring, from `IsUnit q` and `GenericUnits q`.  Ring form of
+`ocneanuWeight_ne_zero_of_two_rows`. -/
+theorem isUnit_ocneanuWeight_of_two_rows {q : R} (hq : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) (mu : YoungDiagram) (h : mu.rowLen 2 = 0) :
+    IsUnit (ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) mu) := by
+  have hq21 := hq21_of_genericUnits hq2
+  have hgen := hgen_of_genericUnits hq2
+  have e1 := Ring.mul_inverse_cancel _ hq21
+  rw [ocneanuWeight]
+  refine IsUnit.mul ((IsUnit.prod_iff).mpr fun c hc => ?_)
+    ((IsUnit.prod_iff).mpr fun c hc => ?_).ringInverse
+  · have hij : c.1 ≤ c.2 + 1 :=
+      le_trans (row_le_one_of_rowLen_two_eq_zero' h hc) (by omega)
+    obtain ⟨d, hd⟩ : ∃ d, c.2 + 2 = c.1 + (d + 1) := ⟨c.2 + 1 - c.1, by omega⟩
+    have key : q ^ (2 * c.1) * (q ^ 2 - 1 - q * (q ^ 3 * Ring.inverse (q ^ 2 + 1)))
+          + q ^ (2 * c.2 + 1) * (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+        = -(q ^ (2 * c.1) * (1 - (q ^ 2) ^ (d + 1)) * Ring.inverse (q ^ 2 + 1)) := by
+      have hp : q ^ (2 * c.2 + 4) = q ^ (2 * c.1) * (q ^ 2) ^ (d + 1) := by
+        rw [← pow_mul, ← pow_add]; congr 1; omega
+      have hp' : q ^ (2 * c.2 + 1) * q ^ 3 = q ^ (2 * c.2 + 4) := by
+        rw [← pow_add]
+      linear_combination (-(q ^ (2 * c.1) * (q ^ 2 - 1))) * e1
+        + Ring.inverse (q ^ 2 + 1) * hp' + Ring.inverse (q ^ 2 + 1) * hp
+    rw [key]
+    exact (((hq.pow _).mul (hgen _ (by omega))).mul hq21.ringInverse).neg
+  · have hh := hookLength_pos' hc
+    have key : q ^ (2 * hookLength mu c) - 1 = -(1 - (q ^ 2) ^ hookLength mu c) := by
+      rw [← pow_mul]; ring
+    rw [key]
+    exact (hgen _ hh).neg
+
+/-- The two-row projection over a commutative ring. -/
+noncomputable def twoRowProductOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) :
+    Hecke R q qi n →ₐ[R] TwoRowBlocks R n :=
+  Pi.algHom _ _ (fun lam => seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam.1))
+
+@[simp] theorem twoRowProductOf_apply (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (x : Hecke R q qi n) (lam : TwoRowIdx n) :
+    twoRowProductOf q qi hqi hq2 n x lam
+      = seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam.1) x := rfl
+
+/-- The block-separation hypothesis of `heckeProductOf_surjective`. -/
+def BlockSeparation (q : R) (n : ℕ) : Prop :=
+  ∀ lam lam' : Nat.Partition (n + 1), lam ≠ lam' →
+    ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)
+
+theorem twoRowProductOf_surjective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n) :
+    Function.Surjective (twoRowProductOf q qi hqi hq2 n) := by
+  intro f
+  obtain ⟨b, hb⟩ := heckeProductOf_surjective q qi hqi hq2 n hsep
+    (fun lam => if h : (partitionShape lam).rowLen 2 = 0 then f ⟨lam, h⟩ else 0)
+  refine ⟨b, ?_⟩
+  funext lam
+  have h1 : twoRowProductOf q qi hqi hq2 n b lam = heckeProductOf q qi hqi hq2 n b lam.1 := rfl
+  rw [h1, hb]
+  simp only [dif_pos lam.2]
+
+/-- **The radical of `wtraceOf` is the three-row part**, over a commutative ring. -/
+theorem mem_rad_iff_twoRow_blocks_vanishOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n)
+    (x : Hecke R q qi n) :
+    (∀ b : Hecke R q qi n, wtraceOf q qi hqi hq2 n (x * b) = 0)
+      ↔ ∀ lam : TwoRowIdx n,
+          seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam.1) x = 0 := by
+  have hq : IsUnit q := isUnit_of_mul_eq_one q qi hqi
+  have hq21 := hq21_of_genericUnits hq2
+  constructor
+  · intro h lam
+    by_contra hne
+    obtain ⟨i, j, hij⟩ : ∃ i j, seminormalRepOf q qi hqi hq2 n (partitionShape_card_succ lam.1) x i j
+        ≠ 0 := by
+      by_contra hc
+      push_neg at hc
+      exact hne (by ext a b; simpa using hc a b)
+    obtain ⟨b, hb⟩ := twoRowProductOf_surjective q qi hqi hq2 n hsep
+      (Function.update 0 lam (Matrix.single j i (1 : R)))
+    have hzero := h b
+    rw [wtraceOf_apply] at hzero
+    rw [← Equiv.sum_comp (partitionShapeEquiv (n + 1))
+      (fun ν : {ν : YoungDiagram // ν.cells.card = n + 1} =>
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1
+          * (seminormalRepOf q qi hqi hq2 n ν.2 (x * b)).trace)] at hzero
+    have hρ : ∀ (ν : Nat.Partition (n + 1)) (y : Hecke R q qi n),
+        seminormalRepOf q qi hqi hq2 n (partitionShapeEquiv (n + 1) ν).2 y
+          = heckeProductOf q qi hqi hq2 n y ν := fun _ _ => rfl
+    have hblk : ∀ ν : Nat.Partition (n + 1), ν ≠ lam.1 →
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) (partitionShapeEquiv (n + 1) ν).1
+          * (seminormalRepOf q qi hqi hq2 n (partitionShapeEquiv (n + 1) ν).2 (x * b)).trace
+          = 0 := by
+      intro ν hν
+      by_cases h2 : (partitionShape ν).rowLen 2 = 0
+      · have hbz : heckeProductOf q qi hqi hq2 n b ν = 0 := by
+          have h3 := congrFun hb ⟨ν, h2⟩
+          rw [Function.update_of_ne (show (⟨ν, h2⟩ : TwoRowIdx n) ≠ lam from
+            fun e => hν (congrArg Subtype.val e)), Pi.zero_apply] at h3
+          exact h3
+        rw [map_mul, hρ ν b, hbz, mul_zero, Matrix.trace_zero, mul_zero]
+      · have hw : ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1))
+            (partitionShapeEquiv (n + 1) ν).1 = 0 :=
+          ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 _
+            (Nat.pos_of_ne_zero h2)
+        rw [hw, zero_mul]
+    rw [Finset.sum_eq_single_of_mem lam.1 (Finset.mem_univ _)
+      (fun ν _ hν => hblk ν hν)] at hzero
+    have hbN : heckeProductOf q qi hqi hq2 n b lam.1 = Matrix.single j i (1 : R) := by
+      have h3 := congrFun hb lam
+      rw [Function.update_self] at h3
+      exact h3
+    rw [map_mul, hρ lam.1 b, hbN, hρ lam.1 x, Matrix.trace_mul_single,
+      MulOpposite.op_one, one_smul] at hzero
+    exact hij ((isUnit_ocneanuWeight_of_two_rows hq hq2 _ lam.2).mul_right_eq_zero.mp hzero)
+  · intro h b
+    rw [wtraceOf_apply]
+    refine Finset.sum_eq_zero ?_
+    rintro ⟨d, hd⟩ -
+    rcases Nat.eq_zero_or_pos (d.rowLen 2) with hrow | hrow
+    · obtain ⟨lam₀, hlam₀⟩ := exists_partitionShape_eq d hd
+      subst hlam₀
+      have hxb : seminormalRepOf q qi hqi hq2 n hd (x * b) = 0 := by
+        rw [map_mul, h ⟨lam₀, hrow⟩, zero_mul]
+      rw [hxb, Matrix.trace_zero, mul_zero]
+    · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 d hrow, zero_mul]
+
+/-- **`rad(wtraceOf) = ker(twoRowProductOf)`**, over a commutative ring. -/
+theorem traceRadicalIdeal_eq_kerOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n) :
+    traceRadicalIdeal (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n)
+      = TwoSidedIdeal.ker (twoRowProductOf q qi hqi hq2 n) := by
+  ext x
+  rw [mem_traceRadicalIdeal, TwoSidedIdeal.mem_ker]
+  refine (mem_rad_iff_twoRow_blocks_vanishOf q qi hqi hq2 n hsep x).trans ?_
+  constructor
+  · intro h; funext lam; exact h lam
+  · intro h lam; exact congrFun h lam
+
+/-- The two-row projection descended to `H/rad(wtraceOf)`. -/
+noncomputable def twoRowQuotHomOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n) :
+    TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n) →ₐ[R]
+      TwoRowBlocks R n where
+  toFun := Quotient.lift (⇑(twoRowProductOf q qi hqi hq2 n))
+    (fun x y h => by
+      have h' : x - y ∈ traceRadicalIdeal (wtraceOf q qi hqi hq2 n)
+          (wtraceOf_cyclic q qi hqi hq2 n) := (TwoSidedIdeal.rel_iff _ _ _).mp h
+      rw [traceRadicalIdeal_eq_kerOf q qi hqi hq2 n hsep, TwoSidedIdeal.mem_ker, map_sub,
+        sub_eq_zero] at h'
+      exact h')
+  map_one' := map_one (twoRowProductOf q qi hqi hq2 n)
+  map_mul' := by rintro ⟨a⟩ ⟨b⟩; exact map_mul (twoRowProductOf q qi hqi hq2 n) a b
+  map_zero' := map_zero (twoRowProductOf q qi hqi hq2 n)
+  map_add' := by rintro ⟨a⟩ ⟨b⟩; exact map_add (twoRowProductOf q qi hqi hq2 n) a b
+  commutes' r := (twoRowProductOf q qi hqi hq2 n).commutes r
+
+@[simp] theorem twoRowQuotHomOf_coe (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n)
+    (x : Hecke R q qi n) :
+    twoRowQuotHomOf q qi hqi hq2 n hsep
+        (x : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n))
+      = twoRowProductOf q qi hqi hq2 n x := rfl
+
+theorem twoRowQuotHomOf_bijective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n) :
+    Function.Bijective (twoRowQuotHomOf q qi hqi hq2 n hsep) := by
+  constructor
+  · rintro ⟨a⟩ ⟨b⟩ hab
+    refine Quotient.sound ((TwoSidedIdeal.rel_iff _ _ _).mpr ?_)
+    rw [traceRadicalIdeal_eq_kerOf q qi hqi hq2 n hsep, TwoSidedIdeal.mem_ker, map_sub,
+      sub_eq_zero]
+    exact hab
+  intro f
+  obtain ⟨b, hb⟩ := twoRowProductOf_surjective q qi hqi hq2 n hsep f
+  exact ⟨(b : TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n)), hb⟩
+
+/-- **`H_n(q)/rad(wtraceOf) ≃ₐ[R] ∏_{ℓ(λ) ≤ 2} M_{f^λ}(R)`**, over a commutative ring. -/
+noncomputable def traceQuotEquivOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hsep : BlockSeparation q n) :
+    TraceQuot (wtraceOf q qi hqi hq2 n) (wtraceOf_cyclic q qi hqi hq2 n) ≃ₐ[R] TwoRowBlocks R n :=
+  AlgEquiv.ofBijective _ (twoRowQuotHomOf_bijective q qi hqi hq2 n hsep)
+
+/-- **The two-row blocks are free of rank `catalan (n+1)`**, over a nontrivial commutative
+ring. -/
+theorem finrank_twoRowBlocks [Nontrivial R] (n : ℕ) :
+    Module.finrank R (TwoRowBlocks R n) = catalan (n + 1) := by
+  rw [Module.finrank_pi_fintype]
+  have h := sum_twoRow_card_sq_eq_catalan n
+  have h' : (∑ lam : TwoRowIdx n,
+      Fintype.card (StandardYoungTableau (partitionShape lam.1))
+        * Fintype.card (StandardYoungTableau (partitionShape lam.1))) = catalan (n + 1) := by
+    exact_mod_cast h
+  rw [← h']
+  refine Finset.sum_congr rfl fun lam _ => ?_
+  rw [Module.finrank_matrix, Module.finrank_self, mul_one]
+
+end RingForm
 
 end QOU.SchurWeyl.TraceQuotGeneric

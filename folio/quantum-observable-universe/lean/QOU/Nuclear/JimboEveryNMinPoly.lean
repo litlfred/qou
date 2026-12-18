@@ -26,10 +26,11 @@ universe u
 
 namespace QOU.Nuclear.JimboEveryN
 
-open Matrix QOU.Nuclear.TwoRowSpinDuality
+open QOU.Nuclear.TwoRowSpinDuality QOU.Core.TwoBlock
 
 variable {R : Type u} [CommRing R] {q : Rˣ}
 variable {A : Type*} [Ring A] [Algebra R A]
+variable {A₂ : Type*} [Ring A₂] [Algebra R A₂] (D : Doubling (R := R) A A₂)
 
 theorem UqRep.E_Ki (ρ : UqRep q A) : ρ.E * ρ.Ki = qp q 2 • (ρ.Ki * ρ.E) := by
   calc ρ.E * ρ.Ki = ρ.Ki * ρ.K * ρ.E * ρ.Ki := by rw [ρ.Ki_K, one_mul]
@@ -54,13 +55,14 @@ def UqRep.EFrel (ρ : UqRep q A) : Prop :=
 theorem trivialRep_EFrel : (trivialRep (q := q)).EFrel := by
   simp [UqRep.EFrel, trivialRep]
 
-theorem tensorV_EFrel (ρ : UqRep q A) (h : ρ.EFrel) : ρ.tensorV.EFrel := by
+theorem tensorV_EFrel (ρ : UqRep q A) (h : ρ.EFrel) : (ρ.tensorV D).EFrel := by
   have hxy := qp_one_mul_neg q
   unfold UqRep.EFrel at h ⊢
   simp only [hq] at h
   rw [smul_sub] at h
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [UqRep.tensorV, hq, Matrix.mul_apply, Fin.sum_univ_two, smul_smul, smul_sub, sub_smul,
+  simp only [UqRep.tensorV, D.blk_mul, D.blk_sub, D.blk_smul]
+  refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [hq, smul_smul, smul_sub, sub_smul,
       smul_add, mul_smul_comm, smul_mul_assoc, ρ.E_Ki, ρ.F_Ki, qp_two_eq, qp_neg_two_eq]
   all_goals first
     | (match_scalars <;> grind)
@@ -131,11 +133,12 @@ theorem UqRep.cas_Ki (ρ : UqRep q A) : ρ.cas * ρ.Ki = ρ.Ki * ρ.cas := by
 
 /-- `Δ(C)` on `M ⊗ V`, written with `C_M` as an atom. -/
 theorem tensorV_cas_eq (ρ : UqRep q A) :
-    ρ.tensorV.cas = !![qp q 1 • ρ.cas - (hq q * qp q (-1)) • ρ.Ki, hq q ^ 2 • ρ.F;
-      ((qp q 2 - 1) * hq q) • (ρ.Ki * ρ.E), (qp q 2 - 1) • ρ.Ki + qp q (-1) • ρ.cas] := by
+    (ρ.tensorV D).cas = D.blk (qp q 1 • ρ.cas - (hq q * qp q (-1)) • ρ.Ki) (hq q ^ 2 • ρ.F)
+      (((qp q 2 - 1) * hq q) • (ρ.Ki * ρ.E)) ((qp q 2 - 1) • ρ.Ki + qp q (-1) • ρ.cas) := by
   have hxy := qp_one_mul_neg q
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [UqRep.tensorV, UqRep.cas, hq, Matrix.mul_apply, Fin.sum_univ_two, smul_smul, smul_sub,
+  simp only [UqRep.tensorV, UqRep.cas, D.blk_mul, D.blk_smul, D.blk_add]
+  refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [hq, smul_smul, smul_sub,
       smul_add, mul_smul_comm, smul_mul_assoc, qp_two_eq]
   all_goals (match_scalars <;> grind)
 
@@ -154,8 +157,8 @@ theorem UqRep.E_cas' (ρ : UqRep q A) (hEF : ρ.EFrel) (x : A) :
 `C'² − [2] c C' + c² + (q − q⁻¹)² = 0`. On a block where `c = cas(m)` its roots are
 `cas(m + 1)` and `cas(m − 1)`. -/
 theorem tensorV_cas_quadratic (ρ : UqRep q A) (hEF : ρ.EFrel) :
-    ρ.tensorV.cas * ρ.tensorV.cas - (qp q 1 + qp q (-1)) • (diag2 ρ.cas * ρ.tensorV.cas)
-      + diag2 (ρ.cas * ρ.cas) + hq q ^ 2 • (1 : Matrix (Fin 2) (Fin 2) A) = 0 := by
+    (ρ.tensorV D).cas * (ρ.tensorV D).cas - (qp q 1 + qp q (-1)) • (D.ι ρ.cas * (ρ.tensorV D).cas)
+      + D.ι (ρ.cas * ρ.cas) + hq q ^ 2 • (1 : A₂) = 0 := by
   have hxy := qp_one_mul_neg q
   have rFE : hq q ^ 2 • (ρ.Ki * (ρ.F * ρ.E)) =
       ρ.cas * ρ.Ki - qp q 1 • (1 : A) - qp q (-1) • (ρ.Ki * ρ.Ki) := by
@@ -167,9 +170,10 @@ theorem tensorV_cas_quadratic (ρ : UqRep q A) (hEF : ρ.EFrel) :
   have rEF := congrArg (ρ.Ki * ·) hEF
   simp only [hq, mul_smul_comm, mul_sub, ← mul_assoc, ρ.Ki_K] at rEF
   simp only [mul_assoc] at rEF
-  rw [tensorV_cas_eq]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [diag2, Matrix.mul_apply, Fin.sum_univ_two, smul_smul, smul_sub, sub_smul,
+  rw [tensorV_cas_eq D, D.zero_eq_blk]
+  simp only [D.ι_eq_blk, D.one_eq_blk, D.blk_mul, D.blk_smul, D.blk_add, D.blk_sub]
+  refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [smul_smul, smul_sub, sub_smul,
       smul_add, add_smul, mul_smul_comm, smul_mul_assoc, mul_add, add_mul, mul_sub, sub_mul,
       mul_assoc, ρ.Ki_cas', ρ.F_cas' hEF, ρ.E_cas' hEF, ← ρ.cas_F hEF, ← ρ.cas_E hEF,
       ← ρ.cas_Ki, ρ.F_Ki', ρ.E_Ki', ρ.F_Ki, ρ.E_Ki, ρ.Ki_K', ρ.Ki_K, qp_two_eq, qp_neg_two_eq, hq]
@@ -367,32 +371,34 @@ theorem UqRep.cas_two_eq_zero (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q)
 theorem tower_EFrel (n : ℕ) : (tower q n).ρ.EFrel := by
   induction n with
   | zero => exact trivialRep_EFrel
-  | succ n ih => exact tensorV_EFrel _ ih
+  | succ n ih => exact tensorV_EFrel (tower q n).D _ ih
 
 /-- `E` on `M ⊗ V` is upper triangular: `E'^k = [[q^k E^k, c E^{k−1}], [0, q^{−k} E^k]]`. -/
-theorem tensorV_E_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, ρ.tensorV.E ^ (k + 1) =
-    !![qp q (k + 1) • ρ.E ^ (k + 1), c • ρ.E ^ k; 0, qp q (-(k + 1 : ℤ)) • ρ.E ^ (k + 1)] := by
+theorem tensorV_E_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, (ρ.tensorV D).E ^ (k + 1) =
+    D.blk (qp q (k + 1) • ρ.E ^ (k + 1)) (c • ρ.E ^ k) 0 (qp q (-(k + 1 : ℤ)) • ρ.E ^ (k + 1)) := by
   have hxy := qp_one_mul_neg q
   induction k with
   | zero =>
     refine ⟨1, ?_⟩
-    ext i j; fin_cases i <;> fin_cases j <;> simp [UqRep.tensorV]
+    rw [pow_one]; simp only [UqRep.tensorV]
+    refine D.blk_congr ?_ ?_ ?_ ?_ <;> simp
   | succ k ih =>
     obtain ⟨c, hc⟩ := ih
     refine ⟨qp q (k + 1) + c * qp q (-1), ?_⟩
     rw [pow_succ, hc]
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [UqRep.tensorV, Matrix.mul_apply, Fin.sum_univ_two, smul_smul, smul_mul_assoc,
+    simp only [UqRep.tensorV, D.blk_mul]
+    refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [smul_smul, smul_mul_assoc,
         mul_smul_comm, ← pow_succ, add_smul]
     all_goals first
       | (congr 1; rw [← qp_add]; congr 1; push_cast; ring)
       | (rw [mul_comm]; congr 1; rw [← qp_add]; congr 1; push_cast; ring)
       | (congr 1; ring)
 
-theorem tensorV_E_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.E ^ k = 0) : ρ.tensorV.E ^ (k + 1) = 0 := by
-  obtain ⟨c, hc⟩ := tensorV_E_pow ρ k
-  rw [hc, pow_succ, h, zero_mul]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+theorem tensorV_E_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.E ^ k = 0) : (ρ.tensorV D).E ^ (k + 1) = 0 := by
+  obtain ⟨c, hc⟩ := tensorV_E_pow D ρ k
+  rw [hc, pow_succ, h, zero_mul, D.zero_eq_blk]
+  refine D.blk_congr ?_ ?_ ?_ ?_ <;> simp
 
 theorem UqRep.F_pow_Ki (ρ : UqRep q A) (k : ℕ) :
     ρ.F ^ k * ρ.Ki = qp q (-2 * (k : ℤ)) • (ρ.Ki * ρ.F ^ k) := by
@@ -404,57 +410,39 @@ theorem UqRep.F_pow_Ki (ρ : UqRep q A) (k : ℕ) :
     congr 2; push_cast; ring
 
 /-- `F` on `M ⊗ V` is lower triangular: `F'^k = [[F^k, 0], [c K⁻¹ F^{k−1}, F^k]]`. -/
-theorem tensorV_F_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, ρ.tensorV.F ^ (k + 1) =
-    !![ρ.F ^ (k + 1), 0; c • (ρ.Ki * ρ.F ^ k), ρ.F ^ (k + 1)] := by
+theorem tensorV_F_pow (ρ : UqRep q A) (k : ℕ) : ∃ c : R, (ρ.tensorV D).F ^ (k + 1) =
+    D.blk (ρ.F ^ (k + 1)) 0 (c • (ρ.Ki * ρ.F ^ k)) (ρ.F ^ (k + 1)) := by
   induction k with
   | zero =>
     refine ⟨1, ?_⟩
-    ext i j; fin_cases i <;> fin_cases j <;> simp [UqRep.tensorV]
+    rw [pow_one]; simp only [UqRep.tensorV]
+    refine D.blk_congr ?_ ?_ ?_ ?_ <;> simp
   | succ k ih =>
     obtain ⟨c, hc⟩ := ih
     refine ⟨c + qp q (-2 * ((k + 1 : ℕ) : ℤ)), ?_⟩
     rw [pow_succ, hc]
-    ext i j; fin_cases i <;> fin_cases j <;>
-      simp [UqRep.tensorV, Matrix.mul_apply, Fin.sum_univ_two, ← pow_succ, add_smul,
+    simp only [UqRep.tensorV, D.blk_mul]
+    refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+      simp [← pow_succ, add_smul,
         smul_mul_assoc, mul_assoc, ρ.F_pow_Ki]
 
-theorem tensorV_F_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.F ^ k = 0) : ρ.tensorV.F ^ (k + 1) = 0 := by
-  obtain ⟨c, hc⟩ := tensorV_F_pow ρ k
-  rw [hc, pow_succ, h, zero_mul, mul_zero, smul_zero]
-  ext i j; fin_cases i <;> fin_cases j <;> simp
+theorem tensorV_F_nil (ρ : UqRep q A) {k : ℕ} (h : ρ.F ^ k = 0) : (ρ.tensorV D).F ^ (k + 1) = 0 := by
+  obtain ⟨c, hc⟩ := tensorV_F_pow D ρ k
+  rw [hc, pow_succ, h, zero_mul, mul_zero, smul_zero, D.blk_zero]
 
 theorem tower_E_nil (n : ℕ) : (tower q n).ρ.E ^ (n + 1) = 0 := by
   induction n with
   | zero => show (0 : R) ^ 1 = 0; simp
-  | succ n ih => exact tensorV_E_nil _ ih
+  | succ n ih => exact tensorV_E_nil (tower q n).D _ ih
 
 theorem tower_F_nil (n : ℕ) : (tower q n).ρ.F ^ (n + 1) = 0 := by
   induction n with
   | zero => show (0 : R) ^ 1 = 0; simp
-  | succ n ih => exact tensorV_F_nil _ ih
+  | succ n ih => exact tensorV_F_nil (tower q n).D _ ih
 
 section KWeights
 
 open Polynomial
-
-theorem blockdiag_pow (a b : A) (k : ℕ) :
-    (!![a, 0; 0, b] : Matrix (Fin 2) (Fin 2) A) ^ k = !![a ^ k, 0; 0, b ^ k] := by
-  induction k with
-  | zero => ext i j; fin_cases i <;> fin_cases j <;> simp
-  | succ k ih =>
-    rw [pow_succ, ih]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, pow_succ]
-
-theorem aeval_blockdiag (a b : A) (p : R[X]) :
-    aeval (!![a, 0; 0, b] : Matrix (Fin 2) (Fin 2) A) p = !![aeval a p, 0; 0, aeval b p] := by
-  induction p using Polynomial.induction_on' with
-  | add p r hp hr =>
-    rw [map_add, hp, hr, map_add, map_add]
-    ext i j; fin_cases i <;> fin_cases j <;> simp
-  | monomial k c =>
-    rw [aeval_monomial, aeval_monomial, aeval_monomial, blockdiag_pow,
-      Matrix.algebraMap_eq_diagonal]
-    ext i j; fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply]
 
 theorem aeval_smul_eq_comp (c : R) (x : A) (p : R[X]) :
     aeval (c • x) p = aeval x (p.comp (C c * X)) := by
@@ -500,12 +488,11 @@ theorem tower_K_nodal (n : ℕ) :
     rw [Lagrange.nodal, Fin.prod_univ_one]
     simp [wPts]
   | succ n ih =>
-    show aeval (!![qp q 1 • (tower q n).ρ.K, 0; 0, qp q (-1) • (tower q n).ρ.K]) _ = 0
-    rw [aeval_blockdiag, aeval_smul_eq_comp, aeval_smul_eq_comp]
+    show aeval ((tower q n).D.blk (qp q 1 • (tower q n).ρ.K) 0 0 (qp q (-1) • (tower q n).ρ.K)) _ = 0
+    rw [Doubling.aeval_blkdiag, aeval_smul_eq_comp, aeval_smul_eq_comp]
     obtain ⟨r1, h1⟩ := nodal_wPts_comp_up (q := q) n
     obtain ⟨r2, h2⟩ := nodal_wPts_comp_down (q := q) n
-    rw [h1, h2, map_mul, map_mul, ih, zero_mul, zero_mul]
-    ext i j; fin_cases i <;> fin_cases j <;> simp
+    rw [h1, h2, map_mul, map_mul, ih, zero_mul, zero_mul, Doubling.blk_zero]
 
 end KWeights
 
@@ -595,38 +582,29 @@ section Step
 
 open Polynomial
 
-theorem diag2_sum {ι : Type*} (s : Finset ι) (f : ι → A) :
-    diag2 (∑ i ∈ s, f i) = ∑ i ∈ s, diag2 (f i) := by
-  classical
-  induction s using Finset.induction_on with
-  | empty => ext i j; fin_cases i <;> fin_cases j <;> simp [diag2]
-  | insert a s ha ih => rw [Finset.sum_insert ha, Finset.sum_insert ha, diag2_add, ih]
-
-theorem diag2_mul (a b : A) : diag2 a * diag2 b = diag2 (a * b) := by
-  ext i j; fin_cases i <;> fin_cases j <;> simp [diag2, Matrix.mul_apply]
-
 theorem UqRep.cas_Ki' (ρ : UqRep q A) (x : A) : ρ.cas * (ρ.Ki * x) = ρ.Ki * (ρ.cas * x) := by
   rw [← mul_assoc, ρ.cas_Ki, mul_assoc]
 
-theorem diag2_cas_comm (ρ : UqRep q A) (hEF : ρ.EFrel) :
-    diag2 ρ.cas * ρ.tensorV.cas = ρ.tensorV.cas * diag2 ρ.cas := by
-  rw [tensorV_cas_eq]
-  ext i j; fin_cases i <;> fin_cases j <;>
-    simp [diag2, Matrix.mul_apply, mul_sub, sub_mul, mul_add, add_mul, mul_smul_comm,
+theorem ι_cas_comm (ρ : UqRep q A) (hEF : ρ.EFrel) :
+    D.ι ρ.cas * (ρ.tensorV D).cas = (ρ.tensorV D).cas * D.ι ρ.cas := by
+  rw [tensorV_cas_eq D]
+  simp only [D.ι_eq_blk, D.blk_mul]
+  refine D.blk_congr ?_ ?_ ?_ ?_ <;>
+    simp [mul_sub, sub_mul, mul_add, add_mul, mul_smul_comm,
       smul_mul_assoc, ρ.cas_Ki, ρ.cas_Ki', ρ.cas_F hEF, mul_assoc, ρ.cas_E hEF]
 
 /-- On a block of `M` where `C = cas(m)`, the Casimir of `M ⊗ V` satisfies
 `(C' − cas(m+1))(C' − cas(m−1)) = 0`. -/
 theorem tensorV_cas_block (ρ : UqRep q A) (hEF : ρ.EFrel) (m : ℤ) (e : A)
     (he : ρ.cas * e = casZ q m • e) :
-    aeval ρ.tensorV.cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) * diag2 e = 0 := by
+    aeval (ρ.tensorV D).cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) * D.ι e = 0 := by
   have hxy := qp_one_mul_neg q
-  have hDw : diag2 ρ.cas * diag2 e = casZ q m • diag2 e := by rw [diag2_mul, he, diag2_smul]
-  have hDYw : diag2 ρ.cas * (ρ.tensorV.cas * diag2 e) = casZ q m • (ρ.tensorV.cas * diag2 e) := by
-    rw [← mul_assoc, diag2_cas_comm ρ hEF, mul_assoc, hDw, mul_smul_comm]
-  have hDDw : diag2 (ρ.cas * ρ.cas) * diag2 e = (casZ q m * casZ q m) • diag2 e := by
-    rw [← diag2_mul, mul_assoc, hDw, mul_smul_comm, hDw, smul_smul]
-  have hQ := congrArg (· * diag2 e) (tensorV_cas_quadratic ρ hEF)
+  have hDw : D.ι ρ.cas * D.ι e = casZ q m • D.ι e := by rw [← map_mul, he, map_smul]
+  have hDYw : D.ι ρ.cas * ((ρ.tensorV D).cas * D.ι e) = casZ q m • ((ρ.tensorV D).cas * D.ι e) := by
+    rw [← mul_assoc, ι_cas_comm D ρ hEF, mul_assoc, hDw, mul_smul_comm]
+  have hDDw : D.ι (ρ.cas * ρ.cas) * D.ι e = (casZ q m * casZ q m) • D.ι e := by
+    rw [map_mul, mul_assoc, hDw, mul_smul_comm, hDw, smul_smul]
+  have hQ := congrArg (· * D.ι e) (tensorV_cas_quadratic D ρ hEF)
   simp only [add_mul, sub_mul, zero_mul, smul_mul_assoc, mul_assoc, one_mul] at hQ
   rw [hDYw, hDDw] at hQ
   have a1 : qp q (m + 1 + 1) = qp q (m + 1) * qp q 1 := qp_add q _ _
@@ -640,9 +618,9 @@ theorem tensorV_cas_block (ρ : UqRep q A) (hEF : ρ.EFrel) (m : ℤ) (e : A)
     simp only [casZ, hq]; rw [a1, a2, a3, a4]
     linear_combination (qp q (m + 1) ^ 2 + qp q (-(m + 1)) ^ 2 + 2) * hxy
       + (qp q 1 ^ 2 + qp q (-1) ^ 2 - 2) * a5
-  have hA : aeval ρ.tensorV.cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) =
-      ρ.tensorV.cas * ρ.tensorV.cas - (casZ q (m + 1) + casZ q (m - 1)) • ρ.tensorV.cas
-        + (casZ q (m + 1) * casZ q (m - 1)) • (1 : Matrix (Fin 2) (Fin 2) A) := by
+  have hA : aeval (ρ.tensorV D).cas ((X - C (casZ q (m + 1))) * (X - C (casZ q (m - 1)))) =
+      (ρ.tensorV D).cas * (ρ.tensorV D).cas - (casZ q (m + 1) + casZ q (m - 1)) • (ρ.tensorV D).cas
+        + (casZ q (m + 1) * casZ q (m - 1)) • (1 : A₂) := by
     simp only [map_mul, map_sub, aeval_X, aeval_C, Algebra.algebraMap_eq_smul_one, sub_mul, mul_sub,
       smul_mul_assoc, mul_smul_comm, one_mul, mul_one, smul_smul]
     module
@@ -654,15 +632,15 @@ theorem tensorV_cas_block (ρ : UqRep q A) (hEF : ρ.EFrel) (m : ℤ) (e : A)
 `(C' − 2)·∏_k (C' − cas(n + 1 − 2k))` kills the Casimir of `M ⊗ V`. -/
 theorem tensorV_nodal_two (ρ : UqRep q A) (hEF : ρ.EFrel) (hg : Generic q) (n : ℕ)
     (hC : aeval ρ.cas (Lagrange.nodal Finset.univ (casPts q n)) = 0) :
-    aeval ρ.tensorV.cas ((X - C 2) * Lagrange.nodal Finset.univ (casPts q (n + 1))) = 0 := by
+    aeval (ρ.tensorV D).cas ((X - C 2) * Lagrange.nodal Finset.univ (casPts q (n + 1))) = 0 := by
   have hc := (lagIdem_complete ρ.cas (casPts q n) (casPts_sub_isUnit hg n) hC).complete
-  rw [← mul_one (aeval _ _), ← diag2_one, ← hc, diag2_sum, Finset.mul_sum]
+  rw [← mul_one (aeval _ _), ← map_one D.ι, ← hc, map_sum, Finset.mul_sum]
   refine Finset.sum_eq_zero (fun k _ => ?_)
   have hk := k.2
   have he : ρ.cas * lagIdem ρ.cas (casPts q n) k =
       casZ q ((n : ℤ) - 2 * (k : ℕ)) • lagIdem ρ.cas (casPts q n) k := by
     rw [mul_lagIdem _ _ hC, casPts_eq]
-  have hw := tensorV_cas_block ρ hEF _ _ he
+  have hw := tensorV_cas_block D ρ hEF _ _ he
   refine aeval_mul_eq_zero_of_two_roots _ _ _ _ (casZ_sub_isUnit hg (by omega) (by omega)) hw _
     ?_ ?_
   · have ha : casZ q ((n : ℤ) - 2 * (k : ℕ) + 1) = casPts q (n + 1) ⟨k, by omega⟩ := by
@@ -703,7 +681,7 @@ theorem tower_cas_nodal (hg : Generic q) :
     nodal_of_nodal_mul_two (tower q (n + 1)).ρ (tower_EFrel (n + 1)) hg (n + 1) (n + 2)
       (tower_E_nil (n + 1)) (tower_F_nil (n + 1)) (tower_K_nodal (n + 1)) (casPts q (n + 1))
       (casPts_sub_isUnit hg (n + 1)) (two_sub_casPts_isUnit hg (n + 1))
-      (tensorV_nodal_two (tower q n).ρ (tower_EFrel n) hg n (tower_cas_nodal hg n))
+      (tensorV_nodal_two (tower q n).D (tower q n).ρ (tower_EFrel n) hg n (tower_cas_nodal hg n))
 
 /-- **The Jimbo duality data on `V^{⊗n}` for every `n`, with no hypothesis beyond `q` generic.**
 The isotypic idempotents are polynomials in the Casimir, and the Jucys–Murphy sum acts on the

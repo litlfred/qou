@@ -1,0 +1,96 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0557",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines`…",
+  "decides": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines`…",
+  "statement": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines` the word.",
+  "topics": [
+    "lean",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L714",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L714",
+      "quote": "note by glossary rules, we need things like photon, electron. etc to be defined in lean and index."
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11033",
+      "url": "https://github.com/litlfred/qou/pull/11033"
+    }
+  ],
+  "decidedAt": "2026-12-03",
+  "raisedAt": "2026-12-03",
+  "history": [
+    {
+      "at": "2026-12-03",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 714"
+    }
+  ],
+  "summary": "Physical names (photon, electron, ...) are defined in Lean and indexed: each names a definition block with a Lean declaration, listed in the index of definitions, that `defines`…",
+  "createdAt": "2026-12-03",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L714",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11033",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

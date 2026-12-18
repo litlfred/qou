@@ -10,7 +10,7 @@ whether properties holding at generic q persist through q = 1.
 LaTeX label: `def:classical-limit-obstruction`
 
 ## References
-- [yekutieli2010] https://doi.org/10.1016/j.aim.2009.12.006
+- [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
 - [leitner2026] §8/classical-limit-obstruction
 -/
 
@@ -45,7 +45,7 @@ structure ClassicalLimitObstruction where
   deformation_extends : carrier → Prop
   /-- A deformation extends iff its obstruction class vanishes.
       This is the content of the Hochschild deformation theorem. -/
-  -- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2009.12.006
+  -- Ref: [yekutieli2010] https://doi.org/10.1016/j.aim.2010.03.002
   extends_iff_zero : ∀ (obs : carrier),
     deformation_extends obs ↔ obs = (0 : carrier)
   /-- The obstruction class of the substrate parameter. -/

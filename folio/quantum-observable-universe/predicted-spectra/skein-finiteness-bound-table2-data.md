@@ -1,8 +1,8 @@
-| $A$ | $\hat{V}$ signs | $P$ sign | Stable? |
+| $A$ | $\hat{V}_i$ signs, $i = 0, \dots, A-2$ | $P = \prod_i \hat{V}_i$ | Trace of the full normal form (shell-closure build) |
 |:---:|:---:|:---:|:---:|
-| $1$ | $(+)$ | $+$ | Yes |
-| $2$ | $(+)$ | $+$ | Yes |
-| $3$ | $(+, +)$ | $+$ | Yes |
-| $4$ | $(+, +, +)$ | $+$ | Yes (shell-closure) |
-| $5$ | $(+, +, +, +)$ | $+$ | Yes |
-| $6$ | All $+$ but product $< 0$ | $-$ | **No** |
+| $1$ | (no generator) | $+$ (empty product) | $+$ |
+| $2$ | $(+)$ | $+$ | $+$ |
+| $3$ | $(+, +)$ | $+$ | $+$ |
+| $4$ | $(+, +, +)$ | $+$ | $+$ (shell closure) |
+| $5$ | $(+, +, +, +)$ | $+$ | $+$ |
+| $6$ | $(+, +, +, +, +)$ | $+$ | $-$ |

@@ -76,7 +76,10 @@ open QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm
 
 section Generic
 
-variable {R : Type*} [Field R]
+/-! Over any commutative ring, `q⁻¹` is read as `Ring.inverse q`; the unit hypotheses are
+`q ≠ 0`, `q² + 1 ≠ 0` over a field. -/
+
+variable {R : Type*} [CommRing R]
 
 /-- The four letters `σ₁, σ₂, σ₁⁻¹, σ₂⁻¹` on the proton weight space `W_p`. -/
 def genA (q : R) : Fin 4 → Matrix (Fin 3) (Fin 3) R :=
@@ -95,16 +98,16 @@ noncomputable def rhoA (q : R) : FreeAlgebra R (Fin 4) →ₐ[R] Matrix (Fin 3) 
 noncomputable def rhoB (q : R) : FreeAlgebra R (Fin 4) →ₐ[R] Matrix (Fin 3) (Fin 3) R :=
   FreeAlgebra.lift R (genB q)
 
-theorem intertwine_gen (q : R) (hq : q ≠ 0) (i : Fin 4) :
+theorem intertwine_gen (q : R) (hq : IsUnit q) (i : Fin 4) :
     P q * genA q i = genB q i * P q := by
   fin_cases i
-  · exact intertwine₁ q hq.isUnit
-  · exact intertwine₂ q hq.isUnit
-  · exact intertwine₁Inv q hq.isUnit
-  · exact intertwine₂Inv q hq.isUnit
+  · exact intertwine₁ q hq
+  · exact intertwine₂ q hq
+  · exact intertwine₁Inv q hq
+  · exact intertwine₂Inv q hq
 
 /-- `P` intertwines the two representations on the whole free algebra. -/
-theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
+theorem intertwine_rho (q : R) (hq : IsUnit q) (x : FreeAlgebra R (Fin 4)) :
     P q * rhoA q x = rhoB q x * P q := by
   induction x using FreeAlgebra.induction with
   | grade0 r =>
@@ -118,12 +121,12 @@ theorem intertwine_rho (q : R) (hq : q ≠ 0) (x : FreeAlgebra R (Fin 4)) :
   | add a b ha hb =>
     rw [map_add, map_add, mul_add, add_mul, ha, hb]
 
-theorem isUnit_det_P (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) : IsUnit (P q).det := by
-  rw [det_P q hq.isUnit]
-  exact (neg_ne_zero.mpr hq2).isUnit.mul (hq.isUnit.ringInverse.pow 4)
+theorem isUnit_det_P (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) : IsUnit (P q).det := by
+  rw [det_P q hq]
+  exact hq2.neg.mul (hq.ringInverse.pow 4)
 
 /-- **The plain trace is the same on both nucleons, for every element of the algebra.** -/
-theorem trace_rhoB_eq_trace_rhoA (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0)
+theorem trace_rhoB_eq_trace_rhoA (q : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
     (x : FreeAlgebra R (Fin 4)) : trace (rhoB q x) = trace (rhoA q x) := by
   have hu := isUnit_det_P q hq hq2
   have hB : rhoB q x = P q * (rhoA q x * (P q)⁻¹) := by
@@ -142,16 +145,18 @@ theorem tauP_eq (q c : R) (x : FreeAlgebra R (Fin 4)) :
     tauP q c x = q * trace (rhoA q x) := by
   simp [tauP, Kp, QPairP, Matrix.trace_smul]
 
-theorem tauN_eq (q c : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
-    tauN q c x = (q⁻¹ - 3 * c) * trace (rhoA q x) := by
-  simp only [tauN, Kn, Ring.inverse_eq_inv', QPairN, smul_smul, ← add_smul, Matrix.smul_mul, Matrix.one_mul,
+theorem tauN_eq (q c : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (x : FreeAlgebra R (Fin 4)) :
+    tauN q c x = (Ring.inverse q - 3 * c) * trace (rhoA q x) := by
+  simp only [tauN, Kn, QPairN, smul_smul, ← add_smul, Matrix.smul_mul, Matrix.one_mul,
     Matrix.trace_smul, smul_eq_mul, trace_rhoB_eq_trace_rhoA q hq hq2 x]
   ring
 
 /-- The `n − p` difference of the two-term trace is the common trace times a scalar that does
 not depend on the element. -/
-theorem tau_diff_eq (q c : R) (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) (x : FreeAlgebra R (Fin 4)) :
-    tauN q c x - tauP q c x = (q⁻¹ - q - 3 * c) * trace (rhoA q x) := by
+theorem tau_diff_eq (q c : R) (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1))
+    (x : FreeAlgebra R (Fin 4)) :
+    tauN q c x - tauP q c x = (Ring.inverse q - q - 3 * c) * trace (rhoA q x) := by
   rw [tauN_eq q c hq hq2, tauP_eq]
   ring
 
@@ -174,7 +179,7 @@ theorem linear_mass_neutron_lighter {q c S c₀ : ℝ} (hq1 : 1 < q) (hc : 0 ≤
     have : q⁻¹ < 1 := inv_lt_one_of_one_lt₀ hq1
     linarith
   have hd : tauN q c x - tauP q c x < 0 := by
-    rw [tau_diff_eq q c hq0 hq2]
+    rw [tau_diff_eq q c hq0.isUnit hq2.isUnit, Ring.inverse_eq_inv']
     exact mul_neg_of_neg_of_pos (by linarith) ht
   nlinarith
 

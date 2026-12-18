@@ -1,4 +1,4 @@
-**Proposition.** Label a state of $n$ strands by the subset $S \subseteq \{0,\dots,n-1\}$ it
+Label a state of $n$ strands by the subset $S \subseteq \{0,\dots,n-1\}$ it
 carries, take matter to be the even part ($|S|$ even), and let the conjugate of $S$ be its
 complement $S^c$, so that $y_{S^c} = -y_S$ for every traceless diagonal charge $y$. Then:
 

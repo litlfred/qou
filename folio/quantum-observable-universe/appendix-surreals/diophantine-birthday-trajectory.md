@@ -12,7 +12,7 @@ Two numbers with equal birthday are indistinguishable to every predicate of the 
 
 The conjecture's own wording already said where to look. *Trajectory* is load-bearing: Liouville and Roth are about how fast rationals approximate $\alpha$, which in surreal terms is the shape of the **sign expansion** — the path — not the ordinal at which it terminates.
 
-## The obstruction does not transfer
+**The obstruction does not transfer**
 
 Moving to trajectories invites the same collapse a second time. Two reals whose sign expansions share a tail differ by a dyadic rational, so any criterion that is a function of the *trajectory* must be invariant under adding a rational. That is exactly the kind of blanket invariance which flattened the birthday version.
 
@@ -25,13 +25,13 @@ It survives, and for a reason that is a theorem:
 
 Approximability to order $p$ is invariant under a rational shift *and* takes both truth values. So the redirection moves to a criterion that survives the invariance its own encoding forces.
 
-## ⚠ Two things the conjecture's framing gets wrong
+**⚠ Two things the conjecture's framing gets wrong**
 
 **One direction is already a theorem.** Liouville's theorem — a real approximable to every order is transcendental — is a classical theorem, with $\sum 2^{-n!}$ as a concrete example. Presenting the separation as wholly open overstates what is open.
 
 **Roth does not help, though the motivation cites it.** Roth sharpens the direction that is *already closed*: an algebraic irrational has approximation exponent exactly $2$, so approximability to any order $p>2$ already forces transcendence, improving Liouville's degree-dependent bound. It says nothing about reals that approximate *slowly*. The naive converse — that slow approximation implies algebraicity — is **false at every $p$**, since almost every real is transcendental with exponent exactly $2$.
 
-## The bridge, and where the exponent actually lives
+**The bridge, and where the exponent actually lives**
 
 The sign expansion of a real is the greedy bisection: emit $+$ when the current value undershoots $\alpha$, $-$ otherwise. It provably brackets $\alpha$ at every step, and once bracketed each further sign halves the bracket, giving
 
@@ -61,7 +61,7 @@ $$
 
 So the trajectory picture's central assertion — that run structure in the sign expansion controls the Diophantine exponent — is a proved implication. Irrationality is not a technicality here: a rational $\alpha$ eventually *is* one of its own dyadic approximants, and the standard predicate excludes that case by definition.
 
-## ⚠ The remaining input is a theorem, not a conjecture
+**⚠ The remaining input is a theorem, not a conjecture**
 
 What makes the criterion separate is **Thue–Siegel–Roth**: an algebraic irrational has approximation exponent exactly $2$, hence is not approximable to any order $p > 2$. Granting that, "approximable to order $3$" does what a separation must — it fails on *every* algebraic irrational and holds on an exhibited transcendental:
 

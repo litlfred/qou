@@ -28,8 +28,7 @@
   "defines": [
     "up-quark"
   ],
-  "leanRef": "qou:QOU.Archimedean.UpQuark",
+  "leanRef": "qou:QOU.StandardModel.Particles.upQuark",
   "text": "up-quark.md",
-  "leanSource": "up-quark.lean",
   "provenance": "authored"
 }

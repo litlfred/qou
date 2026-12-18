@@ -119,4 +119,19 @@ theorem old_skein_mass_fails (q mPlus : ℝ) (hq : 1 < q) (hpos : 0 < mPlus) :
   have := mul_pos (by linarith : (0 : ℝ) < q) hpos
   linarith
 
+/-- **No linear skein relation for a volume-proportional mass (both triples).**
+    The relation is applied to the figure-eight triple `(4₁, 0₁, Hopf)` and to its mirror
+    `(0₁, 4₁, Hopf*)`; every entry other than `4₁` has hyperbolic volume `0` (cited), so the
+    mass vanishes there. If `M(4₁) ≠ 0`, no coefficients `(a, b) ≠ (0, 0)` satisfy both
+    instances. Over any field. -/
+-- Ref: [leitner2026] rem:skein-mass-relation
+theorem no_skein_relation_volume {K : Type*} [Field K] (a b c m : K) (hm : m ≠ 0)
+    (hab : a ≠ 0 ∨ b ≠ 0) :
+    ¬ (a * m + b * 0 = c * 0 ∧ a * 0 + b * m = c * 0) := by
+  rintro ⟨h1, h2⟩
+  simp only [mul_zero, add_zero, zero_add] at h1 h2
+  rcases hab with ha | hb
+  · exact mul_ne_zero ha hm h1
+  · exact mul_ne_zero hb hm h2
+
 end QOU.Experimental

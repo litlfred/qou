@@ -4,7 +4,7 @@ At higher jet levels, the per-level invariant converges strictly to a topology-i
 
 The full bulk knot factor $a(Z, N)$ equals the evaluated Jones polynomial of the nuclear quotient braid $J_{\bar\beta}(q)$. The quotient tracks exclusively the $A(A-1)/2$ inter-nucleon crossings, suppressing internal nucleon structure.
 
-## Measured: $J_{\bar\beta}$ is not determined by the pair multiset for $A \ge 3$
+**Measured: $J_{\bar\beta}$ is not determined by the pair multiset for $A \ge 3$**
 
 The conjecture identifies $a(Z,N)$ with the Jones polynomial of the nuclear
 quotient braid, and specifies that braid by its content — "the $A(A-1)/2$
@@ -22,7 +22,7 @@ over the two):
 
 So $a(Z,N)$ as written is not a function of $(Z,N)$. This is the same
 ill-posedness that retired the all-pairs bond model
-([the ordering ambiguity](#prop:canonical-closure-torus-chain)), measured here
+([the ordering ambiguity](#conj:canonical-closure-torus-chain)), measured here
 on the quotient braid itself rather than inherited from the $3A$-strand word.
 
 At $A = 2$ the specification *is* well posed — $A(A-1)/2 = A-1 = 1$, so there is

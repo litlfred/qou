@@ -43,7 +43,7 @@ Operator-selection LP (per-atom, post-search, 300-bit MPFR Clarabel):
 
 Cross-paper references:
   - prop:joint-tower-sdp-confinement (design spec)
-  - prop:atom-knot-mass-derivation   (consumer; uses canonical T_w)
+  - prop:atom-word-mass-derivation   (consumer; uses canonical T_w)
   - conj:canonical-knot-id-sdp       (target conjecture, GAP-A-1)
   - conj:rho-prefactor-structural    (target conjecture, GAP-A-4)
 

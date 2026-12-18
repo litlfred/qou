@@ -14,7 +14,7 @@ decide the order, because the smoothed traces can cancel.
 
 * `inv_of_quadratic`: if `g * g = h • g + 1` then `g * (g - h • 1) = 1` and
   `(g - h • 1) * g = 1`.
-* `crossing_change`: for every `R`-linear `tr : A →ₗ[R] R` and all `a b : A`,
+* `crossing_change`: for every `R`-linear `tr : A →+ R` and all `a b : A`,
   `tr (a * g * b) - tr (a * (g - h • 1) * b) = h * tr (a * b)`.
 
 ## What is NOT proved here
@@ -30,7 +30,6 @@ this file builds.
 -- Ref: [jones1987] https://doi.org/10.2307/1971403
 -/
 import Mathlib.Algebra.Algebra.Basic
-import Mathlib.Algebra.Module.LinearMap.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Abel
 
@@ -44,11 +43,12 @@ theorem inv_of_quadratic {g : A} {h : R} (hg : g * g = h • g + 1) :
   · rw [mul_sub, hg, mul_smul_comm, mul_one]; abel
   · rw [sub_mul, hg, smul_mul_assoc, one_mul]; abel
 
-theorem crossing_change (tr : A →ₗ[R] R) (a b g : A) (h : R) :
+theorem crossing_change (tr : A →+ R) (htr_smul : ∀ (r : R) (x : A), tr (r • x) = r * tr x)
+    (a b g : A) (h : R) :
     tr (a * g * b) - tr (a * (g - h • 1) * b) = h * tr (a * b) := by
   have e : a * (g - h • 1) * b = a * g * b - h • (a * b) := by
     rw [mul_sub, sub_mul, mul_smul_comm, smul_mul_assoc, mul_one]
-  rw [e, map_sub, map_smul, smul_eq_mul]
+  rw [e, map_sub, htr_smul]
   ring
 
 end QOU.QBeta.CrossingChangeTrace

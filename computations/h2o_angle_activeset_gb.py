@@ -29,8 +29,7 @@ from named_inputs import NI as _NI  # noqa: E402
 import sys
 from pathlib import Path
 
-import numpy as np
-from scipy.optimize import minimize
+import mpmath as mp
 
 _HERE = Path(__file__).resolve().parent
 _QOU_ROOT = next((_a for _a in Path(__file__).resolve().parents
@@ -41,44 +40,62 @@ for _p in (str(_HERE),
     if _p not in sys.path:
         sys.path.insert(0, _p)
 import _path_bridge  # noqa: F401
+from _precision import fmt, set_compute_dps  # noqa: E402
+
+DPS = 85
+set_compute_dps(DPS)
+
+from vsepr_c2v_stationary import c2v_vsepr_stationary  # noqa: E402 — certified stationary point (Krawczyk cut)
 from witness_base import WitnessBuilder
-from pyhecke.gram import z, hm, nf_tr, nf_of_word
-from q_parameter import Q as q0, HA as h
+from pyhecke.gram import _hm_mp, _nf_of_word_mp
+from q_parameter import q_at
 
-THETA0 = _NI.TETRAHEDRAL_ANGLE_DEG_4DP
-THETA_OBS = _NI.ANGLE_H2O_HOH_DEG_TEXTBOOK
-_ID = [1.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+q0 = q_at(DPS)
+h = q0 - mp.mpf(1) / q0
+z = q0 ** 3 / (q0 ** 2 + 1)
+_TR_M = [mp.mpf(1), z, z, z ** 2, z ** 2, h * z ** 2 + z]
 
-
-def trM_word(word):
-    return float(nf_tr(nf_of_word(word)))
-
-
-def trM_inv_trefoil(h_val: float, identity_nf: list[float]) -> float:
-    """tr_M(σ₀⁻¹σ₁⁻¹σ₀⁻¹) via σ⁻¹ = σ − h  (hm multiplies by c·σ_g + d·I)."""
-    nf = hm(hm(hm(list(identity_nf), 1.0, -h_val, 0), 1.0, -h_val, 1),
-            1.0, -h_val, 0)
-    return float(nf_tr(nf))
+THETA0_STR = str(_NI.TETRAHEDRAL_ANGLE_DEG_4DP)
+THETA_OBS_STR = str(_NI.ANGLE_H2O_HOH_DEG_TEXTBOOK)
+THETA0 = mp.mpf(THETA0_STR)
+THETA_OBS = mp.mpf(THETA_OBS_STR)
+_ID = [mp.mpf(1), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0), mp.mpf(0)]
 
 
-def vsepr_angle(wH, wL, theta0: float, n: float = 1.0) -> float:
-    def E(x):
-        th, ph = x
-        sH, cH = np.sin(th / 2), np.cos(th / 2)
-        sL, cL = np.sin(ph / 2), np.cos(ph / 2)
-        dHH, dLL = 2 * sH, 2 * sL
-        dHL = np.sqrt(sH ** 2 + sL ** 2 + (cH + cL) ** 2)
-        if min(dHH, dLL, dHL) < 1e-6:
-            return 1e9
-        return wH * wH / dHH ** n + wL * wL / dLL ** n + 4 * wH * wL / dHL ** n
-    r = minimize(E, [np.radians(theta0), np.radians(theta0)],
-                 method="Nelder-Mead", options={"xatol": 1e-7, "fatol": 1e-12})
-    return float(np.degrees(r.x[0]))
+def _fmt(v) -> str:
+    return fmt(v, strip_zeros=True)
+
+
+def _nf_tr_mp(nf) -> mp.mpf:
+    return mp.fsum(nf[i] * _TR_M[i] for i in range(6))
+
+
+def trM_word(word) -> mp.mpf:
+    return _nf_tr_mp(_nf_of_word_mp(word, h))
+
+
+def trM_inv_trefoil(h_val: mp.mpf, identity_nf: list[mp.mpf]) -> mp.mpf:
+    """tr_M(σ₀⁻¹σ₁⁻¹σ₀⁻¹) via σ⁻¹ = σ − h  (_hm_mp multiplies by c·σ_g + d·I)."""
+    one = mp.mpf(1)
+    nf = _hm_mp(
+        _hm_mp(_hm_mp(list(identity_nf), one, -h_val, 0, h_val), one, -h_val, 1, h_val),
+        one, -h_val, 0, h_val,
+    )
+    return _nf_tr_mp(nf)
+
+
+def vsepr_angle(wH, wL, theta0, n: int = 1) -> mp.mpf:
+    """H–A–H angle (deg) at the minimum of the C2v two-weight energy.
+
+    Was scipy Nelder–Mead from (theta0, theta0); now the certified stationary
+    point (vsepr_c2v_stationary) at 85-dps Arb ball precision. theta0 is kept
+    for the call signature."""
+    return c2v_vsepr_stationary(wH, wL, n, dps=DPS)[0]
 
 
 def main() -> None:
     # Witness built up front so durationMs covers the compute (per review).
-    w = WitnessBuilder("h2o-angle-activeset-gb", engine="python")
+    w = WitnessBuilder("h2o-angle-activeset-gb", engine="mpmath")
     # leading NF weights
     w_sigma = trM_word((0,))            # z
     w_eminus = trM_word((0, 1, 0))      # h z² + z
@@ -90,9 +107,9 @@ def main() -> None:
     print("=" * 72)
     print("H₂O angle — higher-order GB + active-set weighting")
     print("=" * 72)
-    print(f"  q₀={q0:.6f}  z={z:.6f}  h={h:.6f}")
-    print(f"  tr_M(σ)={w_sigma:.5f}  tr_M(e⁻)={w_eminus:.5f}  "
-          f"tr_M(L₊)={w_Lplus:.5f}  tr_M(invTrefoil)={w_invtref:.5f}")
+    print(f"  q₀={float(q0):.6f}  z={float(z):.6f}  h={float(h):.6f}")
+    print(f"  tr_M(σ)={float(w_sigma):.5f}  tr_M(e⁻)={float(w_eminus):.5f}  "
+          f"tr_M(L₊)={float(w_Lplus):.5f}  tr_M(invTrefoil)={float(w_invtref):.5f}")
     print()
 
     models = {}
@@ -111,16 +128,20 @@ def main() -> None:
     models["active-set + quadratic lone"] = (abs(w_invtref), abs(w_eminus) + abs(w_Lplus))
 
     rows = {}
+    thetas_mp = {}
+    ref_leading = mp.mpf("107.19")
     print(f"  {'model':<34}{'w_L/w_H':>10}{'θ_HOH':>10}{'→104.5?':>12}")
     print("  " + "-" * 64)
     for name, (wH, wL) in models.items():
         th = vsepr_angle(wH, wL, THETA0)
         ratio = wL / wH
-        rows[name] = {"wH": wH, "wL": wL, "ratio": ratio, "theta": th}
-        mark = "closer" if abs(th - THETA_OBS) < abs(107.19 - THETA_OBS) else ""
-        print(f"  {name:<34}{ratio:>10.4f}{th:>9.2f}°{mark:>12}")
+        thetas_mp[name] = th
+        rows[name] = {"wH": _fmt(wH), "wL": _fmt(wL),
+                      "ratio": _fmt(ratio), "theta": _fmt(th)}
+        mark = "closer" if abs(th - THETA_OBS) < abs(ref_leading - THETA_OBS) else ""
+        print(f"  {name:<34}{float(ratio):>10.4f}{float(th):>9.2f}°{mark:>12}")
     print()
-    print(f"  observed = {THETA_OBS}°. NO tuning — every weight is a derived")
+    print(f"  observed = {THETA_OBS_STR}°. NO tuning — every weight is a derived")
     print(f"  Markov trace; angles reported as computed.")
 
     w.set_description(
@@ -131,31 +152,32 @@ def main() -> None:
         "the resulting angle for each; weights are derived Markov traces."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", float(q0))
-    w.add_data("tr_M_sigma", w_sigma)
-    w.add_data("tr_M_e_minus", w_eminus)
-    w.add_data("tr_M_L_plus", w_Lplus)
-    w.add_data("tr_M_inverse_trefoil", w_invtref)
-    w.add_data("observed_deg", THETA_OBS)
+    w.add_parameter("q", _fmt(q0))
+    w.add_data("tr_M_sigma", _fmt(w_sigma))
+    w.add_data("tr_M_e_minus", _fmt(w_eminus))
+    w.add_data("tr_M_L_plus", _fmt(w_Lplus))
+    w.add_data("tr_M_inverse_trefoil", _fmt(w_invtref))
+    w.add_data("observed_deg", THETA_OBS_STR)
     w.add_data("models", rows)
     # KEY RESULT: the levers BRACKET the observed angle.
-    thetas = [r["theta"] for r in rows.values()]
+    thetas = list(thetas_mp.values())
     brackets = (min(thetas) < THETA_OBS < max(thetas))
-    best = min(rows.items(), key=lambda kv: abs(kv[1]["theta"] - THETA_OBS))
-    w.add_data("theta_min_deg", min(thetas))
-    w.add_data("theta_max_deg", max(thetas))
-    w.add_data("brackets_observed", brackets)
-    w.add_data("closest_model", best[0])
-    w.add_data("closest_theta_deg", best[1]["theta"])
+    best_name = min(thetas_mp, key=lambda nm: abs(thetas_mp[nm] - THETA_OBS))
+    best_th = thetas_mp[best_name]
+    w.add_data("theta_min_deg", _fmt(min(thetas)))
+    w.add_data("theta_max_deg", _fmt(max(thetas)))
+    w.add_data("brackets_observed", bool(brackets))
+    w.add_data("closest_model", best_name)
+    w.add_data("closest_theta_deg", _fmt(best_th))
     w.add_assertion(
         "the GB/active-set levers BRACKET the observed angle",
         computed=bool(brackets), expected=True,
-        source=f"leading 107.19° (>obs) and GB-quadratic-on-lone 98.99° (<obs) "
-               f"span 104.5° — the residual is a real higher-order effect",
+        source="leading 107.19° (>obs) and GB-quadratic-on-lone 98.99° (<obs) "
+               "span 104.5° — the residual is a real higher-order effect",
     )
     w.add_assertion(
         "every weighting keeps the angle narrowed below tetrahedral (sign OK)",
-        computed=bool(all(r["theta"] < THETA0 for r in rows.values())),
+        computed=bool(all(th < THETA0 for th in thetas)),
         expected=True,
         source="all derived Markov-trace weightings give w_L/w_H > 1 ⇒ "
                "θ < 109.47° (lone-pair dominance)",
@@ -176,7 +198,7 @@ def main() -> None:
         "operator identity. This validates the mechanism the residual needs.",
     )
     w.save()
-    print(f"\n  closest derived model: {best[0]} → {best[1]['theta']:.2f}°")
+    print(f"\n  closest derived model: {best_name} → {float(best_th):.2f}°")
     print("Done. Witness saved (h2o-angle-activeset-gb).")
 
 

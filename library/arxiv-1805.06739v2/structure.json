@@ -1,0 +1,1141 @@
+{
+ "_schema": "pdf-structure/v1",
+ "doc_id": "arxiv-1805.06739v2",
+ "source": {
+  "file": "arxiv-1805.06739v2.pdf",
+  "sha256": "7201a60bfd1117dc719c8c5dc1ee9ee9f5c8589e0a499507dc24b168b209db20",
+  "bytes": 1614724,
+  "pages": 53,
+  "text_source": "embedded",
+  "extractor": "pymupdf",
+  "mtime": "2026-12-15T12:21:52Z",
+  "mimetype_sniffed": "application/pdf",
+  "mimetype_source": "magic-bytes"
+ },
+ "metadata": {
+  "arxiv": {
+   "id": "1805.06739",
+   "version": "2",
+   "primary_class": "hep-th",
+   "stamp_date": "27 Sep 2018"
+  },
+  "doi": null,
+  "title": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics 1",
+  "authors_raw": "Ivan Todorov and Svetla Drenska",
+  "title_lines": [
+   "Octonions, exceptional Jordan algebra, and the",
+   "role of the group F4 in particle physics1"
+  ],
+  "abstract": "Normed division rings are reviewed in the more general framework of composition algebras that include the split (inde\ufb01nite metric) case. The Jordan - von Neumann - Wigner classi\ufb01cation of \ufb01nite euclidean Jordan algebras is outlined with special attention to the 27 dimensional exceptional Jordan algebra J . The automorphism group F4 of J and its maximal Borel - de Siebenthal subgroups SU(3)\u00d7SU(3) Z3 and Spin(9) are studied in detail and applied to the classi\ufb01cation of fundamental fermions and gauge bosons. Their intersection in F4 is demonstrated to coincide with the gauge group of the Standard Model of particle physics. The \ufb01rst generation\u2019s fundamental fermions form a basis of primitive idempotents in the euclidean extension of the Jordan subal- gebra J8 2 of J .",
+  "docinfo": {
+   "Producer": "pdfTeX-1.40.17",
+   "Creator": "LaTeX with hyperref package",
+   "CreationDate": "D:20180928003710Z"
+  },
+  "title_raw": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics1",
+  "title_source": "heading",
+  "title_verified": true,
+  "title_evidence": {
+   "heading": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics 1",
+   "outline": "1 Composition and Clifford algebras",
+   "text": "Octonions, exceptional Jordan algebra, and the role of the group F4 in particle physics1",
+   "corroborated_by": [
+    "text"
+   ],
+   "browser_print": false
+  }
+ },
+ "toc": [
+  {
+   "level": 1,
+   "title": "Composition and Clifford algebras",
+   "page": 3,
+   "source": "outline",
+   "number": "1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Normed alternative algebras (R08 Sect.1)",
+   "page": 3,
+   "source": "outline",
+   "number": "1.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "2"
+  },
+  {
+   "level": 2,
+   "title": "Relation to Clifford algebras. Classification.",
+   "page": 7,
+   "source": "outline",
+   "number": "1.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "6"
+  },
+  {
+   "level": 2,
+   "title": "Historical note",
+   "page": 9,
+   "source": "outline",
+   "number": "1.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "8"
+  },
+  {
+   "level": 1,
+   "title": "Octonions. Isometries and automorphisms",
+   "page": 11,
+   "source": "outline",
+   "number": "2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Eight dimensional alternative algebras",
+   "page": 11,
+   "source": "outline",
+   "number": "2.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "10"
+  },
+  {
+   "level": 2,
+   "title": "Isometry group of the (split) octonions. Triality",
+   "page": 13,
+   "source": "outline",
+   "number": "2.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "12"
+  },
+  {
+   "level": 2,
+   "title": "Automorphism group G2 of the octonions.",
+   "page": 17,
+   "source": "outline",
+   "number": "2.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "16"
+  },
+  {
+   "level": 2,
+   "title": "Roots and weights of g2B3 D4",
+   "page": 19,
+   "source": "outline",
+   "number": "2.4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "18"
+  },
+  {
+   "level": 1,
+   "title": "Jordan algrbras and related groups",
+   "page": 22,
+   "source": "outline",
+   "number": "3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "Classification of finite dimensional Jordan algebras",
+   "page": 22,
+   "source": "outline",
+   "number": "3.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "21"
+  },
+  {
+   "level": 2,
+   "title": "The Tits-Kantor-Koecher (TKK) construction",
+   "page": 25,
+   "source": "outline",
+   "number": "3.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "24"
+  },
+  {
+   "level": 2,
+   "title": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups",
+   "page": 27,
+   "source": "outline",
+   "number": "3.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "26"
+  },
+  {
+   "level": 1,
+   "title": "F4 as a grand unified symmetry of the standard model",
+   "page": 31,
+   "source": "outline",
+   "number": "4",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "The Jordan subalgebra JSpin9 of H3(O)",
+   "page": 31,
+   "source": "outline",
+   "number": "4.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "30"
+  },
+  {
+   "level": 2,
+   "title": "The representation 26 of F4",
+   "page": 35,
+   "source": "outline",
+   "number": "4.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "34"
+  },
+  {
+   "level": 2,
+   "title": "The symmetry group of the standard model",
+   "page": 38,
+   "source": "outline",
+   "number": "4.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "37"
+  },
+  {
+   "level": 1,
+   "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+   "page": 39,
+   "source": "outline",
+   "number": "5",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "38"
+  },
+  {
+   "level": 2,
+   "title": "Euclidean extension of J82. Fermion Fock space",
+   "page": 40,
+   "source": "outline",
+   "number": "5.1",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "39"
+  },
+  {
+   "level": 2,
+   "title": "Fermion state space in terms of primitive idempotents",
+   "page": 41,
+   "source": "outline",
+   "number": "5.2",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "40"
+  },
+  {
+   "level": 2,
+   "title": "Nonabelian superselection sectors",
+   "page": 42,
+   "source": "outline",
+   "number": "5.3",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "41"
+  },
+  {
+   "level": 1,
+   "title": "Concluding remarks",
+   "page": 44,
+   "source": "outline",
+   "number": "6",
+   "confidence": null,
+   "evidence": null,
+   "page_label": "43"
+  },
+  {
+   "level": 1,
+   "title": "References",
+   "page": 49,
+   "source": "outline",
+   "number": null,
+   "confidence": null,
+   "evidence": null,
+   "page_label": "48"
+  }
+ ],
+ "toc_source": "outline",
+ "toc_undetermined_reason": null,
+ "figures": [
+  {
+   "kind": "table",
+   "number": "1",
+   "title": "Irreducible spinors in the Cli\ufb00ord algebras C\u2113(1\u2212n)",
+   "page": 8,
+   "confidence": 0.8,
+   "evidence": [
+    "referenced",
+    "in-sequence"
+   ],
+   "page_label": "7"
+  },
+  {
+   "kind": "figure",
+   "number": "1",
+   "title": "The Dynkin diagram of the Lie algebra D4",
+   "page": 14,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "13"
+  },
+  {
+   "kind": "figure",
+   "number": "2",
+   "title": "Projective plane in Z3",
+   "page": 46,
+   "confidence": 0.9,
+   "evidence": [
+    "referenced",
+    "in-sequence",
+    "graphic"
+   ],
+   "page_label": "45"
+  }
+ ],
+ "pages": [
+  {
+   "physical": 1,
+   "label": "1",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 2,
+   "label": "1",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 3,
+   "label": "2",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 4,
+   "label": "3",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 5,
+   "label": "4",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 6,
+   "label": "5",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 7,
+   "label": "6",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 8,
+   "label": "7",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 9,
+   "label": "8",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 10,
+   "label": "9",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 11,
+   "label": "10",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 12,
+   "label": "11",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 13,
+   "label": "12",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 14,
+   "label": "13",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 15,
+   "label": "14",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 16,
+   "label": "15",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 17,
+   "label": "16",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 18,
+   "label": "17",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 19,
+   "label": "18",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 20,
+   "label": "19",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 21,
+   "label": "20",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 22,
+   "label": "21",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 23,
+   "label": "22",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 24,
+   "label": "23",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 25,
+   "label": "24",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 26,
+   "label": "25",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 27,
+   "label": "26",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 28,
+   "label": "27",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 29,
+   "label": "28",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 30,
+   "label": "29",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 31,
+   "label": "30",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 32,
+   "label": "31",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 33,
+   "label": "32",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 34,
+   "label": "33",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 35,
+   "label": "34",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 36,
+   "label": "35",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 37,
+   "label": "36",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 38,
+   "label": "37",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 39,
+   "label": "38",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 40,
+   "label": "39",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 41,
+   "label": "40",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 42,
+   "label": "41",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 43,
+   "label": "42",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 44,
+   "label": "43",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 45,
+   "label": "44",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 46,
+   "label": "45",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 47,
+   "label": "46",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 48,
+   "label": "47",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 49,
+   "label": "48",
+   "source": "pdf-labels",
+   "confidence": 0.85,
+   "evidence": [
+    "pdf-labels",
+    "contents"
+   ]
+  },
+  {
+   "physical": 50,
+   "label": "49",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 51,
+   "label": "50",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 52,
+   "label": "51",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  },
+  {
+   "physical": 53,
+   "label": "52",
+   "source": "pdf-labels",
+   "confidence": 0.7,
+   "evidence": [
+    "pdf-labels"
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "id": "sec-front-matter",
+   "number": null,
+   "title": "Front matter",
+   "level": 1,
+   "page_start": 1,
+   "page_end": 3,
+   "n_chars": 4832,
+   "n_words": 914,
+   "label_start": "1",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-000-1-composition-and-clifford-algebras",
+   "number": "1",
+   "title": "Composition and Clifford algebras",
+   "level": 1,
+   "page_start": 3,
+   "page_end": 3,
+   "n_chars": 36,
+   "n_words": 5,
+   "label_start": "2",
+   "label_end": "2"
+  },
+  {
+   "id": "sec-001-11-normed-alternative-algebras-r08-sect1",
+   "number": "1.1",
+   "title": "Normed alternative algebras (R08 Sect.1)",
+   "level": 2,
+   "page_start": 3,
+   "page_end": 7,
+   "n_chars": 4933,
+   "n_words": 1019,
+   "label_start": "2",
+   "label_end": "6"
+  },
+  {
+   "id": "sec-002-12-relation-to-clifford-algebras-classification",
+   "number": "1.2",
+   "title": "Relation to Clifford algebras. Classification.",
+   "level": 2,
+   "page_start": 7,
+   "page_end": 9,
+   "n_chars": 4605,
+   "n_words": 866,
+   "label_start": "6",
+   "label_end": "8"
+  },
+  {
+   "id": "sec-003-13-historical-note",
+   "number": "1.3",
+   "title": "Historical note",
+   "level": 2,
+   "page_start": 9,
+   "page_end": 11,
+   "n_chars": 2322,
+   "n_words": 396,
+   "label_start": "8",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-004-2-octonions-isometries-and-automorphisms",
+   "number": "2",
+   "title": "Octonions. Isometries and automorphisms",
+   "level": 1,
+   "page_start": 11,
+   "page_end": 11,
+   "n_chars": 39,
+   "n_words": 4,
+   "label_start": "10",
+   "label_end": "10"
+  },
+  {
+   "id": "sec-005-21-eight-dimensional-alternative-algebras",
+   "number": "2.1",
+   "title": "Eight dimensional alternative algebras",
+   "level": 2,
+   "page_start": 11,
+   "page_end": 13,
+   "n_chars": 3402,
+   "n_words": 695,
+   "label_start": "10",
+   "label_end": "12"
+  },
+  {
+   "id": "sec-006-22-isometry-group-of-the-split-octonions-trialit",
+   "number": "2.2",
+   "title": "Isometry group of the (split) octonions. Triality",
+   "level": 2,
+   "page_start": 13,
+   "page_end": 17,
+   "n_chars": 5868,
+   "n_words": 1171,
+   "label_start": "12",
+   "label_end": "16"
+  },
+  {
+   "id": "sec-007-23-automorphism-group-g2-of-the-octonions",
+   "number": "2.3",
+   "title": "Automorphism group G2 of the octonions.",
+   "level": 2,
+   "page_start": 17,
+   "page_end": 19,
+   "n_chars": 2192,
+   "n_words": 440,
+   "label_start": "16",
+   "label_end": "18"
+  },
+  {
+   "id": "sec-008-24-roots-and-weights-of-g2b3-d4",
+   "number": "2.4",
+   "title": "Roots and weights of g2B3 D4",
+   "level": 2,
+   "page_start": 19,
+   "page_end": 22,
+   "n_chars": 4639,
+   "n_words": 1094,
+   "label_start": "18",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-009-3-jordan-algrbras-and-related-groups",
+   "number": "3",
+   "title": "Jordan algrbras and related groups",
+   "level": 1,
+   "page_start": 22,
+   "page_end": 22,
+   "n_chars": 34,
+   "n_words": 5,
+   "label_start": "21",
+   "label_end": "21"
+  },
+  {
+   "id": "sec-010-31-classification-of-finite-dimensional-jordan-a",
+   "number": "3.1",
+   "title": "Classification of finite dimensional Jordan algebras",
+   "level": 2,
+   "page_start": 22,
+   "page_end": 25,
+   "n_chars": 5410,
+   "n_words": 1069,
+   "label_start": "21",
+   "label_end": "24"
+  },
+  {
+   "id": "sec-011-32-the-tits-kantor-koecher-tkk-construction",
+   "number": "3.2",
+   "title": "The Tits-Kantor-Koecher (TKK) construction",
+   "level": 2,
+   "page_start": 25,
+   "page_end": 27,
+   "n_chars": 3522,
+   "n_words": 633,
+   "label_start": "24",
+   "label_end": "26"
+  },
+  {
+   "id": "sec-012-33-automorphism-groups-of-the-exceptional-jordan",
+   "number": "3.3",
+   "title": "Automorphism groups of the exceptional Jordan algebras H3(O(s)) and their maximal subgroups",
+   "level": 2,
+   "page_start": 27,
+   "page_end": 31,
+   "n_chars": 6207,
+   "n_words": 1330,
+   "label_start": "26",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-013-4-f4-as-a-grand-unified-symmetry-of-the-standard",
+   "number": "4",
+   "title": "F4 as a grand unified symmetry of the standard model",
+   "level": 1,
+   "page_start": 31,
+   "page_end": 31,
+   "n_chars": 661,
+   "n_words": 104,
+   "label_start": "30",
+   "label_end": "30"
+  },
+  {
+   "id": "sec-014-41-the-jordan-subalgebra-jspin9-of-h3o",
+   "number": "4.1",
+   "title": "The Jordan subalgebra JSpin9 of H3(O)",
+   "level": 2,
+   "page_start": 31,
+   "page_end": 35,
+   "n_chars": 5237,
+   "n_words": 1119,
+   "label_start": "30",
+   "label_end": "34"
+  },
+  {
+   "id": "sec-015-42-the-representation-26-of-f4",
+   "number": "4.2",
+   "title": "The representation 26 of F4",
+   "level": 2,
+   "page_start": 35,
+   "page_end": 38,
+   "n_chars": 5334,
+   "n_words": 1139,
+   "label_start": "34",
+   "label_end": "37"
+  },
+  {
+   "id": "sec-016-43-the-symmetry-group-of-the-standard-model",
+   "number": "4.3",
+   "title": "The symmetry group of the standard model",
+   "level": 2,
+   "page_start": 38,
+   "page_end": 39,
+   "n_chars": 1718,
+   "n_words": 327,
+   "label_start": "37",
+   "label_end": "38"
+  },
+  {
+   "id": "sec-017-5-extended-euclidean-jordan-algebra-the-32-primi",
+   "number": "5",
+   "title": "Extended euclidean Jordan algebra; the 32 primitive idempotents of the fermion states",
+   "level": 1,
+   "page_start": 39,
+   "page_end": 40,
+   "n_chars": 1007,
+   "n_words": 168,
+   "label_start": "38",
+   "label_end": "39"
+  },
+  {
+   "id": "sec-018-51-euclidean-extension-of-j82-fermion-fock-space",
+   "number": "5.1",
+   "title": "Euclidean extension of J82. Fermion Fock space",
+   "level": 2,
+   "page_start": 40,
+   "page_end": 41,
+   "n_chars": 1701,
+   "n_words": 347,
+   "label_start": "39",
+   "label_end": "40"
+  },
+  {
+   "id": "sec-019-52-fermion-state-space-in-terms-of-primitive-ide",
+   "number": "5.2",
+   "title": "Fermion state space in terms of primitive idempotents",
+   "level": 2,
+   "page_start": 41,
+   "page_end": 42,
+   "n_chars": 2340,
+   "n_words": 435,
+   "label_start": "40",
+   "label_end": "41"
+  },
+  {
+   "id": "sec-020-53-nonabelian-superselection-sectors",
+   "number": "5.3",
+   "title": "Nonabelian superselection sectors",
+   "level": 2,
+   "page_start": 42,
+   "page_end": 44,
+   "n_chars": 2282,
+   "n_words": 487,
+   "label_start": "41",
+   "label_end": "43"
+  },
+  {
+   "id": "sec-021-6-concluding-remarks",
+   "number": "6",
+   "title": "Concluding remarks",
+   "level": 1,
+   "page_start": 44,
+   "page_end": 49,
+   "n_chars": 6124,
+   "n_words": 1292,
+   "label_start": "43",
+   "label_end": "48"
+  },
+  {
+   "id": "sec-022-references",
+   "number": null,
+   "title": "References",
+   "level": 1,
+   "page_start": 49,
+   "page_end": 53,
+   "n_chars": 7797,
+   "n_words": 1121,
+   "label_start": "48",
+   "label_end": "52"
+  }
+ ],
+ "diagnostics": {
+  "pages_without_text": 0,
+  "likely_scanned": false,
+  "toc_entries": 23,
+  "toc_inferred_entries": 0,
+  "figure_entries": 3,
+  "figure_sequence_gaps": [],
+  "page_label_conflicts": {
+   "count": 0,
+   "items": []
+  },
+  "toc_alignment": {
+   "listed_not_found": {
+    "count": 0,
+    "items": []
+   },
+   "found_not_listed": {
+    "count": 1,
+    "items": [
+     "2 Fermion Fock space"
+    ]
+   },
+   "page_mismatch": {
+    "count": 0,
+    "items": []
+   }
+  },
+  "sections": 24,
+  "chars_total": 82242,
+  "furniture_lines_stripped": 0
+ }
+}

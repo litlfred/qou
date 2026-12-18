@@ -1,9 +1,10 @@
 import QOU.Core.SharpBandPeaks
 import QOU.Core.WhiteheadBandAlgebra
 import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant
+import QOU.Transcendental.BraidKnotOctonion.WhiteheadSharpConstant.WhiteheadKashaevEqSqrtMulSumQbinomSq
 import QOU.Transcendental.BraidKnotOctonion.KashaevPeakValue
 import QOU.Transcendental.MathlibExt.GaussianSumBounds
-
+import QOU.Transcendental.MathlibExt.GaussianSumBounds.HalfSqrtSubTailLeSumExpNegMulSq
 /-!
 # `WhiteheadSharpBand`, step 1 of 24: `log_whiteheadTerm_eq_kashaev`
 

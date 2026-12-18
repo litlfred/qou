@@ -1,0 +1,117 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0621",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "The four red-team label fixes on the free-neutron Q_β rows are applied",
+  "decides": "The four red-team label fixes on the free-neutron Q_β rows are applied",
+  "statement": "The four red-team label fixes on the free-neutron Q_β rows are applied.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, all four fixes",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L758",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L758",
+      "quote": "Yes, all four fixes … Apply the four honesty fixes the red team found?"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11257",
+      "url": "https://github.com/litlfred/qou/pull/11257"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11270",
+      "url": "https://github.com/litlfred/qou/pull/11270"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 758"
+    }
+  ],
+  "summary": "The four red-team label fixes on the free-neutron Q_β rows are applied",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L758",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11257",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11270",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

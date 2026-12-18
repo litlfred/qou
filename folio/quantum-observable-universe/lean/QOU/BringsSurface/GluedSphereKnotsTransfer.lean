@@ -62,24 +62,32 @@ namespace QOU.Brings.GluedSphere
 open QOU.QTetrahedron.PhotonSixJ Matrix
 
 section T
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 def Dg (d : K) : Matrix (Fin 3) (Fin 3) K := diagonal ![1, d ^ 2 - 1, d ^ 4 - 3 * d ^ 2 + 1]
 
-theorem F_selfadjoint (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) :
+theorem F_selfadjoint (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2)) :
     F d * Dg d = Dg d * (F d).transpose := by
+  have e1 := Ring.mul_inverse_cancel _ h1
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [F, Dg, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal] <;> field_simp <;> ring
+    simp [F, Dg, Matrix.mul_apply, Fin.sum_univ_three, Matrix.diagonal]
+  · linear_combination e1
+  · ring
+  · linear_combination -e1
+  · ring
+  · linear_combination (Ring.inverse (d ^ 2 - 2)*(d^2 - d - 1)*(d^2 + d - 1)) * e1
+  · linear_combination (-Ring.inverse (d ^ 2 - 2)*(d^2 - d - 1)*(d^2 + d - 1)) * e1
+  · ring
 
-theorem transfer_conj (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0)
+theorem transfer_conj (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2))
     (Θ : Matrix (Fin 3) (Fin 3) K) : F d * (F d * Θ * F d) * F d = Θ := by
   have h := F_sq d h1 h2
   calc F d * (F d * Θ * F d) * F d = (F d * F d) * Θ * (F d * F d) := by
         simp only [Matrix.mul_assoc]
     _ = Θ := by rw [h, Matrix.one_mul, Matrix.mul_one]
 
-theorem transfer_D (d : K) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) (θ : Fin 3 → K) :
+theorem transfer_D (d : K) (h1 : IsUnit (d ^ 2 - 1)) (h2 : IsUnit (d ^ 2 - 2)) (θ : Fin 3 → K) :
     F d * diagonal θ * F d * Dg d = F d * (diagonal θ * Dg d) * (F d).transpose := by
   rw [Matrix.mul_assoc (F d * diagonal θ), F_selfadjoint d h1 h2]
   simp only [Matrix.mul_assoc]
@@ -91,7 +99,8 @@ theorem transfer_form (d : ℝ) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) (�
     (x : Fin 3 → ℝ) :
     x ⬝ᵥ ((F d * diagonal θ * F d * Dg d) *ᵥ x) =
       ∑ i, θ i * ![1, d ^ 2 - 1, d ^ 4 - 3 * d ^ 2 + 1] i * ((F d).transpose *ᵥ x) i ^ 2 := by
-  rw [transfer_D d h1 h2, Dg, diagonal_mul_diagonal, ← Matrix.mulVec_mulVec,
+  rw [transfer_D d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2), Dg,
+    diagonal_mul_diagonal, ← Matrix.mulVec_mulVec,
     ← Matrix.mulVec_mulVec, Matrix.dotProduct_mulVec, ← Matrix.mulVec_transpose]
   simp only [dotProduct, Matrix.mulVec_diagonal]
   exact Finset.sum_congr rfl fun i _ => by ring
@@ -99,62 +108,61 @@ theorem transfer_form (d : ℝ) (h1 : d ^ 2 - 1 ≠ 0) (h2 : d ^ 2 - 2 ≠ 0) (�
 /-! ## E. A Hecke chain character -/
 
 section E
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
 /-- Hecke generators on the weight-one space, basis `0001, 0010, 0100, 1000`. -/
-def s1 (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, q, 0, 0; 0, 0, q - q⁻¹, 1; 0, 0, 1, 0]
-def s2 (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q, 0, 0, 0; 0, q - q⁻¹, 1, 0; 0, 1, 0, 0; 0, 0, 0, q]
-def s3 (q : K) : Matrix (Fin 4) (Fin 4) K :=
-  !![q - q⁻¹, 1, 0, 0; 1, 0, 0, 0; 0, 0, q, 0; 0, 0, 0, q]
+noncomputable def s1 (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q, 0, 0, 0; 0, q, 0, 0; 0, 0, q - Ring.inverse q, 1; 0, 0, 1, 0]
+noncomputable def s2 (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q, 0, 0, 0; 0, q - Ring.inverse q, 1, 0; 0, 1, 0, 0; 0, 0, 0, q]
+noncomputable def s3 (q : K) : Matrix (Fin 4) (Fin 4) K :=
+  !![q - Ring.inverse q, 1, 0, 0; 1, 0, 0, 0; 0, 0, q, 0; 0, 0, 0, q]
 
 set_option maxHeartbeats 4000000 in
-theorem hecke_quadratic (q : K) (hq : q ≠ 0) :
-    (s1 q - q • 1) * (s1 q + q⁻¹ • 1) = 0 ∧ (s2 q - q • 1) * (s2 q + q⁻¹ • 1) = 0 ∧
-      (s3 q - q • 1) * (s3 q + q⁻¹ • 1) = 0 := by
-  have hi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+theorem hecke_quadratic (q : K) (hq : IsUnit q) :
+    (s1 q - q • 1) * (s1 q + Ring.inverse q • 1) = 0 ∧ (s2 q - q • 1) * (s2 q + Ring.inverse q • 1) = 0 ∧
+      (s3 q - q • 1) * (s3 q + Ring.inverse q • 1) = 0 := by
+  have hi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_four, Matrix.one_apply] <;>
     first
       | ring1
       | linear_combination (-1 : K) * hi
       | linear_combination hi
-      | linear_combination (q⁻¹ - 1) * hi
-      | linear_combination (1 - q⁻¹) * hi
-      | linear_combination q⁻¹ * hi
-      | linear_combination (-q⁻¹) * hi
-      | linear_combination (q - q⁻¹) * hi
-      | linear_combination (q⁻¹ - q) * hi
-      | linear_combination (2 * q - q⁻¹) * hi
-      | linear_combination (q⁻¹ - 2 * q) * hi
-      | (field_simp; ring1)
+      | linear_combination (Ring.inverse q - 1) * hi
+      | linear_combination (1 - Ring.inverse q) * hi
+      | linear_combination Ring.inverse q * hi
+      | linear_combination (-Ring.inverse q) * hi
+      | linear_combination (q - Ring.inverse q) * hi
+      | linear_combination (Ring.inverse q - q) * hi
+      | linear_combination (2 * q - Ring.inverse q) * hi
+      | linear_combination (Ring.inverse q - 2 * q) * hi
 
 set_option maxHeartbeats 4000000 in
-theorem hecke_braid (q : K) (hq : q ≠ 0) :
+theorem hecke_braid (q : K) (hq : IsUnit q) :
     s1 q * s2 q * s1 q = s2 q * s1 q * s2 q ∧ s2 q * s3 q * s2 q = s3 q * s2 q * s3 q ∧
       s1 q * s3 q = s3 q * s1 q := by
-  have hi : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have hi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   refine ⟨?_, ?_, ?_⟩ <;> ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [s1, s2, s3, Matrix.mul_apply, Fin.sum_univ_four] <;>
     first
       | ring1
       | linear_combination (-1 : K) * hi
       | linear_combination hi
-      | linear_combination (q⁻¹ - 1) * hi
-      | linear_combination (1 - q⁻¹) * hi
-      | linear_combination q⁻¹ * hi
-      | linear_combination (-q⁻¹) * hi
-      | linear_combination (q - q⁻¹) * hi
-      | linear_combination (q⁻¹ - q) * hi
-      | linear_combination (2 * q - q⁻¹) * hi
-      | linear_combination (q⁻¹ - 2 * q) * hi
-      | (field_simp; ring1)
+      | linear_combination (Ring.inverse q - 1) * hi
+      | linear_combination (1 - Ring.inverse q) * hi
+      | linear_combination Ring.inverse q * hi
+      | linear_combination (-Ring.inverse q) * hi
+      | linear_combination (q - Ring.inverse q) * hi
+      | linear_combination (Ring.inverse q - q) * hi
+      | linear_combination (2 * q - Ring.inverse q) * hi
+      | linear_combination (Ring.inverse q - 2 * q) * hi
 
 /-- **The chain word `σ₁σ₂σ₃` has trace `q³ − q` on the weight-one space.** -/
-theorem chain_trace (q : K) (hq : q ≠ 0) : (s1 q * s2 q * s3 q).trace = q ^ 3 - q := by
+theorem chain_trace (q : K) (hq : IsUnit q) : (s1 q * s2 q * s3 q).trace = q ^ 3 - q := by
+  have hi : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   simp [Matrix.trace, s1, s2, s3, Fin.sum_univ_four]
-  field_simp
+  linear_combination -q * hi
 
 end E
 

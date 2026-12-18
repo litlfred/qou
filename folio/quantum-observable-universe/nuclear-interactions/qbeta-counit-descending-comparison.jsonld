@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-qbeta-counit-descending-comparison",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:qbeta-counit-descending-comparison",
+  "kind": "remark",
+  "title": "The coordinate sum against the descending functionals",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-qbeta-counit-closed-form"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-qbeta-counit-closed-form",
+  "tags": [
+    "beta-decay",
+    "q-value",
+    "markov-trace",
+    "comparison-with-experiment"
+  ],
+  "text": "qbeta-counit-descending-comparison.md",
+  "provenance": "authored"
+}

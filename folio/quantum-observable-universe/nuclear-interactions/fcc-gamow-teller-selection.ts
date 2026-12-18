@@ -36,6 +36,7 @@ export default proposition({
     "tritium",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Moved from the prose in the jargon and one-voice pass of 2026-12-14 (#14394): Gamow–Teller sector classifier labels (Lean constructor names → plain labels in the prose): `superallowedMirror` → *superallowed mirror*, `mirrorHalf` → *mirror half*, `superallowed00` → *superallowed 0⁺→0⁺*, `allowedGT` → *allowed Gamow–Teller*, `allowedIntraShell` → *allowed intra-shell*, `spinOrbitBeltCrossed` → *spin–orbit belt crossed*, `firstForbiddenUnique` → *first-forbidden unique*, `firstForbiddenNonUnique` → *first-forbidden non-unique*, `firstForbiddenParityFlip` → *first-forbidden parity flip*." },
     {
       kind: "status",
       date: "2026-12-08",

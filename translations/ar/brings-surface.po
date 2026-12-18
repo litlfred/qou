@@ -13,18 +13,8 @@ msgstr "سطح برينغ"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Why this universe"
-msgstr "لماذا هذا الكون"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Physical regimes and limiting context"
-msgstr "الأنظمة الفيزيائية والسياق الحدّي"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Bring's surface algebraic substructure"
-msgstr "البنية الجبرية التحتية لسطح برينغ"
+msgid "Bring's surface from symmetry constraints and algebraic substructure"
+msgstr "سطح برينغ من قيود التناظر والبنية الجبرية الجزئية"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -33,13 +23,8 @@ msgstr "سطح برينغ بوصفه QOU"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Color tube coordinates"
-msgstr "إحداثيات أنبوب اللون"
-
-#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
-msgctxt "title"
-msgid "Color fibration and elliptic curves"
-msgstr "تليف اللون والمنحنيات الإهليلجية"
+msgid "Color tube coordinates and elliptic fibration"
+msgstr "إحداثيات أنبوب اللون والتلييف الإهليلجي"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -48,8 +33,13 @@ msgstr "بنى الحزم والنعومة"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Spectral resolvents and gauge structures"
-msgstr "المحلِّلات الطيفية والبنى المعيارية"
+msgid "Quaternionic spectral resolvents and tetraplectic abelianisation"
+msgstr "المحلِّلات الطيفية الرباعية والإبدالنة رباعية التماسك"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Seiberg--Witten residue periods and the Descartes elliptic curve"
+msgstr "أدوار الرواسب لسايبرغ–ويتن ومنحني ديكارت الإهليلجي"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -63,8 +53,18 @@ msgstr "شرط ديكارت: اللبتونات واليدوانية"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Descartes condition: torus-knot generators and genus completeness"
-msgstr "شرط ديكارت: مولِّدات العقد الطوقية واكتمال الجنس"
+msgid "Torus-knot generators and the Hecke photon vertex"
+msgstr "مولِّدات العقد الطورية ورأس الفوتون لهيكه"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Harmonic types, spectral sunsets, and orbifold quotients on Bring"
+msgstr "الأنماط التوافقية، ومخططات الغروب الطيفية، وخوارج القسمة المدارية على سطح برينغ"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Photon stopping depth, cohomological embedding, and Chebyshev genus"
+msgstr "عمق إيقاف الفوتون، والغمر الكوهومولوجي، وجنس تشيبيشيف"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
@@ -83,10 +83,67 @@ msgstr "مبرهنة ديكارت"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
-msgid "Orbital Symmetry and Cohomological Embedding"
-msgstr "التناظر المداري والتضمين الكوهومولوجي"
+msgid "Orbital normal-bundle harmonics, icosahedral ADE, and Hurwitz dart walks"
+msgstr "توافقيات الحزمة الناظمية المدارية، وتصنيف ADE عشروني الوجوه، ومسيرات أسهم هورفيتس"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Two-photon Hecke normal-form channels and colour content"
+msgstr "قنوات الصيغة الطبيعية لهيكه ثنائية الفوتون والمحتوى اللوني"
 
 #: folio/quantum-observable-universe/brings-surface/brings-surface.ts
 msgctxt "title"
 msgid "Bring fibres, the inter-nucleon channel, and charge conjugation"
 msgstr "ألياف برينغ، والقناة بين النويات، والمرافقة الشحنية"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Задачи: Bring's surface as a concrete genus-4 curve"
+msgstr "Задачи: سطح برينغ بوصفه منحنيَ جنس-4 ملموساً"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la surface de Bring: Complements on Bring's Surface"
+msgstr "Compléments sur la surface de Bring: متممات حول سطح برينغ"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur le cône tétraplectique: Complements on Bring's Cone"
+msgstr "Compléments sur le cône tétraplectique: متممات حول مخروط برينغ"
+
+#: folio/quantum-observable-universe/brings-surface/brings-surface.ts
+msgctxt "title"
+msgid "Compléments sur la filtration de genre: Complements on Genus Filtration"
+msgstr "Compléments sur la filtration de genre: متممات حول ترشيح الجنس"
+
+#~ msgctxt "title"
+#~ msgid "Why this universe"
+#~ msgstr "لماذا هذا الكون"
+
+#~ msgctxt "title"
+#~ msgid "Physical regimes and limiting context"
+#~ msgstr "الأنظمة الفيزيائية والسياق الحدّي"
+
+#~ msgctxt "title"
+#~ msgid "Bring's surface algebraic substructure"
+#~ msgstr "البنية الجبرية التحتية لسطح برينغ"
+
+#~ msgctxt "title"
+#~ msgid "Color tube coordinates"
+#~ msgstr "إحداثيات أنبوب اللون"
+
+#~ msgctxt "title"
+#~ msgid "Color fibration and elliptic curves"
+#~ msgstr "تليف اللون والمنحنيات الإهليلجية"
+
+#~ msgctxt "title"
+#~ msgid "Spectral resolvents and gauge structures"
+#~ msgstr "المحلِّلات الطيفية والبنى المعيارية"
+
+#~ msgctxt "title"
+#~ msgid "Descartes condition: torus-knot generators and genus completeness"
+#~ msgstr "شرط ديكارت: مولِّدات العقد الطوقية واكتمال الجنس"
+
+#~ msgctxt "title"
+#~ msgid "Orbital Symmetry and Cohomological Embedding"
+#~ msgstr "التناظر المداري والتضمين الكوهومولوجي"

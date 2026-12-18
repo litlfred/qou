@@ -2,5 +2,5 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   label: "prose:sw-periods-descartes-elliptic-intro",
-  uses: ["prop:mi-sw-abelianisation"],
+  uses: ["conj:mi-sw-abelianisation"],
 });

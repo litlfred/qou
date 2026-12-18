@@ -1,25 +1,35 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-07-03T00:39:12.188963+00:00",
-  "commitSha": "7826c3d95daac3d608286c8e05212f986dc1e61e",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 12528,
+  "computedAt": "2026-12-16T12:00:10.503429+00:00",
+  "commitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
+  "durationMs": 9817,
   "computation": "binding-qaskey-product-probe",
   "scriptFile": "binding_qaskey_product_probe.py",
-  "scriptHash": "b4fca80b6287",
-  "scriptCommitSha": "7826c3d95daac3d608286c8e05212f986dc1e61e",
+  "scriptHash": "19fb53c8b9f2",
+  "scriptCommitSha": "12a5b9dda40f89e0fd37642b3c4ab50e598babb8",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 15,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": -45,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/substrate/binding_qaskey_product_probe.py"
+    ],
+    "reproduce": "python3 -u computations/substrate/binding_qaskey_product_probe.py"
   },
   "description": "q-Askey placement of the binding q-Gaussian element: tests whether its generating function is a closed-form q-Pochhammer product (refuted in both normalizations), records the q-Hermite/Rogers–Szegő family map (binding = moments, W_λ = Plancherel measure, arena = Hahn–Exton q-Bessel), and the 𝔙 = Re(binding)+i·Im(Q_β) complex-volume framing.",
   "auditOnly": "docs/audits/2026-06-28-wlambda-identity-i-rescope-no-hlf.md",

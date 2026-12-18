@@ -213,7 +213,6 @@ theorem mon_M_eq_one_of_good {e₀ : E} {L : List (Tag × Lift G E)} (hL : s.Goo
     (hU : ∀ j e, s.comp e₀ e → ¬ (j = .M ∧ (s.base .M).SameCycle e e₀) →
       mon (s.base j) (s.vol j) e = 1) :
     mon (s.base .M) (s.vol .M) e₀ = 1 := by
-  classical
   obtain ⟨hreach, hcov, hprod, -⟩ := hL
   have h1 : ∀ q ∈ L, s.hit .M e₀ q = false → s.val q = 1 := by
     intro q hq hq'

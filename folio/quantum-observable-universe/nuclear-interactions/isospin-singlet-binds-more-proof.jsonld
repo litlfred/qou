@@ -20,7 +20,7 @@
   "tags": [
     "isospin",
     "nn-channel",
-    "convention-d"
+    "two-row-markov-trace"
   ],
   "leanRef": "qou:QOU.QBeta.InterfaceScalar.singlet_binds_more",
   "text": "isospin-singlet-binds-more-proof.md",

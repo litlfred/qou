@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/fothleitner2003-quaternionic-flags/blocks/ex-fl-hp1-cells",
+  "@type": [
+    "folio-assistant-core:Example",
+    "doco:Section"
+  ],
+  "label": "ex:fl-hp1-cells",
+  "kind": "example",
+  "title": "Example ($\\mathbb{HP}^1$ and its two Bruhat cells)",
+  "uses": [
+    "papers/fothleitner2003-quaternionic-flags/blocks/fl-spheroid-and-flag"
+  ],
+  "cites": [
+    "references/fothleitner2003",
+    "references/massey1962",
+    "references/foth2002"
+  ],
+  "text": "fl-example-hp1-cells.md",
+  "provenance": "authored"
+}

@@ -59,15 +59,15 @@ noncomputable def deficitClosed (k : ℕ) (h : ℝ) : ℝ :=
 theorem deficitClosed_zero (h : ℝ) : deficitClosed 0 h = 1 - tauBorromean h := by
   have hd : (h : ℝ) ^ 2 + 4 ≠ 0 := by positivity
   unfold deficitClosed tauBorromean
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hd)
 
 /-- Base tie k=1: the closed form is exactly the proved A=4 deficit `1 − τ_4`. -/
 theorem deficitClosed_one (h : ℝ) : deficitClosed 1 h = 1 - tauL4 h := by
   have hd : (h : ℝ) ^ 2 + 4 ≠ 0 := by positivity
   unfold deficitClosed tauL4
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hd)
 
 /-- **The closed form satisfies the recursion** `D_{k+1} = −h²(h²+2)·D_k`. PROVED (ring). -/
 theorem deficitClosed_recursion (k : ℕ) (h : ℝ) :
@@ -78,7 +78,8 @@ theorem deficitClosed_recursion (k : ℕ) (h : ℝ) :
   have hh : h ^ (2 * (k + 1 + 2)) = h ^ (2 * (k + 2)) * h ^ 2 := by
     rw [← pow_add]; ring_nf
   rw [hh]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 /-- **The closed form has the exact-order tight-slice property for every `k` (all A ≥ 3).**
 `D_k = h^{2(k+2)} · cofactor` with `cofactor 0 = (3/4)(−2)^k ≠ 0`. PROVED, unconditional in the
@@ -97,7 +98,8 @@ theorem deficitClosed_tight (k : ℕ) :
   · intro h
     have hd : (h : ℝ) ^ 2 + 4 ≠ 0 := by positivity
     unfold deficitClosed
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · ring
 
 /-- **(CONJECTURE — verified EXACT at A=3,4,5,6; structural TL derivation OPEN; NO instance.)**
 The convention-D Brunnian deficit family `D : ℕ → ℝ → ℝ` obeys the strand-addition recursion,

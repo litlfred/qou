@@ -283,7 +283,8 @@ omit [CharZero R] in
 theorem uu_mul_dd {q : R} (hq : q ≠ 0) :
     letterChar q .uu * letterChar q .dd = 1 := by
   simp only [letterChar]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (1) * (mul_inv_cancel₀ hq)
 
 /-! ## The corpus words -/
 
@@ -303,7 +304,8 @@ can see a γγ word. -/
 theorem core_char {q : R} (hq : q ≠ 0) : wordChar q core = 1 := by
   simp only [wordChar, core, letterChar, List.map_cons, List.map_nil,
     List.prod_cons, List.prod_nil]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^2*q⁻¹^2 + q*q⁻¹ + 1) * (mul_inv_cancel₀ hq)
 
 theorem protonWord_char {q : R} (hq : q ≠ 0) :
     wordChar q protonWord = -(q ^ 2 + 1) ^ 2 / (4 * q ^ 5) := by
@@ -601,8 +603,8 @@ theorem char_difference_ne_zero (hq : 0 < q) (hq1 : q ≠ 1) :
   rw [neutronWord_char h0, protonWord_char h0]
   have key : -(q ^ 2 + 1) ^ 2 / (4 * q ^ 3) - -(q ^ 2 + 1) ^ 2 / (4 * q ^ 5)
       = (q ^ 2 + 1) ^ 2 * (1 - q ^ 2) / (4 * q ^ 5) := by
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q⁻¹^3*4⁻¹*(q^2 + 1)^2*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ h0)
   rw [key]
   intro hcon
   apply hs

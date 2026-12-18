@@ -1,0 +1,46 @@
+{
+ "rows": {
+  "L-beta": {
+   "f_symbolic": "2*q**3*(q**2 + 1)/((q + 1)*(q**4 + 1))",
+   "f_at_q0": "1.14908585847403",
+   "length_fm": "443.730153334",
+   "comparison_target_fm": "252.229852442",
+   "rel_error": "0.759229"
+  },
+  "L-mu": {
+   "f_symbolic": "(q - 1)**2/(2*Cl2_pi_3*q**2)",
+   "f_at_q0": "0.00483633067768464",
+   "length_fm": "1.86759391159",
+   "comparison_target_fm": "1.86759430604",
+   "rel_error": "-2.11207e-7"
+  },
+  "L-eps": {
+   "f_symbolic": "q*(q - 1)",
+   "f_at_q0": "0.122073871415383",
+   "length_fm": "47.1399567593",
+   "comparison_target_fm": null
+  },
+  "L-beta9": {
+   "f_symbolic": "corpus value only",
+   "f_at_q0": "1.77006114063528",
+   "length_fm": "683.525513392",
+   "comparison_target_fm": "252.229852442",
+   "rel_error": "1.70993"
+  },
+  "L-a0": {
+   "f_symbolic": "1/alpha(q) (Form C, Conditional)",
+   "f_at_q0": "137.035999174",
+   "length_fm": "52917.7210539",
+   "comparison_target_fm": "52917.7210551",
+   "rel_error": "-2.26533e-11"
+  }
+ },
+ "checks": {
+  "E0_closed_form": "(q + 1)/(q*Abs(q**2 - 1))",
+  "Qbeta_zD_MeV": "0.444700408522",
+  "Qbeta_A_MeV": "0.783645827375",
+  "CAL1_lambda_C_fm": "386.15926744",
+  "CAL3_lambdabar_pi_fm": "1.41381693109",
+  "CAL3_over_CAL1": "0.00366122750456"
+ }
+}

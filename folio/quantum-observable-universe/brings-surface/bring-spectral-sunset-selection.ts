@@ -3,11 +3,16 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:bring-spectral-sunset-selection",
   title: "Selection rule for the typed spectral sunset on Bring's surface",
-  lean: { ref: "qou:QOU.Transcendental.Brings.SpectralSunset.sunset_by_type" },
+  lean: { ref: "qou:QOU.Transcendental.Brings.SpectralSunset.spectral_sunset_statement" },
   uses: ["prop:bring-harmonic-types", "prop:bring-reflection-parity"],
   tags: ["brings-surface", "harmonics", "representation-theory", "maass", "two-loop", "selection-rule"],
   proofs: ["prf:bring-spectral-sunset-selection"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-11",
+      body: "Result-completeness drain (owner standing rule 2026-12-11, rules 2 and 3): the selection rule, which the Lean takes as the field `TypedCut.selection`, is now the stated hypothesis (S); its justification (isometry invariance and Schur's lemma) moves to `rem:bring-sunset-selection-schur`. lean.ref names the bundle `spectral_sunset_statement` (`QOU/Core/BringSpectralSunsetStatement.lean`): under (S), the allowed-only sum, the vanishing forbidden partials and the counts. Formalising (S) is tracked by bean `qou-kmno`.",
+    },
     {
       kind: "status",
       date: "2026-11-28",

@@ -405,7 +405,6 @@ theorem kap_of_mem_line_clash (μ : YoungDiagram) (t s : Tableau μ)
     (hcol : colPattern t a = colPattern t b)
     (hrow : rowPattern s a = rowPattern s b) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   set τ : Equiv.Perm (Fin (nOf μ)) := Equiv.swap a b with hτ
   -- `τ` stabilizes the column pattern of `t`.
   have hτcol : τ ∈ colStab t := by
@@ -474,7 +473,6 @@ theorem kap_of_mem_line_match (μ : YoungDiagram) (t s : Tableau μ)
     (π₀ : Equiv.Perm (Fin (nOf μ))) (hπ₀ : π₀ ∈ colStab t)
     (hmk : Tabloid.mk (π₀ • s) = Tabloid.mk t) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   rw [kapL_of]
   have hrel : ∀ ρ : Equiv.Perm (Fin (nOf μ)),
       Mtab.of (k := k) ((ρ * π₀) • s) = Mtab.of (k := k) (ρ • t) := by
@@ -513,7 +511,6 @@ cell-filter on `μ.cells`. -/
 theorem filterCard_reindex {μ : YoungDiagram} (e : Tableau μ) (P : ℕ × ℕ → Prop)
     [DecidablePred P] :
     (Finset.univ.filter (fun l => P ((e l : ℕ × ℕ)))).card = (μ.cells.filter P).card := by
-  classical
   refine Finset.card_bij'
     (fun l _ => ((e l : ℕ × ℕ)))
     (fun c hc => e.symm ⟨c, (Finset.mem_filter.mp hc).1⟩)
@@ -528,7 +525,6 @@ theorem filterCard_reindex {μ : YoungDiagram} (e : Tableau μ) (P : ℕ × ℕ 
 downward-closed initial segments of rows). -/
 theorem colCells_card {μ : YoungDiagram} (r c : ℕ) :
     (μ.cells.filter (fun cell => cell.1 < r ∧ cell.2 = c)).card = min r (μ.colLen c) := by
-  classical
   rw [← Finset.card_range (min r (μ.colLen c))]
   refine Finset.card_bij' (fun cell _ => cell.1) (fun a _ => (a, c)) ?_ ?_ ?_ ?_
   · intro cell hcell; rw [Finset.mem_filter] at hcell
@@ -544,7 +540,6 @@ theorem colCells_card {μ : YoungDiagram} (r c : ℕ) :
 /-- The labels in column `c` of a tableau `t` number `colLen c`. -/
 theorem Col_card {μ : YoungDiagram} (t : Tableau μ) (c : ℕ) :
     (Finset.univ.filter (fun l => colPattern t l = c)).card = μ.colLen c := by
-  classical
   have h := filterCard_reindex t (fun cell => cell.2 = c)
   simp only [colPattern] at *
   rw [h, YoungDiagram.colLen_eq_card]
@@ -562,7 +557,6 @@ private theorem row_lt_colLen {μ : YoungDiagram} (t s : Tableau μ)
       colPattern t a = colPattern t b → rowPattern s a = rowPattern s b → a = b)
     (l₀ : Fin (nOf μ)) :
     rowPattern s l₀ < μ.colLen (colPattern t l₀) := by
-  classical
   have hmapT_univ : ∀ l : Fin (nOf μ), colPattern t l ∈ μ.cells.image Prod.snd := by
     intro l
     exact Finset.mem_image.2 ⟨(t l : ℕ × ℕ), (t l).2, rfl⟩
@@ -651,7 +645,6 @@ theorem noclash_match_exists {μ : YoungDiagram} (t s : Tableau μ)
     (hnoclash : ∀ a b : Fin (nOf μ),
       colPattern t a = colPattern t b → rowPattern s a = rowPattern s b → a = b) :
     ∃ π₀ ∈ colStab t, Tabloid.mk (π₀ • s) = Tabloid.mk t := by
-  classical
   have hmem : ∀ l : Fin (nOf μ), (rowPattern s l, colPattern t l) ∈ μ.cells := by
     intro l
     exact (YoungDiagram.mem_cells _).2
@@ -724,7 +717,6 @@ former opaque `specht_submodule_dichotomy` stub entirely (mirroring how
 combinatorial obligation also carried out). -/
 theorem kap_of_mem_line (μ : YoungDiagram) (t s : Tableau μ) :
     kapL (k := k) μ t (Mtab.of s) ∈ Submodule.span k {polytabloid (k := k) t} := by
-  classical
   by_cases hcl : ∃ a b : Fin (nOf μ), a ≠ b ∧
       colPattern t a = colPattern t b ∧ rowPattern s a = rowPattern s b
   · -- column clash: `κ_t {s} = 0` (sign-reversing involution)
@@ -956,7 +948,6 @@ theorem bilinM_polytabloid_self {k : Type} [CommRing k] (μ : YoungDiagram)
     (t : Tableau μ) :
     bilinM (k := k) μ (polytabloid (k := k) t) (polytabloid (k := k) t)
       = (Fintype.card (colStab t) : k) := by
-  classical
   rw [polytabloid]
   simp_rw [map_sum, LinearMap.sum_apply, bilinM_zsmul_left, bilinM_zsmul_right,
     Mtab.of, bilinM_single_single, mul_one]
@@ -1134,7 +1125,6 @@ theorem specht_form_nondegenerate {k : Type} [Field k] [CharZero k] (μ : YoungD
   -- The sub-family spans over `k` and not just ℚ because polytabloid
   -- coordinates are integers, so a ℚ-relation among them survives base change
   -- (`SpechtBaseChange.spechtSubmodule_eq_span_of_rat`).
-  classical
   -- 1. thin the polytabloids over ℚ
   obtain ⟨b, -, -, hcover, hind⟩ :=
     exists_linearIndepOn_extension (K := ℚ) (v := polytabloid (k := ℚ) (μ := μ))

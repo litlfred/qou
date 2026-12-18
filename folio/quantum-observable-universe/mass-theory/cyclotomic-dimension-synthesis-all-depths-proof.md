@@ -1,4 +1,4 @@
-### Sketch — upper bound
+**Sketch — upper bound**
 
 **Step 1 (count starting generators).** The Galois orbit of $\zeta_K$
 yields $(K - 1)/2$ complex-conjugate pairs (for prime $K \geq 3$).
@@ -40,7 +40,7 @@ After this step: $(K - 1)/2$ candidate generators in either case.
 
 $\square$
 
-### Lower bound — Beilinson-conditional
+**Lower bound — Beilinson-conditional**
 
 Borel's theorem:
 for prime $K$, $\mathbb{Q}(\zeta_K)$ is totally complex with $r_2 =
@@ -56,7 +56,7 @@ Beilinson's conjecture asserts the regulator image saturates the
 Borel rank.  Combined with the upper bound: dimensions are exactly
 as stated.
 
-### Depth-2 case is theorem-level (no Beilinson)
+**Depth-2 case is theorem-level (no Beilinson)**
 
 For $n = 2$: Bloch–Suslin
 proves the regulator image is precisely $K_3^{\mathrm{ind}}(F) \otimes \mathbb{Q}$
@@ -77,7 +77,7 @@ This gives concrete dimensions per prime $K$:
 | 11 | 5 | 5 distinct $\mathrm{Cl}_2$ values |
 | 13 | 6 | 6 distinct $\mathrm{Cl}_2$ values |
 
-### Predictions at general $n \geq 3$
+**Predictions at general $n \geq 3$**
 
 Beilinson-conditional:
 
@@ -88,7 +88,7 @@ Beilinson-conditional:
 | 11 | 4 | 5 | 4 |
 | 13 | 5 | 6 | 5 |
 
-### Generalises Theorem D
+**Generalises Theorem D**
 
 Theorem D ([Cyclotomic depth-3 dimension synthesis: $(K - 3)/2$ at every prime $K \geq 5$](#conj:cyclotomic-depth3-dimension-synthesis))
 gave $(K - 3)/2$ at $n = 3$.  This proposition extends to:

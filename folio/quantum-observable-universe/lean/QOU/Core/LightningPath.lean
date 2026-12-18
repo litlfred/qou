@@ -22,8 +22,8 @@ in the QOU formalization.  Its purpose is twofold:
    | Pillar | Source | Key declaration |
    |--------|--------|-----------------|
    | Gauge group emergence | VolumeForm | `SU2Emergence.det_one` |
-   | Self-dual instantons | Instanton | `categorical_self_duality` |
-   | Topological mass decomposition | TopologicalMass | `topological_mass_decomposition` |
+   | Self-dual instantons | Instanton | `CategoricalInstanton.self_dual` (hypothesis) |
+   | Topological mass decomposition | TopologicalMass | `TopologicalMassDecomposition.decomposition` (hypothesis) |
    | Derived substrate parameter | CODATAChain | `end_to_end` |
    | Descartes terminality | ArchimedeanUniverse | `descartes_terminal` |
 
@@ -86,11 +86,13 @@ open HadronicMass CODATAChain ArchimedeanUniverse Torsion
        (Theorem `thm:su2-emergence`).
 
     2. **Self-dual instantons**: every Yang–Mills minimiser on the QOU is an
-       instanton with `⋆_q F = F` (Proposition `categorical_self_duality`).
+       instanton with `⋆_q F = F` (Proposition `categorical_self_duality`; in Lean
+       the field `CategoricalInstanton.self_dual`, a hypothesis, not derived).
 
     3. **Topological mass**: a stable vortex's mass decomposes categorically
        as `m = baseline + Σᵢ exceptional` via the descent projection
-       (Theorem `topological_mass_decomposition`).  This categorical
+       (in Lean the field `TopologicalMassDecomposition.decomposition`, a
+       hypothesis, not derived).  This categorical
        decomposition is **not** the canonical absolute-mass form: per the
        owner ruling (2026-06-24) the absolute nucleon mass is the
        muon-anchored Hecke energy `m_p = 2·(m_μ·F_Bor − 6·m_e)` with
@@ -136,16 +138,16 @@ theorem lightning_path_synthesis :
           (Finset.univ.sum fun i => tmd.exceptionalContribution i))
     -- Pillar 4: the substrate parameter is derived (the former CODATA
     -- nucleon rows held by construction and were removed, PR #8897)
-    ∧ (∀ q : ℝ, q > 1 →
-        MassDerivation.experimental_mu_e_ratio =
-          KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →
-        |q - MassDerivation.substrate_q| < 0.001)
+    ∧ (∀ q R : ℝ, q > 1 → R ≠ 0 →
+        R = KnotRegistry.figureEightEntry.volume.value / (MassDerivation.quantum_planck q) ^ 2 →
+        ∃ v : ℝ, 0 < v ∧ v < 1 ∧
+          v ^ 2 = KnotRegistry.figureEightEntry.volume.value / R ∧ q = 1 / (1 - v))
     -- Pillar 5: Descartes terminality
     ∧ (∀ (dc : ArchimedeanCondition) (tk : TannakaKreinRigidity),
         dc.eulerChar = -6 ∧ tk.iso_count = 1) :=
   ⟨fun emg g => emg.det_one g,
-   fun _ inst => categorical_self_duality _ inst,
-   fun tmd => topological_mass_decomposition tmd,
+   fun _ inst => inst.self_dual,
+   fun tmd => tmd.decomposition,
    end_to_end,
    fun dc tk => descartes_terminal dc tk⟩
 

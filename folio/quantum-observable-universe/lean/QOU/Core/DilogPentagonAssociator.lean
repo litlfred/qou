@@ -107,11 +107,9 @@ theorem pentagon_iff_isDilog {H : Type*} [Add H] (A : DilogArgs H) (f : H → H)
     subst hA; subst hf
     exact L.five_term
 
-/-- **Forward corollary**: a q-dilogarithm datum's potential satisfies the Mac
-    Lane pentagon — the dilogarithm *is* a pentagon solution. -/
-theorem satisfies_pentagon {H : Type*} [Add H] (L : QDilogData H) :
-    FiveTerm L.args L.eval :=
-  L.five_term
+-- `satisfies_pentagon` restated the hypothesis `QDilogData.five_term` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch2/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `QDilogData.five_term`.
 
 /-- **Uniqueness of the pentagon potential up to the relation.** Two
     q-dilogarithm data with the *same* argument operations and the *same*

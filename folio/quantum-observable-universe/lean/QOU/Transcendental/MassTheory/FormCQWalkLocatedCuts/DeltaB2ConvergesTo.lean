@@ -2,7 +2,9 @@ import QOU.Transcendental.MassTheory.FormCMellinOrder
 import QOU.Transcendental.MassTheory.FormCThermalCharge
 import QOU.Transcendental.MassTheory.QWalkHeatKernel
 import QOU.Transcendental.Core.GeometricSeriesLocatedCut
+import QOU.Transcendental.Core.GeometricSeriesLocatedCut.ConvergesToTsumOfAbsLeGeometric
 import QOU.Transcendental.Core.InvSquareRateLocatedCut
+import QOU.Transcendental.Core.InvSquareRateLocatedCut.ConvergesToTsumOfAbsLeInvSq
 import QOU.Core.NatMulPowBound
 
 /-!

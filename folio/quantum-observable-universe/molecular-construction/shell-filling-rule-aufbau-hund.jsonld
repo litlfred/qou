@@ -13,6 +13,11 @@
   "label": "rem:shell-filling-rule-aufbau-hund",
   "kind": "remark",
   "title": "Aufbau and Hund rules from the $\\Phi_1$ minimisation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-shell-filling-exchange",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-cost-separation",
+    "papers/quantum-observable-universe/blocks/conj-shell-filling-pairing-gap"
+  ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-shell-filling-rule",
   "tags": [
     "aufbau",

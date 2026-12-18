@@ -1,6 +1,6 @@
 This note records the numerical verification, the $N = 5$ instance, the analytic-number-theory bridge, the Catalan-constant $(n=2)$ instance, and cross-references for [Cyclotomic depth-$n$ generators decompose into Dirichlet $L$-values: $\beta(3) = \pi^3/32$ as a corollary](#prop:cyclotomic-l-value-decomposition).
 
-### Numerical verification at 50 dps
+**Numerical verification at 50 dps**
 
 | Quantity | Value (50 dps) |
 |---|---|
@@ -9,7 +9,7 @@ This note records the numerical verification, the $N = 5$ instance, the analytic
 | $\beta(3)$ (classical closed form) | same |
 | Residual | $0$ (exact match) |
 
-### N = 5 instance (Theorem G dim $(K - 3)/2 = 1$)
+**N = 5 instance (Theorem G dim $(K - 3)/2 = 1$)**
 
 Cyclotomic depth-3 content over $\mathbb{Q}(\zeta_5)$:
 
@@ -24,7 +24,7 @@ L\bigl(\left(\tfrac{\cdot}{5}\right), 3\bigr)$, checked to 30 digits.
 The two odd characters mod 5 contribute nothing to the cosine sums at
 odd $n$. One real dimension, matching Theorem G.
 
-### Bridge to analytic number theory
+**Bridge to analytic number theory**
 
 The graded-Mikusiński framework's depth-$n$ cyclotomic content
 **IS** the Dirichlet $L$-value content at integer $n$, up to
@@ -41,7 +41,7 @@ $\mathbb{Q}(\zeta_K)$-linear combinations.  Three consequences follow:
    the Beilinson conjecture on $L$-values of Dirichlet characters —
    a classical open problem now reframed within this framework.
 
-### Catalan's constant ($n = 2$ instance)
+**Catalan's constant ($n = 2$ instance)**
 
 For $(n, K) = (2, 4)$ even case: Theorem A gives
 $\mathrm{Re}\,\mathrm{Li}_2(i) = -\pi^2/48$ (Bernoulli $B_2(1/4) = -1/48$,
@@ -53,7 +53,7 @@ genuinely-new depth-2 generator over $\mathbb{Q}(i)$.  Matches Theorem G:
 $(K - 1)/2 = (4 - 1)/2$ — but $K = 4$ is not prime; for prime $K = 3$:
 dim 1 = $\mathrm{Cl}_2(2\pi/3)$ (Gieseking).
 
-### Cross-references
+**Cross-references**
 
-- Theorem A: [General Jonquière Tate-rationality](quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
-- Theorem G: [Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even](quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths)
+- Theorem A: [General Jonquière Tate-rationality](#quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
+- Theorem G: [Cyclotomic dimension synthesis at every depth: $(K - 3)/2$ for $n$ odd, $(K - 1)/2$ for $n$ even](#quantum-observable-universe:conj:cyclotomic-dimension-synthesis-all-depths)

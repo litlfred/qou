@@ -1,19 +1,53 @@
-Every generator occurs once in the chain form, and in increasing order. So the word can be cut at any single generator into a left part acting on the lower strands and a right part acting on the upper strands, and the two parts share one strand. Cutting a closed braid at a shared strand is a connected sum. The closure therefore falls apart into the closures of its individual powers $\sigma_j^{e}$, the $2$-strand torus links $T(2, e)$. Bridge number and total curvature are then read off component by component, and Milnor's theorem turns the bridge number into curvature.
+The word is a chain of blocks that overlap in one strand each, so its closure
+is a connected sum, and bridge number adds under connected sum up to the one
+shared maximum per sum. A closed $3$-braid that is not two-bridge has bridge
+number $3$, so $A$ such pieces give $3A - (A-1) = 2A + 1$. Milnor's theorem then
+turns the bridge number into curvature.
 
-**Step 1: the chain form.** In the [canonical word](#def:canonical-braid-interface-composition) of the [atomic braid](#def:atomic-braid), the letters of nucleon $k$ lie on generators $3k$ and $3k+1$, those on $3k$ coming before those on $3k+1$. Nucleon $k$ is joined to nucleon $k+1$ by the single interface generator $3k+2$. Once each averaged letter is resolved to $\sigma$ or $\sigma^{-1}$, the letters of one block on one generator merge into a single power. The exponent is the signed letter count. It depends only on the flavour of the nucleon, or of the pair at an interface, and is given by the exponent table of the statement. Because the count is made block by block, the chain form holds for every $A$, and the table holds for every $A$ as well. In every case $a_k \in \{3, 5, 7\}$ is odd and at least $3$, $b_k \in \{-2, -4\}$ is even and non-zero, and $\varepsilon_k = \pm 1$.
+**Step 1: the block chain.** Nucleon $k$ uses only generators $3k$ and $3k+1$,
+so it acts on strands $3k, 3k+1, 3k+2$. Nucleon $k$ is joined to nucleon $k+1$
+by the single interface letter $\sigma_{3k+2}^{\pm 1}$, and each interface
+lies between the last strand of one block and the first strand of the next.
+The [component count](#prop:canonical-nuclear-word-components) rests on this shape.
 
-**Step 2: components and linking.** A power $\sigma_j^{e}$ with $e$ odd swaps strands $j$ and $j+1$ in the permutation of the braid. With $e$ even it leaves them in place. Strands $3k, 3k+1$ are therefore joined by $a_k$, and strands $3k+2, 3k+3$ by $\varepsilon_k$, while $b_k$ joins nothing. The components are $\{0, 1\}$, then $\{3k+2, 3k+3, 3k+4\}$ for $0 \le k \le A-2$, then the single strand $3A-1$. That is $A$ components through a knotted block and one more, so $\mu = A + 1$. The crossings of $\sigma_{3k+1}^{b_k}$ are the only ones between component $k$ and component $k+1$. Each contributes $\pm\tfrac12$ to the linking number, so $\mathrm{lk} = b_k/2$.
+**Step 2: components.** By the [component count](#prop:canonical-nuclear-word-components),
+every branch closure has $\mu = A+1$ components. This is proved, for every $A$.
 
-**Step 3: connected sum.** Cut $W_A$ just before $\sigma_{3k+2}^{\varepsilon_k}$. Everything to the left uses only generators up to $3k+1$, so it acts on strands $0, \dots, 3k+2$. Everything from the cut on uses generators from $3k+2$ upward, so it acts on strands $3k+2, \dots$. The two parts share exactly strand $3k+2$. By the [shared-strand decomposition](#prop:closed-braid-connected-sum) \cite{birman1974}, the closure is the connected sum of the two closures along the components through that strand. Repeating the cut at every generator splits the closure into the connected sum of the closures of the single powers, in order:
+**Step 3: connected sum.** Cut $W$ just before an interface letter
+$\sigma_{3k+2}^{\varepsilon}$. The left part acts on strands up to $3k+2$, and
+the right part from $3k+2$ on, so the two parts share exactly that strand. By
+the [shared-strand decomposition](#prop:closed-braid-connected-sum)
+\cite{birman1974}, the closure is the connected sum of the two closures along
+the components through that strand. The interface letter itself closes to
+$T(2, \pm 1)$, the unknot, and summing with an unknot changes nothing. Cutting
+at every interface gives $L = N_0 \# \cdots \# N_{A-1}$. A connected sum of
+two links joins one component of each, so the count is
+$2A - (A - 1) = A + 1$, in agreement with Step 2.
 
-$$
-  T(2, a_0) \,\#\, T(2, b_0) \,\#\, T(2, \varepsilon_0) \,\#\, T(2, a_1) \,\#\, \cdots \,\#\, T(2, a_{A-1}) \,\#\, T(2, b_{A-1}).
-$$
+**Step 4: the pieces.** Each $N_k$ is the closure of an eleven-letter
+$3$-braid, which SnapPy identifies as in the table of the statement, with a
+hyperbolic structure. Each has bridge number at most $3$, because it is a
+closed $3$-braid. Each is non-split with two components, so its bridge number
+is at least $2$. It equals $2$ only if the link is two-bridge. Two-bridge links
+are alternating, so $L9n10$ and $L11n202$ are not two-bridge. A two-bridge link
+of determinant $p$ is $b(p, q)$ for some $q$ prime to $p$, and $L9a21$ ($p =
+50$) and $L11a252$ ($p = 124$) are isometric to none of them. So every piece
+on a uniform branch has bridge number exactly $3$.
 
-Each $T(2, \varepsilon_k)$ is the unknot, and summing with an unknot changes nothing, by the same proposition. So the interface factors drop out. The word $W'_A = \prod_k \sigma_{2k}^{a_k}\sigma_{2k+1}^{b_k}$ on $2A+1$ strands decomposes by the same cuts into the same sequence without them. It therefore has the same closure. In this description, $T(2, a_k)$ is a knot, and each $T(2, b_k)$ is a two-component link of unknots that links the $k$-th knot to the next component. The $k$-th component is $T(2, a_k)$ summed with unknots, which is $T(2, a_k)$ itself, and the last component, strand $2A$ of $W'_A$, is an unknot.
+**Step 5: bridge number.** Bridge number is additive under connected sum up
+to the shared maximum: $b(L_1 \# L_2) = b(L_1) + b(L_2) - 1$. Hence
+$b(L) = 3A - (A - 1) = 2A + 1$. The upper bound also comes directly: deleting
+the $A-1$ interface bands leaves a closed braid on $2A + 1$ strands.
 
-**Step 4: bridge number.** The closure of an $n$-strand braid can be drawn with exactly $n$ maxima, one at the top of each strand as it turns back round the braid axis. So the closure of $W'_A$ gives $b(L) \le 2A+1$. In the other direction, take a presentation of $L$ with $b(L)$ maxima. Restricting the height function to each component gives a presentation of that component, so $b(L) \ge \sum_i b(K_i)$. The unknot has bridge number $1$. The knot $T(2, a)$ with odd $a \ge 3$ has bridge number exactly $2$: at most $2$ because it is a 2-strand closure, and at least $2$ because a one-bridge knot is unknotted while $T(2, a)$ is not. Its Alexander polynomial is $(X^a + 1)/(X + 1) = X^{a-1} - X^{a-2} + \cdots + 1$, so its determinant is $\lvert\Delta(-1)\rvert = a \ge 3$, whereas the unknot has determinant $1$. Hence $b(L) \ge 2A + 1$, and $b(L) = 2A + 1$.
+**Step 6: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge)
+\cite{milnor1950} states that the infimum of total curvature over the isotopy
+class is $2\pi\,b(L)$. With Step 5 this gives $2\pi(2A+1)$.
 
-**Step 5: curvature.** [Milnor's theorem](#prop:milnor-total-curvature-bridge) \cite{milnor1950} states that the infimum of total curvature over the isotopy class is $2\pi\,b(L)$. With Step 4 this is $2\pi(2A+1)$.
-
-The two topological inputs, the shared-strand decomposition and Milnor's theorem, are classical results that are cited and not reproved here. Steps 1, 2 and 4 are proved directly. ∎
+Steps 1 and 2 are proved. Steps 3 to 6 rest on inputs that are not
+proved here, which is why the result is a conjecture: the
+shared-strand decomposition, whose locator in the cited source is unchecked;
+the identification of the four nucleon links and their non-two-bridge status,
+which is computational; the fact that two-bridge links are alternating;
+additivity of bridge number for connected sums of links, which Schubert proved
+for knots and whose link case still needs a checked source; and Milnor's
+theorem for links, since Milnor's paper treats knots.

@@ -12,7 +12,7 @@
   ],
   "label": "def:photon",
   "kind": "definition",
-  "title": "Photon (four-term Hecke element with chiral vertex)",
+  "title": "Photon (braid class of a four-term Hecke element with chiral vertex)",
   "tags": [
     "photon",
     "hecke-algebra",
@@ -25,7 +25,7 @@
     "bare-photon",
     "colour-weights"
   ],
-  "leanRef": "qou:QOU.Photon.photon",
+  "leanRef": "qou:QOU.StandardModel.PhotonClass.photonClass",
   "text": "photon.md",
   "provenance": "authored"
 }

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MathlibExt.Polylog.BernoulliJet
+import QOU.Transcendental.MathlibExt.Polylog.BernoulliJet.HasSumRealPolylogExpNegBernoulli
 import QOU.Transcendental.MassTheory.BlochDefectExactJet
 
 /-!
