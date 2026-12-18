@@ -53,6 +53,19 @@ occupation number.
 Lean carries T1 and T2 as the class `ThermalInsertionIsModularField`, with no instance.
 `insertion_of_modularField` gives μ₁ Δ_B3 under it.
 
+## After main of 2026-12-18 (FSC-4 #15387, CR-1 #15398)
+
+- `insertion_matches_haarSunset_connected`: μ₁ times the insertion here is the connected part
+  κ = μ₁² Δ_B3 of FSC-4's `haarKmsSunsetLoopMeasure`. The plane-field reading and the flat-torus
+  KMS sunset therefore fill the same slot.
+- T2 (one-sided fugacity q⁻²) is answered by FSC-4's `two_sided_haar_modular_eigenvalue_factorization`:
+  the Haar modular automorphism gives q^{−2n} on the positive-winding power u₁₁ⁿ.
+- CR-1's O(ħ_q) π²-cancellation filter separates Li₃ (rational slope 1/96) from the k = 1 Li₂
+  alternative, whose O(ħ) term carries log ħ. That gives a second route to the order, independent
+  of T1.
+- What is left of c₂ is one identification step: the 1/α two-loop connected slot is this thermal
+  object. This audit names it T1, and FSC-4 names it `HaarModularSunsetIdentificationPremise`.
+
 ## Alternatives recorded, not chosen
 
 With the same measure, a heat-equation insertion (energy |p|², k = 1) gives Δ_B2/(4π) per loop, so

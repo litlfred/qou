@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.FormCThermalInsertion.PlaneFreeEnergyShift
+import QOU.StandardModel.AlphaEmHaarModularSunsetBlochDefect
 
 /-!
 # Form C: the second-loop insertion is a massless plane field's free-energy shift
@@ -20,6 +21,15 @@ no measured value.
   term `1/(2π n³)`; `matsubara_eq_plane_linear`: it equals the plane term with linear energy,
   `(2π)^{−2} · n⁻¹ · ∫ e^{−n|p|}`. So candidates (a) and (b1) of `FormCMellinOrder` are one
   statement, and the operator stays second order: the linear energy is an output.
+
+## Bridge to the Haar modular sunset (FSC-4, #15387)
+
+`insertion_matches_haarSunset_connected`: `μ₁ ·` (this insertion) is the connected part
+`κ = μ₁² Δ_{B₃}` of `haarKmsSunsetLoopMeasure μ₁ Δ_{B₃}`. So the plane-field reading here and the
+flat-torus KMS sunset of `AlphaEmHaarModularSunsetBlochDefect` give the same slot. The fugacity
+`q⁻²` on positive windings is FSC-4's `two_sided_haar_modular_eigenvalue_factorization`, which
+answers T2's one-sidedness. T1 and `HaarModularSunsetIdentificationPremise` are two readings of
+the one remaining identification step.
 
 ## What stays open
 
@@ -85,6 +95,17 @@ class ThermalInsertionIsModularField (insertion : ℝ → ℝ) : Prop where
 theorem insertion_of_modularField (insertion : ℝ → ℝ) [h : ThermalInsertionIsModularField insertion]
     {q : ℝ} (hq : 0 < q) : insertion q = mu1 * deltaB3 q := by
   rw [h.eq_plane q hq, insertion_eq_mu1_deltaB3 hq]
+
+open QOU.MassTheory.EmTwoLoopMeasureConnected (connected) in
+open QOU.StandardModel.AlphaEmHaarModularSunsetBlochDefect (haarKmsSunsetLoopMeasure) in
+/-- **Bridge to FSC-4.** For `q > 0`, `μ₁` times the plane-field insertion is the connected part
+`μ₁² Δ_{B₃}(q)` of the Haar modular KMS sunset loop measure. -/
+theorem insertion_matches_haarSunset_connected {q : ℝ} (hq : 0 < q) :
+    mu1 * (planeFreeEnergyShift q / (cycleCount : ℝ)) =
+      connected (haarKmsSunsetLoopMeasure mu1 (deltaB3 q)) := by
+  rw [insertion_eq_mu1_deltaB3 hq]
+  unfold connected haarKmsSunsetLoopMeasure
+  ring
 
 end FormCThermalInsertion
 end QOU.Archimedean
