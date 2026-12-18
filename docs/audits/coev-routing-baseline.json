@@ -1,11 +1,5 @@
 {
  "boundary": "QOU/Transcendental/",
- "quantities": {
-  "MathlibExt/CechPrincipalCircleClassification.lean": {
-   "paracompactCocycleChern": [
-    "classical-choice"
-   ]
-  }
- },
+ "quantities": {},
  "schema": "coev-routing/v1"
 }

@@ -51,6 +51,7 @@ export default chapter({
         "hecke-relations-from-braiding",
         "braiding-eigenvalue-extraction",
         "braiding-eigenvalue-extraction-proof",
+        "tl-relations-from-self-dual-strand",
       ],
     }),
 
@@ -79,6 +80,12 @@ export default chapter({
         "q-laplacian-diagonal-by-degree-proof",
         "transfer-commutes-q-laplacian",
         "transfer-commutes-q-laplacian-proof",
+        "wess-zumino-derivatives",
+        "wz-eps-laplacian-vanishes",
+        "wz-eps-laplacian-vanishes-proof",
+        "q-casimir-from-dilatation",
+        "q-casimir-from-dilatation-proof",
+        "wz-laplacian-is-casimir",
       ],
     }),
 
@@ -87,6 +94,7 @@ export default chapter({
       label: "sec:vacuum-calculus",
       blocks: [
         "vacuum-calculus-intro",
+        "universal-calculus-karoubi",
         "categorical-q-ext-deriv",
         "categorical-q-ext-deriv-exists",
         "categorical-q-ext-deriv-exists-proof",
