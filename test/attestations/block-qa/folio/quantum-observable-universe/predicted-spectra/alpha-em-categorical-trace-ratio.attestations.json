@@ -315,6 +315,26 @@
         "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
         "evidence": "alpha-em-categorical-trace-ratio.lean:166 alpha_em_categorical_trace_ratio proves 1/(q[9]_q[10]_q) = h^2/(q*delta(T29)*delta(T35)) over a field with q a unit and both deltas nonzero, via the hypothesis-free core delta_mul_delta_eq_h_sq_mul_q_int (delta9*delta10 = h^2*[9][10], geom_sum telescoping); delta_q_T_3_5 := q^10-q^-10 is the top-channel value the md names. md statement (md:3-9) and proof (md:11-29) argue the same substitution; compiles sorry-free. The q_0 numerical section sits outside statement and proof.",
         "notes": "Minor: md says the identity holds over R = Z[q^{±1/2}, h^{-1}], where 1/(q[9][10]) is not an element; the ring-first form is alpha_em_relation_iff (alpha*q[9][10]=1 <-> alpha*q*d9*d10=h^2 when h is a unit). Consider pointing lean.ref at alpha_em_relation_iff and stating the md in that multiplicative form."
+      },
+      {
+        "field_hash": {
+          "md": "c251fd77ea79",
+          "ts": "3b38142c3f92"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:format-carryforward-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:16:51.870479Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Carry-forward, not a re-review. The .md differs from the version reviewed by agent:independent-review-2026-12-07 at 2026-12-07T23:35:27.212Z (md hash 704c4cc1d77f) only by commit 50c943a0fb1 (Markdown headings demoted to bold labels); a whitespace- and heading-normalised comparison of the two versions is identical. That review's verdict (pass) therefore still applies to the statement text. Statement, maths and Lean were not re-read.",
+        "carried_from": {
+          "reviewer": "agent:independent-review-2026-12-07",
+          "reviewed_at": "2026-12-07T23:35:27.212Z",
+          "md": "704c4cc1d77f"
+        }
       }
     ],
     "proof-rater-strategy-clarity": [

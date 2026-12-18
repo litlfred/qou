@@ -1,5 +1,3 @@
-**Sketch.**
-
 *Step 1 (count starting generators).* The cyclotomic Galois orbit
 of $\zeta_K$ consists of $\varphi(K) = K - 1$ primitive $K$th roots
 of unity. Grouped by complex-conjugate pairs (since $\overline{\zeta_K^j} = \zeta_K^{K-j}$),

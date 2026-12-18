@@ -147,8 +147,8 @@ theorem ocneanuNumFactor_eq_zero_of_content_neg_two {R : Type*} [Field R] (q : R
         + q ^ (2 * j + 1) * (q ^ 3 / (q ^ 2 + 1)) = 0 := by
   have hpow : q ^ (2 * (j + 2)) = q ^ (2 * j + 1) * q ^ 3 := by ring
   rw [hpow]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^3*q^(2*j + 1)*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **At the convention-D Markov parameter `z = q³/(q²+1)`, every partition with three or more rows
 has weight zero.**
@@ -452,8 +452,9 @@ theorem legFactor_eval_legRoot {R : Type*} [Field R] (q : R) (i : ℕ)
   have hq : q ≠ 0 := left_ne_zero_of_mul hden
   have hq2 : q ^ (2 * i) - 1 ≠ 0 := right_ne_zero_of_mul hden
   simp only [legFactor, legRoot, eval_sub, eval_mul, eval_C, eval_X]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-q^(2*i)*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq)
+      + (-q*q^(2*i)*q⁻¹*(q - 1)*(q + 1)) * (mul_inv_cancel₀ hq2)
 
 open Polynomial in
 /-- Numerator of the hook `(n−k, 1^k)`: one diagonal cell (constant), `n−k−1` arm cells, `k`
