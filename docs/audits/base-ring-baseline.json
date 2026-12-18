@@ -2707,16 +2707,6 @@
   "QOU/MassTheory/QWeberInterpolation.lean": {
    "field-class": 1
   },
-  "QOU/MassTheory/QuantumSl2LinkDiagram.lean": {
-   "field-class": 1
-  },
-  "QOU/MassTheory/QuantumSl2LinkDiagramInvariant.lean": {
-   "field-class": 1
-  },
-  "QOU/MassTheory/QuantumSl2Trefoil.lean": {
-   "field-class": 1,
-   "field-tactic": 3
-  },
   "QOU/MassTheory/QuantumTraceTower.lean": {
    "field-class": 1
   },
