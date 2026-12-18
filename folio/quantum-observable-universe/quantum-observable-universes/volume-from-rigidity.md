@@ -1,4 +1,4 @@
-**Lemma (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)).** The forcing of $n = 2$ in item 2 rests on the rank-naturality hypothesis, the classical count of the antisymmetric channel.
+**Lemma (derived from the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former [N46](#conj:fibre-polynomial-growth)), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)).** The forcing of $n = 2$ in item 2 rests on the rank-naturality hypothesis, the classical count of the antisymmetric channel.
 
 Let $R$ be a commutative ring in which $2$ is invertible, let $M$ be an $R$-module (the fibre of an object $V$), and let $B \colon M \times M \to R$ be a bilinear pairing that changes sign under transposition, $B(w, v) = -B(v, w)$. This is the case for $B = \mathrm{ev}_V \circ (\mathrm{id} \otimes \phi)$ when $\phi \colon V \xrightarrow{\sim} V^{\vee}$ is a symplectic self-duality, $\phi^{\vee} = -\phi$. Then:
 

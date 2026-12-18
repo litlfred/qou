@@ -1,4 +1,4 @@
-**Theorem (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)).** The rank conclusion $N = 2$ below rests on the classical count of the antisymmetric channel; the subgroup conclusion does not.
+**Theorem (derived from the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former [N46](#conj:fibre-polynomial-growth)), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)).** The rank conclusion $N = 2$ below rests on the classical count of the antisymmetric channel; the subgroup conclusion does not.
 
 Let $(\mathbf{C}, A, \tau)$ be a :refterm[quantum observable universe]{#quantum-observable-universe}, and let $V$ denote the :refterm[fundamental object]{#fundamental-object} of its fibre, of dimension $N$. Suppose
 

@@ -1,4 +1,4 @@
-**Lemma (derived given [named choice N46](#conj:fibre-polynomial-growth), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)), through the rank-two setting of its parent theorem.**
+**Lemma (derived from the [Noetherian vacuum ring](#def:quantum-observable-universe) (condition 3(b), former [N46](#conj:fibre-polynomial-growth)), through the equivalent [rank-naturality conjecture](#conj:fibre-rank-naturality)), through the rank-two setting of its parent theorem.**
 
 Let $\tau(V) \cong R^2$ be the rank-two fibre over the commutative ring $R$, with volume form $\tau(\epsilon) \colon \Lambda^2 \tau(V) \to \tau(\mathbf{1}) = R$ whose value $c = \tau(\epsilon)(e_0 \wedge e_1)$ on the standard basis is not a zero divisor. If an endomorphism $g_V$ of $\tau(V)$ preserves the volume form, $\tau(\epsilon)(g_V v \wedge g_V w) = \tau(\epsilon)(v \wedge w)$ for all $v, w$, then $\det(g_V) = 1$. Consequently, a group $G$ acting on $\tau(V)$ by volume-preserving endomorphisms satisfies $G \subseteq \mathrm{SL}(2, R)$; over $R = \mathbb{C}$, $G \subseteq \mathrm{SL}(2, \mathbb{C})$.
 
