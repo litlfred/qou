@@ -83,6 +83,8 @@ theorem eTL_mul_eTL (q : K) (hq : IsUnit q) :
       | linear_combination -Ring.inverse q ^ 2 * hq'
       | linear_combination (q + Ring.inverse q) * hq'
       | linear_combination -(q + Ring.inverse q) * hq'
+      | linear_combination (q * Ring.inverse q + 1) * hq'
+      | linear_combination (q ^ 2 - q * Ring.inverse q + Ring.inverse q ^ 2 + 1) * hq'
 
 /-- **The cap-cup sub-lemma with the correct weight μ⁻¹ = diag(Ring.inverse q, q): `ptr_{μ⁻¹}(e) = 1`.** -/
 theorem ptr_muInv_eTL (q : K) (hq : IsUnit q) :
@@ -103,6 +105,8 @@ theorem ptr_muInv_eTL (q : K) (hq : IsUnit q) :
       | linear_combination -Ring.inverse q ^ 2 * hq'
       | linear_combination (q + Ring.inverse q) * hq'
       | linear_combination -(q + Ring.inverse q) * hq'
+      | linear_combination (q * Ring.inverse q + 1) * hq'
+      | linear_combination (q ^ 2 - q * Ring.inverse q + Ring.inverse q ^ 2 + 1) * hq'
 
 /-- With the *other* weight μ = diag(q, Ring.inverse q), the contraction is `diag(q⁻², q²)`, NOT the identity —
 the reason the proof must use μ⁻¹. -/
@@ -124,6 +128,8 @@ theorem ptr_mu_eTL (q : K) (hq : IsUnit q) :
       | linear_combination -Ring.inverse q ^ 2 * hq'
       | linear_combination (q + Ring.inverse q) * hq'
       | linear_combination -(q + Ring.inverse q) * hq'
+      | linear_combination (q * Ring.inverse q + 1) * hq'
+      | linear_combination (q ^ 2 - q * Ring.inverse q + Ring.inverse q ^ 2 + 1) * hq'
 
 /-- The band generator `σ² = A_{i,i+1} = q²·1 − h·e`, with `h = q − Ring.inverse q`. -/
 noncomputable def band (q : K) : Matrix (Fin 4) (Fin 4) K :=
@@ -153,5 +159,7 @@ theorem band_mul_bandInv (q : K) (hq : IsUnit q) :
       | linear_combination -Ring.inverse q ^ 2 * hq'
       | linear_combination (q + Ring.inverse q) * hq'
       | linear_combination -(q + Ring.inverse q) * hq'
+      | linear_combination (q * Ring.inverse q + 1) * hq'
+      | linear_combination (q ^ 2 - q * Ring.inverse q + Ring.inverse q ^ 2 + 1) * hq'
 
 end QOU.MassTheory.TemperleyLiebSpinHalf
