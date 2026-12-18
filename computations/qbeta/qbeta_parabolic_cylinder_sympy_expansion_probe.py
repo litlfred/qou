@@ -18,14 +18,17 @@ for _sub in ("", "hecke", "markov"):
         
 import _path_bridge as _pb
 
-os.environ.setdefault("QOU_COMPUTE_DPS", "65")
-os.environ.setdefault("QOU_OUTPUT_DPS", "50")
+os.environ.setdefault("QOU_COMPUTE_DPS", "85")
+os.environ.setdefault("QOU_OUTPUT_DPS", "75")
+_REPO = HERE.parent.parent
+if str(_REPO / "tools" / "qou-substrate" / "python") not in sys.path:
+    sys.path.insert(0, str(_REPO / "tools" / "qou-substrate" / "python"))
 from _precision import set_compute_dps
-set_compute_dps(65)
+set_compute_dps(85)
 import mpmath as mp
-mp.mp.dps = 65
 import sympy as sp
 
+from qou_substrate.witness import atomic_write_json
 from witness_base import WitnessBuilder
 
 def main():
@@ -72,8 +75,33 @@ def main():
         "C": "-22.0 (derived from c_4 = K ~ 2.0)",
         "c_4_formula": "A^2/24 - C/12"
     })
-    
-    out = wn.save()
+
+    u_sym = sp.Symbol("u")
+    f_poly = sum(c_list[i] * u_sym**i for i in range(max_k + 1))
+    ode_poly = sp.Poly(
+        sp.expand(sp.diff(f_poly, u_sym, 2) + (A + B * u_sym + C * u_sym**2) * f_poly),
+        u_sym,
+    )
+    ode_cancels = all(ode_poly.nth(m) == 0 for m in range(max_k - 1))
+    c4_matches = sp.simplify(c_list[4] - (A**2 / 24 - C / 12)) == 0
+    wn.add_assertion(
+        "weber_ode_taylor_recurrence_cancels_through_u4_and_c4_matches",
+        computed=1 if (ode_cancels and c4_matches) else 0,
+        expected=1,
+        tolerance=0,
+        source="Exact symbolic ODE cancellation F''(u) + (A + B u + C u^2) F(u) = O(u^5) with F(0)=1, F'(0)=0",
+    )
+
+    _payload = wn.build()
+    _payload["q0Anchor"] = "independent"
+    _payload["q0AnchorReason"] = (
+        "Pure symbolic Taylor recurrence of F''(u) + (A + B u + C u^2) F(u) = 0 "
+        "in free symbols (A, B, C); evaluates no numeric q_0 pin."
+    )
+    out = atomic_write_json(
+        HERE / "qbeta-parabolic-cylinder-sympy-expansion-probe.witness.json",
+        _payload,
+    )
     print(f"\nWitness: {out.name}")
     return 0
 

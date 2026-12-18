@@ -32,7 +32,6 @@ open QOU.SchurWeyl QOU.SchurWeyl.JMProjector
 open _root_.KZHolonomy QOU.Mass.BraidHeckeFactor QOU.MathlibExt.Braid
 open Complex Set
 section Assembly
-attribute [local instance] Matrix.linftyOpNormedRing Matrix.linftyOpNormedAlgebra
 variable {m : ℕ}
 
 /-- **The assembled Kohno comparison on the real segment.** Fix `c ∈ ℂ` and `L ≥ 0`. Assume

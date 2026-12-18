@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:photon-ir-zero-mode-bring-argument",
-  renamedFrom: ["prf:photon-ir-zero-mode-bring"],
-  interprets: "conj:photon-ir-zero-mode-bring",
+export default proof({
+  label: "prf:photon-ir-zero-mode-bring-sketch",
+  sketch: true,
+  of: "conj:photon-ir-zero-mode-bring",
+  renamedFrom: ["prf:photon-ir-zero-mode-bring", "rem:photon-ir-zero-mode-bring-argument"],
   title:
     "Proof of the photon IR zero-mode on Bring's surface: $\\delta(1/\\alpha_{EM})_{\\mathrm{IR}} = b_1/\\mathrm{Area} = 2g/(4\\pi(g-1))$",
   uses: [

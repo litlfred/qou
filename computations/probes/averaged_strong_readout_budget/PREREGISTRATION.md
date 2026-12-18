@@ -1,0 +1,139 @@
+# Preregistration: averaged strong readout (trace over all proton arrangements)
+
+Written 2026-12-14 before any number below was computed. Thread "Derive weak-mixing
+running period (Opus)". Owner, 10:16Z: "Do compute here. Prepare to wire up."
+
+## What production does now
+
+`computations/mass_table_comprehensive.py` scores
+
+    B_pred(Z, N) = S(Z, N) - E_C(Z, A) + shell(Z, N, S - E_C)
+
+where `S = TetrahedralSimplicialEvaluator.strong_contact_budget_mev(Z, N)`. `E_C` is the corpus
+Coulomb `coulomb_energy_mev(Z, A)`, which does not depend on where the protons sit. So the
+strong part `S` is the only placement-dependent term.
+
+`S` puts `min(Z, N)` protons on one fixed list of sites, `p_pref` (FCC sites with parity
+(0,0,0) or (1,1,0)), and then counts:
+
+- bonds: every edge, weight `b_pair` if unlike and `b_like` if like, times the bulk share 1/2;
+- faces with 1 or 2 protons, weighted by `w_face` and the face cap;
+- tetrahedra with exactly 2 protons, weighted by `w_tet` and the cap;
+- hinges (two tetrahedra on one edge) where both tetrahedra have exactly 2 protons.
+
+That is one diagonal matrix element (one arrangement), not a trace.
+
+## The averaged readout (the object tested)
+
+    S_avg(Z, N) = (1 / C(A, Z)) * sum over all Z-subsets P of the A sites of S_P
+
+where `S_P` is the same count with protons exactly on `P`. Sites, weights and caps are those of
+production; only the proton labels are averaged. This is the full trace over the charge-Z
+weight space of `V^{⊗A}` (basis = arrangements), divided by its dimension, which is the
+normalised form of `towerReadout` in `QOU/Nuclear/LoweringBijectiveEveryN.lean`.
+
+It is computed exactly by linearity: each cell term depends only on the protons in that cell,
+so its average is a hypergeometric probability (a rational number) times the cell weight. Cells
+are grouped by vertex count and overlap, and the probabilities are enumerated over the
+assignments of the cell's own vertices. mpmath only, at `set_compute_dps`.
+
+No `min(Z, N)` mirror rule is applied to `S_avg`.
+
+## What is fixed in advance
+
+1. **Structural check (H0).** `S_avg(Z, N) = S_avg(N, Z)` for every nuclide in the table, to
+   working precision. Reason: each cell predicate (unlike bond, 1 or 2 of 3, exactly 2 of 4,
+   both exactly 2) is invariant under swapping protons and neutrons, and complementation is a
+   bijection between Z-subsets and N-subsets. A failure here is a bug in the probe.
+2. **Test set.** Every nuclide of `ISOTOPES` with `A >= 2` and an AME binding in
+   `AME_BINDING` (the set production scores).
+3. **Reported, all of them, whichever way they move:**
+   - per nuclide: `S`, `S_avg`, `Delta = S_avg - S`;
+   - mean signed and mean absolute binding error (percent of B_AME) for production and for the
+     averaged readout, before the shell term (`S - E_C`) and after it (shell term recomputed on
+     the averaged pre-shell binding with the production `ShellTerm`);
+   - the same split into bands A 2-16, 17-56, 57-150, 151-300, 301+.
+4. **Qualitative expectation, stated now.** `p_pref` is a sublattice pattern that alternates
+   protons and neutrons, so it should carry more unlike bonds and more mixed cells than a random
+   arrangement. If `b_pair > b_like`, I expect `S_avg < S` for most nuclides (less binding).
+   This is a guess, written down so it can be wrong.
+5. **Decision rule, fixed now.** The recommendation to make the averaged readout the production
+   one rests on derivation (it is the trace the charge-symmetry theorem is about, and it removes
+   the hand-placed `p_pref` list and the separate mirror rule). It is made **whichever way the
+   accuracy moves**. A large accuracy change is reported as a finding about the fixed placement,
+   not as a reason for or against the switch.
+
+## Known scope limits, stated now
+
+- The cell counting functions are diagonal operators in the arrangement basis. They are not Hecke
+  words, so `strongChargeSymmetric_tower` (which needs operators commuting with E, F, K) does not
+  cover them directly. The mirror symmetry of `S_avg` follows instead from the complementation
+  bijection in H0, which is elementary and is what a Lean statement for wiring would prove.
+- Site positions and the radial ordering of the first A FCC sites are unchanged; only labels move.
+- The shell term keeps its current float-intentional levels; its input changes, its code does not.
+
+## Addendum (2026-12-14 10:20Z, after the text above was committed in 6d041c54a and before this probe's full run)
+
+A sibling thread ("Find SM Conditional rows now tractable") had already preregistered and run an
+averaged readout on branch claude/project-thread-klezt3 (`computations/probes/averaged_strong_readout/`,
+prereg af904133e). Its uniform arm uses the cells of `evaluate()` (port-capped bonds) and reported a
+median strong-part drop of 19.9 % and median |B - AME|/AME 4.40 % -> 26.48 %. This directory was renamed
+from `averaged_strong_readout` to `averaged_strong_readout_budget` to avoid a path clash. This probe
+differs in scoring the column production actually uses (`strong_contact_budget_mev`, bond share 1/2 at
+every contact) and in recomputing the shell term. Nothing in the preregistered items 1-5 was changed.
+The self-test (exact average equals brute-force enumeration, A <= 11) passed at 3.6e-94 MeV.
+
+## Addendum 2 (2026-12-14, written before the check below ran): is production's placement the ground state?
+
+Post hoc relative to items 1-5, prompted by the averaged result. A binding energy is a ground-state
+energy, so the derivationally natural charge-symmetric readout may be the MAXIMUM of `S_P` over
+charge-Z arrangements, not their average. Both are mirror symmetric by the same complementation
+bijection (Lean: `QOU.Nuclear.ArrangementComplement.sum_powersetCard_compl_symm` and
+`sup'_powersetCard_compl_symm`).
+
+Checks, fixed now:
+- G1: for every scored nuclide with A <= 16, brute-force max of `S_P` over all C(A, Z) arrangements,
+  compared with production `S` (which places min(Z, N) protons on `p_pref`).
+- G2: for every scored nuclide, whether any single proton-neutron swap from production's placement
+  raises `S_P` (production is then not even a local maximum). Report the count and the largest gain.
+- No accuracy figure decides anything here; the question is only whether production equals, or is
+  below, the ground-state readout.
+
+## Addendum 3 (2026-12-14 10:45Z, owner chose "Compute ground-state readout first"; written before any of it ran)
+
+Readout: `S_gs(Z, N) = max over charge-Z arrangements P of S_P` (same sites, weights, caps as
+production). Mirror symmetric by `QOU.Nuclear.ArrangementComplement.sup'_powersetCard_compl_symm`.
+
+Sample, fixed now and chosen without looking at binding errors:
+- every scored nuclide with A <= 16: exact maximum by enumeration;
+- for every A > 16 divisible by 10: the scored nuclide(s) whose Z is the median Z of the scored
+  nuclides at that A (lower median when there are two).
+
+Method above A = 16: best-improvement single proton-neutron swaps starting from production's placement,
+until no swap improves (a local maximum), capped at 2000 swaps. This is a LOWER BOUND on `S_gs`, and is
+reported as such, with the number of swaps taken and whether the cap was hit.
+
+Reported, whichever way they move: per nuclide `S`, `S_gs` (or its bound), gain; mean signed and mean
+absolute binding error (AME 2020) with the production shell term recomputed, production versus
+ground-state, on the same sample, overall and by band. No accuracy figure decides wiring; the owner
+decides after seeing them.
+
+## Addendum 4 (2026-12-14 11:02Z, owner chose "Confirm exact maximum first"; written before running)
+
+Question: for the 28 sampled nuclides with A > 16 in `ground-state-readout.witness.json`, does the swap
+search already reach the maximum of `S_P` over charge-min(Z, N) arrangements?
+
+Method: a 0-1 integer program with the same cells. Proton indicators x_i with sum = min(Z, N); for each
+edge an unlike indicator (<= x_i + x_j, <= 2 - x_i - x_j); for each face a mixed indicator (<= s, <= 3 - s);
+for each tetrahedron an exactly-two indicator (2y <= s <= 4 - 2y); for each hinge an indicator <= both of
+its tetrahedra's indicators. Valid because every weight is positive and the objective is maximised.
+Solved with HiGHS (highspy), time limit 300 s per nuclide.
+
+Precision, stated now: HiGHS works in floating point. Its arrangement is re-scored exactly in mpmath. The
+optimality certificate (HiGHS's dual bound) is a floating-point bound with HiGHS's default tolerances, so a
+"swap search is optimal" verdict is certified only up to those tolerances, and is reported that way.
+
+Reported for each nuclide: the swap-search value, the integer-program arrangement re-scored exactly,
+HiGHS's dual bound and status, and whether the swap search was optimal (exact value of the IP arrangement
+not above the swap value + 1e-9 MeV, and dual bound not above it + 1e-6 MeV). If the IP finds a better
+arrangement, the binding-error table of Addendum 3 is recomputed with the better values.

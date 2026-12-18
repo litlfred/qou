@@ -499,141 +499,228 @@ theorem trN_V3_Lp (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * Lp q) = -((q ^ 16 - 4 * q ^ 14 + 6 * q ^ 12 - 10 * q ^ 10 + 11 * q ^ 8 - 10 * q ^ 6 + 6 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 6) := by
   rw [Lp_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, LpX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^15*q⁻¹^5 + q^14*q⁻¹^4 - 4*q^13*q⁻¹^5 + q^13*q⁻¹^3 - 4*q^12*q⁻¹^4
+      + q^12*q⁻¹^2 + 6*q^11*q⁻¹^5 - 4*q^11*q⁻¹^3 + q^11*q⁻¹ + 6*q^10*q⁻¹^4 - 4*q^10*q⁻¹^2
+      + q^10 - 10*q^9*q⁻¹^5 + 6*q^9*q⁻¹^3 - 4*q^9*q⁻¹ - 10*q^8*q⁻¹^4 + 6*q^8*q⁻¹^2 - 4*q^8
+      + 11*q^7*q⁻¹^5 - 10*q^7*q⁻¹^3 + 6*q^7*q⁻¹ + 11*q^6*q⁻¹^4 - 10*q^6*q⁻¹^2
+      + 6*q^6 - 10*q^5*q⁻¹^5 + 11*q^5*q⁻¹^3 - 9*q^5*q⁻¹ - 11*q^4*q⁻¹^4 + 15*q^4*q⁻¹^2 - 18*q^4
+      + 4*q^3*q⁻¹^5 - 3*q^3*q⁻¹^3 - q^3*q⁻¹ + 8*q^2*q⁻¹^4 - 18*q^2*q⁻¹^2
+      + 29*q^2 - q*q⁻¹^5 - 6*q*q⁻¹^3 + 12*q*q⁻¹ - 6*q⁻¹^4 + 12*q⁻¹^2 - 24) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_Lp (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * Lp q) = -((q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 4) := by
   rw [Lp_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, LpX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^10*q⁻¹^2 - 3*q^8*q⁻¹^2 + q^8
+      + 3*q^6*q⁻¹^2 - 3*q^6 - 5*q^4*q⁻¹^2 + 3*q^4
+      + 3*q^2*q⁻¹^2 - 5*q^2 - q⁻¹^4)) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_Lm (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * Lm q) = -((q ^ 12 - 3 * q ^ 10 + 3 * q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 8) := by
   rw [Lm_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, LmX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹^2*(q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 3*q^8*q⁻¹^4 + q^8*q⁻¹^2
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 5*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 - 3*q^4
+      + 3*q^2*q⁻¹^4 - 5*q^2*q⁻¹^2 + 3*q^2 - 3*q⁻¹^4 + 3*q⁻¹^2 - 5)) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_Lm (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * Lm q) = -((q ^ 16 - 4 * q ^ 14 + 6 * q ^ 12 - 10 * q ^ 10 + 11 * q ^ 8 - 10 * q ^ 6 + 6 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 10) := by
   rw [Lm_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, LmX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^15*q⁻¹^9 + q^14*q⁻¹^8 - 4*q^13*q⁻¹^9 + q^13*q⁻¹^7 - 4*q^12*q⁻¹^8
+      + q^12*q⁻¹^6 + 6*q^11*q⁻¹^9 - 4*q^11*q⁻¹^7 + q^11*q⁻¹^5 + 6*q^10*q⁻¹^8 - 4*q^10*q⁻¹^6
+      + q^10*q⁻¹^4 - 10*q^9*q⁻¹^9 + 6*q^9*q⁻¹^7 - 4*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 10*q^8*q⁻¹^8
+      + 6*q^8*q⁻¹^6 - 4*q^8*q⁻¹^4 + q^8*q⁻¹^2 + 11*q^7*q⁻¹^9 - 10*q^7*q⁻¹^7
+      + 6*q^7*q⁻¹^5 - 4*q^7*q⁻¹^3 + q^7*q⁻¹ + 11*q^6*q⁻¹^8 - 10*q^6*q⁻¹^6
+      + 6*q^6*q⁻¹^4 - 4*q^6*q⁻¹^2 + q^6 - 10*q^5*q⁻¹^9 + 11*q^5*q⁻¹^7 - 11*q^5*q⁻¹^5
+      + 7*q^5*q⁻¹^3 - 4*q^5*q⁻¹ - 10*q^4*q⁻¹^8 + 11*q^4*q⁻¹^6 - 10*q^4*q⁻¹^4
+      + 5*q^4*q⁻¹^2 - 3*q^4 + 6*q^3*q⁻¹^9 - 10*q^3*q⁻¹^7 + 14*q^3*q⁻¹^5 - 12*q^3*q⁻¹^3
+      + 3*q^3*q⁻¹ + 6*q^2*q⁻¹^8 - 10*q^2*q⁻¹^6 + 12*q^2*q⁻¹^4 - 9*q^2*q⁻¹^2 + 3*q^2 - 4*q*q⁻¹^9
+      + 6*q*q⁻¹^7 - 14*q*q⁻¹^5 + 14*q*q⁻¹^3 - 4*q*q⁻¹ - 4*q⁻¹^8 + 6*q⁻¹^6 - 13*q⁻¹^4
+      + 14*q⁻¹^2 - 8) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A34p (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A34p q) = -((q ^ 16 - 4 * q ^ 14 + 8 * q ^ 12 - 15 * q ^ 10 + 16 * q ^ 8 - 14 * q ^ 6 + 8 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 8) := by
   rw [A34p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A34pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^14*q⁻¹^6 - 4*q^12*q⁻¹^6 + q^12*q⁻¹^4
+      + 8*q^10*q⁻¹^6 - 4*q^10*q⁻¹^4 + q^10*q⁻¹^2 - 15*q^8*q⁻¹^6 + 8*q^8*q⁻¹^4 - 4*q^8*q⁻¹^2 + q^8
+      + 16*q^6*q⁻¹^6 - 15*q^6*q⁻¹^4 + 8*q^6*q⁻¹^2 - 4*q^6 - 14*q^4*q⁻¹^6
+      + 16*q^4*q⁻¹^4 - 15*q^4*q⁻¹^2 + 7*q^4 + 8*q^2*q⁻¹^6 - 14*q^2*q⁻¹^4
+      + 16*q^2*q⁻¹^2 - 11*q^2 - 4*q⁻¹^6 + 7*q⁻¹^4 - 11*q⁻¹^2 + 7)) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A34p (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A34p q) = -((q ^ 14 - 3 * q ^ 12 + 3 * q ^ 10 - 2 * q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 6) := by
   rw [A34p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A34pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^12*q⁻¹^4 - 3*q^10*q⁻¹^4 + q^10*q⁻¹^2
+      + 3*q^8*q⁻¹^4 - 3*q^8*q⁻¹^2 + q^8 - 2*q^6*q⁻¹^4
+      + 3*q^6*q⁻¹^2 - 3*q^6 - 3*q^4*q⁻¹^4 - 2*q^4*q⁻¹^2 + 3*q^4
+      + 3*q^2*q⁻¹^4 - 3*q^2*q⁻¹^2 - 2*q^2 - 3*q⁻¹^4 + 3*q⁻¹^2 - 3)) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A34m (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A34m q) = -((q ^ 12 - 4 * q ^ 10 + 7 * q ^ 8 - 10 * q ^ 6 + 6 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 6) := by
   rw [A34m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A34mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^10*q⁻¹^4 - 4*q^8*q⁻¹^4 + q^8*q⁻¹^2
+      + 7*q^6*q⁻¹^4 - 4*q^6*q⁻¹^2 + q^6 - 10*q^4*q⁻¹^4 + 7*q^4*q⁻¹^2 - 4*q^4
+      + 6*q^2*q⁻¹^4 - 10*q^2*q⁻¹^2 + 6*q^2 - 4*q⁻¹^4 + 6*q⁻¹^2 - 7)) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A34m (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A34m q) = -((q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 5 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 8) := by
   rw [A34m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A34mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^10*q⁻¹^6 - 6*q^8*q⁻¹^6 + q^8*q⁻¹^4
+      + 9*q^6*q⁻¹^6 - 6*q^6*q⁻¹^4 + q^6*q⁻¹^2 - 11*q^4*q⁻¹^6 + 9*q^4*q⁻¹^4 - 6*q^4*q⁻¹^2
+      + 7*q^2*q⁻¹^6 - 11*q^2*q⁻¹^4 + 9*q^2*q⁻¹^2 - 3*q^2 - 4*q⁻¹^6 + 6*q⁻¹^4 - 8*q⁻¹^2
+      + 3)) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A24p (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A24p q) = -((q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 5 * q ^ 2 + 1) / q ^ 4) := by
   rw [A24p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A24pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^11*q⁻¹^3 + q^10*q⁻¹^2 - 4*q^9*q⁻¹^3 + q^9*q⁻¹ - 4*q^8*q⁻¹^2 + q^8
+      + 7*q^7*q⁻¹^3 - 4*q^7*q⁻¹ + 7*q^6*q⁻¹^2 - 4*q^6 - 11*q^5*q⁻¹^3 + 7*q^5*q⁻¹ - 10*q^4*q⁻¹^2
+      + 5*q^4 + 9*q^3*q⁻¹^3 - 11*q^3*q⁻¹ + 6*q^2*q⁻¹^2 - 5*q^2 - q*q⁻¹^5 - 3*q*q⁻¹^3
+      + 7*q*q⁻¹ - q⁻¹^4 + 2*q⁻¹^2 - 4) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A24p (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A24p q) = -((q ^ 12 - 4 * q ^ 10 + 6 * q ^ 8 - 10 * q ^ 6 + 7 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 6) := by
   rw [A24p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A24pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 4*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 4*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 + 6*q^7*q⁻¹^5 - 4*q^7*q⁻¹^3 + q^7*q⁻¹ + 6*q^6*q⁻¹^4 - 4*q^6*q⁻¹^2
+      + q^6 - 10*q^5*q⁻¹^5 + 6*q^5*q⁻¹^3 - 4*q^5*q⁻¹ - 10*q^4*q⁻¹^4 + 6*q^4*q⁻¹^2 - 4*q^4
+      + 7*q^3*q⁻¹^5 - 10*q^3*q⁻¹^3 + 6*q^3*q⁻¹ + 7*q^2*q⁻¹^4 - 9*q^2*q⁻¹^2 + 4*q^2 - 4*q*q⁻¹^5
+      + 7*q*q⁻¹^3 - 9*q*q⁻¹ - 4*q⁻¹^4 + 5*q⁻¹^2 - 4) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A24m (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A24m q) = -((q ^ 14 - 3 * q ^ 12 + 3 * q ^ 10 - 3 * q ^ 8 - 2 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 8) := by
   rw [A24m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A24mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^13*q⁻¹^7 + q^12*q⁻¹^6 - 3*q^11*q⁻¹^7 + q^11*q⁻¹^5 - 3*q^10*q⁻¹^6
+      + q^10*q⁻¹^4 + 3*q^9*q⁻¹^7 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 + 3*q^8*q⁻¹^6 - 3*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 - 3*q^7*q⁻¹^7 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ - 3*q^6*q⁻¹^6
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 2*q^5*q⁻¹^7 - 3*q^5*q⁻¹^5
+      + 3*q^5*q⁻¹^3 - 4*q^5*q⁻¹ - 2*q^4*q⁻¹^6 - 3*q^4*q⁻¹^4 + 2*q^4*q⁻¹^2 - 2*q^4
+      + 3*q^3*q⁻¹^7 - 2*q^3*q⁻¹^5 - 3*q^3*q⁻¹^3 + 6*q^3*q⁻¹
+      + 3*q^2*q⁻¹^6 - 2*q^2*q⁻¹^4 - 3*q*q⁻¹^7 + 3*q*q⁻¹^5 - 2*q*q⁻¹^3 - 7*q*q⁻¹ - 3*q⁻¹^6
+      + 3*q⁻¹^4 - 7*q⁻¹^2 + 4) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A24m (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A24m q) = -((q ^ 16 - 4 * q ^ 14 + 8 * q ^ 12 - 14 * q ^ 10 + 16 * q ^ 8 - 15 * q ^ 6 + 8 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 8) := by
   rw [A24m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A24mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^15*q⁻¹^7 + q^14*q⁻¹^6 - 4*q^13*q⁻¹^7 + q^13*q⁻¹^5 - 4*q^12*q⁻¹^6
+      + q^12*q⁻¹^4 + 8*q^11*q⁻¹^7 - 4*q^11*q⁻¹^5 + q^11*q⁻¹^3 + 8*q^10*q⁻¹^6 - 4*q^10*q⁻¹^4
+      + q^10*q⁻¹^2 - 14*q^9*q⁻¹^7 + 8*q^9*q⁻¹^5 - 4*q^9*q⁻¹^3 + q^9*q⁻¹ - 14*q^8*q⁻¹^6
+      + 8*q^8*q⁻¹^4 - 4*q^8*q⁻¹^2 + q^8 + 16*q^7*q⁻¹^7 - 14*q^7*q⁻¹^5 + 8*q^7*q⁻¹^3 - 4*q^7*q⁻¹
+      + 16*q^6*q⁻¹^6 - 14*q^6*q⁻¹^4 + 8*q^6*q⁻¹^2 - 4*q^6 - 15*q^5*q⁻¹^7
+      + 16*q^5*q⁻¹^5 - 14*q^5*q⁻¹^3 + 7*q^5*q⁻¹ - 15*q^4*q⁻¹^6 + 16*q^4*q⁻¹^4 - 14*q^4*q⁻¹^2
+      + 7*q^4 + 8*q^3*q⁻¹^7 - 15*q^3*q⁻¹^5 + 16*q^3*q⁻¹^3 - 11*q^3*q⁻¹
+      + 8*q^2*q⁻¹^6 - 15*q^2*q⁻¹^4 + 15*q^2*q⁻¹^2 - 9*q^2 - 4*q*q⁻¹^7 + 7*q*q⁻¹^5 - 12*q*q⁻¹^3
+      + 9*q*q⁻¹ - 4*q⁻¹^6 + 7*q⁻¹^4 - 10*q⁻¹^2 + 4) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A14p (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A14p q) = -((q ^ 4 - q ^ 2 + 1) * (q ^ 8 - 3 * q ^ 6 + 3 * q ^ 4 - 5 * q ^ 2 + 1) / q ^ 4) := by
   rw [A14p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A14pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^11*q⁻¹^3 + q^10*q⁻¹^2 - 4*q^9*q⁻¹^3 + q^9*q⁻¹ - 4*q^8*q⁻¹^2 + q^8
+      + 7*q^7*q⁻¹^3 - 4*q^7*q⁻¹ + 7*q^6*q⁻¹^2 - 4*q^6 - 11*q^5*q⁻¹^3 + 6*q^5*q⁻¹ - 11*q^4*q⁻¹^2
+      + 6*q^4 + 9*q^3*q⁻¹^3 - 8*q^3*q⁻¹ + 10*q^2*q⁻¹^2 - 10*q^2 - q*q⁻¹^5 - 3*q*q⁻¹^3
+      + q*q⁻¹ - 9*q⁻¹^2 + 11) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A14p (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A14p q) = -((q ^ 12 - 4 * q ^ 10 + 6 * q ^ 8 - 10 * q ^ 6 + 7 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 6) := by
   rw [A14p_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A14pX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^11*q⁻¹^5 + q^10*q⁻¹^4 - 4*q^9*q⁻¹^5 + q^9*q⁻¹^3 - 4*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 + 6*q^7*q⁻¹^5 - 4*q^7*q⁻¹^3 + q^7*q⁻¹ + 6*q^6*q⁻¹^4 - 4*q^6*q⁻¹^2
+      + q^6 - 10*q^5*q⁻¹^5 + 6*q^5*q⁻¹^3 - 4*q^5*q⁻¹ - 10*q^4*q⁻¹^4 + 6*q^4*q⁻¹^2 - 4*q^4
+      + 7*q^3*q⁻¹^5 - 10*q^3*q⁻¹^3 + 5*q^3*q⁻¹ + 7*q^2*q⁻¹^4 - 10*q^2*q⁻¹^2 + 7*q^2 - 5*q*q⁻¹^5
+      + 9*q*q⁻¹^3 - 7*q*q⁻¹ - 5*q⁻¹^4 + 9*q⁻¹^2 - 11) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_A14m (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * A14m q) = -((q ^ 14 - 3 * q ^ 12 + 3 * q ^ 10 - 3 * q ^ 8 - 2 * q ^ 6 + 3 * q ^ 4 - 3 * q ^ 2 + 1) / q ^ 8) := by
   rw [A14m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, A14mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^13*q⁻¹^7 + q^12*q⁻¹^6 - 3*q^11*q⁻¹^7 + q^11*q⁻¹^5 - 3*q^10*q⁻¹^6
+      + q^10*q⁻¹^4 + 3*q^9*q⁻¹^7 - 3*q^9*q⁻¹^5 + q^9*q⁻¹^3 + 3*q^8*q⁻¹^6 - 3*q^8*q⁻¹^4
+      + q^8*q⁻¹^2 - 3*q^7*q⁻¹^7 + 3*q^7*q⁻¹^5 - 3*q^7*q⁻¹^3 + q^7*q⁻¹ - 3*q^6*q⁻¹^6
+      + 3*q^6*q⁻¹^4 - 3*q^6*q⁻¹^2 + q^6 - 2*q^5*q⁻¹^7 - 3*q^5*q⁻¹^5
+      + 3*q^5*q⁻¹^3 - 3*q^5*q⁻¹ - 2*q^4*q⁻¹^6 - 3*q^4*q⁻¹^4 + 3*q^4*q⁻¹^2 - 3*q^4
+      + 3*q^3*q⁻¹^7 - 2*q^3*q⁻¹^5 - 3*q^3*q⁻¹^3 + 3*q^3*q⁻¹
+      + 3*q^2*q⁻¹^6 - 2*q^2*q⁻¹^4 - 4*q^2*q⁻¹^2 + 5*q^2 - 3*q*q⁻¹^7
+      + 3*q*q⁻¹^5 - 2*q*q⁻¹^3 - q*q⁻¹ - 3*q⁻¹^6 + 2*q⁻¹^4 + 4*q⁻¹^2 - 11) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_A14m (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * A14m q) = -((q ^ 16 - 4 * q ^ 14 + 8 * q ^ 12 - 14 * q ^ 10 + 16 * q ^ 8 - 15 * q ^ 6 + 8 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 8) := by
   rw [A14m_eq q hq, V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, A14mX, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^15*q⁻¹^7 + q^14*q⁻¹^6 - 4*q^13*q⁻¹^7 + q^13*q⁻¹^5 - 4*q^12*q⁻¹^6
+      + q^12*q⁻¹^4 + 8*q^11*q⁻¹^7 - 4*q^11*q⁻¹^5 + q^11*q⁻¹^3 + 8*q^10*q⁻¹^6 - 4*q^10*q⁻¹^4
+      + q^10*q⁻¹^2 - 14*q^9*q⁻¹^7 + 8*q^9*q⁻¹^5 - 4*q^9*q⁻¹^3 + q^9*q⁻¹ - 14*q^8*q⁻¹^6
+      + 8*q^8*q⁻¹^4 - 4*q^8*q⁻¹^2 + q^8 + 16*q^7*q⁻¹^7 - 14*q^7*q⁻¹^5 + 8*q^7*q⁻¹^3 - 4*q^7*q⁻¹
+      + 16*q^6*q⁻¹^6 - 14*q^6*q⁻¹^4 + 8*q^6*q⁻¹^2 - 4*q^6 - 15*q^5*q⁻¹^7
+      + 16*q^5*q⁻¹^5 - 14*q^5*q⁻¹^3 + 7*q^5*q⁻¹ - 15*q^4*q⁻¹^6 + 16*q^4*q⁻¹^4 - 14*q^4*q⁻¹^2
+      + 7*q^4 + 8*q^3*q⁻¹^7 - 15*q^3*q⁻¹^5 + 16*q^3*q⁻¹^3 - 10*q^3*q⁻¹
+      + 8*q^2*q⁻¹^6 - 15*q^2*q⁻¹^4 + 16*q^2*q⁻¹^2 - 12*q^2 - 4*q*q⁻¹^7 + 8*q*q⁻¹^5 - 14*q*q⁻¹^3
+      + 7*q*q⁻¹ - 4*q⁻¹^6 + 8*q⁻¹^4 - 14*q⁻¹^2 + 11) * (mul_inv_cancel₀ hq)
 
 theorem trN_V3_s3 (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * s3 q) = -((q ^ 3 - q ^ 2 + 1) * (q ^ 3 + q ^ 2 - 1) * (q ^ 8 - 3 * q ^ 6 + 2 * q ^ 4 - 2 * q ^ 2 + 1) / q ^ 7) := by
   rw [V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, s3, E, Et, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^13*q⁻¹^6 + q^12*q⁻¹^5 - 4*q^11*q⁻¹^6 + q^11*q⁻¹^4 - 4*q^10*q⁻¹^5
+      + q^10*q⁻¹^3 + 7*q^9*q⁻¹^6 - 4*q^9*q⁻¹^4 + q^9*q⁻¹^2 + 7*q^8*q⁻¹^5 - 4*q^8*q⁻¹^3
+      + q^8*q⁻¹ - 11*q^7*q⁻¹^6 + 7*q^7*q⁻¹^4 - 4*q^7*q⁻¹^2 + q^7 - 11*q^6*q⁻¹^5
+      + 7*q^6*q⁻¹^3 - 4*q^6*q⁻¹ + 10*q^5*q⁻¹^6 - 11*q^5*q⁻¹^4 + 7*q^5*q⁻¹^2 - 3*q^5
+      + 10*q^4*q⁻¹^5 - 11*q^4*q⁻¹^3 + 7*q^4*q⁻¹ - 7*q^3*q⁻¹^6 + 10*q^3*q⁻¹^4 - 11*q^3*q⁻¹^2
+      + 3*q^3 - 7*q^2*q⁻¹^5 + 10*q^2*q⁻¹^3 - 11*q^2*q⁻¹ + 4*q*q⁻¹^6 - 7*q*q⁻¹^4
+      + 10*q*q⁻¹^2 - 5*q + 3*q⁻¹^5 - 4*q⁻¹^3 + 7*q⁻¹) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_s3 (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * s3 q) = -(q * (q ^ 2 - 2) * (q ^ 4 - q ^ 2 + 1)) := by
   rw [V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, s3, E, Et, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · ring
 
 theorem trN_V3_s3Inv (q : R) (hq : q ≠ 0) :
     trN (V3_4 q * s3Inv q) = -((q ^ 6 - 3 * q ^ 4 + 2 * q ^ 2 - 1) / q ^ 3) := by
   rw [V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trN, s3Inv, E, Et, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹*(q - 1)*(q + 1)*(q^2 - 2)*(q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 theorem trP_V3_s3Inv (q : R) (hq : q ≠ 0) :
     trP (V3_4 q * s3Inv q) = -((q ^ 12 - 3 * q ^ 10 + 6 * q ^ 8 - 8 * q ^ 6 + 6 * q ^ 4 - 4 * q ^ 2 + 1) / q ^ 7) := by
   rw [V3_4_eq, V3B_eq q hq, V3A_eq q hq]
   simp [trP, s3Inv, E, Et, V3BX, V3AX, fromBlocks_multiply, Matrix.trace_fin_three]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^11*q⁻¹^6 + q^10*q⁻¹^5 - 3*q^9*q⁻¹^6 + q^9*q⁻¹^4 - 3*q^8*q⁻¹^5
+      + q^8*q⁻¹^3 + 6*q^7*q⁻¹^6 - 3*q^7*q⁻¹^4 + q^7*q⁻¹^2 + 6*q^6*q⁻¹^5 - 3*q^6*q⁻¹^3
+      + q^6*q⁻¹ - 8*q^5*q⁻¹^6 + 6*q^5*q⁻¹^4 - 3*q^5*q⁻¹^2 - 8*q^4*q⁻¹^5 + 6*q^4*q⁻¹^3 - 3*q^4*q⁻¹
+      + 6*q^3*q⁻¹^6 - 8*q^3*q⁻¹^4 + 6*q^3*q⁻¹^2 + 6*q^2*q⁻¹^5 - 8*q^2*q⁻¹^3
+      + 6*q^2*q⁻¹ - 4*q*q⁻¹^6 + 6*q*q⁻¹^4 - 8*q*q⁻¹^2 + 3*q - 3*q⁻¹^5
+      + 3*q⁻¹^3 - 5*q⁻¹) * (mul_inv_cancel₀ hq)
 
 /-! ## 5. Headline ratio and chirality -/
 

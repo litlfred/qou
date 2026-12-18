@@ -3,12 +3,14 @@
  "units": {
   "omega_e": "cm-1",
   "B_e": "cm-1",
-  "r_e": "angstrom"
+  "r_e": "angstrom",
+  "omega_e_x_e": "cm-1"
  },
  "X_state": {
   "omega_e": "159.1245",
   "r_e": "3.07887",
-  "B_e": "0.154707"
+  "B_e": "0.154707",
+  "omega_e_x_e": "0.72547"
  },
- "note": "hand-transcribed from pdftotext of the ground-state X row; recheck against PDF"
+ "note": "hand-transcribed from pdftotext of the ground-state X row; recheck against PDF; omega_e_x_e added 2026-12-14 from pdftotext of the same X row (qou-zf3f)"
 }

@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:wenzl-bridge-applicability-qou-argument",
-  renamedFrom: ["prf:wenzl-bridge-applicability-qou"],
-  interprets: "conj:wenzl-bridge-applicability-qou",
+export default proof({
+  label: "prf:wenzl-bridge-applicability-qou-sketch",
+  sketch: true,
+  of: "conj:wenzl-bridge-applicability-qou",
+  renamedFrom: ["prf:wenzl-bridge-applicability-qou", "rem:wenzl-bridge-applicability-qou-argument"],
   title: "Proof of Applicability of the Wenzl-bridge $y_\\lambda$ formula in QOU: Schur--Weyl + 1-dim trace space",
   uses: ["conj:wenzl-bridge-applicability-qou"],
   authorNotes: [

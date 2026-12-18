@@ -8,6 +8,7 @@ export default remark({
   uses: ["prop:mtower-pairing-telescope", "rem:colour-tower-ladder"],
   tags: ["mass-tower", "electrical-network", "kron-reduction"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"As a bond-count diagnostic (superseded letters, 2026-11-21), the edge binding\"" },
     {
       kind: "status",
       date: "2026-12-11",

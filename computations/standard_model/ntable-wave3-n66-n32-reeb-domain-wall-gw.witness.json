@@ -1,0 +1,247 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T10:05:43.123072+00:00",
+  "commitSha": "49fd1d4e25001feb3c2871eebebfdf2504bd46b8",
+  "assertions": [
+    {
+      "name": "bessho_sato_point_gap_lower_bound_and_n32_winding_swap",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.bessho_sato_point_gap_lower_bound"
+    },
+    {
+      "name": "wilson_4d_corners_1_origin_vs_15_doublers_binomial_split",
+      "computed": "[1, 4, 6, 4, 1]",
+      "expected": "[1, 4, 6, 4, 1]",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.wilson_corner_curvature_origin_vs_fifteen_doublers"
+    },
+    {
+      "name": "reeb_domain_wall_origin_decay_Ls64_suppression_and_doubler_expulsion",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.reeb_domain_wall_origin_localization_and_suppression"
+    },
+    {
+      "name": "noncommutative_4x4_ginsparg_wilson_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.overlap_ginsparg_wilson_noncommutative"
+    },
+    {
+      "name": "luscher_modified_chiral_anticommutativity_4x4_residual_85dps",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.luscher_chiral_involution_and_anticommutativity"
+    },
+    {
+      "name": "overlap_1_massless_chiral_origin_vs_15_gapped_cutoff_doublers",
+      "computed": "1|15",
+      "expected": "1|15",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.overlap_origin_zero_mode_and_doubler_gap"
+    },
+    {
+      "name": "n66_reeb_chiral_gauge_anomaly_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "ReebDomainWallGinspargWilsonChiralN66N32.N66ReebChiralGaugeAnomalyPremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 15,
+  "computation": "ntable-wave3-n66-n32-reeb-domain-wall-gw",
+  "scriptFile": "ntable_wave3_n66_n32_reeb_domain_wall_gw_probe.py",
+  "scriptHash": "9333b2f6e12f",
+  "scriptCommitSha": "49fd1d4e25001feb3c2871eebebfdf2504bd46b8",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/ntable_wave3_n66_n32_reeb_domain_wall_gw_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/ntable_wave3_n66_n32_reeb_domain_wall_gw_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for Wave-3 Attack A (N66 + N32): pure ring-first Bessho-Sato point-gap lower bound (q - q^-1)^2 > 0 and N32 particle-hole winding swap at the local ambient patch benchmark q_0, 16-corner 4D Brillouin Wilson curvature split [1, 4, 6, 4, 1], (4+1)D Reeb domain-wall origin decay rho(0) = q_0^-1 < 1 with finite-L_s suppression q_0^(-2 L_s) vs doubler expulsion >= 2 + q_0^-1 > 2.9009, and explicit 4x4 non-commuting Dirac-Clifford Neuberger overlap Ginsparg-Wilson and Luscher chiral anticommutativity verification.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "ntable-wave3-n66-n32-reeb-domain-wall-gw",
+    "target": "Wave-3 Attack A (N66 + N32): (4+1)D Reeb Domain-Wall Chiral Fermion, Bessho-Sato Point Gap, and Non-Commutative Ginsparg-Wilson Overlap",
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/StandardModel/ReebDomainWallGinspargWilsonChiralN66N32.lean",
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "part1_bessho_sato_point_gap_and_n32_winding": {
+      "all_exact": true,
+      "symbolic_norm_sq_identity_verified": true,
+      "point_gap_sq_q0_minus_qi0_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "min_observed_modulus_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+      "max_circle_identity_residual_85dps": "0.0",
+      "max_n32_particle_hole_residual_85dps": "0.0",
+      "winding_det_at_q0_85dps": "-0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "winding_det_at_qi0_85dps": "0.4203986998010058731375896913938840599311488851204934939306230554792777786926481943039",
+      "circle_checkpoints": [
+        {
+          "checkpoint": "k_eq_0",
+          "c_exact": "1/1",
+          "s_exact": "0/1",
+          "modulus_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+          "excess_over_point_gap_sq_85dps": "0.0"
+        },
+        {
+          "checkpoint": "k_eq_pi",
+          "c_exact": "-1/1",
+          "s_exact": "0/1",
+          "modulus_sq_85dps": "0.04370620853252198940201933567738830976821396071350610903595079685529028036893790236394",
+          "excess_over_point_gap_sq_85dps": "0.0"
+        },
+        {
+          "checkpoint": "k_eq_pi_over_2",
+          "c_exact": "0/1",
+          "s_exact": "1/1",
+          "modulus_sq_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "excess_over_point_gap_sq_85dps": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "checkpoint": "k_eq_minus_pi_over_2",
+          "c_exact": "0/1",
+          "s_exact": "-1/1",
+          "modulus_sq_85dps": "4.043706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "excess_over_point_gap_sq_85dps": "4.000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "checkpoint": "pythagorean_3_4_5",
+          "c_exact": "3/5",
+          "s_exact": "4/5",
+          "modulus_sq_85dps": "2.603706208532521989402019335677388309768213960713506109035950796855290280368937902364",
+          "excess_over_point_gap_sq_85dps": "2.560000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+          "checkpoint": "pythagorean_minus5_12_13",
+          "c_exact": "-5/13",
+          "s_exact": "12/13",
+          "modulus_sq_85dps": "3.451990232201161042656457205499873516868805676689837469982696358985467795161837310648",
+          "excess_over_point_gap_sq_85dps": "3.408284023668639053254437869822485207100591715976331360946745562130177514792899408284"
+        },
+        {
+          "checkpoint": "pythagorean_8_minus15_17",
+          "c_exact": "8/17",
+          "s_exact": "-15/17",
+          "modulus_sq_85dps": "3.157893059743594653761880927372890039872020189087208531181279516578473671372398109976",
+          "excess_over_point_gap_sq_85dps": "3.114186851211072664359861591695501730103806228373702422145328719723183391003460207612"
+        }
+      ]
+    },
+    "part2_part3_corners_and_reeb_domain_wall": {
+      "all_exact": true,
+      "corner_binomial_histogram_m_0_to_4": [
+        1,
+        4,
+        6,
+        4,
+        1
+      ],
+      "physical_origin_count": 1,
+      "doubler_corner_count": 15,
+      "reeb_wall_mass_height_m0_85dps": "0.09908171604425850783917711751890606398525837338944581930888181427717693534376688122959",
+      "origin_transfer_ratio_qi0_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "doubler_transfer_ratios_m_1_to_4_85dps": {
+        "1": "2.900918283955741492160822882481093936014741626610554180691118185722823064656233118770",
+        "2": "4.900918283955741492160822882481093936014741626610554180691118185722823064656233118770",
+        "3": "6.900918283955741492160822882481093936014741626610554180691118185722823064656233118770",
+        "4": "8.900918283955741492160822882481093936014741626610554180691118185722823064656233118770"
+      },
+      "finite_Ls_inter_wall_suppressions": [
+        {
+          "L_s": 16,
+          "inter_wall_overlap_qi0_pow_2Ls_85dps": "0.03547585161283388362192852759593647545364183791921020831969240905763321832508708151731",
+          "bernoulli_product_le_1_85dps": "0.1603265358457221254506025641695352899788297800252673098268710982709306690335457273522"
+        },
+        {
+          "L_s": 32,
+          "inter_wall_overlap_qi0_pow_2Ls_85dps": "0.001258536047655808461811122470421099634293014483604648906679733916154662285970729571181",
+          "bernoulli_product_le_1_85dps": "0.01011690474286925297793509728695761677110261781437907727450349636060387660706097052559"
+        },
+        {
+          "L_s": 64,
+          "inter_wall_overlap_qi0_pow_2Ls_85dps": "0.000001583912983249103387663925807696360797949230584027839245903135624944239255925776672149",
+          "bernoulli_product_le_1_85dps": "0.00002388106563595284224914437389194042925646360991837919809039183887446919304489838891957"
+        },
+        {
+          "L_s": 80,
+          "inter_wall_overlap_qi0_pow_2Ls_85dps": "0.00000005619066196138623250810332487163076528802934773792385811641746737147589271634476955167",
+          "bernoulli_product_le_1_85dps": "0.000001044953760581415283583363411905137753203702070581541174584040836925580214576511748020"
+        }
+      ],
+      "n32_origin_swap_product_residual_85dps": "0.0"
+    },
+    "part4_dirac_clifford_ginsparg_wilson_overlap": {
+      "all_exact": true,
+      "clifford_algebra_max_residual_85dps": "0.0",
+      "min_noncommutator_g5_H_max_entry_85dps": "0.4860820476121347328533930673143878312733341099325375472304752596025369935324359375460",
+      "max_H_involution_residual_85dps": "0.0",
+      "max_ginsparg_wilson_4x4_residual_85dps": "0.0",
+      "max_luscher_anticommutativity_4x4_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "origin_massless_chiral_zero_modes": 1,
+      "gapped_cutoff_doubler_corners": 15,
+      "max_16_corner_sector_residual_85dps": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-97",
+      "noncommuting_momentum_checks": [
+        {
+          "point": "interior_pythagorean_A",
+          "commutator_g5_H_max_abs_85dps": "0.9288384108479651485330489112102845868743142871708667606606543355762327402253963326169",
+          "H_sq_minus_I4_max_abs_85dps": "0.0",
+          "ginsparg_wilson_residual_85dps": "0.0",
+          "luscher_anticomm_residual_85dps": "4.681676354692198327155849413858676569915023338794183316337155453860383276673999649487e-97"
+        },
+        {
+          "point": "interior_pythagorean_B",
+          "commutator_g5_H_max_abs_85dps": "0.4860820476121347328533930673143878312733341099325375472304752596025369935324359375460",
+          "H_sq_minus_I4_max_abs_85dps": "0.0",
+          "ginsparg_wilson_residual_85dps": "0.0",
+          "luscher_anticomm_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96"
+        }
+      ]
+    },
+    "part5_integer_benchmark_11_10_cleared_gap": 441
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

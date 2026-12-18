@@ -1,0 +1,4 @@
+A4 {'order': 120, 'deg2_dim': 1, 'deg4_dim': 2}
+B4 {'order': 384, 'deg2_dim': 1, 'deg4_dim': 2}
+D4 {'order': 192, 'deg2_dim': 1, 'deg4_dim': 3}
+F4 {'order': 1152, 'deg2_dim': 1, 'deg4_dim': 1}

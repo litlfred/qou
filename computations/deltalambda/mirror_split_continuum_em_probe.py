@@ -310,7 +310,10 @@ def main() -> int:
                 ok = ok and (comp == exp)
                 wb.add_assertion(name=name, computed=str(comp), expected=str(exp),
                                  tolerance=0, source=src)
-            out = wb.save()
+            import q_parameter as _qp  # anchor of the q this run read (qou-po7i)
+            _Q0_STAMP = {"q0Anchor": "muon" if _qp._anchor in ("ideal", "muon") else "proton",
+                         "q0Value": _qp.Q_50_DIGIT_STR, "q0AnchorReason": "reads q through q_parameter"}
+            out = wb.save(_Q0_STAMP)
             print(f"\nWitness: {out}")
         except Exception as e:  # pragma: no cover
             print(f"\n(witness skipped: {e})")

@@ -20,4 +20,7 @@ export default proposition({
     "retained-emitted",
     "involution-projection",
   ],
+  authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (jargon/one-voice drain, group A, #14394): original wording: \"proposition formalizes the *decomposition itself*, which holds regardless;\"" },
+  ],
 });

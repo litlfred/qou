@@ -17,7 +17,7 @@ noncomputable def Q_beta_n3_categorical (q m_e : ℝ) : ℝ :=
     * (1 + qBetaC3Categorical q * (hoefsmitB q) ^ 3 * (hbarQ q) ^ 6)
 
 -- Ref: [leitner2026] rem:q-beta-categorical-precision-ladder
--- Ref: [jones1985] doi:10.2307/1971403
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2
 theorem q_beta_n3_structural_form
     [hC3 : QbetaC3StructuralFormClass]
     (q m_e : ℝ) (_hq : 0 < q) :

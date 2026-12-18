@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-proton-muon-subtraction-offset-twelve-instance",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:proton-muon-subtraction-offset-twelve-instance",
+  "kind": "remark",
+  "title": "The selected offset $k_{\\mathrm{sub}} = 12$ in the proton--muon subtraction residual",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+    "papers/quantum-observable-universe/blocks/rem-calibration-inputs"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+  "tags": [
+    "proton",
+    "muon",
+    "fitted-input",
+    "selected",
+    "cal-q"
+  ],
+  "leanRef": "qou:QOU.MassTheory.ProtonMuonCarrierAndFactorTwoBridge.muon_rel_error_eq_twelve_sub_kReq_div_of_withSub",
+  "text": "proton-muon-subtraction-offset-twelve-instance.md",
+  "provenance": "authored"
+}

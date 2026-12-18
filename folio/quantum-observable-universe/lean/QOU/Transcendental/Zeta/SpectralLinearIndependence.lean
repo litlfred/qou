@@ -133,10 +133,8 @@ class InghamLI : Prop where
   /-- LI refutes `|M(n)| = O(√n)`. -/
   not_epsZero : ZetaZerosLI → ¬ MertensEpsZeroBound
 
-/-- The `ε = 0` bound would imply RH under Littlewood: it implies the `ε`-form. -/
-theorem riemannHypothesis_of_epsZero [LittlewoodMertens] (h : MertensEpsZeroBound) :
-    RiemannHypothesis :=
-  LittlewoodMertens.equiv.mpr h.mertensSqrtBound
+/- `riemannHypothesis_of_epsZero` is proved in `QOU.Core.MertensEpsForm` (same namespace,
+re-exported through `QOU.Transcendental.Zeta.MertensForm`). -/
 
 /-! ## Selberg / Maass -/
 

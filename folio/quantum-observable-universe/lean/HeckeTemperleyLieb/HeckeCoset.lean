@@ -425,15 +425,15 @@ theorem span_cosetFam_eq_top (m : ℕ) :
 family-cardinality count `card_cosetIndex`. -/
 theorem finrank_le_factorial [Nontrivial K] (m : ℕ) :
     Module.finrank K (Hecke K q qi m) ≤ (m + 1).factorial := by
-  classical
-  have hspans : Submodule.span K
-      ((Finset.univ.image (cosetFam m) : Finset (Hecke K q qi m)) : Set (Hecke K q qi m)) = ⊤ := by
-    rw [Finset.coe_image, Finset.coe_univ, Set.image_univ]
-    exact span_cosetFam_eq_top m
+  let φ : (cosetIndex m → K) →ₗ[K] Hecke K q qi m :=
+    Fintype.linearCombination K (cosetFam m)
+  have htop : LinearMap.range φ = ⊤ := by
+    rw [Fintype.range_linearCombination, span_cosetFam_eq_top]
   calc Module.finrank K (Hecke K q qi m)
-      ≤ (Finset.univ.image (cosetFam m)).card := finrank_le_card_of_span _ hspans
-    _ ≤ (Finset.univ : Finset (cosetIndex m)).card := Finset.card_image_le
-    _ = Fintype.card (cosetIndex m) := Finset.card_univ
+      = Module.finrank K ↥(LinearMap.range φ) :=
+          (LinearEquiv.ofTop (LinearMap.range φ) htop).finrank_eq.symm
+    _ ≤ Module.finrank K (cosetIndex m → K) := LinearMap.finrank_range_le φ
+    _ = Fintype.card (cosetIndex m) := Module.finrank_pi K
     _ = (m + 1).factorial := card_cosetIndex m
 
 end HeckeCoset

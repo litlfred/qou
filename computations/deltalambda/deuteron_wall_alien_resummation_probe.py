@@ -42,6 +42,13 @@ RESULT (scope-(a)): the LEADING level-1/2 alien term undershoots B_D (ceiling
 trans-series of the dualized entanglement energy is OPEN, not excluded. No fit;
 no wiring; no tier change.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys
 from pathlib import Path
 
@@ -135,7 +142,7 @@ def main() -> int:
     WitnessBuilder.stamp_staleness_metadata(wit, script_path=__file__, engine="mpmath")
     wit["scriptFile"] = Path(__file__).name
     out = Path(__file__).resolve().parent / "deuteron-wall-alien-resummation.witness.json"
-    json.dump(wit, open(out, "w"), indent=1)
+    atomic_write_json(out, wit, indent=1, ensure_ascii=True)
     print("\nwitness ->", out.name, " allPassed:", wit["allPassed"])
     return 0 if wit["allPassed"] else 1
 

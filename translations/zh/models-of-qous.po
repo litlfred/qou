@@ -47,20 +47,36 @@ msgstr "范畴–微分桥"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Non-Archimedean models"
-msgstr "非阿基米德模型"
+msgid "Non-Archimedean models, formal groups, and Witt-vector lifting"
+msgstr "非阿基米德模型、形式群与 Witt 向量提升"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Lifting via Formal Groups and Witt Vectors"
-msgstr "经由形式群与维特向量的提升"
+msgid "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall"
+msgstr "有限域 Jones 不变量、Mostow 禁闭与阿基米德壁"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Finite fields and Jones polynomials"
-msgstr "有限域与琼斯多项式"
+msgid "Задачи: geometric, $p$-adic and finite-field realisations"
+msgstr "Задачи: 几何、$p$-进与有限域实现"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Mostow confinement and the Archimedean wall"
-msgstr "莫斯托禁闭与阿基米德壁"
+msgid "Notes et remarques: aether geometry and the spatial realisation"
+msgstr "Notes et remarques: 以太几何与空间实现"
+
+#~ msgctxt "title"
+#~ msgid "Non-Archimedean models"
+#~ msgstr "非阿基米德模型"
+
+#~ msgctxt "title"
+#~ msgid "Lifting via Formal Groups and Witt Vectors"
+#~ msgstr "经由形式群与维特向量的提升"
+
+#~ msgctxt "title"
+#~ msgid "Finite fields and Jones polynomials"
+#~ msgstr "有限域与琼斯多项式"
+
+#~ msgctxt "title"
+#~ msgid "Mostow confinement and the Archimedean wall"
+#~ msgstr "莫斯托禁闭与阿基米德壁"

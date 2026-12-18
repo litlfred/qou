@@ -1,0 +1,365 @@
+12/12/26, 3:00 PM                                                                 Borane(1)
+
+        An official website of the United States government Here's how you know
+
+
+
+
+                                                                    NIST Chemistry WebBook, SRD 69
+
+
+
+     Borane(1)
+             Formula: BH
+             Molecular weight: 11.819
+             IUPAC Standard InChI: InChI=1S/BH/h1H
+
+             IUPAC Standard InChIKey: UWBOAQKPEXKXSU-UHFFFAOYSA-N
+             CAS Registry Number: 13766-26-2
+             Chemical structure:
+
+             This structure is also available as a 2d Mol file or as a computed 3d SD file
+             View 3d structure (requires JavaScript / HTML 5)
+             Permanent link for this species. Use this link for bookmarking this species for future reference.
+             Information on this page:
+                  Constants of diatomic molecules
+                  References
+                  Notes
+             Other data available:
+                  Gas phase thermochemistry data
+                  Reaction thermochemistry data
+                  Gas phase ion energetics data
+             Data at other public NIST sites:
+                  Gas Phase Kinetics Database
+             Options:
+                  Switch to calorie-based units
+
+
+
+     Constants of diatomic molecules
+         Go To: Top, References, Notes
+
+
+         Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+         Data compiled by: Klaus P. Huber and Gerhard H. Herzberg
+
+
+     Data collected through April, 1976
+
+                      Symbols used in the table of constants
+        Symbol                              Meaning
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                               1/7
+12/12/26, 3:00 PM                                                                Borane(1)
+
+        Symbol                              Meaning
+        State       electronic state and / or symmetry symbol
+        Te          minimum electronic energy (cm-1)
+        ωe          vibrational constant – first term (cm-1)
+        ω ex e      vibrational constant – second term (cm-1)
+        ω ey e      vibrational constant – third term (cm-1)
+        Be          rotational constant in equilibrium position (cm-1)
+        αe          rotational constant – first term (cm-1)
+        γe          rotation-vibration interaction constant (cm-1)
+        De          centrifugal distortion constant (cm-1)
+        βe          rotational constant – first term, centrifugal force (cm-1)
+        re          internuclear distance (Å)
+        Trans.      observed transition(s) corresponding to electronic state
+        ν00         position of 0-0 band (units noted in table)
+
+                                                         Diatomic constants for 11B1H
+        State          Te        ωe      ωe x e ωe y e     Be       αe     γe           De   βe      re      Trans.     ν00
+                                                                                                           5d ← X
+      (5d) 1
+                    ↳Bauer, Herzberg, et al., 1964
+                                                                                                           K←X        71840
+      K 1Π (4d) 2
+                    ↳Bauer, Herzberg, et al., 1964
+                                                                                                           J←X3       70040
+      J 1Σ+ 4p 2
+                    ↳Bauer, Herzberg, et al., 1964
+                                                         [11.99]                                                      67395.8
+                                                                                                  [1.234] I ← X 3
+      I 1Σ+ 4s                                           4                                                            Z
+                    ↳Bauer, Herzberg, et al., 1964; Johns and Lepard, 1975
+        State          Te        ωe      ωe x e ωe y e     Be       αe     γe           De   βe      re      Trans.     ν00
+                                                         [12.255]                                                     43345.7
+                                                                                                  [1.2206] H ← A
+                                                         4                                                            Z
+                    ↳missing citation; Johns and Lepard, 1975
+      H 1Δ 3d
+                                                         [12.255]                                                     66419.7
+                                                                                                  [1.2206] H ← X
+                                                         4                                                            Z
+                    ↳missing citation; Johns and Lepard, 1975
+                                                         [12.255]                                                     66399.3
+                                                                                                  [1.2206] G ← X
+      G 1Π 3d                                            4                                                            Z
+                    ↳missing citation; Johns and Lepard, 1975
+                                                         [12.255]                                                     66079.5
+                                                                                                  [1.2206] F ← X
+      F 1Σ+ 3d                                           4                                                            Z
+                    ↳missing citation; Johns and Lepard, 1975
+        State          Te        ωe      ωe x e ωe y e     Be       αe     γe           De   βe      re      Trans.     ν00
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                          2/7
+12/12/26, 3:00 PM                                                          Borane(1)
+
+                                                                                                                          61872.3
+                                                          [12.321]             [0.0013]              [1.2173] E ← X
+        1 +
+      E Σ 3p                                                                                                              Z
+                    ↳missing citation
+                                                                                                                          61105.4
+                                                          [12.321]             [0.0013]              [1.2173] D ← X
+      D 1Π 3p                                                                                                             Z
+                    ↳missing citation
+                              2474.72 54.424       12.410                      [0.001247]                                 32259.78
+                    55281.1                  0.228        0.432                                      1.2129 C → A V
+                              Z       5            6                           7                                          Z
+                    ↳Douglas, 1941; Johns, Grimm, et al., 1967
+      C 1 Σ+
+                                                                                                                          55333.69
+                                                                                                                C←X3
+                                                                                                                          Z
+                    ↳Bauer, Herzberg, et al., 1964
+         State           Te      ωe       ωe x e ωe y e        Be    αe   γe      De           βe       re       Trans.       ν00
+                              2.3399.91 69.519        12.399 0.485        0.00126                                         29272.73
+                    52335.8                    -3.927              -0.424                   0.0001   1.2164 B → A V
+                              Z         8             9      10           11                                              Z
+                    ↳Douglas, 1941
+      B 1Σ+ 3s
+                                                                                                                          52346.69
+                                                                                                                B←X3
+                                                                                                                          Z
+                    ↳missing citation; Johns, Grimm, et al., 1967
+      c 3 Σ+        12
+                                                                               0.001219                                   23029.21
+                    45981.0 2610.02 Z 46.62               12.757 0.390                  -0.00002 1.1963 C' ↔ A V
+      C' 1Δ                                                                    13                                         Z
+                    ↳missing citation
+         State           Te      ωe       ωe x e ωe y e        Be    αe   γe      De           βe       re       Trans.       ν00
+                                                                                                                          27060.8
+                                                          [12.126]             [0.00128]             [1.2271] b → a R
+      b 3Σ(-)                                                                                                             Z
+                    ↳Lochte-Holtgreven and van der Vleugel, 1931; Almy and Horsfall, 1937
+                                                    12.2952
+                                      56.665                0.8346             [0.001451]                                 23073.96
+                    23135.8 2250.99 Z        -15.83 15 16                                            1.2186 A 19 ↔ X RV
+      A 1Π                            14                    18                 7                                          Z
+                                                    17
+                    ↳missing citation; Almy and Horsfall, 1937; Thrush, 1960; missing citation
+                                                          [12.667]
+      a 3Π          20                                                         [0.00122]             [1.2006]
+                                                          21
+                                          49.395       12.021                  0.001242           1.2324
+      X 1 Σ+        0         2366.90 Z          0.364        0.412                     -0.000026
+                                          22           23                      24                 25
+
+
+     Notes
+     1 Fragments in the region 74420 - 74523 cm-1.
+     2 Fragments only.
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                              3/7
+12/12/26, 3:00 PM                                                          Borane(1)
+
+     3 Nearly undegraded, headless band.
+     4 The rotational constants for the 4s state and the 3d complex were re-determined by Johns and Lepard Johns and
+         Lepard, 1975 using a model which gives proper consideration to the effects of s~d mixing. Ginter Ginter, 1966
+         obtained effective constants for the four states involved.
+     5 missing note
+     6 Predissociation in v=2 for J>8. v=3 perturbed at low J.
+     7 Additional Dv and higher order constants in Johns, Grimm, et al., 1967.
+     8 missing note
+     9 Theoretical calculations Browne and Greenawalt, 1970, Pearson, Bender, et al., 1971 predict a double minimum
+         potential curve.
+     1
+         missing note
+     0
+     1
+       H0 = +0.56E-9.
+     1
+     1 The lowest 3Σ+ state, Te ~51700 Grimaldi, Lecourt, et al., 1966, Pearson, Bender, et al., 1971, is predicted Pearson,
+     2 Bender, et al., 1971 to be Rydberg-like (3sσ) and quasi-bound at small internuclear distances, but valence-like and
+         repulsive (dissociating into ground state atoms) for separations larger than 1.45 Å.
+     1
+         He ~1.00E-7
+     3
+     1 This state has a potential hump Herzberg and Mundie, 1940, Johns, Grimm, et al., 1967 of approximately 0.155 eV
+     4 Hurley, 1961, Blint and Goddard, 1974.
+     1
+         Λ-type doubling, Δvef = +[0.0389-0.027(v+1/2)]J(J+1).
+     5
+     1 Predissociation by rotation. J' of the first missing or first diffuse lines: v'=0, em./abs = 27/30; v'=1, em./abs = 21/24;
+     6 v'=2, em./abs = 14/17; v'=3, em./abs = -/6.
+     1
+         μel(v=0) = 0.58 D Thomson and Dalby, 1969.
+     7
+     1
+         αv= +0.1322(v+1/2)2 - 0.05188(v+1/2)3
+     8
+     1
+       Radiative lifetime τ = 159 ns; f00 = 0.035 Smith, 1971.
+     9
+     2 A0 = +5.95. Theoretical estimates of Te range from 2800 to 9700 cm-1; see the summary in Harrison and Allen, 1969,
+     0 also Blint and Goddard, 1974.
+     2
+         Λ-type doubling; see Almy and Horsfall, 1937.
+     1
+     2
+       missing note
+     2
+     2 μel(v=0)= 1.27 D Thomson and Dalby, 1969. Theory Stevens and Lipscomb, 1965 predicts a large negative rotational
+     3 magnetic moment of -8.27 μN.
+     2
+       Higher order constants in Johns, Grimm, et al., 1967.
+     4
+     2 Summary of theoretical calculations see ref. in Cade and Huo, 1967, Harrison and Allen, 1969, Banyard and Taylor,
+     5 1975, Meyer and Rosmus, 1975.
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                              4/7
+12/12/26, 3:00 PM                                                              Borane(1)
+
+     2 From the predissociation by rotation in A 1Π Johns, Grimm, et al., 1967; see 16. The estimated height (see 14) of the
+     6 potential hump in A 1Π was subtracted from the extrapolated energy of the potential maximum. Good agreement
+       with theory [ Ellison, 1965, additional results summarized in Meyer and Rosmus, 1975].
+     2 From the observation of Rydberg states in the absorption spectrum Bauer, Herzberg, et al., 1964; theoretical
+     7 computations Griffing and Simons, 1975 give 9.53 eV.
+
+
+
+     References
+         Go To: Top, Constants of diatomic molecules, Notes
+
+
+         Data compilation copyright by the U.S. Secretary of Commerce on behalf of the U.S.A. All rights reserved.
+
+
+     Bauer, Herzberg, et al., 1964
+     Bauer, S.H.; Herzberg, G.; Johns, J.W.C., The absorption spectrum of BH and BD in the vacuum ultraviolet, J. Mol.
+     Spectry., 1964, 13, 256. [all data]
+
+     Johns and Lepard, 1975
+     Johns, J.W.C.; Lepard, D.W., Calculation of rotation-electronic energies and relative transition intensities in diatomic
+     molecules, J. Mol. Spectrosc., 1975, 55, 374. [all data]
+
+     Douglas, 1941
+     Douglas, A.E., New electronic transitions of the BH molecule, Can. J. Res. Sect. A, 1941, 19, 27. [all data]
+
+     Johns, Grimm, et al., 1967
+     Johns, J.W.C.; Grimm, F.A.; Porter, R.F., On the spectrum of BH in the near ultraviolet, J. Mol. Spectrosc., 1967, 22, 435.
+     [all data]
+
+     Lochte-Holtgreven and van der Vleugel, 1931
+     Lochte-Holtgreven, W.; van der Vleugel, E.S., Uber ein bandenspektrum des borhydrides, Z. Phys., 1931, 70, 188. [all
+     data]
+
+     Almy and Horsfall, 1937
+     Almy, G.M.; Horsfall, R.B., Jr., The spectra of neutral and ionized boron hydride, Phys. Rev., 1937, 51, 491. [all data]
+
+     Thrush, 1960
+     Thrush, B.A., Absorption spectra of diatomic radicals containing boron or silicon, Nature (London), 1960, 186, 1044. [all
+     data]
+
+     Ginter, 1966
+     Ginter, M.L., Molecular constants for 1-uncoupled electronic states of diatomic molecules, J. Chem. Phys., 1966, 44, 950.
+     [all data]
+
+     Browne and Greenawalt, 1970
+     Browne, J.C.; Greenawalt, E.M., A new double minimum problem: the B1Σ+ state of BH, Chem. Phys. Lett., 1970, 7, 363.
+     [all data]
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                             5/7
+12/12/26, 3:00 PM                                                           Borane(1)
+
+     Pearson, Bender, et al., 1971
+     Pearson, P.K.; Bender, C.F.; Schaefer, H.F., III, Theoretical description of molecular Rydberg states: B1Σ+ and lowest 3Σ+
+     states of BH, J. Chem. Phys., 1971, 55, 5235. [all data]
+
+     Grimaldi, Lecourt, et al., 1966
+     Grimaldi, F.; Lecourt, A.; Lefebvre-Brion, H.; Moser, C.M., Calculation of Rydberg levels of BH and AlH, J. Mol.
+     Spectrosc., 1966, 20, 341. [all data]
+
+     Herzberg and Mundie, 1940
+     Herzberg, G.; Mundie, L.G., On the predissociation of several diatomic molecules, J. Chem. Phys., 1940, 8, 263. [all data]
+
+     Hurley, 1961
+     Hurley, A.C., Electronic structure of the first row hydrides. III. Predissociation by rotation in the A1Π state and the
+     dissociation energy of BH, Proc. R. Soc. London A, 1961, 261, 237. [all data]
+
+     Blint and Goddard, 1974
+     Blint, R.J.; Goddard, W.A., III, The orbital description of the potential energy curves and properties of the lower excited
+     states of the BH molecule, Chem. Phys., 1974, 3, 297. [all data]
+
+     Thomson and Dalby, 1969
+     Thomson, R.; Dalby, F.W., An experimental determination of the dipole moments of the X(1Σ) and A(1Π) states of the BH
+     molecule, Can. J. Phys., 1969, 47, 1155. [all data]
+
+     Smith, 1971
+     Smith, W.H., Absolute oscillator strengths for the CH+, CD+, and BH A1Π-X1Σ+ transition, J. Chem. Phys., 1971, 54, 1384.
+     [all data]
+
+     Harrison and Allen, 1969
+     Harrison, J.F.; Allen, L.C., The electronic structure and molecular properties of boron hydride in its ground and excited
+     states, J. Mol. Spectrosc., 1969, 29, 432. [all data]
+
+     Stevens and Lipscomb, 1965
+     Stevens, R.M.; Lipscomb, W.N., Perturbed Hartree-Fock calculations. V. Magnetic properties of the BH molecule, J.
+     Chem. Phys., 1965, 42, 3666. [all data]
+
+     Cade and Huo, 1967
+     Cade, P.E.; Huo, W.M., Electronic structure of diatomic molecules. VI.A. Hartree-Fock wavefunctions and energy
+     quantities for the ground states of the first-row hydrides, AH, J. Chem. Phys., 1967, 47, 614. [all data]
+
+     Banyard and Taylor, 1975
+     Banyard, K.E.; Taylor, G.K., Potential energy curves and spectroscopic constants for BeH+, BH and CH+, J. Phys. B:, 1975,
+     8, 137. [all data]
+
+     Meyer and Rosmus, 1975
+     Meyer, W.; Rosmus, P., PNO-Cl and CEPA studies of electron correlation effects. III. Spectroscopic constants and dipole
+     moment functions for the ground states of the first-row and second-row diatomic hydrides, J. Chem. Phys., 1975, 63,
+     2356. [all data]
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                             6/7
+12/12/26, 3:00 PM                                                            Borane(1)
+
+     Ellison, 1965
+     Ellison, F.O., Modified atoms-in-molecules model for predicting diatomic ground- and excited-state potential-energy
+     curves. I. LiH, BeH, and BH, J. Chem. Phys., 1965, 43, 3654. [all data]
+
+     Griffing and Simons, 1975
+     Griffing, K.M.; Simons, J., Theoretical studies of molecular ions. The ionization potential and electron affinity of BH, J.
+     Chem. Phys., 1975, 62, 535. [all data]
+
+
+
+     Notes
+         Go To: Top, Constants of diatomic molecules, References
+
+             Data from NIST Standard Reference Database 69: NIST Chemistry WebBook
+             The National Institute of Standards and Technology (NIST) uses its best efforts to deliver a high quality copy of
+             the Database and to verify that the data contained therein have been selected on the basis of sound scientific
+             judgment. However, NIST makes no warranties to that effect, and NIST shall not be liable for any damage that
+             may result from errors or omissions in the Database.
+             Customer support for NIST Standard Reference Data products.
+
+
+     © 2026 by the U.S. Secretary of Commerce on behalf of the United States of America. All rights reserved.
+
+     Copyright for NIST Standard Reference Data is governed by the Standard Reference Data Act.
+
+
+               Site Privacy | Accessibility | Privacy Program | Copyrights (Note: This site is covered by copyright.) |
+                    Vulnerability Disclosure | No Fear Act Policy | FOIA | Environmental Policy | Scientific Integrity |
+                          Information Quality Standards | Commerce.gov | Science.gov | USA.gov | Vote.gov
+
+
+
+
+https://webbook.nist.gov/cgi/cbook.cgi?ID=C13766262&Mask=1000&Units=SI                                                             7/7
+

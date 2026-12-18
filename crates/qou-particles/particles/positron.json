@@ -1,0 +1,54 @@
+{
+ "$schema": "../../../schemas/particle-catalogue/particle.schema.json",
+ "id": "positron",
+ "label": "def:positron-knot",
+ "symbol": "e⁺",
+ "kind": "lepton",
+ "leanData": [
+  "qou:QOU.StandardModel.Particles.positronWord",
+  "qou:QOU.StandardModel.Particles.electronTimeReversedWord",
+  "qou:QOU.StandardModel.Particles.StrandWeight.charge_neg_electron"
+ ],
+ "word": {
+  "strands": 3,
+  "letters": [
+   -1,
+   -2,
+   -1
+  ]
+ },
+ "charge": [
+  1,
+  1
+ ],
+ "antiparticle": "electron",
+ "generation": 0,
+ "comparison": [
+  "qou.library.codata-2022.electron-mass-energy-equivalent-in-mev"
+ ],
+ "dictionary": {
+  "tex": "e^+",
+  "name": "positron",
+  "family": "lepton",
+  "rowKind": "word",
+  "closure": "mirror T(2,2)",
+  "components": 2,
+  "lk": -1,
+  "idStatus": "Ruled",
+  "ruling": {
+   "date": "2026-12-07",
+   "key": "CP image"
+  },
+  "weights": "dual of electron",
+  "antiparticleOf": "electron",
+  "block": "def:positron-knot",
+  "lean": [
+   "QOU.StandardModel.Particles.positronWord",
+   "QOU.StandardModel.Particles.antiparticleCP"
+  ],
+  "order": 1
+ },
+ "labels": [
+  "lepton"
+ ]
+}

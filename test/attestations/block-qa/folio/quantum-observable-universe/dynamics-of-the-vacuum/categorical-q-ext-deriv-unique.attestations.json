@@ -1,0 +1,1028 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv-unique"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Both the \"(§7c)\" tag and \"This block\" are gone from the archimedean boilerplate, which now reads \"What follows sits on the archimedean side of the substrate wall\".",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.961744Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.961744Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.961744Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.961744Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.961744Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.961744Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "486f65236820",
+          "ts": "02d616051db9",
+          "lean": "f4f0364b9fa0"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:55.961744Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:55.961744Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9",
+          "lean": "f441744aadcc"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T21:55:13.827Z",
+        "reviewed_sha": "2ddd93430a21609842c768a1e983ab7fda5cf639",
+        "severity": "major",
+        "evidence": "Lean is equality of structures with the same data, not the (1)–(3) characterisation. The formula contradicts condition (1). On ℝ³ with Θ = dz − y dx, ξ = ∂_z and π_V = Θ∧ι_ξ, the 0-form f = z is horizontal. Yet d_q f = q⁻¹dz + (1−q⁻¹)Θ ≠ q⁻¹dz. The formula post-composes π_V, but the proof pre-composes it (d∘π_V); the two differ.",
+        "notes": "Hand review 2026-11-15 (statement vs Lean); issue #8020. "
+      },
+      {
+        "field_hash": {
+          "md": "12017749c217",
+          "ts": "64c69daff4f0",
+          "lean": "45d16ab5efff",
+          "lean_statement": "97878c2027f1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:54:03.863Z",
+        "reviewed_sha": "0c251307f48d7ea058125d623513c5727532312a",
+        "severity": "major",
+        "evidence": "categorical-q-ext-deriv-unique-proof.md is two drafts spliced together: '... d preserves the weight grading, and therefore' breaks off mid-sentence into 'The idea is that d_q is d followed by a fixed rescaling'; it says the result 'rests on one fact, that d commutes with the weight projections' and 'The argument uses the weight projection of the definition', contradicting the statement's π_V = Θ_A ∧ ι_ξ and the later '**Why the conditions are on the output.**' paragraph; and it says 'The Lean theorem CategoricalQExtDeriv.unique proves a weaker statement ... the characterisation by (1) to (3) is not formalised. □' before a second '**Lean.**' paragraph and a second □. Lean ref: categorical-q-ext-deriv-unique.lean theorem categorical_q_ext_deriv_unique (d πV : Module.End R M) (hπ : πV * πV = πV) (q : Rˣ) : ∃! D : Module.End R M, ...",
+        "notes": "The Lean (Module.End version) matches the .md conditions (1)-(2), idempotent π_V and unit q, and the second draft of the proof matches it; but the narrative proof as written is self-contradictory and cites a superseded Lean name. Also class B: the .md has D : Ω^k → Ω^{k+1} in C, while the cited Lean is the module model with one object. Fix: delete the stale first draft (from 'The proposition has two halves' through the first □, keeping 'The idea is...' onward), and repoint lean.ref to the categorical QOU.QExtDeriv.existsUnique_dq (d : X ⟶ Y, πV : Y ⟶ Y idempotent, any R-linear preadditive C). Also the .md ends with an 'Archimedean specialisation' paragraph announcing analytic content that never follows."
+      },
+      {
+        "field_hash": {
+          "md": "b5cd062557f9",
+          "ts": "d8d32ccf3369",
+          "lean": "45d16ab5efff",
+          "lean_statement": "97878c2027f1"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-drain-qou-universes-review-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:35:54.201Z",
+        "reviewed_sha": "47c818485d6209e4532f9f3f50969759a344f290",
+        "notes": "Compared .md (R-linear preadditive C, d:X->Y, pi_V idempotent; d_q unique D with pi_H∘D = q^-1 pi_H∘d and pi_V∘D = pi_V∘d) with QOU.QExtDeriv.existsUnique_dq (QExtDerivUniversal.lean): same conditions in diagrammatic order (D ≫ horiz πV, D ≫ πV), Lean slightly more general (qinv arbitrary). Proof explains the split via pi_H + pi_V = id and the idempotence check, matching eq_dq_of / dq_comp_horiz / dq_comp_vert. De Rham 'in particular' is a parameter instance, conditional on idempotence; post-QED remarks on classical idempotence and the R^3 example are unformalised side remarks (minor)."
+      },
+      {
+        "field_hash": {
+          "md": "4c705660a14d",
+          "ts": "71632bac8c3d",
+          "lean": "45d16ab5efff"
+        },
+        "result": "pass",
+        "notes": "Independent re-review (reviewer did not write the Lean), head f340e4c1, after a first-round warn whose fixes (lean.ref re-pointed, one coherent caveat, idempotency derived before the end mark) were checked. lean.ref QOU.ContactProjection.q_ext_deriv_unique: part (i) is the general claim via QOU.QExtDeriv for any idempotent pi_V; part (ii) the contact clause: pi_V = theta∘iota idempotent from iota^2 = 0 and the Cartan relation (piV_idem), with the exterior-algebra model in QOU.ContactProjection.Exterior. Axioms propext, Quot.sound; no sorry, no fractions, no measured values. Caveat states the unformalised parts (QOU forms, grading, de Rham d).",
+        "reviewed_at": "2026-12-15T13:15:18.000Z",
+        "reviewed_sha": "f340e4c1ca44c687397d701f6cb0df4e967d41ad",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14649",
+          "agent_skill": "proof-narrative-lean-equivalence",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-12-15"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "46d4ae6d6a9a",
+          "ts": "1098422b5cff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-review-15279-5a1c37cc",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-16T21:52:06.295Z",
+        "reviewed_sha": "56253b9b75e755722c0162f0d9155c024f2bbb98",
+        "notes": "Independent subagent re-review (session 5a1c37cc, #15279): restated over any aether algebra R (with unit q in R^x); exact equivalence with QOU.ContactProjection.q_ext_deriv_unique preserved."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Content appears sound according to this criterion.",
+        "reviewed_at": "2026-07-07T23:33:14+0000",
+        "reviewed_sha": "aa944b9b92668dad00f41928a8b2a565806b4b42",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07"
+        }
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "fcc95da15bd8",
+          "ts": "53d43b537cf7",
+          "lean": "45d16ab5efff"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "human",
+          "id": "litlfred"
+        },
+        "reviewed_at": "2026-12-18T17:08:08Z",
+        "reviewed_sha": "fc4ce86201c25c227e43dc37b2b1ad5ba135731f",
+        "notes": "Owner approval by decision-card tap (2026-12-18 17:08Z, card cmsg_01CLiYvjTLE97k3bqmy2GDQMLLExZab68PadHcp7dHYq3i, \"Approve, record it\"), transcribed by agent after review of the Dynamics of the vacuum chapter PRs 15501/15502."
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9",
+          "lean": "30d42a5b80da",
+          "lean_statement": "05b72b0f98d9"
+        },
+        "result": "fail",
+        "severity": "major",
+        "score": {
+          "value": 8,
+          "max": 16,
+          "rubric": {
+            "H1": 0,
+            "H2": 1,
+            "H3": 1,
+            "H4": 2,
+            "H5": 1,
+            "H6": 2,
+            "H7": 0,
+            "H8": 1
+          }
+        },
+        "evidence": "H1/H7: L14 is a generic 'Archimedean specialisation' paragraph ('real-valued physical observables, real-analytic bounds, transcendental constants ...') appended to a purely algebraic uniqueness statement it does not describe. H5: condition 3 'R-linear in the components' is vague. | Also: boilerplate: L14 generic 'Archimedean specialisation' stamp that does not match the block.",
+        "notes": "Milnor H1-H8 = [0, 1, 1, 2, 1, 2, 0, 1] (T=8/16, fail); weakest: H1, H2, H3, H5, H7, H8. Suggested rewrite (not applied; owner rule 'ask before changing'): Delete L14. State: 'Since $\\Omega^k=\\Omega^k_H\\oplus\\Omega^k_V$, an $R$-linear map is determined by its restrictions; conditions 1–2 therefore determine $d_q$.' Audit doc: docs/audits/2026-10-10-milnor-voice-audit-ch1-ch2.md",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/expo-milnor-rater",
+          "version": "1.0",
+          "agent_model": "claude-opus-5-5",
+          "agent_date": "2026-10-10"
+        },
+        "reviewed_at": "2026-10-10T12:00:00.000Z",
+        "reviewed_sha": "2a34fae18ddada8e2c9c253e21edde777dfb97fd"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T02:52:53.000Z",
+        "reviewed_sha": "c8e9ff7366c490105f7f6253bc80946d3988bc57",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.238Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.280Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.316Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.354Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.391Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.429Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.464Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.499Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.535Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "1b7d454db72a",
+          "ts": "02d616051db9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:d01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T01:00:10.571Z",
+        "reviewed_sha": "58c0f40da5c008d9f53a3fb63025859ec45f88e5",
+        "evidence": "Full read: proposition block, one setup sentence, a display, a three-item numbered characterisation, and a bold 'Archimedean specialisation.' banner paragraph. trap-triples PASSES -- the three conditions are the substance of the uniqueness claim (horizontal action, vertical action, R-linearity). trap-meta-commentary considered on the banner and PASSED: the wording is a repo-wide structural device, present in 140 content files, not a drafting tic. OUT-OF-SCOPE observations reported to the caller: (i) the banner is MISAPPLIED here -- it declares 'What follows sits on the archimedean side of the substrate wall ... real-valued physical observables, real-analytic bounds, transcendental constants, or numerical evaluation at the substrate parameter q_0', yet the block contains no real, no q_0, no numeric and no transcendental, its three conditions are purely categorical, and its proof uses only \\pi_H+\\pi_V=\\mathrm{id}; the .ts carries no archimedean tag and it is the ONLY block in this categorical chapter carrying the banner. (ii) the banner is also positioned last, so nothing follows what it announces."
+      }
+    ]
+  }
+}

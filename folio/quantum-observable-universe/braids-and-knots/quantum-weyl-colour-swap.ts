@@ -3,13 +3,14 @@ import { proposition } from "../../schema/builders";
 export default proposition({
   label: "prop:quantum-weyl-colour-swap",
   lean: {
-    ref: "qou:BraidKnotOctonion.QuantumWeylColourSwap.Tw_eps",
+    ref: "qou:QOU.Braiding.QuantumWeylColourSwap.quantum_weyl_colour_swap",
     validation: "not_checked",
   },
   title: "An explicit colour swap that commutes with the braiding and fixes the colour singlet",
   tags: ["colour", "quantum-group", "braid-group"],
   uses: ["prop:colour-braid-commuting-singlet", "prop:colour-relabel-singlet"],
   authorNotes: [
+    { kind: "status", date: "2026-12-15", body: "The identification of T with Lusztig's quantum Weyl element is now proved: prop:quantum-weyl-colour-swap-is-lusztig, Lean `QOU.Braiding.QuantumWeylColourSwapLusztig.Tw_eq_lusztig` (PR #14954). `Tw` is now defined over any commutative ring; the theorems of this file stay over a field." },
     {
       kind: "status",
       date: "2026-12-11",
