@@ -38,18 +38,23 @@ mpmath.legenp (Ferrers type 2 for |x| < 1, type 3 for x > 1). Numbers are
 displayed with mp.nstr; no float64 arithmetic.
 """
 
+import sys
+from pathlib import Path
+
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 50
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
 
-# Proton pin (owner directive 2026-08-07), carried as a decimal string so no
-# float64 value enters the mpmath computation.
-# No fallback: a 17-digit copy of the pin truncated it to float64 grade
-# (reference-literal ratchet), and silently, exactly when the substrate is
-# missing. Fail instead -- the convention the substrate's own fallbacks follow.
-from qou_substrate.constants import Q_50_DIGIT_STR as _Q0_STR  # noqa: E402
-Q0 = mp.mpf(_Q0_STR)
+set_compute_dps(80)
+
+# Proton pin (owner directive 2026-08-07), read at full compute precision from
+# the registry rather than typed.
+from codata_constants import AME_B_HE4_MEV_VALIDATION  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+Q0 = q_at(80)
 
 
 def toroidal_harmonic_P(n, m, x):
@@ -166,7 +171,7 @@ def evaluate_c_lambda():
     print("--- Delta_lambda anchor scan (A=4) — NEGATIVE / coincidence audit ---")
     print("    (convention D: x = cosh(2 ln q); not a derivation)")
 
-    b_ame = mp.mpf("28.29566")  # AME2020 binding energy of 4He in MeV
+    b_ame = +AME_B_HE4_MEV_VALIDATION  # AME2020 binding energy of 4He in MeV (registry)
     e_gate = mp.mpf("29.99")    # SU(4) Plancherel occupancy from B_gate
     c_lambda_exp = b_ame / e_gate
     print(f"c_lambda_exp = B_AME/E_gate = {mp.nstr(c_lambda_exp, 12)}  (CIRCULAR — contains B_AME)")

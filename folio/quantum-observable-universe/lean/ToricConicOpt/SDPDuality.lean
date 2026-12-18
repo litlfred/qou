@@ -66,7 +66,6 @@ theorem traceInner_nonneg_of_posSemidef
     (S X : Matrix (Fin n) (Fin n) ℝ)
     (hS : Matrix.PosSemidef S) (hX : Matrix.PosSemidef X) :
     0 ≤ traceInner S X := by
-  classical
   unfold traceInner
   let ev := hS.1.eigenvalues
   let U : Matrix (Fin n) (Fin n) ℝ := hS.1.eigenvectorUnitary

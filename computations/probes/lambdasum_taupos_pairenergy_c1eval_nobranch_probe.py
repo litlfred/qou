@@ -14,6 +14,13 @@ Verifies:
    irreducible polynomial of degree > 1 over Q (e.g. X^3 - 2) has no rational root a = p/q
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import hashlib
 import pathlib
 from mpmath import mp
@@ -131,4 +138,4 @@ def run_checks():
 
 if __name__ == "__main__":
     import json
-    print(json.dumps(run_checks(), indent=2))
+    print(json.dumps(run_checks(), indent=2, default=_mpf_strict_json_default))

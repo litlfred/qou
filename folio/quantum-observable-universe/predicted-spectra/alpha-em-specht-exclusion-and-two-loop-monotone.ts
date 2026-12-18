@@ -12,8 +12,8 @@ export default proposition({
     "def:quantum-observable-universe",
     "def:aether-parameter",
     "prop:em-coupling-projection",
-    "prop:em-coupling-bring-zero-mode",
-    "prop:photon-ir-zero-mode-bring",
+    "conj:em-coupling-bring-zero-mode",
+    "conj:photon-ir-zero-mode-bring",
   ],
   cites: [
     "dipper-james1986",
@@ -41,6 +41,7 @@ export default proposition({
     "two-loop",
   ],
   authorNotes: [
+    { kind: "caveat", date: "2026-12-11", body: "conj:em-coupling-bring-zero-mode and conj:photon-ir-zero-mode-bring were propositions until 2026-12-11 (result-completeness drain). The statement cites them only as context for the coupling formula; its items are statements about Specht modules and quantum integers that do not depend on them." },
     {
       kind: "status",
       date: "2026-12-02",

@@ -37,8 +37,6 @@ representation matrix.
 
 namespace QOU.BraidKnot
 
-open Classical
-
 /-- Abstract context for the Hoefsmit seminormal form. -/
 class HoefsmitSeminormalContext (n : ℕ) where
   -- Witness: computations/none
@@ -49,6 +47,8 @@ class HoefsmitSeminormalContext (n : ℕ) where
   Partition : Type
   /-- Indexing type for standard Young tableaux. -/
   SYT : Partition → Type
+  /-- Standard Young tableaux of each shape have decidable equality. -/
+  [decSYT : ∀ lam, DecidableEq (SYT lam)]
   /-- The axial distance `ρ(s, i)` between cells `i` and `i+1`. -/
   axialDistance : ∀ {lam : Partition}, SYT lam → ℕ → ℤ
   /-- The Hoefsmit diagonal entry `a_ρ = (q − q⁻¹) / (1 − q^{-2ρ})`. -/
@@ -66,6 +66,8 @@ class HoefsmitSeminormalContext (n : ℕ) where
       else match swapIResult s i with
         | some t => if s' = t then hoefsmitOffDiagonal (axialDistance s i) else 0
         | none => 0
+
+attribute [instance] HoefsmitSeminormalContext.decSYT
 
 /-- **Hoefsmit seminormal form matrix entries** ([`prop:hoefsmit-seminormal-form`]).
 

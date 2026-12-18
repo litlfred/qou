@@ -21,11 +21,17 @@ Shell energy: Strutinsky smoothing (Gaussian width 1.2 hbar*omega, Laguerre orde
 continuum-safe free-box subtraction of Kruppa (1998). dB_shell = -(dE_Z + dE_N).
 
 PRECISION (float64-intentional): the radial levels come from a finite-difference
-Hamiltonian on a 1/12 fm grid in a box R + 8 lambda_bar_pi (numpy eigvalsh), and the smoothing
-is float64. The discretisation error of the levels is O(h^2), about 1e-2 MeV, far below the
-model's own error (several MeV); an exact-arithmetic eigen-solve of ~13 000 wells is not
-feasible in the production run. The result is handed back as an mpmath mpf from its float
-repr and labelled Conditional. Scope: A >= 16 (the scope of the D9-D14 preregistration);
+Hamiltonian in a box R + 8 lambda_bar_pi (LAPACK tridiagonal eigensolver), and the smoothing
+is float64. The term is evaluated on a 1/12 fm and a 1/24 fm grid and Richardson-extrapolated
+to h -> 0 on its O(h^2) error (owner card 2026-12-11, "Adopt h->0 extrapolation"); an
+exact-arithmetic eigen-solve of ~30 000 wells is not feasible in the production run. The
+result is handed back as an mpmath mpf from its float repr and labelled Conditional.
+Measured budget (bean qou-sdx14, 2026-12-11; 16O, 40Ca, 90Zr, 208Pb): float64 rounding of the
+levels moves dB_shell by about 1e-11 MeV (dense vs tridiagonal solver); the 1/12 fm grid alone
+biased it by +0.007 to +0.023 MeV there (clean O(h^2): halving ratios 3.92-4.00, Richardson
+estimates agree to <= 7e-5 MeV). Over the whole mass table the extrapolation moved B_pred by
+a median 0.012 MeV and at most 0.065 MeV (superheavy Z >= 115). The remaining error after
+extrapolation is O(h^4), below 1e-4 MeV. Scope: A >= 16 (the scope of the D9-D14 preregistration);
 below it the term is 0.
 """
 from __future__ import annotations
@@ -36,6 +42,8 @@ from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np  # float64-ok: float64-intentional shell term (module docstring)
 from mpmath import mp
+
+from scipy.linalg import eigh_tridiagonal  # float64-ok: float64-intentional shell term (module docstring)
 
 import coulomb_energy as ce
 
@@ -81,21 +89,23 @@ class ShellTerm:
                          + (mu * R + 1.0) * np.exp(-mu * (R + r))) / (mu * r)
         return np.where(r <= R, inside, outside)
 
-    def _grid(self, A):
+    def _grid(self, A, k=1):
         R = LAM * A ** (1.0 / 3.0)
         Rb = R + 8 * LAM
-        n = int(Rb * NGRID_PER_FM)
+        n = int(Rb * NGRID_PER_FM * k)
         h = Rb / (n + 1)
         return R, h, h * np.arange(1, n + 1)
 
     def _radial(self, V, h, r, l):
         diag = self.hb2m / h ** 2 + V + self.hb2m * l * (l + 1) / (2.0 * r ** 2)
         off = np.full(len(V) - 1, -self.hb2m / (2.0 * h ** 2))
-        M = np.diag(diag) + np.diag(off, 1) + np.diag(off, -1)
-        return np.linalg.eigvalsh(M)[:NSTATES]
+        # Lowest NSTATES of the symmetric tridiagonal matrix (LAPACK stebz/stein): the same
+        # levels as dense eigvalsh to ~1e-11 MeV (bean qou-sdx14), at O(n) per level.
+        return eigh_tridiagonal(diag, off, eigvals_only=True, select="i",
+                                select_range=(0, NSTATES - 1))
 
-    def _levels(self, A, depth):
-        R, h, r = self._grid(A)
+    def _levels(self, A, depth, k=1):
+        R, h, r = self._grid(A, k)
         if depth is None:
             V = np.zeros(len(r))
         else:
@@ -185,16 +195,26 @@ class ShellTerm:
             return mp.mpf(self._done[key])
         return mp.mpf(self._delta_b_repr(*key))
 
-    def _delta_b_repr(self, Z, N, b_pre_f):
+    def _delta_b_grid(self, Z, N, depth, k):
         A = Z + N
-        depth = self.e_fermi + b_pre_f / A  # float64-intentional (see module docstring)
-        if A not in self._free:
-            self._free[A] = self._levels(A, None)
-        lv, lv0 = self._levels(A, depth), self._free[A]
+        if (A, k) not in self._free:
+            self._free[(A, k)] = self._levels(A, None, k)
+        lv, lv0 = self._levels(A, depth, k), self._free[(A, k)]
         g = GAMMA_HW * self.hbar_omega(A)
         dz = self._kruppa(lv, lv0, Z, g) if Z > 0 else 0.0
         dn = self._kruppa(lv, lv0, N, g) if N > 0 else 0.0
-        return repr(float(-(dz + dn)))  # float64-ok: float64-intentional shell term (module docstring)
+        return -(dz + dn), self._grid(A, k)[1]
+
+    def _delta_b_repr(self, Z, N, b_pre_f):
+        """dB_shell at h -> 0 (owner card 2026-12-11, "Adopt h->0 extrapolation"): the term on
+        the 1/12 fm grid and on the 1/24 fm grid, Richardson-extrapolated on its O(h^2) error
+        with the two actual spacings: dB_0 = (h1^2 dB_2 - h2^2 dB_1) / (h1^2 - h2^2)."""
+        A = Z + N
+        depth = self.e_fermi + b_pre_f / A  # float64-intentional (see module docstring)
+        d1, h1 = self._delta_b_grid(Z, N, depth, 1)
+        d2, h2 = self._delta_b_grid(Z, N, depth, 2)
+        d0 = (h1 * h1 * d2 - h2 * h2 * d1) / (h1 * h1 - h2 * h2)
+        return repr(float(d0))  # float64-ok: float64-intentional shell term (module docstring)
 
     def prefetch(self, items, workers=None):
         """Compute `delta_b` for many (Z, N, b_pre) at once in worker processes.

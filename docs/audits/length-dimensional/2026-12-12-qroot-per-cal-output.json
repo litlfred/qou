@@ -1,0 +1,26 @@
+{
+ "n": 588,
+ "CAL-1 H2/lambda_C": {
+  "obs": 0,
+  "null_mean": 0.01,
+  "hits": []
+ },
+ "CAL-1 H2/a0": {
+  "obs": 0,
+  "null_mean": 0.16,
+  "hits": []
+ },
+ "CAL-1 H2/l_E": {
+  "obs": 0,
+  "null_mean": 0.03,
+  "hits": []
+ },
+ "CAL-3 d/lambda_pi": {
+  "obs": 1,
+  "null_mean": 0.16,
+  "hits": [
+   "2*q^-11/4=1.5011"
+  ]
+ },
+ "N2_check": []
+}

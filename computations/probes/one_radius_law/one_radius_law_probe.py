@@ -100,7 +100,7 @@ def main() -> int:
     print("pair      c_H     err H    err L2   err q0²   H4 rel(exact vs 3/5Q)")
     for nm, z1, z2, A in P.MIR.PAIRS:
         split = P.MIR.split_ame(z1, z2, A)
-        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A, cell="one"))
         e_H, e_L2, e_q = d1 / ceq(A) / split - 1, d1 / cL2(A) / split - 1, d1 / q0 ** 2 / split - 1
         R0 = cfcc * mp.cbrt(A)
         exact = coulomb_selfenergy_ball_gauss(R0, sig)
@@ -117,7 +117,7 @@ def main() -> int:
     ex_rows, eX = [], []
     for nm, z1, z2, A in P.MIR.PAIRS:
         split = P.MIR.split_ame(z1, z2, A)
-        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A))
+        d1 = mp.mpf(P.CE.mirror_displacement_mev(z2, z1, A, cell="one"))
         ceff = mp.mpf(3) / 5 / (coulomb_selfenergy_ball_gauss(cfcc * mp.cbrt(A), sig_x) * mp.cbrt(A))
         eX.append(d1 / ceff / split - 1)
         ex_rows.append({"pair": nm, "c_eff": mp.nstr(ceff, 8), "err": mp.nstr(eX[-1], 8)})

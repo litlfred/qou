@@ -14,17 +14,22 @@ import { chapter, section } from "../../schema/builders";
  *   0.2  Philosophical Ramblings — observations and motivation (Einstein,
  *                                Heisenberg, Wigner, Leibniz, Noether).
  *   0.3  Chapter overview      — chapter-by-chapter walkthrough.
- *   0.4  For physicists        — the accuracy dashboard (moved from the
+ *   0.4  A worked miniature    — the Solomon link T(2,4) from braid word to
+ *                                Hecke algebra, two-row Markov trace, local
+ *                                patch q_0, and empirical comparison.
+ *   0.5  For physicists        — the accuracy dashboard (moved from the
  *                                authors' note, owner 2026-12-03), the aether parameter, state space and knots,
  *                                from structure to numbers, mathematics and
  *                                measurement, the 26-parameter SM table, the
  *                                two-photon hadron and Eightfold tables, then
  *                                Classification (the former
  *                                Physics and For physicists sections, merged
- *                                on owner card 2026-12-03).
- *   0.5  Mathematics           — why commutative rings replace the reals,
- *                                highlights, then the Named choices table
- *                                (N1–N29) at the end (owner, 2026-12-03).
+ *                                on owner card 2026-12-03), then the Named
+ *                                choices register (moved back here from
+ *                                Mathematics, owner 2026-12-11).
+ *   0.6  Mathematics           — why commutative rings replace the reals,
+ *                                the transcription boundary, and the
+ *                                results-for-mathematicians tables.
  * (The authors' note is its own chapter, `authors-note/`, after this one.)
  */
 export default chapter({
@@ -62,6 +67,13 @@ export default chapter({
       ],
     }),
     section({
+      title: "A worked miniature: the Solomon link from braid word to measurement",
+      label: "sec:introduction-worked-miniature",
+      blocks: [
+        "intro-worked-miniature",
+      ],
+    }),
+    section({
       title: "For physicists",
       label: "sec:introduction-for-physicists",
       renamedFrom: [
@@ -75,7 +87,6 @@ export default chapter({
       blocks: [
         "accuracy-dashboard",
         "intro-substrate-parameter",
-        "intro-worked-miniature",
         "intro-particles-as-knots",
         "intro-structure-to-numbers",
         "intro-model-and-measurement",
@@ -86,6 +97,7 @@ export default chapter({
         "intro-gg-hadron-highlights",
         "intro-eightfold-status",
         "intro-classification",
+        "intro-named-choices",
       ],
     }),
     section({
@@ -98,7 +110,6 @@ export default chapter({
         "pre-transcription-functor-boundary-spine",
         "pre-transcription-functor-boundary-spine-proof",
         "intro-math-highlights",
-        "intro-named-choices",
       ],
     }),
   ],

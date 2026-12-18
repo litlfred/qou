@@ -1,4 +1,4 @@
-Let $q \in \mathbb{C}^\times$ with $|q| \neq 1$ ([aether parameter](quantum-observable-universe:def:aether-parameter)). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
+Let $q \in \mathbb{C}^\times$ with $|q| \neq 1$ ([aether parameter](#quantum-observable-universe:def:aether-parameter)). Let $\mathcal{O}$ be the ring of holomorphic functions on $\mathbb{C}^\times$, and let $\sigma_q$ be the ring automorphism $(\sigma_q f)(z) = f(qz)$, applied entrywise to vectors and matrices.
 
 A **:defterm[$q$-local system]{#q-local-system}** of rank $n$ on $\mathbb{C}^\times$ is a matrix $A \in \mathrm{GL}_n(\mathcal{O})$. It is read as the $q$-difference equation
 

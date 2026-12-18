@@ -15,6 +15,13 @@ No dashboard re-score (qou-iagg); per_observable_100x_status is not touched.
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import importlib.util
 import itertools
 import json
@@ -324,7 +331,7 @@ def main() -> int:
         "scope": "diagnostics only; no element selected; dashboard not re-scored (qou-iagg)",
     }
     with open(os.path.join(HERE, "gg-gluon-segment.witness.json"), "w") as fh:
-        fh.write(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
+        fh.write(json.dumps(out, indent=1, ensure_ascii=False, default=_mpf_strict_json_default) + "\n")
     print(f"\n{len(CHECKS) - nfail}/{len(CHECKS)} checks pass")
     return 1 if nfail else 0
 

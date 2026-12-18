@@ -27,7 +27,7 @@
     "groebner-shirshov",
     "optimization"
   ],
-  "leanRef": "qou:QOU.Interactions.nucleon_ordering_factorization_of_wedderburn",
+  "leanRef": "qou:QOU.Interactions.nucleon_ordering_factorization_statement",
   "text": "nucleon-ordering-factorization.md",
   "provenance": "authored"
 }

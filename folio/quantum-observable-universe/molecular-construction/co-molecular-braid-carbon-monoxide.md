@@ -1,12 +1,12 @@
 The :refterm[carbon monoxide]{#co-molecular-braid} braid is built explicitly in three stages.
 
-### Stage 1: Build the constituent atoms
+**Stage 1: Build the constituent atoms**
 
 *Carbon: $Z = 6$, $N = 6$, $A = 12$. The [atomic braid](#def:atomic-braid) $\mathcal{A}_C \in H_{18}(q)$ has 18 strands (12 nucleons + 6 electrons). Electron configuration $1s^2 2s^2 2p^2$: four valence electrons in the $n = 2$ shell.*
 
 *Oxygen: $Z = 8$, $N = 8$, $A = 16$. The atomic braid $\mathcal{A}_O \in H_{24}(q)$ has 24 strands (16 nucleons + 8 electrons). Configuration $1s^2 2s^2 2p^4$: two open valence sites, two lone pairs.*
 
-### Stage 2: Molecular assembly in $H_{42}(q)$
+**Stage 2: Molecular assembly in $H_{42}(q)$**
 
 *The molecular braid lives in $H_{42}(q)$ ($18 + 24 = 42$ strands). The triple bond involves 3 shared electron pairs (6 electrons total participating in covalent bonding):*
 
@@ -22,7 +22,7 @@ The :refterm[carbon monoxide]{#co-molecular-braid} braid is built explicitly in 
 - *Oxygen retains: 2 core electrons ($1s^2$) + 1 lone pair = 4 non-bonding electrons*
 - *Shared: 6 electrons (3 pairs) in covalent channels*
 
-### Stage 3: Iterative construction
+**Stage 3: Iterative construction**
 
 *The iterative constructor builds the molecular braid in steps:*
 

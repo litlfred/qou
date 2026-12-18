@@ -435,9 +435,12 @@ const WITNESS_FIXTURE = JSON.stringify({
 /** How much is a `--suggest` proposal actually worth?
  *
  * Coverage alone is nearly worthless: on a single-literal block, ANY witness
- * that happens to contain that decimal "covers" it. `def:jet-stratified-reduction`
- * quotes `1.1097`, which 29 witnesses carry, and the greedy cover prints one of
- * them as though it were the source.
+ * that happens to contain that decimal "covers" it. The jet-stratified benchmark
+ * (`rem:jet-stratified-benchmark`, split out of `def:jet-stratified-reduction`)
+ * quoted the 4-decimal `1.1097`, which 24 witnesses carried, and the greedy cover
+ * printed one of them as though it were the source. Since 2026-12-15 it quotes
+ * the production `q_0 = 1.109978595642739…` (owner card), which 2 witnesses
+ * carry — still AMBIGUOUS, now on 15 decimals.
  *
  * Two signals separate provenance from arithmetic, in descending strength:
  *   CONFIDENT — the witness is NAMED AFTER the block. Not a coincidence.
@@ -843,9 +846,9 @@ function main(): number {
 
       // AMBIGUITY is the second non-coincidental signal, and without it the
       // "fully coverable" count reads as a work queue when it is mostly noise.
-      // `def:jet-stratified-reduction` quotes one literal, `1.1097`, which
-      // occurs in 57 witnesses; the greedy cover above picks one of the 57 and
-      // prints it as though it were the source. Declaring that would attach
+      // `rem:jet-stratified-benchmark` quoted one literal, `1.1097`, which
+      // occurred in 24 witnesses (57 when this was written); the greedy cover
+      // picked one and printed it as though it were the source. Declaring that would attach
       // FALSE PROVENANCE — and it would pass this axis forever after, because
       // the axis only asks whether the declared witness CONTAINS the number.
       //

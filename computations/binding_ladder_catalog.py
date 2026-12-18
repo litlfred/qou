@@ -192,7 +192,7 @@ for label, Z, N, B_AME, formula, leading in ISOTOPES:
             "best_fit_at_rank_4": next((f for f in fits if f['r'] == 4), None)
         })
     else:
-        print(f"  (no zero-param leading rule; ⁶Li, ⁷Li would need atom-knot derivation)")
+        print(f"  (no zero-param leading rule; ⁶Li, ⁷Li would need atom-word derivation)")
         results.append({
             "iso": label, "Z": Z, "N": N, "A": Z+N, "B_AME_MeV": _mp(B_AME),
             "no_leading_rule": True

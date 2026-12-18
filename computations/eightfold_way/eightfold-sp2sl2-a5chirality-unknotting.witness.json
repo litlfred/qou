@@ -1,0 +1,188 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:30:12.516417+00:00",
+  "commitSha": "07cfd72ca7ce8cba8f6c8ca1ab3aa07376b0f192",
+  "assertions": [
+    {
+      "name": "qou_atsd_sp2_lie_deriv_trace_and_group_det_identity_residual",
+      "computed": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-86",
+      "source": "omega2_lie_deriv_eq_tr_mul, inSp2_iff_inSl2, inSp2Group_iff_det_eq_one"
+    },
+    {
+      "name": "qou_atsd_chevalley_cartan_grading_and_one_param_centralizer_residual",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-86",
+      "source": "sp2_chevalley_cartan_grading, sp2_cartanH_centralizer_one_param"
+    },
+    {
+      "name": "qou_b5ic_a5_perfect_commutator_subgroup_and_three_cycle_witness_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "hom_to_ringUnits_commutator_eq_one, threeCycle5_eq_even_commutator, s5_hom_to_units_threeCycle_eq_one"
+    },
+    {
+      "name": "qou_b5ic_s5_sign_quotient_abelian_chirality_unit_dichotomy_residual",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-88",
+      "source": "s5_hom_to_units_even_odd_dichotomy"
+    },
+    {
+      "name": "qou_b5ic_2a5_icosahedral_s2_orbits_antipodal_chirality_sum_residual",
+      "computed": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-86",
+      "source": "icosahedral_antipodal_chirality_cancellation_and_euler, NonAbelianIcosahedralChiralityPremise"
+    },
+    {
+      "name": "qou_fk8s_constructive_torus_braid_g_step_unknotting_descent_check",
+      "computed": "0.0",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "torusLinkBraid_unknots_in_g_steps, torusKnotBraid_unknots_in_g_steps, torusLinkBraid_exact_minimum_steps"
+    },
+    {
+      "name": "qou_fk8s_hecke_free_invariance_and_telescoped_conway_skein_residual",
+      "computed": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "expected": "0.0",
+      "passed": true,
+      "tolerance": "1.0000e-86",
+      "source": "freeBraidEquiv_hecke_invariant_and_conway_skein_jump, constructive_torusKnotBraid_generation_completeness"
+    },
+    {
+      "name": "qou_fk8s_bring_genus4_embeddable_two_strand_torus_knot_count_check",
+      "computed": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "expected": "5.000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "passed": true,
+      "tolerance": "0.0",
+      "source": "constructive_torusKnotBraid_generation_completeness"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 45,
+  "computation": "eightfold-sp2sl2-a5chirality-unknotting",
+  "scriptFile": "eightfold_sp2sl2_a5chirality_unknotting_probe.py",
+  "scriptHash": "28a04541e9cd",
+  "scriptCommitSha": "07cfd72ca7ce8cba8f6c8ca1ab3aa07376b0f192",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_sp2sl2_a5chirality_unknotting_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_sp2sl2_a5chirality_unknotting_probe.py"
+  },
+  "description": "85-dps proton-pinned zero-fit verification witness for Stage-T2 division-free sp_2(R) = sl_2(R) & non-laundered Tannakian premise triage (qou-atsd-t6-premise-triage, qou-atsd-t4), A_5 abelian chirality-unit obstruction & 2A_5 antipodal cancellation (qou-b5ic), and constructive braid-family unknotting descent without unknotting_realised axiom (qou-fk8s).",
+  "auditOnly": "docs/audits/2026-12-16-eightfold-sp2sl2-a5chirality-and-unknotting.md",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0": "1.1099785827513808075916690956107688798744991218736",
+    "zero_fitting": true,
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "lean_module": "folio/quantum-observable-universe/lean/QOU/EightfoldWay/Sp2Sl2SymplecticA5ChiralityAndConstructiveUnknotting.lean",
+    "audit_doc": "docs/audits/2026-12-16-eightfold-sp2sl2-a5chirality-and-unknotting.md",
+    "beans_drained": [
+      "qou-atsd-t6-premise-triage",
+      "qou-atsd-t4",
+      "qou-b5ic",
+      "qou-fk8s"
+    ],
+    "epic": "qou-8lxd",
+    "tracking_issue": 15253,
+    "selected": "none",
+    "fitted_parameters": 0,
+    "substrate_benchmark_q0": {
+      "q0Anchor": "proton",
+      "patch_locality_note": "q(x) > 1 varies locally across cosmic patches; q_0 is our local proton-pinned patch benchmark",
+      "q0_proton_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "q0_inv_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+      "skein_h_q0_minus_q0inv_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667"
+    },
+    "section1_sp2_sl2_and_tannakian_triage_qou_atsd": {
+      "selected": "none",
+      "sp2_lie_and_group_identity_max_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "chevalley_cartan_grading_max_residual_85dps": "0.0",
+      "closeable_proved_theorems": [
+        "omega2_lie_deriv_eq_tr_mul",
+        "inSp2_iff_inSl2",
+        "inSp2Group_iff_det_eq_one",
+        "sp2_chevalley_cartan_grading",
+        "sp2_cartanH_centralizer_one_param"
+      ],
+      "irreducible_premise_class": "TannakianConnectedReductiveRankOnePremise",
+      "irreducible_premise_instances": 0
+    },
+    "section2_a5_chirality_obstruction_qou_b5ic": {
+      "selected": "none",
+      "s5_order": 120,
+      "a5_order": 60,
+      "a5_commutator_set_cardinality": 60,
+      "ordered_three_cycle_triples_verified": 60,
+      "s5_sign_unit_action_max_residual_85dps": "0.0",
+      "icosahedral_s2_exceptional_orbits": {
+        "vertices": 12,
+        "faces": 20,
+        "edges": 30,
+        "klein_euler_deficit_sum": 118,
+        "antipodal_odd_chirality_sum_max_residual_85dps": "7.490682167507517323449359062173882511864037342070693306139448726176613242678399439179e-96"
+      },
+      "chirality_premise_class": "NonAbelianIcosahedralChiralityPremise",
+      "chirality_premise_instances": 0
+    },
+    "section3_constructive_unknotting_qou_fk8s": {
+      "selected": "none",
+      "ladders_verified_g_range": "0..8",
+      "bring_genus4_embeddable_two_strand_torus_knots": [
+        "T(2,1)",
+        "T(2,3)",
+        "T(2,5)",
+        "T(2,7)",
+        "T(2,9)"
+      ],
+      "hecke_free_invariance_and_skein_telescope_max_residual_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "hecke_torus_link_c0_samples_at_q0_85dps": {
+        "g=0": "-0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "g=1": "-0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+        "g=2": "-0.2181975318106728830636788225549046862275927209172365417774553994357251473792112619703",
+        "g=3": "-0.2368713516523053200660821777463213600966024800244359792397349858456894352907918207956",
+        "g=4": "-0.2658979201846337604810312232525482398139556844253015015358005046413664120209197266010",
+        "g=5": "-0.3065458786649156918699669220552794575400875329499222527899063763847111136645323177580",
+        "g=6": "-0.3605917952429116119398662433538951103245472504175465957100371670607190063660426968634"
+      },
+      "general_unknotting_premise_class": "GeneralBraidUnknottingCompletenessPremise",
+      "general_unknotting_premise_instances": 0
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

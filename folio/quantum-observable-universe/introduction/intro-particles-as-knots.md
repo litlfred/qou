@@ -65,11 +65,11 @@ mechanics, Samson Abramsky and Bob Coecke \cite{abramsky-coecke2004} and
 Peter Selinger \cite{selinger2007} formulated finite-dimensional quantum
 processes inside $\dagger$-compact closed categories, within which Bob
 Coecke, Dusko Pavlovic, and Jamie Vicary proved that commutative special
-$\dagger$-Frobenius algebras correspond to orthonormal bases
+$\dagger$-Frobenius algebras (algebras with a compatible inner product, the :refterm[Frobenius pairing]{#frobenius-pairing}) correspond to orthonormal bases
 \cite{coecke-pavlovic-vicary2013}. Both programmes take particle masses
 as external parameters. This paper differs in working inside a braided
 category with $\sigma_i^2 \neq 1$ and testing whether dimensionless
-invariants can be read off closed braids through a Markov trace. Four
+invariants can be read off closed braids through a :refterm[Markov trace]{#markov-trace}. Four
 scope boundaries fix what is and is not claimed: every Frobenius object
 used in the construction has finite rank; the proton-to-electron ratio
 $m_{\mathfrak{p}}/m_e$ serves as the active calibration pin that fixes
@@ -83,7 +83,7 @@ the derived ratios agree with experiment within those boundaries is the
 subject of the comparison chapters.
 
 The algebra that describes how such strands cross is the
-Iwahori–Hecke algebra $H_n(q)$. Its generator $\sigma_i$ crosses
+:refterm[Iwahori–Hecke algebra]{#hecke-algebra} $H_n(q)$. Its generator $\sigma_i$ crosses
 strand $i$ over strand $i+1$, and the only rule beyond the braid
 relations is one quadratic equation,
 
@@ -108,9 +108,12 @@ $$
 $$
 
 an element of $H_3(q)$, the Iwahori–Hecke algebra of three-strand braids: the identity together with the elementary crossings $\sigma_0$,
-$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. So $\gamma$ lies on the affine
-$3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
-coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the photon family, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:
+$\sigma_1$ and the pair-production vertex $\sigma_0\sigma_1^{-1}$. The photon itself is this element up to
+conjugation by braids: relabelling the strands moves $\gamma$ to another element of the same
+photon, and only that class is intrinsic. The written form $\gamma$ is its standard representative.
+It lies on the affine $3$-plane $1 + W$ through the identity, with $(\varphi_0, \varphi_1, \varphi_{01})$ linear
+coordinates on $W = \mathrm{span}(\sigma_0, \sigma_1, \sigma_0\sigma_1^{-1})$; $W$ is the tangent space at $1$ of the family of
+standard representatives, where infinitesimal photons multiply by adding their weights. This is what lets light build matter:
 when two photons meet, their terms multiply out under the quadratic
 relation and reach every operator of a six-element basis of
 $H_3(q)$ ([pair production](#prop:gamma-gamma-generates-particles)).

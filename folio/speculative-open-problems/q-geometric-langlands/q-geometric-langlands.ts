@@ -134,10 +134,6 @@ export default chapter({
       label: "sec:q-gl-weil-bound-stability",
       blocks: [
         "weil-bound-intro",
-        "local-q-zeta-function",
-        "local-q-zeta-function-remark",
-        "hasse-weil-bound",
-        "hasse-weil-bound-proof",
         "spectral-half-line",
         // P3 reorder (2026-05-19): unitary-stability moved before
         // geometric-rh-exposition. unitary-stability uses

@@ -38,6 +38,70 @@ open TableauCells Seminormal
 
 namespace SeminormalRep
 
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **`offDiag` is a unit away from `d = -1`**, over a commutative ring with `q` a unit and
+`GenericUnits q`.  On the negative branch, with `P = q^{−2d}`,
+`offDiag q d · (1 − P)(1 − P⁻¹)·P·q² = −(P − q²)(P·q² − 1)`, and both factors on the right are
+units for `d ≤ −2`. -/
+theorem isUnit_offDiag (q : R) (hq : IsUnit q) (hq2 : GenericParameter.GenericUnits q) {d : ℤ}
+    (hd : d ≠ -1) : IsUnit (offDiag q d) := by
+  rcases le_or_gt 0 d with hpos | hneg
+  · rw [offDiag_of_not_neg q (by omega)]; exact isUnit_one
+  obtain ⟨e, rfl⟩ : ∃ e : ℕ, d = -((e + 2 : ℕ) : ℤ) := ⟨(-d).toNat - 2, by omega⟩
+  rw [offDiag, if_pos hneg]
+  unfold seminormalParam
+  have h1 : -2 * -((e + 2 : ℕ) : ℤ) = ((2 * (e + 2) : ℕ) : ℤ) := by push_cast; ring
+  have h2 : -2 * - -((e + 2 : ℕ) : ℤ) = -((2 * (e + 2) : ℕ) : ℤ) := by push_cast; ring
+  rw [h1, h2, GenericParameter.rzpow_natCast, GenericParameter.rzpow_neg_natCast]
+  have hqq : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  have hPN : q ^ (2 * (e + 2)) * Ring.inverse q ^ (2 * (e + 2)) = 1 := by
+    rw [← mul_pow, hqq, one_pow]
+  have hPu : IsUnit (1 - q ^ (2 * (e + 2))) := by
+    have := hq2.isUnit (m := ((2 * (e + 2) : ℕ) : ℤ)) (by omega)
+    rwa [GenericParameter.rzpow_natCast] at this
+  have hNu : IsUnit (1 - Ring.inverse q ^ (2 * (e + 2))) := by
+    have := hq2.isUnit (m := -((2 * (e + 2) : ℕ) : ℤ)) (by omega)
+    rwa [GenericParameter.rzpow_neg_natCast] at this
+  have hA : IsUnit (q ^ (2 * (e + 2)) - q ^ 2) := by
+    have := hq2.isUnit (m := ((2 * (e + 1) : ℕ) : ℤ)) (by omega)
+    rw [GenericParameter.rzpow_natCast] at this
+    have e' : q ^ (2 * (e + 2)) - q ^ 2 = -(q ^ 2 * (1 - q ^ (2 * (e + 1)))) := by ring
+    rw [e']; exact ((hq.pow 2).mul this).neg
+  have hB : IsUnit (q ^ (2 * (e + 2)) * q ^ 2 - 1) := by
+    have := hq2.isUnit (m := ((2 * (e + 3) : ℕ) : ℤ)) (by omega)
+    rw [GenericParameter.rzpow_natCast] at this
+    have e' : q ^ (2 * (e + 2)) * q ^ 2 - 1 = -(1 - q ^ (2 * (e + 3))) := by ring
+    rw [e']; exact this.neg
+  have hu := Ring.mul_inverse_cancel _ hPu
+  have hv := Ring.mul_inverse_cancel _ hNu
+  generalize Ring.inverse (1 - q ^ (2 * (e + 2))) = u at hu ⊢
+  generalize Ring.inverse (1 - Ring.inverse q ^ (2 * (e + 2))) = v at hv ⊢
+  generalize Ring.inverse q ^ (2 * (e + 2)) = N at hPN hv ⊢
+  generalize Ring.inverse q = iq at hqq ⊢
+  generalize q ^ (2 * (e + 2)) = P at hPN hu hA hB ⊢
+  have key : (1 + (q - iq) * u * ((q - iq) * v)) * ((1 - P) * (1 - N) * P * q ^ 2)
+      = -((P - q ^ 2) * (P * q ^ 2 - 1)) := by
+    · linear_combination (-q^2*P*u*(q - iq)^2*(P - 1)) * hv
+        + (P*u*(P - 1)*(2*q^2 - q*iq - 1)) * hqq + (q^2*(P - 1)) * hPN + (P*(q - 1)^2*(q
+        + 1)^2) * hu
+  have hR : IsUnit (-((P - q ^ 2) * (P * q ^ 2 - 1))) := (hA.mul hB).neg
+  rw [← key] at hR
+  exact isUnit_of_mul_isUnit_left hR
+
+/-- **Admissible swaps carry a unit off-diagonal entry**, over a commutative ring. -/
+theorem isUnit_offDiag_axialDist {μ : YoungDiagram} (q : R) (hq : IsUnit q)
+    (hq2 : GenericParameter.GenericUnits q) (T : QOU.Mathlib.StandardYoungTableau μ) {k : ℕ}
+    (hk : k ∈ Set.Icc 1 μ.cells.card) (hk' : k + 1 ∈ Set.Icc 1 μ.cells.card)
+    (hadm : TableauCells.SwapAdmissible T k) :
+    IsUnit (offDiag q (TableauCells.axialDist T k)) := by
+  have hbound := TableauCells.two_le_natAbs_axialDist T hk hk' hadm
+  exact isUnit_offDiag q hq hq2 (by omega)
+
+end RingForm
+
 variable {K : Type*} [Field K] (q : K)
 
 /-- **`offDiag` vanishes only at `d = ±1`.**  Equivalently: away from the scalar (same-row /

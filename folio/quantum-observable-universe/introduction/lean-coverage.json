@@ -1,41 +1,41 @@
 {
   "paper": "quantum-observable-universe",
-  "total_blocks": 3496,
+  "total_blocks": 4733,
   "by_kind": {
-    "remark": 1243,
-    "prose": 406,
-    "proposition": 644,
-    "proof": 441,
-    "conjecture": 227,
-    "example": 110,
-    "definition": 274,
-    "theorem": 69,
-    "corollary": 18,
-    "lemma": 51,
-    "diagram": 2,
-    "simulator": 11
+    "prose": 493,
+    "proposition": 718,
+    "proof": 803,
+    "remark": 1635,
+    "conjecture": 415,
+    "theorem": 122,
+    "example": 112,
+    "definition": 334,
+    "lemma": 60,
+    "simulator": 13,
+    "corollary": 20,
+    "diagram": 8
   },
   "provable": {
-    "total": 782,
-    "with_lean_field": 777,
-    "with_lean_file": 777,
-    "sorry_free": 777,
-    "percent_sorry_free": 99.4
+    "total": 920,
+    "with_lean_field": 900,
+    "with_lean_file": 904,
+    "sorry_free": 904,
+    "percent_sorry_free": 98.3
   },
   "conjectures": {
-    "total": 227,
+    "total": 415,
     "external": 9,
-    "qou_original": 218,
-    "primary": 104,
-    "dependent": 114,
-    "primary_class_axiomatized": 74,
-    "percent_primary_class_axiomatized": 71.2,
-    "class_axiomatized": 177,
-    "percent_class_axiomatized": 78,
-    "with_lean_file": 214
+    "qou_original": 406,
+    "primary": 205,
+    "dependent": 201,
+    "primary_class_axiomatized": 120,
+    "percent_primary_class_axiomatized": 58.5,
+    "class_axiomatized": 268,
+    "percent_class_axiomatized": 64.6,
+    "with_lean_file": 355
   },
   "definitions": {
-    "total": 274,
-    "with_lean_file": 274
+    "total": 334,
+    "with_lean_file": 332
   }
 }

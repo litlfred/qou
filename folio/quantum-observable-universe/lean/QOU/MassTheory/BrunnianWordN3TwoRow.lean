@@ -117,16 +117,18 @@ theorem brunnianW3_eq (q : K) (hq : q ≠ 0) :
 /-- **The `(2,1)` word is `SL₂`.** `det ρ_{(2,1)}(w₃) = 1` — a commutator of `det = ±1` bands. -/
 theorem brunnianW3_det (q : K) (hq : q ≠ 0) : (brunnianW3 q).det = 1 := by
   rw [brunnianW3_eq q hq, Matrix.det_fin_two_of]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q*q⁻¹ + 1)*(q^4*q⁻¹^4 - q^3*q⁻¹^3 + q^2*q⁻¹^2 - q*q⁻¹ + 1)*(q^4*q⁻¹^4
+      + q^3*q⁻¹^3 + q^2*q⁻¹^2 + q*q⁻¹ + 1)) * (mul_inv_cancel₀ hq)
 
 /-- **The exact `(2,1)` two-row character** `χ^{(2,1)}(w₃) = tr ρ_{(2,1)}(w₃)`. -/
 theorem brunnianW3_trace (q : K) (hq : q ≠ 0) :
     (brunnianW3 q).trace
       = -(q^4 - q^2 + 1) * (q^8 - 2*q^6 - 2*q^2 + 1) / q^6 := by
   rw [brunnianW3_eq q hq, Matrix.trace_fin_two_of]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q⁻¹^4*(q*q⁻¹ + 1)*(q^5 - q^4 - q^3 + q^2 - 1)*(q^5 + q^4 - q^3 - q^2
+      + 1)) * (mul_inv_cancel₀ hq)
 
 /-- `[2] = q + q⁻¹`, the `sl₂` quantum dimension of the spin-½ block `V_{(2,1)}`. -/
 def qBracket2 (q : K) : K := q + q⁻¹

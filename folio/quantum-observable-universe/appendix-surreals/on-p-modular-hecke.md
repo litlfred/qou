@@ -21,11 +21,11 @@ to the modular setting: the modular Hecke combinatorics at $q =
 \zeta_p$ corresponds to **nimber surreals**
 $\mathbf{On}_p$ in characteristic $p$ (Lenstra--Conway).
 
-## Note on this paper
+**Note on this paper**
 
 This conjecture is **not** load-bearing for QOU's main results; the aether value $q_0$ is generic (not a root of unity). The binary Hoefsmit / char-$0$ surreal picture applies throughout this paper. The char-$p$ extension is included here as a conceptual companion. It records how the Hoefsmit machinery maps into the modular setting.
 
-## Background: nimber surreals
+**Background: nimber surreals**
 
 The **nimber field** $\mathbf{On}_p$ is the field of all ordinals
 under:
@@ -51,7 +51,7 @@ they form the algebraic-geometric ambient for ordinal-valued
 calculations in characteristic $p$, just as $\mathbf{No}$ does in
 characteristic $0$.
 
-## Conjecture
+**Conjecture**
 
 There is a $p$-ary analogue of the
 [Hoefsmit-is-surreal-construction](#prop:hoefsmit-is-surreal-construction)
@@ -80,7 +80,7 @@ at $p = 2$, $n = 3$ the three Kazhdan--Lusztig cells of $H_3(-1)$
 are conjectured to match the first three nimbers $0$, $1$, $*2$ (worked out in the
 proof strategy below).
 
-## Surviving and broken structure
+**Surviving and broken structure**
 
 Compared to the char-0 surreal lift
 ([algebraic core survives](#rem:algebraic-core-survives)):
@@ -92,7 +92,7 @@ the Hecke algebra is not semisimple, so the Hoefsmit-style
 diagonalisation fails. The replacement is the **Kazhdan--Lusztig
 cell decomposition**, which is *p*-ary rather than *binary*.
 
-## Visibility in characteristic 0
+**Visibility in characteristic 0**
 
 The $p$-ary structure at $q = \zeta_p$ is *not* purely modular —
 it is visible in characteristic $0$ as the limit behaviour of the
@@ -116,13 +116,13 @@ Hecke algebra near roots of unity. Specifically:
  graph is the **Dynkin diagram $A_{p-1}$**, generalising the
  binary $A_1$ of generic Hecke.
 
-In QOU specifically, the **golden-ratio degeneration** at
+In QOU specifically, the **golden-ratio point** at
 $q_{\mathrm{gold}} = 1/\varphi^2$
 ([golden-ratio degeneration](#rem:golden-ratio-degeneration), if
-present) is the $p = 5$ case: the Descartes elliptic curve nodes
-at $\zeta_5$, and Hecke fusion becomes 5-ary.
+present) is the $p = 5$ case: the Descartes elliptic curve reaches
+$j = 1728$ there (it stays smooth), and Hecke fusion becomes 5-ary.
 
-## Implications for QOU
+**Implications for QOU**
 
 If the conjecture holds, QOU has a *parallel theory* in
 characteristic $p$ for each prime $p$:
@@ -148,7 +148,7 @@ lifts are not pursued here. The mathematical content — that modular Hecke at
 $\zeta_p$ corresponds to $\mathbf{On}_p$ surreals — is the actual
 claim.
 
-## Proof strategy
+**Proof strategy**
 
 The conjecture's two halves: nimber existence (mathematically
 established) and Hecke $\leftrightarrow$ nimber correspondence (open).

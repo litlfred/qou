@@ -1,0 +1,28 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/sim-affine-causal-cone",
+  "@type": [
+    "folio-assistant-core:Simulator"
+  ],
+  "label": "sim:affine-causal-cone",
+  "kind": "simulator",
+  "title": "Causal cone of the $f_q$ iteration",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-information-speed-of-light",
+    "papers/quantum-observable-universe/blocks/ex-q-connection"
+  ],
+  "tags": [
+    "light-cone",
+    "speed-of-light",
+    "small-multiples",
+    "illustrative-q",
+    "simulation"
+  ],
+  "text": "affine-causal-cone-sim.md",
+  "provenance": "authored"
+}

@@ -14,7 +14,7 @@ $$
   \mathrm{tr}_{\mathrm{Ad}} = \mathrm{tr}_{V_1}, \qquad \mathrm{tr}_{\mathrm{Ad}}(\mathrm{id}_{V_1}) = [3]_q.
 $$
 
-**On the Hecke algebra.** By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}, $V^{\otimes n} \cong \bigoplus_j V_j \otimes W_j$, and $b \in H_n(q)$ acts on the multiplicity spaces $W_j$; write $\chi_j(b)$ for its character on $W_j$. The quantum trace of $b$ on the $V_j$-isotypic part is $[2j+1]_q\,\chi_j(b)$. The convention-D Markov weight of the two-row shape $(a, b)$ is $[a-b+1]_q / [2]_q^{a+b}$ ([the two-row weights](#prop:wedderburn-bratteli-recursion)), and the shape $(a, b)$ is spin $j = (a-b)/2$, so the Jones–Markov trace is the normalised sum of these channel traces:
+**On the Hecke algebra.** By [quantum Schur–Weyl duality](#prop:quantum-schur-weyl-duality) \cite{jimbo1986}, $V^{\otimes n} \cong \bigoplus_j V_j \otimes W_j$, and $b \in H_n(q)$ acts on the multiplicity spaces $W_j$; write $\chi_j(b)$ for its character on $W_j$. The quantum trace of $b$ on the $V_j$-isotypic part is $[2j+1]_q\,\chi_j(b)$. The two-row Markov weight of the two-row shape $(a, b)$ is $[a-b+1]_q / [2]_q^{a+b}$ ([the two-row weights](#prop:wedderburn-bratteli-recursion)), and the shape $(a, b)$ is spin $j = (a-b)/2$, so the Jones–Markov trace is the normalised sum of these channel traces:
 
 $$
   [2]_q^{\,n}\,\mathrm{tr}_M(b) = \sum_j [2j+1]_q\,\chi_j(b) = \mathrm{tr}_{\mathrm{Ad}}(b) + \sum_{j \neq 1} [2j+1]_q\,\chi_j(b),
@@ -22,4 +22,4 @@ $$
   \mathrm{tr}_{\mathrm{Ad}}(b) = [3]_q\,\chi_1(b).
 $$
 
-So $\mathrm{tr}_{\mathrm{Ad}}$ is the spin-$1$ channel of $\mathrm{tr}_M$. It is linear on $H_n(q)$, and it is zero when $n$ is odd, because $V^{\otimes n}$ then has no spin-$1$ summand. In particular it vanishes on every three-strand element. At $n = 2$ the generator $\sigma$ acts by $q$ on the spin-$1$ channel and by $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)$ is the convention-D value of $\mathrm{tr}_M(\sigma)$.
+So $\mathrm{tr}_{\mathrm{Ad}}$ is the spin-$1$ channel of $\mathrm{tr}_M$. It is linear on $H_n(q)$, and it is zero when $n$ is odd, because $V^{\otimes n}$ then has no spin-$1$ summand. In particular it vanishes on every three-strand element. At $n = 2$ the generator $\sigma$ acts by $q$ on the spin-$1$ channel and by $-q^{-1}$ on the spin-$0$ channel, and $([3]_q\,q - q^{-1})/[2]_q^2 = q^3/(q^2+1)$ is the two-row Markov value of $\mathrm{tr}_M(\sigma)$.

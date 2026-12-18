@@ -6,7 +6,7 @@ export default remark({
     "Interpretation: $\\alpha_{EM}$ as $h^2$ over force-carrier categorical traces, and its role in the Hartree-energy conjecture",
   interprets: "prop:alpha-em-categorical-trace-ratio",
   uses: [
-    "conj:force-carrier-intertwining-correspondence",
+    "rem:force-carrier-channels-generic-q",
     "conj:e-hartree-categorical-derivation",
   ],
   tags: [

@@ -74,6 +74,10 @@ from pyhecke.lp_dual_solver import (  # noqa: E402
     gram_pseudo_inverse_solve,
     solve_frobenius_dual_lp,
 )
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 try:
     from qou_substrate.witness import WitnessBuilder  # noqa: E402
@@ -89,9 +93,7 @@ NF_NAMES = list(gram.NF_NAMES)
 CENSUS = {"2H": 1, "3H": 2, "3He": 2, "4He": None}
 
 # Light census + a heavy-A sample to exercise both the finite and overflow paths.
-SAMPLE = [(1, 0, "p"), (0, 1, "n"), (1, 1, "2H"), (1, 2, "3H"),
-          (2, 1, "3He"), (2, 2, "4He"), (3, 4, "7Li"), (6, 6, "12C"),
-          (8, 8, "16O"), (20, 20, "40Ca"), (26, 30, "56Fe")]
+SAMPLE = [(*_nuclide(_lab).zn, _lab) for _lab in ("p", "n", "2H", "3H", "3He", "4He", "7Li", "12C", "16O", "40Ca", "56Fe")]
 
 DUAL_TOL = 1e-9
 

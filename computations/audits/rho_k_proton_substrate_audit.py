@@ -9,7 +9,7 @@ PR #1272's γγ-pair-production-decomposition probe identified that
 the 2.89% VolDensity(𝓑₃) residual is NOT a simple h²-coefficient swap
 inside `linking_weight`. Tracing through the canonical 6-term
 mass-endomorphism formula
-([`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md))
+([`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md))
 shows the actual closure problem is the **categorical density ρ_K**
 of [`prop:atomic-mass-gb-nf`](../../folio/quantum-observable-universe/braids-and-knots/atomic-mass-gb-nf.md):
 
@@ -54,7 +54,7 @@ existing decomposition + the (empirical) value of ρ_K^𝔭. The
 substrate derivation of ρ_K's pair-gen component remains open.
 
 Ref: [`docs/audits/2026-05-25-non-abelian-stokes-reading-a-exploration.md`](../../docs/audits/2026-05-25-non-abelian-stokes-reading-a-exploration.md)
-Ref: [`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)
+Ref: [`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)
 Ref: [`prop:atomic-mass-gb-nf`](../../folio/quantum-observable-universe/braids-and-knots/atomic-mass-gb-nf.md)
 """
 from __future__ import annotations
@@ -125,7 +125,7 @@ def main():
     m_e_mp = mpf(M_E_MEV)
     m_p_codata = mpf(M_P_MEV_VALIDATION)
 
-    # ── ν_SDP for proton (per atom-knot-mass-derivation.md line 264) ──
+    # ── ν_SDP for proton (per atom-word-mass-derivation.md line 264) ──
     # The doc reports ν_SDP_D = 1, ν_SDP_T = 2, ν_SDP_³He = 2.  For the
     # proton itself (A=1) the structural prefactor rule gives ν_SDP = 1.
     nu_SDP_proton = 1
@@ -176,7 +176,7 @@ def main():
     print(f"    ρ_K via simple form     = {mp.nstr(rho_K_via_trM, 8)}")
     print(f"    ρ_K via linking_weight  = {mp.nstr(rho_K_via_linking, 8)}")
     print(f"    Δ (route agreement)     = {mp.nstr(delta_rho_routes, 6)}")
-    print(f"    Doc-quoted ρ_K^𝔭        ≈ 1723.6  (atom-knot-mass-derivation.md line 7)")
+    print(f"    Doc-quoted ρ_K^𝔭        ≈ 1723.6  (atom-word-mass-derivation.md line 7)")
     print()
 
     # ── Verify the two routes agree (they MUST by algebra) ────────
@@ -218,7 +218,7 @@ def main():
         "rho_K_via_simple_form": mp.nstr(rho_K_via_trM, 20),
         "rho_K_via_linking_weight": mp.nstr(rho_K_via_linking, 20),
         "delta_rho_routes": mp.nstr(delta_rho_routes, 20),
-        "rho_K_doc_quoted": "1723.6 (atom-knot-mass-derivation.md line 7)",
+        "rho_K_doc_quoted": "1723.6 (atom-word-mass-derivation.md line 7)",
         "linking_weight_target": mp.nstr(linking_weight_target, 20),
         "vol_b3_over_hbar_q_sq": mp.nstr(geom_leading, 20),
     })
@@ -262,7 +262,7 @@ def main():
         tolerance=10.0,  # ~0.6% absolute tolerance
         source=(
             "Empirical ρ_K^𝔭 computed in this audit should match the "
-            "value 1723.6 quoted in atom-knot-mass-derivation.md line 7."
+            "value 1723.6 quoted in atom-word-mass-derivation.md line 7."
         ),
     )
 

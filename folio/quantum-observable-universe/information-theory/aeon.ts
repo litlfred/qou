@@ -9,7 +9,7 @@ export default definition({
     "light-cone", "cyclic-cosmology",
   ],
   lean: { ref: "qou:QOU.Aeon",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
     "def:observable-subcategory",
