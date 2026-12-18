@@ -413,4 +413,191 @@ theorem InG_sig {g : ℕ} {y : V R m ⊗[R] V R m} (hy : InG m g y) : InG m (2 *
 
 end Sigma
 
+/-! ### The strings `Δ(F)^i w_j` -/
+
+section Strings
+
+variable {q qi : R} (hqi : q * qi = 1) (hu : IsUnit (q - qi)) (m : ℕ)
+  (hint : ∀ k, 1 ≤ k → k ≤ 2 * m → IsUnit (qintOf q qi k))
+
+/-- The string vector `Δ(F)^i w_j`. -/
+noncomputable def str (q qi : R) (m j i : ℕ) : V R m ⊗[R] V R m := (dF q qi m ^ i) (hwV q qi m j)
+
+theorem InG_str (j i : ℕ) : InG m (j + i) (str q qi m j i) :=
+  InG_dF_pow q qi m i ⟨_, rfl⟩
+
+theorem InG_neg {g : ℕ} {y : V R m ⊗[R] V R m} (hy : InG m g y) : InG m g (-y) := by
+  rw [← neg_one_smul R y]; exact InG_smul m _ hy
+
+theorem str_zero (j : ℕ) : str q qi m j 0 = hwV q qi m j := rfl
+
+theorem dF_str (j i : ℕ) : dF q qi m (str q qi m j i) = str q qi m j (i + 1) := by
+  rw [str, str, pow_succ', Module.End.mul_apply]
+
+include hqi hu in
+/-- `Δ(E)` lowers the string: `Δ(E) Δ(F)^{n+1} w_j = [n+1][N_j − n] Δ(F)^n w_j`. -/
+theorem dE_str (j n : ℕ) (hj : j ≤ m) (hn : n ≤ 2 * (m - j)) :
+    dE q qi m (str q qi m j (n + 1))
+      = (qintOf q qi (n + 1) * qintOf q qi (2 * (m - j) - n)) • str q qi m j n :=
+  dE_dF_pow_hwV hqi hu m j n hj hn
+
+include hint in
+theorem hint_m :
+    ∀ k, 1 ≤ k → k ≤ m → IsUnit (qintOf q qi k) := fun k h1 h2 => hint k h1 (by omega)
+
+include hqi hu hint in
+/-- **The string ends**: `Δ(F)^{N_j + 1} w_j = 0`. -/
+theorem str_top (j : ℕ) (hj : j ≤ m) : dF q qi m (str q qi m j (2 * (m - j))) = 0 := by
+  rw [dF_str]
+  obtain ⟨c, hc⟩ := InG_str (q := q) (qi := qi) m j (2 * (m - j) + 1)
+  have hE := dE_str hqi hu m j (2 * (m - j)) hj le_rfl
+  rw [Nat.sub_self, qintOf_zero, mul_zero, zero_smul, hc] at hE
+  rw [hc]
+  exact hw_zero_above q qi m hqi (hint_m m hint) c _ (by omega) hE
+
+include hqi hu in
+/-- `Δ(E)^k` on the string. -/
+theorem dE_pow_str (j : ℕ) (hj : j ≤ m) (n : ℕ) (hn : n ≤ 2 * (m - j)) :
+    ∀ k ≤ n, (dE q qi m ^ k) (str q qi m j n)
+      = (∏ t ∈ Finset.range k, (qintOf q qi (n - t) * qintOf q qi (2 * (m - j) - (n - t - 1))))
+          • str q qi m j (n - k) := by
+  intro k
+  induction k with
+  | zero => intro _; simp
+  | succ k ih =>
+    intro hk
+    rw [pow_succ', Module.End.mul_apply, ih (by omega), LinearMap.map_smul,
+      show n - k = (n - k - 1) + 1 by omega, dE_str hqi hu m j _ hj (by omega), smul_smul,
+      Finset.prod_range_succ, show n - k - 1 + 1 = n - k by omega,
+      show n - (k + 1) = n - k - 1 by omega]
+
+include hqi hu hint in
+theorem isUnit_strProd (j : ℕ) (hj : j ≤ m) :
+    IsUnit (∏ t ∈ Finset.range (2 * (m - j)),
+      (qintOf q qi (2 * (m - j) - t) * qintOf q qi (2 * (m - j) - (2 * (m - j) - t - 1)))) :=
+  IsUnit.prod_iff.mpr fun t ht => by
+    have := Finset.mem_range.mp ht
+    exact (hint _ (by omega) (by omega)).mul (hint _ (by omega) (by omega))
+
+include hint in
+theorem hint_hw2 (j : ℕ) (hj : j ≤ m) : ∀ p < j, IsUnit (qintOf q qi (m - p)) :=
+  fun p hp => hint _ (by omega) (by omega)
+
+theorem crd_hwV_zero (j : ℕ) (hj : j ≤ m) : crd m (hwV q qi m j) 0 j = hwB q qi m j 0 := by
+  rw [hwV, crd_gv m _ j hj, if_pos (by omega)]
+
+include hqi hu hint in
+/-- **The lowest vector**: `σ w_j = λ Δ(F)^{N_j} w_j` for some scalar `λ`. -/
+theorem sig_hwV (j : ℕ) (hj : j ≤ m) :
+    ∃ l : R, sig m (hwV q qi m j) = l • str q qi m j (2 * (m - j)) := by
+  set N := 2 * (m - j)
+  set u := str q qi m j N
+  have hb0 := isUnit_hwB_zero q qi m j (hint_hw2 m hint j hj)
+  have hσu : InG m j (sig m u) := InG_of_eq m (by omega) (InG_sig m (InG_str m j N))
+  obtain ⟨c, hc⟩ := hσu
+  have hdE : dE q qi m (gv m c j) = 0 := by
+    rw [← hc, ← sig_dF, str_top hqi hu m hint j hj, LinearMap.map_zero]
+  have hU := hw_unique q qi m hqi j hj (hint_hw2 m hint j hj) c hdE
+  rw [← hc] at hU
+  -- `b_0 u = c_0 σ w`
+  have hU' : hwB q qi m j 0 • u = c 0 • sig m (hwV q qi m j) := by
+    have := congrArg (sig m) hU
+    rwa [LinearMap.map_smul, LinearMap.map_smul, sig_sig] at this
+  -- apply `Δ(E)^N` and read the `(0, j)` coefficient
+  have hEN := dE_pow_str hqi hu m j hj N le_rfl N le_rfl
+  rw [Nat.sub_self, str_zero] at hEN
+  have h2 := congrArg (fun y => crd m ((dE q qi m ^ N) y) 0 j) hU'
+  simp only [LinearMap.map_smul, crd_smul] at h2
+  rw [hEN, crd_smul, crd_hwV_zero m j hj] at h2
+  have hc0 : IsUnit (c 0) := by
+    refine isUnit_of_mul_isUnit_left (y := crd m ((dE q qi m ^ N) (sig m (hwV q qi m j))) 0 j) ?_
+    rw [← h2]
+    exact hb0.mul ((isUnit_strProd hqi hu m hint j hj).mul hb0)
+  refine ⟨Ring.inverse (c 0) * hwB q qi m j 0, ?_⟩
+  rw [mul_smul, hU', smul_smul, Ring.inverse_mul_cancel _ hc0, one_smul]
+
+include hqi hu hint in
+/-- **`σ` reverses each string**: `σ Δ(F)^i w_j = μ Δ(F)^{N_j − i} w_j`. -/
+theorem sig_str (j i : ℕ) (hj : j ≤ m) (hi : i ≤ 2 * (m - j)) :
+    ∃ μ : R, sig m (str q qi m j i) = μ • str q qi m j (2 * (m - j) - i) := by
+  obtain ⟨l, hl⟩ := sig_hwV hqi hu m hint j hj
+  rw [str, sig_dF_pow, hl, LinearMap.map_smul, dE_pow_str hqi hu m j hj _ le_rfl i hi, smul_smul]
+  exact ⟨_, rfl⟩
+
+end Strings
+
+/-! ### The strings span every grade -/
+
+section Span
+
+variable {q qi : R} (hqi : q * qi = 1) (hu : IsUnit (q - qi)) (m : ℕ)
+  (hint : ∀ k, 1 ≤ k → k ≤ 2 * m → IsUnit (qintOf q qi k))
+
+include hqi hu hint
+
+/-- **Grades `g ≤ m`** are spanned by `Δ(F)^{g−j} w_j`, `j ≤ g`. -/
+theorem span_low : ∀ g, g ≤ m → ∀ y : V R m ⊗[R] V R m, InG m g y →
+    ∃ a : ℕ → R, y = ∑ j ∈ Finset.range (g + 1), a j • str q qi m j (g - j) := by
+  intro g
+  induction g with
+  | zero =>
+    intro _ y hy
+    obtain ⟨c, rfl⟩ := hy
+    refine ⟨c, ?_⟩
+    simp [gv, str, hwV, hwB]
+  | succ g ih =>
+    intro hg y hy
+    have hE : InG m g (dE q qi m y) := InG_of_eq m (by omega) (InG_dE q qi m hy)
+    obtain ⟨a, ha⟩ := ih (by omega) _ hE
+    set α : ℕ → R := fun j => qintOf q qi (g - j + 1) * qintOf q qi (2 * (m - j) - (g - j))
+    have hα : ∀ j ∈ Finset.range (g + 1), IsUnit (α j) := fun j hj => by
+      have := Finset.mem_range.mp hj
+      exact (hint _ (by omega) (by omega)).mul (hint _ (by omega) (by omega))
+    set y2 := ∑ j ∈ Finset.range (g + 1), (Ring.inverse (α j) * a j) • str q qi m j (g + 1 - j)
+    have hy2 : dE q qi m y2 = dE q qi m y := by
+      rw [ha, map_sum]
+      refine Finset.sum_congr rfl fun j hj => ?_
+      have hj' := Finset.mem_range.mp hj
+      rw [LinearMap.map_smul, show g + 1 - j = (g - j) + 1 by omega,
+        dE_str hqi hu m j (g - j) (by omega) (by omega), smul_smul,
+        mul_assoc, mul_comm (a j), ← mul_assoc, Ring.inverse_mul_cancel _ (hα j hj), one_mul]
+    have hz : InG m (g + 1) (y - y2) := by
+      rw [sub_eq_add_neg]
+      refine InG_add m hy (InG_neg m (InG_sum m _ _ fun j hj => InG_smul m _ ?_))
+      exact InG_of_eq m (by have := Finset.mem_range.mp hj; omega) (InG_str m j (g + 1 - j))
+    obtain ⟨c, hc⟩ := hz
+    have hd : dE q qi m (gv m c (g + 1)) = 0 := by rw [← hc, LinearMap.map_sub, hy2, sub_self]
+    have hU := hw_unique q qi m hqi (g + 1) hg (hint_hw2 m hint _ hg) c hd
+    have hb0 := isUnit_hwB_zero q qi m (g + 1) (hint_hw2 m hint _ hg)
+    have hz' : y - y2 = (Ring.inverse (hwB q qi m (g + 1) 0) * c 0) • str q qi m (g + 1) 0 := by
+      rw [hc, mul_smul, str_zero, ← hU, smul_smul, Ring.inverse_mul_cancel _ hb0, one_smul]
+    refine ⟨fun j => if j = g + 1 then Ring.inverse (hwB q qi m (g + 1) 0) * c 0
+      else Ring.inverse (α j) * a j, ?_⟩
+    rw [Finset.sum_range_succ]
+    beta_reduce
+    rw [if_pos rfl, Nat.sub_self, ← hz']
+    have e : ∑ x ∈ Finset.range (g + 1), (if x = g + 1 then Ring.inverse (hwB q qi m (g + 1) 0) * c 0
+        else Ring.inverse (α x) * a x) • str q qi m x (g + 1 - x) = y2 :=
+      Finset.sum_congr rfl fun j hj => by rw [if_neg (by have := Finset.mem_range.mp hj; omega)]
+    rw [e, add_sub_cancel]
+
+/-- **Grades `m ≤ g ≤ 2m`** are spanned by `Δ(F)^{g−j} w_j`, `j ≤ 2m − g`, through `σ`. -/
+theorem span_high (g : ℕ) (hg : m ≤ g) (hg2 : g ≤ 2 * m) (y : V R m ⊗[R] V R m) (hy : InG m g y) :
+    ∃ a : ℕ → R, y = ∑ j ∈ Finset.range (2 * m - g + 1), a j • str q qi m j (g - j) := by
+  obtain ⟨a, ha⟩ := span_low hqi hu m hint (2 * m - g) (by omega) _ (InG_sig m hy)
+  have hμ : ∀ j, ∃ μ : R, j ≤ 2 * m - g →
+      sig m (str q qi m j (2 * m - g - j)) = μ • str q qi m j (g - j) := by
+    intro j
+    by_cases hj : j ≤ 2 * m - g
+    · obtain ⟨μ, hμ⟩ := sig_str hqi hu m hint j (2 * m - g - j) (by omega) (by omega)
+      exact ⟨μ, fun _ => by rw [hμ, show 2 * (m - j) - (2 * m - g - j) = g - j by omega]⟩
+    · exact ⟨0, fun h => absurd h hj⟩
+  choose μ hμ using hμ
+  refine ⟨fun j => a j * μ j, ?_⟩
+  rw [← sig_sig m y, ha, map_sum]
+  refine Finset.sum_congr rfl fun j hj => ?_
+  rw [LinearMap.map_smul, hμ j (by have := Finset.mem_range.mp hj; omega), smul_smul]
+
+end Span
+
 end QOU.Mass.QuantumSl2.Alg
