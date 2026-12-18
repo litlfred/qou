@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T16:10:31.730Z",
+  "generated": "2026-12-18T16:20:02.218Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -4186,6 +4186,15 @@
       "block": "def:quantum-universe",
       "kind": "definition",
       "lean": "qou:QOU.QuantumUniverse"
+    },
+    {
+      "slug": "quantum-universe-model",
+      "chapter": "quantum-universes",
+      "chapterTitle": "Quantum Universes",
+      "section": "The Quantum Universe",
+      "block": "def:quantum-universe-model",
+      "kind": "definition",
+      "lean": "qou:QOU.Core.FunctorialModels.QUModel"
     },
     {
       "slug": "quantum-volume",
