@@ -1,5 +1,6 @@
 import Mathlib.Tactic
 import QOU.BraidsAndKnots.FibreRankGrowth
+import Mathlib.Data.Matrix.Basis
 
 /-!
 # Colour rank three from the colour vacuum ring
@@ -521,6 +522,81 @@ theorem epsq_threeRegular (q qi : R) (hq : q * qi = 1) (L₀ L₁ : Matrix (Fin 
   · intro a b; fin_cases a <;> fin_cases b <;> simp <;> grind
 
 end QEpsilon
+
+/-! ### Non-self-duality for the symmetry of the colour form at `q = 1`
+
+Bichon–Dubois-Violette (`bichon-dubois-violette2013`, Theorem 5 and §7.1): the
+universal Hopf algebra `H(ε)` preserving the volume form `ε` on `R³` has the
+coordinate ring of `SL₃` as a quotient. A bilinear form `V ⊗ V → R` colinear
+for `H(ε)` is therefore `SL₃`-invariant, in particular invariant under the
+elementary transvections `1 + E_{ij}`. Over every commutative ring such a form
+on `R³` is zero, while on `R²` the symplectic form survives. So at rank three
+the fundamental comodule of the colour form's symmetry is not self-dual; at
+rank two it is. This is the classical shadow of clause 3; its transfer to
+`Hom(𝟙, W ⊗ W)` in the category is not proved here. -/
+
+section NonSelfDual
+
+variable {R : Type*} [CommRing R] {n : ℕ}
+
+/-- Invariance of a bilinear form `B` under the transvection `x_i ↦ x_i + x_j`
+(`g = 1 + E_{ij}`): the entries of `gᵀ B g − B` are
+`[a = j] B i b + [b = j] B a i + [a = j][b = j] B i i`, and all vanish. -/
+def TransvectionInvariant (B : Fin n → Fin n → R) : Prop :=
+  ∀ i j, i ≠ j → ∀ a b, (if a = j then B i b else 0) + (if b = j then B a i else 0) +
+    (if a = j ∧ b = j then B i i else 0) = 0
+
+/-- **No invariant pairing at rank `n ≥ 3`**, over any commutative ring. -/
+theorem transvectionInvariant_eq_zero (hn : 3 ≤ n) (B : Fin n → Fin n → R)
+    (h : TransvectionInvariant B) : B = 0 := by
+  funext i b
+  obtain ⟨j, hji, hjb⟩ : ∃ j : Fin n, j ≠ i ∧ j ≠ b := by
+    by_contra hne
+    push_neg at hne
+    have hsub : (Finset.univ : Finset (Fin n)) ⊆ {i, b} := by
+      intro j _
+      by_cases hj : j = i
+      · simp [hj]
+      · simp [hne j hj]
+    have := Finset.card_le_card hsub
+    simp at this
+    have := Finset.card_le_two (a := i) (b := b)
+    omega
+  have := h i j (Ne.symm hji) j b
+  simp [Ne.symm hjb] at this
+  simpa using this
+
+/-- The defining entries are those of `gᵀ B g − B` for `g = 1 + E_{ij}`. -/
+theorem transvection_entry (B : Matrix (Fin n) (Fin n) R) (i j a b : Fin n) :
+    ((Matrix.transpose (1 + Matrix.single i j (1 : R)) * B * (1 + Matrix.single i j 1) :
+      Matrix (Fin n) (Fin n) R) a b) - B a b =
+    (if a = j then B i b else 0) + (if b = j then B a i else 0) +
+      (if a = j ∧ b = j then B i i else 0) := by
+  simp [Matrix.transpose_add, Matrix.mul_apply, Matrix.single, Matrix.one_apply, ite_and,
+    add_mul, mul_add, Finset.sum_add_distrib, ite_mul, mul_ite, Finset.sum_ite_eq,
+    Finset.sum_ite_eq']
+  simp only [@eq_comm _ a j, @eq_comm _ b j]
+  split_ifs <;> ring
+
+/-- **Matrix form:** a bilinear form on `R^n`, `n ≥ 3`, invariant under every
+elementary transvection `gᵀ B g = B` is zero. -/
+theorem matrix_transvection_invariant_eq_zero (hn : 3 ≤ n) (B : Matrix (Fin n) (Fin n) R)
+    (h : ∀ i j, i ≠ j →
+      Matrix.transpose (1 + Matrix.single i j (1 : R)) * B * (1 + Matrix.single i j 1) = B) : B = 0 := by
+  have := transvectionInvariant_eq_zero hn (fun a b => B a b) (by
+    intro i j hij a b
+    rw [← transvection_entry B i j a b, h i j hij, sub_self])
+  funext a b
+  exact congrFun (congrFun this a) b
+
+/-- **At rank two the symplectic pairing is invariant**, so the rank-two
+fundamental is self-dual. -/
+theorem symplectic_transvectionInvariant :
+    TransvectionInvariant (n := 2) (fun a b : Fin 2 => (!![0, 1; -1, 0] : Matrix (Fin 2) (Fin 2) R) a b) := by
+  intro i j hij a b
+  fin_cases i <;> fin_cases j <;> simp at hij <;> fin_cases a <;> fin_cases b <;> simp
+
+end NonSelfDual
 
 /-! ### Non-vacuity: the recurrence exists at every `n` -/
 
