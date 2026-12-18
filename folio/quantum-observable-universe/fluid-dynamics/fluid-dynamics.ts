@@ -49,7 +49,6 @@ export default chapter({
         "three-strand-port-cap",
         "star-homogenized-one-cell-kinetic-binding",
         "one-cell-edge-share-rule",
-        "equatorial-polar-kinetic-and-simplicial-hodge-benchmark",
         "half-twist-dihedral-framing-and-pion-sphere-ladder",
         "pauli-ladder-fermi-spacing",
         "half-twist-dihedral-framing-and-pion-sphere-ladder-proof",
@@ -57,7 +56,6 @@ export default chapter({
         "decay-energy-scale",
         "t1-interface-pairing",
         "tfcg-half-twist-k2-pion-sphere-unification",
-        "half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark",
       ],
     }),
 

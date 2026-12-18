@@ -2,7 +2,7 @@ This remark relates the identity of [Aether-pure derivation of the $u$--$d$ flav
 
 *Step 1 (Pair-Skein difference, exact).*
 
-Apply [Pair Skein mass and crossing-by-crossing recursion](pair-skein-mass-formula.md) to the :refterm[Borromean baryon]{#borromean-baryon} braids of the :refterm[proton]{#categorical-proton} ($\mathfrak{u}\mathfrak{u}\mathfrak{d}$) and :refterm[neutron]{#categorical-neutron} ($\mathfrak{u}\mathfrak{d}\mathfrak{d}$). This gives the exact relation:
+Apply [Pair Skein mass and crossing-by-crossing recursion](../mass-theory/pair-skein-mass-formula.md) to the :refterm[Borromean baryon]{#borromean-baryon} braids of the :refterm[proton]{#categorical-proton} ($\mathfrak{u}\mathfrak{u}\mathfrak{d}$) and :refterm[neutron]{#categorical-neutron} ($\mathfrak{u}\mathfrak{d}\mathfrak{d}$). This gives the exact relation:
 
 $$
   m_n - m_p

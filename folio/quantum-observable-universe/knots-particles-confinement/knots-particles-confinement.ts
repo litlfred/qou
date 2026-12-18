@@ -255,7 +255,6 @@ export default chapter({
         "ew-slot-far-commutation-obstruction-proof",
         "ew-slot-far-commutation-obstruction-constraints",
         "electroweak-higgs-torus-link-triplet-table1-data",
-        "electroweak-higgs-torus-link-triplet-table2-data",
         "electroweak-higgs-torus-link-triplet-table3-data",
         "higgs-vacuum-residual-idempotent",
         "higgs-singlet-adjoint-channels",

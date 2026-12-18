@@ -580,5 +580,149 @@ export default chapter({
         "outro-observations",
       ],
     }),
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the quantum-networks-and-entanglement chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Quantum Networks and Entanglement",
+      label: "sec:comparisons-quantum-networks-and-entanglement",
+      blocks: [
+        "tetrahedral-electrical-stokes-binding-benchmark",
+        "tetrahedron-loop-routing-numerical-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the mass-endomorphism chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: The Mass Endomorphism",
+      label: "sec:comparisons-mass-endomorphism",
+      blocks: [
+        "recomputed-low-isotope-mass-table-table2-data",
+        "recomputed-low-isotope-mass-table-table1-data",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the knots-particles-confinement chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Knots, Particles, and Confinement",
+      label: "sec:comparisons-knots-particles-confinement",
+      blocks: [
+        "electroweak-higgs-torus-link-triplet-table2-data",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the eightfold-way chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: The Eightfold Way and Flavor Structure",
+      label: "sec:comparisons-eightfold-way",
+      blocks: [
+        "strange-fusion-pair-selection-and-dashen-shift-comparison",
+        "kuperberg-a2-spider-coend-and-qcd-scale-bridge-comparison",
+        "nonet-annular-singlet-and-borromean-discharge-comparison",
+        "cottingham-charge-sq-and-jucys-murphy-hyperfine-comparison",
+        "cottingham-inelastic-breit-darwin-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the mass-theory chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Mass Analysis",
+      label: "sec:comparisons-mass-theory",
+      blocks: [
+        "proton-muon-stokes-ahat-and-factor-two-comparison",
+        "flavor-split-substrate-codata-comparison",
+        "q-beta-categorical-precision-ladder-table2-data",
+        "derived-mass-formula-light-isotopes-comparison",
+        "derived-mass-formula-light-isotopes-table1-data",
+        "sigma-shell-from-beta-chain-derivation-table-data",
+        "meson-kaon-pion-hecke-seifert-comparison-exponent",
+        "muon-n5-connector-and-frechet-comparison",
+        "type-b-muon-equipartition-discharge-comparison",
+        "atomic-q-reeb-mirror-comparison",
+        "binding-error-amplification-comparison",
+        "flavor-split-substrate-comparison",
+        "unified-iterative-correction-comparison",
+        "unified-iterative-correction-table-data",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the nuclear-interactions chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Nuclear Interactions and Binding",
+      label: "sec:comparisons-nuclear-interactions",
+      blocks: [
+        "q-beta-cos-resummation-comparison",
+        "q-beta-cos-resummation-table-data",
+        "kashiwara-crystal-a3-d3-and-watson-fcc-coulomb-benchmark",
+        "jucys-murphy-four-row-wigner-cusp-benchmark",
+        "otsuka-monopole-tensor-iron-peak-comparison",
+        "electroweak-unitarity-triangle-comparison",
+        "fujita-miyazawa-3n-bbn-qvalues-comparison",
+        "few-body-tensor-hall-post-comparison",
+        "framing-spin-orbit-shell-and-yukawa-mirror-coulomb-comparison",
+        "yukawa-resolvent-formfactor-a3-coulomb-shape-comparison",
+        "nilsson-deformed-shell-and-oddodd-pairing-comparison",
+        "qbeta-counit-descending-comparison",
+        "neutron-proton-cottingham-kms-comparison",
+        "borromean-diquark-quadrupole-split-comparison",
+        "fcc-gamow-teller-halflife-benchmarks",
+        "type-b-higgs-pole-split-comparison",
+        "composite-beta-shape-and-benchmark-upgrade-comparison",
+        "inner-gamma-w-radiative-box-beta-shift-comparison",
+        "cabibbo-flavor-breaking-and-exchange-moment-comparison",
+        "triton-axial-mec-and-zerofit-h2o-lvap-comparison",
+        "cottingham-np-split-comparison",
+        "lipkin-nogami-shared-core-qbeta-qalpha-comparison",
+        "seniority-alpha-preformation-and-qalpha-split-benchmark",
+        "radial-star-self-consistent-qalpha-and-prolate-wkb-benchmark",
+        "alpha-cluster-dumbbell-and-halo-geometry-comparison",
+        "simplicial-jm4-topological-regime-splice-comparison",
+        "droplet-isobaric-and-davies-nix-slope-comparison",
+        "unified-2548-nuclide-topological-atlas-weld-comparison",
+        "level-3a-two-row-isobaric-parabola-benchmark",
+        "fcc-simplicial-dihedral-closure-and-geometric-ratios-comparison",
+        "shared-cluster-octupole-alpha-and-spin-projected-beta-comparison",
+        "unified-bstarstar-comparison",
+        "isobaric-perturbation-wigner-and-atomic-rearrangement-comparison",
+        "color-tube-extensive-channel-and-spectral-pair-weight-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the molecular-construction chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Molecular Construction from Nucleon Braids",
+      label: "sec:comparisons-molecular-construction",
+      blocks: [
+        "kutzelnigg-hybridization-and-zero-fit-lvap-comparison",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the organic-chemistry chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Organic Chemistry from Hopf Chains",
+      label: "sec:comparisons-organic-chemistry",
+      blocks: [
+        "chain-ring-comparison-interpretation",
+        "chain-ring-comparison-table1-data",
+        "chain-ring-comparison-table2-data",
+      ],
+    }),
+
+    // Owner ruling 2026-12-18: comparisons with experiment live in Vol III.
+    // Moved from the fluid-dynamics chapter; each cites the block it tests.
+    section({
+      title: "Comparisons: Fluid Dynamics of the Brane",
+      label: "sec:comparisons-fluid-dynamics",
+      blocks: [
+        "equatorial-polar-kinetic-and-simplicial-hodge-benchmark",
+        "half-twist-dihedral-framing-and-pion-sphere-ladder-benchmark",
+      ],
+    }),
   ],
 });
