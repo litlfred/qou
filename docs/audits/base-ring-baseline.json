@@ -945,9 +945,6 @@
   "HeckeTemperleyLieb/ExplicitCentralIdempotentHecke.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/FullRank.lean": {
-   "field-class": 8
-  },
   "HeckeTemperleyLieb/FullRankFromWedderburn.lean": {
    "field-class": 4
   },
@@ -1121,9 +1118,6 @@
   },
   "HeckeTemperleyLieb/HookContentMarkovParam.lean": {
    "field-tactic": 7
-  },
-  "HeckeTemperleyLieb/InstanceH2.lean": {
-   "field-class": 1
   },
   "HeckeTemperleyLieb/InstanceOnH3A.lean": {
    "field-class": 1
@@ -1327,10 +1321,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/QPlancherel.lean": {
-   "field-class": 7
-  },
-  "HeckeTemperleyLieb/QPlancherelSubNormalization.lean": {
-   "field-tactic": 5
+   "field-class": 3
   },
   "HeckeTemperleyLieb/QSchurWeyl.lean": {
    "field-class": 2
@@ -1498,8 +1489,7 @@
    "field-class": 3
   },
   "HeckeTemperleyLieb/TypeA.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/WedderburnSn.lean": {
    "field-class": 4
