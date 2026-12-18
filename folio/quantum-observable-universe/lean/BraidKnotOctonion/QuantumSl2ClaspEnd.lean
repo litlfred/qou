@@ -289,7 +289,43 @@ theorem gradeP_of_ent {f : Module.End R (V R m ⊗[R] V R m)}
 
 end GradeP
 
-/-! ### The clasp -/
+/-! ### Operators commuting with `Δ(E)` and `Δ(F)` -/
+
+section Eig
+
+variable (q qi : R) (m : ℕ)
+
+/-- The scalar of a grade-preserving operator `Y` on `w_j`, read at `v_0 ⊗ v_j`. -/
+noncomputable def hwEig (Y : Module.End R (V R m ⊗[R] V R m)) (j : ℕ) : R :=
+  Ring.inverse (hwB q qi m j 0) * crd m (Y (hwV q qi m j)) 0 j
+
+variable {q qi m}
+
+/-- **A grade-preserving operator commuting with `Δ(E)` scales each highest-weight vector.** -/
+theorem hwV_eig (hqi : q * qi = 1) {Y : Module.End R (V R m ⊗[R] V R m)} (hY : GradeP m Y)
+    (hE : Y * dE q qi m = dE q qi m * Y) (j : ℕ) (hj : j ≤ m)
+    (hint : ∀ p < j, IsUnit (qintOf q qi (m - p))) :
+    Y (hwV q qi m j) = hwEig q qi m Y j • hwV q qi m j := by
+  obtain ⟨c, hc⟩ := hY.map m (⟨_, rfl⟩ : InG m j (hwV q qi m j))
+  have hd : dE q qi m (gv m c j) = 0 := by
+    rw [← hc, ← Module.End.mul_apply, ← hE, Module.End.mul_apply, dE_hwV _ _ m hqi j hj,
+      LinearMap.map_zero]
+  have hU := hw_unique _ _ m hqi j hj hint c hd
+  have hb0 := isUnit_hwB_zero _ _ m j hint
+  have hc0 : c 0 = crd m (Y (hwV q qi m j)) 0 j := by
+    rw [hc, crd_gv m c j hj, if_pos (by omega)]
+  rw [hwEig, ← hc0, hc, mul_smul, ← hU, smul_smul, Ring.inverse_mul_cancel _ hb0, one_smul]
+
+/-- ... and then the whole string `Δ(F)^i w_j`. -/
+theorem str_eig (hqi : q * qi = 1) {Y : Module.End R (V R m ⊗[R] V R m)} (hY : GradeP m Y)
+    (hE : Y * dE q qi m = dE q qi m * Y) (hF : Y * dF q qi m = dF q qi m * Y) (j i : ℕ)
+    (hj : j ≤ m) (hint : ∀ p < j, IsUnit (qintOf q qi (m - p))) :
+    Y (str q qi m j i) = hwEig q qi m Y j • str q qi m j i :=
+  str_eig_of_comm _ _ m _ hF (hwEig q qi m Y) j i (hwV_eig hqi hY hE j hj hint)
+
+end Eig
+
+/-! ### The clasp and the mirror clasp -/
 
 section Clasp
 
@@ -300,18 +336,36 @@ local notation "Ř" => rCheck s si hsi m
 /-- **The clasp** `X = rot(Ř²) = (cap ⊗ 1 ⊗ 1)(1 ⊗ Ř² ⊗ 1)(1 ⊗ 1 ⊗ cup)`. -/
 noncomputable def claspX : Module.End R (V R m ⊗[R] V R m) := rotL hsi m (Ř * Ř)
 
+/-- **The mirror clasp** `X̄ = rot(Ř⁻²)`. -/
+noncomputable def claspXbar : Module.End R (V R m ⊗[R] V R m) :=
+  rotL hsi m (Ring.inverse Ř * Ring.inverse Ř)
+
 theorem gradeP_rCheck : GradeP m Ř := fun p r => InG_rCheck hsi m (InG_tmul m p r)
 
-theorem gradeP_claspX : GradeP m (claspX hsi m) := by
+theorem gradeP_rotL {Z : Module.End R (V R m ⊗[R] V R m)} (hZ : GradeP m Z) :
+    GradeP m (rotL hsi m Z) := by
   refine gradeP_of_ent m fun y x h => ?_
-  rw [claspX, ent_rotL, ((gradeP_rCheck hsi m).mul m (gradeP_rCheck hsi m)).ent_eq_zero m,
-    mul_zero]
+  rw [ent_rotL, hZ.ent_eq_zero m, mul_zero]
   simp only [Fin.val_rev]
   have := y.1.isLt; have := y.2.isLt; have := x.1.isLt; have := x.2.isLt
   omega
 
+theorem gradeP_claspX : GradeP m (claspX hsi m) :=
+  gradeP_rotL hsi m ((gradeP_rCheck hsi m).mul m (gradeP_rCheck hsi m))
+
 variable (hu : IsUnit (s ^ 2 - si ^ 2)) (hfact : IsUnit (qfactOf (s ^ 2) (si ^ 2) (2 * m)))
 include hu hfact
+
+theorem gradeP_rCheckInv : GradeP m (Ring.inverse Ř) := by
+  rw [← rotL_rCheck_eq_inv hsi m hu hfact]
+  exact gradeP_rotL hsi m (gradeP_rCheck hsi m)
+
+theorem gradeP_claspXbar : GradeP m (claspXbar hsi m) :=
+  gradeP_rotL hsi m ((gradeP_rCheckInv hsi m hu hfact).mul m (gradeP_rCheckInv hsi m hu hfact))
+
+theorem rCheckInv_homE : EK.Hom (ekVV s si m) (ekVV s si m) (Ring.inverse Ř) := by
+  rw [← rotL_rCheck_eq_inv hsi m hu hfact]
+  exact rotL_homE hsi m (hm_of_hfact m hu hfact) (rCheck_homE hsi m hu (hint_of_hfact m hu hfact))
 
 theorem claspX_dE : claspX hsi m * dE (s ^ 2) (si ^ 2) m = dE (s ^ 2) (si ^ 2) m * claspX hsi m := by
   have hR := rCheck_homE hsi m hu (hint_of_hfact m hu hfact)
@@ -325,30 +379,40 @@ theorem claspX_dF : claspX hsi m * dF (s ^ 2) (si ^ 2) m = dF (s ^ 2) (si ^ 2) m
   rw [fkVV_F] at h
   exact h
 
+theorem claspXbar_dE :
+    claspXbar hsi m * dE (s ^ 2) (si ^ 2) m = dE (s ^ 2) (si ^ 2) m * claspXbar hsi m := by
+  have hR := rCheckInv_homE hsi m hu hfact
+  have h := (rotL_homE hsi m (hm_of_hfact m hu hfact) (hR.comp hR)).1
+  rw [ekVV_E] at h
+  exact h
+
+theorem claspXbar_dF :
+    claspXbar hsi m * dF (s ^ 2) (si ^ 2) m = dF (s ^ 2) (si ^ 2) m * claspXbar hsi m := by
+  have hR := (isUnit_twist_hom hsi m hu hfact).2
+  have h := (rotL_hom hsi m (hm_of_hfact m hu hfact) (hR.comp hR)).1
+  rw [fkVV_F] at h
+  exact h
+
 /-- The clasp scalar on `w_j`, read at `v_0 ⊗ v_j`. -/
-noncomputable def claspEig (j : ℕ) : R :=
-  Ring.inverse (hwB (s ^ 2) (si ^ 2) m j 0) * crd m (claspX hsi m (hwV (s ^ 2) (si ^ 2) m j)) 0 j
+noncomputable abbrev claspEig (j : ℕ) : R := hwEig (s ^ 2) (si ^ 2) m (claspX hsi m) j
 
-/-- **The clasp scales the highest-weight vector**: `X w_j = ζ_j w_j`. -/
-theorem claspX_hwV (j : ℕ) (hj : j ≤ m) :
-    claspX hsi m (hwV (s ^ 2) (si ^ 2) m j) = claspEig hsi m j • hwV (s ^ 2) (si ^ 2) m j := by
-  have hqi : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
-  obtain ⟨c, hc⟩ := (gradeP_claspX hsi m).map m (⟨_, rfl⟩ : InG m j (hwV (s ^ 2) (si ^ 2) m j))
-  have hd : dE (s ^ 2) (si ^ 2) m (gv m c j) = 0 := by
-    rw [← hc, ← Module.End.mul_apply, ← claspX_dE hsi m hu hfact, Module.End.mul_apply,
-      dE_hwV _ _ m hqi j hj, LinearMap.map_zero]
-  have hint := hint_hw m hu hfact j hj
-  have hU := hw_unique _ _ m hqi j hj hint c hd
-  have hb0 := isUnit_hwB_zero _ _ m j hint
-  have hc0 : c 0 = crd m (claspX hsi m (hwV (s ^ 2) (si ^ 2) m j)) 0 j := by
-    rw [hc, crd_gv m c j hj, if_pos (by omega)]
-  rw [claspEig, ← hc0, hc, mul_smul, ← hU, smul_smul, Ring.inverse_mul_cancel _ hb0, one_smul]
+/-- The mirror clasp scalar on `w_j`. -/
+noncomputable abbrev claspBarEig (j : ℕ) : R := hwEig (s ^ 2) (si ^ 2) m (claspXbar hsi m) j
 
-/-- `X` acts by `ζ_j` on the whole string `Δ(F)^i w_j`. -/
+/-- **`X` acts by `ζ_j` on the whole string `Δ(F)^i w_j`.** -/
 theorem claspX_str (j i : ℕ) (hj : j ≤ m) :
-    claspX hsi m (str (s ^ 2) (si ^ 2) m j i) = claspEig hsi m j • str (s ^ 2) (si ^ 2) m j i :=
-  str_eig_of_comm _ _ m _ (claspX_dF hsi m hu hfact) (claspEig hsi m) j i
-    (claspX_hwV hsi m hu hfact j hj)
+    claspX hsi m (str (s ^ 2) (si ^ 2) m j i) = claspEig hsi m j • str (s ^ 2) (si ^ 2) m j i := by
+  have hqi : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
+  exact str_eig hqi (gradeP_claspX hsi m) (claspX_dE hsi m hu hfact) (claspX_dF hsi m hu hfact)
+    j i hj (hint_hw m hu hfact j hj)
+
+/-- **`X̄` acts by `ζ̄_j` on the whole string `Δ(F)^i w_j`.** -/
+theorem claspXbar_str (j i : ℕ) (hj : j ≤ m) :
+    claspXbar hsi m (str (s ^ 2) (si ^ 2) m j i)
+      = claspBarEig hsi m j • str (s ^ 2) (si ^ 2) m j i := by
+  have hqi : s ^ 2 * si ^ 2 = 1 := by rw [← mul_pow, hsi, one_pow]
+  exact str_eig hqi (gradeP_claspXbar hsi m hu hfact) (claspXbar_dE hsi m hu hfact)
+    (claspXbar_dF hsi m hu hfact) j i hj (hint_hw m hu hfact j hj)
 
 end Clasp
 
