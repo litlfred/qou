@@ -1072,6 +1072,7 @@ import QOU.Core.FlavourLabelCarrier
 import QOU.Core.FlavourVolumeForcesDimThree
 import QOU.Core.FlavouredQuantumObservableUniverse
 import QOU.Core.FloorRemainderFromDerivedShapeFields
+import QOU.Core.FourOneEpsJet
 import QOU.Core.FourOneShapeDilogJet
 import QOU.Core.FreeEnergyReadingIsSignedAlgebra
 import QOU.Core.FreeEnergyReadingIsSignedBlocks
@@ -2915,6 +2916,9 @@ import QOU.Transcendental.BraidKnotOctonion.KashaevBeyondWindow
 import QOU.Transcendental.BraidKnotOctonion.KashaevCSigma
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstant
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.AbsKashaevDivLeadSubLe
+import QOU.Transcendental.BraidKnotOctonion.KashaevEpsJetCut.EpsConjDivEpsLead
 import QOU.Transcendental.BraidKnotOctonion.KashaevConstantCut.TendstoCutCentre
 import QOU.Transcendental.BraidKnotOctonion.KashaevEndpointSplit
 import QOU.Transcendental.BraidKnotOctonion.KashaevFactorSigns
