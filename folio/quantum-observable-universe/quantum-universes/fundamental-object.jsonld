@@ -31,7 +31,7 @@
   ],
   "defines": [
     "fundamental-object",
-    "vacuum-ring"
+    "vacuum-algebra"
   ],
   "leanRef": "qou:QOU.FundamentalObject",
   "text": "fundamental-object.md",

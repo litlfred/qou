@@ -8,7 +8,7 @@ export default proposition({
     ref: "qou:QOU.PreTranscription.T2SelfDualLoopSign.self_dual_loop_sign",
     validation: "not_checked",
   },
-  uses: ["def:snake-identity", "def:categorical-trace", "ex:universal-temperley-lieb-vacuum-ring"],
+  uses: ["def:snake-identity", "def:categorical-trace", "def:fundamental-object", "ex:universal-temperley-lieb-vacuum-ring"],
   proofs: ["prf:self-dual-loop-sign"],
   cites: ["kauffman-lins1994"],
   authorNotes: [
