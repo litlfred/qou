@@ -4327,6 +4327,15 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // 2026-12-18: alpha_s conditional literature ingest (referenced entries under library/).
+  { id: "deur-brodsky-deteramond2015-lfh" },
+  { id: "connes-kreimer2001" },
+  { id: "shirkov-kovalev2001" },
+  { id: "athenodorou-etal2019" },
+  { id: "bruno-etal2017" },
+  { id: "delius-gould-zhang1994" },
+  { id: "aganagic-ooguri-saulina-vafa2005" },
+  { id: "zache-gonzalez-cuadra-zoller2023" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
