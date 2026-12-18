@@ -202,12 +202,10 @@ theorem weight_add (m n : σ →₀ ℕ) : weight wt (m + n) = weight wt m + wei
 
 @[simp] theorem weight_zero : weight wt (0 : σ →₀ ℕ) = 0 := by simp [weight]
 
-open Classical in
 /-- The weight-zero projection: keep the basis vectors of weight zero. -/
 noncomputable def proj : QA c →ₗ[R] QA c :=
   (basis c).constr R fun m => if weight wt m = 0 then basis c m else 0
 
-open Classical in
 theorem proj_basis (m : σ →₀ ℕ) :
     proj c wt (basis c m) = if weight wt m = 0 then basis c m else 0 := by
   simp [proj, Module.Basis.constr_basis]
