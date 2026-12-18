@@ -21,8 +21,12 @@ three steps:
 
 The converse (`n = 2` gives ranks `k + 1`, hence subexponential growth) is `subexp_of_two`.
 
-What is still cited rather than proved: steps 1 and 2. Step 1 for `n = 2` is the PBW basis of the
-quantum plane; step 2 is the Stephenson–Zhang growth theorem. Ring-first: ranks over `ℤ`.
+What is still cited rather than proved here: steps 1 and 2. Step 1 at `n = 2` now has an instance,
+the PBW basis of the quantum plane (`QOU.BraidsAndKnots.QuantumPlaneCupHilbert.cupHilbert`). Over an
+algebraically closed field the conclusion itself is proved with neither step:
+`CupAlgebra.le_two_of_isNoetherianRing` (`MathlibExt.CupAlgebraNotNoetherianField`) shows that a
+left Noetherian cup algebra has `n ≤ 2`, by a module witness rather than growth. Ring-first: ranks
+over `ℤ`.
 -/
 
 namespace QOU.BraidsAndKnots.VacuumRingNoetherianRank
