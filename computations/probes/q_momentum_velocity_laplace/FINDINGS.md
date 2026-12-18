@@ -1,8 +1,8 @@
 # Findings: q-momentum x q-velocity, vertex operators, q-Laplace (scope a, nothing wired)
 
-Probe: `probe.py` (60 dps, proton-pin q0 as data-free input); witness `q-momentum-laplace.witness.json`. Preregistration unchanged.
+Probe: `probe.py` (exact rationals and exact sympy expressions, proton-pin q0 as data-free input); witness `q-momentum-laplace.witness.json`. Preregistration unchanged.
 
-1. **Decomposition holds, and is exact (P1).** On the tower x^k the Jackson q-derivative gives momentum p_k = [k]_q (units hbar/L). The tower energy V(k) = (q^k - q^-k)^2 = h^2 [k]^2 factors as E = p·v with v = h^2 p, h = q - 1/q: a free-particle form with inverse mass 2h^2. This is an identity (the probe confirms it to 1e-60), so it is a rewriting of the spring/heat family, not new content.
+1. **Decomposition holds, and is exact (P1).** On the tower x^k the Jackson q-derivative gives momentum p_k = [k]_q (units hbar/L). The tower energy V(k) = (q^k - q^-k)^2 = h^2 [k]^2 factors as E = p·v with v = h^2 p, h = q - 1/q: a free-particle form with inverse mass 2h^2. This is an identity (the probe confirms it exactly, error 0 in rational arithmetic at q = q0), so it is a rewriting of the spring/heat family, not new content.
 2. **No length from the algebra or the vertex operators (P2).** D_q x - q x D_q = 1 and the vertex exchange function R(z/w) = (z - q^2 w)/(w - q^2 z) are invariant under x -> lam x, D_q -> D_q/lam (checked). The relation fixes only the product (length x momentum).
 3. **What the q-Laplace picture fixes is ratios (P3).** The pole lattice of the q-exponential has consecutive ratio exactly q; the vertex exchange pole is at z/w = q^(+-2) = 1.23205245. These are dimensionless length ratios, the same "ratio route" PR 13879 found negative against data.
 4. **Restoring the dimension reintroduces the open datum (P4).** E = hbar^2 h^2 [k]^2/(m L^2): L is fixed only after m and the unit eps (U-1, bean qou-ln7q) are given. "Length from eps" becomes "length from (m, eps)".
