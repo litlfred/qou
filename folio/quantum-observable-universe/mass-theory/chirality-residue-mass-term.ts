@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:chirality-residue-mass-term",
+  proofs: ["prf:chirality-residue-mass-term-sketch"],
   renamedFrom: ["prop:chirality-residue-mass-term"],
   authorNotes: [
     { kind: "status", date: "2026-12-01", body: "Demoted from proposition to conjecture: uses `conj:unified-curvature-rank-mass-formula`, which the first line of its argument invokes and which is now listed in uses (owner: propagation runs both ways; owner card 2026-12-01, \"fix remainign\"). Flip back when `conj:unified-curvature-rank-mass-formula` is proved." },

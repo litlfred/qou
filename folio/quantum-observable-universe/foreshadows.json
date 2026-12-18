@@ -1850,7 +1850,7 @@
         "tbl:calculus-up-to-epsilon-table-data"
       ]
     },
-    "rem:calibration-cohomology-alignment-sketch": {
+    "prf:calibration-cohomology-alignment-sketch": {
       "derived": [
         "rem:equivariant-hodge-moduli-calibration-reading"
       ],
