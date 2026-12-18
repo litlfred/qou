@@ -109,6 +109,7 @@ export default chapter({
             "confinement-phase-stratification-interpretation",
             "q-chromaticity",
             "strangelet-crossing-energy",
+            "strangelet-crossing-energy-proof",
             "deconfinement-golden-threshold",
             "confinement-phase-boundaries",
             "phase-scoped-applicability",

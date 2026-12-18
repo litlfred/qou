@@ -99,7 +99,7 @@ relative signs s₀ below are derived; the values of χ and C stay unadopted (ow
 | common Witt orientation of the glue | χ·C | flipped by each bit, fixed by the product | `witt_common_orientation_sign`, `conj_zpow_eq_inv` |
 | sign of Y as seen by the glue | none | invisible in both orientations | `witt_blind_to_Y_sign` |
 | `m_n − m_p` on the γγ base (qou-q6pp) | label of the `K = q` line = β⁻ crossing sign | `sign(m_n − m_p) = −(label)` for `1 < q ≤ 23/20`; with the owner's label (d, e⁻ on `K = q`, 2026-12-05) it is `+` | `NPSplittingSign.np_sign_gammaGamma`, `np_pos_of_positive_betaMinus` (#11677, #11686) |
-| CKM CP phase (sign of the Jarlskog invariant) | C (not χ, not χ·C), conditional on `conj:ckm-hodge-dual-coupling` | flips with C; same character as Y, so sign(J_CKM)·sign(Y) is a C-invariant | PR #15461 R9 `holomorphic_definite_cp_parity`, `real_spurions_no_cp` |
+| CKM CP phase (sign of the Jarlskog invariant) | C (not χ, not χ·C), conditional on `conj:ckm-hodge-dual-coupling` | flips with C (no premise: `jarlskog_conj_odd`); κ = sign(J_CKM)·sign(Y) is C-invariant but its **value is open**: it depends on the coupling magnitudes | PR #15461 R9 `holomorphic_definite_cp_parity`, `real_spurions_no_cp`; PR #15493 `signJ_eq_kappa_mul_signY`, `hodge_shape_plaquette_signs` |
 
 **Answer to the Witt-class lead (PR #11752):** the two relative orientation bits of the
 hypercharge glue are **not** χ and C. They are not free at all: the glue forces them to +1. The one
@@ -122,8 +122,13 @@ carries no `q`, and at real `q₀` conjugation and inversion are independent
 (`BringConjGm.conj_not_inversion_at_real`). So it is neither `χ` nor `χ·C`.
 
 Consequence: the CKM CP phase and the hypercharge sign carry the same character C. Their
-product is C-invariant, so on this route "the sign of J_CKM is tied to the sign of Y" is a
-derived relative sign, not a second choice. The value of C stays unadopted (owner ruling
+product κ = sign(J_CKM)·sign(Y) is C-invariant, so tying the two adds no second bit. The
+**value of κ is not derived** (correction from the electroweak thread, PR #15493,
+`HyperchargeCkmOneOrientationBit.lean`): on the Hodge-dual shape the plaquette's leading term is
+proportional to −(a_d c_u − a_u c_d)(a_d c_d − a_u c_u), which changes sign at
+r² = y₁₂y₂₃/(c₁₂c₂₃); `hodge_shape_plaquette_signs` exhibits both signs at two positive
+rational points. The convention "first up step positive" fixes the sign of r, not |r|. So κ
+depends on the coupling magnitudes and stays open. The value of C stays unadopted (owner ruling
 2026-12-04). Conditional on the named conjecture `conj:ckm-hodge-dual-coupling` (bean
 `qou-jyhx`); if CP violation came from a `q`-dependent source instead, this row would need
 re-checking against χ.
@@ -142,7 +147,7 @@ maps the relation `K v = q^{−2T³} v` to `K⁻¹ v = (q⁻¹)^{−2T³} v`, wh
 it preserves every weight space and the label of the `K = q` line. (A first draft of this
 section said χ swaps the lines; that only happens if `q` is inverted on scalars while `K` is
 kept, which is not χ.) So the T₃ order is not moved by χ, Y stays the row **s₀·C** relative to
-the T₃ order, and sign(J_CKM)·sign(Y) is C-invariant, as in the CKM row above. The n–p sign,
+the T₃ order, and sign(J_CKM)·sign(Y) is C-invariant (its value κ open), as in the CKM row above. The n–p sign,
 read through the fixed dictionary, is χ-even as well.
 
 ## The ε row (qou-4065)
