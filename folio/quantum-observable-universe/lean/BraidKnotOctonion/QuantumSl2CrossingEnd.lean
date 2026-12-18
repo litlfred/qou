@@ -474,4 +474,104 @@ theorem capL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m)) :
 
 end Cup
 
+/-! ### The rotation of an operator on `V ⊗ V` -/
+
+section Rot
+
+variable {s si : R} (hsi : s * si = 1) (m : ℕ)
+
+theorem cupV_fin : cupV hsi m = ∑ p : Fin (m + 1), cupA hsi m p • (vb m p ⊗ₜ vb m p.rev) := by
+  unfold cupV
+  rw [← Fin.sum_univ_eq_sum_range (fun p => cupA hsi m p • (wv m p ⊗ₜ wv m (m - p)))]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  have e : wv (R := R) m (m - p) = vb m p.rev := by
+    rw [← wv_fin, Fin.val_rev]; congr 1; omega
+  rw [wv_fin, e]
+
+theorem capL_vb (x k : Fin (m + 1)) :
+    capL hsi m (vb m x ⊗ₜ vb m k) = if k = x.rev then capB hsi m x else 0 := by
+  rw [← wv_fin, ← wv_fin, capL_wv]
+  refine if_congr ?_ rfl rfl
+  rw [Fin.ext_iff, Fin.val_rev]; omega
+
+/-- The tail of the rotation on a pure tensor. -/
+theorem rot_tail (x : V R m) (t : V R m ⊗[R] V R m) (w : V R m) :
+    (TensorProduct.lid R (V R m ⊗[R] V R m)).toLinearMap
+      (TensorProduct.map (capL hsi m) LinearMap.id
+        ((TensorProduct.assoc R (V R m) (V R m) (V R m ⊗[R] V R m)).symm
+          (TensorProduct.map LinearMap.id (TensorProduct.assoc R (V R m) (V R m) (V R m)).toLinearMap
+            (x ⊗ₜ (t ⊗ₜ w)))))
+      = ∑ k, ((tbasis m m).repr t k * capL hsi m (x ⊗ₜ vb m k.1)) • (vb m k.2 ⊗ₜ w) := by
+  conv_lhs => rw [← (tbasis m m).sum_repr t]
+  simp only [TensorProduct.sum_tmul, TensorProduct.tmul_sum, map_sum, LinearMap.map_smul,
+    TensorProduct.smul_tmul', TensorProduct.tmul_smul, LinearEquiv.map_smul, tbasis_apply,
+    TensorProduct.map_tmul, LinearMap.id_apply, LinearEquiv.coe_coe, TensorProduct.assoc_tmul,
+    TensorProduct.assoc_symm_tmul, TensorProduct.lid_tmul, smul_smul]
+  refine Finset.sum_congr rfl fun k _ => ?_
+  rw [← TensorProduct.smul_tmul' _ x, LinearMap.map_smul, smul_eq_mul,
+    ← TensorProduct.smul_tmul' _ (vb m k.2) w]
+
+/-- **The rotation** `rot Z = (cap ⊗ 1 ⊗ 1)(1 ⊗ Z ⊗ 1)(1 ⊗ 1 ⊗ cup)` of an operator on `V ⊗ V`. -/
+noncomputable def rotL (Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m) :
+    V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m :=
+  (TensorProduct.lid R (V R m ⊗[R] V R m)).toLinearMap
+    ∘ₗ TensorProduct.map (capL hsi m) LinearMap.id
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m ⊗[R] V R m)).symm.toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id (TensorProduct.assoc R (V R m) (V R m) (V R m)).toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id (TensorProduct.map Z LinearMap.id)
+    ∘ₗ TensorProduct.map LinearMap.id (TensorProduct.assoc R (V R m) (V R m) (V R m)).symm.toLinearMap
+    ∘ₗ (TensorProduct.assoc R (V R m) (V R m) (V R m ⊗[R] V R m)).toLinearMap
+    ∘ₗ TensorProduct.map LinearMap.id (cupL hsi m)
+    ∘ₗ (TensorProduct.rid R (V R m ⊗[R] V R m)).symm.toLinearMap
+
+theorem rotL_tmul (Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m) (x y : V R m) :
+    rotL hsi m Z (x ⊗ₜ y) = ∑ p : Fin (m + 1), cupA hsi m p •
+      ∑ k, ((tbasis m m).repr (Z (y ⊗ₜ vb m p)) k * capL hsi m (x ⊗ₜ vb m k.1))
+        • (vb m k.2 ⊗ₜ vb m p.rev) := by
+  have h1 : (TensorProduct.rid R (V R m ⊗[R] V R m)).symm (x ⊗ₜ y) = (x ⊗ₜ y) ⊗ₜ (1 : R) := rfl
+  simp only [rotL, LinearMap.comp_apply, LinearEquiv.coe_coe, h1, TensorProduct.map_tmul,
+    LinearMap.id_apply, cupL, LinearMap.toSpanSingleton_apply, one_smul, cupV_fin,
+    TensorProduct.tmul_sum, map_sum, TensorProduct.tmul_smul, LinearEquiv.map_smul,
+    LinearMap.map_smul, TensorProduct.assoc_tmul, TensorProduct.assoc_symm_tmul]
+  refine Finset.sum_congr rfl fun p _ => ?_
+  rw [← rot_tail hsi m x (Z (y ⊗ₜ vb m p)) (vb m p.rev)]
+  rfl
+
+/-- **Coefficients of the rotation**:
+`(rot Z)_{(y₁,y₂),(x₁,x₂)} = b_{x₁} a_{m−y₂} Z_{(m−x₁,y₁),(x₂,m−y₂)}`. -/
+theorem ent_rotL (Z : Module.End R (V R m ⊗[R] V R m)) (y1 y2 x1 x2 : Fin (m + 1)) :
+    ent (rotL hsi m Z) (y1, y2) (x1, x2)
+      = capB hsi m x1 * cupA hsi m y2.rev * ent Z (x1.rev, y1) (x2, y2.rev) := by
+  unfold ent
+  rw [tbasis_apply, rotL_tmul]
+  simp only [map_sum, LinearEquiv.map_smul, Finsupp.coe_finset_sum, Finset.sum_apply,
+    Finsupp.coe_smul, Pi.smul_apply, smul_eq_mul, capL_vb, tbasis_repr_tmul, vb_apply,
+    mul_ite, mul_zero, mul_one, ite_mul, zero_mul, Fintype.sum_prod_type]
+  rw [Fintype.sum_eq_single y2.rev (fun x hx => by
+    have h : ¬ y2 = x.rev := fun h => hx (by rw [h, Fin.rev_rev])
+    simp only [h, if_false, Finset.sum_const_zero, mul_zero])]
+  rw [Fintype.sum_eq_single x1.rev (fun x hx => by simp [hx])]
+  rw [Fintype.sum_eq_single y1 (fun x hx => by simp [Ne.symm hx])]
+  simp only [Fin.rev_rev, if_true, tbasis_apply]
+  ring
+
+/-- **The rotation of an intertwiner is an intertwiner.** -/
+theorem rotL_hom (hm : IsUnit (qfactOf (s ^ 2) (si ^ 2) m))
+    {Z : V R m ⊗[R] V R m →ₗ[R] V R m ⊗[R] V R m} (hZ : FK.Hom (fkVV s si m) (fkVV s si m) Z) :
+    FK.Hom (fkVV s si m) (fkVV s si m) (rotL hsi m Z) := by
+  have hV := FK.Hom.id (fkV s si m)
+  have hVV := FK.Hom.id (fkVV s si m)
+  unfold rotL
+  refine (FK.Hom.lid _).comp ?_
+  refine (FK.Hom.tensorMap (capL_hom hsi m hm) hVV).comp ?_
+  refine (FK.Hom.symm (FK.Hom.assoc _ _ _)).comp ?_
+  refine (FK.Hom.tensorMap hV (FK.Hom.assoc _ _ _)).comp ?_
+  refine (FK.Hom.tensorMap hV (FK.Hom.tensorMap hZ hV)).comp ?_
+  refine (FK.Hom.tensorMap hV (FK.Hom.symm (FK.Hom.assoc _ _ _))).comp ?_
+  refine (FK.Hom.assoc _ _ _).comp ?_
+  refine (FK.Hom.tensorMap hVV (cupL_hom hsi m)).comp ?_
+  exact FK.Hom.symm (FK.Hom.rid _)
+
+end Rot
+
 end QOU.Mass.QuantumSl2.Alg
