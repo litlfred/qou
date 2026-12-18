@@ -899,9 +899,6 @@
   "CompactQuantumMetrics/SDPEmptyConstraints.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/A3BranchingModulusReflection.lean": {
-   "field-class": 7
-  },
   "HeckeTemperleyLieb/AddableBoxHookOneRow.lean": {
    "field-class": 1
   },
@@ -933,8 +930,7 @@
    "field-class": 2
   },
   "HeckeTemperleyLieb/CrossingConvexity.lean": {
-   "field-class": 3,
-   "field-tactic": 4
+   "field-class": 2
   },
   "HeckeTemperleyLieb/DiagonalSeparation.lean": {
    "field-class": 1
@@ -1146,10 +1142,6 @@
   },
   "HeckeTemperleyLieb/MarkovAxiomsPrimitive.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/MarkovCrossingReversal.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/MarkovNormalisation.lean": {
    "field-class": 1
@@ -1412,10 +1404,6 @@
   "HeckeTemperleyLieb/SpechtWedderburnCriterion.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/SpectralProjector.lean": {
-   "field-class": 1,
-   "field-tactic": 4
-  },
   "HeckeTemperleyLieb/SymmetrySignAmGm.lean": {
    "field-class": 23,
    "field-tactic": 6
@@ -1437,10 +1425,6 @@
   },
   "HeckeTemperleyLieb/TauSymmetrizing.lean": {
    "field-class": 1
-  },
-  "HeckeTemperleyLieb/TemperleyLiebSpinHalf.lean": {
-   "field-class": 1,
-   "field-tactic": 4
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
    "field-class": 8,
