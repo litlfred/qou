@@ -211,3 +211,11 @@ so J_{Ω¹} = J_{A⊗A} − J_A regularises to 0 on every knot. In the Habiro ev
 display of conj:descended-level-zero (all transients traceless) holds for every knotted word.
 The evenness and channel-oddness steps are in prose; the Lean carries the regularisation
 identity. Restating the conjecture needs the owner's card.
+
+## 10. Item 5 reduced to one sign (2026-12-18)
+
+Owner card tap 15:40:59Z Dec 18 (cmsg_01CLiYvjTLE97k3bqmy2GDQMGRMVCto3ytZR5wWbNgi3Ti), "Lean the swap, record reduction".
+
+- **Swap (proved).** Replacing q by −q sends t ↦ −t and h ↦ −h. Each exponent n(2m+1) has the parity of n, so S_n ↦ (−1)ⁿ S_n. Hence n times the xⁿ-coefficient of the exclusion slot at −q equals that of the bosonic slot at q, term by term in t. Lean: `QOU/MassTheory/MTower/SlotStatisticSwap.lean` (`levelSeries_rescale_neg_one`, `exclusion_neg_eq_bosonic`), CommRing, no division, standard axioms only.
+- **Reduction.** The two statistics are one slot read at the two square roots of q². Equivalently, the bosonic slot is the exclusion slot (prefactor h(−q)) on the ladder −q^{−(2m+1)}, the K-weights of the type −1 Verma module. The derived levels (de-framing by the ribbon twist) are type 1. So item 5 is equivalent to: the slot is the log-determinant log det(1 + xK) of the derived module. That is still an assumption, not a derivation.
+- **Open lead (two-sided ladder).** Adding the mirror ladder completes the exclusion product, with the Euler factor, to the Jacobi triple product Σ_{n∈ℤ} xⁿ t^{n²}. That sum converges t-adically for every x ≠ 0, so it is total in both orientations. The bosonic two-sided product has poles at x = t^{±(2m+1)} and an Appell–Lerch expansion that depends on the annulus. If bar covariance forces the two-sided ladder, item 5 follows. This is not yet shown.
