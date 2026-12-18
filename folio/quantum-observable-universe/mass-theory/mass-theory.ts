@@ -940,6 +940,7 @@ export default chapter({
       label: "sec:jonquiere-tate-rationality-all-depth-orbits",
       blocks: [
         "jonquiere-tate-rationality-all-depth-orbits-intro",
+        "cyclotomic-dimension-upper-bound",
         "cyclotomic-depth3-dimension-synthesis",
         "cyclotomic-depth3-dimension-synthesis-table1-data",
         "cyclotomic-depth3-dimension-synthesis-table2-data",
@@ -1450,6 +1451,7 @@ export default chapter({
         "cl3-zeta5-orbit-sum-identity-numerical",
         "cyclotomic-depth3-dimension-synthesis-proof",
         "cyclotomic-dimension-synthesis-all-depths-proof",
+        "cyclotomic-dimension-upper-bound-proof",
         "cyclotomic-orbit-sum-all-depths-dimension-remark",
         "zeta8-level2-verlinde-reading",
         "derived-mass-formula-light-isotopes-proof",
