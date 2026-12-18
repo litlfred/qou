@@ -2777,6 +2777,7 @@ import QOU.StandardModel.Sm36YukawaVertex
 import QOU.StandardModel.SpinFlavourAxialCharge
 import QOU.StandardModel.SpinorMinkowski
 import QOU.StandardModel.StandardModelCompletenessAndObstructions
+import QOU.StandardModel.Sm36FermionMultiplets
 import QOU.StandardModel.Sm36YangMillsNonAbelian
 import QOU.StandardModel.Sm36YangMillsU1
 import QOU.StandardModel.Sm36RealOperators
