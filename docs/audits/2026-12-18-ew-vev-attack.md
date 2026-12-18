@@ -157,6 +157,19 @@ Predictions were frozen before any comparison. Observable: N_λ = 1/λ, with m_H
 | `OneAbelianUnitTwist` | Hypercharge/electric ribbon twists are REFUTED: no single invariant form gives q¹ in both sectors. Magnitude 1 is structural (one ordered Haar weight). Its sign is the χ bit (time/mirror), not C (qou-h0zz). χ is owner-open, so it must not be fixed by fit. | `TreeOrderedSingletWeight` (χ = +1) |
 | `AbelianZeroModeCoupling` | e² = 1/(2g) is not derived and depends on the readout (−∂_t vs −∂_A). The zero mode and H do not unify. Reducible-connection term refuted as the 1/π source. g = 4 makes μ₁ = 1/(8π) and 1/(πb₁) coincide. | `JacobianModeEquipartition` |
 
+
+### The χ bit behind the factor q (owner card "Derive χ first", Dec 18 2026; `/mnt/project-files/ew-vev-attack-2026-12-18/CHI/`)
+
+- Swapping α↔δ together with q→q⁻¹ is an algebra isomorphism O_q → O_{q⁻¹}, and h_q(δα) = h_{q⁻¹}(αδ) = q/[2]. So "δα at q₀" is a convention unless it is restated. The relabelling-proof form is: the tree carries the larger Haar weight, [2]·max = max(q₀, q₀⁻¹).
+- Candidates for fixing the ordering:
+  - KMS/modular direction: circular.
+  - N18 passivity, the Plancherel and Markov orderings: blind, since all are invariant under q ↔ q⁻¹.
+  - Hecke root labelling: circular (sign of h).
+  - Reeb orientation: circular.
+  - Bring orientation: blind (it is C, not χ).
+- χ is physical, not a convention: the two readings differ by exactly q₀² in both trees.
+- Named premise `TreeCarriesDominantHaarWeight` (replaces `TreeOrderedSingletWeight`). Not adopted; χ stays "record both, adopt none".
+
 ## Lean and doc hygiene in this PR
 
 - `ElectroweakConditionalDischarge`: the docstrings no longer call the loop sign discharged. It
