@@ -20,6 +20,7 @@ export default chapter({
       label: "sec:covalent-bonding",
       blocks: [
         "covalent-bonding-intro",
+        "metallic-character-knot",
         "covalent-bond-types",
         "covalent-bond-types-remark",
         "carbon-valence",
@@ -57,9 +58,6 @@ export default chapter({
         "chain-ring-energy",
         "chain-ring-comparison",
         "chain-ring-comparison-table3-data",
-        "chain-ring-comparison-table1-data",
-        "chain-ring-comparison-table2-data",
-        "chain-ring-comparison-interpretation",
         "chain-ring-open-problems",
       ],
     }),
