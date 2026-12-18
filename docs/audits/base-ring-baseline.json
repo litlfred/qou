@@ -1882,8 +1882,7 @@
    "field-class": 2
   },
   "QOU/BraidsAndKnots/LongestWordNotTwoPhotonHecke.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/BraidsAndKnots/MarkovTraceClassNotUnique.lean": {
    "field-class": 1
@@ -2260,8 +2259,7 @@
    "field-class": 1
   },
   "QOU/Core/QBetaEnergyDictionary.lean": {
-   "field-class": 5,
-   "field-tactic": 1
+   "field-class": 2
   },
   "QOU/Core/QExteriorCR.lean": {
    "field-class": 1
@@ -2289,9 +2287,6 @@
   },
   "QOU/Core/TarskiSignKashaev.lean": {
    "field-class": 3
-  },
-  "QOU/Core/TowerDerivations.lean": {
-   "field-class": 1
   },
   "QOU/Core/WeakSpectralCompleteness.lean": {
    "field-class": 1,
@@ -3407,10 +3402,6 @@
    "field-class": 1,
    "field-tactic": 3
   },
-  "QOU/StandardModel/PhotonAudibility.lean": {
-   "field-class": 1,
-   "field-tactic": 1
-  },
   "QOU/StandardModel/PhotonElectronTrace.lean": {
    "field-class": 1,
    "field-tactic": 3
@@ -3424,10 +3415,6 @@
   },
   "QOU/StandardModel/PhotonWeightsForced.lean": {
    "field-class": 1
-  },
-  "QOU/StandardModel/PolarizationActionHecke.lean": {
-   "field-class": 1,
-   "field-tactic": 3
   },
   "QOU/StandardModel/S3CirculantKoideTraceIdentity.lean": {
    "field-class": 2
