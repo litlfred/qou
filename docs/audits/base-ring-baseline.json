@@ -1209,19 +1209,14 @@
    "field-class": 1,
    "field-tactic": 1
   },
-  "HeckeTemperleyLieb/OcneanuWeightPositiveWindow.lean": {
-   "field-tactic": 3
-  },
   "HeckeTemperleyLieb/OcneanuWeightTwoRowNonzero.lean": {
-   "field-class": 3,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightTwoRowPositive.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightWenzl.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
    "field-class": 1,
@@ -1312,14 +1307,13 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalCharacterConnector.lean": {
-   "field-class": 5
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalCornerTrace.lean": {
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalDiagonalPoleOrder.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalInequivalence.lean": {
    "field-class": 1
@@ -1337,8 +1331,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/SeminormalWeight.lean": {
-   "field-class": 1,
-   "field-tactic": 2
+   "field-class": 1
   },
   "HeckeTemperleyLieb/SpechtAbsolutelyIrreducible.lean": {
    "field-class": 1
