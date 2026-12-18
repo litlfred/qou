@@ -117,11 +117,11 @@ theorem youngSubgroup_refTab_eq (h : Specht.nOf μ = n + 1) :
   constructor
   · intro hs X
     have := congrFun hs ((finCongr h).symm X)
-    simpa [Equiv.permCongrHom, Equiv.permCongr_apply] using this
+    simpa [Equiv.permCongrHom, Equiv.permCongr_apply, Equiv.permCongr_def, Equiv.symm_trans_apply, finCongr_apply, finCongr_symm] using this
   · intro hs
     funext x
     have := hs (finCongr h x)
-    simpa [Equiv.permCongrHom, Equiv.permCongr_apply] using this
+    simpa [Equiv.permCongrHom, Equiv.permCongr_apply, Equiv.permCongr_def, Equiv.symm_trans_apply, finCongr_apply, finCongr_symm] using this
 
 /-- **The two `x_λ` are the same element.** Decidability instances aside, they sum `T_w` over
 the same finite set. -/

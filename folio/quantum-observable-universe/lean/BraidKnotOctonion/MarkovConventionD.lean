@@ -261,7 +261,7 @@ theorem markov_conventionD (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRo
   have h := markov_conventionD_ring q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) (isUnit_iff_ne_zero.mpr hq21)
     (fun i hi => isUnit_iff_ne_zero.mpr (sub_ne_zero.mpr (hgen i hi).symm)) y
-  simpa only [Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
+  simpa only [seminormalRep, Ring.inverse_eq_inv, ← div_eq_mul_inv] using h
 
 end SeminormalRep
 

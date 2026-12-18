@@ -72,15 +72,17 @@ variable {O} (δ : DeltaSection O)
 /-- The presheaf of roots of `q² + δq + 1`. -/
 def roots : Cᵒᵖ ⥤ Type w where
   obj U := QuadRoot (δ.val U)
-  map f u := ⟨(O.map f).hom u.val, by
+  map f := TypeCat.ofHom fun u => ⟨(O.map f).hom u.val, by
     have h := congrArg (O.map f).hom u.isRoot
     simpa only [map_add, map_mul, map_pow, map_one, map_zero, δ.map_val] using h⟩
   map_id U := by
-    funext u
-    exact QuadRoot.ext (by simp)
+    ext u
+    change (O.map (𝟙 U)).hom u.val = u.val
+    simp
   map_comp f g := by
-    funext u
-    exact QuadRoot.ext (by simp)
+    ext u
+    change (O.map (f ≫ g)).hom u.val = (O.map g).hom ((O.map f).hom u.val)
+    simp
 
 @[simp] theorem roots_map_val {U V : Cᵒᵖ} (f : U ⟶ V) (u : (roots δ).obj U) :
     ((roots δ).map f u).val = (O.map f).hom u.val := rfl
