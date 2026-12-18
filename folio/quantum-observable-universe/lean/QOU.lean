@@ -491,6 +491,7 @@ import MathlibExt.Sl2ClebschGordan
 import MathlibExt.Sl2HighestWeight
 import MathlibExt.Sl2Modules
 import MathlibExt.Sl2SymSquareSpinOne
+import MathlibExt.SlotFockTrace
 import MathlibExt.SpinLabelsClassification
 import MathlibExt.StackGerbeCentralExtensionTheorem417
 import MathlibExt.SymmetricGroupPoincare
