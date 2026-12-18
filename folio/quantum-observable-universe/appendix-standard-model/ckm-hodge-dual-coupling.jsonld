@@ -12,12 +12,13 @@
   ],
   "label": "conj:ckm-hodge-dual-coupling",
   "kind": "conjecture",
-  "title": "Hodge-dual coupling: the up/down flip on Bring's cohomology is orientation-odd",
+  "title": "Hodge-dual coupling: the up/down flip carries the vacuum algebra onto its orientation reversal",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-complex-skew-cayley-full-ckm-jarlskog",
     "papers/quantum-observable-universe/blocks/prop-strand-charges-are-holomorphic-differentials",
     "papers/quantum-observable-universe/blocks/prop-bring-harmonic-types",
-    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation"
+    "papers/quantum-observable-universe/blocks/prop-hypercharge-sign-is-bring-orientation",
+    "papers/quantum-observable-universe/blocks/prop-transcription-fibre-rank-two"
   ],
   "cites": [
     "references/farkas-kra1992",
@@ -35,7 +36,7 @@
     "brings-surface",
     "hodge"
   ],
-  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.OrientationOddFlipPremise",
+  "leanRef": "qou:QOU.StandardModel.CkmCyclicSelectionRuleTexture.VacuumMirrorCouplingPremise",
   "text": "ckm-hodge-dual-coupling.md",
   "leanSource": "ckm-hodge-dual-coupling.lean",
   "provenance": "authored"
