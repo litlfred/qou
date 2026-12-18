@@ -748,7 +748,11 @@ theorem segre_two_pow_le {a b : ℕ → ℕ} (ha : ∀ k, 2 ^ k ≤ a k) (hb : �
 `W = Sym² V` (spin one) carries `so(3)`, the antisymmetric `3 × 3` matrices.
 `ε` is invariant under `so(3)` (so `W` has a 3-regular volume form whose colour
 ring is the polynomial ring, Dubois-Violette §6.3), and so is the symmetric
-pairing `δ`. So clause 4 does not imply non-self-duality: that stays a datum. -/
+pairing `δ`. So clause 4 alone does not imply non-self-duality. Condition
+3(b) extended to every fundamental generator does exclude spin one: a self-dual
+`W` of rank three has the cup algebra `T(W)/(η_W)` with fibre ranks
+`c (k+2) = 3 c (k+1) − c k`, which grow exponentially, so it is not Noetherian
+(`cup_subexp_iff_eq_two`). -/
 
 section SpinOne
 
