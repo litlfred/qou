@@ -1579,12 +1579,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/boltzmann-constant.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.ts",
         "label": "prop:boltzmann-constant",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/information-theory/boltzmann-constant.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1722,12 +1722,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/q-exponential-taylor.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.ts",
         "label": "prop:q-exponential-taylor",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/information-theory/q-exponential-taylor.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1748,12 +1748,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/q-gaussian-solves-q-heat.ts",
         "label": "prop:q-gaussian-solves-q-heat",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/q-gaussian-solves-q-heat.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1761,12 +1761,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.ts",
         "label": "prop:q-heat-kernel-peter-weyl",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean",
+        "lean_path": "content/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1802,7 +1802,7 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/information-theory/reeb-operations-per-planck.ts",
+        "path": "content/quantum-observable-universe/mechanics-of-the-aether/reeb-operations-per-planck.ts",
         "label": "prop:reeb-operations-per-planck",
         "kind": "proposition",
         "sibling_lean_exists": false,

@@ -14,10 +14,10 @@
   "brings-surface/brings-is-qou.lean": {
    "tactic": 1
   },
-  "information-theory/q-exponential-taylor.lean": {
+  "mechanics-of-the-aether/q-exponential-taylor.lean": {
    "open": 1
   },
-  "information-theory/q-heat-kernel-peter-weyl.lean": {
+  "mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean": {
    "open": 1
   },
   "knots-particles-confinement/electroweak-triplet-charge-spin-from-involution.lean": {

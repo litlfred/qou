@@ -3627,7 +3627,7 @@
     },
     "QOU.Information.informationBandwidth": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/information-bandwidth.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.lean",
       "checked_at": "2026-11-21T21:12:55.393Z"
     },
     "QOU.Information.OneDimChannel": {
@@ -3642,7 +3642,7 @@
     },
     "QOU.Information.operationalEntropy": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/operational-entropy.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.lean",
       "checked_at": "2026-11-21T21:13:20.724Z"
     },
     "QOU.Information.p_bandwidth_bound": {
@@ -3671,12 +3671,12 @@
       "closed": true,
       "steps": 6,
       "tactic": "aesop",
-      "lean_path": "folio/quantum-observable-universe/information-theory/quantum-entropy.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-entropy.lean",
       "checked_at": "2026-11-21T21:13:12.324Z"
     },
     "QOU.Information.quantumTemperature": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/quantum-temperature.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.lean",
       "checked_at": "2026-11-21T21:14:54.263Z"
     },
     "QOU.Information.quantumVolume": {
@@ -3701,7 +3701,7 @@
     },
     "QOU.Information.thermalEnergy": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/boltzmann-constant.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.lean",
       "checked_at": "2026-11-21T21:15:21.194Z"
     },
     "QOU.Information.toffoli_lp_stable": {
@@ -3711,7 +3711,7 @@
     },
     "QOU.informationTheoreticTime": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/information-theoretic-time.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.lean",
       "checked_at": "2026-11-21T21:16:25.895Z"
     },
     "QOU.Interactions.AlgebraicPrimality.IsAlgebraicallyPrime": {
@@ -4822,7 +4822,7 @@
     },
     "QOU.planckTime": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/planck-time.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.lean",
       "checked_at": "2026-11-21T21:15:11.455Z"
     },
     "QOU.PvsNPBoundary.boundary_dichotomy": {
@@ -5130,7 +5130,7 @@
     },
     "QOU.qExponentialTaylor": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-exponential-taylor.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-exponential-taylor.lean",
       "checked_at": "2026-11-21T21:14:27.088Z"
     },
     "QOU.qExtDeriv": {
@@ -5142,7 +5142,7 @@
       "closed": true,
       "steps": 3,
       "tactic": "simp",
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-gaussian-solves-q-heat.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-gaussian-solves-q-heat.lean",
       "checked_at": "2026-11-21T21:14:37.178Z"
     },
     "QOU.QGeometricLanglands.q_gl_classical_limit": {
@@ -5172,7 +5172,7 @@
     },
     "QOU.qHeatKernelPeterWeyl": {
       "closed": false,
-      "lean_path": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.lean",
+      "lean_path": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.lean",
       "checked_at": "2026-11-21T21:12:41.371Z"
     },
     "QOU.qLieBracket": {

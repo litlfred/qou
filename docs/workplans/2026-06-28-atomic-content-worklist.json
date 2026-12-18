@@ -918,7 +918,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl.md",
   "chapter": "information-theory"
  },
  {
@@ -927,7 +927,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/planck-time.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.md",
   "chapter": "information-theory"
  },
  {
@@ -936,7 +936,7 @@
   "criteria": [
    "clarity-defn-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.md",
   "chapter": "information-theory"
  },
  {
@@ -5657,7 +5657,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-computational-fallback.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-computational-fallback.md",
   "chapter": "information-theory"
  },
  {
@@ -6593,7 +6593,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/q-heat-kernel-peter-weyl-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/q-heat-kernel-peter-weyl-interpretation.md",
   "chapter": "information-theory"
  },
  {
@@ -7043,7 +7043,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/information-theory/quantum-temperature-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature-interpretation.md",
   "chapter": "information-theory"
  },
  {

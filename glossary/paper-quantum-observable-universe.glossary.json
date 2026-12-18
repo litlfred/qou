@@ -352,8 +352,8 @@
       "prefLabel": "Boltzmann constant",
       "definition": "In QOU natural units the **Boltzmann constant** is $k_B := 1$.",
       "notation": "boltzmann-constant",
-      "scopeNote": "Defined at def:boltzmann-constant (definition) in \"Information-Theoretic Perspectives\", section \"Braid-partition ideal gas law and atomic partition sums\"; Lean: qou:QOU.Information.thermalEnergy.",
-      "source": "folio/quantum-observable-universe/information-theory/boltzmann-constant.md#def:boltzmann-constant",
+      "scopeNote": "Defined at def:boltzmann-constant (definition) in \"Mechanics of the Aether\", section \"Heat, entropy and temperature\"; Lean: qou:QOU.Information.thermalEnergy.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/boltzmann-constant.md#def:boltzmann-constant",
       "status": "authored"
     },
     {
@@ -2242,8 +2242,8 @@
       "prefLabel": "information bandwidth",
       "definition": "The **information bandwidth** per Planck time is the product of the [speed of light](#def:information-speed-of-light) $c_q$ and the per-fibre operational entropy rate $\\eta_q = (2q - 1)/q^3$:",
       "notation": "information-bandwidth",
-      "scopeNote": "Defined at def:information-bandwidth (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.Information.informationBandwidth.",
-      "source": "folio/quantum-observable-universe/information-theory/information-bandwidth.md#def:information-bandwidth",
+      "scopeNote": "Defined at def:information-bandwidth (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.Information.informationBandwidth.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/information-bandwidth.md#def:information-bandwidth",
       "status": "authored"
     },
     {
@@ -2260,8 +2260,8 @@
       "prefLabel": "information-theoretic time",
       "definition": "The **information-theoretic time** at aether parameter $q$ is the cumulative Reeb operation count:",
       "notation": "information-theoretic-time",
-      "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.informationTheoreticTime.",
-      "source": "folio/quantum-observable-universe/information-theory/information-theoretic-time.md#def:information-theoretic-time",
+      "scopeNote": "Defined at def:information-theoretic-time (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.informationTheoreticTime.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/information-theoretic-time.md#def:information-theoretic-time",
       "status": "authored"
     },
     {
@@ -3592,8 +3592,8 @@
       "prefLabel": "operational entropy",
       "definition": "Let $f_q(z) = z^2 + c_q$ be the quadratic iteration on the exceptional divisor $\\mathcal{S}_c \\cong \\mathbb{P}^1(\\mathbb{C})$ ([Julia set of Reeb flow](#rem:julia-set-reeb)). Let $\\mu_q$ be the measure of maximal entropy on the Julia set $J(f_q)$. One defines the **operational entropy** of the Reeb dynamics at aether parameter $q$ as:",
       "notation": "operational-entropy",
-      "scopeNote": "Defined at def:operational-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Golden Ratio, Julia Sets, and Discrete Dynamics\"; Lean: qou:QOU.Information.operationalEntropy.",
-      "source": "folio/quantum-observable-universe/information-theory/operational-entropy.md#def:operational-entropy",
+      "scopeNote": "Defined at def:operational-entropy (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.Information.operationalEntropy.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/operational-entropy.md#def:operational-entropy",
       "status": "authored"
     },
     {
@@ -3718,8 +3718,8 @@
       "prefLabel": "Planck time",
       "definition": "Let $q \\in k^\\times \\setminus \\{1\\}$ denote the aether parameter ([aether parameter](#def:aether-parameter)). Let $\\hbar_q = 1 - q^{-1}$ denote the quantum Planck constant ([quantum Planck constant](#def:quantum-planck-constant)). One defines the **Planck time** as",
       "notation": "planck-time",
-      "scopeNote": "Defined at def:planck-time (definition) in \"Information-Theoretic Perspectives\", section \"Discrete Reeb clock and Planck bandwidth\"; Lean: qou:QOU.planckTime.",
-      "source": "folio/quantum-observable-universe/information-theory/planck-time.md#def:planck-time",
+      "scopeNote": "Defined at def:planck-time (definition) in \"Mechanics of the Aether\", section \"The Reeb clock\"; Lean: qou:QOU.planckTime.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/planck-time.md#def:planck-time",
       "status": "authored"
     },
     {
@@ -4114,8 +4114,8 @@
       "prefLabel": "quantum entropy",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with quantum temperature $T_q = \\hbar_q$, and let $Z_q(U) = \\gamma_N(|U|\\, z)$ be the partition function of $N$ knot states in a region $U$ of $|U|$ sites, as in the [quantum pressure](#def:quantum-pressure), with traced fugacity $z = \\sum_{s} \\mathrm{tr}_M(b_s)$. The Boltzmann elements $b_s = e^{-\\mathfrak{S}_q(s)/T}$ depend on the temperature, so $z = z(T)$ does too. With the quantum free energy $F_q = -T \\ln Z_q$, the **quantum entropy** of $U$ is $$ S_q(U) = -\\,\\frac{\\partial F_q}{\\partial T}\\bigg|_{V_q}, \\qquad \\text{at } T = T_q, $$ where $\\partial/\\partial T$ is the derivative of the real extension $T \\mapsto -T \\ln \\gamma_N\\bigl(|U|\\, z(T)\\bigr)$ at fixed site count $V_q = |U|$. For the free knot gas, $$ S_q = \\ln Z_q + N\\, T_q\\, \\frac{z'(T_q)}{z(T_q)}, \\qquad T_q S_q = E_q - F_q, \\qquad E_q = T_q^2\\, \\frac{\\partial \\ln Z_q}{\\partial T} = N\\, T_q^2\\, \\frac{z'(T_q)}{z(T_q)}. $$",
       "notation": "quantum-entropy",
-      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Information-Theoretic Perspectives\", section \"Thermodynamic quantum entropy and Landauer--KMS passivity\"; Lean: qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp.",
-      "source": "folio/quantum-observable-universe/information-theory/quantum-entropy.md#def:quantum-entropy",
+      "scopeNote": "Defined at def:quantum-entropy (definition) in \"Mechanics of the Aether\", section \"Heat, entropy and temperature\"; Lean: qou:QOU.Information.IdealGasSiteCounting.hasDerivAt_freeEnergy_temp.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-entropy.md#def:quantum-entropy",
       "status": "authored"
     },
     {
@@ -4213,8 +4213,8 @@
       "prefLabel": "quantum temperature",
       "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe with aether parameter $q$ and Planck time $t_P(q) = q/(q-1) = 1/\\hbar_q$. The **quantum temperature** of a region $U \\subset M$ is $$ T_q(U) = \\hbar_q = \\frac{q - 1}{q}, $$ and the **inverse temperature** is $\\beta_q = 1/T_q = t_P(q)$.",
       "notation": "quantum-temperature",
-      "scopeNote": "Defined at def:quantum-temperature (definition) in \"Information-Theoretic Perspectives\", section \"Thermodynamic quantum entropy and Landauer--KMS passivity\"; Lean: qou:QOU.Information.quantumTemperature.",
-      "source": "folio/quantum-observable-universe/information-theory/quantum-temperature.md#def:quantum-temperature",
+      "scopeNote": "Defined at def:quantum-temperature (definition) in \"Mechanics of the Aether\", section \"Heat, entropy and temperature\"; Lean: qou:QOU.Information.quantumTemperature.",
+      "source": "folio/quantum-observable-universe/mechanics-of-the-aether/quantum-temperature.md#def:quantum-temperature",
       "status": "authored"
     },
     {
