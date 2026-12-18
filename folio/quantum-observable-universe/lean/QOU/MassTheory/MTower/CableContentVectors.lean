@@ -270,4 +270,28 @@ theorem isCont_of_localRules (hS : LocalRules n S) (h0 : ∀ v ∈ S, v 0 = 0) {
   rw [h0 v hv, ← hv'0, h0 v' hv'] at this
   simp at this
 
+theorem sw_sw (k : ℕ) (v : ℕ → ℤ) : sw k (sw k v) = v := by
+  funext l
+  by_cases h1 : l = k
+  · subst h1; rw [sw_apply_left, sw_apply_right]
+  by_cases h2 : l = k + 1
+  · subst h2; rw [sw_apply_right, sw_apply_left]
+  · unfold sw; rw [if_neg h1, if_neg h2, if_neg h1, if_neg h2]
+
+/-- Prefixes of content vectors are content vectors. -/
+theorem IsCont.mono {m k : ℕ} {v : ℕ → ℤ} (hv : IsCont m v) (hk : k ≤ m) : IsCont k v :=
+  ⟨hv.1, fun i hi0 hi => hv.2.1 i hi0 (by omega), fun i j hij hj h => hv.2.2 i j hij (by omega) h⟩
+
+/-- **Swapping neighbouring contents `c, c ± 1` leaves the content vectors.** -/
+theorem not_isCont_sw {m k : ℕ} {v : ℕ → ℤ} (hv : IsCont m v) (hk : k + 1 < m)
+    (h1 : v (k + 1) = v k + 1 ∨ v (k + 1) = v k - 1) : ¬ IsCont m (sw k v) := by
+  intro hw
+  have hv' := hv.mono (k := k + 1) (by omega)
+  have hw' := hw.mono (k := k + 1) (by omega)
+  have hagree : ∀ i < k, v i = sw k v i := fun i hi => (sw_apply_of_lt v hi).symm
+  rcases h1 with h | h
+  · exact not_adjacent_nodes hagree hv' hw' rfl (by rw [sw_apply_left, h])
+  · exact not_adjacent_nodes (fun i hi => (hagree i hi).symm) hw' hv' (sw_apply_left k v)
+      (by rw [h]; ring)
+
 end QOU.MassTheory.MTower.CableContentVectors

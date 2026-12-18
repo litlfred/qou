@@ -3,8 +3,8 @@ Copyright (c) 2026 Carl Leitner. Released under CC BY 4.0.
 
 # The Jucys–Murphy spectral theorem, ring-first
 
-A `JMTower` is a tower of generators `s_i` with `s_i² = (q − q⁻¹) s_i + 1` and the braid
-relation below `bound`, and Jucys–Murphy elements `L_0 = 1`, `L_{i+1} = s_i L_i s_i`, which
+A `JMTower` is a tower of generators `s_i` with `s_i² = (q − q⁻¹) s_i + 1`, far commutation, the
+braid relation below `bound`, and Jucys–Murphy elements `L_0 = 1`, `L_{i+1} = s_i L_i s_i`, which
 commute with each other and with the `s_i` they do not touch (`L_j` for `j ≤ bound`). The bound
 lets a finite Hecke algebra `H_n` be a tower (`heckeTower`, with `s_i = q` past the window);
 results hold at levels `≤ bound + 1`. The base is any commutative ring in which

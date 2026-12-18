@@ -46,3 +46,25 @@ over a commutative ring with only `q^{2d} − 1` units, matrix-free, by vector-l
 
 Central orbit sums (blocks = swap orbits), primitivity of `π_v`, and instantiating `JMTower` in
 the Hecke window so that `block_cable_cut` no longer needs its units hypothesis.
+
+## Update: primitivity, blocks, and the cut without units (same day)
+
+Lean: `CableJMHecke.lean`, `CableJMPrimitive.lean`, `CableJMBlocks.lean`, `CableJMCut.lean`
+(all stage 2, standard axioms).
+
+- `JMTower` now carries a window bound (braid relation and `s_i L_j = L_j s_i` up to `bound`) and
+  far commutation, so a finite Hecke algebra qualifies: `heckeTower` makes `H_n` a tower with
+  `s_i = σ_i` in the window and `s_i = q` past it.
+- `prim`: `π_v x π_v = r π_v` for every `x` in the first `m` strands. Proof by induction on `m`
+  through the strand decomposition `A_{m+2} ⊆ A_{m+1} + A_{m+1} s_m A_{m+1}` (`A_le_D_all`). On
+  the `a s b` part, `ℓ_c(L) s ℓ_c(L)` acts on each `π_{(u,c)}` by a scalar (`lsl`), because
+  `Φ π_{(u,c)}` has last content `u_k ≠ c`.
+- `swapArrow`, `SwapPath.arrow`: arrows between projectors from intertwiners along admissible
+  swaps. `block_comm`: the projector of a swap-closed set of content vectors is central.
+- `jm_block_cable_cut`: the cut `tr(a e₀₀ b) tr(e₀₀) = Σ_k tr(a e₀ₖ) tr(eₖ₀ b)` through the
+  window `H_{p+1}`, for any swap-closed, swap-connected set of content vectors, with only the
+  ring hypothesis that `q^{2d} − 1` is a unit for `d ≠ 0`. The matrix-unit hypothesis of
+  `block_cable_cut` is gone.
+
+Still open: building the swap-closed set and its paths from a shape `λ` (standard Young tableaux),
+which is combinatorics only.
