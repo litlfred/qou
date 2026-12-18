@@ -62,5 +62,7 @@ s=sp.Matrix([[q,0,0,0],[0,0,1,0],[0,1,h,0],[0,0,0,q]])
 print('sigma^2 on uu,ud,du,dd:',sp.simplify(s*s))
 print('diag <ud|s^2|ud> =',sp.simplify((s*s)[1,1]),'  <ud|s^2|du> =',sp.simplify((s*s)[1,2]))
 print('Hecke check',sp.simplify(s*s-h*s-sp.eye(4)))
-q0=1.10997858275
-print('at q0: q^2',q0**2,'h',q0-1/q0)
+# q0 = the substrate q quoted to 12 significant digits (qou_substrate.constants.q_at),
+# kept as an exact decimal string; q^2 and h are then exact rationals.
+q0=sp.Rational('1.10997858275')
+print('at q0: q^2',sp.N(q0**2,17),'h',sp.N(q0-1/q0,16))
