@@ -55,6 +55,26 @@ export default chapter({
     }),
 
     section({
+      title: "Calculus on the aether",
+      label: "sec:vacuum-calculus",
+      blocks: [
+        "vacuum-calculus-intro",
+        "categorical-q-ext-deriv",
+        "categorical-q-ext-deriv-exists",
+        "categorical-q-ext-deriv-exists-proof",
+        "categorical-q-ext-deriv-unique",
+        "categorical-q-ext-deriv-unique-proof",
+        "categorical-dq-squared",
+        "categorical-dq-squared-proof",
+        "categorical-q-connection",
+        "categorical-q-connection-exists",
+        "categorical-q-connection-exists-proof",
+        "categorical-q-connection-unique",
+        "categorical-q-connection-unique-proof",
+      ],
+    }),
+
+    section({
       title: "The Dirac operator",
       label: "sec:vacuum-dirac",
       blocks: [

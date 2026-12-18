@@ -692,19 +692,19 @@
     {
       "id": "categorical-q-connection",
       "prefLabel": "$q$-deformed connection",
-      "definition": "Let $\\nabla$ be a categorical connection on $A$ and $\\xi$ the Reeb derivation. The **$q$-deformed connection** is",
+      "definition": "Let $\\nabla$ be a categorical connection on $A$, and let $(\\varTheta_A, \\iota_\\xi)$ be a contact pair as in the [$q$-deformed exterior derivative](#def:categorical-q-ext-deriv); after transcription $\\xi$ is the [categorical Reeb derivation](#def:categorical-reeb). The **$q$-deformed connection** is",
       "notation": "categorical-q-connection",
-      "scopeNote": "Defined at def:categorical-q-connection (definition) in \"Quantum Observable Universes\", section \"Non-vanishing of $d_q^2$ and jet prolongation\"; Lean: qou:QOU.CategoricalQConnection.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-connection.md#def:categorical-q-connection",
+      "scopeNote": "Defined at def:categorical-q-connection (definition) in \"Dynamics of the Vacuum\", section \"Calculus on the aether\"; Lean: qou:QOU.CategoricalQConnection.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-connection.md#def:categorical-q-connection",
       "status": "authored"
     },
     {
       "id": "categorical-q-ext-deriv",
       "prefLabel": "$q$-deformed exterior derivative",
-      "definition": "Let $(\\mathbf{C}, A, \\tau)$ be a quantum observable universe. The **$q$-deformed exterior derivative** $d_q \\colon \\Omega^k(A) \\to \\Omega^{k+1}(A)$ is",
+      "definition": "Let $(\\mathbf{C}, A)$ be a [quantum universe](#def:quantum-universe) whose category $\\mathbf{C}$ is preadditive with biadditive $\\otimes$, with [aether parameter](#def:aether-parameter) $q$, and let $(\\varTheta_A, \\iota_\\xi)$ be a *contact pair* on the forms $\\Omega^\\bullet(A)$: a $1$-form $\\varTheta_A$ and a graded derivation $\\iota_\\xi$ of degree $-1$ with $\\iota_\\xi^2 = 0$ and $\\iota_\\xi\\varTheta_A = 1$, written $\\varTheta_A(\\xi) = 1$. The **$q$-deformed exterior derivative** $d_q \\colon \\Omega^k(A) \\to \\Omega^{k+1}(A)$ is",
       "notation": "categorical-q-ext-deriv",
-      "scopeNote": "Defined at def:categorical-q-ext-deriv (definition) in \"Quantum Observable Universes\", section \"Harmonic particle states and categorical points\"; Lean: qou:QOU.CategoricalQExtDeriv.",
-      "source": "folio/quantum-observable-universe/quantum-observable-universes/categorical-q-ext-deriv.md#def:categorical-q-ext-deriv",
+      "scopeNote": "Defined at def:categorical-q-ext-deriv (definition) in \"Dynamics of the Vacuum\", section \"Calculus on the aether\"; Lean: qou:QOU.CategoricalQExtDeriv.",
+      "source": "folio/quantum-observable-universe/dynamics-of-the-vacuum/categorical-q-ext-deriv.md#def:categorical-q-ext-deriv",
       "status": "authored"
     },
     {

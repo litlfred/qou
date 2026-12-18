@@ -10,7 +10,7 @@ export default proposition({
   lean: { ref: "qou:QOU.ContactProjection.q_ext_deriv_exists",
     validation: "not_checked",
   },
-  uses: ["def:aether-parameter", "def:categorical-q-ext-deriv", "def:categorical-reeb"],
+  uses: ["def:quantum-universe", "def:aether-parameter", "def:categorical-q-ext-deriv"],
   proofs: ["prf:categorical-q-ext-deriv-exists"],
   tags: ["existence", "q-ext-deriv", "q-deformed"],
 });
