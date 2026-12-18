@@ -24,6 +24,7 @@
     "papers/quantum-observable-universe/blocks/prop-borromean-diquark-quadrupole-split"
   ],
   "leanRef": "qou:QOU.StandardModel.CabibboFlavorBreakingAndExchangeMagneticMoment.cabibbo_flavor_breaking_and_exchange_moment_package",
+  "leanVerified": true,
   "text": "cabibbo-flavor-breaking-and-exchange-moment-proof.md",
   "provenance": "authored"
 }

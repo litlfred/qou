@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/thm-bring-genus-adams-cabling-three-generations"
   ],
   "leanRef": "qou:QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting",
+  "leanVerified": true,
   "text": "klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes-proof.md",
   "provenance": "authored"
 }
