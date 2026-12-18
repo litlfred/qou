@@ -49,79 +49,80 @@ Companion probe: `computations/qbeta/qbeta_nf_counit_gap_order_probe.py`
 (17/17, exact ℚ(h); reproduces both the audit's 1.00579 and bean entry (6)'s
 independently-computed `α` coefficients).
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Group.Invertible.Defs
+import Mathlib.Data.Rat.Init
 import Mathlib.Tactic
 
 namespace QOU.QBeta.NFCounitGap
 
-variable {K : Type*} [Field K]
+section GenericRing
+
+variable {K : Type*} [CommRing K] [Invertible (2 : K)]
 
 /-- Counit of the neutron−proton difference in the **single-wrap** nucleon NF:
-`ε(n−p) = h(h−2)/2`.  (Recomputed symbolically in the companion probe and
-validated against the live `PROTON_NF`/`NEUTRON_NF`; it is the vector asserted
-in the 2026-06-16 counit-vs-trace audit.) -/
-def epsSingleWrap (h : K) : K := h * (h - 2) / 2
+`ε(n−p) = h(h−2)/2` (`⅟(2 : K)`). -/
+def epsSingleWrap (h : K) : K := h * (h - 2) * ⅟(2 : K)
 
 /-- Counit of the same difference in the **typed 6-term** NF, the one the live
 mass compute uses:
-`ε(n−p) = h(h⁶+2h⁵+2h⁴+2h³−h²+2h−4)/4`. -/
+`ε(n−p) = h(h⁶+2h⁵+2h⁴+2h³−h²+2h−4)/4` (`⅟(2 : K)²`). -/
 def epsTyped (h : K) : K :=
-  h * (h ^ 6 + 2 * h ^ 5 + 2 * h ^ 4 + 2 * h ^ 3 - h ^ 2 + 2 * h - 4) / 4
+  h * (h ^ 6 + 2 * h ^ 5 + 2 * h ^ 4 + 2 * h ^ 3 - h ^ 2 + 2 * h - 4) * ⅟(2 : K) ^ 2
 
 /-- **The gap, in closed form.**  Reproduces the audit's `1.00579` at `q₀`. -/
-theorem gap_closed_form (h2 : (2 : K) ≠ 0) (h : K) :
+theorem gap_closed_form (h : K) :
     epsTyped h - epsSingleWrap h
-      = h ^ 3 * (h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) / 4 := by
-  have h4 : (4 : K) ≠ 0 := by
-    have e : (4 : K) = 2 * 2 := by norm_num
-    rw [e]; exact mul_ne_zero h2 h2
+      = h ^ 3 * (h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) * ⅟(2 : K) ^ 2 := by
   unfold epsTyped epsSingleWrap
-  field_simp
-  ring
+  linear_combination (h * (h - 2) * ⅟(2 : K)) * mul_invOf_self (2 : K)
 
-/-- **The gap is divisible by `h³`** — the two NFs agree through `O(h²)`.
-Stated as an exact factorisation rather than an asymptotic claim, so it carries
-no analytic side conditions. -/
-theorem gap_eq_h_cubed_mul (h2 : (2 : K) ≠ 0) (h : K) :
+/-- **The gap is divisible by `h³`** — the two NFs agree through `O(h²)`. -/
+theorem gap_eq_h_cubed_mul (h : K) :
     epsTyped h - epsSingleWrap h
-      = h ^ 3 * ((h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) / 4) := by
-  rw [gap_closed_form h2]; ring
+      = h ^ 3 * ((h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) * ⅟(2 : K) ^ 2) := by
+  rw [gap_closed_form]; ring
 
-/-- The cofactor at `h = 0` is `−1/4`: the leading term of the gap is `−h³/4`,
+/-- The cofactor at `h = 0` is `−1/4` (`-(⅟2)²`): the leading term of the gap is `−h³/4`,
 so the vanishing is **exactly** to third order, not higher. -/
 theorem gap_cofactor_at_zero :
-    ((0 : K) ^ 4 + 2 * 0 ^ 3 + 2 * 0 ^ 2 + 2 * 0 - 1) / 4 = -(1 / 4) := by
-  norm_num
+    ((0 : K) ^ 4 + 2 * 0 ^ 3 + 2 * 0 ^ 2 + 2 * 0 - 1) * ⅟(2 : K) ^ 2 = -(⅟(2 : K) ^ 2) := by
   ring
+
+/-- **The consequence for the acceptance test.** The gap is a multiple of `h³`, hence of `h²`. -/
+theorem gap_dvd_h_sq (h : K) :
+    ∃ c : K, epsTyped h - epsSingleWrap h = h ^ 2 * c :=
+  ⟨h * ((h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) * ⅟(2 : K) ^ 2), by
+    rw [gap_closed_form]; ring⟩
+
+/-- The gap vanishes at `h = 0` (the classical point `q = 1`). -/
+theorem gap_at_zero :
+    epsTyped (0 : K) - epsSingleWrap (0 : K) = 0 := by
+  rw [gap_closed_form]; ring
+
+end GenericRing
+
+section RatWitness
+
+private local instance : Invertible (2 : ℚ) := ⟨1 / 2, by norm_num, by norm_num⟩
 
 /-- **The two counits are different**, so — `ε` being canonical, hence
 basis-independent — the two NFs expand **different elements**.  Witnessed at
-`h = 1`, where the gap is `−1/4 ≠ 0`. -/
+`h = 1` over `ℚ`, where the gap is `3/2 ≠ 0`. -/
 theorem epsTyped_ne_epsSingleWrap :
     epsTyped (1 : ℚ) ≠ epsSingleWrap (1 : ℚ) := by
-  unfold epsTyped epsSingleWrap; norm_num
+  unfold epsTyped epsSingleWrap
+  change (1 : ℚ) * (1 ^ 6 + 2 * 1 ^ 5 + 2 * 1 ^ 4 + 2 * 1 ^ 3 - 1 ^ 2 + 2 * 1 - 4) * (1 / 2) ^ 2 ≠
+    (1 : ℚ) * (1 - 2) * (1 / 2)
+  norm_num
 
 /-- The gap at `h = 1` is exactly `3/2` — `1 − (−1/2)`, matching the closed
-form's cofactor `(1+2+2+2−1)/4 = 3/2`.  (Not `−1/4`: that is the cofactor's
-value at `h = 0`, a different quantity, and Lean caught the conflation.) -/
+form's cofactor `(1+2+2+2−1)/4 = 3/2`. -/
 theorem gap_at_one : epsTyped (1 : ℚ) - epsSingleWrap (1 : ℚ) = 3 / 2 := by
-  unfold epsTyped epsSingleWrap; norm_num
+  unfold epsTyped epsSingleWrap
+  change (1 : ℚ) * (1 ^ 6 + 2 * 1 ^ 5 + 2 * 1 ^ 4 + 2 * 1 ^ 3 - 1 ^ 2 + 2 * 1 - 4) * (1 / 2) ^ 2 -
+    (1 : ℚ) * (1 - 2) * (1 / 2) = 3 / 2
+  norm_num
 
-/-- **The consequence for the acceptance test.**  Any quantity of the form
-`h³ · c` vanishes to third order, so for the purposes of a Taylor comparison
-pinned at first order and predicting second order, the gap is invisible:
-substituting `h = 0` kills it, as does its first and second derivative data.
-Stated concretely as: the gap is a multiple of `h³`, hence of `h²`, hence of
-`h` — each of which is the algebraic content of "contributes nothing below
-order three". -/
-theorem gap_dvd_h_sq (h2 : (2 : K) ≠ 0) (h : K) :
-    ∃ c : K, epsTyped h - epsSingleWrap h = h ^ 2 * c :=
-  ⟨h * ((h ^ 4 + 2 * h ^ 3 + 2 * h ^ 2 + 2 * h - 1) / 4), by
-    rw [gap_closed_form h2]; ring⟩
-
-/-- The gap vanishes at `h = 0` (the classical point `q = 1`). -/
-theorem gap_at_zero (h2 : (2 : K) ≠ 0) :
-    epsTyped (0 : K) - epsSingleWrap (0 : K) = 0 := by
-  rw [gap_closed_form h2]; ring
+end RatWitness
 
 end QOU.QBeta.NFCounitGap

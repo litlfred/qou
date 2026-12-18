@@ -36,9 +36,15 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
+from codata_constants import (  # noqa: E402
+    AME_B_DEUTERON_MEV_VALIDATION,
+    AME_B_HE3_MEV_VALIDATION,
+    AME_B_HE4_MEV_VALIDATION,
+    AME_B_TRITIUM_MEV_VALIDATION,
+)
+from q_parameter import Q_50_DIGIT_STR, Q_MP, q_at, q_muon_at  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 # ── the two q₀ pins, BOTH read by name (bean qou-9ugp, 2026-09-04) ──────────
 # Axis (b) of this audit is the muon-vs-proton pin swing, so this producer is an
@@ -56,19 +62,24 @@ set_compute_dps()
 #   the two anchors. So the "muon vs proton" swing this probe measured was
 #   5.007 ppb -- 43% of the 11.537 ppb it claimed in the comment beside it. A
 #   truncated literal named for an anchor is not that anchor.
-Q0_MUON = q_muon_at(70)
-Q0_PROTON = Q_MP
+Q0_MUON = q_muon_at(85)
+Q0_PROTON = q_at(85)
 
-# ── AME2020 connected binding energies (MeV), from the #3943 committed witness ──
+# ── AME2020 connected binding energies (MeV), from codata_constants registry ──
 B_AME = {
-    "2H":  mp.mpf("2.224566"),
-    "3H":  mp.mpf("8.481821"),
-    "3He": mp.mpf("7.718058"),
-    "4He": mp.mpf("28.295673"),
+    "2H":  AME_B_DEUTERON_MEV_VALIDATION,
+    "3H":  AME_B_TRITIUM_MEV_VALIDATION,
+    "3He": AME_B_HE3_MEV_VALIDATION,
+    "4He": AME_B_HE4_MEV_VALIDATION,
 }
 # Coulomb energy of the A=3 mirror (³He), two standard models (from #3990):
-E_C_3HE_SPHERE = mp.mpf("0.8487393706040641")   # 3/5 uniform charged sphere
-E_C_3HE_PAIR   = mp.mpf("0.7072828088367201")   # 1/2 discrete pp pair
+_COULOMB_MIRROR_W = json.loads(
+    (Path(__file__).resolve().parent / "deltalambda-coulomb-mirror-split.witness.json").read_text(
+        encoding="utf-8"
+    )
+)
+E_C_3HE_SPHERE = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_uniform_sphere_MeV"]))
+E_C_3HE_PAIR   = mp.mpf(str(_COULOMB_MIRROR_W["data"]["E_C_3He_pairwise_MeV"]))
 
 B_D = B_AME["2H"]
 
@@ -323,7 +334,8 @@ except Exception:
 # (bean qou-9ugp).
 import os as _os  # noqa: E402 -- provenance stamp
 from qou_substrate.witness import (WitnessBuilder as _WB,
-                                   apply_q0_comparison)
+                                   apply_q0_comparison,
+                                   atomic_write_json)
 witness.setdefault("scriptFile", _os.path.basename(__file__))
 _reason = (
     "Axis (b) of this red-team audit IS the q0 pin swing: rho_grad3 and mu3 are "
@@ -342,5 +354,5 @@ apply_q0_comparison(witness,muon=mp.nstr(Q0_MUON, 50, strip_zeros=False),
                       reason=_reason)
 _WB.stamp_staleness_metadata(
     witness, script_path=__file__, engine=None, q0_anchor=None)
-out.write_text(json.dumps(witness, indent=2) + "\n")
+atomic_write_json(out, witness, indent=2)
 print(f"\nwitness -> {out.name}")

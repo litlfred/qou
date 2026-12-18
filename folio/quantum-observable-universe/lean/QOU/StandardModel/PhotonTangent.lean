@@ -74,6 +74,10 @@ theorem collinear_mul (V : A) (a b : R) :
   simp only [add_mul, mul_add, one_mul, mul_one, smul_mul_smul_comm, add_smul]
   abel
 
+private lemma vec3_0 {α : Type*} (x0 x1 x2 : α) : ![x0, x1, x2] 0 = x0 := rfl
+private lemma vec3_1 {α : Type*} (x0 x1 x2 : α) : ![x0, x1, x2] 1 = x1 := rfl
+private lemma vec3_2 {α : Type*} (x0 x1 x2 : α) : ![x0, x1, x2] 2 = x2 := rfl
+
 /-- **Collinear factorisation is forced.** If `1, V, V²` are linearly independent and
 `(1 + a•V)(1 + b•V) = (1 + a₀•V)(1 + b₀•V)`, then `a + b = a₀ + b₀` and `ab = a₀b₀`;
 over a domain, `a = a₀ ∧ b = b₀` or `a = b₀ ∧ b = a₀`. -/
@@ -84,12 +88,10 @@ theorem collinear_photon_factorisation {V : A}
   rw [collinear_mul, collinear_mul] at h
   have hcoef := (Fintype.linearIndependent_iff.mp hli)
     ![0, (a + b) - (a₀ + b₀), a * b - a₀ * b₀] (by
-      simp only [Fin.sum_univ_three, Matrix.cons_val_zero, Matrix.cons_val_one,
-        Matrix.cons_val_two, Matrix.head_cons, Matrix.tail_cons, zero_smul, zero_add,
-        sub_smul]
+      simp only [Fin.sum_univ_three, vec3_0, vec3_1, vec3_2, zero_smul, zero_add, sub_smul]
       linear_combination (norm := module) h)
-  have hs : a + b = a₀ + b₀ := sub_eq_zero.mp (by simpa using hcoef 1)
-  have hp : a * b = a₀ * b₀ := sub_eq_zero.mp (by simpa using hcoef 2)
+  have hs : a + b = a₀ + b₀ := sub_eq_zero.mp (by simpa [vec3_1] using hcoef 1)
+  have hp : a * b = a₀ * b₀ := sub_eq_zero.mp (by simpa [vec3_2] using hcoef 2)
   -- `a` is a root of `(x - a₀)(x - b₀)`
   have hroot : (a - a₀) * (a - b₀) = 0 := by
     have hb : b = a₀ + b₀ - a := by linear_combination hs

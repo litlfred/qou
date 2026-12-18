@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-coulomb-strong-ratio-q-rational"
   ],
   "leanRef": "qou:QOU.BraidsAndKnots.skein_crossing_asymmetry",
+  "leanVerified": true,
   "text": "skein-crossing-asymmetry-prop-proof.md",
   "provenance": "authored"
 }

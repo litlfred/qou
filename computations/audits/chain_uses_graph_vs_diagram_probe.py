@@ -44,7 +44,7 @@ AGENTS.md warns about, one label over.
 PRIOR ART, checked first and cited rather than re-derived.  Two things this
 probe's data would otherwise invite re-reporting, and both are already known:
 
-  - `prop:atom-knot-mass-derivation` is an ALREADY-ADJUDICATED §3b-cond item-5
+  - `prop:atom-word-mass-derivation` is an ALREADY-ADJUDICATED §3b-cond item-5
     violation (bean `qou-tmmt`, 2026-09-04, 8 confirmed of 9, still `todo`):
     its class field IS the theorem's conclusion, discharged by a bare
     projection.
@@ -136,7 +136,7 @@ STEPS = [
     ("7  GB filtration", "prop:gb-spectral-sequence"),
     ("7  SS collapse", "prop:spectral-sequence-collapse"),
     ("8  jet order", "conj:jet-convergence-classical-limit"),
-    ("9  mass identity", "prop:atom-knot-mass-derivation"),
+    ("9  mass identity", "prop:atom-word-mass-derivation"),
     ("10 confinement SDP", "prop:confinement-sdp"),
     ("11 beta-decay Q", "prop:neutron-qvalue-symbolic"),
 ]
@@ -196,7 +196,7 @@ def main() -> int:
     print("    a dependency edge.\n")
 
     print("\n=== 4. BUT the machinery is in the cone under a DIFFERENT label ===\n")
-    c9 = cone("prop:atom-knot-mass-derivation", uses)
+    c9 = cone("prop:atom-word-mass-derivation", uses)
     check(
         "conj:jet-prefix-gb-filtration" in c9,
         "step 9's cone DOES reach conj:jet-prefix-gb-filtration",
@@ -225,9 +225,9 @@ def main() -> int:
     PRIOR ART, checked before writing any of this and cited rather than
     re-derived:
 
-      - `prop:atom-knot-mass-derivation` is an ALREADY-ADJUDICATED §3b-cond
-        item-5 violation: its class field `AtomKnotMassDerivationConjecture.
-        atom_knot_mass_derivation` IS the theorem's conclusion, discharged by
+      - `prop:atom-word-mass-derivation` is an ALREADY-ADJUDICATED §3b-cond
+        item-5 violation: its class field `AtomWordMassDerivationConjecture.
+        atom_word_mass_derivation` IS the theorem's conclusion, discharged by
         a bare projection.  Bean `qou-tmmt` (2026-09-04), 8 confirmed of 9
         candidates, still `todo`.  Do not re-report it.
       - `MassIdentity` reducing to `B_pred >= 0 AND |B_pred - B_AME| <=

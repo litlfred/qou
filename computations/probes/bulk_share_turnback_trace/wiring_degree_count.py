@@ -33,6 +33,6 @@ res = {"first_A_with_incompatible_degree": first_bad,
        "incompatible_bond_end_fraction_by_band": {b: {"ends": e, "incompatible": x, "fraction": str(Fraction(x, e)), "percent": mp.nstr(mp.mpf(100) * x / e, 4)} for b, (e, x) in band_tot.items()},
        "A_ge_13_with_incompatible": sum(1 for a in range(13, 209) if per_a[a]["incompatible_ends"]),
        "A_ge_13_total": 196}
-print(json.dumps(res, indent=1))
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))
 w = q0_stamped({"description": "Addendum C W2: photon-wiring share quantisation vs site degrees in the evaluator complexes (bean qou-rnv9, PR 14142). Scope (a).", "result": res, "per_A": per_a}, "proton")
 json.dump(w, open(os.path.join(H, "wiring-degree-count.witness.json"), "w"), indent=1, default=_mpf_strict_json_default)

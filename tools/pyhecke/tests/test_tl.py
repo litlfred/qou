@@ -130,7 +130,7 @@ def test_full_form_inverse_raises() -> None:
 def test_tl_gram_exact_rejects_a_float_q() -> None:
     """An "exact" Gram built from a float is a contradiction; refuse it."""
     with pytest.raises(TypeError):
-        tl.tl_gram_exact(3, 1.1099785827513808)
+        tl.tl_gram_exact(3, 1.125)
 
 
 def test_tl_gram_mp_inverse_at_substrate_q0() -> None:

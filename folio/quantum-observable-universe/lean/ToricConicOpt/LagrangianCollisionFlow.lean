@@ -29,8 +29,6 @@ set_option autoImplicit false
 
 namespace QOU.Optimization.LagrangianCollisionFlow
 
-open Matrix
-
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 variable {ι : Type*} [Fintype ι] [Nonempty ι] {m : ℕ}
 

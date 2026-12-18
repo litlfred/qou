@@ -24,6 +24,7 @@
     "classical",
     "quantum-group"
   ],
+  "leanRef": "qou:QOU.EightfoldWay.quantum_weight_multiplicities_and_uq_casimir",
   "text": "quantum-weight-multiplicities.md",
   "provenance": "authored"
 }

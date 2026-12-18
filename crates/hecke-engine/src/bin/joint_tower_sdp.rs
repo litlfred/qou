@@ -596,7 +596,7 @@ fn main() {
              RUST_INTEGRATION.md; R3 (Wedderburn PSD) and R5 (SDP solver) deferred."
                 .to_string(),
         design_spec: "prop:joint-tower-sdp-confinement".to_string(),
-        consumed_by: "prop:atom-knot-mass-derivation".to_string(),
+        consumed_by: "prop:atom-word-mass-derivation".to_string(),
         phase: "rust-r1-r2-r3-r4-r5min-r6".to_string(),
         engine: cert::EngineMetadata {
             name: "hecke-engine".to_string(),
@@ -650,7 +650,7 @@ fn main() {
                              of them emits, \
                              categorical-bypass-volmatch-demo.witness.json, is \
                              read by nothing but its own producer. The \
-                             `consumed_by: prop:atom-knot-mass-derivation` \
+                             `consumed_by: prop:atom-word-mass-derivation` \
                              string above is a producer-side declaration with \
                              nothing on the other end: all five blocks in that \
                              proposition family cite d_from_scratch.py and \

@@ -5,7 +5,7 @@ export default conjecture({
   title:
     "Shared-denominator cusp holonomy: roots of $(x; q)_n$ enforce Thurston completeness",
   lean: {
-    ref: "qou:QPochhammer.shared_denominator_cusp_holonomy",
+    ref: "qou:QOU.QPochhammer.shared_denominator_cusp_holonomy",
     validation: "not_checked",
   },
   uses: ["conj:algebraic-geometric-dilog-equivalence"],

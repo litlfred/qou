@@ -47,7 +47,7 @@ exactly what to measure (the above-fixed-band enstrophy fraction as
 
 namespace QOU.FluidDynamics.LowModeUniformity
 
-variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
 
 /-- Block energy: the total spectral energy over the block `range m`. -/
 def blockEnergy (e : ℕ → K) (m : ℕ) : K := ∑ n ∈ Finset.range m, e n
@@ -121,24 +121,20 @@ theorem tail_le_total (k e : ℕ → K) (B m : ℕ)
     (Finset.filter_subset _ _)
     (fun n _ _ => mul_nonneg (sq_nonneg (k n)) (he n))
 
-/-- **The vanishing-viscosity scaling of the Leray bound**: with the
-    q-ladder viscosity `ν_q = ε/(2(1+ε))`, the discrete Leray bound
-    `δ·ν_q·∑Ω ≤ E₀` of `low_mode_block_global` rearranges to
-    `∑Ω ≤ 2(1+ε)·E₀/(δ·ε)` — the cumulative-enstrophy control
-    degrades at the explicit rate `ε⁻¹` because the in-QOU classical
-    limit sends the viscosity itself to zero.  (The fixed-`ν`
-    millennium formulation therefore sits across a substrate-to-
-    physical rescaling; flagged in the module docstring.) -/
-theorem leray_bound_scaling (ε δ E0 S : K) (hε : 0 < ε) (hδ : 0 < δ)
-    (hbound : δ * (ε / (2 * (1 + ε))) * S ≤ E0) :
-    S ≤ 2 * (1 + ε) * E0 / (δ * ε) := by
-  rw [le_div_iff₀ (by positivity)]
-  have h2 : (0 : K) < 2 * (1 + ε) := by positivity
-  calc S * (δ * ε)
-      = (2 * (1 + ε)) * (δ * (ε / (2 * (1 + ε))) * S) := by
-        field_simp
-    _ ≤ (2 * (1 + ε)) * E0 := by
-        exact mul_le_mul_of_nonneg_left hbound (le_of_lt h2)
-    _ = 2 * (1 + ε) * E0 := rfl
+/-- **The vanishing-viscosity scaling of the Leray bound** (cleared-denominator
+    ordered-ring form): with the q-ladder viscosity `ν_q` satisfying
+    `2(1+ε)·ν_q = ε`, the discrete Leray bound `δ·ν_q·∑Ω ≤ E₀` of
+    `low_mode_block_global` rearranges to `(δ·ε)·∑Ω ≤ 2(1+ε)·E₀` — the
+    cumulative-enstrophy control degrades at the explicit rate `ε⁻¹` because
+    the in-QOU classical limit sends the viscosity itself to zero. -/
+theorem leray_bound_scaling (ε δ νq E0 S : K) (hε : 0 < ε)
+    (hν : 2 * (1 + ε) * νq = ε)
+    (hbound : δ * νq * S ≤ E0) :
+    (δ * ε) * S ≤ 2 * (1 + ε) * E0 := by
+  have h2 : (0 : K) ≤ 2 * (1 + ε) := by linarith
+  have hmul : (δ * ε) * S = 2 * (1 + ε) * (δ * νq * S) := by
+    linear_combination -δ * S * hν
+  rw [hmul]
+  exact mul_le_mul_of_nonneg_left hbound h2
 
 end QOU.FluidDynamics.LowModeUniformity

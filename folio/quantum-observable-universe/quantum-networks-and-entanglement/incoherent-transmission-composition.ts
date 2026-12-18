@@ -8,6 +8,7 @@ export default proposition({
   proofs: ["prf:incoherent-transmission-composition"],
   tags: ["transmission", "series-conductance", "ordered-ring", "classical-recovery"],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): forward pointer (reading order; the remark links back): \"; that premise is recorded separately in [the incoherence remark](#rem:incoherent-transmission-premise)\"" },
     {
       kind: "status",
       date: "2026-12-13",

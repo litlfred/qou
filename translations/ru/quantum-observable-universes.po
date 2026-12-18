@@ -28,6 +28,11 @@ msgstr "Объём из жёсткости"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
+msgid "The aether parameter"
+msgstr "Параметр эфира"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
 msgid "Spin labels"
 msgstr "Спиновые метки"
 
@@ -53,8 +58,23 @@ msgstr "Дифференциальные структуры: послойно с
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Aether parameter and deformation"
-msgstr "Параметр эфира и деформация"
+msgid "Braiding eigenvalues and the aether parameter"
+msgstr "Собственные значения сплетения и параметр эфира"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Counting-ring transcription and parameter uniqueness"
+msgstr "Транскрипция в счётное кольцо и единственность параметра"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Quantum gauge group, $q$-steps, and the exceptional divisor"
+msgstr "Квантовая калибровочная группа, $q$-шаги и исключительный дивизор"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Braiding, the Jones--Markov trace and the vertex operator"
+msgstr "Сплетение, след Джонса--Маркова и вершинный оператор"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -98,8 +118,13 @@ msgstr "Вариационные уравнения и волновые фрон
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
-msgid "Particle types and observation"
-msgstr "Типы частиц и наблюдение"
+msgid "Harmonic particle states and categorical points"
+msgstr "Гармонические состояния частиц и категорные точки"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Observation curvature and the observer coend colimit"
+msgstr "Кривизна наблюдения и копредел коконца наблюдателей"
 
 #: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
 msgctxt "title"
@@ -160,3 +185,36 @@ msgstr "Неравенство нулю $d_q^2$ и $q$-якобиатор"
 msgctxt "title"
 msgid "Physical elaborations"
 msgstr "Физические развития"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Задачи: $\\mathrm{SU}(2)$ and Bring's surface as QOUs"
+msgstr "Задачи: $\\mathrm{SU}(2)$ и поверхность Бринга как QOU"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le flot de Reeb: Complements on the Reeb Flow"
+msgstr "Compléments sur le flot de Reeb: Дополнения о потоке Риба"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur l'opérateur de Dirac: Complements on the Dirac Operator"
+msgstr "Compléments sur l'opérateur de Dirac: Дополнения об операторе Дирака"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur les transformations: Complements on Integral Transforms"
+msgstr "Compléments sur les transformations: Дополнения об интегральных преобразованиях"
+
+#: folio/quantum-observable-universe/quantum-observable-universes/quantum-observable-universes.ts
+msgctxt "title"
+msgid "Compléments sur le dilogarithme: Complements on the q-Dilogarithm"
+msgstr "Compléments sur le dilogarithme: Дополнения о q-дилогарифме"
+
+#~ msgctxt "title"
+#~ msgid "Aether parameter and deformation"
+#~ msgstr "Параметр эфира и деформация"
+
+#~ msgctxt "title"
+#~ msgid "Particle types and observation"
+#~ msgstr "Типы частиц и наблюдение"

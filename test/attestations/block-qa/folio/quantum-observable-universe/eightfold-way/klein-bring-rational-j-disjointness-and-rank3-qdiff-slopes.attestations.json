@@ -1,0 +1,43 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes",
+    "path": "folio/quantum-observable-universe/eightfold-way/klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4661051650d8",
+          "ts": "cc35fc836888"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:34:17.070057Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Read .md, -proof.md, QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean (compiles, rc=0, axioms propext/Classical.choice/Quot.sound). Items 1, 2 and the Cayley-Hamilton / slope-sum / Stokes-commutant parts of Item 3 agree with klein_and_bring_elliptic_quotients_negative_rational_j (L143), split_tate_and_colour_curve_disjoint_from_negative_rational_j (L261), patch_variation_obstruction_and_aether_quadratic_extension (L343), companion3_char_poly_and_cayley_hamilton (L523), rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting (L592), gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy (L641). MISMATCH: Item 3 asserts the (0,-r,-r,0) palindromic splitting is 'realized at r=1 by the z-graded coloured-Jones A-polynomial companion, at r=2 by the gluon cubic, at r=4 by the figure-eight g^2 cubic'. The Lean slope theorem only evaluates the abstract quad palindromicCompanionValuations r := <0,-r,-r,0> (L580, slopes by omega); no Lean decl computes the coefficient valuations of gluonCompanion3 / fig8Companion3 (L623/L628 only get det=1 and fixed (1,1,1)), and the narrative proof never argues these realizations (r=1 rests on the garoufalidis-le-2005 citation only). Statement claims more than Lean + proof. Fix: add to the proof the coefficient computation (gluon a2=-(2-q^2-q^-2), a1=2-q^2-q^-2 have lowest q-order -2; fig8 uf+1=u^2-1 has order -4) or move the realization sentence to the scope remark. Minor: 'k_q factors (X-q)(X-q^-1)' is checked in Lean only as the two root evaluations (aetherQuadraticPoly ... = 0)."
+      },
+      {
+        "field_hash": {
+          "md": "65b73606e484",
+          "ts": "ae904983ed9d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-rb-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:57.536575Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Re-review at b0733af8223. Item 3 now claims the (0,-r,-r,0) realisation only for r=2 (gluon cubic) and r=4 (figure-eight g^2 cubic), with lowest q-orders in R[q,q^-1]; Lean folio/quantum-observable-universe/lean/QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean: HasLowestQOrder + hasLowestQOrder_unique, gluonCompanion3_laurent_valuations, fig8Companion3_laurent_valuations (nontrivial CommRing, R[T;T^-1]; gluonCompanion3 :632 = companion3(-(u+1),u+1,-1), fig8 :637 with u^2-2), equal to palindromicCompanionValuations 2/4. Proof md argues these valuations (hand-checked: q^2(2-q^2-q^-2) = -q^4+2q^2-1, q^4(u^2-1) = q^8-2q^6+2q^4-2q^2+1) and the uniqueness of the order, as the Lean does. r=1 moved to the scope remark as 'expected but not shown' (bean qou-kbr1 exists). k_q factorisation now proved in R[X] (aether_quadratic_factorisation). Items 1-2 unchanged, agree. Compiled exit 0; all listed decls axioms propext/Classical.choice/Quot.sound, no sorryAx. Scope remark keeps 85-dps numerical evaluation (remark, not a proof)."
+      }
+    ]
+  }
+}

@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 import time
 from pathlib import Path
@@ -151,7 +152,7 @@ def main():
             res[f"{g} {ref} {lift}"] = v = L_avg(g, ref, lift)
             print(g, ref, lift, "uniform", v["uniform"], "primary", v["primary"],
                   f"({time.time() - t:.0f} s)", flush=True)
-            (HERE / "route_average.out.json").write_text(json.dumps(res, indent=1) + "\n")
+            (HERE / "route_average.out.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

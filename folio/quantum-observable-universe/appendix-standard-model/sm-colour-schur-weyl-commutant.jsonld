@@ -28,7 +28,7 @@
     "color",
     "schur-weyl"
   ],
-  "leanRef": "qou:QOU.StandardModel.JimboColour.commutant_iff_mem_adjoin",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.schurWeyl_commutant",
   "text": "sm-colour-schur-weyl-commutant.md",
   "provenance": "authored"
 }

@@ -4,6 +4,12 @@ Date 2026-12-13. Bean `qou-7kxf` (contact-range half; the exponent half was clos
 Owner card "All three, in that order", third item. Scope (a) negative. Preregistration:
 [`PREREGISTRATION.md`](../../computations/probes/wz_contact_range/PREREGISTRATION.md), committed before the probe ran.
 
+> **Correction (2026-12-13, same day).** The claim below that the range needs a
+> **new** input is wrong about "new". The corpus already supplies the absolute
+> scale conditionally through `conj:electroweak-vev-fixed-point` (v_weak = N_v·m_p),
+> which gives M_W = 80.240 GeV and m_W/m_π = 574.9 (−0.16 %). The mass-map
+> negative below still stands. See `2026-12-13-w-carrier-routes.md`.
+
 ## Answer first
 
 **No.** The corpus has two candidate laws for how a range shrinks, and neither produces the W/Z

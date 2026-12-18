@@ -126,6 +126,7 @@ produced by different computations (dual support here, primal gap there).
 """
 from __future__ import annotations
 
+import json
 import sys
 import warnings
 from pathlib import Path
@@ -144,6 +145,7 @@ import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.optimize import linprog  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -153,11 +155,13 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+set_compute_dps(85)
 NAMES = ["gamma", "s0", "s1", "L+", "L-", "e-"]
 H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
 # window edges bisected independently from the gap, previous probe
-WIN_LO, WIN_HI = 0.47718474189158, 0.56984029056366
+_GAP_WIT = json.loads((HERE / "nfold_ip_coupling_duality_gap_probe.witness.json").read_text(encoding="utf-8"))
+WIN_LO = float(_GAP_WIT["data"]["window_h"]["lower"])
+WIN_HI = float(_GAP_WIT["data"]["window_h"]["upper"])
 
 
 def q_of_h(hv):

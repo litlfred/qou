@@ -24,32 +24,36 @@ NO FLOAT64: all arithmetic in mpmath.mpf. Floats appear only inside display f-st
 import mpmath as mp
 import sys as _sys  # noqa: E402
 from pathlib import Path as _Path  # noqa: E402
-_sys.path.insert(0, str(_Path(__file__).resolve().parent / "substrate"))  # registry
-from q_parameter import Q_MP  # noqa: E402  (proton pin, 71 digits)
+_sys.path.insert(0, str(_Path(__file__).resolve().parent))
+import _path_bridge  # noqa: F401, E402
+from _precision import set_compute_dps  # noqa: E402
 
-mp.mp.dps = 50
+set_compute_dps(80)
 
-# ── inputs (all as exact-string mpf) ───────────────────────────────────────────
+from codata_constants import ame_binding_mev  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+
+# ── inputs (all as exact-string mpf from registry) ─────────────────────────────
 # proton-anchored substrate modulus q₀ (AGENTS.md: default experimental pin)
-Q0 = +Q_MP  # proton pin (registry)
+Q0 = q_at(80)  # proton pin (registry)
 HBAR_Q = 1 - 1 / Q0
 HBAR_Q2 = HBAR_Q ** 2
 
 # average nucleon mass scale (MeV) — the arc's m_N in B/A/m_N
 M_N = mp.mpf("939.0")
 
-# AME2020 binding energies B (MeV) and mass number A. Standard values.
+# AME2020 binding energies B (MeV) and mass number A, sourced from codata_constants.
 # (B is total binding; B/A is binding per nucleon.)
 AME = [
-    ("2H",   mp.mpf("2.224566"),   2),
-    ("4He",  mp.mpf("28.295674"),  4),
-    ("12C",  mp.mpf("92.161728"),  12),
-    ("16O",  mp.mpf("127.619336"), 16),
-    ("40Ca", mp.mpf("342.052087"), 40),
-    ("56Fe", mp.mpf("492.253892"), 56),
-    ("62Ni", mp.mpf("545.259126"), 62),   # the actual B/A peak
-    ("120Sn", mp.mpf("1020.544"),  120),
-    ("238U", mp.mpf("1801.693"),   238),  # heavy: B/A has fallen back
+    ("2H",    +ame_binding_mev(1, 2),    2),
+    ("4He",   +ame_binding_mev(2, 4),    4),
+    ("12C",   +ame_binding_mev(6, 12),   12),
+    ("16O",   +ame_binding_mev(8, 16),   16),
+    ("40Ca",  +ame_binding_mev(20, 40),  40),
+    ("56Fe",  +ame_binding_mev(26, 56),  56),
+    ("62Ni",  +ame_binding_mev(28, 62),  62),   # the actual B/A peak
+    ("120Sn", +ame_binding_mev(50, 120), 120),
+    ("238U",  +ame_binding_mev(92, 238), 238),  # heavy: B/A has fallen back
 ]
 
 # Bethe–Weizsäcker VOLUME coefficient a_V (MeV). Standard fits give ~15.5–15.8 MeV;

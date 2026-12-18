@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.41",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "R.D. Schafer, Structure and representations of nonassociative algebras, Bull. Amer. Math. Soc. 61:6 (1955) 469-484; -, An Introduction to Nonassociative Algebras, Dover, N.Y. 1995.",
+  "issued": {
+    "date-parts": [
+      [
+        1995
+      ]
+    ]
+  }
+}

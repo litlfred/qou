@@ -145,6 +145,19 @@ theorem whitehead_vc_innerSum_half :
         ≤ whiteheadUmax N := two_pi_log_whiteheadS_le_all hN hkmaxrange
     linarith [hstep, hslack, hterm]
 
+/-- `WhiteheadVolumeConjectureLimit` holds for the inner sum at `⌊N/2⌋`:
+    the class is discharged by `whitehead_vc_innerSum_half` (bean qou-1gkf). -/
+instance whiteheadVolumeConjectureLimit_of_innerSum_half (kashaev : ℕ → ℝ)
+    (hk : ∀ N, kashaev N = QOU.Knot.WhiteheadVC.whiteheadInnerSum N (N / 2)) :
+    QOU.Knot.WhiteheadVC.WhiteheadVolumeConjectureLimit kashaev hk where
+  limit := by
+    have hfun : (fun N : ℕ => (2 * π / N) * Real.log (kashaev N))
+        = fun N : ℕ => (2 * π / N) *
+            Real.log (QOU.Knot.WhiteheadVC.whiteheadInnerSum N (N / 2)) :=
+      funext fun N => by rw [hk N]
+    rw [hfun]
+    exact whitehead_vc_innerSum_half
+
 /-
   ROADMAP — remaining bricks to discharge `hsaddle` (all ingredients verified
   present in `QOU.Knot.Clausen`; algebra confirmed to 40 digits in

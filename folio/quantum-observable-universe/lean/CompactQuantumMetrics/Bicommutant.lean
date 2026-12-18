@@ -99,7 +99,6 @@ theorem centralizer_centralizer_eq [FiniteDimensional K V] (A : Subalgebra K (Mo
     [IsSemisimpleModule A V] :
     Subalgebra.centralizer K
       (Subalgebra.centralizer K (A : Set (Module.End K V)) : Set (Module.End K V)) = A := by
-  classical
   refine le_antisymm (fun f hf => ?_) (Subalgebra.le_centralizer_centralizer K)
   let b := Module.finBasis K V
   let v : Fin (finrank K V) → V := fun i => b i

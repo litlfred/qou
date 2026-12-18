@@ -175,7 +175,11 @@ def main() -> int:
     # delta at q0 comes from the exact engine, not a sympy round-trip: it is the
     # quantity the whole convexity argument turns on, so it stays in mpfr.
     d0 = E.DELTA
-    q_break = sp.nsolve(sp.Eq(dq, 2), q, 3.0)   # float64-ok: sympy mpf, a coarse diagnostic bound (>3), never fed back
+    # Exact CRootOf cut of (q - 1)^2 * (q^4 - 1) - 6 * q^4 = q^6 - 2*q^5 - 5*q^4 - q^2 + 2*q - 1 = 0
+    _break_poly = sp.Poly(sp.expand((q - 1) ** 2 * (q ** 4 - 1) - 6 * q ** 4), q)
+    _q_break_root = [r for r in _break_poly.real_roots() if r > 3][0]
+    _q_break_rat = _q_break_root.eval_rational(n=60)
+    q_break = mpfr(int(_q_break_rat.p)) / mpfr(int(_q_break_rat.q))
     print(f"    delta(q0) = {float(d0):.8f};  delta reaches 2 only at q = {float(q_break):.4f}, "  # float64-ok: display only
           f"against q0 = {float(E.Q):.5f}")  # float64-ok: display only
     check("delta is nowhere near the value that would break convexity, so the ordering "

@@ -1,4 +1,4 @@
-**Proof.** Item 1 is a symmetry of each factor. Item 2 is an identity for each factor and the evaluation of one integral, which reduces to one classical dilogarithm value. That value is derived from three standard functional equations, and the integral is brought to it by a series expansion; these are the inputs on which the statement is conditional. Before the evaluation, the proof explains why this integral is the optimal-truncation action of $S$.
+Item 1 is a symmetry of each factor. Item 2 is an identity for each factor and the evaluation of one integral, which reduces to one classical dilogarithm value. That value is derived from three standard functional equations, and the integral is brought to it by a series expansion; these are the inputs on which the statement is conditional. Before the evaluation, the proof explains why this integral is the optimal-truncation action of $S$.
 
 *Item 1.* Exchanging $q$ and $q^{-1}$ swaps the two factors of $(1 - q^j)(1 - q^{-j})$, so every summand of $S$, and hence $S$, is unchanged.
 
