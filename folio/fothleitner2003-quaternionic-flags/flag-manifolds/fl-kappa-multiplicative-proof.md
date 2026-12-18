@@ -5,3 +5,5 @@ L_{g*}\bigl(\Lambda^\ell(h)-\Lambda^r(h)\bigr)+R_{h*}\bigl(\Lambda^\ell(g)-\Lamb
 =L_{gh*}\Lambda-R_{gh*}\Lambda .
 $$
 The right side is $\Lambda^\ell(gh)-\Lambda^r(gh)$. No property of $\Lambda$ is used: every field of the form $\Lambda^\ell-\Lambda^r$ is multiplicative. $\square$
+
+Lean: `FothLeitner2003.lemma_5_3` proves this identity for an abstract monoid with two commuting families of additive translation maps. That is exactly the structure the argument uses.
