@@ -452,6 +452,44 @@ Alexander polynomial `0`, mutual crossings `n₊ = n₋ = 1`, and a knot part wi
 `t³ − t² + t − 1 + t⁻¹ − t⁻² + t⁻³` (not identified). **Still no non-split amphichiral `lk = 0`
 two-component class.** Six strands at length 10 is running (checkpointed).
 
+### 7h. Chirality and split certificates: one class is chiral, one is not split (2026-12-18)
+
+A symmetric Jones polynomial is only a necessary condition for amphichirality, and `d | V` with
+Alexander `0` does not prove a link is split. `computations/probes/higgs_split_chirality_certificate.py`
+tests both directly on every symmetric class of §7c–§7g:
+
+1. **Knot part.** Delete the strand that closes on its own. A braid with one strand deleted is a
+   braid, so this gives the other component `K` exactly, and the deleted component is an unknot.
+2. **Chirality (Murasugi).** For a knot, `V_K(−1) = Δ_K(−1)` in Conway normalisation, which is
+   `≡ 1 mod 4` with sign `(−1)^{σ/2}`. So `V_K(−1) < 0` forces signature `σ(K) ≠ 0`, and then `K`
+   is chiral. Since the other component is an unknot, an isotopy of `K ∪ O` to its mirror would
+   send `K` to `K*`, so the link is chiral too.
+3. **Split test.** If the closure were `K ⊔ O`, its Jones polynomial would be `d·V(K)`. A mismatch
+   proves the closure is not split.
+
+Results:
+
+* The length-11 five-strand class `−A¹⁴ − A⁻¹⁴` has knot part with `V(−1) = −7`, so it is
+  **chiral**. Its Jones `t³ − t² + t − 1 + t⁻¹ − t⁻² + t⁻³` and Alexander `t² − 2t + 1 − 2t⁻¹ + t⁻²`
+  match `9₄₂`, the standard example of a chiral knot whose Jones polynomial cannot see its
+  chirality (identification by these two polynomials only). It drops out.
+* The four-strand length-10 class `σ₀²σ₁²σ₀σ₂⁻¹σ₁⁻³σ₂⁻¹` (and its five-strand copy) is **not split**:
+  `V(L) ≠ d·V(K)`. Its knot part has `V(K) = V(3₁ # 3₁*)` (the square knot, det `9`,
+  `V(−1) = 9`), the other component is an unknot meeting it in `n₊ = n₋ = 2` crossings, so `lk = 0`.
+  The reading in §7f, "knot part with Jones `−t⁴ + 2t³ − …` ⊔ ○", was wrong: that polynomial is
+  `V(L)/d`, which is not a knot's Jones here.
+* Every other symmetric class is consistent with `K ⊔ O`, and its knot part passes the signature
+  test (det `1, 5, 9, 13, 25, 37, 45`).
+
+**So there is one non-split, two-component, `lk = 0`, Jones-symmetric candidate up to 11
+crossings:** a square knot with an unknotted loop clasped through it. A loop around the band of the
+connected sum, separating `3₁` from `3₁*`, has exactly this crossing pattern. That
+"belted square knot" would be amphichiral, because the mirror of the square knot swaps its two
+summands and keeps the belt. This identification is a reading, not a proved isotopy, and
+amphichirality is not proved. As a Higgs reading it is a trefoil and its mirror (a particle–antiparticle
+pair), joined, with a neutral loop bound between them topologically rather than only in the word.
+**Research lead; `4₁` and `T(2,8)` stay open (Carl's tap, 2026-12-04).**
+
 ## 8a. Lepton-slot grading against the jet tower (#9945)
 
 The jet-tower level weight (`LevelWeightEnergy.lean`: `U(ℏ_q^k m) = U(m) − k/(q − 1)`) acts by
