@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-convention-d",
+    "path": "folio/quantum-observable-universe/mass-endomorphism/t-beta-markov-frobenius-collapse-convention-d"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "a407b44664ab",
+          "ts": "6b7f85d681d0",
+          "lean": "9431a9e74b75",
+          "lean_statement": "03af520227f2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:17.036Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Lean t_beta_collapse_conventionD (lean/BraidKnotOctonion/WtraceTwistedPositivity.lean:690) compiled on main+F1+W3 (R9 overlay, 0 errors), axioms propext/Classical.choice/Quot.sound. Hypotheses [Field K][LinearOrder K][IsStrictOrderedRing K], 1<q = the statement's ordered field with q>1; hq0 and NotRootOfUnity follow from 1<q (notRootOfUnity_of_one_lt) and only feed wtrace's definition. wtrace = Σ ocneanuWeight·tr ρ_λ at z=q^3/(q^2+1) (convention D); Hecke.dag is the anti-involution fixing σ_i (dagOp into the opposite algebra). Items: (I) wtrace_dag, (P) wtrace_mul_dag_nonneg, null cone wtrace_mul_dag_eq_zero_iff with 'at most two rows' as rowLen 2 = 0, and the collapse S*S <= tr(XX†) with equality iff ρ_ν(X - S•1)=0 on two-row shapes: all exactly as stated. Hecke K q q⁻¹ n is H_{n+1}: 'every number of strands' means n+1>=1. Not vacuous, no hypothesis assumes the conclusion. No new Matrix literal or field_simp in this block (but see the matrix-use ratchet note in the R9 report)."
+      }
+    ]
+  }
+}

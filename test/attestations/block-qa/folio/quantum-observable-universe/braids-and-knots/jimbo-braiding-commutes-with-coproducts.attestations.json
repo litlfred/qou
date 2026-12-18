@@ -1,0 +1,30 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts",
+    "path": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "dae0be3ee53e",
+          "ts": "f4ece16335bd",
+          "lean": "cd1860ff2648",
+          "lean_statement": "11d760d14792"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:22.184Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Lean jimbo_braiding_commutes_with_coproducts (lean/BraidKnotOctonion/JimboCoproductCommute.lean:524) compiled on main+F1+W3, axioms propext/Classical.choice/Quot.sound. Over [CommRing R] with q*qi=1 (= q a unit), all n, d. Checked the encodings against the statement: braidOp (:55) with jimboDiag = q on x=y, q-qi on x<y, 0 otherwise, plus the swap, is the stated Ř (Ř(e_x⊗e_y)=e_y⊗e_x+[x<y](q-q^-1)e_x⊗e_y); jimboGen_mulVec ties it to jimboHeckeHom (the H_{n+1} action of 'Jimbo's theorem', a proved algebra hom in GeneralNOcneanuMarkovTraceTower); coprodE = tailOp 1 kE a b is Σ_m 1..1⊗E⊗K..K with E=e_ab, K=q on a, qi on b; coprodF = tailOp kF 1 b a is Σ K^-1..K^-1⊗F⊗1..1; diagOp h is h^{⊗(n+1)}; adjacency b+1=a. The invariants corollary is jimboHeckeHom_preserves_invariants (:543). Nit (not blocking): the closing paragraph's colour relabelling x -> d-1-x to prop:colour-singlet-flavour-generator is stated in prose only (outside the italic statement; the .ts authorNote says so)."
+      }
+    ]
+  }
+}

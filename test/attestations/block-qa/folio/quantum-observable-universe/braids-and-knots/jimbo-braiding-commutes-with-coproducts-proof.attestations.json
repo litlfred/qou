@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts-proof",
+    "path": "folio/quantum-observable-universe/braids-and-knots/jimbo-braiding-commutes-with-coproducts-proof"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "b34f77797113",
+          "ts": "2c32bb3b5dbf"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R9-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:46:22.251Z",
+        "reviewed_sha": "11d9a7dc1f237c722a71a02cdce51677c1e5544a",
+        "evidence": "Narrative matches the Lean structure: 'from one generator to the algebra' = jimboHeckeHom_mulVec_comm (:494, induction over FreeAlgebra through RingQuot.mkAlgHom); group-like diagonals = braidOp_diagOp (:462); strands away from k,k+1 and the two strands = braidOp_tailOp (:297) reducing to LocalComm, then localComm_E/localComm_F (:431,:437) by colour cases using q*qi=1; ring generality is the CommRing binder with hqi only. Spot-checked the x=y=a case by hand: q(q v(b,a)+v(a,b)) vs q((q-q^-1)v(b,a)+v(a,b))+v(b,a), equal since -q q^-1 + 1 = 0. Explanatory, not copied."
+      }
+    ]
+  }
+}
