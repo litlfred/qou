@@ -90,7 +90,7 @@ theorem spectral_half_line
 
 `spectral_half_line` takes `spectral_coord` as a hypothesis. Two facts about
 that hypothesis are provable here and are worth separating from what is not
-(bean `qou-qspc`).
+(bean `qou-rsid`).
 
 **What is proved below.** Such a map always *exists* — `ρ := log α / log q` on
 the principal branch, using only `α ≠ 0`, which `LocalQZetaFunction` carries —
@@ -226,7 +226,7 @@ theorem spectral_half_line_is_fixed_locus
 so on its own it is a statement about arbitrary complex numbers, not about the
 Reeb derivation. `QOU.AlgebraicSubstrate.ReebSpectrum` supplies the missing
 object and `HasReebSpectralCoords` the missing identification, as a named
-hypothesis with no instance (bean `qou-qspc`).
+hypothesis with no instance (bean `qou-rsid`).
 
 With both, the arc's intended statement is available and is a theorem: **the
 Reeb spectrum lies on the critical line**, conditional on the identification and
@@ -255,7 +255,7 @@ point — the identification is unproved, and nothing here pretends otherwise. -
       they are jointly satisfiable.
     - `[HasReebSpectralCoords Z R]` — the identification of the Frobenius
       exponents with the Reeb spectrum. **This is the open one** (bean
-      `qou-qspc`); no instance exists, and `hasReebSpectralCoords_satisfiable`
+      `qou-rsid`); no instance exists, and `hasReebSpectralCoords_satisfiable`
       below shows only that the hypothesis is consistent, not that `ξ_q` meets
       it. -/
 theorem reeb_spectrum_on_critical_line
@@ -337,7 +337,7 @@ for `[IsWeilZeta Z]`, so a reader can see at a glance which half of the Weil
 input is doing the work. That matters for a reason beyond tidiness: it isolates
 a *cheap necessary condition* on the identification.
 
-The identification `HasReebSpectralCoords` is open (`qou-qspc`). Anyone
+The identification `HasReebSpectralCoords` is open (`qou-rsid`). Anyone
 proposing that the framework's `ξ_q` satisfies it now has something to check
 that does not require establishing the Hasse–Weil bound first, and
 `reeb_spectrum_sum_re` reduces that check to **one real number**. -/
@@ -379,7 +379,7 @@ theorem reeb_spectrum_reflected_by_functional_equation
     without diagonalising it in the complex plane: the trace of the Reeb
     derivation on the eight fundamental modes, real part, must be `4`.
 
-    So it is a falsification test for `qou-qspc`'s open identification. If the
+    So it is a falsification test for `qou-rsid`'s open identification. If the
     framework's `ξ_q` has `∑ᵢ Re ρᵢ ≠ 4` on its eight modes, then no `IsWeilZeta`
     datum can satisfy `HasReebSpectralCoords` with that operator, and the
     identification is refuted — without ever touching the deep Weil input.
@@ -516,7 +516,7 @@ pins the spectrum to two points, and the pinning is sharply falsifiable.
 The periodicity is carried below as an explicit hypothesis on `R.op` rather than
 imported from `CategoricalReebDerivation`: that structure's `reeb` is an
 endomorphism of a monoidal-category object, and identifying it with a `ℂ`-linear
-operator on an 8-dimensional space is precisely `qou-qspc`'s open problem. What
+operator on an 8-dimensional space is precisely `qou-rsid`'s open problem. What
 is proved here is the *consequence* of periodicity, available to any candidate
 operator that has it. -/
 
@@ -621,7 +621,7 @@ theorem reeb_spectrum_pinned_by_periodicity
     explicit: the Weil inputs `[IsWeilZeta Z]` (functional equation and
     Castelnuovo–Severi, which give the Hasse–Weil bound) and the Reeb
     identification `[HasReebSpectralCoords Z R]`, which has no instance
-    (bean `qou-qspc`). Under them every Reeb eigenvalue has real part `1/2`
+    (bean `qou-rsid`). Under them every Reeb eigenvalue has real part `1/2`
     (`reeb_spectrum_on_critical_line`), and the eight real parts sum to the
     genus `4` (`reeb_spectrum_sum_re_of_isWeilZeta`; that half uses only the
     functional equation, see `reeb_spectrum_sum_re`). -/

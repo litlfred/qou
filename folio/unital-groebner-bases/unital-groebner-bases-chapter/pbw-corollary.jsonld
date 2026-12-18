@@ -14,9 +14,7 @@
   "kind": "corollary",
   "title": "Corollary 9 (PBW)",
   "uses": [
-    "papers/unital-groebner-bases/blocks/thm-ugb-main",
-    "papers/unital-groebner-bases/blocks/thm-buchberger",
-    "papers/unital-groebner-bases/blocks/conj-buchberger-converse"
+    "papers/unital-groebner-bases/blocks/thm-ugb-main"
   ],
   "proofs": [
     "papers/unital-groebner-bases/blocks/prf-pbw"
@@ -32,7 +30,7 @@
   "meta": {
     "paperNumber": "9",
     "paperLocation": "§2, p. 9",
-    "formalStatus": "none"
+    "formalStatus": "proved"
   },
   "provenance": "authored"
 }

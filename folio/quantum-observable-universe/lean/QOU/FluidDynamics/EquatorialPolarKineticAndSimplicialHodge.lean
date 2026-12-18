@@ -292,12 +292,14 @@ theorem simplicial_hodge_general_face_grading {R : Type*} [CommRing R]
   · linear_combination 3 * hF + hInc
   · linear_combination 3 * hF
 
-/-- **Theorem 1.2(1) — Pure Face-Glued Tetrahedral Hodge-2 Trace Identity (`16 N_α - 3 F_int`):**
+/-- **Theorem 1.2(1) — Pure face-glued tetrahedral face-count identity (`16 N_α - 3 F_int`):**
 when `N_α` filled tetrahedral `3`-simplices are glued along `F_int` interior shared `2`-faces with
 no un-filled `2`-faces (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`, `4 N_α = F_ext + 2 F_int`),
 `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and
-`Tr(Δ₂^filled(K)) = 3 F + 4 N_α = 4 F_ext + 5 F_int = 16 N_α - 3 F_int`.
-Proved both over `[CommRing R]` and in truncated natural arithmetic (`F_int ≤ 2 N_α`).
+`3 F + 4 N_α = 4 F_ext + 5 F_int = 16 N_α - 3 F_int`.
+Proved both over `[CommRing R]` and in truncated natural arithmetic (`F_int ≤ 2 N_α`). Only these
+linear identities are proved; the reading of `3 F + 4 N_α` as `Tr(Δ₂^filled(K))` is the cited
+diagonal-entry count of `rem:equatorial-polar-simplicial-hodge-trace-reading`, not formalised here.
 -- Ref: [eckmann1944], [horak-jost2013] -/
 theorem simplicial_hodge2_glued_tetrahedral_trace {R : Type*} [CommRing R]
     {F N_α F_ext F_int : R}
@@ -543,9 +545,10 @@ end OpenKineticGraphRatioSpec
 
 /-- **Master Package (`thm:equatorial-polar-kinetic-and-simplicial-hodge`):**
 bundles (1) the logarithm-free equatorial polar unitary cancellation on `A₀` and cleared
-diffusivity excess + `(5/12) u²` jet, (2) the glued simplicial Hodge-2 trace identity
-`Tr(Δ₂^filled) = 3 F + 4 N_α = 16 N_α - 3 F_int` and `OneCellEdgeShareRule` cleared boundary
-`q`-excess, and (3) the Garland–Oppenheim link SOS localization and exact `K₄ = ∂Δ³` Hodge
+diffusivity excess + `(5/12) u²` jet, (2) the glued face-count identity
+`3 F + 4 N_α = 16 N_α - 3 F_int` (read as `Tr(Δ₂^filled)` only in
+`rem:equatorial-polar-simplicial-hodge-trace-reading`, not here) and `OneCellEdgeShareRule`
+cleared boundary `q`-excess, and (3) the Garland–Oppenheim link SOS localization and exact `K₄ = ∂Δ³` Hodge
 `1`-Laplacian gap `4`. -/
 theorem equatorial_polar_kinetic_and_simplicial_hodge_package
     {R A₀ Ω₁ : Type u} [CommRing R] [Ring A₀] [AddCommGroup Ω₁]
