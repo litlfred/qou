@@ -1452,6 +1452,7 @@ import QOU.EightfoldWay.MesonH4StrandPairAndUvGate
 import QOU.EightfoldWay.MesonJonesTraceUnitRatio
 import QOU.EightfoldWay.MesonLabelEmbeddings
 import QOU.EightfoldWay.MesonOctetTracelessSplit
+import QOU.EightfoldWay.MesonQuotientGenusReading
 import QOU.EightfoldWay.MesonQQbarChannelNotThreeFour
 import QOU.EightfoldWay.MesonRatioSelectionStatus
 import QOU.EightfoldWay.MesonTwelveDimChannels
