@@ -5,6 +5,7 @@ Released under CC BY 4.0 as described in the repository LICENSE.
 import MathlibExt.SkewMonomialNoetherian
 import MathlibExt.NoetherianRetract
 
+
 /-!
 # Quantum affine spaces are Noetherian, and so are their weight-zero parts
 
@@ -122,6 +123,11 @@ noncomputable def QA : Subalgebra R (Module.End R (M R σ)) :=
   (span c).toSubalgebra (by rw [← L_zero c]; exact L_mem_span c 0)
     (fun _ _ ha hb => mul_mem_span c ha hb)
 
+-- Lean v4.35 port: `Ring ↥(QA c)` is no longer found under the tightened isDefEq transparency
+-- (the subalgebra's `Semiring (End R M)` is unfolded from `Module.End.ring`); state it once.
+set_option backward.isDefEq.respectTransparency false in
+noncomputable instance instRingQA : Ring (QA c) := Subalgebra.toRing (R := R) (A := Module.End R (M R σ)) (QA c)
+
 theorem L_linearIndependent : LinearIndependent R (L c) := by
   have h : (LinearMap.applyₗ (single (0 : σ →₀ ℕ) (1 : R)) : Module.End R (M R σ) →ₗ[R] M R σ)
       ∘ L c = fun m => single m 1 := by
@@ -144,8 +150,10 @@ noncomputable def spanEquiv : span c ≃ₗ[R] QA c where
 noncomputable def basis : Module.Basis (σ →₀ ℕ) R (QA c) :=
   (Module.Basis.span (L_linearIndependent c)).map (spanEquiv c)
 
+set_option backward.isDefEq.respectTransparency false in
 @[simp] theorem basis_coe (m : σ →₀ ℕ) : ((basis c m : QA c) : Module.End R (M R σ)) = L c m := by
-  simp [basis, spanEquiv, Module.Basis.span_apply]
+  rw [basis, Module.Basis.map_apply]
+  exact congrArg Subtype.val (Module.Basis.span_apply (L_linearIndependent c) m)
 
 theorem basis_mul (m n : σ →₀ ℕ) : basis c m * basis c n = (chi c m n : R) • basis c (m + n) := by
   apply Subtype.ext

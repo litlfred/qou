@@ -44,8 +44,8 @@ variable {y x : ℂ}
 theorem hasDerivAt_clog_one_sub (h : (1 : ℂ) - x ∈ Complex.slitPlane) :
     HasDerivAt (fun w : ℂ => Complex.log (1 - w)) (-((1 - x)⁻¹)) x := by
   have hinner : HasDerivAt (fun w : ℂ => 1 - w) (-1) x := by
-    simpa using (hasDerivAt_const x (1 : ℂ)).sub (hasDerivAt_id x)
-  have h1 : HasDerivAt (Complex.log ∘ fun w : ℂ => 1 - w) ((1 - x)⁻¹ * (-1)) x :=
+    simpa using (hasDerivAt_id x).const_sub (1 : ℂ)
+  have h1 : HasDerivAt (fun w : ℂ => Complex.log (1 - w)) ((1 - x)⁻¹ * (-1)) x :=
     (Complex.hasDerivAt_log h).comp x hinner
   simpa using h1
 

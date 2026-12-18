@@ -299,7 +299,7 @@ theorem hexSum_mem {d : ℕ} {h : F2} (hd : 2 ≤ d) (hh : Homog d h) (hp : IsPr
   have z2 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc2 i)) (by decide)
   have z3 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc3 i)) (by decide)
   have z4 := piExpr_eq_zero (N := N) hpent (σ := fun i => swp (cyc4 i)) (by decide)
-  simp only [] at S z1 z2 z3 z4
+  try simp only [] at S z1 z2 z3 z4
   rw [z1, z2, z3, z4] at S
   have e03 : xE N (swp 0) (swp 1) = psiL N (Yg 0) :=
     xE_eq_psiL (by simp [swp, peW, peW0]) (by simp [swp, peD, peD0])
@@ -486,7 +486,7 @@ theorem pentagonHexagonLie_of_three_le : ∀ d, 3 ≤ d → PentagonHexagonLie d
   intro d hd3 h hh hp hpent
   have hd : 2 ≤ d := by omega
   have h515 : lin515Expr (d + 1) h = 0 := by
-    simpa only [assocLin, LinearMap.coe_mk, AddHom.coe_mk] using hpent
+    simpa only [assocLin, LinearMap.coe_mk, AddHom.coe_mk, lin515Expr] using hpent
   have hsw := add_swap_eq_zero_of_pentagon hd hh hp h515
   have hR := rPoly_eq_zero hd3 hh hsw (hexSum_mem hd hh hp hsw h515)
   have h513 := lin513_eq_zero (M := d + 1) hd hh hp hsw hR

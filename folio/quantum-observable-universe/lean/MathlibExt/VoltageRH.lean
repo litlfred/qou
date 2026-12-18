@@ -1,6 +1,7 @@
 import MathlibExt.VoltageCount
 import Mathlib.Tactic.LinearCombination
 
+
 /-!
 # `VoltageGraph` — Riemann–Hurwitz for voltage lifts of hypermaps
 
@@ -33,7 +34,6 @@ namespace Sys
 
 variable {G E : Type*} [Group G] [Fintype G] [Fintype E] [DecidableEq E] (s : Sys G E)
 
-open Classical in
 /-- The branch contributions `n − n / m_c` of the cells of tag `j`. -/
 noncomputable def branch (j : Tag) : List ℕ :=
   (Finset.univ : Finset (Quotient (Perm.SameCycle.setoid (s.base j)))).toList.map
@@ -42,11 +42,15 @@ noncomputable def branch (j : Tag) : List ℕ :=
 /-- All branch contributions. -/
 noncomputable def branches : List ℕ := s.branch .P ++ s.branch .T ++ s.branch .M
 
-omit [DecidableEq E] in
+/-- A sum over `Finset.univ` does not depend on the `Fintype` instance (Lean v4.35 port: the
+two sides of `branch_sum` now carry different, propositionally equal, instances). -/
+theorem sum_univ_fintype_irrel {α : Type*} (i₁ i₂ : Fintype α) (f : α → ℚ) :
+    @Finset.sum α ℚ _ (@Finset.univ α i₁) f = @Finset.sum α ℚ _ (@Finset.univ α i₂) f := by
+  rw [Subsingleton.elim i₁ i₂]
+
 theorem branch_sum (j : Tag) :
     ((s.branch j).sum : ℚ) =
       Fintype.card G * numCycles (s.base j) - numCycles (s.lift j) := by
-  classical
   rw [lift, numCycles_liftPerm, branch]
   have hn : (Fintype.card G : ℚ) ≠ 0 := by exact_mod_cast Fintype.card_ne_zero
   rw [Finset.sum_map_toList, Nat.cast_sum]
@@ -59,8 +63,9 @@ theorem branch_sum (j : Tag) :
       rw [Nat.cast_sub (Nat.div_le_self _ _), Nat.cast_div hd hm]
       ring)]
   rw [Finset.sum_sub_distrib, ← Finset.mul_sum, Finset.sum_const, Finset.card_univ,
-    nsmul_eq_mul, numCycles, Nat.card_eq_fintype_card]
-  ring
+    nsmul_eq_mul, numCycles, Fintype.card_eq_nat_card, mul_comm]
+  -- Lean v4.35 port: the two sums run over `Finset.univ` for two (equal) `Fintype` instances.
+  exact congrArg₂ (· - ·) rfl (congrArg₂ (· * ·) rfl (sum_univ_fintype_irrel _ _ _))
 
 /-- **Riemann–Hurwitz for voltage lifts.** -/
 theorem rh (g h : ℕ)

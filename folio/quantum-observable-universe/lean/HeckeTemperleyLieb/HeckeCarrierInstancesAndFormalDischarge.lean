@@ -20,6 +20,9 @@ import Mathlib.Order.Fin.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # Constructive `[CommRing R]` Inhabitants for the 7 Hecke, Markov, Tableau & KL Carriers
 
@@ -193,14 +196,13 @@ theorem hecke_tower_twGen_injective (R : Type u) [CommRing R] [Nontrivial R] :
       rw [Equiv.swap_apply_of_ne_of_ne (by omega) (by omega), Equiv.swap_apply_left] at h1
       omega
   have hcoeff :
-      (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)) (Equiv.swap i (i + 1)) =
-        (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) :=
-    congrArg (fun f : MonoidAlgebra R (Equiv.Perm ℕ) => f (Equiv.swap i (i + 1))) himg
-  have hL : (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 1 :=
-    Finsupp.single_eq_same
-  have hR : (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 0 := by
-    change (Finsupp.single (Equiv.swap j (j + 1)) (1 : R)) (Equiv.swap i (i + 1)) = 0
-    rw [Finsupp.single_apply, if_neg hswap.symm]
+      (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) =
+        (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) :=
+    congrArg (fun f : MonoidAlgebra R (Equiv.Perm ℕ) => f.coeff (Equiv.swap i (i + 1))) himg
+  have hL : (MonoidAlgebra.single (Equiv.swap i (i + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) = 1 :=
+    by rw [MonoidAlgebra.coeff_single, Finsupp.single_eq_same]
+  have hR : (MonoidAlgebra.single (Equiv.swap j (j + 1)) (1 : R)).coeff (Equiv.swap i (i + 1)) = 0 := by
+    rw [MonoidAlgebra.coeff_single, Finsupp.single_apply, if_neg hswap.symm]
   rw [hL, hR] at hcoeff
   exact (one_ne_zero : (1 : R) ≠ 0) hcoeff
 
@@ -351,7 +353,10 @@ theorem sigma_inv_braid {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
   have hb : u * v * u = v * u * v :=
     Units.ext (QOU.SchurWeyl.Hecke.σ_braid K q qi n i hi)
   have hbi : (u * v * u)⁻¹ = (v * u * v)⁻¹ := congrArg Inv.inv hb
-  simpa only [mul_inv_rev, mul_assoc, Units.val_mul] using congrArg Units.val hbi
+  have h := congrArg Units.val hbi
+  simp only [mul_inv_rev, mul_assoc, Units.val_mul] at h
+  rw [mul_assoc, mul_assoc]
+  exact h
 
 /-- Inverse generators `σInv_i` far-commute whenever `q * qi = 1`. -/
 theorem sigma_inv_commute {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
@@ -362,7 +367,9 @@ theorem sigma_inv_commute {K : Type*} [CommRing K] {q qi : K} (hqi : q * qi = 1)
   let v := QOU.SchurWeyl.Hecke.σUnit K q qi n hqi j
   have hc : u * v = v * u := Units.ext (QOU.SchurWeyl.Hecke.σ_commute K q qi n i j hij)
   have hci : (v * u)⁻¹ = (u * v)⁻¹ := congrArg Inv.inv hc.symm
-  simpa only [mul_inv_rev, Units.val_mul] using congrArg Units.val hci
+  have h := congrArg Units.val hci
+  simp only [mul_inv_rev, Units.val_mul] at h
+  exact h
 
 /-- Lifted `K`-algebra map `Hecke K q qi n →ₐ[K] TwistAlg τ (Hecke K q qi n)` underlying the
 `τ`-semilinear bar endomorphism. -/

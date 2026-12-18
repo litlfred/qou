@@ -1,6 +1,9 @@
 import HeckeTemperleyLieb.SpechtActionInjective
 import HeckeTemperleyLieb.SpechtStandardBasis
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 # QOU.BraidKnot.SpechtWedderburnCriterion — W1+W3 reduces to one number
 
@@ -54,6 +57,13 @@ open Equiv (Perm)
 open Module
 
 variable {k : Type} [Field k] [CharZero k]
+
+/-- Lean v4.35 port: Mathlib 56a0058 no longer finds `AddCommGroup (End k S^μ)` through the
+`Finsupp` module/group diamond of the Specht submodule; supply the linear-map instance. -/
+noncomputable local instance instAddCommGroupEndSpecht (μ : YoungDiagram) :
+    AddCommGroup (Module.End k (SpechtSubmodule (k := k) μ)) :=
+  @LinearMap.addCommGroup k k (SpechtSubmodule (k := k) μ) (SpechtSubmodule (k := k) μ) _ _ _
+    (Submodule.addCommGroup _) _ (Submodule.module _) (RingHom.id k)
 
 omit [CharZero k] in
 /-- An injective linear map between finite-dimensional spaces of equal dimension is onto.
