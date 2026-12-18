@@ -1,3 +1,3 @@
 **In this paper.** The [photon](#def:photon) and the [electron](#def:electron-knot) are braid words, and an [antiparticle](#def:antiparticle) is the mirror word. Electric charge is read from crossings: the [Coulomb charge](#def:coulomb-charge) of a braid word is half its writhe, the count of positive crossings minus negative ones, so charge comes from how strands wind, not from a phase put in by hand.
 
-**Derived or conditional.** The charge reading and the photon word are definitions in Volume I and Chapter *The Particles, Defined*; the numerical value of the fine-structure constant is a comparison with experiment and lives in Volume III.
+**Derived or conditional.** The charge reading and the photon word are definitions in Volume I and Chapter *Particles*; the numerical value of the fine-structure constant is a comparison with experiment and lives in Volume III.

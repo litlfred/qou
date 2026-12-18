@@ -11,7 +11,7 @@ import { chapter, section } from "../../schema/builders";
  * reader with only a passing acquaintance with the Standard Model.
  */
 export default chapter({
-  title: "The Particles, Defined",
+  title: "Particles",
   label: "chap:particles-defined",
   sections: [
     section({
@@ -28,6 +28,11 @@ export default chapter({
       title: "The photon",
       label: "sec:particles-defined-photon",
       blocks: ["pd-photon-guide", "photon"],
+    }),
+    section({
+      title: "Pilot waves",
+      label: "sec:particles-defined-pilot-waves",
+      blocks: ["pilot-wave-scope"],
     }),
     section({
       title: "Leptons",
