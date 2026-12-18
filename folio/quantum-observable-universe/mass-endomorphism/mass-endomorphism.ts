@@ -110,6 +110,8 @@ export default chapter({
         "categorical-mass-markov-framing-invariance",
         "categorical-mass-markov-framing-invariance-proof",
         "categorical-mass-markov-framing",
+        "mass-identity-kz-every-coupling",
+        "mass-identity-kz-every-coupling-proof",
         "atomic-mass-gb-nf",
         "hecke-branching-trace-decomposition",
         "hecke-branching-trace-decomposition-proof",
