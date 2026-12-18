@@ -441,6 +441,88 @@ Core definitions, axioms and master parameters are unchanged.
 - (C) Look for the covariance in the vacuum-ring formalism, i.e. how `τ` acts on maps between
   sectors.
 
+## 6f. Sixth round (after the 20:19Z tap "Seek covariance in vacuum ring")
+
+Owner card 2026-12-18 20:19Z (`cmsg_01CLiYvjTLE97k3bqmy2GDQM6rugsXXLeo7mjNCHhu3p8r`), verbatim
+option *"Seek covariance in vacuum ring"*. The task was to derive the covariance rule
+`ΦXΦ⁻¹ = χ(Φ)X` (§6e) inside the vacuum-ring formalism before naming any new premise. No premise
+was named, and the conjecture statement is unchanged. The Noetherian observability axiom
+(condition 3(b) of `def:quantum-observable-universe`, PR #15560) is on main. I checked this with
+`git log origin/main` before using rank 2 here. No probe ran against data.
+
+**Literature.**
+- Alev–Chamarie, *Dérivations et automorphismes de quelques algèbres quantiques*, Comm. Algebra 20
+  (1992) 1787–1802, Prop. 1.4.4. For `q ≠ ±1` the automorphisms of the quantum plane are the
+  diagonal torus `(k*)²`. Metadata comes from the citation in de Santana et al.,
+  arXiv:2505.19295 (*On isotropy groups of quantum plane*); I did not fetch the original.
+- Alvarez–Vivas, J. Algebra 424 (2015) 540–552, Thm A: `k_q[x,y] ≅ k_{q₁}[x,y]` iff
+  `q₁ ∈ {q, q⁻¹}`. Swapping the generators gives the `q ↔ q⁻¹` isomorphism. Also cited via
+  arXiv:2505.19295.
+- Ng–Schauenburg, *Higher Frobenius–Schur indicators for pivotal categories*, arXiv:math/0503167
+  (Contemp. Math. 441). Background for the sign that orientation reversal (the pivotal dual)
+  puts on `Hom(1, V ⊗ V)`. Only the abstract was read.
+
+**Set-up (standard).** At rank two the vacuum ring is the quantum plane with duality matrix
+`E_s = (0, 1; −s, 0)`, where `s = q⁻¹` as in `prop:transcription-fibre-rank-two`.
+- A linear map `X` of `τ(V) ≅ R²` pulls `τ(coev)` back to `XᵀEX`.
+- Reversing the orientation of the cup replaces `τ(coev)` by its transpose: `A_{Eᵀ} = A_E^op`,
+  the mirror `q ↦ q⁻¹`.
+- So the orientation character of a map is intrinsic to the vacuum ring:
+  - `χ = +1` when `XᵀEX ∝ E`, an automorphism;
+  - `χ = −1` when `XᵀEX ∝ Eᵀ`, an isomorphism onto the mirror.
+- This is the vacuum-ring meaning of `ΦXΦ⁻¹ = χ(Φ)X`. No representation of `Aut^±(Bring)` is
+  needed to define it.
+
+**R13 proved, standard (Lean §13).**
+- `hodgeJ_mirrors_coev`: `Jᵀ E_s J = −E_sᵀ` for every `s`. The rotation `J` (`J² = −1`) maps
+  the quantum vacuum ring onto its mirror, so it has character `−1`.
+- `holomorphic_vacuum_morphism_dichotomy`: for `0 < s ≠ 1`, a map `p + rJ` is an automorphism
+  only if `r = 0` (scalar), and a mirror map only if `p = 0` (`X = rJ`).
+- `classical_point_mixes`: at `s = 1`, `1 + J` is an automorphism up to `2`. So the dichotomy
+  needs `q ≠ ±1`.
+- Axioms: `hodgeJ_mirrors_coev` uses `propext` only; the other two use
+  `propext, Classical.choice, Quot.sound`. No proof holes.
+- These are the holomorphic part of Alev–Chamarie plus the swap isomorphism, proved directly over
+  a `CommRing` (the dichotomy over a strictly ordered one).
+
+**What is derived.**
+- At `q ≠ ±1` the parity is no longer a choice. Any holomorphic map that respects the rank-two
+  vacuum ring, sending it to itself or to its mirror, has a definite orientation character.
+- The even case is a scalar, which gives no CP violation (`cp_even_map_gives_no_cp`).
+- The odd case is `rJ`, the Hodge-dual coupling (`orientationOddFlip_iff_cpOddCouplingMap`,
+  `cpOddCouplingMap_iff_hodgeDualSpurionBridge`).
+- The odd character is exactly "maps the vacuum ring to its mirror", which is how an
+  orientation-reversing isometry acts on `τ(coev)`.
+- §6e point 1 already derived that the up/down flip is orientation-reversing (the pair `((34), c)`).
+- So the covariance rule of §6e is no longer an independent rule. In the vacuum ring it follows
+  from asking that the down→up coupling map be the `τ`-image of the up/down flip, a morphism from
+  the vacuum ring onto its orientation reversal.
+- At the classical point `q = 1` this fails (`classical_point_mixes`). The quantum deformation
+  `q ≠ ±1`, together with the observability axiom (rank 2), is what makes the CKM phase exactly
+  `π/2` in this route.
+
+**What is not derived (no-go of the formalism as it stands).**
+1. The vacuum ring does not say that the down→up coupling is the `τ`-image of the flip isometry
+   `((34), c)` acting on `τ(V)`. The corpus has no functor from isometries of Bring's curve to
+   maps of `τ(V)`.
+2. It does not say that the rotation `J` on `τ(V)`, the canonical mirror map, is the Hodge star
+   on the multiplicity plane of `H¹(Bring)`. That identification of the rank-two fibre with the
+   multiplicity plane is still not made; §6c flagged it.
+
+Both are statements about how Bring's cohomology maps to the vacuum ring. Neither is a
+consequence of the current axioms or definitions, so I stopped there.
+
+**Statement change to put on a card (not made).** `conj:ckm-hodge-dual-coupling` could be
+restated over the vacuum ring:
+
+> The down→up coupling is a holomorphic map of the rank-two fibre `τ(V)` that carries the vacuum
+> ring onto its orientation reversal (`XᵀE_sX ∝ E_sᵀ`).
+
+With `q ≠ ±1` this implies `X = rJ` by R13. The current premise names `σ` and `H¹(Bring)`. This
+form names only the vacuum ring, so it obeys the owner's 2026-12-18 rule that statements not
+needing observability are stated in the vacuum-ring formalism. It uses rank 2, hence the
+observability axiom. The open bridges are (1) and (2) above.
+
 ## 7. Decisions only Carl can make
 
 1. Whether the generation basis is graded by the Bring face rotation `C₅` (needed for R5)
@@ -454,8 +536,10 @@ Core definitions, axioms and master parameters are unchanged.
 5. (Decided 19:31Z, "Restate as CP-odd map", §6d.) Still open: whether any corpus datum marks one
    of the four `C₅`-fixed face centres (R10).
 6. (Decided 19:52Z, "Orientation-odd flip premise", §6e.)
-7. Open for a later card: whether to adopt a coupling-covariance rule (couplings between sectors
-   transform by the character of the relating isometry), which with §6e point 1 derives the premise.
+7. (20:19Z "Seek covariance in vacuum ring", §6f: covariance reduced to the vacuum-ring mirror
+   character; no premise named.)
+8. Open for a later card: restate `conj:ckm-hodge-dual-coupling` over the vacuum ring (§6f, last
+   paragraph), and whether to identify the rank-two fibre with the `H¹` multiplicity plane.
 
 ## Sources
 
@@ -480,3 +564,5 @@ Core definitions, axioms and master parameters are unchanged.
 - https://arxiv.org/pdf/1402.0507
 - https://ar5iv.labs.arxiv.org/html/1903.00792
 - https://arxiv.org/pdf/1302.3991
+- https://arxiv.org/html/2505.19295v3
+- https://arxiv.org/abs/math/0503167
