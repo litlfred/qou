@@ -13,7 +13,7 @@ import QOU.Transcendental.BraidKnotOctonion.FigureEightVolume.VOL41EqVolFigure8
 `ℚ(√3)`: the ε-jet `Φ₁(h) = Σ aₙ hⁿ` at the geometric saddle and the trivial-connection series
 `Φ₀(h) = Σ b_m h^{2m}`. Both diverge (Gevrey-1). This file is the one archimedean step: it reads
 the jets at `h = 2π/N` in `ℝ` and states the superasymptotic (optimal-truncation) bound as a
-**named hypothesis**, then derives the per-level cut from it.
+**named hypothesis** (an open conjecture of Garoufalidis–Zagier, see below), then derives the per-level cut from it.
 
 * `KashaevOptimalTruncation41 C N₀`: for `N ≥ N₀`, with `Φ₁` truncated at `n₁ = ⌊N·Vol/π⌋`
   (its Borel radius is `2·Vol`, so the smallest term sits at `n ≈ 2·Vol/h`) and `Φ₀` at
@@ -27,15 +27,21 @@ the jets at `h = 2π/N` in `ℝ` and states the superasymptotic (optimal-truncat
   part. Compare `KashaevSharpBand` (width `O(1)` in `log`) and `KashaevConstantCut` (useful only
   from `N ≈ 10⁷`).
 
-Status of the hypothesis: open here. It is the standard Berry–Howls/Dingle superasymptotic
-statement for a Borel-resurgent series and is consistent with the resurgent structure of
-Garoufalidis–Gu–Mariño; whether the quantum-modularity proofs of Garoufalidis–Zagier for `4₁`
-already imply it has not been checked.
+Status of the hypothesis: an open conjecture. It is Garoufalidis–Zagier's refined quantum
+modularity conjecture for `4₁` at `γ = S` (their displayed formula with `Φ^{(4₁,σ₁)}` and
+`Φ^{(4₁,σ₀)}`, stated with `≈` up to exponentially small error; arXiv:2111.06645, §"optimal
+truncation"), where they also observed the leftover `1 − h² + 47/12 h⁴ + …` (`h = 2πi/X`
+there; `Φ₀` here, `h` real). What is proved in the literature is the fixed-order version
+(every `O(hⁿ)`, not exponential precision): Andersen–Hansen 2006 for `4₁`, and the quantum
+modularity statements of Bettin–Drappeau (arXiv:1905.02045). Their smoothed-optimal-truncation
+method is announced in "Resummation of factorially divergent series" (in preparation).
 
 Archimedean step: T2 kashaev_mem_epsJet_cut
 
 -- Ref: [garoufalidis-gu-marino2020] S. Garoufalidis, J. Gu, M. Mariño, The resurgent structure of quantum knot invariants, arXiv:2007.10190.
 -- Ref: [garoufalidis-zagier2021] S. Garoufalidis, D. Zagier, Knots, perturbative series and quantum modularity, arXiv:2111.06645.
+-- Ref: [andersen-hansen2006] J. E. Andersen, S. K. Hansen, Asymptotics of the quantum invariants for surgeries on the figure 8 knot, J. Knot Theory Ramifications 15 (2006) 479-548.
+-- Ref: [bettin-drappeau2019] S. Bettin, S. Drappeau, Modularity and value distribution of quantum invariants of hyperbolic knots, arXiv:1905.02045.
 -- Ref: [berry-howls1990] M. V. Berry, C. J. Howls, Hyperasymptotics, Proc. R. Soc. Lond. A 430 (1990) 653-668.
 -/
 
