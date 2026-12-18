@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-28T14:32:56.933364+00:00",
-  "commitSha": "4a828cc1b8c26095b5da8a54d97e866c76e7b7b6",
+  "computedAt": "2026-12-18T14:44:54.017840+00:00",
+  "commitSha": "fc5e2fd94f67435fca7dde11791d9d5c3c43936f",
   "assertions": [
     {
       "name": "bring_regular_map_chi_neg6_genus_4_betti_8",
@@ -54,7 +54,7 @@
     },
     {
       "name": "ew_vev_proton_within_1sigma_codata_gf",
-      "computed": "246.21964356171226358416855662477162517473843713881623406980852172803055288414575",
+      "computed": "246.21964359865682160650688068768638026424858759956090581125585555511068421397655",
       "expected": "246.21965079413737804757656897241980682466964533231959241832325515517361961844917",
       "passed": true,
       "tolerance": "0.000063329255959699206967919570797825733655287852564262256954363944186011015020708756",
@@ -103,27 +103,25 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 11,
+  "durationMs": 10,
   "computation": "accuracy-conditional-discharge-probe",
   "scriptFile": "accuracy_conditional_discharge_probe.py",
-  "scriptHash": "f598da54db32",
-  "scriptCommitSha": "d72091ad401a5f04d18cf1172879978782a16004",
+  "scriptHash": "49ae2629e62a",
+  "scriptCommitSha": "a5d0a8bcab562b6c63b97cde5941a3bfc46c7085",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.12",
-    "numpy": "2.5.0",
-    "scipy": "1.18.0",
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
-    "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
-    "cvxpy": "absent",
-    "pyhecke_native_build": "a9f23cb94545f585"
+    "cvxpy": "1.9.4"
   },
   "invocation": {
     "argv": [
@@ -172,8 +170,8 @@
       "passed": true,
       "ew_parameter_box_contains_proton_q0_pi": true,
       "em_parameter_box_contains_proton_q0_pi": true,
-      "ewNvProtonLo": "2624181688191/10000000000",
-      "ewNvProtonHi": "1312090844097/5000000000",
+      "ewNvProtonLo": "328022711073/1250000000",
+      "ewNvProtonHi": "2624181688587/10000000000",
       "ewNvProtonCut_width": "3/10000000000",
       "ew_cubic_worst_lo_negative": true,
       "ew_cubic_worst_hi_positive": true,
@@ -187,11 +185,11 @@
     },
     "proton_pinned_observables_80dps": {
       "pin_policy": "Strictly proton-pinned per owner ruling 2026-11-28; muon pin on hold until rederivation.",
-      "N_v_pred": "262.41816881923108883916431207783126215819974999426634492808107452004015115363074",
-      "v_weak_pred_GeV": "246.21964356171226358416855662477162517473843713881623406980852172803055288414575",
+      "N_v_pred": "262.41816885860618955742983088045079629390061863183928778080573441665062926768239",
+      "v_weak_pred_GeV": "246.21964359865682160650688068768638026424858759956090581125585555511068421397655",
       "v_weak_exp_GeV": "246.21965079413737804757656897241980682466964533231959241832325515517361961844917",
-      "v_weak_err_ppb": "-29.373874469956058980987486427537814918225689233899495802224696632799471514189893",
-      "v_weak_pull_sigma": "-0.11420353839410179043789169711873066921720228571746563281484766255486341648469280",
+      "v_weak_err_ppb": "-29.223827315298905215721458934623832679942980085218002757276927788371529120391898",
+      "v_weak_pull_sigma": "-0.11362016571014275725645471611423310316749803061974154424209692857931553084151615",
       "alpha_EM_inv_FormB_pred": "137.03599912695091242017270049642000673995567550571804579375172154645555275802295",
       "alpha_EM_inv_FormB_err_ppb": "-0.36522583759310081907456410985734104109046988399913156385788934511383857977097615",
       "alpha_EM_inv_FormB_pull_sigma": "-2.3832898847536809287419044409544916425848549622022989739783070115227167899431589",

@@ -3064,7 +3064,7 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     obs_target_section = _observational_target_block(REPO_ROOT, obs, ame, loaded["computations/probes/beta_error_floor/beta-error-floor.witness.json"]["data"], _q_sc, _o, gl_rel, es_rows)
     beta_bench_rows.append(
         f"| Electroweak VEV $v_{{\\mathrm{{weak}}}}$ ($N_v = {_fmt_fixed(nv_pred, 6)}$) | "
-        f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - \\hbar_q^2 \\alpha_v)$ | "
+        f"Bring–Schwinger fixed point $1/\\alpha_v = T_{{\\mathrm{{EW}}}} - \\alpha_v H(1 - h^2 \\alpha_v)$, $h = q - q^{{-1}}$ | "
         f"`{_fmt_fixed(vew_pred, 6)} GeV` | `{_fmt_fixed(vew_exp, 6)} ± {_fmt_sci(vew_sig_exp, 2)} GeV` | "
         f"**`{_fmt_fixed(vew_ppb, 2, signed=True)} ppb`** | `{_fmt_ppq(vew_ppb / TEN_9)}` | "
         f"**`{_fmt_fixed(vew_pull, 2, signed=True)}σ`** | {_st('v_weak')}: Bring–Schwinger fixed point ($G_F$ within $1\\sigma_{{\\mathrm{{exp}}}}$!) |"

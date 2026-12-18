@@ -2,11 +2,11 @@
  * MEQOU volume map: which existing chapter of this paper belongs to which
  * volume of *The Mechanics and Elements of Quantum Observable Universes*.
  *
- * Owner ruling 2026-11-28 (docs/coordination/owner-rulings.md): the monograph
- * is to be split into separate papers MEQOU 0, I, II, ..., in logical order.
- * Volume 0 is the entry point that tells a physicist where the results and key
- * formulas are. Comparisons with experimental data sit in one marked
- * comparison chapter at the end of Volumes IV and V, and no proof cites them.
+ * Owner ruling 2026-12-18 (docs/coordination/owner-rulings.md): three
+ * volumes, I Mechanics, II Elements, III Empirical Comparisons, after front
+ * matter. This replaces the seven-volume split of 2026-11-28 (MEQOU 0-VI).
+ * Comparisons with experimental data sit in Volume III, over R = the real
+ * numbers, and nothing in Volumes I-II cites them.
  *
  * This file is DATA ONLY and changes nothing that is rendered. The paper
  * manifest (./quantum-observable-universe.ts) still lists every chapter in its
@@ -48,8 +48,11 @@ export const MEQOU_TITLE = "The Mechanics and Elements of Quantum Observable Uni
 
 export const meqouVolumes: MeqouVolume[] = [
   {
+    // Front matter, not a volume (owner ruling 2026-12-18: three volumes).
+    // It summarises all three volumes, so the checker does not count its
+    // forward citations.
     number: "0",
-    title: "Prolegomena",
+    title: "Front Matter",
     chapters: ["introduction", "authors-note"],
     // Owner, 2026-11-28 18:52Z. Dense mathematics is kept to one column with a
     // brief explanation of the notation, and every formula is cross-linked to
@@ -66,53 +69,39 @@ export const meqouVolumes: MeqouVolume[] = [
     ],
   },
   {
+    // Owner ruling 2026-12-18 (17:31Z): "Vol 1 title = Mechanics". The
+    // vacuum, braid interactions, models and three-dimensional quantum
+    // geometry; no particle is named.
     number: "I",
-    title: "Quantum Universes and their Models",
+    title: "Mechanics",
     chapters: [
       "quantum-universes",
       "dynamics-of-the-vacuum",
       "quantum-observable-universes",
       "models-of-qous",
       "lifting-and-descent",
+      "braids-and-knots",
+      "quantum-networks-and-entanglement",
+      "brings-surface",
+      "mass-endomorphism",
+      "climax-volume-mass",
     ],
   },
   {
+    // Owner ruling 2026-12-18 (17:31Z): "Vol II = Elements". Opens with a
+    // definitions section (photon, hadron, electron, neutron, ...); its main
+    // content explains the Standard Model and the eightfold way for a reader
+    // with only a passing acquaintance with them. The emergence chapters
+    // close it because they cite mass-theory and particle blocks.
     number: "II",
-    title: "Braids, Hecke Algebras and the Mass Endomorphism",
-    chapters: ["braids-and-knots", "quantum-networks-and-entanglement", "mass-endomorphism", "climax-volume-mass"],
-  },
-  {
-    number: "III",
-    title: "Bring's Surface",
-    chapters: ["brings-surface"],
-  },
-  {
-    number: "IV",
-    title: "Particles and Couplings",
+    title: "Elements",
     chapters: [
       "knots-particles-confinement",
       "eightfold-way",
       "mass-theory",
-      "predicted-spectra",
-      // Whole chapter for now; its nuclear sections move to Volume V's
-      // comparison chapter in a later PR.
-      "observations",
-    ],
-    comparison: ["observations"],
-  },
-  {
-    number: "V",
-    title: "Nuclei, Atoms and Molecules",
-    chapters: [
       "nuclear-interactions",
       "molecular-construction",
       "organic-chemistry",
-    ],
-  },
-  {
-    number: "VI",
-    title: "Dynamics, Information and Emergence",
-    chapters: [
       "gravity-spacetime",
       "fluid-dynamics",
       "stochastic-mechanics",
@@ -120,13 +109,28 @@ export const meqouVolumes: MeqouVolume[] = [
       "measurement-observation",
     ],
   },
+  {
+    // Owner ruling 2026-12-18 (17:31Z): "Volume III = Empirical
+    // Comparisons. Assume R=real numbers for ease." Each comparison cites
+    // the lemma or definition that defines the model and shows the results.
+    // The whole volume is the comparison quarantine: nothing in Volumes I-II
+    // may cite it.
+    number: "III",
+    title: "Empirical Comparisons",
+    chapters: ["predicted-spectra", "observations"],
+    comparison: ["predicted-spectra", "observations"],
+  },
 ];
 
-/** Annex chapter directory -> the volume it is to travel with. */
+/**
+ * Annex chapter directory -> the volume it is to travel with. The annexes
+ * form one Appendices part after Volume III (owner ruling 2026-12-10); this
+ * map only says which volume's indices list them.
+ */
 export const annexes: Record<string, string> = {
-  "appendix-knot-periodic-table": "V",
-  "appendix-mass-binding-algorithms": "V",
-  "appendix-standard-model": "IV",
+  "appendix-knot-periodic-table": "II",
+  "appendix-mass-binding-algorithms": "II",
+  "appendix-standard-model": "II",
   "appendix-surreals": "I",
   "appendix-formalisation-notes": "0",
   notation: "0",
