@@ -704,6 +704,18 @@ theorem iotaH_injective : Function.Injective (iotaH qU) := by
     linear_combination h1 + (qU : R) ^ 2 * e1
   · exact e1
 
+/-- The twisted Burau generator `q · σ₁` on a vector, entry by entry. -/
+theorem bu1Q_mulVec (t : Rˣ) (x : Fin 2 → R) :
+    ((scalU qU).val * (bu1 t).val) *ᵥ x = ![(qU : R) * (-(t : R) * x 0 + x 1), (qU : R) * x 1] := by
+  rw [scalU_val]
+  funext k; fin_cases k <;> simp [bu1, Matrix.mulVec, dotProduct, Fin.sum_univ_two, mul_fin_two] <;> ring
+
+/-- The twisted Burau generator `q · σ₂` on a vector, entry by entry. -/
+theorem bu2Q_mulVec (t : Rˣ) (x : Fin 2 → R) :
+    ((scalU qU).val * (bu2 t).val) *ᵥ x = ![(qU : R) * x 0, (qU : R) * ((t : R) * x 0 - (t : R) * x 1)] := by
+  rw [scalU_val]
+  funext k; fin_cases k <;> simp [bu2, Matrix.mulVec, dotProduct, Fin.sum_univ_two, mul_fin_two] <;> ring
+
 theorem gen_iotaH {t : Rˣ} (ht : (t : R) = ((qU⁻¹ : Rˣ) : R) ^ 2) (i : Fin 2) (x : Fin 2 → R) :
     (heckeB3 qU (σ i) : M6 R) (iotaH qU x) = iotaH qU ((burauQ qU t (σ i)).val *ᵥ x) := by
   have hq : (qU : R) * ((qU⁻¹ : Rˣ) : R) = 1 := qU.mul_inv
@@ -712,23 +724,23 @@ theorem gen_iotaH {t : Rˣ} (ht : (t : R) = ((qU⁻¹ : Rˣ) : R) ^ 2) (i : Fin 
   rw [hB]
   fin_cases i
   · show (heckeB3 qU s1 : M6 R) (iotaH qU x) = iotaH qU (((scalU qU).val * (burau t s1).val) *ᵥ x)
-    rw [heckeB3_s1, burau_s1, scalU_val]
+    rw [heckeB3_s1, burau_s1, bu1Q_mulVec]
     funext k; fin_cases k
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (-x 0*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination ((qU : R)*x 1 + ((qU⁻¹ : Rˣ) : R)*x 0) * hq
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (-(qU : R)*x 0*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination ((qU : R)*((qU : R)*x 1 + ((qU⁻¹ : Rˣ) : R)*x 0)) * hq
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (0) * hq
-    · simp [iotaH, bu1, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (-(qU : R)*x 1) * hq
+    · simp [iotaH, ht] <;> linear_combination (-x 0*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
+    · simp [iotaH, ht] <;> linear_combination ((qU : R)*x 1 + ((qU⁻¹ : Rˣ) : R)*x 0) * hq
+    · simp [iotaH, ht] <;> linear_combination (-(qU : R)*x 0*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
+    · simp [iotaH, ht] <;> linear_combination ((qU : R)*((qU : R)*x 1 + ((qU⁻¹ : Rˣ) : R)*x 0)) * hq
+    · simp [iotaH, ht] <;> linear_combination (0) * hq
+    · simp [iotaH, ht] <;> linear_combination (-(qU : R)*x 1) * hq
   · show (heckeB3 qU s2 : M6 R) (iotaH qU x) = iotaH qU (((scalU qU).val * (burau t s2).val) *ᵥ x)
-    rw [heckeB3_s2, burau_s2, scalU_val]
+    rw [heckeB3_s2, burau_s2, bu2Q_mulVec]
     funext k; fin_cases k
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (0) * hq
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination ((qU : R)*(x 0 - x 1)*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination ((qU : R)*x 0) * hq
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination ((qU : R)^2*(x 0 - x 1)*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (-(qU : R)*((qU⁻¹ : Rˣ) : R)*x 0 + (qU : R)*((qU⁻¹ : Rˣ) : R)*x 1 - x 0) * hq
-    · simp [iotaH, bu2, ht, Matrix.mulVec, dotProduct, Fin.sum_univ_two, Matrix.mul_apply] <;> linear_combination (-(qU : R)*((qU : R)*((qU⁻¹ : Rˣ) : R)*x 0 - (qU : R)*((qU⁻¹ : Rˣ) : R)*x 1 + x 0)) * hq
+    · simp [iotaH, ht] <;> linear_combination (0) * hq
+    · simp [iotaH, ht] <;> linear_combination ((qU : R)*(x 0 - x 1)*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
+    · simp [iotaH, ht] <;> linear_combination ((qU : R)*x 0) * hq
+    · simp [iotaH, ht] <;> linear_combination ((qU : R)^2*(x 0 - x 1)*((qU : R)*((qU⁻¹ : Rˣ) : R) + 1)) * hq
+    · simp [iotaH, ht] <;> linear_combination (-(qU : R)*((qU⁻¹ : Rˣ) : R)*x 0 + (qU : R)*((qU⁻¹ : Rˣ) : R)*x 1 - x 0) * hq
+    · simp [iotaH, ht] <;> linear_combination (-(qU : R)*((qU : R)*((qU⁻¹ : Rˣ) : R)*x 0 - (qU : R)*((qU⁻¹ : Rˣ) : R)*x 1 + x 0)) * hq
 
 theorem heckeB3_iotaH {t : Rˣ} (ht : (t : R) = ((qU⁻¹ : Rˣ) : R) ^ 2) (g : B3) (x : Fin 2 → R) :
     (heckeB3 qU g : M6 R) (iotaH qU x) = iotaH qU ((burauQ qU t g).val *ᵥ x) :=
