@@ -1835,6 +1835,7 @@ import QOU.MassTheory.FiveTwoOffset.Defs
 import QOU.MassTheory.FiveTwoOffset.Perturb
 import QOU.MassTheory.FiveTwoOffset.Signs
 import QOU.MassTheory.FormCTwoLoopChannelShare
+import QOU.MassTheory.FormCTwoLoopHodgeChannels
 import QOU.MassTheory.FormCTwoLoopPaths
 import QOU.MassTheory.FormalityBridgeF1
 import QOU.MassTheory.FourDilogFirstOrder
