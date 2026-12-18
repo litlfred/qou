@@ -303,3 +303,4 @@ Lean gaps (owner "fix all gap"): rpjz → PR #14909; fi1p parked on the bond-let
 
 ## 2026-12-18 — lane 3: hkmt step 1
 hkmt audited (ribbon TLMonObj already on main; gap = categorical S + modularity). PR #15442 (issue #15441): MathlibExt/RibbonTrace.lean, ribbon trace with cyclicity. Next: categorical S on JW simples.
+- 2026-12-18: lane 3 PR #15442 merged; PR #15456 (hkmt 2a) to steward.
