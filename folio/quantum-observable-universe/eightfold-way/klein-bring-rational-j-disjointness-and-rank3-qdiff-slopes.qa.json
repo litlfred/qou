@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "4661051650d8",
+          "ts": "0a3cf3e2f4c1"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rev-kb-slopes-0769647-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:40:06.230Z",
+        "reviewed_sha": "0769647dccef774263420fd9643d5236ec7991cc",
+        "evidence": "Head 0769647dcce. Lean compiles rc=0 (lean -DautoImplicit=false, LEAN_PATH rev-mainreds); #print axioms klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement = propext, Classical.choice, Quot.sound. Bundle (L926) states every .md claim: Items 1-2 via L146/L264/L346 (factorisation now forall X, (X-q)(X-qi), prior minor fixed); Item 3 char poly + Cayley-Hamilton, slope sum, scalar, (-r,0,+r), r=1,2,4 realisations via palindromic_companion_slope_realizations_r1_r2_r4 (L835: explicit integer Laurent lists, eval = companion entries, exact valuations by coeffAt), Stokes iff with r=m+1. Prior fail (realisations unproved) is resolved; narrative Item 3 now explains the (X-1)(X^2-dX+1) shape and the valuations of d+1 (checked: u^2-1 = q^4-2q^2+2-2q^-2+q^-4). REMAINING GAP: Item 2 asserts N_12(s) > 0 and the proof uses it (256 D P4^3 > 0 > N N12) with no argument; N_12 is never defined in the .md or anywhere else in the corpus, while Lean wall6ColourDisc12_pos (L206) needs a nontrivial SOS 2N12 = 2(4s^6+3s^5-9s^4-2s^3+9s^2+3s-4)^2 + s^2(s^2-1)^2((2s^2-1)^2+3) plus a case split at s=0, s^2=1. Fix: define N_12 in the statement and add that SOS argument to the proof. Minor: scalar (sigma_q-alpha)^3 profile (3v,2v,v,0) is taken as a definition (scalarRszValuations), not computed. Owner call (pending card): r=1 operator (X-1)(X^2-(q+q^-1)X+1) is the unknot colour-shift recurrence; the .md says only 'z-graded coloured-Jones A-polynomial companion' (no knot named), so wording permits but does not pin it."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T16:40:06.230Z"
+}
