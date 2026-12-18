@@ -2022,6 +2022,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "walton-wang2016" },
   { id: "chirvasitu-walton-wang2019" },
 
+  // ── Colour vacuum ring (clause 4 of the flavoured universe) ───
+  { id: "dubois-violette2007-multilinear" },
+  { id: "stephenson-zhang1997" },
+  { id: "artin-tate-vandenbergh1991" },
+  { id: "bichon-dubois-violette2013" },
+
   { id: "etingof-ostrik2004" },
 
   // ── Murasugi 1996 — Knot Theory and Its Applications ──────────
@@ -4342,6 +4348,12 @@ const ORDER: Array<FileSlot | Reference> = [
   { id: "dimolfetta-brachet-debbasch2014" },
   { id: "hamburger1921" },
   { id: "morishita2012" },
+  // 2026-12-18: free courses cited as further reading in Volume II (owner, thread "Reorganise the paper into Mechanics, Elements, Empirical").
+  { id: "tong-sm-lectures" },
+  { id: "quevedo-schachner2024" },
+  { id: "klute2020-mit-8701" },
+  { id: "pdg2026-quark-model" },
+  { id: "susskind2010-sm-lectures" },
 ];
 
 export const references: Reference[] = assemble(ORDER);
