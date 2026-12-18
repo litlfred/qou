@@ -49,6 +49,8 @@ export default chapter({
         "erratum-ugb-prop7-lean",
         "buchberger",
         "buchberger-proof",
+        "buchberger-converse",
+        "buchberger-converse-source-argument",
         "buchberger-commutative-ground-remark",
         "pbw-corollary",
         "pbw-corollary-proof",

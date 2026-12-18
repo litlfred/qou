@@ -20,7 +20,6 @@ export default theorem({
     "riera-rodriguez-1992",
     "tate1974",
     "ramis-sauloy-zhang2013",
-    "garoufalidis-le-2005",
   ],
   computation: {
     engine: "mpmath",
@@ -44,7 +43,7 @@ export default theorem({
     {
       kind: "status",
       date: "2026-12-17",
-      body: "Machine-checked over `[CommRing R]` and `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0` `sorry`, `0` custom axioms, `0` `[Field]`, `0` `Matrix`, `0` `classical`, `0` `ℝ`/`ℂ` imports) in `QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean`: `klein_and_bring_elliptic_quotients_negative_rational_j`, `wall6ColourP4_times_32_sum_of_squares`, `split_tate_and_colour_curve_disjoint_from_negative_rational_j`, `patch_variation_obstruction_and_aether_quadratic_extension`, `companion3_char_poly_and_cayley_hamilton`, `rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting`, and `gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy`, with zero-instance premise carriers `ModularCurveJInvariantPinPremise` and `RankThreeQDiffStokesSlopePremise`. Certified at 85 decimal places (`q0Anchor = 'proton'`, `0` float64, `0` fitted parameters) in `computations/eightfold_way/sm-wall6-klein-rational-j-rank3-qdiff.witness.json` (audit: `docs/audits/2026-12-17-sm-wall6-klein-rational-j-rank3-qdiff.md`).",
+      body: "Machine-checked over `[CommRing R]` and `[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]` (`0` `sorry`, `0` custom axioms, `0` `[Field]`, `0` `Matrix`, `0` `classical`, `0` `ℝ`/`ℂ` imports) in `QOU/EightfoldWay/KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes.lean`: `klein_and_bring_elliptic_quotients_negative_rational_j`, `wall6ColourP4_times_32_sum_of_squares`, `split_tate_and_colour_curve_disjoint_from_negative_rational_j`, `patch_variation_obstruction_and_aether_quadratic_extension`, `companion3_char_poly_and_cayley_hamilton`, `rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting`, `gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy`, `hasLowestQOrder_unique`, `gluonCompanion3_laurent_valuations`, `fig8Companion3_laurent_valuations` (over nontrivial `[CommRing R]`, in `R[T;T⁻¹]`), and `aether_quadratic_factorisation`, with zero-instance premise carriers `ModularCurveJInvariantPinPremise` and `RankThreeQDiffStokesSlopePremise`. Certified at 85 decimal places (`q0Anchor = 'proton'`, `0` float64, `0` fitted parameters) in `computations/eightfold_way/sm-wall6-klein-rational-j-rank3-qdiff.witness.json` (audit: `docs/audits/2026-12-17-sm-wall6-klein-rational-j-rank3-qdiff.md`).",
     },
   ],
 });

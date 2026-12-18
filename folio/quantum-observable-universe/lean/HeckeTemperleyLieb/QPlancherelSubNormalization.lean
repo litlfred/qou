@@ -67,11 +67,13 @@ so the normalization's fibre→archimedean continuation is trivial. -/
 theorem Z2_eq (q : ℝ) (hq : q ≠ 0) : Z2 q = 2 * q / (q ^ 2 + 1) := by
   have hq2 : q ^ 2 + 1 ≠ 0 := by positivity
   have hden : q + q⁻¹ ≠ 0 := by
-    have h : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have h : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [div_eq_mul_inv]; linear_combination (-q) * (mul_inv_cancel₀ hq)
     rw [h]; exact div_ne_zero hq2 hq
   unfold Z2 bracket2
   rw [div_eq_div_iff hden hq2]
-  field_simp
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-2) * (mul_inv_cancel₀ hq)
 
 /-- **Classical normalization.** `Z₂(1) = 1` (Plancherel at `q = 1`). -/
 theorem Z2_at_one : Z2 1 = 1 := by
@@ -87,8 +89,8 @@ theorem Z2_sub_normalized (q : ℝ) (hq : 0 < q) (hq1 : q ≠ 1) : Z2 q < 1 := b
   have hbig : (2 : ℝ) < q + q⁻¹ := by
     rw [← sub_pos]
     have hstep : q + q⁻¹ - 2 = (q - 1) ^ 2 / q := by
-      field_simp
-      ring
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (2 - q) * (mul_inv_cancel₀ hq.ne')
     rw [hstep]
     positivity
   unfold Z2 bracket2
@@ -102,13 +104,15 @@ theorem Z3_eq (q : ℝ) (hq : q ≠ 0) :
   have h1 : q ^ 2 + 1 ≠ 0 := by positivity
   have h2 : q ^ 4 + q ^ 2 + 1 ≠ 0 := by positivity
   have hb2 : q + q⁻¹ ≠ 0 := by
-    have h : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+    have h : q + q⁻¹ = (q ^ 2 + 1) / q := by
+      rw [div_eq_mul_inv]; linear_combination (-q) * (mul_inv_cancel₀ hq)
     rw [h]; exact div_ne_zero h1 hq
   have hb3 : q ^ 2 + 1 + (q⁻¹) ^ 2 ≠ 0 := by positivity
   unfold Z3 bracket3 bracket2
   rw [div_eq_div_iff (mul_ne_zero hb3 hb2) (mul_ne_zero h1 h2)]
-  field_simp
-  ring
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (q^6 - q^4*q⁻¹^2 - q^4 - 3*q^3*q⁻¹ - 4*q^2*q⁻¹^2 - 4*q^2 - 3*q*q⁻¹ - q⁻¹^2
+      - 2) * (mul_inv_cancel₀ hq)
 
 /-- **Classical normalization at `n = 3`.** `Z₃(1) = 1`. -/
 theorem Z3_at_one : Z3 1 = 1 := by
