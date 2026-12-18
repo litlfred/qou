@@ -38,6 +38,13 @@ needed for the sum, only for the individual terms.
 **The 5_2 sum rule remains verified to 80 dps, unproved.**
 """
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json
 import pathlib
 
@@ -242,7 +249,7 @@ def main() -> int:
     out.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         out, script_path=__file__, engine=None, q0_anchor=False)
-    dest.write_text(json.dumps(out, indent=2) + "\n")
+    atomic_write_json(dest, out, indent=2, ensure_ascii=True)
     for g in gates:
         print(f"  {g['gate']}  pass={g['pass']}  {g['claim'][:86]}")
     print(f"\nwitness -> {dest}")

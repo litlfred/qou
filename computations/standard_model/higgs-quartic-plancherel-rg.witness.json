@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-09T07:19:29.577735+00:00",
-  "commitSha": "9ea5223d42495215ad451cdce60068c8bd532c7c",
+  "computedAt": "2026-12-16T21:46:52.210871+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "stage_t2_symbolic_commring_identities_zero_defects",
@@ -62,15 +62,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 20,
   "computation": "higgs-quartic-plancherel-rg",
   "scriptFile": "higgs_quartic_plancherel_rg_probe.py",
   "scriptHash": "6303f9bc1f0f",
-  "scriptCommitSha": "9ea5223d42495215ad451cdce60068c8bd532c7c",
+  "scriptCommitSha": "ff4bc8d963aa77b8de3935168950f66336eb1d6d",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 105,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 45,
     "truncation_bound": "1e-60"
   },
   "environment": {

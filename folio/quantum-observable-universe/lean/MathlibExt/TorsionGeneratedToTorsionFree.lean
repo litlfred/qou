@@ -22,7 +22,7 @@ No empirical input.
    (braid groups are torsion-free).
 -/
 
-namespace QOU.MathlibExt.TorsionGenerated
+namespace MonoidHom
 
 variable {Δ H : Type*} [Group Δ] [Group H] [IsMulTorsionFree H]
 
@@ -130,4 +130,4 @@ theorem map_commute_of_triangle_255 (F : Γ →* Q) (ψ : Q →* A) {x y : Γ}
 
 end TriangleTwoFiveFive
 
-end QOU.MathlibExt.TorsionGenerated
+end MonoidHom

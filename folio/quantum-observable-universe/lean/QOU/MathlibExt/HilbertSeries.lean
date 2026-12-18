@@ -19,7 +19,7 @@ is the `n`-th coefficient of `∏ i, 1 / (1 - t ^ deg i)`, written here as the p
 
 set_option autoImplicit false
 
-namespace QOU.MathlibExt.HilbertSeries
+namespace HilbertSeries
 
 open PowerSeries Finset
 
@@ -71,4 +71,4 @@ theorem ncard_weight_eq_coeff_prod (deg : σ → ℕ) (hdeg : ∀ i, 0 < deg i) 
     · ext i
       simp [Nat.div_mul_cancel (hdv i)]
 
-end QOU.MathlibExt.HilbertSeries
+end HilbertSeries

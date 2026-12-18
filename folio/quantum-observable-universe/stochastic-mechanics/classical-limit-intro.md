@@ -11,4 +11,4 @@ $$
   \qquad\text{(Reeb period, transfinite).}
 $$
 
-The surreal squeeze $\delta^2 \cdot \Omega_q > \Delta_q$ holds strictly for every standard real $\delta > 0$. The companion speculative paper applies this squeeze as a heuristic dictionary for several classical open problems; no proof in this monograph depends on that reading.
+The surreal squeeze $\delta^2 \cdot \Omega_q > \Delta_q$ holds strictly for every standard real $\delta > 0$. A companion paper, on formulations of classical open problems in this framework, applies this squeeze as a heuristic dictionary for several of them; no proof in this monograph depends on that reading.

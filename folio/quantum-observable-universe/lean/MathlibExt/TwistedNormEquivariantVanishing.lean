@@ -28,7 +28,7 @@ the general implication, over an arbitrary target group.
 No empirical input.
 -/
 
-namespace QOU.MathlibExt.TwistedNorm
+namespace AddMonoidHom
 
 open scoped BigOperators
 
@@ -61,4 +61,4 @@ theorem invariant_eq_zero (f : M →+ A) (hf : ∀ (g : G) (x : M), f (g • x) 
     (htor : ∀ a : A, Fintype.card G • a = 0 → a = 0) (x : M) : f x = 0 :=
   twisted_equivariant_eq_zero (1 : G →* ℤˣ) f (by simpa using hf) (by simpa using hN) htor x
 
-end QOU.MathlibExt.TwistedNorm
+end AddMonoidHom

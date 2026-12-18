@@ -107,9 +107,9 @@ theorem finrank_quotient_add_ncard (w : σ → M) {f : MvPolynomial σ K} {e : M
         LinearMap.range (mulMap w hf m)) +
       {d : σ →₀ ℕ | Finsupp.weight w d = m}.ncard =
       {d : σ →₀ ℕ | Finsupp.weight w d = m + e}.ncard := by
-  rw [← QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+  rw [← WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
       K w m hfin,
-    ← QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+    ← WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
       K w (m + e) hfin']
   exact finrank_quotient_add w hf hf0 m hfin'
 
@@ -240,7 +240,7 @@ theorem weyl_quotient_count (k : ℕ) (x y : ℤ) :
   haveI := free_of_fibre (K := K) wt (wV k x y)
   have h := finrank_quotient_range_add _ (weylMap_injective (K := K) k x y)
   rw [Module.finrank_prod, Module.finrank_prod] at h
-  simp only [QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+  simp only [WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
     K wt _ (wt_fibre_finite _)] at h
   exact h
 
@@ -400,7 +400,7 @@ theorem maxwell_quotient_count (k : ℕ) (x y : ℤ) :
       Module.finrank K (Pc wS k x y) := by
     rw [ker_maxwellMap, LinearMap.finrank_range_of_inj (maxwellSyzMap_injective k x y)]
   simp only [Module.finrank_prod] at hq hrn
-  simp only [QOU.MathlibExt.WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
+  simp only [WeightedMonomialInvariants.finrank_weightedHomogeneousSubmodule_eq_ncard
     K wt _ (wt_fibre_finite _)] at hq hrn hk
   omega
 

@@ -1,0 +1,6 @@
+measured tau/mu = 16.8170 (input table)
+A1 full cone (Vol ratio): ratio at q0 = 1.4725578; scan q=1.01,1.1,1.2,1.5,2 -> [1.473, 1.473, 1.473, 1.473, 1.473]; fail
+A2 fundamental domain: ratio at q0 = 1.6975444; scan q=1.01,1.1,1.2,1.5,2 -> [1.681, 1.696, 1.709, 1.729, 1.724]; fail
+B state sum, leading (Vol ratio): ratio at q0 = 1.4725578; scan q=1.01,1.1,1.2,1.5,2 -> [1.473, 1.473, 1.473, 1.473, 1.473]; fail
+C-all level 2g: ratio at q0 = 1.0090761; scan q=1.01,1.1,1.2,1.5,2 -> [1.000, 1.008, 1.028, 1.129, 1.310]; fail
+C-2row level 2g: ratio at q0 = 0.31444343; scan q=1.01,1.1,1.2,1.5,2 -> [0.3143, 0.3144, 0.3149, 0.3180, 0.3132]; fail

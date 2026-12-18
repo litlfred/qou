@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import itertools
 import json
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 import sys
 from pathlib import Path
 
@@ -144,7 +145,7 @@ def main():
     res["summary"] = summ
     for blk in ("K3", "K4"):
         res[blk] = {k: {a: mp.nstr(x, 15) for a, x in d.items()} for k, d in res[blk].items()}
-    (HERE / "cluster_coefficients.out.json").write_text(json.dumps(res, indent=1) + "\n")
+    (HERE / "cluster_coefficients.out.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
 
 
 if __name__ == "__main__":

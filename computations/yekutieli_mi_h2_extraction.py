@@ -226,7 +226,7 @@ def main() -> int:
         "linking weight's h² coefficient from the CBH expansion of Riemann "
         "products on the Borromean surface's ideal-octahedral tessellation."
     )
-    w.set_content_block("conj:borromean-baryon-mass-formula")
+    w.set_content_block("ident:borromean-baryon-mass-formula")
     w.add_parameter("dps", 50)
     w.add_data("q0", q0)
     w.add_data("h", h)

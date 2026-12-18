@@ -1,6 +1,6 @@
 An inductive Gröbner–Shirshov reduction is the natural vehicle for the Pauli witnesses. It runs entirely in exact Laurent arithmetic over $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, preventing floating-point error accumulation during algebraic reduction, and grows the braid one strand at a time in lockstep with the mass-number induction in $H_A(q)$.
 
-## Crossing convention
+**Crossing convention**
 
 All computations use the unimodular $(1, -h_{\mathrm{A}})$ crossing convention, writing $h_{\mathrm{A}} = q - q^{-1}$ for the Hecke relation's discriminant:
 
@@ -12,7 +12,7 @@ All computations use the unimodular $(1, -h_{\mathrm{A}})$ crossing convention, 
 
 This yields $\det T_{nn} = -1$ (unimodular), consistent with the Iwahori–Hecke inverse relation.
 
-## Inductive construction
+**Inductive construction**
 
 The engine builds the normal form strand by strand, from $A = 2$ up to the target mass number. At each step $A \to A + 1$:
 
@@ -24,10 +24,10 @@ The engine builds the normal form strand by strand, from $A = 2$ up to the targe
 
 Steps 3 and 4 project the expanded terms to keep the support bounded: quotienting each extended word through the adjacency and chain-collapse ideals absorbs structurally determined words back into the per-generator transfer-matrix factorization, avoiding the $A!$ dimension growth of $H_A(q)$.
 
-## Arithmetic
+**Arithmetic**
 
 Intermediate computations use exact Laurent polynomials in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. No real-number specialization enters until final evaluation at $q_0$. The denominator $2^{p_n}$ (from the averaged $\mathfrak{p}\mathfrak{n}$ crossing) is tracked separately and cancels in the Pauli ratio $F_{\mathrm{Pauli}} = |\mathrm{tr}_{\mathrm{alt}}| / |\mathrm{net}|$.
 
-## Scalability
+**Scalability**
 
 For $A \leq 12$, the symbolic Laurent polynomial reduction completes directly. For medium and heavy nuclei ($A \geq 13$), factored $2 \times 2$ monotone transfer-matrix evaluation at $q_0$ is carried out in arbitrary-precision arithmetic ($\ge 80$ decimal digits, zero IEEE-754 binary64 rounding), avoiding exponential polynomial expansion while preserving full numerical precision.

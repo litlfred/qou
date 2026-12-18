@@ -239,7 +239,7 @@ def main() -> int:
         # wrote it -- a re-run of an unstamped producer DELETES the
         # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
         import os as _os  # noqa: E402 -- provenance stamp
-        from qou_substrate.witness import WitnessBuilder as _WB
+        from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
         _prov_payload_1 = {"note": "Known-stale q0 fields. Regenerate ONLY when draining; "
                      "the count must go DOWN. Not a way to silence a new failure.",
              "count": len(stale),
@@ -247,8 +247,7 @@ def main() -> int:
         _prov_payload_1.setdefault("scriptFile", _os.path.basename(__file__))
         _WB.stamp_staleness_metadata(
             _prov_payload_1, script_path=__file__, engine=None, q0_anchor=False)
-        BASELINE.write_text(json.dumps(
-            _prov_payload_1, indent=2) + "\n")
+        atomic_write_json(BASELINE, _prov_payload_1, indent=2)
         print(f"\nRebaselined: {len(stale)} stale keys recorded.")
 
     out = HERE / "q0-value-drift-audit.witness.json"
@@ -258,7 +257,7 @@ def main() -> int:
     # wrote it -- a re-run of an unstamped producer DELETES the
     # scriptFile a downstream pass had added. no q0 in this producer's cone; stamp provenance only.
     import os as _os  # noqa: E402 -- provenance stamp
-    from qou_substrate.witness import WitnessBuilder as _WB
+    from qou_substrate.witness import WitnessBuilder as _WB, atomic_write_json
     _prov_payload_2 = {
         "schema": "witness/v1",
         "name": "q0-value-drift-audit",
@@ -271,7 +270,7 @@ def main() -> int:
     _prov_payload_2.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         _prov_payload_2, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(_prov_payload_2, indent=2) + "\n")
+    atomic_write_json(out, _prov_payload_2, indent=2)
     print(f"\nWrote {out.name}")
 
     return 1 if (args.strict and new_stale) else 0

@@ -52,6 +52,10 @@ mp.mp.dps = 60
 import composition_feasibility_a2_probe as cf  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
 from qou_substrate.witness import WitnessBuilder  # noqa: E402
+import sys as _sys  # noqa: E402
+from pathlib import Path as _Path  # noqa: E402
+_sys.path.insert(0, str(_Path(__file__).resolve().parents[2] / "tools" / "qou-substrate" / "python"))
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 
 mp.mp.dps = 60
 C = HERE.parent
@@ -194,7 +198,7 @@ def main() -> int:
     check("4He_carries_two_distinct_blocks_and_three_distinct_bonds",
           b4[0] == b4[1] and b4[2] == b4[3] and b4[0] != b4[2] and len({tuple(v) for v in d4}) == 3, "builder")
 
-    atoms = {"12C": (6, 6), "14N": (7, 7), "16O": (8, 8), "13C": (6, 7), "13N": (7, 6)}
+    atoms = {_lab: _nuclide(_lab).zn for _lab in ("12C", "14N", "16O", "13C", "13N")}
     tok = {}
     for name, (Z, N) in atoms.items():
         w, blocks, bonds = tokens(Z, N)

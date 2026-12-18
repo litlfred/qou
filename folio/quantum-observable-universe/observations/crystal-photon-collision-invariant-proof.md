@@ -1,4 +1,4 @@
-**Proof.** Everything rests on one vector. The vector $v = (1, q, q^2)$ is an
+Everything rests on one vector. The vector $v = (1, q, q^2)$ is an
 eigenvector of each generator $\sigma_i$, with eigenvalue $q$, on both sides:
 as a column vector and as a row vector. A photon is a combination of words in
 the generators, so it too has $v$ as a two-sided eigenvector. Conjugating a

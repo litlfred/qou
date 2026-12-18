@@ -6,7 +6,7 @@ sign-blind coordination-count channel, and the signed linking-number channel is 
 Consequently the binding multiplier is an unsigned coordination count, complementary in bar-parity
 to the bar-even mass self-trace, and can never coincide with it.*
 
-## Setup
+**Setup**
 
 Write the mutual (inter-component) crossing energy of a component pair with $n_+$ positive and
 $n_-$ negative crossings in the Skein-signed form $n_+ q - n_- q^{-1}$. The proved decomposition of
@@ -21,7 +21,7 @@ $$
 The signed multiplicity is the writhe $n_+ - n_- = 2\,\mathrm{lk}$, the Gauss linking number; the
 unsigned multiplicity is the crossing count $n_+ + n_-$, a coordination count.
 
-## The Brunnian channel
+**The Brunnian channel**
 
 A Brunnian pair has vanishing pairwise linking number, $\mathrm{lk} = 0$, i.e. $n_+ = n_-$. The
 signed channel then vanishes and the entire mutual/binding energy is the unsigned count channel; for
@@ -42,7 +42,7 @@ both multiplicities equal to $2$). On a Brunnian carrier $n_+ = n_-$ instead, co
 multiplicity to $0$ while the unsigned one is the full crossing count. So the two invariants agree
 for a Hopf-bonded pair and diverge from $A \geq 3$, where only the unsigned count is non-vanishing.
 
-## Why the assignment is forced — bar-parity
+**Why the assignment is forced — bar-parity**
 
 Under the bar-involution $q \mapsto q^{-1}$ the count (binding) channel is bar-odd, while the mass
 self-trace $\mathrm{lw} = \tfrac{1}{c+1}\sum_{\lambda \vdash c+1} \dim_q \lambda$ is bar-even —
@@ -53,7 +53,7 @@ the same $\cosh$/$\sinh$ split the framework uses for the bar-even meson scale a
 $Q_\beta$ partner. The assignment mass $\leftrightarrow$ self-trace, binding $\leftrightarrow$
 coordination count is therefore a parity fact, not a modelling choice.
 
-## Scope
+**Scope**
 
 The channel structure, the Brunnian reduction, the coordination-unit map for minimal bonds, and the
 bar-parity orthogonality are proved. The two further

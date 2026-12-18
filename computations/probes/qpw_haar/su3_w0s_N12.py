@@ -85,35 +85,20 @@ def ideal_rows():
             rws.append({k: c for k, c in v.items() if c != 0})
     return rws
 def is_piv(m): return (0, 0) in m and (1, 1) in m and (2, 2) in m
-IR = ideal_rows()
-red = {}  # pivot monomial -> dict of non-pivot monomials: m = sum red[m]  (mod I)
-M = [dict(r) for r in IR]
-used = set()
-for r in M:
-    pm = [k for k in r if is_piv(k)]
-    # choose pivot: the largest piv monomial by (len,index)
-    p = max(pm, key=lambda k: (len(k), idx[k])) if pm else None
-    if p is None: print("ideal row without pivot", r); continue
-    c = r[p]; r = {k: v / c for k, v in r.items()}
-    for r2 in M:
-        if r2 is not r and p in r2:
-            f = r2[p]
-            for k, v in r.items(): r2[k] = r2.get(k, 0) - f * v
-            r2.update({k: v for k, v in r2.items() if v == 0}); [r2.pop(k) for k in [k for k, v in r2.items() if v == 0]]
-    red[p] = r
-# second pass: fully reduce so rows only involve non-pivot besides own pivot
-changed = True
-while changed:
-    changed = False
-    for p, r in red.items():
-        for k in [k for k in r if k != p and is_piv(k)]:
-            f = r.pop(k)
-            if k in red:
-                for kk, vv in red[k].items():
-                    if kk == k: continue
-                    r[kk] = r.get(kk, 0) - f * vv
-                changed = True
-            else: r[k] = f
+import pickle, os as _o, shutil
+RK='/home/user/qou/computations/probes/qpw_haar/N%s.red.ckpt' % sys.argv[2]
+MIR='/mnt/project-files/qpw_ckpt'
+def mirror(path):
+    try:
+        _o.makedirs(MIR, exist_ok=True); shutil.copy(path, MIR + '/' + _o.path.basename(path))
+    except Exception as e: print('mirror failed', e, flush=True)
+if not _o.path.exists(RK) and _o.path.exists(MIR + '/N%s.red.ckpt' % sys.argv[2]): shutil.copy(MIR + '/N%s.red.ckpt' % sys.argv[2], RK)
+if _o.path.exists(RK):
+    IR, red = pickle.load(open(RK, 'rb')); print('loaded ideal ckpt', flush=True)
+else:
+    _src = 'IR = ideal_rows()\nred = {}  # pivot monomial -> dict of non-pivot monomials: m = sum red[m]  (mod I)\nM = [dict(r) for r in IR]\nused = set()\nfor r in M:\n    pm = [k for k in r if is_piv(k)]\n    # choose pivot: the largest piv monomial by (len,index)\n    p = max(pm, key=lambda k: (len(k), idx[k])) if pm else None\n    if p is None: print("ideal row without pivot", r); continue\n    c = r[p]; r = {k: v / c for k, v in r.items()}\n    for r2 in M:\n        if r2 is not r and p in r2:\n            f = r2[p]\n            for k, v in r.items(): r2[k] = r2.get(k, 0) - f * v\n            r2.update({k: v for k, v in r2.items() if v == 0}); [r2.pop(k) for k in [k for k, v in r2.items() if v == 0]]\n    red[p] = r\n# second pass: fully reduce so rows only involve non-pivot besides own pivot\nchanged = True\nwhile changed:\n    changed = False\n    for p, r in red.items():\n        for k in [k for k in r if k != p and is_piv(k)]:\n            f = r.pop(k)\n            if k in red:\n                for kk, vv in red[k].items():\n                    if kk == k: continue\n                    r[kk] = r.get(kk, 0) - f * vv\n                changed = True\n            else: r[k] = f\n'
+    _g = globals(); exec(_src, _g)
+    pickle.dump((_g['IR'], _g['red']), open(RK + '.tmp', 'wb')); _o.replace(RK + '.tmp', RK); mirror(RK)
 print("ideal pivots", len(red))
 def reduce_first(vec):
     out = dict(vec)
@@ -155,7 +140,8 @@ def add(r, rhs=0):
             return
     if rhs: print("INCONSISTENT mod p")
 import pickle, os as _os
-CK='/home/user/qou/computations/probes/qpw_haar/N12.ckpt'
+CK='/home/user/qou/computations/probes/qpw_haar/N%s.ckpt' % sys.argv[2]
+if not _os.path.exists(CK) and _os.path.exists(MIR + '/N%s.ckpt' % sys.argv[2]): shutil.copy(MIR + '/N%s.ckpt' % sys.argv[2], CK)
 skip=0
 if _os.path.exists(CK):
     piv, rank, skip = pickle.load(open(CK,'rb')); print('resumed rank',rank,'skip',skip,flush=True)
@@ -166,7 +152,7 @@ for r_ in ([] if skip else IR):
     row = {}
     for k, c in r_.items(): row[idx[k]] = row.get(idx[k], 0) + c
     add(row)
-t0 = time.time(); cnt = 0; _lastck = time.time()
+t0 = time.time(); cnt = 0; _lastck = time.time(); _lastmir = time.time()
 for x in mons:
     if rank == n: break
     if wt(x)!=(0,0,0): continue
@@ -185,6 +171,7 @@ for x in mons:
     for r in perm.values(): add(r)
     if cnt % 100 == 0 and time.time()-_lastck > 300:
         pickle.dump((piv, rank, cnt), open(CK+'.tmp','wb')); _os.replace(CK+'.tmp', CK); _lastck = time.time()
+        if time.time() - _lastmir > 900: mirror(CK); _lastmir = time.time()
     if cnt % 200 == 0: print("x", cnt, "deg", len(x), "rank", rank, "/", n, "%.0fs" % (time.time()-t0), flush=True)
 print("modular rank", rank, "of", n, "rows", nrows, "in %.1fs" % (time.time() - t1), flush=True)
 sol = {}
