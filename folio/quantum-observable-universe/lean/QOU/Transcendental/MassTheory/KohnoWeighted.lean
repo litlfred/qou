@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.KohnoAssembly
+import QOU.Transcendental.MassTheory.KohnoAssembly.KzConjJimboComplexSigma
 import QOU.Core.KohnoWeighted
 import BraidKnotOctonion.BraidGroup
 import BraidKnotOctonion.QuantumTrace

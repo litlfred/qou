@@ -17,6 +17,15 @@ export default proof({
     ref: "qou:QOU.StandardModel.StandardModelCompletenessAndObstructions.qou_vs_physics_sm_operator_set_comparison",
     validation: "leanok",
   },
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/sm_ffw_rows5_20_rows31_35_probe.py",
+    witness:
+      "computations/standard_model/sm-ffw-rows5-20-rows31-35.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
   authorNotes: [
     {
       kind: "status",

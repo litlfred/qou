@@ -14,4 +14,4 @@ The same test rules out the ladder of Kibler and Négadi \cite{kibler1991}, $E_j
 $$
   4[\tfrac12]_q[\tfrac32]_q + 1 - 4 \;=\; \frac{(s^2-1)^4}{(s^4-1)^2},
 $$
-which vanishes only at $s = 1$. So $E_2/E_1 \ne 1/4$ for every $q \ne 1$ (Lean: `knLevel_two_ne_four`, `kn_ratio_ne_rydberg`).
+which vanishes only at $s = 1$. So $E_2/E_1 \ne 1/4$ for every $q \ne 1$.

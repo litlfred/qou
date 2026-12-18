@@ -1,4 +1,4 @@
-**Proof.** The octet is the mixed block of $V^{\otimes 3}$. Its weights are
+The octet is the mixed block of $V^{\otimes 3}$. Its weights are
 fixed by subtraction: whatever weight occurs in $V^{\otimes 3}$ and is not
 accounted for by the decuplet and the singlet must lie in the two copies of the
 octet. That subtraction leaves the content $uds$ twice in each octet, at the

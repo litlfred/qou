@@ -65,8 +65,6 @@ from datetime import datetime, timezone
 import mpmath as mp
 import sympy as sp
 
-mp.mp.dps = 60
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 COMP = os.path.dirname(HERE)
 
@@ -84,6 +82,8 @@ for _p_qp in (_Path_qp(__file__).resolve().parent.parent,
               _Path_qp(__file__).resolve().parent.parent / 'substrate'):
     if str(_p_qp) not in _sys_qp.path:
         _sys_qp.path.insert(0, str(_p_qp))
+from _precision import set_compute_dps  # noqa: E402
+set_compute_dps(85)
 from q_parameter import Q_50_DIGIT_STR, Q_MP, q_muon_at  # noqa: E402
 from qou_substrate.witness import apply_q0_comparison  # noqa: E402
 
@@ -121,7 +121,8 @@ Q0_MUON = q_muon_at(50)
 # the one extracted there. Verified by reproducing the corpus PROTON value
 # -2.06934257712 to 12 digits with the same routine.
 C3_EMP_PROTON = __import__("qbeta_utils").c3_proton_extracted(60)
-C3_EMP_MUON = mp.mpf("-2.02018812814")
+_MB_ORD_WIT = json.loads((_Path_qp(COMP) / "audits" / "qbeta-multiblock-order-audit.witness.json").read_text(encoding="utf-8"))
+C3_EMP_MUON = mp.mpf(str(_MB_ORD_WIT["data"]["q0_independence_diagnostic"]["empirical_c3_muon_pin"]))
 
 # Exactness tolerance for the c_2 = -1 assertion. An mpf, not the bare `1e-35`
 # float literal it replaces — the literal was serialized into the witness as a
@@ -130,7 +131,8 @@ C2_TOL = mp.mpf("1e-35")
 
 # C13 reference values (habiro-mode-to-ladder-bridge.witness.json) for the
 # extends-C13 comparison: linear seed of the ATOMIC Δtr_M even-in-ℏ data.
-C13_C3_NUM = mp.mpf("-1.49691695322654196968759384677")  # = -100/(77b)
+_C13_WIT = json.loads((_Path_qp(COMP) / "habiro" / "habiro-mode-to-ladder-bridge.witness.json").read_text(encoding="utf-8"))
+C13_C3_NUM = mp.mpf(str(_C13_WIT["data"]["candidate_a_raw_even"]["c_numeric"]["c_3"]))  # = -100/(77b)
 
 ORDER_H = 12          # ℏ-series depth → integer rungs up to u_L^5
 K_MAX = 5             # highest ladder rung peeled (c_2..c_4 reported)
@@ -417,26 +419,31 @@ def main():
     out["allPassed"] = all(a["passed"] for a in out["assertions"])
 
     wout = os.path.join(HERE, "qbeta-exponentiated-per-block.witness.json")
-    with open(wout, "w") as f:
-        # Provenance stamp (bean qou-4un2): this producer writes its
-        # witness directly, so nothing else records which script made
-        # it -- and a re-run of an unstamped producer DELETES the
-        # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
-        from qou_substrate.witness import WitnessBuilder as _WB
-        import os as _os  # noqa: E402 -- provenance stamp
-        out.setdefault("scriptFile", _os.path.basename(__file__))
-        _WB.stamp_staleness_metadata(
-            out, script_path=__file__, engine=None, q0_anchor=None)
-        # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
-        # pins deliberately, so no anchor list can classify it and it was going
-        # out unstamped. The reason string is kept ASCII on purpose: this
-        # witness is written with json.dump, whose ensure_ascii=True turns any
-        # non-ASCII into a \\uXXXX escape and collapses the shape guard.
-        apply_q0_comparison(out,
-            muon=Q0_MUON, proton=Q0_PROTON,
-            reason='compares the exponentiated per-block c_3 against the empirical target at BOTH pins; both pins are read on purpose and each has its own target',
-        )
-        json.dump(out, f, indent=2)
+    # Provenance stamp (bean qou-4un2): this producer writes its
+    # witness directly, so nothing else records which script made
+    # it -- and a re-run of an unstamped producer DELETES the
+    # scriptFile a downstream pass had added. resolve and stamp the q0 anchor.
+    from qou_substrate.witness import (
+        WitnessBuilder as _WB,
+        atomic_write_json as _atomic_write_json,
+    )
+    out.setdefault("scriptFile", os.path.basename(__file__))
+    _WB.stamp_staleness_metadata(
+        out, script_path=__file__, engine=None, q0_anchor=None)
+    # Explicit `comparison` stamp (bean qou-9ugp): this producer reads BOTH
+    # pins deliberately, so no anchor list can classify it and it was going
+    # out unstamped. The reason string is kept ASCII on purpose: ensure_ascii=True
+    # turns any non-ASCII into a \\uXXXX escape and collapses the shape guard.
+    apply_q0_comparison(out,
+        muon=Q0_MUON, proton=Q0_PROTON,
+        reason='compares the exponentiated per-block c_3 against the empirical target at BOTH pins; both pins are read on purpose and each has its own target',
+    )
+    _atomic_write_json(
+        wout,
+        out,
+        indent=2,
+        ensure_ascii=True,
+    )
     print(f"\n  witness -> {wout}")
     return out
 

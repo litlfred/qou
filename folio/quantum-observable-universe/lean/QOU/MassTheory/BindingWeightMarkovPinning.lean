@@ -23,26 +23,26 @@ axiom — explaining three-walls Route 1's 33× `W_λ` overshoot as a wrong-trac
 binding weight to `y_λ` and makes the Δ_λ target well-posed; it is **not** a Δ_λ magnitude derivation
 (open, bean `qou-3q7t`). No fit; nothing wired.
 -/
-import Mathlib.Algebra.Order.Field.Basic
+import Mathlib.Algebra.Group.Units.Basic
 import Mathlib.Tactic.NormNum
 import Mathlib.Data.Real.Basic
 
 namespace QOU.MassTheory.BindingWeightMarkovPinning
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R]
 
-/-- The q-Plancherel / Schur-Weyl weight as a function of the hook product `P = ∏[h_x]` and
-`F = [n]_q!`: `W_λ = d_q(λ)²/[n]! = [n]!/(∏[h])²`. It depends on `λ` ONLY through the hook product. -/
-def Wq (P F : R) : R := F / P ^ 2
+/-- The q-Plancherel / Schur-Weyl weight as a function of the invertible hook product
+`P = ∏[h_x] : Rˣ` and `F = [n]_q!`: `W_λ = d_q(λ)²/[n]! = [n]! · (∏[h]⁻¹)²`. It depends on `λ`
+ONLY through the hook product. -/
+def Wq (P : Rˣ) (F : R) : R := F * (↑P⁻¹ : R) ^ 2
 
-omit [LinearOrder R] [IsStrictOrderedRing R] in
 /-- **`W_λ` is conjugation-symmetric.** The hook-length multiset is transpose-invariant
 (`hooks(λ) = hooks(λ')`, verified ≤ n=7), so the hook products agree (`P₁ = P₂`); hence
 `W_λ = W_{λ'}`. -/
-theorem Wq_symmetric_of_prod_eq (P₁ P₂ F : R) (h : P₁ = P₂) : Wq P₁ F = Wq P₂ F := by
+theorem Wq_symmetric_of_prod_eq (P₁ P₂ : Rˣ) (F : R) (h : P₁ = P₂) : Wq P₁ F = Wq P₂ F := by
   rw [h]
 
-omit [Field R] [LinearOrder R] [IsStrictOrderedRing R] in
+omit [CommRing R] in
 /-- **A conjugation-symmetric weight cannot be the (asymmetric) Markov weight.** If a candidate weight
 `W` is symmetric on a conjugate pair (`W a = W b`) while the Markov weight `y` is asymmetric there
 (`y a ≠ y b`), then `y ≠ W` as weight systems (`¬ ∀ i, y i = W i`) — so `W` is not the Markov weight.

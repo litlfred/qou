@@ -18,6 +18,7 @@
     "papers/quantum-observable-universe/blocks/prop-macdonald-hook-telescope"
   ],
   "cites": [
+    "references/fulton-harris1991",
     "references/macdonald1995"
   ],
   "text": "demazure-fiber-markov-trace-proof.md",

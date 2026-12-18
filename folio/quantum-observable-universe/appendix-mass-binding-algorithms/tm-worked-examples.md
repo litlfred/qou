@@ -2,7 +2,7 @@ These examples work the complete :refterm[transfer matrix]{#transfer-matrix-oper
 
 Throughout these symbolic formulas, $z = q^3/(q^2+1) = q^2/[2]_q$ denotes the Markov trace weight ($z(q_0^{(p)}) \approx 0.612688$). Because both $z(q)$ and the transfer matrices $T(c, d) \in \mathrm{M}_2(\mathbb{Z}[\tfrac{1}{2}][q^{\pm 1}])$ are rational functions of integer powers of $q$, every factor $\hat{V}_i(q)$ and nuclear Skein polynomial $P_{\mathcal{N}}(q)$ lies in $\mathbb{Q}(q)$ with no half-integer powers $q^{1/2}$.
 
-## Example 1: Hydrogen ($A = 1$, $Z = 1$)
+**Example 1: Hydrogen ($A = 1$, $Z = 1$)**
 
 Hydrogen fixes the empty-product convention. With one proton there are no nucleon pairs, hence zero generators and zero transfer matrix multiplications.
 
@@ -12,7 +12,7 @@ $$
 
 Hydrogen has no nuclear Skein polynomial. Its mass comes entirely from the proton's internal knot structure and the electron shell.
 
-## Example 2: Deuterium ($A = 2$, $Z = 1$, $N = 1$)
+**Example 2: Deuterium ($A = 2$, $Z = 1$, $N = 1$)**
 
 Deuterium is the first case with braiding: one proton and one neutron, ordered as $[\mathfrak{p}, \mathfrak{n}]$. This single pair gives one generator $\sigma_0$ with one mixed $\mathfrak{p}$-$\mathfrak{n}$ crossing. The transfer matrix is:
 
@@ -23,7 +23,7 @@ $$
 Taking the Markov trace against $z$ gives the traced volume:
 
 $$
-  \hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21} = z \cdot \frac{q - q^{-1}}{2} + 1
+  \hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22} = z - \frac{q - q^{-1}}{2}
 $$
 
 The nuclear Skein polynomial is this single factor:
@@ -32,9 +32,9 @@ $$
   P_{{}^2\mathrm{H}}(q) = \hat{V}_0(q)
 $$
 
-This rational function in $\mathbb{Q}(q)$ requires $\binom{2}{2} = 1$ matrix evaluation.
+This is the single-crossing trace $z + d$ with $d = -\tfrac12(q - q^{-1})$. This rational function in $\mathbb{Q}(q)$ requires $\binom{2}{2} = 1$ matrix evaluation.
 
-## Example 3: Helium-3 ($A = 3$, $Z = 2$, $N = 1$)
+**Example 3: Helium-3 ($A = 3$, $Z = 2$, $N = 1$)**
 
 Helium-3 is the first case with a genuine product of transfer matrices. Its nucleons are $[\mathfrak{p}_0, \mathfrak{p}_1, \mathfrak{n}_2]$, giving generators $\sigma_0$ and $\sigma_1$.
 
@@ -44,7 +44,7 @@ $$
   M_0(q) = T_{pp}(q) \cdot T_{\mathrm{mix}}(q)
 $$
 
-The traced volume is $\hat{V}_0(q) = z \cdot (M_0)_{11} + (M_0)_{21}$.
+The traced volume is $\hat{V}_0(q) = z \cdot (M_0)_{21} + (M_0)_{22}$.
 
 At generator $\sigma_1$, there is one crossing: $(1, 2)$. See [Table 2](#tbl:tm-worked-examples-table2-data).
 
@@ -52,7 +52,7 @@ $$
   M_1(q) = T_{\mathrm{mix}}(q)
 $$
 
-The traced volume is $\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{11} + (T_{\mathrm{mix}})_{21}$.
+The traced volume is $\hat{V}_1(q) = z \cdot (T_{\mathrm{mix}})_{21} + (T_{\mathrm{mix}})_{22} = z - \frac{q - q^{-1}}{2}$.
 
 The nuclear Skein polynomial is:
 
@@ -62,7 +62,7 @@ $$
 
 This requires $\binom{3}{2} = 3$ multiplications.
 
-## Example 4: Helium-4 ($A = 4$, $Z = 2$, $N = 2$)
+**Example 4: Helium-4 ($A = 4$, $Z = 2$, $N = 2$)**
 
 Helium-4 shows the full triangular pattern. Nucleons $[\mathfrak{p}_0, \mathfrak{p}_1, \mathfrak{n}_2, \mathfrak{n}_3]$ give generators $\sigma_0, \sigma_1, \sigma_2$ carrying three, two, and one crossings.
 
@@ -78,7 +78,7 @@ $$
 
 This requires $\binom{4}{2} = 6$ multiplications.
 
-## Example 5: Tritium beta decay (${}^3\mathrm{H} \to {}^3\mathrm{He}$)
+**Example 5: Tritium beta decay (${}^3\mathrm{H} \to {}^3\mathrm{He}$)**
 
 Converting nucleon: position 1 ($\mathfrak{n} \to \mathfrak{p}$).
 
@@ -100,6 +100,6 @@ $$
   \ln \frac{P_{{}^3\mathrm{He}}}{P_{{}^3\mathrm{H}}} = \ln \frac{\hat{V}_0^{\mathrm{dau}}}{\hat{V}_0^{\mathrm{par}}} + \ln \frac{\hat{V}_1^{\mathrm{dau}}}{\hat{V}_1^{\mathrm{par}}}
 $$
 
-## Quick-reference: computation count
+**Quick-reference: computation count**
 
 See [Table 10](#tbl:tm-worked-examples-table10-data).

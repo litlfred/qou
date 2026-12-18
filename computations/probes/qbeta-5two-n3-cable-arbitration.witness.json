@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-11-20T15:46:00.430209+00:00",
-  "commitSha": "3351b995222117d4c8a43e2adfc8f52893a0b094",
+  "computedAt": "2026-12-16T02:08:27.321355+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "gate_engine_1cable_jones",
@@ -57,23 +57,24 @@
   "durationMs": 0,
   "computation": "qbeta-5two-n3-cable-arbitration",
   "scriptFile": "qbeta_5two_n3_cable_arbitration_probe.py",
-  "scriptHash": "7c3a34730c4f",
-  "scriptCommitSha": "e925b93b8fb64546ed02af9b80325d9eae83f8cd",
+  "scriptHash": "83a3b286eb4b",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.18",
-    "numpy": "2.4.6",
-    "scipy": "1.17.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "930c010e26215e56"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -105,7 +106,7 @@
     },
     "framing_power": 4,
     "certified_N3_qstar_test": {
-      "B3_qstar": "0.393568380374",
+      "B3_qstar": "0.393568380375",
       "sign_changes": 0,
       "rel_slope": "8.4052e+01",
       "note": "zero-framed definitional J'_3 via the 1e-30-validated cable; supersedes the UNCERTIFIED tower diagnostic at N=3"

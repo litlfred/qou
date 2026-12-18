@@ -135,7 +135,7 @@ theorem dmetric_trace_nonneg (W : Matrix n n ℝ) (δ : n → ℝ) (hδ : ∀ i,
       ∑ i, ∑ j, W i j ^ 2 * δ j / δ i := by
     simp only [trace, diag, mul_apply, hM]
     refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ => ?_
-    field_simp
+    ring
   rw [this]
   exact Finset.sum_nonneg fun i _ => Finset.sum_nonneg fun j _ =>
     div_nonneg (mul_nonneg (sq_nonneg _) (hδ j).le) (hδ i).le
@@ -156,14 +156,16 @@ theorem F_dagger (d : ℝ) (hd : 2 ≤ d) :
     simp [Dg, det_diagonal, Fin.prod_univ_three]
   have hinv : IsUnit (Dg d).det := by
     rw [hdet, isUnit_iff_ne_zero]; exact mul_ne_zero p1.ne' p2.ne'
-  rw [← F_selfadjoint d h1 h2, Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
+  rw [← F_selfadjoint d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2), Matrix.mul_assoc, Matrix.mul_nonsing_inv _ hinv, Matrix.mul_one]
 
 /-! ## The mirror is the wrong star -/
 
 /-- **Counterexample.** `x = 1 + σ₁` against its mirror `1 + σ₁⁻¹` on the singlet channel. -/
 theorem mirror_counterexample (q : ℝ) (hq : 0 < q) (h1 : q ≠ 1) :
     (1 - q⁻¹) * (1 - q) < 0 := by
-  have : (1 - q⁻¹) * (1 - q) = -((q - 1) ^ 2 / q) := by field_simp; ring
+  have : (1 - q⁻¹) * (1 - q) = -((q - 1) ^ 2 / q) := by
+    have e := mul_inv_cancel₀ hq.ne'
+    linear_combination (q - 1) * e
   rw [this, neg_neg_iff_pos]
   have : q - 1 ≠ 0 := sub_ne_zero.2 h1
   exact div_pos (by positivity) hq

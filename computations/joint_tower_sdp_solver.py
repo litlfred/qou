@@ -19,7 +19,7 @@ PHASE 3a — H_3 ground-truth VERIFIER:
 
   The verifier output is the structured certificate
         Φ(q_0) = {(T_w(𝔥), Filt(𝔥), JetLog(𝔥))}_{𝔥 ∈ ℛ}
-  exactly as consumed by prop:atom-knot-mass-derivation.
+  exactly as consumed by prop:atom-word-mass-derivation.
 
 Test cases (Phase 3a):
   - quark    n_0 = 1  T_w = σ_0 (trivial single-strand)
@@ -264,7 +264,7 @@ def main():
             "H_12 (⁴He) and beyond."
         ),
         "design_spec": "prop:joint-tower-sdp-confinement",
-        "consumed_by": "prop:atom-knot-mass-derivation",
+        "consumed_by": "prop:atom-word-mass-derivation",
         "phase": "3a",
         "registry": REGISTRY,
         "per_atom_certificates": per_atom_certs,

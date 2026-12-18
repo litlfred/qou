@@ -12,7 +12,7 @@
   ],
   "label": "thm:pre-transcription-functor-boundary-spine",
   "kind": "theorem",
-  "title": "Pre-transcription functor-boundary spine across stages T0, T1, and T2",
+  "title": "Pre-transcription functor-boundary spine",
   "proofs": [
     "papers/quantum-observable-universe/blocks/prf-pre-transcription-functor-boundary-spine"
   ],

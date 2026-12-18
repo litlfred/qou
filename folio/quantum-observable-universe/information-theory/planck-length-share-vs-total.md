@@ -20,7 +20,7 @@ What is being named here is the normalised total: one full Reeb circuit, an angu
 displacement carrying no length scale, set to unity so that the transcendental period
 $2\pi$ never enters and the construction survives over a finite field.
 
-## Why the two are consistent
+**Why the two are consistent**
 
 The Planck time is defined as the reciprocal of the Reeb share, $t_P = 1/\hbar_q$, so
 the product of share and reciprocal is the circuit by construction. Writing

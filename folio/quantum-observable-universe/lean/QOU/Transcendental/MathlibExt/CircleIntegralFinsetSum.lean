@@ -115,7 +115,6 @@ exponent is a `Finset.prod` of `npow` factors. -/
 theorem finprod_zpow_eq_finset_prod_npow {D : ℂ → ℤ} (hD : ∀ x, 0 ≤ D x)
     (hfin : (Function.support D).Finite) (w : ℂ) :
     (∏ᶠ a, (w - a) ^ (D a)) = ∏ a ∈ hfin.toFinset, (w - a) ^ (D a).toNat := by
-  classical
   have hsub : (Function.mulSupport fun a => (w - a) ^ (D a)) ⊆ hfin.toFinset := by
     intro a ha
     by_contra hcon
@@ -147,7 +146,6 @@ theorem exists_finset_factorisation {V K : Set ℂ} (hV : IsOpen V)
       AnalyticOnNhd ℂ g V ∧ (∀ u : V, g u ≠ 0) ∧ (∀ a ∈ S, 0 < m a) ∧
       (∀ a ∈ S, a ∈ V) ∧
       Set.EqOn f (fun z => (∏ a ∈ S, (z - a) ^ (m a)) * g z) V := by
-  classical
   have hfV : AnalyticOnNhd ℂ f V := hf.mono hVK
   have hmV : MeromorphicOn f V := hfV.meromorphicOn
   -- finitely many zeros, because `K` is compact
@@ -202,7 +200,6 @@ theorem analyticOrderAt_eq_of_finset_factorisation {V : Set ℂ} (hV : IsOpen V)
     (hg : AnalyticOnNhd ℂ g V) (hgne : ∀ z ∈ V, g z ≠ 0) (hSV : ∀ a ∈ S, a ∈ V)
     (hEq : Set.EqOn f (fun z => (∏ a ∈ S, (z - a) ^ (m a)) * g z) V)
     {a : ℂ} (ha : a ∈ S) : analyticOrderAt f a = m a := by
-  classical
   have haV : a ∈ V := hSV a ha
   have hpow : ∀ T : Finset ℂ,
       AnalyticOnNhd ℂ (fun z : ℂ => ∏ b ∈ T, (z - b) ^ (m b)) V := fun T =>
@@ -212,15 +209,18 @@ theorem analyticOrderAt_eq_of_finset_factorisation {V : Set ℂ} (hV : IsOpen V)
     (((hpow S) a haV).mul (hg a haV)).congr
       (Filter.eventuallyEq_of_mem (hV.mem_nhds haV) hEq).symm
   rw [hfA.analyticOrderAt_eq_natCast]
-  refine ⟨fun z => (∏ b ∈ S.erase a, (z - b) ^ (m b)) * g z,
-    ((hpow (S.erase a)) a haV).mul (hg a haV), ?_, ?_⟩
+  obtain ⟨m', hm'⟩ := Multiset.exists_cons_of_mem ha
+  have hnd : (a ::ₘ m').Nodup := hm' ▸ S.nodup
+  obtain ⟨ham', hnd'⟩ := Multiset.nodup_cons.mp hnd
+  let T : Finset ℂ := ⟨m', hnd'⟩
+  have hST : S = T.cons a ham' := Finset.eq_of_veq hm'
+  refine ⟨fun z => (∏ b ∈ T, (z - b) ^ (m b)) * g z,
+    ((hpow T) a haV).mul (hg a haV), ?_, ?_⟩
   · refine mul_ne_zero (Finset.prod_ne_zero_iff.2 fun b hb => ?_) (hgne a haV)
-    exact pow_ne_zero _ (sub_ne_zero.2 (Ne.symm (Finset.ne_of_mem_erase hb)))
+    exact pow_ne_zero _ (sub_ne_zero.2 fun hEq_ba => ham' (hEq_ba ▸ hb))
   · filter_upwards [hV.mem_nhds haV] with z hz
     have hval : f z = (∏ b ∈ S, (z - b) ^ (m b)) * g z := hEq hz
-    rw [hval, smul_eq_mul, ← mul_assoc]
-    congr 1
-    exact (Finset.mul_prod_erase S (fun b => (z - b) ^ (m b)) ha).symm
+    rw [hval, hST, Finset.prod_cons, smul_eq_mul, mul_assoc]
 
 end Factorisation
 

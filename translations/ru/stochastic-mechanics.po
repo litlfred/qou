@@ -13,13 +13,18 @@ msgstr "Стохастическая механика"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "Введение"
+msgid "Stochastic Markov kernels, pilot-wave scope, and the logarithmic-mean chain rule"
+msgstr "Стохастические ядра Маркова, область применимости волны-пилота и цепное правило логарифмического среднего"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Markov axioms and braid-link enumeration"
-msgstr "Аксиомы Маркова и перечисление кос и зацеплений"
+msgid "Markov braid-closure axioms and polynomial bar-involution tables"
+msgstr "Аксиомы замыкания кос Маркова и полиномиальные таблицы бар-инволюции"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Leibniz bar decomposition of $c_5$ and Temperley--Lieb Bratteli walks"
+msgstr "Бар-разложение Лейбница для $c_5$ и блуждания Браттели в алгебре Темперли--Либа"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -28,8 +33,18 @@ msgstr "Отображение марковского замыкания и из
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical limit: construction"
-msgstr "Классический предел: построение"
+msgid "The classical-limit functor, quantum-gap collapse, and Hochschild deformation tower"
+msgstr "Функтор классического предела, схлопывание квантовой щели и деформационная башня Хохшильда"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "Wigner obstruction reduction and twisted Hochschild tables"
+msgstr "Редукция препятствий Вигнера и скрученные таблицы Хохшильда"
+
+#: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
+msgctxt "title"
+msgid "The Reeb infinitesimal and motivic-Galois braid commutation"
+msgstr "Инфинитезимал Риба и мотивно-галуазова коммутация кос"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
@@ -38,5 +53,21 @@ msgstr "Классический предел: следствия"
 
 #: folio/quantum-observable-universe/stochastic-mechanics/stochastic-mechanics.ts
 msgctxt "title"
-msgid "Classical and reverse limits of the $q$-machinery"
-msgstr "Классический и обратный пределы $q$-аппарата"
+msgid "Lusztig canonical basis, the AJ correspondence, and the reverse limit"
+msgstr "Канонический базис Люстига, AJ-соответствие и обратный предел"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "Введение"
+
+#~ msgctxt "title"
+#~ msgid "Markov axioms and braid-link enumeration"
+#~ msgstr "Аксиомы Маркова и перечисление кос и зацеплений"
+
+#~ msgctxt "title"
+#~ msgid "Classical limit: construction"
+#~ msgstr "Классический предел: построение"
+
+#~ msgctxt "title"
+#~ msgid "Classical and reverse limits of the $q$-machinery"
+#~ msgstr "Классический и обратный пределы $q$-аппарата"

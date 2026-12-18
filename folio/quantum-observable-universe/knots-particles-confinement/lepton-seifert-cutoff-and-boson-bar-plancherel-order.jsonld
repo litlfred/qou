@@ -1,0 +1,42 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/thm-lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+  "@type": [
+    "folio-assistant-sci:Theorem",
+    "doco:Section"
+  ],
+  "label": "thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order",
+  "kind": "theorem",
+  "title": "Charged-lepton $g \\in \\{1, 2, 3\\}$ Bring--Adams ribbon cutoff, $T(2, 8)$ bar-parity separation $(B \\in A_-, H \\in A_+)$, and two-row Plancherel $Z \\leftrightarrow H$ permutation falsification",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
+    "papers/quantum-observable-universe/blocks/def-lepton",
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-lepton-seifert-cutoff-and-boson-bar-plancherel-order"
+  ],
+  "cites": [
+    "references/murasugi1996",
+    "references/wenzl1988",
+    "references/geckpfeiffer2000",
+    "references/georgi-quinn-weinberg1974",
+    "references/sirlin1980"
+  ],
+  "tags": [
+    "lepton",
+    "electroweak",
+    "higgs",
+    "plancherel-measure",
+    "seifert-genus",
+    "bar-involution"
+  ],
+  "leanRef": "qou:QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12.zh_swap_falsification_certificate",
+  "text": "lepton-seifert-cutoff-and-boson-bar-plancherel-order.md",
+  "provenance": "authored"
+}

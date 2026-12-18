@@ -28,8 +28,7 @@ while the two-body spectrum needs the *unlike* pair singled out (bean `qou-q8vl`
 
 -- Ref: [leitner2026] def:hecke-skein-convention; prop:hecke-markov-transition
 -/
-import Mathlib.Algebra.Algebra.Defs
-import Mathlib.Algebra.Module.LinearMap.Defs
+import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.Ring
 
@@ -61,11 +60,12 @@ theorem interfaceLetter_eq_mix (σ : A) (h e : R) :
 /-- Under a linear trace `t` with `t 1 = 1` and `t σ = z`, the letter's trace is the
 mixture of the two crossing traces, `(1 − e) z + e (z − h) = z − e h` — the corpus's bond
 factor `z_D + d`. -/
-theorem trace_interfaceLetter (t : A →ₗ[R] R) (σ : A) (h e z : R)
+theorem trace_interfaceLetter (t : A →+ R) (ht_smul : ∀ (r : R) (x : A), t (r • x) = r * t x)
+    (σ : A) (h e z : R)
     (h1 : t 1 = 1) (hz : t σ = z) :
     t (interfaceLetter σ h e) = (1 - e) * z + e * (z - h) := by
   unfold interfaceLetter
-  rw [map_sub, map_smul, h1, hz, smul_eq_mul, mul_one]
+  rw [map_sub, ht_smul, h1, hz, mul_one]
   ring
 
 end QOU.MassTheory.InterfaceLetter

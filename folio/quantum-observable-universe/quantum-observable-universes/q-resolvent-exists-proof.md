@@ -1,4 +1,4 @@
-**Proof.** The orthogonal idempotents split $\mathcal{A}$ into blocks on which $\widehat{\Delta_q}$ is the scalar $\lambda_j$, so $s + \widehat{\Delta_q}$ is the scalar $s + \lambda_j$ on the $j$-th block, and inverting it means inverting each scalar. Concretely, the inverse is
+The orthogonal idempotents split $\mathcal{A}$ into blocks on which $\widehat{\Delta_q}$ is the scalar $\lambda_j$, so $s + \widehat{\Delta_q}$ is the scalar $s + \lambda_j$ on the $j$-th block, and inverting it means inverting each scalar. Concretely, the inverse is
 
 $$
   R_q(s) = \sum_j (s + \lambda_j)^{-1}\, \pi_j .

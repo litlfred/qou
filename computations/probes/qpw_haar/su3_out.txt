@@ -1,0 +1,12 @@
+q=2
+rows 22761 built in 0.3s
+rank 715 of 715 consistent free 0 in 3.2s
+h(u_11 * minor_11) = 1/21
+h(u_22 * minor_22) = 4/21
+h(u_33 * minor_33) = 16/21
+q=3
+rows 22761 built in 0.3s
+rank 715 of 715 consistent free 0 in 3.2s
+h(u_11 * minor_11) = 1/91
+h(u_22 * minor_22) = 9/91
+h(u_33 * minor_33) = 81/91

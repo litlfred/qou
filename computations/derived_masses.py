@@ -100,7 +100,7 @@ asymptotic states.
 
 The proton and neutron rest masses in the FULL form require the
 multi-term unified knot mass formula
-([`prop:atom-knot-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
+([`prop:atom-word-mass-derivation`](../../folio/quantum-observable-universe/braids-and-knots/atom-knot-mass-derivation.md)):
 
     M(𝔥) = ρ · [|tr_M(T_w)| + tower(T_w) + tr_M(C_dim_q)]
     m_𝔥 = m_e · M(𝔥)|_{q = q_0}
@@ -123,8 +123,6 @@ Phase 2 50-dps m_e_Hecke).
 
 For now, consumers should:
   * Use `q_beta_predicted_mev()` for Q_β predictions
-  * Use `q_beta_observable_mev()` / `q_beta_virtual_mev()` for the
-    decomposition
   * Use `e_0_full_mev()` for the energy-scale anchor
   * NOT consume CODATA `M_P_MEV_VALIDATION` / `M_N_MEV_VALIDATION`
     as inputs to mass-prediction scripts (discipline violation,
@@ -136,6 +134,13 @@ _deprecated/ and is recorded in docs/audits/2026-10-11-retired-label-records.md 
 with the statement it carried and the command to recover its content.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 from fractions import Fraction  # noqa: E402 (exact-rational pass-through, qou-sdx10)
 
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
@@ -151,7 +156,6 @@ import mpmath as mp
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: F401  (re-export)
 
 _HERE = Path(__file__).resolve().parent
-_BETA_DECAY_WITNESS = _pb.witness_path("beta-decay-energy-scale.witness.json", _HERE)
 _Q_PINNING_WITNESS = _pb.witness_path("q-pinning-50-digit.witness.json", _HERE)
 _FREE_NEUTRON_WITNESS = _pb.witness_path("free-neutron-decay.witness.json", _HERE)
 
@@ -189,17 +193,6 @@ def _q_0_muon() -> mp.mpf:
     return mp.mpf(d["derived_50_digit"]["q"])
 
 
-@lru_cache(maxsize=None)
-def _beta_witness() -> dict:
-    """Read the β-decay-energy-scale witness."""
-    if not _BETA_DECAY_WITNESS.exists():
-        raise FileNotFoundError(
-            f"derived_masses: β-decay witness not found at "
-            f"{_BETA_DECAY_WITNESS}. Run the beta-decay-energy-scale "
-            f"compute first."
-        )
-    with _BETA_DECAY_WITNESS.open() as fh:
-        return json.load(fh)
 
 
 @lru_cache(maxsize=None)
@@ -297,7 +290,7 @@ def li2q_symmetric(z, q, terms: int | None = None):
     """Symmetric q-dilogarithm Li_2^q(z) = Σ_{n≥1} z^n / (n · [n]_q).
 
     With symmetric q-integer [n]_q = (q^n − q^{-n})/(q − q^{-1}).
-    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183 (the bounded Kashaev specialisation, distinct from
     the divergent compact q-dilog Φ_q). Series converges for |z| < 1.
 
@@ -374,7 +367,7 @@ def e_0_full_mev() -> mp.mpf:
 
     **Direction of the residual.** Wiring the geometric tower form
     makes the framework-derived E_0 *larger* than the CODATA-
-    calibrated value (`e_0_calibrated_mev()` ≈ 4.155 MeV), not
+    calibrated value (≈ 4.155 MeV; its reader is retired), not
     smaller. The N=0 derived overshoots by +0.75%; the geometric
     tower form overshoots by ≈ +1.75%. The Li_2^q candidate (see
     `e_0_full_li2q_mev`) gives a numerically close value — the two
@@ -398,7 +391,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
 
     E_0^{full,Li2q} := E_0^{(N=0)} · (1 + (−Li_2^q(−ℏ_q²)))
 
-    Per [`conj:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
+    Per [`ident:mass-endomorphism-tower`](../../folio/quantum-observable-universe/braids-and-knots/mass-endomorphism-tower.md)
     lines 162–183, the **bounded** Kashaev specialisation of the
     brane-tower integral is $-\\mathrm{Li}_2^q(-V)$, not the
     divergent $\\Phi_q(V)$ — the 2026-05-03 audit verified the
@@ -420,7 +413,7 @@ def e_0_full_li2q_mev() -> mp.mpf:
     calibrated 4.155 MeV by ≈ +1.74% (Li_2^q) vs +1.75% (geometric).
     The bounded substrate form **does not** close CAL-3 in the
     correct direction at this level. The per-atom Li_2^q evaluation
-    from `conj:mass-endomorphism-tower` (summing
+    from `ident:mass-endomorphism-tower` (summing
     $-\\mathrm{Li}_2^q(-|\\hat V_i|)$ over generators with proper
     $|\\hat V_i|$ values) requires atomic-braid input; see
     [`conj:alpha-k-categorical-closure`](../../folio/quantum-observable-universe/braids-and-knots/alpha-k-categorical-closure.md)
@@ -438,18 +431,6 @@ def e_0_full_li2q_mev() -> mp.mpf:
     return e_0_n0_mev() * correction
 
 
-@lru_cache(maxsize=None)
-def e_0_calibrated_mev() -> mp.mpf:
-    """E_0 cross-check via CODATA Q_β / |Δ(net)| ≈ 4.155 MeV.
-
-    Reads `Q_decay_MeV / hecke_nf_differences.delta_net` from the
-    β-decay witness. Used only for the 0.75% derived-vs-calibrated
-    consistency check, not for mass predictions.
-    """
-    w = _beta_witness()
-    q_beta_codata = mp.mpf(str(w["observed"]["Q_decay_MeV"]))
-    delta_net = mp.mpf(str(w["hecke_nf_differences"]["delta_net"]))
-    return q_beta_codata / abs(delta_net)
 
 
 def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
@@ -462,6 +443,8 @@ def _resolve_q(q=None, anchor: str = "proton") -> mp.mpf:
         return _q_0()
     if isinstance(q, (mp.mpf, Fraction)):
         return q  # an exact rational passes through (certified cuts, bean qou-sdx10)
+    if type(q).__name__ == "arb":
+        return q  # an Arb ball passes through (certified cuts, bean qou-sdx10)
     with mp.workdps(max(50, mp.mp.dps)):
         return mp.mpf(str(q))
 
@@ -638,6 +621,10 @@ def eps_flavour_v3_per_state(q=None) -> mp.mpf:
     ``dim W = 3`` instead of the Markov normalisation ``[2]³``. ``[2]³ = (q²+1)³/q³``.
     Classical value 2 (``QBetaGapClassicalLocalization.classical_value_sector_normalised``);
     Lean ``QOU.Nuclear.SectorStateNormalisation.perState_eq_share``.
+
+    Galois reading (owner card 2026-12-14 "PR and write it into the paper", rem:np-split-galois-pairing):
+    this functional is exactly -(q - 1/q) t/3, the odd half of the nucleon weight-sector pair (q^-1 t, q t)
+    divided by 3 (Lean QOU.Nuclear.NPSplitGaloisPairing; probe np_c3_proof/probe_split_options_1_4.py, R7).
     """
     with mp.workdps(max(50, mp.mp.dps)):
         q0 = _q_0() if q is None else _resolve_q(q)
@@ -779,6 +766,37 @@ def q_beta_kashiwara_n2_mev() -> mp.mpf:
     return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
 
 
+def q_beta_kashiwara_n2_ball(prec: int = 400):
+    """`q_beta_kashiwara_n2_mev` as a certified Arb ball (bean qou-sdx10).
+
+    Same formula and the same RETIRED MIXED BASE status (the warning is emitted the
+    same way): q is the certified proton-pin ball `qou_substrate.exact.q0_ball` (the
+    cut `_q_0` approximates at 60 digits) and m_e is its published
+    decimal (`certified_cut.src`). sqrt and cos are Arb's, so the result carries a proved radius.
+    """
+    from flint import arb, ctx, fmpq
+    from qou_substrate.exact import q0_ball
+    from certified_cut import src
+    warnings.warn(
+        "q_beta_kashiwara_n2_mev is the RETIRED MIXED BASE (z=1 Form A base "
+        "with a convention-D phase); it is not a convention-D prediction. See "
+        "qbeta/qbeta-mn-mixed-base-d-cells.witness.json.",
+        RetiredMixedBaseWarning, stacklevel=2)
+    with ctx.workprec(prec):
+        q = +q0_ball(prec)
+        fe = src(M_E_MEV)
+        me = arb(fmpq(fe.numerator, fe.denominator))
+        Q_A = me * abs(q ** 2 - 2 * q - 1) * (q + 1) / (2 * q ** 3)
+        h = q - 1 / q
+        z = q ** 3 / (q ** 2 + 1)
+        hbar_q = (q - 1) / q
+        alpha = (z - 1) * h / 2
+        q_sq = q ** 2
+        b = (1 - q_sq / (q_sq + 1) ** 2).sqrt()
+        Q_N1 = Q_A * (alpha - b * hbar_q ** 2 / 2).cos()
+        return Q_N1 * (1 - b ** 2 * hbar_q ** 4)
+
+
 @lru_cache(maxsize=None)
 def q_beta_toroidal_mev() -> mp.mpf:
     """Q_β via the Toroidal Harmonic basis / Weber ODE ansatz (N=4 probe).
@@ -832,48 +850,10 @@ def q_beta_toroidal_mev() -> mp.mpf:
 
 
 
-@lru_cache(maxsize=None)
-def q_beta_predicted_typed_crossing_mev() -> mp.mpf:
-    """Q_β via typed-crossings 6-term decomposition (LEGACY, +0.747% err).
-
-    Reads `Δ(net) = -0.18829` from beta-decay-energy-scale.witness
-    and multiplies by E_0_full. Kept for cross-check against the
-    symbolic single-wrap form; do not use for production predictions.
-    """
-    w = _beta_witness()
-    delta_net = mp.mpf(str(w["hecke_nf_differences"]["delta_net"]))
-    return abs(delta_net) * e_0_full_mev()
 
 
-@lru_cache(maxsize=None)
-def q_beta_observable_mev() -> mp.mpf:
-    """Q_β observable component = |Δ(obs)| · E_0.
-
-    Observable terms have Coxeter length ℓ ≥ 2 (Hopf links L_±,
-    trefoil e^-) — topologically non-trivial, physically observed.
-    ≈ 0.457 MeV (58.5% of full Q_β).
-
-    Per [`beta-decay-energy-scale`](../../folio/quantum-observable-universe/particle-interactions/beta-decay-energy-scale.md)
-    §"Observable vs virtual: Q_{≥2}".
-    """
-    w = _beta_witness()
-    delta_obs = mp.mpf(str(w["observable_split"]["delta_obs"]))
-    return abs(delta_obs) * e_0_full_mev()
 
 
-@lru_cache(maxsize=None)
-def q_beta_virtual_mev() -> mp.mpf:
-    """Q_β virtual component = |Δ(virt)| · E_0.
-
-    Virtual terms have Coxeter length ℓ < 2 (identity γ, single
-    crossings σ_0, σ_1) — topologically trivial, gauge / vacuum
-    debt. ≈ 0.325 MeV (41.5% of full Q_β).
-
-    Sums to q_beta_predicted_mev() within rounding.
-    """
-    w = _beta_witness()
-    delta_virt = mp.mpf(str(w["observable_split"]["delta_virt"]))
-    return abs(delta_virt) * e_0_full_mev()
 
 
 # ── Nucleon + light-nucleus masses (FULL chain not yet wired) ──
@@ -890,7 +870,7 @@ def _full_chain_stub(observable: str, blocker: str) -> mp.mpf:
         f"24-46 of that file). Neither is the FULL framework "
         f"prediction. Per owner directive 2026-05-10: do not consume "
         f"either as a substitute. Wire the FULL multi-term unified "
-        f"knot mass formula (prop:atom-knot-mass-derivation) once the "
+        f"knot mass formula (prop:atom-word-mass-derivation) once the "
         f"LP-dual shadow-price closure (prop:operator-selection-lp) "
         f"or Phase 2 m_e_Hecke 50-dps lift lands."
     )
@@ -946,29 +926,14 @@ def helium4_mass_mev() -> mp.mpf:
 
 def derivation_summary() -> dict:
     """Document the current state for sibling-agent / consumer use."""
-    if _BETA_DECAY_WITNESS.exists():
-        w = _beta_witness()
-        q_codata_str = str(w["observed"]["Q_decay_MeV"])
-        q_codata_mp = mp.mpf(q_codata_str)
-        e0_cal_str = str(e_0_calibrated_mev())
-        e0_n0_vs_cal = str(
-            (e_0_n0_mev() - e_0_calibrated_mev()) / e_0_calibrated_mev() * 100
-        )
-        e0_full_vs_cal = str(
-            (e_0_full_mev() - e_0_calibrated_mev()) / e_0_calibrated_mev() * 100
-        )
-        q_obs_str = str(q_beta_observable_mev())
-        q_virt_str = str(q_beta_virtual_mev())
-        q_obs_frac = str(q_beta_observable_mev() / q_beta_predicted_mev())
-    else:
-        q_codata_str = str(Q_BETA_MEV)
-        q_codata_mp = mp.mpf(q_codata_str)
-        e0_cal_str = "unmounted (beta-decay-energy-scale.witness.json in fsh-guts)"
-        e0_n0_vs_cal = None
-        e0_full_vs_cal = None
-        q_obs_str = "unmounted (beta-decay-energy-scale.witness.json in fsh-guts)"
-        q_virt_str = "unmounted (beta-decay-energy-scale.witness.json in fsh-guts)"
-        q_obs_frac = None
+    q_codata_str = str(Q_BETA_MEV)
+    q_codata_mp = mp.mpf(q_codata_str)
+    e0_cal_str = "retired (the fitted beta-decay witness readers are in fsh-guts, owner card W 2026-12-15)"
+    e0_n0_vs_cal = None
+    e0_full_vs_cal = None
+    q_obs_str = "retired (the fitted beta-decay witness readers are in fsh-guts, owner card W 2026-12-15)"
+    q_virt_str = "retired (the fitted beta-decay witness readers are in fsh-guts, owner card W 2026-12-15)"
+    q_obs_frac = None
     return {
         "phase": "0b.4 (FULL Q_β chain wired; nucleon + light-nucleus masses stubbed)",
         "calibration_inputs_loaded": {
@@ -1040,12 +1005,11 @@ def derivation_summary() -> dict:
 
 __all__ = [
     "e_0_n0_mev", "e_0_n_mev", "e_0_full_mev", "e_0_full_li2q_mev",
-    "e_0_calibrated_mev",
     "e_0_scale_hierarchy_matter_mev",
     "borromean_v3_e21_strong_qcd_diff_mev",
     "borromean_v3_connected_qed_proton_mev",
     "borromean_v3_connected_qed_diff_mev",
-    "q_beta_predicted_mev", "q_beta_observable_mev", "q_beta_virtual_mev",
+    "q_beta_predicted_mev",
     "q_beta_kashiwara_n2_mev", "q_beta_kashiwara_n2_two_term_mev",
     "q_beta_toroidal_mev",
     "proton_mass_mev", "neutron_mass_mev",
@@ -1056,4 +1020,4 @@ __all__ = [
 
 
 if __name__ == "__main__":
-    print(json.dumps(derivation_summary(), indent=2))
+    print(json.dumps(derivation_summary(), indent=2, default=_mpf_strict_json_default))

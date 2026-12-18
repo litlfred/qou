@@ -30,7 +30,7 @@ export default proposition({
   },
   proofs: ["prf:proton-muon-stokes-ahat-and-factor-two"],
   tags: [
-    "cal-2",
+    "cal-q",
     "muon",
     "proton",
     "stokes",

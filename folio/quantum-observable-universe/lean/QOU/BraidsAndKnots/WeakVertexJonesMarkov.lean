@@ -77,8 +77,8 @@ read `96² = 9216` against `substitutionRateFactor`. `−96` is the classical va
 substitution factor's does not (`W(1) = 1/4`), so `|W|²/s^k` diverges as `q → 1`
 and has no leading constant for `−96` to be. Separately the power was wrong: `sSq`
 *is* `s²`, so the merged factor was `|W|²/s⁴` where the rate carries `s²` once —
-`129.405107404`, not `11875.44`. See
-`substitutionRateFactor_has_no_classical_leading_value`. **Every identity below is
+`129.405107404`, not `11875.44`. The value `≈ 129.4` at the input `q₀` is an evaluation
+(retired from Lean, owner card 2026-12-11). **Every identity below is
 untouched**; only the bridge to the rate is gone.
 
 **Honest limit.** `s² = h_{1/2}²` is a *formal* half-scale analogue, not itself a

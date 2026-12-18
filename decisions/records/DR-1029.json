@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1029",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "pentagon6 probe: finer split of the degree-6 pentagon kernel check",
+  "decides": "Should PR #13433 land: pentagon6 probe: finer split of the degree-6 pentagon kernel check?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "agent:claude-code",
+      "name": "Claude Code (for litlfred)",
+      "kind": "agent",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13433",
+      "url": "https://github.com/litlfred/qou/pull/13433"
+    }
+  ],
+  "raisedAt": "2026-12-11T14:12:09Z",
+  "history": [
+    {
+      "at": "2026-12-11T14:12:09Z",
+      "transition": "raise",
+      "by": "agent:claude-code",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "pentagon6 probe: finer split of the degree-6 pentagon kernel check",
+  "createdAt": "2026-12-11T14:12:09Z",
+  "priority": "medium",
+  "origin": "agent",
+  "targetLabel": "#13433",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "agent",
+        "id": "claude-code",
+        "displayName": "Claude Code (for litlfred)"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13433",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

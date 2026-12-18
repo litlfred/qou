@@ -18,4 +18,4 @@ $$
   \frac{b_1(M_g)}{\mathrm{Area}(M_g)} \;=\; \frac{2g}{4\pi(g-1)} ,
 $$
 
-and at the genus $g = 4$ of [Bring's surface](#def:brings-surface) this is $8/(12\pi) = 2/(3\pi)$. The genus appears in the numerator through the doubling $b_1 = 2g$ of the $g$ holomorphic differentials into real harmonic forms, and in the denominator through $g - 1 = 3$. $\square$
+and at the genus $g = 4$ of [Bring's surface](#def:brings-surface) this is $8/(12\pi) = 2/(3\pi)$. The genus appears in the numerator through the doubling $b_1 = 2g$ of the $g$ holomorphic differentials into real harmonic forms, and in the denominator through $g - 1 = 3$.

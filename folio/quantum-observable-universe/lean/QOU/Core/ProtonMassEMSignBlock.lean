@@ -93,32 +93,29 @@ theorem plancherel_sum_S4 :
   simp [plancherelH4, List.sum, List.map]
   norm_num
 
-/-- The conjectural conditional class. Per AGENTS.md §3b-cond: this
-    class axiomatizes the hypothesis that the proton-mass identity
-    EM correction equals `(α_em/π) · P_(1,1,1)(H_3) = (α_em/π)/6`,
-    arising from EM coupling at the sign-rep Wedderburn block of H_3,
-    with `piSym` standing for the period `π` over any field `K`.
+/-- The conjectural conditional class over a generic commutative ring `K` with `6` invertible
+    and unit period symbol `piSym : Kˣ`. Per AGENTS.md §3b-cond: this class axiomatizes the
+    hypothesis that the proton-mass identity EM correction equals
+    `α_em · piSym⁻¹ · ⅟6` (`(α_em/π)/6`), arising from EM coupling at the sign-rep Wedderburn
+    block of `H_3`.
 
-    NO INSTANCE is provided — the class IS the conjecture.  Downstream
-    theorems that use this class are `theorem (conditional on
-    ProtonMassEMSignBlock)`. -/
-class EmSignBlockCorrection {K : Type*} [Field K]
-    (α_em piSym m_p_residual : K) : Prop where
-  /-- The proton-mass identity residual `12 - k_required` equals
-      `(α_em/π) · 1/6 = (α_em/π)/6`. -/
+    NO INSTANCE is provided — the class IS the conjecture. -/
+class EmSignBlockCorrection {K : Type*} [CommRing K] [Invertible (6 : K)]
+    (α_em : K) (piSym : Kˣ) (m_p_residual : K) : Prop where
+  /-- The proton-mass identity residual `12 - k_required` equals `α_em · piSym⁻¹ · ⅟6`. -/
   residual_equals_em_over_6π :
-    m_p_residual = α_em / piSym / 6
+    m_p_residual = α_em * (↑piSym⁻¹ : K) * ⅟(6 : K)
 
-/-- Trivial corollary: the form `(α_em/π)/6` algebraically equals the
-    sign-block Plancherel contribution `(α_em/π) · plancherelSignH3`. -/
+/-- Cleared-denominator ring corollary: `6 · piSym · m_p_residual = α_em`. -/
 theorem residual_eq_alpha_em_over_6pi
-    {K : Type*} [Field K] [CharZero K]
-    (α_em piSym m_p_residual : K) [c : EmSignBlockCorrection α_em piSym m_p_residual] :
-    m_p_residual = α_em / piSym * (plancherelSignH3 : K) := by
+    {K : Type*} [CommRing K] [Invertible (6 : K)]
+    (α_em : K) (piSym : Kˣ) (m_p_residual : K)
+    [c : EmSignBlockCorrection α_em piSym m_p_residual] :
+    (6 : K) * (piSym : K) * m_p_residual = α_em := by
   rw [c.residual_equals_em_over_6π]
-  unfold plancherelSignH3
-  push_cast
-  ring
+  calc (6 : K) * (piSym : K) * (α_em * (↑piSym⁻¹ : K) * ⅟(6 : K))
+      = α_em * ((piSym : K) * (↑piSym⁻¹ : K)) * ((6 : K) * ⅟(6 : K)) := by ring
+    _ = α_em := by rw [piSym.mul_inv, mul_invOf_self (6 : K), mul_one, mul_one]
 
 /-! ## Open work — current status (post-PR #1645 follow-up)
 

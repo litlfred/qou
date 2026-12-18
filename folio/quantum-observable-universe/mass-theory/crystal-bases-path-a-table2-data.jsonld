@@ -12,9 +12,10 @@
   ],
   "label": "tbl:crystal-bases-path-a-table2-data",
   "kind": "table",
-  "title": "Verification of normal-form pole orders $\\mathrm{shift}_{\\mathrm{NF}}(\\beta_K) = 18Z + 21N + 1$ via crystal bases",
+  "title": "Pole orders at $u = 0$ of the atom trace: closed form against the exact trace",
   "uses": [
-    "papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a"
+    "papers/quantum-observable-universe/blocks/rem-crystal-bases-path-a",
+    "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity"
   ],
   "tags": [
     "extracted-table"

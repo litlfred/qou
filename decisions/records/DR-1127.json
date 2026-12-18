@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1127",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N15: Merged into N18: the scale $1/\\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$…",
+  "decides": "Can named choice N15 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N15: Merged into N18: the scale $1/\\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$ among power means of $\\{q, q^{-1}\\}$. A restatement, not a derivation.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L60",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L60"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 28"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 55,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N15]{#named-choice-n15}",
+    "statementCell": "Merged into :refterm[N18]{#named-choice-n18}: the scale $1/\\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$ among power means of $\\{q, q^{-1}\\}$. A restatement, not a derivation.",
+    "restsOnCell": ":refterm[N18]{#named-choice-n18}",
+    "ids": [
+      "N15"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "merged",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N18.",
+  "summary": "N15: Merged into N18: the scale $1/\\dim V_1$ of the electroweak trace is the premise that the trace is linear on the Grothendieck ring, which selects the arithmetic mean $[2]_q/2$…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L60",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

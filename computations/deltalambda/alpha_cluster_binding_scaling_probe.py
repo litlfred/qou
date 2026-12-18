@@ -36,6 +36,7 @@ for p in (str(_COMP), str(_COMP / "substrate")):
         sys.path.insert(0, p)
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 
 # Upstream hash records captured before the WitnessBuilder exists;
@@ -108,8 +109,9 @@ def main() -> int:
     w.add_data("alpha_conjugate", conj_rows)
     w.add_data("sub_alpha_onset", onset_rows)
     built = w.build()
-    (HERE / "alpha-cluster-binding-scaling.witness.json").write_text(
-        json.dumps(built, indent=2, sort_keys=True) + "\n")
+    built.pop("allPassed", None)
+    built.pop("assertions", None)
+    atomic_write_json(HERE / "alpha-cluster-binding-scaling.witness.json", built)
 
     print("=== α-conjugate nuclei (A=4·n_α): B per α ===")
     print(f"  {'iso':<5}{'A':>3}{'n_α':>4}{'B(MeV)':>10}{'B/α':>8}{'B/A':>8}")

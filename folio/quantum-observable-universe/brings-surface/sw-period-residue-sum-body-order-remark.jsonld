@@ -15,7 +15,7 @@
   "title": "Body-order reading of the residue sum",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
-    "papers/quantum-observable-universe/blocks/prop-mi-sw-abelianisation"
+    "papers/quantum-observable-universe/blocks/conj-mi-sw-abelianisation"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/prop-sw-period-residue-sum",
   "text": "sw-period-residue-sum-body-order-remark.md",

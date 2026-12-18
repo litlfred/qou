@@ -12,7 +12,7 @@
   ],
   "label": "prop:strand-count-from-bring",
   "kind": "proposition",
-  "title": "Five strands if strand relabellings are Bring's symmetries",
+  "title": "Five strands if strand relabellings are Bring's symmetries (conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-odd-strands-force-chirality",
     "papers/quantum-observable-universe/blocks/def-color-tube-coordinates",

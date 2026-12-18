@@ -37,6 +37,8 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent.parent / "substrate"))
 from witness_base import WitnessBuilder  # noqa: E402
+from qou_substrate.precision import set_compute_dps  # noqa: E402
+set_compute_dps()
 
 # Arguments each probe was run with when its committed .out.txt was written.
 PROBE_ARGS: dict[str, list[str]] = {
@@ -91,7 +93,10 @@ def main() -> int:
     stem = sys.argv[1]
     label, tol, desc, readings = PROBES[stem]
     probe = HERE / f"{stem}.py"
-    wb = WitnessBuilder(stem.replace("_", "-"), engine="mpmath", output_dir=HERE, _script_path=probe)
+    # The emitter writes the witness, so it is the scriptFile; the probe it runs is recorded
+    # as a parameter (witness_provenance_audit flagged probe-as-scriptFile NOT_A_PRODUCER).
+    wb = WitnessBuilder(stem.replace("_", "-"), engine="mpmath", output_dir=HERE)
+    wb.add_parameter("probe_script", probe.name)
     buf = io.StringIO()
     saved_argv = sys.argv
     args = PROBE_ARGS.get(stem, [])
