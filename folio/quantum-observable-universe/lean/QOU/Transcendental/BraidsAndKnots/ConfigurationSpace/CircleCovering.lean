@@ -50,7 +50,7 @@ theorem isCoveringMap_circleExp : IsCoveringMap Circle.exp := by
       ContinuousAt (fun y : ℝ => ((toIcoDiv hp b y : ℤ) : ℝ)) y := by
     intro y hy
     have hmod : ContinuousAt (toIcoMod hp b) y :=
-      continuousAt_toIcoMod hp b (fun e => hy (by show Circle.exp y = Circle.exp b; rw [← hexp, ← hexp, e]))
+      continuousAt_toIcoMod hp b (fun e => hy (by show Circle.exp y = Circle.exp b; rw [← hexp, ← hexp, (AddCommGroup.modEq_iff_eq_mod_zmultiples).1 e]))
     have : (fun y : ℝ => ((toIcoDiv hp b y : ℤ) : ℝ)) = fun y => (y - toIcoMod hp b y) / (2 * π) := by
       funext y
       rw [← self_sub_toIcoDiv_zsmul hp b y, zsmul_eq_mul]

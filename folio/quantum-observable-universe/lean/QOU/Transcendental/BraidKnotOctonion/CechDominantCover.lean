@@ -94,7 +94,8 @@ def kummerSurfaceData_point_deg_convergesTo [Unique X] :
     PLift (∀ x : CechH2 (contPresheaf X (Multiplicative ℤ)) (SupForm.IsOpenCover (X := X)),
       QOU.Core.CutLimit.ConvergesTo
         (fun _ : ℕ => (((kummerSurfaceData_point (X := X) n).deg x : ℤ) : ℚ)) 0) :=
-  ⟨fun _ => QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
-    simp [kummerSurfaceData_point, kummerSurfaceData_of_forall_dominant]⟩
+  ⟨fun x => QOU.Core.CutLimit.convergesTo_of_rate (C := 0) fun _ => by
+    have h0 : (kummerSurfaceData_point (X := X) n).deg x = 0 := rfl
+    simp [h0]⟩
 
 end CentralExtension.Cech

@@ -30,7 +30,8 @@ theorem hasDerivAt_G {x c : ℝ} (hx : 0 < x) (hy : 0 < y x c) :
     HasDerivAt (G x) (f x c) c := by
   have hY : HasDerivAt (fun t => y x t) (-x) c := by
     have := ((hasDerivAt_id c).const_sub 1).const_mul x |>.const_add 1
-    unfold y; convert this using 1; ring
+    unfold y; convert this using 1 <;> first | rfl | ring | (funext t; simp only [Pi.add_apply, Pi.sub_apply, id]) |
+      (funext t; simp only [Pi.add_apply, Pi.sub_apply, id]; ring)
   have hy0 : y x c ≠ 0 := hy.ne'
   have hx0 : x ≠ 0 := hx.ne'
   have h1 := (hY.const_mul x).inv (mul_ne_zero hx0 hy0)

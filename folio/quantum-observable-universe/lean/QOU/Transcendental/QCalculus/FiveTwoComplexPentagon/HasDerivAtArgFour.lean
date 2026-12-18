@@ -25,6 +25,7 @@ open QOU.MathlibExt _root_.FiveTwo
 /-- `a₄(w) = 1 − wy`, derivative `−y`. -/
 theorem hasDerivAt_argFour (y x : ℂ) :
     HasDerivAt (fun w : ℂ => 1 - w * y) (-y) x := by
-  simpa using (hasDerivAt_const x (1 : ℂ)).sub ((hasDerivAt_id x).mul_const y)
+  have := (hasDerivAt_const x (1 : ℂ)).sub ((hasDerivAt_id x).mul_const y)
+  convert this using 1 <;> first | rfl | simp
 
 end QOU.QBeta.FiveTwoComplexPentagon

@@ -96,7 +96,7 @@ theorem isSheaf_contPresheaf :
     have hO : IsOpen O := (W y).isOpen.preimage continuous_subtype_val
     refine ContinuousOn.continuousAt ?_ (hO.mem_nhds (hyW y))
     rw [continuousOn_iff_continuous_restrict]
-    have : O.restrict t = fun z : O => secF G (x (f y) (hf y)) ⟨z.1.1, z.2⟩ := by
+    have : O.domRestrict t = fun z : O => secF G (x (f y) (hf y)) ⟨z.1.1, z.2⟩ := by
       funext z
       exact ht _ _ _ _ _
     rw [this]
@@ -106,8 +106,7 @@ theorem isSheaf_contPresheaf :
   · intro W' f' h'
     apply ContinuousMap.ext
     intro z
-    rw [map_secF_apply]
-    exact ht W' f' h' ⟨z.1, f'.le z.2⟩ z.2
+    exact (map_secF_apply G f' (⟨t, tcont⟩ : C(V, G)) z).trans (ht W' f' h' ⟨z.1, f'.le z.2⟩ z.2)
   · intro t' ht'
     apply ContinuousMap.ext
     intro y
