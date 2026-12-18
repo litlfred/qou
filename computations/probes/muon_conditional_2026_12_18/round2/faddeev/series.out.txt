@@ -1,0 +1,53 @@
+a_1 = c_1/D = -sqrt(3)/(24*V)    (c_1 = -sqrt(3)/48)
+a_2 = c_2/D = -7*sqrt(3)/(2880*V)    (c_2 = -7*sqrt(3)/5760)
+a_3 = c_3/D = -341*sqrt(3)/(483840*V)    (c_3 = -341*sqrt(3)/967680)
+a_4 = c_4/D = -5461*sqrt(3)/(11059200*V)    (c_4 = -5461*sqrt(3)/22118400)
+f_R - 1 = -341*sqrt(3)*hbar**6/(483840*V) - 7*sqrt(3)*hbar**4/(2880*V) - sqrt(3)*hbar**2/(24*V)
+f_U - 1 = 341*sqrt(3)*hbar**6/(483840*V) - 7*sqrt(3)*hbar**4/(2880*V) + sqrt(3)*hbar**2/(24*V)
+L2 inversion: Im Li_{2-2n}(1/zeta) + Im Li_{2-2n}(zeta), n=1..4: [0, 0, 0, 0]
+L2 constant: log Phi_b(0) = (hbar'/48) - pi^2/(12 hbar'), real for real hbar'; Im-part at order hbar'^2 of hbar'*log Phi_b(0) is 0
+
+== chart u = id
+  g_u(u) - 1 = [0, a1, 0, a2, 0, a3]
+  A - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, a2, 0, 0]
+     u^4 coeff, closed form: -7*sqrt(3)/(2880*V)
+  G - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2/2 + a2, 0, 0]
+     u^4 coeff, closed form: (-14*sqrt(3)*V - 15)/(5760*V**2)
+  H - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2 + a2, 0, 0]
+     u^4 coeff, closed form: (-7*sqrt(3)*V - 15)/(2880*V**2)
+
+== chart u = 1-exp(-h)
+  g_u(u) - 1 = [0, a1, a1, (11*a1 + 12*a2)/12, (5*a1 + 12*a2)/6, (137*a1 + 510*a2 + 180*a3)/180]
+  A - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, a1/2 - I*a1/2, 11*a1/12 + a2, 5*a1/12 + 5*I*a1/12 + a2 + I*a2, 0]
+     u^4 coeff, closed form: -13*sqrt(3)/(320*V)
+  G - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, a1/2 - I*a1/2, -a1**2/2 + 11*a1/12 + a2, -a1**2/2 - I*a1**2/2 + 5*a1/12 + 5*I*a1/12 + a2 + I*a2, -I*a1**2/4]
+     u^4 coeff, closed form: (-78*sqrt(3)*V - 5)/(1920*V**2)
+  H - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, a1/2 - I*a1/2, -a1**2 + 11*a1/12 + a2, -a1**2 - I*a1**2 + 5*a1/12 + 5*I*a1/12 + a2 + I*a2, -I*a1**2/2]
+     u^4 coeff, closed form: (-39*sqrt(3)*V - 5)/(960*V**2)
+
+== chart u = exp(h)-1
+  g_u(u) - 1 = [0, a1, -a1, (11*a1 + 12*a2)/12, -(5*a1 + 12*a2)/6, (137*a1 + 510*a2 + 180*a3)/180]
+  A - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, -a1/2 + I*a1/2, 11*a1/12 + a2, -5*a1/12 - 5*I*a1/12 - a2 - I*a2, 0]
+     u^4 coeff, closed form: -13*sqrt(3)/(320*V)
+  G - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, -a1/2 + I*a1/2, -a1**2/2 + 11*a1/12 + a2, a1**2/2 + I*a1**2/2 - 5*a1/12 - 5*I*a1/12 - a2 - I*a2, -I*a1**2/4]
+     u^4 coeff, closed form: (-78*sqrt(3)*V - 5)/(1920*V**2)
+  H - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, -a1/2 + I*a1/2, -a1**2 + 11*a1/12 + a2, a1**2 + I*a1**2 - 5*a1/12 - 5*I*a1/12 - a2 - I*a2, -I*a1**2/2]
+     u^4 coeff, closed form: (-39*sqrt(3)*V - 5)/(960*V**2)
+
+== chart u = 2sinh(h/2)
+  g_u(u) - 1 = [0, a1, 0, -(a1 - 12*a2)/12, 0, (a1 - 15*a2 + 90*a3)/90]
+  A - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1/12 + a2, 0, 0]
+     u^4 coeff, closed form: sqrt(3)/(960*V)
+  G - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2/2 - a1/12 + a2, 0, 0]
+     u^4 coeff, closed form: (2*sqrt(3)*V - 5)/(1920*V**2)
+  H - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2 - a1/12 + a2, 0, 0]
+     u^4 coeff, closed form: (sqrt(3)*V - 5)/(960*V**2)
+
+== chart u = 2tanh(h/2)
+  g_u(u) - 1 = [0, a1, 0, (a1 + 6*a2)/6, 0, (23*a1 + 240*a2 + 720*a3)/720]
+  A - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, a1/6 + a2, 0, 0]
+     u^4 coeff, closed form: -3*sqrt(3)/(320*V)
+  G - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2/2 + a1/6 + a2, 0, 0]
+     u^4 coeff, closed form: (-18*sqrt(3)*V - 5)/(1920*V**2)
+  H - 1, coeffs u^1..u^6 (symbolic a_n): [0, 0, 0, -a1**2 + a1/6 + a2, 0, 0]
+     u^4 coeff, closed form: (-9*sqrt(3)*V - 5)/(960*V**2)

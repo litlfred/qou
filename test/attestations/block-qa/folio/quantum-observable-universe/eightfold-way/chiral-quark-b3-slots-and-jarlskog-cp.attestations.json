@@ -22,6 +22,21 @@
         "reviewed_at": "2026-12-18T14:33:42.197810Z",
         "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
         "evidence": "lean/QOU/EightfoldWay/ChiralQuarkB3SlotNoncommutativityAndJarlskogCp.lean compiles (EXIT 0, standard axioms only). Agrees on: Specht matrices :143-160 match the stated rho; Hecke quadratic, Garside exchange (:178); odd-winding commutator det = (q^2+1+q^-2) f^2 f^2 (:353); positivity (:432, needs only q>0); item 2 (:735, :768; rephasing holds for any eta); item 3 (:868, :940). DISAGREE: (a) statement item 1 claims the commutator determinant is 'strictly increasing in q' across {3,5,7}^2; Lean :432-441 proves only 1 < f_3(q1) <= f_3(q2) for 1<q1<=q2 (weak, f_3 only, not the determinant, nothing for 5,7) - unproved trailing claim. (b) the lock-breaking clause 'extending V_(2,1) by a third generation scalar c_u,c_d>0 ... det M_u det M_d = -c_u c_d' does not say which blocks; Lean :569 uses M_u = rho(s0)^3 (+) c_u, M_d = rho(s1^-1)^2 (+) c_d with q>1, and the proof .md says rho(s1^{-2k}) - statement must name the blocks/parity. Also lean.ref names only the Bring zeta5 theorem; package does not bundle items 1-2."
+      },
+      {
+        "field_hash": {
+          "md": "1eb2c982a9d8",
+          "ts": "5200bd3230cc"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fix14-review-ra-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:37:49.193715Z",
+        "reviewed_sha": "b0733af822335162ec7e11ed91a6e64f3789eaaa",
+        "evidence": "Lean OK (lean-direct exit 0; specht21_odd_winding_det_strictly_increasing_357, distinct_b3_slots_break_shared_word_det_square_lock, bring_zeta5_ring_and_357_plaquette_nonzero_jarlskog, bring_pentagon_gauss_phase_nonzero_jarlskog axioms propext/Classical.choice/Quot.sound only). Old fail fixed: monotone-in-q now stated as 1<q1<q2 => det(q1)<det(q2) on {3,5,7}^2 (ChiralQuarkB3SlotNoncommutativityAndJarlskogCp.lean:549) via s=(q-q^-1)^2, f3=s+1,f5=s^2+3s+1,f7=s^3+5s^2+6s+1, [3]=s+3 (lemma :526, hand-checked); lock blocks named M_u=rho(s0)^3+c_u, M_d=rho(s1^-1)^2+c_d with q>1 (:666), (M_uM_d)_11=q^5 vs q^5-(q-q^-1)f3 checked by hand; proof explains each step. Minor: item 3 states q>1, Lean needs only 0<q (Lean more general)."
       }
     ]
   }

@@ -1,9 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  label: "rem:wigner-coefficient-derivation-argument",
-  renamedFrom: ["prf:wigner-coefficient-derivation"],
-  interprets: "conj:wigner-coefficient-derivation",
+export default proof({
+  label: "prf:wigner-coefficient-derivation-sketch",
+  sketch: true,
+  of: "conj:wigner-coefficient-derivation",
+  renamedFrom: ["prf:wigner-coefficient-derivation", "rem:wigner-coefficient-derivation-argument"],
   title: "Proof of Wigner coefficient $[5]_q! \\cdot m_e$ from Frobenius reciprocity",
   uses: ["conj:wigner-coefficient-derivation"],
   authorNotes: [

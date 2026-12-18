@@ -34,11 +34,9 @@ export default chapter({
         // the lepton sector. neutrino-knot, borromean-quark and its table moved
         // to mass-theory sec:borromean-nucleon-pair-skein-flavor (2026-12-14,
         // reading order, #14479): the nucleon skein links them first.
-        "electron-knot",
         "electron-knot-example",
         "electron-braid-closure-figure",
         "positron-knot",
-        "antineutrino-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
         "linking-relations-table-table2-data",
@@ -105,7 +103,6 @@ export default chapter({
       label: "sec:stable-nucleus-torus-knots",
       blocks: [
         "intro-stable-nucleus-torus-knots",
-        "stable-nucleus",
         "stable-nucleus-valley",
         "torus-hopf-stability",
         "torus-hopf-stability-proof",
@@ -324,6 +321,9 @@ export default chapter({
         "rydberg-content-ladder",
         "rydberg-qdim-ladder-not-rydberg",
         "rydberg-scale-balance",
+        "p-shell-term-ratio",
+        "p-shell-term-ratio-proof",
+        "p-shell-term-ratio-comparison",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-binding-energy",
         "quantum-dilogarithm-volume-derivation",

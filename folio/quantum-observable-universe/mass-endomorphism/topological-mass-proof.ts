@@ -2,6 +2,7 @@ import { proof } from "../../schema/builders";
 
 export default proof({
   label: "prf:topological-mass",
+  sketch: true,
   title: "Proof of Topological Decomposition of Mass",
   uses: [
     "prop:topological-mass-upper-bound",

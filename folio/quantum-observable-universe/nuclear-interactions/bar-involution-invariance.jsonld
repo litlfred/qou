@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/conj-cpt-orbit-closure-density"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-bar-involution-invariance-sketch"
+  ],
   "cites": [
     "references/kashiwara1991",
     "references/khovanovlauda2009",

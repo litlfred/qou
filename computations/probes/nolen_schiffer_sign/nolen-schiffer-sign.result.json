@@ -1,0 +1,75 @@
+{
+ "source": "computations/probes/one_radius_law/one-radius-law.witness.json",
+ "n_pairs": 8,
+ "overshoot_count": {
+  "err_q0sq": 2,
+  "err_L2": 6,
+  "err_H": 8
+ },
+ "mean_err_q0sq_A_ge_11": "-0.16747",
+ "err_q0sq_A3": "0.00763152",
+ "rows": [
+  {
+   "pair": "3H/3He",
+   "A": 3,
+   "err_q0sq": "0.00763152",
+   "err_L2": "0.119979",
+   "err_H": "0.00763152"
+  },
+  {
+   "pair": "7Li/7Be",
+   "A": 7,
+   "err_q0sq": "0.0369623",
+   "err_L2": "0.228807",
+   "err_H": "0.186495"
+  },
+  {
+   "pair": "11B/11C",
+   "A": 11,
+   "err_q0sq": "-0.117771",
+   "err_L2": "0.0759433",
+   "err_H": "0.0675905"
+  },
+  {
+   "pair": "13C/13N",
+   "A": 13,
+   "err_q0sq": "-0.0787802",
+   "err_L2": "0.134518",
+   "err_H": "0.135114"
+  },
+  {
+   "pair": "15N/15O",
+   "A": 15,
+   "err_q0sq": "-0.130267",
+   "err_L2": "0.0797273",
+   "err_H": "0.0872468"
+  },
+  {
+   "pair": "23Na/23Mg",
+   "A": 23,
+   "err_q0sq": "-0.206985",
+   "err_L2": "0.00649613",
+   "err_H": "0.0293708"
+  },
+  {
+   "pair": "27Al/27Si",
+   "A": 27,
+   "err_q0sq": "-0.231656",
+   "err_L2": "-0.0173491",
+   "err_H": "0.00955742"
+  },
+  {
+   "pair": "39K/39Ca",
+   "A": 39,
+   "err_q0sq": "-0.239358",
+   "err_L2": "-0.0112928",
+   "err_H": "0.0240411"
+  }
+ ],
+ "checks": {
+  "N1_H_and_L2_overshoot_in_ge6": true,
+  "N2_q0sq_undershoots_A_ge_11": true,
+  "N2_mean_near_minus_17pct": true,
+  "N3_A3_q0sq_within_1pct": true
+ }
+}
