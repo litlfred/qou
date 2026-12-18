@@ -14,7 +14,7 @@ Route Q keeps one configuration and replaces the $6j$ symbol $\{1\,1\,L;\,1\,1\,
 | One configuration | 1.5 | 1.5 | angular coefficients only |
 | Z, first order in $1/Z$ | 1.078112 | 1.149282 | Fock orbitals, $1/r_{12}$, Pauli |
 | Q, $q$-$6j$ at $q_0$ | 1.554399 | 1.554399 | $q$-deformed recoupling |
-| Q, $q$-$6j$ at $q_0^{1/2}$ | 1.513606 | 1.513606 | same |
+| Q, $q$-$6j$ at $s$, $s^2 = q_0$ | 1.513606 | 1.513606 | same |
 | NIST \cite{sansonetti-martin2005} | 1.127156 | 1.135203 | measured |
 
 Route Z moves both atoms from $3/2$ most of the way to the measured values. It misses carbon by $-0.049$ ($-4.4\%$) and oxygen by $+0.014$ ($+1.2\%$). Route Q moves the ratio the wrong way. In both atoms only $^1S$ moves under route Z. For carbon this is part 2 of the proposition. For oxygen, $^3P$ and $^1D$ have no partner in the complex.
