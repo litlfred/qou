@@ -12,8 +12,6 @@ distinct joint characters; U_nu diagonalises a residual Klein four (or Z2) G_nu.
 """
 import itertools, json, sys
 import sympy as sp
-import mpmath
-mpmath.mp.dps = 90
 
 N = 5
 ELEMS = list(itertools.permutations(range(N)))
@@ -174,22 +172,8 @@ def klein_projectors(rho, K, PW):
         if r: out.append((ch, r, P))
     return out
 
-def overlap(P, Q):
-    """|<e_i,nu_j>|^2 = tr(P Q); identified in Q(sqrt5) by integer relation at 80 dps,
-    then re-verified to 1e-70."""
-    v = sp.N(sp.expand_complex((P*Q).trace()), 85)
-    re_, im_ = sp.re(v), sp.im(v)
-    assert abs(im_) < sp.Float('1e-70'), v
-    x = mpmath.mpf(str(re_))
-    if abs(x) < mpmath.mpf('1e-70'):
-        return sp.Integer(0)
-    rel = mpmath.pslq([x, mpmath.mpf(1), mpmath.sqrt(5)], maxcoeff=10**6, maxsteps=10**6)
-    assert rel and rel[0] != 0, (v, rel)
-    val = -(sp.Integer(rel[1]) + sp.Integer(rel[2])*sp.sqrt(5)) / rel[0]
-    assert abs(sp.N(val - re_, 85)) < sp.Float('1e-70')
-    return sp.radsimp(val)
-
 def exact_overlap(P, Q):
+    """|<e_i,nu_j>|^2 = tr(P Q), simplified exactly in Q(sqrt5) (no numerics)."""
     v = sp.radsimp(sp.simplify(sp.expand_complex((P*Q).trace())))
     return v
 
@@ -290,7 +274,7 @@ def main():
                 gen = closure(list(Ge) + list(Gn))
                 if len(gen) != len(H):
                     continue  # residuals must generate the flavour group H (standard requirement)
-                M = [[overlap(P, Q) for Q in Qn] for P in Pe]
+                M = [[exact_overlap(P, Q) for Q in Qn] for P in Pe]
                 key_rows = tuple(sorted(tuple(sorted(str(x) for x in row)) for row in M))
                 tag = (en, nn, key_rows)
                 if tag in seen: continue

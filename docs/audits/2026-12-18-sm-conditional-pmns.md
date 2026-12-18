@@ -117,7 +117,7 @@ Searched (WebSearch, 2026-12-18): A₄ TBM, S₄ minimality, A₅ golden ratio, 
 
 ## 6. Results of the attacks run
 
-**A1 (probe, preregistered; `computations/probes/pmns_bring_residual_symmetry/out.json`).** Exact over ℚ(√5) (integer relation at 85 digits, re-verified to 10⁻⁷⁰). Subgroups with 3-dim irreps:
+**A1 (probe, preregistered; `computations/probes/pmns_bring_residual_symmetry/out.json`).** Exact over ℚ(√5): each trace tr(PQ) is simplified symbolically. (The first run identified the traces by an integer relation at 85 digits; the exact rerun of 2026-12-18 reproduces out.json entry for entry.) Subgroups with 3-dim irreps:
 - A₄ (×5): degrees (1,1,1,3);
 - S₄ (×5): (1,1,2,3,3);
 - A₅ (×1): (1,3,3,4,5).
