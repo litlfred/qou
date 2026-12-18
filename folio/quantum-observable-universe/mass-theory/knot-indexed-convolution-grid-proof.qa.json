@@ -1,0 +1,23 @@
+{
+  "$schema": "block-qa/v1",
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "79e4380c40b8",
+          "ts": "f24476a9e23d"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:fill-lean-review-R8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:34:16.542Z",
+        "reviewed_sha": "16be85cf576a0eb9888f9c8419547638c66d41b3",
+        "evidence": "Idea paragraph names the mechanism (ring operations with constants in Q(q) keep depth 0). Step 1 = braidWordImage_mem via sigma^-1 = sigma - h; Step 2 = markovTrace_mem_subalgebra via the coset/Markov recursion; Step 3 = seminormalParam_mem/offDiag_mem/genMat_mem (entries built from q, qi and one pole inverse; d=0 never arises) then seminormalRepOf_apply_mem by adjoin induction (scalars to c*1, sums, products) and hoefsmit_pairing_mem (trace = sum of diagonal entries). The diagonal-similarity identification with the orthogonal form is narrative only, as the .ts note says. Explanatory, not a Lean copy."
+      }
+    ]
+  },
+  "updated_at": "2026-12-18T14:34:16.542Z"
+}
