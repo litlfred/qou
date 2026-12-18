@@ -34,6 +34,8 @@ pub enum HeckeLetter {
     Inv(usize),
     /// `sigma_g - (h / 2) * 1` (`uud` / `udd` mixed flavour projector)
     Half(usize),
+    /// Temperley-Lieb cup-cap `e_g = q * 1 - sigma_g` (the ruled bond word, owner 2026-12-07)
+    Cap(usize),
 }
 
 impl HeckeLetter {
@@ -67,6 +69,7 @@ pub struct TwoRowTowerRep {
     pub prec: u32,
     pub h: Float,
     pub half_h: Float,
+    pub q: Float,
     blocks: Vec<TwoRowBlock>,
     /// `y_mu[m][r]` for `1 <= m <= n` and `0 <= 2*r <= m`.
     y_mu: Vec<Vec<Float>>,
@@ -237,6 +240,7 @@ impl TwoRowTowerRep {
             prec: p,
             h: params.h.clone(),
             half_h,
+            q: params.q.clone(),
             blocks,
             y_mu,
         }
@@ -246,7 +250,18 @@ impl TwoRowTowerRep {
     #[inline]
     fn apply_letter(&self, blk: &TwoRowBlock, letter: HeckeLetter, v: &mut [Float], out: &mut [Float]) {
         let p = self.prec;
+        if let HeckeLetter::Cap(g) = letter {
+            let old: Vec<Float> = v.to_vec();
+            self.apply_letter(blk, HeckeLetter::Pos(g), v, out);
+            for i in 0..v.len() {
+                let t = Float::with_val(p, &old[i] * &self.q);
+                let u = Float::with_val(p, &t - &v[i]);
+                v[i].assign(&u);
+            }
+            return;
+        }
         let (g, shift_opt): (usize, Option<&Float>) = match letter {
+            HeckeLetter::Cap(_) => unreachable!(),
             HeckeLetter::Pos(g) => (g, None),
             HeckeLetter::Inv(g) => (g, Some(&self.h)),
             HeckeLetter::Half(g) => (g, Some(&self.half_h)),
