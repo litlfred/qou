@@ -594,7 +594,11 @@ section ParacompactChernHom
 variable (X : Type) [TopologicalSpace X] [ParacompactSpace X] [T2Space X]
 
 /-- Well-defined `Ȟ²(X; C(-, ℤ))` class of a `U(1)` 1-cocycle on an open cover of a paracompact
-Hausdorff space, extracted from `exists_unique_cechChern`. -/
+Hausdorff space, extracted from `exists_unique_cechChern`.
+
+Named classical debt (owner card 2026-12-18): the value comes from a real lift on a refinement,
+which exists by paracompactness, and Lean extracts a value from `∃!` only with choice. The
+choice is topological, not analytic; it is the one entry kept in the Coev routing baseline. -/
 noncomputable def paracompactCocycleChern (𝒰 : Cover.{0} (⊤ : Opens X)) (h𝒰 : IsOpenCover X 𝒰)
     (γ : PresheafOfGroups.OneCocycle (contPresheaf X _root_.Circle) 𝒰.obj) :
     CechH2 (contPresheaf X (Multiplicative ℤ)) (IsOpenCover X) :=
