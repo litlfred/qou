@@ -1,0 +1,1 @@
+# Preregistration (2026-12-13, before running): SU(n) fundamental weights h(u_ii S(u_ii)) = q^{2(i-1)}/(1+q^2+...+q^{2(n-1)}) at q=2, N=n+... (n=2: N=3 hmm degree of u S(u) is n; n=4: N=4). Falsified by mismatch.

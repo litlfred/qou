@@ -24,6 +24,7 @@
     "groebner-shirshov",
     "normal-forms"
   ],
+  "leanRef": "leitner2005:GroebnerShirshov.isCompl_remainderModule",
   "text": "field-normal-forms.md",
   "provenance": "authored"
 }

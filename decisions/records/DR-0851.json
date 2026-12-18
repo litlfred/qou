@@ -1,0 +1,182 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0851",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Five beans answered by the q-Borel no-gos are closed: `qou-hok7`, `qou-ix0x`, `qou-mbz4`, `qou-p443`, `qou-gh6m`",
+  "decides": "Close the five beans the q-Borel no-gos answer?",
+  "statement": "Five beans answered by the q-Borel no-gos are closed: `qou-hok7`, `qou-ix0x`, `qou-mbz4`, `qou-p443`, `qou-gh6m`.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "decision-cards",
+    "nuclear"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Close all five",
+      "chosen": true
+    },
+    {
+      "label": "Close hok7, ix0x, mbz4 only",
+      "chosen": false
+    },
+    {
+      "label": "Close none",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L914",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L914",
+      "quote": "Close all five"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgX6wsUB4Am5P9ndWCiNUgiz"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12706",
+      "url": "https://github.com/litlfred/qou/pull/12706"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12727",
+      "url": "https://github.com/litlfred/qou/pull/12727"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#12768",
+      "url": "https://github.com/litlfred/qou/pull/12768"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-hok7"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-ix0x"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mbz4"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-p443"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-gh6m"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dk8a"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-jwbq"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-wiub"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-z2bn"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5nu1"
+    },
+    {
+      "kind": "file",
+      "ref": "thread \"Close the resurgence and answered beans\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 914"
+    }
+  ],
+  "summary": "Five beans answered by the q-Borel no-gos are closed: `qou-hok7`, `qou-ix0x`, `qou-mbz4`, `qou-p443`, `qou-gh6m`",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L914",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12706",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12727",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "12768",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

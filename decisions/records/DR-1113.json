@@ -1,0 +1,101 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1113",
+  "status": "closed",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the…",
+  "decides": "Can named choice N51 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber (framing spin–orbit shell) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice.",
+  "topics": [
+    "named-choices",
+    "retired"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L58",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L58"
+    },
+    {
+      "kind": "decision",
+      "ref": "DR-1153"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 14"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 53,
+    "groupCell": "",
+    "group": "Retired",
+    "idCell": ":defterm[N51]{#named-choice-n51}",
+    "statementCell": "Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the chamber point $(\\omega, C, D) = (400, 26, 10)$. The point $(400, 27, 10)$ lies in the same chamber ([framing spin–orbit shell](#prop:framing-spin-orbit-shell-and-yukawa-mirror-coulomb)) and moves no compared median (the α half-life spread goes from $1.003$ to $0.991$ dex), so the choice between the two is a selected constant of the production arm, not a derivation, listed here and no longer counted as a choice.",
+    "restsOnCell": ":refterm[N43]{#named-choice-n43}, :refterm[N47]{#named-choice-n47}",
+    "ids": [
+      "N51"
+    ],
+    "counted": false,
+    "epic": "qou-nt00"
+  },
+  "outcome": "relabelled",
+  "authority": "unrecorded",
+  "decidedAt": "2026-12-11",
+  "context": "Rests on or refers to N43, N47.",
+  "workItem": "qou-nq51",
+  "summary": "N51: Relabelled a selected constant: the two-level pairing gaps $\\tfrac{27}{26}E_{\\mathrm{TD}}$ (protons) and $\\tfrac{33}{26}E_{\\mathrm{TD}}$ (neutrons) above ²⁰⁸Pb are read at the…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L58",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq51"
+      }
+    ]
+  }
+}

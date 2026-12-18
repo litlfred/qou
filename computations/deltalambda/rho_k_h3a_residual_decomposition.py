@@ -87,6 +87,13 @@ Run:  python3 -u rho_k_h3a_residual_decomposition.py 2>&1 | tee /tmp/rho_k_h3a_r
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json
 import sys
 from pathlib import Path
@@ -130,7 +137,7 @@ def load_tr_m_both_branches():
     q0 = mp.mpf(doc["q0Value"])
     anchor = doc.get("q0Anchor", "UNSTAMPED")
     for r in doc["results"]:
-        if "deuteron" in json.dumps(r).lower():
+        if "deuteron" in json.dumps(r, default=_mpf_strict_json_default).lower():
             primary = mp.mpf(r["tr_M_at_q0_50dps"])
             peel = mp.mpf(r["peel_cross_check"]["tr_M_at_q0_50dps"])
             return q0, anchor, primary, peel

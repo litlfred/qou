@@ -1,18 +1,18 @@
-The quark-gluon plasma (QGP) deconfinement transition corresponds to the **golden ratio degeneration** of the Descartes elliptic curve ([golden ratio threshold](#rem:golden-ratio-degeneration)). Hadrons dissolve into free quarks and gluons.
+The quark-gluon plasma (QGP) deconfinement transition corresponds to the **golden-ratio point** of the Descartes elliptic curve ([golden ratio threshold](#rem:golden-ratio-degeneration)). Hadrons dissolve into free quarks and gluons.
 
 **Deconfinement mechanism.**
 Color confinement in QOU is enforced by the $S_5$-invariance of the Skein module on :refterm[Bring's surface]{#brings-surface} ([chromaticity](#rem:q-chromaticity)). Only $S_5$-invariant combinations of knots in the three color tubes yield positive $\tau$-evaluation. This $S_5$-invariance is a property of the **smooth elliptic fiber** $\mathcal{E}_q$. The fiber relates the three color tubes.
 
-At $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$, the elliptic fiber degenerates. $\mathcal{E}_q$ acquires a node. Two roots of the Weierstrass equation coincide. The three color tubes collapse to a degenerate configuration. At this point:
+At $q_{\mathrm{gold}} = 1/\varphi^2 \approx 0.382$, the constant Weierstrass coefficient $r$ of the elliptic fiber vanishes and changes sign. The fiber stays smooth: it is $y^2 = x^3 + x$, with $j = 1728$ and an extra symmetry of order $4$ that fixes the real root and exchanges the two complex roots. At this point:
 1. The $S_5$ symmetry that enforces color neutrality **breaks**.
 2. The $q$-chromaticity gamut **expands to fill the entire triangle**.
 3. Individual quarks acquire **positive probability**. They are no longer confined.
 
-This is deconfinement. It is a **topological phase transition** where the fiber that enforces confinement ceases to exist.
+This is deconfinement. It is a phase transition at the point where the coefficient $r$ of the fiber that enforces confinement changes sign.
 
 **First-order character.**
 The QGP transition in QCD lattice simulations is first-order for three or more light quark flavors. In QOU, the first-order character is visible algebraically.
-1. **Discriminant crossing.** The discriminant of $\mathcal{E}_q$ crosses zero at $q_{\mathrm{gold}}$. For $q > q_{\mathrm{gold}}$, $\Delta < 0$ (smooth curve, one real component). At $q = q_{\mathrm{gold}}$, $\Delta = 0$ (nodal curve). Below, $\Delta > 0$ (two real components, then degenerate). The topology of the real locus changes discontinuously.
+1. **Sign change of $r$.** The discriminant of $\mathcal{E}_q$ is $-16(4p^3 + 27r^2)$, negative for every $q > 0$ because $p(q) > 0$, so the curve is smooth with one real component on both sides of $q_{\mathrm{gold}}$. What changes at $q_{\mathrm{gold}}$ is the sign of $r$: positive above, zero at $q_{\mathrm{gold}}$, negative below.
 2. **Latent heat.** The energy difference between the confined phase and the deconfined phase is finite. In crossing-energy units, the latent heat per baryon is
 $$
   \mathcal{L}
@@ -21,7 +21,7 @@ $$
   (q_{\mathrm{gold}} + q_{\mathrm{gold}}^{-1})\bigr]
 $$
    This is nonzero for $q \neq q_{\mathrm{gold}}$.
-3. **Order parameter.** The order parameter is the **$j$-invariant** of the elliptic fiber. $j(q)$ is finite and continuous for $q > q_{\mathrm{gold}}$. It diverges as $q \to q_{\mathrm{gold}}$ ($j \to \infty$ at the node). The divergence of $j$ signals the breakdown of the elliptic structure. The Polyakov loop jumps from zero (confined) to nonzero (deconfined) at the transition.
+3. **Order parameter.** The order parameter is the **$j$-invariant** of the elliptic fiber. $j(q) = 1728 \cdot 4p^3/(4p^3 + 27r^2)$ is finite and continuous for every $q > 0$, since $p > 0$. It reaches its maximum $1728$ exactly at $q_{\mathrm{gold}}$, where $r = 0$, and is smaller on both sides. The Polyakov loop jumps from zero (confined) to nonzero (deconfined) at the transition.
 
 **Effective $q$ at finite temperature.**
 The physical :refterm[aether]{#aether} has $q = q_0$. Temperature changes the **effective :refterm[crossing energy]{#crossing-energy}** available to disrupt the Borromean structure. At temperature $T$, thermal fluctuations supply energy $\sim k_B T$ per degree of freedom. Deconfinement occurs when thermal energy matches the Hopf binding energy per baryon:
@@ -46,12 +46,12 @@ $$
 $$
 
 **Golden ratio threshold.**
-The QGP phase transition is not at a new scale or coupling constant. It is the same golden ratio that appears in the chiral degeneration, the Penrose tiling, and the $E_8$ McKay correspondence. Its appearance as the deconfinement boundary is forced by the $S_5$ symmetry of Bring's surface. The minimal polynomial $s^2 + s - 1 = 0$ governs both the chiral fiber structure and the confinement mechanism. When the fiber degenerates, confinement breaks.
+The QGP phase transition is not at a new scale or coupling constant. It is the same golden ratio that appears at the golden point of the chiral fiber, the Penrose tiling, and the $E_8$ McKay correspondence. Its appearance as the deconfinement boundary is forced by the $S_5$ symmetry of Bring's surface. The minimal polynomial $s^2 + s - 1 = 0$ governs both the chiral fiber structure and the confinement mechanism. When $r$ changes sign, confinement breaks.
 
 **Phase diagram.**
 | $q_{\mathrm{eff}}$ | Phase | Fiber | Color | Hadrons |
 |---------------------|-------|-------|-------|---------|
-| $q > 1$ (low $T$) | Confined hadronic | Smooth, $\Delta < 0$ | Confined ($S_5$-inv only) | Stable baryons, mesons |
-| $q_{\mathrm{gold}} < q < 1$ | Intermediate | Smooth, $\Delta > 0$ | Partially confined | Unstable resonances |
-| $q = q_{\mathrm{gold}}$ | Critical | Nodal | Deconfining | QGP onset |
-| $q < q_{\mathrm{gold}}$ | Deconfined QGP | Degenerate | Free quarks | No stable hadrons |
+| $q > 1$ (low $T$) | Confined hadronic | Smooth, $\Delta < 0$, $r > 0$ | Confined ($S_5$-inv only) | Stable baryons, mesons |
+| $q_{\mathrm{gold}} < q < 1$ | Intermediate | Smooth, $\Delta < 0$, $r > 0$ | Partially confined | Unstable resonances |
+| $q = q_{\mathrm{gold}}$ | Critical | Smooth, $r = 0$, $j = 1728$ | Deconfining | QGP onset |
+| $q < q_{\mathrm{gold}}$ | Deconfined QGP | Smooth, $\Delta < 0$, $r < 0$ | Free quarks | No stable hadrons |

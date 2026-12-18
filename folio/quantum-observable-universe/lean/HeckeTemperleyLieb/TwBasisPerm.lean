@@ -30,7 +30,7 @@ commuting case, nor the algebra map `H_n(q) → End (W →₀ R)` and the `T_w`
 independence that would follow from both.
 -/
 
-open Equiv Classical
+open Equiv
 namespace QOU.Hecke.TwBasis
 open QOU.Hecke.SymmetricCoxeter QOU.Hecke.Inversions
 

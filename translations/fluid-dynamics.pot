@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.416Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -26,7 +26,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "$q$-deformed hydrodynamics"
+msgid "$q$-deformed hydrodynamics and simplicial quantum pressure"
+msgstr ""
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Madelung acoustic geometry and geodesic vortex phase flow"
+msgstr ""
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "The $q$-Navier--Stokes system and two-vortex scattering channels"
 msgstr ""
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
@@ -46,15 +56,30 @@ msgstr ""
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction: statement and observability"
+msgid "Levi vorticity twist and NS-regular observability"
 msgstr ""
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "NS obstruction tower, specialisations, and observable MTC"
+msgid "The $\\mathbb{G}_m$ differential bundle, surface Euler obstruction, and local-cohomology lifting"
 msgstr ""
 
 #: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
 msgctxt "title"
-msgid "Approaches and open problems"
+msgid "Obstruction tower, Kummer specialisation, and Reeb--Beltrami flows"
+msgstr ""
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Observable modular tensor categories and non-symmetric braiding at roots of unity"
+msgstr ""
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Unit layers, shell-tail collapse, Leray profiles, and critical-exponent universality"
+msgstr ""
+
+#: folio/quantum-observable-universe/fluid-dynamics/fluid-dynamics.ts
+msgctxt "title"
+msgid "Anti-parallel filament collision, Biot--Savart strain saturation, and contact cometric isotropy"
 msgstr ""

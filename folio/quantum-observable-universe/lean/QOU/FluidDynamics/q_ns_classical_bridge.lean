@@ -1,6 +1,5 @@
 import Mathlib.Algebra.Ring.Defs
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 
 /-!
@@ -116,29 +115,22 @@ theorem obstruction_zero_of_regular {R : Type*} [CommRing R] (NS_A : R)
     NS_A = 0 :=
   br.obstruction_is_regularity_criterion.mpr h
 
-/-- **Critical-exponent closure α = 1 (dissipation closure).**
+/-- **Critical-exponent closure α = 1 (dissipation closure, ring-first form).**
 
     Under the standard turbulence closure `ε = ν_q · Ω` (mean dissipation =
-    q-viscosity × enstrophy) with `ν_q = (q − 1)/(2q)`, the enstrophy order
-    parameter satisfies the exact identity
+    q-viscosity × enstrophy) with cleared-denominator q-viscosity `2 q ν_q = q − 1`,
+    the enstrophy order parameter satisfies the exact commutative-ring identity
 
     `Ω · (q − 1) = 2 q ε`.
 
     As `q → 1⁺` with `ε` bounded away from `0`, the right side tends to `2ε > 0`
     while `q − 1 → 0`, so `Ω ~ (q − 1)^{−1}`: the critical exponent is
-    **α = 1**, conditional on this closure and on `ε ↛ 0`.  The corpus's
-    competing `α = 4/3` follows from a *different* closure (a Kolmogorov
-    `k^{−5/3}` spectrum truncated at `N_eff`); the two are not reconciled — see
-    the audit, Finding 2.  The `2q ≠ 0` hypothesis is the only ring condition
-    the identity needs. -/
+    **α = 1**, conditional on this closure and on `ε ↛ 0`. -/
 -- Ref: [leitner2026] fluid-dynamics/p2-critical-exponent
-theorem enstrophy_alpha_one_of_dissipation_closure {K : Type*} [Field K]
-    (q ε Ω ν : K) (h2q : (2 * q : K) ≠ 0)
-    (hν : ν = (q - 1) / (2 * q)) (hclosure : ε = ν * Ω) :
+theorem enstrophy_alpha_one_of_dissipation_closure {R : Type*} [CommRing R]
+    (q ε Ω ν : R)
+    (hν : 2 * q * ν = q - 1) (hclosure : ε = ν * Ω) :
     Ω * (q - 1) = 2 * q * ε := by
-  have hq : q ≠ 0 := by rintro rfl; simp at h2q
-  have h2 : (2 : K) ≠ 0 := by rintro h; rw [h, zero_mul] at h2q; exact h2q rfl
-  subst hν hclosure
-  field_simp [hq, h2]
+  linear_combination -Ω * hν - 2 * q * hclosure
 
 end QOU.FluidDynamics

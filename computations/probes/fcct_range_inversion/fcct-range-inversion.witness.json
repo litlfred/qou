@@ -1,0 +1,43 @@
+{
+ "id": "fcct-range-inversion",
+ "prereg": "PREREGISTRATION.md",
+ "q0": "1.10997858275138080759166909561",
+ "a_star": "0.491895273113848",
+ "a_star_over_half_minus_1": "-0.016209454",
+ "menu": {
+  "m1_1/2": {
+   "value": "0.5",
+   "a_star_over_m_minus_1": "-0.016209454",
+   "hit": false
+  },
+  "m2_1/(1+q0)": {
+   "value": "0.473938459933",
+   "a_star_over_m_minus_1": "0.037888491",
+   "hit": false
+  },
+  "m3_1/(2q0)": {
+   "value": "0.450459141978",
+   "a_star_over_m_minus_1": "0.091986436",
+   "hit": false
+  },
+  "m4_1/(1+q0^2)": {
+   "value": "0.448018144974",
+   "a_star_over_m_minus_1": "0.097936052",
+   "hit": false
+  },
+  "m5_q0/(1+q0^2)": {
+   "value": "0.497290545605",
+   "a_star_over_m_minus_1": "-0.010849337",
+   "hit": false
+  }
+ },
+ "expected_hits_under_null": "0.0947883",
+ "mirror_median_abs_at_a_star": "0.035762254",
+ "checks": {
+  "R0_within_2pct_of_half": true,
+  "R1_no_menu_hit": true,
+  "R2_median_le_3p09pct": false
+ },
+ "q0Anchor": "proton",
+ "q0Value": "1.1099785827513808075916690956107688798744991218736"
+}

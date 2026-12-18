@@ -48,13 +48,11 @@ def shapeW (m : ℕ) (t : Finset (ℕ × ℕ) × Finset (ℕ × ℕ) × Finset (
 
 /-- The defining set of the `δ = 2` count. -/
 noncomputable def nearMin2 (m r : ℕ) : Finset (Finset (ℕ × ℕ)) := by
-  classical
   exact (shapes ((stair m).card + r)).filter (fun s => N s = N (stair m) + r * m + 2)
 
 theorem mem_nearMin2 {m r : ℕ} {s : Finset (ℕ × ℕ)} :
     s ∈ nearMin2 m r ↔ s.card = (stair m).card + r ∧ IsLowerSet (s : Set (ℕ × ℕ)) ∧
       N s = N (stair m) + r * m + 2 := by
-  classical
   simp [nearMin2, mem_shapes_iff, and_assoc]
 
 theorem mem_win2 {m r : ℕ} {t : Finset (ℕ × ℕ) × Finset (ℕ × ℕ) × Finset (ℕ × ℕ)} :
@@ -222,7 +220,6 @@ theorem shapeW_injOn {m r : ℕ} (hm : 1 ≤ m) : Set.InjOn (shapeW m) (win2 m r
 /-- **Classification of the shapes two cells above the minimum.** -/
 theorem nearMin2_classify {m r : ℕ} (hm : 1 ≤ m) {s : Finset (ℕ × ℕ)} (hs : s ∈ nearMin2 m r) :
     ∃ t ∈ win2 m r, shapeW m t = s := by
-  classical
   obtain ⟨hcard, hlow, hN⟩ := mem_nearMin2.1 hs
   have hd := delta_eq hcard
   set X := s.filter (fun c => m < val c) with hX
@@ -324,7 +321,6 @@ theorem nearMin2_classify {m r : ℕ} (hm : 1 ≤ m) {s : Finset (ℕ × ℕ)} (
 
 /-- The `δ = 2` diagrams are in bijection with `win2 m r`. -/
 theorem card_nearMin2 {m r : ℕ} (hm : 1 ≤ m) : (nearMin2 m r).card = (win2 m r).card := by
-  classical
   have heq : nearMin2 m r = (win2 m r).image (shapeW m) := by
     ext s
     rw [mem_image]
@@ -339,7 +335,6 @@ section Count
 theorem card_filter_superset_disjoint {U P S : Finset (ℕ × ℕ)} (hP : P ⊆ U) (hS : S ⊆ U) (k : ℕ) :
     ((U.powersetCard k).filter (fun R => P ⊆ R ∧ Disjoint S R)).card =
       if Disjoint P S ∧ P.card ≤ k then (U.card - P.card - S.card).choose (k - P.card) else 0 := by
-  classical
   by_cases hPS : Disjoint P S
   · have hPU : P ⊆ U \ S := fun x hx =>
       mem_sdiff.2 ⟨hP hx, fun hxS => Finset.disjoint_left.1 hPS hx hxS⟩
@@ -374,7 +369,6 @@ theorem succsSet_subset (m : ℕ) (B : Finset (ℕ × ℕ)) : succsSet m B ⊆ a
 theorem card_fill (m r : ℕ) (C B : Finset (ℕ × ℕ)) :
     ((antidiagonal m).powerset.filter (fun R => R.card + C.card = r + B.card ∧
       predsSet m C ⊆ R ∧ Disjoint (succsSet m B) R)).card = fill m r C B := by
-  classical
   by_cases hc : C.card ≤ r + B.card
   · have e : (antidiagonal m).powerset.filter (fun R => R.card + C.card = r + B.card ∧
         predsSet m C ⊆ R ∧ Disjoint (succsSet m B) R) =
@@ -399,7 +393,6 @@ theorem card_win2 (m r : ℕ) :
       ∑ C ∈ (antidiagonal (m + 1)).powersetCard 2, fill m r C ∅ +
       ∑ c ∈ antidiagonal (m + 1), ∑ b ∈ antidiagonal (m - 1), fill m r {c} {b} +
       ∑ B ∈ (antidiagonal (m - 1)).powersetCard 2, fill m r ∅ B := by
-  classical
   rw [win2, card_filter_product]
   simp only []
   have hin : ∀ C ∈ (antidiagonal (m + 1)).powerset,
@@ -873,7 +866,6 @@ theorem coeff_sum_expand_two {ι : Type*} (I : Finset ι) (Nf : ι → ℕ) (g :
     (∑ i ∈ I, X ^ Nf i * expand ℤ 2 (g i)).coeff (2 * M - Nmin - 2) =
       ∑ i ∈ I.filter (fun i => Nf i = Nmin), (g i).nextCoeff +
         ((I.filter (fun i => Nf i = Nmin + 2)).card : ℤ) := by
-  classical
   rw [finset_sum_coeff, card_eq_sum_ones, Nat.cast_sum, sum_filter, sum_filter, ← sum_add_distrib]
   refine sum_congr rfl (fun i hi => ?_)
   have h1 := hM i hi
@@ -943,7 +935,6 @@ theorem coeff_sum_sym_qHook_two (k r : ℕ) (hr : 1 ≤ r) (hr' : r ≤ k + 2) (
       (((3 * g20 k r 2 + 3 * k * g20 k r 3 + k.choose 2 * g20 k r 4) +
         (2 * k * h11 k r 1 + 2 * k.choose 2 * h11 k r 2) +
         (k * (k - 1).choose (r + 2) + k.choose 2 * (k - 2).choose (r + 2)) : ℕ) : ℤ) := by
-  classical
   set n := (stair (k + 1)).card + r with hn
   have key : ∀ s ∈ shapes n, (g s).Monic ∧ (g s).natDegree = n * (n - 1) / 2 - N s ∧
       N s ≤ n * (n - 1) / 2 := by

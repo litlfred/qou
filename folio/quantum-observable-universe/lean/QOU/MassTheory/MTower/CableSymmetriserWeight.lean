@@ -61,7 +61,8 @@ theorem tr_symL_eq_rowWeight (q : K) (hq0 : q ≠ 0)
   have hden : ∀ h < k + 1, (q ^ 2) ^ (h + 1) ≠ 1 := fun h _ => by
     have := hgen ((h + 1 : ℕ) : ℤ) (by omega)
     rwa [zpow_natCast] at this
-  rw [tr_symL q (q - q⁻¹) hquad hqh 0 k, ocneanuWeight_row q z (k + 1) hden, prod_range_succ',
+  rw [tr_symL q (q - q⁻¹) hquad hqh 0 k, ocneanuWeight_row q z (k + 1)
+      (fun h hh => (sub_ne_zero.2 (hden h hh)).isUnit), prod_range_succ',
     SeminormalRep.ocneanuMarkovTraceColimit_z]
   simp only [levelBracket, range_zero, sum_empty, mul_zero, add_zero, mul_one]
   refine prod_congr rfl fun m _ => ?_

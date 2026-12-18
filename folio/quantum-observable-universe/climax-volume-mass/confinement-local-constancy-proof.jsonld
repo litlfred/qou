@@ -17,6 +17,7 @@
     "papers/quantum-observable-universe/blocks/prop-confinement-local-constancy",
     "papers/quantum-observable-universe/blocks/prop-phase-boundary-variety",
     "papers/quantum-observable-universe/blocks/prop-shadow-price-continuity",
+    "papers/quantum-observable-universe/blocks/rem-shadow-price-rationality",
     "papers/quantum-observable-universe/blocks/def-confinement-level"
   ],
   "leanRef": "qou:QOU.BraidKnot.ConfinementLocalConstancy",

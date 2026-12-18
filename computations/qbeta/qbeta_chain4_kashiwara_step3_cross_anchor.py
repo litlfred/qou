@@ -50,14 +50,15 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
-set_compute_dps()
+from qou_substrate.constants import q_at, q_muon_at  # noqa: E402
+set_compute_dps(85)
 
 # Residue A (anchor-independent per PR #1727 simple-pole verdict)
 RESIDUE_A = mp.mpf("1.804e-15")
 
-# Anchors (50-dps each)
-Q_PROTON = mp.mpf("1.10997858275138080759166909561")
-Q_MUON = mp.mpf("1.10997859555418057528159407961")
+# Anchors (canonical proton and muon pins)
+Q_PROTON = q_at(85)
+Q_MUON = q_muon_at(85)
 
 # Step 2 candidate: cocharge of the column tableau (1,1,1,1) = 0+1+2+3
 COCHARGE_1111 = mp.mpf(6)

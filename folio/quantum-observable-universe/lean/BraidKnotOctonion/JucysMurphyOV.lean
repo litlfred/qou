@@ -527,13 +527,12 @@ Note the operators need **not** commute and no diagonalisability is assumed — 
 family's eigen-structure is used.  This is the entire linear-algebra content of the OV
 "distinct content-tuples ⇒ independent" step, factored out of the citation. -/
 theorem linearIndependent_of_joint_eigenvectors {k : Type} [Field k]
-    {V : Type*} [AddCommGroup V] [Module k V] {ι S : Type*}
+    {V : Type*} [AddCommGroup V] [Module k V] {ι S : Type*} [DecidableEq ι]
     (A : S → V →ₗ[k] V) (v : ι → V) (c : ι → S → k)
     (hnz : ∀ i, v i ≠ 0)
     (heig : ∀ i s, A s (v i) = c i s • v i)
     (hinj : Function.Injective c) :
     LinearIndependent k v := by
-  classical
   rw [linearIndependent_iff']
   intro t
   induction t using Finset.strongInduction with
@@ -652,7 +651,6 @@ private lemma row_eq_offset_add_count {μ : YoungDiagram}
         + (Finset.univ.filter (fun s' : Fin (Specht.nOf μ) =>
             cellContent ((tableauCellEquiv μ T s' : ℕ × ℕ))
               = cellContent ((tableauCellEquiv μ T s : ℕ × ℕ)) ∧ s' < s)).card := by
-  classical
   set x : ℕ × ℕ := ((tableauCellEquiv μ T s : ℕ × ℕ)) with hxdef
   have hxmem : x ∈ μ := tableauCellEquiv_mem T s
   set d : ℤ := cellContent x
@@ -776,7 +774,6 @@ theorem syt_content_tuple_injective (μ : YoungDiagram)
       cellContent ((tableauCellEquiv μ T s : ℕ × ℕ))
         = cellContent ((tableauCellEquiv μ T' s : ℕ × ℕ))) :
     T = T' := by
-  classical
   -- the label→cell maps agree
   have hcell : ∀ s : Fin (Specht.nOf μ),
       ((tableauCellEquiv μ T s : ℕ × ℕ)) = ((tableauCellEquiv μ T' s : ℕ × ℕ)) := by
@@ -844,6 +841,8 @@ would be false at its generality. -/
 theorem exists_indep_seminormal_family {k : Type} [Field k] [CharZero k] (μ : YoungDiagram) :
     ∃ b : QOU.BraidKnot.StandardYoungTableau μ → SeminormalVector (k := k) μ,
       LinearIndependent k (fun T => (b T).v) := by
+  haveI : DecidableEq (QOU.BraidKnot.StandardYoungTableau μ) :=
+    QOU.BraidKnot.StandardYoungTableau.encode_injective.decidableEq
   -- build the family by choice from the existence core
   choose v hmem hnz hisEig using
     fun T : QOU.BraidKnot.StandardYoungTableau μ => seminormalVector_data_exists (k := k) μ T

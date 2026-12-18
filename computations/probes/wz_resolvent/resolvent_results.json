@@ -1,0 +1,66 @@
+{
+ "bean": "qou-7kxf",
+ "R1": [
+  {
+   "k": 2,
+   "crossings": 4,
+   "poles": [
+    "q**4",
+    "q**(-4)"
+   ],
+   "R1_poles_are_q^(-+2k)": true,
+   "eigenvalues": [
+    "q**4",
+    "q**(-4)"
+   ],
+   "resolvent_denominator": "(-q**4 + x)*(q**4*x - 1)"
+  },
+  {
+   "k": 3,
+   "crossings": 6,
+   "poles": [
+    "q**(-6)",
+    "q**6"
+   ],
+   "R1_poles_are_q^(-+2k)": true,
+   "eigenvalues": [
+    "q**(-6)",
+    "q**6"
+   ],
+   "resolvent_denominator": "(-q**6 + x)*(q**6*x - 1)"
+  },
+  {
+   "k": 4,
+   "crossings": 8,
+   "poles": [
+    "q**8",
+    "q**(-8)"
+   ],
+   "R1_poles_are_q^(-+2k)": true,
+   "eigenvalues": [
+    "q**8",
+    "q**(-8)"
+   ],
+   "resolvent_denominator": "(-q**8 + x)*(q**8*x - 1)"
+  }
+ ],
+ "R2": [
+  {
+   "step": "2->3",
+   "pole_ratio": "q**2",
+   "is_q^2": true
+  },
+  {
+   "step": "3->4",
+   "pole_ratio": "q**2",
+   "is_q^2": true
+  }
+ ],
+ "comparison": {
+  "q0^2": "1.23205245417",
+  "PDG m_Z/m_W (comparison only)": "1.13461375751"
+ },
+ "R1_pass": true,
+ "R2_pass": true,
+ "R3": "poles depend on q^(2k) only; no scale beyond the slot ladder appears"
+}

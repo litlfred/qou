@@ -183,7 +183,8 @@ theorem Eop_sq (i : Fin n) :
       ring
     rw [sum_congr rfl hin, ← sum_mul, ← Finset.sum_div, heig]
     have := hν (p.1 (pa i))
-    field_simp
+    rw [mul_div_assoc δ, div_self (pow_pos this 2).ne', mul_one]
+    ring
   · ring
 
 
@@ -231,7 +232,14 @@ theorem Eop_braid_up {i j : Fin n} (hij : i.val + 1 = j.val) :
         rw [upd_congr hrp (cnd_of hA p i hac (mem_filter.1 hz).2)]]
       have h1 := hν a
       have h2 := hν d
-      field_simp
+      have k : ν d * (ν a / ν d ^ 2 * (ν a * (ν d / ν a ^ 2))) = 1 := by
+        have ea := mul_inv_cancel₀ h1.ne'
+        have ed := mul_inv_cancel₀ h2.ne'
+        linear_combination (ν a * (ν a)⁻¹ * (ν d * (ν d)⁻¹) + 1) * (ν a * (ν a)⁻¹) * ed +
+          (ν a * (ν a)⁻¹ * (ν d * (ν d)⁻¹) + 1) * ea
+      calc _ = (ν d * (ν a / ν d ^ 2 * (ν a * (ν d / ν a ^ 2)))) *
+            ∑ z ∈ univ.filter (A a), ν z * v (upd p i z) := by ring
+        _ = _ := by rw [k, one_mul]
     · intro y hy hya
       have hcy : Cnd q j y := by
         have := (mem_filter.1 hy).2
@@ -286,7 +294,14 @@ theorem Eop_braid_down {i j : Fin n} (hij : j.val + 1 = i.val) :
         rw [upd_congr hrp (cnd_of hA p i hac (mem_filter.1 hz).2)]]
       have h1 := hν a
       have h2 := hν d
-      field_simp
+      have k : ν d * (ν a / ν d ^ 2 * (ν a * (ν d / ν a ^ 2))) = 1 := by
+        have ea := mul_inv_cancel₀ h1.ne'
+        have ed := mul_inv_cancel₀ h2.ne'
+        linear_combination (ν a * (ν a)⁻¹ * (ν d * (ν d)⁻¹) + 1) * (ν a * (ν a)⁻¹) * ed +
+          (ν a * (ν a)⁻¹ * (ν d * (ν d)⁻¹) + 1) * ea
+      calc _ = (ν d * (ν a / ν d ^ 2 * (ν a * (ν d / ν a ^ 2)))) *
+            ∑ z ∈ univ.filter (A a), ν z * v (upd p i z) := by ring
+        _ = _ := by rw [k, one_mul]
     · intro y hy hya
       have hcy : Cnd q j y := by
         have := (mem_filter.1 hy).2
@@ -756,7 +771,7 @@ theorem trw_markov (v₀ : V) {f : Module.End ℝ (Path A n → ℝ)} (hf : IsLo
     unfold wt
     have := hν (σ.1 ⟨n, by omega⟩)
     split_ifs
-    · field_simp
+    · rw [← mul_assoc, mul_div_assoc', mul_div_cancel_left₀ _ (pow_pos this 2).ne']
     · ring
   · intro c _ hc
     simp only [dite_eq_ite]
@@ -861,13 +876,14 @@ noncomputable def pathTower (v₀ : V) (hδ : δ ≠ 0) : MarkovTower δ δ⁻¹
     have := hν v₀
     simp only [LinearMap.smul_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply, map_one,
       trw_zero_one heig, smul_eq_mul, zero_add, pow_one]
-    field_simp
+    exact inv_mul_cancel₀ (mul_ne_zero hδ (pow_pos this 2).ne')
   tr_incl n x := by
     have := hν v₀
     simp only [LinearMap.smul_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply, smul_eq_mul,
       repE_incl, trw_ext heig]
-    field_simp
-    ring
+    rw [show (δ ^ (n + 1 + 1) * ν v₀ ^ 2)⁻¹ = δ⁻¹ * (δ ^ (n + 1) * ν v₀ ^ 2)⁻¹ by
+      simp only [pow_succ, mul_inv]; ring]
+    rw [mul_mul_mul_comm, inv_mul_cancel₀ hδ, one_mul]
   tr_comm n x y := by
     simp only [LinearMap.smul_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply, smul_eq_mul,
       map_mul, trw_comm]
@@ -875,7 +891,8 @@ noncomputable def pathTower (v₀ : V) (hδ : δ ≠ 0) : MarkovTower δ δ⁻¹
     have := hν v₀
     simp only [LinearMap.smul_apply, LinearMap.comp_apply, AlgHom.toLinearMap_apply, smul_eq_mul,
       map_mul, repE_incl, repE_e, trw_markov hA hν v₀ (repE_loc hA hν heig x)]
-    field_simp
-    ring
+    rw [show (δ ^ (n + 1 + 1) * ν v₀ ^ 2)⁻¹ = δ⁻¹ * (δ ^ (n + 1) * ν v₀ ^ 2)⁻¹ by
+      simp only [pow_succ, mul_inv]; ring]
+    rw [mul_assoc]
 
 end QOU.Observations.QCltMarkovJonesRootPath

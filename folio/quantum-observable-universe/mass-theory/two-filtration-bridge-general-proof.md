@@ -1,4 +1,4 @@
-### Proof — bar-eigenspace argument
+**Proof — bar-eigenspace argument**
 
 **Step 1 (which involution transposes $\lambda$).** The bar involution does
 **not** transpose cells. It fixes every central primitive idempotent:
@@ -85,7 +85,7 @@ components, but not the non-vanishing that the values $2$ and $3$ require.
 Assigning a single depth to a chiral cell is not forced, because $e_\lambda$
 carries both a symmetric and an antisymmetric part.
 
-### Generality of the proof
+**Generality of the proof**
 
 The argument is *structural*, not case-by-case:
 

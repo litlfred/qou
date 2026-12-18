@@ -33,7 +33,7 @@ export default remark({
     "phenomenological",
     "empirical-fit",
     "model-g",
-    "anti-laundering",
+    "phenomenological-boundary",
   ],
   authorNotes: [
     {

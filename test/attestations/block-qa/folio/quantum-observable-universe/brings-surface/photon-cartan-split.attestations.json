@@ -1,0 +1,100 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/photon-cartan-split",
+    "path": "folio/quantum-observable-universe/brings-surface/photon-cartan-split"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "6cabff6f4867",
+          "ts": "33c656d16004",
+          "lean": "19a3d33dfbb6",
+          "lean_statement": "86642408e098"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-07T23:36:04.399Z",
+        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
+        "severity": "major",
+        "evidence": "disagree: lean.ref offdiag_eq_neg_tauP_eq_kappa4 (PhotonCartanSplit.lean:207) proves item 4 only; items 1-5 are sorry-free siblings; no narrative proof (no proofs[] entry, no inline Proof).",
+        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+      },
+      {
+        "field_hash": {
+          "md": "6cabff6f4867",
+          "ts": "057e832bfba4",
+          "lean": "7f4a7c808bfe",
+          "lean_statement": "0a0240e0d104"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:bring-math-reviewer-2026-12-08",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:25:07.698Z",
+        "reviewed_sha": "834386a47e6f4880fa2dd22b4b1351b227d90ada",
+        "evidence": "QOU.MassTheory.PhotonCartanSplit.photon_cartan_split proves items 1-5 over a CommRing with unit witnesses q*u=1, (q+u)*b=1; linear_combination certificates. tau_D and kappa4 enter as explicit expressions. Narrative items 1-3 terse (computed entrywise).",
+        "notes": "Independent reviewer (did not author these changes); thread 'Drain Bring's surface proofs', bean qou-lfe3, branch claude/bring-surface-math-2026-12-08."
+      },
+      {
+        "field_hash": {
+          "md": "9f67517a222b",
+          "ts": "d019694979d8",
+          "lean": "7f4a7c808bfe",
+          "lean_statement": "0a0240e0d104"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:47:50.790Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "New final paragraph (md:26): identities check: [3]_q = q^2+1+q^-2 = u_3 = δ^2-1 (qint_eq), tr V = -(1+h^2) = 3-δ^2 (one_add_h_sq_eq with PhotonCartanSplit.V_trace:173), det V = 1, V01V10 = -[3]/[2]^2 = -(δ^2-1)/δ^2 (V_offdiag:186), Cassini = chebU_cassini. All correct as identities. FAIL: 'these invariants lie in the vacuum ring' is false for V01V10 = -(δ^2-1)/δ^2: VacuumRingDescent has no hypothesis that δ is a unit of k, and the corpus vacuum ring Z[d] (ex:universal-temperley-lieb-vacuum-ring) does not contain 1/δ; the block only assumes [2]_q a unit of R. Fix: say the last lies in k[δ^-1], e.g. '... and V01V10 = -(δ^2-1)/δ^2, which lies in the vacuum ring once δ is inverted'. Existing statement and Lean (PhotonCartanSplit) unchanged since last review."
+      },
+      {
+        "field_hash": {
+          "md": "5bfcb0370754",
+          "ts": "d019694979d8",
+          "lean": "7f4a7c808bfe",
+          "lean_statement": "0a0240e0d104"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:author-14267",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T14:48:23.060Z",
+        "reviewed_sha": "0054b0ecb61cd3ecd23d16fd0d9392ac59d106a3",
+        "evidence": "New final paragraph: [3]=δ²−1 (qint_eq), tr V = 3−δ² (one_add_h_sq_eq with V_trace), det V = 1, V01V10 = −(δ²−1)/δ² now stated as lying in k only once δ is inverted (V_offdiag); Cassini = chebU_cassini.",
+        "notes": "Fix applied verbatim from agent:independent-reviewer-14267's suggestion; no other change."
+      },
+      {
+        "field_hash": {
+          "md": "edc215e3f5e9",
+          "ts": "d019694979d8"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs4-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:31:46.419325Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "Read .md, -proof.md, QOU/MassTheory/PhotonCartanSplit.lean (photon_cartan_split L310). Items 1-5 match the bundled theorem entry by entry over CommRing with inverse witnesses q*u=1, (q+u)*b=1 (= the stated hypothesis that q and [2]_q are units): s2 matrix = b[[-u^2,[3]],[1,q^2]], quad+braid, tr/det; V_eq b[[-q^3,q[3]],[-u,-u^3]], tr V=-(1+h^2), det 1; k/p brackets + Lie triple, p-entries b, -ub, photon p-part; V01V10=-(1-b^2)=-b(z+u)=kappa4; transverse traceless + one_dim_braid_eq. Closing-paragraph basis formula = offdiag_product_traces (L238), diag rescaling = offdiag_product_diag_conj, Chebyshev = qint_cassini; delta restatements cite VacuumRingDescent one_add_h_sq_eq/chebU_cassini/qint_eq (exist, L145/L57/L129). Recent change (#14267) only added the delta paragraph. Rebuilt module from worktree source (base olean stale) with lean-direct: rc=0; #print axioms photon_cartan_split = propext, Classical.choice, Quot.sound. Minor: 'supported on the (2,1) block alone' in item 5 reads the 1-dim result through the block decomposition; tr_M(P+)=b(z+u) uses tr_M(sigma)=z by definition."
+      }
+    ]
+  }
+}

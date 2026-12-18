@@ -9,6 +9,7 @@ sys.path.insert(0, str(ROOT / "computations"))
 import _path_bridge  # noqa: F401,E402
 from codata_constants import M_E_MEV, M_N_MEV_VALIDATION, M_P_MEV_VALIDATION  # noqa: E402
 from pauli_ladder_conditional import pair_count, t1_pair_bonus  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 PAIR = float(t1_pair_bonus()["P_MeV"].mid())
 QN = float(M_N_MEV_VALIDATION - M_P_MEV_VALIDATION) - float(M_E_MEV)
 S = json.loads((here / "strong-by-placement.pr12901.json").read_text())
@@ -43,5 +44,5 @@ bands = {f"{lo}-{hi}": summ([x for x in out if lo <= x["A"] <= hi]) for lo, hi i
 allb = bands["2-300"]
 res = {"dropped": dropped, "checks": {"T4_G2_beats_G1": allb["G2"]["median_relerr_pct"] < allb["G1"]["median_relerr_pct"],
                                        "T5_G3_below_26.5pct": allb["G3"]["median_relerr_pct"] < 26.5}, "bands": bands}
-(here / "ground_state_arms_result.json").write_text(json.dumps(res, indent=1) + "\n")
-print(json.dumps(res, indent=1))
+(here / "ground_state_arms_result.json").write_text(json.dumps(res, indent=1, default=_mpf_strict_json_default) + "\n")
+print(json.dumps(res, indent=1, default=_mpf_strict_json_default))

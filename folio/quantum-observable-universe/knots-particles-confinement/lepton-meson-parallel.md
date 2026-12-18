@@ -2,7 +2,7 @@ Within the preserved two-strand torus-knot comparison model, leptons and mesons 
 
 The meson word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#categorical-meson}), so both sectors now sit in the same two-strand family $\sigma_0^n \in H_2(q)$: the lepton at odd $n$, the meson at $n = \pm 2$.
 
-## The two-strand torus-knot comparison dictionary
+**The two-strand torus-knot comparison dictionary**
 
 | | Lepton sector (two-strand backup) | Meson sector |
 |---|---|---|
@@ -16,7 +16,7 @@ The meson word is the Hopf class $\sigma_0^{\pm 2} \in B_2$ (:refterm[meson]{#ca
 | **Mass ratio** | $m_\mu / m_\mathfrak{e} = \mathrm{Vol}(4_1) / \hbar_{q_0}^2$ ($+211.21\;\mathrm{ppb}$ at proton $q_0$; muon pin on hold) | $m_{K^\pm} / m_{\pi^\pm}$ (selected $(3,4)$ fusion channel) |
 | **Weight type** | highest weight ($\sigma^n$ saturates positive eigenvalue) | $\pi^+ = \sigma_0^2$: eigenvalue $q^2$ on $(2)$; $\pi^- = \sigma_0^{-2}$: eigenvalue $q^{-2}$ on $(2)$ |
 
-## The two chiralities
+**The two chiralities**
 
 In the lepton sector the braid $\sigma_0^n$ is a positive-crossing word; in the Hoefsmit seminormal basis $\sigma_i$ acts on the trivial partition $(n)$ by $q$, the positive Hecke eigenvalue, and the torus knot $T(2,n)$ lives in that eigenspace.
 

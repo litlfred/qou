@@ -128,21 +128,37 @@ theorem transport_of_variation {K M : Type*} [Field K] [AddCommGroup M] [Module 
     (h : ∀ δ : M, B Dψ δ = 0) : Dψ = 0 :=
   hB Dψ h
 
-/-- **The variational equations, items (2) and (3).** Item (2) in the abelian
-finite case: on a cochain complex with coboundary `d₁` the Stokes property is
-the adjointness of `d₁` and `d₁ᵀ`, and the first variation of the gauge action
-vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). Item (3): vanishing
-first variation of the matter term under a non-degenerate pairing gives
-`D_∇ψ = 0`. Item (1) is a hypothesis of the statement and is not derived. -/
+/-- **First variation of the matter term.** The matter term `ψ* ↦ ⟨D_∇ψ, ψ*⟩` is linear in
+`ψ*`, so its change under `ψ* ↦ ψ* + δ` is `⟨D_∇ψ, δ⟩`; if that change is zero for every `δ`
+and the pairing is non-degenerate, then `D_∇ψ = 0`. -/
+theorem transport_of_first_variation {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+    (B : LinearMap.BilinForm K M) (hB : B.Nondegenerate) (Dψ ψs : M)
+    (h : ∀ δ : M, B Dψ (ψs + δ) - B Dψ ψs = 0) : Dψ = 0 :=
+  transport_of_variation B hB Dψ (fun δ => by
+    have := h δ
+    rwa [map_add, add_sub_cancel_left] at this)
+
+/-- **The variational equations (`prop:variational-equations`).** The abelian finite gauge
+equation: on a cochain complex with coboundary `d₁`, twice the gauge action
+`S(A) = ‖d₁ A‖² − 2⟨A, J⟩` changes under `A ↦ A + t a` by `2t⟨d₁ᵀ d₁ A − J, a⟩ + t²‖d₁ a‖²`,
+and the first variation vanishes in every direction iff `d₁ᵀ d₁ A = J` (Ampère). The
+transport equation: if the first variation of the matter term in `ψ*` vanishes in every
+direction and the pairing is non-degenerate, then `D_∇ψ = 0`. -/
 theorem variational_equations {K : Type*} [Field K] {E F : Type*} [Fintype E] [Fintype F]
     [DecidableEq E] (d1 : Matrix F E K) (J A : E → K)
     {M : Type*} [AddCommGroup M] [Module K M] (B : LinearMap.BilinForm K M)
-    (hB : B.Nondegenerate) (Dψ : M) :
-    ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
+    (hB : B.Nondegenerate) (Dψ ψs : M) :
+    (∀ (a : E → K) (t : K),
+        QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J (A + t • a) =
+          QOU.Electromagnetism.DiscreteAmpere.gaugeAction d1 J A
+            + 2 * t * ((d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a)
+            + t ^ 2 * ((d1.mulVec a) ⬝ᵥ (d1.mulVec a))) ∧
+      ((∀ a : E → K, (d1.transpose.mulVec (d1.mulVec A) - J) ⬝ᵥ a = 0) ↔
         d1.transpose.mulVec (d1.mulVec A) = J) ∧
-      ((∀ δ : M, B Dψ δ = 0) → Dψ = 0) :=
-  ⟨QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
-    transport_of_variation B hB Dψ⟩
+      ((∀ δ : M, B Dψ (ψs + δ) - B Dψ ψs = 0) → Dψ = 0) :=
+  ⟨fun a t => QOU.Electromagnetism.DiscreteAmpere.gaugeAction_expand d1 J A a t,
+    QOU.Electromagnetism.DiscreteAmpere.ampere_euler_lagrange d1 J A,
+    transport_of_first_variation B hB Dψ ψs⟩
 
 -- Ref: [leitner2026] quantum-observable-universe/quantum-observable-universes/variational-equations.ts
 end QOU.VariationalEquations

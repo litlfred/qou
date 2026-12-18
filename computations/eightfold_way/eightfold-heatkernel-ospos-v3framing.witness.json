@@ -1,0 +1,628 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-16T17:44:55.327215+00:00",
+  "commitSha": "8c3ba40410b6ad7d7df5f7534d0c542b4ace87ea",
+  "assertions": [
+    {
+      "name": "qou_bwwr_gwp_spin1_split_and_q_heat_semigroup_vs_scalar_casimir",
+      "computed": "3*beta_0(3,6)=21, spin1=11, spin0=-1, af_nf<=16=True, semigroup_monotone=True, scalar_casimir_screens=True",
+      "expected": "3*beta_0(3,6)=21, spin1=11, spin0=-1, af_nf<=16=True, semigroup_monotone=True, scalar_casimir_screens=True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3 (qou-bwwr)"
+    },
+    {
+      "name": "qou_jsx5_os_reflection_positivity_cauchy_schwarz_and_sqrt_phi_window",
+      "computed": "lagrange_exact=True, sub_golden_RP=True, super_9_7_neg=True, w3(9/7)=-191/2401",
+      "expected": "lagrange_exact=True, sub_golden_RP=True, super_9_7_neg=True, w3(9/7)=-191/2401",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3 (qou-jsx5)"
+    },
+    {
+      "name": "qou_jk6g_v3_framed_writhe_chiral_neutrino_and_borromean_zero_linking",
+      "computed": "decomp_exact=True, chiral_sep=True, borromean_zero=True, skein4_pos=True",
+      "expected": "decomp_exact=True, chiral_sep=True, borromean_zero=True, skein4_pos=True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "QOU.EightfoldWay.HeatKernelBetaSignReflectionPositivityAndFramingV3 (qou-jk6g)"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 67,
+  "computation": "eightfold-heatkernel-ospos-v3framing",
+  "scriptFile": "eightfold_heatkernel_ospos_v3framing_probe.py",
+  "scriptHash": "5553b8e8db2c",
+  "scriptCommitSha": "8c3ba40410b6ad7d7df5f7534d0c542b4ace87ea",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/eightfold_way/eightfold_heatkernel_ospos_v3framing_probe.py"
+    ],
+    "reproduce": "python3 -u computations/eightfold_way/eightfold_heatkernel_ospos_v3framing_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe draining Eightfold Way derivation-gap beans qou-bwwr (Gross-Wilczek-Politzer 3*beta_0 = 11*N_c - 2*n_f spin-1 vs spin-0 loop sign split and q-Laplacian proper-time semigroup monotonicity across locally varying patches q(x) > 1 vs scalar Casimir IR screening), qou-jsx5 (Osterwalder-Schrader reflection positivity, symbolic + 95-dps Lagrange-Cauchy-Schwarz identity, and q-Plancherel simplex conservation below sqrt(phi) vs super-golden sign flip), and qou-jk6g (V3 framed-braid writhe = 2*sum(lk_ij) + sum(L_i), chiral neutrino separation, single-quark L=0 premise, and Borromean pure-braid zero pairwise/self-writhe with positive quartic skein cumulant).",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "substrate_field_and_anchor_scope": {
+      "q0_anchor": "proton",
+      "q0_local_patch_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+      "varying_field_semantics": "q(x) > 1 varies locally across patches, gravitational cusps (q(x) > q_0), and horizon boundaries (q(x) -> 1+); q_0 is solely our local ambient patch benchmark.",
+      "fitted_parameters": 0,
+      "selected": "none"
+    },
+    "qou_bwwr_heat_kernel_semigroup_and_gwp_beta_sign": {
+      "N_c": 3,
+      "spin1_nielsen_hughes_factor_12s2_minus_1": 11,
+      "spin0_scalar_factor_12s2_minus_1": -1,
+      "three_beta_0_su3_nf6": 21,
+      "af_window_nf_le_16_exact": true,
+      "nf_sweep_0_to_17": [
+        {
+          "n_f": 0,
+          "three_beta_0": 33,
+          "beta_0_exact_fraction": "11",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 1,
+          "three_beta_0": 31,
+          "beta_0_exact_fraction": "31/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 2,
+          "three_beta_0": 29,
+          "beta_0_exact_fraction": "29/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 3,
+          "three_beta_0": 27,
+          "beta_0_exact_fraction": "9",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 4,
+          "three_beta_0": 25,
+          "beta_0_exact_fraction": "25/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 5,
+          "three_beta_0": 23,
+          "beta_0_exact_fraction": "23/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 6,
+          "three_beta_0": 21,
+          "beta_0_exact_fraction": "7",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 7,
+          "three_beta_0": 19,
+          "beta_0_exact_fraction": "19/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 8,
+          "three_beta_0": 17,
+          "beta_0_exact_fraction": "17/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 9,
+          "three_beta_0": 15,
+          "beta_0_exact_fraction": "5",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 10,
+          "three_beta_0": 13,
+          "beta_0_exact_fraction": "13/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 11,
+          "three_beta_0": 11,
+          "beta_0_exact_fraction": "11/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 12,
+          "three_beta_0": 9,
+          "beta_0_exact_fraction": "3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 13,
+          "three_beta_0": 7,
+          "beta_0_exact_fraction": "7/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 14,
+          "three_beta_0": 5,
+          "beta_0_exact_fraction": "5/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 15,
+          "three_beta_0": 3,
+          "beta_0_exact_fraction": "1",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 16,
+          "three_beta_0": 1,
+          "beta_0_exact_fraction": "1/3",
+          "asymptotically_free": true
+        },
+        {
+          "n_f": 17,
+          "three_beta_0": -1,
+          "beta_0_exact_fraction": "-1/3",
+          "asymptotically_free": false
+        }
+      ],
+      "proper_time_tau_fraction": "1/7",
+      "semigroup_steps_m": 4,
+      "varying_patch_heat_semigroup_85dps": {
+        "near_horizon_38_37": {
+          "patch_q_spec": "38/37",
+          "cleared_q_laplacian_gap_85dps": "0.0007304601899196493791088385682980277574872169466764061358655953250547845142439737034332",
+          "discrete_semigroup_step_m4_85dps": "0.9995826595080015076614590402271784796738682892259004274325634330749304982274682766293",
+          "continuum_heat_exp_m4_85dps": "0.9995826812788798909288072724487109218735288933483694581760395293836361572452834669055"
+        },
+        "mild_patch_41_37": {
+          "patch_q_spec": "41/37",
+          "cleared_q_laplacian_gap_85dps": "0.01168736303871439006574141709276844411979547114682249817384952520087655222790357925493",
+          "discrete_semigroup_step_m4_85dps": "0.9933382140771516939730615505444405194053583167112779278034538930428386176016225987027",
+          "continuum_heat_exp_m4_85dps": "0.9933437584072835837737890133913825503583228900981175962978349213111267606841850664828"
+        },
+        "local_ambient_q0": {
+          "patch_q_spec": "q_0 (local ambient patch)",
+          "cleared_q_laplacian_gap_85dps": "0.01209528866400231608646632231409842510068317916984232933765844580368610238182700605967",
+          "discrete_semigroup_step_m4_85dps": "0.9931062996480280463022972255641850926163143252086182535410102466085712659005543160208",
+          "continuum_heat_exp_m4_85dps": "0.9931122366072252693791839095731678649912283366953594261619922840178517058291579991012"
+        },
+        "dense_cusp_8_7": {
+          "patch_q_spec": "8/7",
+          "cleared_q_laplacian_gap_85dps": "0.02040816326530612244897959183673469387755102040816326530612244897959183673469387755102",
+          "discrete_semigroup_step_m4_85dps": "0.9883890925268576832560155472204914910500165410157794759857465080281155853750281559525",
+          "continuum_heat_exp_m4_85dps": "0.9884059277367471880608640419820966016429457847895617961126925305890672287823240872965"
+        },
+        "super_golden_cusp_9_7": {
+          "patch_q_spec": "9/7",
+          "cleared_q_laplacian_gap_85dps": "0.08163265306122448979591836734693877551020408163265306122448979591836734693877551020408",
+          "discrete_semigroup_step_m4_85dps": "0.9541624307922631335333997597034617011845934602683055763579339950147169841967648078138",
+          "continuum_heat_exp_m4_85dps": "0.9544240300690182536357791192831884753334355991281043190263418034385029488046536710233"
+        }
+      },
+      "q_laplacian_strictly_increasing_with_q": true,
+      "discrete_semigroup_strictly_decreasing_with_q": true,
+      "continuum_heat_exp_strictly_decreasing_with_q": true,
+      "scalar_casimir_heat_cf_85dps": "0.8265654376242380649168904099025611624200507878111287320058157235750116115526025560853",
+      "scalar_casimir_heat_ca_85dps": "0.6514390575310555900029871836293403512325505583594750001677328291088754577074234808038",
+      "scalar_casimir_ir_screens_higher_rep": true,
+      "illustrative_uv_running_alpha_s_at_7x_scale_85dps": "0.07893189112461096731082227670418133098977815395668878958435589790497297014701127785539",
+      "uv_antiscreening_shrinks_coupling": true,
+      "open_premise_class": "HeatKernelToLogRgBridgePremise (0 global instances, selected='none')"
+    },
+    "qou_jsx5_os_reflection_positivity_and_q_simplex": {
+      "deconfinement_threshold_sqrt_phi_85dps": "1.272019649514068964252422461737491491715608041840096248616640382539297575536068011830",
+      "lagrange_cauchy_schwarz_symbolic_exact": true,
+      "all_sub_golden_patches_reflection_positive": true,
+      "super_golden_9_7_flips_sign_negative": true,
+      "super_golden_9_7_w3_exact_fraction": "-191/2401",
+      "max_95dps_simplex_conservation_residual_sci": "0.0",
+      "max_95dps_lagrange_cs_residual_sci": "5.85209544337e-98",
+      "sub_golden_patch_table_85dps": {
+        "near_horizon_38_37": {
+          "patch_q_spec": "38/37",
+          "w3_deconfinement_margin_q2_plus_1_minus_q4_85dps": "0.9422141427550781389645820183004555104924283452702302523635909615022402024159077048343",
+          "simplex_p1_85dps": "0.6129547816578217359675892964549889487844179151020888630284306138032548037034608555670",
+          "simplex_p2_85dps": "0.2047054790383144947237609137530196588243736999139342379101353664196901116273450596859",
+          "simplex_p3_85dps": "0.1823397393038637693086497897919913923912083849839768990614340197770550846691940847472",
+          "os_reflection_norm_f_85dps": "0.1591937852620153687793940757477271817625919742557799524971553342172650537035934666879",
+          "cauchy_schwarz_gap_85dps": "0.03529610153226722386314467923020597271009138213657075341856509671231926644983942656634"
+        },
+        "mild_patch_41_37": {
+          "patch_q_spec": "41/37",
+          "w3_deconfinement_margin_q2_plus_1_minus_q4_85dps": "0.7201563793078609575164566971567544090395649039756989927759674862511811952121509304697",
+          "simplex_p1_85dps": "0.6513037357064720858106114935411612764945230643973091668261309584332640310979090905624",
+          "simplex_p2_85dps": "0.2231383447076259033764536561727844363099308593219817084146818285036196456162328168117",
+          "simplex_p3_85dps": "0.1255579195859020108129348502860542871955460762807091247591872130631163232858580926260",
+          "os_reflection_norm_f_85dps": "0.1687019656239368362702438729715475572275092801214287582140001429259881670817077990554",
+          "cauchy_schwarz_gap_85dps": "0.03959479001607646721122553341405955329377898271613804414926526438865044419062867665054"
+        },
+        "local_ambient_q0": {
+          "patch_q_spec": "q_0 (local ambient patch)",
+          "w3_deconfinement_margin_q2_plus_1_minus_q4_85dps": "0.7140992043484179937226943307593625452289009134038445883626705126322422777003706853374",
+          "simplex_p1_85dps": "0.6521742580857135144633314440047583269070215763856614344929260209791188330062289844146",
+          "simplex_p2_85dps": "0.2236346991378414041803806081255591118437108777973282180883909526355156755787469127063",
+          "simplex_p3_85dps": "0.1241910427764450813562879478696825612492675458170103474186830263853654914150241028791",
+          "os_reflection_norm_f_85dps": "0.1689320579439048355892209714909975079808573360028399251244691586636549962289340826482",
+          "cauchy_schwarz_gap_85dps": "0.03970693076662127721041492919976134138650802102075802795253149706505134117233744693966"
+        },
+        "dense_cusp_8_7": {
+          "patch_q_spec": "8/7",
+          "w3_deconfinement_margin_q2_plus_1_minus_q4_85dps": "0.6001665972511453561016243231986672219908371511870054144106622240733027905039566847147",
+          "simplex_p1_85dps": "0.6673363352961551783858676827156217526844475233806719778316591617596120540353307932109",
+          "simplex_p2_85dps": "0.2328368548666435746449601662625562868029095947350190509179078628333910633875995843436",
+          "simplex_p3_85dps": "0.09982680983720124696917215102182196051264288188430897125043297540699688257706962244545",
+          "os_reflection_norm_f_85dps": "0.1730415328778171339143446357327038474778853554909504501997218840472573230982123786583",
+          "cauchy_schwarz_gap_85dps": "0.04177106292148977084567475229813777861114031827483355315291152502445681932341936716383"
+        }
+      },
+      "open_premise_class": "ContinuumLatticeQcdLimitPremise (0 global instances, selected='none')"
+    },
+    "qou_jk6g_v3_framed_braid_and_borromean_skein": {
+      "all_framed_writhe_decompositions_exact": true,
+      "chiral_neutrino_vs_zero_framed_separated": true,
+      "borromean_pure_braid_all_lk_and_self_L_zero": true,
+      "borromean_milnor_triple_invariant_abs": 1,
+      "borromean_quartic_skein_positive_and_monotone": true,
+      "braid_framing_catalog": {
+        "zero_framed_unknot": {
+          "word": [],
+          "end_slot_labels_1based": [
+            1,
+            2,
+            3
+          ],
+          "is_pure_braid": true,
+          "component_count": 3,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 0,
+            "13": 0,
+            "23": 0
+          },
+          "per_component_self_writhe_L": [
+            0,
+            0,
+            0
+          ],
+          "total_writhe": 0,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 0
+        },
+        "cancelled_pair_s1_s1inv": {
+          "word": [
+            1,
+            -1
+          ],
+          "end_slot_labels_1based": [
+            1,
+            2,
+            3
+          ],
+          "is_pure_braid": true,
+          "component_count": 3,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 0,
+            "13": 0,
+            "23": 0
+          },
+          "per_component_self_writhe_L": [
+            0,
+            0,
+            0
+          ],
+          "total_writhe": 0,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 0
+        },
+        "chiral_neutrino_s1": {
+          "word": [
+            1
+          ],
+          "end_slot_labels_1based": [
+            2,
+            1,
+            3
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 0
+          },
+          "per_component_self_writhe_L": [
+            1,
+            0
+          ],
+          "total_writhe": 1,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 1
+        },
+        "chiral_antineutrino_s1inv": {
+          "word": [
+            -1
+          ],
+          "end_slot_labels_1based": [
+            2,
+            1,
+            3
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1,
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 0
+          },
+          "per_component_self_writhe_L": [
+            -1,
+            0
+          ],
+          "total_writhe": -1,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": -1
+        },
+        "electron_trefoil_braid": {
+          "word": [
+            1,
+            2,
+            1
+          ],
+          "end_slot_labels_1based": [
+            3,
+            2,
+            1
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1,
+              3
+            ],
+            [
+              2
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 2
+          },
+          "per_component_self_writhe_L": [
+            1,
+            0
+          ],
+          "total_writhe": 3,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 1
+        },
+        "muon_braid_word": {
+          "word": [
+            1,
+            1,
+            -2
+          ],
+          "end_slot_labels_1based": [
+            1,
+            3,
+            2
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 2
+          },
+          "per_component_self_writhe_L": [
+            0,
+            -1
+          ],
+          "total_writhe": 1,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 1
+        },
+        "tau_braid_word": {
+          "word": [
+            1,
+            1,
+            1,
+            1,
+            -2
+          ],
+          "end_slot_labels_1based": [
+            1,
+            3,
+            2
+          ],
+          "is_pure_braid": false,
+          "component_count": 2,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 4
+          },
+          "per_component_self_writhe_L": [
+            0,
+            -1
+          ],
+          "total_writhe": 3,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 1
+        },
+        "figure_eight_4_1_amphichiral": {
+          "word": [
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "end_slot_labels_1based": [
+            3,
+            1,
+            2
+          ],
+          "is_pure_braid": false,
+          "component_count": 1,
+          "closure_cycles_1based": [
+            [
+              1,
+              2,
+              3
+            ]
+          ],
+          "two_lk_pairs": {},
+          "per_component_self_writhe_L": [
+            0
+          ],
+          "total_writhe": 0,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 0
+        },
+        "borromean_nucleon_B3": {
+          "word": [
+            1,
+            -2,
+            1,
+            -2,
+            1,
+            -2
+          ],
+          "end_slot_labels_1based": [
+            1,
+            2,
+            3
+          ],
+          "is_pure_braid": true,
+          "component_count": 3,
+          "closure_cycles_1based": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "two_lk_pairs": {
+            "12": 0,
+            "13": 0,
+            "23": 0
+          },
+          "per_component_self_writhe_L": [
+            0,
+            0,
+            0
+          ],
+          "total_writhe": 0,
+          "framed_writhe_decomposition_matches": true,
+          "braid_lepton_sign_L": 0
+        }
+      },
+      "varying_patch_borromean_quartic_skein_85dps": {
+        "near_horizon_38_37": {
+          "patch_q_spec": "38/37",
+          "skein_step_q_minus_qinv_85dps": "0.05334281650071123755334281650071123755334281650071123755334281650071123755334281650071",
+          "borromean_quartic_skein_cumulant_85dps": "0.000008096620258982333292737200863256542158483143773761515741180821678975205676676607267376",
+          "cleared_quartic_q2_minus_1_pow4_85dps": "0.000009008059809340492365749194471129904682773202769583825448562217329467235986578930076480"
+        },
+        "mild_patch_41_37": {
+          "patch_q_spec": "41/37",
+          "skein_step_q_minus_qinv_85dps": "0.2056690837178642056690837178642056690837178642056690837178642056690837178642056690837",
+          "borromean_quartic_skein_cumulant_85dps": "0.001789270711027442877726444456959769786158090614429853279746468822331237242584911623458",
+          "cleared_quartic_q2_minus_1_pow4_85dps": "0.002697767904498929394863704567079933917472336844445016534667865506677142082160488055197"
+        },
+        "local_ambient_q0": {
+          "patch_q_spec": "q_0 (local ambient patch)",
+          "skein_step_q_minus_qinv_85dps": "0.2090602987956393154308462131296749438597574952630245553816960544589758989182499023667",
+          "borromean_quartic_skein_cumulant_85dps": "0.001910232664288297950336574606959902391378498655620128613477838163354403615516707594638",
+          "cleared_quartic_q2_minus_1_pow4_85dps": "0.002899643880665579286983565434573024314727317563061870825908747829541728714478181727938"
+        },
+        "dense_cusp_8_7": {
+          "patch_q_spec": "8/7",
+          "skein_step_q_minus_qinv_85dps": "0.2678571428571428571428571428571428571428571428571428571428571428571428571428571428571",
+          "borromean_quartic_skein_cumulant_85dps": "0.005147696435079133694294044148271553519366930445647646813827571845064556434818825489379",
+          "cleared_quartic_q2_minus_1_pow4_85dps": "0.008781742856344911125292963278350805170898353646552586984355574459552029636408958435859"
+        }
+      },
+      "open_premise_class": "SingleQuarkBalancedBraidWordPremise (0 global instances, selected='none')"
+    }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

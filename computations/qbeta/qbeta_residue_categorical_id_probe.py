@@ -24,6 +24,7 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 del _sys, _Path, _bridge
 
+import json
 import sys
 from pathlib import Path
 
@@ -31,9 +32,11 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 
 import mpmath as mp  # noqa: E402
+from _precision import set_compute_dps  # noqa: E402
+from codata_constants import Q_BETA_MEV  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-mp.mp.dps = 100
+set_compute_dps(100)
 
 # qou_substrate path
 _QS = (Path(__file__).resolve().parent.parent.parent.parent
@@ -80,8 +83,15 @@ def main() -> int:
     # Residue from Step 1 of PR #1727
     TARGET = mp.mpf("1.8043e-15")   # = u_subst × tail_mean = 0.00852 × 2.118e-13
 
-    # Recompute TARGET precisely:
-    tail_mean = mp.mpf("2.11794472225e-13")  # from Step 1 witness
+    # Recompute TARGET precisely from Step 1 witness:
+    _step1 = json.loads(
+        (HERE / "qbeta-singularity-type-probe.witness.json").read_text(
+            encoding="utf-8"
+        )
+    )["data"]
+    tail_mean = mp.mpf(
+        str(_step1["simple_pole_constant_prefactor_tail_mean_(k_8_to_10)"])
+    )
     TARGET = c["u_subst"] * tail_mean
 
     print(f"Q_β simple-pole residue categorical-ID probe @ q_0")
@@ -194,7 +204,7 @@ def main() -> int:
 
     # ─── (3) A = Q_β · ε_struct ───────────────────────────────────
     print("--- (3) A = Q_β · ε_struct (with ε_struct a small q_0-rational) ---")
-    Q_beta = mp.mpf("0.78233340999999999999999999999999999999999999999999940982960403984")
+    Q_beta = mp.mpf(str(Q_BETA_MEV))
     print(f"  Q_β = {mp.nstr(Q_beta, 14)}")
     eps_implied = TARGET / Q_beta
     print(f"  ε_implied = A / Q_β = {mp.nstr(eps_implied, 14)}")

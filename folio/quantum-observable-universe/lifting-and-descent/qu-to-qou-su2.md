@@ -23,7 +23,7 @@ $$
 $$
 so the covering is unramified and has no branch points, as every degree-one map of closed surfaces must. The distinguished points of $\mathbb{CP}^1$ are instead the two fixed points $\{0, \infty\}$ of the maximal torus $\mathrm{U}(1) \subset \mathrm{SU}(2)$ acting by rotation about the $e_3$-axis, the north and south poles of $\mathbb{CP}^1 \cong S^2$.
 
-**(5) Terminal fiber data.** At each torus-fixed point $p \in \{0, \infty\} \subset \mathbb{CP}^1$, the QOU reduces to fiber data $(\mathcal{O}(\mathrm{SU}(2)), \tau, q(p))$ with the involution:
+**Terminal fibre data** ([remark on terminal fibres](#rem:qu-to-qou-terminal-fibre)). At each torus-fixed point $p \in \{0, \infty\} \subset \mathbb{CP}^1$, the QOU reduces to fiber data $(\mathcal{O}(\mathrm{SU}(2)), \tau, q(p))$ with the involution:
 $$
   \sigma \colon \mathbb{CP}^1
    \hookrightarrow 
@@ -32,4 +32,4 @@ $$
 $$
 This embedding realizes $\mathbb{CP}^1 \cong S^2$ as the unit sphere in $\mathfrak{su}(2) \cong \mathbb{R}^3$. At the north pole $p = 0$, the involution acts as $\sigma(v) = e_3 v e_3^{-1}$. This is the identity on $\mathrm{U}(1)$-invariant sections and negation on off-diagonal components. The fiber data at $p = \infty$ is conjugate via the Weyl group element $w \colon e_3 \mapsto -e_3$.
 
-**Conclusion.** Properties (1)–(5) hold for $\mathrm{SU}(2)$, with (4) holding in the degenerate form $B = 0$ and (5) read at the torus-fixed points. The quantum universe $(\mathrm{Rep}(\mathrm{SU}(2)), \mathcal{O}(\mathrm{SU}(2)), \tau)$ with observability and the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition} is a :refterm[quantum observable universe]{#quantum-observable-universe}. Descent terminates in $1$ step, the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \geq 3$, the identity covering of $\mathbb{CP}^1$ is unramified ($R_{\mathrm{tot}} = 0$), its two torus-fixed points carry the terminal fibre data, and the fiber data is governed by the adjoint embedding $S^2 \hookrightarrow \mathfrak{su}(2)$.
+**Conclusion.** Properties (1)–(4) hold for $\mathrm{SU}(2)$, with (4) holding in the degenerate form $R_{\mathrm{tot}} = 0$, and the terminal fibre data is read at the torus-fixed points. The quantum universe $(\mathrm{Rep}(\mathrm{SU}(2)), \mathcal{O}(\mathrm{SU}(2)), \tau)$ with observability and the :refterm[Quantum lifting condition]{#yekutieli-lifting-condition} is a :refterm[quantum observable universe]{#quantum-observable-universe}. Descent terminates in $1$ step, the Reeb bundle has a square root (the Hopf bundle) but no $n$-th root for $n \geq 3$, the identity covering of $\mathbb{CP}^1$ is unramified ($R_{\mathrm{tot}} = 0$), its two torus-fixed points carry the terminal fibre data, and the fiber data is governed by the adjoint embedding $S^2 \hookrightarrow \mathfrak{su}(2)$.

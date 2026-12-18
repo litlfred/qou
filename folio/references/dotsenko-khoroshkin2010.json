@@ -1,0 +1,26 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "dotsenko-khoroshkin2010",
+  "type": "article",
+  "title": "Gröbner bases for operads",
+  "author": [
+    {
+      "family": "Dotsenko",
+      "given": "Vladimir"
+    },
+    {
+      "family": "Khoroshkin",
+      "given": "Anton"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2010
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/0812.4069",
+  "container-title": "Duke Mathematical Journal",
+  "note": "Light ingest (owner rule 2026-12-04): bibliographic entry only, no full text in public qou. Read in full text on arXiv 2026-12-12 for the basis-free confinement-level audit (docs/audits/2026-12-12-basis-free-confinement-level-literature-and-statement.md). ACCESS: open on arXiv. arXiv:0812.4069v2. Journal reference (Duke Math. J. 153(2), 2010) taken from a search hit and not checked against the publisher."
+}

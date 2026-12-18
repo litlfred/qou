@@ -104,7 +104,7 @@ def numerical_chain(q: mp.mpf) -> dict:
     abs_delta = abs(delta_net)
     Qb_ansatz = abs_delta * E0                    # = E0·h·net_p
     Qb_kashiwara = q_beta_kashiwara_n2_mev()      # production
-    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=DPS)
+    ta, tf, _, _ = tr_m_atom_zn(1, 1, dps=DPS, max_rows=2)
     dtr = mp.mpf(tf) - mp.mpf(ta)
 
     B_cand = E0 * net_p * dtr                     # the derived-shape candidate

@@ -1,4 +1,4 @@
-## Brane tower and regularity
+**Brane tower and regularity**
 
 Let $\{A_n\}_{n \geq 0}$ be the [recursive brane tower](#def:recursive-brane-tower) with jet prolongations $A_n \hookrightarrow A_{n+1}$, and assume, as in [quantum lifting](#prop:yekutieli-lifting), that it produces a sequence of central extensions of gerbes
 $$

@@ -366,22 +366,39 @@ WITNESS["data"]["cancellation_decomposition"] = {
 # Test by linear regression:
 print()
 print("CONJECTURE: cancel = c_adj · σ²-adj + c_avg · avg")
-print("  Linear fit across atoms:")
-import numpy as np
-A = np.array([[adjacency_analysis[k]["sigma_sq_adjacencies"], adjacency_analysis[k]["averaged_count"]] for k in EMPIRICAL_SHIFT])
-b = np.array([gen_counts[k]["cancellation"] for k in EMPIRICAL_SHIFT])
-sol, residuals, rank, sv = np.linalg.lstsq(A, b, rcond=None)
-print(f"    c_adj = {sol[0]:.4f}, c_avg = {sol[1]:.4f}")
-print(f"    Residuals: {residuals if len(residuals) else 'N/A'}")
+print("  Linear fit across atoms (exact rational least squares):")
+# Every input is an exact count (integers and halves), so the least-squares
+# solution is solved exactly from the normal equations AᵀA c = Aᵀb over Q
+# (bean qou-i9i6; was float64 np.linalg.lstsq). This is a regression on
+# computed counts, not on measured data.
+from fractions import Fraction
+_rows = [(Fraction(adjacency_analysis[k]["sigma_sq_adjacencies"]),
+          Fraction(adjacency_analysis[k]["averaged_count"]))
+         for k in EMPIRICAL_SHIFT]
+_rhs = [Fraction(gen_counts[k]["cancellation"]) for k in EMPIRICAL_SHIFT]
+_s11 = sum(r[0] * r[0] for r in _rows)
+_s12 = sum(r[0] * r[1] for r in _rows)
+_s22 = sum(r[1] * r[1] for r in _rows)
+_t1 = sum(r[0] * y for r, y in zip(_rows, _rhs))
+_t2 = sum(r[1] * y for r, y in zip(_rows, _rhs))
+_det = _s11 * _s22 - _s12 * _s12
+if _det == 0:
+    raise RuntimeError("least-squares design matrix has rank < 2")
+c_adj = (_s22 * _t1 - _s12 * _t2) / _det
+c_avg = (_s11 * _t2 - _s12 * _t1) / _det
+_preds = [r[0] * c_adj + r[1] * c_avg for r in _rows]
+rss = sum((p_ - y) ** 2 for p_, y in zip(_preds, _rhs))
+print(f"    c_adj = {c_adj} (≈ {float(c_adj):.4f}), c_avg = {c_avg} (≈ {float(c_avg):.4f})")
+print(f"    Residual sum of squares: {rss}")
 print(f"    Predictions vs actual:")
-for i, (k, (Z, N)) in enumerate(zip(EMPIRICAL_SHIFT, EMPIRICAL_SHIFT.keys())):
-    pred = A[i] @ sol
-    print(f"      {ATOM_NAMES[k]:<6}: pred={pred:.3f}, actual={b[i]:.3f}, Δ={pred - b[i]:+.4f}")
+for k, p_, y in zip(EMPIRICAL_SHIFT, _preds, _rhs):
+    print(f"      {ATOM_NAMES[k]:<6}: pred={p_}, actual={y}, Δ={p_ - y}")
 
 WITNESS["data"]["linear_fit_cancellation"] = {
-    "c_sigma_sq_adj": float(sol[0]),
-    "c_averaged":     float(sol[1]),
-    "fit_residuals":  float(residuals[0]) if len(residuals) > 0 else None,
+    "method": "exact rational least squares (normal equations over Q) on computed counts",
+    "c_sigma_sq_adj": str(c_adj),
+    "c_averaged":     str(c_avg),
+    "fit_residuals":  str(rss),
 }
 
 # Per-new-nucleon cancellation interpretation

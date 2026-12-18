@@ -1,5 +1,5 @@
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -54,12 +54,30 @@ def discSextic {R : Type*} [CommRing R] (z : R) : R :=
   16 * z ^ 6 + 24 * z ^ 5 + 35 * z ^ 4 + 50 * z ^ 3 + 35 * z ^ 2 + 24 * z + 16
 
 /-- **Palindromic / reciprocal** (`q ↦ q⁻¹` bar-symmetry of the branch locus):
-over a field, for `z ≠ 0`, `z⁶ · P(z⁻¹) = P(z)`. -/
-theorem discSextic_palindromic {K : Type*} [Field K] (z : K) (hz : z ≠ 0) :
-    z ^ 6 * discSextic z⁻¹ = discSextic z := by
+over any commutative ring, for any unit `z : Rˣ`, `z⁶ · P(z⁻¹) = P(z)`. -/
+theorem discSextic_palindromic {R : Type*} [CommRing R] (z : Rˣ) :
+    (z : R) ^ 6 * discSextic (↑z⁻¹ : R) = discSextic (z : R) := by
   unfold discSextic
-  field_simp
-  ring
+  have hz : (z : R) * ↑z⁻¹ = 1 := z.mul_inv
+  have h1 : (z : R) ^ 6 * (↑z⁻¹ : R) = (z : R) ^ 5 := by
+    calc (z : R) ^ 6 * ↑z⁻¹ = (z : R) ^ 5 * ((z : R) * ↑z⁻¹) := by ring
+      _ = (z : R) ^ 5 := by rw [hz, mul_one]
+  have h2 : (z : R) ^ 6 * (↑z⁻¹ : R) ^ 2 = (z : R) ^ 4 := by
+    calc (z : R) ^ 6 * (↑z⁻¹ : R) ^ 2 = (z : R) ^ 4 * ((z : R) * ↑z⁻¹) ^ 2 := by ring
+      _ = (z : R) ^ 4 := by rw [hz, one_pow, mul_one]
+  have h3 : (z : R) ^ 6 * (↑z⁻¹ : R) ^ 3 = (z : R) ^ 3 := by
+    calc (z : R) ^ 6 * (↑z⁻¹ : R) ^ 3 = (z : R) ^ 3 * ((z : R) * ↑z⁻¹) ^ 3 := by ring
+      _ = (z : R) ^ 3 := by rw [hz, one_pow, mul_one]
+  have h4 : (z : R) ^ 6 * (↑z⁻¹ : R) ^ 4 = (z : R) ^ 2 := by
+    calc (z : R) ^ 6 * (↑z⁻¹ : R) ^ 4 = (z : R) ^ 2 * ((z : R) * ↑z⁻¹) ^ 4 := by ring
+      _ = (z : R) ^ 2 := by rw [hz, one_pow, mul_one]
+  have h5 : (z : R) ^ 6 * (↑z⁻¹ : R) ^ 5 = (z : R) := by
+    calc (z : R) ^ 6 * (↑z⁻¹ : R) ^ 5 = (z : R) * ((z : R) * ↑z⁻¹) ^ 5 := by ring
+      _ = (z : R) := by rw [hz, one_pow, mul_one]
+  have h6 : (z : R) ^ 6 * (↑z⁻¹ : R) ^ 6 = 1 := by
+    calc (z : R) ^ 6 * (↑z⁻¹ : R) ^ 6 = ((z : R) * ↑z⁻¹) ^ 6 := by ring
+      _ = 1 := by rw [hz, one_pow]
+  linear_combination 16 * h6 + 24 * h5 + 35 * h4 + 50 * h3 + 35 * h2 + 24 * h1
 
 /-- **Strict positivity on ℝ** (exact SOS certificate): `0 < P(z)` for all real
 `z`. The three `sq_nonneg` hints are the SOS squares. -/
