@@ -1,1 +1,3 @@
 The important point is that any tetraplectic leaf in $\mathrm{Sp}(n)$ under the quotient map $\mathrm{Sp}(n)\to\Sigma\backslash\mathrm{Sp}(n)$ maps tetraplectomorphically onto a Bruhat cell, as follows from the results in this section. $\square$
+
+> **Erratum E5.3** *(proposed, this edition)*. The statement fails for $n=3$: at points $\Sigma f_{1,2}(A)$ of the $4$-dimensional cell of $(1\,2)$, with $A$ a real rotation by $\theta\notin\tfrac{\pi}{2}\mathbb{Z}$, the Bruhat $4$-vector field has rank $12$, so the leaf through them is open. The argument above rests on [Proposition 5.6](#prop:fl-leaves-in-cells) and, through it, on [Lemma 5.5](#lem:fl-embeddings-respect), which is false (erratum E5.2).
