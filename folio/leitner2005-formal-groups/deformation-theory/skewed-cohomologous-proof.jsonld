@@ -19,6 +19,8 @@
   "cites": [
     "references/leitner2005"
   ],
+  "proofSketch": true,
+  "leanVerified": true,
   "text": "skewed-cohomologous-proof.md",
   "provenance": "authored"
 }

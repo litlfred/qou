@@ -73,6 +73,11 @@ namespace QOU.SchurWeyl
 open QOU.Mathlib (StandardYoungTableau)
 open TableauCells SeminormalRep
 
+/-! The field of the seminormal statements.  The ring forms (`seminormalRepOf_jmPowSum`) take
+any commutative ring; the separation argument below reads polynomial roots, so it is over a
+field. -/
+variable {K : Type*} [Field K]
+
 /-! ## The seminormal application -/
 
 /-- **Shapes with different content-cosh sums carry inequivalent representations.**
@@ -85,7 +90,7 @@ sums to agree.
 differ *at this `q`*.  It is not `μ ≠ ν → ρ_μ ≇ ρ_ν`; see the module docstring for why one
 scalar cannot deliver that, and what does. -/
 theorem seminormalRep_not_matRepEquiv_of_contentCoshSum_ne {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1)
     (hne : (∑ c ∈ ν.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))))
          ≠ (∑ c ∈ μ.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))))) :
@@ -148,7 +153,7 @@ end RingForm
 
 /-- **The `m`-th Murphy power sum acts by the content power sum.**  Field form of
 `seminormalRepOf_jmPowSum`: over a field `rzpow` is `zpow`. -/
-theorem seminormalRep_jmPowSum {μ : YoungDiagram} {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+theorem seminormalRep_jmPowSum {μ : YoungDiagram} [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) (m : ℕ) :
     seminormalRep q hq0 hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
       = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m)
@@ -160,7 +165,7 @@ theorem seminormalRep_jmPowSum {μ : YoungDiagram} {K : Type*} [Field K] [CharZe
 /-- **An equivalence forces every content power sum to agree.**  The unconditional handle on
 pairwise inequivalence: not one number, but a whole family indexed by `m`. -/
 theorem contentPowSum_eq_of_matRepEquiv {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1)
     (h : MatRepEquiv (seminormalRep q hq0 hq2 n hμ) (seminormalRep q hq0 hq2 n hν)) (m : ℕ) :
     (∑ c ∈ ν.cells, (q ^ (2 * cellContent c)) ^ m)
@@ -182,26 +187,26 @@ Kept as a named local so the call sites below read unchanged; the content is ent
 `GenericParameter.pow_left_injective`, which holds over **any** field.  Until 2026-09-03
 this took `0 < t` and `t ≠ 1` and went through `Real.log_pow`, which fused "not a root of
 unity" with the `ℝ`-only proof of it.  Bean `qou-j377`. -/
-theorem pow_right_injective_of_pos_of_ne_one {K : Type*} [Field K] {t : K} (ht0 : t ≠ 0)
+theorem pow_right_injective_of_pos_of_ne_one {t : K} (ht0 : t ≠ 0)
     (ht1 : GenericParameter.NotRootOfUnity t) :
     Function.Injective (fun m : ℕ => t ^ m) :=
   GenericParameter.pow_left_injective ht0 ht1
 
 /-- A polynomial vanishing at every `t ^ m` is the zero polynomial. -/
-theorem poly_eq_zero_of_eval_pow {K : Type*} [Field K] {t : K} (ht0 : t ≠ 0)
+theorem poly_eq_zero_of_eval_pow {t : K} (ht0 : t ≠ 0)
     (ht1 : GenericParameter.NotRootOfUnity t)
     (p : Polynomial K) (h : ∀ m : ℕ, p.eval (t ^ m) = 0) : p = 0 :=
   GenericParameter.poly_eq_zero_of_eval_pow ht0 ht1 h
 
 /-- The `d`-th coefficient of `∑_{i ∈ s} X ^ (f i)` counts the `i` with `f i = d`. -/
-theorem coeff_sum_X_pow {ι : Type*} {K : Type*} [Field K]
+theorem coeff_sum_X_pow {ι : Type*} {S : Type*} [CommRing S]
     (s : Finset ι) (f : ι → ℕ) (d : ℕ) :
-    (∑ i ∈ s, (Polynomial.X : Polynomial K) ^ (f i)).coeff d
-      = ((s.filter (fun i => f i = d)).card : K) := by
+    (∑ i ∈ s, (Polynomial.X : Polynomial S) ^ (f i)).coeff d
+      = ((s.filter (fun i => f i = d)).card : S) := by
   classical
   rw [Polynomial.finset_sum_coeff]
   simp only [Polynomial.coeff_X_pow]
-  have hflip : ∀ i ∈ s, (if d = f i then (1 : K) else 0) = (if f i = d then (1 : K) else 0) := by
+  have hflip : ∀ i ∈ s, (if d = f i then (1 : S) else 0) = (if f i = d then (1 : S) else 0) := by
     intro i _
     by_cases h : f i = d
     · simp [h]
@@ -210,7 +215,7 @@ theorem coeff_sum_X_pow {ι : Type*} {K : Type*} [Field K]
 
 /-- **Equal power sums at every `m` force equal exponent multisets.** -/
 theorem card_filter_eq_of_powSum_eq {ι κ : Type*} {sμ : Finset ι} {sν : Finset κ}
-    {f : ι → ℕ} {g : κ → ℕ} {K : Type*} [Field K] [CharZero K] {t : K} (ht0 : t ≠ 0) (ht1 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity t)
+    {f : ι → ℕ} {g : κ → ℕ} [CharZero K] {t : K} (ht0 : t ≠ 0) (ht1 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity t)
     (h : ∀ m : ℕ, ∑ i ∈ sμ, (t ^ f i) ^ m = ∑ j ∈ sν, (t ^ g j) ^ m) (d : ℕ) :
     (sμ.filter (fun i => f i = d)).card = (sν.filter (fun j => g j = d)).card := by
   classical
@@ -272,7 +277,7 @@ theorem shiftedContent_cast {μ : YoungDiagram} {n : ℕ} (hN : μ.cells.card = 
 
 /-- `t ^ shiftedContent` factors as `q ^ (2·content)` times the shift, with `t = q ^ 2`. -/
 theorem pow_shiftedContent {μ : YoungDiagram} {n : ℕ} (hN : μ.cells.card = n + 1)
-    {K : Type*} [Field K] {q : K} (hq0 : q ≠ 0) {c : ℕ × ℕ} (hc : c ∈ μ.cells) :
+    {q : K} (hq0 : q ≠ 0) {c : ℕ × ℕ} (hc : c ∈ μ.cells) :
     (q ^ 2 : K) ^ (shiftedContent n c) = q ^ (2 * cellContent c) * (q ^ 2 : K) ^ n := by
   have hq2 : (q ^ 2 : K) ≠ 0 := pow_ne_zero 2 hq0
   have hz : ((q ^ 2 : K)) ^ (shiftedContent n c) = ((q ^ 2 : K)) ^ ((shiftedContent n c : ℤ)) := by
@@ -299,7 +304,7 @@ What remains between this and `μ = ν` is the classical fact that a Young diagr
 its content multiset — stated in the module header as the one open step, and deliberately not
 assumed here. -/
 theorem contentCount_eq_of_contentPowSum_eq {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1)
     (hpow : ∀ m : ℕ, (∑ c ∈ ν.cells, (q ^ (2 * cellContent c)) ^ m)
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m) (d : ℤ) :
@@ -344,7 +349,7 @@ theorem contentCount_eq_of_contentPowSum_eq {μ ν : YoungDiagram}
 /-- **An equivalence forces equal content counts.**  The original form of the previous theorem,
 now a corollary of it: `MatRepEquiv` is only ever used to supply the power-sum equality. -/
 theorem contentCount_eq_of_matRepEquiv {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1)
     (h : MatRepEquiv (seminormalRep q hq0 hq2 n hμ) (seminormalRep q hq0 hq2 n hν)) (d : ℤ) :
     (ν.cells.filter (fun c => cellContent c = d)).card
@@ -485,7 +490,7 @@ because its diagonals are downward-closed (`youngDiagram_eq_of_contentCount_eq`)
 Together with irreducibility this is what makes `{ρ_λ : λ ⊢ n}` the *list* of irreducibles of
 `H_n(q)` rather than merely a supply of them — the second half of SW-5 (bean `qou-jfr8`). -/
 theorem seminormalRep_not_matRepEquiv_of_ne {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1) (hne : μ ≠ ν) :
     ¬ MatRepEquiv (seminormalRep q hq0 hq2 n hμ) (seminormalRep q hq0 hq2 n hν) := by
   classical
@@ -502,7 +507,7 @@ This is the form a *product-map* argument needs.  `seminormalRep_not_matRepEquiv
 "are these two blocks isomorphic"; assembling `⊕_λ ρ_λ` instead needs "do the block scalars
 separate the index set", which is this. -/
 theorem youngDiagram_eq_of_contentPowSum_eq {μ ν : YoungDiagram}
-    {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hμ : μ.cells.card = n + 1) (hν : ν.cells.card = n + 1)
     (hpow : ∀ m : ℕ, (∑ c ∈ ν.cells, (q ^ (2 * cellContent c)) ^ m)
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m) :
@@ -533,7 +538,7 @@ Measured in exact rational arithmetic, the collapse is total: at `n = 7` the 15 
 This also sharpens what `cellContentCoshSum_eq_bracket` records (that the bar-even brackets are not
 independent spectral degrees of freedom): the invariant is not merely dependent on the others, it is
 strictly *coarser than the partition itself*. -/
-theorem coshSum_transpose {K : Type*} [Field K] (q : K) (μ : YoungDiagram) :
+theorem coshSum_transpose (q : K) (μ : YoungDiagram) :
     ∑ c ∈ μ.transpose.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c)))
       = ∑ c ∈ μ.cells, (q ^ (2 * cellContent c) + q ^ (-(2 * cellContent c))) := by
   classical

@@ -48,6 +48,7 @@ export default chapter({
         "proton-muon-stokes-ahat-and-factor-two",
         "proton-muon-stokes-ahat-and-factor-two-proof",
         "proton-muon-stokes-ahat-and-factor-two-comparison",
+        "proton-muon-subtraction-offset-twelve-instance",
         "three-calibration-inputs",
         "calibration-lengths",
         "calibration-lengths-proof",
@@ -155,7 +156,6 @@ export default chapter({
       label: "sec:borromean-nucleon-pair-skein-flavor",
       blocks: [
         "borromean-nucleon-pair-skein-flavor-intro",
-        "neutrino-knot",
         "borromean-quark",
         "borromean-quark-table-data",
         "nucleon-borromean-topology",
