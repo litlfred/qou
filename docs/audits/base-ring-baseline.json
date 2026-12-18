@@ -2431,8 +2431,7 @@
    "field-tactic": 3
   },
   "QOU/MassTheory/AltCharShiftMultiset.lean": {
-   "field-class": 2,
-   "field-tactic": 6
+   "field-class": 2
   },
   "QOU/MassTheory/ArchimedeanMassFormula.lean": {
    "field-tactic": 2
@@ -2900,8 +2899,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/TensorPictureGenerator.lean": {
-   "field-class": 1,
-   "field-tactic": 3
+   "field-class": 1
   },
   "QOU/MassTheory/TjonSimplexForm.lean": {
    "field-class": 1
@@ -2924,8 +2922,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/TwoTermMatterOwnSector.lean": {
-   "field-class": 2,
-   "field-tactic": 2
+   "field-class": 1
   },
   "QOU/MassTheory/UICFunctionalSelection.lean": {
    "field-class": 1
@@ -2973,8 +2970,7 @@
    "field-class": 1
   },
   "QOU/MassTheory/pair_skein_mass_formula.lean": {
-   "field-class": 4,
-   "field-tactic": 1
+   "field-class": 1
   },
   "QOU/MassTheory/rj_canonical_inner_product.lean": {
    "field-class": 1,
