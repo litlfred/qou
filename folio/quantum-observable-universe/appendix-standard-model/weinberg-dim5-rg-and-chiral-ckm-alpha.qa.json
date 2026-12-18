@@ -4,21 +4,55 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "870f75d4db8e",
+          "md": "b46938d7a035",
           "ts": "4942dd91d0e8",
+          "lean": "2df4ff2c7e0c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:18:17.373Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "severity": "minor",
+        "evidence": "Read .md:1-42, -proof.md:1-9, .ts lean.ref = weinberg_dim5_rg_and_chiral_quark_ratio_package, QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean:87-306,316-640. The referenced package (:583-640) proves only part of the statement, though its docstring claims 'exact 1-to-1 clause correspondence'. MISSING from the lean.ref declaration: (a) item 1 positivity 0<alpha_kappa, 0<gamma_kappa3 (.md:9) - only in companion weinberg_dim5_alpha_and_gamma3_pos :136; (b) item 3 eps_EM=1 reductions, including M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26) - companion weinberg_dashen_chiral_quark_extraction :190, whose 5th conjunct the package discards (obtain ... _ at :629); (c) item 4 strict ordered-ring part: m_u != 0, 0<m_u<m_d, and 0<m_u<m_d<m_s (.md:33) - companion kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain :239; (d) item 5 specializations (c,s)=(0,1) giving Im V_ub = -4 a_u c_d, and Bring Z5 giving 4s^2 = 3+2c with the reduced Re V_ub (.md:42) - companion skewCayley_vub_cleared_interference_and_bring_z5 :499, whose last two conjuncts the package drops (:633). What the package does contain matches the .md exactly: 15 alpha / 15 gamma3 eliminations, the two two-way cancellations, the three general Dashen combinations, both ellipse identities, the two-sector unitarity and det (re = Du^3 Dd^3, im = 0), Re/Im V_ub. The defs match .md:3,11 (:87-114). Every companion is sorry-free with the same hypotheses as the .md (checked each), so the mathematics is formalised; the gap is that the declaration the .ts links does not carry it. Narrative: correct expansions and order arguments (item 4 explains the m_u=0 contradiction and the sign argument; item 5 uses associativity, det multiplicativity, det(A^dagger) = conj det A). Thin on an opening mechanism paragraph, but not a list of Lean facts. Compile: sibling .lean and module lean-direct rc=0; #print axioms package and the four companions = [propext, Classical.choice, Quot.sound]. No measured values in Lean. MINIMAL FIX (Lean only, no statement change): add the four missing clauses as conjuncts of weinberg_dim5_rg_and_chiral_quark_ratio_package (sourced from the companions: keep the 5th conjunct of weinberg_dashen_chiral_quark_extraction and the last two conjuncts of skewCayley_vub_..., and add weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_..._strict_chain under the [LinearOrder R][IsStrictOrderedRing R] binders, e.g. as a second ordered-ring package), then point lean.ref at it."
+      },
+      {
+        "field_hash": {
+          "md": "b46938d7a035",
+          "ts": "4942dd91d0e8",
+          "lean": "2df4ff2c7e0c"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T16:18:31.253Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "severity": "minor",
+        "evidence": "(Supersedes my previous entry. Same verdict, line references corrected.) Read .md:1-42, -proof.md:1-9, .ts lean.ref = weinberg_dim5_rg_and_chiral_quark_ratio_package, QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean:87-306,529-642. The referenced package (:583-642) proves only part of the statement, though its docstring claims 'exact 1-to-1 clause correspondence'. MISSING from the lean.ref declaration: (a) item 1 positivity 0<alpha_kappa, 0<gamma_kappa3 (.md:9) - only in companion weinberg_dim5_alpha_and_gamma3_pos :136; (b) item 3 eps_EM=1 reductions, including M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26) - in companion weinberg_dashen_chiral_quark_extraction :190, whose 5th conjunct the package discards (obtain ⟨_, h3u, h3d, h3s, _⟩ :631); (c) item 4 strict ordered-ring part: m_u != 0, 0<m_u<m_d, and 0<m_u<m_d<m_s (.md:33) - companion kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain :239; (d) item 5 specializations (c,s)=(0,1) giving Im V_ub = -4 a_u c_d, and Bring Z5 giving 4s^2 = 3+2c with the reduced Re V_ub (.md:42) - companion skewCayley_vub_cleared_interference_and_bring_z5 :529, whose last two conjuncts the package drops (obtain ⟨h5re, h5im, _, _⟩ :638). What the package does contain matches the .md exactly: 15 alpha / 15 gamma3 eliminations, the two two-way cancellations, the three general Dashen combinations, both ellipse identities, the two-sector unitarity and det (re = Du^3 Dd^3, im = 0), Re/Im V_ub. The defs match .md:3,11 (:87-114). Every companion is sorry-free and has the same hypotheses as the .md (checked each), so the mathematics is formalised; the gap is that the declaration the .ts links does not carry it. Narrative: correct expansions and order arguments (item 4 explains the m_u=0 contradiction and the sign argument; item 5 uses associativity, det multiplicativity, det(A^dagger) = conj det A). Thin on an opening mechanism paragraph, but not a list of Lean facts. Compile: sibling .lean and module lean-direct rc=0; #print axioms package and the four companions = [propext, Classical.choice, Quot.sound]. No measured values in Lean. MINIMAL FIX (Lean only, no statement change): add the four missing clauses as conjuncts of the package (keep the 5th conjunct of weinberg_dashen_chiral_quark_extraction and the last two of skewCayley_vub_...; add weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_..._strict_chain under [LinearOrder R][IsStrictOrderedRing R], e.g. as a second ordered-ring package that lean.ref then points at, or as a universally quantified conjunct over ordered rings), and keep lean.ref on the declaration that contains all of them."
+      },
+      {
+        "field_hash": {
+          "md": "b46938d7a035",
+          "ts": "5f12f909923b",
           "lean": "2df4ff2c7e0c"
         },
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "proof-narrative-lean-equivalence:ws2",
+          "id": "agent:independent-reviewer-mainreds-2026-12-18",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-09T12:03:00.000Z",
-        "reviewed_sha": "438997c4c352cf4631c15af1994d28d9ecefca4c",
-        "notes": "Verified 1-to-1 clause-by-clause correspondence between all 5 items of thm:weinberg-dim5-rg-and-chiral-ckm-alpha / prf:weinberg-dim5-rg-and-chiral-ckm-alpha and weinberg_dim5_rg_and_chiral_quark_ratio_package (plus ordered-ring theorems weinberg_dim5_alpha_and_gamma3_pos and kaplan_manohar_ellipse_excludes_mu_zero_and_forces_strict_chain) in QOU/StandardModel/WeinbergOperatorRgAndChiralQuarkRatio.lean (Stage T2, 0 sorry, 0 custom axioms, 0 R/C, 0 [Field])."
+        "reviewed_at": "2026-12-18T16:24:56.582Z",
+        "reviewed_sha": "6c57f320f7ac8bc2a5f31e3eb3c0fd3690910365",
+        "evidence": "Re-review after the Lean-only fix (uncommitted worktree diff). .ts lean.ref is now weinberg_dim5_rg_and_chiral_quark_ratio_statement (WeinbergOperatorRgAndChiralQuarkRatio.lean:644-742). It states the full package (items 1-5 identities over CommRing R), plus four parts. (i) Item 3 at eps_EM=1: the three reduced combinations and M_K+^2 - M_pi+^2 = B(m_s-m_d) (.md:26). (ii) Item 5 at (c,s)=(0,1): Re/Im V_ub, with Im V_ub = -4 a_u c_d. On the Bring Z5 pentagon (4c^2+2c-1=0, c^2+s^2=1): 4s^2 = 3+2c and the reduced Re V_ub (.md:42). (iii) For every strict ordered commutative ring K: 0<alpha_kappa under 3g2^2<4lam+6yt^2, 0<=yb^2, 0<=ytau^2, and 0<gamma_kappa3 under 3g2^2+ytau^2<4lam+6yt^2, 0<=yb^2 (.md:9). (iv) Item 4, both ordered-ring clauses with exactly the .md:33 hypotheses: m_u != 0, 0<m_u<m_d; and 0<m_u<m_d<m_s. Each clause is checked against the .md with no extra or missing hypotheses. The defs (:87-114) match .md:3,11. The proof term only assembles sorry-free companions (package, weinberg_dashen_chiral_quark_extraction .2.2.2.2, skewCayley_vub_... .2.2, weinberg_dim5_alpha_and_gamma3_pos, kaplan_manohar_..._strict_chain), so nothing is definitional. The narrative (-proof.md:1-9) explains each item: the expansions and cancellations, the m_u=0 contradiction and sign argument, associativity and det multiplicativity. It cites no Lean names, so none are invalid. No measured values. Compile: module rc=0 (one unnecessarySeqFocus linter warning at :517); sibling .lean rc=0; #print axioms weinberg_dim5_rg_and_chiral_quark_ratio_statement = [propext, Classical.choice, Quot.sound]. Non-blocking doc drift: the sibling weinberg-dim5-rg-and-chiral-ckm-alpha.lean:26-29 still says 'matching lean.ref ..._package', and the .ts status note (:44) does not list the new _statement theorem."
       }
     ]
   },
-  "updated_at": "2026-12-09T12:03:00.000Z"
+  "updated_at": "2026-12-18T16:24:56.582Z"
 }

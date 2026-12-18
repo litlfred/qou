@@ -224,7 +224,7 @@ def _self_test() -> int:
 
 
 if __name__ == "__main__":
-    mp.mp.dps = 50
+    mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
     if "--self-test" in sys.argv:
         raise SystemExit(_self_test())
     for a in ("proton", "neutron"):

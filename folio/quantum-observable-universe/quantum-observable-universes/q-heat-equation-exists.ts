@@ -1,17 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { proposition } from "../../schema/builders";
 
-export default conjecture({
+export default proposition({
   authorNotes: [
-    { kind: "status", date: "2026-12-08", body: "Restated as a conjecture (result-completeness case b, bean qou-q8wh) after the proof-narrative-lean-equiv review by agent:rc-drain-nz-2026-12-07 found the Lean vacuous: QHeatEquation.exists_solution exhibits the zero triple of a record whose dt_u and dq_u are free fields, with no Delta_q and no initial datum. The claim is classical (formal exponential of a linear operator), so this is a placeholder for a proof: formalising it returns the block to a proposition. The former proof is kept as rem:q-heat-equation-exists-argument." },
-    { kind: "caveat", date: "2026-11-29", body: "The Lean declaration `QHeatEquation.exists_solution` exhibits the identically zero solution of the $q$-heat equation; existence of a solution with prescribed initial data $u(0) = u_0$ is not formalised." },
+    { kind: "status", date: "2026-12-15", body: "Proved in ring-first Lean and restored to a proposition (owner card 2026-12-15, option A \"Prove all four, restore propositions\"; issue #14544; bean qou-q8wh). A divided-power series is kept as its coefficient sequence, on which the time derivative is the shift (dpDeriv); exists_solution gives the solution u_n = (-Delta)^n u_0 over any commutative ring, and exists_solution_ordinary the ordinary series with n! c_n = (-Delta)^n u_0 when every n! is a unit. The statement is now in divided powers, so the hypothesis that n! is invertible is needed only for the ordinary-series form. The conjecture form, its notes and the former vacuous Lean are in the Recycle Bin at fsh-guts/retired-blocks/quantum-observable-universes/2026-12-15-qlog-qheat-conjecture-form/." },
   ],
-  label: "conj:q-heat-equation-exists",
-  renamedFrom: ["prop:q-heat-equation-exists"],
-  tracking: ["qou-q8wh"],
+  label: "prop:q-heat-equation-exists",
+  renamedFrom: ["conj:q-heat-equation-exists"],
   title: "Existence of a formal solution of the $q$-heat equation with given initial data",
   lean: { ref: "qou:QOU.QHeatEquation.exists_solution",
     validation: "not_checked",
   },
   uses: ["def:q-heat-equation"],
+  proofs: ["prf:q-heat-equation-exists"],
   tags: ["existence", "q-heat-equation", "well-posedness"],
 });

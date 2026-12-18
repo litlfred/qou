@@ -2,6 +2,7 @@ import { conjecture } from "../../schema/builders";
 
 export default conjecture({
   label: "conj:graded-hecke-energy-truncation-bound",
+  proofs: ["prf:graded-hecke-energy-truncation-bound-sketch"],
   renamedFrom: ["prop:graded-hecke-energy-truncation-bound"],
   title:
     "Graded Hecke energy truncation bound: $P_K(q)$ has at most $\\ell(K, q_0) + 1$ nonzero grades",

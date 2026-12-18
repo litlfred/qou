@@ -32,7 +32,7 @@ export default remark({
       kind: "status",
       date: "2026-12-08",
       body:
-        "85-dps proton-anchored comparison witness (`computations/probes/borromean-diquark-quadrupole-split-probe.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64) packaging the conditional hypothesis `BorromeanDiquarkQuadrupoleSplitClass` (`QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean` and `conj:borromean-diquark-quadrupole-split`) and the conditional `NucleonSplitScale` discharge theorem `nucleonSplitScale_of_borromeanDiquarkQuadrupole` for bean `qou-5p2n`: `Delta m_strong = +1.37109 MeV`, `Delta m_quad = -0.06970 MeV`, `Delta m_np = 1.30140 MeV` (`+0.6235%` vs CODATA 2022, cutting the `-1.333%` U-1 scale residual by `2.14x`), `m_n = 939.57349 MeV` (`+8.58 ppm` vs `-18.35 ppm`), and free-neutron `Q_beta = 0.79040 MeV` (`+1.0308%` vs `-2.204%`).",
+        "85-dps proton-anchored comparison witness (`computations/probes/borromean-diquark-quadrupole-split-probe.witness.json`, `QOU_WITNESS_STRICT_FLOAT64=1`, `0` float64) packaging the conditional hypothesis `BorromeanDiquarkQuadrupoleSplitClass` (`QOU/Nuclear/BorromeanDiquarkQuadrupoleSplit.lean` and `ident:borromean-diquark-quadrupole-split`) and the conditional `NucleonSplitScale` discharge theorem `nucleonSplitScale_of_borromeanDiquarkQuadrupole` for bean `qou-5p2n`: `Delta m_strong = +1.37109 MeV`, `Delta m_quad = -0.06970 MeV`, `Delta m_np = 1.30140 MeV` (`+0.6235%` vs CODATA 2022, cutting the `-1.333%` U-1 scale residual by `2.14x`), `m_n = 939.57349 MeV` (`+8.58 ppm` vs `-18.35 ppm`), and free-neutron `Q_beta = 0.79040 MeV` (`+1.0308%` vs `-2.204%`).",
     },
   ],
 });

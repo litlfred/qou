@@ -110,7 +110,7 @@ The open content is unchanged and is the whole question: whether the twist
 multisets are *forced* by the framework's braid words rather than
 only consistent with them.
 
-**A derived-twist repair, tested and refuted (scope-(a)).**
+**A derived-twist repair, tested and refuted.**
 The defect above is that $t$ is a free label. The natural repair is to
 replace it with the *canonical* twist of the ribbon category --- on a
 simple object the twist acts by a scalar whose exponent is the content sum
@@ -119,7 +119,7 @@ integer. Taking $Q = c(\lambda)/3$ is parameter-free. It does not work: at
 $n = 3$ the content sums are $\{3, 0, -3\}$, giving the *integer*
 charges $\{+1, 0, -1\}$ with no third-integer charge at all, and no
 $n \le 8$ yields both quark charges $\{+2/3, -1/3\}$
-. This is scope-(a) for
+. This is a route-specific negative for
 the plain content-sum reading, not an exclusion of the ribbon route: other
 normalisations remain untested.
 
@@ -155,7 +155,7 @@ $g'^2 = 0$. Coulomb is therefore the unbroken $W^3 + B$ exchange minus the
 $Z$ exchange, and it needs, besides $Y$: the mixing $s^2 = \sin^2\theta_W$,
 and a $Z$ mass scale that removes the second term at nuclear distance.
 Neither is derived in this framework: the electroweak torus-link triplet
-of [the electroweak conjecture](#conj:electroweak-higgs-torus-link-triplet)
+of [the electroweak identification](#ident:electroweak-higgs-torus-link-triplet)
 orders $m_W < m_Z < m_H$ by crossing number but fixes no absolute scale.
 
 **Split-bundle framing $F = V_2 \oplus W_3^*$ and conditional hypercharge coupling.**

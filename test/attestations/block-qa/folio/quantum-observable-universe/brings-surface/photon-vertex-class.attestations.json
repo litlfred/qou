@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/photon-vertex-class",
+    "path": "folio/quantum-observable-universe/brings-surface/photon-vertex-class"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "e10417bc2fc1",
+          "ts": "84d5b68b1abd"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-14724",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-15T13:57:27.174Z",
+        "reviewed_sha": "7c88adfa2de75cbcdec9aa362978d4ee4e754e46",
+        "evidence": "Lean ref photon_not_isConj_mirror (QOU/StandardModel/PhotonClass.lean), no sorry or axiom. Item 1: vertex_isConj_commutator (same route as the narrative: s1^-1 s0 s1 = s0 s1 s0^-1 from the braid relation, so the four-letter word is s0 (s1 s0^-1) s0^-1) together with PhotonVertexConjugacyGauge.vertex_isConj_flip / _mirror / _rotate for the three two-letter words; any group with the braid relation, as stated. Item 2: trace_sq_sub_mirror over any R-algebra with the H3 relations (HeckeH3Rel, sigma^2 = h sigma + 1, sigma^-1 = sigma - h) and any cyclic R-linear tau gives tau(gamma^2) - tau(gamma prime^2) = 2h phi01 (phi0 - phi1)(tau V - tau 1); the narrative cancellations are the Lean steps (fV: tau V = tau V prime; fVV: V prime = Delta V Delta^-1; f3-f6: crossing times vertex conjugate to a crossing; e7/e9, f7-f10: the Hecke square sigma0 V = hV + sigma1 - h; fab: tau sigma0 = tau sigma1). photon_not_isConj_mirror gives non-conjugacy when the right side is nonzero, via (u x u^-1)^2 = u x^2 u^-1 (conj_mul_conj). The two-dimensional value uses MassTheory.PhotonCartanSplit.V_trace (tr V = -(1 + h^2)) with tr 1 = 2, so -(3 + h^2) = -[3]_q and 2h[3]_q = q^3 - q^-3 (arithmetic checked). The half-twist sentence is delta_conj_photon_mem; tau(gamma) = tau(gamma prime) is cited from prop:photon-gauge-blind-readout.",
+        "notes": "Independent review, PR #14724 head 7c88adfa2de75cbcdec9aa362978d4ee4e754e46."
+      }
+    ]
+  }
+}

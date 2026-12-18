@@ -9,4 +9,4 @@ The radius of convergence is $\rho = \liminf_n \lvert [n]_q! \rvert^{1/n}$. For 
 | $q > 1$ | $q^{\binom{n}{2}}\,[n]_{q^{-1}}!$ | entire |
 | $q \to \infty$ | $q^{\binom{n}{2}}$ | entire, of order $0$ |
 
-The row $q = 1$ is proved in Lean ($[n]_1! = n!$, `qExpSeries_classical_limit`). The existence of the series over $\mathbb{C}$ is a statement about the $\mathbb{C}$-fibre of the grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.
+The row $q = 1$ is proved, since $[n]_1! = n!$. The existence of the series over $\mathbb{C}$ is a statement about the $\mathbb{C}$-fibre of the grouplikes over $\mathbb{Z}[q, q^{-1}]$, not a redefinition of $\exp_q$.

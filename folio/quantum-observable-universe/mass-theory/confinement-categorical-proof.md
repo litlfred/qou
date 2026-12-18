@@ -1,4 +1,4 @@
-*Proof.* Transport everything along the Wedderburn isomorphism
+Transport everything along the Wedderburn isomorphism
 $\Phi : A \xrightarrow{\sim} \prod_\lambda \mathrm{Mat}_{f^\lambda}(K)$,
 which holds because $q$ is not a root of unity. Write $x_\lambda$ for the
 $\lambda$-block of $\Phi(x)$, so $\mathrm{tr}(\rho_\lambda x) =

@@ -27,7 +27,7 @@ A closed from-$q$ derivation of the full sequence — reconciling the Table-2 $r
 **(v) Energy gap at shell boundaries.**
 The Hecke energy $\Delta E$ jumps by a factor $\sim |\lambda_+(T_{2,n_s})/\lambda_-(T_{2,n_s})|$ at each shell boundary. The ratio $\Delta E_{A_{\mathrm{close}}+1}/\Delta E_{A_{\mathrm{close}}}$ defines the shell gap, the algebraic signature of the transition from intra-shell (bare crossings) to inter-shell (torus knot crossings). The gap grows with shell size because the torus knot eigenvalue ratio $|\lambda_+/\lambda_-| = q^{2n_s}$ increases exponentially.
 
-## Gröbner--Shirshov preservation across all shells (inductive summary)
+**Gröbner--Shirshov preservation across all shells (inductive summary)**
 
 The full inductive argument for the construction of any nucleus $\mathcal{A}(Z, N)$ proceeds as follows:
 

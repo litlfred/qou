@@ -22,7 +22,7 @@ $$
 
 This is the *$5_2$ saddle sum rule*.
 
-## What the statement says
+**What the statement says**
 
 The left-hand side is the dilogarithm potential evaluated at all three
 tetrahedron shapes of the $5_2$ complement at once — the geometric shape $a$,
@@ -60,7 +60,7 @@ the listed properties, and it is proved by exhibiting them — the real root
 supplies $t$, and the geometric root supplies $a$. It is not the assertion that
 *every* triple of cubic roots satisfies the identity.
 
-## The extended dilogarithm
+**The extended dilogarithm**
 
 $\mathrm{Li}_2^{\mathrm{ext}}$ is the corpus's integral continuation of the
 dilogarithm; it agrees with the principal branch off $[1,\infty)$ and extends
@@ -81,7 +81,7 @@ intermediate value theorem — so the closed form is a statement about the
 **actual** roots of $X^{3} - 2X^{2} + 3X - 1$, rather than about a structure
 that might be empty.
 
-## Why the shape field is $\mathbb{Q}(\sqrt{-23})$ and not something smaller
+**Why the shape field is $\mathbb{Q}(\sqrt{-23})$ and not something smaller**
 
 The cubic $X^3 - 2X^2 + 3X - 1$ is irreducible over $\mathbb{Q}$ with
 discriminant $-23$, so its splitting field contains the imaginary quadratic
@@ -91,7 +91,7 @@ regular. That extra arithmetic is exactly why the $5_2$ analysis does not reduce
 to the $4_1$ argument: the $4_1$ squeeze rests on positivity of
 $\langle 4_1\rangle_N$, which $\langle 5_2\rangle_N$ does not have.
 
-## What this does and does not establish
+**What this does and does not establish**
 
 It establishes an exact, parameter-free relation among the three shapes of a
 chiral hyperbolic knot — the analogue, for $5_2$, of the closures available for

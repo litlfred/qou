@@ -12,14 +12,20 @@
   ],
   "label": "def:quantum-gauge-group",
   "kind": "definition",
-  "title": "Quantum Gauge Group",
+  "title": "Quantum gauge group",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/prop-tannaka-krein-reconstruction"
   ],
+  "cites": [
+    "references/woronowicz1987",
+    "references/klimyk-schmudgen1997"
+  ],
   "tags": [
     "gauge-group",
-    "quantum-group"
+    "quantum-group",
+    "coend",
+    "aether-algebra"
   ],
   "defines": [
     "quantum-gauge-group"

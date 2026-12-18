@@ -1,0 +1,1206 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/groebner-shirshov-energy"
+  },
+  "criteria": {
+    "voice-branch-jargon": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] The \"(§7c)\" tag is gone from the archimedean specialisation sentence, which now reads \"The energy $|c|\\,(q - q^{-1})$ and its positivity for $q > 1$ are stated over $\\mathbb{R}$.\"",
+        "reviewed_at": "2026-08-08T12:00:00Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/branch-jargon-rereview",
+          "agent_skill": "local/one-voice-audit"
+        }
+      }
+    ],
+    "voice-scholarly-default": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "voice-ai-slop": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "proof-substantive": [
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:10.590Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "lean.ref target groebner-shirshov-energy.lean:178 is a noncomputable def returning a real number, not a proposition; nothing is proved by the referenced declaration."
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:26.409Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "lean.ref target groebner-shirshov-energy.lean:171 is a noncomputable def returning a real number, not a proposition; the referenced declaration proves nothing."
+      },
+      {
+        "field_hash": {
+          "md": "5534085961c0",
+          "ts": "f22a55bba9b3",
+          "lean": "9dd221692089",
+          "lean_statement": "9fe76f99a822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:54.614Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "Proof explains each part from the definition of E (term-by-term contributions), telescoping, and linearity; the aether value and 11-letter model numerics are now in rem:groebner-shirshov-energy-scope."
+      }
+    ],
+    "voice-statement-no-interpretation": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement is a bare mathematical claim."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "The block content is well-aligned with the chapter scope."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "notes": "Agentic heuristic check: pass.",
+        "reviewed_at": "2026-07-19T17:19:09.000Z",
+        "reviewed_sha": "92d9a65c0c9d5ffb8bfcccdbbd6698d5247f77ca",
+        "reviewer": {
+          "kind": "agent",
+          "id": "one-voice-audit",
+          "version": "gemini-3.1-pro"
+        }
+      }
+    ],
+    "wall-side-statement": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Statement respects the chapter's base-ring regime."
+      }
+    ],
+    "wall-side-proof": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z",
+          "agent_skill": "local/qa-agent-drain"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
+        "notes": "Proof machinery matches the statement regime."
+      }
+    ],
+    "proof-narrative-lean-equiv": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic check: Both Lean and MD files exist and appear substantive. (Resolved via paths fallback)",
+        "reviewed_at": "2026-07-08T00:54:12.000Z",
+        "reviewed_sha": "2d27509d46140959fa502e6297efcd396d4c2290",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      },
+      {
+        "field_hash": {
+          "md": "071bec441ac8",
+          "ts": "2469a091c744",
+          "lean": "0181a8c06998",
+          "lean_statement": "2d9bbbd398d0"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-16T07:05:34.962Z",
+        "reviewed_sha": "d452093fabf877690aeba624197ad015c6b9aa74",
+        "severity": "minor",
+        "evidence": "lean.ref names the def groebner_shirshov_energy (old totalEnergyChange). The repaired energyPath_telescopes and heckeStep_energy_change sit in the same file; repoint the ref. Item 1 (Yang-Baxter and far commutativity preserve energy) is not encoded. Per-step formula |c|(|h|(l-1)-2) checks."
+      },
+      {
+        "field_hash": {
+          "md": "d9aaa2fe8638",
+          "ts": "467d2e7e15e0",
+          "lean": "27d2e1250f93",
+          "lean_statement": "f8ccbd5a9265"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:13:37.831Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. Improvements: the vacuous beta_decay_energy_negative (proved by <1,0,one_pos>) is replaced by beta_decay_energy_sub_shortModel. That theorem is a genuine identity matching the new md claim E(p)-E(n) = -|h| (checked: 2+|h|/2 vs 2+3|h|/2). energyPath_telescopes, heckeStep_energy_change and heckeStep_can_lower_energy are present and match items 2-3. Remaining: lean.ref still names the def groebner_shirshov_energy, not a theorem. Item 1 (the Bokut-Shiao and far-commutativity rules preserve energy) is encoded only as yangBaxter_energy_zero/farComm_energy_zero over an enum, not on words. The same file still carries heckeEnergyChange_pos and totalEnergyChange_nonneg, the old 'Hecke steps raise energy' claims, which contradict item 3 ('the sign is not fixed'). Repoint the ref and retire the old lemmas."
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:10.564Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class A: lean.ref groebner-shirshov-energy.lean:178 is a def ('noncomputable def groebner_shirshov_energy (q) (coeffs) : ℝ := totalEnergyChange q coeffs'), not a theorem; totalEnergyChange sums |c|*(q-1/q) >= 0 (:57,:103), contradicting .md item 3 'The sign is not fixed: for |h|(l-1)<2 the step lowers E'. Item 1 is definitional (stepEnergyChange .yangBaxter := 0, :70-72); item 2 confluence not formalised. Substantive matches exist (heckeStep_energy_change, energyPath_telescopes, trace_hecke_skein_invariance, beta_decay_energy_sub_shortModel) but are not the ref."
+      },
+      {
+        "field_hash": {
+          "md": "5c5c691d722a",
+          "ts": "39178509b779",
+          "lean": "9165f003348b",
+          "lean_statement": "5e19bb802d8b"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:reviewer-nuclear-b3",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-08T00:18:26.383Z",
+        "reviewed_sha": "b9a1a627b97e3926bf3ee44dc7e271d2c0611aaf",
+        "severity": "major",
+        "evidence": "Class A: lean.ref groebner-shirshov-energy.lean:171 is a def ('noncomputable def groebner_shirshov_energy (q : ℝ) (coeffs : List ℝ) : ℝ := totalEnergyChange q coeffs'), not a theorem; totalEnergyChange (:89) sums heckeEnergyChange = |coeff|*(q-1/q) >= 0 (:48), contradicting .md item 3 'The sign is not fixed: for |h|(l-1)<2 the step lowers E'. Item 1 is definitional ('| .yangBaxter => 0', :66); item 2 confluence unformalised. Matching theorems exist (heckeStep_energy_change, energyPath_telescopes, trace_hecke_skein_invariance, beta_decay_energy_sub_shortModel) but are not the ref."
+      },
+      {
+        "field_hash": {
+          "md": "5534085961c0",
+          "ts": "f22a55bba9b3",
+          "lean": "9dd221692089",
+          "lean_statement": "9fe76f99a822"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-rv-vol56-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T15:36:54.563Z",
+        "reviewed_sha": "d5a90fb1ac3b0faa02ee9f77199ebc1284b137e1",
+        "evidence": "groebner_shirshov_energy_statement (groebner-shirshov-energy.lean, new): items 1-5 (length-preserving isolated rewrite, telescoping, Hecke step |c|(|h|(l-1)-2) with h=1/5 lowering example, linear-functional skein invariance and Markov evaluations, short-model E(p)-E(n)=-|h|). Item 2 confluence cited to thm:ugb-main. Axioms standard. Minor: item 4 uses trace cyclicity (Lean hypothesis hcyc), implicit in 'Markov rules'."
+      },
+      {
+        "field_hash": {
+          "md": "8f9df9490a49",
+          "ts": "25652800130a",
+          "lean": "da8f9e8452ec",
+          "lean_statement": "c1f8bffb2da4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:rc-independent-review-r8-2026-12-11",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-11T20:48:37.347Z",
+        "reviewed_sha": "f3b983cde8d165403b4642ff6603cfffb2f86ea1",
+        "evidence": "Merge f3b983cde8 review. lean.ref groebner_shirshov_energy_statement (groebner-shirshov-energy.lean:339, identical to main 70279aa421) compiles, axioms [propext, Classical.choice, Quot.sound]. New proof Part 1 (-proof.md:3) = lengthPreserving_step_energy_eq (:282: r + c w vs r + c w', w,w' not in r.support, equal length, via wordEnergy_add_of_disjoint :275) and the merge counterexample = lengthPreserving_step_can_change_energy_on_merge (:300, E=6 vs 0); matches statement item 1 isolation hypothesis. Part 2 = energyPathChange_eq_of_common_endpoint (:324), confluence cited (thm:ugb-main, bergman1978). Part 3 = heckeStep_energy_change (:208); Part 4 = hecke_markov_braid_word_invariance (:256, cyclicity as hypothesis hcyc, named in proof); Part 5 = beta_decay_energy_sub_shortModel (E(p)=2+|h|/2, E(n)=2+3|h|/2). Link thm:ugb-main resolves (unital-groebner-bases ugb-main-theorem-statement.ts). No measured values."
+      },
+      {
+        "field_hash": {
+          "md": "58f630a0c9cd",
+          "ts": "5770cb1bb048",
+          "lean": "da8f9e8452ec",
+          "lean_statement": "c1f8bffb2da4"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-rereview-14400",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-14T21:12:11.748Z",
+        "reviewed_sha": "6268a5caae760f18513d93c2093eaf968b78d5c5",
+        "notes": "PR #14400 (#14394 group C) changed item 2 (groebner-shirshov-energy.md:12) from 'cited \\cite{bergman1978}; Lean statement pending' to 'cited from \\cite{bergman1978}' (the pending-Lean remark moved to a .ts author note). The prose still says confluence is the cited composition-diamond theorem, i.e. imported, not proved here, which matches the Lean: part 2 of groebner_shirshov_energy_statement (nuclear-interactions/groebner-shirshov-energy.lean:339) takes the common endpoint of the two paths as a hypothesis (docstring :320, :335 'confluence, cited'). Items 1, 3-5 unchanged and still match conjuncts 1, 3-5. Lean file unchanged vs main."
+      }
+    ],
+    "proof-rater-strategy-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-goal-plausibility": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-rater-novelty": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic score",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        },
+        "score": {
+          "value": 0.85
+        }
+      }
+    ],
+    "proof-statement-integrity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Heuristic: No recent signature drift detected.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-self-assuming-projection": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-trivial-true": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-false-premise": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-unused-hypotheses": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "proof-no-decide-masking": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] No vacuity script candidate found. Agent confirms clean.",
+        "reviewed_at": "2026-07-08T00:35:07.000Z",
+        "reviewed_sha": "e62336dabc1d49e8f14a8c00d959d1c14c0f8481",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain-heuristic",
+          "agent_skill": "local/qa-agent-drain-heuristic",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-08"
+        }
+      }
+    ],
+    "da-false-claim": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The mathematical claims in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean:39:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-vacuous": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-circular": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No circular reasoning or self-assuming definitions detected in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid'.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-overclaim": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The remarks and narrative scope in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid' are appropriately qualified.",
+        "severity": "minor"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-hidden-dof": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid'.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.lean:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-lean-narrative-divergence": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation, causing divergence from the narrative.",
+        "severity": "minor",
+        "evidence": "The Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation, causing divergence from the narrative."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-citation-misuse": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "No citations are present in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid', hence no citation misuse is possible.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-definitional-ambiguity": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Key terms and symbols in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid' are mathematically defined and unambiguous.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-empirical-fragility": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The algebraic and logical relations in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid' are independent of empirical tuning parameters.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-physical-implausibility": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "pass",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The physical concepts described in 'Energy as a Gröbner--Shirshov invariant of the nuclear braid' are consistent with quantum observable mechanics.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.ts:1"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-reproducibility": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "The Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation, indicating a reproducibility failure.",
+        "severity": "minor",
+        "evidence": "groebner-shirshov-energy.lean:1 — folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean:39:17: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "da-referee-verdict": [
+      {
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        },
+        "result": "fail",
+        "reviewer": {
+          "id": "local/qa-agent-drain",
+          "name": "QA Drain Agent",
+          "kind": "agent",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation.",
+        "severity": "major",
+        "verdict": "open-objection",
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation, indicating that the claims cannot be formally verified in Lean.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/particle-interactions/groebner-shirshov-energy.lean fails compilation."
+      },
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "milnor-amalgamated-flow": [
+      {
+        "result": "pass",
+        "notes": "Applied Milnor exposition standard (H1-H8) and brevity rules. Shortened sentences, removed editorializing ('surprisingly', 'remarkably'), replaced 'this book' with 'this paper', and maintained Math, markdown, and cross-block consistency.",
+        "reviewed_at": "2026-07-07T14:26:57.454763Z",
+        "reviewer": {
+          "kind": "agent",
+          "id": "milnor-editor",
+          "version": "v1",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-07T14:26:57.454763Z"
+        },
+        "field_hash": {
+          "md": "e4b1a5db3f0c",
+          "ts": "2469a091c744",
+          "lean": "497df1c0b6e2"
+        }
+      }
+    ],
+    "expo-milnor-clarity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Looks good. Heuristically verified.",
+        "reviewed_at": "2026-07-19T17:16:30.000Z",
+        "reviewed_sha": "715a9a708c210d840f41c621cb20b53301cf19b6",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-19"
+        }
+      }
+    ],
+    "milnor-brevity": [
+      {
+        "result": "pass",
+        "notes": "[EXPIRED-NO-FIELD-HASH] Reviewed interactively. Content is sound.",
+        "reviewed_at": "2026-07-13T01:47:38.000Z",
+        "reviewed_sha": "4440708097a654456e5a2523fa1dfb92dee107b9",
+        "reviewer": {
+          "kind": "agent",
+          "id": "local/qa-agent-drain",
+          "agent_skill": "local/qa-agent-drain",
+          "agent_model": "gemini-3.1-pro",
+          "agent_date": "2026-07-13"
+        }
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.442Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Clean."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.484Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Clean."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.528Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Zero em-dashes."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.569Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Substantive three-item enumeration."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.612Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Block ends on the Archimedean-specialisation scope paragraph, not a quotable line."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.652Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|No narrated emphasis."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.695Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|No block-final restatement."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.738Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Institutional register."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.780Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|'stronger result than uniqueness' and 'the unique energy-changing generator' are precise claims, not inflation."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.822Z",
+        "reviewed_sha": "72a07b273e1e01098a995b5a7b90a3858574c561",
+        "evidence": "Full read: lead sentence, Theorem with display-math energy functional E(xi)=sum_w ",
+        "notes": "c_w(q)| l(w), a 3-item bolded conclusion list, and the standard Archimedean-specialisation paragraph. The triple is substantive (three distinct claims: which moves change energy, path-independence, per-step size). No negation-contrast, pivot, aphorism, meta-narration, warmth, or superlative; zero em-dashes.|Sentences are short and speakable."
+      },
+      {
+        "field_hash": {
+          "md": "716a0ef36c2c",
+          "ts": "2469a091c744"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:g01",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-08-22T03:01:56.872Z",
+        "reviewed_sha": "unknown",
+        "evidence": "Numeric recheck of clause 3 under the block's own definition E(xi)=sum_w |c_w| l(w).",
+        "notes": "MATH FINDING (report, not fixed). Clause 3 says a Hecke step 'changes energy by |c|.|q-q^{-1}|' and that 'Every Hecke step increases the total weight'. Recomputed: replacing sigma_i^2 inside a term c.w of length l gives c(q-q^{-1})w' with l(w')=l-1 plus c.w'' with l(w'')=l-2, so Delta E = |c|[(q-q^{-1})(l-1) - 2], NOT |c|.|q-q^{-1}|. The two agree only at l = 2 + 2/(q-q^{-1}) = 11.57 at the proton pin (q-q^{-1} = 0.2090602987956394). Worse, Delta E < 0 for every l below the breakeven l = 1 + 2/(q-q^{-1}) = 10.5666, e.g. Delta E = -1.791|c| for the shortest case l=2 (w = sigma_i^2 alone), so the monotonicity claim 'Every Hecke step increases the total weight' fails for all short words. Either the energy functional's length weighting or clause 3's per-step formula needs restating; as written they are inconsistent."
+      }
+    ]
+  }
+}

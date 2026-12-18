@@ -40,9 +40,16 @@ name = "folio"
 # the whole tree, most of which no root module imports (that is bean qou-rc7b).
 # A glob library is built by naming the library target, and no other way.
 #
-# So the build command for the whole folio is, and has to be:
+# So the build command for the whole folio names every library, and has to:
 #
-#     lake build QOU UGB Leitner2005 FothLeitner2003
+#     python3 scripts/gen-lean-blocks-shadow.py --write   # the shadow trees, once
+#     lake build $(python3 scripts/lean-build-coverage.py --targets)
+#
+# `lake build QOU UGB Leitner2005 FothLeitner2003`, the command this comment
+# gave until 2026-12-14, skips the seven community libraries of `qou` wherever
+# `QOU` does not import them (635 modules) and every content-block library.
+# `scripts/lean-build-coverage.py` (no arguments) fails when a tracked `.lean`
+# file under folio/ or docs/audits/ is in no library at all.
 #
 # This matters because `.claude/commands/prepare-merge.md` §4 named a bare
 # `lake build` here as the 100%-Lean gate for every merge, describing it as "the
@@ -70,8 +77,9 @@ rev = "f897ebcf72cd16f89ab4577d0c826cd14afaafc7"
 #   1. Creating folio/<paper-dir>/lean/ with a paper-local lakefile.toml
 #      following the qou/ugb/leitner2005 template.
 #   2. Adding a `[[require]]` stanza below.
-#   3. Adding the paper's library name to the `lake build QOU UGB Leitner2005 FothLeitner2003`
-#      command line above (there is no `defaultTargets` — see the note there).
+#   3. Nothing more for the build: `scripts/lean-build-coverage.py --targets`
+#      reads every library from the lakefiles (there is no `defaultTargets` —
+#      see the note there).
 #   4. Adding the package → paper-dir mapping to
 #      schemas/lean-packages.ts (repo root; this pointer read
 #      folio/schema/lean-packages.ts, which never existed) (consumed by the schema + MCP
@@ -111,5 +119,19 @@ path = "folio/fothleitner2003-quaternionic-flags/lean"
 name = "QOUAudits"
 srcDir = "lean-shadow"
 globs = ["Audits.+"]
+moreLeanArgs = ["-s", "65536"]
+# 15 modules. srcDir is a gitignored shadow tree of identifier-safe symlinks
+# to the real sources; run `python3 scripts/gen-lean-blocks-shadow.py --write` first.
+[[lean_lib]]
+name = "SpeculativeOpenProblemsBlocks"
+srcDir = "lean-shadow"
+globs = ["SpeculativeOpenProblems.+"]
+moreLeanArgs = ["-s", "65536"]
+# 2 modules. srcDir is a gitignored shadow tree of identifier-safe symlinks
+# to the real sources; run `python3 scripts/gen-lean-blocks-shadow.py --write` first.
+[[lean_lib]]
+name = "VisualizerBlocks"
+srcDir = "lean-shadow"
+globs = ["Visualizer.+"]
 moreLeanArgs = ["-s", "65536"]
 # END generated

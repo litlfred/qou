@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-content-genfun-palindromic"
   ],
+  "cites": [
+    "references/stanley1999"
+  ],
   "text": "content-genfun-palindromic-proof.md",
   "provenance": "authored"
 }

@@ -5,27 +5,29 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-per-nucleon-shift-additive-linearity",
+  "@id": "papers/quantum-observable-universe/blocks/prop-per-nucleon-shift-additive-linearity",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:per-nucleon-shift-additive-linearity",
-  "kind": "conjecture",
-  "title": "Per-new-nucleon additive linearity: $\\mathrm{shift}(Z, N) = 18Z + 21N + 1$ on canonical pppnnn ordering",
+  "label": "prop:per-nucleon-shift-additive-linearity",
+  "kind": "proposition",
+  "title": "Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-alpha-shift-torus-knot"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-per-nucleon-shift-additive-linearity"
+  ],
   "tags": [
     "atomic-markov-trace",
-    "shift-exponent",
+    "pole-order",
     "per-nucleon-decomposition",
     "additive-linearity",
     "canonical-pppnnn-ordering",
-    "d-u-closed-form",
-    "isotope-prediction"
+    "valuation"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.per_nucleon_shift_additive_linearity",
+  "leanRef": "qou:QOU.MassTheory.AtomTracePoleOrder",
   "text": "per-nucleon-shift-additive-linearity.md",
   "provenance": "authored"
 }

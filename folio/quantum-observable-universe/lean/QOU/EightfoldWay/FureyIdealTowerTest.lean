@@ -1259,6 +1259,38 @@ theorem extD_level2_expand (hi : i * i = -1) {D : Der𝕆} (hD : D ∈ su3 stdIm
   simp only [fock_neg_tIdx hi, map_smul, smul_comm (tripK (-i) D.1 _ b) (-i / 2 : K),
     ← Finset.smul_sum] at h
   exact smul_right_injective _ hc h
+/-- **The octonion colour algebra on the three-strand state space (`colour_three_strand`).**
+Bean `qou-z4wf`. `D ↦ lie3End (psi i D)`, the action of `su3 e₁` on `(K³)^{⊗3}` by
+`x ⊗ 1 ⊗ 1 + 1 ⊗ x ⊗ 1 + 1 ⊗ 1 ⊗ x`, is injective and bracket-preserving, and every image commutes
+with both strand crossings `Ř₁`, `Ř₂` of the tower at `q = 1`. At generic `q` the commuting
+operators are the iterated Jimbo coproducts (`jimbo_three_strand_commutes`), whose `q = 1` face this
+is (`qDelta2_classical`). -/
+theorem colour_three_strand (hi : i * i = -1) :
+    Function.Injective (fun D : ↥(su3 stdIm) => lie3End (psi i D)) ∧
+    (∀ D D' : ↥(su3 stdIm), lie3End (psi i ⟨bracketDer D.1 D'.1, bracketDer_mem_su3 D.2 D'.2⟩) =
+      ⁅lie3End (psi i D), lie3End (psi i D')⁆) ∧
+    ∀ D : ↥(su3 stdIm), rc1End 1 1 ∘ₗ lie3End (psi i D) = lie3End (psi i D) ∘ₗ rc1End 1 1 ∧
+      rc2End 1 1 ∘ₗ lie3End (psi i D) = lie3End (psi i D) ∘ₗ rc2End 1 1 := by
+  refine ⟨fun D D' h => psi_injective hi (lie3End_injective ?_ h), fun D D' => ?_,
+    fun D => lie3End_commutes_of_mem_slEnd (psi_mem_slEnd D)⟩
+  · intro r hr
+    exact (mul_eq_zero.mp hr).resolve_left three_ne_zero
+  · rw [psi_bracket hi, LieHom.map_lie]
+
+/-- **The rank-3 case of the restated colour conjecture.** On a pure colour strand `K³`
+(no fibre gauge operators), the octonion colour algebra acts on `(K³)^{⊗3}` by an injective
+Lie map commuting with both crossings `Ř₁`, `Ř₂` at `q = 1`. -/
+theorem colourCrossingGauge_rank_three (hi : i * i = -1) :
+    CrossingGaugeCompatible K (colourSpan i) (Fin 3 × Fin 3 × Fin 3 → K)
+      (rc1End 1 1) (rc2End 1 1) (Empty.elim : Empty → Module.End K _) := by
+  refine ⟨lie3End.comp (colourSpan i).incl, ?_, fun x => ?_⟩
+  · intro x y h
+    have h3 : ∀ r : K, (3 : K) * r = 0 → r = 0 :=
+      fun r hr => (mul_eq_zero.mp hr).resolve_left three_ne_zero
+    exact Subtype.ext (lie3End_injective h3 h)
+  · obtain ⟨h1, h2⟩ := lie3End_commutes_of_mem_slEnd (colourSpan_le_slEnd x.2)
+    exact ⟨h1, h2, fun e => e.elim⟩
+
 end Field
 
 end QOU.Eightfold.FureyIdeal

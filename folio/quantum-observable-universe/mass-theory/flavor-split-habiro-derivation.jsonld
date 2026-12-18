@@ -5,13 +5,13 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-flavor-split-habiro-derivation",
+  "@id": "papers/quantum-observable-universe/blocks/ident-flavor-split-habiro-derivation",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:flavor-split-habiro-derivation",
-  "kind": "conjecture",
+  "label": "ident:flavor-split-habiro-derivation",
+  "kind": "identification",
   "title": "Habiro element for the flavor split $\\mathfrak{m}_{\\mathfrak{n}} - \\mathfrak{m}_{\\mathfrak{p}}$ via the $H_4$ alternating channel",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-neutron-proton-splitting",

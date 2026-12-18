@@ -6,7 +6,7 @@ and the attempt to connect the two --- the bridge group
 $S_4 \subset S_5 \cap \mathrm{PSL}(2,7)$ carrying local Fano data from the
 Bring surface to the Klein quartic --- is refuted below.*
 
-> **Scope.** Two steps are machine-checked. First, in the Frobenius--Schur
+> **Scope.** Two steps are proved in full. First, in the Frobenius--Schur
 > singlet count for $\mathrm{Sym}^2$ \cite{frobenius-schur1906}, taken as the
 > model, a three-dimensional object that passes the $\mathrm{Sym}^2$ gate
 > contains a complex-type irreducible. Second, the Günaydin--Gürsey colour
@@ -16,7 +16,7 @@ Bring surface to the Klein quartic --- is refuted below.*
 > collineations to $G_2$ (a standard input), the $S_4$ bridge facts, the
 > competitor pencil, the marked-pair exclusion and the
 > $\mathrm{PSL}(2,7)$ character data --- is established by the arguments of the
-> proof and by exact-arithmetic computation, not in Lean.
+> proof and by exact-arithmetic computation.
 
 **The $S_4$ bridge mechanism.**
 The Bring surface $\Sigma_4$ (genus 4) has automorphism group $S_5$.
@@ -105,7 +105,7 @@ about which member the pinch produces.  What is required is an invariant
 that the *degeneration itself determines*: read off the pinched
 cycle and the nodal curve, rather than computed from a shortlist of
 candidate targets.  The decisive version is the period matrix.  None has
-been computed.  This is a scope-(a) negative: the degeneration itself is
+been computed.  This is a route-specific negative: the degeneration itself is
 not refuted, only the argument offered for it.
 
 **The marked points obstruct the degeneration.**
@@ -135,7 +135,7 @@ $S_4$-invariant non-separating cycle (which is what arithmetic genus $4$ and
 geometric genus $3$ mean), $S_4$ acting faithfully on the normalization
 (which is what "$S_4$ survives" means), and a non-hyperelliptic
 normalization (which the Klein quartic is) --- the required configuration
-does not exist.  This is a scope-(b) *structural exclusion*, licensed by
+does not exist.  This is a *structural exclusion*, licensed by
 a proved invariant rather than by a numerical near-miss, and unlike the two
 earlier failures it bears on the conjecture rather than on an argument
 for it.

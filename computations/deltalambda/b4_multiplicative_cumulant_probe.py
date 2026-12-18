@@ -43,6 +43,7 @@ QOU.MassTheory.B4MultiplicativeCumulant.multBinding_b4.
 """
 from __future__ import annotations
 
+import json
 import sys
 from math import comb
 from pathlib import Path
@@ -90,7 +91,10 @@ E0 = _qbeta_e0.order_zero_scaled(M_E, Q0)  # order-zero E_0, routed (owner rulin
 Z_MK = C.markov_z(Q0)
 H_MK = C.hecke_h(Q0)
 # canonical cached nucleon H_3 trace (phase5l, q0) + tau_n solved from tr_M(D)=tau_p tau_n z
-TAU_P = mp.mpf("1.22036288908669305595736107223")
+_LINKED_CLUSTER_W = json.loads(
+    (COMP / "binding-additive-linked-cluster-scan.witness.json").read_text(encoding="utf-8")
+)
+TAU_P = mp.mpf(str(_LINKED_CLUSTER_W["parameters"]["tau_p"]))
 TRM_D = mp.mpf("0.7280918153466761555460727563")
 TAU_N = TRM_D / (TAU_P * Z_MK)
 

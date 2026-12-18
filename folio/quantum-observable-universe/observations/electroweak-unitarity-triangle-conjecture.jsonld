@@ -5,18 +5,18 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-electroweak-unitarity-triangle-and-weinberg-rg",
+  "@id": "papers/quantum-observable-universe/blocks/ident-electroweak-unitarity-triangle-and-weinberg-rg",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Identification",
     "doco:Section"
   ],
-  "label": "conj:electroweak-unitarity-triangle-and-weinberg-rg",
-  "kind": "conjecture",
+  "label": "ident:electroweak-unitarity-triangle-and-weinberg-rg",
+  "kind": "identification",
   "title": "Nearest-neighbor $3 \\times 3$ skew-Cayley CKM generator hierarchy, correlated $(\\mathcal{F}t^\\star, \\tau_n^\\star)$ weak rates, and projective two-coupling Weinberg running",
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-electroweak-unitarity-triangle-and-weinberg-rg",
     "papers/quantum-observable-universe/blocks/conj-alpha-em-two-loop-bloch-schwinger",
-    "papers/quantum-observable-universe/blocks/conj-electroweak-vev-fixed-point"
+    "papers/quantum-observable-universe/blocks/ident-electroweak-vev-fixed-point"
   ],
   "cites": [
     "references/kobayashi-maskawa1973",
