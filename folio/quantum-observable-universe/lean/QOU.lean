@@ -552,7 +552,6 @@ import QOU.BraidsAndKnots.CompoundBetaShellCalibration
 import QOU.BraidsAndKnots.ConfinementLevel
 import QOU.BraidsAndKnots.ConfinementLevelFiltration
 import QOU.BraidsAndKnots.ContiguousCouplingGraph
-import QOU.BraidsAndKnots.CupAlgebraNotNoetherian
 import QOU.BraidsAndKnots.DeltaLambdaDTIndex
 import QOU.BraidsAndKnots.DeltaLambdaDTIndexGeneralN
 import QOU.BraidsAndKnots.DeltaLambdaDTModuliUnderdetermined
@@ -670,7 +669,7 @@ import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateOrder2
 import QOU.BraidsAndKnots.QBetaDeltaTauSurrogateTaylorCoefficients
 import QOU.BraidsAndKnots.QBetaKeystoneInteraction
 import QOU.BraidsAndKnots.QBetaPerBlockChiClosedForms
-import QOU.BraidsAndKnots.QuantumPlanePBW
+import QOU.BraidsAndKnots.QuantumPlaneCupHilbert
 import QOU.BraidsAndKnots.QuantumSchurWeylSl2
 import QOU.BraidsAndKnots.QuantumTorusAJ
 import QOU.BraidsAndKnots.QuantumTorusDivision
