@@ -5,7 +5,7 @@ export default definition({
   defines: ["q-reeb-flow-on-color-coords"],
   lean: {
     ref: "qou:QOU.Core.QReebFlowOnColorCoords",
-    validation: "not_checked",
+    validation: "leanok",
   },
   title: "The $q$-Reeb flow in color-sector coordinates",
   tags: [

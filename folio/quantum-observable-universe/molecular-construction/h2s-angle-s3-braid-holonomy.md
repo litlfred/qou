@@ -9,7 +9,7 @@ $$
 
 *Equivalently, $\Delta\theta$ is the bar-anti-symmetric ($P_{\mathrm{skew}}$, odd-in-$h$) part of the chiral lone's S$^3$ braid holonomy. This is the chiral channel the framework otherwise projects away. It vanishes for the bar-symmetric (self-dual, palindromic) lone pairs of $\mathrm{H_2O}$, which is why $\mathrm{H_2O}$'s angle is the clean $q^2$ prediction with no residual.*
 
-## Concrete realisation
+**Concrete realisation**
 
 A third-row (pure-$p$) atom retains a small residual $s$-character $f_s = (1/\sqrt5)/(n-1)^2$ that opens the $90^\circ$ base toward sp$^3$:
 

@@ -17,10 +17,18 @@ msgstr "引力与时空的涌现"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Introduction"
-msgstr "引言"
+msgid "Kinematics and positioning against canonical quantum-gravity programmes"
+msgstr "运动学及相对于主流量子引力纲领的定位"
 
 #: folio/quantum-observable-universe/gravity-spacetime/gravity-spacetime.ts
 msgctxt "title"
-msgid "Positioning against canonical quantum-gravity programmes"
-msgstr "与正则量子引力纲领的比较定位"
+msgid "Routes to a gravitational coupling"
+msgstr "通向引力耦合的若干路径"
+
+#~ msgctxt "title"
+#~ msgid "Introduction"
+#~ msgstr "引言"
+
+#~ msgctxt "title"
+#~ msgid "Positioning against canonical quantum-gravity programmes"
+#~ msgstr "与正则量子引力纲领的比较定位"

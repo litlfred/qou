@@ -43,6 +43,7 @@ export default proposition({
     "schwinger",
   ],
   authorNotes: [
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): \"an [antineutrino unknot](#def:antineutrino-knot)\" (link to a later chapter; the words \"antineutrino unknot\" are kept)." },
     {
       kind: "status",
       date: "2026-12-11",

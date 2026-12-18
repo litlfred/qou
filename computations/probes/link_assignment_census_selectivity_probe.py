@@ -141,9 +141,12 @@ import _path_bridge  # noqa: F401,E402
 
 import mpmath as mp  # noqa: E402
 
-from _precision import fmt, set_compute_dps  # noqa: E402
+from _precision import fmt, fmt_datum, set_compute_dps  # noqa: E402
+
+set_compute_dps(85)
+
 from codata_constants import (  # noqa: E402
-    M_E_MEV,
+    M_E_MEV as _CODATA_M_E_MEV,
     AME_B_DEUTERON_MEV_VALIDATION,
     AME_B_TRITIUM_MEV_VALIDATION,
     AME_B_HE3_MEV_VALIDATION,
@@ -161,14 +164,15 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-set_compute_dps()
+M_E_MEV = mp.mpf(fmt_datum(_CODATA_M_E_MEV, 11))
+AME_SIG = {"2H": 8, "3H": 8, "3He": 9}
 
 # (atom, B_AME, hand-picked ρ, knot, canonical Vol, components of that link, A).
 # Every numeric is mpf; SnapPy's census slicing is the only float boundary.
 PICKS = [
-    ("2H",  AME_B_DEUTERON_MEV_VALIDATION, 1, "6_2",  VOL_6_2_MPF,       1, 2),
-    ("3H",  AME_B_TRITIUM_MEV_VALIDATION,  2, "8_11", VOL_8_11_MPF,      1, 3),
-    ("3He", AME_B_HE3_MEV_VALIDATION,      2, "L6a4", VOL_BORROMEAN_MPF, 3, 3),
+    ("2H",  mp.mpf(fmt_datum(AME_B_DEUTERON_MEV_VALIDATION, 8)), 1, "6_2",  VOL_6_2_MPF,       1, 2),
+    ("3H",  mp.mpf(fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),  2, "8_11", VOL_8_11_MPF,      1, 3),
+    ("3He", mp.mpf(fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),      2, "L6a4", VOL_BORROMEAN_MPF, 3, 3),
 ]
 
 # The ²H *binding* link, carried in a separate registry field from knot_name.
@@ -334,7 +338,7 @@ def main() -> int:
             empties.append((atom, wc["with_derived_arity"]))
             rows.append({
                 "atom": atom, "knot": knot, "rho_handpicked": rho,
-                "B_AME_MeV": fmt(B), "vol": fmt(vol),
+                "B_AME_MeV": fmt_datum(B, AME_SIG[atom]), "vol": fmt(vol),
                 "vol_target": fmt(vol_target), "B_pred_MeV": fmt(b_pred),
                 "err_pct": fmt(err), "derived_components": A + 1, **wc,
             })

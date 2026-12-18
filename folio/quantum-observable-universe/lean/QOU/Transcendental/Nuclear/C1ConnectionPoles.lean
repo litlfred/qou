@@ -1001,7 +1001,6 @@ theorem argumentPrinciple_annulus_filter (u : ℂ → ℂ) (S : Finset ℂ) (m :
         / ((∏ a ∈ S, (z - a) ^ (m a)) * u z))
       = (∑ a ∈ S.filter (fun a => r < ‖a‖ ∧ ‖a‖ < R), (m a : ℂ))
           * (2 * Real.pi * Complex.I) := by
-  classical
   set F : ℂ → ℂ := fun w => (∏ a ∈ S, (w - a) ^ (m a)) * u w with hF
   set L : ℂ → ℂ := fun z => deriv u z / u z with hL
   have hR0 : (0:ℝ) < R := lt_trans hr hrR
@@ -1105,7 +1104,6 @@ theorem argumentPrinciple_annulus_finset (u : ℂ → ℂ) (S : Finset ℂ) (m :
       - (∮ z in C((0:ℂ), r), deriv (fun w => (∏ a ∈ S, (w - a) ^ (m a)) * u w) z
         / ((∏ a ∈ S, (z - a) ^ (m a)) * u z))
       = (∑ a ∈ S, (m a : ℂ)) * (2 * Real.pi * Complex.I) := by
-  classical
   rw [argumentPrinciple_annulus_filter u S m r R hr hrR hAopen hAsub hu hune
         (fun a ha => ⟨(hS a ha).1.ne', (hS a ha).2.ne⟩),
       Finset.filter_true_of_mem hS]

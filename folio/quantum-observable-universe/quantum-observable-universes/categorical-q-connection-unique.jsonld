@@ -14,6 +14,7 @@
   "kind": "proposition",
   "title": "Uniqueness of the categorical $q$-connection",
   "uses": [
+    "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/def-categorical-q-connection",
     "papers/quantum-observable-universe/blocks/prop-categorical-q-connection-exists"
   ],

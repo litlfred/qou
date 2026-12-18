@@ -9,7 +9,8 @@ export default conjecture({
     },
   ],
   label: "conj:yang-mills-mass-gap",
-  title: "Categorical Yang--Mills existence and mass-gap dictionary conjecture",
+  title: "Continuum transfer-operator and Hilbert-completion conjecture over $q(x) > 1$ patches",
+  tracking: ["qou-ii2k", "qou-yzp7", "qou-s028"],
   lean: {
     ref: "qou:QOU.LiftingDescent.MassGap.YangMillsMassGap",
     validation: "not_checked",
@@ -26,6 +27,8 @@ export default conjecture({
   ],
   cites: ["jaffe2006", "leitner2026"],
   uses: [
+    "rem:ym-quantum-pressure-and-bogomolny",
+    "ident:ym-categorical-dictionary",
     "quantum-observable-universe:prop:vacuum-state",
     "quantum-observable-universe:prop:crossing-energy-gap",
     "quantum-observable-universe:rem:aether-gm-torsion",

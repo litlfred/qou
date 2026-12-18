@@ -103,7 +103,7 @@ def qRogersAnalyticContinuation_qEqOne {K : Type} [One K] : QRogersAnalyticConti
 
 /-- Exact rational representation of the best-match specialisation's pentagon-residual `h⁴`
 coefficient (`half_h_squared`, `2.488024668336228e-07`), from the Pachner→`h⁴` probe.
--- Ref: [leitner2026] computations/pentagon-to-borromean-h4-probe.witness.json -/
+-- Ref: [leitner2026] computations/probes/pentagon-to-borromean-h4-probe.witness.json -/
 def borromeanH4BestSpecCoeff : ℚ := 2488024668336228 / 10000000000000000000000
 
 /-- Witnessed negative: the post-τ pentagon residual's `h⁴` coefficient at the

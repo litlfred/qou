@@ -54,6 +54,32 @@ is f64 noise vs structural.
 Output: habiro-exact-mass-endomorphism.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 
 # Path bridge (subdirectory refactor — Phase 4, 2026-06-02).
@@ -74,21 +100,20 @@ import mpmath as mp
 
 sys.path.insert(0, str(Path(__file__).parent))
 from experimental_constants import M_E_MEV
-from witness_base import WitnessBuilder
+from witness_base import WitnessBuilder, resolve_q0_anchor_payload_first
 
 # Set precision globally
 from _precision import set_compute_dps, fmt  # noqa: E402
 set_compute_dps()
 
-# Compute q_0 and friends at 50 dps from m_μ/m_e and Vol(4_1).
-VOL_FIGURE_EIGHT = mp.mpf("2.029883212819307")
-# CAL-2: m_μ/m_e from q_parameter registry (P31-triage Phase A).
-from q_parameter import MASS_RATIO_MU_E_STR as _MU_E_STR
+# q_0 and friends.
+# q0 is the proton pin (owner ruling 2026-11-28), read through q_parameter so
+# QOU_Q0_ANCHOR=muon still selects the muon pin. It was solved here from
+# m_mu/m_e = Vol(4_1)/hbar_q^2 with a 16-digit Vol(4_1), the CAL-2 muon layer
+# (bean qou-1c4y).
+from q_parameter import q_at  # noqa: E402
 from codata_constants import M_E_MEV
-MASS_RATIO_MU_E  = mp.mpf(_MU_E_STR)
-HBAR_Q_SQ        = VOL_FIGURE_EIGHT / MASS_RATIO_MU_E
-HBAR_Q           = mp.sqrt(HBAR_Q_SQ)
-Q0               = mp.mpf(1) / (mp.mpf(1) - HBAR_Q)
+Q0               = q_at(mp.mp.dps)
 QI0              = mp.mpf(1) / Q0
 HA               = Q0 - QI0
 # Convention D (canonical, 2026-08-15 owner ruling): z = q^3/(q^2+1) = q^2/[2]_q.
@@ -247,8 +272,10 @@ def _comparison_to_f64(m_p_over_m_e, M_P_AME, M_E):
 
     WHAT THE HONEST COMPARISON SHOWS, and it is the finding this script was
     built to make: the two routes AGREE.  f64 gives 9310.32782814957 and the
-    Habiro 50-dps route gives 9310.36122929121617, a relative difference of
-    ~3.6e-6, while both sit at ~407 % off CODATA.  So essentially NONE of the
+    Habiro 50-dps route agrees with it to the f64 floor (~1e-15) once both
+    run at the same pin; the ~3.6e-6 gap recorded before 2026-12-15 was the
+    muon-proton pin gap (this route solved the muon q0, mass_endomorphism used
+    proton).  Both sit at ~407 % off CODATA.  So essentially NONE of the
     residual is precision -- it is structural.  That is a real negative result
     and it was invisible while the comparison ran against 1869.85.
     """
@@ -267,10 +294,11 @@ def _comparison_to_f64(m_p_over_m_e, M_P_AME, M_E):
             "f64_diff_pct_measured": fmt(d64),
             "diff_change_from_f64_to_50dps": fmt(habiro_diff - d64),
             "relative_gap_f64_vs_50dps": fmt(abs(m_p_over_m_e - r64) / r64),
-            "reading": "The two routes agree to ~3.6e-6 relative while both "
-                       "sit near 407 % off CODATA, so the residual is "
-                       "STRUCTURAL, not a precision artefact. This is the "
-                       "question the script was built to answer.",
+            "reading": ("The two routes agree to "
+                        f"{mp.nstr(abs(m_p_over_m_e - r64) / r64, 2)} relative "
+                        "while both sit near 407 % off CODATA, so the residual "
+                        "is STRUCTURAL, not a precision artefact. This is the "
+                        "question the script was built to answer."),
             "baseline_source": "computed live from mass_endomorphism's f64 "
                                "tower, not hardcoded -- the previous literals "
                                "1869.85 / 1.84 were stale and that module has "
@@ -386,13 +414,13 @@ def main():
             "throughout (q_0, V̂_i Hecke recursion, Φ_q infinite "
             "product, Wedderburn weights). Eliminates f64 numerical "
             "noise from the baseline f64 pipeline. Quantifies how "
-            "much of the m_p/m_e residual is f64 vs structural. MEASURED "
-            "2026-09-06: 0.00182 percentage points of a 407% residual, so "
+            "much of the m_p/m_e residual is f64 vs structural. At one pin "
+            "the two routes agree to the f64 floor on a 407% residual, so "
             "essentially NONE of it is precision -- it is structural. The "
             "block previously compared against a hardcoded 1.84% that "
             "mass_endomorphism does not produce, and reported 405.218."
         )
-        .set_content_block("conj:mass-endomorphism-tower")
+        .set_content_block("ident:mass-endomorphism-tower")
         .add_parameter("q_0_mpf50", mp.nstr(Q0, 50))
         .add_parameter("m_e_MeV", M_E_MEV)
         .add_parameter("mpmath_dps", mp.mp.dps)
@@ -424,7 +452,10 @@ def main():
             "f64 was contributing some of the gap."
         )
     )
-    out_path = w.save()
+    # Stamp the pin the payload was computed at (payload first, so a
+    # QOU_Q0_ANCHOR=muon run is labelled muon).
+    _anchor, _q0v = resolve_q0_anchor_payload_first({"q0": fmt(Q0)}, __file__)
+    out_path = _save_silent_witness(w, {"q0Anchor": _anchor, "q0Value": _q0v})
     print(f"\nWitness: {out_path.name}")
 
 

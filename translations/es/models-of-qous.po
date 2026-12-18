@@ -43,20 +43,36 @@ msgstr "Puente categórico-diferencial"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Non-Archimedean models"
-msgstr "Modelos no arquimedianos"
+msgid "Non-Archimedean models, formal groups, and Witt-vector lifting"
+msgstr "Modelos no arquimedianos, grupos formales y levantamiento por vectores de Witt"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Lifting via Formal Groups and Witt Vectors"
-msgstr "Levantamiento mediante grupos formales y vectores de Witt"
+msgid "Finite-field Jones invariants, Mostow confinement, and the Archimedean wall"
+msgstr "Invariantes de Jones sobre cuerpos finitos, confinamiento de Mostow y el muro arquimediano"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Finite fields and Jones polynomials"
-msgstr "Cuerpos finitos y polinomios de Jones"
+msgid "Задачи: geometric, $p$-adic and finite-field realisations"
+msgstr "Задачи: realizaciones geométricas, $p$-ádicas y sobre cuerpos finitos"
 
 #: folio/quantum-observable-universe/models-of-qous/models-of-qous.ts
 msgctxt "title"
-msgid "Mostow confinement and the Archimedean wall"
-msgstr "Confinamiento de Mostow y la pared arquimediana"
+msgid "Notes et remarques: aether geometry and the spatial realisation"
+msgstr "Notes et remarques: geometría del éter y la realización espacial"
+
+#~ msgctxt "title"
+#~ msgid "Non-Archimedean models"
+#~ msgstr "Modelos no arquimedianos"
+
+#~ msgctxt "title"
+#~ msgid "Lifting via Formal Groups and Witt Vectors"
+#~ msgstr "Levantamiento mediante grupos formales y vectores de Witt"
+
+#~ msgctxt "title"
+#~ msgid "Finite fields and Jones polynomials"
+#~ msgstr "Cuerpos finitos y polinomios de Jones"
+
+#~ msgctxt "title"
+#~ msgid "Mostow confinement and the Archimedean wall"
+#~ msgstr "Confinamiento de Mostow y la pared arquimediana"

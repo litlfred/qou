@@ -46,6 +46,7 @@ for _p in (
 warnings.filterwarnings("ignore")
 
 import _path_bridge  # noqa: F401, E402
+from qou_substrate.particles import nuclide as _nuclide  # noqa: E402  (particle catalogue)
 import mpmath as mp  # noqa: E402
 import qbeta_e0 as _qbeta_e0  # noqa: E402
 from _li_2_q_util import li_2_q  # noqa: E402
@@ -63,31 +64,9 @@ OUT_DPS: int = 85
 set_compute_dps(WORK_DPS)
 mp.mp.dps = WORK_DPS
 
-ISO_SPECS: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("6Li", 3, 3),
-    ("7Li", 3, 4),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("56Fe", 26, 30),
-]
+ISO_SPECS: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "6Li", "7Li", "12C", "16O", "56Fe")]
 
-TEN_NUCLIDE_BENCHMARK_SPECS: list[tuple[str, int, int]] = [
-    ("2H", 1, 1),
-    ("3H", 1, 2),
-    ("3He", 2, 1),
-    ("4He", 2, 2),
-    ("12C", 6, 6),
-    ("16O", 8, 8),
-    ("40Ca", 20, 20),
-    ("56Fe", 26, 30),
-    ("120Sn", 50, 70),
-    ("208Pb", 82, 126),
-    ("238U", 92, 146),
-]
+TEN_NUCLIDE_BENCHMARK_SPECS: list[tuple[str, int, int]] = [(_lab, *_nuclide(_lab).zn) for _lab in ("2H", "3H", "3He", "4He", "12C", "16O", "40Ca", "56Fe", "120Sn", "208Pb", "238U")]
 
 # Dynamic AME2020 lookup via codata_constants (zero hardcoded truncated strings).
 with mp.workdps(WORK_DPS):
@@ -490,12 +469,19 @@ def main() -> int:
             tolerance=0,
             source="0 < P_lambda^{(4)}(q_0) = W_lambda / Z_{3A}^{(4)}(q_0) < 1 across 2H..238U",
         )
+        # RETIRED CLAIM (owner card 2026-12-11, "Retire the 5% claim", bean qou-x5pc): the old
+        # assertion `simplex_3d_eliminates_heavy_f_nn_blowup` claimed |B_3d - B_AME|/B_AME < 5%
+        # for every A >= 12 benchmark. It fails (12C +6.7% .. 40Ca +10.8%: the simplex
+        # over-binds every heavy benchmark by 7-11%). It is kept as a recorded refutation, so
+        # the witness stays honest; no coefficient is tuned toward AME.
         wb.add_assertion(
-            "simplex_3d_eliminates_heavy_f_nn_blowup",
-            computed=int(heavy_simplex_accurate),
+            "simplex_3d_heavy_5pct_claim_refuted",
+            computed=int(not heavy_simplex_accurate),
             expected=1,
             tolerance=0,
-            source="3D tetrahedral alpha-simplex |B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U)",
+            source="RETIRED claim (owner card 2026-12-11, bean qou-x5pc): 3D tetrahedral alpha-simplex "
+                   "|B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U) is FALSE; "
+                   "this records the refutation (B_3d_rel_err_pct per benchmark in ten_nuclide).",
         )
         wb.add_assertion(
             "two_term_qed_all_pairs_v3_connected_zero",

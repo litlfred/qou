@@ -1,0 +1,12 @@
+q=2 N=4 monomials=55 invariant-functional space dim=1
+  h(a S(a))= 1/5  h(d S(d))= 4/5  h(b S(b))= 1/5  h(c S(c))= 4/5
+  expected 1/[2]= 2/5  ratio ha/hd= 1/4  q^2= 4
+  h(a S(a)) + h(b S(c)) = eps(u_11) h(1) = 1 (expect 1)
+q=3/2 N=4 monomials=55 invariant-functional space dim=1
+  h(a S(a))= 4/13  h(d S(d))= 9/13  h(b S(b))= 4/13  h(c S(c))= 9/13
+  expected 1/[2]= 6/13  ratio ha/hd= 4/9  q^2= 9/4
+  h(a S(a)) + h(b S(c)) = eps(u_11) h(1) = 1 (expect 1)
+q=5/3 N=4 monomials=55 invariant-functional space dim=1
+  h(a S(a))= 9/34  h(d S(d))= 25/34  h(b S(b))= 9/34  h(c S(c))= 25/34
+  expected 1/[2]= 15/34  ratio ha/hd= 9/25  q^2= 25/9
+  h(a S(a)) + h(b S(c)) = eps(u_11) h(1) = 1 (expect 1)

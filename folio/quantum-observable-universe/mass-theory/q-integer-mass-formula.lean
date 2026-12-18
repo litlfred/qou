@@ -117,7 +117,7 @@ noncomputable def binding_energy_bw (q m_e : ℝ) (Z N : ℕ)
 -- ── NAME COLLISION — this file is the one a content block resolves to ──
 --
 -- `QOU.Interactions.QIntegerMassFormula` is declared twice. The other is
--- `lean/QOU/Interactions/QIntegerMassFormula.lean`, which IS compiled by lake
+-- `lean/QOU/Transcendental/Confinement/QIntegerMassFormula.lean`, which IS compiled by lake
 -- and has zero consumers there; this file is NOT compiled, and is what
 -- `mass-theory/q-integer-mass-formula.ts` resolves to, siblings being resolved
 -- first.

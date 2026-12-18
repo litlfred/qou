@@ -1,0 +1,251 @@
+{
+  "engine": "mpmath",
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-17T10:41:37.512441+00:00",
+  "commitSha": "43e0f9b0eb66c9baa3b241d14188fa414364f473",
+  "assertions": [
+    {
+      "name": "prop393_two_sided_haar_eigenvalue_and_kms_mode_factorization",
+      "computed": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "AlphaEmHaarModularSunsetBlochDefect.two_sided_haar_modular_eigenvalue_factorization"
+    },
+    {
+      "name": "bring_six_quotient_probability_normalized_pullback_spread",
+      "computed": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "AlphaEmHaarModularSunsetBlochDefect.bring_six_quotient_pullback_invariance_and_nonuniqueness"
+    },
+    {
+      "name": "deltaB3_zeta3_sub_two_sided_haar_polylog3_tsum_residual",
+      "computed": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-96",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "AlphaEmFormCUnconditionalJetAndSunset.deltaB3_eq_zeta3_tsum_sub_haar_polylog3_tsum"
+    },
+    {
+      "name": "unconditional_bernoulli_jet_cut_bounds_hold_M0_to_M28",
+      "computed": "True",
+      "expected": "True",
+      "passed": true,
+      "tolerance": "0",
+      "source": "AlphaEmFormCUnconditionalJetAndSunset.deltaB3_jet_cut_unconditional"
+    },
+    {
+      "name": "unconditional_bernoulli_jet_order_M28_convergence_85dps",
+      "computed": "7.291991754435136949508365880102707379916386184457668476826180175807227982758396739650e-93",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "AlphaEmFormCUnconditionalJetAndSunset.deltaB3_jet_cut_unconditional"
+    },
+    {
+      "name": "c2_leading_hbar_over_192_pi2_cancellation_residual_85dps",
+      "computed": "0.0",
+      "expected": "0",
+      "passed": true,
+      "tolerance": "1e-85",
+      "source": "AlphaEmFormCUnconditionalJetAndSunset.c2_leading_hbar_over_192_cancellation"
+    },
+    {
+      "name": "haar_modular_sunset_identification_premise_uninstantiated_no_fit",
+      "computed": "none",
+      "expected": "none",
+      "passed": true,
+      "tolerance": "0",
+      "source": "AlphaEmHaarModularSunsetBlochDefect.HaarModularSunsetIdentificationPremise"
+    }
+  ],
+  "allPassed": true,
+  "durationMs": 14,
+  "computation": "alpha-em-fsc4-haar-sunset-unconditional-jet",
+  "scriptFile": "alpha_em_fsc4_haar_sunset_unconditional_jet_probe.py",
+  "scriptHash": "1c9f142c116a",
+  "scriptCommitSha": "43e0f9b0eb66c9baa3b241d14188fa414364f473",
+  "precisionMetadata": {
+    "compute_dps": 95,
+    "output_dps": 85,
+    "guard_digits": 10,
+    "truncation_bound": "1e-85"
+  },
+  "environment": {
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
+    "sympy": "1.14.0",
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
+  },
+  "invocation": {
+    "argv": [
+      "computations/standard_model/alpha_em_fsc4_haar_sunset_unconditional_jet_probe.py"
+    ],
+    "reproduce": "python3 -u computations/standard_model/alpha_em_fsc4_haar_sunset_unconditional_jet_probe.py"
+  },
+  "description": "95/85-dps mpmath + symbolic probe for FSC-4: Prop. 3.9.3 two-sided Haar q^(-2n) modular eigenvalue factorization vs one-sided q^(-n) at the local ambient patch benchmark q_0, KMS-subtracted winding mode sum 1 - q_0^(-2n), Bring 6-quotient probability-normalized pullback invariance, exact series decomposition deltaB3(q_0) = zeta(3) - Li_3(q_0^-2), unconditional Bernoulli-jet certified cut bound across orders M = 0..28, and exact pi^2 cancellation yielding leading rational two-loop coefficient [2]_q hbar / 192.",
+  "parameters": {
+    "work_dps": 95,
+    "out_dps": 85,
+    "q0_local_patch": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "fitted_parameters": 0,
+    "selected": "none"
+  },
+  "data": {
+    "probe": "alpha-em-fsc4-haar-sunset-unconditional-jet",
+    "target": "FSC-4: Unconditional Bloch-Defect Jet Cut, Prop. 3.9.3 Two-Sided Haar q^(-2n) KMS Sunset Subtraction, and Leading pi^2 Cancellation",
+    "lean_modules": [
+      "folio/quantum-observable-universe/lean/QOU/StandardModel/AlphaEmHaarModularSunsetBlochDefect.lean",
+      "folio/quantum-observable-universe/lean/QOU/Transcendental/MassTheory/AlphaEmFormCUnconditionalJetAndSunset.lean"
+    ],
+    "work_dps": 95,
+    "out_dps": 85,
+    "fitted_parameters": 0,
+    "selected": "none",
+    "substrate_field_note": "q(x) > 1 is a locally varying substrate deformation field across cosmic and gravitational patches; q_0 is solely our local ambient patch benchmark.",
+    "local_ambient_q0_85dps": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137",
+    "all_invariants_exact": true,
+    "part1_prop393_haar_eigenvalues_and_kms_modes": {
+      "all_exact": true,
+      "symbolic_kms_mode_identities_verified": true,
+      "doublet_pivotal_trace_q2_balanced_85dps": "2.010896866707122299752491978091862815889240748484132916763932425904622028230716139908",
+      "doublet_trace_excess_identity_residual_85dps": "8.924445551132003061140837945168102211400513239576411946767702583921355621159811831834e-97",
+      "max_two_sided_inverse_and_adjoint_residual_85dps": "3.745341083753758661724679531086941255932018671035346653069724363088306621339199719589e-96",
+      "max_kms_mode_factorization_residual_85dps": "1.872670541876879330862339765543470627966009335517673326534862181544153310669599859795e-96",
+      "strict_two_sided_lt_one_sided_lt_1": true,
+      "strict_kms_mode_monotonicity": true,
+      "first_four_winding_modes": [
+        {
+          "winding_n": 1,
+          "one_sided_qi_pow_n_85dps": "0.9009182839557414921608228824810939360147416266105541806911181857228230646562331187704",
+          "two_sided_haar_qi_pow_2n_85dps": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+          "kms_subtracted_1_minus_qi_pow_2n_85dps": "0.1883462456342419418677851778582478750814674622034936924473361293119937491618551459700"
+        },
+        {
+          "winding_n": 2,
+          "one_sided_qi_pow_n_85dps": "0.8116537543657580581322148221417521249185325377965063075526638706880062508381448540300",
+          "two_sided_haar_qi_pow_2n_85dps": "0.6587818169760303180113037345402395018434538319964893516366646120494737732608459540539",
+          "kms_subtracted_1_minus_qi_pow_2n_85dps": "0.3412181830239696819886962654597604981565461680035106483633353879505262267391540459461"
+        },
+        {
+          "winding_n": 3,
+          "one_sided_qi_pow_n_85dps": "0.7312337075494336740413527810951064267639898093294822240650599657501525989913197787836",
+          "two_sided_haar_qi_pow_2n_85dps": "0.5347027350564906937416534930004478809004267522326424373486834565917502932025436216867",
+          "kms_subtracted_1_minus_qi_pow_2n_85dps": "0.4652972649435093062583465069995521190995732477673575626513165434082497067974563783133"
+        },
+        {
+          "winding_n": 4,
+          "one_sided_qi_pow_n_85dps": "0.6587818169760303180113037345402395018434538319964893516366646120494737732608459540539",
+          "two_sided_haar_qi_pow_2n_85dps": "0.4339934823782399076937235472132485074346545902850241846575536670092719573718172076258",
+          "kms_subtracted_1_minus_qi_pow_2n_85dps": "0.5660065176217600923062764527867514925653454097149758153424463329907280426281827923742"
+        }
+      ]
+    },
+    "part2_bring_quotients_and_kms_sunset_series": {
+      "all_exact": true,
+      "bring_genus_one_quotient_orders": [
+        2,
+        4,
+        4,
+        6,
+        6,
+        12
+      ],
+      "unnormalized_two_vertex_pullback_factors": [
+        4,
+        16,
+        16,
+        36,
+        36,
+        144
+      ],
+      "max_probability_normalized_quotient_spread_85dps": "4.571949565129099928863134193221363837807639979291194644860503372910530543626952782702e-100",
+      "classical_flat_sunset_zeta3_85dps": "1.202056903159594285399738161511449990764986292340498881792271555341838205786313090186",
+      "two_sided_haar_polylog3_qi2_85dps": "0.9263200169232857025770845789741656610457297319951230170056388238851394930756859121455",
+      "one_sided_contrast_polylog3_qi1_85dps": "1.050985592121152306553332714236668076980036716325671417917277559840352443668195445528",
+      "kms_subtracted_deltaB3_q0_85dps": "0.2757368862363085828226535825372843297192565603453758647866327314566987127106271780410",
+      "one_sided_contrast_defect_85dps": "0.1510713110384419788464054472747819137849495760148274638749939955014857621181176446585",
+      "direct_1250_term_tsum_split_residual_85dps": "9.363352709384396654311698827717353139830046677588366632674310907720766553347999298973e-96",
+      "classical_q1_vanishing_residual_85dps": "0.0",
+      "connected_two_loop_c2_slot_85dps": "0.0008778189359769490700997887611234390756786888459647882634035885538881188133040197709809",
+      "cumulant_split_residual_85dps": "0.0"
+    },
+    "part3_unconditional_jet_cut_and_pi2_cancellation": {
+      "all_exact": true,
+      "hbar0_ln_q0_85dps": "0.1043407203195195123159062799730723970537442808289843032508622589520012975758353454061",
+      "jet_convergence_ratio_r0_hbar_div_pi_sq_85dps": "0.001103082299387252018951489565607557447220779288839005547116889254078182558897823066432",
+      "main_part_2hbar0_85dps": "0.2757303023883396118856815007391540204730001002290167481829422754889385609074175864345",
+      "odd_jet_coeffs_k5_to_13_vanish": true,
+      "all_unconditional_cut_bounds_hold": true,
+      "order_M28_abs_error_85dps": "7.291991754435136949508365880102707379916386184457668476826180175807227982758396739650e-93",
+      "leading_c2_q2bal_hbar_div_192_85dps": "0.001092804310210864354437888268231861316678297286172611261129447400860122138844026949272",
+      "pi2_cancellation_residual_85dps": "0.0",
+      "certified_cut_table": [
+        {
+          "order_M": 0,
+          "true_abs_error_85dps": "0.000006583847968970936972081798130309246256460116359116603690455967760151803209591606480529",
+          "certified_cut_bound_85dps": "0.000006592075065349631580911084901961704133103355985021162746510557435365329143036696095563",
+          "bound_holds": true
+        },
+        {
+          "order_M": 1,
+          "true_abs_error_85dps": "0.0000000009554950578753676080759502585714907068612474480875322131073848585838712670535618644672",
+          "certified_cut_bound_85dps": "0.000000007271601320819241221210821393886385936378378456471523841482290354942062178036053168885",
+          "bound_holds": true
+        },
+        {
+          "order_M": 2,
+          "true_abs_error_85dps": "0.0000000000003537764946652007938843527346738508372434835884810371813208883714459508944091771264895",
+          "certified_cut_bound_85dps": "0.000000000008021174705196667462226369785006894940605743592774932022910311888689183925758561346405",
+          "bound_holds": true
+        },
+        {
+          "order_M": 4,
+          "true_abs_error_85dps": "0.0000000000000000001077967838179373636081738469124570607235966488005541695433853615941593815862244623365",
+          "certified_cut_bound_85dps": "0.000000000000000009760089655149339473683358257527106733559850693373966664026469767741796964553872667925",
+          "bound_holds": true
+        },
+        {
+          "order_M": 8,
+          "true_abs_error_85dps": "3.076521602334242079191260015096043316056887033118580290539591527231435152347396715024e-32",
+          "certified_cut_bound_85dps": "1.445058636805750193204548477521218582457783154784171916541292443980527429739252641898e-29",
+          "bound_holds": true
+        },
+        {
+          "order_M": 12,
+          "true_abs_error_85dps": "1.584962672768777602811607443082599842115571819446750068155054589232024101816162691250e-44",
+          "certified_cut_bound_85dps": "2.139523854378919135361612798411826818801012805440546253026410471176179757985109079288e-41",
+          "bound_holds": true
+        },
+        {
+          "order_M": 16,
+          "true_abs_error_85dps": "1.076657278121756675475420843723600852410908305892213474920469130031103530679184663935e-56",
+          "certified_cut_bound_85dps": "3.167734655788752064803756422028828975573076653634376129700109402166852920844113075652e-53",
+          "bound_holds": true
+        },
+        {
+          "order_M": 20,
+          "true_abs_error_85dps": "8.593611076319955932212846334975188889836988542100956518526059861661162284852121500274e-69",
+          "certified_cut_bound_85dps": "4.690082248415970039958634436357572032737565945211289720822885867358662396372136230657e-65",
+          "bound_holds": true
+        },
+        {
+          "order_M": 28,
+          "true_abs_error_85dps": "7.291991754435136949508365880102707379916386184457668476826180175807227982758396739650e-93",
+          "certified_cut_bound_85dps": "1.028119946028461419267793260656280966769893948311791011970283415745413727766421243141e-88",
+          "bound_holds": true
+        }
+      ]
+    },
+    "part4_integer_benchmark_11_10_cleared_first_mode": 21
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
+}

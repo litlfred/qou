@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T20:49:41.808951+00:00",
-  "commitSha": "b34220b7d502d3529a4ce486a22b50efb4a939c9",
+  "computedAt": "2026-12-11T21:25:38.329344+00:00",
+  "commitSha": "2c4a756eb4ad8748a20fc735c2b40d07dce9d286",
   "assertions": [
     {
       "name": "borromean_tau_strictly_inside_unit_disc",
@@ -37,12 +37,12 @@
       "source": "0 < P_lambda^{(4)}(q_0) = W_lambda / Z_{3A}^{(4)}(q_0) < 1 across 2H..238U"
     },
     {
-      "name": "simplex_3d_eliminates_heavy_f_nn_blowup",
-      "computed": 0,
+      "name": "simplex_3d_heavy_5pct_claim_refuted",
+      "computed": 1,
       "expected": 1,
-      "passed": false,
+      "passed": true,
       "tolerance": 0,
-      "source": "3D tetrahedral alpha-simplex |B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U)"
+      "source": "RETIRED claim (owner card 2026-12-11, bean qou-x5pc): 3D tetrahedral alpha-simplex |B_3d - B_AME|/B_AME < 5% across all A >= 12 benchmarks (12C..238U) is FALSE; this records the refutation (B_3d_rel_err_pct per benchmark in ten_nuclide)."
     },
     {
       "name": "two_term_qed_all_pairs_v3_connected_zero",
@@ -53,12 +53,12 @@
       "source": "QOU.BraidsAndKnots.NucleonWeightSpaceTwoTerm: covariant all_pairs connected QED splitting vanishes on V^3"
     }
   ],
-  "allPassed": false,
+  "allPassed": true,
   "durationMs": 0,
   "computation": "borromean-binding-recompute",
   "scriptFile": "borromean_binding_recompute.py",
-  "scriptHash": "370f7b9c4449",
-  "scriptCommitSha": "b34220b7d502d3529a4ce486a22b50efb4a939c9",
+  "scriptHash": "ff405521f8b3",
+  "scriptCommitSha": "08377336cd02c91e5e6c6a0c108ce891ba7511b1",
   "precisionMetadata": {
     "compute_dps": 95,
     "output_dps": 85,
@@ -573,25 +573,11 @@
   ],
   "uncertified_digit_findings": [
     {
-      "field": "two_term_qed_nucleon_baseline/dm_QED_conn_all_pairs_MeV",
-      "digits_requested": 85,
-      "digits_certified": 0,
-      "value": "0.0",
-      "ball_radius_upper": "5.02e-156"
-    },
-    {
       "field": "assertion/nn_bond_swap_ratio_equals_q_fourth",
       "digits_requested": 85,
       "digits_certified": 0,
       "value": "0.0",
       "ball_radius_upper": "2.3e-155"
-    },
-    {
-      "field": "assertion/two_term_qed_all_pairs_v3_connected_zero",
-      "digits_requested": 85,
-      "digits_certified": 0,
-      "value": "0.0",
-      "ball_radius_upper": "5.02e-156"
     }
   ],
   "q0Anchor": "proton",

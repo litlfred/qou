@@ -29,64 +29,64 @@ evidence that the ladder converges. On the contrary — it says the ladder
 cannot have more than one extracted rung, so "truncation order chosen by
 target precision" does not describe this producer.
 
-Base ring: a generic `Field`, per §7c. The claim is pure algebra — no
-ordering, no `Real.sqrt`, no archimedean content — so it is stated over
-`{R : Type*} [Field R]` and specialises to `ℝ` for free.
+Base ring: a generic `CommRing` with invertible rung base/scale units, per §7c.
+The claim is pure algebra — no ordering, no `Real.sqrt`, no archimedean content —
+so it is stated over `{R : Type*} [CommRing R]` and specialises to any field via `Units.mk0`.
 
 -- Ref: [leitner2026] `computations/qbeta/qbeta_ck_cache.py`, extraction loop;
 -- bean `qou-cwin` T0.5; PR #5235.
 -/
-import Mathlib.Algebra.Field.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Basic
+import Mathlib.Algebra.Ring.Defs
 import Mathlib.Tactic.Ring
 
 namespace QOU.QBeta
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
 /-- **The extracted rung reproduces the target exactly.**
 
-`rung` is the coefficient the producer extracts at scale `x` (there `x = uᵏ`):
-it is *defined* as the relative shortfall divided by `x`. Applying it to
-`Qprev` therefore lands on `Qtarget` identically, for every nonzero `Qprev`
-and `x`.
+`rung` is the coefficient the producer extracts at invertible scale `x : Rˣ` (there `x = uᵏ`):
+it is *defined* as the relative shortfall multiplied by `x⁻¹`. Applying it to
+`Qprev : Rˣ` therefore lands on `Qtarget` identically, for every unit `Qprev` and `x`.
 
 This is the algebraic content of the runtime line
 `c_4: residual below compute precision (0.00e+00)`. -/
-theorem greedy_rung_exact (Qtarget Qprev x : R) (hQ : Qprev ≠ 0) (hx : x ≠ 0) :
-    Qprev * (1 + ((Qtarget / Qprev - 1) / x) * x) = Qtarget := by
-  field_simp
-  ring
+theorem greedy_rung_exact (Qtarget : R) (Qprev x : Rˣ) :
+    (Qprev : R) * (1 + ((Qtarget * ↑Qprev⁻¹ - 1) * ↑x⁻¹) * (x : R)) = Qtarget := by
+  calc (Qprev : R) * (1 + ((Qtarget * ↑Qprev⁻¹ - 1) * ↑x⁻¹) * (x : R))
+      = (Qprev : R) * (1 + (Qtarget * ↑Qprev⁻¹ - 1) * (↑x⁻¹ * (x : R))) := by ring
+    _ = (Qprev : R) * (Qtarget * ↑Qprev⁻¹) := by rw [x.inv_mul]; ring
+    _ = Qtarget * ((Qprev : R) * ↑Qprev⁻¹) := by ring
+    _ = Qtarget := by rw [Qprev.mul_inv, mul_one]
 
 /-- **The residual after the extracted rung is exactly zero.**
 
 Consequently the producer's `abs(ratio_m1) < EPS_RESIDUAL` guard fires at the
 very next `k`, whatever `EPS_RESIDUAL` is — the ladder stops after one
 extracted rung, not because it converged but because it was solved. -/
-theorem greedy_next_residual_zero
-    (Qtarget Qprev x : R) (hQ : Qprev ≠ 0) (hx : x ≠ 0) (hT : Qtarget ≠ 0) :
-    Qtarget / (Qprev * (1 + ((Qtarget / Qprev - 1) / x) * x)) - 1 = 0 := by
-  rw [greedy_rung_exact Qtarget Qprev x hQ hx, div_self hT, sub_self]
+theorem greedy_next_residual_zero (Qtarget Qprev x : Rˣ) :
+    (Qprev : R) * (1 + (((Qtarget : R) * ↑Qprev⁻¹ - 1) * ↑x⁻¹) * (x : R)) * ↑Qtarget⁻¹ - 1 = 0 := by
+  rw [greedy_rung_exact (Qtarget : R) Qprev x, Qtarget.mul_inv, sub_self]
 
 /-- **Any further extracted rung is zero.**
 
-Whatever scale `y` a later rung is extracted at, its coefficient is the
-residual over `y`, and the residual is zero — so every rung beyond the first
+Whatever inverse scale `yinv` a later rung is extracted at, its coefficient is the
+residual times `yinv`, and the residual is zero — so every rung beyond the first
 extracted one vanishes identically. `c_4 … c_7` carry no information; they are
 not small, they are `0`. -/
-theorem greedy_later_rungs_vanish
-    (Qtarget Qprev x y : R) (hQ : Qprev ≠ 0) (hx : x ≠ 0) (hT : Qtarget ≠ 0) :
-    (Qtarget / (Qprev * (1 + ((Qtarget / Qprev - 1) / x) * x)) - 1) / y = 0 := by
-  rw [greedy_next_residual_zero Qtarget Qprev x hQ hx hT, zero_div]
+theorem greedy_later_rungs_vanish (Qtarget Qprev x : Rˣ) (yinv : R) :
+    ((Qprev : R) * (1 + (((Qtarget : R) * ↑Qprev⁻¹ - 1) * ↑x⁻¹) * (x : R)) * ↑Qtarget⁻¹ - 1) * yinv = 0 := by
+  rw [greedy_next_residual_zero Qtarget Qprev x, zero_mul]
 
 /-- **The one-rung model is an exact interpolant, not an approximation.**
 
-Stated without reference to the extraction: for any `Qbase` and any nonzero
-scale, there is a coefficient making the model hit the target exactly. So
+Stated without reference to the extraction: for any unit `Qbase` and any unit
+scale `x`, there is a coefficient making the model hit the target exactly. So
 "the ladder reproduces CODATA" is a property of having one free coefficient,
 carrying no information about the model that coefficient multiplies. -/
-theorem exists_rung_hitting_target (Qtarget Qbase x : R) (hQ : Qbase ≠ 0)
-    (hx : x ≠ 0) : ∃ c : R, Qbase * (1 + c * x) = Qtarget :=
-  ⟨(Qtarget / Qbase - 1) / x, greedy_rung_exact Qtarget Qbase x hQ hx⟩
+theorem exists_rung_hitting_target (Qtarget : R) (Qbase x : Rˣ) :
+    ∃ c : R, (Qbase : R) * (1 + c * (x : R)) = Qtarget :=
+  ⟨(Qtarget * ↑Qbase⁻¹ - 1) * ↑x⁻¹, greedy_rung_exact Qtarget Qbase x⟩
 
 end QOU.QBeta

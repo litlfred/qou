@@ -256,21 +256,19 @@ lemma min {f g : E → 𝕜} (hf : IsPL 𝕜 f) (hg : IsPL 𝕜 g) :
 /-- A finite `fold max` of scalar PL functions is PL. -/
 lemma fold_max {ι : Type*} (s : Finset ι) (c : 𝕜) {h : ι → E → 𝕜} (hh : ∀ i, IsPL 𝕜 (h i)) :
     IsPL 𝕜 (fun x => s.fold Max.max c (fun i => h i x)) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using const 𝕜 (E := E) c
-  | insert a s ha ih =>
-    simp only [Finset.fold_insert ha]
+  | cons a s ha ih =>
+    simp only [Finset.fold_cons ha]
     exact (hh a).max ih
 
 /-- A finite `fold min` of scalar PL functions is PL. -/
 lemma fold_min {ι : Type*} (s : Finset ι) (c : 𝕜) {h : ι → E → 𝕜} (hh : ∀ i, IsPL 𝕜 (h i)) :
     IsPL 𝕜 (fun x => s.fold Min.min c (fun i => h i x)) := by
-  classical
-  induction s using Finset.induction_on with
+  induction s using Finset.cons_induction with
   | empty => simpa using const 𝕜 (E := E) c
-  | insert a s ha ih =>
-    simp only [Finset.fold_insert ha]
+  | cons a s ha ih =>
+    simp only [Finset.fold_cons ha]
     exact (hh a).min ih
 
 end IsPL

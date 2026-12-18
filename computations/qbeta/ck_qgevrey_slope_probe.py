@@ -67,14 +67,16 @@ from pathlib import Path as _Path  # noqa: E402
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 import _path_bridge as _bridge  # noqa: E402, F401
 from _precision import set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
 
 _HERE = Path(__file__).resolve().parent
 
 # Anchors. q0 = experimental (proton) pin per the 2026-08-07 owner directive;
 # u is the ladder variable as recorded alongside the Ohtsuki kappa comparison.
-Q0 = mpf("1.1099785827513808")
+Q0 = q_at(85)
 U = mpf("0.008517234550156142")
 
 # Dataset A — closed-form c_k. Bounded.
@@ -183,7 +185,7 @@ def main() -> int:
     witness.setdefault("scriptFile", _os.path.basename(__file__))
     _WB.stamp_staleness_metadata(
         witness, script_path=__file__, engine=None, q0_anchor=False)
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2)
     print(f"\nwrote {out}")
     return 0
 
