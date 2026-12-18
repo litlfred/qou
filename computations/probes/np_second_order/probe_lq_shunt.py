@@ -12,6 +12,7 @@ COMP = next(p for p in HERE.parents if p.name == "computations")
 sys.path.insert(0, str(COMP))
 import derived_masses as dm  # noqa: E402
 from qou_substrate.precision import set_compute_dps  # noqa: E402
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402  (mpf JSON encoder ratchet)
 
 set_compute_dps()
 q = sp.symbols("q", positive=True)
@@ -65,4 +66,4 @@ for k, e in cands.items():
 x5 = sp.factor(sp.simplify(hb**3 / h**2))
 print("A5 step x =", x5)
 out = {"q0": str(q0), "A5_step": str(x5), "cells": rows}
-(HERE / "result_lq_shunt.json").write_text(json.dumps(out, indent=1) + "\n")
+(HERE / "result_lq_shunt.json").write_text(json.dumps(out, indent=1, default=_mpf_strict_json_default) + "\n")

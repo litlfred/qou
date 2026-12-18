@@ -1,6 +1,6 @@
 The categorical mass descends to the Iwahori–Hecke algebra. Single-level categorical mass is defined as the absolute value of the Markov trace.
 
-## Statement
+**Statement**
 
 *Let $K$ be a field of characteristic zero and $q \in K$ non-zero and not a root of unity. Let $\int \colon H_n(K, q) \to K$ be the Jones–Markov trace at $z = q^3/(q^2+1)$, let $\mathrm{rad} = \{x : \int xy = 0 \text{ for all } y\}$ be the radical of its pairing (a two-sided ideal, by cyclicity), and put $A := H_n(K, q)/\mathrm{rad}$, on which $\int$ descends to $\int_A$. For $n \geq 2$:*
 

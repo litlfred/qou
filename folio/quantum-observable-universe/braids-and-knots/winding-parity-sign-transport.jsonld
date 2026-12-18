@@ -25,7 +25,7 @@
     "golden-ratio",
     "bar-parity",
     "conjectural-transport",
-    "anti-fit"
+    "zero-free-parameter"
   ],
   "text": "winding-parity-sign-transport.md",
   "provenance": "authored"

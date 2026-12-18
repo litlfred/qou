@@ -116,6 +116,7 @@ growth-rate conclusions are f64 on well-separated quantities.
 """
 from __future__ import annotations
 
+import json
 import math
 import sys
 import warnings
@@ -135,6 +136,7 @@ import mpmath as mp  # noqa: E402
 import numpy as np  # noqa: E402
 from scipy.optimize import linprog  # noqa: E402
 
+from _precision import set_compute_dps  # noqa: E402
 from pyhecke.gram import _hm_mp, gram_matrix_mp  # noqa: E402
 from q_parameter import q_at  # noqa: E402
 
@@ -144,7 +146,7 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-mp.mp.dps = 40
+set_compute_dps(85)
 H_Q0 = float(q_at(mp.mp.dps) - 1 / q_at(mp.mp.dps))
 
 
@@ -294,7 +296,8 @@ def main() -> int:
                        f"obj peak {p_obj[0]}, trM_free peak {p_trm[0]}"))
 
     # ── A4. q_c is far outside the patch, so K is always entangled ────
-    q_c = 3.458099300032797192042069
+    _qc_wit = json.loads((COMP / "k-versus-selected-operator.witness.json").read_text(encoding="utf-8"))
+    q_c = float(_qc_wit["data"]["q_c"])
     h_c = q_c - 1 / q_c
     ok = h_c > 3.0 and H_Q0 < 1.0
     print("\n  4. what the bound DOES secure")

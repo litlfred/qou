@@ -1,4 +1,4 @@
-*Let $\Delta_q \geq 0$ be the $q$-Laplacian on the Reeb bundle, with an orthonormal basis of eigenmodes $e_k$ and eigenvalues $\lambda_k^{(q)} \geq 0$ (conjecturally the [discrete spectrum](#conj:discrete-vortex-spectrum) $\lambda_k^{(q)} = [k]_q^2\,\hbar_q/L_q^2$; the statement uses only $\lambda_k^{(q)} \geq 0$), so that $\rho = \sum_k c_k e_k$ with $\|\rho\|_{L^2}^2 = \sum_k c_k^2$. The :refterm[brane]{#brane} tower is the jet prolongation obtained from the [$q$-resolvent](#def:q-resolvent) of the [$q$-heat equation](#def:q-heat-equation) at $s = \hbar_q^{-2}$:*
+*Let $\Delta_q \geq 0$ be the $q$-Laplacian on the Reeb bundle, with an orthonormal basis of eigenmodes $e_k$ and eigenvalues $\lambda_k^{(q)} \geq 0$ (conjecturally the discrete spectrum $\lambda_k^{(q)} = [k]_q^2\,\hbar_q/L_q^2$; the statement uses only $\lambda_k^{(q)} \geq 0$), so that $\rho = \sum_k c_k e_k$ with $\|\rho\|_{L^2}^2 = \sum_k c_k^2$. The :refterm[brane]{#brane} tower is the jet prolongation obtained from the [$q$-resolvent](#def:q-resolvent) of the [$q$-heat equation](#def:q-heat-equation) at $s = \hbar_q^{-2}$:*
 $$
   T(\rho)
   \;=\;

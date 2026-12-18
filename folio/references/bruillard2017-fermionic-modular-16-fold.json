@@ -1,0 +1,45 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "bruillard2017-fermionic-modular-16-fold",
+  "type": "article",
+  "title": "Fermionic modular categories and the 16-fold way",
+  "author": [
+    {
+      "family": "Bruillard",
+      "given": "Paul"
+    },
+    {
+      "family": "Galindo",
+      "given": "César"
+    },
+    {
+      "family": "Hagge",
+      "given": "Tobias"
+    },
+    {
+      "family": "Ng",
+      "given": "Siu-Hung"
+    },
+    {
+      "family": "Plavnik",
+      "given": "Julia Yael"
+    },
+    {
+      "family": "Rowell",
+      "given": "Eric C."
+    },
+    {
+      "family": "Wang",
+      "given": "Zhenghan"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2017
+      ]
+    ]
+  },
+  "URL": "https://arxiv.org/abs/1603.09294",
+  "note": "ACCESS: light ingest. arXiv:1603.09294v3 [math.QA], 22 Feb 2017, identified from the first page; journal venue (J. Math. Phys. 58, 2017) recalled, not verified here. Spin and super-modular categories, 16-fold way conjecture for minimal modular extensions. Owner upload 2026-12-13; PDF held in litlfred/qou-private commit 873ba3173 (uploads/1603.09294v3.pdf), not committed here."
+}

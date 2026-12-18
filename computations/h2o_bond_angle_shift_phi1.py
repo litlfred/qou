@@ -33,7 +33,7 @@ Two canonical substrate elements (NOT fitted choices):
         σ-bonds"),  tr_M(σ) = z.
 Hence
     Δtr := tr_M(lone) − tr_M(bond) = h·z²  >  0     for every q > 1
-           (h = q − q⁻¹ > 0,  z = 1/(q^{½}+q^{−½}) > 0).
+           (h = q − q⁻¹ > 0,  z = q³/(q² + 1) > 0).
 A positive lone-pair trace excess ⇒ b > 0 ⇒ θ_min < θ₀: the angle
 NARROWS below tetrahedral. CORRECT SIGN — the opposite of the |v| probe.
 
@@ -45,83 +45,115 @@ That is the "additional structure" the owner flagged.
 MAGNITUDE  (Tier 2 — order-of-magnitude only, NOT fitted)
 ---------------------------------------------------------
 Fractional lone-pair trace excess:  Δtr / tr_M(bond) = h·z² / z = h·z.
-At q₀ this is ≈ 0.104 (10.4 %).  The observed fractional angular shift is
-(109.47 − 104.5)/109.47 ≈ 0.045 (4.5 %).  Same sign, same order of
-magnitude.  Converting the trace excess into the energy coefficient b,
-and then into degrees, needs the angular stiffness a (the curvature of
-the tetrahedral well) — which is GEOMETRIC, not a trace output. So the
-exact 4.97° is deliberately NOT claimed here; that would be a fit
-(cf. AGENTS.md "do not fit a seventh ansatz" / formalize-first). This
-probe delivers the q-exact SIGN and the order of magnitude, and isolates
-a (well stiffness) as the one remaining geometric input.
+At q₀ this is ≈ 0.128 (12.8 %, convention D). The observed fractional angular
+shift is (109.47 − 104.5)/109.47 ≈ 0.045 (4.5 %). Same sign, same order of
+magnitude. Converting the trace excess into the energy coefficient b, and then
+into degrees, needs the angular stiffness a (the curvature of the tetrahedral
+well) — which is GEOMETRIC, not a trace output. So the exact 4.97° is
+deliberately NOT claimed here; that would be a fit (cf. AGENTS.md "do not fit
+a seventh ansatz" / formalize-first). This probe delivers the q-exact SIGN and
+the order of magnitude, and isolates a (well stiffness) as the one remaining
+geometric input.
 """
+from __future__ import annotations
+
 import sys
 from pathlib import Path
 
 _HERE = Path(__file__).resolve().parent
-_ROOT = next((_a for _a in Path(__file__).resolve().parents
-                  if (_a / "tools" / "qou-substrate" / "python").is_dir()), _HERE.parents[1])  # …/computations → repo root
-for _p in (str(_HERE),
-           str(_ROOT / "tools" / "pyhecke" / "python"),
-           str(_ROOT / "tools" / "qou-substrate" / "python")):
+_ROOT = next(
+    (_a for _a in Path(__file__).resolve().parents
+     if (_a / "tools" / "qou-substrate" / "python").is_dir()),
+    _HERE.parents[1],
+)
+for _p in (
+    str(_HERE),
+    str(_ROOT / "tools" / "pyhecke" / "python"),
+    str(_ROOT / "tools" / "qou-substrate" / "python"),
+):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-import _path_bridge  # noqa: F401  — substrate modules live in substrate/
-from pyhecke.gram import z, nf_of_word, nf_tr        # the checked trace
-from q_parameter import Q as q0, Q_INV as qi, HA as h  # h = q − q⁻¹
-from witness_base import WitnessBuilder
-from experimental_constants import (
-    ANGLE_H2O_HOH_DEG, ANGLE_H2O_TETRAHEDRAL_DEG,  # comparison targets only
+import _path_bridge  # noqa: F401, E402  — substrate modules live in substrate/
+import mpmath as mp  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from experimental_constants import (  # noqa: E402
+    ANGLE_H2O_HOH_DEG,
+    ANGLE_H2O_TETRAHEDRAL_DEG,  # comparison targets only
 )
+from pyhecke.gram import _nf_of_word_mp  # noqa: E402
+from q_parameter import q_at  # noqa: E402
+from witness_base import WitnessBuilder  # noqa: E402
 
-TOL = 1e-12
+DPS = 85
 
 # Canonical substrate elements (NOT fits — both are named substrate objects):
 LONE_WORD = (0, 1, 0)   # e⁻ = σ₀σ₁σ₀, intra-block electron pair (gram.NF_BASIS[5])
 BOND_WORD = (0,)        # σ, cross-block O–H bonding generator (water.lean)
 
 
+def _tr_m_of_word_mp(word: tuple[int, ...], z_val: mp.mpf, h_val: mp.mpf) -> mp.mpf:
+    """Markov trace tr_M on the H₃(q) NF basis [1, σ₀, σ₁, σ₀σ₁, σ₁σ₀, σ₀σ₁σ₀] at 85 dps."""
+    nf = _nf_of_word_mp(word, h_val)
+    weights = [
+        mp.mpf(1),
+        z_val,
+        z_val,
+        z_val ** 2,
+        z_val ** 2,
+        h_val * z_val ** 2 + z_val,
+    ]
+    return mp.fsum(c * w for c, w in zip(nf, weights))
+
+
 def main() -> None:
+    set_compute_dps(DPS)
+    tol = mp.mpf("1e-70")
+
+    q0 = q_at(DPS)
+    qi = mp.mpf(1) / q0
+    h = q0 - qi
+    z = q0 ** 3 / (q0 ** 2 + mp.mpf(1))
+
     print("=" * 70)
     print("H₂O BOND-ANGLE SHIFT FROM THE MARKOV TRACE (not |Φ₁|)")
     print("=" * 70)
-    print(f"q₀ = {q0:.10f}   z = {z:.10f}   h = {h:.10f}")
+    print(f"q₀ = {float(q0):.10f}   z = {float(z):.10f}   h = {float(h):.10f}")
     print()
 
-    tr_lone = float(nf_tr(nf_of_word(LONE_WORD)))   # h z² + z
-    tr_bond = float(nf_tr(nf_of_word(BOND_WORD)))   # z
-    delta_tr = tr_lone - tr_bond                    # h z² (lone-pair excess)
-    closed_form = float(h * z ** 2)                 # predicted Δtr
-    frac_excess = delta_tr / tr_bond                # h z
+    tr_lone = _tr_m_of_word_mp(LONE_WORD, z, h)   # h z² + z
+    tr_bond = _tr_m_of_word_mp(BOND_WORD, z, h)   # z
+    delta_tr = tr_lone - tr_bond                  # h z² (lone-pair excess)
+    closed_form = h * z ** 2                      # predicted Δtr
+    frac_excess = delta_tr / tr_bond              # h z
 
-    theta0 = ANGLE_H2O_TETRAHEDRAL_DEG
-    theta_obs = ANGLE_H2O_HOH_DEG
+    theta0 = mp.mpf(str(ANGLE_H2O_TETRAHEDRAL_DEG))
+    theta_obs = mp.mpf(str(ANGLE_H2O_HOH_DEG))
     frac_shift_obs = (theta0 - theta_obs) / theta0
 
-    print(f"  tr_M(lone = e⁻ = σ₀σ₁σ₀) = {tr_lone:.10f}   (= h z² + z)")
-    print(f"  tr_M(bond = σ, O–H)      = {tr_bond:.10f}   (= z)")
-    print(f"  Δtr = tr_M(lone) − tr_M(bond) = {delta_tr:.10f}")
-    print(f"      closed form  h z²         = {closed_form:.10f}   "
-          f"(match: {abs(delta_tr - closed_form) < TOL})")
-    print()
-    print(f"  SIGN: Δtr {'>' if delta_tr > 0 else '≤'} 0  ⇒  b "
-          f"{'>' if delta_tr > 0 else '≤'} 0  ⇒  θ_min "
-          f"{'<' if delta_tr > 0 else '≥'} θ₀  (angle "
-          f"{'NARROWS' if delta_tr > 0 else 'does NOT narrow'})")
-    print(f"  observed: θ₀={theta0:.2f}° → θ_obs={theta_obs:.1f}°  (narrows ✓)")
-    print()
-    print(f"  MAGNITUDE (order-of-magnitude, not fitted):")
-    print(f"    fractional trace excess  h z = {frac_excess:.4f}  ({100*frac_excess:.1f} %)")
-    print(f"    observed angular shift       = {frac_shift_obs:.4f}  ({100*frac_shift_obs:.1f} %)")
-    print(f"    → same sign, same order of magnitude; exact ° needs the")
-    print(f"      geometric stiffness a (NOT a trace output) — left open.")
-    print()
-
     sign_ok = delta_tr > 0
-    closed_ok = abs(delta_tr - closed_form) < TOL
+    closed_ok = abs(delta_tr - closed_form) < tol
 
-    w = WitnessBuilder("h2o-bond-angle-shift-phi1", engine="python")
+    print(f"  tr_M(lone = e⁻ = σ₀σ₁σ₀) = {float(tr_lone):.10f}   (= h z² + z)")
+    print(f"  tr_M(bond = σ, O–H)      = {float(tr_bond):.10f}   (= z)")
+    print(f"  Δtr = tr_M(lone) − tr_M(bond) = {float(delta_tr):.10f}")
+    print(f"      closed form  h z²         = {float(closed_form):.10f}   "
+          f"(match < 1e-70: {closed_ok})")
+    print()
+    print(f"  SIGN: Δtr {'>' if sign_ok else '≤'} 0  ⇒  b "
+          f"{'>' if sign_ok else '≤'} 0  ⇒  θ_min "
+          f"{'<' if sign_ok else '≥'} θ₀  (angle "
+          f"{'NARROWS' if sign_ok else 'does NOT narrow'})")
+    print(f"  observed: θ₀={float(theta0):.2f}° → θ_obs={float(theta_obs):.1f}°  (narrows ✓)")
+    print()
+    print("  MAGNITUDE (order-of-magnitude, not fitted):")
+    print(f"    fractional trace excess  h z = {float(frac_excess):.4f}  ({100.0 * float(frac_excess):.1f} %)")
+    print(f"    observed angular shift       = {float(frac_shift_obs):.4f}  ({100.0 * float(frac_shift_obs):.1f} %)")
+    print("    → same sign, same order of magnitude; exact ° needs the")
+    print("      geometric stiffness a (NOT a trace output) — left open.")
+    print()
+
+    w = WitnessBuilder("h2o-bond-angle-shift-phi1", engine="mpmath")
     w.set_description(
         "H₂O H–O–H angle shift via the Markov trace tr_M (owner correction: "
         "use the checked trace, not |Φ₁|, so the q-commutator structure is "
@@ -132,17 +164,17 @@ def main() -> None:
         "magnitude left to the geometric angular stiffness a (not fitted)."
     )
     w.set_content_block("prop:h2o-bond-angle-shift")
-    w.add_parameter("q", float(q0))
-    w.add_parameter("z", float(z))
-    w.add_parameter("h", float(h))
-    w.add_data("tr_M_lone_pair_e_minus", tr_lone)
-    w.add_data("tr_M_bond_pair_sigma", tr_bond)
-    w.add_data("delta_tr_lone_minus_bond", delta_tr)
-    w.add_data("delta_tr_closed_form_h_z2", closed_form)
-    w.add_data("fractional_trace_excess_hz", frac_excess)
-    w.add_data("observed_theta0_deg", theta0)
-    w.add_data("observed_theta_hoh_deg", theta_obs)
-    w.add_data("observed_fractional_angular_shift", frac_shift_obs)
+    w.add_parameter("q", fmt(q0))
+    w.add_parameter("z", fmt(z))
+    w.add_parameter("h", fmt(h))
+    w.add_data("tr_M_lone_pair_e_minus", fmt(tr_lone))
+    w.add_data("tr_M_bond_pair_sigma", fmt(tr_bond))
+    w.add_data("delta_tr_lone_minus_bond", fmt(delta_tr))
+    w.add_data("delta_tr_closed_form_h_z2", fmt(closed_form))
+    w.add_data("fractional_trace_excess_hz", fmt(frac_excess))
+    w.add_data("observed_theta0_deg", fmt(theta0))
+    w.add_data("observed_theta_hoh_deg", fmt(theta_obs))
+    w.add_data("observed_fractional_angular_shift", fmt(frac_shift_obs))
     w.add_assertion(
         "lone-pair trace exceeds bond-pair trace (Δtr > 0 ⇒ angle narrows)",
         computed=bool(sign_ok),
@@ -165,7 +197,7 @@ def main() -> None:
         "pair → wrong sign → angle opened ~140°); tr_M keeps the h z² "
         "commutator weight of the intra-block electron pair e⁻, giving "
         "tr_M(lone) − tr_M(bond) = h z² > 0 → b > 0 → θ_min < θ₀ (narrows, "
-        "correct). q-exact sign + right order of magnitude (h z ≈ 10.4 % vs "
+        "correct). q-exact sign + right order of magnitude (h z vs "
         "observed 4.5 %). The exact degrees need the geometric angular "
         "stiffness a; deliberately not fitted (formalize-first).",
     )

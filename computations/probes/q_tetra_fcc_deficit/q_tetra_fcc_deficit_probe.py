@@ -6,7 +6,7 @@ mpmath throughout; q0 from the proton pin. No measured value enters.
 import json, sys, os
 from mpmath import mp, mpf, matrix, sqrt, acos, cosh, log, pi, degrees, lu_solve
 
-mp.dps = 50
+mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 _comp = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 for _p in (os.path.join(_comp, "substrate"), _comp):
     sys.path.insert(0, _p)

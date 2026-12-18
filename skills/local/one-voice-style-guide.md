@@ -268,7 +268,7 @@ left by the chapter-restructure migration is meaningless out of context
 and is a hard defect. Run
 `bun run cat-harness-tools/pipeline/qa-section-title-audit.ts` before committing
 chapter-manifest changes. (Note: the bilingual Franco-Russian terminal section
-headings below — `Задачи: Worked Problems`, `Notes et remarques: Notes and Remarks`,
+headings below — `Задачи: <description>`, `Notes et remarques: <description>`,
 and `Compléments sur <sujet>: Complements on <Topic>` — attach the colon directly
 to the Cyrillic/French prefix with a capitalised multi-word subtitle after `: `,
 so they never match the ` : <lowercase-tag>` auto-split defect.)
@@ -285,6 +285,13 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
 2. Worked Problems      (sec:<chapter>-zadachi:      "Задачи: <locale translation>")
 3. EGA/SGA Commentary   (sec:<chapter>-complements:  "Notes et remarques: ..." or "Compléments sur ...: ...")
 ```
+
+**Owner, 2026-12-14 (every chapter, not only the pure-mathematics scope):**
+the French and Russian sections are always the last sections of the chapter,
+and each title is `<foreign tag>: <description of what this section covers>`.
+A bare translation of the tag (`Worked Problems`, `Notes and Remarks`) is not a
+description. `folio/pipeline/ega-sga-remarks-audit.ts` enforces both
+(`terminal-section-order`, `generic-bilingual-subtitle`).
 
 ### 1. Exact Chapter & Section Scope (`FRANCO_RUSSIAN_MATH_SCOPE` — Physics Excluded)
 
@@ -340,7 +347,7 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
    spine dependents) is placed in `sec:<chapter>-zadachi` immediately after the
    deductive spine (and before `Notes et remarques` / `Compléments`), ordered
    topologically and in chapter reading order:
-   - Single section (`<= 35` blocks): **`Задачи: Worked Problems`**
+   - Single section (`<= 35` blocks): **`Задачи: <description of what the problems cover>`**, e.g. *`Задачи: the structures of a quantum universe on SU(2)`*
    - Sub-split sections or subsections (`> 35` blocks, each `<= 35` blocks and
      always $\ge 2$ subsections if nested): **`Задачи: Worked Problems on <Topic>`**
    - **Script discipline (STRICT):** Always write authentic Russian Cyrillic
@@ -352,7 +359,7 @@ deductive spine and end-of-chapter *Compléments* with the Russian *задачн
    it) is placed at the end of the chapter after `Задачи`, ordered
    topologically so any remark $R_1$ referenced by remark $R_2$ precedes $R_2$:
    - Single terminal section (`<= 35` remarks):
-     **`Notes et remarques: Notes and Remarks`**
+     **`Notes et remarques: <description of what the remarks cover>`**
    - Sub-split topical sections or subsections (`> 35` remarks, each `<= 35`
      blocks):
      **`Compléments sur <sujet français accentué>: <locale translation>`**

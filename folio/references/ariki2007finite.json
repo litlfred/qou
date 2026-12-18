@@ -1,0 +1,21 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "ariki2007finite",
+  "type": "article",
+  "title": "Finite dimensional Hecke algebras",
+  "author": [
+    {
+      "family": "Ariki",
+      "given": "Susumu"
+    }
+  ],
+  "issued": {
+    "date-parts": [
+      [
+        2007
+      ]
+    ]
+  },
+  "number": "arXiv:0708.0446",
+  "URL": "https://arxiv.org/abs/0708.0446"
+}

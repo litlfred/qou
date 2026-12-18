@@ -8,4 +8,4 @@ $$
 
 2. *(CCC-3) **Only degree $\geq 1$ data crosses.** At each boundary the degree-$0$ algebra vanishes ($A_0|_{\mathcal{S}_b} = 0$). In the boundary datum every degree-$0$ section is zero, and two sections have the same boundary datum exactly when they differ by a degree-$0$ section; so no degree-$0$ observable can detect a difference across the boundary, and the data that crosses is the degree $\geq 1$ quotient.*
 
-The inheritance condition CCC-2, that each aeon's initial boundary datum equals the terminal boundary datum of its predecessor, is not part of this statement; it is [the aeon-inheritance conjecture](#conj:aeon-boundary-inheritance).
+The inheritance condition CCC-2, that each aeon's initial boundary datum equals the terminal boundary datum of its predecessor, is not part of this statement; it is the aeon-inheritance conjecture, stated separately.

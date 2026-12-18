@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/rem-collatz-substrate-and-kummer-clearance",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:collatz-substrate-and-kummer-clearance",
+  "kind": "remark",
+  "title": "Zero-strand skein derivation of $\\mathcal{C}_q$ and level-$2$ Kummer clearance on Bring's surface",
+  "uses": [
+    "papers/speculative-open-problems/blocks/sec-collatz-intro",
+    "papers/quantum-observable-universe/blocks/prop-q-syracuse-lift",
+    "papers/quantum-observable-universe/blocks/conj-qou-obstruction-reduction"
+  ],
+  "tags": [
+    "collatz",
+    "skein-module",
+    "kummer-obstruction",
+    "brings-surface",
+    "rung-1a"
+  ],
+  "leanRef": "qou:QOU.Observations.collatz_substrate_link",
+  "text": "collatz-substrate-and-kummer-clearance.md",
+  "provenance": "authored"
+}

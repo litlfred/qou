@@ -1,7 +1,6 @@
 *The Markov trace of the Borromean braid
-$\beta_{\mathrm{Bor}} = (\sigma_1^{-1}\sigma_2)^3$ on $H_3(q)$,
-evaluated via the Jones polynomial of the Borromean rings
-$\mathcal{B}_3$, admits the exact closed form*
+$\beta_{\mathrm{Bor}} = (\sigma_1^{-1}\sigma_2)^3$ on $H_3(q)$, at the
+Markov parameter $z = q^3/(q^2 + 1)$, has the exact closed form*
 
 $$
   \boxed{\;\;

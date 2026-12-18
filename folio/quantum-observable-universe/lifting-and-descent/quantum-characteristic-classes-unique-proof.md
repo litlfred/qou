@@ -1,4 +1,4 @@
-**Proof.** The class does not depend on choices because every choice that can be changed is changed by a section of the central kernel, and a central change of the lifts on double overlaps changes the defect on triple overlaps by exactly a Čech coboundary.
+The class does not depend on choices because every choice that can be changed is changed by a section of the central kernel, and a central change of the lifts on double overlaps changes the defect on triple overlaps by exactly a Čech coboundary.
 
 Fix the central extension $1 \to \mathcal{B} \to \mathfrak{G}_{n+1} \to \mathfrak{G}_n \to 1$ and the global object $g$ of $\mathfrak{G}_n$ to be lifted, and let $\xi$ and $\xi'$ be two choices of lifts, on the same cover, of the gluing isomorphisms of $g$. Both lie over the same isomorphisms downstairs, so on each double overlap $\beta_{\alpha\beta} = \xi'_{\alpha\beta}\,\xi_{\alpha\beta}^{-1}$ maps to the identity and is a section of $\mathcal{B}$. Writing $\xi' = \beta\,\xi$ and moving the central factors $\beta$ to the front in the defect $c'_{\alpha\beta\gamma} = \xi'_{\alpha\beta}\,\xi'_{\beta\gamma}\,(\xi'_{\alpha\gamma})^{-1}$ gives
 $$

@@ -60,7 +60,8 @@ from q_parameter import Q_MP as Q0  # noqa: E402 — canonical proton-pinned q0
 from _precision import set_compute_dps  # noqa: E402
 from witness_base import WitnessBuilder  # noqa: E402
 
-DPS = set_compute_dps(40)
+set_compute_dps(80)
+DPS = mp.mp.dps
 q0 = mp.mpf(str(Q0))
 h = q0 - 1 / q0                       # Hecke differential q − q⁻¹
 

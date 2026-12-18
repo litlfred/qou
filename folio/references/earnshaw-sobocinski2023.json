@@ -1,0 +1,30 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "earnshaw-sobocinski2023",
+  "type": "paper-conference",
+  "title": "String Diagrammatic Trace Theory",
+  "author": [
+    {
+      "family": "Earnshaw",
+      "given": "Matthew"
+    },
+    {
+      "family": "Sobociński",
+      "given": "Paweł"
+    }
+  ],
+  "container-title": "48th International Symposium on Mathematical Foundations of Computer Science (MFCS 2023)",
+  "collection-title": "LIPIcs",
+  "collection-number": 272,
+  "number": "43",
+  "issued": {
+    "date-parts": [
+      [
+        2023
+      ]
+    ]
+  },
+  "DOI": "10.4230/LIPIcs.MFCS.2023.43",
+  "URL": "https://doi.org/10.4230/LIPIcs.MFCS.2023.43",
+  "note": "ACCESS: owner-supplied PDF read for this ingest 2026-12-13, not placed in library/ or redistributed (light ingest, owner 2026-12-04). Uploaded copy is arXiv:2306.16341v1. The LIPIcs version is open access (LIPIcs publishes under CC BY 4.0); DOI from the Dagstuhl DROPS page by web search 2026-12-13; collection number UNVERIFIED. Depth: abstract, introduction, statements. Result: Mazurkiewicz trace languages are exactly symmetric monoidal languages over monoidal distributed alphabets; Zielonka asynchronous automata coincide with symmetric monoidal automata; traces serialised via symmetric premonoidal string diagrams. Offers a string-diagram (monoidal-category) reading of the trace monoid. Nothing wired."
+}

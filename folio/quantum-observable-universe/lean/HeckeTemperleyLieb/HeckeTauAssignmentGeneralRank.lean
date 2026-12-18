@@ -45,7 +45,6 @@ namespace QOU.Machinery.CoxeterParabolic
 
 open CoxeterSystem List
 open QOU.Machinery.HeckeGeneral
-open scoped Classical
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)
 

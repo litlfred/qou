@@ -22,6 +22,13 @@ for Bean qou-eas4 (Epic qou-9pl8):
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import sys as _s0, pathlib as _p0; _s0.path.insert(0, str(next(p for p in _p0.Path(__file__).resolve().parents if p.name == "computations") / "qbeta")); import qbeta_e0 as _qbeta_e0  # noqa: E401,E402,E702 (#8590) order-zero E_0 routed + labelled, owner ruling 2026-11-20
 import sys as _sys_tt
 from pathlib import Path as _Path_tt
@@ -1207,7 +1214,7 @@ def main() -> int:
         reason="measures the mu-p substrate tension: the probe solves both pins itself "
                "(q_proton from m_p/m_e, q_muon from m_mu/m_e) and reports each under its own key"))
     witness_out = Path(__file__).with_name("np-two-term-qed-mup-tension-probe.witness.json")
-    witness_out.write_text(json.dumps(witness_payload, indent=2, ensure_ascii=False) + "\n")
+    atomic_write_json(witness_out, witness_payload, indent=2, ensure_ascii=False)
 
     return 0
 

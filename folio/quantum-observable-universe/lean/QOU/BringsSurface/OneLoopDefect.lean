@@ -22,21 +22,23 @@ namespace QOU.Brings.OneLoop
 
 variable {K A : Type*} [CommRing K] [Ring A] [Algebra K A]
 
-theorem loop_trace (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
+theorem loop_trace (τ : A →+ K) (hτ_smul : ∀ (r : K) (x : A), τ (r • x) = r * τ x)
+    (s₀ s₁ : A) (h z : K)
     (hcyc : ∀ x y : A, τ (x * y) = τ (y * x))
     (hone : τ 1 = 1) (h0 : τ s₀ = z)
     (hrel : s₀ * s₀ = h • s₀ + 1) (hmark : τ ((s₀ * s₀) * s₁) = z * τ (s₀ * s₀)) :
     τ (s₀ * s₁ * s₀) = z * (h * z + 1) := by
   have : τ (s₀ * s₁ * s₀) = τ ((s₀ * s₀) * s₁) := by
     rw [hcyc (s₀ * s₁) s₀, ← mul_assoc]
-  rw [this, hmark, hrel, map_add, map_smul, h0, hone, smul_eq_mul]
+  rw [this, hmark, hrel, map_add, hτ_smul, h0, hone]
 
-theorem loop_defect (τ : A →ₗ[K] K) (s₀ s₁ : A) (h z : K)
+theorem loop_defect (τ : A →+ K) (hτ_smul : ∀ (r : K) (x : A), τ (r • x) = r * τ x)
+    (s₀ s₁ : A) (h z : K)
     (hcyc : ∀ x y : A, τ (x * y) = τ (y * x))
     (hone : τ 1 = 1) (h0 : τ s₀ = z) (h1 : τ s₁ = z)
     (hrel : s₀ * s₀ = h • s₀ + 1) (hmark : τ ((s₀ * s₀) * s₁) = z * τ (s₀ * s₀)) :
     τ (s₀ * s₁ * s₀) - τ s₀ * τ s₁ * τ s₀ = z * (1 + h * z - z ^ 2) := by
-  rw [loop_trace τ s₀ s₁ h z hcyc hone h0 hrel hmark, h0, h1]; ring
+  rw [loop_trace τ hτ_smul s₀ s₁ h z hcyc hone h0 hrel hmark, h0, h1]; ring
 
 theorem defect_zero_iff [IsDomain K] (q : Kˣ) (z : K) :
     1 + ((q : K) - ↑q⁻¹) * z - z ^ 2 = 0 ↔ z = q ∨ z = -↑q⁻¹ := by

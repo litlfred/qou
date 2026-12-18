@@ -1,0 +1,38 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-convention-d-is-hecke-twist",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:convention-d-is-hecke-twist",
+  "kind": "proposition",
+  "title": "The two-row Markov parameter is the ribbon twist of the Hecke crossing",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/rem-exclusion-forces-convention-d",
+    "papers/quantum-observable-universe/blocks/conj-vacuum-ring-sqrt-q"
+  ],
+  "cites": [
+    "references/turaev1994",
+    "references/kassel1995",
+    "references/jones1985",
+    "references/goodman-delaharpe-jones1989"
+  ],
+  "tags": [
+    "two-row-markov-trace",
+    "ribbon",
+    "twist",
+    "markov-trace",
+    "temperley-lieb",
+    "vacuum-ring",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.ConventionDRibbon.convention_d_of_markov",
+  "text": "convention-d-is-hecke-twist.md",
+  "provenance": "authored"
+}
