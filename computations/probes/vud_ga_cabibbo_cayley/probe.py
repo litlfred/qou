@@ -99,11 +99,11 @@ C = {}
 C['g_A0(q0)'] = float((gnum/gden).subs(q, q0))
 C['|V_ud|(q0)'] = float(sp.sqrt(vud.subs(q, q0)))
 C['|V_us|(q0)'] = float(sp.sqrt(vus.subs(q, q0)))
-C['|V_us| vs PDG 0.2243 rel %'] = 100*(C['|V_us|(q0)']/0.2243 - 1)
-Vud_pdg = 0.97373
-C['implied g_A0 from sum rule at PDG |V_ud|'] = (5/Vud_pdg**2 + 55)/48
-for lab, g in [('FLAG 1.246', 1.246), ('PDG lambda 1.2754', 1.2754)]:
-    C[f'implied |V_ud| from sum rule at g_A {lab}'] = (5/(48*g - 55))**0.5
+C['|V_us| vs PDG 0.2243 rel %'] = 100*(C['|V_us|(q0)']/float(sp.Rational('0.2243')) - 1)
+Vud_pdg = sp.Rational('0.97373')  # comparator, exact decimal
+C['implied g_A0 from sum rule at PDG |V_ud|'] = float((5/Vud_pdg**2 + 55)/48)
+for lab, g in [('FLAG 1.246', sp.Rational('1.246')), ('PDG lambda 1.2754', sp.Rational('1.2754'))]:
+    C[f'implied |V_ud| from sum rule at g_A {lab}'] = float(sp.sqrt(5/(48*g - 55)))
 C['framework |V_ub|, J'] = '0, 0 (forced) vs PDG |V_ub| = 3.82e-3, J = 3.08e-5'
 out['C_comparison'] = C
 print(json.dumps(out, indent=1))
