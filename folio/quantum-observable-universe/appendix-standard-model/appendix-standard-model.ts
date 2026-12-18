@@ -18,6 +18,7 @@ export default chapter({
       label: "sec:sm-gauge-symmetry",
       blocks: [
         "sm-intro",
+        "appendix-standard-model-chapter-thread",
         "sm-lagrangian-selection-rules",
       ],
     }),

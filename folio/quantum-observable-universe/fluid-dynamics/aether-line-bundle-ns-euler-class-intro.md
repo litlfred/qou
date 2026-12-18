@@ -1,0 +1,1 @@
+Two remarks remain here after the Navier--Stokes obstruction moved to Volume I ([the obstruction](#sec:aether-ns-obstruction)). One reads that obstruction as the closing of a Hecke spectral gap. The other gives a topological selection rule on the obstructions to vortex reconnection.

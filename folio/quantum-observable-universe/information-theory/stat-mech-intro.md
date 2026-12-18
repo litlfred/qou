@@ -1,0 +1,1 @@
+This short section separates macroscopic from microscopic thermodynamics. KMS passivity and Landauer's erasure work hold for the aether as a whole. A single bond or crossing, by contrast, carries no thermodynamic content of its own.
