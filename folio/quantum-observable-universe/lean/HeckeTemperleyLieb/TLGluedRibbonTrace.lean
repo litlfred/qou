@@ -51,7 +51,7 @@ theorem vac_cross_cap :
   have hg : gen δ 1 0 * gen δ 1 0 = δ • gen δ 1 0 := gen_sq (by norm_num)
   have hC : C δ A 1 0 0 0 = A • 1 - Ring.inverse A • gen δ 1 0 :=
     X_eq (δ := δ) (A := A) (N := 1) (i := 0) (by norm_num)
-  have hδu : Ring.inverse δ * δ = 1 := Ring.inverse_mul_cancel δ (isUnit_of_mul_eq_one δ ε hε)
+  have hδu : Ring.inverse δ * δ = 1 := Ring.inverse_mul_cancel δ (IsUnit.of_mul_eq_one (a := δ) ε hε)
   have hAu : Ring.inverse A * A = 1 := Ring.inverse_mul_cancel A hA
   have key : gen δ 1 0 * ((ι ^ ((0 + 1) * (0 + 1)) • C δ A 1 0 0 0 : TLFin K δ 1)) * vacTL δ =
       (-(ι * Ring.inverse A ^ 3)) • gen δ 1 0 := by
@@ -71,7 +71,7 @@ theorem evG_eq_smul_vacIdem : evG (T := T) (hε := hε) = δ • vacIdem := by
   rw [← gl_smul]
   refine gl_congr 1 _ _ _ _ _ _ ?_
   simp only [capQ0, vacQ, vacTL]
-  rw [← RingCon.coe_smul, smul_smul, mul_comm, Ring.inverse_mul_cancel δ (isUnit_of_mul_eq_one δ ε hε),
+  rw [← RingCon.coe_smul, smul_smul, mul_comm, Ring.inverse_mul_cancel δ (IsUnit.of_mul_eq_one (a := δ) ε hε),
     one_smul]
 
 variable (hι : ι ^ 2 = -1)

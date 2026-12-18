@@ -166,7 +166,7 @@ theorem ptr_eq_smul_one (hc : M * deltaF (s ^ 2) m m' = deltaF (s ^ 2) m m' * M)
       exact mul_left_cancel₀ (hstr i (by omega)) hst
   have hi : ptr s M i i = ptr s M ⟨0, by omega⟩ ⟨0, by omega⟩ := hdiag i i.isLt
   ext a b
-  rw [smul_apply, one_apply, smul_eq_mul, hi]
+  rw [smul_apply (A := _), one_apply, smul_eq_mul, hi]
   by_cases h : a = b
   · subst h; rw [if_pos rfl, mul_one]; exact hdiag a a.isLt
   · rw [if_neg h, mul_zero]; exact ptr_offdiag s M hgr a b h
@@ -231,9 +231,9 @@ theorem ptr_rCheck_top :
     have h := rSum_apply_top s hs d d (rOrder d d) r r.isLt ((0 : Fin (d + 1)), r)
     simp only [Fin.eta, Fin.zero_eta] at h
     simp only [Prod.swap]
-    rw [h, if_neg, mul_zero, mul_zero]
-    intro he
-    exact hr (congrArg Prod.fst he).symm
+    have hne : ((0 : Fin (d + 1)), r) ≠ (r, 0) := fun he => hr (congrArg Prod.fst he).symm
+    rw [h]
+    simp [hne]
   · simp
 
 variable (hq2 : s ^ 2 - (s ^ 2)⁻¹ ≠ 0)

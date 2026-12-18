@@ -7,6 +7,7 @@ import Mathlib.LinearAlgebra.Span.Basic
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.SchurWeyl.OcneanuWeight — the Ocneanu/Markov weight at general `n`

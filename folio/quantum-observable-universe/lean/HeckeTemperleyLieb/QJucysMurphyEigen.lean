@@ -3,6 +3,10 @@ import HeckeTemperleyLieb.QJucysMurphy
 import HeckeTemperleyLieb.HoefsmitRepGeneral
 import HeckeTemperleyLieb.SytRowSuperstandard
 
+-- Lean v4.35 port: unfold at default transparency (as before v4.35 tightened `isDefEq` transparency).
+set_option backward.isDefEq.respectTransparency false
+
+
 /-!
 # `QOU.SchurWeyl.QJucysMurphyEigen` — the `q`-Jucys–Murphy eigenvalue (bean `qou-t8qh`)
 
@@ -255,7 +259,7 @@ theorem seminormalRepOf_qJM (qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.
       rw [qJM_succ K q qi n hkn, map_mul, map_mul,
         seminormalRepOf_σ, seminormalRepOf_qJM qi hqi hq2 n hN k (by omega)]
       show genMat q (k + 1) _ _ * jmDiagValR q (k + 1) * genMat q (k + 1) _ _ = _
-      rw [genMat_conj_jmDiagValR_of_isUnit q (isUnit_of_mul_eq_one q qi hqi) hq2 (k + 1)
+      rw [genMat_conj_jmDiagValR_of_isUnit q (IsUnit.of_mul_eq_one (a := q) qi hqi) hq2 (k + 1)
         (by omega) (by omega)]
 
 /-- **The inverse Murphy element acts by the inverse eigenvalue** (commutative ring). -/
@@ -267,7 +271,7 @@ theorem seminormalRepOf_qJMInv (qi : K) (hqi : q * qi = 1) (hq2 : GenericParamet
   calc seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k)
       = seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k)
           * (jmDiagValR q (k + 1) * jmDiagValInvR q (k + 1)) := by
-        rw [jmDiagValR_mul_inv q (isUnit_of_mul_eq_one q qi hqi), mul_one]
+        rw [jmDiagValR_mul_inv q (IsUnit.of_mul_eq_one (a := q) qi hqi), mul_one]
     _ = (seminormalRepOf q qi hqi hq2 n hN (qJMInv K q qi n k) * jmDiagValR q (k + 1))
           * jmDiagValInvR q (k + 1) := by rw [mul_assoc]
     _ = jmDiagValInvR q (k + 1) := by rw [h2, one_mul]
@@ -401,8 +405,8 @@ factor by which `q^{2·content}` changes when the content moves by `d`.  This is
 branch of the inductive step. -/
 theorem seminormalParam_sq_of_one (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
     seminormalParam q 1 ^ 2 = q ^ (2 * (1 : ℤ)) := by
-  rw [seminormalParam_one q hq (QOU.SchurWeyl.GenericParameter.sq_ne_one hq2)]
-  norm_num [← zpow_natCast]
+  rw [seminormalParam_one q hq (QOU.SchurWeyl.GenericParameter.sq_ne_one hq2), mul_one]
+  exact (zpow_natCast q 2).symm
 
 theorem seminormalParam_sq_of_neg_one (q : K) (hq : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) :
     seminormalParam q (-1) ^ 2 = q ^ (2 * (-1 : ℤ)) := by
@@ -550,7 +554,7 @@ theorem seminormalRep_qJMInv (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.Generi
     seminormalRep q hq0 hq2 n hN (qJMInv K q q⁻¹ n k) = jmDiagValInv q (k + 1) := by
   have h := seminormalRepOf_qJMInv q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN k hk
-  simpa only [jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
+  simpa only [seminormalRep, jmDiagValInv, jmDiagValInvR, GenericParameter.rzpow_eq_zpow] using h
 
 
 
@@ -566,7 +570,7 @@ theorem seminormalRep_barSymJMSum (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.G
           • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
   have h := seminormalRepOf_barSymJMSum q q⁻¹ (mul_inv_cancel₀ hq0)
     (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
-  simpa only [GenericParameter.rzpow_eq_zpow] using h
+  simpa only [seminormalRep, GenericParameter.rzpow_eq_zpow] using h
 
 end SeminormalRep
 

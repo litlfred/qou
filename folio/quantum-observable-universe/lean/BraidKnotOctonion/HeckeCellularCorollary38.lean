@@ -124,8 +124,9 @@ theorem corollary_3_8 (h : Specht.nOf μ = n + 1) {r g t : Specht.Tableau μ}
       ∈ spanDominating K q h t) ?_ ?_ ?_ ?_ hsupp
   · rintro y ⟨x, hx, rfl⟩
     exact xComp_mul_Tw_mem_spanDominating K q h ht (by rw [hDt]; exact hx)
-  · dsimp only; rw [mul_zero]; exact Submodule.zero_mem _
-  · intro a b _ _ ha hb; dsimp only at ha hb ⊢; rw [mul_add]; exact add_mem ha hb
-  · intro c a _ ha; dsimp only at ha ⊢; rw [mul_smul_comm]; exact Submodule.smul_mem _ _ ha
+  · try dsimp only
+    rw [mul_zero]; exact Submodule.zero_mem _
+  · intro a b _ _ ha hb; (try dsimp only at ha hb ⊢); rw [mul_add]; exact add_mem ha hb
+  · intro c a _ ha; (try dsimp only at ha ⊢); rw [mul_smul_comm]; exact Submodule.smul_mem _ _ ha
 
 end QOU.BraidKnot.HeckeCellularCorollary38

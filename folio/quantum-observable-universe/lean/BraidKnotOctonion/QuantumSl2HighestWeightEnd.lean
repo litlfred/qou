@@ -261,7 +261,7 @@ theorem hw_unique (hqi : q * qi = 1) (j : ℕ) (hj : j ≤ m)
       have h1 := dE_gv_rec q qi m c j hj h p (by omega)
       have h2 := hwB_rec q qi m j hqi (p := p) (by omega)
       have hA : IsUnit (qintOf q qi (m - p) * kap q qi m (j - 1 - p)) :=
-        (hint p (by omega)).mul (isUnit_of_mul_eq_one _ _ (kap_mul_kapInv q qi m hqi _))
+        (hint p (by omega)).mul (IsUnit.of_mul_eq_one (a := _) _ (kap_mul_kapInv q qi m hqi _))
       refine hA.mul_left_cancel ?_
       linear_combination hwB q qi m j 0 * h1 - c 0 * h2 - qintOf q qi (m - j + p + 1) * IH
   rw [smul_gv, hwV, smul_gv]

@@ -68,7 +68,7 @@ theorem deltaF_cupCol (q : 𝕜) (hq : q ≠ 0) (m : ℕ) (hint : ∀ p < m, qin
   ext x u
   have := congrFun h x
   simp only [mulVec, dotProduct] at this
-  simp only [mul_apply, cupCol, of_apply, zero_apply]
+  simp only [mul_apply, cupCol, of_apply, zero_apply (i := _)]
   exact this
 
 theorem capRow_deltaF (q : 𝕜) (hq : q ≠ 0) (m : ℕ)
@@ -78,7 +78,7 @@ theorem capRow_deltaF (q : 𝕜) (hq : q ≠ 0) (m : ℕ)
   ext u x
   have := congrFun h x
   simp only [vecMul, dotProduct] at this
-  simp only [mul_apply, capRow, of_apply, zero_apply]
+  simp only [mul_apply, capRow, of_apply, zero_apply (i := _)]
   exact this
 
 theorem capRow_deltaK (q : 𝕜) (hq : q ≠ 0) (m : ℕ) :
@@ -124,7 +124,7 @@ theorem delta4F_regroup (q : 𝕜) (m : ℕ) :
   unfold delta4F delta4F'
   rw [h1]
   ext ⟨⟨c, d⟩, ⟨p, g⟩⟩ ⟨⟨c', d'⟩, ⟨p', g'⟩⟩
-  simp only [regroup, Equiv.coe_fn_mk, submatrix_apply, deltaF, deltaKm, add_apply,
+  simp only [regroup, Equiv.coe_fn_mk, submatrix_apply, deltaF, deltaKm, add_apply (A := _),
     kroneckerMap_apply]
   ring
 
