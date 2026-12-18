@@ -1,0 +1,105 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1154",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object)",
+  "decides": "Can named choice N68 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object). Proved over every commutative ring without retiring the choice (braiding naturality and simplicity): (a) at the symmetric point $q = 1$, non-scalar $\\mathrm{SL}_2(R)$ shears and reducible rank-two modules with $\\mathrm{End} \\cong R^2$ preserve snake rigidity and the antisymmetric volume form, proving formal independence from the five axioms alone; and (b) away from $q = \\pm 1$ (whenever $q - q^{-1}$ is regular in $R$), Drinfeld–Jimbo braiding naturality $c_q(M \\otimes I_2) = (I_2 \\otimes M)c_q$ forces $(q - 1)b = (q - 1)c = (q - q^{-1})(a - d) = 0$ and hence $M = a I_2$ on the transcribed standard doublet, narrowing N68 to pre-transcription categorical lifting. It remains the hypothesis of the fusion conjecture, which would make the two-strand centraliser $R \\times R$.",
+  "topics": [
+    "named-choices",
+    "fibre"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L6"
+    },
+    {
+      "kind": "issue",
+      "ref": "#15375",
+      "url": "https://github.com/litlfred/qou/issues/15375"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 2"
+    },
+    {
+      "at": "2026-12-17",
+      "transition": "clean",
+      "by": "agent:w4-named-choices",
+      "task": "Process_DecisionLog#Task_Triage",
+      "note": "Recorded proved q = 1 independence (End ~= R^2) and Drinfeld-Jimbo braiding-naturality scalar forcing M = a I_2 away from q = +-1 (thm:braiding-naturality-simplicity-and-euler-divided-powers, issue #15375; active count 16 preserved)."
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 1,
+    "groupCell": "",
+    "group": "Fibre",
+    "idCell": ":defterm[N68]{#named-choice-n68}",
+    "statementCell": "Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ ([simple fundamental object](#conj:fundamental-object-simple)). Proved over every commutative ring without retiring the choice ([braiding naturality and simplicity](#thm:braiding-naturality-simplicity-and-euler-divided-powers)): (a) at the symmetric point $q = 1$, non-scalar $\\mathrm{SL}_2(R)$ shears and reducible rank-two modules with $\\mathrm{End} \\cong R^2$ preserve snake rigidity and the antisymmetric volume form, proving formal independence from the five axioms alone; and (b) away from $q = \\pm 1$ (whenever $q - q^{-1}$ is regular in $R$), Drinfeld–Jimbo braiding naturality $c_q(M \\otimes I_2) = (I_2 \\otimes M)c_q$ forces $(q - 1)b = (q - 1)c = (q - q^{-1})(a - d) = 0$ and hence $M = a I_2$ on the transcribed standard doublet, narrowing :refterm[N68]{#named-choice-n68} to pre-transcription categorical lifting. It remains the hypothesis of the [fusion conjecture](#conj:fusion-from-simple-fundamental-object), which would make the two-strand centraliser $R \\times R$.",
+    "restsOnCell": "—",
+    "ids": [
+      "N68"
+    ],
+    "counted": true,
+    "epic": "qou-nt11"
+  },
+  "workItem": "qou-nq68",
+  "summary": "N68: Simple fundamental object: $\\operatorname{End}_{\\mathbf C}(V_0) = R \\cdot \\mathrm{id}_{V_0}$ (simple fundamental object)",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L6",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq68"
+      }
+    ]
+  }
+}

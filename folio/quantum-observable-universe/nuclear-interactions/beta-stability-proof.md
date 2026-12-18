@@ -2,7 +2,7 @@ The statement is conditional. It assumes that, at fixed mass number, the part of
 
 **The idea.** A $\beta^\pm$ decay trades a neutron for a proton or back and leaves $A = Z + N$ unchanged. So the decays move a nucleus along a line of fixed $A$, and the stable member of that line is the one whose energy cannot be lowered by such a trade. Two effects compete along the line. Coulomb repulsion grows with $Z$ and pushes the stable point towards fewer protons. The asymmetry term penalises any imbalance $N - Z$ and pulls the stable point back towards $Z = A/2$. The stability line is where the two forces balance.
 
-**(H) The energy along an isobar.** At fixed $A$ we write the $Z$-dependent part of the energy cost $-\mathcal{L}_{\mathrm{bind}}$ as
+**(H) The energy along an isobar.** At fixed $A$, the $Z$-dependent part of the energy cost $-\mathcal{L}_{\mathrm{bind}}$ is
 
 $$
   E_A(Z) \;=\; a_C\,\frac{Z^2}{A^{1/3}} \;+\; a_A\,\frac{(A - 2Z)^2}{A},

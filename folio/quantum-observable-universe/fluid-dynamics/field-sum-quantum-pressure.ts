@@ -12,6 +12,7 @@ export default proposition({
     "prop:kron-reduction",
     "prop:kron-groebner-elimination",
     "def:quantum-pressure",
+    "prop:aether-shunt-forced",
   ],
   cites: ["doyle-snell1984", "lyons-peres2016", "dorfler-bullo2013", "jones1985"],
   tags: ["quantum-pressure", "fluid-dynamics", "electrical-network", "kron-reduction", "divided-powers", "causal-cone"],

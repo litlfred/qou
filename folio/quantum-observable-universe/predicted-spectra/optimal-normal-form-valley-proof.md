@@ -1,4 +1,4 @@
-**Proof.** The idea is that $I_9$ removes every word whose prefix is still present, and in a prefix-closed support that is every word of length at least $2$. What is left are the words too short to have a proper prefix, the empty word and the single generators, and neither ideal can touch those.
+The idea is that $I_9$ removes every word whose prefix is still present, and in a prefix-closed support that is every word of length at least $2$. What is left are the words too short to have a proper prefix, the empty word and the single generators, and neither ideal can touch those.
 
 Recall the two absorption rules of the [quotient ideals](#def:gs-quotient-ideals-I8-I9), both relative to the support $S$. Under $I_8$ a word $\sigma_i\sigma_{i+1}$ is absorbed when $\sigma_{i+1} \in S$. Under $I_9$ a word $w\,\sigma_j$ is absorbed when its prefix $w$ lies in $S$.
 

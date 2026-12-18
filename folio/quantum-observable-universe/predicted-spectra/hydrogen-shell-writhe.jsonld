@@ -14,8 +14,7 @@
   "kind": "conjecture",
   "title": "Electron shell number from the writhe of the level word",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-electron-knot",
-    "papers/quantum-observable-universe/blocks/conj-orbital-space-normal-bundle"
+    "papers/quantum-observable-universe/blocks/def-electron-knot"
   ],
   "tags": [
     "hydrogen",

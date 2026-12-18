@@ -82,10 +82,12 @@ _sys.path.insert(0, str(_Path(__file__).resolve().parents[2]
                         / "tools" / "qou-substrate" / "python"))
 from qou_substrate.witness import _q0_value_for_anchor as _q0_for  # noqa: E402
 
-set_compute_dps()
+set_compute_dps(85)
+
+from q_parameter import q_at as _q_at  # noqa: E402
 
 ANCHORS = {
-    "proton": mp.mpf("1.10997858275138080759166909561076887987449912187357873607281"),
+    "proton": _q_at(85),
     "muon": mp.mpf(_q0_for("muon")),
 }
 
@@ -108,8 +110,8 @@ def main() -> int:
         print(f"    |ratio - (+1)| = {mp.nstr(abs(ratio - 1), 8)}   (0 iff bar-EVEN)")
         print()
         # Neither parity, and not marginally so.
-        ok &= abs(ratio + 1) > mp.mpf("0.5")
-        ok &= abs(ratio - 1) > mp.mpf("0.5")
+        ok &= abs(ratio + 1) > (mp.mpf(1) / mp.mpf(2))
+        ok &= abs(ratio - 1) > (mp.mpf(1) / mp.mpf(2))
 
     print("VERDICT: the computed Q_beta closed form is NEITHER bar-odd NOR")
     print("  bar-even under q -> 1/q, contradicting the 'bar-odd (sinh) partner")

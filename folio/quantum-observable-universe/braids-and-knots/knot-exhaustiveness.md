@@ -1,4 +1,4 @@
-If [the detection conjecture](#conj:knot-eigenbasis-detection) holds, every irreducible summand of $V^{\otimes n}$ is detected by some braid closure via the Markov trace. This would establish surjectivity of detection. 
+Every irreducible summand of $V^{\otimes n}$ is detected by a knotted braid closure via the Markov trace ([detection by a knotted closure](#prop:knot-eigenbasis-detection)), so detection is surjective. 
 
 The question is then: do the knot types appearing in the Descartes universe exhaust the space of states?
 

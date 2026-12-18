@@ -122,7 +122,7 @@ theorem jones_kolmogorov (hFMN : FMNCorollary30) {q : ℝ} (hq : 0 < q) {δ : �
         ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) := by
   obtain ⟨μ, hμ, hexp, -, hmom⟩ := exists_law_jones hq hδ T n
   exact ⟨μ, hμ, hexp, hmom, kolmogorov_of_moments hFMN T μ hexp hmom hn
-    (jones_variance_pos (two_le_delta hq hδ))⟩
+    (jones_variance_pos (two_le_delta hq hq.ne'.isUnit (hδ.trans (by rw [Ring.inverse_eq_inv]))))⟩
 
 /-- **`hpos` is discharged at the Jones parameter.** For real `q > 0`, `δ = q + q⁻¹`: whenever
 `S_n ∈ TL_{n+1}(δ)` is annihilated by `Π_{λ∈Λ}(X − λ)`, every spectral weight `τ_n(P_λ)` is `≥ 0`
@@ -143,7 +143,8 @@ theorem lawS_kolmogorov_jones (hFMN : FMNCorollary30) {q : ℝ} (hq : 0 < q) {δ
         - (gaussianReal 0 1).real (Set.Iic a)|
       ≤ (7636 / 100 : ℝ) * AB δ δ⁻¹ ^ 3 / (√((δ * δ⁻¹ - δ⁻¹ ^ 2) / 12)) ^ 3 * √(12 / n) :=
   QOU.Observations.QCltMarkovBerryEsseen.lawS_kolmogorov_of_spectral hFMN hann
-    (wS_nonneg_jones hq hδ T hann) hn (jones_variance_pos (two_le_delta hq hδ)) a
+    (wS_nonneg_jones hq hδ T hann) hn (jones_variance_pos (two_le_delta hq hq.ne'.isUnit
+        (hδ.trans (by rw [Ring.inverse_eq_inv])))) a
 
 /-- Every `δ ≥ 2` is `q + q⁻¹` for some real `q > 0`. -/
 theorem exists_q_of_two_le {δ : ℝ} (hδ : 2 ≤ δ) : ∃ q : ℝ, 0 < q ∧ δ = q + q⁻¹ := by

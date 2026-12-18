@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-ontological-transcription-counting-ring",
     "papers/quantum-observable-universe/blocks/def-quantum-universe",
+    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-quantum-observable-universe",
     "papers/quantum-observable-universe/blocks/def-aether-parameter",
     "papers/quantum-observable-universe/blocks/rem-q-generic-ground-ring"

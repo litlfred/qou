@@ -22,7 +22,7 @@ export default proposition({
     "gram-matrix",
     "star-pairing",
     "hecke-algebra",
-    "convention-d",
+    "two-row-markov-trace",
     "trace-convention",
   ],
 });

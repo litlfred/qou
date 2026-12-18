@@ -29,7 +29,7 @@ PROVED rather than FIT.
 -- Ref: [khovanovlauda2009] Khovanov-Lauda, doi:10.1090/S1088-4165-09-00346-X (KLR algebras)
 -- Ref: [wenzl1988] doi:10.1007/BF01404457 (Hecke Markov trace)
 -- Ref: [hoefsmit1974] (Hoefsmit seminormal forms)
--- Ref: [jones1985] doi:10.2307/1971403 (Hopf-link Jones polynomial)
+-- Ref: [jones1985] doi:10.1090/S0273-0979-1985-15304-2 (Hopf-link Jones polynomial)
 
 /-- Hoefsmit off-diagonal coupling on V_(2,1) at H_3(q).
     Re-stated here to keep this conjecture file self-contained;

@@ -9,6 +9,13 @@ Checks:
 5. CuspShape.meridianShear_comp_re_add_im (qou-yb2b): ((re + s1) + s2) + im == (re + (s1 + s2)) + im at 80 dps.
 """
 from __future__ import annotations
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import argparse
 import hashlib
 import json
@@ -115,7 +122,7 @@ def main() -> None:
         "allPassed": res["allPassed"],
         "checks": res["checks"],
     }
-    out_text = json.dumps(payload, indent=2) + "\n"
+    out_text = json.dumps(payload, indent=2, default=_mpf_strict_json_default) + "\n"
     if args.out:
         Path(args.out).write_text(out_text, encoding="utf-8")
     else:

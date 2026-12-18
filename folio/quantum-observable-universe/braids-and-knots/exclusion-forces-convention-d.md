@@ -21,7 +21,7 @@ Two readings follow.
 - **At most one particle per site is the premise.** The production trace is the one forced on a state space with two states per site. In particular, the $q$-antisymmetriser of $H_3$ acts as zero there, so the weight on the sign representation vanishes.
 - **The trace is an average over a stationary measure.** Normalised, the site weight is $\mathrm{diag}(1 - \rho, \rho)$ with $\rho = q^{2}/(1 + q^{2})$, which is the Markov parameter divided by $q$. The trace of a braid word is the expected diagonal entry of its matrix under the product measure of density $\rho$. Product measures are stationary for the exclusion process on a ring at every density. The Markov move selects this density.
 
-## Scope
+**Scope**
 
 - The stochastic operator $\sigma/q$ conserves probability by columns only. It is not the doubly stochastic transition operator of the Hecke–Markov proposition, whose stationary law is uniform.
 - The ordering of the spectrum is reversed relative to the preceding remark. The stationary state of the exclusion process lies at the top of $-2\sum_i e_i$, not at its ground state.

@@ -1,8 +1,10 @@
-import { remark } from "../../schema/builders";
+import { proof } from "../../schema/builders";
 
-export default remark({
-  interprets: "conj:alpha-k-derivation-procedure",
-  label: "rem:alpha-k-derivation-procedure-proof-sketch",
+export default proof({
+  label: "prf:alpha-k-derivation-procedure-sketch",
+  renamedFrom: ["rem:alpha-k-derivation-procedure-proof-sketch"],
+  sketch: true,
+  of: "conj:alpha-k-derivation-procedure",
   title: "Proof sketch: alpha k derivation procedure",
   uses: ["conj:alpha-k-derivation-procedure"],
   authorNotes: [

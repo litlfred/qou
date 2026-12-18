@@ -2,7 +2,7 @@
 $c_3 = -2$ chain, narrowing the open axiomatic content to a SINGLE focused
 combinatorial fact.
 
-## Scope of this closure
+**Scope of this closure**
 
 The n-strand (= 3-strand for typed-B_3) case requires extracting sub-braids from the canonical 11-crossing braids
 β_p (uud) and β_n (udd). Both are typed braid words of length 11, and a
@@ -10,7 +10,7 @@ sub-braid is extracted by selecting a subset of crossing indices. The one
 substantive input is taken as a hypothesis (stated below), and
 **c_3 = -2 is proved conditionally** on it.
 
-## The chain composition
+**The chain composition**
 
 Under the single hypothesis, the full chain is proved:
 
@@ -22,7 +22,7 @@ $$
 The last step is the value $J(q{=}1) = -2$ of the closure of $\sigma^2$,
 already proved in [the concrete braid and link types](#rem:braid-link-types).
 
-## The remaining hypothesis
+**The remaining hypothesis**
 
 The single open hypothesis is:
 
@@ -47,7 +47,7 @@ A proof of this hypothesis requires:
 Steps 1, 2, 4 are mechanical infrastructure. Step 3 is the
 substantive combinatorial content.
 
-## Cumulative atoms
+**Cumulative atoms**
 
 In summary:
 

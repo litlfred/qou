@@ -34,6 +34,32 @@ NO Vol_hyp.  NO census.  Pure mpmath at 50 dps.
 Output: unified-low-isotope-predictor.witness.json
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
 from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
@@ -429,7 +455,7 @@ def main():
             "in subtractive form. Δm_shell = σ_shell ILP-derived. SINGLE "
             "β-decay calibration throughout."
         )
-        .set_content_block("prop:atom-knot-mass-derivation")
+        .set_content_block("prop:atom-word-mass-derivation")
         # PROVENANCE parameters, recorded EXACTLY (bean `qou-syit`). `Q_0` and
         # `M_E_MEV` are float64 module constants whose exact sources exist
         # (`Q_50_DIGIT_STR`, `experimental_constants._M_E_MEV`), so recording
@@ -478,7 +504,7 @@ def main():
             "subdominant), so BW formula is mathematically invalid there."
         )
     )
-    out_path = w.save()
+    out_path = _save_silent_witness(w)
     print(f"\nWitness: {out_path.name}")
 
 

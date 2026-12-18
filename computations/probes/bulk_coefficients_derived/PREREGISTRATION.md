@@ -1,0 +1,240 @@
+# Preregistration: derived volume and surface coefficients of arm_4 (bulk cell count), and the conversion cusp
+
+Written 2026-12-15, before any number below is computed. Owner card tap 12:01:02Z, option A "Derive the bulk
+coefficients" on "Which binding and decay residuals should be worked next?" (milestone drain T3; beans qou-fbqu,
+qou-ymc9, qou-q0gw, qou-y2np, qou-cd2y, qou-tcl0). The scope is a plan plus probes. Nothing is wired. Any production
+change needs a later card.
+
+## What production does (read from the code)
+
+`lipkin_nogami_shared_core_qbeta_qalpha_probe.py` evaluates the TFCG cell count E(A) (pair, face, tetrahedron, hinge,
+octahedron; caps are the geometric mean of the vertex caps min(1, 3/deg); edge shares z_D q^(−k/2)) on the eight heavy
+FCC shells A ∈ {68, 104, 140, 180, 216, 240, 276, 312}, at Z = A/2 (p_pref sublattice filled first). It then fits
+E(A)/A = a_vol − a_surf A^(−1/3) by least squares, giving a_vol = 14.76 and a_surf = 15.93 MeV. Both coefficients come
+from a two-term regression over A ≤ 312, where u = A^(−1/3) runs from 0.147 to 0.245. A curvature term (u²) would be
+absorbed into both.
+
+## Literature first
+
+* Liquid drop and droplet model: Weizsäcker 1935; Myers and Swiatecki 1966, 1969. The droplet model adds a curvature
+  term a_c A^(1/3).
+* Broken-bond (nearest-neighbour) surface energy of a lattice: the surface energy is the cohesive energy of the bonds
+  cut per unit area (standard solid-state result; Wulff construction for the equilibrium shape).
+* Corpus:
+  * `2026-12-06-weyl-surface-size-from-complex.md`: the exposed area of the FCC shell ordering is 1.42–1.51× the
+    smooth sphere area.
+  * `2026-12-05-strong-volume-deficit-map.md`, `2026-12-05-octahedral-cavities-strong-deficit.md`
+  * `2026-12-05-beta-conversion-strong-split.md`: the cusp.
+  * Probe `bulk_terms_site_geometry` (PR #14430): arms O1 and S1–S3. On the cell count's isospin dependence, the
+    ordered p_pref filling gives a cost linear in |N−Z| (c_W ≈ 2.63 MeV per unit), and the delocalized reading
+    removes it (c_W = 0.005).
+
+## Derivation (no AME, no fit)
+
+**V∞, the bulk per-nucleon cell energy.** On the infinite FCC lattice, with ordered isospin (p_pref = protons, others
+neutrons, Z = N), every site is equivalent up to the p/n swap. Every vertex has degree 12, so every cap is
+(3/12) = 1/4 per vertex. Every interior edge lies in 2 tetrahedra and 2 octahedra, so it has share z_D q^(−2). Define
+a_vol∞ = (energy of all cells, each split equally among its vertices) per site. Compute it as that local density at
+the central sites of a large cluster (A = 1000 and A = 2000, which must agree to 10⁻⁶ relative). This is a property
+of the cell count, not a fit.
+
+**Surface energy.** S(A) = a_vol∞·A − E(A) on the eight heavy shells, with E(A) computed directly with ordered
+occupancy. As a check, the direct E(A) must reproduce production's spline values at Z = A/2 to within the star
+filling difference, which is reported.
+
+**Arms** (all on production arm_4; the same arms on O1, w_oct = n_eff(1)·w_tet, as a secondary column):
+* **V1:** a_vol = a_vol∞. a_surf = least squares of S(A)/A^(2/3) on a constant over the eight shells (one coefficient
+  from the model's own numbers, as production, but with a_vol no longer free).
+* **V2:** a_vol = a_vol∞. (a_surf, a_curv) = least squares of S(A) = a_surf A^(2/3) + a_curv A^(1/3). The binding gains
+  −a_curv A^(1/3). This is the droplet-model curvature term, read from the cell count.
+
+Scores (same metrics as PR #14430): binding median %, A ≤ 16 band, Q_α 1051, Q_β 1009/1013, isobar κ_S, the
+three-term bulk residual (A ≥ 57), and the signed medians in A bands. The heavy-band median (A ≥ 151) is the target
+the card names (about +22 MeV of overbinding).
+
+**Cusp (qou-ymc9).** No new arm. PR #14430's S1 and S3 are the test on this footing: the cusp is a property of the
+ordered placement and vanishes in the delocalized reading. This probe records it in the plan and cites the
+witnesses. It does not re-run them.
+
+## Predictions (before any number)
+
+* **P1:** the central-site density converges, |a_vol∞(1000) − a_vol∞(2000)| < 10⁻⁶ relative.
+* **P2:** a_vol∞ lies within 1 MeV of the regression's 14.76. The regression's bias is a curvature leak
+  (a_vol_reg − a_vol∞ ≈ a_curv ū²), which is small at ū ≈ 0.19.
+* **P3:** the one-coefficient surface (V1) fits S(A)/A^(2/3) with relative scatter under 5 %, and V2's curvature
+  coefficient is significant (|a_curv| above its standard error).
+* **P4:** neither V1 nor V2 removes the heavy overbinding. The heavy-band median moves by less than 5 MeV. That
+  overbinding is not a regression artefact of a_vol, a_surf.
+
+A pass for V1 or V2 needs all of the following against production arm_4: heavy-band median reduced by at least half,
+binding median no worse, and Q_α and Q_β no worse. A pass would go to a card. It is not wired.
+
+## Addendum 1: what grows in the heavy excess (diagnostic D1), owner 12:20Z "all", pushed before it runs
+
+On bases P (production) and V1 (a_vol∞ with its V1 surface), record every arm_4 term per bulk nucleus: volume a_vol·A,
+surface −a_surf·A^(2/3), symmetry, shell, deformation, octupole, pairing, −Pauli blocking and −E_C. For the A ≥ 57
+bulk nuclei, report each term's median in the bands 57–150, 151–208 and > 208, and regress dB = B_model − B_AME on the
+terms. Each term T_k gets a scale s_k: dB = Σ (s_k − 1)·T_k, least squares, one term at a time and all together. The
+diagnostic is which single term's scale removes most of the A-growth (rms of the band medians). Diagnostic only:
+no scale is used anywhere. That would be a fit.
+
+Prediction: on V1 no single term removes the growth. The best single term is −E_C (Coulomb, which grows as
+Z²/A^(1/3)) or the volume term, with a scale within 5 % of 1. That means the excess is a smooth volume-plus-Coulomb
+mismatch, not one broken term.
+
+## Addendum 2: a_surf from facet energies and the Wulff shape (arm W), pushed before it runs
+
+The mass-descent thread proved (PR #14577, `QOU/MassTheory/MassDescentReadout.lean`, bean qou-sfbd) that a trace
+readout vanishes on commutators. So a surface term can only come from how the element depends on the nucleon graph:
+cells missing at the boundary. This arm derives exactly that, with no regression over shells.
+
+**Facet energies.** For each facet n ∈ {(100), (110), (111)}, build a slab of the ordered lattice: sites with
+0 ≤ p·n ≤ T, where T is even and large enough that the mid-plane density equals a_vol∞ to 10⁻⁸. Use the production
+cell weights, caps and shares (the same `build_tfcg_oct_complex`). Laterally, select a central column whose
+in-plane fractional coordinates are in [−c, c) for two in-plane lattice vectors a, b, so it holds whole periods,
+with c + 4 ≤ L. Then σ_n = Σ_column (a_vol∞ − ρ_i) / (2·(2c)²·|a×b|), in MeV per u² (u = d/√2, the integer-lattice
+unit). Two values of c must agree to 10⁻⁸.
+
+**Wulff shape.** W = {x : x·n̂ ≤ σ_n for all 26 facets of the three families}. Its volume V_W comes from exact
+vertex enumeration (mpmath). The scaling identity Σ σ_f A_f = 3V_W gives **a_surf^W = 3 V_W^(1/3) v₀^(2/3)**, with
+v₀ = 2 u³ per site. Production weights; the O1 variant is a secondary column.
+
+**Arm W (base P):** a_vol = a_vol∞, a_surf = a_surf^W, no curvature. Scored as in section 2.
+
+**Predictions.**
+* σ(111) < σ(100) < σ(110) per unit area (broken-bond ordering for FCC).
+* a_surf^W lies in [15, 20] MeV and below V1's 19.62, because V1's shell fit also carries edge and corner energy.
+* With a_surf^W below V1, arm W binds the heavy band *more* than V1. It fails the pass test (the heavy median halved).
+
+This arm derives a_surf; it does not, by itself, try to fix the excess, which D1 places in Coulomb and symmetry.
+
+## Addendum 3: exact arithmetic (owner, 2026-12-15, same ruling as PR 14430's "make exact"), methods only
+
+`score.py` no longer uses numpy, `statistics` or float64: the three-term residual and the D1 joint scales use the exact
+normal equations in mpmath (`mp.lu_solve` on the Gram matrix), and the medians are exact. `wulff.py` keys its facet
+normals by integers. No arm, prediction or pass criterion changes.
+
+## Addendum 4: derived Coulomb and symmetry on the derived coefficients (arms WX, WXF), owner 2026-12-15 18:20Z "how address coloumb/surface issues?", pushed before it runs
+
+D1 puts the heavy excess in Coulomb and symmetry, not in volume or surface. Both have derived replacements already in
+the corpus, so this addendum combines them with arm W. Nothing is fitted.
+* **WX** = W (a_vol∞ = 15.379, a_surf^W = 18.360) plus the site-sum Coulomb of `coulomb_fcc_site_radii`. That is
+  every `ec_single_yukawa` replaced by the isospin-averaged FCC site sum at d = (3/2)λ̄_π with the Y½ spread, plus the
+  Slater exchange term. This is the same Coulomb as arm B2 of `bulk_terms_site_geometry`.
+* **WXF** = WX plus F1's symmetry term: the kinetic half softened by κ_k = 1.5974900 (certified,
+  `bulk_terms_site_geometry/fermi-split.json`), with the virial half unchanged.
+
+**Additive estimate** (shifts read off existing witnesses, assumed additive; signed median dB, MeV):
+
+| | A 57–150 | 151–208 | > 208 |
+|---|---|---|---|
+| production | +1.9 | +16.2 | +30.1 |
+| W − production | +11.0 | +33.2 | +50.6 |
+| site-sum Coulomb + exchange (B2) − production | −15.5 | −59.4 | −90.5 |
+| WX, estimate | −2.6 | −10.0 | −9.8 |
+| F1 − O1 | −1.0 | −2.7 | −5.1 |
+| WXF, estimate | −3.6 | −12.7 | −14.9 |
+
+**Pass (each arm):** |signed median dB| ≤ 15 MeV in all three bands, *and* a binding median below arm W's 2.32 %.
+A second, stricter mark is a binding median below production's 0.56 %; it is not expected.
+**Fail:** any band beyond ±15 MeV. That would mean the three shifts are not additive, or that a term outside
+volume, surface, Coulomb and symmetry carries the growth.
+Q_α and Q_β are reported and not scored.
+
+## Addendum 5: the β-valley diagnostic D2 (owner 18:23Z, "Fix Coulomb Z-slope first"; route card pending), pushed before it runs
+
+Corpus first: `docs/audits/2026-12-07-strong-outward-placement.md` and `…-strong-ground-state-coulomb.md` closed
+proton placement. No placement got below the uniform site-sum Coulomb, and the literature puts Coulomb polarisation at
+a few MeV in ²⁰⁸Pb. Both the ball and the site sum have the form Z(Z−1)·f(A), so the site sum's Z-slope at fixed A has
+the right shape and is about 16 % stronger. This diagnostic measures what moves the Q-values. It is diagnostic only:
+nothing is fitted and nothing feeds back.
+
+**D2**, on arms P, W, WX, WXF, over AME2020 nuclides with A ≥ 57 (non-estimated):
+1. **Valley.** For each A, Z₀ is the most bound isobar among the AME-listed ones, once for the model and once for AME.
+   Report the median signed ΔZ₀ = Z₀(model) − Z₀(AME) per band (57–150, 151–208, > 208).
+2. **Isobar steps.** For each adjacent pair (Z, Z+1) at fixed A, the step residual is
+   r = [B_m(Z+1) − B_m(Z)] − [B_AME(Z+1) − B_AME(Z)]. Split the model step into its Coulomb, symmetry and other parts.
+   Report the band medians of r and of each part.
+
+**Predictions.**
+* P: |median ΔZ₀| ≤ 0.5 in every band.
+* WX: median ΔZ₀ between −3.5 and −1.5 in the heavy bands (too few protons). The β-valley estimate gives
+  a_c/a_sym × 1.16 → ΔZ₀ ≈ −2.8 for A = 208, and the Slater exchange reduces it.
+* The WX − P change in the median step residual is carried by the Coulomb part to at least 80 %.
+* If these hold, the Q_β loss is the Coulomb-to-symmetry balance, and the next derivation is the symmetry stiffness,
+  not placement.
+
+## Addendum 6: the one-pion tensor term on the sites (arm T), owner card 18:29Z "Pion tensor term on the sites", pushed before any code
+
+**Object.** The static one-pion-exchange pair energy between sites i, j at distance r, x = r/λ̄_π:
+V_ij = c · τ_i·τ_j · [σ_i·σ_j Y(x) + S₁₂ T(x)], Y = e^(−x)/x, T = (1 + 3/x + 3/x²) Y, S₁₂ = 3(σ_i·r̂)(σ_j·r̂) − σ_i·σ_j.
+Range λ̄_π, as in production. Spin and isospin come from production's own layering (addendum 6 of
+`bulk_terms_site_geometry`, Cook's FCC):
+* sites are integer (x, y, z) with x + y + z even, at spacing d = (3/2)λ̄_π;
+* isospin layers ⟂ z, with τ_z = +1 on even z;
+* spins are ±ẑ, with s = (−1)^x.
+In this classical ordered state, τ_i·τ_j → t_i t_j and σ_i·σ_j → s_i s_j, so S₁₂ = s_i s_j (3 r̂_z² − 1).
+
+**Strength (a reading, flagged; the corpus has no pion coupling).** The corpus has a g_A in tension
+(`rem:magnetic-axial-g-tension`) and no f_π, so f²/4π cannot be formed. The strength c is instead read from the
+corpus pair bond: the OPE central energy of a T = 0, S = 1 pair at the nearest-neighbour distance equals the pn bond,
+3c·Y(x_d) = b_pair, with x_d = 3/2 and b_pair = 2.278280187 MeV. No measured value enters.
+
+**Symmetry energy from the ordered state.** Let t_e and t_o be the mean τ_z on even and odd layers (mean field), and
+δ = (Z − N)/A = (t_e + t_o)/2. Per site,
+E(δ) = (c/4)[(t_e² + t_o²) S_same + 2 t_e t_o S_cross],
+with S_same = Σ_{j≠0, Δz even} s₀s_j g(r_j), S_cross = Σ_{Δz odd} s₀s_j g(r_j) and g = Y + (3 r̂_z² − 1) T.
+* **Reading D (dilution, primary):** extra neutrons go onto the proton layers, t_o = −1 and t_e = 1 + 2δ. Then
+  E(δ) − E(0) = c(S_same − S_cross)·δ + c·S_same·δ². The symmetry coefficient per nucleon is a_T = c·S_same, and the
+  linear |N − Z| (Wigner-like) coefficient is c(S_same − S_cross).
+* **Reading U (uniform, diagnostic):** t_e = t_o = δ, so a_T^U = (c/2)(S_same + S_cross).
+* The lattice sums are certified arb sums: an explicit finite shell sum plus a proved exponential tail bound.
+
+**Target (from D1, D2 and §11):** about +11 % of production's symmetry coefficient, 2a_kin/(1 + κ_ss u). That is
++2.2 MeV per δ² at A = 208, and +2.9 MeV in bulk.
+
+**Predictions.**
+* P1: a_T (reading D) is positive, so the tensor term stiffens the symmetry energy.
+* P2: a_T lies in [0.7, 6.6] MeV, within a factor 3 of the +2.2 target.
+* P3: the tensor part (the T(x) terms) is larger in magnitude than the central part (the Y(x) terms) in S_same.
+
+**Pass:** P1 and P2 hold. Then arm WXT = WX plus a_T·(N − Z)²/A in the symmetry term is scored against the addendum 4
+bar, and D2 is rerun on it. **Fail:** P1 or P2 fails, which is recorded as a negative for the tensor route at this
+strength reading.
+
+## Addendum 7: every bulk piece derived (arms WXL, WXFL), owner 18:40Z "keep exploring optios", pushed before it runs
+
+Arm L1 of `bulk_terms_site_geometry` (§18) derived the virial half as the Hartree–Fock exchange of a central (Wigner,
+x₀ = 0) contact force: c_pot = (1/3)(a_vol + (9/5)a_kin), with shape D(D+4)/A. That turns the last reading of the
+symmetry potential half into "derived under the Wigner-force reading". Here it is combined with the derived bulk:
+* **WXL** = WX plus L1's virial half, with c_pot evaluated at the derived a_vol∞ = 15.379, which gives 13.01 MeV.
+* **WXFL** = WXL plus F1's kinetic softening (κ_k = 1.5974900).
+Volume, surface, Coulomb and both symmetry halves are then all derived. The D(D+4) shape and the Wigner reading stay
+flagged. D2 is rerun on both.
+
+**Predictions.**
+* c_pot = 13.01 MeV, 0.13 below a_kin. The symmetry step weakens by about 1 %, so the D2 heavy valley shift stays in
+  [−2.5, −1], and the step residual moves by under 0.3 MeV from WX or WXF.
+* The binding median is within ±0.2 points of WX (0.51 %) or WXF (0.70 %).
+* **Pass (the "fully derived" bar):** the binding median is below 1 % and every signed band is within ±15 MeV, for
+  at least one of the two arms.
+
+## Addendum 8: Q_α by term (diagnostic D3), recommended option on the owner's next-step card, pushed before it runs
+
+Diagnostic only: nothing fitted, nothing fed back. It covers parents with A ≥ 100 whose α daughter (Z − 2, N − 2) is
+also a non-estimated AME2020 entry, and whose Q_AME > 0. Both Q-values use the same mass table:
+Q = B(Z−2, N−2) + B(⁴He) − B(Z, N).
+* The residual is r_α = Q_model − Q_AME. Report the median of r_α and of |r_α|/Q_AME per band (100–150, 151–208,
+  > 208).
+* Split the model Q into its producer parts: volume, surface, curvature, symmetry, shell, deformation, octupole,
+  pairing, Pauli and Coulomb, plus ⁴He's own model binding. Report the band medians of each part for P, W, WX and
+  WXL.
+
+**Predictions.**
+* The bulk change from P to W shifts the parent-to-daughter part of Q by 4Δa_vol − Δa_surf(A^(2/3) − (A − 4)^(2/3)),
+  with Δa_vol = +0.619 and Δa_surf = +2.433. That is about −1.4 MeV at A = 208, from volume and surface alone, plus
+  any change in ⁴He's model binding.
+* The W − P change in the median r_α is carried at least 80 % by the volume and surface parts together with the ⁴He
+  part.
+* From W to WX the Coulomb part changes the median r_α by under a third of the P → W change. So Q_α's loss is mainly
+  the derived volume and surface, not the Coulomb.

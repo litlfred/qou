@@ -3,13 +3,13 @@
   "name": "mpf-import-time-dps-audit",
   "description": "Files building an mpf constant at module scope while mp.dps is still mpmath's default 15. String-sourcing is necessary but not sufficient \u2014 the timing matters too. Ratchet only; drain owner is bean qou-j6gb.",
   "data": {
-    "files_with_findings": 10,
+    "files_with_findings": 0,
     "literal_findings": 0,
-    "expr_findings": 17,
-    "baseline_files": 91,
+    "expr_findings": 0,
+    "baseline_files": 0,
     "new_not_baselined": 0,
     "regressed": 0,
-    "drained_files": 84,
+    "drained_files": 0,
     "unparseable_files": 0
   }
 }

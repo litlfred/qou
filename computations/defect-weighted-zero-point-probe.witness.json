@@ -1,28 +1,29 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.3.0",
-  "computedAt": "2026-08-26T19:14:24.651267+00:00",
-  "commitSha": "41828a862c6825ecee8310ed40a6411816c9c6e5",
-  "assertions": [],
-  "allPassed": true,
-  "durationMs": 265,
+  "engineVersion": "mpmath 1.4.1",
+  "computedAt": "2026-12-15T23:05:32.166543+00:00",
+  "commitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
+  "durationMs": 816,
   "computation": "defect-weighted-zero-point-probe",
   "scriptFile": "defect_weighted_zero_point_probe.py",
-  "scriptHash": "67c640d228c1",
-  "scriptCommitSha": "cdb64587b885e01ca5d4b5356ca99abbe5b77481",
+  "scriptHash": "af1aa77571f4",
+  "scriptCommitSha": "4f1b737ceb822a6b3fb94a318dc359ec5541b828",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.11.15",
-    "numpy": "2.4.6",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
+    "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
-    "pyhecke_native_build": "47b406d9ba6e343f"
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -34,7 +35,7 @@
   "audit_only": true,
   "tier": "shape-probe (fit-free; production channel weights; nothing wired)",
   "precision_dps": {
-    "compute": 70,
+    "compute": 85,
     "serialized": 50
   },
   "source_witness": "binding-bar-even-odd-probe.witness.json",
@@ -47,39 +48,39 @@
       "Z": 1,
       "N": 1,
       "strands": 6,
-      "E_defect_info_MeV": "4.2331289612049112139953447809685306761522253165081",
-      "residual_raw_MeV": "-0.6085963720045237703378158014935521408338594482441",
-      "ratio": "-6.955560624297388771092228422672083393957522749648496161115378839239538"
+      "E_defect_info_MeV": "3.6427216572850662605275119575672988459061001202108",
+      "residual_raw_MeV": "-0.6085963720045237703378158014920195241868601607282",
+      "ratio": "-5.985447539371775076060343890499164953198738417505"
     },
     "3H": {
       "Z": 1,
       "N": 2,
       "strands": 9,
-      "E_defect_info_MeV": "7.5265227732123038534626122816716615671701345120198",
-      "residual_raw_MeV": "1.8508506928531229005383582136537612956779948743776",
-      "ratio": "4.066520763816999380269618121569902108865158049059209774259669405863855"
+      "E_defect_info_MeV": "6.2114158678594625982549790185288100583607494414682",
+      "residual_raw_MeV": "1.8508506928531229005383582136541840515662980004065",
+      "ratio": "3.3559788976194737522200584239116974985697396042949"
     },
     "3He": {
       "Z": 2,
       "N": 1,
       "strands": 9,
-      "E_defect_info_MeV": "7.5666439842974203828616203010369768443552944303646",
-      "residual_raw_MeV": "2.8341690556140425440312263636228367362702732886175",
-      "ratio": "2.669792745534741594078040984452496519637227062965087013379459866410837"
+      "E_defect_info_MeV": "6.2144706815511167867369734607526037882270858600831",
+      "residual_raw_MeV": "2.8341690556140425440312263636233271589228168329989",
+      "ratio": "2.1926958341603614250323797674565358355751343068979"
     },
     "4He": {
       "Z": 2,
       "N": 2,
       "strands": 12,
-      "E_defect_info_MeV": "11.802621070716435903899752057680602723744847611623",
-      "residual_raw_MeV": "19.614007200471689214907400378768008225567270285087",
-      "ratio": "0.6017445058566410391833338093549893656793133100556046175888382498071035"
+      "E_defect_info_MeV": "10.057723939213093827470921355923786211409773042365",
+      "residual_raw_MeV": "19.614007200471689214907400378769530734675974994134",
+      "ratio": "0.51278271882000837388356976667620891287754228928253"
     }
   },
   "verdict": {
     "defect_weighted_info_tracks_raw_residual": false
   },
-  "timestamp": "2026-08-26T19:14:24+00:00",
+  "timestamp": "2026-12-15T23:05:32+00:00",
   "q0Anchor": "proton",
-  "q0Value": "1.1099785827513808075916690956107688798744991218736"
+  "q0Value": "1.109978582751380807591669095610768879874499121873578736072814240181798963574483021137"
 }

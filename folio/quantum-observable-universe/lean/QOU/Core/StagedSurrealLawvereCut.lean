@@ -106,7 +106,6 @@ theorem laurentCoeff_sum {ι : Type*} (s : Finset ι) (f : ι → LaurentPolynom
 
 theorem laurentCoeff_C_mul_T (r : R) (d m : ℤ) :
     laurentCoeff (C r * T d) m = if d = m then r else 0 := by
-  classical
   rw [← single_eq_C_mul_T]
   change (Finsupp.single d r) m = if d = m then r else 0
   exact Finsupp.single_apply
@@ -123,7 +122,6 @@ theorem laurentCoeff_C (r : R) (m : ℤ) :
 
 theorem laurentCoeff_C_mul (r : R) (f : LaurentPolynomial R) (m : ℤ) :
     laurentCoeff (C r * f) m = r * laurentCoeff f m := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh =>
@@ -134,7 +132,6 @@ theorem laurentCoeff_C_mul (r : R) (f : LaurentPolynomial R) (m : ℤ) :
 
 theorem laurentCoeff_mul_T (f : LaurentPolynomial R) (d m : ℤ) :
     laurentCoeff (f * T d) m = laurentCoeff f (m - d) := by
-  classical
   induction f using Finsupp.induction_linear with
   | zero => simp
   | add g h ihg ihh =>

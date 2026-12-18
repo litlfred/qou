@@ -1,0 +1,1 @@
+This guide lists the sixteen particle states that make up one generation of matter, and their charges. The pattern repeats three times in nature, as the three generations. It closes with a check that the charges balance, a fact the Standard Model needs but does not explain, and which this paper derives.

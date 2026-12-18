@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-08T22:20:14.929900+00:00",
-  "commitSha": "b4dd7019aecf1a2653360d1488c4cd024dfee1b1",
+  "computedAt": "2026-12-16T00:22:49.060829+00:00",
+  "commitSha": "96748d13be9f931b70f266b82d8647df01be94f2",
   "assertions": [
     {
       "name": "stage_t2_h3a_central_proj_and_quadrupole_symbolic_exact",
@@ -54,15 +54,15 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 14,
+  "durationMs": 25,
   "computation": "borromean-diquark-quadrupole-split-probe",
   "scriptFile": "borromean_diquark_quadrupole_split_probe.py",
-  "scriptHash": "2ff243721698",
-  "scriptCommitSha": "unknown",
+  "scriptHash": "c4ef437285b3",
+  "scriptCommitSha": "572073008ad34f5ca42647fb9eef3071ab7617aa",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 95,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 35,
     "truncation_bound": "1e-60"
   },
   "environment": {
@@ -179,7 +179,7 @@
         "error_reduction_factor_delta_m_np": "2.13838489817",
         "error_reduction_factor_q_beta": "2.13835668454",
         "error_reduction_factor_m_n": "2.13808059840",
-        "epistemic_verdict": "Conditional on BorromeanDiquarkQuadrupoleSplitClass (conj:borromean-diquark-quadrupole-split): nucleonSplitScale_of_borromeanDiquarkQuadrupole instantiates QOU.Nuclear.SplitScale.NucleonSplitScale at Lambda = m_p with eps = q_0^(-1/2) R_Bor^(4)(q_0), cutting the C1-C3 residuals >2.1x across Delta m_np (-1.33% -> +0.62%), m_n (-18.35 ppm -> +8.58 ppm), and Q_beta (-2.20% -> +1.03%) with zero free parameters while keeping the physical SU(6) R-framed m_p scale bridge explicit."
+        "epistemic_verdict": "Conditional on BorromeanDiquarkQuadrupoleSplitClass (ident:borromean-diquark-quadrupole-split): nucleonSplitScale_of_borromeanDiquarkQuadrupole instantiates QOU.Nuclear.SplitScale.NucleonSplitScale at Lambda = m_p with eps = q_0^(-1/2) R_Bor^(4)(q_0), cutting the C1-C3 residuals >2.1x across Delta m_np (-1.33% -> +0.62%), m_n (-18.35 ppm -> +8.58 ppm), and Q_beta (-2.20% -> +1.03%) with zero free parameters while keeping the physical SU(6) R-framed m_p scale bridge explicit."
       }
     }
   },

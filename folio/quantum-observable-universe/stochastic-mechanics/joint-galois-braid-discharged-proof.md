@@ -1,4 +1,4 @@
-**Proof** (in the case of a cell with a central factorisation, hypotheses 1 and 2 of the statement). The idea is that, on such a cell, the braid group acts trivially: conjugation cannot move a central element. Both composites then reduce to the Galois image alone, and they agree because the Galois image is again central.
+(in the case of a cell with a central factorisation, hypotheses 1 and 2 of the statement). The idea is that, on such a cell, the braid group acts trivially: conjugation cannot move a central element. Both composites then reduce to the Galois image alone, and they agree because the Galois image is again central.
 
 **Step 1 (decompose the :refterm[bi-filtration]{#hq-bi-filtration} cell).**  By hypothesis 1, every element
 $\alpha \in \mathcal{H}_q^{(n, K)}$ factors as:

@@ -1,6 +1,6 @@
 The Kummer tower filtration provides the algebraic framework for shell closure, the Pauli factor, and the odd-odd pairing deficit in the Gröbner--Shirshov normal form.
 
-## The $\mu_2$ torsion as Pauli evaluation
+**The $\mu_2$ torsion as Pauli evaluation**
 
 The alternating trace of the normal form evaluates each word $w$ at the alternating eigenvalue $(-q^{-1})^{\ell(w)}$:
 
@@ -22,7 +22,7 @@ $$
 
 It quantifies the amplitude present in the antisymmetric channel.
 
-## Shell closure as Kummer divisibility
+**Shell closure as Kummer divisibility**
 
 The Kummer reduction at level $n$ takes the form:
 
@@ -38,7 +38,7 @@ The obstruction vanishes when $n$ divides the Euler characteristic $\chi(A)$ of 
 - For magic numbers, the obstruction vanishes at specific levels $n$ corresponding to shell capacities. Magic number 2 corresponds to $\mu_2$. Magic 8 corresponds to $\mu_8$.
 - For doubly magic nuclei, both the proton and neutron obstructions vanish simultaneously at the same Kummer level.
 
-## The pairing deficit as $\mu_2$ obstruction
+**The pairing deficit as $\mu_2$ obstruction**
 
 For odd-odd nuclei, both $Z$ and $N$ are odd. The Euler characteristic $\chi(A)$ is odd at the relevant level. The condition $\kappa_0 \bmod 2 \neq 0$ implies the obstruction persists at the $\mu_2$ level. This produces three effects:
 
@@ -50,7 +50,7 @@ Calculations at $A = 6$ yield $\mathrm{net}({}^6\mathrm{He}(2,4)) / \mathrm{net}
 
 This provides an algebraic formula for the pairing correction $I_{10}$. The correction factor for odd-odd nuclei is the ratio of $\mu_2$-torsion content between the even-even and odd-odd configurations at the same mass number $A$.
 
-## Computational complexity
+**Computational complexity**
 
 The Kummer framework suggests the Pauli witness computation scales as $O(A^3)$:
 
@@ -74,7 +74,7 @@ Computational verification:
 
 Applying the quotient during construction yields an effective complexity of $O(A^3)$. The complexity is cubic in the mass number. Nuclei up to $A = 40$ (${}^{40}\mathrm{Ca}$, doubly magic) are computationally tractable in minutes.
 
-## Symbolic witnesses
+**Symbolic witnesses**
 
 The symbolic engine computes exact evaluations in $\mathbb{Z}[\check{q}, \check{q}^{-1}]$, where $\check{q} = q^{1/2}$ is the spinor information rate. It produces Laurent polynomial witnesses for $\mathrm{tr}_{\mathrm{alt}}(q)$ and $\mathrm{net}(q)$. This is verified through $A = 9$ (${}^9\mathrm{Be}$) without overflow.
 
