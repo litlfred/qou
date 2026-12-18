@@ -61,7 +61,7 @@ msgstr ":defterm[Brane]{#brane}. Dans la <a0>tour de branes récursive</a0> $A_0
 
 #: folio/quantum-observable-universe/notation/glossary-bratteli-diagram.md:1
 msgid ":defterm[Bratteli diagram]{#bratteli-diagram}. Take a tower $A_1 \\subset A_2 \\subset \\cdots$ of finite-dimensional semisimple algebras. Its Bratteli diagram (or Bratteli graph) is the graded graph that has one vertex at level $n$ for each irreducible representation of $A_n$. A vertex $\\mu$ at level $n$ is joined to a vertex $\\lambda$ at level $n+1$ by as many edges as the multiplicity of $\\mu$ in the restriction of $\\lambda$ to $A_n$. For the Hecke and Temperley–Lieb towers the vertices are Young diagrams (two-row diagrams for Temperley–Lieb), and an edge adds one box \\cite{goodman-delaharpe-jones1989}."
-msgstr ""
+msgstr ":defterm[Diagramme de Bratteli]{#bratteli-diagram}. Soit une tour $A_1 \\subset A_2 \\subset \\cdots$ d'algèbres semi-simples de dimension finie. Son diagramme de Bratteli (ou graphe de Bratteli) est le graphe gradué qui possède un sommet au niveau $n$ pour chaque représentation irréductible de $A_n$. Un sommet $\\mu$ du niveau $n$ est relié à un sommet $\\lambda$ du niveau $n+1$ par autant d'arêtes que la multiplicité de $\\mu$ dans la restriction de $\\lambda$ à $A_n$. Pour les tours de Hecke et de Temperley–Lieb, les sommets sont des diagrammes de Young (des diagrammes à deux lignes pour Temperley–Lieb), et une arête ajoute une case \\cite{goodman-delaharpe-jones1989}."
 
 #: folio/quantum-observable-universe/notation/glossary-estimate-status.md:5
 msgid ":defterm[Calibration estimate]{#estimate-status-calibration}: the quantity is one of the three measured inputs (the electron mass, the proton-to-electron mass ratio that fixes $q_0$, and the charged-pion mass). It is not a prediction."
@@ -93,7 +93,7 @@ msgstr ":defterm[Complexe de cochaînes]{#cochain-complex}. Un complexe de cocha
 
 #: folio/quantum-observable-universe/notation/glossary-cohomology.md:1
 msgid ":defterm[Cohomology]{#cohomology}. For a :refterm[cochain complex]{#cochain-complex} $(C^\\bullet, d)$ the $n$-th cohomology is $H^n = \\ker d^n / \\operatorname{im} d^{n-1}$. The cohomology of a space is that of a cochain complex built from it (singular or de Rham cochains); for a compact Riemann surface of genus $g$, $H^1$ has dimension $2g$ \\cite{hatcher2002}."
-msgstr ""
+msgstr ":defterm[Cohomologie]{#cohomology}. Pour un :refterm[complexe de cochaînes]{#cochain-complex} $(C^\\bullet, d)$, la $n$-ième cohomologie est $H^n = \\ker d^n / \\operatorname{im} d^{n-1}$. La cohomologie d'un espace est celle d'un complexe de cochaînes construit à partir de lui (cochaînes singulières ou de de Rham) ; pour une surface de Riemann compacte de genre $g$, $H^1$ est de dimension $2g$ \\cite{hatcher2002}."
 
 #: folio/quantum-observable-universe/notation/glossary-commutative-ring.md:1
 msgid ":defterm[Commutative ring]{#commutative-ring}. A commutative ring is a ring whose multiplication is commutative: $ab = ba$ for all $a, b$."
@@ -189,7 +189,7 @@ msgstr ":defterm[Groupe fondamental]{#fundamental-group}. Le groupe fondamental 
 
 #: folio/quantum-observable-universe/notation/glossary-groebner-shirshov-basis.md:1
 msgid ":defterm[Gröbner–Shirshov basis]{#groebner-shirshov-basis}. For an algebra given by generators and relations, a Gröbner–Shirshov basis is a set of relations, each read as a rule that rewrites a word into smaller words for a fixed order on words, such that every word rewrites to the same irreducible form whichever rules are applied first \\cite{shirshov1962,bokut2005}. By the diamond lemma this holds as soon as every overlap of two rules resolves, and the irreducible words then form a basis of the algebra, the normal-form basis \\cite{bergman1978}. For the Hecke algebra the rewriting rules are those of the :refterm[Hecke normal form]{#hecke-normal-form}."
-msgstr ""
+msgstr ":defterm[Base de Gröbner–Shirshov]{#groebner-shirshov-basis}. Pour une algèbre donnée par générateurs et relations, une base de Gröbner–Shirshov est un ensemble de relations, chacune lue comme une règle qui réécrit un mot en mots plus petits pour un ordre fixé sur les mots, tel que tout mot se réécrit en la même forme irréductible quel que soit l'ordre dans lequel les règles sont appliquées \\cite{shirshov1962,bokut2005}. D'après le lemme du diamant, c'est le cas dès que tout chevauchement de deux règles se résout, et les mots irréductibles forment alors une base de l'algèbre, la base des formes normales \\cite{bergman1978}. Pour l'algèbre de Hecke, les règles de réécriture sont celles de la :refterm[forme normale de Hecke]{#hecke-normal-form}."
 
 #: folio/quantum-observable-universe/notation/glossary-group-action.md:1
 msgid ":defterm[Group action]{#group-action}. A group action of a group (or monoid) $G$ on a set $X$ is a map $G \\times X \\to X$, $(g, x) \\mapsto g \\cdot x$, with $1 \\cdot x = x$ and $(gh) \\cdot x = g \\cdot (h \\cdot x)$."
@@ -233,7 +233,7 @@ msgstr ":defterm[Idéal]{#ideal}. Un idéal d'un anneau $R$ est un sous-groupe a
 
 #: folio/quantum-observable-universe/notation/glossary-estimate-status.md:9
 msgid ":defterm[Identification estimate]{#estimate-status-identification}: the value is computed from the inputs, and every hypothesis it rests on is an identification, a reading that a physical quantity is a proved or defined algebraic object. A reading is tested by the comparison and is never proved inside the model, so no conjecture is outstanding."
-msgstr ""
+msgstr ":defterm[Estimation d'identification]{#estimate-status-identification} : la valeur est calculée à partir des entrées, et chaque hypothèse sur laquelle elle repose est une identification, c'est-à-dire une lecture selon laquelle une grandeur physique est un objet algébrique prouvé ou défini. Une lecture est testée par la comparaison et n'est jamais prouvée à l'intérieur du modèle, de sorte qu'aucune conjecture n'est en suspens."
 
 #: folio/quantum-observable-universe/notation/glossary-inner-product-space.md:1
 msgid ":defterm[Inner product space]{#inner-product-space}. An inner product space over $\\mathbb{K} = \\mathbb{R}$ or $\\mathbb{C}$ is a normed vector space with a map $\\langle \\cdot, \\cdot \\rangle$ that is conjugate-symmetric and linear in one argument, with $\\lVert x \\rVert^2 = \\mathrm{Re}\\langle x, x \\rangle$."
@@ -245,7 +245,7 @@ msgstr ":defterm[Anneau intègre]{#integral-domain}. Un anneau intègre est un a
 
 #: folio/quantum-observable-universe/notation/glossary-kashaev-invariant.md:1
 msgid ":defterm[Kashaev invariant]{#kashaev-invariant}. The Kashaev invariant $\\langle K \\rangle_N$ of a knot $K$ is a complex number for each $N \\ge 2$, defined by a state sum of quantum dilogarithms at the root of unity $e^{2\\pi i/N}$ \\cite{kashaev1997}; it equals the normalised $N$-coloured Jones polynomial of $K$ at $q = e^{2\\pi i/N}$ \\cite{murakami-murakami2001}. Kashaev's volume conjecture states that for a hyperbolic knot $2\\pi \\log\\lvert\\langle K\\rangle_N\\rvert / N$ tends to the hyperbolic volume of $S^3 \\setminus K$ as $N \\to \\infty$."
-msgstr ""
+msgstr ":defterm[Invariant de Kashaev]{#kashaev-invariant}. L'invariant de Kashaev $\\langle K \\rangle_N$ d'un nœud $K$ est un nombre complexe, pour chaque $N \\ge 2$, défini par une somme d'états de dilogarithmes quantiques à la racine de l'unité $e^{2\\pi i/N}$ \\cite{kashaev1997} ; il est égal au polynôme de Jones $N$-colorié normalisé de $K$ en $q = e^{2\\pi i/N}$ \\cite{murakami-murakami2001}. La conjecture du volume de Kashaev énonce que, pour un nœud hyperbolique, $2\\pi \\log\\lvert\\langle K\\rangle_N\\rvert / N$ tend vers le volume hyperbolique de $S^3 \\setminus K$ lorsque $N \\to \\infty$."
 
 #: folio/quantum-observable-universe/notation/glossary-knot.md:1
 msgid ":defterm[Knot]{#knot}. A knot is an embedding of the circle $S^1$ into $\\mathbb{R}^3$ or $S^3$, considered up to ambient isotopy. In this paper knots arise as closures of braids."
@@ -253,7 +253,7 @@ msgstr ":defterm[Nœud]{#knot}. Un nœud est un plongement du cercle $S^1$ dans 
 
 #: folio/quantum-observable-universe/notation/glossary-kron-reduction.md:1
 msgid ":defterm[Kron reduction]{#kron-reduction}. Let an electrical network have its conductance (Laplacian) matrix $L$ split into boundary vertices $B$ and interior vertices $I$. Kron reduction eliminates the interior vertices by taking the Schur complement $L_{BB} - L_{BI}L_{II}^{-1}L_{IB}$ \\cite{dorfler-bullo2013}. The result is again the Laplacian of a network on $B$, and it has the same effective resistances between boundary vertices."
-msgstr ""
+msgstr ":defterm[Réduction de Kron]{#kron-reduction}. Soit un réseau électrique dont la matrice de conductance (laplacienne) $L$ est découpée selon les sommets de bord $B$ et les sommets intérieurs $I$. La réduction de Kron élimine les sommets intérieurs en prenant le complément de Schur $L_{BB} - L_{BI}L_{II}^{-1}L_{IB}$ \\cite{dorfler-bullo2013}. Le résultat est encore le laplacien d'un réseau sur $B$, et il possède les mêmes résistances effectives entre sommets de bord."
 
 #: folio/quantum-observable-universe/notation/glossary-laurent-polynomial.md:1
 msgid ":defterm[Laurent polynomial]{#laurent-polynomial}. A Laurent polynomial over $R$ is a finite formal sum $\\sum_{n \\in \\mathbb{Z}} a_n T^n$ in which negative powers are allowed; the Laurent polynomials form $R[T, T^{-1}]$, the monoid algebra of $\\mathbb{Z}$ over $R$."
@@ -277,7 +277,7 @@ msgstr ":defterm[Application linéaire]{#linear-map}. Une application linéaire 
 
 #: folio/quantum-observable-universe/notation/glossary-littlewood-richardson-rule.md:1
 msgid ":defterm[Littlewood–Richardson rule]{#littlewood-richardson-rule}. The Littlewood–Richardson coefficients $c^{\\nu}_{\\lambda\\mu}$ are the multiplicities in $\\mathrm{Ind}_{S_k \\times S_{n-k}}^{S_n}(S^\\lambda \\boxtimes S^\\mu) = \\bigoplus_\\nu c^{\\nu}_{\\lambda\\mu} S^\\nu$; by Frobenius reciprocity they are also the branching multiplicities of restriction. The rule computes them by counting Littlewood–Richardson tableaux \\cite{macdonald1995,fulton1997}, and the same numbers govern $H_n(q)$ at generic $q$."
-msgstr ""
+msgstr ":defterm[Règle de Littlewood–Richardson]{#littlewood-richardson-rule}. Les coefficients de Littlewood–Richardson $c^{\\nu}_{\\lambda\\mu}$ sont les multiplicités dans $\\mathrm{Ind}_{S_k \\times S_{n-k}}^{S_n}(S^\\lambda \\boxtimes S^\\mu) = \\bigoplus_\\nu c^{\\nu}_{\\lambda\\mu} S^\\nu$ ; par la réciprocité de Frobenius, ce sont aussi les multiplicités de branchement de la restriction. La règle les calcule en dénombrant les tableaux de Littlewood–Richardson \\cite{macdonald1995,fulton1997}, et les mêmes nombres régissent $H_n(q)$ pour $q$ générique."
 
 #: folio/quantum-observable-universe/notation/glossary-local-ring.md:1
 msgid ":defterm[Local ring]{#local-ring}. A local ring is a nontrivial commutative ring with exactly one maximal ideal; equivalently, whenever $a + b$ is a unit, $a$ or $b$ is a unit."
@@ -289,7 +289,7 @@ msgstr ":defterm[Variété]{#manifold}. Une variété $C^n$ est un espace topolo
 
 #: folio/quantum-observable-universe/notation/glossary-markov-trace.md:1
 msgid ":defterm[Markov trace]{#markov-trace}. A Markov trace on the tower of :refterm[Hecke algebras]{#hecke-algebra} $H_1(q) \\subset H_2(q) \\subset \\cdots$ is a linear map $\\mathrm{tr}_M$ to the coefficient ring with $\\mathrm{tr}_M(1) = 1$, $\\mathrm{tr}_M(xy) = \\mathrm{tr}_M(yx)$, and $\\mathrm{tr}_M(x\\,\\sigma_n) = z\\,\\mathrm{tr}_M(x)$ for $x \\in H_n(q)$. It turns a closed braid into a number that does not depend on how the knot was drawn. Jones and Ocneanu showed that it exists and is unique for each $z$ \\cite{jones1987}."
-msgstr ""
+msgstr ":defterm[Trace de Markov]{#markov-trace}. Une trace de Markov sur la tour d':refterm[algèbres de Hecke]{#hecke-algebra} $H_1(q) \\subset H_2(q) \\subset \\cdots$ est une application linéaire $\\mathrm{tr}_M$ à valeurs dans l'anneau des coefficients telle que $\\mathrm{tr}_M(1) = 1$, $\\mathrm{tr}_M(xy) = \\mathrm{tr}_M(yx)$ et $\\mathrm{tr}_M(x\\,\\sigma_n) = z\\,\\mathrm{tr}_M(x)$ pour $x \\in H_n(q)$. Elle transforme une tresse fermée en un nombre qui ne dépend pas de la manière dont le nœud a été dessiné. Jones et Ocneanu ont montré qu'elle existe et qu'elle est unique pour chaque $z$ \\cite{jones1987}."
 
 #: folio/quantum-observable-universe/notation/glossary-matrix.md:1
 msgid ":defterm[Matrix]{#matrix}. A matrix with rows indexed by $m$ and columns indexed by $n$ over $\\alpha$ is a function $m \\times n \\to \\alpha$, $(i, j) \\mapsto A_{ij}$."
@@ -301,7 +301,7 @@ msgstr ":defterm[Espace métrique]{#metric-space}. Un espace métrique est un en
 
 #: folio/quantum-observable-universe/notation/glossary-modified-trace.md:1
 msgid ":defterm[Modified trace]{#modified-trace}. For an ideal of objects in a ribbon category (for example the projective objects), a modified trace in the sense of Geer, Patureau-Mirand and Turaev is a family of linear maps $t_P \\colon \\mathrm{End}(P) \\to \\Bbbk$ that is cyclic, $t_P(g f) = t_Q(f g)$, and compatible with partial traces \\cite{geer-patureau-mirand-turaev-2009}. It gives non-zero invariants where the ordinary quantum trace vanishes, for example on objects of quantum dimension zero."
-msgstr ""
+msgstr ":defterm[Trace modifiée]{#modified-trace}. Pour un idéal d'objets dans une catégorie de rubans (par exemple les objets projectifs), une trace modifiée au sens de Geer, Patureau-Mirand et Turaev est une famille d'applications linéaires $t_P \\colon \\mathrm{End}(P) \\to \\Bbbk$ qui est cyclique, $t_P(g f) = t_Q(f g)$, et compatible avec les traces partielles \\cite{geer-patureau-mirand-turaev-2009}. Elle fournit des invariants non nuls là où la trace quantique ordinaire s'annule, par exemple sur les objets de dimension quantique nulle."
 
 #: folio/quantum-observable-universe/notation/glossary-modular-form.md:1
 msgid ":defterm[Modular form]{#modular-form}. A modular form of weight $k$ for a subgroup $\\Gamma$ of $\\mathrm{SL}_2(\\mathbb{Z})$ is a holomorphic function $f$ on the upper half-plane with $f\\big(\\tfrac{az+b}{cz+d}\\big) = (cz+d)^k f(z)$ for every $\\begin{pmatrix} a & b \\\\ c & d \\end{pmatrix} \\in \\Gamma$ and that is bounded at every cusp."
@@ -353,7 +353,7 @@ msgstr ":defterm[Catégorie pivotale]{#pivotal-category}. Une :refterm[catégori
 
 #: folio/quantum-observable-universe/notation/glossary-plancherel-measure.md:1
 msgid ":defterm[Plancherel measure]{#plancherel-measure}. The Plancherel measure of the symmetric group $S_n$ gives each partition $\\lambda \\vdash n$ the probability $(\\dim V_\\lambda)^2/n!$, where $V_\\lambda$ is the irreducible representation for $\\lambda$; it is the share of $V_\\lambda$ in the regular representation, and the probabilities sum to $1$ because $\\sum_\\lambda (\\dim V_\\lambda)^2 = n!$ \\cite{vershik-kerov1977}. A normalised trace on a semisimple algebra gives a deformed version, in which each block $\\lambda$ receives the trace of its central idempotent."
-msgstr ""
+msgstr ":defterm[Mesure de Plancherel]{#plancherel-measure}. La mesure de Plancherel du groupe symétrique $S_n$ attribue à chaque partition $\\lambda \\vdash n$ la probabilité $(\\dim V_\\lambda)^2/n!$, où $V_\\lambda$ est la représentation irréductible associée à $\\lambda$ ; c'est la part de $V_\\lambda$ dans la représentation régulière, et la somme des probabilités vaut $1$ car $\\sum_\\lambda (\\dim V_\\lambda)^2 = n!$ \\cite{vershik-kerov1977}. Une trace normalisée sur une algèbre semi-simple en donne une version déformée, dans laquelle chaque bloc $\\lambda$ reçoit la trace de son idempotent central."
 
 #: folio/quantum-observable-universe/notation/glossary-polynomial.md:1
 msgid ":defterm[Polynomial]{#polynomial}. A polynomial in one variable $X$ over a semiring $R$ is a finite formal sum $\\sum_n a_n X^n$ with $a_n \\in R$; the polynomials form the semiring $R[X]$, the monoid algebra of $\\mathbb{N}$ over $R$."
@@ -397,7 +397,7 @@ msgstr ":defterm[Représentation]{#representation}. Une représentation d'un gro
 
 #: folio/quantum-observable-universe/notation/glossary-reshetikhin-turaev-functor.md:1
 msgid ":defterm[Reshetikhin–Turaev functor]{#reshetikhin-turaev-functor}. For a ribbon category $\\mathbf{C}$, the Reshetikhin–Turaev functor sends framed oriented tangles with strands labelled by objects of $\\mathbf{C}$ to morphisms of $\\mathbf{C}$: crossings go to braidings, caps and cups to duality maps, a full twist to the ribbon twist \\cite{reshetikhin-turaev1990,turaev1994}. A closed knot gives a scalar in $\\mathrm{End}(\\mathbf{1})$; a long knot (the knot cut open at one point) labelled by $X$ gives an endomorphism of $X$."
-msgstr ""
+msgstr ":defterm[Foncteur de Reshetikhin–Turaev]{#reshetikhin-turaev-functor}. Pour une catégorie de rubans $\\mathbf{C}$, le foncteur de Reshetikhin–Turaev envoie les enchevêtrements orientés et munis d'un repère, dont les brins sont étiquetés par des objets de $\\mathbf{C}$, sur des morphismes de $\\mathbf{C}$ : les croisements vont sur des tressages, les capuchons et les coupes sur des applications de dualité, une torsion complète sur la torsion de ruban \\cite{reshetikhin-turaev1990,turaev1994}. Un nœud fermé donne un scalaire dans $\\mathrm{End}(\\mathbf{1})$ ; un nœud long (le nœud coupé en un point) étiqueté par $X$ donne un endomorphisme de $X$."
 
 #: folio/quantum-observable-universe/notation/glossary-riemann-zeta-function.md:1
 msgid ":defterm[Riemann zeta function]{#riemann-zeta-function}. The Riemann zeta function $\\zeta(s)$ is the meromorphic function on $\\mathbb{C}$, with a single pole at $s = 1$, that equals $\\sum_{n \\ge 1} n^{-s}$ for $\\mathrm{Re}\\, s > 1$."
@@ -441,7 +441,7 @@ msgstr ":defterm[Faisceau]{#sheaf}. Un faisceau est un préfaisceau dont les val
 
 #: folio/quantum-observable-universe/notation/glossary-spectral-sequence.md:1
 msgid ":defterm[Spectral sequence]{#spectral-sequence}. A spectral sequence is a sequence of pages $E_r$, each a graded module with a differential $d_r$, $d_r^2 = 0$, such that each page is the homology of the one before, $E_{r+1} = H(E_r, d_r)$ \\cite{weibel1994}. A filtered chain complex gives a spectral sequence whose pages approximate, and under finiteness conditions converge to, the associated graded of its homology. The sequence collapses at page $r$ when every later differential vanishes, so that $E_r = E_\\infty$."
-msgstr ""
+msgstr ":defterm[Suite spectrale]{#spectral-sequence}. Une suite spectrale est une suite de pages $E_r$, chacune étant un module gradué muni d'une différentielle $d_r$, $d_r^2 = 0$, telle que chaque page soit l'homologie de la précédente, $E_{r+1} = H(E_r, d_r)$ \\cite{weibel1994}. Un complexe de chaînes filtré donne une suite spectrale dont les pages approchent le gradué associé de son homologie et, sous des conditions de finitude, convergent vers lui. La suite dégénère à la page $r$ lorsque toutes les différentielles ultérieures s'annulent, de sorte que $E_r = E_\\infty$."
 
 #: folio/quantum-observable-universe/notation/glossary-stabilizer.md:1
 msgid ":defterm[Stabilizer]{#stabilizer}. The stabilizer of a point $x$ under an action of $G$ is the subgroup $\\{g \\in G : g \\cdot x = x\\}$."
@@ -501,7 +501,7 @@ msgstr ":defterm[Espace vectoriel]{#vector-space}. Un espace vectoriel sur un co
 
 #: folio/quantum-observable-universe/notation/glossary-wedderburn-decomposition.md:1
 msgid ":defterm[Wedderburn decomposition]{#wedderburn-decomposition}. A finite-dimensional semisimple algebra over a field is a direct sum of simple algebras, and over a splitting field each summand is a full matrix algebra $\\mathrm{End}(V_\\lambda)$, one for each irreducible representation $V_\\lambda$ \\cite{wedderburn1908}. For the Hecke algebra at generic $q$ the summands are indexed by partitions, $H_n(q) \\cong \\bigoplus_{\\lambda \\vdash n} \\mathrm{End}(V_\\lambda)$ \\cite{geckpfeiffer2000}, and each summand is called a Wedderburn block. A trace on $H_n(q)$ is then a weighted sum of the irreducible characters, with one weight per block."
-msgstr ""
+msgstr ":defterm[Décomposition de Wedderburn]{#wedderburn-decomposition}. Une algèbre semi-simple de dimension finie sur un corps est une somme directe d'algèbres simples, et sur un corps de décomposition chaque facteur est une algèbre de matrices complète $\\mathrm{End}(V_\\lambda)$, une pour chaque représentation irréductible $V_\\lambda$ \\cite{wedderburn1908}. Pour l'algèbre de Hecke en $q$ générique, les facteurs sont indexés par les partitions, $H_n(q) \\cong \\bigoplus_{\\lambda \\vdash n} \\mathrm{End}(V_\\lambda)$ \\cite{geckpfeiffer2000}, et chaque facteur est appelé un bloc de Wedderburn. Une trace sur $H_n(q)$ est alors une somme pondérée des caractères irréductibles, avec un poids par bloc."
 
 #: folio/quantum-observable-universe/notation/glossary-young-diagram.md:1
 msgid ":defterm[Young diagram]{#young-diagram}. A Young diagram is a finite set of cells $(i, j) \\in \\mathbb{N} \\times \\mathbb{N}$ that is closed under moving up or left; its row lengths form a partition."
@@ -665,7 +665,7 @@ msgstr "<a0>conj:atom-braid-exterior-algebra</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1148
 msgid "<a0>conj:atom-word-mass-derivation</a0>"
-msgstr ""
+msgstr "<a0>conj:atom-word-mass-derivation</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:866
 msgid "<a0>conj:b1-figure-8-row-theorem</a0>"
@@ -1209,7 +1209,7 @@ msgstr "<a0>conj:ns-counterexample</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1203
 msgid "<a0>conj:nuclear-word-classification</a0>"
-msgstr ""
+msgstr "<a0>conj:nuclear-word-classification</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1200
 msgid "<a0>conj:on-p-modular-hecke</a0>"
@@ -1709,7 +1709,7 @@ msgstr "<a0>def:archimedean-realization-functor</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:42 folio/quantum-observable-universe/notation/volume-index-iv.md:22
 msgid "<a0>def:atom-word</a0>"
-msgstr ""
+msgstr "<a0>def:atom-word</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:43 folio/quantum-observable-universe/notation/volume-index-iv.md:23
 msgid "<a0>def:atomic-braid</a0>"
@@ -2157,7 +2157,7 @@ msgstr "<a0>def:gauge-action-groupoid</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:104
 msgid "<a0>def:gibbs-weight</a0>"
-msgstr ""
+msgstr "<a0>def:gibbs-weight</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:271 folio/quantum-observable-universe/notation/volume-index-iv.md:55
 msgid "<a0>def:gluon</a0>"
@@ -2229,7 +2229,7 @@ msgstr "<a0>def:higgs-boson</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:62
 msgid "<a0>def:higgs-field</a0>"
-msgstr ""
+msgstr "<a0>def:higgs-field</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:133 folio/quantum-observable-universe/notation/volume-index-i.md:59
 msgid "<a0>def:higher-forms</a0>"
@@ -2285,7 +2285,7 @@ msgstr "<a0>def:involutive-structure</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:145 folio/quantum-observable-universe/notation/volume-index-iv.md:66
 msgid "<a0>def:isotope-word</a0>"
-msgstr ""
+msgstr "<a0>def:isotope-word</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:94 folio/quantum-observable-universe/notation/volume-index-v.md:15
 msgid "<a0>def:iterated-confinement-layer</a0>"
@@ -2349,7 +2349,7 @@ msgstr "<a0>def:local-cohomology-group</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-ii.md:30
 msgid "<a0>def:local-q-zeta-function</a0>"
-msgstr ""
+msgstr "<a0>def:local-q-zeta-function</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:153 folio/quantum-observable-universe/notation/volume-index-ii.md:31
 msgid "<a0>def:local-shadow-ordering</a0>"
@@ -2481,7 +2481,7 @@ msgstr "<a0>def:nucleon-pair-isospin-channel</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:80
 msgid "<a0>def:nuclide</a0>"
-msgstr ""
+msgstr "<a0>def:nuclide</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:178 folio/quantum-observable-universe/notation/volume-index-vi.md:30
 msgid "<a0>def:observable-mtc</a0>"
@@ -2513,7 +2513,7 @@ msgstr "<a0>def:operational-entropy</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-iii.md:20
 msgid "<a0>def:orientation-annulus-index</a0>"
-msgstr ""
+msgstr "<a0>def:orientation-annulus-index</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:183 folio/quantum-observable-universe/notation/volume-index-v.md:29
 msgid "<a0>def:parabolic-hecke-subalgebra</a0>"
@@ -2709,7 +2709,7 @@ msgstr "<a0>def:quantum-temperature</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:68
 msgid "<a0>def:quantum-universe-model</a0>"
-msgstr ""
+msgstr "<a0>def:quantum-universe-model</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:210 folio/quantum-observable-universe/notation/volume-index-i.md:83
 msgid "<a0>def:quantum-universe</a0>"
@@ -2737,7 +2737,7 @@ msgstr "<a0>def:qz-bicompletion</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:785 folio/quantum-observable-universe/notation/volume-index-v.md:34
 msgid "<a0>def:recursive-atom-atlas</a0>"
-msgstr ""
+msgstr "<a0>def:recursive-atom-atlas</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:215 folio/quantum-observable-universe/notation/volume-index-i.md:84
 msgid "<a0>def:recursive-brane-tower</a0>"
@@ -2889,7 +2889,7 @@ msgstr "<a0>def:triton</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:111
 msgid "<a0>def:truncated-action</a0>"
-msgstr ""
+msgstr "<a0>def:truncated-action</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:236 folio/quantum-observable-universe/notation/volume-index-i.md:97
 msgid "<a0>def:two-q-adic-valuation</a0>"
@@ -2929,7 +2929,7 @@ msgstr "<a0>def:van-der-waals-hopf-channel</a0>"
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:111
 msgid "<a0>def:vertex-factor</a0>"
-msgstr ""
+msgstr "<a0>def:vertex-factor</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:286 folio/quantum-observable-universe/notation/volume-index-i.md:112
 msgid "<a0>def:vertex-operator</a0>"
@@ -3413,43 +3413,43 @@ msgstr "<a0>ex:yekutieli-lifting-su2</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1097
 msgid "<a0>ident:borromean-baryon-mass-formula</a0>"
-msgstr ""
+msgstr "<a0>ident:borromean-baryon-mass-formula</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1131
 msgid "<a0>ident:confinement-frobenius-reciprocity</a0>"
-msgstr ""
+msgstr "<a0>ident:confinement-frobenius-reciprocity</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1074
 msgid "<a0>ident:electroweak-higgs-torus-link-triplet</a0>"
-msgstr ""
+msgstr "<a0>ident:electroweak-higgs-torus-link-triplet</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1259
 msgid "<a0>ident:flavor-split-aether-mass</a0>"
-msgstr ""
+msgstr "<a0>ident:flavor-split-aether-mass</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1165
 msgid "<a0>ident:flavor-split-habiro-derivation</a0>"
-msgstr ""
+msgstr "<a0>ident:flavor-split-habiro-derivation</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1156
 msgid "<a0>ident:frobenius-antipode-unifies-chirality-and-tower</a0>"
-msgstr ""
+msgstr "<a0>ident:frobenius-antipode-unifies-chirality-and-tower</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:676
 msgid "<a0>ident:lepton-bring-surface-h3-3channel</a0>"
-msgstr ""
+msgstr "<a0>ident:lepton-bring-surface-h3-3channel</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1109
 msgid "<a0>ident:lepton-mass-tower-canonical</a0>"
-msgstr ""
+msgstr "<a0>ident:lepton-mass-tower-canonical</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1108
 msgid "<a0>ident:lepton-tower-h-n-plus-1-branching</a0>"
-msgstr ""
+msgstr "<a0>ident:lepton-tower-h-n-plus-1-branching</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:773
 msgid "<a0>ident:mass-endomorphism-tower</a0>"
-msgstr ""
+msgstr "<a0>ident:mass-endomorphism-tower</a0>"
 
 #: folio/quantum-observable-universe/notation/notation-sources.md:10
 msgid "<a0>Introduction</a0>"
@@ -3733,11 +3733,11 @@ msgstr "<a0>prop:assembly-projector-exists</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:577
 msgid "<a0>prop:atom-word-exists</a0>"
-msgstr ""
+msgstr "<a0>prop:atom-word-exists</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:953
 msgid "<a0>prop:atom-word-unique</a0>"
-msgstr ""
+msgstr "<a0>prop:atom-word-unique</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:692
 msgid "<a0>prop:atomic-lp-stability</a0>"
@@ -4277,7 +4277,7 @@ msgstr "<a0>prop:coxeter-tits-residue-collapse</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1075
 msgid "<a0>prop:cp-character-ratio-writhe</a0>"
-msgstr ""
+msgstr "<a0>prop:cp-character-ratio-writhe</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:436
 msgid "<a0>prop:crossed-module-euler-characteristic</a0>"
@@ -4797,7 +4797,7 @@ msgstr "<a0>prop:isospin-singlet-binds-more</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:399
 msgid "<a0>prop:isotope-word-equivalence</a0>"
-msgstr ""
+msgstr "<a0>prop:isotope-word-equivalence</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:427
 msgid "<a0>prop:isovector-chiral-residue</a0>"
@@ -5153,7 +5153,7 @@ msgstr "<a0>prop:pawlowski-leitner-inner-product</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:762
 msgid "<a0>prop:per-nucleon-shift-additive-linearity</a0>"
-msgstr ""
+msgstr "<a0>prop:per-nucleon-shift-additive-linearity</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:765
 msgid "<a0>prop:phase-boundary-variety</a0>"
@@ -5957,7 +5957,7 @@ msgstr "<a0>rem:binding-alpha-shift-extension</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1205
 msgid "<a0>rem:bring-isospectrality-question</a0>"
-msgstr ""
+msgstr "<a0>rem:bring-isospectrality-question</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:515
 msgid "<a0>rem:categorical-chain-convergence-mechanisms</a0>"
@@ -5969,7 +5969,7 @@ msgstr "<a0>rem:categorical-neutrality-saturated-shells-notation</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1160
 msgid "<a0>rem:cl3-zeta5-geometric-realization</a0>"
-msgstr ""
+msgstr "<a0>rem:cl3-zeta5-geometric-realization</a0>"
 
 #: folio/quantum-observable-universe/notation/notation-sources.md:25 folio/quantum-observable-universe/notation/volume-index-i.md:129
 msgid "<a0>rem:conway-normal-form</a0>"
@@ -6013,7 +6013,7 @@ msgstr "<a0>rem:ilp-covalent-bond</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1216
 msgid "<a0>rem:im-q-physical-role</a0>"
-msgstr ""
+msgstr "<a0>rem:im-q-physical-role</a0>"
 
 #: folio/quantum-observable-universe/notation/notation-sources.md:48 folio/quantum-observable-universe/notation/volume-index-iv.md:130
 msgid "<a0>rem:jet-prefix-gb-filtration-evidence</a0>"
@@ -6069,7 +6069,7 @@ msgstr "<a0>rem:qmn-recursive-memoized</a0>"
 
 #: folio/quantum-observable-universe/notation/notation-sources.md:55 folio/quantum-observable-universe/notation/volume-index-v.md:46
 msgid "<a0>rem:recursive-atom-atlas-registry</a0>"
-msgstr ""
+msgstr "<a0>rem:recursive-atom-atlas-registry</a0>"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:790
 msgid "<a0>rem:reidemeister-action-table</a0>"
@@ -6609,7 +6609,7 @@ msgstr "$\\mathfrak{D}$ (largeur de désintégration) contre $\\mathcal{D}$ (op�
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:10
 msgid "$\\mathfrak{E}_0$ = hadronic energy scale. Under Convention U-1 (<a0>energy scale $E_0$ and the Planck time</a0>), the order-zero candidate backup form is $\\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \\approx 4.186$ MeV (built from $m_e$ and $q_0$ with no fourth empirical input, backup to the class unit $m_e/f$; not derived from $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$ alone). The tower-summed backup form is $\\mathfrak{E}_0^{\\text{full}} = \\mathfrak{E}_0^{(N=0)}/(1-\\hbar_q^2) \\approx 4.228$ MeV. It sets the MeV-per-dimensionless-trace-unit conversion in that convention."
-msgstr ""
+msgstr "$\\mathfrak{E}_0$ = échelle d'énergie hadronique. Selon la convention U-1 (<a0>échelle d'énergie $E_0$ et temps de Planck</a0>), la forme de secours candidate d'ordre zéro est $\\mathfrak{E}_0^{(N=0)} = m_e/(q_0(q_0-1)) \\approx 4.186$ MeV (construite à partir de $m_e$ et $q_0$ sans quatrième entrée empirique, solution de secours à l'unité de classe $m_e/f$ ; non dérivée de $(\\mathrm{Cal}_e, \\mathrm{Cal}_q, \\mathrm{Cal}_\\pi)$ seuls). La forme de secours sommée sur la tour est $\\mathfrak{E}_0^{\\text{full}} = \\mathfrak{E}_0^{(N=0)}/(1-\\hbar_q^2) \\approx 4.228$ MeV. Elle fixe la conversion en MeV par unité de trace adimensionnelle dans cette convention."
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:9
 msgid "$\\mathfrak{E}_0$ vs $Q_\\beta(n)$ — two distinct hadronic-sector scalars that must not be conflated. They are not interchangeable:"
@@ -6709,11 +6709,11 @@ msgstr "$\\mathfrak{W}$ = observable de confinement / boucle de Wilson $q$-défo
 
 #: folio/quantum-observable-universe/notation/definition-index.md:452
 msgid "$\\mathrm{Cal}_e$ ($m_e$) is the $n=0$ base period of the prolongation tower"
-msgstr ""
+msgstr "$\\mathrm{Cal}_e$ ($m_e$) est la période de base $n=0$ de la tour de prolongement"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1264
 msgid "$\\mathrm{Cal}_e$ and $\\mathrm{Cal}_q$ are the scale and period of the Hodge data on $H^1(\\mathrm{Bring})$"
-msgstr ""
+msgstr "$\\mathrm{Cal}_e$ et $\\mathrm{Cal}_q$ sont l'échelle et la période des données de Hodge sur $H^1(\\mathrm{Bring})$"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:18
 msgid "$\\mathrm{cl}_k$ = cluster / Ursell coefficients of the many-body expansion — MeV-valued. $\\mathrm{cl}_3 = -\\mathfrak{E}_0\\,\\Delta^2 g$ is the three-body cluster coefficient of the $\\mu_3$ door ($\\mu_3 > 0 \\iff \\Delta^2 g < 0$), and the Borromean H$_9$ magnitude lift is the same family. One never writes a bare $c_k$ for a cluster coefficient, and never quotes a $c_k$ value without saying which of $c_k$ / $\\tilde c_k$ / $c_k^{\\mathrm{even}}$ it is — the three differ at the same $k$ ($-1$, $-9/8$, $\\approx -7.4588$ at $k = 2$). Rationale for the roman two-letter tag rather than a new single letter: every single Roman letter is either register-claimed or produces a same-domain case-collision ($X_k$ vs the knot object $X_K$; $Y_k$ vs the Markov weight $y_\\lambda$; $Z$ = proton number; $W_\\lambda$ = geometric weight; $j$ vs the Jones polynomial $J_K(q)$). This follows the same resolution already used for $\\mathrm{Sk}$ (Skein module, moved off $\\mathcal{S}$) and $h_{\\mathrm{A}}$ (Hecke amplitude, moved off bare $H_A$)."
@@ -7144,7 +7144,7 @@ msgstr "Étoile de Hodge $q$-déformée"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:17
 msgid "$q$-Logarithm"
-msgstr ""
+msgstr "$q$-Logarithme"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:23
 msgid "$q$-Logarithm (categorical adjoint)"
@@ -7616,7 +7616,7 @@ msgstr "Registre de l'atlas — méthodologie, notation, galerie de clôtures de
 
 #: folio/quantum-observable-universe/notation/definition-index.md:42 folio/quantum-observable-universe/notation/volume-index-iv.md:22
 msgid "Atom word via Gröbner normal form, and its branch links"
-msgstr ""
+msgstr "Mot d'atome via la forme normale de Gröbner, et ses entrelacs de branche"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:43 folio/quantum-observable-universe/notation/volume-index-iv.md:23
 msgid "Atomic braid $H_{A+Z}(q)$"
@@ -7640,7 +7640,7 @@ msgstr "Sélection de l'échelon résonant par moyennage : $k_{\\mathrm{res}}(n_
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:407
 msgid "Avoided use"
-msgstr ""
+msgstr "Usage évité"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:996
 msgid "Axiom 1 — Haar state gives a non-degenerate Frobenius pairing"
@@ -7953,7 +7953,7 @@ msgstr "Tresses et nœuds"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:953
 msgid "Braids with equal Hecke image have equal Markov trace"
-msgstr ""
+msgstr "Des tresses ayant la même image de Hecke ont la même trace de Markov"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:444
 msgid "Branching coherence of the Markov trace reduces to $[m+2]_q + [m]_q = [2]_q\\,[m+1]_q$"
@@ -8127,7 +8127,7 @@ msgstr "Composition d'interfaces de la tresse canonique $(n_{pp}, n_{pn}, n_{nn}
 #: folio/quantum-observable-universe/notation/gs-graph-moves-figure.ts:5
 msgctxt "caption"
 msgid "Gröbner–Shirshov steps as graph moves. Top: each rule of the completed system for the Hecke algebra as a local piece of the chamber graph, coloured by generator: the quadratic rule is a panel (one edge at $q = 1$, a clique $K_{q+1}$ in general), the braid rule a hexagon, far commutation a square, the Bokut–Shiao rule a hexagon followed by a square, and Markov stabilisation the removal of a curl. Middle left: the flag graph of $\\mathbb F_2^3$ (the Heawood graph, $21$ flags) with one point panel and one line panel highlighted; its panel matrices satisfy $A_i^2 = A_i + 2I$ and $A_0A_1A_0 = A_1A_0A_1$ exactly. Middle right and bottom: $s_2s_2s_0s_1s_2$ in $H_4$ reduced one rule at a time to $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$, and the same element as a walk of $\\delta_e$ on the permutahedron of $S_4$."
-msgstr ""
+msgstr "Les étapes de Gröbner–Shirshov comme mouvements de graphe. En haut : chaque règle du système complété pour l'algèbre de Hecke comme pièce locale du graphe des chambres, coloriée par générateur : la règle quadratique est un panneau (une arête en $q = 1$, une clique $K_{q+1}$ en général), la règle de tresse un hexagone, la commutation éloignée un carré, la règle de Bokut–Shiao un hexagone suivi d'un carré, et la stabilisation de Markov la suppression d'une boucle. Au milieu à gauche : le graphe des drapeaux de $\\mathbb F_2^3$ (le graphe de Heawood, $21$ drapeaux) avec un panneau de point et un panneau de droite mis en évidence ; ses matrices de panneau satisfont exactement $A_i^2 = A_i + 2I$ et $A_0A_1A_0 = A_1A_0A_1$. Au milieu à droite et en bas : $s_2s_2s_0s_1s_2$ dans $H_4$ réduit une règle à la fois en $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$, et le même élément comme marche de $\\delta_e$ sur le permutoèdre de $S_4$."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:60 folio/quantum-observable-universe/notation/volume-index-v.md:12
 msgid "Carbon dioxide $CO_2$ as a molecular braid"
@@ -8143,7 +8143,7 @@ msgstr "La réduction de Cartan redonne la différentielle SW"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:51
 msgid "cascade depth $N_{\\mathrm{eff}} = \\lfloor \\log_q(\\mathrm{Re}(N)^{3/4}) \\rfloor$ — the $q$-turbulence Reynolds cutoff of the fluid-dynamics chapter. Not a filtration at all, and unrelated to every sense above."
-msgstr ""
+msgstr "profondeur de cascade $N_{\\mathrm{eff}} = \\lfloor \\log_q(\\mathrm{Re}(N)^{3/4}) \\rfloor$ — la coupure de Reynolds de la $q$-turbulence du chapitre de dynamique des fluides. Ce n'est pas du tout une filtration, et elle est sans rapport avec chacun des sens ci-dessus."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1110
 msgid "Casimir force as $\\mathrm{st}$-image of $\\varepsilon$-vacuum density gradient"
@@ -8323,7 +8323,7 @@ msgstr "Catégories et opérateurs CPT. On compose les catégories en gras, $\\m
 
 #: folio/quantum-observable-universe/notation/intro-glossary-std-categories.md:1
 msgid "Categories, functors, and natural transformations organize mathematical structures by their structure-preserving morphisms rather than by elementwise encodings. Limits, colimits, adjunctions, chain complexes, and :refterm[derived cohomology functors]{#derived-category} provide the homological language for exact sequences, localization kernels, and obstruction classes."
-msgstr ""
+msgstr "Les catégories, foncteurs et transformations naturelles organisent les structures mathématiques par leurs morphismes préservant la structure plutôt que par des codages élément par élément. Limites, colimites, adjonctions, complexes de chaînes et :refterm[foncteurs de cohomologie dérivés]{#derived-category} fournissent le langage homologique des suites exactes, des noyaux de localisation et des classes d'obstruction."
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:49
 msgid "cell $\\lambda_K \\vdash n_K$ — the Hecke/knot partition cell of an atom's braid. A partition, not an integer; write the partition, never \"the depth of $K$\"."
@@ -8703,7 +8703,7 @@ msgstr "Unification par le volume complexe : la liaison $\\mathfrak{E}_{\\mathrm
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:109
 msgid "Composition and tensoring with identities. Composition of morphisms is written $g \\circ f$ (first $f$, then $g$) throughout; the paper uses no diagrammatic composition symbol. A morphism tensored with an identity is always written out as $f \\otimes \\mathrm{id}_X$ or $\\mathrm{id}_X \\otimes f$, never abbreviated by writing the object $X$ in place of $\\mathrm{id}_X$ or by triangle-action shorthand. The Haar-dual convolution action morphism is written $\\mathrm{act}_X \\colon A \\otimes X \\to X$ (never with a subscripted prefix triangle). The binary infix symbols $\\triangleright$ and $\\triangleleft$ are kept only for genuine infix binary relations: the Hopf adjoint action $h \\triangleright a$, a quandle operation $a \\triangleleft b$, and an ideal $I \\triangleleft R$."
-msgstr ""
+msgstr "Composition et produit tensoriel avec les identités. La composition des morphismes est notée $g \\circ f$ (d'abord $f$, puis $g$) dans tout l'article ; l'article n'utilise aucun symbole de composition diagrammatique. Un morphisme tensorisé avec une identité est toujours écrit en entier, $f \\otimes \\mathrm{id}_X$ ou $\\mathrm{id}_X \\otimes f$, et n'est jamais abrégé en écrivant l'objet $X$ à la place de $\\mathrm{id}_X$ ni par une notation abrégée d'action en triangle. Le morphisme d'action de convolution duale de Haar est noté $\\mathrm{act}_X \\colon A \\otimes X \\to X$ (jamais avec un triangle préfixe indicé). Les symboles binaires infixes $\\triangleright$ et $\\triangleleft$ ne sont conservés que pour de véritables relations binaires infixes : l'action adjointe de Hopf $h \\triangleright a$, une opération de quandle $a \\triangleleft b$ et un idéal $I \\triangleleft R$."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:498
 msgid "Compound β-decay calibration across magic shells"
@@ -9091,7 +9091,7 @@ msgstr "Résidus cyclotomiques de $\\Phi_q \\cdot \\mathrm{tr}_{M, \\ell}$ — d
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:409
 msgid "d'Alembertian"
-msgstr ""
+msgstr "D'alembertien"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:123
 msgid "Decay width (NEW)"
@@ -9323,7 +9323,7 @@ msgstr "Profil de Leray discrètement autosimilaire"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:410
 msgid "Distinct from the braid q-momentum $p_q(\\beta)$ of <a0>the q-momentum</a0>, which is a braid exponent sum"
-msgstr ""
+msgstr "Distinct de la q-impulsion de tresse $p_q(\\beta)$ de <a0>la q-impulsion</a0>, qui est une somme d'exposants de tresse"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:129
 msgid "Domain → Codomain"
@@ -9355,7 +9355,7 @@ msgstr "Abandonne l'enrichissement archimédien et laisse l'espace vectoriel ré
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:14 folio/quantum-observable-universe/notation/volume-index-i.md:17 folio/quantum-observable-universe/notation/volume-index-i.md:27 folio/quantum-observable-universe/notation/volume-index-i.md:28 folio/quantum-observable-universe/notation/volume-index-i.md:32 folio/quantum-observable-universe/notation/volume-index-i.md:38 folio/quantum-observable-universe/notation/volume-index-i.md:72 folio/quantum-observable-universe/notation/volume-index-i.md:82 folio/quantum-observable-universe/notation/volume-index-i.md:98 folio/quantum-observable-universe/notation/volume-index-i.md:101 folio/quantum-observable-universe/notation/volume-index-i.md:106 folio/quantum-observable-universe/notation/volume-index-i.md:111
 msgid "Dynamics of the Vacuum"
-msgstr ""
+msgstr "Dynamique du vide"
 
 #: folio/quantum-observable-universe/notation/glossary-q-bit-skein.md:5
 msgid "Each application of the Skein relation"
@@ -9467,7 +9467,7 @@ msgstr "Nœud vide / élément neutre (représentation de Hecke triviale ; mot d
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1148
 msgid "End-to-end derivation of atomic binding energies $B = m_e \\cdot \\nu_{\\mathrm{SDP}} \\cdot \\mathrm{tr}_M(T_w)|_{q_0}$ from the categorical action"
-msgstr ""
+msgstr "Dérivation de bout en bout des énergies de liaison atomiques $B = m_e \\cdot \\nu_{\\mathrm{SDP}} \\cdot \\mathrm{tr}_M(T_w)|_{q_0}$ à partir de l'action catégorique"
 
 #: folio/quantum-observable-universe/notation/notation-register-table7-data.md:5
 msgid "Energy"
@@ -9571,7 +9571,7 @@ msgstr "Existence et unicité de l'état de vide"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:577
 msgid "Existence of a braid realising each branch of the atom word for any (Z, N)"
-msgstr ""
+msgstr "Existence d'une tresse réalisant chaque branche du mot d'atome pour tout (Z, N)"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:566
 msgid "Existence of a recursive symbolic Markov-trace reducer for $H_n(q)$ with disjoint-product property"
@@ -9795,7 +9795,7 @@ msgstr "Plongement hadronique compatible avec la fibre"
 
 #: folio/quantum-observable-universe/notation/gs-graph-moves-figure.md:1
 msgid "Figure (Gröbner–Shirshov steps as graph moves). Each rule of the completed <a0>Gröbner–Shirshov system</a0> of the Hecke algebra, with $T_i^2 = h\\,T_i + q_0$, is a local fact about a graph whose vertices are chambers and whose edges are coloured by the generator (Iwahori 1964). The quadratic rule $s_i s_i \\to h\\,s_i + q_0$ is a panel: one edge at $q = 1$ and a clique $K_{q+1}$ in general, since $(J - I)^2 = (q - 1)(J - I) + qI$ for the all-ones matrix $J$ of size $q + 1$. The braid rule is a hexagon, two shortest paths between opposite chambers; far commutation $s_i s_j \\to s_j s_i$ ($i > j + 1$) is a square; the Bokut–Shiao rule $s_i s_{i-1}\\cdots s_j s_i \\to s_{i-1} s_i s_{i-1}\\cdots s_j$ is a hexagon followed by squares; and Markov stabilisation removes a curl. On the flag graph of $\\mathbb F_2^3$ the two panel adjacency matrices satisfy $A_i^2 = A_i + 2I$ and the braid relation, which is the quadratic and braid relations at $q = 2$. Reducing a word to its <a1>normal form</a1> is then a walk: for $s_2s_2s_0s_1s_2$ in $H_4$ the three steps are quadratic, far commutation and Bokut–Shiao, and the walk of $\\delta_e$ on the permutahedron of $S_4$, which goes to $\\delta_{ps_i}$ on a step up and to $q_0\\,\\delta_{ps_i} + h\\,\\delta_p$ on a step down, ends at the same element $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$. The drawing was produced by the <a2>graph-moves simulator</a2>, whose provenance record names the page, its commit, the parameters and the hash of the output."
-msgstr ""
+msgstr "Figure (les étapes de Gröbner–Shirshov comme mouvements de graphe). Chaque règle du <a0>système de Gröbner–Shirshov</a0> complété de l'algèbre de Hecke, avec $T_i^2 = h\\,T_i + q_0$, est un fait local concernant un graphe dont les sommets sont des chambres et dont les arêtes sont coloriées par le générateur (Iwahori 1964). La règle quadratique $s_i s_i \\to h\\,s_i + q_0$ est un panneau : une arête en $q = 1$ et une clique $K_{q+1}$ en général, puisque $(J - I)^2 = (q - 1)(J - I) + qI$ pour la matrice $J$ dont tous les coefficients valent un, de taille $q + 1$. La règle de tresse est un hexagone, deux plus courts chemins entre chambres opposées ; la commutation éloignée $s_i s_j \\to s_j s_i$ ($i > j + 1$) est un carré ; la règle de Bokut–Shiao $s_i s_{i-1}\\cdots s_j s_i \\to s_{i-1} s_i s_{i-1}\\cdots s_j$ est un hexagone suivi de carrés ; et la stabilisation de Markov supprime une boucle. Sur le graphe des drapeaux de $\\mathbb F_2^3$, les deux matrices d'adjacence de panneau satisfont $A_i^2 = A_i + 2I$ et la relation de tresse, qui sont les relations quadratique et de tresse en $q = 2$. Réduire un mot à sa <a1>forme normale</a1> est alors une marche : pour $s_2s_2s_0s_1s_2$ dans $H_4$, les trois étapes sont la règle quadratique, la commutation éloignée et la règle de Bokut–Shiao, et la marche de $\\delta_e$ sur le permutoèdre de $S_4$, qui va vers $\\delta_{ps_i}$ lors d'un pas montant et vers $q_0\\,\\delta_{ps_i} + h\\,\\delta_p$ lors d'un pas descendant, aboutit au même élément $h\\,s_0s_1s_2s_1 + q_0\\,s_0s_1s_2$. Le dessin a été produit par le <a2>simulateur de mouvements de graphe</a2>, dont l'enregistrement de provenance nomme la page, son commit, les paramètres et le hachage de la sortie."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:605
 msgid "Figure-eight character from Young's lattice branching multiplicities"
@@ -10303,7 +10303,7 @@ msgstr "Boson de Higgs"
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:62
 msgid "Higgs field"
-msgstr ""
+msgstr "Champ de Higgs"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:133 folio/quantum-observable-universe/notation/volume-index-i.md:59
 msgid "Higher differential forms"
@@ -10387,7 +10387,7 @@ msgstr "Horizontalité : $L \\subset \\ker(\\pi_V)$ (toutes les formes sur $L$ s
 
 #: folio/quantum-observable-universe/notation/glossary-estimate-status.md:3
 msgid "How the value was made. Exactly one of the following holds, checked in this order; the short words calibration, selected, unclassified, conditional, identification and derived name them in tables."
-msgstr ""
+msgstr "Comment la valeur a été obtenue. Exactement l'une des situations suivantes est réalisée, vérifiées dans cet ordre ; les mots courts calibration, sélectionnée, non classée, conditionnelle, identification et dérivée les nomment dans les tableaux."
 
 #: folio/quantum-observable-universe/notation/glossary-estimate-status.md:12
 msgid "How well it agrees. Write $r = f - y$ for the residual of the model value $f$ against the measured value $y$, and $u$ for the combined standard uncertainty, the root sum of squares of the measurement's standard uncertainty, the uncertainty propagated from the inputs, and any model uncertainty. The pull is $r/u$."
@@ -10476,7 +10476,7 @@ msgstr "Connexion d'instanton"
 
 #: folio/quantum-observable-universe/notation/intro-glossary-std-numbers.md:1
 msgid "Integer partitions, Young diagrams, and binomial or $q$-binomial coefficients index irreducible representations of symmetric groups and :refterm[Hecke algebras]{#hecke-algebra}. Number-theoretic invariants—prime factorizations, algebraic number fields, rings of integers, discriminants, and cyclotomic extensions—control trace fields of hyperbolic knots and denominator growth in perturbative expansions."
-msgstr ""
+msgstr "Les partitions d'entiers, les diagrammes de Young et les coefficients binomiaux ou $q$-binomiaux indexent les représentations irréductibles des groupes symétriques et des :refterm[algèbres de Hecke]{#hecke-algebra}. Les invariants arithmétiques — factorisations en nombres premiers, corps de nombres algébriques, anneaux d'entiers, discriminants et extensions cyclotomiques — contrôlent les corps de traces des nœuds hyperboliques et la croissance des dénominateurs dans les développements perturbatifs."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:658
 msgid "Integer stability: the valley of stability as a Diophantine constraint"
@@ -10556,7 +10556,7 @@ msgstr "est l':refterm[entropie opérationnelle]{#operational-entropy}."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:145 folio/quantum-observable-universe/notation/volume-index-iv.md:66
 msgid "Isotopes: atom words with a fixed proton block"
-msgstr ""
+msgstr "Isotopes : mots d'atome à bloc de protons fixé"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:146 folio/quantum-observable-universe/notation/volume-index-vi.md:26
 msgid "Isotopy equivalence of bundle initial conditions"
@@ -10940,7 +10940,7 @@ msgstr "Coefficient de Littlewood-Richardson $c^\\lambda_{\\mu\\nu}$ pour le bra
 
 #: folio/quantum-observable-universe/notation/volume-index-ii.md:30
 msgid "Local $q$-zeta function of Bring's curve"
-msgstr ""
+msgstr "Fonction $q$-zêta locale de la courbe de Bring"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1193
 msgid "Local Askey-scheme approximation of the $S_5$-isotypic states on the Bring cone"
@@ -11248,7 +11248,7 @@ msgstr "Modèle de l'écart de masse neutron--proton à partir du changement de 
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:68
 msgid "Model of a Quantum Universe"
-msgstr ""
+msgstr "Modèle d'un univers quantique"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:144
 msgid "model-specific"
@@ -11300,7 +11300,7 @@ msgstr "Partition moléculaire des brins $\\lambda$ de $N$ brins"
 
 #: folio/quantum-observable-universe/notation/glossary-monoidal-intro.md:1
 msgid "Morphisms, tensor products, duals, and Frobenius algebra objects (algebras carrying a non-degenerate :refterm[Frobenius pairing]{#frobenius-pairing}) form the categorical grammar through which observables and compositions are expressed across the monograph. Fixing exact conventions for hom-sets, pivotal traces, dagger structures, and module categories prevents ambiguity when passing between abstract rigid categories and concrete representation rings."
-msgstr ""
+msgstr "Les morphismes, produits tensoriels, duaux et objets algèbres de Frobenius (algèbres munies d'un :refterm[accouplement de Frobenius]{#frobenius-pairing} non dégénéré) forment la grammaire catégorique par laquelle les observables et les compositions sont exprimées dans toute la monographie. Fixer des conventions exactes pour les ensembles de morphismes, les traces pivotales, les structures dague et les catégories de modules évite toute ambiguïté lors du passage entre catégories rigides abstraites et anneaux de représentations concrets."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:170 folio/quantum-observable-universe/notation/volume-index-i.md:69
 msgid "Motivic Galois character $\\chi^{\\mathrm{mot}}_A$ of the Frobenius--Hopf aether"
@@ -11488,7 +11488,7 @@ msgstr "Le spin nucléaire est entier pour $A$ pair et demi-entier pour $A$ impa
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1203
 msgid "Nuclear word classification: braid closure type determines binding scale"
-msgstr ""
+msgstr "Classification des noyaux par mots : le type de clôture de la tresse détermine l'échelle de liaison"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1026
 msgid "Nucleon Borromean topology and Hopf-link binding"
@@ -11516,7 +11516,7 @@ msgstr "Factorisation de l'ordre au niveau des nucléons via le confinement desc
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:80
 msgid "Nuclide"
-msgstr ""
+msgstr "Nucléide"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:235
 msgid "Numerical values of $\\Phi_b$ are checked against Hikami (math/0604094)."
@@ -11672,7 +11672,7 @@ msgstr "Le renversement d'orientation comme inversion du mot dans la trace de Ma
 
 #: folio/quantum-observable-universe/notation/volume-index-iii.md:20
 msgid "Orientation-annulus index of a two-component link"
-msgstr ""
+msgstr "Indice orientation-anneau d'un entrelacs à deux composantes"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1207
 msgid "Orthogonality of trace-dominant and PSD-dominant Wedderburn blocks for canonical atom braids at $q_0$"
@@ -11832,7 +11832,7 @@ msgstr "Poids par dérivation pour la formule de masse à six termes"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:762
 msgid "Per-nucleon additivity of the pole order of the atom trace: $12Z + 20N + 14$ in $u$"
-msgstr ""
+msgstr "Additivité par nucléon de l'ordre du pôle de la trace atomique : $12Z + 20N + 14$ en $u$"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1371
 msgid "Per-nucleon channel data for proton and neutron"
@@ -11872,7 +11872,7 @@ msgstr "La variété des frontières de phase $\\mathcal{B}$ est Zariski-fermée
 
 #: folio/quantum-observable-universe/notation/volume-index-iii.md:21
 msgid "Photon (braid class of a four-term Hecke element with chiral vertex)"
-msgstr ""
+msgstr "Photon (classe de tresse d'un élément de Hecke à quatre termes avec sommet chiral)"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:190
 msgid "Photon (four-term Hecke element with chiral vertex)"
@@ -11996,7 +11996,7 @@ msgstr "Sous-catégorie observable polynomiale d'un arbre de résolution"
 
 #: folio/quantum-observable-universe/notation/intro-glossary-std-polynomials-algebras.md:1
 msgid "Polynomial, Laurent, and formal power-series rings adjoin indeterminates and formal inverses to a commutative base ring, providing the ambient carriers for skein variables, cyclotomic specializations, and orthogonal polynomial families. Non-commutative and coalgebraic extensions—quaternions, bialgebras, Hopf algebras, Lie and Clifford algebras, and :refterm[Iwahori--Hecke]{#hecke-algebra} or :refterm[Temperley--Lieb]{#temperley-lieb-algebra} quotients—equip module categories with tensor products, antipodes, and braid representations."
-msgstr ""
+msgstr "Les anneaux de polynômes, de polynômes de Laurent et de séries formelles adjoignent des indéterminées et des inverses formels à un anneau de base commutatif, fournissant les porteurs ambiants des variables d'écheveau, des spécialisations cyclotomiques et des familles de polynômes orthogonaux. Les extensions non commutatives et cogébriques — quaternions, bigèbres, algèbres de Hopf, algèbres de Lie et de Clifford, et quotients d':refterm[Iwahori--Hecke]{#hecke-algebra} ou de :refterm[Temperley--Lieb]{#temperley-lieb-algebra} — munissent les catégories de modules de produits tensoriels, d'antipodes et de représentations de tresses."
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:341
 msgid "Pomeron exchange; diffractive dissociation"
@@ -12176,7 +12176,7 @@ msgstr "Dimension quantique"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:200 folio/quantum-observable-universe/notation/volume-index-vi.md:37
 msgid "Quantum entropy"
-msgstr ""
+msgstr "Entropie quantique"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:201 folio/quantum-observable-universe/notation/volume-index-i.md:76
 msgid "Quantum flatness ($F_\\nabla = B$)"
@@ -12188,7 +12188,7 @@ msgstr "Groupe de jauge quantique"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:77
 msgid "Quantum gauge group"
-msgstr ""
+msgstr "Groupe de jauge quantique"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:203 folio/quantum-observable-universe/notation/volume-index-i.md:78
 msgid "Quantum group $\\mathcal{U}_q(\\mathfrak{su}(2))$"
@@ -12320,7 +12320,7 @@ msgstr "réciproque les poids"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:785 folio/quantum-observable-universe/notation/volume-index-v.md:34
 msgid "Recursive atom-word atlas at $q_0$ — particles to atoms via Markov-NF braids and hyperbolic-knot closures"
-msgstr ""
+msgstr "Atlas récursif des mots d'atome en $q_0$ — des particules aux atomes via les tresses Markov-NF et les clôtures en nœuds hyperboliques"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:215 folio/quantum-observable-universe/notation/volume-index-i.md:84
 msgid "Recursive Brane Tower"
@@ -13160,7 +13160,7 @@ msgstr "Le paramètre d'éther $q$ sous la forme $1 + \\varepsilon$"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:101
 msgid "The aether ring, the aether parameter, and aether algebras"
-msgstr ""
+msgstr "L'anneau de l'éther, le paramètre d'éther et les algèbres de l'éther"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:287
 msgid "the algebra $A = A_+ \\oplus A_-$ by the spin involution"
@@ -13176,7 +13176,7 @@ msgstr "la couche algébrique est la classe des énoncés valides sur un anneau 
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1075
 msgid "The alternating-to-symmetric character ratio of a braid depends only on its length and writhe"
-msgstr ""
+msgstr "Le rapport des caractères alterné et symétrique d'une tresse ne dépend que de sa longueur et de son vrillage"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1386
 msgid "The antipode as an involutive structure"
@@ -13416,7 +13416,7 @@ msgstr "Les quatre directions des liaisons H sont tétraédriques ($\\cos\\theta
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:401
 msgid "The four-momentum of a free field is written $P_\\mu$ and called the translation generators; in light-cone coordinates $P_{\\alpha\\dot\\alpha}$ has entries $P_0, P_1, P_2, P_3$. The wave operator is the mass-shell quadric $P^2 = \\det P_{\\alpha\\dot\\alpha} = P_0P_3 - P_1P_2$, never $\\square$."
-msgstr ""
+msgstr "Le quadri-moment d'un champ libre est noté $P_\\mu$ et appelé générateurs des translations ; en coordonnées du cône de lumière, $P_{\\alpha\\dot\\alpha}$ a pour coefficients $P_0, P_1, P_2, P_3$. L'opérateur d'onde est la quadrique de couche de masse $P^2 = \\det P_{\\alpha\\dot\\alpha} = P_0P_3 - P_1P_2$, jamais $\\square$."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1389
 msgid "The Frobenius pairing on $\\mathcal{O}(\\mathrm{SU}(2))$"
@@ -13444,7 +13444,7 @@ msgstr "Le discriminant de la courbe GGM s'annule sur le cercle unité — deux 
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:104
 msgid "The Gibbs weight of a doublet state"
-msgstr ""
+msgstr "Le poids de Gibbs d'un état de doublet"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:341
 msgid "The gluing equations do not detect hyperbolicity: the trefoil's flat shapes satisfy them exactly"
@@ -13644,7 +13644,7 @@ msgstr "L'algèbre des octonions $\\mathbb{O}$"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:899
 msgid "The one-photon two-row Markov-trace response determines $q$ up to $[4]_q$"
-msgstr ""
+msgstr "La réponse de la trace de Markov à deux lignes à un photon détermine $q$ à $[4]_q$ près"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:900
 msgid "The open interval $(1/\\varphi^2,\\,\\varphi^2)$ is the maximal bar-self-dual confinement band"
@@ -13664,7 +13664,7 @@ msgstr "Le photon et le nœud trivial sont des objets différents et ne doivent 
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:251
 msgid "The photon is the trivial knot representation — the identity element of $H_n(R, q)$, with no closed strand at all. The unknot $0_1$ is a closed strand and represents the neutrino. The closure of the photon's identity word on $n$ strands is $n$ disjoint unknots; describing that closure as disjoint unknots is correct, but assigning the single unknot $0_1$ to the photon as its knot identity is a canon violation. Authoritative statement: the atlas registry (<a0>Atlas registry</a0>: \"the bare photon (identity $\\mathbf{1}$, not the unknot)\")."
-msgstr ""
+msgstr "Le photon est la représentation de nœud triviale — l'élément neutre de $H_n(R, q)$, sans aucun brin fermé. Le nœud trivial $0_1$ est un brin fermé et représente le neutrino. La clôture du mot identité du photon sur $n$ brins est formée de $n$ nœuds triviaux disjoints ; décrire cette clôture comme des nœuds triviaux disjoints est correct, mais attribuer au photon le nœud trivial unique $0_1$ comme identité nodale est une violation du canon. Énoncé faisant autorité : le registre de l'atlas (<a0>Registre de l'atlas</a0> : « le photon nu (identité $\\mathbf{1}$, et non le nœud trivial) »)."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1260
 msgid "The photon stopping depth is $\\lfloor n^2/4 \\rfloor$"
@@ -13825,7 +13825,7 @@ msgstr "Les deux valeurs propres de Hecke. Le nom « $q$-bit » reflète les deu
 
 #: folio/quantum-observable-universe/notation/definition-index.md:513
 msgid "The two-row Markov trace keeps both two-strand channels"
-msgstr ""
+msgstr "La trace de Markov à deux lignes conserve les deux canaux à deux brins"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1265
 msgid "The unit defect as a Legendrian knot"
@@ -13845,7 +13845,7 @@ msgstr "Le monoïde du vide s'écrit toujours en toutes lettres $\\mathrm{End}_{
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:111
 msgid "The vertex factor: uniform weight over Gibbs weight on the legs of a vertex"
-msgstr ""
+msgstr "Le facteur de sommet : poids uniforme sur poids de Gibbs sur les pattes d'un sommet"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:920
 msgid "The weak vertex insertion is proportional to the left projector"
@@ -13913,11 +13913,11 @@ msgstr "Cette section définit la terminologie de la rigidité, de la dualité e
 
 #: folio/quantum-observable-universe/notation/volume-index-ii.md:4
 msgid "This volume covers <a0>Braids and Knots</a0>, <a1>Quantum Networks and Entanglement</a1>, <a2>The Mass Endomorphism</a2>, <a3>q-Hyperbolic Geometry</a3>. It has 30 definitions and 6 notation blocks. The <a4>glossary</a4> and the <a5>index of definitions</a5> cover the whole paper."
-msgstr ""
+msgstr "Ce volume couvre <a0>Tresses et nœuds</a0>, <a1>Réseaux quantiques et intrication</a1>, <a2>L'endomorphisme de masse</a2>, <a3>Géométrie q-hyperbolique</a3>. Il comporte 30 définitions et 6 blocs de notation. Le <a4>glossaire</a4> et l'<a5>index des définitions</a5> couvrent l'ensemble de l'article."
 
 #: folio/quantum-observable-universe/notation/volume-index-iii.md:4
 msgid "This volume covers <a0>Bring's Surface</a0>. It has 17 definitions and 1 notation block. The <a1>glossary</a1> and the <a2>index of definitions</a2> cover the whole paper."
-msgstr ""
+msgstr "Ce volume couvre <a0>La surface de Bring</a0>. Il comporte 17 définitions et 1 bloc de notation. Le <a1>glossaire</a1> et l'<a2>index des définitions</a2> couvrent l'ensemble de l'article."
 
 #: folio/quantum-observable-universe/notation/volume-index-vi.md:4
 msgid "This volume covers <a0>Gravity and Spacetime Emergence</a0>, <a1>Fluid Dynamics of the Brane</a1>, <a2>Stochastic Mechanics</a2>, <a3>Information-Theoretic Perspectives</a3>, <a4>Measurement and Observation</a4>. It has 36 definitions and 1 notation block. The <a5>glossary</a5> and the <a6>index of definitions</a6> cover the whole paper."
@@ -13929,7 +13929,7 @@ msgstr "Ce volume couvre <a0>Introduction</a0>, <a1>Note de l'auteur</a1>, <a2>A
 
 #: folio/quantum-observable-universe/notation/volume-index-iv.md:4
 msgid "This volume covers <a0>Knots, Particles, and Confinement</a0>, <a1>The Eightfold Way and Flavor Structure</a1>, <a2>Mass Analysis</a2>, <a3>Predicted Particle Spectra</a3>, <a4>Physical Observations</a4>, <a5>Standard Model Interface, Gauge Anomalies, and 26-Parameter Ledger</a5>. It has 115 definitions and 2 notation blocks. The <a6>glossary</a6> and the <a7>index of definitions</a7> cover the whole paper."
-msgstr ""
+msgstr "Ce volume couvre <a0>Nœuds, particules et confinement</a0>, <a1>La voie octuple et la structure de saveur</a1>, <a2>Analyse des masses</a2>, <a3>Spectres de particules prédits</a3>, <a4>Observations physiques</a4>, <a5>Interface avec le Modèle standard, anomalies de jauge et registre des 26 paramètres</a5>. Il comporte 115 définitions et 2 blocs de notation. Le <a6>glossaire</a6> et l'<a7>index des définitions</a7> couvrent l'ensemble de l'article."
 
 #: folio/quantum-observable-universe/notation/volume-index-v.md:4
 msgid "This volume covers <a0>Nuclear Interactions and Binding</a0>, <a1>Molecular Construction from Nucleon Braids</a1>, <a2>Organic Chemistry from Hopf Chains</a2>, <a3>Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas</a3>, <a4>Computational, Dual-Certificate, and Transfer-Matrix Algorithms</a4>. It has 31 definitions and 2 notation blocks. The <a5>glossary</a5> and the <a6>index of definitions</a6> cover the whole paper."
@@ -13937,7 +13937,7 @@ msgstr "Ce volume couvre <a0>Interactions et liaison nucléaires</a0>, <a1>Const
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:4
 msgid "This volume covers <a0>Quantum Universes</a0>, <a1>Dynamics of the Vacuum</a1>, <a2>Quantum Observable Universes</a2>, <a3>Models of QOUs</a3>, <a4>Lifting and Descent</a4>, <a5>Non-Archimedean Extensions, Divided-Power Series, and Surreal Valuations</a5>. It has 105 definitions and 10 notation blocks. The <a6>glossary</a6> and the <a7>index of definitions</a7> cover the whole paper."
-msgstr ""
+msgstr "Ce volume couvre <a0>Univers quantiques</a0>, <a1>Dynamique du vide</a1>, <a2>Univers observables quantiques</a2>, <a3>Modèles de QOU</a3>, <a4>Relèvement et descente</a4>, <a5>Extensions non archimédiennes, séries à puissances divisées et valuations surréelles</a5>. Il comporte 105 définitions et 10 blocs de notation. Le <a6>glossaire</a6> et l'<a7>index des définitions</a7> couvrent l'ensemble de l'article."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:924
 msgid "Threading link $T(2,6)$ emerges as the LP-optimal $\\pi$ configuration"
@@ -14062,7 +14062,7 @@ msgstr "Brane"
 #: folio/quantum-observable-universe/notation/glossary-bratteli-diagram.ts:5
 msgctxt "title"
 msgid "Bratteli diagram"
-msgstr ""
+msgstr "Diagramme de Bratteli"
 
 #. Title of status block "def:categorical-bra-ket"
 #: folio/quantum-observable-universe/notation/glossary-categorical-bra-ket.ts:5
@@ -14122,7 +14122,7 @@ msgstr "Complexe de cochaînes"
 #: folio/quantum-observable-universe/notation/glossary-cohomology.ts:5
 msgctxt "title"
 msgid "Cohomology"
-msgstr ""
+msgstr "Cohomologie"
 
 #. Title of remark block "rem:glossary-commutative-ring"
 #: folio/quantum-observable-universe/notation/glossary-commutative-ring.ts:5
@@ -14254,7 +14254,7 @@ msgstr "Groupe fondamental"
 #: folio/quantum-observable-universe/notation/glossary-groebner-shirshov-basis.ts:5
 msgctxt "title"
 msgid "Gröbner–Shirshov basis"
-msgstr ""
+msgstr "Base de Gröbner–Shirshov"
 
 #. Title of remark block "rem:glossary-group"
 #: folio/quantum-observable-universe/notation/glossary-group.ts:5
@@ -14338,7 +14338,7 @@ msgstr "Anneau intègre"
 #: folio/quantum-observable-universe/notation/glossary-kashaev-invariant.ts:5
 msgctxt "title"
 msgid "Kashaev invariant"
-msgstr ""
+msgstr "Invariant de Kashaev"
 
 #. Title of remark block "rem:glossary-knot"
 #: folio/quantum-observable-universe/notation/glossary-knot.ts:5
@@ -14350,7 +14350,7 @@ msgstr "Nœud"
 #: folio/quantum-observable-universe/notation/glossary-kron-reduction.ts:5
 msgctxt "title"
 msgid "Kron reduction"
-msgstr ""
+msgstr "Réduction de Kron"
 
 #. Title of remark block "rem:glossary-laurent-polynomial"
 #: folio/quantum-observable-universe/notation/glossary-laurent-polynomial.ts:5
@@ -14386,7 +14386,7 @@ msgstr "Application linéaire"
 #: folio/quantum-observable-universe/notation/glossary-littlewood-richardson-rule.ts:5
 msgctxt "title"
 msgid "Littlewood–Richardson rule"
-msgstr ""
+msgstr "Règle de Littlewood–Richardson"
 
 #. Title of remark block "rem:glossary-local-ring"
 #: folio/quantum-observable-universe/notation/glossary-local-ring.ts:5
@@ -14422,7 +14422,7 @@ msgstr "Espace métrique"
 #: folio/quantum-observable-universe/notation/glossary-modified-trace.ts:5
 msgctxt "title"
 msgid "Modified trace"
-msgstr ""
+msgstr "Trace modifiée"
 
 #. Title of remark block "rem:glossary-modular-form"
 #: folio/quantum-observable-universe/notation/glossary-modular-form.ts:5
@@ -14578,7 +14578,7 @@ msgstr "Catégorie pivotale"
 #: folio/quantum-observable-universe/notation/glossary-plancherel-measure.ts:5
 msgctxt "title"
 msgid "Plancherel measure"
-msgstr ""
+msgstr "Mesure de Plancherel"
 
 #. Title of remark block "rem:glossary-polynomial"
 #: folio/quantum-observable-universe/notation/glossary-polynomial.ts:5
@@ -14650,7 +14650,7 @@ msgstr "Représentation"
 #: folio/quantum-observable-universe/notation/glossary-reshetikhin-turaev-functor.ts:5
 msgctxt "title"
 msgid "Reshetikhin–Turaev functor"
-msgstr ""
+msgstr "Foncteur de Reshetikhin–Turaev"
 
 #. Title of remark block "rem:glossary-riemann-zeta-function"
 #: folio/quantum-observable-universe/notation/glossary-riemann-zeta-function.ts:5
@@ -14716,7 +14716,7 @@ msgstr "Sources de la notation"
 #: folio/quantum-observable-universe/notation/glossary-spectral-sequence.ts:5
 msgctxt "title"
 msgid "Spectral sequence"
-msgstr ""
+msgstr "Suite spectrale"
 
 #. Title of remark block "rem:glossary-stabilizer"
 #: folio/quantum-observable-universe/notation/glossary-stabilizer.ts:5
@@ -14860,7 +14860,7 @@ msgstr "Volume VI : Dynamique, information et émergence"
 #: folio/quantum-observable-universe/notation/glossary-wedderburn-decomposition.ts:5
 msgctxt "title"
 msgid "Wedderburn decomposition"
-msgstr ""
+msgstr "Décomposition de Wedderburn"
 
 #. Title of remark block "rem:glossary-weierstrass-projection"
 #: folio/quantum-observable-universe/notation/glossary-weierstrass-projection.ts:5
@@ -14987,11 +14987,11 @@ msgstr "élément de matrice de transition $\\lvert\\mathcal{M}_q\\rvert^2$ (p. 
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:410
 msgid "Translation generators (four-momentum of a free field)"
-msgstr ""
+msgstr "Générateurs des translations (quadri-moment d'un champ libre)"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:399
 msgid "Translation generators $P_\\mu$ and the mass-shell quadric $P^2$"
-msgstr ""
+msgstr "Générateurs des translations $P_\\mu$ et quadrique de couche de masse $P^2$"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:1395
 msgid "Trefoil braid relation and operator algebra"
@@ -15019,7 +15019,7 @@ msgstr "Triton"
 
 #: folio/quantum-observable-universe/notation/volume-index-i.md:111
 msgid "Truncated action on the jet tower"
-msgstr ""
+msgstr "Action tronquée sur la tour de jets"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:936
 msgid "Turing completeness with $\\mathbb{N}$-embedding implies non-empty computational horizon"
@@ -15031,7 +15031,7 @@ msgstr "Deux conséquences méritent d'être énoncées clairement. Premièremen
 
 #: folio/quantum-observable-universe/notation/categorical-bra-ket-complements.md:6
 msgid "Two distinct costate mechanisms over a commutative ground ring $R$. Over a commutative ring $R$ with invertible deformation parameter $q \\in R^\\times$ and bar-involution $\\bar{q} = q^{-1}$, turning a ket $\\lvert x\\rangle \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, X)$ into a bra $\\langle x\\rvert$ proceeds by two inequivalent routes that coincide at $q = 1$ (<a0>the physics-to-mathematics notation translation table</a0>): (i) $R$-bilinear Frobenius currying $\\langle x\\rvert_p = p \\circ (\\lvert x\\rangle \\otimes \\mathrm{id}_Y) \\circ \\lambda_Y^{-1}$ along a bilinear form $p \\colon X \\otimes Y \\to \\mathbf{1}$ (used in Hecke--Frobenius Gram pairings $\\langle x, y \\rangle_F$ and Temperley--Lieb / Markov traces, strictly $R$-linear in both slots), and (ii) contravariant bar-dagger transposition $\\langle x\\rvert = (\\lvert x\\rangle)^{\\dagger}$ (which reverses crossing orientation $\\sigma_i^{\\dagger} = \\sigma_i^{-1}$ and acts $\\bar{q}$-semilinearly on scalars). Declaring which costate induces $\\langle x\\rvert$ prevents conflating $R$-bilinear Frobenius Gram forms (which admit nontrivial radicals at roots of unity and along the Temperley--Lieb antisymmetriser ideal at $z = q^3/(q^2+1)$) with positive-definite complex inner products."
-msgstr ""
+msgstr "Deux mécanismes de co-état distincts sur un anneau de base commutatif $R$. Sur un anneau commutatif $R$ muni d'un paramètre de déformation inversible $q \\in R^\\times$ et de l'involution barre $\\bar{q} = q^{-1}$, transformer un ket $\\lvert x\\rangle \\in \\operatorname{Hom}_{\\mathbf{C}}(\\mathbf{1}, X)$ en un bra $\\langle x\\rvert$ se fait par deux voies non équivalentes qui coïncident en $q = 1$ (<a0>la table de traduction de la notation physique vers la notation mathématique</a0>) : (i) la curryfication de Frobenius $R$-bilinéaire $\\langle x\\rvert_p = p \\circ (\\lvert x\\rangle \\otimes \\mathrm{id}_Y) \\circ \\lambda_Y^{-1}$ le long d'une forme bilinéaire $p \\colon X \\otimes Y \\to \\mathbf{1}$ (utilisée dans les accouplements de Gram de Hecke--Frobenius $\\langle x, y \\rangle_F$ et les traces de Temperley--Lieb / Markov, strictement $R$-linéaires dans les deux emplacements), et (ii) la transposition barre-dague contravariante $\\langle x\\rvert = (\\lvert x\\rangle)^{\\dagger}$ (qui inverse l'orientation des croisements $\\sigma_i^{\\dagger} = \\sigma_i^{-1}$ et agit de façon $\\bar{q}$-semi-linéaire sur les scalaires). Déclarer quel co-état induit $\\langle x\\rvert$ évite de confondre les formes de Gram de Frobenius $R$-bilinéaires (qui admettent des radicaux non triviaux aux racines de l'unité et le long de l'idéal antisymétriseur de Temperley--Lieb en $z = q^3/(q^2+1)$) avec les produits scalaires complexes définis positifs."
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:220
 msgid "Two distinct functions were historically both called \"Faddeev $\\Phi_q$\", which is forbidden:"
@@ -15039,7 +15039,7 @@ msgstr "Deux fonctions distinctes ont historiquement été appelées toutes deux
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:74
 msgid "Two further names are identified with senses above by propositions rather than by definition, and are therefore one object or two according to those propositions' status: NF support depth (asserted equal to tower depth by <a0>Brane-tower truncation depth = NF support depth</a0>; with GB-depth fixed as the $a$-function, <a1>Cell-depth truncation of a trace</a1> shows the two agree by definition and both equal $\\binom n2$ on $T_w$, while the level-wise $\\Phi_q$ identification is false) and slicing depth (given as the Coxeter length $\\ell(w)$ in the atom-word mass derivation's dictionary). Cite the proposition when using either as a synonym. \"cyclotomic depth\" and \"Bring-natural depth\" read as transcendence depth under a different adjective — recorded as probably synonymous, not measured to be."
-msgstr ""
+msgstr "Deux autres noms sont identifiés à des sens ci-dessus par des propositions plutôt que par définition, et sont donc un seul objet ou deux selon le statut de ces propositions : la profondeur de support NF (affirmée égale à la profondeur de tour par <a0>Profondeur de troncature de la tour de branes = profondeur de support NF</a0> ; avec la profondeur GB fixée comme la fonction $a$, <a1>Troncature d'une trace par profondeur de cellule</a1> montre que les deux coïncident par définition et valent toutes deux $\\binom n2$ sur $T_w$, tandis que l'identification niveau par niveau de $\\Phi_q$ est fausse) et la profondeur de découpage (donnée comme la longueur de Coxeter $\\ell(w)$ dans le dictionnaire de la dérivation de la masse par mot d'atome). Citer la proposition lorsqu'on emploie l'un ou l'autre comme synonyme. « Profondeur cyclotomique » et « profondeur naturelle de Bring » se lisent comme la profondeur de transcendance sous un adjectif différent — consignées comme probablement synonymes, sans que cela ait été mesuré."
 
 #: folio/quantum-observable-universe/notation/definition-index.md:348
 msgid "Two values of the standard character determine the Borromean conjugacy class"
@@ -15531,7 +15531,7 @@ msgstr "Relèvement de Witt d'un groupe formel"
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:409
 msgid "Write the wave operator as $P^2$"
-msgstr ""
+msgstr "Écrire l'opérateur d'onde sous la forme $P^2$"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:987
 msgid "Writhe exponent of the torus-knot $\\delta_q$ decoration: $\\delta^{\\mathrm{top}}_q(T_{m,p}) = h\\,[(m-1)p]_q$"
@@ -15547,7 +15547,7 @@ msgstr "Équation de Yang--Baxter et opérateur de tresse issus de la $R$-matric
 
 #: folio/quantum-observable-universe/notation/notation-collisions.md:409
 msgid "Young-diagram cell ($d_\\square$, $c(\\square)$, $h(\\square)$)"
-msgstr ""
+msgstr "Case de diagramme de Young ($d_\\square$, $c(\\square)$, $h(\\square)$)"
 
 #: folio/quantum-observable-universe/notation/definition-index.md:284 folio/quantum-observable-universe/notation/volume-index-iv.md:124
 msgid "Z boson"
