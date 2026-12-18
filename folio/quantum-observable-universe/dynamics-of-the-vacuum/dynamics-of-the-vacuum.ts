@@ -79,6 +79,12 @@ export default chapter({
         "q-laplacian-diagonal-by-degree-proof",
         "transfer-commutes-q-laplacian",
         "transfer-commutes-q-laplacian-proof",
+        "wess-zumino-derivatives",
+        "wz-eps-laplacian-vanishes",
+        "wz-eps-laplacian-vanishes-proof",
+        "q-casimir-from-dilatation",
+        "q-casimir-from-dilatation-proof",
+        "wz-laplacian-is-casimir",
       ],
     }),
 
