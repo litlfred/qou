@@ -42,12 +42,13 @@ centralizer kinetic energy to 3D simplicial nuclear cell complexes:
 
 2. **Topology-Independent Glued Simplicial Hodge-2 Trace (`16 N_α - 3 F_int`), Kinetic Cube Ratio
    & `OneCellEdgeShareRule` Reconciliation (Theorem 1.2):**
-   - `simplicial_hodge_general_face_grading` & `simplicial_hodge2_glued_tetrahedral_trace`: proves
-     for any 3D simplicial complex with face-incidence partition `F = F₀ + F₁ + F₂` and
-     `4 N_α = F₁ + 2 F₂` (including the `Λ_FCC` tetrahedral-octahedral clique complex) that
-     `Tr(Δ₀) = 2 E`, `Tr(Δ₂^hollow) = 3 F`, and `Tr(Δ₂^filled) = 3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`,
-     specialising on pure face-glued tetrahedral complexes (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`) to
-     `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and `Tr(Δ₂^filled) = 16 N_α - 3 F_int`.
+   - `simplicial_hodge_general_face_grading` & `simplicial_hodge2_glued_tetrahedral_trace`: prove,
+     under the face-incidence hypotheses `F = F₀ + F₁ + F₂` and `4 N_α = F₁ + 2 F₂` on ring
+     elements, the linear identity `3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`, specialising
+     (`F₀ = 0`, `F_ext = F₁`, `F_int = F₂`) to `F = 4 N_α - F_int`, `F_ext = 4 N_α - 2 F_int`, and
+     `3 F + 4 N_α = 16 N_α - 3 F_int`. The reading of `3 F` and `3 F + 4 N_α` as the traces of the
+     hollow and filled combinatorial Hodge Laplacians `Δ₂` (Eckmann; Horak–Jost) is cited, not
+     formalised here.
    - `simplicial_surface_fraction_danielewicz_cleared`: clears the parameter-free exterior face
      fraction `φ_surf = F_ext / (4 N_α) = 1 - F_int / (2 N_α)` and Danielewicz surface-symmetry
      capacitor balance.
@@ -273,23 +274,21 @@ end DiffusivityLockRing
 
 section SimplicialHodgeAndOneCellShare
 
-/-- **General 3D Simplicial Complex Face-Incidence Hodge-2 Trace Identity (`[CommRing R]`):**
-for any finite 3-dimensional simplicial complex `K` whose `F` 2-faces partition into `F₀` faces
-incident to `0` filled 3-simplices (e.g., octahedral void faces in the `Λ_FCC` tetrahedral-octahedral
-clique complex), `F₁` faces incident to `1` filled 3-simplex, and `F₂` faces incident to `2` filled
-3-simplices (`F = F₀ + F₁ + F₂`, `4 N_α = F₁ + 2 F₂`), the combinatorial Hodge traces satisfy:
-* `Tr(Δ₀) = 2 E`,
-* `Tr(Δ₂^hollow) = 3 F`,
-* `Tr(Δ₂^filled) = 3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂`.
--- Ref: [eckmann1944], [horak-jost2013] -/
+/-- **Face-incidence linear identity behind the simplicial Hodge-2 trace (`[CommRing R]`):**
+for ring elements `F, F₀, F₁, F₂, N_α` with `F = F₀ + F₁ + F₂` and `4 N_α = F₁ + 2 F₂` (the
+face counts of a finite 3-dimensional simplicial complex whose `F` 2-faces split into `F_c` faces
+incident to `c ∈ {0, 1, 2}` filled 3-simplices, and `N_α` filled 3-simplices),
+`3 F + 4 N_α = 3 F₀ + 4 F₁ + 5 F₂` and `3 F = 3 F₀ + 3 F₁ + 3 F₂`.
+Only these identities are proved here; the reading of `3 F` and `3 F + 4 N_α` as traces of the
+hollow and filled combinatorial Hodge Laplacians `Δ₂` is the standard diagonal-entry count of
+[eckmann1944], [horak-jost2013] and is not formalised in this file. -/
 theorem simplicial_hodge_general_face_grading {R : Type*} [CommRing R]
-    {E F N_α F₀ F₁ F₂ : R}
+    {F N_α F₀ F₁ F₂ : R}
     (hF : F = F₀ + F₁ + F₂)
     (hInc : 4 * N_α = F₁ + 2 * F₂) :
     3 * F + 4 * N_α = 3 * F₀ + 4 * F₁ + 5 * F₂ ∧
-      2 * E = 2 * E ∧
       3 * F = 3 * F₀ + 3 * F₁ + 3 * F₂ := by
-  refine ⟨?_, rfl, ?_⟩
+  refine ⟨?_, ?_⟩
   · linear_combination 3 * hF + hInc
   · linear_combination 3 * hF
 

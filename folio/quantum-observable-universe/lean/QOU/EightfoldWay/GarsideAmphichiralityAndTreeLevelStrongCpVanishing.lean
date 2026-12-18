@@ -1338,6 +1338,43 @@ private theorem pos_of_pos_mul_pos {R : Type*} [CommRing R] [LinearOrder R] [IsS
   rw [mul_zero] at hmul_le
   exact not_lt_of_ge hmul_le hab
 
+/-- Closed form of the cleared level-`2` trace of the chiral torus word `T₀⁹` in `H_3(R, q)`:
+`tr^{(2),cl}(q, q⁻¹; T₀⁹) = q¹¹ + q⁹ + q⁷ - q⁻⁹`. -/
+theorem ocneanuTrace2Cleared_h3PowT0_nine
+    {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) :
+    ocneanuTrace2Cleared q qi (h3PowT0 (q - qi) 9) = q ^ 11 + q ^ 9 + q ^ 7 - qi ^ 9 := by
+  dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
+  linear_combination
+    (-7 * q ^ 9 + 20 * q ^ 8 * qi - 28 * q ^ 7 * qi ^ 2 - 20 * q ^ 7 +
+      14 * q ^ 6 * qi ^ 3 + 43 * q ^ 6 * qi + 14 * q ^ 5 * qi ^ 4 -
+      21 * q ^ 5 * qi ^ 2 - 20 * q ^ 5 - 28 * q ^ 4 * qi ^ 5 -
+      35 * q ^ 4 * qi ^ 3 + 15 * q ^ 4 * qi + 20 * q ^ 3 * qi ^ 6 +
+      49 * q ^ 3 * qi ^ 4 + 25 * q ^ 3 * qi ^ 2 - 5 * q ^ 3 -
+      7 * q ^ 2 * qi ^ 7 - 15 * q ^ 2 * qi ^ 5 - 26 * q ^ 2 * qi ^ 3 -
+      5 * q ^ 2 * qi + q * qi ^ 8 - 8 * q * qi ^ 6 - 6 * q * qi ^ 4 +
+      4 * q * qi ^ 2 + 6 * qi ^ 7 + 10 * qi ^ 5 + 4 * qi ^ 3) * hq
+
+/-- Closed form of the cleared level-`3` trace of the chiral torus word `T₀⁹` in `H_3(R, q)`:
+`tr^{(3),cl}(q, q⁻¹; T₀⁹) = q¹³ + q¹¹ + 2q⁹ + q⁷ + q⁵ - q⁻⁷ - q⁻⁹ - q⁻¹¹`. -/
+theorem ocneanuTrace3Cleared_h3PowT0_nine
+    {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) :
+    ocneanuTrace3Cleared q qi (h3PowT0 (q - qi) 9) =
+      q ^ 13 + q ^ 11 + 2 * q ^ 9 + q ^ 7 + q ^ 5 - qi ^ 7 - qi ^ 9 - qi ^ 11 := by
+  dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
+  linear_combination
+    (-8 * q ^ 11 + 29 * q ^ 10 * qi - 64 * q ^ 9 * qi ^ 2 - 28 * q ^ 9 +
+      98 * q ^ 8 * qi ^ 3 + 99 * q ^ 8 * qi - 112 * q ^ 7 * qi ^ 4 -
+      189 * q ^ 7 * qi ^ 2 - 47 * q ^ 7 + 98 * q ^ 6 * qi ^ 5 +
+      246 * q ^ 6 * qi ^ 3 + 137 * q ^ 6 * qi - 64 * q ^ 5 * qi ^ 6 -
+      238 * q ^ 5 * qi ^ 4 - 218 * q ^ 5 * qi ^ 2 - 40 * q ^ 5 +
+      29 * q ^ 4 * qi ^ 7 + 174 * q ^ 4 * qi ^ 5 + 240 * q ^ 4 * qi ^ 3 +
+      95 * q ^ 4 * qi - 8 * q ^ 3 * qi ^ 8 - 99 * q ^ 3 * qi ^ 6 -
+      196 * q ^ 3 * qi ^ 4 - 125 * q ^ 3 * qi ^ 2 - 19 * q ^ 3 +
+      q ^ 2 * qi ^ 9 + 49 * q ^ 2 * qi ^ 7 + 127 * q ^ 2 * qi ^ 5 +
+      114 * q ^ 2 * qi ^ 3 + 34 * q ^ 2 * qi - 22 * q * qi ^ 8 -
+      67 * q * qi ^ 6 - 76 * q * qi ^ 4 - 34 * q * qi ^ 2 - 4 * q +
+      7 * qi ^ 9 + 22 * qi ^ 7 + 30 * qi ^ 5 + 18 * qi ^ 3 + 4 * qi) * hq
+
 /-- **Single Chiral `T(2, 9) = T₀⁹` Bar-Odd Asymmetry vs Balanced `T(2, 9) ⊕ mirror(T(2, 9))`
 Singlet Cancellation (`1 < q`).**
 Over any strict ordered commutative ring `R` (`[CommRing R] [LinearOrder R] [IsStrictOrderedRing R]`)
@@ -1364,65 +1401,11 @@ theorem single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero
     (∀ cfg : BalancedSingletTubeConfig,
       cfg.totalWrithe = 0 ∧
         q ^ cfg.totalWrithe.natAbs - qi ^ cfg.totalWrithe.natAbs = 0) := by
-  have htr2_q :
-      ocneanuTrace2Cleared q qi (h3PowT0 (q - qi) 9) = q ^ 11 + q ^ 9 + q ^ 7 - qi ^ 9 := by
-    dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
-    linear_combination
-      (-7 * q ^ 9 + 20 * q ^ 8 * qi - 28 * q ^ 7 * qi ^ 2 - 20 * q ^ 7 +
-        14 * q ^ 6 * qi ^ 3 + 43 * q ^ 6 * qi + 14 * q ^ 5 * qi ^ 4 -
-        21 * q ^ 5 * qi ^ 2 - 20 * q ^ 5 - 28 * q ^ 4 * qi ^ 5 -
-        35 * q ^ 4 * qi ^ 3 + 15 * q ^ 4 * qi + 20 * q ^ 3 * qi ^ 6 +
-        49 * q ^ 3 * qi ^ 4 + 25 * q ^ 3 * qi ^ 2 - 5 * q ^ 3 -
-        7 * q ^ 2 * qi ^ 7 - 15 * q ^ 2 * qi ^ 5 - 26 * q ^ 2 * qi ^ 3 -
-        5 * q ^ 2 * qi + q * qi ^ 8 - 8 * q * qi ^ 6 - 6 * q * qi ^ 4 +
-        4 * q * qi ^ 2 + 6 * qi ^ 7 + 10 * qi ^ 5 + 4 * qi ^ 3) * hq
   have hq_sym : qi * q = 1 := by rw [mul_comm]; exact hq
-  have htr2_qi :
-      ocneanuTrace2Cleared qi q (h3PowT0 (qi - q) 9) = qi ^ 11 + qi ^ 9 + qi ^ 7 - q ^ 9 := by
-    dsimp [ocneanuTrace2Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
-    linear_combination
-      (-7 * qi ^ 9 + 20 * qi ^ 8 * q - 28 * qi ^ 7 * q ^ 2 - 20 * qi ^ 7 +
-        14 * qi ^ 6 * q ^ 3 + 43 * qi ^ 6 * q + 14 * qi ^ 5 * q ^ 4 -
-        21 * qi ^ 5 * q ^ 2 - 20 * qi ^ 5 - 28 * qi ^ 4 * q ^ 5 -
-        35 * qi ^ 4 * q ^ 3 + 15 * qi ^ 4 * q + 20 * qi ^ 3 * q ^ 6 +
-        49 * qi ^ 3 * q ^ 4 + 25 * qi ^ 3 * q ^ 2 - 5 * qi ^ 3 -
-        7 * qi ^ 2 * q ^ 7 - 15 * qi ^ 2 * q ^ 5 - 26 * qi ^ 2 * q ^ 3 -
-        5 * qi ^ 2 * q + qi * q ^ 8 - 8 * qi * q ^ 6 - 6 * qi * q ^ 4 +
-        4 * qi * q ^ 2 + 6 * q ^ 7 + 10 * q ^ 5 + 4 * q ^ 3) * hq_sym
-  have htr3_q :
-      ocneanuTrace3Cleared q qi (h3PowT0 (q - qi) 9) =
-        q ^ 13 + q ^ 11 + 2 * q ^ 9 + q ^ 7 + q ^ 5 - qi ^ 7 - qi ^ 9 - qi ^ 11 := by
-    dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
-    linear_combination
-      (-8 * q ^ 11 + 29 * q ^ 10 * qi - 64 * q ^ 9 * qi ^ 2 - 28 * q ^ 9 +
-        98 * q ^ 8 * qi ^ 3 + 99 * q ^ 8 * qi - 112 * q ^ 7 * qi ^ 4 -
-        189 * q ^ 7 * qi ^ 2 - 47 * q ^ 7 + 98 * q ^ 6 * qi ^ 5 +
-        246 * q ^ 6 * qi ^ 3 + 137 * q ^ 6 * qi - 64 * q ^ 5 * qi ^ 6 -
-        238 * q ^ 5 * qi ^ 4 - 218 * q ^ 5 * qi ^ 2 - 40 * q ^ 5 +
-        29 * q ^ 4 * qi ^ 7 + 174 * q ^ 4 * qi ^ 5 + 240 * q ^ 4 * qi ^ 3 +
-        95 * q ^ 4 * qi - 8 * q ^ 3 * qi ^ 8 - 99 * q ^ 3 * qi ^ 6 -
-        196 * q ^ 3 * qi ^ 4 - 125 * q ^ 3 * qi ^ 2 - 19 * q ^ 3 +
-        q ^ 2 * qi ^ 9 + 49 * q ^ 2 * qi ^ 7 + 127 * q ^ 2 * qi ^ 5 +
-        114 * q ^ 2 * qi ^ 3 + 34 * q ^ 2 * qi - 22 * q * qi ^ 8 -
-        67 * q * qi ^ 6 - 76 * q * qi ^ 4 - 34 * q * qi ^ 2 - 4 * q +
-        7 * qi ^ 9 + 22 * qi ^ 7 + 30 * qi ^ 5 + 18 * qi ^ 3 + 4 * qi) * hq
-  have htr3_qi :
-      ocneanuTrace3Cleared qi q (h3PowT0 (qi - q) 9) =
-        qi ^ 13 + qi ^ 11 + 2 * qi ^ 9 + qi ^ 7 + qi ^ 5 - q ^ 7 - q ^ 9 - q ^ 11 := by
-    dsimp [ocneanuTrace3Cleared, ocneanuTraceCleared, h3PowT0, H3Elem.one, H3Elem.mulT0]
-    linear_combination
-      (-8 * qi ^ 11 + 29 * qi ^ 10 * q - 64 * qi ^ 9 * q ^ 2 - 28 * qi ^ 9 +
-        98 * qi ^ 8 * q ^ 3 + 99 * qi ^ 8 * q - 112 * qi ^ 7 * q ^ 4 -
-        189 * qi ^ 7 * q ^ 2 - 47 * qi ^ 7 + 98 * qi ^ 6 * q ^ 5 +
-        246 * qi ^ 6 * q ^ 3 + 137 * qi ^ 6 * q - 64 * qi ^ 5 * q ^ 6 -
-        238 * qi ^ 5 * q ^ 4 - 218 * qi ^ 5 * q ^ 2 - 40 * qi ^ 5 +
-        29 * qi ^ 4 * q ^ 7 + 174 * qi ^ 4 * q ^ 5 + 240 * qi ^ 4 * q ^ 3 +
-        95 * qi ^ 4 * q - 8 * qi ^ 3 * q ^ 8 - 99 * qi ^ 3 * q ^ 6 -
-        196 * qi ^ 3 * q ^ 4 - 125 * qi ^ 3 * q ^ 2 - 19 * qi ^ 3 +
-        qi ^ 2 * q ^ 9 + 49 * qi ^ 2 * q ^ 7 + 127 * qi ^ 2 * q ^ 5 +
-        114 * qi ^ 2 * q ^ 3 + 34 * qi ^ 2 * q - 22 * qi * q ^ 8 -
-        67 * qi * q ^ 6 - 76 * qi * q ^ 4 - 34 * qi * q ^ 2 - 4 * qi +
-        7 * q ^ 9 + 22 * q ^ 7 + 30 * q ^ 5 + 18 * q ^ 3 + 4 * q) * hq_sym
+  have htr2_q := ocneanuTrace2Cleared_h3PowT0_nine hq
+  have htr2_qi := ocneanuTrace2Cleared_h3PowT0_nine hq_sym
+  have htr3_q := ocneanuTrace3Cleared_h3PowT0_nine hq
+  have htr3_qi := ocneanuTrace3Cleared_h3PowT0_nine hq_sym
   have h1 : (0 : R) < 1 := zero_lt_one
   have hpow_gt1 : ∀ m : Nat, 1 < q ^ (m + 1) := by
     intro m
@@ -1489,6 +1472,60 @@ theorem single_chiral_t29_bar_odd_positive_vs_balanced_singlet_zero
     refine ⟨htw, ?_⟩
     rw [htw]
     simp
+
+/-- **Explicit bar-odd asymmetry of the chiral torus word `T₀⁹` at levels `2` and `3`.**
+Over every `[CommRing R]` with `q · q⁻¹ = 1`, the cleared bar-odd differences of `T₀⁹` are the
+odd-power sums
+`Δ_bar tr^{(2),cl}(T₀⁹) = (q¹¹ - q⁻¹¹) + 2(q⁹ - q⁻⁹) + (q⁷ - q⁻⁷)` and
+`Δ_bar tr^{(3),cl}(T₀⁹) = (q¹³ - q⁻¹³) + 2(q¹¹ - q⁻¹¹) + 3(q⁹ - q⁻⁹) + 2(q⁷ - q⁻⁷) + (q⁵ - q⁻⁵)`. -/
+theorem single_chiral_t29_bar_odd_closed_forms
+    {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) :
+    ocneanuTrace2Cleared q qi (h3PowT0 (q - qi) 9) -
+        ocneanuTrace2Cleared qi q (h3PowT0 (qi - q) 9) =
+      (q ^ 11 - qi ^ 11) + 2 * (q ^ 9 - qi ^ 9) + (q ^ 7 - qi ^ 7) ∧
+    ocneanuTrace3Cleared q qi (h3PowT0 (q - qi) 9) -
+        ocneanuTrace3Cleared qi q (h3PowT0 (qi - q) 9) =
+      (q ^ 13 - qi ^ 13) + 2 * (q ^ 11 - qi ^ 11) + 3 * (q ^ 9 - qi ^ 9) +
+        2 * (q ^ 7 - qi ^ 7) + (q ^ 5 - qi ^ 5) := by
+  have hq_sym : qi * q = 1 := by rw [mul_comm]; exact hq
+  rw [ocneanuTrace2Cleared_h3PowT0_nine hq, ocneanuTrace2Cleared_h3PowT0_nine hq_sym,
+    ocneanuTrace3Cleared_h3PowT0_nine hq, ocneanuTrace3Cleared_h3PowT0_nine hq_sym]
+  constructor <;> ring
+
+/-- **Balanced mirror pairs have zero bar-odd trace at every level.**
+Over every `[CommRing R]` with `q · q⁻¹ = 1`, let `x ∈ H_3(R, q)` (skein step `h = q - q⁻¹`) and
+`y ∈ H_3(R, q⁻¹)` (skein step `-h`) be arbitrary. The balanced pair `x + Φ_h(y)` in `H_3(R, q)`
+and its `q ↔ q⁻¹` swap image `y + Φ_{-h}(x)` in `H_3(R, q⁻¹)` have the same cleared level-`N`
+Ocneanu trace for every `N ∈ ℕ`, so the bar-odd difference vanishes. The mirror pair
+`T₀⁹ + mirror(T₀⁹)` is the case `x = T₀(q)⁹`, `y = T₀(q⁻¹)⁹`. -/
+theorem balanced_mirror_pair_bar_odd_zero
+    {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) (N : Nat) (x y : H3Elem R) :
+    ocneanuTraceLevelNCleared N q qi (H3Elem.add x (H3Elem.mirrorIso (q - qi) y)) -
+      ocneanuTraceLevelNCleared N qi q (H3Elem.add y (H3Elem.mirrorIso (qi - q) x)) = 0 := by
+  unfold ocneanuTraceLevelNCleared
+  have hneg : qi - q = -(q - qi) := by ring
+  have hnz : q ^ N - qi ^ N = qIntLaurent q qi N * (q - qi) :=
+    (qIntLaurent_mul_step hq N).1
+  have hlin : ∀ (d hv nzv : R) (a b : H3Elem R),
+      ocneanuTraceCleared d hv nzv (H3Elem.add a b) =
+        ocneanuTraceCleared d hv nzv a + ocneanuTraceCleared d hv nzv b := by
+    intro d hv nzv a b
+    dsimp [ocneanuTraceCleared, H3Elem.add]
+    ring
+  rw [hlin, hlin, qIntLaurent_symm q qi N]
+  have ha :
+      ocneanuTraceCleared (qIntLaurent q qi N) (qi - q) (qi ^ N) y =
+        ocneanuTraceCleared (qIntLaurent q qi N) (q - qi) (q ^ N)
+          (H3Elem.mirrorIso (q - qi) y) := by
+    rw [hneg]
+    exact ocneanuTraceCleared_mirrorIso hnz y
+  have hb :
+      ocneanuTraceCleared (qIntLaurent q qi N) (qi - q) (qi ^ N)
+          (H3Elem.mirrorIso (qi - q) x) =
+        ocneanuTraceCleared (qIntLaurent q qi N) (q - qi) (q ^ N) x := by
+    rw [hneg, ocneanuTraceCleared_mirrorIso hnz, H3Elem.mirrorIso_involution_neg]
+  rw [ha, hb]
+  ring
 
 /-- **Narrowed Zero-Instance Tree-Level Strong-CP Subspace Premise (`selected = "none"`).**
 Having proved unconditionally over `[CommRing R]` that `W = Δ₃ σ₀` conjugates `mirror(g^k)` to `g^k`
