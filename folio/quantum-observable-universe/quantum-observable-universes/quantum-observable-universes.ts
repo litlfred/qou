@@ -80,7 +80,6 @@ export default chapter({
             "spin-labels-proof",
             "spin-labels-su2",
             "su2-clebsch-gordan",
-            "sym2-adjoint-traceless-spin-two",
             "spin-half-representation",
           ],
         }),
@@ -563,7 +562,6 @@ export default chapter({
         "pre-archimedean-five-two-bloch-class",
         "five-two-triangulation-classes-agree",
         "pre-archimedean-pretzel-237-bloch-class",
-        "archimedean-realisation-volume-compatibility",
       ],
     }),
 

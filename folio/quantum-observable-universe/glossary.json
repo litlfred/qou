@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-18T22:35:35.740Z",
+  "generated": "2026-12-18T23:16:27.523Z",
   "paper": "quantum-observable-universe",
   "entries": [
     {
@@ -148,9 +148,9 @@
     },
     {
       "slug": "annular-particle-label",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Hadrons: mesons and baryons",
       "block": "def:annular-particle-label",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AnnularParticleLabel"
@@ -175,9 +175,9 @@
     },
     {
       "slug": "antiparticle-mass-readout",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:antiparticle-mass-readout",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.InvariantsBeyondMassTrace.AntiparticleReadout"
@@ -2416,9 +2416,9 @@
     },
     {
       "slug": "labelled-mass-trace",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:labelled-mass-trace",
       "kind": "definition",
       "lean": "qou:QOU.MassTheory.LabelledMassTrace.labelledMass"
@@ -4909,9 +4909,9 @@
     },
     {
       "slug": "sector-labelled-mass",
-      "chapter": "mass-endomorphism",
-      "chapterTitle": "The Mass Endomorphism",
-      "section": "The Mass Endomorphism and the Categorical Mass Identity",
+      "chapter": "particles-defined",
+      "chapterTitle": "Particles",
+      "section": "Leptons",
       "block": "def:sector-labelled-mass",
       "kind": "definition",
       "lean": "qou:QOU.QBeta.FlavourC1LabelledTrace.refinedLabelledMass"

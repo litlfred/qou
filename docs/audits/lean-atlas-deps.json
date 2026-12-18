@@ -734,7 +734,7 @@
         "QOU.ParticleInteractions.BorromeanQuark"
       ],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
       "lean_sha": "f47f222f5fec",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4352,7 +4352,7 @@
     "QOU.Braiding.skein_crossing_asymmetry": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
       "lean_sha": "1042ef325d2a",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4509,7 +4509,7 @@
     "QOU.Braiding.coulomb_strong_ratio_q_rational": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
       "lean_sha": "dc385ae21714",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -4533,7 +4533,7 @@
     "QOU.BraidKnot.ConfinementLocalConstancy": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+      "lean_path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
       "lean_sha": "0b7fa5878538",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"
@@ -9230,7 +9230,7 @@
     "QOU.ShellCondensation.HomologicalConjecture": {
       "type_deps": [],
       "value_deps": [],
-      "lean_path": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+      "lean_path": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
       "lean_sha": "1eedcda15941",
       "source": "scan",
       "checked_at": "2026-11-21T20:07:12.715Z"

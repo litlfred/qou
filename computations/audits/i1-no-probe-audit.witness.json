@@ -615,7 +615,7 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts",
         "label": "prop:self-dual-higgs-real-volume",
         "kind": "proposition",
         "sibling_lean_exists": false,
@@ -1059,12 +1059,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.ts",
         "label": "prop:confinement-local-constancy",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1072,12 +1072,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.ts",
         "label": "prop:coulomb-strong-ratio-q-rational",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -1254,12 +1254,12 @@
         "result": "i1_no_probe"
       },
       {
-        "path": "content/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts",
+        "path": "content/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.ts",
         "label": "prop:skein-crossing-asymmetry",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+        "lean_path": "content/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": false,
         "probe_witness_count": 0,
@@ -2295,12 +2295,12 @@
         "result": "wired"
       },
       {
-        "path": "content/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.ts",
+        "path": "content/quantum-observable-universe/mass-theory/homological-shell-condensation.ts",
         "label": "prop:homological-shell-condensation",
         "kind": "proposition",
         "sibling_lean_exists": true,
         "lean_source": "sibling",
-        "lean_path": "content/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean",
+        "lean_path": "content/quantum-observable-universe/mass-theory/homological-shell-condensation.lean",
         "sibling_sorry_count": 0,
         "sibling_has_class": true,
         "probe_witness_count": 0,

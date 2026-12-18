@@ -3117,7 +3117,7 @@
   "criteria": [
    "clarity-stmt-tight"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -4217,7 +4217,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/recomputed-low-isotope-mass-table.md",
+  "mdPath": "folio/quantum-observable-universe/observations/recomputed-low-isotope-mass-table.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -4892,7 +4892,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/tau-M-asymptotic-rep-theory-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/tau-M-asymptotic-rep-theory-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -5306,7 +5306,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation-interpretation.md",
   "chapter": "mass-endomorphism"
  },
  {
@@ -7493,7 +7493,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/brings-surface/torus-knot-generators-interpretation.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/torus-knot-generators-interpretation.md",
   "chapter": "brings-surface"
  },
  {
@@ -7511,7 +7511,7 @@
   "criteria": [
    "remark-multi-topic"
   ],
-  "mdPath": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry.md",
+  "mdPath": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry.md",
   "chapter": "climax-volume-mass"
  },
  {

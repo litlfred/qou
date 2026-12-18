@@ -2279,7 +2279,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/braids-and-knots/self-dual-higgs-real-volume.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/self-dual-higgs-real-volume.ts",
         "ref": "qou:QOU.Knot.SelfDuality.higgs_complex_volume_real",
         "kind": "proposition",
         "pkg": "qou",
@@ -2659,7 +2659,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/c-from-color-flavor-swap.ts",
+        "path": "folio/quantum-observable-universe/nuclear-interactions/c-from-color-flavor-swap.ts",
         "ref": "qou:QOU.BraidsAndKnots.CFromColorFlavorSwap",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3044,7 +3044,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/inter-nucleon-channel-color-tube.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/inter-nucleon-channel-color-tube.ts",
         "ref": "qou:QOU.BraidsAndKnots.InterNucleonChannelColorTube",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3196,7 +3196,7 @@
         "resolved_via": "lake_parent"
       },
       {
-        "path": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.ts",
         "ref": "qou:QOU.orbital_fourier_decomposition",
         "kind": "conjecture",
         "pkg": "qou",
@@ -3207,7 +3207,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
           "folio/quantum-observable-universe/lean/QOU/orbital_fourier_decomposition.lean"
         ],
         "grep_hit": true,
@@ -3465,7 +3465,7 @@
         "resolved_via": "lake_root"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.ts",
         "ref": "qou:QOU.BraidKnot.ConfinementLocalConstancy",
         "kind": "proposition",
         "pkg": "qou",
@@ -3476,7 +3476,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/confinement-local-constancy.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/confinement-local-constancy.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -3484,7 +3484,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.ts",
         "ref": "qou:QOU.Braiding.coulomb_strong_ratio_q_rational",
         "kind": "proposition",
         "pkg": "qou",
@@ -3495,7 +3495,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/coulomb-strong-ratio-q-rational.lean"
+          "folio/quantum-observable-universe/knots-particles-confinement/coulomb-strong-ratio-q-rational.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -3890,7 +3890,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.ts",
         "ref": "qou:QOU.Braiding.skein_crossing_asymmetry",
         "kind": "proposition",
         "pkg": "qou",
@@ -3901,7 +3901,7 @@
         "lake_root_declares": true,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/climax-volume-mass/skein-crossing-asymmetry-prop.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/skein-crossing-asymmetry-prop.lean",
           "folio/quantum-observable-universe/lean/QOU/Braiding/skein_crossing_asymmetry.lean"
         ],
         "grep_hit": true,
@@ -8434,7 +8434,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.ts",
         "ref": "qou:QOU.ShellCondensation.HomologicalConjecture",
         "kind": "conjecture",
         "pkg": "qou",
@@ -8445,7 +8445,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/mass-endomorphism/homological-shell-condensation.lean"
+          "folio/quantum-observable-universe/mass-theory/homological-shell-condensation.lean"
         ],
         "grep_hit": true,
         "grep_hit_under_lake_root": false,
@@ -19816,7 +19816,7 @@
         "lake_root_declares": false,
         "lake_parent_declares": false,
         "grep_hits": [
-          "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+          "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
           "folio/quantum-observable-universe/brings-surface/orbital-space-normal-bundle.lean",
           "folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean",
           "folio/quantum-observable-universe/mass-theory/hecke-1d-irrep-closed-form-character.lean",
@@ -21567,7 +21567,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/quantum-observable-universes/archimedean-realisation-volume-compatibility.ts",
+        "path": "folio/quantum-observable-universe/mass-theory/archimedean-realisation-volume-compatibility.ts",
         "ref": "qou:QOU.Archimedean.RealisationVolumeCompatibility.realisation_volume_compatibility",
         "kind": "conjecture",
         "pkg": "qou",
@@ -24192,7 +24192,7 @@
         "resolved_via": "sibling"
       },
       {
-        "path": "folio/quantum-observable-universe/quantum-observable-universes/sym2-adjoint-traceless-spin-two.ts",
+        "path": "folio/quantum-observable-universe/knots-particles-confinement/sym2-adjoint-traceless-spin-two.ts",
         "ref": "qou:QOU.Eightfold.Sym2AdjointSpinTwo.adjoint_sym2_traceless_is_spin_two",
         "kind": "proposition",
         "pkg": "qou",
