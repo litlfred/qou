@@ -135,6 +135,7 @@ export default chapter({
       blocks: [
         "weil-bound-intro",
         "spectral-half-line",
+        "spectral-half-line-proof",
         // P3 reorder (2026-05-19): unitary-stability moved before
         // geometric-rh-exposition. unitary-stability uses
         // cor:spectral-half-line and conj:explicit-formula (both

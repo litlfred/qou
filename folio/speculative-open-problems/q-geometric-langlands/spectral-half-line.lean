@@ -617,4 +617,19 @@ theorem reeb_spectrum_pinned_by_periodicity
   rw [hre] at hsq
   linarith
 
+/-- **`cor:spectral-half-line`, as stated in the paper.** Two hypotheses are
+    explicit: the Weil inputs `[IsWeilZeta Z]` (functional equation and
+    Castelnuovo–Severi, which give the Hasse–Weil bound) and the Reeb
+    identification `[HasReebSpectralCoords Z R]`, which has no instance
+    (bean `qou-qspc`). Under them every Reeb eigenvalue has real part `1/2`
+    (`reeb_spectrum_on_critical_line`), and the eight real parts sum to the
+    genus `4` (`reeb_spectrum_sum_re_of_isWeilZeta`; that half uses only the
+    functional equation, see `reeb_spectrum_sum_re`). -/
+theorem spectral_half_line_package
+    (Z : LocalQZetaFunction) (hq : Z.q > 1) [IsWeilZeta Z]
+    {H : Type*} [AddCommGroup H] [Module ℂ H] (R : ReebSpectrum H)
+    [HasReebSpectralCoords Z R] :
+    (∀ i, (R.spec i).re = 1 / 2) ∧ ∑ i, (R.spec i).re = 4 :=
+  ⟨reeb_spectrum_on_critical_line Z hq R, reeb_spectrum_sum_re_of_isWeilZeta Z hq R⟩
+
 end QOU.AlgebraicSubstrate

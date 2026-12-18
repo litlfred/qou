@@ -657,6 +657,7 @@ export default chapter({
         "mtower-pairing-telescope-proof",
         "mtower-q-base",
         "mtower-q-base-proof",
+        "rem-mtower-q-base-product-form",
         "mtower-radial-trace-log",
         "mtower-radial-trace-log-proof",
         "rem-mtower-radial-trace-log-premise",
