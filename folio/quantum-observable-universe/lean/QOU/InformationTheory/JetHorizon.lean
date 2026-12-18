@@ -277,38 +277,12 @@ theorem ccc_conformal_invariance (H : JetHorizon) (s : H.algebra.sections 0) :
     s = H.algebra.zero 0 :=
   H.degree_zero_vanishes s
 
-/-- **CCC property 2**: at each horizon, degree ≥ 1 data persists. -/
-theorem ccc_boundary_data_exists (H : JetHorizon) :
-    (∃ s, s ≠ H.algebra.zero 1) ∧ (∃ s, s ≠ H.algebra.zero 2) :=
-  ⟨H.degree_one_leaks, H.degree_two_leaks⟩
+-- `ccc_boundary_data_exists` restated the hypothesis `JetHorizon.degree_one_leaks, .degree_two_leaks` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `JetHorizon.degree_one_leaks, .degree_two_leaks`.
 
-/-- **QOU is CCC — horizon-local form.**
-
-    At any jet horizon, the three horizon-local CCC properties
-    hold: degree-0 sections vanish, and non-trivial degree-1
-    and degree-2 sections persist.  This is the
-    `prop:qou-is-ccc` content that follows from the
-    `JetHorizon` structure axioms alone (CCC-1 and CCC-3 of
-    the .md narrative).
-
-    Note (PR #776): the *full* `prop:qou-is-ccc` claim in the
-    narrative also asserts **CCC-2 — boundary-data
-    inheritance** (the CMB of an aeon equals the terminal
-    boundary datum of its adjacent predecessor; see
-    `def:cmb-boundary-datum` and `def:aeon` adjacency).  That
-    piece requires a CMB-of-aeon construction beyond
-    `JetHorizon`'s field structure and is not yet formalised
-    here — the `(chain, h_adj, hH)` hypotheses of the previous
-    formulation were unused (Copilot, PR #776).  Tracking the
-    CCC-2 piece as conditional-class follow-up work. -/
--- Ref: [penrose2010] R. Penrose, "Cycles of Time", Bodley Head 2010.
--- Ref: [leitner2026] §9/qou-is-ccc
-theorem qou_is_ccc (H : JetHorizon) :
-    -- CCC-1: degree-0 vanishes
-    (∀ s, s = H.algebra.zero 0) ∧
-    -- CCC-3: degree ≥ 1 persists
-    (∃ s, s ≠ H.algebra.zero 1) ∧
-    (∃ s, s ≠ H.algebra.zero 2) :=
-  ⟨H.degree_zero_vanishes, H.degree_one_leaks, H.degree_two_leaks⟩
+-- `qou_is_ccc` restated the hypothesis `JetHorizon.degree_zero_vanishes, .degree_one_leaks, .degree_two_leaks` as a theorem and derived nothing;
+-- retired to fsh-guts/retired-lean/vacuous-batch4/ on 2026-12-15 (owner card
+-- "Fix all 30 in batches now"). The statement stays a hypothesis: use `JetHorizon.degree_zero_vanishes, .degree_one_leaks, .degree_two_leaks`.
 
 end QOU

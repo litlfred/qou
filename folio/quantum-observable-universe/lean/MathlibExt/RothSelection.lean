@@ -154,7 +154,6 @@ theorem hlarge_of_pow_le {m : ℕ} (H : Fin m → ℕ) (N : ℕ) (hN : N ≠ 0) 
 heights → `N` → degrees, never the other way. -/
 theorem exists_pow_le {m : ℕ} (H : Fin m → ℕ) (hH : ∀ h, 2 ≤ H h) (k : ℕ) :
     ∃ N : ℕ, N ≠ 0 ∧ ∀ h, (H h) ^ k ≤ N := by
-  classical
   have hpos : ∀ h : Fin m, 1 ≤ H h := fun h => le_trans one_le_two (hH h)
   refine ⟨(∏ h, H h) ^ k, pow_ne_zero _ ?_, fun h => ?_⟩
   · exact Finset.prod_ne_zero_iff.mpr (fun h _ => by have := hH h; omega)
@@ -297,7 +296,6 @@ height clause grows like `N^{c·m/log H₀}` against a right side of `N^p`. -/
 theorem sum_rothDegrees_le {m : ℕ} (H : Fin m → ℕ) (N b : ℕ) (hb : 1 < b)
     (hle : ∀ h, b ≤ H h) :
     ∑ h, rothDegrees H N h ≤ m * (Nat.log b N + 1) := by
-  classical
   calc ∑ h, rothDegrees H N h ≤ ∑ _h : Fin m, (Nat.log b N + 1) := by
         refine Finset.sum_le_sum (fun h _ => ?_)
         have hstep : Nat.log (H h) N ≤ Nat.log b N := Nat.log_anti_left hb (hle h)

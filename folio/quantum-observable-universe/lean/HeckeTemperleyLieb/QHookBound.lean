@@ -103,7 +103,8 @@ theorem qInt_ratio_bound_m2 (q : ℝ) (hq : q > 1) :
     field_simp; ring
   -- RHS = (q - q⁻¹)² / 3 = (q² - 1)² / (3q²)
   have h_rhs : (q - q⁻¹) ^ 2 / 3 = (q ^ 2 - 1) ^ 2 / (3 * q ^ 2) := by
-    field_simp
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (-q*3⁻¹*(q^2*q⁻¹ + q - 2*q⁻¹)) * (mul_inv_cancel₀ hq_ne)
   rw [h_lhs, h_rhs]
   rw [abs_of_nonneg (by positivity)]
   -- Need: (q-1)²/(2q) ≤ (q²-1)²/(3q²)
@@ -307,8 +308,8 @@ instance qIntRatioBoundSmall_three (q : ℝ) (hq : q > 1) (hq2 : q < 3/2)
   have h_eq : qIntReal q 3 = q^2 + 1 + (q⁻¹)^2 := by
     unfold qIntReal
     rw [dif_neg hq_ne_one, div_eq_iff h_diff_ne]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination (q - q⁻¹) * h_qq
   rw [show ((3 : ℕ) : ℝ) = 3 from by norm_num]
   -- Step 2: [3]_q / 3 - 1 = (q² + q⁻² - 2)/3 = (q - q⁻¹)² / 3
   have h_id : qIntReal q 3 / 3 - 1 = (q - q⁻¹)^2 / 3 := by
@@ -348,8 +349,8 @@ instance qIntRatioBoundSmall_four (q : ℝ) (hq : q > 1) (hq2 : q < 3/2)
   have h_eq : qIntReal q 4 = q^3 + q + q⁻¹ + (q⁻¹)^3 := by
     unfold qIntReal
     rw [dif_neg hq_ne_one, div_eq_iff h_diff_ne]
-    field_simp
-    ring
+    try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+    · linear_combination ((q - q⁻¹)*(q + q⁻¹)) * (mul_inv_cancel₀ hq_ne)
   rw [h_eq]
   have hcoerce4 : ((4 : ℕ) : ℝ) = 4 := by norm_num
   rw [hcoerce4]
@@ -571,7 +572,9 @@ instance qFactRatioBound_three (q : ℝ) (hq : q > 1) (hq2 : q < 2) :
     have h2 : qIntReal q 2 = q + q⁻¹ := by
       unfold qIntReal; rw [dif_neg hq_ne_one, div_eq_iff h_diff_ne]; ring
     have h3 : qIntReal q 3 = q^2 + 1 + (q⁻¹)^2 := by
-      unfold qIntReal; rw [dif_neg hq_ne_one, div_eq_iff h_diff_ne]; field_simp; ring
+      unfold qIntReal; rw [dif_neg hq_ne_one, div_eq_iff h_diff_ne]
+      try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+      · linear_combination (q - q⁻¹) * h_qq
     rw [hfac, h1, h2, h3, one_mul]
     linear_combination (q + q⁻¹) * h_qq
   rw [h_qfact]

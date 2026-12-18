@@ -41,7 +41,7 @@ table is at the bottom.)
 
 | Ruling | Skill |
 |---|---|
-| **The photon is `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`.** The `σ₀σ₁` form is old and wrong; repeat this to every subagent when photons are in scope. Electron σ₀σ₁σ₀ ∈ B₃ (Hopf-link closure). *Aether*, not substrate. | [`qou-model-rulings`](skills/local/qou-model-rulings.md) |
+| **The photon is the B₃-conjugacy class of `1 + φ₀σ₀ + φ₁σ₁ + φ₀₁·σ₀σ₁⁻¹`** (that element is its standard representative; 2026-12-15). The `σ₀σ₁` form is old and wrong; repeat this to every subagent when photons are in scope. Electron σ₀σ₁σ₀ ∈ B₃ (Hopf-link closure). *Aether*, not substrate. | [`qou-model-rulings`](skills/local/qou-model-rulings.md) |
 | **A mathematical model by default; no fitting except CAL-1/2/3.** A less accurate derived route outranks a more accurate fitted one. | [`calibration-and-fitting`](skills/local/calibration-and-fitting.md) |
 | **Precision:** ≤ 1 ppQ compute; σ_pred ≤ σ_exp/100 per observable; the muon pin is CODATA 2022. | [`precision-goals`](skills/local/precision-goals.md) |
 | **Ask the owner before changing content,** except precision increases and corpus-derived fixes. Overrides every older excise/sweep authorisation. **Ask before any math PR** (owner card 2026-12-07): offer it on a decision card; process, tooling and docs PRs open without asking. | [`ask-owner-before-changing`](skills/local/ask-owner-before-changing.md), [`qou-merge-workflow`](skills/local/qou-merge-workflow.md) |

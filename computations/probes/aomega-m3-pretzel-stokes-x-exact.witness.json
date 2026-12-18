@@ -1,0 +1,182 @@
+{
+ "name": "aomega-m3-pretzel-stokes-x-exact",
+ "engine": "python+sympy",
+ "auditOnly": true,
+ "auditDoc": "docs/audits/2026-12-11-pretzel-237-stokes-x-deformed.md",
+ "assertions": [
+  {
+   "label": "G1 unit diagonal and det S = 1 mod Q^2 (entries are leading order only; the Q^2 terms of det need the next q-tilde order)",
+   "passed": true
+  },
+  {
+   "label": "G2 entries Q^c p(sigma), p in Z[sigma]",
+   "passed": true
+  },
+  {
+   "label": "G3 level-2 parity: c odd <=> p odd",
+   "passed": true
+  },
+  {
+   "label": "G4 region data in Z[X, 1/X]",
+   "passed": true
+  }
+ ],
+ "data": {
+  "S_I_to_II_offdiag": [
+   {
+    "entry": "c- <- -1.80",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "c- <- c+",
+    "Q_power": 4,
+    "p": "-sigma**2",
+    "at_x1": "-4"
+   },
+   {
+    "entry": "c- <- -0.445",
+    "Q_power": 1,
+    "p": "2*sigma",
+    "at_x1": "4"
+   },
+   {
+    "entry": "c- <- 0.755",
+    "Q_power": 0,
+    "p": "-1",
+    "at_x1": "-1"
+   },
+   {
+    "entry": "c- <- 1.247",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "c+ <- -1.80",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "c+ <- c-",
+    "Q_power": 2,
+    "p": "1",
+    "at_x1": "1"
+   },
+   {
+    "entry": "c+ <- -0.445",
+    "Q_power": 1,
+    "p": "2*sigma",
+    "at_x1": "4"
+   },
+   {
+    "entry": "c+ <- 0.755",
+    "Q_power": 0,
+    "p": "-1",
+    "at_x1": "-1"
+   },
+   {
+    "entry": "c+ <- 1.247",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "-0.445 <- -1.80",
+    "Q_power": 2,
+    "p": "sigma**2",
+    "at_x1": "4"
+   },
+   {
+    "entry": "-0.445 <- c-",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "-0.445 <- c+",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   },
+   {
+    "entry": "-0.445 <- 0.755",
+    "Q_power": 1,
+    "p": "-sigma",
+    "at_x1": "-2"
+   },
+   {
+    "entry": "-0.445 <- 1.247",
+    "Q_power": 2,
+    "p": "sigma**2",
+    "at_x1": "4"
+   },
+   {
+    "entry": "0.755 <- -1.80",
+    "Q_power": 3,
+    "p": "sigma**3 - sigma",
+    "at_x1": "6"
+   },
+   {
+    "entry": "0.755 <- c-",
+    "Q_power": 2,
+    "p": "sigma**2 - 1",
+    "at_x1": "3"
+   },
+   {
+    "entry": "0.755 <- c+",
+    "Q_power": 2,
+    "p": "sigma**2 - 1",
+    "at_x1": "3"
+   },
+   {
+    "entry": "0.755 <- -0.445",
+    "Q_power": 3,
+    "p": "2*sigma**3 - 2*sigma",
+    "at_x1": "12"
+   },
+   {
+    "entry": "0.755 <- 1.247",
+    "Q_power": 3,
+    "p": "sigma**3 - sigma",
+    "at_x1": "6"
+   },
+   {
+    "entry": "1.247 <- -1.80",
+    "Q_power": 2,
+    "p": "-sigma**2",
+    "at_x1": "-4"
+   },
+   {
+    "entry": "1.247 <- c-",
+    "Q_power": 1,
+    "p": "-sigma",
+    "at_x1": "-2"
+   },
+   {
+    "entry": "1.247 <- c+",
+    "Q_power": 1,
+    "p": "-sigma",
+    "at_x1": "-2"
+   },
+   {
+    "entry": "1.247 <- -0.445",
+    "Q_power": 2,
+    "p": "-2*sigma**2",
+    "at_x1": "-8"
+   },
+   {
+    "entry": "1.247 <- 0.755",
+    "Q_power": 1,
+    "p": "sigma",
+    "at_x1": "2"
+   }
+  ]
+ },
+ "computation": "aomega-m3-pretzel-stokes-x-exact",
+ "scriptFile": "aomega_m3_pretzel_stokes_x_exact_probe.py",
+ "q0Anchor": "independent",
+ "q0AnchorReason": "pure knot-invariant algebra; no q0-dependent field"
+}

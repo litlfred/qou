@@ -73,47 +73,86 @@ def S2_22 (q : R) : Matrix (Fin 2) (Fin 2) R :=
 /-- $(2,2)$: $S_0$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S0_22_hecke (q : R) (hq : q ≠ 0) :
     S0_22 q * S0_22 q = (q - q⁻¹) • S0_22 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_22, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
 
 /-- $(2,2)$: $S_1$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S1_22_hecke (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S1_22 q * S1_22 q = (q - q⁻¹) • S1_22 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_22, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (-q^5*q⁻¹*A⁻¹^2 - q^4*A⁻¹^2 - q^3*q⁻¹*A⁻¹^2
+      + q^2*A*q⁻¹^2*A⁻¹^2 - q^2*q⁻¹^2*A⁻¹ - q^2*A⁻¹^2 - q*A*q⁻¹^3*A⁻¹^2
+      + q*q⁻¹^3*A⁻¹ - q*q⁻¹*A⁻¹^2 - q*q⁻¹*A⁻¹ + q*q⁻¹ - A*q⁻¹^2*A⁻¹^2 + q⁻¹^2*A⁻¹ - A⁻¹^2
+      + 1) * e1 + (-q^2*q⁻¹^2*(q*q⁻¹*A⁻¹ - A*A⁻¹ - q⁻¹^2*A⁻¹ - 1)) * e2 + (-q⁻¹^2*A⁻¹^2*(q^4
+      + q^2*A + 1)) * hA
+  · linear_combination (-q^3*A⁻¹ + q + A*q⁻¹*A⁻¹ - q⁻¹) * e1 + (q*q⁻¹*(q - q⁻¹)) * e2
+      + (-q⁻¹*A⁻¹*(q - 1)*(q + 1)) * hA
+  · linear_combination (-A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*A⁻¹ - q - A*q⁻¹*A⁻¹ + q⁻¹)) * e1
+      + (q*q⁻¹*A⁻¹^2*(q - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q⁻¹*A⁻¹^3*(q - 1)*(q
+      + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * hA
+  · linear_combination (-q^6*A⁻¹^2 - q^4*A⁻¹^2 + q^4*A⁻¹
+      + q^3*A*q⁻¹*A⁻¹^2 - q^3*q⁻¹*A⁻¹ - q^2*A⁻¹^2 - A⁻¹^2 + 1) * e1
+      + (q*q⁻¹*(q^4*A⁻¹ - q^3*q⁻¹*A⁻¹ + A*A⁻¹ + 1)) * e2 + (-q*q⁻¹*A⁻¹^2*(q^4 + A + 1)) * hA
 
 /-- $(2,2)$: $S_2$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S2_22_hecke (q : R) (hq : q ≠ 0) :
     S2_22 q * S2_22 q = (q - q⁻¹) • S2_22 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S2_22, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
 
 /-- $(2,2)$: braid relation $S_0 S_1 S_0 = S_1 S_0 S_1$ (sorry-free). -/
 theorem S0_S1_braid_22 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S0_22 q * S1_22 q * S0_22 q = S1_22 q * S0_22 q * S1_22 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_22, S1_22, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (-q⁻¹*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹*A⁻¹ - q^3*q⁻¹ + q^2*A⁻¹ - q^2 + A⁻¹)) * e1
+      + (q^4*q⁻¹^3*A⁻¹) * e2 + (-q^3*q⁻¹^2*A⁻¹^2) * hA
+  · linear_combination (-q*q⁻¹*(A*A⁻¹ - 1)) * e1 + (q^2*q⁻¹^2) * e2 + (-q*q⁻¹*A⁻¹) * hA
+  · linear_combination (-q*q⁻¹*A⁻¹^2*(A*A⁻¹ - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * e1
+      + (q^2*q⁻¹^2*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q*q⁻¹*A⁻¹^3*(q^2 - q + 1)*(q^2 + q
+      + 1)) * hA
+  · linear_combination (q*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹^3*A⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*A⁻¹
+      + q^2*A*q⁻¹^2*A⁻¹ - q^2*q⁻¹^2 + q^2*A⁻¹ + q*q⁻¹*A⁻¹ + A⁻¹)) * e1 + (-q^5*q⁻¹^4*A⁻¹) * e2
+      + (q^3*q⁻¹^2*A⁻¹^2) * hA
 
 /-- $(2,2)$: braid relation $S_1 S_2 S_1 = S_2 S_1 S_2$ (sorry-free). -/
 theorem S1_S2_braid_22 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S1_22 q * S2_22 q * S1_22 q = S2_22 q * S1_22 q * S2_22 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_22, S2_22, Matrix.mul_apply, Fin.sum_univ_two]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (q⁻¹*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹*A⁻¹ - q^3*q⁻¹ + q^2*A⁻¹ - q^2 + A⁻¹)) * e1
+      + (-q^4*q⁻¹^3*A⁻¹) * e2 + (q^3*q⁻¹^2*A⁻¹^2) * hA
+  · linear_combination (q*q⁻¹*(A*A⁻¹ - 1)) * e1 + (-q^2*q⁻¹^2) * e2 + (q*q⁻¹*A⁻¹) * hA
+  · linear_combination (q*q⁻¹*A⁻¹^2*(A*A⁻¹ - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * e1
+      + (-q^2*q⁻¹^2*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (q*q⁻¹*A⁻¹^3*(q^2 - q + 1)*(q^2 + q
+      + 1)) * hA
+  · linear_combination (-q*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹^3*A⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*A⁻¹
+      + q^2*A*q⁻¹^2*A⁻¹ - q^2*q⁻¹^2 + q^2*A⁻¹ + q*q⁻¹*A⁻¹ + A⁻¹)) * e1 + (q^5*q⁻¹^4*A⁻¹) * e2
+      + (-q^3*q⁻¹^2*A⁻¹^2) * hA
 
 /-- $(2,2)$: far commutation $S_0 S_2 = S_2 S_0$ (trivial here — both
     diagonal; sorry-free). -/
@@ -150,54 +189,150 @@ def S2_31 (q : R) : Matrix (Fin 3) (Fin 3) R :=
 /-- $(3,1)$: $S_0$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S0_31_hecke (q : R) (hq : q ≠ 0) :
     S0_31 q * S0_31 q = (q - q⁻¹) • S0_31 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_31, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
 
 /-- $(3,1)$: $S_1$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S1_31_hecke (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S1_31 q * S1_31 q = (q - q⁻¹) • S1_31 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_31, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (1) * e1
+  · linear_combination (-q^5*q⁻¹*A⁻¹^2 - q^4*A⁻¹^2 - q^3*q⁻¹*A⁻¹^2
+      + q^2*A*q⁻¹^2*A⁻¹^2 - q^2*q⁻¹^2*A⁻¹ - q^2*A⁻¹^2 - q*A*q⁻¹^3*A⁻¹^2
+      + q*q⁻¹^3*A⁻¹ - q*q⁻¹*A⁻¹^2 - q*q⁻¹*A⁻¹ + q*q⁻¹ - A*q⁻¹^2*A⁻¹^2 + q⁻¹^2*A⁻¹ - A⁻¹^2
+      + 1) * e1 + (-q^2*q⁻¹^2*(q*q⁻¹*A⁻¹ - A*A⁻¹ - q⁻¹^2*A⁻¹ - 1)) * e2 + (-q⁻¹^2*A⁻¹^2*(q^4
+      + q^2*A + 1)) * hA
+  · linear_combination (-q^3*A⁻¹ + q + A*q⁻¹*A⁻¹ - q⁻¹) * e1 + (q*q⁻¹*(q - q⁻¹)) * e2
+      + (-q⁻¹*A⁻¹*(q - 1)*(q + 1)) * hA
+  · linear_combination (-A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*A⁻¹ - q - A*q⁻¹*A⁻¹ + q⁻¹)) * e1
+      + (q*q⁻¹*A⁻¹^2*(q - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q⁻¹*A⁻¹^3*(q - 1)*(q
+      + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * hA
+  · linear_combination (-q^6*A⁻¹^2 - q^4*A⁻¹^2 + q^4*A⁻¹
+      + q^3*A*q⁻¹*A⁻¹^2 - q^3*q⁻¹*A⁻¹ - q^2*A⁻¹^2 - A⁻¹^2 + 1) * e1
+      + (q*q⁻¹*(q^4*A⁻¹ - q^3*q⁻¹*A⁻¹ + A*A⁻¹ + 1)) * e2 + (-q*q⁻¹*A⁻¹^2*(q^4 + A + 1)) * hA
 
 /-- $(3,1)$: $S_2$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S2_31_hecke (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     S2_31 q * S2_31 q = (q - q⁻¹) • S2_31 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
+  have e3 := mul_inv_cancel₀ h3
   -- `field_simp` internally regroups `q^4 + q^2 + 1` as `q^2*(q^2+1) + 1`;
   -- supply the nonzero fact in that exact shape so its discharger fires.
   have h3c : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := fun h => h3 (by linear_combination h)
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S2_31, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set B := q ^ 4 + q ^ 2 + 1 with hB
+  · linear_combination (-q^9*q⁻¹*B⁻¹^2 - q^8*B⁻¹^2 - 2*q^7*q⁻¹*B⁻¹^2 - 2*q^6*B⁻¹^2
+      - 2*q^5*q⁻¹*B⁻¹^2 - 2*q^4*B⁻¹^2 - 2*q^3*q⁻¹*B⁻¹^2
+      + q^2*B*q⁻¹^2*B⁻¹^2 - q^2*q⁻¹^2*B⁻¹ - 2*q^2*B⁻¹^2 - q*B*q⁻¹^3*B⁻¹^2
+      + q*q⁻¹^3*B⁻¹ - q*q⁻¹*B⁻¹^2 - q*q⁻¹*B⁻¹ + q*q⁻¹ - B*q⁻¹^2*B⁻¹^2 + q⁻¹^2*B⁻¹ - B⁻¹^2
+      + 1) * e1 + (-q^2*q⁻¹^2*(q*q⁻¹*B⁻¹ - B*B⁻¹ - q⁻¹^2*B⁻¹ - 1)) * e3 + (-q⁻¹^2*B⁻¹^2*(q^6
+      + q^4 + q^2*B + 1)) * hB
+  · linear_combination (-q^5*B⁻¹ + q + B*q⁻¹*B⁻¹ - q⁻¹) * e1 + (q*q⁻¹*(q - q⁻¹)) * e3
+      + (-q⁻¹*B⁻¹*(q - 1)*(q + 1)) * hB
+  · linear_combination (-B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(q^5*B⁻¹ - q - B*q⁻¹*B⁻¹ + q⁻¹)) * e1
+      + (q*q⁻¹*B⁻¹^2*(q - q⁻¹)*(q^2 + 1)^2*(q^4 + 1)) * e3 + (-q⁻¹*B⁻¹^3*(q - 1)*(q + 1)*(q^2
+      + 1)^2*(q^4 + 1)) * hB
+  · linear_combination (-q^10*B⁻¹^2 - q^8*B⁻¹^2 - 2*q^6*B⁻¹^2 + q^6*B⁻¹
+      + q^5*B*q⁻¹*B⁻¹^2 - q^5*q⁻¹*B⁻¹ - 2*q^4*B⁻¹^2 - 2*q^2*B⁻¹^2 - B⁻¹^2 + 1) * e1
+      + (q*q⁻¹*(q^6*B⁻¹ - q^5*q⁻¹*B⁻¹ + B*B⁻¹ + 1)) * e3 + (-q*q⁻¹*B⁻¹^2*(q^6 + q^2 + B + 1)) * hB
+  · linear_combination (1) * e1
 
 /-- $(3,1)$: braid relation $S_0 S_1 S_0 = S_1 S_0 S_1$ (sorry-free). -/
 theorem S0_S1_braid_31 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S0_31 q * S1_31 q * S0_31 q = S1_31 q * S0_31 q * S1_31 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_31, S1_31, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (-q⁻¹*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹*A⁻¹ - q^3*q⁻¹ + q^2*A⁻¹ - q^2 + A⁻¹)) * e1
+      + (q^4*q⁻¹^3*A⁻¹) * e2 + (-q^3*q⁻¹^2*A⁻¹^2) * hA
+  · linear_combination (-q*q⁻¹*(A*A⁻¹ - 1)) * e1 + (q^2*q⁻¹^2) * e2 + (-q*q⁻¹*A⁻¹) * hA
+  · linear_combination (-q*q⁻¹*A⁻¹^2*(A*A⁻¹ - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * e1
+      + (q^2*q⁻¹^2*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q*q⁻¹*A⁻¹^3*(q^2 - q + 1)*(q^2 + q
+      + 1)) * hA
+  · linear_combination (q*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹^3*A⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*A⁻¹
+      + q^2*A*q⁻¹^2*A⁻¹ - q^2*q⁻¹^2 + q^2*A⁻¹ + q*q⁻¹*A⁻¹ + A⁻¹)) * e1 + (-q^5*q⁻¹^4*A⁻¹) * e2
+      + (q^3*q⁻¹^2*A⁻¹^2) * hA
 
+set_option maxHeartbeats 1000000 in
 /-- $(3,1)$: braid relation $S_1 S_2 S_1 = S_2 S_1 S_2$ (sorry-free) —
     the cross-edge identity mixing the $d=-2$ and $d=-3$ blocks. -/
 theorem S1_S2_braid_31 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
     (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     S1_31 q * S2_31 q * S1_31 q = S2_31 q * S1_31 q * S2_31 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
   -- see `S2_31_hecke` for why the regrouped nonzero fact is needed
   have h3c : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := fun h => h3 (by linear_combination h)
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_31, S2_31, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  all_goals set B := q ^ 4 + q ^ 2 + 1 with hB
+  · linear_combination (-q⁻¹*B⁻¹*(q^8*A⁻¹*B⁻¹ + 2*q^6*A⁻¹*B⁻¹ + 2*q^4*A⁻¹*B⁻¹
+      + q^3*A*B*q⁻¹*A⁻¹*B⁻¹ - q^3*q⁻¹ + q^2*A*q⁻¹^2*A⁻¹*B⁻¹ - q^2*q⁻¹^2*B⁻¹ + 2*q^2*A⁻¹*B⁻¹ - q^2
+      + q*A*q⁻¹*A⁻¹*B⁻¹ - q*q⁻¹*B⁻¹ + A⁻¹*B⁻¹)) * e1 + (q^3*q⁻¹^3*B⁻¹*(q + q⁻¹*B⁻¹)) * e2
+      + (q⁻¹*A⁻¹*B⁻¹^2*(q^6 + q^4*A + q^4 - q^3*B*q⁻¹ + q^2 - q*q⁻¹ + A + 1)) * hA
+      + (q^4*A*q⁻¹^3*A⁻¹*B⁻¹) * e3 + (-q^3*q⁻¹^2*A⁻¹*B⁻¹^2*(q^2 + 1)) * hB
+  · linear_combination (q*q⁻¹*(A*A⁻¹*B⁻¹ - B*A⁻¹*B⁻¹ + A⁻¹ - B⁻¹)) * e1
+      + (-q^2*q⁻¹^2*(B*A⁻¹*B⁻¹ - A⁻¹ + B⁻¹)) * e2 + (q*q⁻¹*A⁻¹*B⁻¹) * hA
+      + (q^2*A*q⁻¹^2*A⁻¹^2) * e3 + (-q*q⁻¹*A⁻¹*B⁻¹) * hB
+  · linear_combination (q*q⁻¹*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(A*A⁻¹*B⁻¹ - B*A⁻¹*B⁻¹
+      + A⁻¹ - B⁻¹)) * e1 + (-q^2*q⁻¹^2*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(B*A⁻¹*B⁻¹ - A⁻¹ + B⁻¹)) * e2
+      + (q*q⁻¹*B⁻¹^2*(q^4 + 1)*(q^6*A⁻¹*B⁻¹ + q^4*A*A⁻¹*B⁻¹ + 2*q^4*A⁻¹*B⁻¹
+      + 2*q^2*A⁻¹*B⁻¹ - q^2*A⁻¹ + q^2*B⁻¹ - A*A⁻¹ + A*B⁻¹ + A⁻¹*B⁻¹ - A⁻¹ + B⁻¹)) * hA
+      + (q^2*A*q⁻¹^2*A⁻¹^2*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)) * e3 + (-q*q⁻¹*A⁻¹*B⁻¹^3*(q^2 + 1)^2*(q^4
+      + 1)) * hB
+  · linear_combination (q*(q^10*A*q⁻¹^2*A⁻¹^2*B⁻¹^2 - q^10*q⁻¹^2*A⁻¹*B⁻¹^2 - q^9*q⁻¹*A⁻¹*B⁻¹^2
+      + q^9*q⁻¹*B⁻¹^2 + q^8*B⁻¹^2 + 2*q^7*q⁻¹*B⁻¹^2 + 2*q^6*B⁻¹^2
+      + q^5*B*q⁻¹^3*A⁻¹^2*B⁻¹^2 - q^5*q⁻¹^3*A⁻¹^2*B⁻¹ - q^5*q⁻¹*A⁻¹^2 + 2*q^5*q⁻¹*B⁻¹^2
+      + q^4*B*q⁻¹^2*A⁻¹^2*B⁻¹^2 - q^4*q⁻¹^2*A⁻¹^2*B⁻¹ - q^4*A⁻¹^2 + 2*q^4*B⁻¹^2 - q^3*q⁻¹*A⁻¹^2
+      + 2*q^3*q⁻¹*B⁻¹^2 - q^2*A⁻¹^2 + 2*q^2*B⁻¹^2 - q*q⁻¹*A⁻¹^2 + q*q⁻¹*B⁻¹^2 - A⁻¹^2
+      + B⁻¹^2)) * e1
+      + (-q^3*q⁻¹^2*(q^9*q⁻¹*A⁻¹*B⁻¹^2 - q^8*A*A⁻¹*B⁻¹^2 - q^8*B⁻¹^2 - 2*q^6*A*A⁻¹*B⁻¹^2
+      - 2*q^6*B⁻¹^2 - q^4*A*B^2*A⁻¹^3*B⁻¹^2 - q^4*A*B*q⁻¹^2*A⁻¹^3*B⁻¹^2 + q^4*A*q⁻¹^2*A⁻¹^3*B⁻¹
+      + q^4*A*A⁻¹^3 - 2*q^4*A*A⁻¹*B⁻¹^2 - q^4*B^2*A⁻¹^2*B⁻¹^2 - q^4*B*q⁻¹^2*A⁻¹^2*B⁻¹^2
+      + q^4*q⁻¹^2*A⁻¹^2*B⁻¹ + q^4*A⁻¹^2 - 2*q^4*B⁻¹^2 - q^2*A*B^2*A⁻¹^3*B⁻¹^2
+      + q^2*A*A⁻¹^3 - 2*q^2*A*A⁻¹*B⁻¹^2 - q^2*B^2*A⁻¹^2*B⁻¹^2
+      + q^2*A⁻¹^2 - 2*q^2*B⁻¹^2 - A*B^2*A⁻¹^3*B⁻¹^2 + A*A⁻¹^3 - A*A⁻¹*B⁻¹^2 - B^2*A⁻¹^2*B⁻¹^2
+      + A⁻¹^2 - B⁻¹^2)) * e2 + (-q*B⁻¹^2*(q^12*q⁻¹^2*A⁻¹^2 + q^10*A*q⁻¹^2*A⁻¹^2
+      + 2*q^10*q⁻¹^2*A⁻¹^2 + 2*q^8*A*q⁻¹^2*A⁻¹^2 + 4*q^8*q⁻¹^2*A⁻¹^2 + 2*q^6*A*q⁻¹^2*A⁻¹^2
+      + 4*q^6*q⁻¹^2*A⁻¹^2 + q^6 + 2*q^4*A*q⁻¹^2*A⁻¹^2 + q^4*A + 3*q^4*q⁻¹^2*A⁻¹^2 + q^4
+      + q^2*A*q⁻¹^2*A⁻¹^2 + q^2*q⁻¹^2*A⁻¹^2 + q^2 + A + 1)) * hA
+      + (-q^3*A^2*q⁻¹^2*A⁻¹^4*(q^4*B*B⁻¹ + q^4*q⁻¹^2*B⁻¹ + q^4 + q^2*B*B⁻¹ + q^2 + B*B⁻¹
+      + 1)) * e3 + (q*A⁻¹^2*(q^10*q⁻¹^2*B⁻¹^2 + 2*q^8*q⁻¹^2*B⁻¹^2 + q^6*B*q⁻¹^2*B⁻¹^2
+      + 3*q^6*q⁻¹^2*B⁻¹^2 + q^4*B*q⁻¹^2*B⁻¹^2 + 3*q^4*q⁻¹^2*B⁻¹^2 + q^2*B*q⁻¹^2*B⁻¹^2
+      + q^2*q⁻¹^2*B⁻¹^2 + 1)) * hB
+  · linear_combination (q^4*(q^2*B⁻¹ - A⁻¹)) * e1 + (q^5*q⁻¹*(q^2*B⁻¹ + B*A⁻¹*B⁻¹ - A⁻¹)) * e2
+      + (-q^7*q⁻¹*A⁻¹*B⁻¹) * hA + (-q^5*A*q⁻¹*A⁻¹^2) * e3 + (q^5*q⁻¹*A⁻¹*B⁻¹) * hB
+  · ring
+  · linear_combination (q^4*A⁻¹^2*(q^2*B⁻¹ - A⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * e1
+      + (q^5*q⁻¹*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^2*B⁻¹ + A^2*B*A⁻¹^3*B⁻¹ - A^2*A⁻¹^3
+      + A*B*A⁻¹^2*B⁻¹ - A*A⁻¹^2 + B*A⁻¹*B⁻¹ - A⁻¹)) * e2 + (-q^7*q⁻¹*A⁻¹^3*B⁻¹*(q^2 - q + 1)*(q^2
+      + q + 1)) * hA + (-q^5*A^3*q⁻¹*A⁻¹^6*(q^2 - q + 1)*(q^2 + q + 1)) * e3
+      + (q^4*A⁻¹^2*(q^5*q⁻¹*A⁻¹*B⁻¹ + q^3*q⁻¹*A⁻¹*B⁻¹ - q^2*B⁻¹ + A⁻¹)) * hB
+  · linear_combination (q^5*A⁻¹*(q^2*A*B*A⁻¹^2*B⁻¹ - q^2*A*A⁻¹^2
+      + q^2*B*A⁻¹*B⁻¹ - q^2*A⁻¹ - A*B*A⁻¹*B⁻¹ + A*A⁻¹ + 1)) * e2 + (-q^5*B*A⁻¹^2*B⁻¹) * hA
+      + (-q^5*A^2*A⁻¹^3*(q^2*A⁻¹ - 1)) * e3
 
 /-- $(3,1)$: far commutation $S_0 S_2 = S_2 S_0$ ($S_0$ is scalar $q$
     on the rows the $S_2$ mixing block occupies; sorry-free). -/
@@ -235,53 +370,159 @@ def S2_211 (q : R) : Matrix (Fin 3) (Fin 3) R :=
 /-- $(2,1,1)$: $S_0$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S0_211_hecke (q : R) (hq : q ≠ 0) :
     S0_211 q * S0_211 q = (q - q⁻¹) • S0_211 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_211, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
+  · linear_combination (1) * e1
 
 /-- $(2,1,1)$: $S_1$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S1_211_hecke (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S1_211 q * S1_211 q = (q - q⁻¹) • S1_211 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_211, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (-q^5*q⁻¹*A⁻¹^2 - q^4*A⁻¹^2 - q^3*q⁻¹*A⁻¹^2
+      + q^2*A*q⁻¹^2*A⁻¹^2 - q^2*q⁻¹^2*A⁻¹ - q^2*A⁻¹^2 - q*A*q⁻¹^3*A⁻¹^2
+      + q*q⁻¹^3*A⁻¹ - q*q⁻¹*A⁻¹^2 - q*q⁻¹*A⁻¹ + q*q⁻¹ - A*q⁻¹^2*A⁻¹^2 + q⁻¹^2*A⁻¹ - A⁻¹^2
+      + 1) * e1 + (-q^2*q⁻¹^2*(q*q⁻¹*A⁻¹ - A*A⁻¹ - q⁻¹^2*A⁻¹ - 1)) * e2 + (-q⁻¹^2*A⁻¹^2*(q^4
+      + q^2*A + 1)) * hA
+  · linear_combination (-q^3*A⁻¹ + q + A*q⁻¹*A⁻¹ - q⁻¹) * e1 + (q*q⁻¹*(q - q⁻¹)) * e2
+      + (-q⁻¹*A⁻¹*(q - 1)*(q + 1)) * hA
+  · linear_combination (-A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*A⁻¹ - q - A*q⁻¹*A⁻¹ + q⁻¹)) * e1
+      + (q*q⁻¹*A⁻¹^2*(q - q⁻¹)*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q⁻¹*A⁻¹^3*(q - 1)*(q
+      + 1)*(q^2 - q + 1)*(q^2 + q + 1)) * hA
+  · linear_combination (-q^6*A⁻¹^2 - q^4*A⁻¹^2 + q^4*A⁻¹
+      + q^3*A*q⁻¹*A⁻¹^2 - q^3*q⁻¹*A⁻¹ - q^2*A⁻¹^2 - A⁻¹^2 + 1) * e1
+      + (q*q⁻¹*(q^4*A⁻¹ - q^3*q⁻¹*A⁻¹ + A*A⁻¹ + 1)) * e2 + (-q*q⁻¹*A⁻¹^2*(q^4 + A + 1)) * hA
+  · linear_combination (1) * e1
 
 /-- $(2,1,1)$: $S_2$ satisfies the Hecke quadratic (sorry-free). -/
 theorem S2_211_hecke (q : R) (hq : q ≠ 0) (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     S2_211 q * S2_211 q = (q - q⁻¹) • S2_211 q + 1 := by
+  have e1 := mul_inv_cancel₀ hq
+  have e3 := mul_inv_cancel₀ h3
   -- see `S2_31_hecke` for why the regrouped nonzero fact is needed
   have h3c : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := fun h => h3 (by linear_combination h)
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S2_211, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set B := q ^ 4 + q ^ 2 + 1 with hB
+  · linear_combination (1) * e1
+  · linear_combination (-q^9*q⁻¹*B⁻¹^2 - q^8*B⁻¹^2 - 2*q^7*q⁻¹*B⁻¹^2 - 2*q^6*B⁻¹^2
+      - 2*q^5*q⁻¹*B⁻¹^2 - 2*q^4*B⁻¹^2 - 2*q^3*q⁻¹*B⁻¹^2
+      + q^2*B*q⁻¹^2*B⁻¹^2 - q^2*q⁻¹^2*B⁻¹ - 2*q^2*B⁻¹^2 - q*B*q⁻¹^3*B⁻¹^2
+      + q*q⁻¹^3*B⁻¹ - q*q⁻¹*B⁻¹^2 - q*q⁻¹*B⁻¹ + q*q⁻¹ - B*q⁻¹^2*B⁻¹^2 + q⁻¹^2*B⁻¹ - B⁻¹^2
+      + 1) * e1 + (-q^2*q⁻¹^2*(q*q⁻¹*B⁻¹ - B*B⁻¹ - q⁻¹^2*B⁻¹ - 1)) * e3 + (-q⁻¹^2*B⁻¹^2*(q^6
+      + q^4 + q^2*B + 1)) * hB
+  · linear_combination (-q^5*B⁻¹ + q + B*q⁻¹*B⁻¹ - q⁻¹) * e1 + (q*q⁻¹*(q - q⁻¹)) * e3
+      + (-q⁻¹*B⁻¹*(q - 1)*(q + 1)) * hB
+  · linear_combination (-B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(q^5*B⁻¹ - q - B*q⁻¹*B⁻¹ + q⁻¹)) * e1
+      + (q*q⁻¹*B⁻¹^2*(q - q⁻¹)*(q^2 + 1)^2*(q^4 + 1)) * e3 + (-q⁻¹*B⁻¹^3*(q - 1)*(q + 1)*(q^2
+      + 1)^2*(q^4 + 1)) * hB
+  · linear_combination (-q^10*B⁻¹^2 - q^8*B⁻¹^2 - 2*q^6*B⁻¹^2 + q^6*B⁻¹
+      + q^5*B*q⁻¹*B⁻¹^2 - q^5*q⁻¹*B⁻¹ - 2*q^4*B⁻¹^2 - 2*q^2*B⁻¹^2 - B⁻¹^2 + 1) * e1
+      + (q*q⁻¹*(q^6*B⁻¹ - q^5*q⁻¹*B⁻¹ + B*B⁻¹ + 1)) * e3 + (-q*q⁻¹*B⁻¹^2*(q^6 + q^2 + B + 1)) * hB
 
 /-- $(2,1,1)$: braid relation $S_0 S_1 S_0 = S_1 S_0 S_1$ (sorry-free). -/
 theorem S0_S1_braid_211 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0) :
     S0_211 q * S1_211 q * S0_211 q = S1_211 q * S0_211 q * S1_211 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S0_211, S1_211, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  · linear_combination (-q⁻¹*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹*A⁻¹ - q^3*q⁻¹ + q^2*A⁻¹ - q^2 + A⁻¹)) * e1
+      + (q^4*q⁻¹^3*A⁻¹) * e2 + (-q^3*q⁻¹^2*A⁻¹^2) * hA
+  · linear_combination (-q*q⁻¹*(A*A⁻¹ - 1)) * e1 + (q^2*q⁻¹^2) * e2 + (-q*q⁻¹*A⁻¹) * hA
+  · linear_combination (-q*q⁻¹*A⁻¹^2*(A*A⁻¹ - 1)*(q^2 - q + 1)*(q^2 + q + 1)) * e1
+      + (q^2*q⁻¹^2*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)) * e2 + (-q*q⁻¹*A⁻¹^3*(q^2 - q + 1)*(q^2 + q
+      + 1)) * hA
+  · linear_combination (q*A⁻¹*(q^4*A⁻¹ + q^3*A*q⁻¹^3*A⁻¹ - q^3*q⁻¹^3 + q^3*q⁻¹*A⁻¹
+      + q^2*A*q⁻¹^2*A⁻¹ - q^2*q⁻¹^2 + q^2*A⁻¹ + q*q⁻¹*A⁻¹ + A⁻¹)) * e1 + (-q^5*q⁻¹^4*A⁻¹) * e2
+      + (q^3*q⁻¹^2*A⁻¹^2) * hA
 
+set_option maxHeartbeats 1000000 in
 /-- $(2,1,1)$: braid relation $S_1 S_2 S_1 = S_2 S_1 S_2$ (sorry-free) —
     the cross-edge identity mixing the $d=-2$ and $d=-3$ blocks. -/
 theorem S1_S2_braid_211 (q : R) (hq : q ≠ 0) (h2 : q ^ 2 + 1 ≠ 0)
     (h3 : q ^ 4 + q ^ 2 + 1 ≠ 0) :
     S1_211 q * S2_211 q * S1_211 q = S2_211 q * S1_211 q * S2_211 q := by
+  have e1 := mul_inv_cancel₀ hq
+  have e2 := mul_inv_cancel₀ h2
+  have e3 := mul_inv_cancel₀ h3
   -- see `S2_31_hecke` for why the regrouped nonzero fact is needed
   have h3c : q ^ 2 * (q ^ 2 + 1) + 1 ≠ 0 := fun h => h3 (by linear_combination h)
   ext i j
   fin_cases i <;> fin_cases j
   all_goals simp [S1_211, S2_211, Matrix.mul_apply, Fin.sum_univ_three]
-  all_goals try field_simp
-  all_goals try ring
+  all_goals try simp only [div_eq_mul_inv, ← inv_pow]
+  all_goals set A := q ^ 2 + 1 with hA
+  all_goals set B := q ^ 4 + q ^ 2 + 1 with hB
+  · linear_combination (q⁻¹*A⁻¹*(q^5*q⁻¹*A⁻¹*B⁻¹ + q^4*A⁻¹*B⁻¹ + q^3*q⁻¹*A⁻¹*B⁻¹
+      + q^2*A*B*q⁻¹^4*A⁻¹*B⁻¹ - q^2*B*q⁻¹^4*A⁻¹*B⁻¹ + q^2*q⁻¹^4*A⁻¹ - q^2*q⁻¹^4 + q^2*A⁻¹*B⁻¹
+      + q*A*B*q⁻¹^3*A⁻¹*B⁻¹ - q*B*q⁻¹^3*A⁻¹*B⁻¹ + q*q⁻¹^3*A⁻¹ - q*q⁻¹^3 + q*q⁻¹*A⁻¹*B⁻¹
+      + A*B*q⁻¹^2*A⁻¹*B⁻¹ - B*q⁻¹^2*A⁻¹*B⁻¹ + q⁻¹^2*A⁻¹ - q⁻¹^2 + A⁻¹*B⁻¹)) * e1
+      + (-q^3*q⁻¹^6*A⁻¹*(A*B*A⁻¹^2*B⁻¹ - A*B*A⁻¹*B⁻¹ - A*A⁻¹^2 + A*A⁻¹ + B*A⁻¹*B⁻¹ - A⁻¹
+      + 1)) * e2 + (B*q⁻¹^3*A⁻¹^2*B⁻¹) * hA + (q^3*A^2*q⁻¹^6*A⁻¹^3*(A⁻¹ - 1)) * e3
+      + (q⁻¹*A⁻¹^2*B⁻¹*(q*q⁻¹ - 1)*(q*q⁻¹ + 1)) * hB
+  · linear_combination (q⁻¹*(q^3*A⁻¹*B⁻¹ - q*A*q⁻¹^2*A⁻¹*B⁻¹ + q*B*q⁻¹^2*A⁻¹*B⁻¹ - q*q⁻¹^2*A⁻¹
+      + q*q⁻¹^2*B⁻¹ - A*q⁻¹*A⁻¹*B⁻¹ + B*q⁻¹*A⁻¹*B⁻¹ - q⁻¹*A⁻¹ + q⁻¹*B⁻¹)) * e1
+      + (q^2*q⁻¹^4*(B*A⁻¹*B⁻¹ - A⁻¹ + B⁻¹)) * e2 + (-q⁻¹^2*A⁻¹*B⁻¹) * hA
+      + (-q^2*A*q⁻¹^4*A⁻¹^2) * e3 + (q⁻¹^2*A⁻¹*B⁻¹) * hB
+  · linear_combination (q⁻¹*A⁻¹^2*(q^2 - q + 1)*(q^2 + q + 1)*(q^3*A⁻¹*B⁻¹ - q*A*q⁻¹^2*A⁻¹*B⁻¹
+      + q*B*q⁻¹^2*A⁻¹*B⁻¹ - q*q⁻¹^2*A⁻¹ + q*q⁻¹^2*B⁻¹ - A*q⁻¹*A⁻¹*B⁻¹ + B*q⁻¹*A⁻¹*B⁻¹ - q⁻¹*A⁻¹
+      + q⁻¹*B⁻¹)) * e1 + (q^2*q⁻¹^4*A⁻¹^2*(q^2 - q + 1)*(q^2 + q
+      + 1)*(A^2*B*A⁻¹^3*B⁻¹ - A^2*A⁻¹^3 + A*B*A⁻¹^2*B⁻¹ - A*A⁻¹^2 + B*A⁻¹*B⁻¹ - A⁻¹ + B⁻¹)) * e2
+      + (-q⁻¹^2*A⁻¹^3*B⁻¹*(q^2 - q + 1)*(q^2 + q + 1)) * hA + (-q^2*A^3*q⁻¹^4*A⁻¹^6*(q^2 - q
+      + 1)*(q^2 + q + 1)) * e3 + (q⁻¹*A⁻¹^2*(q^4*q⁻¹*A⁻¹*B⁻¹ - q^3*A⁻¹*B⁻¹ + q^2*q⁻¹*A⁻¹*B⁻¹
+      + q⁻¹*A⁻¹*B⁻¹ + q⁻¹*A⁻¹ - q⁻¹*B⁻¹)) * hB
+  · linear_combination (q⁻¹*(q^9*A^2*q⁻¹*A⁻¹^2*B⁻¹^2 - q^9*q⁻¹*B⁻¹^2 - q^8*B⁻¹^2
+      + 2*q^7*A^2*q⁻¹*A⁻¹^2*B⁻¹^2 - q^7*B*q⁻¹*A⁻¹^2*B⁻¹^2 + q^7*q⁻¹*A⁻¹^2*B⁻¹ - 2*q^7*q⁻¹*B⁻¹^2
+      + q^6*A⁻¹^2*B⁻¹ - 2*q^6*B⁻¹^2 + 2*q^5*A^2*q⁻¹*A⁻¹^2*B⁻¹^2 - q^5*B^2*q⁻¹*A⁻¹^2*B⁻¹^2
+      + q^5*q⁻¹*A⁻¹^2 - 2*q^5*q⁻¹*B⁻¹^2 - q^4*A*q⁻¹^2*A⁻¹^2*B⁻¹^2 + q^4*q⁻¹^2*A⁻¹*B⁻¹^2
+      + q^4*A⁻¹^2 - 2*q^4*B⁻¹^2
+      + 2*q^3*A^2*q⁻¹*A⁻¹^2*B⁻¹^2 - q^3*A*q⁻¹*A⁻¹^2*B⁻¹^2 - q^3*B^2*q⁻¹*A⁻¹^2*B⁻¹^2
+      + q^3*q⁻¹*A⁻¹^2 + q^3*q⁻¹*A⁻¹*B⁻¹^2 - 2*q^3*q⁻¹*B⁻¹^2 + q^2*A⁻¹^2 - 2*q^2*B⁻¹^2
+      + q*A^2*q⁻¹*A⁻¹^2*B⁻¹^2 - q*B^2*q⁻¹*A⁻¹^2*B⁻¹^2 + q*q⁻¹*A⁻¹^2 - q*q⁻¹*B⁻¹^2
+      + A⁻¹^2 - B⁻¹^2)) * e1 + (-q^2*q⁻¹^3*(q^8*A*A⁻¹*B⁻¹^2 + q^8*B⁻¹^2
+      + q^6*A*B*A⁻¹^3*B⁻¹^2 - q^6*A*A⁻¹^3*B⁻¹ + 2*q^6*A*A⁻¹*B⁻¹^2
+      + q^6*B*A⁻¹^2*B⁻¹^2 - q^6*A⁻¹^2*B⁻¹ + 2*q^6*B⁻¹^2 + q^4*A*B^2*A⁻¹^3*B⁻¹^2 - q^4*A*A⁻¹^3
+      + 2*q^4*A*A⁻¹*B⁻¹^2 + q^4*B^2*A⁻¹^2*B⁻¹^2 - q^4*A⁻¹^2 + 2*q^4*B⁻¹^2 - q^3*q⁻¹*A⁻¹*B⁻¹^2
+      + q^2*A*B^2*A⁻¹^3*B⁻¹^2 - q^2*A*A⁻¹^3 + 2*q^2*A*A⁻¹*B⁻¹^2 + q^2*B^2*A⁻¹^2*B⁻¹^2 - q^2*A⁻¹^2
+      + 2*q^2*B⁻¹^2 + A*B^2*A⁻¹^3*B⁻¹^2 - A*A⁻¹^3 + A*A⁻¹*B⁻¹^2 + B^2*A⁻¹^2*B⁻¹^2 - A⁻¹^2
+      + B⁻¹^2)) * e2 + (q⁻¹*B⁻¹^2*(q^11*q⁻¹*A⁻¹^2 + q^9*A*q⁻¹*A⁻¹^2 + 3*q^9*q⁻¹*A⁻¹^2
+      + 2*q^7*A*q⁻¹*A⁻¹^2 + 4*q^7*q⁻¹*A⁻¹^2 + q^6 + 2*q^5*A*q⁻¹*A⁻¹^2 + 4*q^5*q⁻¹*A⁻¹^2 + q^4*A
+      + q^4 + 2*q^3*A*q⁻¹*A⁻¹^2 + 2*q^3*q⁻¹*A⁻¹^2 + q^2 + q*A*q⁻¹*A⁻¹^2 + q*q⁻¹*A⁻¹^2 + A
+      + 1)) * hA + (q^2*A^2*q⁻¹^3*A⁻¹^4*(q^6*B⁻¹ + q^4*B*B⁻¹ + q^4 + q^2*B*B⁻¹ + q^2 + B*B⁻¹
+      + 1)) * e3 + (-q⁻¹*A⁻¹^2*(q^9*q⁻¹*B⁻¹^2 + 3*q^7*q⁻¹*B⁻¹^2 + q^5*B*q⁻¹*B⁻¹^2
+      + 3*q^5*q⁻¹*B⁻¹^2 + q^3*B*q⁻¹*B⁻¹^2 + 2*q^3*q⁻¹*B⁻¹^2 + q*B*q⁻¹*B⁻¹^2 + q*q⁻¹*B⁻¹^2 + 1)) * hB
+  · linear_combination (q^3*q⁻¹*(q^2*A*A⁻¹*B⁻¹ - q^2*B⁻¹ - B*A⁻¹*B⁻¹ + A⁻¹)) * e1
+      + (-q^4*q⁻¹^2*(q^2*B⁻¹ + B*A⁻¹*B⁻¹ - A⁻¹)) * e2 + (q^5*q⁻¹*A⁻¹*B⁻¹) * hA
+      + (q^4*A*q⁻¹^2*A⁻¹^2) * e3 + (-q^3*q⁻¹*A⁻¹*B⁻¹) * hB
+  · ring
+  · linear_combination (q^3*q⁻¹*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(q^2*A*A⁻¹*B⁻¹ - q^2*B⁻¹ - B*A⁻¹*B⁻¹
+      + A⁻¹)) * e1 + (-q^4*q⁻¹^2*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)*(q^2*B⁻¹ + B*A⁻¹*B⁻¹ - A⁻¹)) * e2
+      + (q^3*q⁻¹*B⁻¹^2*(q^4 + 1)*(q^6*A⁻¹*B⁻¹ + 2*q^4*A⁻¹*B⁻¹ + q^4*B⁻¹ + q^2*A*B⁻¹
+      + 2*q^2*A⁻¹*B⁻¹ - q^2*A⁻¹ + q^2*B⁻¹ + A*A⁻¹*B⁻¹ - A*A⁻¹ + A⁻¹*B⁻¹ - A⁻¹)) * hA
+      + (q^4*A*q⁻¹^2*A⁻¹^2*B⁻¹^2*(q^2 + 1)^2*(q^4 + 1)) * e3 + (-q^3*q⁻¹*A⁻¹*B⁻¹^3*(q^2
+      + 1)^2*(q^4 + 1)) * hB
+  · linear_combination (q^3*B⁻¹*(q^9*q⁻¹*A⁻¹*B⁻¹ + q^8*A*q⁻¹^2*A⁻¹*B⁻¹ - q^8*q⁻¹^2*B⁻¹
+      + q^8*A⁻¹*B⁻¹ + 2*q^7*q⁻¹*A⁻¹*B⁻¹ - q^7*q⁻¹*B⁻¹ + 2*q^6*A⁻¹*B⁻¹ + 2*q^5*q⁻¹*A⁻¹*B⁻¹
+      + 2*q^4*A⁻¹*B⁻¹ + q^3*A*B*q⁻¹^3*A⁻¹*B⁻¹ - q^3*q⁻¹^3 + 2*q^3*q⁻¹*A⁻¹*B⁻¹
+      + q^2*A*B*q⁻¹^2*A⁻¹*B⁻¹ - q^2*q⁻¹^2 + 2*q^2*A⁻¹*B⁻¹ + q*q⁻¹*A⁻¹*B⁻¹ + A⁻¹*B⁻¹)) * e1
+      + (-q^7*q⁻¹^3*B⁻¹*(q^5*B⁻¹ + q⁻¹)) * e2 + (q^3*A⁻¹*B⁻¹^2*(q^8*q⁻¹^2 - q^6 - q^4*A - q^4
+      + q^2*B*q⁻¹^2 - q^2 - A - 1)) * hA + (-q^7*A*q⁻¹^4*A⁻¹*B⁻¹) * e3
+      + (q^5*q⁻¹^2*A⁻¹*B⁻¹^2*(q^2 + 1)) * hB
 
 /-- $(2,1,1)$: far commutation $S_0 S_2 = S_2 S_0$ ($S_0$ is scalar
     $-q^{-1}$ on the rows the $S_2$ mixing block occupies; sorry-free). -/

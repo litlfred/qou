@@ -1,0 +1,94 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0038",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Magic shells are to be studied through the γγ / Gröbner–Shirshov view",
+  "decides": "Magic shells are to be studied through the γγ / Gröbner–Shirshov view",
+  "statement": "Magic shells are to be studied through the γγ / Gröbner–Shirshov view:",
+  "topics": [
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L255",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L255",
+      "quote": "we should explore it through the groupner basis gamma gamma production viewpoint. We should be able to see when we can add another electron and track what happens within the knot convolution operators as it binds … model the physics so a photon can excite an electron and a particle interaction. Also model the interaction where an electron gets bound"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-mgg1"
+    },
+    {
+      "kind": "file",
+      "ref": "`docs/audits/2026-11-21-magic-shells-gamma-gamma-model.md`; bean `qou-mgg1`"
+    }
+  ],
+  "decidedAt": "2026-11-21",
+  "raisedAt": "2026-11-21",
+  "history": [
+    {
+      "at": "2026-11-21",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 255"
+    }
+  ],
+  "summary": "Magic shells are to be studied through the γγ / Gröbner–Shirshov view",
+  "createdAt": "2026-11-21",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L255",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

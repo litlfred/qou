@@ -6,32 +6,71 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/notation/notation.ts
-msgctxt "title"
-msgid "Notation Register, Categorical Glossary, and Index of Definitions"
-msgstr "Registro de notación, glosario categórico e índice de definiciones"
-
-#: folio/quantum-observable-universe/notation/notation.ts
-msgctxt "title"
-msgid "Symbol register and key collision avoidances"
-msgstr "Registro de símbolos y colisiones clave evitadas"
-
-#: folio/quantum-observable-universe/notation/notation.ts
-msgctxt "title"
-msgid "Glossary of monoidal, rigid, and enriched categorical notions"
-msgstr "Glosario de nociones categóricas monoidales, rígidas y enriquecidas"
-
-#: folio/quantum-observable-universe/notation/notation.ts
+#: folio/quantum-observable-universe/notation/notation.ts:65
 msgctxt "title"
 msgid "Glossary of geometric, information-theoretic, and homological notions"
 msgstr "Glosario de nociones geométricas, de teoría de la información y homológicas"
 
-#: folio/quantum-observable-universe/notation/notation.ts
+#: folio/quantum-observable-universe/notation/notation.ts:40
 msgctxt "title"
-msgid "Index of definitions, theorems, propositions, and conjectures"
-msgstr "Índice de definiciones, teoremas, proposiciones y conjeturas"
+msgid "Glossary of monoidal, rigid, and enriched categorical notions"
+msgstr "Glosario de nociones categóricas monoidales, rígidas y enriquecidas"
 
-#: folio/quantum-observable-universe/notation/notation.ts
+#: folio/quantum-observable-universe/notation/notation.ts:190
 msgctxt "title"
-msgid "Definition and notation indices by volume"
-msgstr "Índices de definiciones y de notación por volumen"
+msgid "Glossary of standard terms: categories and homological algebra"
+msgstr "Glosario de términos estándar: categorías y álgebra homológica"
+
+#: folio/quantum-observable-universe/notation/notation.ts:169
+msgctxt "title"
+msgid "Glossary of standard terms: combinatorics and number theory"
+msgstr "Glosario de términos estándar: combinatoria y teoría de números"
+
+#: folio/quantum-observable-universe/notation/notation.ts:132
+msgctxt "title"
+msgid "Glossary of standard terms: groups, monoids and actions"
+msgstr "Glosario de términos estándar: grupos, monoides y acciones"
+
+#: folio/quantum-observable-universe/notation/notation.ts:152
+msgctxt "title"
+msgid "Glossary of standard terms: linear algebra and representations"
+msgstr "Glosario de términos estándar: álgebra lineal y representaciones"
+
+#: folio/quantum-observable-universe/notation/notation.ts:105
+msgctxt "title"
+msgid "Glossary of standard terms: polynomials, series and algebras"
+msgstr "Glosario de términos estándar: polinomios, series y álgebras"
+
+#: folio/quantum-observable-universe/notation/notation.ts:89
+msgctxt "title"
+msgid "Glossary of standard terms: rings, ideals and valuations"
+msgstr "Glosario de términos estándar: anillos, ideales y valuaciones"
+
+#: folio/quantum-observable-universe/notation/notation.ts:215
+msgctxt "title"
+msgid "Glossary of standard terms: topology, geometry, probability and knots"
+msgstr "Glosario de términos estándar: topología, geometría, probabilidad y nudos"
+
+#: folio/quantum-observable-universe/notation/notation.ts:235
+msgctxt "title"
+msgid "Index of definitions, theorems, and per-volume notation indices"
+msgstr "Índice de definiciones, teoremas e índices de notación por volumen"
+
+#. Title of chapter block "chap:notation"
+#: folio/quantum-observable-universe/notation/notation.ts:4
+msgctxt "title"
+msgid "Notation Register, Categorical Glossary, and Index of Definitions"
+msgstr "Registro de notación, glosario categórico e índice de definiciones"
+
+#: folio/quantum-observable-universe/notation/notation.ts:20
+msgctxt "title"
+msgid "Symbol register and key collision avoidances"
+msgstr "Registro de símbolos y colisiones clave evitadas"
+
+#~ msgctxt "title"
+#~ msgid "Index of definitions, theorems, propositions, and conjectures"
+#~ msgstr "Índice de definiciones, teoremas, proposiciones y conjeturas"
+
+#~ msgctxt "title"
+#~ msgid "Definition and notation indices by volume"
+#~ msgstr "Índices de definiciones y de notación por volumen"

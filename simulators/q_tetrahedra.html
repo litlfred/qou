@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>q-Tetrahedra</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap">
+<script src="lib/figure-provenance.js"></script>
+<script src="lib/qou-sim.js"></script>
 <style>
 /* VOICE work: a mathematician's figure sheet
    IDEA a plate of geometric figures, each tagged with how much of it is corpus
@@ -384,7 +386,20 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',all);
 const ro=new ResizeObserver(all);['f1','f2','f3','f4','f5','f6','f7','f8','f9'].forEach(i=>ro.observe($(i)));
 let last=0,hovering=false;$('f3').addEventListener('pointerenter',()=>hovering=true);$('f3').addEventListener('pointerleave',()=>hovering=false);
 const loop=ts=>{if(spin&&ts-last>50){t+=0.03;approach=Math.min(1,approach+0.01);if(!hovering)d3();d6();d8();d9();d1();d2();d4();last=ts}else if(!spin&&approach<1){approach=1;d4()}requestAnimationFrame(loop)};
+// URL parameters (QouSim): q, word, step, k; a snapshot (embed=1 or spin=0) holds still
+{const P=(window.QouSim&&QouSim.params)||{},num=(k,lo,hi)=>{const v=Number(P[k]);return P[k]!=null&&Number.isFinite(v)&&v>=lo&&v<=hi?v:null};
+ const qv=num('q',1,2);if(qv!=null){q=qv;$('q').value=qv}
+ if(P.word&&W[P.word]){wk=P.word;step=W[wk].steps.length}
+ const sv=num('step',0,W[wk].steps.length);if(sv!=null)step=Math.round(sv);
+ const kv=num('k',0,4);if(kv!=null)kdep=Math.round(kv);
+ if((window.QouSim&&QouSim.embed)||P.spin==='0'){spin=false;approach=1;$('spin').setAttribute('aria-pressed',false)}}
 requestAnimationFrame(loop);all();
+if(window.QouSim){
+ QouSim.register({title:"q-Tetrahedra",figure:"#f3",
+  uses:[],lean:[],empiricalInputs:false,
+  getParams:()=>({q:+q.toFixed(3),word:wk,step,k:kdep})});
+ QouSim.ready();
+}
 }
 </script>
 

@@ -1,0 +1,28 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/yukawa-resolvent-formfactor-a3-coulomb-shape"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "75fe55f43528",
+          "ts": "d5b4c0f75c7d"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:restale-review-rs3-2026-12-18",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:33:01.321717Z",
+        "reviewed_sha": "57934ec3378489930e45c879f51f1afb0b0a2280",
+        "evidence": "QOU/EightfoldWay/YukawaResolventFormFactorHierarchyAndA3CoulombShape.lean. (a) lean.ref yukawa_resolvent_shape_sq_strict_descent_all_k (:359) takes the central-binomial recurrence k(2k+1)B_{k+1}=2(4k-1)(4k+1)B_k as a hypothesis h_rec on arbitrary B_k,B_next in R; it is never proved for yukawaWallisBinom (:309), so 'f_(k+1)^2 < f_(k)^2 for all k>=1' for the defined sequence is not proved (narrative also asserts the recurrence without proof). (b) Item 2: latticeYukawaSecondMoment (:184) is defined as 6*k*lamInvSq, so a_q-independence is rfl; the extraction of M2/M4 from the Taylor expansion evalClearedLatticeYukawa2 is not formalised (definitional laundering). (c) Item 3: the jets (1,0,0),(1,1,0) for k=2,3 are definitions (radialJetK2/K3 :249-:257), not derived from the resolvent; 'k=3 is the smallest' (k=1 has a 1/r pole) is not formalised. (d) Same module: complete_shape_square_hierarchy_and_3he_target_proximity (:446) carries a measured 3He target window (27187/100000 < f_req_sq < 27190/100000) as hypotheses - measured value in Lean. Items 1 and the k=1..5 values agree."
+      }
+    ]
+  }
+}

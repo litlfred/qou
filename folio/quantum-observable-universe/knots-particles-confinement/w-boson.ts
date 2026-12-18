@@ -6,5 +6,5 @@ export default definition({
   tags: ["w-boson", "boson", "torus-link", "braid-word"],
   defines: ["w-boson"],
   lean: { ref: "qou:QOU.StandardModel.Particles.wBosonWord", validation: "not_checked" },
-  uses: ["def:antiparticle"],
+  uses: ["def:antiparticle", "ident:electroweak-higgs-torus-link-triplet"],
 });

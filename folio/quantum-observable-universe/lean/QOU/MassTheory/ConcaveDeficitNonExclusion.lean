@@ -73,12 +73,11 @@ no archimedean construct is used.
 
 namespace QOU.MassTheory.ConcaveDeficitNonExclusion
 
-variable {R : Type*} [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+variable {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
 
 /-- Three data points on a positive, strictly increasing grid, read together
-with the origin. `f` is the value; the grid `x` is shared by everything built
-from it. -/
-structure GridData (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R]
+with the origin, carrying unit step denominators `ux₁, ux₁₂, ux₂₃ : Rˣ` over `[CommRing R]`. -/
+structure GridData (R : Type*) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     where
   x₁ : R
   x₂ : R
@@ -86,6 +85,12 @@ structure GridData (R : Type*) [Field R] [LinearOrder R] [IsStrictOrderedRing R]
   f₁ : R
   f₂ : R
   f₃ : R
+  ux₁ : Rˣ
+  ux₁₂ : Rˣ
+  ux₂₃ : Rˣ
+  hux₁ : (ux₁ : R) = x₁
+  hux₁₂ : (ux₁₂ : R) = x₂ - x₁
+  hux₂₃ : (ux₂₃ : R) = x₃ - x₂
   hx₁ : 0 < x₁
   hx₁₂ : x₁ < x₂
   hx₂₃ : x₂ < x₃
@@ -95,13 +100,13 @@ namespace GridData
 variable (d : GridData R)
 
 /-- Secant slope from the origin to the first point. -/
-def secant₀ : R := d.f₁ / d.x₁
+def secant₀ : R := d.f₁ * (↑d.ux₁⁻¹ : R)
 
 /-- Secant slope across the first interval. -/
-def secant₁ : R := (d.f₂ - d.f₁) / (d.x₂ - d.x₁)
+def secant₁ : R := (d.f₂ - d.f₁) * (↑d.ux₁₂⁻¹ : R)
 
 /-- Secant slope across the second interval. -/
-def secant₂ : R := (d.f₃ - d.f₂) / (d.x₃ - d.x₂)
+def secant₂ : R := (d.f₃ - d.f₂) * (↑d.ux₂₃⁻¹ : R)
 
 /-- Convex through the origin: the three secant slopes increase. -/
 def ConvexThroughOrigin : Prop := d.secant₀ ≤ d.secant₁ ∧ d.secant₁ ≤ d.secant₂
@@ -121,6 +126,12 @@ def deficit (c : R) : GridData R where
   f₁ := c * d.x₁ - d.f₁
   f₂ := c * d.x₂ - d.f₂
   f₃ := c * d.x₃ - d.f₃
+  ux₁ := d.ux₁
+  ux₁₂ := d.ux₁₂
+  ux₂₃ := d.ux₂₃
+  hux₁ := d.hux₁
+  hux₁₂ := d.hux₁₂
+  hux₂₃ := d.hux₂₃
   hx₁ := d.hx₁
   hx₁₂ := d.hx₁₂
   hx₂₃ := d.hx₂₃
@@ -131,27 +142,26 @@ open GridData
 
 theorem deficit_secant₀ (d : GridData R) (c : R) :
     (d.deficit c).secant₀ = c - d.secant₀ := by
-  have hx : d.x₁ ≠ 0 := ne_of_gt d.hx₁
   simp only [GridData.deficit, GridData.secant₀]
-  field_simp
+  calc (c * d.x₁ - d.f₁) * (↑d.ux₁⁻¹ : R)
+      = c * ((d.ux₁ : R) * (↑d.ux₁⁻¹ : R)) - d.f₁ * (↑d.ux₁⁻¹ : R) := by rw [d.hux₁]; ring
+    _ = c - d.f₁ * (↑d.ux₁⁻¹ : R) := by rw [d.ux₁.mul_inv, mul_one]
 
 theorem deficit_secant₁ (d : GridData R) (c : R) :
     (d.deficit c).secant₁ = c - d.secant₁ := by
-  have hx : d.x₂ - d.x₁ ≠ 0 := sub_ne_zero_of_ne (ne_of_gt d.hx₁₂)
   simp only [GridData.deficit, GridData.secant₁]
-  field_simp
-  all_goals ring
+  calc ((c * d.x₂ - d.f₂) - (c * d.x₁ - d.f₁)) * (↑d.ux₁₂⁻¹ : R)
+      = c * ((d.x₂ - d.x₁) * (↑d.ux₁₂⁻¹ : R)) - (d.f₂ - d.f₁) * (↑d.ux₁₂⁻¹ : R) := by ring
+    _ = c - (d.f₂ - d.f₁) * (↑d.ux₁₂⁻¹ : R) := by rw [← d.hux₁₂, d.ux₁₂.mul_inv, mul_one]
 
 theorem deficit_secant₂ (d : GridData R) (c : R) :
     (d.deficit c).secant₂ = c - d.secant₂ := by
-  have hx : d.x₃ - d.x₂ ≠ 0 := sub_ne_zero_of_ne (ne_of_gt d.hx₂₃)
   simp only [GridData.deficit, GridData.secant₂]
-  field_simp
-  all_goals ring
+  calc ((c * d.x₃ - d.f₃) - (c * d.x₂ - d.f₂)) * (↑d.ux₂₃⁻¹ : R)
+      = c * ((d.x₃ - d.x₂) * (↑d.ux₂₃⁻¹ : R)) - (d.f₃ - d.f₂) * (↑d.ux₂₃⁻¹ : R) := by ring
+    _ = c - (d.f₃ - d.f₂) * (↑d.ux₂₃⁻¹ : R) := by rw [← d.hux₂₃, d.ux₂₃.mul_inv, mul_one]
 
-/-- **Subtracting from a line exchanges convexity for concavity, exactly.**
-The deficit is concave through the origin iff the data is convex through the
-origin — for every `c`, with no hypothesis on `c` at all. -/
+/-- **Subtracting from a line exchanges convexity for concavity, exactly.** -/
 theorem deficit_concave_iff_convex (d : GridData R) (c : R) :
     (d.deficit c).ConcaveThroughOrigin ↔ d.ConvexThroughOrigin := by
   simp only [GridData.ConcaveThroughOrigin, GridData.ConvexThroughOrigin,
@@ -169,9 +179,7 @@ theorem deficit_increasing_of_gt_secant₂ (d : GridData R) (c : R)
   · rw [deficit_secant₀]; linarith
 
 /-- **The main statement.** Every convex-through-the-origin dataset *is* a
-linear term minus a strictly increasing concave-through-the-origin deficit —
-and not for one lucky slope but for every `c` above its top secant slope. The
-reconstruction identity `fᵢ = c·xᵢ − ψᵢ` is definitional. -/
+linear term minus a strictly increasing concave-through-the-origin deficit. -/
 theorem exists_concaveDeficit_of_convex (d : GridData R)
     (hconv : d.ConvexThroughOrigin) (c : R) (hc : d.secant₂ < c) :
     (d.deficit c).ConcaveThroughOrigin ∧
@@ -184,11 +192,7 @@ theorem exists_concaveDeficit_of_convex (d : GridData R)
    by simp [GridData.deficit], by simp [GridData.deficit],
    by simp [GridData.deficit]⟩
 
-/-- **The consequence for the proposed exclusion.** There is no three-point test
-that rules out the linear-minus-concave-deficit class, because membership in the
-class *follows from* convexity — the very property the same three points are
-used to establish. Stated as: the class-membership predicate is implied by the
-antecedent, so it cannot be false on a convex dataset. -/
+/-- **The consequence for the proposed exclusion.** -/
 theorem concaveDeficit_class_not_excludable (d : GridData R)
     (hconv : d.ConvexThroughOrigin) :
     ∀ c : R, d.secant₂ < c →
@@ -197,8 +201,7 @@ theorem concaveDeficit_class_not_excludable (d : GridData R)
     deficit_increasing_of_gt_secant₂ d c hconv hc⟩
 
 /-- The AME2020 light-nucleus grid, bond-count reading: bond counts `1, 3, 6`
-against `B(D)`, the isospin-averaged `B(A=3)`, and `B(⁴He)` in MeV. Exact
-rationals, no fit, no `q₀`. -/
+against `B(D)`, the isospin-averaged `B(A=3)`, and `B(⁴He)` in MeV. -/
 def ameGrid : GridData ℚ where
   x₁ := 1
   x₂ := 3
@@ -206,6 +209,12 @@ def ameGrid : GridData ℚ where
   f₁ := 2224566 / 1000000
   f₂ := 80999205 / 10000000
   f₃ := 28295673 / 1000000
+  ux₁ := Units.mk0 1 (by norm_num)
+  ux₁₂ := Units.mk0 2 (by norm_num)
+  ux₂₃ := Units.mk0 3 (by norm_num)
+  hux₁ := rfl
+  hux₁₂ := by norm_num
+  hux₂₃ := by norm_num
   hx₁ := by norm_num
   hx₁₂ := by norm_num
   hx₂₃ := by norm_num
@@ -214,87 +223,71 @@ def ameGrid : GridData ℚ where
 `2.224566 → 2.93767725 → 6.7319175`. -/
 theorem ame_grid_is_convex : ameGrid.ConvexThroughOrigin := by
   constructor <;>
-    · simp only [GridData.secant₀, GridData.secant₁, GridData.secant₂, ameGrid]
+    · simp only [GridData.secant₀, GridData.secant₁, GridData.secant₂, ameGrid,
+        Units.val_inv_eq_inv_val]
       norm_num
 
 /-- So the AME grid itself carries a concave deficit — at `c = 7`, just above its
-top secant slope `6.7319175`. The antecedent of the main theorem is inhabited on
-the corpus's own numbers, so nothing above is vacuous. -/
+top secant slope `6.7319175`. -/
 theorem ame_grid_has_concave_deficit :
     (ameGrid.deficit 7).ConcaveThroughOrigin ∧
       (ameGrid.deficit 7).IncreasingThroughOrigin :=
   concaveDeficit_class_not_excludable ameGrid ame_grid_is_convex 7 (by
-    simp only [GridData.secant₂, ameGrid]; norm_num)
+    simp only [GridData.secant₂, ameGrid, Units.val_inv_eq_inv_val]; norm_num)
 
+/-! ## The same statement on an arbitrary grid -/
 
-/-! ## The same statement on an arbitrary grid
-
-The three-point version above matches the corpus's grid. Nothing in it depends on
-there being three points, and that matters for what to do next: the natural
-reading of the result is "get a fourth data point and the class becomes
-testable", and **that reading is wrong**. The equivalence below is uniform in the
-number of grid points, so no amount of extra data can exclude the class.
-
-Index a grid by `Fin (n+1)` with `x 0 = 0`, `f 0 = 0` if the origin is wanted —
-the statements do not need that hypothesis, since the origin is just index `0`.
--/
-
-/-- Secant slope of `f` across the `i`-th grid interval. -/
-def slope {n : ℕ} (x f : Fin (n + 1) → R) (i : Fin n) : R :=
-  (f i.succ - f i.castSucc) / (x i.succ - x i.castSucc)
+/-- Secant slope of `f` across the `i`-th grid interval with unit step `dx i : Rˣ`. -/
+def slope {n : ℕ} (dx : Fin n → Rˣ) (f : Fin (n + 1) → R) (i : Fin n) : R :=
+  (f i.succ - f i.castSucc) * (↑(dx i)⁻¹ : R)
 
 /-- The deficit of `f` against the line `c·x`, on an arbitrary grid. -/
 def deficitFun {n : ℕ} (x f : Fin (n + 1) → R) (c : R) : Fin (n + 1) → R :=
   fun j => c * x j - f j
 
-omit [IsStrictOrderedRing R] in
-theorem slope_deficitFun {n : ℕ} (x f : Fin (n + 1) → R) (c : R)
-    (hx : ∀ i : Fin n, x i.castSucc < x i.succ) (i : Fin n) :
-    slope x (deficitFun x f c) i = c - slope x f i := by
-  have h : x i.succ - x i.castSucc ≠ 0 := sub_ne_zero_of_ne (ne_of_gt (hx i))
+omit [LinearOrder R] [IsStrictOrderedRing R] in
+theorem slope_deficitFun {n : ℕ} (x f : Fin (n + 1) → R) (dx : Fin n → Rˣ) (c : R)
+    (hdx : ∀ i : Fin n, ((dx i : Rˣ) : R) = x i.succ - x i.castSucc) (i : Fin n) :
+    slope dx (deficitFun x f c) i = c - slope dx f i := by
   simp only [slope, deficitFun]
-  field_simp
-  ring
+  calc ((c * x i.succ - f i.succ) - (c * x i.castSucc - f i.castSucc)) * (↑(dx i)⁻¹ : R)
+      = c * ((x i.succ - x i.castSucc) * (↑(dx i)⁻¹ : R)) -
+          (f i.succ - f i.castSucc) * (↑(dx i)⁻¹ : R) := by ring
+    _ = c - (f i.succ - f i.castSucc) * (↑(dx i)⁻¹ : R) := by
+          rw [← hdx i, (dx i).mul_inv, mul_one]
 
-/-- **Uniform in the grid size.** The deficit's slopes are antitone — the
-discrete concavity of `ψ` — exactly when the data's slopes are monotone, its
-discrete convexity. No hypothesis on `c`, and no dependence on `n`. -/
-theorem deficitFun_antitone_iff_monotone {n : ℕ} (x f : Fin (n + 1) → R) (c : R)
-    (hx : ∀ i : Fin n, x i.castSucc < x i.succ) :
-    Antitone (slope x (deficitFun x f c)) ↔ Monotone (slope x f) := by
+/-- **Uniform in the grid size.** -/
+theorem deficitFun_antitone_iff_monotone {n : ℕ} (x f : Fin (n + 1) → R) (dx : Fin n → Rˣ) (c : R)
+    (hdx : ∀ i : Fin n, ((dx i : Rˣ) : R) = x i.succ - x i.castSucc) :
+    Antitone (slope dx (deficitFun x f c)) ↔ Monotone (slope dx f) := by
   constructor
   · intro h a b hab
     have hba := h hab
-    rw [slope_deficitFun x f c hx, slope_deficitFun x f c hx] at hba
+    rw [slope_deficitFun x f dx c hdx, slope_deficitFun x f dx c hdx] at hba
     linarith
   · intro h a b hab
     have hab' := h hab
-    rw [slope_deficitFun x f c hx, slope_deficitFun x f c hx]
+    rw [slope_deficitFun x f dx c hdx, slope_deficitFun x f dx c hdx]
     linarith
 
 /-- The deficit is increasing on every interval exactly when `c` clears every
 secant slope of the data. -/
-theorem deficitFun_slopes_pos_iff {n : ℕ} (x f : Fin (n + 1) → R) (c : R)
-    (hx : ∀ i : Fin n, x i.castSucc < x i.succ) :
-    (∀ i, 0 < slope x (deficitFun x f c) i) ↔ (∀ i, slope x f i < c) := by
+theorem deficitFun_slopes_pos_iff {n : ℕ} (x f : Fin (n + 1) → R) (dx : Fin n → Rˣ) (c : R)
+    (hdx : ∀ i : Fin n, ((dx i : Rˣ) : R) = x i.succ - x i.castSucc) :
+    (∀ i, 0 < slope dx (deficitFun x f c) i) ↔ (∀ i, slope dx f i < c) := by
   constructor <;> intro h i <;> have := h i <;>
-    rw [slope_deficitFun x f c hx] at * <;> linarith [h i]
+    rw [slope_deficitFun x f dx c hdx] at * <;> linarith [h i]
 
-/-- **Extra data points do not help.** On a grid of any size, every
-discretely-convex dataset whose slopes are bounded by `c` is a linear term minus
-a discretely-concave, increasing deficit. So the linear-minus-concave-deficit
-class is not excludable by *any* finite grid, and the standing recommendation to
-extend past `A = 4` buys the ability to test **fixed shapes** and to locate the
-convex→concave turn — not the ability to test this class. -/
+/-- **Extra data points do not help.** -/
 theorem concaveDeficit_not_excludable_on_any_grid {n : ℕ}
-    (x f : Fin (n + 1) → R) (c : R)
-    (hx : ∀ i : Fin n, x i.castSucc < x i.succ)
-    (hconv : Monotone (slope x f)) (hc : ∀ i, slope x f i < c) :
-    Antitone (slope x (deficitFun x f c)) ∧
-      (∀ i, 0 < slope x (deficitFun x f c) i) ∧
+    (x f : Fin (n + 1) → R) (dx : Fin n → Rˣ) (c : R)
+    (hdx : ∀ i : Fin n, ((dx i : Rˣ) : R) = x i.succ - x i.castSucc)
+    (hconv : Monotone (slope dx f)) (hc : ∀ i, slope dx f i < c) :
+    Antitone (slope dx (deficitFun x f c)) ∧
+      (∀ i, 0 < slope dx (deficitFun x f c) i) ∧
       (∀ j, f j = c * x j - deficitFun x f c j) :=
-  ⟨(deficitFun_antitone_iff_monotone x f c hx).mpr hconv,
-   (deficitFun_slopes_pos_iff x f c hx).mpr hc,
+  ⟨(deficitFun_antitone_iff_monotone x f dx c hdx).mpr hconv,
+   (deficitFun_slopes_pos_iff x f dx c hdx).mpr hc,
    fun j => by simp [deficitFun]⟩
 
 end QOU.MassTheory.ConcaveDeficitNonExclusion

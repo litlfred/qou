@@ -1,4 +1,5 @@
 import QOU.MassTheory.PhotonCrossingMonomials
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # Two more two-photon γγ words: the 5-vertex words with an idle strand
@@ -32,6 +33,18 @@ open QOU.MassTheory.PhotonCrossingMonomials
 
 variable {k A : Type*} [Field k] [Ring A] [Algebra k A]
 
+omit [Ring A] [Algebra k A] in
+private lemma sq_mul_inv_sq {h : k} (hh : h ≠ 0) : h ^ 2 * h⁻¹ ^ 2 = 1 := by
+  linear_combination (h * h⁻¹ + 1) * mul_inv_cancel₀ hh
+
+omit [Ring A] [Algebra k A] in
+private lemma inv_sq_mul_self_mul_self {h : k} (hh : h ≠ 0) : h⁻¹ ^ 2 * (h * h) = 1 := by
+  linear_combination (h * h⁻¹ + 1) * mul_inv_cancel₀ hh
+
+omit [Ring A] [Algebra k A] in
+private lemma inv_sq_mul_self {h : k} (hh : h ≠ 0) : h⁻¹ ^ 2 * h = h⁻¹ := by
+  linear_combination h⁻¹ * mul_inv_cancel₀ hh
+
 /-- `γ(h, 0, 0) = s²`: the full twist. -/
 theorem photon_twist_s (h : k) (s t : A) (hs : s * s = h • s + 1) :
     photon h h 0 0 s t = s * s := by
@@ -49,9 +62,9 @@ theorem photon_neg_pair (h : k) (hh : h ≠ 0) (s t : A) :
   have e1 : ∀ x : A, hb h * x = h • x := hb_mul h
   have e2 : (h⁻¹ ^ 2) • (hb (A := A) h * hb h) = 1 := by
     rw [hb, ← map_mul, Algebra.smul_def, ← map_mul]
-    rw [show h⁻¹ ^ 2 * (h * h) = 1 by field_simp, map_one]
+    rw [inv_sq_mul_self_mul_self hh, map_one]
   have e3 : (h⁻¹ ^ 2) • (h • t) = h⁻¹ • t := by
-    rw [smul_smul, show h⁻¹ ^ 2 * h = h⁻¹ by field_simp]
+    rw [smul_smul, inv_sq_mul_self hh]
   simp only [sub_mul, mul_sub, smul_sub, e1, e3, zero_smul, add_zero, neg_smul]
   rw [show (h⁻¹ ^ 2) • (h • hb (A := A) h) = 1 by
     rw [← e2, e1]]
@@ -81,7 +94,7 @@ theorem word_V0V1V0V1V2_two_photons (h : k) (hh : h ≠ 0) (s0 s1 s2 s3 : A)
       (h ^ 2) • (photon h h 0 0 s0 s1 * photon h 0 (-h⁻¹) (h⁻¹ ^ 2) s2 s3) := by
   rw [word_V0V1V0V1V2_reduces h s0 s1 s2 s3 h1 h2 c20, photon_twist_s h s0 s1 h0,
     photon_neg_pair h hh s2 s3, mul_smul_comm, smul_smul,
-    show h ^ 2 * h⁻¹ ^ 2 = 1 by field_simp, one_smul]
+    sq_mul_inv_sq hh, one_smul]
   noncomm_ring
 
 /-- `V₀V₁V₀V₁V₂ = h²·γ₂(0,−h⁻¹,h⁻²)·γ₀(h,0,0)` (cell (2, 0)): the two photons commute. -/
@@ -93,7 +106,7 @@ theorem word_V0V1V0V1V2_two_photons' (h : k) (hh : h ≠ 0) (s0 s1 s2 s3 : A)
       (h ^ 2) • (photon h 0 (-h⁻¹) (h⁻¹ ^ 2) s2 s3 * photon h h 0 0 s0 s1) := by
   rw [word_V0V1V0V1V2_reduces h s0 s1 s2 s3 h1 h2 c20, photon_twist_s h s0 s1 h0,
     photon_neg_pair h hh s2 s3, smul_mul_assoc, smul_smul,
-    show h ^ 2 * h⁻¹ ^ 2 = 1 by field_simp, one_smul]
+    sq_mul_inv_sq hh, one_smul]
   have d2 : hinv h s2 * s0 = s0 * hinv h s2 := by
     unfold hinv; rw [sub_mul, mul_sub, c20, hb_mul, mul_hb]
   have d3 : hinv h s3 * s0 = s0 * hinv h s3 := by
@@ -118,7 +131,7 @@ theorem word_V1V2V1V2V3_two_photons_03 (h : k) (hh : h ≠ 0) (s0 s1 s2 s3 s4 : 
       (h ^ 2) • (photon h 0 h 0 s0 s1 * photon h 0 (-h⁻¹) (h⁻¹ ^ 2) s3 s4) := by
   rw [word_V1V2V1V2V3_reduces h s1 s2 s3 s4 h2 h3 c31, photon_twist_t h s0 s1 h1,
     photon_neg_pair h hh s3 s4, mul_smul_comm, smul_smul,
-    show h ^ 2 * h⁻¹ ^ 2 = 1 by field_simp, one_smul]
+    sq_mul_inv_sq hh, one_smul]
   noncomm_ring
 
 /-- `V₁V₂V₁V₂V₃ = h²·γ₁(h,0,0)·γ₃(0,−h⁻¹,h⁻²)` (cell (1, 3)). -/
@@ -130,7 +143,7 @@ theorem word_V1V2V1V2V3_two_photons_13 (h : k) (hh : h ≠ 0) (s1 s2 s3 s4 : A)
       (h ^ 2) • (photon h h 0 0 s1 s2 * photon h 0 (-h⁻¹) (h⁻¹ ^ 2) s3 s4) := by
   rw [word_V1V2V1V2V3_reduces h s1 s2 s3 s4 h2 h3 c31, photon_twist_s h s1 s2 h1,
     photon_neg_pair h hh s3 s4, mul_smul_comm, smul_smul,
-    show h ^ 2 * h⁻¹ ^ 2 = 1 by field_simp, one_smul]
+    sq_mul_inv_sq hh, one_smul]
   noncomm_ring
 
 /-- Cells (3, 0) and (3, 1): `σ₁²` commutes with `σ₃⁻¹σ₄⁻¹`, so the order of the photons can be
@@ -154,7 +167,7 @@ theorem word_V1V2V1V2V3_two_photons_swap (h : k) (hh : h ≠ 0) (s1 s2 s3 s4 : A
     rw [mul_assoc (s1 * s1), ← hc.eq]
   rw [word_V1V2V1V2V3_reduces h s1 s2 s3 s4 h2 h3 c31, photon_twist_t h s0 s1 h1,
     photon_twist_s h s1 s2 h1, photon_neg_pair h hh s3 s4, smul_mul_assoc, smul_smul,
-    show h ^ 2 * h⁻¹ ^ 2 = 1 by field_simp, one_smul, key]
+    sq_mul_inv_sq hh, one_smul, key]
   exact ⟨rfl, rfl⟩
 
 end QOU.MassTheory.PhotonPairIdleFactor

@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-fcc-simplicial-dihedral-closure-and-geometric-ratios",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:fcc-simplicial-dihedral-closure-and-geometric-ratios",
+  "kind": "proof",
+  "title": "Half-twist $q_{1/2}$ unit cancellation, closed-layer $(t_e, o_e)$ polynomial summation, and $K_4$ barycentric projection",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-fcc-simplicial-dihedral-closure-and-geometric-ratios",
+    "papers/quantum-observable-universe/blocks/thm-shared-cluster-octupole-alpha-and-spin-projected-beta"
+  ],
+  "leanRef": "qou:QOU.Nuclear.HalfTwistDihedralFramingAndPionSphereLadder.tfcg_five_class_boundary_excess",
+  "text": "fcc-simplicial-dihedral-closure-and-geometric-ratios-proof.md",
+  "provenance": "authored"
+}

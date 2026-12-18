@@ -381,7 +381,7 @@ def main() -> int:
     xfer_dev = None
     try:
         from tr_m_atom_via_transfer import tr_m_atom_zn  # noqa: PLC0415
-        tr_atom_x, tr_free_x, _, _ = tr_m_atom_zn(2, 0, dps=50)
+        tr_atom_x, tr_free_x, _, _ = tr_m_atom_zn(2, 0, dps=50, max_rows=2)
         xfer_dev = max(abs(tr_free_x - tr_free) / abs(tr_free),
                        abs(tr_atom_x - mp.mpf(pp_rows[0]["tr_M_atom"])) / abs(tr_atom_x))
         print(f"  vs tr_m_atom_via_transfer(2,0): max rel dev {mp.nstr(xfer_dev, 3)}")

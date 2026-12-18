@@ -31,6 +31,32 @@ menu of parameter-free categorical candidates and REPORTS the residual.
 Output: flavor-split-3strand-derivation-probe.witness.json + stdout table.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import time as _time  # noqa: E402 — wall-clock anchor for witness durationMs
 _T0 = _time.monotonic()
 
@@ -341,10 +367,10 @@ def main():
     import os as _os, sys as _sys  # noqa: E402
     _sys.path.insert(0, _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "../substrate"))
     from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
-    _wpath = WitnessBuilder.wrap_legacy(
+    _wpath = _save_silent_witness(WitnessBuilder.wrap_legacy(
         "flavor-split-3strand-derivation-probe", out,
         script_path=__file__, engine="mpmath", start_time=_T0, output_dir=str(HERE),
-    ).save()
+    ))
     print(f"\nwitness -> {_wpath}")
 
 

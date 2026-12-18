@@ -24,8 +24,7 @@
     "papers/quantum-observable-universe/blocks/def-adelic-base-ring",
     "papers/quantum-observable-universe/blocks/rem-chern-simons-as-knot-invariant",
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",
-    "papers/quantum-observable-universe/blocks/prop-reeb-u1-chart-swap",
-    "papers/speculative-open-problems/blocks/rem-yang-mills-surreal-bound"
+    "papers/quantum-observable-universe/blocks/conj-reeb-u1-chart-swap"
   ],
   "cites": [
     "references/faddeev1994",
@@ -40,7 +39,7 @@
     "archimedean",
     "open-problem"
   ],
-  "leanRef": "qou:QPochhammer.WKBGreensFunction",
+  "leanRef": "qou:QOU.QPochhammer.WKBGreensFunction",
   "text": "phi-q-wkb-greens-function.md",
   "leanSource": "phi-q-wkb-greens-function.lean",
   "provenance": "authored"

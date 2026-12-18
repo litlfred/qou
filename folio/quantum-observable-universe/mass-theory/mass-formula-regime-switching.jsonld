@@ -15,7 +15,7 @@
   "title": "Mass formula regime switch: an $A$-uniform evaluation whose dominant term changes at the pair-graph regime boundaries $A = 2 \\mid 3$ and $4 \\mid 5$",
   "uses": [
     "papers/quantum-observable-universe/blocks/rem-np-discrepancy-resolution",
-    "papers/quantum-observable-universe/blocks/prop-chirality-from-frobenius-self-pairing",
+    "papers/quantum-observable-universe/blocks/conj-chirality-from-frobenius-self-pairing",
     "papers/quantum-observable-universe/blocks/prop-pair-graph-regime-trichotomy"
   ],
   "tags": [

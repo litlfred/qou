@@ -3,7 +3,7 @@
  "computation": "beta-error-floor",
  "scriptFile": "beta_error_floor_probe.py",
  "scriptHash": "abc8d8d22ac7",
- "computedAt": "2026-12-06T15:12:32.985740+00:00",
+ "computedAt": "2026-12-16T21:42:31.401189+00:00",
  "q0Anchor": "proton",
  "description": "Irreducible error floor of beta-minus Q from AME2020 uncertainties and CODATA 2022 calibration inputs; model error uses AME Q_n so only binding enters. Measured values are scoring inputs only.",
  "assertions": [
@@ -70,8 +70,8 @@
     "req_binding_for_1pct_med": "0.00028898169",
     "req_binding_for_1pct_p16": "8.9187936e-5",
     "N_model": 175,
-    "model_err_med": "0.76608884",
-    "irreducible_share_sq": "5.1789322e-6"
+    "model_err_med": "0.76577206",
+    "irreducible_share_sq": "5.1832178e-6"
    },
    "57-150": {
     "N": 514,
@@ -90,8 +90,8 @@
     "req_binding_for_1pct_med": "5.6038634e-5",
     "req_binding_for_1pct_p16": "1.7449155e-5",
     "N_model": 514,
-    "model_err_med": "1.1021144",
-    "irreducible_share_sq": "2.0224825e-6"
+    "model_err_med": "1.1017902",
+    "irreducible_share_sq": "2.0236726e-6"
    },
    ">=151": {
     "N": 293,
@@ -110,15 +110,15 @@
     "req_binding_for_1pct_med": "1.2345064e-5",
     "req_binding_for_1pct_p16": "3.6301981e-6",
     "N_model": 293,
-    "model_err_med": "3.0105557",
-    "irreducible_share_sq": "1.7772972e-6"
+    "model_err_med": "3.0108209",
+    "irreducible_share_sq": "1.7769842e-6"
    }
   },
   "all": {
    "N": 1013,
    "F1_med": "0.002087344",
    "F1_below_1pct": "0.83810464",
-   "model_err_med": "1.2141037",
+   "model_err_med": "1.2137503",
    "N_model": 1009
   },
   "checks": {

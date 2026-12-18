@@ -231,8 +231,10 @@ end H4
 theorem qIntBal_five (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) :
     qIntBal q 5 = q ^ 4 + q ^ 2 + 1 + q⁻¹ ^ 2 + q⁻¹ ^ 4 := by
   have h : q - q⁻¹ ≠ 0 := by
-    intro h; apply hq2; field_simp at h; linear_combination h
-  rw [qIntBal_def, div_eq_iff h]; field_simp; ring
+    intro h; apply hq2; linear_combination q * h + mul_inv_cancel₀ hq
+  rw [qIntBal_def, div_eq_iff h]
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q - q⁻¹)*(q^2 + q*q⁻¹ + q⁻¹^2 + 1)) * (mul_inv_cancel₀ hq)
 
 namespace RJ4
 
@@ -266,51 +268,75 @@ section Rel
 variable (q : R) (hq : q ≠ 0)
 include hq
 
+set_option hygiene false in
+/-- Close an entry of a Hecke/braid matrix identity: a polynomial identity in `q`, `q⁻¹`
+modulo `q * q⁻¹ = 1` (the hypothesis `e`). -/
+local macro "hecke_entry" : tactic =>
+  `(tactic| first
+    | rfl
+    | ring1
+    | linear_combination e
+    | linear_combination -e
+    | linear_combination q * e
+    | linear_combination -q * e
+    | linear_combination q⁻¹ * e
+    | linear_combination -q⁻¹ * e
+    | linear_combination (q - q⁻¹) * e
+    | linear_combination -(q - q⁻¹) * e
+    | (left; linear_combination e)
+    | (left; linear_combination -e))
+
 theorem S1_sq : S1 q * S1 q = (q - q⁻¹) • S1 q + 1 := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp [S1]; field_simp; ring
+  · simp [S1]; hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, B1, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S1, B1, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S1, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S2_sq : S2 q * S2 q = (q - q⁻¹) • S2 q + 1 := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp [S2]; field_simp; ring
+  · simp [S2]; hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S2, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S2, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S3_sq : S3 q * S3 q = (q - q⁻¹) • S3 q + 1 := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
-  · simp [S3]; field_simp; ring
+  · simp [S3]; hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S3, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S3, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S3, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S3, C1, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S12_braid : S1 q * S2 q * S1 q = S2 q * S1 q * S2 q := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S1, S2]; try ring
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S2, B1, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S1, S2, B1, B2, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S2, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S1, S2, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S23_braid : S2 q * S3 q * S2 q = S3 q * S2 q * S3 q := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S2, S3]; try ring
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, S3, B2, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S2, S3, B2, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S2, S3, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S2, S3, C1, C2, Matrix.mul_apply, Fin.sum_univ_two] <;> hecke_entry
 
 theorem S13_comm : S1 q * S3 q = S3 q * S1 q := by
+  have e := mul_inv_cancel₀ hq
   refine Prod.ext ?_ (Prod.ext ?_ ?_)
   · simp [S1, S3]; try ring
   · ext i j; fin_cases i <;> fin_cases j <;>
-      simp [S1, S3, B1, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> (try field_simp) <;> (try ring_nf) <;> (try simp)
+      simp [S1, S3, B1, B3, Matrix.mul_apply, Fin.sum_univ_three] <;> hecke_entry
   · simp [S1, S3]
 
 end Rel
@@ -324,7 +350,7 @@ theorem tau_one : tau q 1 = 1 := by
     Fintype.card_fin]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2]
   have : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq1; field_simp at h; linear_combination h
+    intro h; apply hq1; linear_combination q * h - mul_inv_cancel₀ hq
   field_simp
   push_cast
   ring
@@ -336,9 +362,29 @@ theorem tau_S1 : tau q (S1 q) = markovZD q := by
     Matrix.empty_val', Matrix.cons_val_fin_one, Matrix.head_fin_const]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq1; field_simp at h; linear_combination h
-  field_simp
-  ring
+    intro h; apply hq1; linear_combination q * h - mul_inv_cancel₀ hq
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination (-4*q^9*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 - 6*q^8*q⁻¹^5*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4 - q^8*q⁻¹^3*(q + q⁻¹)⁻¹^4 - 4*q^7*q⁻¹^6*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4 - 7*q^7*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 - q^7*q⁻¹^2*(q
+      + q⁻¹)⁻¹^4 - q^6*q⁻¹^5*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 + q^6*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - 3*q^6*q⁻¹^3*(q + q⁻¹)⁻¹^4 - q^6*q⁻¹*(q + q⁻¹)⁻¹^4 - q^5*q⁻¹^6*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4 - 4*q^5*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 + q^5*q⁻¹^4*(q + q⁻¹)⁻¹^4
+      + q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 3*q^5*q⁻¹^2*(q + q⁻¹)⁻¹^4 - q^5*(q + q⁻¹)⁻¹^4
+      + q^4*q⁻¹^7*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 - q^4*q⁻¹^7*(q + q⁻¹)⁻¹^4 + 2*q^4*q⁻¹^5*(q ^ 2
+      + 1)⁻¹*(q + q⁻¹)⁻¹^4 - 3*q^4*q⁻¹^5*(q + q⁻¹)⁻¹^4 - 3*q^4*q⁻¹^3*(q + q⁻¹)⁻¹^4
+      + q^4*q⁻¹*(q ^ 2 + 1)⁻¹ - 3*q^4*q⁻¹*(q + q⁻¹)⁻¹^4 - q^3*q⁻¹^4*(q
+      + q⁻¹)⁻¹^4 - 3*q^3*q⁻¹^2*(q + q⁻¹)⁻¹^4 + q^3*(q ^ 2 + 1)⁻¹ - 3*q^3*(q
+      + q⁻¹)⁻¹^4 - q^2*q⁻¹^3*(q + q⁻¹)⁻¹^4 - 3*q^2*q⁻¹*(q + q⁻¹)⁻¹^4 - q*q⁻¹^2*(q
+      + q⁻¹)⁻¹^4 - 4*q*(q + q⁻¹)⁻¹^4 + q⁻¹^3*(q + q⁻¹)⁻¹^4 + 2*q⁻¹*(q
+      + q⁻¹)⁻¹^4) * (mul_inv_cancel₀ hq) + (-q^4*q⁻¹^4*(q^7*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4
+      + 4*q^6*q⁻¹*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 + 6*q^5*q⁻¹^2*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 + q^5*(q
+      + q⁻¹)⁻¹^4 + 4*q^4*q⁻¹^3*(q ^ 2 + 1)⁻¹*(q + q⁻¹)⁻¹^4 + q^3*q⁻¹^4*(q ^ 2 + 1)⁻¹*(q
+      + q⁻¹)⁻¹^4 - q^3*(q ^ 2 + 1)⁻¹ + 3*q^3*(q + q⁻¹)⁻¹^4 - q^2*q⁻¹*(q + q⁻¹)⁻¹^4 + q*q⁻¹^4*(q
+      + q⁻¹)⁻¹^4 + 3*q*q⁻¹^2*(q + q⁻¹)⁻¹^4 + 4*q*(q + q⁻¹)⁻¹^4 - q⁻¹^3*(q + q⁻¹)⁻¹^4 - 2*q⁻¹*(q
+      + q⁻¹)⁻¹^4)) * (mul_inv_cancel₀ hq1) + (q^7*q⁻¹^4*(q ^ 2 + 1)⁻¹^2*(q^2 + 1)*(q*(q + q⁻¹)⁻¹
+      + q⁻¹*(q + q⁻¹)⁻¹ + 1)*(q^2*(q + q⁻¹)⁻¹^2 + 2*q*q⁻¹*(q + q⁻¹)⁻¹^2 + q⁻¹^2*(q + q⁻¹)⁻¹^2
+      + 1)) * (mul_inv_cancel₀ this)
 
 omit hq hq2 hq1 in
 theorem tau_cyc (x y : M R) : tau q (x * y) = tau q (y * x) := by
@@ -356,9 +402,35 @@ theorem tau_mark2 (c d : R) :
     Matrix.cons_val_fin_one, Matrix.head_fin_const]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq1; field_simp at h; linear_combination h
-  field_simp
-  ring
+    intro h; apply hq1; linear_combination q * h - mul_inv_cancel₀ hq
+  try simp only [div_eq_mul_inv, ← inv_pow, mul_inv, inv_inv, inv_one, one_mul]
+  · linear_combination ((q + q⁻¹)⁻¹^4*(q^11*d*q⁻¹^3*(q ^ 2 + 1)⁻¹ + q^10*c*q⁻¹^3*(q ^ 2 + 1)⁻¹
+      + q^10*d*q⁻¹^2*(q ^ 2 + 1)⁻¹ + q^9*c*q⁻¹^2*(q ^ 2 + 1)⁻¹ + 3*q^9*d*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - q^9*d*q⁻¹^3 + q^9*d*q⁻¹*(q ^ 2 + 1)⁻¹ + 4*q^8*c*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^8*c*q⁻¹^3
+      + q^8*c*q⁻¹*(q ^ 2 + 1)⁻¹ - 2*q^8*d*q⁻¹^4*(q ^ 2 + 1)⁻¹ + 3*q^8*d*q⁻¹^2*(q ^ 2
+      + 1)⁻¹ - q^8*d*q⁻¹^2 + q^8*d*(q ^ 2 + 1)⁻¹ - q^7*c*q⁻¹^4*(q ^ 2 + 1)⁻¹
+      + 4*q^7*c*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^7*c*q⁻¹^2 + q^7*c*(q ^ 2 + 1)⁻¹ + q^7*d*q⁻¹^7*(q ^ 2
+      + 1)⁻¹ + 2*q^7*d*q⁻¹^5*(q ^ 2 + 1)⁻¹ + 3*q^7*d*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 2*q^7*d*q⁻¹^3
+      + 3*q^7*d*q⁻¹*(q ^ 2 + 1)⁻¹ - q^7*d*q⁻¹ + q^6*c*q⁻¹^7*(q ^ 2 + 1)⁻¹ + 3*q^6*c*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ + 6*q^6*c*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 3*q^6*c*q⁻¹^3 + 4*q^6*c*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^6*c*q⁻¹ - q^6*d*q⁻¹^6*(q ^ 2 + 1)⁻¹ - 4*q^6*d*q⁻¹^4*(q ^ 2 + 1)⁻¹
+      + 2*q^6*d*q⁻¹^4 + 3*q^6*d*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 2*q^6*d*q⁻¹^2 + 3*q^6*d*(q ^ 2
+      + 1)⁻¹ - q^6*d + q^5*c*q⁻¹^4 + 6*q^5*c*q⁻¹^2*(q ^ 2 + 1)⁻¹ - 3*q^5*c*q⁻¹^2 + 4*q^5*c*(q ^ 2
+      + 1)⁻¹ - q^5*c + q^5*d*q⁻¹^7*(q ^ 2 + 1)⁻¹ - q^5*d*q⁻¹^7 + 2*q^5*d*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - 2*q^5*d*q⁻¹^5 + q^5*d*q⁻¹^3*(q ^ 2 + 1)⁻¹ - q^5*d*q⁻¹^3 + 3*q^5*d*q⁻¹*(q ^ 2
+      + 1)⁻¹ - 2*q^5*d*q⁻¹ + q^4*c*q⁻¹^7*(q ^ 2 + 1)⁻¹ - q^4*c*q⁻¹^7 + 3*q^4*c*q⁻¹^5*(q ^ 2
+      + 1)⁻¹ - 3*q^4*c*q⁻¹^5 + 4*q^4*c*q⁻¹^3*(q ^ 2 + 1)⁻¹ - 3*q^4*c*q⁻¹^3 + 6*q^4*c*q⁻¹*(q ^ 2
+      + 1)⁻¹ - 3*q^4*c*q⁻¹ - q^4*d*q⁻¹^6*(q ^ 2 + 1)⁻¹ + q^4*d*q⁻¹^6 - 2*q^4*d*q⁻¹^4*(q ^ 2
+      + 1)⁻¹ + 2*q^4*d*q⁻¹^4 + q^4*d*q⁻¹^2*(q ^ 2 + 1)⁻¹ - q^4*d*q⁻¹^2 + 4*q^4*d*(q ^ 2
+      + 1)⁻¹ - 2*q^4*d + q^3*c*q⁻¹^4*(q ^ 2 + 1)⁻¹ - q^3*c*q⁻¹^4 + 4*q^3*c*q⁻¹^2*(q ^ 2
+      + 1)⁻¹ - 3*q^3*c*q⁻¹^2 + 6*q^3*c*(q ^ 2 + 1)⁻¹ - 3*q^3*c - q^3*d*q⁻¹^3*(q ^ 2
+      + 1)⁻¹ - 2*q^3*d*q⁻¹*(q ^ 2
+      + 1)⁻¹ - q^3*d*q⁻¹ - q^2*c*q⁻¹^3 - 3*q^2*c*q⁻¹ - 3*q^2*d - q*c*q⁻¹^2 - 4*q*c + q*d*q⁻¹^3
+      + 2*q*d*q⁻¹ + c*q⁻¹^3 + 2*c*q⁻¹ - d*q⁻¹^2 - 2*d)) * (mul_inv_cancel₀ hq) + (-q^4*q⁻¹^4*(q
+      + q⁻¹)⁻¹^4*(q^6*d + q^5*c + 2*q^4*d + 3*q^3*c - 2*q^3*d*q⁻¹ - q^2*c*q⁻¹ + q^2*d*q⁻¹^4
+      + 2*q^2*d*q⁻¹^2 + 3*q^2*d + q*c*q⁻¹^4 + 3*q*c*q⁻¹^2
+      + 4*q*c - 2*q*d*q⁻¹^3 - 4*q*d*q⁻¹ - c*q⁻¹^3 - 2*c*q⁻¹ + d*q⁻¹^2
+      + 2*d)) * (mul_inv_cancel₀ hq1)
 
 theorem tau_mark3 (v : H3 R) :
     tau q (H3.eval (S1 q) (S2 q) v * S3 q) = markovZD q * tau q (H3.eval (S1 q) (S2 q) v) := by
@@ -371,7 +443,7 @@ theorem tau_mark3 (v : H3 R) :
     Matrix.cons_val_fin_one, Matrix.head_fin_const]
   rw [qIntBal_five q hq hq2, qIntBal_three q hq hq2, qIntBal_two q hq hq2, markovZD]
   have : q + q⁻¹ ≠ 0 := by
-    intro h; apply hq1; field_simp at h; linear_combination h
+    intro h; apply hq1; linear_combination q * h - mul_inv_cancel₀ hq
   field_simp
   ring
 
@@ -447,7 +519,7 @@ open RJ4
 theorem qIntBal_two_ne_zero (q : R) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hq1 : q ^ 2 + 1 ≠ 0) :
     qIntBal q 2 ≠ 0 := by
   rw [qIntBal_two q hq hq2]
-  intro h; apply hq1; field_simp at h; linear_combination h
+  intro h; apply hq1; linear_combination q * h - mul_inv_cancel₀ hq
 
 /-- **Rosso–Jones at `r = 4`, every `s`**, on the coordinate Markov trace of `H₄(q)`:
 `[2]⁴ · tr_M((σ₁σ₂σ₃)ˢ) = [5] q^{3s} + [3] · qˢ · χ₄(s) + χ₂(s)`, where

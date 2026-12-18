@@ -37,35 +37,31 @@ export default paper({
     "see the Authors' Note for the contribution policy, the open problems, and " +
     "a summary of how the model's mass, charge, $\\beta$-decay and binding values " +
     "compare with experiment.\n\n" +
-    "This monograph develops the mathematical framework of the Quantum Observable " +
-    "Universe (QOU): a rigid braided monoidal category $\\mathbf{C}$ equipped with a " +
-    "Frobenius--Hopf object $A \\in \\mathbf{C}$ and a fibre functor " +
-    "$\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ whose differential " +
-    "geometry is governed by a substrate parameter $q$.  The dynamics is carried by one " +
+    "This monograph asks whether matter and its interactions can be rebuilt from how " +
+    "processes fit together, one after another and side by side, once ordinary symmetry " +
+    "is bent by a single number, the aether parameter $q$.  A quantum observable universe " +
+    "is a rigid braided monoidal category $\\mathbf{C}$ of processes, a Frobenius--Hopf " +
+    "object $A \\in \\mathbf{C}$ (the aether, shared by every observer), and a " +
+    "transcription functor $\\tau \\colon \\mathbf{C} \\to R\\text{-}\\mathbf{Mod}$ that " +
+    "writes processes down over any commutative ring $R$.  The dynamics is one " +
     "endomorphism of $A$, the categorical Lagrangian " +
     "$\\mathcal{L}_q(\\nabla, \\psi) = \\mathcal{D}_\\nabla^{2} + \\psi^{\\ast} \\otimes \\mathcal{D}_\\nabla\\psi \\in \\mathrm{End}_{\\mathbf{C}}(A)$, " +
     "built from the categorical Dirac operator " +
     "$\\mathcal{D}_\\nabla = q^{-1}\\nabla + (1 - q^{-1})\\,\\iota_\\xi\\nabla \\colon A \\to A$ " +
     "and a state $\\psi \\colon \\mathbf{1} \\to A$; the action is its trace " +
-    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q) \\in \\mathrm{End}_{\\mathbf{C}}(\\mathbf{1})$.  " +
-    "Every observable passes through a five-step categorical trace pipeline: from " +
-    "$\\mathfrak{S}_q$, to the Iwahori--Hecke quotient " +
-    "$H_n(q)$ and its Jones--Markov trace, to hyperbolic knot complements embedded " +
-    "in the genus-four Bring surface $\\Sigma_4$ ($\\chi = -6$), to Archimedean " +
-    "period evaluations at the substrate parameter $q_0$, and finally to " +
-    "dimensionless mass ratios, binding energies, and couplings.  " +
-    "Part~I establishes the categorical axioms, the five-step framing arc across " +
-    "Archimedean and non-Archimedean models, and the quantum lifting and descent " +
-    "tower.  Part~II develops the structural mechanics: braid and Hecke " +
-    "representations, the geometry of Bring's surface, the knot--particle and " +
-    "confinement hierarchy, the Eightfold Way flavour and octonionic colour " +
-    "structure, the categorical mass endomorphism and $q$-hyperbolic kinematics, " +
-    "the elementary-particle and nuclear mass pipeline, many-body Gröbner--Shirshov " +
-    "binding, and the emergence of contact-geometric gravity.  Part~III compares " +
-    "the resulting spectra against experimental data and extends the braid " +
-    "formalism to molecular and organic chemistry.  Part~IV treats brane fluid " +
-    "dynamics, Markov-trace stochastic mechanics, information-theoretic complexity, " +
-    "and internalised measurement.",
+    "$\\mathfrak{S}_q = \\mathrm{tr}(\\mathcal{L}_q)$.  " +
+    "Particles are braids on the genus-four Bring surface, and a mass is the " +
+    "Jones--Markov trace of a braid in the Iwahori--Hecke algebra $H_n(q)$, computed " +
+    "exactly over $\\mathbb{Q}(q)$ and set beside experiment only at the end.  " +
+    "The shape of the Standard Model follows from five strands: colour on three and the " +
+    "weak force on two, one generation as the sixteen even states, hypercharges forced by " +
+    "anomaly cancellation, and $27$ interaction terms matching the Standard Model with " +
+    "massive neutrinos; the inputs these steps rest on are named in the text.  " +
+    "With three measured calibrations and no fitted constants, the tau-to-electron mass " +
+    "ratio is derived within its experimental error bar; the fine-structure constant, the " +
+    "electroweak scale and nuclear binding energies across the chart of nuclides follow " +
+    "conditionally on named premises.  Every agreement and every gap is reported as " +
+    "calculated, and the results are formalised in Lean 4 alongside the text.",
   macros: {
     // NOTE: `\pp` is intentionally NOT defined here. The shared preamble
     // (latex/preamble.tex) defines `\pp` = `p` (the p-adic / finite-field
@@ -90,66 +86,56 @@ export default paper({
     ordw:  { tex: "{\\mathrm{ord}_{\\omega}}",  unicode: "ord_ω" },
   },
   chapters: [
-    // ── Front matter (intro only; notation register moved to appendix) ──
+    // ── Front matter ──────────────────────────────────────────────────
     chapterRef({ dir: "introduction" }),
     chapterRef({ dir: "authors-note" }),
 
-    // ── Part I: Foundations ──────────────────────────────────────────
-    // The `partTitle` field renders as a \part{...} banner before this
-    // chapter; LaTeX supplies the "Part N" prefix automatically, so
-    // the value here is the bare title (no "Part I:" repetition).
-    // Subsequent chapters belong to the same Part until the next
-    // `partTitle` is set. Per chapter-reorg proposal §6 (E3 banner
-    // approach).
+    // Owner ruling 2026-12-18 (17:31Z): three volumes, Mechanics,
+    // Elements, Empirical Comparisons (meqou-volumes.ts). Each volume opens
+    // with a `partTitle` banner; LaTeX supplies the "Part N" prefix, so the
+    // value is the bare title. Later chapters belong to the same Part until
+    // the next `partTitle`.
+
+    // ── Volume I: Mechanics. The vacuum, braid interactions, models and
+    // three-dimensional quantum geometry; no particle is named.
     chapterRef({
       dir: "quantum-universes",
-      partTitle: "Foundations",
-    }),                                                       // QU axioms
-    chapterRef({ dir: "quantum-observable-universes" }),       // QOU axioms, q-operators, substrate parameter, Reeb derivation
-    chapterRef({ dir: "models-of-qous" }),                    // Models of QOUs — FRAMING CHAPTER: 5-step arc (Cat→Alg→Geom→Arch→Phys); also model gallery + Bring's basics. Forward refs allowed (preview chapter — see docs/chapter-restructure-2026-05-25.md). Moved from Part II 2026-05-25.
-    chapterRef({ dir: "lifting-and-descent" }),                // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
+      partTitle: "Mechanics",
+    }), // QU axioms
+    chapterRef({ dir: "dynamics-of-the-vacuum" }), // Dynamics of the vacuum: (C, A) jet-rigid, no tau, no observability (owner taps 2026-12-18)
+    chapterRef({ dir: "quantum-observable-universes" }), // QOU axioms, q-operators, substrate parameter, Reeb derivation
+    chapterRef({ dir: "models-of-qous" }), // Models of QOUs — FRAMING CHAPTER: 5-step arc (Cat→Alg→Geom→Arch→Phys); also model gallery + Bring's basics. Forward refs allowed (preview chapter — see docs/chapter-restructure-2026-05-25.md). Moved from Part II 2026-05-25.
+    chapterRef({ dir: "lifting-and-descent" }), // Yekutieli tower / brane tower (descent, jets, Gröbner-Shirshov filtration)
+    chapterRef({ dir: "braids-and-knots" }), // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
+    chapterRef({ dir: "quantum-networks-and-entanglement" }), // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
+    chapterRef({ dir: "brings-surface" }), // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
+    chapterRef({ dir: "mass-endomorphism" }), // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
+    chapterRef({ dir: "climax-volume-mass" }), // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
 
-    // ── Part II: Structural Mechanics ─────────────────────────────────
-    // The structural mechanism: algebra → geometry → particles & flavor →
-    // mass endomorphism & q-hyperbolic geometry → mass analysis →
-    // nuclear interactions → gravity.
+    // ── Volume II: Elements. Particle definitions, the Standard Model and the
+    // eightfold way, nuclei, atoms and molecules, then the emergence chapters.
     chapterRef({
-      dir: "braids-and-knots",
-      partTitle: "Structural Mechanics",
-    }),                                                       // Braids, knots, Hecke quotient, Jones-Markov trace, quantum groups
-    chapterRef({ dir: "quantum-networks-and-entanglement" }),  // Quantum Networks and Entanglement: electrical networks, Kron reduction (Schur complement), Kron-exact Kennelly refinement, network towers (owner, 2026-11-30)
-    chapterRef({ dir: "brings-surface" }),                     // Bring's surface (deep): χ = −6, S_5/A_5 action, cohomological defect
-    chapterRef({ dir: "knots-particles-confinement" }),         // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
-    chapterRef({ dir: "eightfold-way" }),                      // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
-    chapterRef({ dir: "mass-endomorphism" }),                   // The Mass Endomorphism: categorical mass identity, topological mass decomposition, complex volume, Markov-trace endomorphism, χ-character closed forms
-    chapterRef({ dir: "climax-volume-mass" }),                 // q-Hyperbolic Geometry: Möbius energy, crossing energy & skein asymmetry, Lagrange resolvents, knot-operator energy, spectral filter
-    chapterRef({ dir: "mass-theory" }),                        // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
-    chapterRef({ dir: "nuclear-interactions" }),                // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
-    chapterRef({ dir: "gravity-spacetime" }),                  // Gravity emergence: contact geometry + geodesic Madelung
+      dir: "knots-particles-confinement",
+      partTitle: "Elements",
+    }), // Knots, Particles, and Confinement: particle definitions, hadron algebra, Borromean nucleons, electroweak torus-link triplet, confinement/shell hierarchy
+    chapterRef({ dir: "eightfold-way" }), // The Eightfold Way and Flavor Structure: A₂ from 3-strand braiding, SU(3) flavor multiplets, U-spin, octonionic color algebra, q-deformation
+    chapterRef({ dir: "mass-theory" }), // Mass Analysis: geometric face, archimedean face, elementary particle, gauge, and nuclear mass pipeline
+    chapterRef({ dir: "nuclear-interactions" }), // Nuclear Interactions and Binding: Gröbner–Shirshov reduction, LP/SDP operator selection, beta decay, atomic braid mass, Q-values
+    chapterRef({ dir: "molecular-construction" }), // Molecular braids: H₂ → benzene
+    chapterRef({ dir: "organic-chemistry" }), // Organic chemistry (covalent / Hopf-ring)
+    chapterRef({ dir: "gravity-spacetime" }), // Gravity emergence: contact geometry + geodesic Madelung
+    chapterRef({ dir: "fluid-dynamics" }), // Fluid dynamics of the brane
+    chapterRef({ dir: "stochastic-mechanics" }), // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
+    chapterRef({ dir: "information-theory" }), // Information-theoretic perspectives
+    chapterRef({ dir: "measurement-observation" }), // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
 
-    // ── Part III: Physical Realization ────────────────────────────────
-    // Predictions, comparisons to CODATA, and extension to atomic /
-    // molecular / organic chemistry. New Part introduced 2026-05-25 per
-    // chapter-restructure plan.
+    // ── Volume III: Empirical Comparisons, over R = the real numbers. Each
+    // comparison cites the defining lemma or definition and shows results.
     chapterRef({
       dir: "predicted-spectra",
-      partTitle: "Physical Realization",
-    }),                                                       // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
-    chapterRef({ dir: "observations" }),                       // Ch 14 Physical observations / CODATA
-    chapterRef({ dir: "molecular-construction" }),             // Molecular braids: H₂ → benzene
-    chapterRef({ dir: "organic-chemistry" }),                  // Organic chemistry (covalent / Hopf-ring)
-
-    // ── Part IV: Dynamics, Information, Emergence ─────────────────────
-    // Dynamical and information-theoretic deepenings of the framework.
-    // Renamed 2026-05-25 from "Further Machinery". Adds Stochastic
-    // Mechanics + Measurement & Observation chapters as scaffolds.
-    chapterRef({
-      dir: "fluid-dynamics",
-      partTitle: "Dynamics, Information, Emergence",
-    }),                                                       // Fluid dynamics of the brane
-    chapterRef({ dir: "stochastic-mechanics" }),               // [NEW Ch 18 — Phase 6 scaffold] Markov-trace stochastic dynamics, Nelson, Itô
-    chapterRef({ dir: "information-theory" }),                 // Information-theoretic perspectives
-    chapterRef({ dir: "measurement-observation" }),            // [NEW Ch 20 — Phase 6 scaffold] Quantum measurement as fibre-functor behaviour
+      partTitle: "Empirical Comparisons",
+    }), // [NEW Ch 13 — Phase 5] Predicted spectra: fundamental fermions, mesons/nucleons, atomic shells, EM coupling — split from archimedean-universe
+    chapterRef({ dir: "observations" }), // Ch 14 Physical observations / CODATA
 
     // ── Back matter (6 Consolidated Annexes A–F, beans qou-anx0 & qou-lanx) ──
     chapterRef({ dir: "appendix-knot-periodic-table" }),       // Annex A: Master Braid-Operator, Particle, Nuclear, and Molecular Reference Atlas (80-dps Jacobian Tables A.1–A.5)

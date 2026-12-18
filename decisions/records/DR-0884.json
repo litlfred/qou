@@ -1,0 +1,92 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0884",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "Do not call the lifting \"Yekutieli lifting\", above all not in the abstract; use the eponym only where needed to tell it apart from another lifting",
+  "decides": "Do not call the lifting \"Yekutieli lifting\", above all not in the abstract; use the eponym only where needed to tell it apart from another lifting",
+  "statement": "Do not call the lifting \"Yekutieli lifting\", above all not in the abstract; use the eponym only where needed to tell it apart from another lifting. Name it \"quantum lifting\" (the existing defterm Quantum Lifting Condition). Citations of Yekutieli's theorems keep his name; \"non-abelian lifting\" was not adopted because the band and the H² obstruction are abelian and \"non-abelian\" already names the non-abelian Stokes construction.",
+  "topics": [
+    "lean",
+    "decision-cards"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L949",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L949",
+      "quote": "dont call it Yekutieli lifting . especially not in abstract. only if needed to distringuish from anoter lifting. would non-abelian lifting work? … Ok"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgKkKZAiye4GhPsVCL4zAdSw"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "thread \"Improve the paper's exposition\""
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 949"
+    }
+  ],
+  "summary": "Do not call the lifting \"Yekutieli lifting\", above all not in the abstract; use the eponym only where needed to tell it apart from another lifting",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L949",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

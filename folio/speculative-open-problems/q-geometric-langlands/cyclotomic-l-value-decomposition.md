@@ -31,7 +31,7 @@ $$
 where $\chi_4$ is the non-trivial Dirichlet character mod 4 ($\chi_4(1) = 1, \chi_4(3) = -1$) and $\beta$ is the Dirichlet beta function. This value is classical (Euler) and is not an instance of the displayed formula, since $\chi_4$ is odd and $n = 3$ is odd.
 
 **Constructive proof from Theorem A.**  By
-[General Jonquière Tate-rationality](quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
+[General Jonquière Tate-rationality](#quantum-observable-universe:prop:jonquiere-cyclotomic-tate-rationality)
 at $(n, K) = (3, 4)$:
 
 $$

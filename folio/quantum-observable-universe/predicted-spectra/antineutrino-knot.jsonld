@@ -28,8 +28,7 @@
   "defines": [
     "antineutrino-knot"
   ],
-  "leanRef": "qou:QOU.Archimedean.Antineutrino",
+  "leanRef": "qou:QOU.StandardModel.Particles.antineutrinoWord",
   "text": "antineutrino-knot.md",
-  "leanSource": "antineutrino-knot.lean",
   "provenance": "authored"
 }

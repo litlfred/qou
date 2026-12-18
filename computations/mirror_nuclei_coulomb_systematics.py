@@ -18,7 +18,7 @@ above, bean qou-mm2j):
 FCC site sum for A ≥ 5 (`coulomb_energy.site_sum_coulomb_energy_mev`: charges on the first A
 FCC sites at spacing (3/2)λ̄_π, Yukawa range λ̄_π/2, Conditional on `SitePackedCharge`); A = 3
 keeps the derived 0s q-Hankel ball at cell q₀². The formula above is the pre-2026-12-07 ball,
-still available as mirror_displacement_mev(..., shape="derived"). Under the ball the ratio rose
+still available as mirror_displacement_mev(..., shape="derived", cell="q0sq"). Under the ball the ratio rose
 with A (Pearson r = 0.924, 11 % spread); under the site sum it does not (see the witness).
 
 ⚠ LABEL CORRECTED 2026-11-27 (bean for the Coulomb/mirror scorecard rows). This
@@ -108,7 +108,10 @@ def main() -> int:
     rows = []
     for nm, Z1, Z2, A in PAIRS:
         s = split_ame(Z1, Z2, A)
-        c = mirror_displacement_mev(Z2, Z1, A)
+        # cell=None names the production model explicitly (qou-cdrf guard): the FCC site sum for
+        # A >= 5, the 0s q-Hankel ball at c = q0^2 for A <= 4 (owner card 2026-12-07, #12889).
+        # cell="q0sq" would select the pre-2026-12-07 ball at every A.
+        c = mirror_displacement_mev(Z2, Z1, A, cell=None)
         ratio = s / c
         ratios.append(ratio)
         rows.append((nm, A, s, c, ratio))
@@ -221,7 +224,10 @@ def main() -> int:
                     "mirror_ratio_trends_monotonically_with_A under that model). "
                     f"A straight line has rms {mp.nstr(rms_about_line, 4)} against the "
                     f"mean's {mp.nstr(rms_dev, 4)}. At A=3 (0s q-Hankel) the ratio is {mp.nstr(ratio_at_A3, 4)}."))
-        out = wb.save()
+        import q_parameter as _qp  # anchor of every q this run read (qou-po7i)
+        _a = "muon" if _qp._anchor in ("ideal", "muon") else "proton"
+        out = wb.save({"q0Anchor": _a, "q0Value": _qp.Q_50_DIGIT_STR,
+                 "q0AnchorReason": "reads q through q_parameter"})
         print(f"\nWitness: {out}")
     return 0
 

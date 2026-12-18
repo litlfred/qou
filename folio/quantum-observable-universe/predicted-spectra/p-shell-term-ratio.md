@@ -1,0 +1,7 @@
+Let $R$ be a commutative ring. Write the three terms of one $p^2$ configuration as $E(^3P) = F_0 - 5F_2$, $E(^1D) = F_0 + F_2$ and $E(^1S) = F_0 + 10F_2$, where $F_2 = F^2/25$ is the Condon–Shortley Slater parameter \cite{condon-shortley1935}. The term ratio is $\mathcal{R} = (E(^1S) - E(^1D)) / (E(^1D) - E(^3P))$, and we state it with the denominators cleared.
+
+1. **One configuration.** For all $F_0, F_2, c \in R$, $2\bigl((F_0 + 10F_2 + c) - (F_0 + F_2 + c)\bigr) = 3\bigl((F_0 + F_2 + c) - (F_0 - 5F_2 + c)\bigr)$. So $\mathcal{R} = 3/2$ for every pair of radial integrals. The common shift $c$ covers the hole shell $p^4$, whose terms are those of $p^2$ plus a constant.
+
+2. **The carbon complex.** In the first order of the $1/Z$ expansion \cite{layzer1959}, the $^3P$ and $^1D$ terms of carbon each span the two configurations $2s^2 2p^2$ and $2p^4$ on a $1s^2$ core. With unit $Z$ hartree and scale $16796160 = 2^9 \cdot 3^8 \cdot 5$, their blocks are the integer matrices $H(^3P)$ with rows $(54788395, -492075)$ and $(-492075, 59394815)$, and $H(^1D)$ with rows $(55142689, 492075)$ and $(492075, 59749109)$. With $J = \mathrm{diag}(1, -1)$ these satisfy $H(^1D) = J\,H(^3P)\,J + 2 \cdot 3^{11} \cdot \mathbf{1}$.
+
+3. **Fock's pole kernel.** Let $P, k, u_4, s \in R$ with $s = P^2 + k^2$ and $u_4 s = P^2 - k^2$. Then $s \cdot 2(1 - u_4) = 4k^2$. If moreover $u_1^2 + u_2^2 + u_3^2 + u_4^2 = 1$, the squared chordal distance from $u$ to the pole $e_4$ is $2(1 - u_4)$.

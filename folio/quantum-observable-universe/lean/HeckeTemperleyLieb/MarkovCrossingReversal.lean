@@ -3,7 +3,7 @@
 
 ## What this file is about
 
-`conj:flavor-split-habiro-derivation`
+`ident:flavor-split-habiro-derivation`
 (`folio/quantum-observable-universe/mass-theory/flavor-split-habiro-derivation.md`)
 carries the nucleon flavour split in two sections that do not connect, and this
 file measures the gap and then closes half of it.
@@ -124,7 +124,7 @@ Probe: `computations/qbeta/flavour_split_baseline_is_augmentation_trace_probe.py
 import Mathlib.Algebra.Field.Basic
 import Mathlib.Algebra.Order.Field.Basic
 import Mathlib.Data.Real.Basic
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
@@ -132,10 +132,14 @@ import MathlibExt.QStep
 
 namespace QOU.Hecke.MarkovCrossingReversal
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
+
+/-! Over any commutative ring (§7c): `q⁻¹` is `Ring.inverse q`, `x / y` is
+`x * Ring.inverse y`, and `q ≠ 0` is `IsUnit q`. Over a field these are the
+inverse, the quotient and the hypothesis they replace. -/
 
 /-- `h = q - q⁻¹`, the Hecke deformation parameter. -/
-noncomputable def hOf (q : R) : R := QStep.stepTwo q q⁻¹
+noncomputable def hOf (q : R) : R := QStep.stepTwo q (Ring.inverse q)
 
 /-- The Markov trace of the `k = 2` crossing reversal, at Markov parameter `z`.
 
@@ -143,7 +147,7 @@ Derivation, using nothing but `tr(1) = 1` and `tr(σ) = z`:
 `σ² - σ⁻² = h·(σ + σ⁻¹)` (`CrossingReversalParity.reversal_two`) and
 `σ + σ⁻¹ = 2σ - h` (`inv_eq`), so the element is `2hσ - h²` and its trace is
 `2hz - h²`. -/
-noncomputable def markovReversal (h z : R) : R := 2 * h * z - h ^ 2
+def markovReversal (h z : R) : R := 2 * h * z - h ^ 2
 
 /-- The trace is `h` times the sum of the two like-pair bond letters
 `b_pp = z` and `b_nn = z - h` (`BondLetterIdentification.tr_bond_interp` at
@@ -154,73 +158,78 @@ theorem markovReversal_eq_h_mul_bondSum (h z : R) :
 
 /-- The symmetric-channel value of the reversal, `q² - q⁻²`.  Matches
 `CrossingReversalParity.symmetricValue`. -/
-noncomputable def symValue (q : R) : R := q ^ 2 - (q ^ 2)⁻¹
+noncomputable def symValue (q : R) : R := q ^ 2 - Ring.inverse q ^ 2
 
 /-- **At the augmentation `z = q` the Markov trace IS the symmetric-channel
-value**, exactly.  No approximation, no prefactor. -/
-theorem markovReversal_augmentation {q : R} (hq : q ≠ 0) :
+value**, exactly.  No approximation, no prefactor, and no hypothesis on `q`:
+`2(q - q⁻¹)q - (q - q⁻¹)² = q² - q⁻²` is a polynomial identity in `q, q⁻¹`. -/
+theorem markovReversal_augmentation (q : R) :
     markovReversal (hOf q) q = symValue q := by
-  unfold markovReversal hOf symValue
-  field_simp
+  unfold markovReversal hOf symValue QStep.stepTwo
   ring
 
 /-- The convention-D Markov parameter `z_D = q³/(q²+1)`. -/
-noncomputable def zD (q : R) : R := q ^ 3 / (q ^ 2 + 1)
+noncomputable def zD (q : R) : R := q ^ 3 * Ring.inverse (q ^ 2 + 1)
 
 /-- The ratio between the two admissible cells, `α = (q⁴+1)/(q²+1)²`.  This is
 the same `α` as the 2026-09-08 `Q_β` ruling's augmentation-to-`z_D` factor. -/
-noncomputable def alphaOf (q : R) : R := (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2
+noncomputable def alphaOf (q : R) : R := (q ^ 4 + 1) * Ring.inverse (q ^ 2 + 1) ^ 2
 
 /-- **At `z_D` the Markov trace is `α` times the augmentation's**, exactly. -/
-theorem markovReversal_zD {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
+theorem markovReversal_zD {q : R} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
     markovReversal (hOf q) (zD q) = alphaOf q * symValue q := by
-  unfold markovReversal hOf zD alphaOf symValue
-  field_simp
-  ring
+  have hq' := Ring.mul_inverse_cancel q hq
+  have hw := Ring.mul_inverse_cancel _ hq2
+  unfold markovReversal hOf zD alphaOf symValue QStep.stepTwo
+  generalize Ring.inverse (q ^ 2 + 1) = w at hw ⊢
+  generalize Ring.inverse q = qi at hq' ⊢
+  linear_combination (2 * q * w ^ 2 * (q - qi)) * hq'
+    + (-(q - qi) * (q ^ 3 * w + q ^ 2 * qi * w - q * w - q + qi * w + qi)) * hw
 
 /-- The block's displayed baseline coupling `X_baseline(q) = (q-1)²(1-q⁻⁴)/3`. -/
-noncomputable def baselineX (q : R) : R := (q - 1) ^ 2 * (1 - (q ^ 4)⁻¹) / 3
+noncomputable def baselineX (q : R) : R :=
+  (q - 1) ^ 2 * (1 - Ring.inverse q ^ 4) * Ring.inverse 3
 
 /-- `ℏ_q = 1 - q⁻¹`. -/
-noncomputable def hbarQ (q : R) : R := QStep.stepBwd q⁻¹
-
-section CharZeroSection
-
-variable [CharZero R]
+noncomputable def hbarQ (q : R) : R := QStep.stepBwd (Ring.inverse q)
 
 /-- The displayed baseline is the `k = 2` form: `X_baseline = ℏ_q²(q²-q⁻²)/3`.
 This is the identity that locates the block's formula at `k = 2`, against its
-narrative's `k = 3`. -/
-theorem baselineX_eq_hbarSq_symValue_div_three {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarQ q ^ 2 * symValue q / 3 := by
-  unfold baselineX hbarQ symValue
-  field_simp
+narrative's `k = 3`. Both sides carry the same `1/3`, so `3` need not be a
+unit. -/
+theorem baselineX_eq_hbarSq_symValue_div_three {q : R} (hq : IsUnit q) :
+    baselineX q = hbarQ q ^ 2 * symValue q * Ring.inverse 3 := by
+  have hq' := Ring.mul_inverse_cancel q hq
+  unfold baselineX hbarQ symValue QStep.stepBwd
+  generalize Ring.inverse (3 : R) = t
+  generalize Ring.inverse q = qi at hq' ⊢
+  linear_combination (-t * (qi - 1) * (q * qi ^ 2 + q * qi + 2 * q - 2 * qi ^ 2 - qi - 1)) * hq'
 
 /-- **The block's displayed baseline is exactly the augmentation's Markov
 trace**, dressed by the block's own `ℏ_q²/3`. -/
-theorem baselineX_eq_augmentation_trace {q : R} (hq : q ≠ 0) :
-    baselineX q = hbarQ q ^ 2 * markovReversal (hOf q) q / 3 := by
-  rw [markovReversal_augmentation hq, baselineX_eq_hbarSq_symValue_div_three hq]
+theorem baselineX_eq_augmentation_trace {q : R} (hq : IsUnit q) :
+    baselineX q = hbarQ q ^ 2 * markovReversal (hOf q) q * Ring.inverse 3 := by
+  rw [markovReversal_augmentation, baselineX_eq_hbarSq_symValue_div_three hq]
 
 /-- **Under the canonical `z_D` the same construction gives `α` times the
 baseline** — a model flavour split scaled by `α`, which is `< 1`. -/
-theorem zD_trace_eq_alpha_mul_baseline {q : R} (hq : q ≠ 0) (hq2 : q ^ 2 + 1 ≠ 0) :
-    hbarQ q ^ 2 * markovReversal (hOf q) (zD q) / 3 = alphaOf q * baselineX q := by
+theorem zD_trace_eq_alpha_mul_baseline {q : R} (hq : IsUnit q) (hq2 : IsUnit (q ^ 2 + 1)) :
+    hbarQ q ^ 2 * markovReversal (hOf q) (zD q) * Ring.inverse 3
+      = alphaOf q * baselineX q := by
   rw [markovReversal_zD hq hq2, baselineX_eq_hbarSq_symValue_div_three hq]
   ring
 
-end CharZeroSection
-
 /-- The `k = 3` reversal value, `q³ - q⁻³` — the block's narrative half. -/
-noncomputable def k3Value (q : R) : R := q ^ 3 - (q ^ 3)⁻¹
+noncomputable def k3Value (q : R) : R := q ^ 3 - Ring.inverse q ^ 3
 
 /-- The two halves differ by `(q²-q+1)(q²+q+1)/(q(q²+1))`. -/
-theorem k3_ne_k2_ratio {q : R} (hq : q ≠ 0) :
+theorem k3_ne_k2_ratio {q : R} (hq : IsUnit q) :
     k3Value q * (q * (q ^ 2 + 1))
       = symValue q * ((q ^ 2 - q + 1) * (q ^ 2 + q + 1)) := by
+  have hq' := Ring.mul_inverse_cancel q hq
   unfold k3Value symValue
-  field_simp
-  ring
+  generalize Ring.inverse q = qi at hq' ⊢
+  linear_combination ((q - qi) * (q ^ 2 * qi + q + qi)) * hq'
 
 section Archimedean
 
@@ -228,7 +237,7 @@ section Archimedean
 theorem alpha_lt_one {q : ℝ} (hq : q ≠ 0) : alphaOf q < 1 := by
   have hpos : (0 : ℝ) < (q ^ 2 + 1) ^ 2 := by positivity
   have hq2 : (0 : ℝ) < q ^ 2 := by positivity
-  rw [alphaOf, div_lt_one hpos]
+  rw [alphaOf, Ring.inverse_eq_inv', inv_pow, ← div_eq_mul_inv, div_lt_one hpos]
   nlinarith [hq2]
 
 /-- `1/2 < α` for every real `q > 1`: `α - 1/2 = (q-1)²(q+1)²/(2(q²+1)²) > 0`. -/
@@ -238,7 +247,7 @@ theorem alpha_gt_half {q : ℝ} (hq : 1 < q) : 1 / 2 < alphaOf q := by
     have h1 : q - 1 ≠ 0 := by linarith
     have h2 : q + 1 ≠ 0 := by linarith
     positivity
-  rw [alphaOf, lt_div_iff₀ hpos]
+  rw [alphaOf, Ring.inverse_eq_inv', inv_pow, ← div_eq_mul_inv, lt_div_iff₀ hpos]
   nlinarith [hq1]
 
 /-- **The block's two halves are different numbers for every `q > 1`** — the

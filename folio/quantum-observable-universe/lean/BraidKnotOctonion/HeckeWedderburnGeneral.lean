@@ -44,8 +44,8 @@ theorem finiteDimensional_hecke {K : Type*} [Field K] (q qi : K) (n : ℕ) :
     ← HeckeCoset.span_cosetFam_eq_top (K := K) (q := q) (qi := qi) n]
   exact Submodule.fg_span (Set.finite_range _)
 
-/-- The block product has dimension `Σ_λ d_λ²`. -/
-theorem finrank_blocks {K : Type*} [Field K] (n : ℕ) :
+/-- The block product has rank `Σ_λ d_λ²`, over any nontrivial commutative ring. -/
+theorem finrank_blocks {K : Type*} [CommRing K] [Nontrivial K] (n : ℕ) :
     Module.finrank K (∀ lam : Partition (n + 1),
         Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
           (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K)
@@ -61,13 +61,76 @@ theorem sum_dLambda_sq (n : ℕ) :
     ∑ lam : Partition (n + 1), (dLambda lam) ^ 2 = (n + 1).factorial :=
   (sum_dLambda_sq_eq_iff (n + 1)).mpr (QOU.Mathlib.rskBurnsideHolds (n + 1))
 
-/-- The block product has dimension `(n+1)!`. -/
-theorem finrank_blocks_eq_factorial {K : Type*} [Field K] (n : ℕ) :
+/-- The block product has rank `(n+1)!`, over any nontrivial commutative ring. -/
+theorem finrank_blocks_eq_factorial {K : Type*} [CommRing K] [Nontrivial K] (n : ℕ) :
     Module.finrank K (∀ lam : Partition (n + 1),
         Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
           (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) K)
       = (n + 1).factorial := by
   rw [finrank_blocks (K := K), sum_dLambda_sq]
+
+/-! ### The Wedderburn split over a commutative ring
+
+Over a field the split is "surjective + equal dimension".  Over a commutative ring dimension is
+replaced by the **Orzech property** (a surjective endomorphism of a finitely generated module is
+injective): the coset family gives a surjection `R^{(n+1)!} → H`, the product map a surjection
+`H → ⊕_λ M_{d_λ}(R) ≅ R^{(n+1)!}`, and their composite is a surjective endomorphism of
+`R^{(n+1)!}`, hence injective, hence so is the product map. -/
+
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **The Wedderburn split of `H_{n+1}(q)` over a commutative ring.**  Needs only the unit
+hypotheses of `heckeProductOf_surjective`: `q * qi = 1`, `GenericUnits q`, and block separation
+by unit differences of the content power sums. -/
+theorem heckeProductOf_bijective (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Function.Bijective (heckeProductOf q qi hqi hq2 n) := by
+  have hsurj := heckeProductOf_surjective q qi hqi hq2 n hsep
+  refine ⟨?_, hsurj⟩
+  rcases subsingleton_or_nontrivial R with hR | hR
+  · haveI := Module.subsingleton R (Hecke R q qi n)
+    intro x y _
+    exact Subsingleton.elim x y
+  set Φ := (heckeProductOf q qi hqi hq2 n).toLinearMap with hΦ
+  set φ := Fintype.linearCombination R (HeckeCoset.cosetFam (K := R) (q := q) (qi := qi) n)
+    with hφ
+  have hφs : Function.Surjective φ := by
+    rw [← LinearMap.range_eq_top, hφ, Fintype.range_linearCombination,
+      HeckeCoset.span_cosetFam_eq_top]
+  have hrank : Module.finrank R (∀ lam : Partition (n + 1),
+        Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
+          (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) R)
+      = Module.finrank R (HeckeCoset.cosetIndex n → R) := by
+    rw [finrank_blocks_eq_factorial (K := R) n, Module.finrank_fintype_fun_eq_card,
+      HeckeCoset.card_cosetIndex]
+  set e := LinearEquiv.ofFinrankEq _ _ hrank
+  set g := e.toLinearMap ∘ₗ Φ ∘ₗ φ with hg
+  have hgs : Function.Surjective g := by
+    rw [hg, LinearMap.coe_comp, LinearMap.coe_comp]
+    exact e.surjective.comp ((show Function.Surjective Φ from hsurj).comp hφs)
+  have hgi := OrzechProperty.injective_of_surjective_endomorphism g hgs
+  intro x y hxy
+  obtain ⟨a, rfl⟩ := hφs x
+  obtain ⟨b, rfl⟩ := hφs y
+  have : g a = g b := by
+    simp only [hg, LinearMap.coe_comp, Function.comp_apply, hΦ, AlgHom.toLinearMap_apply, hxy]
+  rw [hgi this]
+
+/-- The ring Wedderburn isomorphism. -/
+noncomputable def heckeWedderburnOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ)
+    (hsep : ∀ lam lam' : Partition (n + 1), lam ≠ lam' →
+      ∃ m : ℕ, IsUnit (contentPowSumR q lam m - contentPowSumR q lam' m)) :
+    Hecke R q qi n ≃ₐ[R] (∀ lam : Partition (n + 1),
+      Matrix (StandardYoungTableau (QOU.Mathlib.partitionShape lam))
+        (StandardYoungTableau (QOU.Mathlib.partitionShape lam)) R) :=
+  AlgEquiv.ofBijective (heckeProductOf q qi hqi hq2 n) (heckeProductOf_bijective q qi hqi hq2 n hsep)
+
+end RingForm
 
 /-- **`dim H_{n+1}(q) = (n+1)!`** — the Iwahori–Hecke basis theorem, both bounds.
 

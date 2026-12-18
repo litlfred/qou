@@ -14,9 +14,9 @@
   "kind": "remark",
   "title": "Categorical content: self-duality of $\\mathbf{Rep}(H_n)$ behind the LP dual",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction"
+    "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/prop-frobenius-self-duality-forces-lp-dual-extraction",
+  "interprets": "papers/quantum-observable-universe/blocks/conj-frobenius-self-duality-forces-lp-dual-extraction",
   "tags": [
     "frobenius",
     "self-duality",

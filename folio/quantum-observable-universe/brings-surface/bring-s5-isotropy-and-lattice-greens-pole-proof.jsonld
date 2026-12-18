@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-bring-s5-isotropy-and-lattice-greens-pole",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:bring-s5-isotropy-and-lattice-greens-pole",
+  "kind": "proof",
+  "title": "Transposition two-transitivity on $R^5$, Newton polarization on $W_4$, discrete Helmholtz pole cancellation, and Bernoulli growing-mode exclusion",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-bring-s5-isotropy-and-lattice-greens-pole",
+    "papers/quantum-observable-universe/blocks/thm-hyperelliptic-z5-classification"
+  ],
+  "leanRef": "qou:QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65.decaying_greens_mode_step_ratio_and_uniqueness",
+  "text": "bring-s5-isotropy-and-lattice-greens-pole-proof.md",
+  "provenance": "authored"
+}

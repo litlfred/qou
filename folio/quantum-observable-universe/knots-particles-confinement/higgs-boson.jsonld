@@ -13,6 +13,9 @@
   "label": "def:higgs-boson",
   "kind": "definition",
   "title": "Higgs boson",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/ident-electroweak-higgs-torus-link-triplet"
+  ],
   "tags": [
     "higgs",
     "boson",

@@ -12,13 +12,13 @@
   ],
   "label": "rem:phi-q-tower-algebraic-stratification",
   "kind": "remark",
-  "title": "Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language)",
+  "title": "Algebraic stratification of the Φ$_q$ tower in $H_n(R, q)$ (no 3-manifold language; conditional)",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-phi-q-piece",
     "papers/quantum-observable-universe/blocks/rem-mass-endomorphism-jet-tower",
     "papers/quantum-observable-universe/blocks/prop-gb-spectral-sequence"
   ],
-  "interprets": "papers/quantum-observable-universe/blocks/conj-mass-endomorphism-tower",
+  "interprets": "papers/quantum-observable-universe/blocks/ident-mass-endomorphism-tower",
   "cites": [
     "references/shirshov1962",
     "references/jones1987"

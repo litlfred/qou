@@ -33,7 +33,7 @@
     "massive-laplacian",
     "hyperbolic-geometry"
   ],
-  "leanRef": "qou:QOU.MassTheory.MTower.MassiveKenyonChain.coupling_sq_eq_tan_sq",
+  "leanRef": "qou:QOU.MassTheory.MTower.KenyonChainKron.colour_ladder_massive_kenyon_chain",
   "text": "colour-ladder-massive-kenyon-chain.md",
   "provenance": "authored"
 }

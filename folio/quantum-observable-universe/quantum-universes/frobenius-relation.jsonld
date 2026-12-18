@@ -23,6 +23,9 @@
     "papers/quantum-observable-universe/blocks/ex-frobenius-su2",
     "papers/quantum-observable-universe/blocks/ex-frobenius-relation-su2"
   ],
+  "cites": [
+    "references/kock2004"
+  ],
   "tags": [
     "category-theory",
     "frobenius"

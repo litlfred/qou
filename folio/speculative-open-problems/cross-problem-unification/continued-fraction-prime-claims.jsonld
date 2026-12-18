@@ -18,6 +18,9 @@
     "papers/quantum-observable-universe/blocks/prop-stern-brocot-lawvere-cuts"
   ],
   "interprets": "papers/speculative-open-problems/blocks/conj-two-bridge-shell-volume",
+  "cites": [
+    "references/bailliewagstaff1980"
+  ],
   "tags": [
     "tier:speculative",
     "continued-fractions",

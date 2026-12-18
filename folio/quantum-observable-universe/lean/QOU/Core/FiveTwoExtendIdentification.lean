@@ -96,4 +96,28 @@ theorem landenArg_mem_Ioo {x : ℝ} (hx : x < 0) : 0 < x / (x - 1) ∧ x / (x - 
 
 /-! ## The identity regime `0 < x < 1`, and all three combined -/
 
+section LandenArg
+
+variable {R : Type*} [CommRing R]
+
+/-- `1 − x/(x−1) = 1/(1−x)`, over any commutative ring (`1/y` read as `Ring.inverse y`). -/
+theorem one_sub_landenArg (x : R) (h1 : IsUnit (x - 1)) (h2 : IsUnit (1 - x)) :
+    1 - x * Ring.inverse (x - 1) = Ring.inverse (1 - x) := by
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (x^2*Ring.inverse (x - 1)*Ring.inverse (1 - x) - x*Ring.inverse (x
+      - 1)*Ring.inverse (1 - x) + x*Ring.inverse (x - 1) + Ring.inverse (1 - x) - 1) * e1
+      + (Ring.inverse (x - 1)*(x - 1)*(x*Ring.inverse (x - 1) - 1)) * e2
+
+/-- `x/(x−1) = (−x)/(1−x)`. -/
+theorem landenArg_eq (x : R) (h1 : IsUnit (x - 1)) (h2 : IsUnit (1 - x)) :
+    x * Ring.inverse (x - 1) = (-x) * Ring.inverse (1 - x) := by
+  have e1 := Ring.mul_inverse_cancel _ h1
+  have e2 := Ring.mul_inverse_cancel _ h2
+  · linear_combination (-x*(x*Ring.inverse (x - 1)*Ring.inverse (1 - x) - Ring.inverse (x
+      - 1)*Ring.inverse (1 - x) + Ring.inverse (x - 1) + Ring.inverse (1 - x))) * e1
+      + (-x*Ring.inverse (x - 1)^2*(x - 1)) * e2
+
+end LandenArg
+
 end QOU.QBeta.FiveTwoExtendIdentification

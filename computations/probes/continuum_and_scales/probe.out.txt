@@ -1,0 +1,17 @@
+T2a exact: 2 - q - 1/q = -(q-1)^2/q at q = 9/4, 7/3: holds
+T1 d=4: corners 16, +1: 8, -1: 8
+T1 exact: 2^d corners, net chirality 0 for d = 1..6: holds
+q0 (proton pin string) = 1.1099785827513808
+ln q0 = a/xi = 0.10434072032;  xi/a = 1/ln q0 = 9.58398597343
+(a/xi)^2 = 0.0108869859168;  |Q| = (q-1)^2/q = 0.0108968667071
+|Q|/(a/xi)^2 = 1.00090757813059;  1 + (ln q)^2/12 = 1.0009072488264
+c_q = 1/(q-1) = 9.09267945615;  c_q * ln q = 0.948736724089
+relative O(a^2) artefact of the naive Laplacian at k = 1/xi: (a/xi)^2/12 = 0.000907249
+T4 (q0^2-1)^-6 = 6404.467188
+T4 (q0^2-1)^-7 = 27599.22196
+T4 (q0^2-1)^-8 = 118935.2729
+T4 (q0^2-1)^-14 = 761717052.5
+COMPARISON M_4C = M_Z (q0^2-1)^-7 with PDG M_Z: 2.51672e+6 GeV; M_R (k=14): 6.94595e+10 GeV
+T4 check: (q0^2-1)^-7 squared equals (q0^2-1)^-14: True
+T6 hbar_q = 0.099081716, eta_q = 0.892073801, chi_q = 0.819700911, c_q = 9.09267946
+T6 KMS forward/backward ratio per step exp(eps/T_q) = q0 = 1.10997858275 (dimensionless; no measured consumer located)

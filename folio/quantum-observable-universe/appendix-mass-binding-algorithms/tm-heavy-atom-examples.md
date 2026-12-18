@@ -2,7 +2,7 @@ The light-nucleus examples use only the bare :refterm[transfer matrix]{#transfer
 
 Recall: $s = q^{1/2} - q^{-1/2}$, $z = q^3/(q^2+1) = q^2/[2]_q$, $\hbar_q = 1 - q^{-1}$, $E_{\times} = \frac{1}{2}(q - q^{-1})$, and $\mu_0$ the conversion constant carrying the dimensionless bracket into $\mathrm{MeV}$. Exact $80$-digit bare transfer-matrix $Q$-values at $z(q_0^{(p)}) = q_0^{(p)3}/(q_0^{(p)2}+1)$ are tabulated in [Table A.3](#tbl:master-atlas-decays); the illustrative intermediate shell numerals in Examples 6--8 below retain an earlier pre-rationalized loop normalization and serve only to display the combinatorial structure of the $\binom{A}{2}$ generator sweep.
 
-## The magic number table
+**The magic number table**
 
 Shell closures occur at specific nucleon counts where the Gröbner--Shirshov word-length histogram is palindromic:
 
@@ -12,7 +12,7 @@ $$
 
 For nucleon count $X$, see [Table 1](#tbl:tm-heavy-atom-examples-table1-data). When $X$ is magic ($n_{\mathrm{out}} = 0$), the outermost shell is closed and the relevant shell size is $n_{\mathrm{shell}}(X)$.
 
-## The $Q$-value algorithm (summary)
+**The $Q$-value algorithm (summary)**
 
 **Input:** $(Z, N)$, aether parameter $q$.
 
@@ -23,7 +23,7 @@ For nucleon count $X$, see [Table 1](#tbl:tm-heavy-atom-examples-table1-data). W
 5. Add weak vertex $\Delta_{T_{3,5}} = -3.370$.
 6. Convert: $Q = |R_{\mathrm{bare}} + \Delta_{\mathrm{shell}} + \Delta_{T_{3,5}}| \times \hbar_q \cdot E_{\times} \cdot \mu_0$.
 
-## Example 6: Carbon-14 ($A = 14$, $Z = 6$, $N = 8$)
+**Example 6: Carbon-14 ($A = 14$, $Z = 6$, $N = 8$)**
 
 ${}^{14}\mathrm{C} \to {}^{14}\mathrm{N}$ ($\beta^-$: $\mathfrak{d} \to \mathfrak{u}$ at one neutron).
 
@@ -39,7 +39,7 @@ The parent's 8-neutron shell is closed. The Skein polynomial factors: $J_{8\math
 
 Leading-order: $t_{1/2} \approx 6690$ yr vs observed $5730$ yr. The 17% residual is the shell correction contribution. The $n = 8$ closed sub-link provides extra parent stability, increasing $\mathfrak{Q}_\beta$ via the $Q^5$ phase-space factor.
 
-## Example 7: Cobalt-60 ($A = 60$, $Z = 27$, $N = 33$)
+**Example 7: Cobalt-60 ($A = 60$, $Z = 27$, $N = 33$)**
 
 ${}^{60}\mathrm{Co} \to {}^{60}\mathrm{Ni}$ ($\beta^-$). An allowed Gamow--Teller transition where the daughter gains a proton shell closure.
 
@@ -61,7 +61,7 @@ $$
 
 $\mathcal{Q}_{\mathrm{exp}} \approx 0.318$ MeV. Error: $+61\%$. The residual measures shell structure not yet captured by the correction.
 
-## Example 8: Bismuth-210 ($A = 210$, $Z = 83$, $N = 127$)
+**Example 8: Bismuth-210 ($A = 210$, $Z = 83$, $N = 127$)**
 
 ${}^{210}\mathrm{Bi} \to {}^{210}\mathrm{Po}$ ($\beta^-$). The heaviest nucleus in the verification table, requiring $\binom{210}{2} = 21{,}945$ multiplications.
 
@@ -75,7 +75,7 @@ The converting neutron (position 83) affects $\sigma_0$ through $\sigma_{83}$. T
 
 See [Table 7](#tbl:tm-heavy-atom-examples-table7-data). The computation is exact. Every jet order through the $209$-jet is included in the product.
 
-## Summary: shell structure across the periodic table
+**Summary: shell structure across the periodic table**
 
 See [Table 8](#tbl:tm-heavy-atom-examples-table8-data).
 

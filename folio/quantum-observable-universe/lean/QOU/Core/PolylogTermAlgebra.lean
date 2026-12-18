@@ -1,5 +1,6 @@
 import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import Mathlib.Analysis.Analytic.OfScalars
 import Mathlib.Data.Real.Basic
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.Algebra.Order.Ring.GeomSum
@@ -72,5 +73,41 @@ theorem sum_range_pow_pow_eq {N : ℕ} {ζ : ℂ} (hζ : IsPrimitiveRoot ζ N) (
   · have hne : ζ ^ m ≠ 1 := fun h' => h ((hζ.pow_eq_one_iff_dvd m).mp h')
     rw [geom_sum_eq hne, ← pow_mul, mul_comm, pow_mul, hζ.pow_eq_one, one_pow, sub_self,
       zero_div]
+
+/-- On the open disc, a real term is at most `1 * |x| ^ n`. -/
+theorem realTerm_abs_le_pow {x : ℝ} (hx : |x| < 1) (s n : ℕ) :
+    |realTerm s x n| ≤ 1 * |x| ^ n := by
+  rw [abs_realTerm, one_mul]
+  refine (realTerm_le_pow (abs_nonneg x) s n).trans ?_
+  rw [pow_succ]
+  exact mul_le_of_le_one_right (pow_nonneg (abs_nonneg x) n) hx.le
+
+/-- On the closed disc, a real term of weight `s ≥ 2` is at most `1 / (n + 1) ^ 2`. -/
+theorem realTerm_abs_le_inv_sq {x : ℝ} (hx : |x| ≤ 1) {s : ℕ} (hs : 2 ≤ s) (n : ℕ) :
+    |realTerm s x n| ≤ 1 / ((n : ℝ) + 1) ^ 2 := by
+  rw [abs_realTerm]
+  refine (realTerm_le_inv (abs_nonneg x) hx s n).trans ?_
+  have h1 : (1 : ℝ) ≤ ((n + 1 : ℕ) : ℝ) := by exact_mod_cast Nat.succ_pos n
+  calc 1 / ((n + 1 : ℕ) : ℝ) ^ s ≤ 1 / ((n + 1 : ℕ) : ℝ) ^ 2 :=
+        one_div_pow_le_one_div_pow_of_le h1 hs
+    _ = 1 / ((n : ℝ) + 1) ^ 2 := by push_cast; ring
+
+/-- Every coefficient of `Li_s` has norm at most `1`. -/
+theorem norm_coeff_le_one (s n : ℕ) : ‖coeff s n‖ ≤ 1 := by
+  rcases Nat.eq_zero_or_pos n with rfl | hn
+  · simp [coeff]
+  · have h1 : (1 : ℝ) ≤ (n : ℝ) := by exact_mod_cast hn
+    simp only [coeff, hn.ne', if_false, norm_div, norm_one, norm_pow, Complex.norm_natCast]
+    exact div_le_one_of_le₀ (one_le_pow₀ h1) (by positivity)
+
+/-- The formal power series `∑ cₙ zⁿ` of `Li_s` has formal radius at least `1`. -/
+theorem radius_coeff_ge_one (s : ℕ) :
+    1 ≤ (FormalMultilinearSeries.ofScalars ℂ (coeff s)).radius := by
+  have h : ∀ n : ℕ,
+      ‖FormalMultilinearSeries.ofScalars ℂ (coeff s) n‖ * ((1 : NNReal) : ℝ) ^ n ≤ 1 := by
+    intro n
+    rw [FormalMultilinearSeries.ofScalars_norm]
+    simpa using norm_coeff_le_one s n
+  simpa using FormalMultilinearSeries.le_radius_of_bound _ 1 h
 
 end Polylog

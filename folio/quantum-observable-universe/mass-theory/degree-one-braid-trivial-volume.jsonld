@@ -17,7 +17,9 @@
     "papers/quantum-observable-universe/blocks/def-archimedean-realization-functor"
   ],
   "cites": [
-    "references/kashaev1997"
+    "references/kashaev1997",
+    "references/martelli2016",
+    "references/thurston1978"
   ],
   "tags": [
     "photon",

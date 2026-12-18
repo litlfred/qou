@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prop-quasi-spin-pairing-gap",
+  "@type": [
+    "folio-assistant-sci:Proposition",
+    "doco:Section"
+  ],
+  "label": "prop:quasi-spin-pairing-gap",
+  "kind": "proposition",
+  "title": "The odd–even pairing gap on one shell is $G\\Omega/2$ at every filling",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/lem-quasi-spin-seniority-energy"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quasi-spin-pairing-gap"
+  ],
+  "cites": [
+    "references/racah1943",
+    "references/kerman1961",
+    "references/bohr-mottelson-pines1958"
+  ],
+  "tags": [
+    "pairing",
+    "seniority",
+    "quasi-spin",
+    "odd-even",
+    "ring-first"
+  ],
+  "leanRef": "qou:QOU.Nuclear.QuasiSpinSeniorityStaggering.quasi_spin_pairing_gap_package",
+  "text": "quasi-spin-pairing-gap.md",
+  "provenance": "authored"
+}

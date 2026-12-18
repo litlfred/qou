@@ -12,17 +12,16 @@
   ],
   "label": "conj:root-of-unity-mtc-truncation",
   "kind": "conjecture",
-  "title": "At $q = e^{2\\pi i / k}$, the KLR algebra truncates to a Modular Tensor Category of non-abelian anyons",
+  "title": "At a root of unity, the truncated $U_q(\\mathfrak{sl}_2)$ category gives the non-abelian anyons",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-hecke-anyonic-aether",
-    "papers/quantum-observable-universe/blocks/conj-crystal-graph-realization"
+    "papers/quantum-observable-universe/blocks/conj-hecke-anyonic-aether"
   ],
   "cites": [
     "references/kitaev2006",
     "references/nayak2008",
     "references/bakalovkirillov2001",
-    "references/khovanovlauda2009",
-    "references/kashiwara1991"
+    "references/andersen1992",
+    "references/ariki2007finite"
   ],
   "tags": [
     "tier:S",
@@ -31,9 +30,8 @@
     "non-abelian-anyon",
     "root-of-unity",
     "klr",
-    "crystal-truncation"
+    "tilting-modules"
   ],
-  "leanRef": "qou:QOU.BraidsAndKnots.RootOfUnityMTCTruncation",
   "text": "root-of-unity-mtc-truncation.md",
   "provenance": "authored"
 }

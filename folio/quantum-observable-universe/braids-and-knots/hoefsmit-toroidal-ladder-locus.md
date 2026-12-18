@@ -21,7 +21,7 @@ Legendre reflection $\mu \mapsto -\mu - 1$. The half-integer degree shift —
 the signature of the toroidal harmonic family $P^\mu_{\nu - 1/2}$ — is
 forced by the Hoefsmit mixing structure, not imposed.*
 
-## Context
+**Context**
 
 The Hoefsmit seminormal block at axial distance $d$ mixes the two lepton
 channels with amplitude $b$ satisfying

@@ -36,6 +36,18 @@ def fr(x) -> Fraction:
     return to_fraction(x)
 
 
+def src(x) -> Fraction:
+    """A source constant as the exact decimal it was published as, when it is one of the
+    `codata_2022_source` / `codata_constants` constants (their mpf depends on the
+    precision active at import); otherwise `fr(x)`."""
+    try:
+        from codata_2022_source import source_fraction
+    except ImportError:
+        return fr(x)
+    f = source_fraction(x)
+    return f if f is not None else fr(x)
+
+
 def ball(x) -> arb:
     """An Arb ball for an exact rational (radius 0) or an existing ball."""
     if isinstance(x, arb):

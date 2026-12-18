@@ -1,0 +1,129 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0685",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Sector masses for particles are per-state expectations: `Tr_s(K^{⊗3}β)/dim W_s`; the β-decay functional (N33) is the per-state neutron-sector mass minus the per-state…",
+  "decides": "Normalise sector masses per state (÷3) or by the whole space (÷[2]3)?",
+  "statement": "Sector masses for particles are per-state expectations: `Tr_s(K^{⊗3}β)/dim W_s`; the β-decay functional (N33) is the per-state neutron-sector mass minus the per-state proton-sector mass, `([2]³/3)` times the C1 weight-trace difference.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "nuclear",
+    "mass",
+    "named-choices",
+    "q0"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Per-state expectation (÷ dim W)",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L262",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L262",
+      "quote": "Per-state expectation (÷ dim W)"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQME7M5jDmrTtdWQQQr6e6fNF"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQPb4t4Nn6xfPSXzLAiCUWc"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11686",
+      "url": "https://github.com/litlfred/qou/pull/11686"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#11656",
+      "url": "https://github.com/litlfred/qou/pull/11656"
+    },
+    {
+      "kind": "file",
+      "ref": "per-state PR (stacked on #11656)"
+    }
+  ],
+  "decidedAt": "2026-12-05",
+  "raisedAt": "2026-12-05",
+  "history": [
+    {
+      "at": "2026-12-05",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 262"
+    }
+  ],
+  "summary": "Sector masses for particles are per-state expectations: `Tr_s(K^{⊗3}β)/dim W_s`; the β-decay functional (N33) is the per-state neutron-sector mass minus the per-state…",
+  "createdAt": "2026-12-05",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L262",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11686",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "11656",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

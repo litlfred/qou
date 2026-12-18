@@ -7,7 +7,7 @@ export default conjecture({
   lean: {
     ref:
       "qou:QOU.BraidsAndKnots.HabiroResidueSumEquivalence.protonExample.archimedean_agreement",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: ["conj:gs-archimedean-agreement-trace"],
   cites: ["habiro2004"],

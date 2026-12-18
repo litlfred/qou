@@ -31,12 +31,13 @@ export default chapter({
         // Quark defs + properties re-homed to particle-interactions (Ch9)
         // per the cross-chapter triage — the nucleons there depend on them,
         // so the quark definitions are logically prior. This section is now
-        // the lepton sector.
+        // the lepton sector. neutrino-knot, borromean-quark and its table moved
+        // to mass-theory sec:borromean-nucleon-pair-skein-flavor (2026-12-14,
+        // reading order, #14479): the nucleon skein links them first.
         "electron-knot",
         "electron-knot-example",
         "electron-braid-closure-figure",
         "positron-knot",
-        "neutrino-knot",
         "antineutrino-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
@@ -44,8 +45,6 @@ export default chapter({
         "linking-relations-table-table3-data",
         "linking-relations-table-table4-data",
         "linking-relations-table-table5-data",
-        "borromean-quark",
-        "borromean-quark-table-data",
       ],
     }),
     section({
@@ -94,8 +93,10 @@ export default chapter({
         "categorical-neutron-exists-proof",
         "categorical-neutron-unique",
         "categorical-neutron-unique-proof",
+        "borromean-closure-position-symmetry",
         "antiparticle-crossing-reversal",
         "antiparticle-crossing-reversal-proof",
+        "antiparticle-mirror-volume",
         "chirality-trefoil-electron-positron",
       ],
     }),
@@ -113,6 +114,7 @@ export default chapter({
         "force-knot-identification",
         "weak-vertex-left-projector",
         "weak-vertex-left-projector-proof",
+        "weak-vertex-left-projector-scope",
         "torus-knot-genus-four-unique",
         "torus-knot-genus-four-unique-proof",
         "force-carrier-bring-uniqueness",
@@ -134,8 +136,6 @@ export default chapter({
         "em-coupling-projection-interpretation",
         "em-coupling-chern-simons",
         "cs-gram-determinant-ratio",
-        "gram-determinant-plancherel-ratio",
-        "gram-kappa-spectral-interpretation",
         "chern-simons-as-knot-invariant",
       ],
     }),
@@ -282,6 +282,7 @@ export default chapter({
         "hadron-half-life-fermi",
         "weak-kms-passivity-and-neutron-lifetime",
         "weak-kms-passivity-and-neutron-lifetime-proof",
+        "weak-kms-neutron-lifetime-comparison",
         "hadron-q-self-correction",
         "hadron-q-self-correction-table-data",
         "hadron-q-self-correction-sign",
@@ -323,6 +324,9 @@ export default chapter({
         "rydberg-content-ladder",
         "rydberg-qdim-ladder-not-rydberg",
         "rydberg-scale-balance",
+        "p-shell-term-ratio",
+        "p-shell-term-ratio-proof",
+        "p-shell-term-ratio-comparison",
         "quantum-dilogarithm-volume",
         "quantum-dilogarithm-binding-energy",
         "quantum-dilogarithm-volume-derivation",
@@ -360,6 +364,7 @@ export default chapter({
         "shell-closure-normal-form-table3-data",
         "shell-closure-normal-form-table2-data",
         "shell-closure-normal-form-table1-data",
+        "rem-shell-closure-palindromic-histogram",
       ],
     }),
     section({

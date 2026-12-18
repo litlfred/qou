@@ -1,0 +1,23 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:yukawa-resolvent-formfactor-a3-coulomb-shape",
+  "kind": "proof",
+  "title": "Ordered-ring resolvent bounds, second-order dispersion jet expansion, exponential-envelope origin jets, central-binomial Wallis descent, and polynomial Helmholtz differentiation",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-yukawa-resolvent-formfactor-a3-coulomb-shape",
+    "papers/quantum-observable-universe/blocks/prop-framing-spin-orbit-shell-and-yukawa-mirror-coulomb"
+  ],
+  "leanRef": "qou:QOU.EightfoldWay.complete_shape_square_hierarchy_and_3he_target_proximity",
+  "text": "yukawa-resolvent-formfactor-a3-coulomb-shape-proof.md",
+  "provenance": "authored"
+}

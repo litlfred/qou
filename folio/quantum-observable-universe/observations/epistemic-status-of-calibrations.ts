@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:epistemic-status-of-calibrations",
   title:
-    "Epistemic status of CAL-1, CAL-2, CAL-3 — what is genuinely derived vs what is pinned",
+    "Epistemic status of $\\mathrm{Cal}_e$, $\\mathrm{Cal}_q$, and $\\mathrm{Cal}_\\pi$: what is genuinely derived versus what is pinned",
   interprets: "def:three-calibration-discipline",
   uses: [
     "rem:glossary-estimate-status",

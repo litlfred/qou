@@ -1,0 +1,31 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-skein-transseries-grade-and-counting-decision-barrier",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:skein-transseries-grade-and-counting-decision-barrier",
+  "kind": "proof",
+  "title": "Proof of transseries grade separation, logical independence of the Toda transfer, and independence of Kummer specializations",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-skein-transseries-grade-and-counting-decision-barrier",
+    "papers/quantum-observable-universe/blocks/prop-bounded-width-trace-cost",
+    "papers/quantum-observable-universe/blocks/prop-jvw-tractable-orders",
+    "papers/quantum-observable-universe/blocks/prop-cocenter-trace-and-outer-derivation-wall"
+  ],
+  "cites": [
+    "references/jaeger1990",
+    "references/arora2009",
+    "references/aaronsonwigderson2009",
+    "references/conway1976",
+    "references/mulmuleysohoni2001"
+  ],
+  "text": "skein-transseries-grade-and-counting-decision-barrier-proof.md",
+  "provenance": "authored"
+}

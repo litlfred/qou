@@ -80,7 +80,8 @@ theorem chiral_odd_rank_two {K : Type*} [Field K] [DecidableEq K] (d u v : K) (h
     (h2 : d ^ 2 - 2 ≠ 0) (hu : u ≠ 0) (hv : v ≠ 0) :
     (F d * diagonal ![0, u, v] * F d).rank = 2 := by
   have hF : IsUnit (F d).det := by
-    have := congrArg Matrix.det (F_sq d h1 h2)
+    have := congrArg Matrix.det
+      (F_sq d (isUnit_iff_ne_zero.mpr h1) (isUnit_iff_ne_zero.mpr h2))
     rw [det_mul, det_one] at this
     exact isUnit_of_mul_eq_one _ _ this
   rw [rank_mul_eq_left_of_isUnit_det _ _ hF, rank_mul_eq_right_of_isUnit_det _ _ hF,

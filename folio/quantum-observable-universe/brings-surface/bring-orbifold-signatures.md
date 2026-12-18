@@ -8,6 +8,8 @@ $$
 
 *So $\mathcal{B}/S_5 = (0;2,4,5)$, $\mathcal{B}/A_5 = (0;2,5,5)$, $\mathcal{B}/S_4 = (0;2,2,2,4)$, $\mathcal{B}/F_{20} = (0;4,4,5)$, $\mathcal{B}/A_4 = (1;2)$, $\mathcal{B}/(S_3\times S_2) = (0;2^5)$ and $\mathcal{B}/S_3 = (0;2^6)$.*
 
-*(ii) The quotient $\mathcal{B}/(H\times\langle c\rangle)$ has a mirror if and only if $H$ contains a transposition or a double transposition, and then its boundary is one curve. For the seven recovery subgroups it is a disc with corner reflectors $2,4,5$ ($S_5$), a disc with corners $2,5,5$ ($A_5$), a disc with one cone point $2$ and corners $2,4$ ($S_4$), a disc with cone $4$ and corner $5$ ($F_{20}$), a Möbius band with one corner $2$ ($A_4$), a disc with cone $2$ and corners $2,2,2$ ($S_3 \times S_2$), and a disc with cones $2,2,2$ ($S_3$).*
+*(ii) For $g \in S_5$, the orientation-reversing element $(g, c)$ fixes a point of $\mathcal{B}$ if and only if $g$ is a transposition or a double transposition. A transposition fixes $6$ vertices and $6$ edges pointwise; a double transposition fixes $4$ vertices, reverses $4$ edges and maps $8$ faces to themselves.*
 
-*(iii) Every one of the $38$ quotients satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) - \tfrac12\sum(1 - 1/n) = \chi(\mathcal{B})/|K| = -6/|K|$.*
+*(iii) Each of the $19$ orientable quotients satisfies the orbifold Euler characteristic formula $\chi(X) - \sum(1 - 1/m) = \chi(\mathcal{B})/|H| = -6/|H|$.*
+
+*The non-orientable quotients $\mathcal{B}/(H \times \langle c\rangle)$ are described in [the reflecting quotients](#rem:bring-orbifold-reflection-quotients).*

@@ -16,6 +16,7 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/def-up-quark",
     "papers/quantum-observable-universe/blocks/def-down-quark",
+    "papers/quantum-observable-universe/blocks/def-strange-quark",
     "papers/quantum-observable-universe/blocks/def-antiparticle"
   ],
   "tags": [
@@ -26,7 +27,10 @@
   ],
   "defines": [
     "quark",
-    "antiquark"
+    "antiquark",
+    "charm-quark",
+    "bottom-quark",
+    "top-quark"
   ],
   "leanRef": "qou:QOU.StandardModel.Particles.Quark",
   "text": "quark.md",

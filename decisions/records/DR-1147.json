@@ -1,0 +1,93 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1147",
+  "status": "raised",
+  "kind": "named-choice",
+  "milestone": "qou-nt00",
+  "title": "N43: The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial…",
+  "decides": "Can named choice N43 be derived, merged or retired, or must it stay a choice?",
+  "statement": "N43: The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\\mathbb R$ at $q > 1$, because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged.",
+  "topics": [
+    "named-choices",
+    "nuclear-shell-and-bond"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:named-choices-thread",
+      "name": "Named-choices thread agent",
+      "kind": "agent",
+      "role": "recommender"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "file",
+      "ref": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
+      "url": "https://github.com/litlfred/qou/blob/9120c480d/folio/quantum-observable-universe/introduction/intro-named-choices.md#L18"
+    }
+  ],
+  "history": [
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from the N-table register, row 48"
+    }
+  ],
+  "extensions": {
+    "register": "folio/quantum-observable-universe/introduction/intro-named-choices.md",
+    "order": 13,
+    "groupCell": "Nuclear shell and bond",
+    "group": "Nuclear shell and bond",
+    "idCell": ":defterm[N43]{#named-choice-n43}",
+    "statementCell": "The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial normalisation; (c) shared radial length scale between the Reeb term and the central well; and (d) the Thomas radial reduction $D = -(q-1)/4$. The intrinsic three-dimensional $\\mathrm{SU}_q(2)$ Reeb spinor lift (clause (a)) is fixed without a free multiplier: requiring vanishing off-diagonal horizontal–vertical chiral drift at unit horizontal weight uniquely determines the vertical couplings $\\beta_+ = -2q^2$ and $\\beta_- = 2q^{-2}$, whose $q \\to 1$ doubled Levi-Civita characteristic polynomial factors as $(\\Lambda - (2n+3))(\\Lambda + (2n+1))$ with branch separation $4(n+1)$. Across mass number, no single constant half-factor fits both the light ${}^5\\mathrm{He}$ $p$-wave splitting and the heavy $N = 50, 82$ two-neutron shell gaps, so an $A$- or $l$-dependent radial overlap across (b)–(d) carries the remaining freedom. In the Dirac reduction the factor $1/2$ between the premise and $\\kappa = q - 1$ is equivalent to the Lorentz split of the well (balanced $V_S = -V_V$ against one channel; Ginocchio, nucl-th/9710019); the corpus operator has no vector-type term and does not fix that split. Clause (b)'s raw and kinetic readings differ by $q^{-2}$, never by $2$, and a constant Reeb lift carries no $l\\cdot s$ source, so clause (c) is load-bearing. A named candidate for the weight is $1/[2]_q = q^{-2} z_2$, the writhe-blind framed curl factor on the spin doublet ($0.54\\,\\%$ below $1/2$ at $q_0$); its identification with the $l\\cdot s$ weight is refuted beyond leading order: the Conditional hypothesis admits no realisation over $\\mathbb R$ at $q > 1$, because the monodromy's $l\\cdot s$ shape is $[2l+1]/(2l+1)$ and no $l$-independent weight fits it, and the monodromy, which on $V_l \\otimes V_{1/2}$ is exactly $q^{4\\,L\\cdot S}$, is traceless and without a $1/[2]$ factor (clause (e), the Lorentz channel split of the well, vector-only against balanced, is the factor $2$; the corpus has no vector-channel carrier, the framing phase being excluded since a gauge phase is isospectral and a constant shift leaves $l\\cdot s$ unchanged, and a radius-dependent writhe rate remains an open Reading). Rows that use the light-end alternative are Conditional on it; $q_0$ is unchanged.",
+    "restsOnCell": "—",
+    "ids": [
+      "N43"
+    ],
+    "counted": true,
+    "epic": "qou-nt13"
+  },
+  "workItem": "qou-nq43",
+  "summary": "N43: The spin-orbit radial-normalisation premise class setting the effective shell-model $l\\cdot s$ coefficient $\\kappa$: (b) raw $q^{-2}(q-1)$ versus kinetic $q-1$ radial…",
+  "createdAt": "2026-12-11",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "folio/quantum-observable-universe/introduction/intro-named-choices.md#L18",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "reviewer"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "named-choices-thread",
+        "displayName": "Named-choices thread agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "bean",
+        "id": "qou-nq43"
+      }
+    ]
+  }
+}

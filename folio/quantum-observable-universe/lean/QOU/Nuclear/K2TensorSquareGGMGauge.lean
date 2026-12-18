@@ -212,14 +212,14 @@ def newtonSlopes3Convex (d : Order3Valuations) : Multiset ℚ :=
 /-- Explicit `K[X]` coefficients at `w = 1/x` of the order-3 operator `(σ̃ - 1) ∘ L_GGM`,
 built directly from `ThetaSlopeArithmetic.ggmA0`, `ggmA1`, `ggmA2` under `σ̃(w) = q w`:
 `L₃ = q² w σ̃³ + (1 - (2q² + q) w) σ̃² + (-1 + (q² + 2q) w) σ̃ - q w`. -/
-noncomputable def extGgmA0 {K : Type*} [Field K] (q : K) : K[X] := -ggmA0 q
-noncomputable def extGgmA1 {K : Type*} [Field K] (q : K) : K[X] := -1 + C (q ^ 2 + 2 * q) * X
-noncomputable def extGgmA2 {K : Type*} [Field K] (q : K) : K[X] := 1 - C (2 * q ^ 2 + q) * X
-noncomputable def extGgmA3 {K : Type*} [Field K] (q : K) : K[X] := C (q ^ 2) * X
+noncomputable def extGgmA0 {K : Type*} [CommRing K] (q : K) : K[X] := -ggmA0 q
+noncomputable def extGgmA1 {K : Type*} [CommRing K] (q : K) : K[X] := -1 + C (q ^ 2 + 2 * q) * X
+noncomputable def extGgmA2 {K : Type*} [CommRing K] (q : K) : K[X] := 1 - C (2 * q ^ 2 + q) * X
+noncomputable def extGgmA3 {K : Type*} [CommRing K] (q : K) : K[X] := C (q ^ 2) * X
 
 /-- **Ore-product identity at `w = 1/x`:** the coefficients `(extGgmA0..extGgmA3)` equal the
 left Ore composition `(σ̃ - 1) ∘ (ggmA2 σ̃² + ggmA1 σ̃ + ggmA0)` under `w ↦ q w`. -/
-theorem extGgm_ore_factorization {K : Type*} [Field K] (q : K) :
+theorem extGgm_ore_factorization {K : Type*} [CommRing K] (q : K) :
     extGgmA3 q = (ggmA2 q).comp (C q * X) ∧
     extGgmA2 q = (ggmA1 q).comp (C q * X) - ggmA2 q ∧
     extGgmA1 q = (ggmA0 q).comp (C q * X) - ggmA1 q ∧

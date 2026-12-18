@@ -56,7 +56,6 @@ open YoungDiagram
 /-- **A cell's hook length is positive** — its own arm contains it. -/
 theorem hookLength_pos {mu : YoungDiagram} {c : ℕ × ℕ} (hc : c ∈ mu.cells) :
     0 < hookLength mu c := by
-  classical
   have hmem : c ∈ mu.cells.filter (fun d => d.1 = c.1 ∧ c.2 ≤ d.2) := by
     simp [Finset.mem_filter, hc]
   have h1 : 0 < (mu.cells.filter (fun d => d.1 = c.1 ∧ c.2 ≤ d.2)).card :=

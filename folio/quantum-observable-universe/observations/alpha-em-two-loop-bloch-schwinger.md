@@ -1,4 +1,4 @@
-**Conjecture.** At $q > 1$ the electromagnetic coupling $\alpha > 0$ satisfies the two-loop Bring–Schwinger fixed-point equation
+At $q > 1$ the electromagnetic coupling $\alpha > 0$ satisfies the two-loop Bring–Schwinger fixed-point equation
 $$\frac1\alpha = q[9]_q[10]_q + \frac{2g}{\mathrm{Area}} + \alpha H_q\bigl(1 - h^2\alpha\bigr) + c_2\,\alpha^2,\qquad c_2 = \frac{(q+q^{-1})\,\Delta_{B_3}(q)}{64\pi^2},$$
 on the Bring surface of genus $g = 4$, with $h = q - q^{-1}$, $H_q$ the Habiro norm, and $\Delta_{B_3}(q) = \zeta(3) - \mathrm{Li}_3(q^{-2}) \ge 0$ the weight-three Bloch defect.
 

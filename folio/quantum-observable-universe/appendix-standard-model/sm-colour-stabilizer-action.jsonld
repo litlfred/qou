@@ -15,7 +15,8 @@
   "title": "Colour stabilizer action on the state space",
   "uses": [
     "papers/quantum-observable-universe/blocks/def-gauge-action-groupoid",
-    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation"
+    "papers/quantum-observable-universe/blocks/conj-sm-gauge-truncation",
+    "papers/quantum-observable-universe/blocks/prop-sm-colour-schur-weyl-commutant"
   ],
   "cites": [
     "references/baez2002",
@@ -30,7 +31,7 @@
     "octonion",
     "open-problem"
   ],
-  "leanRef": "qou:QOU.StandardModel.ColourBridge",
+  "leanRef": "qou:QOU.StandardModel.JimboColour.ColourCrossingGaugeAction",
   "text": "sm-colour-stabilizer-action.md",
   "provenance": "authored"
 }

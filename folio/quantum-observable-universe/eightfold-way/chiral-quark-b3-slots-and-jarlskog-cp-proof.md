@@ -1,0 +1,15 @@
+*Item 1.* Direct $2 \times 2$ coordinate multiplication over $R$ using $q\,q^{-1} = 1$ verifies the quadratic relation $\rho(\sigma_i)^2 = (q - q^{-1})\rho(\sigma_i) + \mathrm{id}$, the involution $\rho(\Delta_3)^2 = \mathrm{id}$, and $\rho(\Delta_3)\rho(\sigma_0)\rho(\Delta_3) = \rho(\sigma_1)$. By induction on $n$, $\rho(\sigma_0)^n$ is lower-triangular with diagonal $(q^n, (-q^{-1})^n)$ and lower-left entry $f_n$, while $\rho(\sigma_1)^n$ is upper-triangular with diagonal $((-q^{-1})^n, q^n)$ and upper-right entry $f_n$. At odd exponents $2j + 1$ and $2k + 1$, $(-q^{-1})^{2j+1} = -q^{-(2j+1)}$ and $\det\nolimits_2\rho(\sigma_i^{2j+1}) = -1$. Inverting $\rho(\sigma_1^{2k+1})$ via $\det\nolimits_2 = -1$ and taking the commutator $[\rho(\sigma_0^{2j+1}), \rho(\sigma_1^{-(2k+1)})]$ factors out $f_{2j+1} f_{2k+1}$, reducing its $2 \times 2$ determinant in $R$ to $(q^2 + 1 + q^{-2})f_{2j+1}^2 f_{2k+1}^2$. When $q > 1$, $(q + q^{-1})f_{2m+1} = q^{2m+1} + q^{-(2m+1)} > 0$ with $q + q^{-1} > 0$, forcing $f_{2m+1} > 0$ and $(q^2 + 1 + q^{-2})f_{2j+1}^2 f_{2k+1}^2 > 0$. Appending a third diagonal block $c_u > 0$ to $\rho(\sigma_0^{2j+1})$ ($\det\nolimits_2 = -1$) and $c_d > 0$ to $\rho(\sigma_1^{-2k})$ ($\det\nolimits_2 = +1$) gives $\det\nolimits_3 M_u = -c_u$ and $\det\nolimits_3 M_d = +c_d$, so $(\det\nolimits_3 M_u)(\det\nolimits_3 M_d) = -c_u c_d < 0$.
+
+*Item 2.* When every entry of $V$ has zero imaginary part in $R[i]$, the four-fold product $V_{12}V_{23}V_{13}^* V_{22}^*$ lies in $R$, so its imaginary part is $0$. For $H_d = \mathrm{diag}(d_1, d_2, d_3)$ and Hermitian $H_u$, the commutator $C := [H_u, H_d]$ has zero diagonal and skew-entries $C_{rs} = (d_s - d_r)h_{rs}$ ($r < s$), $C_{sr} = -(d_s - d_r)h_{rs}^*$. Expanding $\det\nolimits_3 C = C_{12}C_{23}C_{31} + C_{13}C_{32}C_{21}$ in $R[i]$ gives
+
+$$
+  \det\nolimits_3[H_u, H_d]
+  \;=\;
+  -(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\bigl(h_{12}h_{23}h_{13}^* - h_{12}^* h_{23}^* h_{13}\bigr)
+  \;=\;
+  -2i\,(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)\,\mathrm{Im}\bigl(h_{12}h_{23}h_{13}^*\bigr).
+$$
+
+If $H_u$ is real symmetric ($h_{rs} \in R$), $\mathrm{Im}(h_{12}h_{23}h_{13}^*) = 0$. Likewise, for $h_{rs}' = \eta_r a_{rs}\eta_s^*$ with $a_{rs} \in R$ and $\eta_r\eta_r^* = 1$, $h_{12}' h_{23}' (h_{13}')^* = a_{12}a_{23}a_{13}(\eta_1\eta_1^*)(\eta_2\eta_2^*)(\eta_3\eta_3^*) = a_{12}a_{23}a_{13} \in R$, whose imaginary part vanishes.
+
+*Item 3.* In $R[\zeta_5] = R \cdot 1 \oplus R \cdot \zeta_5 \oplus R \cdot \zeta_5^2 \oplus R \cdot \zeta_5^3$ with $\zeta_5^4 = -1 - \zeta_5 - \zeta_5^2 - \zeta_5^3$, one has $\zeta_5^5 = 1$ and $\zeta_5^7 = \zeta_5^2 = \overline{\zeta_5^3}$. Subtracting $\overline{\zeta_5^r}$ from $\zeta_5^r$ yields non-zero basis coefficients $\pm 1$ for every $r \in \{1, 2, 3, 4\}$. Substituting $h_{12} = f_3(c_5 + i s_5)$, $h_{23} = f_5$, and $h_{13} = f_7$ into Item 2 gives $\mathrm{Im}(h_{12}h_{23}h_{13}^*) = f_3 f_5 f_7 s_5 > 0$, whence $\mathrm{Im}(\det\nolimits_3[H_u, H_d]) = -2(d_2 - d_1)(d_3 - d_2)(d_3 - d_1)f_3 f_5 f_7 s_5 < 0$.

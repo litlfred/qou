@@ -1,0 +1,116 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0632",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Open ± signs depend on two bits, recorded and not adopted: time χ (ε/GMO and Λ–Σ⁰, Gm orientation, crossing) and complex C (chirality, Bring orientation, Stokes ±i, Y with the T₃…",
+  "decides": "How many sign bits should the open ± signs depend on?",
+  "statement": "Open ± signs depend on two bits, recorded and not adopted: time χ (ε/GMO and Λ–Σ⁰, Gm orientation, crossing) and complex C (chirality, Bring orientation, Stokes ±i, Y with the T₃ order).",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Two bits, record both, adopt none",
+      "chosen": true
+    },
+    {
+      "label": "One bit via the unit circle",
+      "chosen": false
+    },
+    {
+      "label": "Keep each sign open separately",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L769",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L769",
+      "quote": "Two bits, record both, adopt none"
+    },
+    {
+      "kind": "message",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMPV4U6DhNXEb5g5aABgDmMR"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11357",
+      "url": "https://github.com/litlfred/qou/pull/11357"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 769"
+    }
+  ],
+  "summary": "Open ± signs depend on two bits, recorded and not adopted: time χ (ε/GMO and Λ–Σ⁰, Gm orientation, crossing) and complex C (chirality, Bring orientation, Stokes ±i, Y with the T₃…",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L769",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11357",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

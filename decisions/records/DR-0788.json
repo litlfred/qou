@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0788",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Narrative proofs explain: each is the human version of the Lean statements, with a short opening on why the result holds and a sentence tying each step to the next, never a list…",
+  "decides": "Narrative proofs explain: each is the human version of the Lean statements, with a short opening on why the result holds and a sentence tying each step to the next, never a list…",
+  "statement": "Narrative proofs explain: each is the human version of the Lean statements, with a short opening on why the result holds and a sentence tying each step to the next, never a list copied from Lean. The KG carries the rule.",
+  "topics": [
+    "lean",
+    "knowledge-graph",
+    "paper",
+    "accuracy",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L96",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L96",
+      "quote": "Make sure the proofs are explanatory. Not just the simple statements of facts, but give good explanation as to why these fit together and how they relate. Don't need to go into a lot of exposition but it shouldn't just be a list that is copied over from lean statements … The goal is to create a human version of the wean statements which needs a bit more exposition … Make sure the knowledge graph is updated with those skills … And if a lean proof is very compact, it may need to be unfolded for human consumption. Use the unfold tag as a clue or perhaps there's other markers in the. What are the "
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12896",
+      "url": "https://github.com/litlfred/qou/pull/12896"
+    },
+    {
+      "kind": "file",
+      "ref": "KG requirement `req-narrative-proof-exposition` (`skills/requirements/narrative-proof-exposition.ts`); skills `proof-narrative-lean-equivalence`, `proof-conciseness`; issue #12896"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 96"
+    }
+  ],
+  "summary": "Narrative proofs explain: each is the human version of the Lean statements, with a short opening on why the result holds and a sentence tying each step to the next, never a list…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L96",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12896",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,6 +1,6 @@
 Hydrogen $\mathcal{A}(1,0)$ derived from $3 \times \gamma\gamma$ pair production.
 
-## Derivation chain
+**Derivation chain**
 
 $$
   3(\gamma\gamma) \xrightarrow{\text{pair prod.}} (\mathfrak{u}_1, \mathfrak{u}_2, \mathfrak{d}_3) + (\bar{\mathfrak{u}}_1, \bar{\mathfrak{u}}_2, \bar{\mathfrak{d}}_3) \xrightarrow{\mathcal{B}_3} \xrightarrow{\text{gluon } \sigma_0^2} \mathfrak{p} \xrightarrow{\sigma_0} \mathfrak{p} \cdot \sigma_0 \cdot \sigma_0\sigma_1\sigma_0 = \mathcal{A}(1,0)
@@ -15,7 +15,7 @@ $$
   \mathcal{A}(1,0) = \mathrm{NF}(\mathfrak{p} \cdot \sigma_0 \cdot e^-).
 $$
 
-## Hydrogen NF
+**Hydrogen NF**
 
 $$
   \mathrm{NF}(\mathcal{A}(1,0)) = +0.090\,\mathbf{1} + 1.018\sigma_0 - 0.024\sigma_1 + 0.213 L_+ + 0.112 L_- + 0.080 e^-.

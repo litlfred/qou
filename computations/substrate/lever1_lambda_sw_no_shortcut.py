@@ -18,11 +18,12 @@ from pathlib import Path as _Path
 _sys.path.insert(0, str(_Path(__file__).resolve().parent.parent))
 _sys.path.insert(0, str(_Path(__file__).resolve().parent))
 import _path_bridge as _bridge  # noqa: F401,E402
-import json, os, sys
+import os, sys
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "qou-substrate", "python"))
 import sympy as sp
 import mpmath as mp
 from qou_substrate import constants as C
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 q = sp.Symbol("q", positive=True)
 aD2 = sp.Integer(1)
@@ -107,9 +108,7 @@ from witness_base import WitnessBuilder  # noqa: E402 — P30 rollup (bean cmiy)
 WitnessBuilder.stamp_staleness_metadata(witness, script_path=__file__, engine="sympy")
 witness["scriptFile"] = os.path.basename(__file__)
 out = os.path.join(os.path.dirname(__file__), "lever1-lambda-sw-no-shortcut.witness.json")
-with open(out, "w", encoding="utf-8") as f:
-    json.dump(witness, f, indent=2)
-    f.write("\n")
+atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
 print(f"tau_seed (forced by wired anchors) = {results['tau_seed_forced_by_wired_anchors']}")
 print(f"  integer? {results['tau_seed_is_integer']}   nearest {results['nearest_integer']}   golden tau(phi^2)={results['golden_tau_phi2']}")

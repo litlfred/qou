@@ -1,4 +1,4 @@
-import QOU.MassTheory.QuantumSl2LinkDiagramInvariant
+import BraidKnotOctonion.QuantumSl2LinkDiagramRing
 import Mathlib.RingTheory.HahnSeries.PowerSeries
 import Mathlib.RingTheory.HahnSeries.Summable
 import Mathlib.RingTheory.PowerSeries.WellKnown
@@ -9,20 +9,21 @@ import Mathlib.RingTheory.PowerSeries.Inverse
 
 `HasRes x r`: the Laurent series `x` lies in `K⟦ℏ⟧` and its constant term is `r`. This is the
 reduction `K⟦ℏ⟧ → K` at `ℏ = 0`, read on the subring `K⟦ℏ⟧ ⊆ K((ℏ))`. It is closed under the ring
-operations, finite sums and products, and inverses of elements with nonzero residue. `MRes` is the
-entrywise version for matrices, closed under products, Kronecker products, determinants and
-inverses (through the adjugate).
+operations, finite sums and products, and inverses (`Ring.inverse`) of elements whose residue is a
+unit. `MRes` is the entrywise version for matrices, closed under products, Kronecker products,
+determinants and inverses (through the adjugate) when the residue determinant is a unit.
 
-Pure algebra over a field. No measured values.
+Pure algebra over a commutative ring (§7c); over a field "unit" is "nonzero" and `Ring.inverse` is
+`⁻¹`. No measured values.
 -/
 
 namespace QOU.Mass.QuantumSl2.Residue
 
 open PowerSeries
 
-variable {K : Type*} [Field K]
+variable {K : Type*} [CommRing K]
 
-/-- `K((ℏ))`, written as Hahn series over `ℤ`. -/
+/-- `K((ℏ))`, written as Hahn series over `ℤ` (a ring; a field when `K` is). -/
 local notation "𝕃" => HahnSeries ℤ K
 
 /-- `x ∈ K⟦ℏ⟧ ⊆ K((ℏ))` with constant term `r`. -/
@@ -111,21 +112,39 @@ theorem HasRes.ne_zero {x : 𝕃} {r : K} (hx : HasRes x r) (hr : r ≠ 0) : x �
   rw [← map_zero (HahnSeries.ofPowerSeries ℤ K)] at h
   rw [HahnSeries.ofPowerSeries_injective h, map_zero]
 
-theorem HasRes.inv {x : 𝕃} {r : K} (hx : HasRes x r) (hr : r ≠ 0) : HasRes x⁻¹ r⁻¹ := by
+/-- A ring hom commutes with `Ring.inverse` at a unit. -/
+private theorem map_inverse {A B : Type*} [CommRing A] [CommRing B] (f : A →+* B) {x : A}
+    (hx : IsUnit x) : f (Ring.inverse x) = Ring.inverse (f x) := by
+  obtain ⟨u, rfl⟩ := hx
+  have h : f (u : A) = ((Units.map (f : A →* B) u : Bˣ) : B) := rfl
+  rw [Ring.inverse_unit, h, Ring.inverse_unit]
+  rfl
+
+/-- An element of `K⟦ℏ⟧` whose residue is a unit is a unit. -/
+theorem HasRes.isUnit {x : 𝕃} {r : K} (hx : HasRes x r) (hr : IsUnit r) : IsUnit x := by
   obtain ⟨f, rfl, rfl⟩ := hx
-  refine ⟨f⁻¹, ?_, constantCoeff_inv f⟩
-  refine eq_inv_of_mul_eq_one_left ?_
-  rw [← map_mul, PowerSeries.inv_mul_cancel _ hr, map_one]
+  exact (PowerSeries.isUnit_iff_constantCoeff.mpr hr).map _
 
-theorem HasRes.div {x y : 𝕃} {r t : K} (hx : HasRes x r) (hy : HasRes y t) (ht : t ≠ 0) :
-    HasRes (x / y) (r / t) := by
-  rw [div_eq_mul_inv, div_eq_mul_inv]; exact hx.mul (hy.inv ht)
+/-- **Inverse.** If the residue is a unit, `Ring.inverse x` has residue `Ring.inverse r`. -/
+theorem HasRes.inverse {x : 𝕃} {r : K} (hx : HasRes x r) (hr : IsUnit r) :
+    HasRes (Ring.inverse x) (Ring.inverse r) := by
+  obtain ⟨f, rfl, rfl⟩ := hx
+  have hf : IsUnit f := PowerSeries.isUnit_iff_constantCoeff.mpr hr
+  exact ⟨Ring.inverse f, map_inverse _ hf, map_inverse _ hf⟩
 
-theorem HasRes.zpow {x : 𝕃} {r : K} (hx : HasRes x r) (hr : r ≠ 0) (n : ℤ) :
-    HasRes (x ^ n) (r ^ n) := by
+theorem HasRes.mul_inverse {x y : 𝕃} {r t : K} (hx : HasRes x r) (hy : HasRes y t)
+    (ht : IsUnit t) : HasRes (x * Ring.inverse y) (r * Ring.inverse t) :=
+  hx.mul (hy.inverse ht)
+
+/-- **Integer powers of units.** -/
+theorem HasRes.units_zpow {u : 𝕃ˣ} {v : Kˣ} (hu : HasRes (u : 𝕃) (v : K)) (n : ℤ) :
+    HasRes ((u ^ n : 𝕃ˣ) : 𝕃) ((v ^ n : Kˣ) : K) := by
   rcases n with n | n
-  · simpa using hx.pow n
-  · simpa using (hx.pow (n + 1)).inv (pow_ne_zero _ hr)
+  · simpa using hu.pow n
+  · have h := (hu.pow (n + 1)).inverse ((v ^ (n + 1)).isUnit.map (MonoidHom.id K))
+    rw [← Units.val_pow_eq_pow_val, ← Units.val_pow_eq_pow_val, Ring.inverse_unit,
+      Ring.inverse_unit] at h
+    simpa only [zpow_negSucc] using h
 
 /-! ### Matrices -/
 
@@ -197,10 +216,10 @@ theorem MRes.adjugate [Fintype m] [DecidableEq m] {A : Matrix m m 𝕃} {A₀ : 
   refine (hA.updateRow j fun k => ?_).det
   simp only [Pi.single_apply]; exact hasRes_ite _ hasRes_one hasRes_zero
 
-/-- **Inverse.** If the residue has nonzero determinant, the inverse has the inverse residue. -/
+/-- **Inverse.** If the residue has a unit determinant, the inverse has the inverse residue. -/
 theorem MRes.inv [Fintype m] [DecidableEq m] {A : Matrix m m 𝕃} {A₀ : Matrix m m K}
-    (hA : MRes A A₀) (h₀ : A₀.det ≠ 0) : MRes A⁻¹ A₀⁻¹ := by
-  rw [Matrix.inv_def, Matrix.inv_def, Ring.inverse_eq_inv', Ring.inverse_eq_inv']
-  exact MRes.smul (hA.det.inv h₀) hA.adjugate
+    (hA : MRes A A₀) (h₀ : IsUnit A₀.det) : MRes A⁻¹ A₀⁻¹ := by
+  rw [Matrix.inv_def, Matrix.inv_def]
+  exact MRes.smul (hA.det.inverse h₀) hA.adjugate
 
 end QOU.Mass.QuantumSl2.Residue

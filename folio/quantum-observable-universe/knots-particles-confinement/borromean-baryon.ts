@@ -15,4 +15,13 @@ export default definition({
   // pairwise crossings that prop:pairwise-interaction-decomposition (part 3)
   // shows to be the minimum for a mutually-interacting triple.
   uses: ["def:hadron", "prop:pairwise-interaction-decomposition", "sec:knot-notation-convention"],
+  computation: {
+    engine: "python+mpmath",
+    script:
+      "computations/standard_model/ntable_roots_n26_n46_n67_probe.py",
+    witness:
+      "computations/standard_model/ntable-roots-n26-n46-n67.witness.json",
+    status: "verified",
+    requires: ["mpmath", "sympy"],
+  },
 });

@@ -1,0 +1,123 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0848",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The bond word between two nucleons is the Temperley–Lieb cup–cap e = q − σ (option D), replacing the ruled V³",
+  "decides": "The bond word between two nucleons is the Temperley–Lieb cup–cap e = q − σ (option D), replacing the ruled V³",
+  "statement": "The bond word between two nucleons is the Temperley–Lieb cup–cap e = q − σ (option D), replacing the ruled V³.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "nuclear",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "D. TL cup–cap e = q − σ",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L911",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L911",
+      "quote": "D. TL cup–cap e = q − σ"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg8gDPCAn6ZgbxzvBfo7q9F5"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#10476",
+      "url": "https://github.com/litlfred/qou/pull/10476"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#10488",
+      "url": "https://github.com/litlfred/qou/pull/10488"
+    },
+    {
+      "kind": "file",
+      "ref": "PR #10488; accuracy-gap map problem #1"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 911"
+    }
+  ],
+  "summary": "The bond word between two nucleons is the Temperley–Lieb cup–cap e = q − σ (option D), replacing the ruled V³",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L911",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10476",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "10488",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

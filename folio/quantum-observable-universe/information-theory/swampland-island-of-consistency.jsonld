@@ -15,7 +15,9 @@
   "title": "Swampland correspondence: Bring rigidity and the island of consistency",
   "uses": [
     "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
-    "papers/quantum-observable-universe/blocks/def-brings-surface"
+    "papers/quantum-observable-universe/blocks/def-brings-surface",
+    "papers/quantum-observable-universe/blocks/thm-descartes",
+    "papers/quantum-observable-universe/blocks/rem-brings-is-qou-passage"
   ],
   "interprets": "papers/quantum-observable-universe/blocks/lem-brings-euler-characteristic",
   "cites": [

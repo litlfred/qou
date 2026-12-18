@@ -1,0 +1,103 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0646",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Neutron rate law gains the radiative factor (1+δ_R′)(1+Δ_R^V) as a labelled input like f; the Cabibbo block says it is the 2×2 block with V_ub = 0",
+  "decides": "Fix wording of the lifetime law and Cabibbo unitarity?",
+  "statement": "Neutron rate law gains the radiative factor (1+δ_R′)(1+Δ_R^V) as a labelled input like f; the Cabibbo block says it is the 2×2 block with V_ub = 0.",
+  "topics": [
+    "pull-requests",
+    "decision-cards",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Add RC input, state V_ub = 0",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L783",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L783",
+      "quote": "Add RC input, state V_ub = 0"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11363",
+      "url": "https://github.com/litlfred/qou/pull/11363"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 783"
+    }
+  ],
+  "summary": "Neutron rate law gains the radiative factor (1+δ_R′)(1+Δ_R^V) as a labelled input like f; the Cabibbo block says it is the 2×2 block with V_ub = 0",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L783",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11363",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

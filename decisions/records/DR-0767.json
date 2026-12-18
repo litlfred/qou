@@ -1,0 +1,130 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0767",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Two canonical Hecke presentations in Lean: A, `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M` (Iwahori T-form, any Coxeter matrix, `T_w` basis), and C, `QOU.SchurWeyl.Hecke R q…",
+  "decides": "Pick the canonical Hecke presentations and retire the rest?",
+  "statement": "Two canonical Hecke presentations in Lean: A, `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M` (Iwahori T-form, any Coxeter matrix, `T_w` basis), and C, `QOU.SchurWeyl.Hecke R q qi n` (two-parameter σ-form). The others go to fsh-guts once their users are ported: the quadratic-only quotient `IwahoriHeckeQuot` (`Quotient.lean`), `Tw.lean`, and the name-only `structure HeckeAlgebra` shells.",
+  "topics": [
+    "lean",
+    "decision-cards",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "A and C canonical, bin the rest",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L75",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L75",
+      "quote": "A and C canonical, bin the rest"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12957",
+      "url": "https://github.com/litlfred/qou/pull/12957"
+    },
+    {
+      "kind": "pull-request",
+      "ref": "#13011",
+      "url": "https://github.com/litlfred/qou/pull/13011"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-img9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-csgy"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-oyty"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-img9`, `qou-csgy`, `qou-oyty`; PR #12957 map; PR #13011"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 75"
+    }
+  ],
+  "summary": "Two canonical Hecke presentations in Lean: A, `QOU.MathlibExt.IwahoriHecke.HeckeAlgebra R q M` (Iwahori T-form, any Coxeter matrix, `T_w` basis), and C, `QOU.SchurWeyl.Hecke R q…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L75",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12957",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      },
+      {
+        "kind": "pull-request",
+        "id": "13011",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-1066",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Move the 4 scipy angle producers to closed forms (qou-7k0l)",
+  "decides": "Should PR #13492 land: Move the 4 scipy angle producers to closed forms (qou-7k0l)?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13492",
+      "url": "https://github.com/litlfred/qou/pull/13492"
+    }
+  ],
+  "raisedAt": "2026-12-11T15:35:05Z",
+  "history": [
+    {
+      "at": "2026-12-11T15:35:05Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Move the 4 scipy angle producers to closed forms (qou-7k0l)",
+  "createdAt": "2026-12-11T15:35:05Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13492",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13492",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

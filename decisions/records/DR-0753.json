@@ -1,0 +1,136 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0753",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Milestone b9cj (open formal conjectures): add the §3b disclosure sentence to the undisclosed self-assuming projections (docstring only), close the superseded-conjecture triage…",
+  "decides": "Which open-conjecture steps should I take next, after the checker fix?",
+  "statement": "Milestone b9cj (open formal conjectures): add the §3b disclosure sentence to the undisclosed self-assuming projections (docstring only), close the superseded-conjecture triage with a record, and start the dilog front (`ArchimedeanLimit` off x = 0).",
+  "topics": [
+    "decision-cards",
+    "transcendental",
+    "conjectures",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Do all of these",
+      "chosen": true
+    },
+    {
+      "label": "Disclosures only",
+      "chosen": false
+    },
+    {
+      "label": "Research front only: dilog",
+      "chosen": false
+    },
+    {
+      "label": "Another research front",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L61",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L61",
+      "quote": "Do all of these"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqg9eawK5BpDXs5hfcB6F9mRJ"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#12871",
+      "url": "https://github.com/litlfred/qou/pull/12871"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-5p7n"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-za1a"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-r9ih"
+    },
+    {
+      "kind": "file",
+      "ref": "beans `qou-5p7n`, `qou-za1a`, `qou-r9ih`; PR #12871 (p88a checker fix)"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 61"
+    }
+  ],
+  "summary": "Milestone b9cj (open formal conjectures): add the §3b disclosure sentence to the undisclosed self-assuming projections (docstring only), close the superseded-conjecture triage…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L61",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "12871",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

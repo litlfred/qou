@@ -1,5 +1,4 @@
 import Mathlib.Tactic
-import Mathlib.Data.Real.Basic
 
 /-!
 # LadderUniformBound
@@ -105,8 +104,10 @@ diagnostics, no `sorry`, no `axiom`.
 
 namespace QOU.QBeta.LadderUniformBound
 
+variable {K : Type*} [CommRing K] [LinearOrder K] [IsStrictOrderedRing K]
+
 /-- The total absolute weight of a list is non-negative. -/
-theorem sum_abs_nonneg (l : List ℝ) : 0 ≤ (l.map abs).sum :=
+theorem sum_abs_nonneg (l : List K) : 0 ≤ (l.map abs).sum :=
   List.sum_nonneg (by
     intro x hx
     obtain ⟨y, _, rfl⟩ := List.mem_map.mp hx
@@ -114,7 +115,7 @@ theorem sum_abs_nonneg (l : List ℝ) : 0 ≤ (l.map abs).sum :=
 
 /-- With total absolute weight below 1, every factor `1 + xᵢ` is positive, so
 the product is. -/
-theorem prod_one_add_pos (l : List ℝ) (h : (l.map abs).sum < 1) :
+theorem prod_one_add_pos (l : List K) (h : (l.map abs).sum < 1) :
     0 < (l.map (fun x => 1 + x)).prod := by
   induction l with
   | nil => simp
@@ -135,11 +136,11 @@ theorem prod_one_add_pos (l : List ℝ) (h : (l.map abs).sum < 1) :
 /-- If every term is bounded by `C` times a non-negative weight, and the
 weights total at most `G`, the terms total at most `C * G`.  This is what turns
 "every coefficient is `O(1)`" into a single checkable scalar. -/
-theorem sum_abs_le_of_scaled (l : List (ℝ × ℝ)) (C G : ℝ) (hC : 0 ≤ C)
+theorem sum_abs_le_of_scaled (l : List (K × K)) (C G : K) (hC : 0 ≤ C)
     (hb : ∀ p ∈ l, |p.1| ≤ C * p.2 ∧ 0 ≤ p.2)
     (hG : (l.map Prod.snd).sum ≤ G) :
     (l.map (fun p => |p.1|)).sum ≤ C * G := by
-  have key : ∀ m : List (ℝ × ℝ), (∀ p ∈ m, |p.1| ≤ C * p.2 ∧ 0 ≤ p.2) →
+  have key : ∀ m : List (K × K), (∀ p ∈ m, |p.1| ≤ C * p.2 ∧ 0 ≤ p.2) →
       (m.map (fun p => |p.1|)).sum ≤ C * (m.map Prod.snd).sum := by
     intro m
     induction m with
@@ -156,6 +157,33 @@ theorem sum_abs_le_of_scaled (l : List (ℝ × ℝ)) (C G : ℝ) (hC : 0 ≤ C)
   have hmono : C * (l.map Prod.snd).sum ≤ C * G :=
     mul_le_mul_of_nonneg_left hG hC
   linarith
+
+/-- **Weierstrass product bound, division-free form.**  A finite product
+`∏(1 + xᵢ)` whose terms have total absolute weight `S < 1` satisfies
+`∏(1 + xᵢ) · (1 - S) ≤ 1`.  No sign hypothesis on the `xᵢ`, and no division
+anywhere — the `1/(1-S)` reading is the immediate consequence and is stated in
+the docstring of `ladder_lt_of_sum_bound` rather than in a type. -/
+theorem prod_one_add_mul_le_one (l : List K) (h : (l.map abs).sum < 1) :
+    (l.map (fun x => 1 + x)).prod * (1 - (l.map abs).sum) ≤ 1 := by
+  induction l with
+  | nil => simp
+  | cons a t ih =>
+      have hsplit : ((a :: t).map abs).sum = |a| + (t.map abs).sum := by simp
+      rw [hsplit] at h ⊢
+      have ht0 := sum_abs_nonneg t
+      have haa := abs_nonneg a
+      have htsum : (t.map abs).sum < 1 := by linarith
+      have hIH := ih htsum
+      have hPt := prod_one_add_pos t htsum
+      have hupper : (1 + a) ≤ 1 + |a| := by
+        have := le_abs_self a; linarith
+      have h1a : 0 < 1 + a := by
+        have := neg_abs_le a; linarith
+      have hrest : (0:K) ≤ 1 - (|a| + (t.map abs).sum) := by linarith
+      simp only [List.map_cons, List.prod_cons]
+      nlinarith [mul_nonneg (le_of_lt hPt) hrest, sq_nonneg |a|,
+        mul_nonneg haa ht0, mul_nonneg (le_of_lt hPt) (mul_nonneg haa ht0),
+        mul_nonneg (le_of_lt hPt) (sq_nonneg |a|)]
 
 /-! ## The same exclusion by an independent route, via Mathlib
 

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-11T16:02:09.776298+00:00",
-  "commitSha": "b0551c1055b5c49105c295e5b994006462d1ef3b",
+  "computedAt": "2026-12-18T19:17:08.130413+00:00",
+  "commitSha": "46c323bfe031e2588c66e3d65fdfdfe1839ae928",
   "assertions": [
     {
       "name": "mirror_split_proportional_to_canonical_coulomb_all_A",
@@ -22,20 +22,20 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 5,
+  "durationMs": 13,
   "computation": "mirror-nuclei-coulomb-systematics",
   "scriptFile": "mirror_nuclei_coulomb_systematics.py",
-  "scriptHash": "6422e1bd13f4",
-  "scriptCommitSha": "14e6865301ab06a79365602db6076c48cb76aa06",
+  "scriptHash": "b0d52b61a239",
+  "scriptCommitSha": "8409d9d9b001dc8a7d00bbe7056286670bd00cd5",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
     "python": "3.13.18",
-    "numpy": "2.5.3",
+    "numpy": "2.5.5",
     "scipy": "1.18.1",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
@@ -123,5 +123,8 @@
       "ratio_at_A3": "0.992426275457107778095469572831238499459989015486544312136950",
       "note": "A=3 uses the derived 0s q-Hankel ball at cell q₀²; A=7..39 use the FCC site sum (owner card 2026-12-07). Under the pre-2026-12-07 ball the ratio rose with A (r = 0.924); quote the A you need, not ratio_mean."
     }
-  }
+  },
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
+  "q0AnchorReason": "reads q through q_parameter"
 }

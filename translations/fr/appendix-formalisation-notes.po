@@ -6,37 +6,45 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:61
 msgctxt "title"
-msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
-msgstr "Architecture de la formalisation en Lean 4 et bibliothèques communautaires réutilisables"
+msgid "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs"
+msgstr "Quotients du groupe de Bloch, combinatoire cristalline et sous-graphes catégoriques de MathlibExt"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
-msgstr "DAG du graphe de connaissances à quatre niveaux, stratification constructiviste des anneaux et frontière de confiance du noyau"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Tier-A MathlibExt core upstreaming subgraphs"
-msgstr "Sous-graphes de niveau A du cœur MathlibExt à intégrer en amont"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:41
 msgctxt "title"
 msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
 msgstr "Infrastructure des dilogarithmes de Clausen et de Bloch–Wigner"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#. Title of chapter block "app:formalisation-notes"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:4
 msgctxt "title"
-msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
-msgstr "Quotients du groupe de Bloch, clôture du pentagone et combinatoire cristalline"
+msgid "Formal Verification Architecture, MathlibExt, and Reservoir Libraries"
+msgstr "Architecture de vérification formelle, MathlibExt et bibliothèques Reservoir"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:19
 msgctxt "title"
-msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
-msgstr "Jets catégoriques, séries à puissances divisées, périodes motiviques, suites spectrales, fibrations et gerbes"
+msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
+msgstr "DAG du graphe de connaissances à quatre niveaux, stratification constructiviste des anneaux et frontière de confiance du noyau"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:34
+msgctxt "title"
+msgid "Tier-A MathlibExt core upstreaming subgraphs"
+msgstr "Sous-graphes de niveau A du cœur MathlibExt à intégrer en amont"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:78
 msgctxt "title"
 msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
 msgstr "Niveau B : six bibliothèques communautaires autonomes du Reservoir Lean 4"
+
+#~ msgctxt "title"
+#~ msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
+#~ msgstr "Architecture de la formalisation en Lean 4 et bibliothèques communautaires réutilisables"
+
+#~ msgctxt "title"
+#~ msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
+#~ msgstr "Quotients du groupe de Bloch, clôture du pentagone et combinatoire cristalline"
+
+#~ msgctxt "title"
+#~ msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
+#~ msgstr "Jets catégoriques, séries à puissances divisées, périodes motiviques, suites spectrales, fibrations et gerbes"

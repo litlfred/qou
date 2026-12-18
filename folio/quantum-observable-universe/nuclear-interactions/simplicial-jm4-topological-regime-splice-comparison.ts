@@ -3,7 +3,7 @@ import { remark } from "../../schema/builders";
 export default remark({
   label: "rem:simplicial-jm4-topological-regime-splice-comparison",
   title:
-    "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2\dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
+    "Cutoff-free $85$-dps light-to-bulk topological splice across $A = 2\\dots 16$ (`n = 65`) and the $2{,}542$-nuclide `AME2020` binding table",
   interprets: "prop:simplicial-jm4-topological-regime-boundary",
   uses: [
     "prop:simplicial-jm4-topological-regime-boundary",

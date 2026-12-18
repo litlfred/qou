@@ -1,0 +1,13 @@
+3H   over  primary  B = 9.50338059355 MeV  (AME 8.481796284, miss +12.04 %)
+3H   over  uniform  B = 9.50821837009 MeV  (AME 8.481796284, miss +12.10 %)
+3H   under primary  B = 10.1870018168 MeV  (AME 8.481796284, miss +20.10 %)
+3H   under uniform  B = 10.1900516173 MeV  (AME 8.481796284, miss +20.14 %)
+3He  over  primary  B = 9.86477786828 MeV  (AME 7.718041308, miss +27.81 %)
+3He  over  uniform  B = 9.85951462150 MeV  (AME 7.718041308, miss +27.75 %)
+3He  under primary  B = 10.4112552851 MeV  (AME 7.718041308, miss +34.90 %)
+3He  under uniform  B = 10.4080417168 MeV  (AME 7.718041308, miss +34.85 %)
+P0 bare: 8.85971642941 MeV = 3 E0 ln[2]
+P2 over: B(3He) - B(3H) = +0.3614 MeV (primary)
+P1 over: primary vs uniform 3H -0.051 %, 3He +0.053 %
+P2 under: B(3He) - B(3H) = +0.2243 MeV (primary)
+P1 under: primary vs uniform 3H -0.030 %, 3He +0.031 %

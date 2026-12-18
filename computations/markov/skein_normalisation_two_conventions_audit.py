@@ -76,15 +76,15 @@ Output: computations/skein-normalisation-two-conventions.witness.json
 """
 from __future__ import annotations
 
-import json
 import pathlib
 import subprocess
 import sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-for _p in ("computations", "computations/markov", "computations/substrate"):
+for _p in ("computations", "computations/markov", "computations/substrate", "tools/qou-substrate/python"):
     sys.path.insert(0, str(REPO / _p))
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 
 import mpmath as mp  # noqa: E402
 import sympy as sp  # noqa: E402
@@ -250,7 +250,7 @@ def main() -> int:
     witness["scriptFile"] = str(pathlib.Path(__file__).resolve()
                                  .relative_to(REPO / "computations"))
     out = REPO / "computations" / "skein-normalisation-two-conventions.witness.json"
-    out.write_text(json.dumps(witness, indent=2) + "\n")
+    atomic_write_json(out, witness, indent=2, ensure_ascii=True)
 
     print(f"  h_1 = s*(q^1/2 + q^-1/2) ?  {sp.simplify(H1 - S*BAR_INV) == 0}")
     print(f"  h_1^2 = [2]_q^2 - 4      ?  {sp.simplify(H1**2 - (TWO_Q**2 - 4)) == 0}")

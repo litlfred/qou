@@ -9,6 +9,6 @@ export default corollary({
   lean: { ref: "qou:QOU.AlgebraicSubstrate.spectral_half_line",
     validation: "not_checked",
   },
-  uses: ["thm:hasse-weil-bound", "quantum-observable-universe:def:categorical-reeb-derivation"],
+  uses: ["quantum-observable-universe:thm:hasse-weil-bound", "quantum-observable-universe:def:categorical-reeb-derivation"],
   tags: ["critical-line", "spectral", "half-line", "reeb-spectrum"],
 });

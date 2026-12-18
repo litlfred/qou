@@ -6,7 +6,7 @@ export default conjecture({
     "Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)",
   lean: {
     ref: "qou:QOU.Nuclear.StokesDTBPSBridge",
-    validation: "not_checked",
+    validation: "leanok",
   },
   computation: {
     engine: "python",
@@ -14,7 +14,7 @@ export default conjecture({
     witness: "computations/probes/aomega-bps-sector-nondegeneracy.witness.json",
     status: "verified",
   },
-  uses: ["conj:im-q-physical-role"],
+  uses: ["rem:im-q-physical-role"],
   cites: [
     "garoufalidis2013",
     "bridgeland2016",

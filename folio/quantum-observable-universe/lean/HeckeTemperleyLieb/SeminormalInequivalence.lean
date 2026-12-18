@@ -111,24 +111,29 @@ coincide.  This is the step that a single scalar cannot reach, and it uses the g
 hypothesis for something other than `zpow` injectivity.
 -/
 
-/-- **The `m`-th Murphy power sum acts by the content power sum.**  Generalises
-`seminormalRep_barSymJMSum` from the bar-symmetrised `m = ±1` combination to every `m`, by the
-same two ingredients: Ram 4.1 makes each `ρ(L_k)` diagonal, and `sum_cellOf_range` makes the
-diagonal constant because summing over `k` sweeps every cell exactly once. -/
-theorem seminormalRep_jmPowSum {μ : YoungDiagram} {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) (m : ℕ) :
-    seminormalRep q hq0 hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
-      = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m)
-          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **The `m`-th Murphy power sum acts by the content power sum**, over any commutative ring.
+Ram 4.1 (`seminormalRepOf_qJM`) makes each `ρ(L_k)` diagonal, and `sum_cellOf_range` makes the
+diagonal constant because summing over `k` sweeps every cell exactly once.  Only `q * qi = 1`
+and the unit hypotheses `GenericUnits q` that `seminormalRepOf` already takes are used. -/
+theorem seminormalRepOf_jmPowSum {μ : YoungDiagram} (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) (m : ℕ) :
+    seminormalRepOf q qi hqi hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM R q qi n k) ^ m)
+      = (∑ c ∈ μ.cells, (GenericParameter.rzpow q (2 * cellContent c)) ^ m)
+          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) R) := by
   classical
   rw [map_sum]
   have hterm : ∀ k ∈ Finset.range (n + 1),
-      seminormalRep q hq0 hq2 n hN ((qJM K q q⁻¹ n k) ^ m)
+      seminormalRepOf q qi hqi hq2 n hN ((qJM R q qi n k) ^ m)
         = Matrix.diagonal (fun T : StandardYoungTableau μ =>
-            (q ^ (2 * cellContent (cellOf T (k + 1)))) ^ m) := by
+            (GenericParameter.rzpow q (2 * cellContent (cellOf T (k + 1)))) ^ m) := by
     intro k hk
     rw [Finset.mem_range] at hk
-    rw [map_pow, seminormalRep_qJM q hq0 hq2 n hN k (by omega), jmDiagVal, Matrix.diagonal_pow]
+    rw [map_pow, seminormalRepOf_qJM q qi hqi hq2 n hN k (by omega), jmDiagValR,
+      Matrix.diagonal_pow]
     rfl
   rw [Finset.sum_congr rfl hterm]
   ext T U
@@ -136,8 +141,21 @@ theorem seminormalRep_jmPowSum {μ : YoungDiagram} {K : Type*} [Field K] [CharZe
   by_cases h : T = U
   · subst h
     simp only [Matrix.diagonal_apply_eq, if_pos, mul_one]
-    exact sum_cellOf_range T hN (fun c => (q ^ (2 * cellContent c)) ^ m)
+    exact sum_cellOf_range T hN (fun c => (GenericParameter.rzpow q (2 * cellContent c)) ^ m)
   · simp only [Matrix.diagonal_apply_ne _ h, if_neg h, mul_zero, Finset.sum_const_zero]
+
+end RingForm
+
+/-- **The `m`-th Murphy power sum acts by the content power sum.**  Field form of
+`seminormalRepOf_jmPowSum`: over a field `rzpow` is `zpow`. -/
+theorem seminormalRep_jmPowSum {μ : YoungDiagram} {K : Type*} [Field K] [CharZero K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (m : ℕ) :
+    seminormalRep q hq0 hq2 n hN (∑ k ∈ Finset.range (n + 1), (qJM K q q⁻¹ n k) ^ m)
+      = (∑ c ∈ μ.cells, (q ^ (2 * cellContent c)) ^ m)
+          • (1 : Matrix (StandardYoungTableau μ) (StandardYoungTableau μ) K) := by
+  have h := seminormalRepOf_jmPowSum q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN m
+  simpa only [GenericParameter.rzpow_eq_zpow] using h
 
 /-- **An equivalence forces every content power sum to agree.**  The unconditional handle on
 pairwise inequivalence: not one number, but a whole family indexed by `m`. -/

@@ -27,6 +27,7 @@
   "tags": [
     "commutative-approximation"
   ],
+  "leanRef": "leitner2005:Leitner2005.Thesis.DistCommutativeModel.commutative_model",
   "text": "commutative-model.md",
   "provenance": "authored"
 }

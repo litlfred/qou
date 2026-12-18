@@ -1,0 +1,26 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/prf-p-from-braid-mirror",
+  "@type": [
+    "folio-assistant-sci:Proof",
+    "doco:Section"
+  ],
+  "label": "prf:p-from-braid-mirror",
+  "kind": "proof",
+  "title": "Proof of the mirror law",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/prop-p-from-braid-mirror"
+  ],
+  "cites": [
+    "references/jones1987",
+    "references/kassel1995"
+  ],
+  "leanRef": "qou:QOU.BraidsAndKnots.p_from_braid_mirror_package",
+  "text": "p-from-braid-mirror-proof.md",
+  "provenance": "authored"
+}
