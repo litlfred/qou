@@ -1,0 +1,85 @@
+import { chapter, section } from "../../schema/builders";
+
+/**
+ * Chapter: Dynamics of the Vacuum.
+ *
+ * Owner card taps 2026-12-18 (title "Dynamics of the vacuum"; ambient
+ * hypothesis "jet-rigid"; "go. implement"). The dynamics of a quantum
+ * universe (C, A) stated before any transcription functor tau and before
+ * any observability axiom: the aether ring and its chirality, jet orders,
+ * the Hecke relation from the braiding, the Dirac operator and the
+ * Lagrangian. Plan: Vol I work plan "Dynamics of the vacuum".
+ *
+ * Labels are unchanged by the move, so cross-references keep working.
+ * Uniqueness statements stay in the QOU chapter, where observability
+ * supplies the missing hypothesis.
+ */
+export default chapter({
+  title: "Dynamics of the Vacuum",
+  label: "chap:dynamics-of-the-vacuum",
+  sections: [
+    section({
+      title: "The aether ring and chirality",
+      label: "sec:vacuum-aether-ring",
+      blocks: [
+        "dynamics-of-the-vacuum-intro",
+        "vacuum-aether-ring-intro",
+        "substrate-parameter",
+        "aether-parameter-formal-group",
+        "q-generic-ground-ring",
+        "hyperbolic-coordinate-o",
+        "quantum-planck-constant",
+        "q-step",
+      ],
+    }),
+
+    section({
+      title: "Jet orders",
+      label: "sec:vacuum-jet-orders",
+      blocks: [
+        "vacuum-jet-orders-intro",
+        "loop-parameter-lift",
+        "loop-parameter-lift-proof",
+      ],
+    }),
+
+    section({
+      title: "Braid relations and the Hecke relation",
+      label: "sec:vacuum-braid-relations",
+      blocks: [
+        "vacuum-braid-relations-intro",
+        "hecke-relations-from-braiding",
+      ],
+    }),
+
+    section({
+      title: "The Dirac operator",
+      label: "sec:vacuum-dirac",
+      blocks: [
+        "categorical-dirac-operator-intro",
+        "odd-dirac-operator",
+        "odd-dirac-square-laplacian",
+        "odd-dirac-square-laplacian-proof",
+        "braiding-dirac-twist-defect",
+        "braiding-dirac-twist-defect-proof",
+        "categorical-dirac-operator",
+        "categorical-dirac-operator-exists",
+        "categorical-dirac-operator-exists-proof",
+        "dirac-square-varying-parameter",
+        "dirac-square-varying-parameter-proof",
+        "dirac-operator-origin-remark",
+      ],
+    }),
+
+    section({
+      title: "The Lagrangian",
+      label: "sec:vacuum-lagrangian",
+      blocks: [
+        "categorical-lagrangian-intro",
+        "categorical-lagrangian",
+        "categorical-lagrangian-exists",
+        "categorical-lagrangian-exists-proof",
+      ],
+    }),
+  ],
+});
