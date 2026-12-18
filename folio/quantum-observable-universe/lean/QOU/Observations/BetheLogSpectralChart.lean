@@ -1,6 +1,4 @@
 import Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric
-import Mathlib.Analysis.SpecialFunctions.Complex.Arctan
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
 import QOU.BringsSurface.TanhChartGroupLaw
@@ -15,14 +13,18 @@ This file proves the algebraic facts about that integrand that need no physics i
 
 * `hyp_one_coeff`: the coefficients of `₂F₁(1, b; b+1; ·)` are `b/(b+k)`, so `Φ` is a Lerch series
   `b · Σ_k z^k/(k+b)` with `b = −nt`, `z = x²`.
-* `lerch_stage`, `lerch_shift`: the Lerch functional equation `L(z,a) = 1/a + z·L(z,a+1)`,
-  exactly at every finite stage `N`, and for the sums.
+* `lerch_stage`: the Lerch functional equation `L(z,a) = 1/a + z·L(z,a+1)`, exactly at every
+  finite stage `N`; for the sums (`lerch_shift`) it is the archimedean step of
+  `QOU.Transcendental.Observations.BetheLogSpectralChart.LerchShift`.
 * `chart_ratio`, `chart_one_sub_sq`, `chart_nrm`: `x = (1−t)/(1+t)` is the tanh-chart coordinate
   of `QOU.BringsSurface.TanhChart` with `(1+x)/(1−x) = 1/t`; the Pfaff factor `1 − x²` is the
   chart norm `(1+t)² − (1−t)² = 4t` over `(1+t)²`.
-* `cayley_arctan`: on the circular side, `(1 + k i)/(1 − k i) = exp(2 i arctan k)` for real `k`.
-* `bound_gap`, `bound_gap_log`: the Lyman gaps `1 − 1/m² = (m−1)(m+1)/m²`, so
-  `ln(1 − 1/m²) = ln(1 − 1/m) + ln(1 + 1/m)`.
+* `bound_gap`: the Lyman gaps `1 − 1/m² = (m−1)(m+1)/m²`.
+
+The analytic statements live behind the transcendental boundary, one per module, under
+`QOU.Transcendental.Observations.BetheLogSpectralChart`: `lerch_shift` (sums), `cayley_arctan`
+(on the circular side, `(1 + k i)/(1 − k i) = exp(2 i arctan k)` for real `k`), `chart_on_circle`,
+and `bound_gap_log` (`ln(1 − 1/m²) = ln(1 − 1/m) + ln(1 + 1/m)`).
 
 Scope: algebra only. Which regime of `t` is the continuum, and the Coulomb density itself, are not
 proved here. No `sorry`, no axiom, no measured value.
@@ -86,16 +88,6 @@ theorem lerch_euler_stage (z a : K) (N : ℕ) (ha : ∀ k : ℕ, (k : K) + a ≠
   field_simp [ha k]
 end Lerch
 
-/-- Lerch functional equation for the sums: if `Σ z^k/(k+1+a)` has sum `S`,
-then `Σ z^k/(k+a)` has sum `1/a + z S`. -/
-theorem lerch_shift (z a S : ℂ) (h : HasSum (fun k : ℕ => z ^ k / (k + 1 + a)) S) :
-    HasSum (fun k : ℕ => z ^ k / (k + a)) (1 / a + z * S) := by
-  refine (hasSum_nat_add_iff' 1).mp ?_
-  have e : (1 / a + z * S) - ∑ i ∈ range 1, z ^ i / ((i : ℂ) + a) = z * S := by simp
-  rw [e]
-  convert h.mul_left z using 1
-  funext k; push_cast; ring
-
 section Chart
 variable {K : Type*} [Field K]
 
@@ -115,46 +107,8 @@ end Chart
 theorem chart_nrm (t : Int) : QOU.BringsSurface.TanhChart.nrm 1 (1 - t, 1 + t) = 4 * t := by
   simp [QOU.BringsSurface.TanhChart.nrm]; ring
 
-open Complex in
-/-- Circular side: `(1 + k i)/(1 − k i) = exp(2 i arctan k)` for real `k`. -/
-theorem cayley_arctan (k : ℝ) :
-    (1 + (k : ℂ) * I) / (1 - (k : ℂ) * I) = exp (2 * (Real.arctan k : ℂ) * I) := by
-  have hp : (1 + (k : ℂ) * I) ≠ 0 := by
-    intro h; have := congrArg Complex.re h; simp at this
-  have hm : (1 - (k : ℂ) * I) ≠ 0 := by
-    intro h; have := congrArg Complex.re h; simp at this
-  have hw : (1 + (k : ℂ) * I) / (1 - (k : ℂ) * I) ≠ 0 := div_ne_zero hp hm
-  rw [ofReal_arctan, Complex.arctan]
-  have : 2 * (-I / 2 * log ((1 + (k : ℂ) * I) / (1 - (k : ℂ) * I))) * I
-      = log ((1 + (k : ℂ) * I) / (1 - (k : ℂ) * I)) := by
-    ring_nf; rw [I_sq]; ring
-  rw [this, exp_log hw]
-
-open Complex in
-/-- Above threshold `t = i s` is imaginary, and the chart coordinate `x = (1 − t)/(1 + t)` lies on
-the unit circle: `x = exp(−2 i arctan s)`. -/
-theorem chart_on_circle (s : ℝ) :
-    (1 - (s : ℂ) * I) / (1 + (s : ℂ) * I) = exp (-(2 * (Real.arctan s : ℂ) * I)) := by
-  have h := cayley_arctan (-s)
-  simp only [ofReal_neg, Real.arctan_neg, neg_mul, sub_neg_eq_add] at h
-  rw [show (1 : ℂ) + -((s : ℂ) * I) = 1 - (s : ℂ) * I by ring] at h
-  rw [h]; congr 1; ring
-
 /-- Lyman gaps: `1 − 1/m² = (m−1)(m+1)/m²`. -/
 theorem bound_gap (m : ℝ) (hm : m ≠ 0) : 1 - 1 / m ^ 2 = (m - 1) * (m + 1) / m ^ 2 := by
   field_simp; ring
-
-/-- `ln(1 − 1/m²) = ln(1 − 1/m) + ln(1 + 1/m)` for `m > 1`. -/
-theorem bound_gap_log (m : ℝ) (hm : 1 < m) :
-    Real.log (1 - 1 / m ^ 2) = Real.log (1 - 1 / m) + Real.log (1 + 1 / m) := by
-  have m0 : (0 : ℝ) < m := by linarith
-  have h1 : 1 - 1 / m ≠ 0 := by
-    have : 1 / m < 1 := by rw [div_lt_one m0]; exact hm
-    linarith
-  have h2 : 1 + 1 / m ≠ 0 := by
-    have : 0 < 1 / m := by positivity
-    linarith
-  rw [← Real.log_mul h1 h2]
-  congr 1; field_simp; ring
 
 end QOU.Observations.BetheLogSpectralChart

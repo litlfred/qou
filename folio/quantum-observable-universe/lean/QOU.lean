@@ -4000,6 +4000,7 @@ import QOU.Transcendental.Nuclear.V23GapOrder
 import QOU.Transcendental.Nuclear.WeightSpaceNucleonReal
 import QOU.Transcendental.Nuclear.WeylLevelLaw
 import QOU.Transcendental.Nuclear.WindingGFTransform
+import QOU.Transcendental.Observations.BetheLogSpectralChart
 import QOU.Transcendental.Observations.BraneTowerResolvent
 import QOU.Transcendental.Observations.CasimirEpsilonVacuumReal
 import QOU.Transcendental.Observations.ConjecturesReal
@@ -4012,6 +4013,7 @@ import QOU.Transcendental.Observations.DiophantineBirthdayTrajectory
 import QOU.Transcendental.Observations.E0PlanckReading
 import QOU.Transcendental.Observations.EnergyScaleMap
 import QOU.Transcendental.Observations.HyperrealStandardPartAndLimitBridge
+import QOU.Transcendental.Observations.LambPrefactorFromLadder
 import QOU.Transcendental.Observations.LayeredRLComplete
 import QOU.Transcendental.Observations.LayeredRLSliceMax
 import QOU.Transcendental.Observations.MappingTorusHomeomorph

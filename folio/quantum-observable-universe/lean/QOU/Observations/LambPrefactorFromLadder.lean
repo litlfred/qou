@@ -1,9 +1,7 @@
-import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Algebra.BigOperators.Fin
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
-import Mathlib.Analysis.SpecialFunctions.Log.Basic
+import Mathlib.Tactic.LinearCombination
 
 /-!
 # QOU.Observations.LambPrefactorFromLadder — the Lamb-shift prefactor from the integer square
@@ -11,7 +9,9 @@ import Mathlib.Analysis.SpecialFunctions.Log.Basic
 Owner 2026-12-13: "need QOU derivation" of the Lamb shift; "log coeff → formal group laws".
 Preregistration: `docs/audits/hydrogen-spectral-algebra/2026-12-13-lamb-n3-preregistration.md`.
 
-**Proved (sorry-free, no empirical value).**
+**Proved (sorry-free, no empirical value).** Items 1 and 6 are analytic and live behind the
+transcendental boundary, one per module, under
+`QOU.Transcendental.Observations.LambPrefactorFromLadder`; the rest is algebra, here.
 
 1. `ladder_hasDerivAt`: on the QOU ladder `E = -κ/n²` with `n = n_r + l + 1`
    (`RydbergContentLadder`, conditional on the Pauli relation), `dE/dl = 2κ/n³`.
@@ -37,22 +37,6 @@ namespace QOU.Observations.LambPrefactorFromLadder
 
 open Finset
 
-/-- The ladder derivative in the orbital label `l`. -/
-theorem ladder_hasDerivAt (κ nr l : ℝ) (hn : nr + l + 1 ≠ 0) :
-    HasDerivAt (fun l => -κ / (nr + l + 1) ^ 2) (2 * κ / (nr + l + 1) ^ 3) l := by
-  have h1 : HasDerivAt (fun x : ℝ => nr + x + 1) 1 l := by
-    exact ((hasDerivAt_id' l).const_add nr).add_const 1
-  have h2 := (h1.pow 2).inv (pow_ne_zero 2 hn)
-  have h3 := h2.const_mul (-κ)
-  have hf : (fun x : ℝ => -κ / (nr + x + 1) ^ 2) =
-      fun y => -κ * ((fun x : ℝ => nr + x + 1) ^ 2)⁻¹ y := by
-    funext x; simp [div_eq_mul_inv]
-  rw [hf]
-  refine h3.congr_deriv ?_
-  simp only [Pi.pow_apply]
-  field_simp
-  ring
-
 variable {K : Type*} [Field K] [CharZero K]
 
 theorem invRSq_of_hellmannFeynman (μ κ X n l : K) (hμ : μ ≠ 0) (hl : 2 * l + 1 ≠ 0) (hn : n ≠ 0)
@@ -77,10 +61,5 @@ theorem transverse_trace {R : Type*} [CommRing R] (d : ℕ) (k : Fin d → R)
   rw [Finset.sum_sub_distrib, hk]; simp
 
 theorem lamb_log_coefficient : (2 : ℚ) * ((3 - 1) / 3) = 4 / 3 := by norm_num
-
-theorem lambLog_additive (m E₁ E₀ : ℝ) (hm : 0 < m) (h1 : 0 < E₁) (h0 : 0 < E₀) :
-    Real.log (m / E₀) = Real.log (m / E₁) + Real.log (E₁ / E₀) := by
-  rw [← Real.log_mul (by positivity) (by positivity)]
-  congr 1; field_simp
 
 end QOU.Observations.LambPrefactorFromLadder

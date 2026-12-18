@@ -12,7 +12,7 @@ Date 2026-12-13. Owner card: "Literature: period, transcendence". Scope (a). Lit
 
 **Status of "period / transcendental".** Two searches found no paper proving, or claiming, that ln k0 is or is not a period, or that it is transcendental. That is absence of evidence from a short search, not a finding. Lieber 1968 and the references of Jentschura–Mohr (Schwartz–Tiemann 1959, Huff 1969) are the next to read.
 
-## Proved in Lean (QOU/Observations/BetheLogSpectralChart.lean, sorry-free)
+## Proved in Lean (sorry-free; algebra in QOU/Observations/BetheLogSpectralChart.lean, the analytic statements lerch_shift, cayley_arctan, chart_on_circle, bound_gap_log one per module under QOU/Transcendental/Observations/BetheLogSpectralChart/)
 - hyp_one_coeff: the coefficients of 2F1(1,b;b+1;.) are b/(b+k) (Mathlib's ordinaryHypergeometricCoefficient), so Phi(n,t) is the Lerch series -nt * sum_k x^(2k)/(k-nt).
 - lerch_stage / lerch_shift: L(z,a) = 1/a + z L(z,a+1), at every finite stage and for the sums. In Phi this is a shift nt -> nt - 1, i.e. n -> n - 1/t.
 - chart_ratio, chart_one_sub_sq, chart_nrm: x = (1-t)/(1+t) is the tanh-chart coordinate of QOU.BringsSurface.TanhChart, with (1+x)/(1-x) = 1/t; the Pfaff factor 1 - x^2 = 4t/(1+t)^2, and the chart norm of (1-t, 1+t) is 4t.
