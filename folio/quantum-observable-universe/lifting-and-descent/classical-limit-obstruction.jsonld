@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "The classical limit obstruction of a quantum universe",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-hochschild-homology",
     "papers/quantum-observable-universe/blocks/def-classical-limit-functor",
     "papers/quantum-observable-universe/blocks/def-quantum-characteristic-classes"

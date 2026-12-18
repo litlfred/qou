@@ -14,7 +14,6 @@
   "kind": "definition",
   "title": "Categorical connection and curvature",
   "uses": [
-    "papers/quantum-observable-universe/blocks/def-quantum-universe-model",
     "papers/quantum-observable-universe/blocks/def-higher-forms"
   ],
   "examples": [
