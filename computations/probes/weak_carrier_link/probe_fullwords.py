@@ -1,12 +1,14 @@
-import sympy as sp, mpmath as mp
+import sympy as sp
 from itertools import product
-mp.mp.dps=30
 q=sp.symbols('q',positive=True); h=q-1/q
 a,b,d=sp.symbols('a b d')
 s0=sp.diag(q,-1/q); s1=sp.Matrix([[a,b],[b,d]])
 sol=sp.solve([a+d-h,a*d-b**2+1,(s0*s1*s0-s1*s0*s1)[0,1],(s0*s1*s0-s1*s0*s1)[0,0]],[a,b,d],dict=True)
 S1=sp.simplify(s1.subs(sol[1]))
-Q0=sp.Float('1.10997858275',30)
+# q0 = the substrate q quoted to 12 significant digits (qou_substrate.constants.q_at),
+# kept exact: entries lie in Q(sqrt(q0^4+q0^2+1)); traces and norms are exact,
+# evaluated only to print them.
+Q0=sp.Rational('1.10997858275')
 rep={'3':(sp.Matrix([[q]]),sp.Matrix([[q]])),'111':(sp.Matrix([[-1/q]]),sp.Matrix([[-1/q]])),'21':(s0,S1)}
 def L(g,c=1,dd=0,r=None):
     A=rep[r][g]; return c*A+dd*sp.eye(A.shape[0])
@@ -30,10 +32,10 @@ amp={}
 for n,w in W.items():
     for r in ['3','21','111']:
         M=photon(r) if w is None else word(r,w)
-        Mn=sp.N(M.subs(q,Q0),15)
-        tr=sp.N(Mn.trace(),8); fn=sp.N(sp.sqrt(sum(x**2 for x in Mn)),8)
+        Mx=M.subs(q,Q0)  # entries in Q(sqrt(q0^4+q0^2+1)), exact
+        tr=sp.expand(Mx.trace()); fn=sp.sqrt(sp.expand(sum(x**2 for x in Mx)))
         amp[(n,r)]=(tr,fn)
-        print(f'{n} | {r} | {tr} | {fn}')
+        print(f'{n} | {r} | {sp.N(tr,8)} | {sp.N(fn,8)}')
 print('proton-neutron difference of trace per block:')
 for r in ['3','21','111']: print(r, sp.N(amp[('proton',r)][0]-amp[('neutron',r)][0],8))
 # channel exponents for (3,3): LR via content-sum for partitions of 6
