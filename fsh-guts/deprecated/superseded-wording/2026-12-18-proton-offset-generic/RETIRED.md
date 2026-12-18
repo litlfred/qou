@@ -1,0 +1,10 @@
+# Retired to the Recycle Bin: deprecated/superseded-wording/2026-12-18-proton-offset-generic
+
+Rows are appended by scripts/retire-to-fsh-guts.sh. Each file below is byte-identical to the source commit named in its row. Nothing here is rendered or validated; it is kept so it stays addressable.
+
+| Date | Original path | Source commit | Reason | Owner words | Status |
+|---|---|---|---|---|---|
+| 2026-12-18 | `folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two-proof.md` | 41daa08832b | Item 1 of prop:proton-muon-stokes-ahat-and-factor-two restated for a generic offset k_sub (massProtonWithSub); old wording hard-coded the fitted offset 12 | Item 1 is restated for a generic offset k via massProtonWithSub; core massProton is untouched. Separate small math PR. | kept |
+| 2026-12-18 | `folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.lean` | 41daa08832b | Item 1 of prop:proton-muon-stokes-ahat-and-factor-two restated for a generic offset k_sub (massProtonWithSub); old wording hard-coded the fitted offset 12 | Item 1 is restated for a generic offset k via massProtonWithSub; core massProton is untouched. Separate small math PR. | kept |
+| 2026-12-18 | `folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.md` | 41daa08832b | Item 1 of prop:proton-muon-stokes-ahat-and-factor-two restated for a generic offset k_sub (massProtonWithSub); old wording hard-coded the fitted offset 12 | Item 1 is restated for a generic offset k via massProtonWithSub; core massProton is untouched. Separate small math PR. | kept |
+| 2026-12-18 | `folio/quantum-observable-universe/mass-theory/proton-muon-stokes-ahat-and-factor-two.ts` | 41daa08832b | Item 1 of prop:proton-muon-stokes-ahat-and-factor-two restated for a generic offset k_sub (massProtonWithSub); old wording hard-coded the fitted offset 12 | Item 1 is restated for a generic offset k via massProtonWithSub; core massProton is untouched. Separate small math PR. | kept |
