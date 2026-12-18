@@ -1,0 +1,27 @@
+---
+# qou-u7cl
+$schema: bean/1.0.0
+title: Formalise the analytic step of prop:cyclotomic-l-value-decomposition (sum the Gauss-sum coefficients against m^-n)
+status: todo
+type: task
+priority: normal
+tags:
+    - lean
+    - result-completeness
+    - analytic-number-theory-bridge
+created_at: 2026-12-18T15:34:34Z
+updated_at: 2026-12-18T15:34:34Z
+---
+
+Restale fix f1 (2026-12-18, owner decision "Fix all 14 (standing rule)", 15:24Z). The re-review (restale rs1) found `prop:cyclotomic-l-value-decomposition` had no proof block and a `lean.ref` (`beta_3_from_jonquiere`) that proves only a scalar identity.
+
+Done in fix f1: narrative proof `prf:cyclotomic-l-value-decomposition`; Lean finite core `QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum` (`folio/quantum-observable-universe/lean/BraidKnotOctonion/CyclotomicLValueDecomposition.lean`): for every unit u, sum_a chi(a) psi(u a) = chi^-1(u) G(chi, psi), and the u = 0 sum vanishes for chi != 1 (Mathlib `gaussSum_mulShift`, `MulChar.sum_eq_zero_of_ne_one`).
+
+## Scope (not yet formalised)
+Sum the coefficient identity against m^-n over m >= 1, n >= 2, K prime, psi(x) = exp(2 pi i x / K):
+sum_a chi(a) Li_n(zeta_K^a) = G(chi) L(chi-bar, n); the real/imaginary-part split by parity (Cl_n);
+the character-orthogonality inversion with the (K^(1-n) - 1) zeta(n) term. Needs Mathlib `LSeries` / `DirichletCharacter` and a polylogarithm-at-roots-of-unity series; keep it on the archimedean side of the §7c wall, no measured values, no new axioms.
+
+## Done when
+- A Lean theorem states the full decomposition and `lean.ref` of the proposition points at it, `0` sorry, `0` new axioms.
+- An agreement review (proof-narrative-lean-equiv) passes on the block.
