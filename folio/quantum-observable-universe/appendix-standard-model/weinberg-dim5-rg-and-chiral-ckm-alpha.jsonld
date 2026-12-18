@@ -43,7 +43,7 @@
     "unitarity-triangle",
     "strong-cp"
   ],
-  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_package",
+  "leanRef": "qou:QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio.weinberg_dim5_rg_and_chiral_quark_ratio_statement",
   "text": "weinberg-dim5-rg-and-chiral-ckm-alpha.md",
   "leanSource": "weinberg-dim5-rg-and-chiral-ckm-alpha.lean",
   "provenance": "authored"
