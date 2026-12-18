@@ -293,4 +293,117 @@ theorem psl27_relations (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) (h
       kST4_2 ζ hΦ, kST4_4 ζ hΦ, kB4_eq, smul_smul]
     rw [show (δ⁻¹ ^ 4 * 49 : K) = 1 from k4 δ hδ hδ2, one_smul]
 
+/-! ## The braid group acts: `σ₁ ↦ T`, `σ₂ ↦ S T S`
+
+The classical map `B₃ → PSL(2, ℤ)` sends `σ₁ ↦ T`, `σ₂ ↦ S T S⁻¹`. Its braid relation needs only
+`S² = 1` and `(ST)³ = 1`, so it holds in any monoid. With the conductor-7 data this gives an
+explicit representation of `B₃` on the complex 3 with `σ₁⁷ ↦ 1`: a representation of the
+level-7 quotient `B₃ / ⟨⟨σ₁⁷⟩⟩`, the first hyperbolic level of `DegreeFiveForcing` (#11360). -/
+
+/-- Braid relation from `S² = 1` and `(ST)³ = 1`, in any monoid. -/
+theorem braid_of_modular {M : Type*} [Monoid M] (S T : M) (hSS : S * S = 1)
+    (hST : (S * T) ^ 3 = 1) :
+    T * (S * T * S) * T = (S * T * S) * T * (S * T * S) := by
+  have h6 : S * T * S * T * S * T = 1 := by
+    rw [← hST, pow_succ, sq]; simp only [mul_assoc]
+  calc T * (S * T * S) * T = S * S * (T * S * T * S * T) := by rw [hSS, one_mul]; simp only [mul_assoc]
+    _ = S * (S * T * S * T * S * T) := by simp only [mul_assoc]
+    _ = S := by rw [h6, mul_one]
+    _ = (S * T * S * T * S * T) * S := by rw [h6, one_mul]
+    _ = (S * T * S) * T * (S * T * S) := by simp only [mul_assoc]
+
+/-- **`B₃` acts on the conductor-7 three-dimensional space.** With `S = δ⁻¹ (√-7 S)`,
+`ρ(σ₁) = T` and `ρ(σ₂) = S T S` satisfy the braid relation, and `ρ(σ₁)⁷ = 1`. -/
+theorem braid_rep_level_seven (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0)
+    (h7 : (7 : K) ≠ 0) :
+    let S : Matrix (Fin 3) (Fin 3) K := (1 + 2 * (ζ + ζ^2 + ζ^4))⁻¹ • kS ζ
+    kT ζ * (S * kT ζ * S) * kT ζ = (S * kT ζ * S) * kT ζ * (S * kT ζ * S) ∧ (kT ζ) ^ 7 = 1 := by
+  intro S
+  obtain ⟨h1, h2, h3, -⟩ := psl27_relations ζ hΦ h7
+  exact ⟨braid_of_modular S (kT ζ) h1 h3, h2⟩
+
+/-! ## Irreducibility: the commutant of `⟨S, T⟩` is the scalars
+
+`T` has three distinct eigenvalues `ζ², ζ, ζ⁴`, so a matrix commuting with `T` is diagonal;
+`S` has nonzero entries `S₀₁ = ζ⁶ − ζ` and `S₁₂ = ζ⁴ − ζ³`, so a diagonal matrix commuting
+with `S` is scalar. Hence `End_{⟨S,T⟩}(K³) = K` (Schur's criterion for absolute
+irreducibility). -/
+
+theorem zeta_pow_seven (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) : ζ ^ 7 = 1 := by
+  linear_combination (ζ - 1) * hΦ
+
+theorem zeta_ne_zero (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) : ζ ≠ 0 := by
+  intro h; have := zeta_pow_seven ζ hΦ; rw [h] at this; norm_num at this
+
+theorem zeta_ne_one (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) (h7 : (7 : K) ≠ 0) :
+    ζ ≠ 1 := by
+  intro h; rw [h] at hΦ; exact h7 (by linear_combination hΦ)
+
+theorem zeta_sq_ne_one (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) (h7 : (7 : K) ≠ 0) :
+    ζ ^ 2 ≠ 1 := by
+  intro h; apply zeta_ne_one ζ hΦ h7
+  linear_combination zeta_pow_seven ζ hΦ - ζ * (ζ^4 + ζ^2 + 1) * h
+
+theorem zeta_cube_ne_one (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) (h7 : (7 : K) ≠ 0) :
+    ζ ^ 3 ≠ 1 := by
+  intro h; apply zeta_ne_one ζ hΦ h7
+  linear_combination zeta_pow_seven ζ hΦ - ζ * (ζ^3 + 1) * h
+
+theorem zeta_pow_five_ne_one (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0)
+    (h7 : (7 : K) ≠ 0) : ζ ^ 5 ≠ 1 := by
+  intro h; apply zeta_sq_ne_one ζ hΦ h7
+  linear_combination zeta_pow_seven ζ hΦ - ζ^2 * h
+
+/-- **Schur: the commutant of the conductor-7 representation is `K`.** -/
+theorem commutant_scalar (hΦ : 1 + ζ + ζ^2 + ζ^3 + ζ^4 + ζ^5 + ζ^6 = 0) (h7 : (7 : K) ≠ 0)
+    (M : Matrix (Fin 3) (Fin 3) K) (hT : M * kT ζ = kT ζ * M) (hS : M * kS ζ = kS ζ * M) :
+    ∃ c : K, M = c • 1 := by
+  have hz := zeta_ne_zero ζ hΦ
+  have d01 : ζ - ζ^2 ≠ 0 := by
+    rw [show ζ - ζ^2 = -ζ * (ζ - 1) by ring]
+    exact mul_ne_zero (neg_ne_zero.mpr hz) (sub_ne_zero.mpr (zeta_ne_one ζ hΦ h7))
+  have d02 : ζ^4 - ζ^2 ≠ 0 := by
+    rw [show ζ^4 - ζ^2 = ζ^2 * (ζ^2 - 1) by ring]
+    exact mul_ne_zero (pow_ne_zero _ hz) (sub_ne_zero.mpr (zeta_sq_ne_one ζ hΦ h7))
+  have d12 : ζ^4 - ζ ≠ 0 := by
+    rw [show ζ^4 - ζ = ζ * (ζ^3 - 1) by ring]
+    exact mul_ne_zero hz (sub_ne_zero.mpr (zeta_cube_ne_one ζ hΦ h7))
+  have s01 : ζ^6 - ζ ≠ 0 := by
+    rw [show ζ^6 - ζ = ζ * (ζ^5 - 1) by ring]
+    exact mul_ne_zero hz (sub_ne_zero.mpr (zeta_pow_five_ne_one ζ hΦ h7))
+  have s12 : ζ^4 - ζ^3 ≠ 0 := by
+    rw [show ζ^4 - ζ^3 = ζ^3 * (ζ - 1) by ring]
+    exact mul_ne_zero (pow_ne_zero _ hz) (sub_ne_zero.mpr (zeta_ne_one ζ hΦ h7))
+  have e : ∀ i j, (M * kT ζ) i j = (kT ζ * M) i j := fun i j => by rw [hT]
+  have f : ∀ i j, (M * kS ζ) i j = (kS ζ * M) i j := fun i j => by rw [hS]
+  simp only [Matrix.mul_apply, Fin.sum_univ_three, kT, kS] at e f
+  have m01 : M 0 1 = 0 := by
+    have := e 0 1; simp at this
+    exact (mul_eq_zero.mp (by linear_combination this : M 0 1 * (ζ - ζ^2) = 0)).resolve_right d01
+  have m10 : M 1 0 = 0 := by
+    have := e 1 0; simp at this
+    exact (mul_eq_zero.mp (by linear_combination -this : M 1 0 * (ζ - ζ^2) = 0)).resolve_right d01
+  have m02 : M 0 2 = 0 := by
+    have := e 0 2; simp at this
+    exact (mul_eq_zero.mp (by linear_combination this : M 0 2 * (ζ^4 - ζ^2) = 0)).resolve_right d02
+  have m20 : M 2 0 = 0 := by
+    have := e 2 0; simp at this
+    exact (mul_eq_zero.mp (by linear_combination -this : M 2 0 * (ζ^4 - ζ^2) = 0)).resolve_right d02
+  have m12 : M 1 2 = 0 := by
+    have := e 1 2; simp at this
+    exact (mul_eq_zero.mp (by linear_combination this : M 1 2 * (ζ^4 - ζ) = 0)).resolve_right d12
+  have m21 : M 2 1 = 0 := by
+    have := e 2 1; simp at this
+    exact (mul_eq_zero.mp (by linear_combination -this : M 2 1 * (ζ^4 - ζ) = 0)).resolve_right d12
+  have a01 : M 0 0 = M 1 1 := by
+    have := f 0 1; simp [m01, m02, m10, m12, m20, m21] at this
+    exact sub_eq_zero.mp ((mul_eq_zero.mp (by linear_combination this :
+      (M 0 0 - M 1 1) * (ζ^6 - ζ) = 0)).resolve_right s01)
+  have a12 : M 1 1 = M 2 2 := by
+    have := f 1 2; simp [m01, m02, m10, m12, m20, m21] at this
+    exact sub_eq_zero.mp ((mul_eq_zero.mp (by linear_combination this :
+      (M 1 1 - M 2 2) * (ζ^4 - ζ^3) = 0)).resolve_right s12)
+  refine ⟨M 0 0, ?_⟩
+  ext i j; fin_cases i <;> fin_cases j <;> simp [m01, m02, m10, m12, m20, m21, a01, a12]
+
 end QOU.EightfoldWay.ConductorSevenModular
