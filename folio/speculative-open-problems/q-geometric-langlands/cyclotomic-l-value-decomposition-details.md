@@ -28,7 +28,7 @@ odd $n$. One real dimension, matching Theorem G.
 
 The graded-Mikusiński framework's depth-$n$ cyclotomic content
 **IS** the Dirichlet $L$-value content at integer $n$, up to
-$\mathbb{Q}(\zeta_K)$-linear combinations.  Three consequences follow:
+$F_{K,n}$-linear combinations, $F_{K,n} = \mathbb{Q}(\zeta_{K(K-1)}, \varepsilon_n)$ as in the proposition.  Three consequences follow:
 
 1. **Classical L-value identities follow from Theorem A**:
    $\beta(3) = \pi^3/32$, $\beta(5) = 5\pi^5/1536$,

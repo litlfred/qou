@@ -16,6 +16,9 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-jonquiere-cyclotomic-tate-rationality"
   ],
+  "proofs": [
+    "papers/speculative-open-problems/blocks/prf-cyclotomic-l-value-decomposition"
+  ],
   "cites": [
     "references/bloch2000",
     "references/zagier1986"
@@ -31,7 +34,7 @@
     "theorem-level",
     "analytic-number-theory-bridge"
   ],
-  "leanRef": "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.beta_3_from_jonquiere",
+  "leanRef": "qou:QOU.BraidKnot.CyclotomicLValueDecomposition.twisted_char_sum_eq_inv_mul_gaussSum",
   "text": "cyclotomic-l-value-decomposition.md",
   "provenance": "authored"
 }

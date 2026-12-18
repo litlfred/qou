@@ -135,6 +135,7 @@ export default chapter({
       blocks: [
         "weil-bound-intro",
         "spectral-half-line",
+        "spectral-half-line-proof",
         // P3 reorder (2026-05-19): unitary-stability moved before
         // geometric-rh-exposition. unitary-stability uses
         // cor:spectral-half-line and conj:explicit-formula (both
@@ -153,6 +154,7 @@ export default chapter({
       blocks: [
         "intro-orphan-reconnect",
         "cyclotomic-l-value-decomposition",
+        "cyclotomic-l-value-decomposition-proof",
         "cyclotomic-l-value-decomposition-details",
         "mirror-3d-3d-correspondence",
         "modular-s-transform-q-q-tilde",
