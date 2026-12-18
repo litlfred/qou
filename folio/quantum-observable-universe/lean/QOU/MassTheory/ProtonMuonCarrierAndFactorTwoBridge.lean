@@ -25,10 +25,15 @@ bond counting:
      $\hbar_q = 1 - q^{-1}$ to the symmetric Hecke step $h = q - q^{-1} = (q + 1)\hbar_q$,
      the bar-symmetric chord $q\hbar_q^2 = q + q^{-1} - 2$, and the half-step square
      $(u - u^{-1})^2 = u^2 \hbar_{u^2}^2$.
-   - Over `[Field F]`, links `QOU.Core.MassInRing` (`massMuon`, `massProton`, `fBor`) to the
-     generalized subtraction identity $2\,(m_\mu/m_e)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$,
+   - Over `[CommRing R]`, the generic-offset subtraction residual: from
+     $2 m F - k_{\mathrm{sub}} = r_p$ and $2 r_\mu F - k_{\mathrm{req}} = r_p$ it follows that
+     $2 (m - r_\mu) F = k_{\mathrm{sub}} - k_{\mathrm{req}}$, for an arbitrary offset $k_{\mathrm{sub}}$.
+   - Over `[Field F]`, links `QOU.Core.MassInRing` (`massMuon`, `fBor`) to the
+     generic-offset functional `massProtonWithSub q v kSub` $= 2\,(m_\mu/m_e)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$,
      proving that at fixed $(q, v)$ the discrepancy between `massMuon q v` and a comparison ratio
-     `mmuExp` satisfies $2\,(\mathrm{massMuon}(q, v) - \mathrm{mmuExp})\,F_{\mathrm{Bor}}(q) = 12 - k_{\mathrm{req}}$.
+     `mmuExp` satisfies $2\,(\mathrm{massMuon}(q, v) - \mathrm{mmuExp})\,F_{\mathrm{Bor}}(q) = k_{\mathrm{sub}} - k_{\mathrm{req}}$.
+     The core `massProton` is the instance $k_{\mathrm{sub}} = 12$ (`massProtonWithSub_twelve`);
+     that offset is a selected (fitted) value, tracked in bean `qou-694w`.
 
 2. **§2 All-Orders Formal Power Series & Cleared-Denominator `[CommRing R]` $\widehat{A}$-Genus Split:**
    - In `PowerSeries ℚ` with formal generator $X = \ln q$, $q(X) = \exp(X)$,
@@ -118,6 +123,22 @@ theorem half_step_sq_eq_q_mul_hbarQUnit_sq (u : Rˣ) :
 
 end UnitStepAlgebra
 
+section GenericOffsetResidual
+
+variable {R : Type*} [CommRing R]
+
+/-- Ring-first generic-offset subtraction residual: if a predicted value `m` and a comparison
+value `mmuExp` both reach the same `mpRatio` through $2\,x\,f - k$, with offsets `kSub` and
+`kReq` respectively, then $2\,(m - \mathrm{mmuExp})\,f = k_{\mathrm{sub}} - k_{\mathrm{req}}$.
+No division and no field are needed. -/
+theorem two_mul_residual_mul_eq_kSub_sub_kReq {m mmuExp f kSub kReq mpRatio : R}
+    (hp : 2 * m * f - kSub = mpRatio)
+    (hreq : 2 * mmuExp * f - kReq = mpRatio) :
+    2 * (m - mmuExp) * f = kSub - kReq := by
+  linear_combination hp - hreq
+
+end GenericOffsetResidual
+
 section FieldTensionAlgebra
 
 variable {F : Type*} [Field F]
@@ -183,6 +204,47 @@ theorem muon_rel_error_eq_twelve_sub_kReq_div
   have h2mu : 2 * mmuExp * fBor q ≠ 0 := mul_ne_zero (mul_ne_zero h2 hmu) hf
   rw [div_eq_div_iff hmu h2mu]
   linear_combination hdiff * mmuExp
+
+/-- Generic-offset proton–muon residual over a field: if `massProtonWithSub q v kSub = mpRatio`
+and `kReq` reconciles `(mpRatio, mmuExp)` via $2\,\mathrm{mmuExp}\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = \mathrm{mpRatio}$,
+then $2\,(\mathrm{massMuon}(q, v) - \mathrm{mmuExp})\,F_{\mathrm{Bor}}(q) = k_{\mathrm{sub}} - k_{\mathrm{req}}$. -/
+theorem two_mul_muon_residual_mul_fBor_eq_kSub_sub_kReq
+    {q v kSub mpRatio mmuExp kReq : F}
+    (hp : massProtonWithSub q v kSub = mpRatio)
+    (hreq : 2 * mmuExp * fBor q - kReq = mpRatio) :
+    2 * (massMuon q v - mmuExp) * fBor q = kSub - kReq :=
+  two_mul_residual_mul_eq_kSub_sub_kReq hp hreq
+
+/-- Relative generic-offset proton–muon residual:
+$$
+  \frac{\mathrm{massMuon}(q, v) - \mathrm{mmuExp}}{\mathrm{mmuExp}}
+  = \frac{k_{\mathrm{sub}} - k_{\mathrm{req}}}{2\,\mathrm{mmuExp}\,F_{\mathrm{Bor}}(q)}.
+$$ -/
+theorem muon_rel_error_eq_kSub_sub_kReq_div
+    {q v kSub mpRatio mmuExp kReq : F}
+    (hp : massProtonWithSub q v kSub = mpRatio)
+    (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
+    (h2 : (2 : F) ≠ 0)
+    (hmu : mmuExp ≠ 0)
+    (hf : fBor q ≠ 0) :
+    (massMuon q v - mmuExp) / mmuExp = (kSub - kReq) / (2 * mmuExp * fBor q) := by
+  have hdiff := two_mul_muon_residual_mul_fBor_eq_kSub_sub_kReq hp hreq
+  have h2mu : 2 * mmuExp * fBor q ≠ 0 := mul_ne_zero (mul_ne_zero h2 hmu) hf
+  rw [div_eq_div_iff hmu h2mu]
+  linear_combination hdiff * mmuExp
+
+/-- The selected instance $k_{\mathrm{sub}} = 12$ of `muon_rel_error_eq_kSub_sub_kReq_div`, read
+through the core `massProton` (`massProtonWithSub_twelve`). The offset $12$ is a selected (fitted)
+value, tracked in bean `qou-694w`. -/
+theorem muon_rel_error_eq_twelve_sub_kReq_div_of_withSub
+    {q v mpRatio mmuExp kReq : F}
+    (hp : massProton q v = mpRatio)
+    (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
+    (h2 : (2 : F) ≠ 0)
+    (hmu : mmuExp ≠ 0)
+    (hf : fBor q ≠ 0) :
+    (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q) :=
+  muon_rel_error_eq_kSub_sub_kReq_div ((massProtonWithSub_twelve q v).trans hp) hreq h2 hmu hf
 
 end FieldTensionAlgebra
 
@@ -675,7 +737,7 @@ section BundledPropositionBridge
 
 /-- Bundled constructive statement for `prop:proton-muon-stokes-ahat-and-factor-two`:
 1. Step-carrier factorization $q\,(1 - q^{-1})^2 = q + q^{-1} - 2$ over any `[CommRing R]` and
-   proton–muon subtraction residual identity over any `[Field F]`.
+   generic-offset proton–muon subtraction residual identity over any `[Field F]`.
 2. All-orders formal series identity $(q(X)\,\hbar_q(X)^2)\,\widehat{A}(X)^2 = X^2$ in `PowerSeries ℚ`
    together with low-order Bernoulli coefficients $-(1/12), 1/240, -(1/6048)$.
 3. Exact finite-graph site-versus-bond factor-$2$ handshaking $\sum_{u,v} w(u,v) = 2\sum_{u<v} w(u,v)$
@@ -685,13 +747,14 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
     {R : Type*} [CommRing R] (qU : Rˣ)
     {V : Type*} [Fintype V] [LinearOrder V] (w : V → V → R)
     (hloop : ∀ v : V, w v v = 0) (hsym : ∀ u v : V, w u v = w v u)
-    {F : Type*} [Field F] {q v mpRatio mmuExp kReq : F}
+    {F : Type*} [Field F] {q v kSub mpRatio mmuExp kReq : F}
     (hq : q ≠ 0) (h1 : 1 + q ≠ 0) (h2 : 1 + q + q ^ 2 ≠ 0)
-    (hp : massProton q v = mpRatio)
+    (hp : massProtonWithSub q v kSub = mpRatio)
     (hreq : 2 * mmuExp * fBor q - kReq = mpRatio)
     (h2f : (2 : F) ≠ 0) (hmu : mmuExp ≠ 0) (hf : fBor q ≠ 0) :
     ((qU : R) * (hbarQUnit qU) ^ 2 = symmChordUnit qU ∧
-      (massMuon q v - mmuExp) / mmuExp = (12 - kReq) / (2 * mmuExp * fBor q)) ∧
+      2 * (massMuon q v - mmuExp) * fBor q = kSub - kReq ∧
+      (massMuon q v - mmuExp) / mmuExp = (kSub - kReq) / (2 * mmuExp * fBor q)) ∧
     ((qSeries * hbarQSeries ^ 2) * ahatSqSeries = PowerSeries.X ^ 2 ∧
       PowerSeries.coeff 2 ahatSqSeries = -(1 / 12) ∧
       PowerSeries.coeff 4 ahatSqSeries = 1 / 240 ∧
@@ -701,7 +764,8 @@ theorem proton_muon_stokes_ahat_and_factor_two_bridge
       plancherelSignIwahori q⁻¹ = plancherelTrivIwahori q) := by
   rcases coeff_ahatSqSeries_low with ⟨_, _, hc2, _, hc4, _, hc6⟩
   exact ⟨⟨q_mul_hbarQUnit_sq_eq_symmChordUnit qU,
-      muon_rel_error_eq_twelve_sub_kReq_div hp hreq h2f hmu hf⟩,
+      two_mul_muon_residual_mul_fBor_eq_kSub_sub_kReq hp hreq,
+      muon_rel_error_eq_kSub_sub_kReq_div hp hreq h2f hmu hf⟩,
     ⟨q_mul_hbarQ_sq_mul_ahatSqSeries_eq_X_sq, hc2, hc4, hc6⟩,
     siteIncidentSum_eq_two_mul_unorderedBondSum w hloop hsym,
     ⟨h3_iwahori_plancherel_sum_eq_one h1 h2,

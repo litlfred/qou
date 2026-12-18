@@ -15,6 +15,7 @@
   "title": "Comparison with measurement for the $\\widehat{A}$-genus carrier, Plancherel and factor-$2$ identities (fitted offset $12$)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-proton-muon-stokes-ahat-and-factor-two",
+    "papers/quantum-observable-universe/blocks/rem-proton-muon-subtraction-offset-twelve-instance",
     "papers/quantum-observable-universe/blocks/rem-calibration-inputs",
     "papers/quantum-observable-universe/blocks/rem-vol41-from-connector"
   ],

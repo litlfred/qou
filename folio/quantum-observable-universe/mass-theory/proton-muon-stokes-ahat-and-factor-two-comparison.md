@@ -1,4 +1,4 @@
-This remark compares [the carrier, Plancherel and handshaking identities](#prop:proton-muon-stokes-ahat-and-factor-two) with measurement. It is a comparison, not part of the proposition, and none of its numbers enters the proof. Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 \cite{codata2022} mass ratios and nuclear bond counts are compared with AME2020 \cite{ame2020} binding energies. Besides the calibration inputs $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ ([calibration inputs](#rem:calibration-inputs)), the proton pin below uses the offset $12$ (twice the $6$ in the definition of $\mathfrak{m}_p$ in Item 1 of the proposition). That offset is a fitted constant, not a derived one, and every number in this remark that depends on $q_0$ inherits it.
+This remark compares [the carrier, Plancherel and handshaking identities](#prop:proton-muon-stokes-ahat-and-factor-two) with measurement. It is a comparison, not part of the proposition, and none of its numbers enters the proof. Physics enters when $(r_p, r_\mu)$ are set to CODATA 2022 \cite{codata2022} mass ratios and nuclear bond counts are compared with AME2020 \cite{ame2020} binding energies. Besides the calibration inputs $(\mathrm{Cal}_e, \mathrm{Cal}_q, \mathrm{Cal}_\pi)$ ([calibration inputs](#rem:calibration-inputs)), the proton pin below uses the offset $12$ (the instance $k_{\mathrm{sub}} = 12$ of Item 1, twice the $6$ in the core proton functional; [offset-12 instance](#rem:proton-muon-subtraction-offset-twelve-instance)). That offset is a fitted constant, not a derived one, and every number in this remark that depends on $q_0$ inherits it.
 
 Solving $2\bigl(\mathrm{Vol}(4_1)/\hbar_q^{2}\bigr)F_{\mathrm{Bor}}(q) - 12 = m_p/m_e$
 with $\mathrm{Vol}(4_1) \approx 2.0298832128$ ([connector monodromy](#rem:vol41-from-connector))
@@ -7,7 +7,9 @@ Form B cubic yields $\alpha_{\mathrm{EM}}^{-1}(q_0) \approx 137.035999127$
 ($-0.37\;\mathrm{ppb}$ from CODATA 2022), while the active discrete carrier
 gives $\mathfrak{m}_\mu(q_0) \approx 206.76832637$, which exceeds CODATA 2022
 $m_\mu/m_e \approx 206.7682827(46)$ by $+211.21\;\mathrm{ppb}$ ($+9.49\sigma$).
-By Item 1, exact reconciliation at $q_0$ corresponds to
+By Item 1 of the [proposition](#prop:proton-muon-stokes-ahat-and-factor-two) at the selected offset $k_{\mathrm{sub}} = 12$
+([offset-12 instance](#rem:proton-muon-subtraction-offset-twelve-instance)),
+exact reconciliation at $q_0$ corresponds to
 $12 - k_{\mathrm{req}} \approx 3.9034 \times 10^{-4}$
 ($k_{\mathrm{req}} \approx 11.99960966$).
 

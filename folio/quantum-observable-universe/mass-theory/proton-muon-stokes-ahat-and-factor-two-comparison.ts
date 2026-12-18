@@ -9,6 +9,7 @@ export default remark({
   interprets: "prop:proton-muon-stokes-ahat-and-factor-two",
   uses: [
     "prop:proton-muon-stokes-ahat-and-factor-two",
+    "rem:proton-muon-subtraction-offset-twelve-instance",
     "rem:calibration-inputs",
     "rem:vol41-from-connector",
   ],

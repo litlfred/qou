@@ -13,18 +13,31 @@ algebraic identities that require no analytic completion.
      q\,\hbar_q^{2} = q + q^{-1} - 2.
    $$
 
-   Over any field $F$, let $\mathfrak{m}_\mu(q, v) = v / \hbar_q^{2}$ and
-   $\mathfrak{m}_p(q, v) = 2\bigl(\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - 6\bigr)$
+   Over any field $F$, let $\mathfrak{m}_\mu(q, v) = v / \hbar_q^{2}$ and, for an
+   arbitrary offset $k_{\mathrm{sub}} \in F$, let
+   $\mathfrak{m}_p(q, v; k_{\mathrm{sub}}) = 2\,\mathfrak{m}_\mu(q, v)\,F_{\mathrm{Bor}}(q) - k_{\mathrm{sub}}$
    with $F_{\mathrm{Bor}}(q) = \mathrm{tr}_M(\beta_{\mathrm{Bor}})\,[3]_q! / q^{3}$.
-   Whenever $\mathfrak{m}_p(q, v) = r_p$ and a comparison pair $(r_p, r_\mu)$
-   satisfies $2\,r_\mu\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = r_p$ with
-   $r_\mu \neq 0$ and $F_{\mathrm{Bor}}(q) \neq 0$, the relative muon
-   discrepancy equals
+   Whenever $\mathfrak{m}_p(q, v; k_{\mathrm{sub}}) = r_p$ and a comparison pair
+   $(r_p, r_\mu)$ satisfies $2\,r_\mu\,F_{\mathrm{Bor}}(q) - k_{\mathrm{req}} = r_p$, the
+   muon discrepancy obeys the exact identity
+
+   $$
+     2\bigl(\mathfrak{m}_\mu(q, v) - r_\mu\bigr)F_{\mathrm{Bor}}(q)
+     = k_{\mathrm{sub}} - k_{\mathrm{req}},
+   $$
+
+   and, when $2 \neq 0$ in $F$, $r_\mu \neq 0$ and $F_{\mathrm{Bor}}(q) \neq 0$, the
+   relative muon discrepancy equals
 
    $$
      \frac{\mathfrak{m}_\mu(q, v) - r_\mu}{r_\mu}
-     = \frac{12 - k_{\mathrm{req}}}{2\,r_\mu\,F_{\mathrm{Bor}}(q)}.
+     = \frac{k_{\mathrm{sub}} - k_{\mathrm{req}}}{2\,r_\mu\,F_{\mathrm{Bor}}(q)}.
    $$
+
+   No value of the offset is assumed. The core proton functional
+   $2\bigl(\mathfrak{m}_\mu F_{\mathrm{Bor}} - 6\bigr)$ is the instance
+   $k_{\mathrm{sub}} = 12$, a selected value
+   ([offset-12 instance](#rem:proton-muon-subtraction-offset-twelve-instance)).
 
 2. **All-orders formal $\widehat{A}$-genus carrier factorization.**
    In the formal power series ring $\mathbb{Q}[[X]]$ with $q(X) = \exp(X)$,
