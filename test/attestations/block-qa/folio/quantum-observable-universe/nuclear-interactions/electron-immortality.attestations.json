@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/electron-immortality",
-    "path": "folio/quantum-observable-universe/observations/electron-immortality"
+    "id": "folio/quantum-observable-universe/nuclear-interactions/electron-immortality",
+    "path": "folio/quantum-observable-universe/nuclear-interactions/electron-immortality"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -96,7 +96,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No false claims identified in 'Electrons are immortal: no beta decay for elementary trefoils': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/electron-immortality.ts:1"
+        "evidence": "folio/quantum-observable-universe/nuclear-interactions/electron-immortality.ts:1"
       },
       {
         "result": "pass",

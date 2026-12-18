@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/three-generations-even-ladder",
-    "path": "folio/quantum-observable-universe/observations/three-generations-even-ladder"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/three-generations-even-ladder",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/three-generations-even-ladder"
   },
   "criteria": {
     "proof-narrative-lean-equiv": [

@@ -12,7 +12,6 @@ export default remark({
     "fine-structure",
   ],
   uses: [
-    "rem:em-coupling-chern-simons",
     "rem:categorical-action-vs-chern-simons",
   ],
   cites: [

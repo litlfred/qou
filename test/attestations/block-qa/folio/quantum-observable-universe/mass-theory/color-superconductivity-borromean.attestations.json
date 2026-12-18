@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/color-superconductivity-borromean",
-    "path": "folio/quantum-observable-universe/observations/color-superconductivity-borromean"
+    "id": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean",
+    "path": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -145,7 +145,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No false claims identified in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-vacuous": [
@@ -188,7 +188,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-overclaim": [
@@ -232,7 +232,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -252,9 +252,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.543280Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -274,7 +274,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.543280Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean uses a class-conjecture pattern, matching the conjectural nature of 'Color superconductivity as Borromean-to-Hopf topological reconfiguration'.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean uses a class-conjecture pattern, matching the conjectural nature of 'Color superconductivity as Borromean-to-Hopf topological reconfiguration'.",
         "severity": "minor"
       }
     ],
@@ -297,7 +297,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Citations to alford1999 are correct and contextually appropriate.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -319,7 +319,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -341,7 +341,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -363,7 +363,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Color superconductivity as Borromean-to-Hopf topological reconfiguration' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.ts:1"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -383,9 +383,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.543280Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean:1 — folio/quantum-observable-universe/observations/color-superconductivity-borromean.lean:18:42: error: Function expected at"
+        "evidence": "folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean:1 — folio/quantum-observable-universe/mass-theory/color-superconductivity-borromean.lean:18:42: error: Function expected at"
       },
       {
         "field_hash": {

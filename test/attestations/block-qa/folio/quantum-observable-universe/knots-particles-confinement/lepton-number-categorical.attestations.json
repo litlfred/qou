@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical",
-    "path": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -122,9 +122,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean:48:27: error: unknown tactic",
+        "notes": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean:48:27: error: unknown tactic",
         "severity": "minor",
-        "evidence": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean:48:27: error: unknown tactic"
+        "evidence": "The Lean sibling fails compilation, preventing statement verification: folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean:48:27: error: unknown tactic"
       },
       {
         "field_hash": {
@@ -159,7 +159,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The mathematical claims in 'Categorical Lepton Number' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean:48:27: error: unknown tactic.",
+        "notes": "The mathematical claims in 'Categorical Lepton Number' are unverified due to compile errors in the Lean sibling file: folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean:48:27: error: unknown tactic.",
         "severity": "minor",
         "evidence": "lepton-number-categorical.lean:1"
       },
@@ -194,7 +194,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean contains 'sorry' placeholders, rendering the formal proof vacuous.",
         "severity": "minor",
         "evidence": "lepton-number-categorical.lean:1"
       },
@@ -333,7 +333,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean.",
         "severity": "minor",
         "evidence": "lepton-number-categorical.lean:1"
       },
@@ -368,9 +368,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation, causing divergence from the narrative."
       },
       {
         "result": "pass",
@@ -543,9 +543,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "lepton-number-categorical.lean:1 — folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean:48:27: error: unknown tactic"
+        "evidence": "lepton-number-categorical.lean:1 — folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean:48:27: error: unknown tactic"
       },
       {
         "result": "pass",
@@ -578,11 +578,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.351900Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation.",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation.",
         "severity": "major",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation, indicating that the claims cannot be formally verified in Lean.",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.lean fails compilation."
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation, indicating that the claims cannot be formally verified in Lean.",
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.lean fails compilation."
       },
       {
         "result": "pass",
@@ -821,7 +821,7 @@
         "reviewed_at": "2026-08-22T04:10:04.606Z",
         "reviewed_sha": "5c28c86622bed6f4a44b0773b63c00c6654055b4",
         "evidence": "No negation-contrast construction in either sentence.",
-        "notes": "pass. MATH/CONSISTENCY FINDING, not fixed inline (it is the definition's operative word). The block's headline sentence defines lepton number as 'the count of Skein SMOOTHINGS applied to the nuclear normal form', but the formal Definition two lines later counts 'a sequence of $k$ Skein CROSSING CHANGES' and sets L = k. Those are different operations in the same skein triple L_+ - L_- = (q-q^{-1})L_0: a crossing change exchanges L_+ and L_-, a smoothing replaces the crossing by L_0. Everything downstream counts smoothings — the Lean sibling's docstring ('lepton number counts Skein smoothings'), its SkeinSmoothing structure, and the whole of rem:lepton-number-categorical-properties (each L_0^{pm} carries one lepton-antilepton pair). So 'crossing changes' in the Definition line is the outlier and should read 'smoothings'. TWO further observations on the Lean sibling (predicted-spectra/lepton-number-categorical.lean, which does exist and does declare QOU.Archimedean.LeptonNumber, so the definition-block Lean requirement is met): (i) 'structure LeptonNumber where L : Int' is a one-field wrapper on Int — it carries neither the normal form, the smoothing sequence, nor k, so it does not formalise the .md's L = k; (ii) 'lepton_number_conservation' sums (s.charged + s.neutral) over a list of SkeinSmoothing, but pair_conservation : charged + neutral = 0 is a FIELD of that structure, so the summand is identically zero by hypothesis and the theorem is 'a sum of zeros is zero'. The conservation is assumed in the carrier rather than derived — the self-assuming-projection shape of AGENTS.md 3b-cond item 5. The induction is real, so this is an observation, not a vacuity call."
+        "notes": "pass. MATH/CONSISTENCY FINDING, not fixed inline (it is the definition's operative word). The block's headline sentence defines lepton number as 'the count of Skein SMOOTHINGS applied to the nuclear normal form', but the formal Definition two lines later counts 'a sequence of $k$ Skein CROSSING CHANGES' and sets L = k. Those are different operations in the same skein triple L_+ - L_- = (q-q^{-1})L_0: a crossing change exchanges L_+ and L_-, a smoothing replaces the crossing by L_0. Everything downstream counts smoothings — the Lean sibling's docstring ('lepton number counts Skein smoothings'), its SkeinSmoothing structure, and the whole of rem:lepton-number-categorical-properties (each L_0^{pm} carries one lepton-antilepton pair). So 'crossing changes' in the Definition line is the outlier and should read 'smoothings'. TWO further observations on the Lean sibling (knots-particles-confinement/lepton-number-categorical.lean, which does exist and does declare QOU.Archimedean.LeptonNumber, so the definition-block Lean requirement is met): (i) 'structure LeptonNumber where L : Int' is a one-field wrapper on Int — it carries neither the normal form, the smoothing sequence, nor k, so it does not formalise the .md's L = k; (ii) 'lepton_number_conservation' sums (s.charged + s.neutral) over a list of SkeinSmoothing, but pair_conservation : charged + neutral = 0 is a FIELD of that structure, so the summand is identically zero by hypothesis and the theorem is 'a sum of zeros is zero'. The conservation is assumed in the carrier rather than derived — the self-assuming-projection shape of AGENTS.md 3b-cond item 5. The induction is real, so this is an observation, not a vacuity call."
       }
     ],
     "trap-rhetorical-pivot": [

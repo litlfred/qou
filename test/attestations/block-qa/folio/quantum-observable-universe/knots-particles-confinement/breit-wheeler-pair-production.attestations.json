@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production",
-    "path": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -122,7 +122,7 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.333433Z",
         "reviewed_sha": "8eafea2450fb8c6902b6ab97bca65ee79eae6d73",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.lean matches the mathematical statement in /Users/litlfred/space_cats/qou/folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md.",
         "severity": "minor",
         "evidence": "breit-wheeler-pair-production.lean:1 — Lean file exists"
       }

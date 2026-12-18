@@ -15,7 +15,6 @@
   "title": "Chirality reversal at cosmological extremes",
   "uses": [
     "papers/quantum-observable-universe/blocks/ex-cosmological-limits",
-    "papers/quantum-observable-universe/blocks/rem-time-reversal-energy-barrier",
     "papers/quantum-observable-universe/blocks/sec-cp-violation-evidence",
     "papers/quantum-observable-universe/blocks/prop-u1-equivariant-reduction",
     "papers/quantum-observable-universe/blocks/rem-symmetry-preserving-leptons",

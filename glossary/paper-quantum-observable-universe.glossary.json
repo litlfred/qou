@@ -470,7 +470,7 @@
       "definition": "The Breit--Wheeler process models categorical pair production, $\\gamma\\gamma \\to e^- e^+$. Two [photons](#def:photon) fuse by the product in the Iwahori--Hecke algebra $H_3(q)$:",
       "notation": "breit-wheeler-pair-production",
       "scopeNote": "Defined at def:breit-wheeler-pair-production (definition) in \"Predicted Particle Spectra\", section \"Pair production and knot-operator selection\"; Lean: qou:QOU.MassTheory.BreitWheelerPairProduction.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/breit-wheeler-pair-production.md#def:breit-wheeler-pair-production",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/breit-wheeler-pair-production.md#def:breit-wheeler-pair-production",
       "status": "authored"
     },
     {
@@ -2441,7 +2441,7 @@
       "definition": "**Lepton number** is the count of Skein smoothings applied to the nuclear normal form.",
       "notation": "lepton-number-categorical",
       "scopeNote": "Defined at def:lepton-number-categorical (definition) in \"Predicted Particle Spectra\", section \"Beta-decay skein surgery and the lepton continuant tower\"; Lean: qou:QOU.Archimedean.LeptonNumber.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/lepton-number-categorical.md#def:lepton-number-categorical",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/lepton-number-categorical.md#def:lepton-number-categorical",
       "status": "authored"
     },
     {
@@ -4034,7 +4034,7 @@
       "definition": "Let $\\mathcal{N}(Z,N)$ be the normal form of a nucleus with $Z$ protons and $N$ neutrons, and let $\\mathfrak{S}_q(\\mathcal{N})$ be its categorical action ([categorical action](#def:categorical-action)), which on static rest configurations ($\\mathcal{L}_1 = 0$) coincides with the rest projection of the [categorical Hamiltonian](#def:categorical-hamiltonian) in the aether mass chart. For a $\\beta^-$ transition $\\mathcal{N}(Z,N) \\to \\mathcal{N}(Z{+}1,N{-}1) + e^- + \\bar{\\nu}_e$, the $\\mathcal{Q}_q$-value is minus the canonical Hamiltonian difference $-\\Delta H_{\\mathrm{can}}$ between products and parent:",
       "notation": "q-value",
       "scopeNote": "Defined at def:Q-value-transition (definition) in \"Predicted Particle Spectra\", section \"Pair production and knot-operator selection\"; Lean: qou:QOU.Archimedean.QqValue.value.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/q-value-transition.md#def:Q-value-transition",
+      "source": "folio/quantum-observable-universe/nuclear-interactions/q-value-transition.md#def:Q-value-transition",
       "status": "authored"
     },
     {
@@ -4088,7 +4088,7 @@
       "definition": "Let the Markov trace of a nuclear configuration $\\mathcal{N}(Z, N)$ factor into generator volumes, $\\mathrm{tr}_{\\mathrm{Markov}}(\\mathcal{N}(Z, N)) = \\prod_{i=0}^{A-2}\\hat{V}_i$ with $\\hat{V}_i = z \\cdot a_i + b_i$ ([factorization theorem](#thm:markov-trace-factorization)), and suppose no $\\hat{V}_i$ vanishes. The **quantum dilogarithm volume** of $\\mathcal{N}(Z, N)$ is",
       "notation": "quantum-dilogarithm-volume",
       "scopeNote": "Defined at def:quantum-dilogarithm-volume (definition) in \"Predicted Particle Spectra\", section \"Atomic shell eigenvalues, Rydberg scaling, and quantum dilogarithm volume\"; Lean: qou:QOU.Archimedean.quantumDilogarithmVolume.",
-      "source": "folio/quantum-observable-universe/predicted-spectra/quantum-dilogarithm-volume.md#def:quantum-dilogarithm-volume",
+      "source": "folio/quantum-observable-universe/mass-theory/quantum-dilogarithm-volume.md#def:quantum-dilogarithm-volume",
       "status": "authored"
     },
     {
@@ -5177,7 +5177,7 @@
       "definition": "**Definition (calibrated aether parameter).** Let $r = \\mathrm{Vol}(4_1)/(m_\\mu/m_e)$, where $\\mathrm{Vol}(4_1) = 2\\,\\mathrm{Cl}_2(\\pi/3)$ is the hyperbolic volume of the figure-eight knot. Since $0 < r < 1$, the equation",
       "notation": "three-calibration-discipline",
       "scopeNote": "Defined at def:three-calibration-discipline (definition) in \"Physical Observations\", section \"The Aether Consistency Window\"; Lean: qou:QOU.Observations.CalibrationTriple.",
-      "source": "folio/quantum-observable-universe/observations/three-calibration-discipline.md#def:three-calibration-discipline",
+      "source": "folio/quantum-observable-universe/knots-particles-confinement/three-calibration-discipline.md#def:three-calibration-discipline",
       "status": "authored"
     },
     {
