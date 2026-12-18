@@ -40,7 +40,7 @@ variable (R)
 noncomputable def chi (n : ℕ) : Lau R := ∑ k ∈ range (n + 1), zp R ((n : ℤ) - 2 * k)
 
 /-- Constant term. -/
-noncomputable def ct (f : Lau R) : R := f 0
+noncomputable def ct (f : Lau R) : R := f.coeff 0
 
 /-- The (one-sided) Weyl-integration functional: `∫_{SU(2)} f = CT[f · (1 - z⁻²)]` for symmetric
 `f` (the symmetric form `CT[f (1-z²)(1-z⁻²)/2]` agrees on Weyl-invariant `f`). -/
@@ -66,13 +66,13 @@ theorem chi_mul_denominator (n : ℕ) :
   push_cast; ring
 
 theorem coeff_chi (m : ℕ) (j : ℤ) :
-    chi R m j = ((range (m + 1)).filter (fun k : ℕ => (m : ℤ) - 2 * k = j)).card := by
+    (chi R m).coeff j = ((range (m + 1)).filter (fun k : ℕ => (m : ℤ) - 2 * k = j)).card := by
   unfold chi zp
   rw [Finset.card_filter]
   push_cast
-  rw [Finsupp.finset_sum_apply]
+  rw [AddMonoidAlgebra.coeff_sum, Finsupp.finset_sum_apply]
   refine Finset.sum_congr rfl fun k _ => ?_
-  rw [AddMonoidAlgebra.single_apply]
+  rw [AddMonoidAlgebra.coeff_single, Finsupp.single_apply]
 
 
 theorem card_filter_eq (m : ℕ) (j : ℤ) :
@@ -93,15 +93,16 @@ theorem card_filter_eq (m : ℕ) (j : ℤ) :
     intro x hx hxj
     exact h ⟨x, by simpa [Nat.lt_succ_iff] using hx, hxj⟩
 
-theorem ct_mul_zp (f : Lau R) (a : ℤ) : ct R (f * zp R a) = f (-a) := by
-  simp [ct, zp, AddMonoidAlgebra.mul_single_apply]
+theorem ct_mul_zp (f : Lau R) (a : ℤ) : ct R (f * zp R a) = f.coeff (-a) := by
+  simp [ct, zp, AddMonoidAlgebra.coeff_mul_single_apply]
 
 /-- Orthonormality of the SU(2) characters under the Weyl integration functional. -/
 theorem haar_chi_mul_chi (m n : ℕ) :
     haar R (chi R m * chi R n) = if m = n then 1 else 0 := by
   have h1 : haar R (chi R m * chi R n) =
-      chi R m (-(n : ℤ)) - chi R m ((n : ℤ) + 2) := by
-    have hsub : ∀ a b : Lau R, ct R (a - b) = ct R a - ct R b := fun a b => Finsupp.sub_apply a b 0
+      (chi R m).coeff (-(n : ℤ)) - (chi R m).coeff ((n : ℤ) + 2) := by
+    have hsub : ∀ a b : Lau R, ct R (a - b) = ct R a - ct R b := fun a b => by
+      simp only [ct, AddMonoidAlgebra.coeff_sub, Finsupp.sub_apply]
     rw [haar, mul_assoc, chi_mul_denominator, mul_sub, hsub, ct_mul_zp, ct_mul_zp]
     congr 2
     ring
