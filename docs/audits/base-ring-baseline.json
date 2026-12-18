@@ -1092,9 +1092,6 @@
   "HeckeTemperleyLieb/HeckeQuadraticClassicalShadow.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/HeckeRealVsRootOfUnityModularity.lean": {
-   "field-class": 17
-  },
   "HeckeTemperleyLieb/HeckeStokesEigenvalues.lean": {
    "field-class": 1,
    "field-tactic": 1
@@ -1116,8 +1113,7 @@
    "field-tactic": 4
   },
   "HeckeTemperleyLieb/HoefsmitV21CosSymmetrization.lean": {
-   "field-class": 20,
-   "field-tactic": 4
+   "field-class": 1
   },
   "HeckeTemperleyLieb/HookContentMarkovParam.lean": {
    "field-tactic": 7
@@ -1133,10 +1129,6 @@
   },
   "HeckeTemperleyLieb/IwahoriHecke/Hoefsmit.lean": {
    "field-class": 5
-  },
-  "HeckeTemperleyLieb/JonesNormalisation.lean": {
-   "field-class": 4,
-   "field-tactic": 11
   },
   "HeckeTemperleyLieb/JucysMurphy.lean": {
    "field-class": 3,
@@ -1469,7 +1461,7 @@
    "field-tactic": 4
   },
   "HeckeTemperleyLieb/TemperleyLiebTower.lean": {
-   "field-class": 9,
+   "field-class": 8,
    "field-tactic": 7
   },
   "HeckeTemperleyLieb/TraceRadicalNondegenerate.lean": {
