@@ -14,7 +14,10 @@
   "kind": "proposition",
   "title": "The lepton ladder's Alexander polynomials from the coloured Burau matrices",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index"
+    "papers/quantum-observable-universe/blocks/rem-knot-particle-dictionary"
+  ],
+  "cites": [
+    "references/rolfsen"
   ],
   "tags": [
     "generation",

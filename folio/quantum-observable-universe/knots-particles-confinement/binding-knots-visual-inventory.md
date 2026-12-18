@@ -33,7 +33,7 @@ The Hopf link $L2a1 = T(2, 2)$ is the simplest non-trivial link: two circles lin
 \end{tikzpicture}
 ```
 
-The full torus-link family $T(2, 2k)$ supplies the electroweak bosons ($T(2,2)$ gluon, $T(2,4)$ $W$, $T(2,6)$ $Z$, $T(2,8)$ Higgs), while in $B_3$ the odd three-braids $\sigma_0\sigma_1\sigma_0$, $\sigma_0^4\sigma_1^{-1}$, and $\sigma_0^2\sigma_1^{-1}\sigma_0\sigma_1^{-1}$ close to the primary charged-lepton two-component link ladder: the positive Hopf link $2^2_1 = T(2,2)$ ($e^-$), the Solomon torus link $4^2_1 = T(2,4)$ ($\mu^-$), and the hyperbolic Whitehead link $5^2_1 = L5a1$ ($\tau^-$, $\mathrm{Vol} = 4G \approx 3.6639$).
+The full torus-link family $T(2, 2k)$ supplies the electroweak bosons ($T(2,2)$ gluon, $T(2,4)$ $W$, $T(2,6)$ $Z$, $T(2,8)$ Higgs), while in $B_3$ the odd three-braids $\sigma_0\sigma_1\sigma_0$, $\sigma_0^4\sigma_1^{-1}$, and $\sigma_0^6\sigma_1^{-1}$ close to the primary charged-lepton two-component link ladder: the positive Hopf link $2^2_1 = T(2,2)$ ($e^-$), the Solomon torus link $4^2_1 = T(2,4)$ ($\mu^-$), and the torus link $6^2_1 = T(2,6)$ ($\tau^-$, linking number $3$, $\mathrm{Vol} = 0$), each a Markov stabilisation of the boson word $\sigma_0^{2k} \in B_2$.
 
 **Trefoil $3_1 = T(2,3)$ (two-strand backup ladder)**
 

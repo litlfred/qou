@@ -14,7 +14,6 @@
   "kind": "proposition",
   "title": "The two-row character keeps one chirality of each heavier lepton word",
   "uses": [
-    "papers/quantum-observable-universe/blocks/prop-lepton-ladder-annulus-index",
     "papers/quantum-observable-universe/blocks/def-iterated-confinement-layer",
     "papers/quantum-observable-universe/blocks/sec-knot-notation-convention"
   ],
