@@ -1,116 +1,187 @@
-import HeckeTemperleyLieb.SeminormalRep
-import HeckeTemperleyLieb.SeminormalCharacterConnector
+import HeckeTemperleyLieb.SeminormalHeckeRep
+import Mathlib.LinearAlgebra.Trace
 
 /-!
-# The trace of `σ₁` in the seminormal representation
+# The trace of `σ₁` in the seminormal representation, ring-first
 
-`SeminormalCharacterConnector.sigmaOneCharacter μ q hh` is the tableau count
-`|R_row|·q + |R_col|·(hh − q)`. This file proves that it *is* the Hecke character: the trace
-of the seminormal matrix `SeminormalRep.genMat q 1` of `σ₁` on `S^μ`, at `hh = q − q⁻¹`.
-Every standard tableau has `1` at the corner and `2` beside it or below it, so `σ₁` is
-diagonal, with entry `q` on the same-row class and `-q⁻¹` on the same-column class.
+Over any commutative ring `R` and any seminormal data `D` (`D.q * D.qi = 1`,
+`D.a 1 = D.q`, `D.a x + D.a (-x) = D.q - D.qi`), Hoefsmit's operator for `σ₁` on the free
+module with basis the standard tableaux of `μ` (`SeminormalGeneral.genLin`) has trace
 
-This closes the gap named in the status note of `conj:symbolic-character-table`: with
-`sigmaOneCharacter_eq_card_mul` it gives `χ_λ(σ₁) = |R_row|·h` for self-conjugate `λ`.
+  `tr σ₁ = r · q − k · q⁻¹`,
+
+where `r` (`rowCount`) counts the tableaux with `1, 2` in the same row (axial distance `1`) and
+`k` (`colCount`) those with `1, 2` in the same column (axial distance `−1`). Every standard
+tableau has its first entry at the corner, so the second sits beside or below it, the swap of
+the two entries is never standard, and `σ₁` is diagonal. Hence
+`tr σ₁ · (q² − 1) = (r q² − k)(q − q⁻¹)`, the single-generator character table, and for a
+self-conjugate shape transposition matches the two kinds, so `r = k` and `2 r = #SYT`.
+
+Base ring: generic `[CommRing R]`. No division, no `Matrix` statement.
 
 -- Ref: [hoefsmit1974] Hoefsmit, PhD thesis (UBC 1974), the seminormal form.
 -/
 
+set_option autoImplicit false
+
 namespace QOU.SchurWeyl.SigmaOneTrace
 
-open QOU.Mathlib (StandardYoungTableau)
-open QOU.SchurWeyl.TableauCells QOU.SchurWeyl.Seminormal
-open QOU.BraidKnot.SeminormalCharacterConnector
+open QOU.BraidKnot.SeminormalGeneral
 
-variable {μ : YoungDiagram} {K : Type*} [Field K]
+variable (μ : YoungDiagram) (m : ℕ)
 
-/-- The diagonal entry of `σ₁` at a same-row tableau is `q`. -/
-theorem diag_of_sameRow12 (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ μ.cells.card)
-    (T : StandardYoungTableau μ) (hT : sameRow12 T) :
-    seminormalParam q (axialDist T 1) = q := by
-  have h1 : (1 : ℕ) ∈ Set.Icc 1 μ.cells.card := Set.mem_Icc.mpr ⟨le_refl 1, by omega⟩
-  have h2 : (2 : ℕ) ∈ Set.Icc 1 μ.cells.card := Set.mem_Icc.mpr ⟨by norm_num, hn⟩
-  obtain ⟨m1, v1⟩ := QOU.BraidKnot.SeminormalCharacterConnector.cellOf_spec T (exists_cell_entry T h1)
-  obtain ⟨m2, v2⟩ := QOU.BraidKnot.SeminormalCharacterConnector.cellOf_spec T (exists_cell_entry T h2)
-  set c1 := QOU.BraidKnot.SeminormalCharacterConnector.cellOf T 1
-  set c2 := QOU.BraidKnot.SeminormalCharacterConnector.cellOf T 2
-  have hr : c1.1 = c2.1 := hT
-  have m2' : (c1.1, c2.2) ∈ μ := by rw [hr]; simpa using m2
-  have v2' : T.entry c1.1 c2.2 = 1 + 1 := by rw [hr]; simpa using v2
-  have hd : axialDist T 1 = 1 :=
-    axialDist_of_sameRow T (by simpa using m1) m2' v1 v2'
-  rw [hd, seminormalParam_one q hq hq2]
+/-- Tableaux with the first two entries in the same row. -/
+def rowCount : ℕ :=
+  (Finset.univ.filter fun T : SYT μ (m + 2) => rho T.1 0 1 = 1).card
 
-/-- The diagonal entry of `σ₁` at a same-column tableau is `-q⁻¹`. -/
-theorem diag_of_sameCol12 (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ μ.cells.card)
-    (T : StandardYoungTableau μ) (hT : sameCol12 T) :
-    seminormalParam q (axialDist T 1) = -q⁻¹ := by
-  have h1 : (1 : ℕ) ∈ Set.Icc 1 μ.cells.card := Set.mem_Icc.mpr ⟨le_refl 1, by omega⟩
-  have h2 : (2 : ℕ) ∈ Set.Icc 1 μ.cells.card := Set.mem_Icc.mpr ⟨by norm_num, hn⟩
-  obtain ⟨m1, v1⟩ := QOU.BraidKnot.SeminormalCharacterConnector.cellOf_spec T (exists_cell_entry T h1)
-  obtain ⟨m2, v2⟩ := QOU.BraidKnot.SeminormalCharacterConnector.cellOf_spec T (exists_cell_entry T h2)
-  set c1 := QOU.BraidKnot.SeminormalCharacterConnector.cellOf T 1
-  set c2 := QOU.BraidKnot.SeminormalCharacterConnector.cellOf T 2
-  have hc : c1.2 = c2.2 := hT
-  have m2' : (c2.1, c1.2) ∈ μ := by rw [hc]; simpa using m2
-  have v2' : T.entry c2.1 c1.2 = 1 + 1 := by rw [hc]; simpa using v2
-  have hd : axialDist T 1 = -1 :=
-    axialDist_of_sameCol T (by simpa using m1) m2' v1 v2'
-  rw [hd, seminormalParam_neg_one q hq hq2]
+/-- Tableaux with the first two entries in the same column. -/
+def colCount : ℕ :=
+  (Finset.univ.filter fun T : SYT μ (m + 2) => rho T.1 0 1 = -1).card
 
-/-- **`tr(σ₁ on S^μ) = |R_row|·q + |R_col|·(−q⁻¹)`**: the trace of the seminormal matrix of
-`σ₁` equals `sigmaOneCharacter μ q (q − q⁻¹)`, for every shape `μ` with at least two cells
-and generic `q` (`q ≠ 0`, `q² ≠ 1`). -/
-theorem trace_genMat_one (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (hn : 2 ≤ μ.cells.card) :
-    Matrix.trace (SeminormalRep.genMat (μ := μ) q 1 le_rfl hn) =
-      sigmaOneCharacter μ q (q - q⁻¹) := by
-  classical
-  have hdiag : ∀ T : StandardYoungTableau μ,
-      SeminormalRep.genMat (μ := μ) q 1 le_rfl hn T T =
-        if sameRow12 T then q else -q⁻¹ := by
-    intro T
-    rw [SeminormalRep.genMat_diag]
-    split_ifs with h
-    · exact diag_of_sameRow12 q hq hq2 hn T h
-    · have hc : sameCol12 T := (sameRow12_or_sameCol12 T hn).resolve_left h
-      exact diag_of_sameCol12 q hq hq2 hn T hc
-  rw [Matrix.trace]
-  simp only [Matrix.diag, hdiag]
-  rw [← rowClass_union_colClass hn, Finset.sum_union (disjoint_rowClass_colClass hn)]
-  have hrow : ∀ T ∈ rowClass μ, (if sameRow12 T then q else -q⁻¹) = q := by
+variable {μ m}
+
+/-- In a standard filling the first entry sits weakly above and left of every entry. -/
+theorem first_le {p : Filling μ (m + 2)} (hp : IsStd μ (m + 2) p) (l : Fin (m + 2)) :
+    (p 0).1.1 ≤ (p l).1.1 ∧ (p 0).1.2 ≤ (p l).1.2 := by
+  have h00 : ((0 : ℕ), (0 : ℕ)) ∈ μ.cells :=
+    μ.up_left_mem (Nat.zero_le _) (Nat.zero_le _) (p 0).2
+  obtain ⟨k, hk⟩ := hp.1 ⟨(0, 0), h00⟩
+  have hk0 : k ≤ 0 := hp.2 k 0 (by rw [hk]; exact Nat.zero_le _) (by rw [hk]; exact Nat.zero_le _)
+  have : k = 0 := Fin.ext (by have := Fin.le_iff_val_le_val.mp hk0; simp at this; omega)
+  subst this
+  rw [hk]
+  exact ⟨Nat.zero_le _, Nat.zero_le _⟩
+
+/-- The first two entries are in the same row or the same column. -/
+theorem rho_zero_one (T : SYT μ (m + 2)) : rho T.1 0 1 = 1 ∨ rho T.1 0 1 = -1 :=
+  T.2.rho_of_le (by simp) (first_le T.2 1).1 (first_le T.2 1).2
+
+/-- Swapping the first two entries never gives a standard filling. -/
+theorem swap_not_std (T : SYT μ (m + 2)) : ¬IsStd μ (m + 2) (T.1 ∘ Equiv.swap 0 1) := by
+  intro hs
+  have h1 := first_le hs 1
+  have h0 := first_le T.2 1
+  simp only [Function.comp_apply, Equiv.swap_apply_left, Equiv.swap_apply_right] at h1
+  have hc : T.1 0 = T.1 1 := Subtype.ext (Prod.ext (by omega) (by omega))
+  have := T.2.injective hc
+  exact absurd (congrArg Fin.val this) (by simp)
+
+variable {R : Type*} [CommRing R] (D : SeminormalData R)
+
+/-- The `σ₁` operator `genLin D μ (m + 1) 0`, on `SYT μ (m + 2) → R`. -/
+abbrev sigmaOne : Module.End R (SYT μ (m + 2) → R) := genLin D μ (m + 1) 0
+
+/-- `σ₁` is diagonal: its value on the basis vector of `T`, read at `T`, is `a(ρ_T)`. -/
+theorem sigmaOne_single_self (T : SYT μ (m + 2)) :
+    sigmaOne (μ := μ) (m := m) D (Pi.single T 1) T = D.a (rho T.1 0 1) := by
+  simp only [sigmaOne, genLin_apply, gen]
+  have hc : (Fin.castSucc (0 : Fin (m + 1))) = (0 : Fin (m + 2)) := rfl
+  have hs : (Fin.succ (0 : Fin (m + 1))) = (1 : Fin (m + 2)) := rfl
+  rw [hc, hs, dif_neg (swap_not_std T)]
+  simp
+
+/-- **`tr σ₁ = Σ_T a(ρ_T)`.** -/
+theorem trace_sigmaOne_eq_sum :
+    LinearMap.trace R _ (sigmaOne (μ := μ) (m := m) D) =
+      ∑ T : SYT μ (m + 2), D.a (rho T.1 0 1) := by
+  rw [LinearMap.trace_eq_matrix_trace R (Pi.basisFun R (SYT μ (m + 2)))]
+  refine Finset.sum_congr rfl fun T _ => ?_
+  show LinearMap.toMatrix _ _ _ T T = _
+  rw [LinearMap.toMatrix_apply, Pi.basisFun_apply, Pi.basisFun_repr, sigmaOne_single_self]
+
+/-- **`tr σ₁ = r · q − k · q⁻¹`** over any commutative ring. -/
+theorem trace_sigmaOne :
+    LinearMap.trace R _ (sigmaOne (μ := μ) (m := m) D) =
+      (rowCount μ m : R) * D.q - (colCount μ m : R) * D.qi := by
+  have ha : D.a (-1) = -D.qi := by
+    have := D.a_add_neg 1 one_ne_zero
+    rw [D.a_one] at this
+    linear_combination this
+  rw [trace_sigmaOne_eq_sum, ← Finset.sum_filter_add_sum_filter_not Finset.univ
+    (fun T : SYT μ (m + 2) => rho T.1 0 1 = 1)]
+  have hrow : ∀ T ∈ Finset.univ.filter (fun T : SYT μ (m + 2) => rho T.1 0 1 = 1),
+      D.a (rho T.1 0 1) = D.q := by
     intro T hT
-    rw [rowClass, Finset.mem_filter] at hT
-    simp [hT.2]
-  have hcol : ∀ T ∈ colClass μ, (if sameRow12 T then q else -q⁻¹) = -q⁻¹ := by
+    rw [(Finset.mem_filter.mp hT).2, D.a_one]
+  have hfilt : Finset.univ.filter (fun T : SYT μ (m + 2) => ¬rho T.1 0 1 = 1) =
+      Finset.univ.filter (fun T : SYT μ (m + 2) => rho T.1 0 1 = -1) := by
+    ext T
+    simp only [Finset.mem_filter, Finset.mem_univ, true_and]
+    rcases rho_zero_one T with h | h <;> simp [h]
+  have hcol : ∀ T ∈ Finset.univ.filter (fun T : SYT μ (m + 2) => rho T.1 0 1 = -1),
+      D.a (rho T.1 0 1) = -D.qi := by
     intro T hT
-    rw [colClass, Finset.mem_filter] at hT
-    have : ¬ sameRow12 T := fun h => not_sameRow12_and_sameCol12 T hn ⟨h, hT.2⟩
-    simp [this]
-  rw [Finset.sum_congr rfl hrow, Finset.sum_congr rfl hcol, Finset.sum_const, Finset.sum_const,
-    sigmaOneCharacter, nsmul_eq_mul, nsmul_eq_mul]
+    rw [(Finset.mem_filter.mp hT).2, ha]
+  rw [Finset.sum_congr rfl hrow, hfilt, Finset.sum_congr rfl hcol, Finset.sum_const,
+    Finset.sum_const, nsmul_eq_mul, nsmul_eq_mul, rowCount, colCount]
   ring
 
-/-- **`χ_μ(σ₁) = c_μ · h` with `c_μ ∈ ℚ(q²)`**, for every shape with at least two cells:
-`c_μ = (|R_row| q² − |R_col|)/(q² − 1)`. -/
-theorem trace_genMat_one_eq_coeff_mul (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1)
-    (hn : 2 ≤ μ.cells.card) :
-    Matrix.trace (SeminormalRep.genMat (μ := μ) q 1 le_rfl hn) =
-      (((rowClass μ).card : K) * q ^ 2 - ((colClass μ).card : K)) / (q ^ 2 - 1) * (q - q⁻¹) := by
-  rw [trace_genMat_one q hq hq2 hn, sigmaOneCharacter]
-  have h1 : q ^ 2 - 1 ≠ 0 := sub_ne_zero.mpr hq2
-  field_simp
+/-- **The single-generator character table**, division-free:
+`tr σ₁ · (q² − 1) = (r q² − k) · (q − q⁻¹)`, i.e. `χ_λ(σ₁) = c_λ h` with
+`c_λ = (r q² − k)/(q² − 1)` wherever `q² − 1` is invertible. -/
+theorem trace_sigmaOne_mul :
+    LinearMap.trace R _ (sigmaOne (μ := μ) (m := m) D) * (D.q ^ 2 - 1) =
+      ((rowCount μ m : R) * D.q ^ 2 - (colCount μ m : R)) * (D.q - D.qi) := by
+  rw [trace_sigmaOne]
+  linear_combination ((rowCount μ m : R) - (colCount μ m : R)) * D.q * D.q_mul_qi
+
+/-! ## Self-conjugate shapes -/
+
+/-- Transpose a cell. -/
+def tcell (hsc : μ.transpose = μ) (c : μ.cells) : μ.cells :=
+  ⟨(c.1.2, c.1.1), by
+    have : (c.1.2, c.1.1) ∈ μ.transpose := YoungDiagram.mem_transpose.mpr c.2
+    rw [hsc] at this; exact this⟩
+
+theorem tcell_tcell (hsc : μ.transpose = μ) (c : μ.cells) : tcell hsc (tcell hsc c) = c := rfl
+
+theorem isStd_transpose (hsc : μ.transpose = μ) {p : Filling μ (m + 2)}
+    (hp : IsStd μ (m + 2) p) : IsStd μ (m + 2) (tcell hsc ∘ p) := by
+  refine ⟨fun c => ?_, fun k l h1 h2 => hp.2 k l h2 h1⟩
+  obtain ⟨k, hk⟩ := hp.1 (tcell hsc c)
+  exact ⟨k, by simp [Function.comp_apply, hk, tcell_tcell]⟩
+
+/-- Transposition of a standard tableau. -/
+def tsyt (hsc : μ.transpose = μ) (T : SYT μ (m + 2)) : SYT μ (m + 2) :=
+  ⟨tcell hsc ∘ T.1, isStd_transpose hsc T.2⟩
+
+theorem tsyt_tsyt (hsc : μ.transpose = μ) (T : SYT μ (m + 2)) : tsyt hsc (tsyt hsc T) = T := rfl
+
+theorem rho_tsyt (hsc : μ.transpose = μ) (T : SYT μ (m + 2)) :
+    rho (tsyt hsc T).1 0 1 = -rho T.1 0 1 := by
+  simp only [tsyt, rho, cont, Function.comp_apply, tcell]
   ring
 
-/-- **Self-conjugate shapes**: `χ_μ(σ₁) = |R_row| · h` with `2·|R_row| = #SYT(μ)`, so the
-coefficient is the integer `#SYT(μ)/2` (the tabulated `1, 3, 8, 10` are
-`QOU.BraidKnot.ClambdaColumn.clambda_21` … `clambda_4111`). -/
-theorem trace_genMat_one_selfConj (q : K) (hq : q ≠ 0) (hq2 : q ^ 2 ≠ 1) (h2 : (2 : K) ≠ 0)
-    (hsc : μ.transpose = μ) (hn : 2 ≤ μ.cells.card) :
-    Matrix.trace (SeminormalRep.genMat (μ := μ) q 1 le_rfl hn) =
-        ((rowClass μ).card : K) * (q - q⁻¹) ∧
-      2 * (rowClass μ).card = Fintype.card (StandardYoungTableau μ) := by
-  refine ⟨?_, two_mul_card_rowClass_eq_card hsc hn⟩
-  rw [trace_genMat_one q hq hq2 hn]
-  exact sigmaOneCharacter_eq_card_mul hsc hn q (q - q⁻¹) hq h2
+/-- **Self-conjugate shapes**: `r = k`. -/
+theorem rowCount_eq_colCount (hsc : μ.transpose = μ) : rowCount μ m = colCount μ m := by
+  refine Finset.card_nbij' (tsyt hsc) (tsyt hsc) ?_ ?_ (fun T _ => tsyt_tsyt hsc T)
+    (fun T _ => tsyt_tsyt hsc T)
+  · intro T hT
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hT ⊢
+    rw [rho_tsyt, hT]
+  · intro T hT
+    simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_setOf_eq] at hT ⊢
+    rw [rho_tsyt, hT]; rfl
+
+/-- `r + k = #SYT`. -/
+theorem rowCount_add_colCount : rowCount μ m + colCount μ m = Fintype.card (SYT μ (m + 2)) := by
+  rw [rowCount, colCount, ← Finset.card_union_of_disjoint, ← Finset.card_univ]
+  · congr 1
+    ext T
+    simp only [Finset.mem_union, Finset.mem_filter, Finset.mem_univ, true_and]
+    exact iff_of_true (rho_zero_one T) trivial
+  · rw [Finset.disjoint_filter]
+    intro T _ h1 h2
+    rw [h1] at h2; exact absurd h2 (by decide)
+
+/-- **Self-conjugate shapes**: `tr σ₁ = r · (q − q⁻¹)` with `2 r = #SYT`, so
+`c_λ = f^λ / 2`. -/
+theorem trace_sigmaOne_selfConj (hsc : μ.transpose = μ) :
+    LinearMap.trace R _ (sigmaOne (μ := μ) (m := m) D) =
+        (rowCount μ m : R) * (D.q - D.qi) ∧
+      2 * rowCount μ m = Fintype.card (SYT μ (m + 2)) := by
+  refine ⟨?_, ?_⟩
+  · rw [trace_sigmaOne, ← rowCount_eq_colCount hsc]; ring
+  · rw [← rowCount_add_colCount, ← rowCount_eq_colCount hsc]; ring
 
 end QOU.SchurWeyl.SigmaOneTrace

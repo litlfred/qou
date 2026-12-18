@@ -26,7 +26,7 @@
     "partition",
     "self-conjugate"
   ],
-  "leanRef": "qou:QOU.SchurWeyl.SigmaOneTrace.trace_genMat_one_eq_coeff_mul",
+  "leanRef": "qou:QOU.SchurWeyl.SigmaOneTrace.trace_sigmaOne_mul",
   "text": "symbolic-character-table.md",
   "provenance": "authored"
 }
