@@ -168,7 +168,6 @@ export default chapter({
         "gr-substrate-geometry",
         "symmetric-point-channel-collapse-remark",
         "symmetric-point-resolution-loss",
-        "unit-circle-photonic-sector",
         "c-substrate-via-levi",
         "observation-archimedean",
         "spatial-realization-functor-remark",

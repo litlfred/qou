@@ -1060,7 +1060,7 @@
         "BorromeanQuark"
       ],
       "targetLeanFiles": [
-        "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.lean",
+        "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.lean",
         "folio/quantum-observable-universe/brings-surface/orbital-space-normal-bundle.lean",
         "folio/quantum-observable-universe/predicted-spectra/borromean-quark.lean",
         "folio/quantum-observable-universe/mass-theory/reidemeister-mass-invariance.lean",
@@ -1074,7 +1074,7 @@
       "targetBlocks": [
         {
           "label": "conj:orbital-fourier-decomposition",
-          "tsPath": "folio/quantum-observable-universe/brings-surface/orbital-fourier-decomposition.ts",
+          "tsPath": "folio/quantum-observable-universe/knots-particles-confinement/orbital-fourier-decomposition.ts",
           "joinKind": "sibling-path",
           "linkStatus": "authorNotes-and-evidence-ledger"
         },
