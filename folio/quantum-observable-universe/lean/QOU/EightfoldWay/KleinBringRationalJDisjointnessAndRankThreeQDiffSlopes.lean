@@ -57,6 +57,9 @@ formalisation attacking Standard Model Wall 6 (`#15335`, extending `#15275`, `#1
      `z`-graded `A`-polynomial companion, `r = 2` `H_3(R, q)` gluon unit `g`, `r = 4` figure-eight
      `4₁` square `g²`) splits into **three strictly distinct symmetric RSZ slopes `(-r, 0, +r)`**
      with `s₁ < s₂ < s₃` and `s₁ + s₂ + s₃ = 0`.
+   - Realises the `(0, -r, -r, 0)` profile at `r = 1, 2, 4` by exact integer Laurent coefficient
+     lists and their `q`-adic valuations (`palindromic_companion_slope_realizations_r1_r2_r4`), and
+     bundles the full block statement (`klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement`).
    - Proves unimodularity `det = 1`, fixed slope-`0` vector `(1, 1, 1)`, and the unipotent Stokes
      commutant dichotomy (`[U(α, β, γ), c I₃] = 0` identically vs `[U(α, β, γ), diag(q⁻ʳ, 1, qʳ)] = 0 ↔ α = β = γ = 0`
      for `1 < q`), isolating zero-instance `ModularCurveJInvariantPinPremise` and
@@ -717,11 +720,325 @@ theorem gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy
     · rintro ⟨rfl, rfl, rfl⟩
       ext <;> dsimp [Wall6End3.stokesUnip3, Wall6End3.diag3, Wall6End3.mul] <;> ring
 
+/-! ### Laurent coefficient valuations of the `r = 1, 2, 4` palindromic companions
+
+The coefficients of the three concrete rank-3 companions are Laurent polynomials in `q`. We record
+each as an explicit finite list of integer terms `c · q^e`, evaluate it into any `[CommRing R]` at a
+unit `q` with inverse `qi` (`q · qi = 1`), and read off its `q`-adic valuation (lowest exponent with
+nonzero coefficient) by exact integer arithmetic (`0` `Field`, `0` fractions, `0` `q^{1/2}`). -/
+
+/-- One integer Laurent term `c · q^e`. -/
+structure LaurentTerm where
+  exp : Int
+  coeff : Int
+  deriving DecidableEq, Repr
+
+/-- Integer power `q^e` of a unit `q` with inverse `qi` (`q^{-k} := qi^k`). -/
+def qpow {R : Type*} [CommRing R] (q qi : R) : Int → R
+  | Int.ofNat k => q ^ k
+  | Int.negSucc k => qi ^ (k + 1)
+
+namespace LaurentTerms
+
+/-- Evaluation `∑ c · q^e` of a finite list of Laurent terms in `R`. -/
+def eval {R : Type*} [CommRing R] (q qi : R) : List LaurentTerm → R
+  | [] => 0
+  | t :: L => (t.coeff : R) * qpow q qi t.exp + eval q qi L
+
+/-- Collected integer coefficient of `q^n`. -/
+def coeffAt : List LaurentTerm → Int → Int
+  | [], _ => 0
+  | t :: L, n => (if t.exp = n then t.coeff else 0) + coeffAt L n
+
+/-- `q`-adic valuation: `q^v` has nonzero collected coefficient and every lower power vanishes. -/
+def HasValuation (L : List LaurentTerm) (v : Int) : Prop :=
+  coeffAt L v ≠ 0 ∧ ∀ n : Int, n < v → coeffAt L n = 0
+
+theorem coeffAt_eq_zero_of_lt (L : List LaurentTerm) (v n : Int)
+    (hL : ∀ t ∈ L, v ≤ t.exp) (hn : n < v) : coeffAt L n = 0 := by
+  induction L with
+  | nil => rfl
+  | cons t L ih =>
+    have ht : v ≤ t.exp := hL t (List.mem_cons_self ..)
+    have hne : t.exp ≠ n := by omega
+    simp only [coeffAt, if_neg hne, zero_add]
+    exact ih (fun s hs => hL s (List.mem_cons_of_mem _ hs))
+
+/-- A lower exponent bound attained with nonzero coefficient is the valuation. -/
+theorem hasValuation_of_bound (L : List LaurentTerm) (v : Int)
+    (hL : ∀ t ∈ L, v ≤ t.exp) (hv : coeffAt L v ≠ 0) : HasValuation L v :=
+  ⟨hv, fun n hn => coeffAt_eq_zero_of_lt L v n hL hn⟩
+
+/-- The valuation is unique. -/
+theorem HasValuation.unique {L : List LaurentTerm} {v w : Int}
+    (hv : HasValuation L v) (hw : HasValuation L w) : v = w := by
+  rcases lt_trichotomy v w with h | h | h
+  · exact absurd (hw.2 v h) hv.1
+  · exact h
+  · exact absurd (hv.2 w h) hw.1
+
+end LaurentTerms
+
+/-- Laurent coefficient lists `(A₀, A₁, A₂, A₃)` of an order-3 operator
+`A₃ σ_q³ + A₂ σ_q² + A₁ σ_q + A₀`. -/
+structure CompanionLaurentProfile where
+  A0 : List LaurentTerm
+  A1 : List LaurentTerm
+  A2 : List LaurentTerm
+  A3 : List LaurentTerm
+  deriving DecidableEq, Repr
+
+/-- The profile's coefficient valuations are the quadruple `V`. -/
+def CompanionLaurentProfile.HasValuationQuad (P : CompanionLaurentProfile)
+    (V : RszValuationQuad) : Prop :=
+  LaurentTerms.HasValuation P.A0 V.v0 ∧ LaurentTerms.HasValuation P.A1 V.v1 ∧
+    LaurentTerms.HasValuation P.A2 V.v2 ∧ LaurentTerms.HasValuation P.A3 V.v3
+
+/-- Coefficient valuations determine the quadruple uniquely. -/
+theorem CompanionLaurentProfile.HasValuationQuad.unique {P : CompanionLaurentProfile}
+    {V W : RszValuationQuad} (hV : P.HasValuationQuad V) (hW : P.HasValuationQuad W) : V = W := by
+  obtain ⟨h0, h1, h2, h3⟩ := hV
+  obtain ⟨g0, g1, g2, g3⟩ := hW
+  cases V; cases W
+  simp only [RszValuationQuad.mk.injEq]
+  exact ⟨h0.unique g0, h1.unique g1, h2.unique g2, h3.unique g3⟩
+
+/-- `r = 1` colour-shift-graded coloured-Jones companion: the unknot coloured Jones function
+`J_k = [k + 1]` obeys `J_{k+2} - (q + q⁻¹) J_{k+1} + J_k = 0` (`#rem:colour-tower-ladder`,
+Garoufalidis–Lê `q`-holonomy); adjoining the constant solution gives the palindromic unimodular cubic
+`(X - 1)(X² - (q + q⁻¹) X + 1)`. -/
+def jonesCompanion3 {R : Type*} [CommRing R] (q qi : R) : Wall6End3 R :=
+  Wall6End3.companion3 (-(q + qi + 1)) (q + qi + 1) (-1)
+
+/-- Coefficients `(-1, q + 1 + q⁻¹, -(q + 1 + q⁻¹), 1)` of `jonesCompanion3`. -/
+def jonesProfile : CompanionLaurentProfile :=
+  ⟨[⟨0, -1⟩], [⟨1, 1⟩, ⟨0, 1⟩, ⟨-1, 1⟩], [⟨1, -1⟩, ⟨0, -1⟩, ⟨-1, -1⟩], [⟨0, 1⟩]⟩
+
+/-- Coefficients `(-1, 2 - q² - q⁻², q² - 2 + q⁻², 1)` of `gluonCompanion3`. -/
+def gluonProfile : CompanionLaurentProfile :=
+  ⟨[⟨0, -1⟩], [⟨2, -1⟩, ⟨0, 2⟩, ⟨-2, -1⟩], [⟨2, 1⟩, ⟨0, -2⟩, ⟨-2, 1⟩], [⟨0, 1⟩]⟩
+
+/-- Coefficients `(-1, u² - 1, 1 - u², 1)` (`u = 1 - q² - q⁻²`,
+`u² - 1 = q⁴ - 2q² + 2 - 2q⁻² + q⁻⁴`) of `fig8Companion3`. -/
+def fig8Profile : CompanionLaurentProfile :=
+  ⟨[⟨0, -1⟩], [⟨4, 1⟩, ⟨2, -2⟩, ⟨0, 2⟩, ⟨-2, -2⟩, ⟨-4, 1⟩],
+    [⟨4, -1⟩, ⟨2, 2⟩, ⟨0, -2⟩, ⟨-2, 2⟩, ⟨-4, -1⟩], [⟨0, 1⟩]⟩
+
+/-- **Realisation of the palindromic `(0, -r, -r, 0)` profile at `r = 1, 2, 4` (`#15335`).**
+Over every `[CommRing R]` with a unit `q` (`q · qi = 1`), each of the three concrete companions
+`jonesCompanion3` (`r = 1`), `gluonCompanion3` (`r = 2`) and `fig8Companion3` (`r = 4`):
+1. is the companion of the evaluated monic Laurent coefficient lists of its profile;
+2. has characteristic polynomial `(λ - 1)(λ² - d λ + 1)` with `d = q + q⁻¹`, `1 - q² - q⁻²`,
+   `(1 - q² - q⁻²)² - 2` respectively;
+3. has coefficient `q`-adic valuations exactly `palindromicCompanionValuations r`, hence the three
+   RSZ slopes `(-r, 0, +r)`. -/
+theorem palindromic_companion_slope_realizations_r1_r2_r4
+    {R : Type*} [CommRing R] {q qi : R} (hq : q * qi = 1) (lam : R) :
+    (jonesCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi jonesProfile.A2)
+        (LaurentTerms.eval q qi jonesProfile.A1) (LaurentTerms.eval q qi jonesProfile.A0) ∧
+      LaurentTerms.eval q qi jonesProfile.A3 = 1 ∧
+      Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (jonesCompanion3 q qi)) =
+        (lam - 1) * (lam ^ 2 - (q + qi) * lam + 1) ∧
+      jonesProfile.HasValuationQuad (palindromicCompanionValuations 1) ∧
+      ((palindromicCompanionValuations 1).slope1 = -1 ∧
+        (palindromicCompanionValuations 1).slope2 = 0 ∧
+        (palindromicCompanionValuations 1).slope3 = 1)) ∧
+    (gluonCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi gluonProfile.A2)
+        (LaurentTerms.eval q qi gluonProfile.A1) (LaurentTerms.eval q qi gluonProfile.A0) ∧
+      LaurentTerms.eval q qi gluonProfile.A3 = 1 ∧
+      Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (gluonCompanion3 q qi)) =
+        (lam - 1) * (lam ^ 2 - (1 - q ^ 2 - qi ^ 2) * lam + 1) ∧
+      gluonProfile.HasValuationQuad (palindromicCompanionValuations 2) ∧
+      ((palindromicCompanionValuations 2).slope1 = -2 ∧
+        (palindromicCompanionValuations 2).slope2 = 0 ∧
+        (palindromicCompanionValuations 2).slope3 = 2)) ∧
+    (fig8Companion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi fig8Profile.A2)
+        (LaurentTerms.eval q qi fig8Profile.A1) (LaurentTerms.eval q qi fig8Profile.A0) ∧
+      LaurentTerms.eval q qi fig8Profile.A3 = 1 ∧
+      Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (fig8Companion3 q qi)) =
+        (lam - 1) * (lam ^ 2 - ((1 - q ^ 2 - qi ^ 2) ^ 2 - 2) * lam + 1) ∧
+      fig8Profile.HasValuationQuad (palindromicCompanionValuations 4) ∧
+      ((palindromicCompanionValuations 4).slope1 = -4 ∧
+        (palindromicCompanionValuations 4).slope2 = 0 ∧
+        (palindromicCompanionValuations 4).slope3 = 4)) := by
+  have e1 : qpow q qi (-1) = qi ^ 1 := rfl
+  have e2 : qpow q qi (-2) = qi ^ 2 := rfl
+  have e4 : qpow q qi (-4) = qi ^ 4 := rfl
+  have hval : ∀ (L : List LaurentTerm) (v : Int), (∀ t ∈ L, v ≤ t.exp) →
+      LaurentTerms.coeffAt L v ≠ 0 → LaurentTerms.HasValuation L v :=
+    LaurentTerms.hasValuation_of_bound
+  refine ⟨⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_⟩⟩
+  -- r = 1
+  · simp only [jonesCompanion3, jonesProfile, LaurentTerms.eval, e1]
+    simp only [qpow]
+    congr 1 <;> push_cast <;> ring
+  · simp only [jonesProfile, LaurentTerms.eval, qpow]; push_cast; ring
+  · dsimp [jonesCompanion3, Wall6End3.companion3, Wall6End3.scalar3, Wall6End3.sub,
+      Wall6End3.det3]
+    ring
+  · exact ⟨hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide),
+      hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide⟩
+  -- r = 2
+  · simp only [gluonCompanion3, gluonProfile, LaurentTerms.eval, e2]
+    simp only [qpow]
+    congr 1 <;> push_cast <;> ring
+  · simp only [gluonProfile, LaurentTerms.eval, qpow]; push_cast; ring
+  · dsimp [gluonCompanion3, Wall6End3.companion3, Wall6End3.scalar3, Wall6End3.sub,
+      Wall6End3.det3]
+    ring
+  · exact ⟨hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide),
+      hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide⟩
+  -- r = 4
+  · simp only [fig8Companion3, fig8Profile, LaurentTerms.eval, e2, e4]
+    simp only [qpow]
+    congr 1
+    · push_cast; linear_combination (-2 * (q * qi + 1)) * hq
+    · push_cast; linear_combination (2 * (q * qi + 1)) * hq
+    · push_cast; ring
+  · simp only [fig8Profile, LaurentTerms.eval, qpow]; push_cast; ring
+  · dsimp [fig8Companion3, Wall6End3.companion3, Wall6End3.scalar3, Wall6End3.sub,
+      Wall6End3.det3]
+    ring
+  · exact ⟨hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide),
+      hval _ _ (by decide) (by decide), hval _ _ (by decide) (by decide)⟩
+  · exact ⟨by decide, by decide, by decide⟩
+
 /-- Explicit zero-instance class carrier isolating any physical identification of the 3 RSZ
 companion slopes `(-r, 0, +r)` or unipotent Stokes multipliers with Standard Model generation
 observables (`0` instances supplied, `selected = "none"`). -/
 class RankThreeQDiffStokesSlopePremise (R : Type*) [CommRing R] where
   canonicalStokesBasepointObservable : R
   derivedWithoutFreeParameters : canonicalStokesBasepointObservable = 0
+
+/-- **Statement bundle for `thm:klein-bring-rational-j-disjointness-and-rank3-qdiff-slopes`.**
+1. Universal syzygy `c₄³ - c₆² = 1728 Δ` and the exact `(c₄, Δ)` with cleared negative `j` of the
+   Klein `49a1` and Bring `50a1`, `50b`, `50a3` quotients over every `[CommRing R]`;
+2. over every strict linearly ordered commutative ring: `c₄³ ≥ 1728 Δ > 0` and disjointness for
+   `Δ > 0` Weierstrass models and truncated split-nome Tate products; the sum-of-squares identity
+   `32 P₄(s) = (8s² + 2s - 5)² + 3(2s - 1)² + 36`, `P₄ > 0`, `N₁₂ > 0` and colour-curve disjointness;
+   the three-patch obstruction; the factorisation `X² - δX + 1 = (X - q)(X - q⁻¹)` and
+   `δ² - 4 = (q - q⁻¹)² > 0` for `q > 1`;
+3. companion characteristic polynomial and Cayley–Hamilton; the RSZ slope sum, scalar degeneracy and
+   `(0, -r, -r, 0) ↦ (-r, 0, +r)` splitting for `r ≥ 1`; its realisation at `r = 1, 2, 4` by the
+   coloured-Jones, gluon and figure-eight companions; and the unipotent Stokes commutant dichotomy. -/
+theorem klein_bring_rational_j_disjointness_and_rank3_qdiff_slopes_statement :
+    -- Item 1
+    (∀ (R : Type) [CommRing R] (W : WeierstrassCurve R),
+      W.c4 ^ 3 - W.c6 ^ 2 = 1728 * W.disc) ∧
+    (∀ (R : Type) [CommRing R],
+      (kleinQuartic49a1 : WeierstrassCurve R).c4 = 105 ∧
+      (kleinQuartic49a1 : WeierstrassCurve R).disc = -343 ∧
+      1 * (kleinQuartic49a1 : WeierstrassCurve R).c4 ^ 3 =
+        (-3375) * (kleinQuartic49a1 : WeierstrassCurve R).disc ∧
+      (bringQuotient50a1 : WeierstrassCurve R).c4 = 25 ∧
+      (bringQuotient50a1 : WeierstrassCurve R).disc = -1250 ∧
+      2 * (bringQuotient50a1 : WeierstrassCurve R).c4 ^ 3 =
+        (-25) * (bringQuotient50a1 : WeierstrassCurve R).disc ∧
+      (bringRieraRodriguez50b : WeierstrassCurve R).c4 = 16 ∧
+      (bringRieraRodriguez50b : WeierstrassCurve R).disc = -1600 ∧
+      25 * (bringRieraRodriguez50b : WeierstrassCurve R).c4 ^ 3 =
+        (-64) * (bringRieraRodriguez50b : WeierstrassCurve R).disc ∧
+      (bringQuotient50a3 : WeierstrassCurve R).c4 = 145 ∧
+      (bringQuotient50a3 : WeierstrassCurve R).disc = -800 ∧
+      32 * (bringQuotient50a3 : WeierstrassCurve R).c4 ^ 3 =
+        (-121945) * (bringQuotient50a3 : WeierstrassCurve R).disc) ∧
+    -- Item 2
+    (∀ (R : Type) [CommRing R] (s : R),
+      32 * wall6ColourP4 s = (8 * s ^ 2 + 2 * s - 5) ^ 2 + 3 * (2 * s - 1) ^ 2 + 36) ∧
+    (∀ (R : Type) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (nJ dJ qT : R), nJ < 0 → 0 < dJ → 0 < qT → qT < 1 → ∀ (M : Nat) (s : R),
+      (∀ W : WeierstrassCurve R, 0 < W.disc →
+        1728 * W.disc ≤ W.c4 ^ 3 ∧ dJ * W.c4 ^ 3 ≠ nJ * W.disc) ∧
+      (0 < tateDiscPartial qT M ∧ 1 ≤ tateE4Partial qT M ∧
+        dJ * (tateE4Partial qT M) ^ 3 ≠ nJ * tateDiscPartial qT M) ∧
+      (0 < wall6ColourP4 s ∧ 0 < wall6ColourDisc12 s ∧
+        dJ * (256 * (wall6ColourP4 s) ^ 3) ≠ nJ * wall6ColourDisc12 s)) ∧
+    (∀ (R : Type) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
+      (q1 qi1 q2 qi2 q3 nJ dJ : R), 1 < q1 → q1 < q2 → q2 < q3 →
+      q1 * qi1 = 1 → q2 * qi2 = 1 → 0 < dJ →
+      ¬ (dJ * (q1 ^ 2 + 744 * q1 + 196884) = nJ * q1 ∧
+         dJ * (q2 ^ 2 + 744 * q2 + 196884) = nJ * q2 ∧
+         dJ * (q3 ^ 2 + 744 * q3 + 196884) = nJ * q3) ∧
+      (∀ X : R, aetherQuadraticPoly (q1 + qi1) X = (X - q1) * (X - qi1)) ∧
+      (q1 + qi1) ^ 2 - 4 = (q1 - qi1) ^ 2 ∧
+      0 < (q1 + qi1) ^ 2 - 4) ∧
+    -- Item 3
+    (∀ (R : Type) [CommRing R] (a2 a1 a0 lam : R),
+      Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (Wall6End3.companion3 a2 a1 a0)) =
+        lam ^ 3 + a2 * lam ^ 2 + a1 * lam + a0 ∧
+      Wall6End3.add
+        (Wall6End3.add
+          (Wall6End3.mul (Wall6End3.mul (Wall6End3.companion3 a2 a1 a0)
+            (Wall6End3.companion3 a2 a1 a0)) (Wall6End3.companion3 a2 a1 a0))
+          (Wall6End3.smul a2 (Wall6End3.mul (Wall6End3.companion3 a2 a1 a0)
+            (Wall6End3.companion3 a2 a1 a0))))
+        (Wall6End3.add (Wall6End3.smul a1 (Wall6End3.companion3 a2 a1 a0))
+          (Wall6End3.smul a0 Wall6End3.id3)) = Wall6End3.zero3) ∧
+    (∀ (V : RszValuationQuad) (vAlpha r : Int), 1 ≤ r →
+      V.slope1 + V.slope2 + V.slope3 = V.v3 - V.v0 ∧
+      ((scalarRszValuations vAlpha).slope1 = -vAlpha ∧
+        (scalarRszValuations vAlpha).slope2 = -vAlpha ∧
+        (scalarRszValuations vAlpha).slope3 = -vAlpha) ∧
+      ((palindromicCompanionValuations r).slope1 = -r ∧
+        (palindromicCompanionValuations r).slope2 = 0 ∧
+        (palindromicCompanionValuations r).slope3 = r ∧
+        -r < 0 ∧ 0 < r ∧
+        (palindromicCompanionValuations r).slope1 +
+          (palindromicCompanionValuations r).slope2 +
+          (palindromicCompanionValuations r).slope3 = 0)) ∧
+    (∀ (R : Type) [CommRing R] (q qi : R), q * qi = 1 →
+      (jonesCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi jonesProfile.A2)
+          (LaurentTerms.eval q qi jonesProfile.A1) (LaurentTerms.eval q qi jonesProfile.A0) ∧
+        LaurentTerms.eval q qi jonesProfile.A3 = 1 ∧
+        jonesProfile.HasValuationQuad (palindromicCompanionValuations 1)) ∧
+      (gluonCompanion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi gluonProfile.A2)
+          (LaurentTerms.eval q qi gluonProfile.A1) (LaurentTerms.eval q qi gluonProfile.A0) ∧
+        LaurentTerms.eval q qi gluonProfile.A3 = 1 ∧
+        (∀ lam : R, Wall6End3.det3 (Wall6End3.sub (Wall6End3.scalar3 lam) (gluonCompanion3 q qi)) =
+          (lam - 1) * (lam ^ 2 - (1 - q ^ 2 - qi ^ 2) * lam + 1)) ∧
+        gluonProfile.HasValuationQuad (palindromicCompanionValuations 2)) ∧
+      (fig8Companion3 q qi = Wall6End3.companion3 (LaurentTerms.eval q qi fig8Profile.A2)
+          (LaurentTerms.eval q qi fig8Profile.A1) (LaurentTerms.eval q qi fig8Profile.A0) ∧
+        LaurentTerms.eval q qi fig8Profile.A3 = 1 ∧
+        fig8Profile.HasValuationQuad (palindromicCompanionValuations 4))) ∧
+    (∀ (R : Type) [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] (q qi : R),
+      q * qi = 1 → 1 < q → ∀ (alpha beta gamma : R) (m : Nat),
+      (Wall6End3.mul (Wall6End3.stokesUnip3 alpha beta gamma)
+          (Wall6End3.diag3 (qi ^ (m + 1)) 1 (q ^ (m + 1))) =
+        Wall6End3.mul (Wall6End3.diag3 (qi ^ (m + 1)) 1 (q ^ (m + 1)))
+          (Wall6End3.stokesUnip3 alpha beta gamma) ↔
+        (alpha = 0 ∧ beta = 0 ∧ gamma = 0))) := by
+  refine ⟨fun R _ W => W.c4_cubed_sub_c6_sq, ?_, fun R _ s => wall6ColourP4_times_32_sum_of_squares s,
+    ?_, ?_, ?_, ?_, ?_, ?_⟩
+  · intro R _
+    obtain ⟨h1, -, h2, h3, h4, -, h5, h6, h7, -, h8, h9, h10, -, h11, h12⟩ :=
+      klein_and_bring_elliptic_quotients_negative_rational_j R
+    exact ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, h12⟩
+  · intro R _ _ _ nJ dJ qT hnJ hdJ hqT0 hqT1 M s
+    exact split_tate_and_colour_curve_disjoint_from_negative_rational_j hnJ hdJ hqT0 hqT1 M s
+  · intro R _ _ _ q1 qi1 q2 qi2 q3 nJ dJ hq1 hq12 hq23 hinv1 hinv2 hdJ
+    obtain ⟨hA, -, -, -, hD, hP, -⟩ :=
+      patch_variation_obstruction_and_aether_quadratic_extension (nJ := nJ)
+        hq1 hq12 hq23 hinv1 hinv2 hdJ
+    refine ⟨hA, fun X => ?_, hD, hP⟩
+    dsimp [aetherQuadraticPoly]
+    linear_combination -hinv1
+  · intro R _ a2 a1 a0 lam
+    obtain ⟨h1, -, -, h4, -⟩ := companion3_char_poly_and_cayley_hamilton a2 a1 a0 lam 0 0 0 0
+    exact ⟨h1, h4⟩
+  · intro V vAlpha r hr
+    obtain ⟨h1, -, h3, ⟨p1, p2, p3, -, -, p6⟩, -⟩ :=
+      rsz_newton_three_slope_sum_and_scalar_vs_companion_splitting V vAlpha r hr
+    exact ⟨h1, h3, p1, p2, p3, by omega, by omega, p6⟩
+  · intro R _ q qi hq
+    obtain ⟨⟨j1, j2, -, j4, -⟩, ⟨g1, g2, -, g4, -⟩, ⟨f1, f2, -, f4, -⟩⟩ :=
+      palindromic_companion_slope_realizations_r1_r2_r4 hq (0 : R)
+    refine ⟨⟨j1, j2, j4⟩, ⟨g1, g2, fun lam => ?_, g4⟩, ⟨f1, f2, f4⟩⟩
+    exact (palindromic_companion_slope_realizations_r1_r2_r4 hq lam).2.1.2.2.1
+  · intro R _ _ _ q qi hq hq1 alpha beta gamma m
+    exact (gluon_and_fig8_companion3_unimodular_and_stokes_dichotomy hq hq1 alpha beta gamma 0
+      m).2.2.2.2.2.2.2
 
 end QOU.EightfoldWay.KleinBringRationalJDisjointnessAndRankThreeQDiffSlopes
