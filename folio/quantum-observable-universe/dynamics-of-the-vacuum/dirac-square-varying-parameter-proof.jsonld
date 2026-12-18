@@ -16,6 +16,7 @@
     "papers/quantum-observable-universe/blocks/prop-dirac-square-varying-parameter"
   ],
   "leanRef": "qou:QOU.PreTranscription.T2DiracVaryingParameter.dirac_square_varying_parameter",
+  "leanVerified": true,
   "text": "dirac-square-varying-parameter-proof.md",
   "provenance": "authored"
 }

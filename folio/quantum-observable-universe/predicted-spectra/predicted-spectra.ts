@@ -34,11 +34,8 @@ export default chapter({
         // the lepton sector. neutrino-knot, borromean-quark and its table moved
         // to mass-theory sec:borromean-nucleon-pair-skein-flavor (2026-12-14,
         // reading order, #14479): the nucleon skein links them first.
-        "electron-knot",
         "electron-knot-example",
         "electron-braid-closure-figure",
-        "positron-knot",
-        "antineutrino-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
         "linking-relations-table-table2-data",
@@ -105,7 +102,6 @@ export default chapter({
       label: "sec:stable-nucleus-torus-knots",
       blocks: [
         "intro-stable-nucleus-torus-knots",
-        "stable-nucleus",
         "stable-nucleus-valley",
         "torus-hopf-stability",
         "torus-hopf-stability-proof",
@@ -115,10 +111,6 @@ export default chapter({
         "weak-vertex-left-projector",
         "weak-vertex-left-projector-proof",
         "weak-vertex-left-projector-scope",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
-        "force-carrier-bring-uniqueness",
-        "force-carrier-bring-uniqueness-proof",
       ],
     }),
     section({
@@ -127,8 +119,6 @@ export default chapter({
       blocks: [
         "intro-em-completeness-gauge-coupling",
         "force-carrier-spectral-interpretation",
-        "gauge-coupling-uniqueness",
-        "gauge-coupling-uniqueness-proof",
         "em-coupling-projection",
         "em-coupling-projection-proof",
         "em-completeness-interpretation",
@@ -239,7 +229,6 @@ export default chapter({
       label: "sec:nuclear-stability-decay",
       blocks: [
         "nuclear-stability-decay-intro",
-        "beta-decay-skein",
         "beta-decay-skein-properties",
         "lepton-number-categorical",
         "lepton-number-categorical-properties",
