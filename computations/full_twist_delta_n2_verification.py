@@ -251,6 +251,20 @@ def main() -> int:
         "either q at a root of unity, sum cancellation, or a "
         "non-scalar action component."
     )
+    w.add_assertion(
+        "burnside_plancherel_dim_sq_sum_n1_to_12",
+        computed=sum(int(r["sum_dim_irrep_sq"] == r["Sn_order_factorial"]) for r in results.values()),
+        expected=len(results),
+        tolerance=0,
+        source="Exact Burnside/Plancherel identity sum_{lambda |- n} dim(V_lambda)^2 = n! across n = 1..12",
+    )
+    w.add_assertion(
+        "magic_n2_pure_scalar_invariant_sector_empty",
+        computed=results[2]["invariant_sum_dim_sq"],
+        expected=0,
+        tolerance=0,
+        source="At n = 2 only partitions (2) and (1,1) exist with content sums c(lambda) = +1 and -1, so pure-scalar c(lambda) = 0 invariant sector has dimension 0",
+    )
     out = w.save()
     print(f"\n  Witness: {out}")
     return 0

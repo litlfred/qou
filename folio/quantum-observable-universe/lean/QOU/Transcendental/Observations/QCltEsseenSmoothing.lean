@@ -1,6 +1,7 @@
 import Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform
 import Mathlib.Probability.Distributions.Gaussian.Real
 import Mathlib.Probability.Moments.Variance
+import QOU.Core.QCltEsseenSmoothingAlgebra
 
 /-!
 # A Gaussian smoothing inequality for finitely supported laws
@@ -287,8 +288,10 @@ variable (Λ : Finset ℝ) (w : ℝ → ℝ) (σ : ℝ)
 /-- The characteristic function `t ↦ Σ_λ w_λ e^{i t λ/σ}` of the atoms `λ/σ`. -/
 noncomputable def psi (t : ℝ) : ℂ := ∑ l ∈ Λ, (w l : ℂ) * cexp (((l / σ) * t : ℝ) * I)
 
-/-- The distribution function of the atoms `λ/σ`. -/
-noncomputable def Fd (c : ℝ) : ℝ := ∑ l ∈ Λ, w l * if l / σ ≤ c then 1 else 0
+/-! The discrete distribution function `Fd` and its algebraic/Chebyshev lemmas live in
+`QOU.Core.QCltEsseenSmoothingAlgebra` (over any strictly ordered commutative ring) and are
+re-exported here under their original names. -/
+export QOU.Core.QCltEsseenSmoothingAlgebra (Fd Fd_mono Fd_nonneg Fd_le_one Fd_neg_le one_sub_Fd_le)
 
 /-- The distribution function of the atoms smoothed by `𝒩(0, v)`. -/
 noncomputable def Fs (v : ℝ≥0) (a : ℝ) : ℝ :=
@@ -452,45 +455,6 @@ theorem Fs_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l = 1) (v : �
   exact Finset.sum_le_sum fun l hl =>
     mul_le_mul_of_nonneg_left (gauss_Iic_le _ _ _ hδ) (hw l hl)
 
-theorem Fd_mono (hw : ∀ l ∈ Λ, 0 ≤ w l) {c c' : ℝ} (hc : c ≤ c') : Fd Λ w σ c ≤ Fd Λ w σ c' :=
-  Finset.sum_le_sum fun l hl => mul_le_mul_of_nonneg_left (by
-    split_ifs with h h' <;> first | exact absurd (h.trans hc) h' | norm_num) (hw l hl)
-
-theorem Fd_nonneg (hw : ∀ l ∈ Λ, 0 ≤ w l) (c : ℝ) : 0 ≤ Fd Λ w σ c :=
-  Finset.sum_nonneg fun l hl => mul_nonneg (hw l hl) (by split_ifs <;> norm_num)
-
-theorem Fd_le_one (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l = 1) (c : ℝ) :
-    Fd Λ w σ c ≤ 1 := by
-  rw [← h1, Fd]
-  exact Finset.sum_le_sum fun l hl => by
-    have := hw l hl; split_ifs <;> simp [this]
-
-/-- **Chebyshev for the atoms**, lower tail. -/
-theorem Fd_neg_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h2 : ∑ l ∈ Λ, w l * (l / σ) ^ 2 = 1) {c : ℝ}
-    (hc : 0 < c) : Fd Λ w σ (-c) ≤ 1 / c ^ 2 := by
-  have : 1 / c ^ 2 = ∑ l ∈ Λ, w l * ((l / σ) ^ 2 / c ^ 2) := by
-    rw [← h2, Finset.sum_div]; simp_rw [mul_div_assoc]
-  rw [this, Fd]
-  refine Finset.sum_le_sum fun l hl => mul_le_mul_of_nonneg_left ?_ (hw l hl)
-  split_ifs with h
-  · rw [le_div_iff₀ (by positivity), one_mul]; nlinarith
-  · positivity
-
-/-- **Chebyshev for the atoms**, upper tail. -/
-theorem one_sub_Fd_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l = 1)
-    (h2 : ∑ l ∈ Λ, w l * (l / σ) ^ 2 = 1) {c : ℝ} (hc : 0 < c) :
-    1 - Fd Λ w σ c ≤ 1 / c ^ 2 := by
-  have : 1 / c ^ 2 = ∑ l ∈ Λ, w l * ((l / σ) ^ 2 / c ^ 2) := by
-    rw [← h2, Finset.sum_div]; simp_rw [mul_div_assoc]
-  have e : 1 - Fd Λ w σ c = ∑ l ∈ Λ, w l * (1 - if l / σ ≤ c then 1 else 0) := by
-    rw [Fd]; simp_rw [mul_sub, mul_one]; rw [Finset.sum_sub_distrib, h1]
-  rw [this, e]
-  refine Finset.sum_le_sum fun l hl => mul_le_mul_of_nonneg_left ?_ (hw l hl)
-  split_ifs with h
-  · simp only [sub_self]; positivity
-  · push_neg at h
-    rw [sub_zero, le_div_iff₀ (by positivity), one_mul]; nlinarith
-
 theorem Phi_mono {a b : ℝ} (hab : a ≤ b) : Phi a ≤ Phi b :=
   measureReal_mono (Iic_subset_Iic.2 hab)
 
@@ -539,7 +503,7 @@ theorem abs_Fd_sub_Phi_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l
     have hup : Fs Λ w σ v (-L) ≤ 1 / c ^ 2 + q := by
       have := Fs_le σ hw h1 v (-L) hδ
       rw [show -L + δ = -c by rw [hcdef]; ring] at this
-      linarith [Fd_neg_le σ hw h2 hc]
+      linarith [Fd_neg_le σ hw h2 hc (mul_one_div_cancel (pow_ne_zero 2 hc.ne'))]
     have hlo := Fs_nonneg σ hw v (-L)
     have hP := Phi_neg_le (c := L) hL
     have hP0 := hPhi0 (-L)
@@ -562,7 +526,7 @@ theorem abs_Fd_sub_Phi_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l
   rcases lt_or_ge c a with hac | hac
   · -- right tail
     have h1' := one_sub_Phi_le hc
-    have h2' := one_sub_Fd_le σ hw h1 h2 hc
+    have h2' := one_sub_Fd_le σ hw h1 h2 hc (mul_one_div_cancel (pow_ne_zero 2 hc.ne'))
     have hm1 := Phi_mono hac.le
     have hm2 := Fd_mono σ hw hac.le
     have hF1 := Fd_le_one σ hw h1 a
@@ -570,7 +534,7 @@ theorem abs_Fd_sub_Phi_le (hw : ∀ l ∈ Λ, 0 ≤ w l) (h1 : ∑ l ∈ Λ, w l
   rcases lt_or_ge a (-c) with hac' | hac'
   · -- left tail
     have h1' := Phi_neg_le hc
-    have h2' := Fd_neg_le σ hw h2 hc
+    have h2' := Fd_neg_le σ hw h2 hc (mul_one_div_cancel (pow_ne_zero 2 hc.ne'))
     have hm1 := Phi_mono hac'.le
     have hm2 := Fd_mono σ hw hac'.le
     have hF0 := Fd_nonneg σ hw a

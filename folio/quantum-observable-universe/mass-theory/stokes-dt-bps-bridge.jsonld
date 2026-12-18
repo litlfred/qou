@@ -14,7 +14,7 @@
   "kind": "conjecture",
   "title": "Resurgent Stokes constants are Donaldson--Thomas / BPS degeneracies (the closed-sector state-integral bridge, GGM Conjecture 3(d) + GPPV)",
   "uses": [
-    "papers/quantum-observable-universe/blocks/conj-im-q-physical-role"
+    "papers/quantum-observable-universe/blocks/rem-im-q-physical-role"
   ],
   "cites": [
     "references/garoufalidis2013",

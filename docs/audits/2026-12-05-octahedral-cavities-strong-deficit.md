@@ -109,3 +109,39 @@ repeated colour). That is a definite algebraic object and does not use the error
 - One strand pair per bond: unchanged (P = 3). Under O-c the cap stays at 3 and the bulk need
   is met by cells, not by more bonds, which is consistent with the corpus web reading that
   excludes P = 4.
+
+## Addendum 2026-12-11: Turaev–Viro cannot supply an additive octahedron weight
+
+The next step named above was the Turaev–Viro (TV) weight of an octahedron whose opposite corners
+share a label. Working it through gives a structural negative, and it needs no number.
+
+1. **TV is multiplicative and triangulation-invariant.** A TV state sum (Turaev–Viro 1992) of a
+   compact 3-manifold with boundary sums over admissible edge colourings of a *product* of
+   normalised 6j symbols (one per tetrahedron), edge dimensions and vertex factors. A Pachner
+   2–3 or 1–4 move leaves the value unchanged. An octahedron is triangulated by 4 tetrahedra
+   around any of its 3 diagonals, or by 8 around an interior vertex. All of these give the same
+   TV value, so TV assigns the octahedron no "number of tetrahedra" and no additive weight.
+2. **Labels live on edges, not vertices.** TV colours edges with spins. The Wigner SU(4) labels
+   that make the octahedron's virtual tetrahedra non-quartets live on vertices (nucleons). TV has
+   no slot for "opposite corners share a label", so that question cannot be posed inside TV
+   without adding a vertex-coloured state sum the corpus does not define.
+3. **Production is not a TV state sum.** B_strong = Σ c_e b_e + b_pair ρ Σ c_f + … is a sum of
+   cell weights, while TV is a product over cells. The proposition cites TV only for the hinge
+   factor η_TV; the additive cell grammar has no TV origin. So neither the octahedron weight nor
+   the 2p2n rule can be "read off" TV.
+
+**Status.** The TV route to an octahedron weight is closed: it is ill-posed for an additive cell
+term. The octahedral cavities stay at the corpus weight zero, and the bulk shortfall of
+×1.25–1.31 stays open. The remaining live lead on cycle-closing cells is M1's "cycle-closing
+cell factor" (owner tap 2026-12-11 14:47Z in the M1 thread), which covers triangles and
+tetrahedra that close a cycle of existing strands. If that factor comes out as a per-cycle
+multiplicative weight, the octahedron (three diagonal cycles) is the natural next test; that
+would be an evaluation of M1's object, not a new choice.
+
+**Update (same day, M1 result).** M1's `QOU/MassTheory/ClosingCellCrossingSkein.lean` (branch
+`claude/m1-closing-cell-crossing-1797000572`) shows the cycle-closing factor is not a new number:
+σ = q·1 − e gives τ(σ) = q²τ(e) = z_D. A closing cell weighs z_D if it carries a crossing and
+τ(e) = 1/[2] if it carries a cap; under the deuteron connected-channel rule, the cap's connected
+part is −z_D. Applied to the octahedron, the test reduces to the same open premise: which letter
+(crossing or cap) each of its three diagonal cycles carries. No new octahedron weight follows
+until that premise is derived, so the cavities stay at zero.

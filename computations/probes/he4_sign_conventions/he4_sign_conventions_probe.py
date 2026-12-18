@@ -12,6 +12,13 @@ Also checks that the trace is invariant under strand reflection σ_i ↦ σ_{n-2
 The chain trace uses the proved chain law (towerTr_ggChain) and its mirror image;
 one two-nucleon case is checked against the full word.
 """
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import atomic_write_json  # noqa: E402
 import json, os, sys
 from fractions import Fraction
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -74,4 +81,4 @@ assert all(checks.values())
 out = {"q0Anchor": "proton", "q0AnchorReason": "exact Fractions at the proton 50-digit pin",
        "issue": 8960, "mu_minus_1": mu, "rows": rows, "checks": checks,
        "note": "Production placement is ruled chirality, left entry: B = -0.862 keV."}
-json.dump(out, open(os.path.join(HERE, "he4-sign-conventions.witness.json"), "w"), indent=1)
+atomic_write_json(os.path.join(HERE, "he4-sign-conventions.witness.json"), out, indent=1, ensure_ascii=True)

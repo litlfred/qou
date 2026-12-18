@@ -41,12 +41,17 @@ open TableauCells SeminormalRep
 
 variable {μ : YoungDiagram}
 
-/-- **One admissible swap step promotes to an off-diagonal matrix unit.**  The generator `σ_k`
-carries the entry `offDiag q (axialDist T k)` at `(s_k·T, T)`, which
-`offDiag_axialDist_ne_zero` makes nonzero. -/
-theorem single_mem_range_of_swapStep {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) {T T' : StandardYoungTableau μ} (h : SwapStep T T') :
-    Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range := by
+section RingForm
+
+variable {R : Type*} [CommRing R]
+
+/-- **One admissible swap step promotes to an off-diagonal matrix unit**, over a commutative ring:
+the generator `σ_k` carries the entry `offDiag q (axialDist T k)` at `(s_k·T, T)`, a unit by
+`isUnit_offDiag_axialDist`. -/
+theorem single_mem_rangeOf_of_swapStep (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1)
+    {T T' : StandardYoungTableau μ} (h : SwapStep T T') :
+    Matrix.single T' T (1 : R) ∈ (seminormalRepOf q qi hqi hq2 n hN).range := by
   obtain ⟨k, hk, hkn, hadm, rfl⟩ := h
   have hkle : k ≤ n := by omega
   have hk1 : k ∈ Set.Icc 1 μ.cells.card := ⟨hk, by omega⟩
@@ -57,36 +62,61 @@ theorem single_mem_range_of_swapStep {K : Type*} [Field K] (q : K) (hq0 : q ≠ 
   have hgen : seminormalGen q n hN i = genMat q k hk hkn := by
     unfold seminormalGen
     congr 1
-  have hentry : seminormalRep q hq0 hq2 n hN (Hecke.σ K q q⁻¹ n i)
-      (swapTableau T k hk hkn hadm) T ≠ 0 := by
-    rw [seminormalRep_σ, hgen, genMat_swap q k hk hkn hadm hne]
-    exact offDiag_axialDist_ne_zero q hq0 hq2 T hk1 hk2 hadm
-  exact single_mem_range_of_entry_ne_zero q hq0 hq2 n hN hentry
+  have hentry : IsUnit (seminormalRepOf q qi hqi hq2 n hN (Hecke.σ R q qi n i)
+      (swapTableau T k hk hkn hadm) T) := by
+    rw [seminormalRepOf_σ, hgen, genMat_swap q k hk hkn hadm hne]
+    exact isUnit_offDiag_axialDist q (isUnit_of_mul_eq_one q qi hqi) hq2 T hk1 hk2 hadm
+  exact single_mem_rangeOf_of_entry_isUnit q qi hqi hq2 n hN hentry
 
-/-- **Every matrix unit lies in the image.**  Induct along the connectivity chain: the diagonal
-units are already there, and each admissible step composes on a new off-diagonal unit. -/
-theorem single_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
-    (hN : μ.cells.card = n + 1) (T T' : StandardYoungTableau μ) :
-    Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range := by
+/-- **Every matrix unit lies in the image**, over a commutative ring. -/
+theorem single_mem_rangeOf (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1)
+    (T T' : StandardYoungTableau μ) :
+    Matrix.single T' T (1 : R) ∈ (seminormalRepOf q qi hqi hq2 n hN).range := by
   have hchain : Relation.ReflTransGen (SwapStep (μ := μ)) T T' := syt_swapStep_connected T T'
   induction hchain with
-  | refl => exact single_self_mem_range q hq0 hq2 n hN T
+  | refl => exact single_self_mem_rangeOf q qi hqi hq2 n hN T
   | @tail b c _ hbc ih =>
-    have hstep := single_mem_range_of_swapStep q hq0 hq2 n hN hbc
-    have hprod : Matrix.single c b (1 : K) * Matrix.single b T 1 * Matrix.single T T 1
+    have hstep := single_mem_rangeOf_of_swapStep q qi hqi hq2 n hN hbc
+    have hprod : Matrix.single c b (1 : R) * Matrix.single b T 1 * Matrix.single T T 1
         = Matrix.single c T 1 := by
       rw [Matrix.single_mul_mul_single]
       simp
     rw [← hprod]
-    exact mul_mem (mul_mem hstep ih) (single_self_mem_range q hq0 hq2 n hN T)
+    exact mul_mem (mul_mem hstep ih) (single_self_mem_rangeOf q qi hqi hq2 n hN T)
+
+/-- **The seminormal representation is surjective onto the matrix block**, over a commutative
+ring with `q` a unit and the seminormal denominators units. -/
+theorem seminormalRepOf_range_eq_top (q qi : R) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q) (n : ℕ) (hN : μ.cells.card = n + 1) :
+    (seminormalRepOf q qi hqi hq2 n hN).range = ⊤ :=
+  eq_top_of_single_mem _ (fun T' T => single_mem_rangeOf q qi hqi hq2 n hN T T')
+
+end RingForm
+
+/-- **One admissible swap step promotes to an off-diagonal matrix unit.**  Field form of
+`single_mem_rangeOf_of_swapStep`. -/
+theorem single_mem_range_of_swapStep {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) {T T' : StandardYoungTableau μ} (h : SwapStep T T') :
+    Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
+  single_mem_rangeOf_of_swapStep q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN h
+
+/-- **Every matrix unit lies in the image.**  Field form of `single_mem_rangeOf`. -/
+theorem single_mem_range {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
+    (hN : μ.cells.card = n + 1) (T T' : StandardYoungTableau μ) :
+    Matrix.single T' T (1 : K) ∈ (seminormalRep q hq0 hq2 n hN).range :=
+  single_mem_rangeOf q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN T T'
 
 /-- **The seminormal representation is surjective onto the matrix block.**
 
-`ρ_λ : H_n(q) →ₐ[K] M_{#SYT λ}(ℝ)` hits *everything* — the irreducibility statement SW-7 consumes.
-Every matrix unit is in the image (`single_mem_range`), and the units generate. -/
+`ρ_λ : H_n(q) →ₐ[K] M_{#SYT λ}(K)` hits *everything* — the irreducibility statement SW-7 consumes.
+Field form of `seminormalRepOf_range_eq_top`. -/
 theorem seminormalRep_range_eq_top {K : Type*} [Field K] (q : K) (hq0 : q ≠ 0) (hq2 : QOU.SchurWeyl.GenericParameter.NotRootOfUnity q) (n : ℕ)
     (hN : μ.cells.card = n + 1) :
     (seminormalRep q hq0 hq2 n hN).range = ⊤ :=
-  eq_top_of_single_mem _ (fun T' T => single_mem_range q hq0 hq2 n hN T T')
+  seminormalRepOf_range_eq_top q q⁻¹ (mul_inv_cancel₀ hq0)
+    (GenericParameter.notRootOfUnity_iff_genericUnits.mp hq2) n hN
 
 end QOU.SchurWeyl

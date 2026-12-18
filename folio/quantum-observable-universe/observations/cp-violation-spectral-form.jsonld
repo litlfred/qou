@@ -5,29 +5,29 @@
       "@base": "https://litlfred.github.io/qou/v0/"
     }
   ],
-  "@id": "papers/quantum-observable-universe/blocks/conj-cp-violation-spectral-form",
+  "@id": "papers/quantum-observable-universe/blocks/prop-cp-character-ratio-writhe",
   "@type": [
-    "folio-assistant-sci:Conjecture",
+    "folio-assistant-sci:Proposition",
     "doco:Section"
   ],
-  "label": "conj:cp-violation-spectral-form",
-  "kind": "conjecture",
-  "title": "$\\delta_{\\mathrm{CP}}$ as imaginary part of the alternating-block character",
+  "label": "prop:cp-character-ratio-writhe",
+  "kind": "proposition",
+  "title": "The alternating-to-symmetric character ratio of a braid depends only on its length and writhe",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-pauli-factor-wedderburn",
-    "papers/quantum-observable-universe/blocks/sec-cp-violation-evidence",
-    "papers/quantum-observable-universe/blocks/conj-complex-chirality-rotation"
+    "papers/quantum-observable-universe/blocks/prop-antiparticle-crossing-reversal"
+  ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-cp-character-ratio-writhe"
   ],
   "tags": [
     "cp-violation",
     "delta-cp",
-    "imaginary-character",
     "alternating-block",
-    "complex-substrate",
-    "ckm-phase"
+    "writhe",
+    "one-dimensional-character"
   ],
-  "leanRef": "qou:QOU.Observations.CPViolationSpectralForm",
+  "leanRef": "qou:QOU.Observations.CPWritheRatio",
   "text": "cp-violation-spectral-form.md",
-  "leanSource": "cp-violation-spectral-form.lean",
   "provenance": "authored"
 }

@@ -4,7 +4,7 @@ export default proof({
   label: "prf:simplicial-jm4-topological-regime-boundary",
   of: "prop:simplicial-jm4-topological-regime-boundary",
   title:
-    "Monotonicity of $A(A-1)$ and $A(A-1)(A-2)(A-3)$, four-row content double-sum induction, balanced floor-partition quadratic bounds for $A \ge 17$, and exhaustive three-branch trichotomy",
+    "Monotonicity of $A(A-1)$ and $A(A-1)(A-2)(A-3)$, four-row content double-sum induction, balanced floor-partition quadratic bounds for $A \\ge 17$, and exhaustive three-branch trichotomy",
   uses: [
     "prop:simplicial-jm4-topological-regime-boundary",
     "prop:alpha-cluster-dumbbell-and-halo-geometry",

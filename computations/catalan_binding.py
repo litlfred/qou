@@ -29,12 +29,39 @@ is fixed.  If either formula reproduces AME to <0.1%, the "density ×
 hyperbolic volume" picture is validated at the atomic binding scale.
 """
 from __future__ import annotations
+def _save_silent_witness(_wb, extra=None):
+    """Write a descriptive/exploratory witness without a vacuous allPassed claim (qou-srvu)."""
+    import json as _json
+    from qou_substrate.witness import (
+        _check_raw_float64,
+        _witness_builder_json_default,
+        atomic_write_json,
+    )
+    _out_path = _wb._output_dir / f"{_wb.name}.witness.json"
+    _payload = _wb.build()
+    if extra:
+        _payload.update(extra)
+    if _out_path.exists():
+        try:
+            _existing = _json.loads(_out_path.read_text(encoding="utf-8"))
+            for _k, _v in _existing.items():
+                if _k.startswith("q0") and _k not in _payload:
+                    _payload[_k] = _v
+        except Exception:
+            pass
+    if not _payload.get("assertions"):
+        _payload.pop("allPassed", None)
+        _payload.pop("assertions", None)
+    _check_raw_float64(_payload, _out_path.name)
+    return atomic_write_json(_out_path, _payload, default=_witness_builder_json_default)
+
 import sys as _ni_sys, pathlib as _ni_pl  # named inputs (milestone qou-sdx0, bean sdx7)
 _ni_sys.path.insert(0, str(next(p for p in _ni_pl.Path(__file__).resolve().parents if (p / "computations" / "named_inputs.py").is_file()) / "computations"))
 from named_inputs import NI as _NI  # noqa: E402
 
 import _path_bridge  # noqa: F401, E402 — Phase 6 bridge: substrate modules moved into substrate/ subdir
-from _precision import set_compute_dps  # noqa: E402 — raise dps before any mpmath value
+from _precision import set_compute_dps, fmt, fmt_datum  # noqa: E402 — raise dps before any mpmath value
+set_compute_dps(85)
 import sys
 import json
 from pathlib import Path
@@ -45,20 +72,18 @@ sys.path.insert(0, str(Path(__file__).parent))
 from q_parameter import Q_MP as q0, Q_INV_MP as qi0
 from hecke_core import atom_per_generator_volumes
 from hecke_characters import dim_q, qfac
-from _precision import fmt  # noqa: E402
 from codata_constants import (
     M_E_MEV as _M_E_MEV,
     M_P_MEV_VALIDATION as _M_P_MEV,
     M_N_MEV_VALIDATION as _M_N_MEV,
 )
 from codata_constants import AME_B_HE3_MEV_VALIDATION, AME_B_HE4_MEV_VALIDATION, AME_B_TRITIUM_MEV_VALIDATION  # noqa: E402  (AME registry)
-from mpmath import nstr as _ame_nstr  # noqa: E402  (AME registry, string form)
 
 # Precision is raised BEFORE any constant below is built, so every value in
 # this producer is an mpf at the repository compute precision. (It used to
 # cast the CODATA inputs, q0, G and the Wedderburn weights to Python floats
 # and clamp |V| at the float `q0 * 0.995`; all of that is gone.)
-set_compute_dps()
+set_compute_dps(85)
 
 HBAR_Q = (q0 - 1) / q0
 HBAR_Q_SQ = HBAR_Q * HBAR_Q
@@ -195,15 +220,15 @@ if __name__ == "__main__":
 
     ATOMS = [
         ("D",    1, 1, "2.22452"),
-        ("T",    1, 2, _ame_nstr(AME_B_TRITIUM_MEV_VALIDATION, 30)),
-        ("3He",  2, 1, _ame_nstr(AME_B_HE3_MEV_VALIDATION, 30)),
-        ("4He",  2, 2, _ame_nstr(AME_B_HE4_MEV_VALIDATION, 30)),
+        ("T",    1, 2, fmt_datum(AME_B_TRITIUM_MEV_VALIDATION, 8)),
+        ("3He",  2, 1, fmt_datum(AME_B_HE3_MEV_VALIDATION, 9)),
+        ("4He",  2, 2, fmt_datum(AME_B_HE4_MEV_VALIDATION, 9)),
         ("6Li",  3, 3, "32.0"),
         ("12C",  6, 6, "92.161728"),
     ]
     # NO-FLOAT64: the AME targets enter as decimal strings and are carried as
-    # mpf, so the comparison values in the witness are not binary64 literals.
-    ATOMS = [(nm, z, n, mp.mpf(b)) for (nm, z, n, b) in ATOMS]
+    # mpf for arithmetic while recording the exact datum string in the witness.
+    ATOMS = [(nm, z, n, mp.mpf(b), b) for (nm, z, n, b) in ATOMS]
 
     # ── Formula 1: Wedderburn-aggregated log form ──────────
     print("\n" + "=" * 80)
@@ -213,7 +238,7 @@ if __name__ == "__main__":
     print(f"  {'atom':>6} {'B_AME':>10} {'Φ_atom':>14} {'Φ_free':>14} "
           f"{'ΔΦ':>12} {'B_pred':>10} {'err_%':>10}")
     results_f1 = []
-    for name, Z, N, B_AME in ATOMS:
+    for name, Z, N, B_AME, B_AME_str in ATOMS:
         try:
             phi_atom = phi_atom_wedderburn(Z, N, include_inter=True)
             phi_free = phi_atom_wedderburn(Z, N, include_inter=False)
@@ -227,7 +252,7 @@ if __name__ == "__main__":
                   f"{_s(phi_free, 14)} {_s(delta_phi, 12)} "
                   f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f1.append({"atom": name, "Z": Z, "N": N,
-                                 "A": Z + N, "B_AME": B_AME,
+                                 "A": Z + N, "B_AME": B_AME_str,
                                  "phi_atom": phi_atom,
                                  "phi_free": phi_free,
                                  "delta_phi": delta_phi,
@@ -244,7 +269,7 @@ if __name__ == "__main__":
     print(f"  {'atom':>6} {'B_AME':>10} {'sym':>12} {'std':>12} "
           f"{'alt':>12} {'total':>12} {'B_pred':>10} {'err_%':>10}")
     results_f2b = []
-    for name, Z, N, B_AME in ATOMS:
+    for name, Z, N, B_AME, B_AME_str in ATOMS:
         try:
             pa = phi_atom_tower_per_block(Z, N, include_inter=True)
             B_pred = M_E_MEV * pa["total"]
@@ -255,7 +280,7 @@ if __name__ == "__main__":
                   f"{_s(pa['alt'], 12)} {_s(pa['total'], 12)} "
                   f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f2b.append({"atom": name, "Z": Z, "N": N,
-                                  "A": Z + N, "B_AME": B_AME,
+                                  "A": Z + N, "B_AME": B_AME_str,
                                   "phi_atom_total": pa["total"],
                                   "B_pred_MeV": B_pred,
                                   "err_pct": err})
@@ -265,7 +290,7 @@ if __name__ == "__main__":
             # old float clamp |V| -> 0.995·q0 printed a number here).
             print(f"  {name:>6}: undefined ({e})")
             results_f2b.append({"atom": name, "Z": Z, "N": N, "A": Z + N,
-                                 "B_AME": B_AME, "B_pred_MeV": None,
+                                 "B_AME": B_AME_str, "B_pred_MeV": None,
                                  "err_pct": None, "status": "undefined",
                                  "reason": str(e)})
         except Exception:
@@ -279,7 +304,7 @@ if __name__ == "__main__":
     print(f"  {'atom':>6} {'B_AME':>10} {'sym':>12} {'std':>12} "
           f"{'alt':>12} {'total':>12} {'B_pred':>10} {'err_%':>10}")
     results_f2 = []
-    for name, Z, N, B_AME in ATOMS:
+    for name, Z, N, B_AME, B_AME_str in ATOMS:
         try:
             pa = phi_atom_tower_per_block(Z, N, include_inter=True)
             pf = phi_atom_tower_per_block(Z, N, include_inter=False)
@@ -292,7 +317,7 @@ if __name__ == "__main__":
                   f"{_s(d['alt'], 12)} {_s(d['total'], 12)} "
                   f"{_s(B_pred, 10)} {_s(err, 9, 5)}%")
             results_f2.append({"atom": name, "Z": Z, "N": N,
-                                 "A": Z + N, "B_AME": B_AME,
+                                 "A": Z + N, "B_AME": B_AME_str,
                                  "delta_block_sym": d["sym"],
                                  "delta_block_std": d["std"],
                                  "delta_block_alt": d["alt"],
@@ -305,7 +330,7 @@ if __name__ == "__main__":
             # old float clamp |V| -> 0.995·q0 printed a number here).
             print(f"  {name:>6}: undefined ({e})")
             results_f2.append({"atom": name, "Z": Z, "N": N, "A": Z + N,
-                                 "B_AME": B_AME, "B_pred_MeV": None,
+                                 "B_AME": B_AME_str, "B_pred_MeV": None,
                                  "err_pct": None, "status": "undefined",
                                  "reason": str(e)})
         except Exception:
@@ -346,9 +371,9 @@ if __name__ == "__main__":
         "parameters": {
             "Catalan_G": fmt(CATALAN_G),
             "Vol_Borromean": fmt(VOL_BORROMEAN),
-            "m_e_MeV": fmt(M_E_MEV),
-            "m_p_MeV": fmt(M_P_MEV),
-            "m_n_MeV": fmt(M_N_MEV),
+            "m_e_MeV": fmt_datum(M_E_MEV, 11),
+            "m_p_MeV": fmt_datum(M_P_MEV, 11),
+            "m_n_MeV": fmt_datum(M_N_MEV, 11),
             "alpha_MeV": fmt(ALPHA_MEV),
             "q0": fmt(q0), "hbar_q_sq": fmt(HBAR_Q_SQ),
             "w_sym": fmt(w_sym), "w_std": fmt(w_std), "w_alt": fmt(w_alt),
@@ -361,10 +386,9 @@ if __name__ == "__main__":
     # Wrap legacy payload via WitnessBuilder.wrap_legacy for provenance
     sys.path.insert(0, str(Path(__file__).parent))
     from witness_base import WitnessBuilder  # noqa: E402
-    (WitnessBuilder
+    (_save_silent_witness(WitnessBuilder
         .wrap_legacy("catalan-binding", witness,
                      script_path=__file__, engine="python",
-                     start_time=start_time)
-        .save())
+                     start_time=start_time)))
     out = Path(__file__).parent / "catalan-binding.witness.json"
     print(f"\n  Witness: {out}")

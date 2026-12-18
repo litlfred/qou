@@ -1,8 +1,8 @@
 {
   "engine": "sympy",
   "engineVersion": "sympy 1.14.0",
-  "computedAt": "2026-12-04T19:35:04.504081+00:00",
-  "commitSha": "83944e9604a8479469f15358485e89e70807788a",
+  "computedAt": "2026-12-16T21:39:37.745325+00:00",
+  "commitSha": "8c9c182839869d660a9780e3770f0d6ae9902ce8",
   "assertions": [
     {
       "name": "alexander_poly_T29_symbolic_diff_zero",
@@ -62,23 +62,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 57,
+  "durationMs": 62,
   "computation": "alpha-em-seifert-kappa-pairing",
   "scriptFile": "alpha_em_seifert_kappa_pairing_probe.py",
   "scriptHash": "d2c8d42c9abb",
-  "scriptCommitSha": "cabd825a4e6a4f708dcf31ea086f8b0bb863c8bc",
+  "scriptCommitSha": "c6dc6f1bb60c53fed84c4a0fc0d0fcdd8e013a96",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 80,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 20,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -296,10 +300,10 @@
         "residual_Seifert_vs_codata2022_ppb": "-24.533077481031837176764114351242206210885580084478505274777626760929398545121702",
         "residual_Seifert_vs_codata2022_sigma": "-160.09118026190267011742119894095051710678955432846495425279128665089210641830488",
         "alpha_inv_resummed_Witten_2x2": "137.03593509397560465879568999422684958038686715112228899895458229676141207834306",
-        "residual_Witten_2x2_vs_codata2022_ppb": "-467.63642240145640522493647399619319909889284983062743241418032826988577534376684",
+        "residual_Witten_2x2_vs_codata2022_ppb": "-467.63642240145640522493647399619319909889284983062743241418032826988577534573625",
         "alpha_inv_Form_B_Bring_zero_mode_hHecke_sq": "137.03599912695091242017270049642000673995567550573598485754846968667091323678451",
         "residual_Form_B_vs_codata2022_ppb": "-0.36522583759310081907456410985734104109033897632593265878726513430875603706056854",
-        "abs_residual_improvement_factor_over_Witten_2x2": "19.0614660049485188336593983873641060220154781726362724570621867663663079353455",
+        "abs_residual_improvement_factor_over_Witten_2x2": "19.061466004948518833659398387364106022015478172636272457062186766366307935425776",
         "abs_residual_ratio_over_Form_B": "67.172349148978367259768769576043086069630540336969277691024768800730964394936596",
         "status_note": "Conditional/unproved: kappa_Seifert(q) is an exact parameter-free homological Seifert determinant ratio on H_1(Sigma_4; Z) ~= Z^8, but its derivation as the Chern-Simons J^2 Gram Jacobian remains open."
       },

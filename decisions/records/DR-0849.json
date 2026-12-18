@@ -1,0 +1,88 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0849",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "N30 depends on N34: the colour-singlet reading is the cut through the three-strand antisymmetriser cable, conditional on the rank-3 W",
+  "decides": "N30 depends on N34: the colour-singlet reading is the cut through the three-strand antisymmetriser cable, conditional on the rank-3 W",
+  "statement": "N30 depends on N34: the colour-singlet reading is the cut through the three-strand antisymmetriser cable, conditional on the rank-3 W.",
+  "topics": [
+    "named-choices",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L912",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L912",
+      "quote": "N30 -> make depend N34"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md` N30 row; Lean `ColourWeightFromTrace.tr_singlet`; audit docs/audits/2026-12-07-colour-weight-from-trace.md"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 912"
+    }
+  ],
+  "summary": "N30 depends on N34: the colour-singlet reading is the cut through the three-strand antisymmetriser cable, conditional on the rank-3 W",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L912",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

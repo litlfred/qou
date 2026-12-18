@@ -1,8 +1,8 @@
 {
   "engine": "numpy",
-  "engineVersion": "numpy 2.5.3",
-  "computedAt": "2026-12-06T03:57:56.249837+00:00",
-  "commitSha": "6ca25f9fe2013bf138511d937c5b5147db990e52",
+  "engineVersion": "numpy 2.5.0",
+  "computedAt": "2026-12-16T02:01:21.880256+00:00",
+  "commitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "assertions": [
     {
       "name": "rho_3 dimension",
@@ -42,24 +42,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 1952,
+  "durationMs": 254,
   "computation": "staircase-ew-disjoint-spectrum",
   "scriptFile": "staircase_ew_disjoint_spectrum.py",
-  "scriptHash": "05cafee05895",
-  "scriptCommitSha": "ca05e3449ba14469d820556e17c838bddb4b457d",
+  "scriptHash": "593e9659f10b",
+  "scriptCommitSha": "6da1c8d716fa35afaab6fefade9ae1997f59456b",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
-    "mpmath": "1.3.0",
-    "cvxpy": "absent"
+    "mpmath": "1.4.1",
+    "pyhecke_native": "0.9.0",
+    "clarabel": "0.11.1",
+    "cvxpy": "absent",
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -70,7 +73,7 @@
   "description": "Restored staircase EW probe for the disjoint braid β_EW = σ₁⁴σ₃⁶σ₅⁸ on ρ₃, ρ₄, and the diagonal sector of ρ₅.",
   "auditOnly": "docs/audits/2026-05-07-staircase-ew-disjoint-spectrum.md",
   "parameters": {
-    "q": 1.1099785827513808,
+    "q": "1.10997858275138080759166909561076887987449912187357873607281",
     "betaEWWord": "σ₁^4 · σ₃^6 · σ₅^8"
   },
   "data": {
@@ -82,7 +85,7 @@
       ],
       "dimension": 16,
       "bucketCounts": {
-        "6.541280659219": 2,
+        "6.541280659218": 2,
         "0.352252439343": 2,
         "1.870198026749": 2,
         "1.232052454167": 2,
@@ -92,11 +95,11 @@
         "0.811653754366": 2
       },
       "bestResidualScan": {
-        "relativeError": 0.020651911084602632,
-        "ratio": 1.0000000000000029,
-        "target": 1.021087406325035,
-        "numeratorIndex": 4,
-        "denominatorIndex": 5
+        "relativeError": "0.020651911084603066",
+        "ratio": "1.0000000000000024",
+        "target": "1.02108740632503494770008493455845654069348272399020853114902",
+        "numeratorIndex": 12,
+        "denominatorIndex": 13
       }
     },
     "rho4": {
@@ -109,19 +112,19 @@
       "dimension": 768,
       "bucketCounts": {
         "2.838873172508": 96,
-        "0.811653754366": 96,
-        "6.541280659219": 92,
         "0.152875262827": 96,
+        "0.811653754366": 96,
         "0.534702735056": 96,
+        "6.541280659219": 30,
+        "6.541280659218": 66,
         "1.870198026749": 96,
         "1.232052454167": 96,
-        "0.352252439343": 96,
-        "6.541280659218": 4
+        "0.352252439343": 96
       },
       "bestResidualScan": {
-        "relativeError": 0.014795275415496377,
-        "ratio": 1.0000000000000233,
-        "target": 1.015017462915395,
+        "relativeError": "0.01479527541548347",
+        "ratio": "1.0000000000000364",
+        "target": "1.01501746291539504830080015051090117034917070123816294120224",
         "numeratorIndex": 672,
         "denominatorIndex": 767
       }

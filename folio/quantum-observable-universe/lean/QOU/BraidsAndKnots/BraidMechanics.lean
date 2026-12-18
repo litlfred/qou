@@ -41,7 +41,7 @@ The yardstick is the damped oscillator `s² + γ s + k` and the spring chain
    * `qHermite_spring_neg` / `qHermite_spring_pos_bar`: the continuous `q`-Hermite spring constants
      `1 - q^n` are negative for every `n ≥ 1` at `q > 1` and positive after `q ↦ q⁻¹`.
 
-Base ring: items 1–3 over a generic `[Field R]`; item 4 over `ℝ` (order needed).
+Base ring: items 1–3 over a generic `[CommRing R]` (`x⁻¹ = Ring.inverse x`, `x ≠ 0` as `IsUnit x`); item 4 over `ℝ` (order needed).
 No measured value enters any statement.
 
 -- Ref: [koekoek-lesky-swarttouw2010] https://doi.org/10.1007/978-3-642-05014-5 (§14.26, continuous q-Hermite)
@@ -83,10 +83,12 @@ theorem resolvent_dissipation {x : ℝ} (hx : 0 ≤ x) :
     1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 ∧
       0 ≤ 1 - ((1 + x)⁻¹) ^ 2 ∧ 1 - ((1 + x)⁻¹) ^ 2 < 1 := by
   have hp : 0 < 1 + x := by linarith
-  refine ⟨?_, ?_, ?_⟩
-  · field_simp
-    ring
-  · rw [show 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 by field_simp; ring]
+  have hid : 1 - ((1 + x)⁻¹) ^ 2 = x * (2 + x) / (1 + x) ^ 2 := by
+    have e : (1 + x) * (1 + x)⁻¹ = 1 := mul_inv_cancel₀ hp.ne'
+    rw [div_eq_mul_inv, ← inv_pow]
+    linear_combination (-(1 + (1 + x) * (1 + x)⁻¹)) * e
+  refine ⟨hid, ?_, ?_⟩
+  · rw [hid]
     positivity
   · have : 0 < ((1 + x)⁻¹) ^ 2 := by positivity
     linarith
@@ -108,76 +110,80 @@ end Archimedean
 
 section Generic
 
-variable {R : Type*} [Field R]
+variable {R : Type*} [CommRing R]
 
-/-- The stiffness family `V(x) = (x - x⁻¹)²`. -/
-def stiffness (x : R) : R := (x - x⁻¹) ^ 2
+/-- The stiffness family `V(x) = (x - Ring.inverse x)²`. -/
+noncomputable def stiffness (x : R) : R := (x - Ring.inverse x) ^ 2
 
-/-- **Fusion step.** `2 - [2]_q = -q (1 - q⁻¹)²`: the Chebyshev-`U` chain at `2x = q + q⁻¹`
-is a spring chain with stiffness `k = -q (1 - q⁻¹)²`. -/
-theorem fusion_stiffness (q : R) (hq : q ≠ 0) :
-    2 - (q + q⁻¹) = -(q * (1 - q⁻¹) ^ 2) := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
-  linear_combination (q⁻¹ - 2) * h
+/-- **Fusion step.** `2 - [2]_q = -q (1 - Ring.inverse q)²`: the Chebyshev-`U` chain at `2x = q + Ring.inverse q`
+is a spring chain with stiffness `k = -q (1 - Ring.inverse q)²`. -/
+theorem fusion_stiffness (q : R) (hq : IsUnit q) :
+    2 - (q + Ring.inverse q) = -(q * (1 - Ring.inverse q) ^ 2) := by
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
+  linear_combination (Ring.inverse q - 2) * h
 
-/-- The same stiffness through a square root `t² = q`: `q (1 - q⁻¹)² = V(t)`. -/
-theorem fusion_stiffness_sqrt (t : R) (ht : t ≠ 0) :
-    t ^ 2 * (1 - (t ^ 2)⁻¹) ^ 2 = stiffness t := by
+/-- The same stiffness through a square root `t² = q`: `q (1 - Ring.inverse q)² = V(t)`. -/
+theorem fusion_stiffness_sqrt (t : R) (ht : IsUnit t) :
+    t ^ 2 * (1 - Ring.inverse (t ^ 2)) ^ 2 = stiffness t := by
   unfold stiffness
-  field_simp
+  have e := Ring.mul_inverse_cancel _ ht
+  rw [← Ring.inverse_pow]
+  · linear_combination (Ring.inverse t*(t*Ring.inverse t^2 - 2*t + Ring.inverse t)) * e
 
-/-- **Pure-braid letter.** `2 - (q² + q⁻²) = -(q - q⁻¹)² = -V(q)`. -/
-theorem sigmaSq_stiffness (q : R) (hq : q ≠ 0) :
-    2 - (q ^ 2 + q⁻¹ ^ 2) = -stiffness q := by
+/-- **Pure-braid letter.** `2 - (q² + q⁻²) = -(q - Ring.inverse q)² = -V(q)`. -/
+theorem sigmaSq_stiffness (q : R) (hq : IsUnit q) :
+    2 - (q ^ 2 + Ring.inverse q ^ 2) = -stiffness q := by
   unfold stiffness
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   linear_combination (-2 : R) * h
 
 /-- **Jucys–Murphy second difference.** For `L = x²`, `L + L⁻¹ - 2 = V(x)`. -/
-theorem jm_second_difference (x : R) (hx : x ≠ 0) :
-    x ^ 2 + (x ^ 2)⁻¹ - 2 = stiffness x := by
+theorem jm_second_difference (x : R) (hx : IsUnit x) :
+    x ^ 2 + Ring.inverse (x ^ 2) - 2 = stiffness x := by
   unfold stiffness
-  have h : x * x⁻¹ = 1 := mul_inv_cancel₀ hx
-  rw [← inv_pow]
+  have h : x * Ring.inverse x = 1 := Ring.mul_inverse_cancel _ hx
+  rw [← Ring.inverse_pow]
   linear_combination (2 : R) * h
 
-/-- **Hecke relation as a damped oscillator.** `(s - q)(s + q⁻¹) = s² + γ s + k` with damping
-`γ = -(q - q⁻¹)` and stiffness `k = -1`. -/
-theorem hecke_char_damped (q s : R) (hq : q ≠ 0) :
-    (s - q) * (s + q⁻¹) = s ^ 2 + (-(q - q⁻¹)) * s + (-1) := by
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+/-- **Hecke relation as a damped oscillator.** `(s - q)(s + Ring.inverse q) = s² + γ s + k` with damping
+`γ = -(q - Ring.inverse q)` and stiffness `k = -1`. -/
+theorem hecke_char_damped (q s : R) (hq : IsUnit q) :
+    (s - q) * (s + Ring.inverse q) = s ^ 2 + (-(q - Ring.inverse q)) * s + (-1) := by
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   linear_combination (-1 : R) * h
 
-/-- **Bar involution reverses the damping.** At `q ↦ q⁻¹` the damping is `+(q - q⁻¹)`. -/
-theorem hecke_char_bar (q s : R) (hq : q ≠ 0) :
-    (s - q⁻¹) * (s + q⁻¹⁻¹) = s ^ 2 + (q - q⁻¹) * s + (-1) := by
-  rw [inv_inv]
-  have h : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+/-- **Bar involution reverses the damping.** At `q ↦ Ring.inverse q` the damping is `+(q - Ring.inverse q)`. -/
+theorem hecke_char_bar (q s : R) (hq : IsUnit q) :
+    (s - Ring.inverse q) * (s + Ring.inverse (Ring.inverse q)) = s ^ 2 + (q - Ring.inverse q) * s + (-1) := by
+  have hii : Ring.inverse (Ring.inverse q) = q := by
+    rw [← hq.unit_spec, Ring.inverse_unit, Ring.inverse_unit, inv_inv]
+  rw [hii]
+  have h : q * Ring.inverse q = 1 := Ring.mul_inverse_cancel _ hq
   linear_combination (-1 : R) * h
 
-/-- **Critical damping.** `γ_c = 2(x - x⁻¹)` satisfies `γ_c² = 4 V(x)`. -/
-theorem critical_damping_sq (x : R) : (2 * (x - x⁻¹)) ^ 2 = 4 * stiffness x := by
+/-- **Critical damping.** `γ_c = 2(x - Ring.inverse x)` satisfies `γ_c² = 4 V(x)`. -/
+theorem critical_damping_sq (x : R) : (2 * (x - Ring.inverse x)) ^ 2 = 4 * stiffness x := by
   unfold stiffness
   ring
 
 /-- **Open Temperley–Lieb chain, one flipped spin, `N` sites.**  Bond `(i, i+1)` acts on the
-two-dimensional span of "flip at `i`" and "flip at `i+1`" by `[[q, -1], [-1, q⁻¹]]`
+two-dimensional span of "flip at `i`" and "flip at `i+1`" by `[[q, -1], [-1, Ring.inverse q]]`
 (eigenvalues `0` and `[2]_q`).  Sites are `0, …, N-1`. -/
-def tlOneFlip (q : R) (N : ℕ) (v : ℕ → R) (i : ℕ) : R :=
+noncomputable def tlOneFlip (q : R) (N : ℕ) (v : ℕ → R) (i : ℕ) : R :=
   (if i + 1 < N then q * v i - v (i + 1) else 0) +
-    (if 0 < i then q⁻¹ * v i - v (i - 1) else 0)
+    (if 0 < i then Ring.inverse q * v i - v (i - 1) else 0)
 
 /-- **Zero mode.** `v_j = q^j` is annihilated by every bond, hence by the chain. -/
-theorem tlOneFlip_zero_mode (q : R) (hq : q ≠ 0) (N i : ℕ) :
+theorem tlOneFlip_zero_mode (q : R) (hq : IsUnit q) (N i : ℕ) :
     tlOneFlip q N (fun j => q ^ j) i = 0 := by
   unfold tlOneFlip
   have h1 : q * q ^ i - q ^ (i + 1) = 0 := by ring
-  have h2 : 0 < i → q⁻¹ * q ^ i - q ^ (i - 1) = 0 := by
+  have h2 : 0 < i → Ring.inverse q * q ^ i - q ^ (i - 1) = 0 := by
     intro hi
     obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
     simp only [Nat.add_sub_cancel, pow_succ]
-    field_simp
-    ring
+    have e := Ring.mul_inverse_cancel _ hq
+    linear_combination q ^ k * e
   split_ifs with ha hb hb
   · rw [h1, h2 hb]; ring
   · rw [h1]; ring
@@ -185,31 +191,32 @@ theorem tlOneFlip_zero_mode (q : R) (hq : q ≠ 0) (N i : ℕ) :
   · ring
 
 /-- **Interior plane wave.** At a site with both neighbours, `ω^j` has eigenvalue
-`[2]_q - (ω + ω⁻¹)`. -/
-theorem tlOneFlip_plane_wave (q ω : R) (hq : q ≠ 0) (hω : ω ≠ 0) (N i : ℕ) (h0 : 0 < i) (hN : i + 1 < N) :
-    tlOneFlip q N (fun j => ω ^ j) i = ((q + q⁻¹) - (ω + ω⁻¹)) * ω ^ i := by
+`[2]_q - (ω + Ring.inverse ω)`. -/
+theorem tlOneFlip_plane_wave (q ω : R) (hq : IsUnit q) (hω : IsUnit ω) (N i : ℕ) (h0 : 0 < i) (hN : i + 1 < N) :
+    tlOneFlip q N (fun j => ω ^ j) i = ((q + Ring.inverse q) - (ω + Ring.inverse ω)) * ω ^ i := by
   unfold tlOneFlip
   rw [if_pos hN, if_pos h0]
   obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
-  simp only [Nat.add_sub_cancel]
-  field_simp
-  ring
+  simp only [Nat.add_sub_cancel, pow_succ]
+  have e := Ring.mul_inverse_cancel _ hω
+  generalize ω ^ k = w
+  linear_combination w * e
 
 /-- **`prop:braid-stiffness-damping`, items 1–4.** Over a field `R` with `q ≠ 0`:
 (1) the stiffness family, (2) the Hecke damped oscillator, its bar image and critical damping,
 (3) the open Temperley–Lieb chain's zero mode and interior plane waves; and over `ℝ` with
 `q > 0`, `q ≠ 1` (4): positive gap, no resonance, bounded response, dissipation of a resolvent
 step, and the signs of the `q`-Hermite springs for `q > 1`. -/
-theorem braid_stiffness_damping (q : R) (hq : q ≠ 0) :
-    (2 - (q + q⁻¹) = -(q * (1 - q⁻¹) ^ 2) ∧ 2 - (q ^ 2 + q⁻¹ ^ 2) = -stiffness q ∧
-      (∀ x : R, x ≠ 0 → x ^ 2 + (x ^ 2)⁻¹ - 2 = stiffness x) ∧
-      (∀ t : R, t ≠ 0 → t ^ 2 * (1 - (t ^ 2)⁻¹) ^ 2 = stiffness t)) ∧
-    (∀ s : R, (s - q) * (s + q⁻¹) = s ^ 2 + (-(q - q⁻¹)) * s + (-1) ∧
-      (s - q⁻¹) * (s + q⁻¹⁻¹) = s ^ 2 + (q - q⁻¹) * s + (-1)) ∧
-    (∀ x : R, (2 * (x - x⁻¹)) ^ 2 = 4 * stiffness x) ∧
+theorem braid_stiffness_damping (q : R) (hq : IsUnit q) :
+    (2 - (q + Ring.inverse q) = -(q * (1 - Ring.inverse q) ^ 2) ∧ 2 - (q ^ 2 + Ring.inverse q ^ 2) = -stiffness q ∧
+      (∀ x : R, IsUnit x → x ^ 2 + Ring.inverse (x ^ 2) - 2 = stiffness x) ∧
+      (∀ t : R, IsUnit t → t ^ 2 * (1 - Ring.inverse (t ^ 2)) ^ 2 = stiffness t)) ∧
+    (∀ s : R, (s - q) * (s + Ring.inverse q) = s ^ 2 + (-(q - Ring.inverse q)) * s + (-1) ∧
+      (s - Ring.inverse q) * (s + Ring.inverse (Ring.inverse q)) = s ^ 2 + (q - Ring.inverse q) * s + (-1)) ∧
+    (∀ x : R, (2 * (x - Ring.inverse x)) ^ 2 = 4 * stiffness x) ∧
     (∀ N i : ℕ, tlOneFlip q N (fun j => q ^ j) i = 0) ∧
-    (∀ (ω : R), ω ≠ 0 → ∀ N i : ℕ, 0 < i → i + 1 < N →
-      tlOneFlip q N (fun j => ω ^ j) i = ((q + q⁻¹) - (ω + ω⁻¹)) * ω ^ i) ∧
+    (∀ (ω : R), IsUnit ω → ∀ N i : ℕ, 0 < i → i + 1 < N →
+      tlOneFlip q N (fun j => ω ^ j) i = ((q + Ring.inverse q) - (ω + Ring.inverse ω)) * ω ^ i) ∧
     (∀ r : ℝ, 0 < r → r ≠ 1 →
       0 < r * (1 - r⁻¹) ^ 2 ∧
       (∀ c : ℝ, c ≤ 1 → r * (1 - r⁻¹) ^ 2 ≤ (r + r⁻¹) - 2 * c ∧

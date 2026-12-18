@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0749",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Three of the four held N-table reductions applied, each in its option A: (b) N26 becomes the pure-braid constituent rule and N9 is retired into it (the three-strand case a…",
+  "decides": "Apply the four held reductions now that they are firmer (register 19 to 15)?",
+  "statement": "Three of the four held N-table reductions applied, each in its option A: (b) N26 becomes the pure-braid constituent rule and N9 is retired into it (the three-strand case a theorem; N9's weight clause moves into `def:labelled-mass-trace` as the strand label W ⊠ V; the edges N35/N36 → N9 and N42 → N9 dropped as nominal); (c) N35 merged into N34 (W has a volume form in degree three and is non-self-dual; 5 = W ⊕ V and its count follow, in the ⊕ reading; W versus W̄ a convention like N37); (d) N36 moved to a cited premise (the exclusion principle; colour-singlet W–W pairs and bonded V–V pairs forced, mixed pairs a Klein convention). Reduction (a), N30 into N34, not taken: N30 stays its own row, text unchanged (the `ColourSingletUniqueCharacter` citation is in the register's authorNote, since a Lean name in the prose would raise the voice-leak ratchet). Active named choices 19 → 17.",
+  "topics": [
+    "lean",
+    "merge",
+    "decision-cards",
+    "paper",
+    "mass",
+    "named-choices",
+    "q0",
+    "knots"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "The three high ones",
+      "chosen": true
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L57",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L57",
+      "quote": "The three high ones"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-nt00"
+    },
+    {
+      "kind": "file",
+      "ref": "`introduction/intro-named-choices.md`; `mass-endomorphism/labelled-mass-trace.md`; Lean `ThreeStrandPureBraidMilnor`, `ColourVolumeFormStrandCount`, `MatterPairChannelClasses`, `ColourSingletUniqueCharacter`; audit `docs/audits/2026-12-07-n-table-held-reductions.md`; milestone `qou-nt00`"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 57"
+    }
+  ],
+  "summary": "Three of the four held N-table reductions applied, each in its option A: (b) N26 becomes the pure-braid constituent rule and N9 is retired into it (the three-strand case a…",
+  "createdAt": "2026-12-07",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L57",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
-  "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-10T18:59:46.000992+00:00",
-  "commitSha": "a6321a8d99f6942d3503966505241fedabeb4757",
+  "engineVersion": "mpmath 1.3.0",
+  "computedAt": "2026-12-13T16:03:30.971615+00:00",
+  "commitSha": "e1d6b2f1637b899cd62e6f85ea88fd0d018241f1",
   "assertions": [
     {
       "name": "max_identity_residual_within_tolerance",
@@ -22,11 +22,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 15642,
+  "durationMs": 28127,
   "computation": "f6b-colour-tower-probe",
-  "scriptFile": "f6b_colour_tower_probe.py",
-  "scriptHash": "107773f852e3",
-  "scriptCommitSha": "2f0d97644cdcee8188b9412c0d94deb50459c404",
+  "scriptFile": "mtower_witness_emitter.py",
+  "scriptHash": "bf0b1b917b75",
+  "scriptCommitSha": "530978388ee07c9c0dd6acaf33af34278fcaf985",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,
@@ -37,19 +37,21 @@
     "python": "3.13.18",
     "numpy": "2.5.3",
     "scipy": "1.18.1",
-    "mpmath": "1.4.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0",
     "cvxpy": "absent"
   },
   "invocation": {
     "argv": [
-      "computations/probes/mtower/f6b_colour_tower_probe.py",
+      "computations/probes/mtower/mtower_witness_emitter.py",
       "f6b_colour_tower_probe"
     ],
-    "reproduce": "python3 -u computations/probes/mtower/f6b_colour_tower_probe.py f6b_colour_tower_probe"
+    "reproduce": "python3 -u computations/probes/mtower/mtower_witness_emitter.py f6b_colour_tower_probe"
   },
   "description": "F6b colour tower at q0, convention D: Jones-Wenzl colour-k engine checks (Hecke relation, projector idempotence, unknot J_k = [k+1]), framed colour-tower J_k and ratios for p and n (k = 1..6), the connected-sum lemma J_k(a.l.b) = J_k(a)J_k(b)/[k+1], and the per-nucleon partial sums S_K/A for p, n, 2H, 4He, 12C (K = 1..4). Exploratory (ran before any committed preregistration); nothing selected, nothing fitted.",
   "contentBlock": "rem:colour-tower-ladder",
   "parameters": {
+    "probe_script": "f6b_colour_tower_probe.py",
     "probe": "computations/probes/mtower/f6b_colour_tower_probe.py",
     "residual_tolerance": "1e-60",
     "probe_argv": [
@@ -125,5 +127,7 @@
   "caveats": [
     "Exploratory probe output: ran before any committed preregistration; no value selected.",
     "Working precision is the probe's own (40-70 dps), below the 80-dps production floor."
-  ]
+  ],
+  "q0Anchor": "proton",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736"
 }

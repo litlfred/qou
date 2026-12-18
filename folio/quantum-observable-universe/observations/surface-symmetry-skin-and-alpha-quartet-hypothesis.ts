@@ -7,7 +7,7 @@ export default conjecture({
     validation: "leanok",
   },
   title:
-    "Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses",
+    "Nuclear-droplet symmetry-skin, Fock--Slater charge-symmetry-breaking, Strutinsky $k^2 = 4$ periodic-orbit, and surface $K_4$ quartet realization hypotheses (conditional)",
   uses: [
     "thm:surface-symmetry-skin-and-alpha-quartet",
     "def:aether-parameter",

@@ -1,4 +1,4 @@
-**Proof.** Everything follows from the biproduct relations $p_i \circ i_i = \mathrm{id}$ and $p_i \circ i_j = 0$ for $i \neq j$, which make composition of morphisms between biproducts into multiplication of block matrices. The operator $D$ has its two blocks off the diagonal, so it moves $V_0$ into $V_1$ and $V_1$ back into $V_0$; this one fact drives all three items.
+Everything follows from the biproduct relations $p_i \circ i_i = \mathrm{id}$ and $p_i \circ i_j = 0$ for $i \neq j$, which make composition of morphisms between biproducts into multiplication of block matrices. The operator $D$ has its two blocks off the diagonal, so it moves $V_0$ into $V_1$ and $V_1$ back into $V_0$; this one fact drives all three items.
 
 **The square.** Expanding $D \circ D$ by bilinearity of composition gives four terms. In two of them an inclusion $i_1$ is followed by the projection $p_0$, or $i_0$ by $p_1$, and these vanish. In the other two the inclusion is followed by the matching projection, which is the identity, and the composite $x_+$ then $x_-$ (or $x_-$ then $x_+$) survives:
 $$

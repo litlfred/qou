@@ -13,7 +13,7 @@ $$
 7\bigl(T_1 + T_2 + T_3\bigr) = 21\,L_1 .
 $$
 
-## The ladder this discharges
+**The ladder this discharges**
 
 Route 8 transports the $5_2$ saddle sum rule to the **totally real** cyclotomic
 field $\mathbb{Q}(\zeta_7)^{+}$, and Route 9 reduces it to three explicit values
@@ -28,7 +28,7 @@ The proposition derives those three numerators from three five-term instances
 alone. Summing them gives $\sum_k \mathrm{Re}[2L(w_k)+L(-w_k)] = \pi^{2}/2 =
 3L_1$, which is Route 8's target and hence the sum rule.
 
-## Where the $7$ comes from
+**Where the $7$ comes from**
 
 The certificate is
 
@@ -46,7 +46,7 @@ triples are cyclic shifts of $(1,4,2)$, and the $h_B$ coefficient is negative
 in every row. Reading this as the action of $(\mathbb{Z}/7)^{\times}$ on the
 three real conjugates is an observation; the certificate does not prove it.
 
-## Why the cleared form, and not the divided one
+**Why the cleared form, and not the divided one**
 
 The statement multiplies through by $7$ rather than dividing. The divided form is genuinely unavailable, and for a
 sharper reason. In characteristic $7$ the same hypotheses **force** $3L_1 = 0$,
@@ -57,7 +57,7 @@ So the cleared form is true everywhere and carries content exactly where $7$ is
 invertible, while the divided form would be vacuous precisely where it could not
 be stated.
 
-## Scope
+**Scope**
 
 $L$ is **abstract**: nothing here depends on a dilogarithm implementation or on
 the Bloch group, matching the treatment in

@@ -1,6 +1,6 @@
 Four open questions surround [the $q$-Collatz conjecture](#conj:q-collatz); none is claimed here:
 
-1. **Power-series characterisation of divergent lifts.** By the Syracuse-lift and bounded-window propositions of the main monograph, [$q$-Collatz](#conj:q-collatz) fails if and only if some domain-stable Laurent polynomial lifts an unbounded Syracuse trajectory \cite{lagarias2010} with unbounded exponent support. Writing $t = 1 + q$, any domain-stable element with odd steps at positions $i_1 < i_2 < \cdots$ expands in $\mathbb{Z}[[t]]$ (where $[3]_q = 1 - t + t^2$ is a unit) as
+1. **Power-series characterisation of divergent lifts.** By the [Syracuse-lift](#quantum-observable-universe:prop:q-syracuse-lift) and [bounded-window](#quantum-observable-universe:prop:laurent-bounded-window) propositions of the main monograph, [$q$-Collatz](#conj:q-collatz) fails if and only if some domain-stable Laurent polynomial lifts an unbounded Syracuse trajectory \cite{lagarias2010} with unbounded exponent support. Writing $t = 1 + q$, any domain-stable element with odd steps at positions $i_1 < i_2 < \cdots$ expands in $\mathbb{Z}[[t]]$ (where $[3]_q = 1 - t + t^2$ is a unit) as
 
 $$
 P = -\sum_{j \geq 1} t^{\,i_j}\,[3]_q^{-j}.

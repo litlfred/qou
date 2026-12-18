@@ -164,6 +164,13 @@ stages were restored.
 
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default, atomic_write_json  # noqa: E402
 import json
 import os
 import random
@@ -929,8 +936,7 @@ def _ckpt_write(name: str, rec, *, seed_now: bool) -> None:
         return
     path = os.path.join(_CKPT_DIR, f"{name}.json")
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path + ".tmp", "w") as fh:
-        json.dump(rec, fh)
+    atomic_write_json(path + ".tmp", rec, indent=2, ensure_ascii=True)
     os.replace(path + ".tmp", path)                 # atomic: a kill mid-write leaves no record
 
 
@@ -940,7 +946,7 @@ def _stage_key(end_marker: str) -> str:
         raise SystemExit(f"checkpoint marker {end_marker!r} is not unique — refusing to key on it")
     h = hashlib.sha256()
     for part in (_SELF_TEXT[:_SELF_TEXT.index(end_marker)], _TEXT, Q_50_DIGIT_STR,
-                 str(mp.dps), json.dumps([[k, v] for k, v in _ENV_KEY if k != "REV_XBOTR_CKPT"])):
+                 str(mp.dps), json.dumps([[k, v] for k, v in _ENV_KEY if k != "REV_XBOTR_CKPT"], default=_mpf_strict_json_default)):
         h.update(part.encode())
         h.update(b"\0")
     return h.hexdigest()
@@ -1046,7 +1052,7 @@ def _disk_memo(tag: str, args, fn, key=None):
         return fn()
     h = hashlib.sha256((key or _stage_key("# ===CKPT-" + "MEMO-KEY===")).encode())
     h.update(tag.encode())
-    h.update(json.dumps(_enc(args), sort_keys=True).encode())
+    h.update(json.dumps(_enc(args), sort_keys=True, default=_mpf_strict_json_default).encode())
     cname = f"memo/{tag}-{h.hexdigest()[:32]}"
     got = _ckpt_read(cname)
     if got is not None:
@@ -1755,9 +1761,7 @@ _wit = {
 }
 
 _out = os.path.join(_HERE, "rev-e-infinity-xbot-relaxation.witness.json")
-with open(_out, "w") as fh:
-    json.dump(_wit, fh, indent=2)
-    fh.write("\n")
+atomic_write_json(_out, _wit, indent=2, ensure_ascii=True)
 print(f"wrote {_out}")
 
 _ok = sum(1 for _, o, _ in CHECKS if o)
