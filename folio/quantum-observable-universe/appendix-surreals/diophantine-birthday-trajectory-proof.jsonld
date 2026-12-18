@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-diophantine-birthday-trajectory"
   ],
-  "leanVerified": true,
   "text": "diophantine-birthday-trajectory-proof.md",
   "provenance": "authored"
 }

@@ -16,7 +16,6 @@
   "uses": [
     "papers/quantum-observable-universe/blocks/thm-hyperreal-limit-transfer"
   ],
-  "leanVerified": true,
   "text": "hyperreal-limit-transfer-proof.md",
   "provenance": "authored"
 }
