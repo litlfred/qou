@@ -18,7 +18,6 @@
     "papers/quantum-observable-universe/blocks/def-birthday-grading",
     "papers/quantum-observable-universe/blocks/def-sign-sequence-of-braid"
   ],
-  "leanVerified": true,
   "text": "tarski-sign-decision-depth-proof.md",
   "provenance": "authored"
 }
