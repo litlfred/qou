@@ -99,6 +99,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/bulk_share_turnback_trace/bulk-share-turnback-trace.witness.json", "§3.2c (turnback bulk share row, conditional)"),
     ("computations/probes/projector_bond_share/projector-bond-share.witness.json", "§3.2c (projector bond share row, conditional)"),
     ("computations/probes/two_ended_projector_share/two-ended-projector-share.witness.json", "§3.2c (two-ended projector share row, conditional)"),
+    ("computations/probes/quartet_count_shape/quartet-weight-rows.witness.json", "§3.2c (quartet cell rows, laws H and L2, conditional)"),
     ("computations/probes/deuteron_spin_isospin_share/light-full-bond-share.witness.json", "§3.2c (full bond share on A<=4 row, conditional)"),
     ("computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json", "§3.2c (unknown-mechanism bulk share row, conditional)"),
     ("computations/probes/strong_deficit_port_cap/min-rule-simplex-cap.witness.json", "§3.2c (min-rule row, conditional)"),
@@ -1802,6 +1803,17 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
         f"(light $A \\le 20$ `{_fmt_fixed(_m(te_l['mean_abs_pct']), 1)}%`) | "
         f"`{_fmt_ppq(_m(te['mean_abs_pct']) / HUNDRED)}` | {_st('binding_two_ended_projector_share')} |"
     )
+
+    qw = loaded["computations/probes/quartet_count_shape/quartet-weight-rows.witness.json"]["rows"]
+    for _arm, _law, _row in (("H4", "law H, $c_H(A)^2 = c_{\\mathrm{fcc}}^2 + (q_0^4 - c_{\\mathrm{fcc}}^2)(3/A)^{2/3}$", "binding_quartet_cell_law_h"),
+                             ("L4", "law L2, $c_{L2}(A) = c_{\\mathrm{fcc}} + (q_0^2 - c_{\\mathrm{fcc}})A^{-1/3}$", "binding_quartet_cell_law_l2")):
+        qa, ql, qh = qw["all"][_arm], qw["light A<=20"][_arm], qw["151-300"][_arm]
+        binding_3d_band_rows.append(
+            f"| Quartet cell, Coulomb {_law}: production plus $n_q = \\min(\\lfloor Z/2\\rfloor, \\lfloor N/2\\rfloor)$ complete-quartet cells of $2w_4 = (4 + 2w)\\,b$ (half the pair energy of the quartet's six bonds; proved not to be a port share; preregistered, not blind), production's cell $q_0^2$ unchanged (all $A \\ge 2$; production on the same set `{_fmt_fixed(_m(qw['all']['P']['mean_abs_pct']), 2)}%`; signed median `{_fmt_fixed(_m(qa['median_signed_pct']), 2)}%`, $A > 150$ `{_fmt_fixed(_m(qh['median_signed_pct']), 2)}%`) | `{int(qa['n'])}` | — | — | "
+            f"`{_fmt_fixed(_m(qa['mean_abs_pct']), 2)}%` mean "
+            f"(light $A \\le 20$ `{_fmt_fixed(_m(ql['mean_abs_pct']), 1)}%`) | "
+            f"`{_fmt_ppq(_m(qa['mean_abs_pct']) / HUNDRED)}` | {_st(_row)} |"
+        )
 
     um_w = loaded["computations/probes/edge_share_unknown_mechanism/edge-share-unknown-mechanism.witness.json"]["arms"]
     um, um_l1, um_lt = um_w["U_sqrt2"]["all"], um_w["L1"]["all"], um_w["U_sqrt2"]["light A<=20"]

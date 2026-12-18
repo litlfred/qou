@@ -32,6 +32,8 @@ export default prose({
     "row-binding-one-cell-edge-share",
     "row-binding-projector-bond-share",
     "row-binding-two-ended-projector-share",
+    "row-binding-quartet-cell-law-h",
+    "row-binding-quartet-cell-law-l2",
     "row-binding-turnback-bulk-share",
     "row-binding-light-full-bond-share",
     "row-binding-edge-share-unknown-mechanism",

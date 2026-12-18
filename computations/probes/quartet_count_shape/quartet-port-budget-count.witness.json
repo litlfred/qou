@@ -1,0 +1,28 @@
+{
+ "n": 2542,
+ "violations": [
+  [
+   80,
+   92,
+   -2
+  ],
+  [
+   80,
+   94,
+   -1
+  ]
+ ],
+ "min_slack": [
+  -2,
+  80,
+  92
+ ],
+ "slack_at": {
+  "4": 12,
+  "16": 24,
+  "40": 30,
+  "100": 24,
+  "208": -25
+ },
+ "note": "global budget only; the per-nucleon budget is violated in the bulk (Lean w4_breaks_bulk_budget)"
+}
