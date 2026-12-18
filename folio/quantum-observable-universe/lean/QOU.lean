@@ -2331,6 +2331,7 @@ import QOU.Nuclear.PressureCoulombNoAmplification
 import QOU.Nuclear.PretzelLevelTwoBlockFactorization
 import QOU.Nuclear.PretzelLevelTwoOrthogonality
 import QOU.Nuclear.ProductStateSumFactorises
+import QOU.Nuclear.ProjectorBondShare
 import QOU.Nuclear.ProjectorBridgeTraces
 import QOU.Nuclear.ProtonBorromeanAssembly
 import QOU.Nuclear.QBesselBarCovariance
