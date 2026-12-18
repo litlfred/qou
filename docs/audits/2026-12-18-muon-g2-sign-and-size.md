@@ -79,3 +79,44 @@ written. This is reported, not used to choose anything.
 | no positive trace gives C > 0 | theorem (Lean) |
 | "the spin-½ block is the right readout" | reading, motivated by the lepton's spin; owner call |
 | "the one-cup term is the QED vertex correction" | not supported |
+
+## 5. Owner card "A B C": the g readout and signed traces
+
+Probe: `computations/probes/muon_g2_2026_12_18/V3-readout-and-signed-trace/two_block_trace_probe.py`
+(exact sympy). Lean: `per_cup_corpus`, `coeff_two_block`, `coeff_two_block_classical_eq_two`.
+
+**(A) The readout.** The corpus does not fix how a response becomes g:
+`LeptonPhotonResponse.lean` says the identification "needs a choice of normalising channel,
+which is open". The one derived anchor is the Pauli–Clifford Weitzenböck identity
+(`pauli_clifford_weizenbock_g2`): (σ·Π)² = Π² − σ·eB fixes g₀ = 2, with its sign from ω² = −1.
+It does not reach the cup term.
+
+Two readouts of the one-cup term are available:
+- **against the tree** (A1's g = 2ρ): C = t(first V)/t(1). This depends on the trace, and by §3 it is
+  never positive for a positive trace;
+- **per cup**: t(first V)/tₑ = −d for every trace (§3). This is trace-independent, so no trace has
+  to be chosen. In the corpus loop convention d = −[2] it is +[2], which is +2 at q = 1. With
+  λ = [2]/(8π) it gives a = [2]²α/(8π), which is α/(2π) at q = 1: both sign and size.
+  - The sign is the sign of the loop value. With the fermionic (Kauffman) loop d < 0, which the
+    corpus already uses, it is positive. With a bosonic loop d > 0 it would be negative.
+  - The size is the quantum dimension of the spin-½ strand.
+  - At q₀ it is 1.1 % above α/(2π). That is the same q-caveat as §3, reported and not used.
+
+The per-cup readout is a definition. It measures the anomaly per exchanged cup rather than
+against the tree charge, and adopting it is an owner call.
+
+**(B) Signed traces.** These are two-block traces t = w₃χ_{3/2} + w₁χ_{1/2} on TL₃, for which
+C·t(1) = −d²w₁ (`coeff_two_block`).
+
+| weights (w₃, w₁) | C | q → 1 |
+|---|---|---|
+| Kauffman quantum dims (−[4], −[2]) = Markov | −1 | −1 |
+| unsigned quantum dims ([4], [2]) | −1 | −1 |
+| super, flip either block (±[4], ∓[2]) | [2]²/(q − q⁻¹)² > 0 | diverges |
+| plain dims (1, 1) | −[2]²/3 | −4/3 |
+| super plain (1, −1) | −[2]² | −4 |
+| spin-½ block only (0, 1) | −[2]²/2 | −2 |
+
+The quantum supertraces do give a positive sign. But the superdimension [4] − 2[2] vanishes at
+q = 1, so C blows up there. As a diagnostic only, C = +2 at q = 1 needs w₃ = −4w₁
+(`coeff_two_block_classical_eq_two`), and that matches no natural weighting. So (B) is negative.
