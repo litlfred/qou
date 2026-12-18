@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/n-v-bring-action",
-    "path": "folio/quantum-observable-universe/observations/n-v-bring-action"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -144,7 +144,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No false claims identified in 'S_5 action on H_n(q) at the electroweak slice': mathematical reasoning is consistent.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -219,7 +219,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'S_5 action on H_n(q) at the electroweak slice'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -295,7 +295,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'S_5 action on H_n(q) at the electroweak slice'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -331,9 +331,9 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/n-v-bring-action.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.lean:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean:1"
       },
       {
         "field_hash": {
@@ -369,7 +369,7 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/n-v-bring-action.lean uses a class-conjecture pattern, matching the conjectural nature of 'S_5 action on H_n(q) at the electroweak slice'.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean uses a class-conjecture pattern, matching the conjectural nature of 'S_5 action on H_n(q) at the electroweak slice'.",
         "severity": "minor"
       },
       {
@@ -408,7 +408,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Citations to bring1786, klein1888 are correct and contextually appropriate.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -446,7 +446,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'S_5 action on H_n(q) at the electroweak slice' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -484,7 +484,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'S_5 action on H_n(q) at the electroweak slice' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -522,7 +522,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'S_5 action on H_n(q) at the electroweak slice' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.ts:1"
       },
       {
         "field_hash": {
@@ -558,9 +558,9 @@
         },
         "reviewed_at": "2026-06-28T11:04:37.262Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/n-v-bring-action.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/n-v-bring-action.lean:1 — folio/quantum-observable-universe/observations/n-v-bring-action.lean:18:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/SpecificGroups/Alternating.olean' of module Mathlib.GroupTheory.SpecificGroups.Alternating does not exist"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean:1 — folio/quantum-observable-universe/knots-particles-confinement/n-v-bring-action.lean:18:0: error: object file '/Users/litlfred/space_cats/qou/.lake/packages/mathlib/.lake/build/lib/lean/Mathlib/GroupTheory/SpecificGroups/Alternating.olean' of module Mathlib.GroupTheory.SpecificGroups.Alternating does not exist"
       },
       {
         "field_hash": {

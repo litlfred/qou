@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/crossing-energy-decomposition",
-    "path": "folio/quantum-observable-universe/observations/crossing-energy-decomposition"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -384,7 +384,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The claim in 'Crossing energy decomposes into strong and Coulomb channels' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean:1"
       }
     ],
     "da-vacuous": [
@@ -427,7 +427,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Crossing energy decomposes into strong and Coulomb channels'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-overclaim": [
@@ -471,7 +471,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Crossing energy decomposes into strong and Coulomb channels'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -491,9 +491,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.611650Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -513,9 +513,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.611650Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean fails compilation, causing divergence from the narrative."
       }
     ],
     "da-citation-misuse": [
@@ -537,7 +537,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No citations are present in 'Crossing energy decomposes into strong and Coulomb channels', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -559,7 +559,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Crossing energy decomposes into strong and Coulomb channels' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -581,7 +581,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Crossing energy decomposes into strong and Coulomb channels' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -603,7 +603,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Crossing energy decomposes into strong and Coulomb channels' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -623,9 +623,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.611650Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean:1 — folio/quantum-observable-universe/observations/crossing-energy-decomposition.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean:1 — folio/quantum-observable-universe/knots-particles-confinement/crossing-energy-decomposition.lean:52:6: error: Tactic `rewrite` failed: Did not find an occurrence of the pattern"
       }
     ],
     "milnor-amalgamated-flow": [

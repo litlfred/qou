@@ -3,8 +3,8 @@
   "family": "block-qa",
   "subject": {
     "kind": "block",
-    "id": "folio/quantum-observable-universe/observations/hopf-diquark",
-    "path": "folio/quantum-observable-universe/observations/hopf-diquark"
+    "id": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark",
+    "path": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark"
   },
   "criteria": {
     "voice-branch-jargon": [
@@ -140,9 +140,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.527201Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean theorem statement in folio/quantum-observable-universe/observations/hopf-diquark.lean matches the mathematical statement in folio/quantum-observable-universe/observations/hopf-diquark.md.",
+        "notes": "The Lean theorem statement in folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean matches the mathematical statement in folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.md.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.lean:1 \u2014 Lean file exists"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:1 \u2014 Lean file exists"
       }
     ],
     "da-false-claim": [
@@ -164,7 +164,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The claim in 'Hopf diquark' is unverified due to Lean compilation failures in sibling file.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.lean:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:1"
       }
     ],
     "da-vacuous": [
@@ -207,7 +207,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No circular reasoning or self-assuming definitions detected in 'Hopf diquark'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-overclaim": [
@@ -266,7 +266,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No hidden degrees of freedom or unstated parameters are introduced in 'Hopf diquark'.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-non-sequitur": [
@@ -286,9 +286,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.527201Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/observations/hopf-diquark.lean.",
+        "notes": "Logical gaps exist due to compilation failure in folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.lean:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:1"
       }
     ],
     "da-lean-narrative-divergence": [
@@ -308,9 +308,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.527201Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean fails compilation, causing divergence from the narrative.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean fails compilation, causing divergence from the narrative.",
         "severity": "minor",
-        "evidence": "The Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean fails compilation, causing divergence from the narrative."
+        "evidence": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean fails compilation, causing divergence from the narrative."
       },
       {
         "field_hash": {
@@ -347,7 +347,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "No citations are present in 'Hopf diquark', hence no citation misuse is possible.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-definitional-ambiguity": [
@@ -369,7 +369,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "Key terms and symbols in 'Hopf diquark' are mathematically defined and unambiguous.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-empirical-fragility": [
@@ -391,7 +391,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The algebraic and logical relations in 'Hopf diquark' are independent of empirical tuning parameters.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-physical-implausibility": [
@@ -413,7 +413,7 @@
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
         "notes": "The physical concepts described in 'Hopf diquark' are consistent with quantum observable mechanics.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.ts:1"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.ts:1"
       }
     ],
     "da-reproducibility": [
@@ -433,9 +433,9 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.527201Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "The Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean fails compilation, indicating a reproducibility failure.",
+        "notes": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean fails compilation, indicating a reproducibility failure.",
         "severity": "minor",
-        "evidence": "folio/quantum-observable-universe/observations/hopf-diquark.lean:1 \u2014 folio/quantum-observable-universe/observations/hopf-diquark.lean:93:49: error: unsolved goals"
+        "evidence": "folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:1 \u2014 folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:93:49: error: unsolved goals"
       },
       {
         "field_hash": {
@@ -470,11 +470,11 @@
         },
         "reviewed_at": "2026-07-07T14:26:56.527201Z",
         "reviewed_sha": "0e4a9da66a8924d043f4561aee6e61c4dd936fb8",
-        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean fails compilation: folio/quantum-observable-universe/observations/hopf-diquark.lean:93:49: error: unsolved goals",
+        "notes": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean fails compilation: folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:93:49: error: unsolved goals",
         "verdict": "open-objection",
-        "referee_argument": "The Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean contains compilation errors: folio/quantum-observable-universe/observations/hopf-diquark.lean:93:49: error: unsolved goals, invalidating the claimed formalization.",
+        "referee_argument": "The Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean contains compilation errors: folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:93:49: error: unsolved goals, invalidating the claimed formalization.",
         "severity": "critical",
-        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/observations/hopf-diquark.lean fails compilation: folio/quantum-observable-universe/observations/hopf-diquark.lean:93:49: error: unsolved goals"
+        "evidence": "Referee verdict: open-objection. Lean sibling folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean fails compilation: folio/quantum-observable-universe/knots-particles-confinement/hopf-diquark.lean:93:49: error: unsolved goals"
       },
       {
         "field_hash": {

@@ -36,7 +36,6 @@ export default chapter({
         // reading order, #14479): the nucleon skein links them first.
         "electron-knot-example",
         "electron-braid-closure-figure",
-        "positron-knot",
         "linking-relations-table",
         "linking-relations-table-table1-data",
         "linking-relations-table-table2-data",
@@ -112,10 +111,6 @@ export default chapter({
         "weak-vertex-left-projector",
         "weak-vertex-left-projector-proof",
         "weak-vertex-left-projector-scope",
-        "torus-knot-genus-four-unique",
-        "torus-knot-genus-four-unique-proof",
-        "force-carrier-bring-uniqueness",
-        "force-carrier-bring-uniqueness-proof",
       ],
     }),
     section({
@@ -124,8 +119,6 @@ export default chapter({
       blocks: [
         "intro-em-completeness-gauge-coupling",
         "force-carrier-spectral-interpretation",
-        "gauge-coupling-uniqueness",
-        "gauge-coupling-uniqueness-proof",
         "em-coupling-projection",
         "em-coupling-projection-proof",
         "em-completeness-interpretation",
@@ -236,7 +229,6 @@ export default chapter({
       label: "sec:nuclear-stability-decay",
       blocks: [
         "nuclear-stability-decay-intro",
-        "beta-decay-skein",
         "beta-decay-skein-properties",
         "lepton-number-categorical",
         "lepton-number-categorical-properties",
