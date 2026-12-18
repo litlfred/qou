@@ -98,33 +98,38 @@ section TwoRow
 
 open QOU.SchurWeyl QOU.SchurWeyl.SeminormalRep
 
-/- The one field binder of this file. Two-row survival goes through the split semisimple
-decomposition `eq_wtrace_of_markov` of a Markov trace into seminormal block traces; the
-seminormal matrices have entries `1/[c]_q` (content differences), which are not defined over
-`ℤ[q, q⁻¹]`, and over that ring the Hecke algebra is not split semisimple. -/
-variable {K : Type*} [Field K]
+/- Two-row survival goes through the split decomposition `eq_wtraceOf_of_markov` of a Markov
+trace into seminormal block traces. The seminormal matrices have entries `1/[c]_q`; over a
+commutative ring these are the unit hypotheses `GenericUnits q` (each `1 - q^m`, `m ≠ 0`, a
+unit), with `qi` the inverse of `q`. Over a field, at `qi = q⁻¹`, the hypotheses are exactly
+`q ≠ 0`, `NotRootOfUnity q`, `q² + 1 ≠ 0` and `(q²)^i ≠ 1`, and `seminormalRepOf q q⁻¹` is
+`seminormalRep` by definition. -/
+variable {K : Type*} [CommRing K]
 
 /-- **Two-row survival.**  Every Markov trace on the Hecke tower at `z = q³/(q²+1)` is a
 weighted sum of block traces over the shapes with at most two rows. -/
-theorem markov_trace_two_row (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q)
-    (hq21 : q ^ 2 + 1 ≠ 0) (hgen : ∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1)
-    (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (n : ℕ)
-    (x : Hecke K q q⁻¹ n) :
+theorem markov_trace_two_row (q qi : K) (hqi : q * qi = 1)
+    (hq2 : GenericParameter.GenericUnits q)
+    (hq21 : IsUnit (q ^ 2 + 1)) (hgen : ∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i))
+    (T : HeckeCoset.MarkovTraceFamily K q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1))) (n : ℕ)
+    (x : Hecke K q qi n) :
     T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
       if ν.1.rowLen 2 = 0 then
-        ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1 * (seminormalRep q hq0 hq2 n ν.2 x).trace
+        ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1
+          * (seminormalRepOf q qi hqi hq2 n ν.2 x).trace
       else 0 := by
-  rw [eq_wtrace_of_markov q hq0 hq2 hq21 hgen T n x, wtrace_apply]
+  rw [eq_wtraceOf_of_markov q qi hqi hq2 hq21 hgen T n x, wtraceOf_apply]
   refine Finset.sum_congr rfl fun ν _ => ?_
   split_ifs with h
   · rfl
-  · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows q hq21 ν.1 (Nat.pos_of_ne_zero h),
+  · rw [ocneanuWeight_conventionD_eq_zero_of_three_rows_ring q hq21 ν.1 (Nat.pos_of_ne_zero h),
       zero_mul]
 
 /-- **Proposition (`prop:knot-factor-spectral-form`), bundled**: the spectral identity in
 every algebra over a commutative ring with the central-idempotent/character structure (unit
-dimensions), and, for every field `K`, the two-row survival of the Markov trace at
-`z = q³/(q²+1)` on the Hecke tower over `K`. -/
+dimensions), and, over every commutative ring `K` with `q` invertible and the seminormal
+denominators units, the two-row survival of the Markov trace at `z = q³/(q²+1)` on the Hecke
+tower over `K`. -/
 theorem knot_factor_spectral_derivation :
     (∀ {R A ι : Type} [CommRing R] [Ring A] [Algebra R A] [Fintype ι] [DecidableEq ι]
       (e : ι → A) (χ : ι → A →ₗ[R] R) (y : ι → R),
@@ -136,17 +141,17 @@ theorem knot_factor_spectral_derivation :
       ∧ (∀ l, tau χ y (e l) = y l * χ l 1)
       ∧ ∑ l, tau χ y (e l) = 1
       ∧ tau χ y (proj e χ 1 * 1) * Ring.inverse (tau χ y 1) = 1)
-    ∧ (∀ (q : K) (hq0 : q ≠ 0) (hq2 : GenericParameter.NotRootOfUnity q),
-      q ^ 2 + 1 ≠ 0 → (∀ i : ℕ, 0 < i → (q ^ 2 : K) ^ i ≠ 1) →
-      ∀ (T : HeckeCoset.MarkovTraceFamily K q q⁻¹ (q ^ 3 / (q ^ 2 + 1))) (n : ℕ)
-        (x : QOU.SchurWeyl.Hecke K q q⁻¹ n),
+    ∧ (∀ (q qi : K) (hqi : q * qi = 1) (hq2 : GenericParameter.GenericUnits q),
+      IsUnit (q ^ 2 + 1) → (∀ i : ℕ, 0 < i → IsUnit (1 - (q ^ 2 : K) ^ i)) →
+      ∀ (T : HeckeCoset.MarkovTraceFamily K q qi (q ^ 3 * Ring.inverse (q ^ 2 + 1))) (n : ℕ)
+        (x : QOU.SchurWeyl.Hecke K q qi n),
       T.tr n x = ∑ ν : {ν : YoungDiagram // ν.cells.card = n + 1},
         if ν.1.rowLen 2 = 0 then
-          ocneanuWeight q (q ^ 3 / (q ^ 2 + 1)) ν.1
-            * (QOU.SchurWeyl.SeminormalRep.seminormalRep q hq0 hq2 n ν.2 x).trace
+          ocneanuWeight q (q ^ 3 * Ring.inverse (q ^ 2 + 1)) ν.1
+            * (QOU.SchurWeyl.SeminormalRep.seminormalRepOf q qi hqi hq2 n ν.2 x).trace
         else 0) :=
   ⟨fun _ _ _ hχe hsum hd hτ b b' => knot_factor_spectral_form hχe hsum hd hτ b b',
-    fun q hq0 hq2 hq21 hgen T n x => markov_trace_two_row q hq0 hq2 hq21 hgen T n x⟩
+    fun q qi hqi hq2 hq21 hgen T n x => markov_trace_two_row q qi hqi hq2 hq21 hgen T n x⟩
 
 end TwoRow
 

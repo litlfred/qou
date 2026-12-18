@@ -73,6 +73,40 @@
         "reviewed_at": "2026-07-07T14:26:57.452505Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement is a bare mathematical claim."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). The final paragraph narrates the transition sequence; its 'remains purely a quark-level confinement operator' is brief and not physical-meaning prose."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977 after e44e24582 ('optimal'/'demand-minimizing' -> 'selected at step k for the nuclei recorded in this chapter'). The italic statement names the selected operator per regime and its closure; no physical interpretation in the statement. The trailing transition paragraph is narrative outside the statement."
       }
     ],
     "fit-section-chapter": [
@@ -122,6 +156,40 @@
           "id": "one-voice-audit",
           "version": "gemini-3.1-pro"
         }
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). Nuclear operator regimes belong to nuclear-interactions."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977 after e44e24582 ('optimal'/'demand-minimizing' -> 'selected at step k for the nuclei recorded in this chapter'). Nuclear binding operator regimes belong in nuclear-interactions."
       }
     ],
     "wall-side-statement": [
@@ -142,6 +210,40 @@
         "reviewed_at": "2026-07-07T14:26:57.452505Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Statement respects the chapter's base-ring regime."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). Statement is braid-algebraic (operators in B₃, closures); no archimedean machinery."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977 after e44e24582 ('optimal'/'demand-minimizing' -> 'selected at step k for the nuclei recorded in this chapter'). Statement is categorical (braid words in B_3, closures); no archimedean construct."
       }
     ],
     "wall-side-proof": [
@@ -162,6 +264,40 @@
         "reviewed_at": "2026-07-07T14:26:57.452505Z",
         "reviewed_sha": "b4ea040723a1332bd55c196ec3957bef43bc0abd",
         "notes": "Proof machinery matches the statement regime."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No **Proof.** body in this block; nothing archimedean."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:30:29.000Z",
+        "reviewed_sha": "bc225d97743d9814652a45adf60eb302f3bfddcf",
+        "evidence": "Full re-read at head bc225d977 after e44e24582 ('optimal'/'demand-minimizing' -> 'selected at step k for the nuclei recorded in this chapter'). Lean is a decidable rfl table over an inductive regime type; no archimedean construct. Note, not a wall issue: the sibling .lean docstring still says 'optimal', 'demand-minimiser' and 'the optimum is a Hopf link L_+-' (line 14), which contradicts this PR's corrections."
       }
     ],
     "proof-narrative-lean-equiv": [
@@ -195,6 +331,77 @@
         "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
         "severity": "major",
         "evidence": "Lean (`.lean:59-79`) is an `rfl` lookup table (`observedRegime`); optimality not encoded. Wrong braid identifications in the md: the closure of σ₀σ₁ is one component (unknot), not the Hopf link; the closure of (σ₀σ₁)²σ₀ has 2 components, so it is not T_{2,5}. The regime sequence is read from an LP witness"
+      },
+      {
+        "field_hash": {
+          "md": "ae8a5eaceecc",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T08:13:37.687Z",
+        "reviewed_sha": "b0af11457ef9bb444f5b04ca38c5e93b52e59fdd",
+        "severity": "major",
+        "evidence": "Full review 2026-11-21. The braid identifications are now correct: (s0 s1)^2 s0 = s0^2 s1 s0^2, which conjugates to s0^4 s1 and Markov-destabilises to s0^4 in B2, so its closure is the T(2,4) link; the closure of L+ = s0 s1 in B3 is the unknot. The withdrawn T(2,n_s) shell rule has been removed from Regime I. Remaining: the Lean is still an rfl lookup table (observedRegime), so optimality of Phi_k is not encoded. A leftover sentence says 'The Hopf link achieves demand closure at magic shell boundaries', which contradicts the corrected 'closure in B3: the unknot' two lines above. The regime sequence is read off an LP witness."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "severity": "major",
+        "evidence": "Re-review after PR #8829. Fixed: the leftover 'Hopf link achieves demand closure' sentence now reads L± with unknot closure, matching the corrected Regime II and the new Lean lemmas numCycles_Lplus / numCycles_Lminus. Still failing: QOU.Interactions.nuclearOperatorRegimes is an rfl table (observedRegime); optimality of Φ_k is not encoded, so the narrative's 'demand-minimizing' claim has no Lean counterpart.",
+        "notes": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound])."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. Resolved: the narrative now claims only the recorded selection, which is what QOU.Interactions.nuclearOperatorRegimes (an rfl lookup table of observed regimes) encodes; L± closure matches numCycles_Lplus / numCycles_Lminus. The underlying witness nuclear-binding-lp.witness.json is still absent from the tree (block caveat)."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "8871d4713ad4",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:41:19.000Z",
+        "reviewed_sha": "b4462291792db2960aeddb6ad2c5595c8a0af760",
+        "evidence": "Lean docstring updated in b44622917: 'selected', L± closing to the unknot, witness stated as absent, Ref lines on nuclear-interactions/. Narrative and Lean now agree; lean-direct exit 0."
       }
     ],
     "proof-rater-strategy-clarity": [
@@ -847,6 +1054,40 @@
         "severity": "major",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No assertion-by-denial construction found; contrasts present (if any) are substantive mathematical distinctions per the false-positive class."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-rhetorical-pivot": [
@@ -866,6 +1107,40 @@
         "severity": "major",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No setup-then-reframe construction; no sentence whose second clause carries the paragraph."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-em-dash": [
@@ -885,6 +1160,40 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "Spaced em-dashes absent or used only for true parentheticals/ranges; density within norms."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-triples": [
@@ -904,6 +1213,40 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No reflex three-item list; enumerations present are driven by the underlying content."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). Three regimes, each with its own operator; substantive."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-closing-aphorism": [
@@ -923,6 +1266,40 @@
         "severity": "major",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "Final line is substantive (a result, a scope statement, or a cross-reference), not a quotable placed for cadence."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-meta-commentary": [
@@ -942,6 +1319,40 @@
         "severity": "major",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No narration of the text's own emphasis; any 'note that' is standard mathematical prose."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-thesis-restatement": [
@@ -961,6 +1372,40 @@
         "severity": "major",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No block-final sentence restating what the text already established."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-performed-warmth": [
@@ -980,6 +1425,40 @@
         "severity": "minor",
         "evidence": "Full read + .ts. Computed every braid word's closure (see trap-superlative).",
         "notes": "No personal or institutional-warmth register; prose is impersonal throughout."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ],
     "trap-superlative": [
@@ -999,6 +1478,42 @@
         "severity": "minor",
         "evidence": "'$\\Phi_k = T_{2,5} = (\\sigma_0\\sigma_1)^2\\sigma_0$'; '$L_+ = \\sigma_0\\sigma_1$, $L_- = \\sigma_1\\sigma_0$'; 'The $\\mathcal{B}_3$ Borromean operator is **never** selected at the nuclear level'; 'the demand-minimizing operator', 'the optimal operator'.",
         "notes": "THREE BRAID WORDS COMPUTED, THREE WRONG (inherited from compute, do not fix locally). (sigma_0 sigma_1)^2 sigma_0 closes with permutation (1)(2 3) = 2 components, so it is not the cinquefoil T(2,5), which is a knot; T(2,5) is sigma_0^5 in B_2, and this word destabilises to T(2,4). sigma_0 sigma_1 closes to 1 component, so it is not the Hopf link; sigma_0^2 in B_2 is. sigma_1 sigma_0 is CONJUGATE to sigma_0 sigma_1, so L_+ and L_- have identical closures and 'mirror' is wrong. SEPARATELY, the optimality language is not earned: in computations/confinement-operator-selection.witness.json the candidates L_+ = sigma_0 sigma_1, (sigma_0 sigma_1)^2 and e^- = sigma_0 sigma_1 sigma_0 ALL have demand_magnitude exactly 0 for BOTH the proton and the neutron -- a three-way tie at the minimum -- so 'the demand-minimizing operator' is not singled out by the stated objective, and T_{2,5} is not among the witness's candidates at all."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "fail",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "severity": "minor",
+        "evidence": "Narrowed from the earlier finding: the braid labels are now correct (T(2,4), unknot) and the Hopf sentence is gone. Remaining: 'the demand-minimizing operator' / 'the optimal operator' and 'The B₃ Borromean operator is never selected at the nuclear level' are stated without the optimisation being encoded (the Lean is an rfl lookup table) and the witness nuclear-binding-lp.witness.json is not in the tree (per the block's own caveat).",
+        "notes": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound])."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. Resolved: 'optimal' / 'demand-minimizing' replaced by the operator 'selected at step k for the nuclei recorded in this chapter'; 'never selected' narrowed to 'not selected at any recorded nuclear step'."
       }
     ],
     "trap-nonspeakable": [
@@ -1017,6 +1532,40 @@
         "reviewed_sha": "7766b3315499253a18ab86e191ebf0cb6a42498e",
         "severity": "minor",
         "evidence": "Statement is in the standard italic-proposition register."
+      },
+      {
+        "field_hash": {
+          "md": "ed9d4356a4c9",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T12:19:12.000Z",
+        "reviewed_sha": "26aa3b179d5cd74880a7c0eabb98d0ce536b9382",
+        "evidence": "Full read after replacing the leftover 'The Hopf link achieves demand closure' sentence with 'The L± operators, whose closures are the unknot, achieve demand closure'. Lean support for the closure count: QOU.BraidKnot.ElectronWordCandidates.numCycles_Lplus / numCycles_Lminus (one component each; #print axioms [propext, Quot.sound]). No instance."
+      },
+      {
+        "field_hash": {
+          "md": "21a865ce0eca",
+          "ts": "9bbd59fba6c1",
+          "lean": "a172219b198b",
+          "lean_statement": "3e1a690e1e38"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:nuclear-electron-migration-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T15:17:33.000Z",
+        "reviewed_sha": "d0a10fb542b3654a539188bae7155d910238271d",
+        "evidence": "Full re-read after commit e44e24582. No instance."
       }
     ]
   }

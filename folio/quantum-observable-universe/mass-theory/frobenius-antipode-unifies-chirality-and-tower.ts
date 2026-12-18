@@ -1,14 +1,16 @@
-import { conjecture } from "../../schema/builders";
+import { identification } from "../../schema/builders";
 
-export default conjecture({
-  label: "conj:frobenius-antipode-unifies-chirality-and-tower",
+export default identification({
+  label: "ident:frobenius-antipode-unifies-chirality-and-tower",
+  renamedFrom: ["conj:frobenius-antipode-unifies-chirality-and-tower"],
   title:
     "Frobenius antipode $S\\colon \\sigma \\leftrightarrow \\sigma^{-1}$ unifies chirality (Term 5) and neutron-tower closure",
   lean: {
     ref: "qou:TwistedFrobeniusHopf.frobenius_antipode_unifies",
-    validation: "not_checked",
+    validation: "leanok",
   },
   uses: [
+    "prop:kl-bar-hecke-anti-involution",
     "prop:chirality-dual-space-derivation",
     "def:six-term-mass-expression",
   ],
@@ -23,6 +25,16 @@ export default conjecture({
     "unification",
   ],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-16",
+      body: "Relabelled as an identification (owner card tap 2026-12-16T11:03Z, \"Yes, one draft math PR\", thread \"Add an Identification block kind\"; kind ruling 2026-12-15). Its provable part was already split out as prop:kl-bar-hecke-anti-involution, so what is left is the reading that the chirality factor and the neutron-tower closure are the two operations built from S.",
+    },
+    {
+      kind: "status",
+      date: "2026-12-15",
+      body: "The parenthesis (no linear anti-endomorphism σ ↦ σ⁻¹; the bar map respects the h ↦ −h relation; tr(σ⁻¹) = z(q⁻¹) = q⁻⁴z(q)) is now prop:kl-bar-hecke-anti-involution, with a ring-first Lean proof. What stays conjectural here is the reading that this one map unifies the chirality factor and the neutron-tower closure. Braid-pullback series, brief I (owner \"work newly tractable\", 2026-12-15).",
+    },
     {
       kind: "status",
       date: "2026-11-20",

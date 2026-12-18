@@ -8,4 +8,5 @@ export default proof({
     "thm:embeddability-closure",
     "prop:torus-knot-generators",
   ],
+  cites: ["seifert1935"],
 });

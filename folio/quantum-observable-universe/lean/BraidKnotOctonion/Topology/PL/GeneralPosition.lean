@@ -388,7 +388,7 @@ theorem iotaK_locally_const_field {p q a b c : Fin 3 → K}
   have k5 := s5 (coordsR y) fun idx =>
     (hy idx).trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))
-  simp only [eval_det4PolyR, x₀, y, Matrix.cons_val_zero, Matrix.cons_val_one, Fin.isValue]
+  simp only [eval_det4PolyR, x₀, y, Fin.isValue]
     at k1 k2 k3 k4 k5
   -- Ensure indices 2, 3, 4 reduce cleanly:
   have r1 : posBK (det4R a' b' c' p') = posBK (det4R a b c p) := by simpa using k1

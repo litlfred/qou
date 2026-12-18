@@ -1,0 +1,91 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0919",
+  "status": "decided",
+  "kind": "ruling",
+  "title": "Physics ordering: analyse first, then reorganise so physics results build on each other, with quantum pressure and quantum information early and other results depending on them…",
+  "decides": "What should I set up next for the physics ordering?",
+  "statement": "Physics ordering: analyse first, then reorganise so physics results build on each other, with quantum pressure and quantum information early and other results depending on them; Lean results not yet in the exposition may fill in the narrative. Set up all four next steps: pressure chapter early, physics spine analysis, confinement LP before mass, information core early. Analysis first; the moves come in later PRs.",
+  "topics": [
+    "lean",
+    "pull-requests",
+    "decision-cards",
+    "paper",
+    "mass"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "unrecorded",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L25",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L25",
+      "quote": "We need to figure out how to better organize the physics related results. They're all if it's stuttered. But they should be building off of each other. I think quantum pressures and quantum formation are of high importance and should come earlier and things depend on it … also some lean results not in expostion can be used to fill in narrative story. … Pressure chapter early … Physics spine analysis … Confinement LP before mass … Information core early"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "file",
+      "ref": "coordinator notes `/home/claude/coord/`"
+    }
+  ],
+  "decidedAt": "2026-12-10",
+  "raisedAt": "2026-12-10",
+  "history": [
+    {
+      "at": "2026-12-10",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 25"
+    }
+  ],
+  "summary": "Physics ordering: analyse first, then reorganise so physics results build on each other, with quantum pressure and quantum information early and other results depending on them…",
+  "createdAt": "2026-12-10",
+  "priority": "high",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L25",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

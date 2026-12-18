@@ -1,0 +1,230 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist-proof",
+    "path": "folio/quantum-observable-universe/brings-surface/bring-cone-reeb-quaternionic-twist-proof"
+  },
+  "criteria": {
+    "da-non-sequitur": [
+      {
+        "field_hash": {
+          "md": "5d5c6c44e81b",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-15",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-15T22:00:10.584Z",
+        "reviewed_sha": "b2b349f3607b14633db66340b2e643563a868ddf",
+        "evidence": "[sidecar review 2026-11-15, issue #8030] Checked: with [M_x,M_y] := M_y∘M_x − M_x∘M_y and right multiplication, the bracket is p(xy−yx) = 2p(xy), so [M_i,M_j] = 2M_k etc. Split quaternions (i² = −1, j² = k² = 1, jk = −i) give [M_j,M_k] = −2M_i, matching the md. The link Euler number −deg K = −6 = χ(Σ₄) and the 3-Sasakian / qc exclusions are correct."
+      },
+      {
+        "field_hash": {
+          "md": "17b89ec6f5c7",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:sidecar-review-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T07:39:25.757Z",
+        "reviewed_sha": "845e2f8200142fec69a10571d6695218dce8525e",
+        "evidence": "[re-stamp 2026-11-21] Diff read since the 2026-11-15 review: a sentence about the Lean was reworded ('is made' to 'holds'). No change to the mathematics or the Lean, so the earlier verdict stands. Earlier evidence: [sidecar review 2026-11-15, issue #8030] Checked: with [M_x,M_y] := M_y∘M_x − M_x∘M_y and right multiplication, the bracket is p(xy−yx) = 2p(xy), so [M_i,M_j] = 2M_k etc. Split quaternions (i² = −1, j² = k² = 1, jk = −i) give [M_j,M_k] = −2M_i, matching the md. The link Euler number −deg K = −6 = χ(Σ₄) and the 3-Sasakian / qc exclusions are correct."
+      }
+    ],
+    "fit-section-chapter": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-negation-contrast": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-rhetorical-pivot": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-em-dash": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-triples": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-closing-aphorism": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-meta-commentary": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-thesis-restatement": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-performed-warmth": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-superlative": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ],
+    "trap-nonspeakable": [
+      {
+        "field_hash": {
+          "md": "2714a553282a",
+          "ts": "e49e84b58ba9"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:qa-refresh-2026-11-21",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-11-21T16:07:04.000Z",
+        "reviewed_sha": "b7fc183094ee2ee0b28e69e9985cab712ba75c4a",
+        "evidence": "Full read of the proof at b7fc183094e: only change is 'the local model of the cone at its smooth points'. The bracket computation is unchanged and correct. No instance."
+      }
+    ]
+  }
+}

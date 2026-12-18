@@ -1,0 +1,114 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0667",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "A NEW strangler crossing blocks the merge queue; everywhere else it only warns",
+  "decides": "A NEW strangler crossing blocks the merge queue; everywhere else it only warns",
+  "statement": "A NEW strangler crossing blocks the merge queue; everywhere else it only warns.",
+  "topics": [
+    "merge",
+    "pull-requests",
+    "decision-cards",
+    "knowledge-graph",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Block on merge queue only",
+      "chosen": true
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L804",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L804",
+      "quote": "Block on merge queue only … Yes, record and push it"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQMQwX9cyErn8vKkrdZ9VGctu"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01CLiYvjTLE97k3bqmy2GDQM4JpYSmRLf8gX8ebceefzrC"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#11320",
+      "url": "https://github.com/litlfred/qou/pull/11320"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 804"
+    }
+  ],
+  "summary": "A NEW strangler crossing blocks the merge queue; everywhere else it only warns",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L804",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "11320",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

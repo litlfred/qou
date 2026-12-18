@@ -47,6 +47,9 @@ bun run cat-harness-tools/scripts/build-instance-site.ts --root . --instance qou
 rm -rf "$SITE"
 mkdir -p "$(dirname "$SITE")"
 mv "$WORK/_site" "$SITE"
+# The deploy-size exclusions (scripts/site-deploy-exclude.txt) are the
+# recipe's final step, site:deploy-exclude, so this route and the CI publish
+# apply the same list.
 # A computed-value placeholder left raw in a page shows in red to the reader.
 # Reported, not gated (owner ruling 2026-11-27: the only red publish gate is the
 # KG JSON-LD check); the source-level half is the compute-QA gate

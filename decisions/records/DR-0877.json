@@ -1,0 +1,157 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0877",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "cat-harness migration (epic qou-n4r9): scrap the four dormant beans `qou-9iks`, `qou-bje0`, `qou-dma0`, `qou-mp5u`; retire the `detangler-archimedean-wall` stub checker; start…",
+  "decides": "Go ahead with the remaining cat-harness migration recommendations?",
+  "statement": "cat-harness migration (epic qou-n4r9): scrap the four dormant beans `qou-9iks`, `qou-bje0`, `qou-dma0`, `qou-mp5u`; retire the `detangler-archimedean-wall` stub checker; start `qou-s12u` (repoint the `folio-assistant/` imports to the root mounts) and `qou-feso` Q3 (fold qou's PDF skill forks into folio-assistant-sci). `qou-j34j`, `qou-6r66`, `qou-1yul` and `qou-7ko6` stay todo.",
+  "topics": [
+    "beans",
+    "decision-cards",
+    "site",
+    "transcendental",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "options": [
+    {
+      "label": "Yes, all of them",
+      "chosen": true
+    },
+    {
+      "label": "Only the code work",
+      "chosen": false
+    },
+    {
+      "label": "Hold, I'll read first",
+      "chosen": false
+    }
+  ],
+  "authority": "own-tap",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L942",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L942",
+      "quote": "Yes, all of them"
+    },
+    {
+      "kind": "card",
+      "ref": "cmsg_01H9cBvdoT3vcjHkS7QAyTqgQgdVLgJuyCyLYNrn68WqEf"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-n4r9"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-9iks"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-bje0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-dma0"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-mp5u"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-s12u"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-feso"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-j34j"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-6r66"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-1yul"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-7ko6"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-306p"
+    },
+    {
+      "kind": "file",
+      "ref": "bean qou-n4r9; qou-306p"
+    }
+  ],
+  "decidedAt": "2026-12-07",
+  "raisedAt": "2026-12-07",
+  "history": [
+    {
+      "at": "2026-12-07",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 942"
+    }
+  ],
+  "summary": "cat-harness migration (epic qou-n4r9): scrap the four dormant beans `qou-9iks`, `qou-bje0`, `qou-dma0`, `qou-mp5u`; retire the `detangler-archimedean-wall` stub checker; start…",
+  "createdAt": "2026-12-07",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L942",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

@@ -1,4 +1,4 @@
-## What survives when continuum projection is withheld
+**What survives when continuum projection is withheld**
 
 Projecting sequences to $\mathbb{R}$ through the standard-part map examined in [hyperreal limit transfer](#thm:hyperreal-limit-transfer) collapses every finite nonzero scale onto a single Archimedean class of Conway order zero and discards the rate at which rational approximations tighten. Keeping the pre-limit structure inside Laurent polynomials and resource-graded rational cuts \cite{lawvere1973,conway1976} preserves three invariants that continuum projection erases: simultaneous pole and infinitesimal jet grades on the Pachner pentagon, morphism obstructions between torus-knot and hyperbolic-knot complexity classes, and exact integer Galois norms of Kashaev invariants.
 
@@ -24,15 +24,15 @@ $$
 
 3. ***Galois-conjugate positivity and exact integer norms of $J_N(4_1)$.*** *Over any strict ordered commutative ring, whenever the Dickson cosine traces $c_j \le 2$ represent $2\cos(2\pi r j / N)$ across $(r, N) = 1$, every Galois conjugate of the figure-eight Kashaev invariant satisfies $\sigma_r\bigl(J_N(4_1)\bigr) \ge 1$. Consequently, Mahler's $\max(1, \lvert\sigma_r\rvert)$ product \cite{mahler1932} equals the unweighted algebraic norm $\prod_{r \in (\mathbb{Z}/N\mathbb{Z})^\times/\{\pm 1\}}\sigma_r(J_N(4_1)) \in \mathbb{Z}_{>0}$ from $\mathbb{Q}(\zeta_N)^+$, one factor for each $r$ up to sign, taking the exact values $13$, $27$, $2096$, and $1332731$ at $N = 3, 4, 5, 7$.*
 
-## Constructive cross-stage soundness and exponential Catalan cuts
+**Constructive cross-stage soundness and exponential Catalan cuts**
 
 Cross-stage soundness $l_M \le u_N$ requires neither real limits nor non-constructive completeness: setting $K = \max(M, N)$ gives $l_M \le l_K$ by monotonicity of $l$, $l_K \le u_K$ by Lawvere's evaluation axiom inside stage $K$, and $u_K \le u_N$ by antitonicity of $u$. Applying this construction to the $X = 1/16$ Catalan series of [the Huygens–Abel–Catalan period bridge](#thm:huygens-abel-catalan-period-bridge) produces rational staged cuts ($d_N = 1$ at every stage) for both $\pi$ and $\mathrm{Vol}(4_1)$ whose brackets tighten as $O(4^{-N})$: by stage $N = 133$ ($134$ Catalan summands), the certified rational interval width drops below $10^{-80}$, whereas Kashaev's root-of-unity sum with $O(N^{-1}\ln N)$ remainder requires $N$ of order $10^{80}$ to reach comparable resolution \cite{bettin-drappeau2019}.
 
-## Why no linear-distortion morphism connects $W_0$ to $W_2$
+**Why no linear-distortion morphism connects $W_0$ to $W_2$**
 
 Suppose $f \colon S \to T$ were a staged-cut morphism from a $W_0$ cut $S$ (such as a torus knot, where cyclotomic values have bounded or $O(\ln N)$ logarithmic height) to a $W_2$ cut $T$ (such as $4_1$, where $H_N(T)$ grows linearly with $N$). Linear stage distortion bounds $\rho(N) \le C N + D$, while sublinearity of $S$ eventually forces $H_{\rho(N)}(S) + 1 \le \rho(N)/M$ for arbitrarily large $M$. Choosing $M > 2 c (K + 1)(C + 1)$ makes $c\bigl(K H_{\rho(N)}(S) + B + 1\bigr) < N$ for explicit large $N$, contradicting $N \le c(H_N(T) + 1)$. Collapsing both cuts to single real numbers erases the stage grading $(w_N, H_N)$ and destroys this invariant.
 
-## Scope
+**Scope**
 
 Enriched Dedekind–MacNeille cuts as bimodal profunctors are due to Lawvere \cite{lawvere1973}, surreal leaders and birthdays to Conway \cite{conway1976}, Mahler's measure and Liouville's root separation to Mahler and Bugeaud \cite{mahler1932,bugeaud2004}, and the Galois-orbit asymptotics of $J_N(4_1)$ to Bettin and Drappeau \cite{bettin-drappeau2019}. What is established here is the purely rational and ring-theoretic package: simultaneous $\pm N$ Laurent grades on the cleared Pachner relation, the staged Liouville exclusion criterion, the non-existence of staged morphisms from $W_0$ to $W_2$, and the identity $\max(1, \sigma_r(J_N(4_1))) = \sigma_r(J_N(4_1))$ across all Galois conjugates.
 

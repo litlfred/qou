@@ -8,7 +8,7 @@ export default definition({
     validation: "not_checked",
   },
   uses: [
-    "def:atom-knot",
+    "def:atom-word",
   ],
   cites: [],
   tags: [

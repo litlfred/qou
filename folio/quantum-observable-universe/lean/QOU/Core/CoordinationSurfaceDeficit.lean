@@ -42,7 +42,8 @@ theorem perNucleon_split (ε k k' Aint Asurf A : ℝ) (hA : A = Aint + Asurf) (h
     ε * bondCount k k' Aint Asurf / A
       = ε * k / 2 - (ε * (k - k') / 2) * (Asurf / A) := by
   rw [bondCount_split k k' Aint Asurf A hA]
-  field_simp
+  have e := mul_inv_cancel₀ hA0
+  linear_combination ε * k / 2 * e
 
 /-- **The plateau is approached from below.** If the surface degree is strictly smaller
 (`k' < k`) and the cluster has a boundary (`A_surf > 0`), the per-nucleon binding is strictly
@@ -62,7 +63,8 @@ theorem perNucleon_lt_plateau (ε k k' Aint Asurf A : ℝ) (hε : 0 < ε) (hkk :
 shape with no scale input. -/
 theorem surfaceToVolume_ratio (ε k k' c : ℝ) (hε : ε ≠ 0) (hk : k ≠ 0) :
     (ε * c * (k - k') / 2) / (ε * k / 2) = c * (k - k') / k := by
-  field_simp
+  have e := mul_inv_cancel₀ hε
+  linear_combination c * (k - k') / k * e
 
 /-- **Ordered-field rational-power plateau dominance (`perNucleon_rationalSurface_plateau_dominance`):**
 Over every ordered field `K`, for any surface count `Asurf : K → K` obeying `(Asurf A) ^ q = c * A ^ p`

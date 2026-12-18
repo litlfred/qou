@@ -27,6 +27,7 @@
     "P-vs-NP",
     "navier-stokes"
   ],
+  "leanRef": "qou:QOU.InformationTheory.SkeinObservationBridge",
   "text": "skein-filtration-trichotomy.md",
   "provenance": "authored"
 }

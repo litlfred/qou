@@ -1,8 +1,8 @@
 {
   "engine": "python",
-  "engineVersion": "python 3.13.18",
-  "computedAt": "2026-11-15T20:21:08.274314+00:00",
-  "commitSha": "f1be230920b1bdc1f6a9070fd8fc7d187c5c2345",
+  "engineVersion": "python 3.13.12",
+  "computedAt": "2026-12-16T02:08:23.212359+00:00",
+  "commitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "assertions": [
     {
       "name": "the retired value is distinct from both live anchors",
@@ -36,27 +36,27 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 2,
+  "durationMs": 5,
   "computation": "published_figures_carry_a_retired_q0_probe",
   "scriptFile": "published_figures_carry_a_retired_q0_probe.py",
-  "scriptHash": "ab74123114e8",
-  "scriptCommitSha": "660d4c3c55f096e925c57ca18d1fd68545d820d5",
+  "scriptHash": "255c453810df",
+  "scriptCommitSha": "82ed3b40aefce4ea028009ef4322a098afcf49ec",
   "precisionMetadata": {
-    "compute_dps": 70,
+    "compute_dps": 85,
     "output_dps": 60,
-    "guard_digits": 10,
+    "guard_digits": 25,
     "truncation_bound": "1e-60"
   },
   "environment": {
-    "python": "3.13.18",
-    "numpy": "2.5.3",
-    "scipy": "1.18.1",
+    "python": "3.13.12",
+    "numpy": "2.5.0",
+    "scipy": "1.18.0",
     "sympy": "1.14.0",
     "mpmath": "1.4.1",
     "pyhecke_native": "0.9.0",
     "clarabel": "0.11.1",
     "cvxpy": "absent",
-    "pyhecke_native_build": "24ca776b0ad05497"
+    "pyhecke_native_build": "cc1fee268a99b49a"
   },
   "invocation": {
     "argv": [
@@ -106,5 +106,6 @@
     "No claim that the retired q0 was wrong when these tables were written."
   ],
   "q0Anchor": "ambiguous",
+  "q0Value": "1.1099785827513808075916690956107688798744991218736",
   "q0AnchorReason": "compares three pins on purpose: the live proton pin, the live muon pin, and the retired CODATA-2018 muon pin 1.10997859555418...; the published figures are recomputed at each to attribute them, so no single pin applies"
 }

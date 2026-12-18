@@ -5,7 +5,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: folio\n"
-"POT-Creation-Date: 2026-11-28T16:55:51.220Z\n"
+"POT-Creation-Date: 2026-12-16T13:58:20.372Z\n"
 "PO-Revision-Date: \n"
 "Last-Translator: \n"
 "Language: \n"
@@ -21,17 +21,17 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "The mass identity"
+msgid "The Mass Endomorphism and the Categorical Mass Identity"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Topological mass"
+msgid "Topological Mass Decomposition and Quantum Dilogarithm"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Spectral sequence and shell condensation"
+msgid "Spectral Sequence and Homological Shell Condensation"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
@@ -51,12 +51,7 @@ msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
-msgid "Hecke $u$-coordinate and $\\chi$-character closed-forms"
-msgstr ""
-
-#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
-msgctxt "title"
-msgid "Cyclotomic $\\chi$-character closed forms and asymptotic representation theory"
+msgid "Hecke $u$-Coordinate and Cyclotomic $\\chi$-Character Closed Forms"
 msgstr ""
 
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
@@ -67,4 +62,19 @@ msgstr ""
 #: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
 msgctxt "title"
 msgid "Hecke-Baer-star foundation and chirality pairing"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Задачи: the mass identity and topological mass for $\\mathrm{SU}(2)$"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur l'identité de masse: Complements on the Mass Identity"
+msgstr ""
+
+#: folio/quantum-observable-universe/mass-endomorphism/mass-endomorphism.ts
+msgctxt "title"
+msgid "Compléments sur le volume complexe: Complements on Complex Volume"
 msgstr ""

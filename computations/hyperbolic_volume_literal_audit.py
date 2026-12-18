@@ -47,6 +47,13 @@ silently mis-compared -- and anything unrecognised is reported as
 """
 from __future__ import annotations
 
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import argparse
 import ast
 import json
@@ -391,7 +398,7 @@ def main() -> int:
 
     if args.json:
         print(json.dumps({"counts": {k: len(v) for k, v in by.items()},
-                          "rows": rows}, indent=1))
+                          "rows": rows}, indent=1, default=_mpf_strict_json_default))
     else:
         print(f"hyperbolic-volume literals scanned: {len(rows)}\n")
         for verdict, blurb in [

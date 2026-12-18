@@ -2,7 +2,9 @@ import Mathlib.LinearAlgebra.Matrix.PosDef
 import Mathlib.Data.Real.StarOrdered
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Ring
+import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
+import QOU.BraidsAndKnots.QSubstrate
 
 /-!
 # Pimsner–Popa constant of `TL₆ ⊂ TL₉` and the three-body gap
@@ -94,23 +96,50 @@ live blocks of `H₉`. Away from the boundary these are the three-step path sums
 two-row Young graph; at the boundary they exceed the path sums. -/
 theorem cube_10 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 10 q = qInt 7 q + 3 * qInt 9 q + 3 * qInt 11 q + qInt 13 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^10 + 3*q^9*q⁻¹ + q^8*q⁻¹^2 + 6*q^8 + 4*q^7*q⁻¹ + q^6*q⁻¹^2 + 7*q^6
+      + 4*q^5*q⁻¹ + q^4*q⁻¹^2 + 7*q^4 + 4*q^3*q⁻¹ + q^2*q⁻¹^8 + q^2*q⁻¹^6 + q^2*q⁻¹^4
+      + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^9 + 4*q*q⁻¹^7 + 4*q*q⁻¹^5 + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^10
+      + 6*q⁻¹^8 + 7*q⁻¹^6 + 7*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_8 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 8 q = qInt 5 q + 3 * qInt 7 q + 3 * qInt 9 q + qInt 11 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^8 + 3*q^7*q⁻¹ + q^6*q⁻¹^2 + 6*q^6 + 4*q^5*q⁻¹ + q^4*q⁻¹^2 + 7*q^4
+      + 4*q^3*q⁻¹ + q^2*q⁻¹^6 + q^2*q⁻¹^4 + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^7 + 4*q*q⁻¹^5
+      + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^8 + 6*q⁻¹^6 + 7*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_6 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 6 q = qInt 3 q + 3 * qInt 5 q + 3 * qInt 7 q + qInt 9 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^6 + 3*q^5*q⁻¹ + q^4*q⁻¹^2 + 6*q^4 + 4*q^3*q⁻¹ + q^2*q⁻¹^4
+      + 2*q^2*q⁻¹^2 + 8*q^2 + 3*q*q⁻¹^5 + 4*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^6 + 6*q⁻¹^4 + 8*q⁻¹^2 + 8) * e
 
 theorem cube_4 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 4 q = qInt 1 q + 3 * qInt 3 q + 3 * qInt 5 q + qInt 7 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (3*q^4 + 3*q^3*q⁻¹ + 2*q^2*q⁻¹^2 + 7*q^2 + 3*q*q⁻¹^3 + 8*q*q⁻¹ + 3*q⁻¹^4
+      + 7*q⁻¹^2 + 8) * e
 
 theorem cube_2 (q : ℝ) (hq : q ≠ 0) :
     delta q ^ 3 * qInt 2 q = 2 * qInt 1 q + 3 * qInt 3 q + qInt 5 q := by
-  simp [delta, qInt, Finset.sum_range_succ]; field_simp; ring
+  have e : q * q⁻¹ = 1 := mul_inv_cancel₀ hq
+  simp only [delta, qInt, Finset.sum_range_succ, Finset.sum_range_zero]
+  norm_num [_root_.zpow_neg, zpow_ofNat]
+  try simp only [← _root_.inv_pow]
+  · linear_combination (2*(2*q^2 + 3*q*q⁻¹ + 2*q⁻¹^2 + 3)) * e
 
 /-- `ppColumn` written out, block by block. -/
 theorem ppColumn_explicit (q : ℝ) :
@@ -214,7 +243,8 @@ theorem ppIndex_eq (q : ℝ) (hq : 0 < q) :
 theorem ppConst_closed (q : ℝ) (hq : 0 < q) :
     (delta q ^ 6)⁻¹ = q ^ 6 / (q ^ 2 + 1) ^ 6 := by
   rw [delta_eq q]
-  have : q + q⁻¹ = (q ^ 2 + 1) / q := by field_simp
+  have : q + q⁻¹ = (q ^ 2 + 1) / q := by
+    rw [eq_div_iff hq.ne']; linear_combination mul_inv_cancel₀ hq.ne'
   rw [this, div_pow, inv_div]
 
 end Constant
@@ -253,11 +283,10 @@ theorem neg_part_bound (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ' 
   convert hsum using 1
   have hEp : E Xp = E X + E Xm := by rw [hX, map_sub]; abel
   rw [hEp, hX]
-  have hl : lam ≠ 0 := hlam.ne'
+  have e : lam * lam⁻¹ = 1 := mul_inv_cancel₀ hlam.ne'
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
-  field_simp
-  ring
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  linear_combination (Xm i j) * e
 
 /-- **Repair by mixing in a strictly confined state.** If `X + κ ⪰ 0` and
 `S₀ - m₀ ⪰ 0` with `m₀ > 0`, `κ ≥ 0`, then with `ε = κ/(κ+m₀)` the mixture
@@ -271,10 +300,11 @@ theorem repair_posSemidef {X S₀ : Matrix n n ℝ} {κ m₀ : ℝ} (hκ : 0 ≤
   have hb : 0 ≤ κ / (κ + m₀) := div_nonneg hκ hpos.le
   have hsum := (hX.smul ha).add (hS.smul hb)
   convert hsum using 1
+  set D := κ + m₀ with hD
+  have e : D * D⁻¹ = 1 := mul_inv_cancel₀ hpos.ne'
   ext i j
-  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul]
-  field_simp
-  ring
+  simp only [add_apply, sub_apply, smul_apply, smul_eq_mul, div_eq_mul_inv]
+  linear_combination (-(X i j)) * e + (X i j * D⁻¹) * hD
 
 /-- **The cost bound.** Mixing a chain-optimal mixture of cost `g_chain` with a state of
 cost `c₀ ≥ g_chain` at weight `ε = κ/(κ+m₀)` costs
@@ -285,7 +315,8 @@ theorem gap_bound {gstar gchain c₀ κ m₀ : ℝ} (hκ : 0 ≤ κ) (hm : 0 < m
     gstar - gchain ≤ κ * (c₀ - gchain) / (κ + m₀) := by
   have hpos : 0 < κ + m₀ := by linarith
   have : (1 - κ / (κ + m₀)) * gchain + (κ / (κ + m₀)) * c₀ - gchain
-      = κ * (c₀ - gchain) / (κ + m₀) := by field_simp; ring
+      = κ * (c₀ - gchain) / (κ + m₀) := by
+    simp only [div_eq_mul_inv]; ring
   linarith
 
 /-- The bound never exceeds the trivial bound `c₀ - g_chain` (use `s₀` alone). -/
@@ -329,15 +360,15 @@ theorem gap_bound_of_PP (E : Matrix n n ℝ →ₗ[ℝ] Matrix n n ℝ) {lam κ'
     rw [div_le_one hpos]; linarith
   exact gap_bound hk hm₀ (hmin _ he0 he1 hrep)
 
-/-- The proton pin `q₀`, read as an exact decimal. -/
-noncomputable def qPin : ℝ := 1.1099785827513808075916690956107688798744991218736
+/-- The proton pin `q₀`. One home for the q₀ literal (Carl's card 2026-12-11, "One home, others reference it"): the value lives only in `QOU.HeckeAlgebra.QSubstrate.q_0`; this name points at it. -/
+noncomputable def qPin : ℝ := QOU.HeckeAlgebra.QSubstrate.q_0
 
 /-- `δ(q₀)⁶ < 66.121`, so `λ(q₀) = δ(q₀)⁻⁶ > 1/66.121`. (`δ(q₀)⁶ = 66.12090429…`.) -/
 theorem delta_pin_pow6_lt : delta qPin ^ 6 < 66.121 := by
-  rw [delta_eq]; unfold qPin; norm_num
+  rw [delta_eq]; unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num
 
 theorem delta_pin_pow6_pos : 0 < delta qPin ^ 6 := by
-  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin; norm_num)
+  have := qInt_pos (n := 2) (by norm_num) (show (0 : ℝ) < qPin by unfold qPin QOU.HeckeAlgebra.QSubstrate.q_0; norm_num)
   unfold delta; positivity
 
 /-- Monotonicity of the bound `κ (c - g)/(κ + m)` in `κ` (up), `m` (down) and `c - g` (up). -/

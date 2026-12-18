@@ -29,8 +29,7 @@
   "defines": [
     "positron-knot"
   ],
-  "leanRef": "qou:QOU.Archimedean.Positron",
+  "leanRef": "qou:QOU.StandardModel.Particles.positronWord",
   "text": "positron-knot.md",
-  "leanSource": "positron-knot.lean",
   "provenance": "authored"
 }

@@ -218,46 +218,21 @@ instance hasCategoricalEOM_of_facts {C : Type u}
   yang_mills := hYM.out
   transport := hT.out
 
-/-- **Einstein equation** (per-instance form).
-    Use this lemma — backed by `HasCategoricalEOM` — instead of the
-    deprecated universal axiom. -/
--- Ref: [leitner2026] §1-quantum-observable-universe
--- Ref: [wald1984] General Relativity (not held in library/; no locator checked)
-theorem variational_einstein {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Preadditive C]
-    (fh : FrobeniusHopfData C)
-    (ca : CategoricalAction C fh)
-    (vd : CategoricalVariationalData C fh ca)
-    [HasCategoricalEOM fh ca vd] :
-    ca.gravity = vd.einsteinTensor + vd.stressTensor :=
-  HasCategoricalEOM.einstein
+/-! ### The three equations are hypotheses, not theorems
 
-/-- **Yang–Mills equation** (per-instance form). -/
--- Ref: [leitner2026] §1-quantum-observable-universe
--- Ref: [bleecker1981] Gauge Theory and Variational Principles — see folio/schema/references.ts
-theorem variational_yang_mills {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Preadditive C]
-    (fh : FrobeniusHopfData C)
-    (ca : CategoricalAction C fh)
-    (vd : CategoricalVariationalData C fh ca)
-    [HasCategoricalEOM fh ca vd] :
-    ca.gauge = vd.gaugeCurrent :=
-  HasCategoricalEOM.yang_mills
+Until 2026-12-15 this place held `variational_einstein`, `variational_yang_mills`
+and `variational_transport`. Each concluded the corresponding field of
+`HasCategoricalEOM` and was proved by returning that field, so it restated its
+own hypothesis and derived nothing (the anonymous-binder self-assuming
+projection, bean `qou-1ccx`; the only instance, `hasCategoricalEOM_of_facts`,
+is built from `Fact`s that ARE the equations). They are kept in fsh-guts (owner
+card 2026-12-15, "Fix all 30 in batches now").
 
-/-- **Transport equation** (per-instance form). -/
--- Ref: [leitner2026] §1-quantum-observable-universe
--- Ref: [kobayashi1963] Kobayashi-Nomizu, Foundations of Differential Geometry, Vol. I (1963 Interscience; 1996 Wiley reprint = kobayashi1996), DOI 10.1002/9780470316559
-theorem variational_transport {C : Type u} [CategoryTheory.Category.{v} C]
-    [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] [CategoryTheory.Preadditive C]
-    (fh : FrobeniusHopfData C)
-    (ca : CategoricalAction C fh)
-    (vd : CategoricalVariationalData C fh ca)
-    [HasCategoricalEOM fh ca vd] :
-    ca.matter = 0 :=
-  -- `vd` must be supplied explicitly: unlike `einstein`/`yang_mills`, the
-  -- goal `ca.matter = 0` does not mention `vd`, so it cannot be inferred
-  -- from the expected type (v4.24.0 elaboration).
-  HasCategoricalEOM.transport (vd := vd)
+The honest reading is the one this section already gives: the Einstein,
+Yang–Mills and transport equations are the on-shell conditions a caller
+ASSUMES by supplying `[HasCategoricalEOM fh ca vd]`, and cites as
+`HasCategoricalEOM.einstein`, `.yang_mills` and `.transport`. What IS derived
+from them follows: the contracted and scalar Einstein bridges below. -/
 
 /-! ### The rank-2 field space and the bridge back to the scalars
 
@@ -294,8 +269,8 @@ def frobeniusPairing {C : Type u} [CategoryTheory.Category.{v} C]
     carries, not one introduced for this purpose — gives an identity in the
     scalars `End(𝟙_C)`.
 
-    Derived, not assumed: the proof rewrites by `variational_einstein` and then
-    uses additivity of `MonoidalCalcVar.contract`. -/
+    Derived from the Einstein hypothesis `HasCategoricalEOM.einstein`: the proof
+    rewrites by it and then uses additivity of `MonoidalCalcVar.contract`. -/
 theorem variational_einstein_contracted {C : Type u}
     [CategoryTheory.Category.{v} C] [CategoryTheory.MonoidalCategory C]
     [CategoryTheory.BraidedCategory C]
@@ -307,7 +282,7 @@ theorem variational_einstein_contracted {C : Type u}
     contract fh.coevaluation ca.gravity
       = contract fh.coevaluation vd.einsteinTensor
         + contract fh.coevaluation vd.stressTensor := by
-  rw [variational_einstein fh ca vd, map_add]
+  rw [HasCategoricalEOM.einstein (fh := fh) (ca := ca) (vd := vd), map_add]
 
 /-- **Bridge (unfolded form).**  The same statement with the contraction
     written out, so that what is recovered is visibly the pre-retype Einstein

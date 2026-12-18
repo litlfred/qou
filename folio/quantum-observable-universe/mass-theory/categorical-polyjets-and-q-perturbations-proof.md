@@ -2,7 +2,7 @@
 
 The three parts rest on three simple mechanisms. Part 1 uses the fact that decimation and the Euler derivation commute up to a factor $N$, and that each $\mathrm{Li}_w$ is an eigenvector of $\Delta_2$, with a different eigenvalue for each weight. Part 2 uses denominators: a prime $p$ divides the denominator of the $p$-th coefficient of each listed series, and no fixed bound $C M^n$ can absorb infinitely many primes. Transcendence comes from differentiating a minimal algebraic relation. Part 3 uses the fact that setting $\varepsilon = 0$ is a ring homomorphism, so a relation for $F(\varepsilon, X)$ gives a relation for $F(0, X)$. The $\varepsilon$-coefficients are finite expansions of $(1+\varepsilon)^j$.
 
-## Part 1: the Frobenius–Euler category
+**Part 1: the Frobenius–Euler category**
 
 Write $f = \sum a_n X^n$. Then $[X^n]\Delta_N(\vartheta_X f) = Nn\,a_{Nn}$ and $[X^n]\vartheta_X(\Delta_N f) = n\,a_{Nn}$, which gives $\Delta_N\vartheta_X = N\vartheta_X\Delta_N$. By induction on the degree of $P$, $\Delta_N P(\vartheta_X) = P(N\vartheta_X)\Delta_N$. Also $[X^n]\Delta_M\Delta_N f = a_{MNn}$, so $\Delta_M\Delta_N = \Delta_{MN}$.
 
@@ -14,7 +14,7 @@ so the composite is $(MN,\, Q(\theta)P(M\theta))$. The identity is $(1, 1)$. For
 
 Over $\mathbb{Q}$, take $N = 2$. The weight-$w$ polylogarithm $\mathrm{Li}_w = \sum_{n\ge1} X^n/n^w$ satisfies $[X^n]\Delta_2\mathrm{Li}_w = (2n)^{-w} = 2^{-w}\,n^{-w}$, so $\Delta_2\mathrm{Li}_w = 2^{-w}\mathrm{Li}_w$, and iterating $r$ times gives $2^{-rw}$. The eigenvalues $2^{-w}$ are pairwise distinct, and each $\mathrm{Li}_w$ is nonzero because its coefficient of $X$ is $1$. Eigenvectors of one linear map with distinct eigenvalues are linearly independent. Concretely, if $\sum_{w\in S} c_w\mathrm{Li}_w = 0$, applying $\Delta_2 - 2^{-w_0}$ removes the $w_0$ term and multiplies every other $c_w$ by $2^{-w} - 2^{-w_0} \ne 0$. Induction on $|S|$ then makes every $c_w$ vanish. Finally $\arctan X$ has only odd powers, so $[X^n]\Delta_2\arctan X = [X^{2n}]\arctan X = 0$.
 
-## Part 2: Eisenstein obstruction, transcendence and remainder transfer
+**Part 2: Eisenstein obstruction, transcendence and remainder transfer**
 
 *Eisenstein series.* The series $(1-X)^{-1}$ and $B(X)$ have integer coefficients, so $C = M = 1$ works. For the relation $(1-4X)B^2 = 1$, the ratio $\binom{2n+2}{n+1}/\binom{2n}{n} = 2(2n+1)/(n+1)$ gives $(1-4X)B' = 2B$. Then $H = (1-4X)B^2$ has $H' = -4B^2 + 2(1-4X)BB' = 0$, so $H$ is constant, equal to $H(0) = 1$.
 
@@ -30,7 +30,7 @@ S\,|L_{\mathrm{exact}}| \;\ge\; 1 - S\,\varepsilon_{\mathrm{tot}} \;>\; 0.
 $$
 Hence $L_{\mathrm{exact}} \neq 0$. The clearing hypothesis holds whenever $D_M$ clears the first $M$ coefficients and $x = p/q$: $D_M q^M$ times a truncation is an integer, and a degree-$d$ integer polynomial in it is cleared by $D_M^d q^{dM}$.
 
-## Part 3: the lift to $q = 1 + \varepsilon$
+**Part 3: the lift to $q = 1 + \varepsilon$**
 
 *Transcendence lifts.* The ring $\mathbb{Q}[[\varepsilon]][[X]]$ is an integral domain. Suppose $\sum_j A_j(\varepsilon, X)F^j = 0$ with $A_j \in \mathbb{Q}[\varepsilon, X]$ not all zero. Let $\varepsilon^r$ be the largest power of $\varepsilon$ dividing every $A_j$. Cancelling $\varepsilon^r$ leaves a relation $\sum_j\widetilde A_j F^j = 0$ in which some $\widetilde A_{j_0}(0, X)$ is nonzero. The specialisation $\mathrm{ev}_{\varepsilon=0}$ is a ring homomorphism that sends $A(\varepsilon, X)$ to $A(0, X)$. Applying it gives a nonzero relation $\sum_j \widetilde A_j(0,X)F(0,X)^j = 0$ over $\mathbb{Q}[X]$. So if $F(0, X)$ is transcendental, $F$ is too. This applies to $\exp_{1+\varepsilon}$ by the result above, and to $\mathcal{J}_\nu$ whenever $J_\nu^{\mathrm{S}}$ is transcendental.
 

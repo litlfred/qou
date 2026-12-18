@@ -1,4 +1,4 @@
-## Connection to the wider framework
+**Connection to the wider framework**
 
 The two ingredients each acquired a categorical home elsewhere in the
 framework after the initial derivation:
@@ -24,7 +24,7 @@ framework after the initial derivation:
 - **Step 2 (the Markov normalisation `y_{(2,1)}(q=1) = 1/4`)**
   is the $q = 1$ evaluation of the exact closed-form Wenzl weight
   $y_{(2,1)}(q) = 1/[2]_q^2$ established in
-  [Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](h3-markov-wenzl-weights.md).
+  [Closed-form Jones/Temperley–Lieb weights on $H_3(q)$ (Borromean Jones polynomial)](../mass-endomorphism/h3-markov-wenzl-weights.md).
   The full $\mathrm{H}_3$ weight vector is
   $\bigl([4]_q/[2]_q^3,\ 1/[2]_q^2,\ 0\bigr)$, evaluating at $q = 1$
   to the non-uniform $(\tfrac12, \tfrac14, 0)$ — the sign channel
@@ -40,7 +40,7 @@ categorical replacement for the explicit $8 \times 8$ R-matrix
 computation; both lead to the same
 `χ^{(2,1)}(β_Bor) = 2 − 3h⁴ − h⁶` identity.
 
-## Significance
+**Significance**
 
 The Borromean $h^4 = -3/4$ — the *first topological invariant* of the
 Borromean linking, the part of the Jones polynomial that distinguishes

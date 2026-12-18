@@ -114,7 +114,7 @@ def reg_log_phi_q_inv(V, q, k_max=500):
 
 
 def main():
-    set_compute_dps()
+    set_compute_dps(85)
     q = q0
     q_inv = 1 / q
 
@@ -125,7 +125,8 @@ def main():
     V1 = mpf("0.98900731592925977373270908734257112349982263541670")
     V2 = mpf("0.97107015865274369644467729606208246103317407697938")
 
-    # Pre-existing 6-term values for proton at q₀
+    # Pre-existing 6-term values for proton at q₀ (frozen May-2026 convention-C audit inputs)
+    # witness-copy-intentional: frozen May-2026 convention-C proton 6-term input audited in 2026-05-25-gap-closure-structural-analysis.md (demoted block li2q-phiq-bar-symmetrization)
     T1 = mpf("1.0653061442544499036108498526519307688964161791863")
     T4 = mpf("1.2761128463443181177567435067352497395009951716945")
     T5_signed = mpf("-7.7917512106781104474134374198119571918141663204661")
@@ -133,8 +134,10 @@ def main():
     T6 = mpf("1.4218153711706527")
 
     # T2/T3 via Li_2^q (production form):
-    # From mass-formula-6term-mpfr-50dps.witness.json
+    # From pre-D mass-formula-6term-mpfr-50dps.witness.json (May-2026 convention-C audit freeze)
+    # witness-copy-intentional: frozen May-2026 convention-C proton T2 from pre-D mass-formula-6term-mpfr-50dps.witness.json audited in 2026-05-25-gap-closure-structural-analysis.md
     T2_li2q = mpf("1.6183053302953433958898778525126344050918665221692")
+    # witness-copy-intentional: frozen May-2026 convention-C proton T3 from pre-D mass-formula-6term-mpfr-50dps.witness.json audited in 2026-05-25-gap-closure-structural-analysis.md
     T3_li2q = mpf("0.19831347943187456859752507360793820436595377761556")
 
     # T2/T3 via unregularized Φ_q (diverges at boundary but works for V<q)
@@ -239,9 +242,9 @@ def main():
     improvement_factor = m_p_archim / m_p_li2q
     w.add_assertion(
         name="zeta_reg_improves_over_li2q",
-        computed=float(improvement_factor > mpf(2)),
-        expected=1.0,
-        tolerance=1e-12,
+        computed="1" if improvement_factor > mpf(2) else "0",
+        expected="1",
+        tolerance="1e-12",
         source=(
             f"Zeta-regularized bar-pair gives m_p = {mp.nstr(m_p_archim, 6)} MeV, "
             f"a {mp.nstr(improvement_factor, 4)}× improvement over the production "
@@ -250,12 +253,12 @@ def main():
     )
 
     # Assertion: bar-pair is bounded between Li_2^q and unregularized Φ_q
-    archim_in_range = float(m_p_li2q < m_p_archim < m_p_phi_q)
+    archim_in_range = "1" if (m_p_li2q < m_p_archim < m_p_phi_q) else "0"
     w.add_assertion(
         name="zeta_reg_bounded_between_li2q_and_phi_q",
         computed=archim_in_range,
-        expected=1.0,
-        tolerance=1e-12,
+        expected="1",
+        tolerance="1e-12",
         source=(
             "The bar-pair Archimedean realization should sit between the "
             "Li_2^q value (137× too small) and the Φ_q value (642× too big). "

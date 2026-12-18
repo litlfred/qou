@@ -316,6 +316,12 @@ for e in range(E):
     adjF[fb].append((fa, e))
 dZ = min_nontrivial_cycle(adjV, V, face_bnd, 10)
 dX = min_nontrivial_cycle(adjF, F, vert_cobnd, 10)
+r0_2, r1_2 = len(vert_cobnd), len(face_bnd)
+k2 = E - r0_2 - r1_2
+check("C8a GF(2) ranks equal the Q ranks (29, 23), so k = dim H_1(Bring; Z2) = 8 = b1(Q): "
+      "H_1(Sigma; Z) is torsion-free, so the code's logical space and the 8 harmonic modes are "
+      "both H^1 of the surface, over Z2 and R respectively (universal coefficients)",
+      (r0_2, r1_2, k2) == (r0, r1, b1) == (29, 23, 8), f"GF(2) ranks d0={r0_2}, d1={r1_2}, k={k2}")
 check("C8 Bring {5,4} homological code: n = 60, k = 8", E == 60 and b1 == 8,
       f"d_Z (vertex-graph systole) = {dZ}, d_X (dual-graph systole) = {dX}; "
       "exhaustive enumeration of simple cycles of length <= 10; a minimum-weight "
@@ -347,7 +353,7 @@ if WitnessBuilder is not None:
     w.add_data("charpoly_Delta_2", factor_str(f2))
     w.add_data("lambda1_Delta_0", sympy.sstr(lam1_0))
     w.add_data("lambda1_Delta_2", sympy.sstr(lam1_2))
-    w.add_data("z2_code", {"n": E, "k": b1, "d_Z": dZ, "d_X": dX})
+    w.add_data("z2_code", {"n": E, "k": b1, "k_gf2": k2, "gf2_rank_d0": r0_2, "gf2_rank_d1": r1_2, "d_Z": dZ, "d_X": dX})
     for label, ok, detail in ASSERTS:
         w.add_assertion(f"{label}{' -- ' + detail if detail else ''}",
                         computed="true" if ok else "false", expected="true")

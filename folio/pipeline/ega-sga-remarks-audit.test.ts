@@ -13,7 +13,7 @@ import {
 
 describe("Franco-Russian bilingual section-header classification", () => {
   it("accepts authentic Russian Cyrillic Задачи headers across locales", () => {
-    expect(classifySectionHeader("Задачи: Worked Problems", "sec:qu-zadachi")).toEqual({
+    expect(classifySectionHeader("Задачи: the structures of a quantum universe on SU(2)", "sec:qu-zadachi")).toEqual({
       terminalKind: "zadachi",
     });
     expect(
@@ -24,6 +24,12 @@ describe("Franco-Russian bilingual section-header classification", () => {
     expect(classifySectionHeader("Задачи: 演算习题")).toEqual({ terminalKind: "zadachi" });
   });
 
+  it("rejects a subtitle that only translates the tag (owner, 2026-12-14)", () => {
+    expect(classifySectionHeader("Задачи: Worked Problems", "sec:qu-zadachi").violation?.criterion).toBe("generic-bilingual-subtitle");
+    expect(classifySectionHeader("Notes et remarques: Notes and Remarks").violation?.criterion).toBe("generic-bilingual-subtitle");
+    expect(classifySectionHeader("Задачи: Worked Problems on Elliptic Color Fibrations").violation).toBeUndefined();
+  });
+
   it("rejects Latin transliteration Zadachi", () => {
     const res = classifySectionHeader("Zadachi: Worked Problems", "sec:qu-zadachi");
     expect(res.terminalKind).toBe("zadachi");
@@ -31,7 +37,7 @@ describe("Franco-Russian bilingual section-header classification", () => {
   });
 
   it("accepts authentic French Notes et remarques and accented Compléments sur headers", () => {
-    expect(classifySectionHeader("Notes et remarques: Notes and Remarks", "sec:qu-complements")).toEqual({
+    expect(classifySectionHeader("Notes et remarques: motivation for the axioms and Tannaka–Krein duality", "sec:qu-complements")).toEqual({
       terminalKind: "complements",
     });
     expect(

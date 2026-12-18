@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0958",
+  "status": "raised",
+  "kind": "change-set",
+  "title": "Generation count: orientation-annulus index, three-valued on two-component leptons",
+  "decides": "Should PR #10137 land: Generation count: orientation-annulus index, three-valued on two-component leptons?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "agent:claude-code",
+      "name": "Claude Code (for litlfred)",
+      "kind": "agent",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#10137",
+      "url": "https://github.com/litlfred/qou/pull/10137"
+    }
+  ],
+  "raisedAt": "2026-11-28T20:00:36Z",
+  "history": [
+    {
+      "at": "2026-11-28T20:00:36Z",
+      "transition": "raise",
+      "by": "agent:claude-code",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "draft PR"
+    }
+  ],
+  "summary": "Generation count: orientation-annulus index, three-valued on two-component leptons",
+  "createdAt": "2026-11-28T20:00:36Z",
+  "priority": "medium",
+  "origin": "agent",
+  "targetLabel": "#10137",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "agent",
+        "id": "claude-code",
+        "displayName": "Claude Code (for litlfred)"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "10137",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}
