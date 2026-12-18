@@ -1487,7 +1487,7 @@
    "literal": 1
   },
   "lean/QOU/BraidsAndKnots/NucleonQEDCovariance.lean": {
-   "type": 211,
+   "type": 209,
    "literal": 2
   },
   "lean/QOU/BraidsAndKnots/NucleonWeightSpaceQTrace.lean": {
@@ -2395,7 +2395,7 @@
    "type": 15
   },
   "lean/QOU/MassTheory/ColouredJonesResidue.lean": {
-   "type": 21
+   "type": 8
   },
   "lean/QOU/MassTheory/CouplerChartCancellation.lean": {
    "type": 12
