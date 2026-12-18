@@ -17,6 +17,9 @@
     "papers/quantum-observable-universe/blocks/prop-pawlowski-leitner-inner-product",
     "papers/quantum-observable-universe/blocks/conj-q-spectral-sobolev"
   ],
+  "proofs": [
+    "papers/quantum-observable-universe/blocks/prf-quantum-peter-weyl-sketch"
+  ],
   "cites": [
     "references/woronowicz1987",
     "references/klimyk-schmudgen1997"

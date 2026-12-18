@@ -1,8 +1,8 @@
 {
   "engine": "mpmath",
   "engineVersion": "mpmath 1.4.1",
-  "computedAt": "2026-12-18T14:44:31.688890+00:00",
-  "commitSha": "fc5e2fd94f67435fca7dde11791d9d5c3c43936f",
+  "computedAt": "2026-12-18T20:17:13.865254+00:00",
+  "commitSha": "c8293b36327fa2a77b435dbf86cebbb007e07928",
   "assertions": [
     {
       "name": "twoMulP1_laurent_identity",
@@ -86,11 +86,11 @@
     }
   ],
   "allPassed": true,
-  "durationMs": 171,
+  "durationMs": 273,
   "computation": "electroweak-bring-schwinger-bridge",
   "scriptFile": "electroweak_bring_schwinger_bridge_probe.py",
-  "scriptHash": "664f76327ad3",
-  "scriptCommitSha": "a5d0a8bcab562b6c63b97cde5941a3bfc46c7085",
+  "scriptHash": "7850f5864dbc",
+  "scriptCommitSha": "fc175bcc0f1856628a4a324e1738dfeef05b5a5f",
   "precisionMetadata": {
     "compute_dps": 70,
     "output_dps": 60,

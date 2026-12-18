@@ -6,7 +6,11 @@ $$
 \mathcal{G} := \{ g_{\gamma} \mid \gamma \in \Gamma \}
 $$
 
-for some index set $\Gamma$. Then $\mathcal{G}$ is a
-[Gröbner basis](#def:groebner-basis) for $I$ if and only if all
-[$S$-polynomials](#def:s-polynomial) for $\mathcal{G}$ have zero remainder
-under the [division algorithm](#def:division-algorithm).
+for some index set $\Gamma$. If $\mathcal{G}$ is a
+[Gröbner basis](#def:groebner-basis) for $I$, then every
+[$S$-polynomial](#def:s-polynomial) for $\mathcal{G}$ has zero remainder
+under the [division algorithm](#def:division-algorithm), whatever choices the
+algorithm makes.
+
+The source states Theorem 8 as an equivalence; the converse direction is
+[Conjecture](#conj:buchberger-converse).

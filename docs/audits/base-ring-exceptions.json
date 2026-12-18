@@ -1137,11 +1137,6 @@
    "pr": "#11896 (base-ring sweep final batch)",
    "reason": "Mechanical probe 2026-12-05, not hand-reviewed: replacing the field binder by [CommRing] fails under lean-direct (97 errors; first: failed to synthesize HDiv F F F). Statements divide or invert, so a restatement over a ring needs units or Ring.inverse by hand."
   },
-  "QOU/MassTheory/ColouredJonesResidue.lean": {
-   "field-class": 1,
-   "pr": "base-ring drain 2026-12-11 (bean qou-stm1)",
-   "reason": "Hand-reviewed 2026-12-11 (restated, base-ring phase 3 Q3b): everything is over a commutative Q-algebra K (ring model rModelOf, HasRes over a ring, Ring.inverse, s = e^(hbar/2) generic) except one [Field F] [CharZero F] section, the knot convolution operator knotOp / expOp-logOp, which consumes KnotConvolutionLog (formalLog / gmExp, stated over a field of characteristic 0). Upstream-bound on that file; drop this entry when KnotConvolutionLog is restated over a Q-algebra."
-  },
   "QOU/MassTheory/CyclotomicJets.lean": {
    "field-tactic": 6,
    "pr": "#11896 (base-ring sweep final batch)",
@@ -1415,16 +1410,6 @@
    "field-tactic": 2,
    "pr": "#11896 (base-ring Observations batch)",
    "reason": "tauE is defined over a CommRing; the theorems tauE_eq_div, tauE_eq_trace and tauE_eq_framing_mul_y3 identify it with q^3(q^4+1)/(q^2+1)^2 and the Markov trace, which divides by q^2+1 and is cleared with field_simp. Tried CommRing: 18 errors."
-  },
-  "QOU/Observations/KnotConvolutionHabiro41.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "Formal exponential and logarithm on K[[X]] (gmExp, formalLog, gmExp_formalLog) use factorial denominators 1/n!, so need a Q-algebra; the file states it as a field of characteristic zero. A [CommRing K] [Algebra Q K] restatement is possible but is not a mechanical substitution."
-  },
-  "QOU/Observations/KnotConvolutionLog.lean": {
-   "field-class": 1,
-   "pr": "#11896 (base-ring Observations batch)",
-   "reason": "logOp and expOp use formalLog and gmExp on K[[X]] (1/n! and 1/n coefficients), so K must be a Q-algebra; stated as a char-zero field. Needs a [CommRing K] [Algebra Q K] rewrite of the gmExp interface, not a substitution."
   },
   "QOU/Observations/LeptonLinkLadderReadings.lean": {
    "field-class": 1,

@@ -1,0 +1,29 @@
+{
+  "$schema": "qa-attestations/v1",
+  "family": "block-qa",
+  "subject": {
+    "kind": "block",
+    "id": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class",
+    "path": "folio/quantum-observable-universe/quantum-observable-universes/pre-archimedean-pretzel-237-bloch-class"
+  },
+  "criteria": {
+    "proof-narrative-lean-equiv": [
+      {
+        "field_hash": {
+          "md": "48b1ae35f58a",
+          "ts": "c51bbbdb93fb"
+        },
+        "result": "pass",
+        "reviewer": {
+          "kind": "agent",
+          "id": "agent:agreement-review-pretzel-237",
+          "version": "v1"
+        },
+        "reviewed_at": "2026-12-18T14:38:46.015Z",
+        "reviewed_sha": "a36d7b9fe68df71cd2bc30f29abb8a1bced52b87",
+        "evidence": "Statement matches QOU.Archimedean.PretzelBloch.pretzel_bloch_class_statement at a36d7b9f: nontrivial commutative ring ([CommRing F] [Nontrivial F] [DecidableEq F]; DecidableEq is a formal artefact); eps^3+eps^2-1=0 is the 5_2 unit (epsUnit, inverse eps+eps^2). pretzelClass w := 2*cls(-w) + cls(w^2), as in the md. Item 1, first sentence: bundle conjunct (forall w, w=(1+w)^2(1-w) -> w^3+w^2-1=0); second sentence: pretzel_saddle_cubic_neg (w = -((1+w)^2(1-w)) -> w^3+w^2-2w-1=0), proved in the same file outside the bundle. Item 2: pretzelClass eps in BlochGroup F (= ker deltaP into ExteriorAlgebra Z (Additive F^x), i.e. delta vanishes in Lambda^2_Z F^x, no 2-torsion quotient), via two_smul_cls_mem_blochGroup_of_pow with sign -1 (the narrative's 2*delta[-eps]=0) and cls_mem_blochGroup_of_pow with 1-eps^2=eps^3. Item 3: 6*(pretzelClass eps + 6*cls eps)=0 from eleven five-term relations r0..r10 (eleven, as the md says; r1 is the md's worked example at (-eps^-1,-eps)); second sentence is six_smul_pretzelClass_add_fiveTwo with fiveTwoClass y = shapeClass ![y,y,y] = 3[y] = 6[eps] (fiveTwoClass_eq_six_smul). The analytic exponentiation step and the archimedean remark are stated in the md as outside the proved statement. Narrative proof explains the mechanism (all shapes are +-powers of eps; why the coefficient 2 on [-eps]) rather than listing Lean facts. Reviewer ran lean on PretzelBlochClass.lean: exit 0, no sorry, axioms propext, Classical.choice, Quot.sound for both declarations.",
+        "notes": "Minor, non-blocking: the minus-sign sentence of item 1 is pretzel_saddle_cubic_neg, not a conjunct of the bundle; the .ts lean.ref names only the bundle."
+      }
+    ]
+  }
+}
