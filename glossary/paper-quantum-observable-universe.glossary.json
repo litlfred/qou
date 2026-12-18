@@ -1122,6 +1122,15 @@
       "status": "authored"
     },
     {
+      "id": "confinement-ilp",
+      "prefLabel": "confinement ilp",
+      "notation": "confinement-ilp",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"confinement-ilp\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
+    },
+    {
       "id": "confinement-level",
       "prefLabel": "confinement filtration",
       "definition": "*where $E_\\ell(q)$ is the $\\ell$-th distinct nonzero value of $\\{E(\\lambda, q) : \\lambda \\vdash k,\\; k \\leq k_{\\max}\\} \\cup \\{E(\\lambda, q) : \\lambda \\vdash n\\}$, and set $E_0(q) := 0$. For $q$ in the generic locus, $H_n(R, q)$ is semisimple, with central primitive idempotents $e_\\lambda$, $\\lambda \\vdash n$. One defines the **confinement filtration** $J^\\bullet(q)$ of $H_n(R, q)$ as the sum of Wedderburn blocks*",
@@ -2218,6 +2227,24 @@
       "scopeNote": "Defined at rem:glossary-ideal (remark) in \"Notation Register, Categorical Glossary, and Index of Definitions\", section \"Glossary of standard terms: rings, ideals and valuations\".",
       "source": "folio/quantum-observable-universe/notation/glossary-ideal.md#rem:glossary-ideal",
       "status": "candidate"
+    },
+    {
+      "id": "ilp-feasible-set",
+      "prefLabel": "ilp feasible set",
+      "notation": "ilp-feasible-set",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"ilp-feasible-set\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
+    },
+    {
+      "id": "ilp-ground-state",
+      "prefLabel": "ilp ground state",
+      "notation": "ilp-ground-state",
+      "scopeNote": "Defined at def:confinement-ilp (definition) in \"Quantum Networks and Entanglement\", section \"The confinement ILP\"; Lean: qou:QOU.PreTranscription.ConfinementConeILP.Feasible.",
+      "source": "folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md#def:confinement-ilp",
+      "status": "could-not-extract",
+      "reason": "no :defterm for \"ilp-ground-state\" in folio/quantum-observable-universe/quantum-networks-and-entanglement/confinement-ilp.md"
     },
     {
       "id": "information-bandwidth",
