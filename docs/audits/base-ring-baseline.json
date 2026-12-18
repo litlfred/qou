@@ -1186,12 +1186,8 @@
   "HeckeTemperleyLieb/OVBaseSeminormalVector.lean": {
    "field-class": 1
   },
-  "HeckeTemperleyLieb/OcneanuRankFamily.lean": {
-   "field-tactic": 1
-  },
   "HeckeTemperleyLieb/OcneanuTwoThreeNotProportional.lean": {
-   "field-class": 1,
-   "field-tactic": 1
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeight.lean": {
    "field-class": 1
@@ -1201,9 +1197,6 @@
   },
   "HeckeTemperleyLieb/OcneanuWeightBranching.lean": {
    "field-class": 5
-  },
-  "HeckeTemperleyLieb/OcneanuWeightMarkov3.lean": {
-   "field-tactic": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightMarkovCorner.lean": {
    "field-class": 1,
@@ -1219,8 +1212,7 @@
    "field-class": 1
   },
   "HeckeTemperleyLieb/OcneanuWeightWindowInvolution.lean": {
-   "field-class": 1,
-   "field-tactic": 4
+   "field-class": 1
   },
   "HeckeTemperleyLieb/OffDiagNonvanishing.lean": {
    "field-class": 1,
