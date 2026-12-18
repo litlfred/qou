@@ -1326,7 +1326,7 @@ msgstr "دالة كلاوزن $\\mathrm{Cl}_2$ حشوًا لـ Mathlib داخل 
 #: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-hecke-temperley-lieb.ts:5
 msgctxt "title"
 msgid "Community Library 1 (HeckeTemperleyLieb): Iwahori--Hecke rewriting, Markov radicals, and Young--Hoefsmit representations"
-msgstr "المكتبة المجتمعية 1 (HeckeTemperleyLieb): إعادة الكتابة لإيواهوري--هيكه، وجذور ماركوف، وتمثيلات يونغ--هوفسميت"
+msgstr "المكتبة المجتمعية 1 (HeckeTemperleyLieb): إعادة الكتابة لإيواهوري--هيكه، وجذريات ماركوف، وتمثيلات يونغ--هوفسميت"
 
 #. Title of remark block "rem:lean-lib-twisted-frobenius-hopf"
 #: folio/quantum-observable-universe/appendix-formalisation-notes/lean-lib-twisted-frobenius-hopf.ts:5

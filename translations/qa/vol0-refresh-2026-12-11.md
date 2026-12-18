@@ -83,3 +83,7 @@ Source notes from the translators (translated as written, for the author):
 - quantum-observable-universes, remark ending "The same bracket argument is step (3) of the proof of the fibre-adjoint involution": the remark has no bracket argument; the sentence looks misplaced.
 - quantum-observable-universes, "Slot totality": with $[k]_{q_0}\sim q_0^k/(q_0-1)$ and $q_0>1$ the series $\sum x^k/(k[k]_{q_0})$ has radius $q_0>1$ and converges at $x=1$; the source says radius $q_0^{-1}<1$ and divergence at $x=1$.
 - introduction, named-choices paragraph: says the active choices are "numbered N1 to N68" while the same sentence lists N1 and N68 as retired.
+
+### Resolved 2026-12-18 (owner: "resolve issues")
+- Source: "15 active choices, numbered N1 to N68" now reads "with labels running up to N68", since N1 and N68 are retired. Retranslated in all five locales.
+- Terms unified across Vol 0: es "elección nominal", ar جذريات for radicals.
