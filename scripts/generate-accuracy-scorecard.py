@@ -136,7 +136,7 @@ UPSTREAM_SPECS: list[tuple[str, str]] = [
     ("computations/probes/alpha-cluster-dumbbell-be8-and-halo-probe.witness.json", "§3.7a–b, §4 (6Li K_4 v K_3 halo 12/12 fusion & touching-2alpha dumbbell R-matrix 8Be width, conditional)"),
     ("computations/probes/composite-beta-halflives-and-benchmark-qbeta-probe.witness.json", "§3.4a, §4 (3D Sylvester-Watson 6-emitter benchmark Q_beta 16.6% med & composite FNS beta half-lives, conditional)"),
     ("computations/standard_model/electroweak-unitarity-triangle.witness.json", "§3.4a, §4 (3x3 skew-Cayley superallowed Ft* +57 ppm & bottle-vs-beam tau_n* 882.65 s, conditional)"),
-    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z) = 0.231142 -336 ppm, conditional)"),
+    ("computations/standard_model/weinberg-two-stage-chiral-threshold.witness.json", "§3.3a, §4 (two-stage Left-Right Weinberg running sin^2 theta_W(M_Z): one-loop spread 0.22485-0.24442 over the 16 admissible (M_R, M_U) rows, selected = none)"),
     ("computations/standard_model/strong-cp-su3-audit.witness.json", "§3.3a, §4 (nearest-neighbor skew-Cayley SU(3) Strong-CP theta_bar_tree = 0, |delta theta_bar_loop| = 2.25e-16, conditional)"),
     ("computations/standard_model/strong-coupling-upward-rg-audit.witness.json", "§3.3a, §4 (upward Lambert-W_-1 QCD running alpha_s(M_Z) = 0.11795 -0.045% & alpha_s(m_tau) = 0.3250, conditional)"),
     ("computations/standard_model/higgs-quartic-plancherel-rg.witness.json", "§3.1a, §4 (spin-1 Plancherel Higgs mass 124.90-125.25 GeV +0.43 sigma 1L midpoint / 125.13 GeV -0.68 sigma 2L H_3, conditional)"),
@@ -2676,10 +2676,32 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
             f"`{_fmt_ppq(wf_mir_med_w)}` | `±{_fmt_fixed(wf_mir_rms_w * HUNDRED, 2)}%` RMS | {_st('mirror_coulomb_watson_fcc')}: zero-parameter Thomson minimization on $\\Lambda_{{\\mathrm{{FCC}}}}$ (`3H/3He +1.29%` / `-0.78%`, `15N/15O -0.04%`, `39K/39Ca +5.64%`; heavy `12C -2.3%`, `16O -1.8%`, `40Ca -2.6%`, `208Pb -7.8%`, conditional on `WatsonFccThomsonBlobCoulombClass`) |"
         ),
     ]
-    wb_pair = w2st["two_stage_chiral_threshold_running"]["headline_pre_existing_scale_pairs"]["triplet_seesaw_NH2_k14_to_Lambda_EWB"]["route_b_qou_ir_aem"]
-    s2w_2st = _m(wb_pair["sin2_thetaW_MZ_1loop"])
-    s2w_2st_rel = _m(wb_pair["sin2_thetaW_MZ_1loop_rel_pct"]) / HUNDRED
-    s2w_2st_pull = _m(wb_pair["sin2_thetaW_MZ_1loop_pull_sigma"])
+    # sin^2 theta_W(M_Z), two-stage Left-Right RG: no intrinsic rule selects one of the 96
+    # computed (content, M_R, M_U) rows (owner, 2026-12-10 "keep it open, select none"; owner card
+    # 2026-12-18 "Yes, plus Lean and prior art"). The row shows the one-loop spread over the 16 rows
+    # admitted by the structural content rules: B-L breaking with a renormalizable Majorana mass
+    # (Delta_R, Delta_L by D-parity) and N_H,IR = 2. It is a spread, so it is not scored as one value.
+    w2st_rows = w2st["two_stage_chiral_threshold_running"]["all_pre_existing_pairs"]
+    s2w_2st_adm = sorted(
+        _m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values()
+        if r["lr_model"] == "LR_Triplet_Seesaw_DParity" and int(r["N_H_IR"]) == 2
+    )
+    s2w_2st_all = sorted(_m(r["route_b_qou_ir_aem"]["sin2_thetaW_MZ_1loop"]) for r in w2st_rows.values())
+    if len(s2w_2st_adm) != 16 or len(s2w_2st_all) != 96:
+        errors.append(f"two-stage sin2 theta_W: expected 16 admissible of 96 rows, got {len(s2w_2st_adm)} of {len(s2w_2st_all)}")
+    s2w_2st_lo, s2w_2st_hi = s2w_2st_adm[0], s2w_2st_adm[-1]
+    _n_adm = len(s2w_2st_adm)
+    s2w_2st_med = (s2w_2st_adm[(_n_adm - 1) // 2] + s2w_2st_adm[_n_adm // 2]) / 2
+    # B-test with M_U eliminated (Giveon-Hall-Sarid B-test, two-stage form): for this content
+    # sin^2 theta_W = 1/4 + (alpha_s^-1 - 5 L_R)/(3 alpha_EM^-1), L_R = ln(M_R/M_Z)/(2 pi). Inputs are
+    # QOU's own alpha_EM^-1(M_Z) and alpha_s(M_Z) (dressed 2L-4L midpoint, row [17]); M_R = M_R^(k=14).
+    w2st_cal = w2st["calibration_and_electroweak_scales"]
+    _uem = _m(w2st_cal["inv_alpha_EM_MZ_qou_internal_85dps"])
+    _q0w = _m(w2st_cal["q0_proton_85dps"])
+    _rung = mp.log(1 / (_q0w ** 2 - 1)) / (2 * mp.pi)
+    _as_mid_bt = _m(scur["side_by_side_ir_anchor_arms"]["arm_type_b_gluon_reflection_dressed"]["perturbative_2loop_4loop_bracket_midpoint_at_MZ"]["alpha_s_MZ"])
+    s2w_btest_k14 = mpf(1) / 4 + (1 / _as_mid_bt - 5 * 14 * _rung) / (3 * _uem)
+    s2w_btest_rung = -5 * _rung / (3 * _uem)
     s2w_2st_exp = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz"])
     s2w_2st_unc = _m(w2st["comparison_boundary_inputs"]["pdg2024_sin2_msbar_mz_unc"])
     sc_dr = scur["side_by_side_ir_anchor_arms"]["arm_type_b_gluon_reflection_dressed"]
@@ -2694,12 +2716,13 @@ def render_all(root: Path) -> tuple[str, str, list[str]]:
     th_loop = _m(scps["ellis_gaillard_3loop_radiative_bound"]["delta_theta_bar_loop_4pi_measure_qou"])
     charge_rows.extend([
         (
-            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st, 6)}` | "
-            f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | `{_fmt_rel_human(s2w_2st_rel)}` | "
-            f"`{_fmt_ppq(s2w_2st_rel)}` | `{_fmt_fixed(s2w_2st_pull, 2, signed=True)}σ` | "
-            f"**[Selected]({gl_rel})** (the scale pair shown is the closest of the 96 computed); stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md): "
-            f"$N_{{H,\\mathrm{{IR}}}}=2$ $B_{{(2,1)}}$ doublet + $D$-parity seesaw threshold $M_R^{{(k=14)}} = 6.936\\times 10^{{10}}\\;\\mathrm{{GeV}} \\to M_U = \\Lambda_{{\\mathrm{{EWB}}}} = 2.144\\times 10^{{15}}\\;\\mathrm{{GeV}}$ (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$) |"
-        ),
+            f"| Electroweak mixing $\\sin^2\\theta_W(M_Z)_{{\\overline{{\\mathrm{{MS}}}}}}$ (two-stage Left–Right RG) | `{_fmt_fixed(s2w_2st_lo, 5)}–{_fmt_fixed(s2w_2st_hi, 5)}` | "
+            f"`{_fmt_fixed(s2w_2st_exp, 5)} ± {_fmt_fixed(s2w_2st_unc, 5)}` | — | — | — | "
+            f"**[Unclassified]({gl_rel})** (open, `selected = none`: no intrinsic rule selects among the {len(s2w_2st_all)} computed (content, $M_R$, $M_U$) rows; the value shown is the one-loop spread over the {_n_adm} rows admitted by the structural content rules, $B-L$ breaking with a renormalizable Majorana mass ($\\Delta_R$, with $\\Delta_L$ by $D$-parity) and $N_{{H,\\mathrm{{IR}}}}=2$ (named choice F18 open), median `{_fmt_fixed(s2w_2st_med, 5)}`, not compared as one value; all {len(s2w_2st_all)} rows span `{_fmt_fixed(s2w_2st_all[0], 4)}–{_fmt_fixed(s2w_2st_all[-1], 4)}`. "
+            f"The earlier single value `0.231142` at $(M_R^{{(k=14)}}, \\Lambda_{{\\mathrm{{EWB}}}})$ was the closest of the {len(s2w_2st_all)} to the measured value and is withdrawn as a selection; $k=14$ is itself fitted, named choice F2); "
+            f"stated as conditional on [`ident:two-stage-weinberg-chiral-threshold-rg`](folio/quantum-observable-universe/appendix-standard-model/two-stage-weinberg-chiral-threshold-conjecture.md) (`0` external $\\alpha_{{\\mathrm{{EM}}}}(M_Z)$). "
+            f"Eliminating $M_U$ with QOU's own $\\alpha_s(M_Z)$ ([B-test](folio/quantum-observable-universe/appendix-standard-model/btest-weinberg-unification-scale-free.md)) gives, for this content, "
+            f"$\\sin^2\\theta_W = \\tfrac14 + (\\alpha_s^{{-1}} - 5L_R)/(3\\alpha_{{\\mathrm{{EM}}}}^{{-1}})$ with $L_R = \\ln(M_R/M_Z)/2\\pi$: `{_fmt_fixed(s2w_btest_k14, 4)}` at $k_R=14$ ($\\alpha_s(M_Z) = {_fmt_fixed(_as_mid_bt, 5)}$, row [17]), and `{_fmt_fixed(s2w_btest_rung, 4, signed=True)}` per rung of $k_R$, so the rung, which no proved statement fixes, decides the value |"        ),
         (
             f"| Strong coupling $\\alpha_s(M_Z)$ & $\\alpha_s(m_\\tau)$ (closed-form Lambert-$W_{{-1}}$ upward RG) | `{_fmt_fixed(as_mid, 6)}` | "
             f"`{_fmt_fixed(as_exp, 4)} ± {_fmt_fixed(as_unc, 4)}` | `{_fmt_rel_human(as_mid_rel)}` | "

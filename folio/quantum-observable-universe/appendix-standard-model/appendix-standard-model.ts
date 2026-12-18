@@ -125,6 +125,8 @@ export default chapter({
         "two-stage-weinberg-chiral-threshold-rg-proof",
         "two-stage-weinberg-chiral-threshold-comparison",
         "two-stage-weinberg-chiral-threshold-conjecture",
+        "btest-weinberg-unification-scale-free",
+        "btest-weinberg-unification-scale-free-proof",
         "sm-params-strong-coupling",
         "sm-params-higgs",
         "weinberg-rg-and-strange-meson-channel",

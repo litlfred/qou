@@ -14,6 +14,7 @@
   "kind": "table",
   "title": "Term-by-term derivation status of the 27-term Standard Model Lagrangian and its 26 parameters (including massive neutrinos)",
   "uses": [
+    "papers/quantum-observable-universe/blocks/prop-btest-weinberg-unification-scale-free",
     "papers/quantum-observable-universe/blocks/app-standard-model",
     "papers/quantum-observable-universe/blocks/prose-sm-params-intro",
     "papers/quantum-observable-universe/blocks/def-three-calibration-discipline",
@@ -80,6 +81,7 @@
     "papers/quantum-observable-universe/blocks/sec-introduction-named-choices"
   ],
   "cites": [
+    "references/giveon-hall-sarid1991",
     "references/codata2022",
     "references/pdg2024",
     "references/flag2024",

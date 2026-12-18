@@ -2585,6 +2585,7 @@ import QOU.StandardModel.AnomalousMomentSumRule
 import QOU.StandardModel.AnomalyFreeHyperchargeUniqueness
 import QOU.StandardModel.AnomalyInvertibleClassLeptonNumber
 import QOU.StandardModel.AxialVectorCoincidence
+import QOU.StandardModel.BTestWeinbergRG
 import QOU.StandardModel.BondWordFermiChannel
 import QOU.StandardModel.BorromeanPureBraidUniquenessAndNeutronOrientationN26
 import QOU.StandardModel.BosonLadderWeinbergBarGradingAndPlancherelN12
@@ -2738,6 +2739,7 @@ import QOU.StandardModel.SchurWeylCommutantQ
 import QOU.StandardModel.SchurWeylCommutantRing
 import QOU.StandardModel.SecondCrossingInvariant
 import QOU.StandardModel.SectorTracialStateUniqueness
+import QOU.StandardModel.SirlinOnShellMSbarBridge
 import QOU.StandardModel.SixStrandClusterChargeGellMannNishijima
 import QOU.StandardModel.Sl5BrokenRoots
 import QOU.StandardModel.Sm36HiggsChainOrder
@@ -2771,7 +2773,9 @@ import QOU.StandardModel.VacuumRingCarrierBridgesLaurent
 import QOU.StandardModel.VacuumRingDescent
 import QOU.StandardModel.WeakDecayKMSPassivityAndCouplings
 import QOU.StandardModel.WeinbergAngleRgAndStrangeMesonChannel
+import QOU.StandardModel.WeinbergExponentStep
 import QOU.StandardModel.WeinbergOperatorRgAndChiralQuarkRatio
+import QOU.StandardModel.WeinbergQTraceNoGo
 import QOU.StandardModel.WeinbergRotationAndTreeLevelGIM
 import QOU.StandardModel.WeinbergTable37cRgAndGoldstoneOrbit
 import QOU.StandardModel.WritheChargeLeavesNoHypercharge
