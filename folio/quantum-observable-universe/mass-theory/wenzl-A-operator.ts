@@ -10,7 +10,7 @@ import { definition } from "../../schema/builders";
  * with c^λ_{μν} the Littlewood–Richardson coefficient
  * (prop:lr-coefficient-hecke). Consumed by
  * prop:crystal-r-matrix-sub-lemma (pole order at q → 0) and
- * prop:operator-valued-combiner-convergence (per-peel accumulation).
+ * conj:operator-valued-combiner-convergence (per-peel accumulation).
  *
  * Numerical realisation: the bilinear-system extract
  * A_operator_extract_at_level.py and its

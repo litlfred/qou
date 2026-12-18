@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # qa-writer — one of qou's QA writers, as qou.json `qa.writers` declares them.
 #
-#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>
+#   bash "${INSTANCE:-.}/scripts/qa-writer.sh" <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy|site>
 #
 # The integrated QA page (cat-harness-tools scripts/qa-page.ts) draws one
 # section per QA axis from the records a layer publishes to its qa-reports
@@ -22,7 +22,7 @@
 # (layer-qa-publish.yml fails the job on a failing writer, so a partial record
 # is never published).
 set -euo pipefail
-WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy>}
+WHO=${1:?usage: qa-writer.sh <rendering|lean|lean-audits|lean-build|compute|block-qa|glossary|accuracy|site>}
 CALLER=$(pwd)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
 QA_HOME=${QA_HOME:-test/results}
@@ -158,6 +158,15 @@ PY2
     if [ "$HOME_ABS" != "$HERE/test/results" ]; then
       rm -rf "$HOME_ABS/glossary-coverage"; cp -r test/results/glossary-coverage "$HOME_ABS/glossary-coverage"
     fi
+    ;;
+  site)
+    # Render QA over the PUBLISHED site (bean qou-uirq): reads gh-pages with
+    # git plumbing (a depth-1 fetch into ~/.cache/qou-site-qa), opens a
+    # sample of pages in headless Chromium when node and Playwright are here
+    # (else hydration reads unknown), and ratchets the counts against
+    # docs/qa/site-render-baseline.json. Warn-only, never a gate.
+    rm -rf "$HOME_ABS/site-qa"
+    python3 -I scripts/site-render-qa.py --out-dir "$HOME_ABS/site-qa"
     ;;
   *) echo "qa-writer: unknown writer '$WHO'" >&2; exit 2 ;;
 esac

@@ -71,7 +71,7 @@
 -/
 import Mathlib.Algebra.Algebra.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Tactic.FieldSimp
+import Mathlib.Algebra.Group.Units.Defs
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Abel
@@ -163,12 +163,15 @@ theorem char_letterPair (χ : A →ₗ[R] R) (a b : A) (ca cb : R) :
 
 `tr_M(1) = ∑_λ y_λ·dim_λ` with dimensions `1, 2, 1`, and `y_(1³) = 0` under
 convention D, so the identity to check is exactly this one. Proved as an
-algebraic identity in `q`, valid wherever `q² + 1 ≠ 0` — no numerics. -/
-theorem conventionD_weights_normalise {F : Type*} [Field F] (q : F)
-    (h : q ^ 2 + 1 ≠ 0) :
-    (q ^ 4 + 1) / (q ^ 2 + 1) ^ 2 + 2 * (q ^ 2 / (q ^ 2 + 1) ^ 2) = 1 := by
-  field_simp
-  ring
+algebraic identity over any commutative ring wherever `q² + 1` is a unit `u` —
+no numerics. -/
+theorem conventionD_weights_normalise {F : Type*} [CommRing F] (q : F) (u : Fˣ)
+    (hu : (u : F) = q ^ 2 + 1) :
+    (q ^ 4 + 1) * (↑u⁻¹ : F) ^ 2 + 2 * (q ^ 2 * (↑u⁻¹ : F) ^ 2) = 1 := by
+  calc (q ^ 4 + 1) * (↑u⁻¹ : F) ^ 2 + 2 * (q ^ 2 * (↑u⁻¹ : F) ^ 2)
+      = (q ^ 2 + 1) ^ 2 * (↑u⁻¹ : F) ^ 2 := by ring
+    _ = ((u : F) * (↑u⁻¹ : F)) ^ 2 := by rw [← hu]; ring
+    _ = 1 := by rw [u.mul_inv, one_pow]
 
 /-! ### 4. A zero-weight block contributes nothing -/
 
@@ -183,14 +186,14 @@ that makes it an "IS" is `markovWeights_eq_jones_of_threeRow_eq_zero`, which als
 needs `hfaith : y_(2,1) ≠ 0`) — so the alternating block's absence from the cost
 vector is
 the convention, and a reader seeing a zero column should not look for a bug. -/
-theorem zero_weight_block_contributes_nothing {F : Type*} [Field F]
+theorem zero_weight_block_contributes_nothing {F : Type*} [CommRing F]
     (y acc : F) (hy : y = 0) : y * acc = 0 := by
   rw [hy, zero_mul]
 
 /-- The cost total therefore never sees a zero-weight block: dropping it from
 the sum changes nothing. Stated for a two-block split, which is the shape at
 `n = 3` once `y_(1³) = 0`. -/
-theorem total_unchanged_by_zero_weight_block {F : Type*} [Field F]
+theorem total_unchanged_by_zero_weight_block {F : Type*} [CommRing F]
     (y₁ y₂ y₃ a₁ a₂ a₃ : F) (h : y₃ = 0) :
     y₁ * a₁ + y₂ * a₂ + y₃ * a₃ = y₁ * a₁ + y₂ * a₂ := by
   rw [h, zero_mul, add_zero]

@@ -53,7 +53,7 @@ $$
 The formulas hold for every $n$ because the generator scalars $q$ and $-q^{-1}$
 come from the quadratic relation alone, which is the same at every $n$.
 
-## Role in the τ_M decomposition
+**Role in the τ_M decomposition**
 
 The full Markov trace at any $n$ decomposes as
 
@@ -73,7 +73,7 @@ $y_{(n)} \chi^{(n)} + y_{(1^n)} \chi^{(1^n)}$ is given in closed form for any $n
 $\dim \geq 2$ middle terms require the Hoefsmit seminormal matrix
 characters (per the [Hecke branching trace decomposition](#prop:hecke-branching-trace-decomposition)).
 
-## Recursion to higher $n$
+**Recursion to higher $n$**
 
 For $n \geq 4$ the trivial and sign irreps remain 1-dimensional with the
 same generator eigenvalues, so this closed form extends without

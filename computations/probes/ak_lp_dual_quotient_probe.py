@@ -108,8 +108,10 @@ for _p in (str(COMP), str(COMP / "substrate"),
 
 from _precision import fmt, set_compute_dps  # noqa: E402
 
-set_compute_dps()
+DPS = 85
+set_compute_dps(DPS)
 import mpmath as mp  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 from witness_base import WitnessBuilder, record_upstream  # noqa: E402
 from lp_dual_solver import provenance, solve_operator_selection_lp  # noqa: E402
 
@@ -132,38 +134,36 @@ def is_self_conjugate(lam: list) -> bool:
     return conj == list(lam)
 
 
-def a_K_closed(A: int) -> float:
-    """The closed form this LP is supposed to reproduce.
+def a_K_closed(A: int) -> mp.mpf | None:
+    """The closed form this LP is supposed to reproduce, evaluated at 85-dps q₀.
 
     Duplicated from `aK_via_lp_dual_full` rather than imported: that module
     runs a full solve at import and writes a witness, which a probe must not
     trigger as a side effect of reading one function.
     """
-    from q_parameter import HA as h  # noqa: PLC0415
-    if A in (1, 2):
-        return 1.0 if A == 1 else 1.0 + float(h)
+    q0 = q_at(DPS)
+    h = q0 - mp.mpf(1) / q0
+    one = mp.mpf(1)
+    if A == 1:
+        return one
+    if A == 2:
+        return one + h
     if A == 3:
-        return 1.0 - float(h) * float(h)
+        return one - h * h
     if A == 4:
-        return (1.0 - float(h) * float(h)) ** 2
-    return float("nan")
+        return (one - h * h) ** 2
+    return None
 
 
 def solve(contribs, target, keep=None):
-    """Run the operator-selection LP over `keep` (default: every column)."""
+    """Run the operator-selection LP over `keep` (default: every column) via Clarabel-MPFR."""
     idx = list(range(len(contribs))) if keep is None else list(keep)
-    t = np.array([abs(float(contribs[i])) for i in idx], dtype=float)
-    # Pin clarabel-MPFR (50 dps). This was `backend="scipy"` with no stated
-    # reason. Elsewhere the reason given was byte-determinism; measured
-    # 2026-08-23, clarabel-MPFR is byte-deterministic too (6 identical solves,
-    # 1 output hash), so it never distinguished the two. The real concern was
-    # `backend="auto"` choosing silently by whether the Rust binary happened
-    # to be built; pinning `clarabel` answers it, and QOU_REQUIRE_CLARABEL=1
-    # makes a missing binary an error rather than a changed answer.
-    # Bean `qou/ftuv`.
-    res = solve_operator_selection_lp(t, np.diag(t), float(target),
-                                      backend="clarabel")
-    return idx, t, res
+    t_mp = [abs(contribs[i]) for i in idx]
+    d = len(t_mp)
+    zero = mp.mpf(0)
+    G_mp = [[t_mp[i] if i == j else zero for j in range(d)] for i in range(d)]
+    res = solve_operator_selection_lp(t_mp, G_mp, target, backend="clarabel")
+    return idx, t_mp, res
 
 
 def main() -> int:
@@ -211,12 +211,13 @@ def main() -> int:
         y0 = quo.y0_star
         aK = 1.0 + chir / abs(y0) if abs(y0) > 1e-12 else None
         aKc = a_K_closed(A)
-        ppm = ((aK / aKc - 1) * 1e6
-               if aK is not None and aKc == aKc and aKc else None)
+        ppm = (float((mp.mpf(aK) / aKc - 1) * mp.mpf("1e6"))
+               if aK is not None and aKc is not None and aKc != 0 else None)
 
         # y0* == min_i |contrib_i| over the summed columns, claimed in the
         # module docstring. Checked rather than asserted.
-        y0_predicted = float(min(t_q)) if len(t_q) else float("nan")
+        y0_pred_mp = min(t_q) if len(t_q) else None
+        y0_predicted = float(y0_pred_mp) if y0_pred_mp is not None else float("nan")
 
         # Two serialisation regimes, deliberately kept apart:
         #
@@ -270,12 +271,12 @@ def main() -> int:
             # earlier wording here ("no exact route to a number the solver
             # only ever computed as a double") described the scipy path and
             # became false when the backend was pinned to clarabel.
-            "min_live_contrib": fmt(y0_predicted),
+            "min_live_contrib": fmt(y0_pred_mp, strip_zeros=True) if y0_pred_mp is not None else "nan",
             # float64-intentional: derived from the f64 duals above; same
             # reasoning, and the exact decimals are in the `*_str` companions.
             "chirality_dual_sum": fmt(float(chir)),
             "a_K_via_lp_dual_quotient": fmt(aK) if aK is not None else None,
-            "a_K_closed": fmt(aKc),
+            "a_K_closed": fmt(aKc, strip_zeros=True) if aKc is not None else "nan",
             "quotient_vs_closed_ppm": fmt(ppm) if ppm is not None else None,
             # Kept as plain floats for the print/summary path below; not
             # serialised (stripped before the witness is built).

@@ -1,13 +1,74 @@
 import { introduction } from "../../schema/builders";
 
-// The single register of named choices, at the end of Mathematics (moved from For physicists 2026-12-03) (owner card
+// The single register of named choices, at the end of For physicists (moved back from Mathematics, owner 2026-12-11; had moved there 2026-12-03) (owner card
 // 2026-12-01, A1; originally "Add register (Rec.)"). Each choice has one ID
 // here and its statement in the linked block; cited premises are listed separately.
 export default introduction({
   label: "sec:introduction-named-choices",
   title: "Named choices",
-  defines: ["named-choice-n1", "named-choice-n2", "named-choice-n3", "named-choice-n4", "named-choice-n5", "named-choice-n6", "named-choice-n7", "named-choice-n8", "named-choice-n9", "named-choice-n10", "named-choice-n11", "named-choice-n12", "named-choice-n13", "named-choice-n14", "named-choice-n15", "named-choice-n16", "named-choice-n17", "named-choice-n18", "named-choice-n19", "named-choice-n20", "named-choice-n21", "named-choice-n22", "named-choice-n23", "named-choice-n24", "named-choice-n25", "named-choice-n26", "named-choice-n27", "named-choice-n28", "named-choice-n29", "named-choice-n30", "named-choice-n31", "named-choice-n32", "named-choice-n33", "named-choice-n34", "named-choice-n35", "named-choice-n36", "named-choice-n37", "named-choice-n38", "named-choice-n39", "named-choice-n40", "named-choice-n41", "named-choice-n42", "named-choice-n43", "named-choice-n44", "named-choice-n45", "named-choice-n46", "named-choice-n47", "named-choice-n48", "named-choice-n49", "named-choice-n50", "named-choice-n51", "named-choice-n52", "named-choice-n53", "named-choice-n54"],
+  defines: ["named-choice-n1", "named-choice-n2", "named-choice-n3", "named-choice-n4", "named-choice-n5", "named-choice-n6", "named-choice-n7", "named-choice-n8", "named-choice-n9", "named-choice-n10", "named-choice-n11", "named-choice-n12", "named-choice-n13", "named-choice-n14", "named-choice-n15", "named-choice-n16", "named-choice-n17", "named-choice-n18", "named-choice-n19", "named-choice-n20", "named-choice-n21", "named-choice-n22", "named-choice-n23", "named-choice-n24", "named-choice-n25", "named-choice-n26", "named-choice-n27", "named-choice-n28", "named-choice-n29", "named-choice-n30", "named-choice-n31", "named-choice-n32", "named-choice-n33", "named-choice-n34", "named-choice-n35", "named-choice-n36", "named-choice-n37", "named-choice-n38", "named-choice-n39", "named-choice-n40", "named-choice-n41", "named-choice-n42", "named-choice-n43", "named-choice-n44", "named-choice-n45", "named-choice-n46", "named-choice-n47", "named-choice-n48", "named-choice-n49", "named-choice-n50", "named-choice-n51", "named-choice-n52", "named-choice-n53", "named-choice-n54", "named-choice-n63", "named-choice-n64", "named-choice-n65", "named-choice-n66", "named-choice-n67", "named-choice-n68"],
   authorNotes: [
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body:
+        "Tier-2 monograph cross-link & proved-narrowing currency pass (issue #15375, honoring the 2026-12-11 anti-relabel rule — active count unchanged at `16` counted, `18` active IDs): " +
+        "linked all six newly wired Tier-2 monograph theorems into `intro-named-choices.md` and `decisions/records/DR-{1101,1102,1105,1107,1111,1120,1148,1154,1156}.json`: " +
+        "(1) `N46` (`DR-1101`) cross-links `thm:maximal-torus-kms-csco-and-sl3-modular`; " +
+        "(2) `N68` (`DR-1154`) records `q = 1` reducible rank-two independence (`End ≅ R^2`) and Drinfeld-Jimbo braiding-naturality scalar forcing `M = a I_2` away from `q = ±1` (`thm:braiding-naturality-simplicity-and-euler-divided-powers`); " +
+        "(3) `N26` (`DR-1102`) & `N5` (`DR-1120`) cross-link `thm:borromean-pure-braid-uniqueness-and-neutron-orientation` (1,457-word length-≤6 zero-linking `B_3` pure-braid census, reduced Burau defect `-(t-1)^4(t^2+t+1)t^-3`, and Galois trace difference `-P(q) = q^6 t(q,q^-1) > 0` across `1 < q ≤ 6/5` coupling `N5` and `N26` orientation bits) and `thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order`; " +
+        "(4) `N12` (`DR-1105`) records ungraded `Z ↔ H` swap invariance vs bar-involution `A = A_+ ⊕ A_-` separation on `T(2,8)` and Plancherel monotonicity `P_2 < P_4 < P_6 < P_8` (`thm:lepton-seifert-cutoff-and-boson-bar-plancherel-order`); " +
+        "(5) `N20` (`DR-1107`) cross-links divided-power Euler positivity (`thm:braiding-naturality-simplicity-and-euler-divided-powers`); " +
+        "(6) `N47` (`DR-1111`), `N44` (`DR-1148`, closed-layer `α_dih(L_n) = (n-1)^2(2n+3)/[n(2n-1)(n+2)]` and `c_surf^3 = 16/3`), and `F4` (`72 = 2|S_3|^2` in `λ_Pl = [3]_q^2/72`) cross-link `thm:fcc-simplicial-dihedral-closure-and-geometric-ratios`; " +
+        "(7) `N64` (`DR-1156`) cross-links `thm:bring-s5-isotropy-and-lattice-greens-pole` (Schur quadratic isotropy on Bring's `S_5` hyperplane `W_4` with zero OS per-axis reflection premise and `N32` parity cubic cancellation to `O(a^2 k^4)`).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body:
+        "Owner directive 2026-12-17 (\"keep pushing option 4\", Q2 card selection keeping N46 counted at 16 active choices, issue #15360, DR-1101): " +
+        "upgraded N46 (`conj:fibre-polynomial-growth` and register row 1) to lead with the intrinsic modular gauge character `U_* := E^{-T}E = M_E^{-1} ∈ Aut^⊗(τ)(R)` (`M_E = E^{-1}E^T`) and two-strand `[process × clock]` CSCO tomographic completeness inside `TL_2(δ) · R[U_* ⊗ U_*]` (`2n^2 - (2 + n(n+1)) = (n - 2)(n + 1) ≤ 0 ↔ n = 2` via Cayley-Hamilton `Sym^2(R[U_*])`), maximal-torus weight multiplicity-freeness across all m-strand fibres (`∑_k (k+1) rank_R Mult_k(m) = 2^m`), polynomial growth / `GKdim τ(A) = 3`, and the explicit division-free companion independence witness `E ∈ SL_3(ℤ[q,q^{-1}])` (`rows (0,1,0), (0,0,1), (1,0,q+q^{-1})`, `Tr(E^{-1}E^T) = -(q+q^{-1})`, `d_k = F_{2k+2}`, `rank τ(V_2) = 8 > 5`, fixed vector `U_*(1,1,1)^T = (1,1,1)^T`) proved in `QOU.BraidsAndKnots.MaximalTorusWeightCompletenessAndSl3ModularN46`. Active count unchanged (`16` counted, `18` active IDs).",
+    },
+    {
+      kind: "status",
+      date: "2026-12-17",
+      body:
+        "Owner card tap 2026-12-17 (N-table Tier-1 enactment, milestone qou-nt00, issue #15349, DR-1153): " +
+        "active counted choices 19 -> 16 (active IDs 21 -> 18, conventions N37 and N45 uncounted; top-level roots 7, dependents 12 -> 9). " +
+        "(1) N65 retired as derived from N64 + row-34 bulk quantum-pressure gap |Q| = (q - 1)^2/q = q + q^-1 - 2 via nearest-neighbour Helmholtz-Yukawa Green's function pole z^2 - (2 + (q-1)^2/q)z + 1 = (z - q)(z - q^-1) = 0 giving G_n = G_0 q^-n and exact q = e^{a/xi} (QOU.StandardModel.LatticeGreensPoleAndCorrelationLengthN65). " +
+        "(2) N50 retired as derived from N43 clauses (b) and (d), replacing rounded literature fit 11/500 with zero-parameter raw-normalised Thomas orbit-orbit coefficient D_Thomas(q) = (q - 1)/(4q^2) inside the Mayer-Jensen cone and seven-magic-number zero-false-positive chamber across 41/37 <= q <= 111/100 (prop:framing-spin-orbit-belt-scale, conj:lipkin-nogami-shared-core-qbeta-qalpha). " +
+        "(3) N24 merged into N18: under extensivity, non-negative mass-excitation passivity above the unknot disjoint-union vacuum (Delta E(W) = -M(W) >= 0, matching q Q_bulk(q) = -(q - 1)^2 < 0) holds iff lambda > 0 (QOU.MassTheory.VacuumFormSignCoupling). " +
+        "(4) N5 narrowed in-place (stays counted): generation cutoff g in {1, 2, 3} derived from strict sub-saturation 0 <= g_Seifert(T(2, 2g)) = g - 1 < g(Sigma_4) = 4 plus Chebyshev-Adams cabling indecomposability on L(g) = 2g + 1 in {3, 5, 7, 9} excluding composite V_9 = V_3 o V_3 at g = 4 (QOU.StandardModel.LeptonLadderSeifertRibbonGenusCutoffN5). " +
+        "(5) Free-factor narrowings: F3 integer prefactor 4 = [2]_1^2 derived over [CommRing R] from [2]_q^2 - h^2 = 4; F12 tree-level g_0 = 2 (Pauli-Clifford Weizenböck identity) and tower-height invariance under C2 proved.",
+    },
+    {
+      kind: "note",
+      date: "2026-12-17",
+      body:
+        "Relocated from prose (Directive #79 internal-jargon & voice-leak drain): " +
+        "N46 owner ruling date 2026-12-13; N34 'convention D' / z_D / scope (a) audit wording replaced by rank-2 ribbon-trace z_2; " +
+        "N12 Lean FQNs (`QOU.StandardModel.WZSlotFromMixing.charged_slot_forced`, `QOU.StandardModel.WZMassFromLoop.charged_slot_forced_either_root`, `QOU.StandardModel.EWEulerBudget.ilp_optimum`, ruling 2026-12-04); " +
+        "N32 & N66 (`owner approval 2026-12-13, PR 14160, scope (a)`); N63 (`PR 14078`, Lean class `PowerCountingCut`); " +
+        "N43 (`z_D -> z_2`, `docs/audits/2026-12-13-n43-lorentz-channel.md`); N44 (`z_D -> z_2`); " +
+        "N64 (`QOU.Units.HeckeLongWavelength`, hypercubic ruling 2026-12-13); N1 & N51 (`owner card 2026-12-13`); " +
+        "dependencies note (`owner ruling 2026-12-13`); Free-factors F1--F21 internal PR/Lean/script pointers " +
+        "(F1 `ElectroweakVevFixedPointClassP`; F2 `weinberg_two_stage_chiral_threshold_probe.py`; F5 `PR 14065`; " +
+        "F6 `TwoStageWeinbergThresholdRGClass`; F7 `deltaB3` / `FormCPinned` / `AlphaEmFormCConditionalContent` / `AlphaEmTwoLoopBlochSchwingerClass`; " +
+        "F8 `PR 14098`, `PR 14062`, `EmExponentTraceForm`, ruling 2026-12-13; F9 `ComplexSkewCayleyJarlskog`; " +
+        "F10 `BringA4SeesawPMNS`; F12 `PR 14046`; F13 `PR 14058`; F14 `PR 13891, scope (a)`, U-1 audit; " +
+        "F15--F16 `PR 14082`, `YukawaCovariantReading`, ruling 2026-12-13; F18 `PR 14078`; " +
+        "F19--F20 `PR 14091`, `2026-12-13-continuum-limits-and-scale-origins`; " +
+        "F21 `PR 14160`, `QOU.StandardModel.SecondDoubletOddDirection`, note 2026-12-13).",
+    },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N5 row, neutrino rung: original wording \"(former N8, owner ruling 2026-12-07)\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N12 row, carrier reading: original wording \"([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-12-n12-carrier-reduces-to-two-components.md))\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N50 row, candidate link: original wording \"([audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-12-n50-d-n-reads-n43-b-d.md))\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N64 row: original wording \"([continuum audit](https://github.com/litlfred/qou/blob/main/docs/audits/2026-12-13-continuum-limits-and-scale-origins.md))\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N65 row: original wording \"(Lean `QOU.Units.NaiveLatticeContinuum.laplacianSymbol_at_q`)\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N66 row: original wording \"(Lean `QOU.Units.NaiveLatticeContinuum.corner_chirality_sum_zero`, `corners_d4_positive`)\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N52 row: original wording \"(owner card 2026-12-12, as for N40)\"; N53, N54, N8 and N15 rows: original wording \"(owner card 2026-12-12)\"." },
+    { kind: "note", date: "2026-12-14", body: "Relocated from prose (narrative drain, #14441): N15 row: original wording \"the register's earlier wording \"root-mean-square\" is corrected to the arithmetic mean\"." },
+    { kind: "status", date: "2026-12-14", body: "Owner card tap 13:49Z 2026-12-14, verbatim \"Audit PR + rewording + Lean\" on \"Open which PRs for the N24 result?\". N24 reworded as the sign of the slot cost (extensivity fixes the cost as lambda times the log of the slot product; N24 is lambda > 0). The chart sign M(W) <= 0 is a theorem for every real q > 0 and is not the q-orientation bit; the overall sign of f, the vacuum subtraction and the stretch criterion are the same bit. No number and no count change. Lean QOU/MassTheory/VacuumFormSignCoupling.lean: qn_succ_ge ([n]+1 <= [n+1], q > 0, ring-first with a*b = 1), alt_sum_nonneg, alt_sum_ge (finite Leibniz), deriv_partial_sum_ge_half (every partial sum of f' is >= 1/2 on [0,1]), sign_not_determined (negation-closed premises leave the sign free); lean-direct exit 0, no sorry. Record: docs/audits/2026-12-14-n24-sign-derived-test.md (PR #14251), issue #14250." },
     { kind: "status", date: "2026-12-11", body: "Owner card tap 14:48Z 2026-12-11, verbatim \"Reinstate, keep N13 cited\": N5, N8, N15, N43, N44 reinstated as counted choices (their #13288/#13315 retirements were relabels: the choice reappeared as a hypothesis, ansatz or new selection rule); N13 stays a cited premise. The proved parts (B3 conjugacies, two-strand enumeration, zero-drift spinor lift) are kept in the rows as proved facts. Record: docs/audits/2026-12-11-n-table-drain-check.md." },
     { kind: "status", date: "2026-12-11", body: "Owner card tap 15:16Z 2026-12-11 (thread 'Audit the production nuclear constants'), verbatim \"Label it fitted + research Dirac route\" on \"D_N = 11/500 looks like a rounded literature fit. What next?\": N50 is labelled a literature fit (Raychev et al. 1998, MHO-fitted tau = 0.021948), no number change; the conjecture block carries the fitted-input tag. Derivation research: bean qou-nk50, audit docs/audits/2026-12-11-production-nuclear-constants.md section 10." },
     { kind: "status", date: "2026-12-11", body: "Owner card tap 14:24Z 2026-12-11 (thread 'Audit the production nuclear constants'), verbatim \"Named choices, no number change\" on \"Label the chosen constants behind the production nuclear arm how?\". Admitted N50 (Nilsson l² coefficient 11/500), N51 (chamber point (400,26,10): gaps 27/26, 33/26 E_TD), N52 (A_ref = 150), N53 (gap-ratio cap 23/20), N54 (preformation factor 1/20 at N = 126) of the production arm #13354 arm_4; no number changes. Counted 11 → 16, IDs 13 → 18 (ratchet --admit on this card). Spreads from a preregistered one-at-a-time sensitivity run: docs/audits/2026-12-11-production-nuclear-constants.md. Each has a derivation bean under qou-nt00." },

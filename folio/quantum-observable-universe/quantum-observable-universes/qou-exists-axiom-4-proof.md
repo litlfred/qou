@@ -1,4 +1,4 @@
-**Proof.** The form $\epsilon(v, w)$ is the determinant of the $2 \times 2$ matrix with columns $v$ and $w$. Every claim is then a property of the determinant that holds by a polynomial identity, so it is valid over any commutative ring, with no division and no choice of field. The key one is multiplicativity: applying $g$ to both columns multiplies the determinant by $\det g$.
+The form $\epsilon(v, w)$ is the determinant of the $2 \times 2$ matrix with columns $v$ and $w$. Every claim is then a property of the determinant that holds by a polynomial identity, so it is valid over any commutative ring, with no division and no choice of field. The key one is multiplicativity: applying $g$ to both columns multiplies the determinant by $\det g$.
 
 *Alternating.* $\epsilon(v, v) = v_0 v_1 - v_1 v_0 = 0$ by commutativity of $R$. An alternating bilinear form vanishes on the symmetric tensors, which is what lets it be read as a map on $\Lambda^2 V$.
 

@@ -63,11 +63,10 @@ def alpha_predicted(q):
     g = 4
     T = q * bra9 * bra10 + mpf(2*g) / (4 * pi * (g-1))
     H = bra2 / (8 * pi)
-    coefs = [h2*H, -H, -T, mpf(1)]
-    roots = mp.polyroots(coefs)
-    real_roots = [mp.re(r) for r in roots if abs(mp.im(r)) < mpf("1e-30")]
-    pos_roots = [r for r in real_roots if r > 0]
-    return min(pos_roots, key=lambda r: abs(r - mpf("0.00730")))
+    from exact_algebraic import schwinger_branch
+    alpha_val = schwinger_branch(T, H, h2)
+    assert abs(((h2 * H * alpha_val - H) * alpha_val - T) * alpha_val + mpf(1)) < mpf("1e-60")
+    return alpha_val
 
 
 def main() -> int:

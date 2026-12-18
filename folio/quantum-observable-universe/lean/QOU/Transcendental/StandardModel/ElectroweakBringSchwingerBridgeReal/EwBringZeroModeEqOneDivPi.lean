@@ -9,7 +9,7 @@ import QOU.Transcendental.MassTheory.EmCouplingBringZeroModeReal
 Split from `QOU.Transcendental.StandardModel.ElectroweakBringSchwingerBridgeReal` so that each module carries one archimedean step
 (issue #12834). The file's overview is in `ElectroweakBringSchwingerBridgeReal.lean`.
 
-Archimedean step: T1 ewBringZeroMode_eq_one_div_pi
+Archimedean step: T3 ewBringZeroMode_eq_one_div_pi (π enters as the Gauss–Bonnet area of Σ₄, a geometric step)
 -/
 
 set_option autoImplicit false

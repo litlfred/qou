@@ -177,9 +177,9 @@ The theorems in this file depend on:
 
 The two pair-Skein agreement bounds that once sat here were removed with the
 other model-vs-CODATA comparisons. Their side hypothesis
-(`|q^{1/2} + q^{-1/2} − 2.00228| < 1e-4`) is false by 4.3×, which is kept as
-`HadronicMass.pair_skein_denom_hypothesis_false`. Nothing in this file used
-them.
+(`|q^{1/2} + q^{-1/2} − 2.00228| < 1e-4`) is false by about 4× at the substrate; that
+evaluation is prose in `HadronicMassData` (its decimal-`q` lemma is archived in fsh-guts,
+`retired-lean/hadronic-mass-data-2026-12-11/`). Nothing in this file used them.
 -/
 
 end QOU.CODATAChain

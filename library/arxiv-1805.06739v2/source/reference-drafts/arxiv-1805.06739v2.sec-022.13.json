@@ -1,0 +1,15 @@
+{
+  "$schema": "folio-reference/v1",
+  "id": "arxiv-1805.06739v2.sec-022.13",
+  "type": "document",
+  "provenance": "extracted",
+  "derivedFrom": "library/arxiv-1805.06739v2/sections/sec-022-references.md",
+  "printed": "[Ca] ´Elie Cartan, Le principe de dualit´e et la th´eorie des groupes simple et semisimple, Bull.Sci.Math. 49 (1925) 361-374.",
+  "issued": {
+    "date-parts": [
+      [
+        1925
+      ]
+    ]
+  }
+}

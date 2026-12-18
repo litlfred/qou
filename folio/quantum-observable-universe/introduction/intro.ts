@@ -9,6 +9,11 @@ export default introduction({
   label: "prose:intro-philosophical-ramblings",
   renamedFrom: ["sec:introduction-overview", "sec:introduction-philosophical-ramblings"],
   meta: { position: "opening" },
+  uses: [
+    "prop:transcription-fibre-rank-two",
+    "prop:colour-strand-count",
+    "sec:introduction-named-choices",
+  ],
   // Epigraph (Born) at the head of the block (owner, 2026-12-07). It enters no proof.
   cites: [
     "born1978",

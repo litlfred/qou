@@ -172,7 +172,7 @@ import numpy as np  # noqa: E402
 from _precision import set_compute_dps  # noqa: E402
 from hecke_characters import build_seminormal_matrices, partitions_of  # noqa: E402
 from mass_at_3A_proper import atom_braid_word_3A  # noqa: E402
-from q_parameter import Q as Q0  # noqa: E402
+from q_parameter import q_at  # noqa: E402
 
 try:
     from witness_base import WitnessBuilder  # noqa: E402
@@ -180,10 +180,10 @@ try:
 except Exception:  # pragma: no cover
     _HAVE_WB = False
 
-set_compute_dps()
-
+set_compute_dps(85)
+Q0 = q_at(85)
 Q = float(Q0)
-H = Q - 1 / Q          # the Hecke parameter; sigma^-1 = sigma - h
+H = float(Q0 - 1 / Q0)  # the Hecke parameter; sigma^-1 = sigma - h
 PSD_TOL = 1e-9
 
 # Recorded verbatim from binding-link-psd-feasibility-probe.witness.json (H_3).

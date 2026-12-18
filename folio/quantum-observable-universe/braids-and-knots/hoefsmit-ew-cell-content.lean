@@ -35,7 +35,7 @@
     so it is not stated here as a theorem;
   * that the six patterns are the W±, Z±, H± carriers. That is a naming,
     recorded in `rem:hoefsmit-ew-cell-content-context`; its physical
-    content is `conj:electroweak-higgs-torus-link-triplet`.
+    content is `ident:electroweak-higgs-torus-link-triplet`.
 
   The pattern multiplicities (4,2,1,3,3,1,2,4), 20 in total, are recorded
   from an enumeration of the 76 standard tableaux of size 6, not derived.

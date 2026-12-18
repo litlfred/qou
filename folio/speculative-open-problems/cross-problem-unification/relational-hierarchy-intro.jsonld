@@ -1,0 +1,37 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/speculative-open-problems/blocks/sec-relational-hierarchy-intro",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "sec:relational-hierarchy-intro",
+  "kind": "prose",
+  "title": "From flat spoke tables to the six-rung relational obstruction poset",
+  "uses": [
+    "papers/speculative-open-problems/blocks/rem-graded-godel-consistency-reflection",
+    "papers/speculative-open-problems/blocks/rem-collatz-vtwo-dinf-refutation",
+    "papers/speculative-open-problems/blocks/rem-pnp-hochschild-two-axis-split",
+    "papers/speculative-open-problems/blocks/rem-rh-kummer-padic-lim1",
+    "papers/speculative-open-problems/blocks/rem-bsd-bring-h1-and-kummer-torsion-wall",
+    "papers/speculative-open-problems/blocks/rem-ym-coamenability-and-continuum-walls",
+    "papers/speculative-open-problems/blocks/rem-ym-ns-gm-torsion-coupling"
+  ],
+  "tags": [
+    "relational-hierarchy",
+    "obstruction-poset",
+    "millennium-problem",
+    "navier-stokes",
+    "rung-3b"
+  ],
+  "text": "relational-hierarchy-intro.md",
+  "meta": {
+    "position": "opening"
+  },
+  "provenance": "authored"
+}

@@ -1,4 +1,5 @@
 import QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods
+import QOU.Transcendental.MassTheory.BringDegenerationVanishingPeriods.PhiEquationK33
 import QOU.MassTheory.BringTwoAdicReduction
 import QOU.Core.BringCycleSumCusps
 

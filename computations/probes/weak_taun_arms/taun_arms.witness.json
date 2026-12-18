@@ -1,0 +1,34 @@
+{
+ "5/3_b=q0": {
+  "tau_s": "895.33",
+  "rel_vs_bottle": "0.01927",
+  "passes": false
+ },
+ "5/3_b=t": {
+  "tau_s": "866.9297",
+  "rel_vs_bottle": "-0.01306",
+  "passes": false
+ },
+ "5/3_b=t^2": {
+  "tau_s": "877.6596",
+  "rel_vs_bottle": "-0.0008429",
+  "passes": true
+ },
+ "A1_dlntau_dlnb_5/3": "0.675878",
+ "sharedG_b=q0": {
+  "tau_s": "878.58",
+  "rel_vs_bottle": "0.0002049",
+  "passes": true
+ },
+ "sharedG_b=t": {
+  "tau_s": "865.0936",
+  "rel_vs_bottle": "-0.01515",
+  "passes": false
+ },
+ "sharedG_b=t^2": {
+  "tau_s": "870.2714",
+  "rel_vs_bottle": "-0.009254",
+  "passes": true
+ },
+ "A1_dlntau_dlnb_sharedG": "0.318609"
+}

@@ -1,21 +1,18 @@
 import Mathlib.Data.Int.Basic
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
+import HeckeTemperleyLieb.MarkovTraceSymmetries
 
 /-!
-# QOU.BraidsAndKnots.PFromBraidMirror — the braid-mirror conjecture carrier
+# QOU.BraidsAndKnots.PFromBraidMirror — the braid mirror and its mirror law
 
-**Sibling-resolution carrier** for content block
-[`conj:p-from-braid-mirror`](p-from-braid-mirror.md): *the braid-diagram mirror*.
+Lean for content block [`prop:p-from-braid-mirror`](p-from-braid-mirror.md). The block's
+statement is proved by `p_from_braid_mirror_package` (section `OnCorpus`, at the end): the mirror
+`σᵢ^ε ↦ σᵢ^{-ε}` on signed words is an involution, negates the writhe, is not a trace symmetry at
+fixed `q` when `a ≠ 0`, and carries the writhe-normalised Markov trace at `(a, μ)` to the one at
+`(−a, μ⁻¹)`. Reading the mirror as parity (owner rulings 2026-12-07) is not encoded.
 
-**2026-12-07 (CP image).** Crossing reversal is read as parity again: the antiparticle is the
-mirror word (`P`) with the dual weights (`C`) (owner rulings 2026-12-07). From 2026-12-05 to
-2026-12-07 it was read as time reversal, not parity (Route A; owner tap "Reword the block only",
-issue #11821). The declarations keep their names (`PFromBraidMirror`, the map argument `P`) and
-their statements; only the reading of the map changes. The former `bar = P·C·T` factorisation
-stays withdrawn.
-
-**No instance is provided** — the honest open state for a conjecture (AGENTS.md §3b).
+The class `PFromBraidMirror` below is the older caller-supplied carrier of the structural claims.
 
 ## 2026-09-05 — this carrier used to assert nothing
 
@@ -92,12 +89,12 @@ Deliberately generic. The writhe is `ℤ`-valued and the `q`-datum is an arbitra
 `Q` — no ordering, no `Real`, nothing archimedean is needed to say what `P` does, so per
 §7c this stays over type variables rather than specialising.
 
--- Ref: [leitner2026] quantum-observable-universe/mass-theory/p-from-braid-mirror.ts
+-- Ref: [leitner2026] quantum-observable-universe/nuclear-interactions/p-from-braid-mirror.ts
 -/
 
 namespace QOU.BraidsAndKnots
 
-/-- **CONJECTURE (braid mirror).** The map `P` acts as the mirror reflection of the braid
+/-- **The braid-mirror carrier.** The map `P` acts as the mirror reflection of the braid
 diagram — `σᵢ^ε ↦ σᵢ^(−ε)` with `q` held fixed — negating the signed writhe. Under the
 2026-12-07 rulings this mirror is parity, the word part of the antiparticle (from 2026-12-05 to
 2026-12-07 it was read as time reversal).
@@ -109,8 +106,7 @@ false for maps that do not behave this way (see `pFromBraidMirror_refutable`).
 The `fixes_q` field is what separates this from the bar-involution: bar sends
 `σᵢ ↦ σᵢ⁻¹` *and* `q ↦ q⁻¹`, while `P` alone fixes `q`.
 
-**No instance is provided.** Downstream results consume this as
-`[PFromBraidMirror P w qOf]` and are genuinely conditional on it.
+Downstream results consume this as `[PFromBraidMirror P w qOf]`.
 
 -- Ref: [leitner2026] conj:p-from-braid-mirror -/
 class PFromBraidMirror {B : Type*} {Q : Type*}
@@ -231,5 +227,118 @@ theorem pFromBraidMirror_mirrorWord {n : ℕ} {Q : Type*} :
   involutive b := Prod.ext (mirror_involutive b.1) rfl
   writhe_neg b := writhe_mirror b.1
   fixes_q _ := rfl
+
+/-! ## The conjecture on the corpus objects (owner card 2026-12-14)
+
+The class above quantifies over a caller's braid type, map and writhe, so it never says which
+map is meant. Here the claim is stated on the corpus objects themselves: the signed braid words
+`List (Fin N × Bool)`, their evaluation `evalWord (stdα a) stdβ s` in any algebra carrying a
+Hecke family `sᵢ² = a·sᵢ + 1` (`a = q − q⁻¹`), the mirror `MarkovTraceSymmetries.mirror`
+(`σᵢ^ε ↦ σᵢ^(−ε)`) and a normalised Markov trace `t`. With `q` held fixed, *the mirror is a
+symmetry of the trace* is the Hecke-level reading of the block.
+
+`PFromBraidMirrorStatement` is that reading as a typed `Prop`. It is **refuted** for `a ≠ 0`
+(`pFromBraidMirrorStatement_refuted`, from `MarkovTraceSymmetries.mirror_not_trace_preserving`,
+witness the one-letter braid `σ₀`), and it **holds** at `a = 0`
+(`pFromBraidMirrorStatement_at_zero`), where `σᵢ⁻¹` and `σᵢ` evaluate alike. So the statement
+is neither `True` nor `False` as a predicate of the Hecke parameter: that is its non-vacuity
+witness. The identification of the mirror with physical parity is not a statement about these
+objects and is not encoded. Since 2026-12-15 the block states the mirror law, proved below.
+
+-- Ref: [leitner2026] conj:p-from-braid-mirror -/
+
+section OnCorpus
+
+open QOU.IwahoriHecke.MarkovTraceSymmetries QOU.IwahoriHecke.JonesNormalForm
+
+variable {R : Type*} [CommRing R] {N : ℕ} {A : Type*} [Ring A] [Algebra R A]
+
+/-- **`conj:p-from-braid-mirror` on the corpus objects.** The mirror of signed braid words
+preserves the Markov trace `t`, with the Hecke parameter `a` held fixed. -/
+def PFromBraidMirrorStatement (a : R) (s : ℕ → A) (t : A →ₗ[R] R) : Prop :=
+  ∀ w : List (Fin N × Bool),
+    t (evalWord (stdα a) stdβ s (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w)) =
+      t (evalWord (stdα a) stdβ s w)
+
+/-- **Refuted for `a ≠ 0`.** For every normalised Markov trace with `N ≥ 1` strands the mirror
+moves the trace of `σ₀` from `z` to `z − a`. -/
+theorem pFromBraidMirrorStatement_refuted {a z : R} {s : ℕ → A} (t : A →ₗ[R] R)
+    (ht1 : t 1 = 1) (hN : 0 < N)
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = z * t x)
+    (ha : a ≠ 0) : ¬ PFromBraidMirrorStatement (N := N) a s t := by
+  unfold PFromBraidMirrorStatement
+  exact mirror_not_trace_preserving z t ht1 hN hmark ha
+
+/-- At `a = 0` a letter and its mirror evaluate to the same element. -/
+theorem letter_mirror_zero (s : ℕ → A) (p : Fin N × Bool) :
+    letter (stdα (0 : R)) stdβ s (p.1, !p.2) = letter (stdα (0 : R)) stdβ s p := by
+  cases p with
+  | mk i e => cases e <;> simp [letter, stdα, stdβ]
+
+/-- **Holds at `a = 0`** (the non-vacuity witness on the other side): with `σᵢ⁻¹ = σᵢ` the
+mirror does not change the evaluated word, so any trace is preserved. -/
+theorem pFromBraidMirrorStatement_at_zero (s : ℕ → A) (t : A →ₗ[R] R) :
+    PFromBraidMirrorStatement (N := N) (0 : R) s t := by
+  unfold PFromBraidMirrorStatement
+  intro w
+  congr 1
+  induction w with
+  | nil => rfl
+  | cons p w ih =>
+    simp only [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror, List.map_cons, evalWord_cons] at ih ⊢
+    rw [letter_mirror_zero, ih]
+
+/-- The mirror on signed words is an involution. -/
+theorem corpus_mirror_involutive (w : List (Fin N × Bool)) :
+    _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror
+      (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) = w := by
+  induction w with
+  | nil => rfl
+  | cons p w ih =>
+    simp only [_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror, List.map_map,
+      List.map_cons] at ih ⊢
+    simp [ih]
+
+/-- **`prop:p-from-braid-mirror`, the mirror law (package).** On signed braid words with
+Hecke quadratic `sᵢ² = a·sᵢ + 1`, for every number of strands `N` and every `a`:
+1. the mirror is an involution and negates the writhe;
+2. for `N ≥ 1`, `tr(σ₀) = z` and `tr(σ₀⁻¹) = z − a`, so for `a ≠ 0` the mirror does not preserve
+   the Markov trace at fixed `a`;
+3. if `μ` normalises `(a, z)` then `μ⁻¹` normalises `(−a, z − a)` with the same loop value, and
+   the writhe-normalised trace of the mirror word at `(a, μ)` equals the writhe-normalised value
+   of the word under any normalised Markov trace with data `(−a, z − a)` at `μ⁻¹`
+   (with `a = q − q⁻¹`: `q ↦ q⁻¹`, `μ ↦ μ⁻¹`). -/
+theorem p_from_braid_mirror_package {a z : R} {s : ℕ → A} (hs : HeckeFamily N a 1 s)
+    (t : A →ₗ[R] R) (ht1 : t 1 = 1) (hcyc : ∀ x y : A, t (x * y) = t (y * x))
+    (hmark : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s '' Set.Iio k), t (x * s k) = z * t x)
+    {B : Type*} [Ring B] [Algebra R B] {s' : ℕ → B} (hs' : HeckeFamily N (-a) 1 s')
+    (t' : B →ₗ[R] R) (ht1' : t' 1 = 1) (hcyc' : ∀ x y : B, t' (x * y) = t' (y * x))
+    (hmark' : ∀ k, k < N → ∀ x ∈ Algebra.adjoin R (s' '' Set.Iio k),
+      t' (x * s' k) = (z - a) * t' x)
+    (μ : Rˣ) :
+    (∀ w : List (Fin N × Bool), _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror
+        (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) = w) ∧
+    (∀ w : List (Fin N × Bool), _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe
+        (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) =
+          -_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe w) ∧
+    (∀ hN : 0 < N, t (evalWord (stdα a) stdβ s [(⟨0, hN⟩, true)]) = z ∧
+        t (evalWord (stdα a) stdβ s [(⟨0, hN⟩, false)]) = z - a) ∧
+    (0 < N → a ≠ 0 → ¬ PFromBraidMirrorStatement (N := N) a s t) ∧
+    (IsNormaliser a z μ →
+      IsNormaliser (-a) (z - a) μ⁻¹ ∧ ((μ⁻¹ : Rˣ) : R) * (z - a) = μ * z) ∧
+    (∀ w : List (Fin N × Bool),
+      ((μ ^ _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe
+          (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w) : Rˣ) : R) *
+        t (evalWord (stdα a) stdβ s (_root_.QOU.IwahoriHecke.MarkovTraceSymmetries.mirror w))
+      = ((μ⁻¹ ^ _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe w : Rˣ) : R) *
+        t' (evalWord (stdα (-a)) stdβ s' w)) :=
+  ⟨corpus_mirror_involutive,
+   _root_.QOU.IwahoriHecke.MarkovTraceSymmetries.writhe_mirror,
+   fun hN => trace_sigma0_inv z t ht1 hN hmark,
+   fun hN ha => pFromBraidMirrorStatement_refuted t ht1 hN hmark ha,
+   isNormaliser_inv,
+   fun w => normalised_mirror_law hs z t ht1 hcyc hmark hs' t' ht1' hcyc' hmark' μ w⟩
+
+end OnCorpus
 
 end QOU.BraidsAndKnots

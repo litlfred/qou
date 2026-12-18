@@ -12,6 +12,6 @@ Hydrogen occupies the first cell of the first row (the $N = 0$
 harmonic-oscillator shell), where the nuclear side carries a single
 Borromean unit; heavier elements are built by adding shells to this
 seed.  Each element is then indexed by its braid representative
-together with its Hecke level, and the grid arranges these indices so
+together with its :refterm[Hecke]{#hecke-algebra} level, and the grid arranges these indices so
 that rows track the nuclear harmonic-oscillator level $N$ and columns
 track the :refterm[proton]{#categorical-proton} sub-shell filling order.
