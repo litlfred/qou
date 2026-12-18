@@ -26,7 +26,7 @@
     "substrate-q0",
     "obstruction"
   ],
-  "leanRef": "qou:QOU.MassTheory.qGaussianObstructionAtQ0",
+  "leanRef": "qou:QOU.EightfoldWay.q_gaussian_obstruction_and_touchard_hankel_positivity",
   "text": "q-gaussian-obstruction-at-q0.md",
   "leanSource": "q-gaussian-obstruction-at-q0.lean",
   "provenance": "authored"

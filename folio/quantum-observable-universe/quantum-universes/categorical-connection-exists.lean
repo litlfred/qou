@@ -7,7 +7,15 @@ import Mathlib.LinearAlgebra.Dual.Defs
 /-!
 # QOU.CategoricalConnection.exists — existence of categorical connections
 
-Trivial witness ∇₀ = d; non-trivial via ∇ = ∇₀ + ω with ω ∈ Ω¹(A) ⊗ Ad(A).
+`prop:categorical-connection-exists` is proved in the commutative (module) model by
+`CategoricalConnection.exists_kaehler_universal`: the de Rham differential
+`d : A → Ω[A⁄R]` satisfies the Leibniz rule, is universal among `R`-linear derivations,
+and its image spans `Ω[A⁄R]`.
+
+NOT proved: the braided, non-commutative case (`conj:categorical-connection-exists-braided`,
+bean qou-wsqv). `CategoricalConnection.exists` below is no longer a lean.ref and is not
+evidence for it: `QOU.CategoricalConnection` takes the right side of the Leibniz rule as a
+free field, so its witness (`Ω¹ := 𝟙`, `leibniz := rfl`) holds by construction.
 
 LaTeX: `\label{prop:categorical-connection-exists}`
 
@@ -23,11 +31,14 @@ namespace QOU
 
 universe u v
 
-/-- **Existence of categorical connections.**
+/-- **A `CategoricalConnection` term exists (vacuous; superseded).**
 
-    For every `FrobeniusHopfData C`, a `CategoricalConnection C fh`
-    term exists — the trivial witness being the de Rham differential
-    `∇₀ = d`; non-trivial witnesses add an `Ad(A)`-valued 1-form. -/
+    For every `FrobeniusHopfData C` this builds a `CategoricalConnection C fh` with
+    `Ω¹ := 𝟙`, `∇ := ρ⁻¹` (the inverse right unitor of `fh.obj`) and
+    `leibniz_rhs := fh.mul ≫ ∇`, so the Leibniz field holds by `rfl`. It is NOT the de Rham
+    differential and carries no Leibniz content, because the structure takes the right side of
+    the Leibniz rule as a free field. Superseded by `CategoricalConnection.exists_kaehler_universal`,
+    the lean.ref of `prop:categorical-connection-exists`. -/
 -- Ref: [kock2004]
 theorem CategoricalConnection.exists
     {C : Type u} [CategoryTheory.Category.{v} C]
@@ -52,5 +63,30 @@ theorem CategoricalConnection.exists_kaehler (R A : Type*) [CommRing R] [CommRin
     [Algebra R A] :
     ∃ c : Derivation R A (Ω[A⁄R]), ∀ a b : A, c (a * b) = a • c b + b • c a :=
   ⟨KaehlerDifferential.D R A, fun a b => (KaehlerDifferential.D R A).leibniz a b⟩
+
+/-- **`prop:categorical-connection-exists`** (module model). Let `A` be a commutative
+`R`-algebra and `Ω¹(A) = Ω[A⁄R]` its module of Kähler differentials, with the de Rham
+differential `d = KaehlerDifferential.D R A`. Then
+
+1. `d` satisfies the Leibniz rule `d(ab) = a·db + b·da`, so `∇₀ = d` is a connection;
+2. `d` is the universal one: for every `A`-module `M` (compatibly an `R`-module) and every
+   `R`-linear derivation `δ : A → M` there is exactly one `A`-linear `φ : Ω¹(A) → M` with
+   `φ ∘ d = δ`;
+3. `Ω¹(A)` is spanned over `A` by the image of `d`.
+
+Item 2 is what distinguishes `d` from the zero derivation, which also satisfies item 1. -/
+theorem CategoricalConnection.exists_kaehler_universal (R A : Type*) [CommRing R] [CommRing A]
+    [Algebra R A] :
+    (∀ a b : A, KaehlerDifferential.D R A (a * b)
+        = a • KaehlerDifferential.D R A b + b • KaehlerDifferential.D R A a) ∧
+    (∀ (M : Type*) [AddCommGroup M] [Module R M] [Module A M] [IsScalarTower R A M]
+        (δ : Derivation R A M),
+        ∃! φ : Ω[A⁄R] →ₗ[A] M, φ.compDer (KaehlerDifferential.D R A) = δ) ∧
+    Submodule.span A (Set.range (KaehlerDifferential.D R A)) = ⊤ := by
+  refine ⟨fun a b => (KaehlerDifferential.D R A).leibniz a b, fun M _ _ _ _ δ => ?_,
+    KaehlerDifferential.span_range_derivation R A⟩
+  refine ⟨δ.liftKaehlerDifferential, δ.liftKaehlerDifferential_comp, fun φ hφ => ?_⟩
+  exact Derivation.liftKaehlerDifferential_unique _ _
+    (hφ.trans δ.liftKaehlerDifferential_comp.symm)
 
 end QOU

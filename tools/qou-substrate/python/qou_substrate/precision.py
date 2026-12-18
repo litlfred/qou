@@ -225,6 +225,41 @@ def fmt(value: Any, dps: int | None = None, strip_zeros: bool = False) -> str:
         return mp.nstr(value, dps, strip_zeros=strip_zeros)
     return str(value)
 
+def fmt_datum(value: Any, sig_digits: int) -> str:
+    """Serialize an INPUT DATUM at the significant figures it is known to.
+
+    For a field that records a measured or tabulated input (CAL-1 m_e, a
+    CODATA mass, an AME binding energy), not a computed result. ``fmt``
+    prints at ``OUTPUT_DPS`` (60), and such a constant is usually built at
+    50 dps from a short decimal, so ``fmt`` publishes the binary tail:
+    ``2.22456619999999999999999999999999999999999999999999734095406`` for
+    the AME datum ``2.2245662``. Sixty digits, eight of them known. This
+    writes the datum as it is known: ``fmt_datum(AME_B_2H, 8)`` gives
+    ``"2.2245662"``.
+
+    Owner card 2026-12-15 ("Fix at the record, plus a ratchet", bean
+    qou-rj7d): producers switch their input-constant fields to this helper
+    as each is touched; ``computations/audits/short_decimal_padding_audit.py
+    --strict`` keeps the count of padded fields from growing.
+
+    Parameters
+    ----------
+    value : mpf, int, or str
+        The datum. A string is read as an exact decimal.
+    sig_digits : int
+        Significant figures of the source table entry (``2.2245662`` -> 8,
+        ``0.51099895069`` -> 11).
+    """
+    if isinstance(sig_digits, bool) or not isinstance(sig_digits, int) \
+            or sig_digits < 1:
+        raise ValueError(f"sig_digits must be a positive int, got {sig_digits!r}")
+    if isinstance(value, float):
+        raise TypeError("fmt_datum takes an mpf, int or decimal string, not a "
+                        "float64 (it would print the double's digits)")
+    with mp.workdps(max(sig_digits + 10, mp.dps)):
+        return mp.nstr(mpf(value), sig_digits, strip_zeros=False)
+
+
 # ── JSON-safe non-finite serialization ───────────────────────────
 #
 # WHY THIS EXISTS. `json.dump` writes bare `NaN`, `Infinity` and `-Infinity`
@@ -367,6 +402,7 @@ __all__ = [
     "set_compute_dps",
     "str_at_true_precision",
     "fmt",
+    "fmt_datum",
     "NONFINITE_MARKERS",
     "json_safe_float",
     "f64_repr_strings",

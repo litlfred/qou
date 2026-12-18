@@ -3,7 +3,7 @@ blocker backwards, they funnel into **three** missing objects. Closing any one
 of them would move a whole family of parameters at once, which is what makes the
 grouping worth stating rather than listing the parameters individually.
 
-## A three-dimensional flavour object
+**A three-dimensional flavour object**
 
 **Gates** every quark row, every hypercharge value, the meson octet, the baryon
 decuplet, every inter-multiplet mass splitting, the $\eta'$, all four CKM
@@ -32,7 +32,7 @@ whether it contains an $\mathrm{SU}(3)$-like sub-object.
 This is a re-posing, not an exclusion. Nothing here says $\mathrm{SU}(3)$ is
 absent.
 
-## The intra-nucleon electromagnetic self-energy
+**The intra-nucleon electromagnetic self-energy**
 
 **Gates** the up–down quark mass difference. Its experimental source is the
 proton–neutron splitting minus the electromagnetic self-energy, and the
@@ -57,7 +57,7 @@ nucleon masses. The mirror front needs an inter-nucleon pair term; this front
 needs an intra-nucleon self-energy. They are different objects that happened to
 share a description.
 
-## The content-to-braid map
+**The content-to-braid map**
 
 **Gates** the charmed-hadron spectrum, the strange and charm masses, the
 $D$-meson mass, hypercharge on strange states, and thereby the normalisation of

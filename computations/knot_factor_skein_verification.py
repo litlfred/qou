@@ -6,7 +6,7 @@ Establishes three checkable facts (audit
 docs/audits/2026-06-07-knot-factor-skein-verification.md):
 
 1. The Skein product a_K = prod_c (1 + sign(c)*h) with the per-knot
-   crossing signs of nuclear-knot-classification.md expands EXACTLY to
+   crossing signs of nuclear-word-classification.md expands EXACTLY to
    the canonical knot-factor column:  A=2 -> 1+h, A=3 -> 1-h^2,
    A=4 -> (1-h^2)^2.   (internal consistency between the two blocks)
 
@@ -112,7 +112,7 @@ def main():
             "Bounded verification of Step 4 of conj:knot-factor-frobenius-"
             "pairing: the Skein product prod(1+sign(c)h) reproduces the "
             "canonical a_K column (1+h, 1-h^2, (1-h^2)^2) of "
-            "nuclear-knot-classification; 1-h^2=4-[3]_q; and a_K is the "
+            "nuclear-word-classification; 1-h^2=4-[3]_q; and a_K is the "
             "h-content reduction, not the literal figure-8 Jones invariant."
         ),
         "computation": {"engine": "python+sympy",
@@ -124,7 +124,7 @@ def main():
         "refs": [
             "docs/audits/2026-06-07-knot-factor-skein-verification.md",
             "folio/quantum-observable-universe/mass-theory/knot-factor-frobenius-pairing.md",
-            "folio/quantum-observable-universe/mass-theory/nuclear-knot-classification.md",
+            "folio/quantum-observable-universe/mass-theory/nuclear-word-classification.md",
         ],
     }
     import sys as _sys  # noqa: E402 — P30 rollup (bean cmiy)
@@ -154,7 +154,7 @@ def main():
             computed=str(len(_symbolic_ok)),
             expected=str(len(table) + 1),
             source="3 Skein products prod(1+sign(c)h) vs the canonical a_K "
-                   "column of nuclear-knot-classification, plus the identity "
+                   "column of nuclear-word-classification, plus the identity "
                    "1 - h^2 == 4 - [3]_q; each verdict is sp.simplify(...) == 0",
         )
         .add_assertion(

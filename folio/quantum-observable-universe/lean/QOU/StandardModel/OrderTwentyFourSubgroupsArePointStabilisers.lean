@@ -48,9 +48,8 @@ theorem setStab_fixes_point :
   decide +kernel
 
 /-- **Every subgroup of order 24 in `S₅` fixes a point.** -/
-theorem fixes_point_of_card (H : Subgroup (Perm (Fin 5))) (hH : Nat.card H = 24) :
+theorem fixes_point_of_card (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)] (hH : Nat.card H = 24) :
     ∃ i : Fin 5, ∀ g ∈ H, g i = i := by
-  classical
   set O : Finset (Fin 5) := univ.filter (fun j => ∃ g ∈ H, g 0 = j) with hO
   -- the Mathlib orbit is `O`
   have horb : MulAction.orbit H (0 : Fin 5) = (O : Set (Fin 5)) := by
@@ -100,9 +99,8 @@ theorem fixes_point_of_card (H : Subgroup (Perm (Fin 5))) (hH : Nat.card H = 24)
     exact ⟨i, fun g hg => hi g (hsub g hg)⟩
 
 /-- **Every subgroup of order 24 in `S₅` is a point stabiliser `Stab(i)`.** -/
-theorem eq_stab_of_card (H : Subgroup (Perm (Fin 5))) (hH : Nat.card H = 24) :
+theorem eq_stab_of_card (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)] (hH : Nat.card H = 24) :
     ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i := by
-  classical
   obtain ⟨i, hi⟩ := fixes_point_of_card H hH
   have hsub : univ.filter (fun g => g ∈ H) ⊆ stab i := fun g hg => by
     replace hg : g ∈ H := by simpa using hg
@@ -120,7 +118,7 @@ theorem card_of_index_five (H : Subgroup (Perm (Fin 5))) (h : H.index = 5) :
   norm_num [Nat.factorial] at this; omega
 
 /-- **Every index-five subgroup of `S₅` is a point stabiliser.** -/
-theorem eq_stab_of_index_five (H : Subgroup (Perm (Fin 5))) (h : H.index = 5) :
+theorem eq_stab_of_index_five (H : Subgroup (Perm (Fin 5))) [DecidablePred (· ∈ H)] (h : H.index = 5) :
     ∃ i : Fin 5, ∀ g, g ∈ H ↔ g ∈ stab i :=
   eq_stab_of_card H (card_of_index_five H h)
 

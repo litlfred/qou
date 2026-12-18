@@ -14,34 +14,19 @@ polynomial `U_{n-1}(s)`, hence lies in that fixed field.
 
 This file proves the consequence directly and for **all** `n`, without needing
 the Chebyshev identity or any field theory: the numerator and denominator of
-`[n]_q` are each bar-**anti**-symmetric, and their quotient is therefore
-bar-symmetric.  The two minus signs cancel.
+`[n]_q` are each bar-**anti**-symmetric, and their product with the inverse unit
+denominator is therefore bar-symmetric.  The two minus signs cancel.
 
-**What this is for.**  A gate that admits an entire infinite family cannot select
-one member of it.  This theorem is that statement made permanent for the
-q-integer family: no candidate generator built from symmetric q-integers can ever
-be distinguished from another by bar-parity.  It is a *negative* result about the
-gate, not a claim about which generator is correct.
-
-**Base ring (§7c).**  Generic `{R : Type*} [Field R]` — `Field` only because
-`[n]_q` needs `q⁻¹`.  No ordering, no `Real.sqrt`, no archimedean construct, no
-numerical `q₀`.  Pre-archimedean throughout.
-
-The `BarInvolution` class and `IsCPEven` are reused from
-`QOU.StandardModel.ThetaQcdFramingCp`, which declares them in-library precisely
-so downstream files need not depend on the content-block sibling
-(`braids-and-knots/bar-involution.lean`) being compiled.  That sibling carries a
-richer algebra but sits outside the `QOU` Lake glob and is imported by nothing.
+**Base ring (§7c).**  Generic `{R : Type*} [CommRing R] [BarInvolution R]` with
+units `q d : Rˣ` witnessing `(d : R) = q − q⁻¹`.  No ordering, no `Real.sqrt`,
+no archimedean construct, no numerical `q₀`.  Pre-archimedean throughout.
 -/
 
 namespace QOU.BraidKnot.QuantumIntBarSymmetric
 
 open QOU.StandardModel.ThetaQCDFraming
 
-variable {R : Type*}
-
-section Ring
-variable [CommRing R] [BarInvolution R]
+variable {R : Type*} [CommRing R] [BarInvolution R]
 
 /-- `bar 0 = 0`, from additivity alone. -/
 theorem bar_zero' : BarInvolution.bar (0 : R) = 0 := by
@@ -62,79 +47,87 @@ theorem bar_sub' (x y : R) :
     BarInvolution.bar (x - y) = BarInvolution.bar x - BarInvolution.bar y := by
   rw [sub_eq_add_neg, BarInvolution.bar_add, bar_neg', ← sub_eq_add_neg]
 
-end Ring
+/-- `bar` commutes with natural powers. -/
+theorem bar_pow' (x : R) (n : ℕ) :
+    BarInvolution.bar (x ^ n) = (BarInvolution.bar x) ^ n := by
+  induction n with
+  | zero => simp [BarInvolution.bar_one]
+  | succ n ih => simp [pow_succ, BarInvolution.bar_mul, ih]
 
-section Field
-variable [Field R] [BarInvolution R]
+/-- `bar` induces a unit involution on `Rˣ`. -/
+def barUnit (x : Rˣ) : Rˣ where
+  val := BarInvolution.bar (x : R)
+  inv := BarInvolution.bar (↑x⁻¹ : R)
+  val_inv := by rw [← BarInvolution.bar_mul, x.mul_inv, BarInvolution.bar_one]
+  inv_val := by rw [← BarInvolution.bar_mul, x.inv_mul, BarInvolution.bar_one]
 
-/-- `bar` commutes with inversion on nonzero elements: from `bar_mul` and
-    `bar_one`, `bar x * bar x⁻¹ = 1`. -/
-theorem bar_inv' {x : R} (hx : x ≠ 0) :
-    BarInvolution.bar x⁻¹ = (BarInvolution.bar x)⁻¹ := by
-  have h : BarInvolution.bar x * BarInvolution.bar x⁻¹ = 1 := by
-    rw [← BarInvolution.bar_mul, mul_inv_cancel₀ hx, BarInvolution.bar_one]
-  have hbx : BarInvolution.bar x ≠ 0 := by
-    intro hz
-    rw [hz, zero_mul] at h
-    exact zero_ne_one h
-  calc BarInvolution.bar x⁻¹
-      = (BarInvolution.bar x)⁻¹ * (BarInvolution.bar x * BarInvolution.bar x⁻¹) := by
-        rw [← mul_assoc, inv_mul_cancel₀ hbx, one_mul]
-    _ = (BarInvolution.bar x)⁻¹ := by rw [h, mul_one]
+/-- `bar` commutes with unit inversion. -/
+theorem bar_inv' (x : Rˣ) :
+    BarInvolution.bar (↑x⁻¹ : R) = (↑(barUnit x)⁻¹ : R) := rfl
 
-/-- The bar action on the substrate parameter is an involution on `q`:
+/-- The bar action on the deformation unit is an involution on `q`:
     `bar q = q⁻¹` forces `bar q⁻¹ = q`. -/
-theorem bar_inv_eq {q : R} (hbarq : BarInvolution.bar q = q⁻¹) :
-    BarInvolution.bar q⁻¹ = q := by
-  have := BarInvolution.bar_involutive q
+theorem bar_inv_eq (q : Rˣ) (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R)) :
+    BarInvolution.bar (↑q⁻¹ : R) = (q : R) := by
+  have := BarInvolution.bar_involutive (q : R)
   rwa [hbarq] at this
 
-/-- The **symmetric** q-integer `[n]_q = (qⁿ - q⁻ⁿ)/(q - q⁻¹)`. -/
-noncomputable def quantumInt (n : ℕ) (q : R) : R :=
-  (q ^ n - (q ^ n)⁻¹) / (q - q⁻¹)
+/-- The **symmetric** q-integer `[n]_q = (qⁿ - q⁻ⁿ)·d⁻¹` for units `q d : Rˣ`
+    with `(d : R) = q - q⁻¹`. -/
+def quantumInt (n : ℕ) (q d : Rˣ) : R :=
+  ((q : R) ^ n - (↑q⁻¹ : R) ^ n) * (↑d⁻¹ : R)
 
 /-- The numerator `qⁿ - q⁻ⁿ` is bar-**anti**-symmetric, for every `n`. -/
-theorem numerator_bar_antisymmetric {q : R}
-    (hbarq : BarInvolution.bar q = q⁻¹) (n : ℕ) :
-    BarInvolution.bar (q ^ n - (q ^ n)⁻¹) = -(q ^ n - (q ^ n)⁻¹) := by
-  have hpow : BarInvolution.bar (q ^ n) = (q ^ n)⁻¹ := bar_qpow hbarq n
-  have hinv : BarInvolution.bar ((q ^ n)⁻¹) = q ^ n := by
-    have := BarInvolution.bar_involutive (q ^ n)
-    rwa [hpow] at this
-  rw [bar_sub', hpow, hinv, neg_sub]
+theorem numerator_bar_antisymmetric (q : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R)) (n : ℕ) :
+    BarInvolution.bar ((q : R) ^ n - (↑q⁻¹ : R) ^ n) = -((q : R) ^ n - (↑q⁻¹ : R) ^ n) := by
+  rw [bar_sub', bar_pow', bar_pow', hbarq, bar_inv_eq q hbarq, neg_sub]
 
 /-- The denominator `q - q⁻¹` is bar-**anti**-symmetric. -/
-theorem denominator_bar_antisymmetric {q : R}
-    (hbarq : BarInvolution.bar q = q⁻¹) :
-    BarInvolution.bar (q - q⁻¹) = -(q - q⁻¹) := by
-  rw [bar_sub', hbarq, bar_inv_eq hbarq, neg_sub]
+theorem denominator_bar_antisymmetric (q : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R)) :
+    BarInvolution.bar ((q : R) - (↑q⁻¹ : R)) = -((q : R) - (↑q⁻¹ : R)) := by
+  rw [bar_sub', hbarq, bar_inv_eq q hbarq, neg_sub]
+
+/-- The inverse unit denominator `d⁻¹` is also bar-**anti**-symmetric. -/
+theorem denominator_inv_bar_antisymmetric (q d : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R))
+    (hd : (d : R) = (q : R) - (↑q⁻¹ : R)) :
+    BarInvolution.bar (↑d⁻¹ : R) = -(↑d⁻¹ : R) := by
+  have hbd : BarInvolution.bar (d : R) = -(d : R) := by
+    rw [hd, denominator_bar_antisymmetric q hbarq]
+  have h1 : (-(d : R)) * BarInvolution.bar (↑d⁻¹ : R) = 1 := by
+    rw [← hbd, ← BarInvolution.bar_mul, d.mul_inv, BarInvolution.bar_one]
+  have h2 : (d : R) * (-BarInvolution.bar (↑d⁻¹ : R)) = 1 := by
+    linear_combination h1
+  have h3 : -BarInvolution.bar (↑d⁻¹ : R) = (↑d⁻¹ : R) :=
+    Units.eq_inv_of_mul_eq_one_left h2
+  linear_combination -h3
 
 /-- **Every symmetric q-integer is bar-symmetric.**
 
-    Both numerator and denominator are bar-anti-symmetric; the two signs cancel
-    in the quotient.  Holds for all `n : ℕ` with no further hypotheses beyond
-    `bar q = q⁻¹` and a nonvanishing denominator. -/
-theorem quantumInt_isCPEven {q : R}
-    (hbarq : BarInvolution.bar q = q⁻¹) (hden : q - q⁻¹ ≠ 0) (n : ℕ) :
-    IsCPEven (quantumInt n q) := by
+    Both numerator and inverse denominator are bar-anti-symmetric; the two signs
+    cancel in the product.  Holds for all `n : ℕ` over any `[CommRing R]`. -/
+theorem quantumInt_isCPEven (q d : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R))
+    (hd : (d : R) = (q : R) - (↑q⁻¹ : R)) (n : ℕ) :
+    IsCPEven (quantumInt n q d) := by
   unfold IsCPEven quantumInt
-  rw [div_eq_mul_inv, BarInvolution.bar_mul, bar_inv' hden,
-      numerator_bar_antisymmetric hbarq n, denominator_bar_antisymmetric hbarq,
-      ← neg_inv, mul_neg, neg_mul, neg_neg, ← div_eq_mul_inv]
+  rw [BarInvolution.bar_mul, numerator_bar_antisymmetric q hbarq n,
+      denominator_inv_bar_antisymmetric q d hbarq hd, neg_mul_neg]
 
 /-- Restated as the parity statement the S1 argument uses: the bar-parity gate
     admits `[n]_q` for **every** `n`, so it cannot distinguish between them. -/
-theorem parity_gate_admits_all_quantumInt {q : R}
-    (hbarq : BarInvolution.bar q = q⁻¹) (hden : q - q⁻¹ ≠ 0) :
-    ∀ n : ℕ, IsCPEven (quantumInt n q) :=
-  fun n => quantumInt_isCPEven hbarq hden n
+theorem parity_gate_admits_all_quantumInt (q d : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R))
+    (hd : (d : R) = (q : R) - (↑q⁻¹ : R)) :
+    ∀ n : ℕ, IsCPEven (quantumInt n q d) :=
+  fun n => quantumInt_isCPEven q d hbarq hd n
 
 /-- Adding the bar-involution image of the denominator to the denominator itself yields zero. -/
-theorem denominator_bar_add_self_eq_zero {q : R}
-    (hbarq : BarInvolution.bar q = q⁻¹) :
-    BarInvolution.bar (q - q⁻¹) + (q - q⁻¹) = 0 := by
-  rw [denominator_bar_antisymmetric hbarq, neg_add_cancel]
-
-end Field
+theorem denominator_bar_add_self_eq_zero (q : Rˣ)
+    (hbarq : BarInvolution.bar (q : R) = (↑q⁻¹ : R)) :
+    BarInvolution.bar ((q : R) - (↑q⁻¹ : R)) + ((q : R) - (↑q⁻¹ : R)) = 0 := by
+  rw [denominator_bar_antisymmetric q hbarq, neg_add_cancel]
 
 end QOU.BraidKnot.QuantumIntBarSymmetric

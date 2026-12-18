@@ -1,0 +1,66 @@
+{
+ "electron sigma0 sigma1 sigma0 in B3 (catalogue)": {
+  "n": 3,
+  "letters": [
+   1,
+   2,
+   1
+  ],
+  "order": null,
+  "orders_over_rotations": {
+   "[1, 2, 1]": null,
+   "[2, 1, 1]": 1,
+   "[1, 1, 2]": 1
+  }
+ },
+ "electron sigma0^2 sigma1 in B3 (conjugate)": {
+  "n": 3,
+  "letters": [
+   1,
+   1,
+   2
+  ],
+  "order": 1,
+  "orders_over_rotations": {
+   "[1, 1, 2]": 1,
+   "[1, 2, 1]": null,
+   "[2, 1, 1]": 1
+  }
+ },
+ "electron sigma0^2 in B2 (N26 ruling)": {
+  "n": 2,
+  "letters": [
+   1,
+   1
+  ],
+  "order": 1,
+  "orders_over_rotations": {
+   "[1, 1]": 1
+  }
+ },
+ "pion / kaon sigma0^2 in B2": {
+  "n": 2,
+  "letters": [
+   1,
+   1
+  ],
+  "order": 1,
+  "orders_over_rotations": {
+   "[1, 1]": 1
+  }
+ },
+ "sigma0^2 sigma1^-1 in B3 (negative stabilisation)": {
+  "n": 3,
+  "letters": [
+   1,
+   1,
+   -2
+  ],
+  "order": 1,
+  "orders_over_rotations": {
+   "[1, 1, -2]": 1,
+   "[1, -2, 1]": 1,
+   "[-2, 1, 1]": 1
+  }
+ }
+}

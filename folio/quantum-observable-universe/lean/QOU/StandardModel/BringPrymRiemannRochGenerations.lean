@@ -1270,7 +1270,7 @@ theorem anomaly_matching_and_h0_only_refutation {R : Type*} [CommRing R] [IsDoma
     the untwisted $[4,1]$ representation; under `permActH0K` below (twisting by $\mathrm{sgn}$)
     it carries Bring's canonical differential representation $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong [2,1,1,1]$
     (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`). -/
-def BringStdSubmodule (F : Type*) [Field F] : Submodule F (Fin 5 → F) where
+def BringStdSubmodule (F : Type*) [CommRing F] : Submodule F (Fin 5 → F) where
   carrier := { x | ∑ i : Fin 5, x i = 0 }
   add_mem' {a b} ha hb := by
     change ∑ i : Fin 5, (a i + b i) = 0
@@ -1284,7 +1284,7 @@ def BringStdSubmodule (F : Type*) [Field F] : Submodule F (Fin 5 → F) where
     rw [← Finset.mul_sum, hx, mul_zero]
 
 /-- $F$-linear $S_5$ permutation action on `BringStdSubmodule F`. -/
-def permActStd {F : Type*} [Field F] (σ : Equiv.Perm (Fin 5)) :
+def permActStd {F : Type*} [CommRing F] (σ : Equiv.Perm (Fin 5)) :
     BringStdSubmodule F →ₗ[F] BringStdSubmodule F where
   toFun x := ⟨permVec σ x.1, by
     change ∑ i : Fin 5, x.1 (σ⁻¹ i) = 0
@@ -1294,7 +1294,7 @@ def permActStd {F : Type*} [Field F] (σ : Equiv.Perm (Fin 5)) :
   map_smul' _ _ := by ext i; rfl
 
 /-- The $S_4$-invariant vector `(1, 1, 1, 1, -4) ∈ BringStdSubmodule F`. -/
-def singletStd (F : Type*) [Field F] : BringStdSubmodule F :=
+def singletStd (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, 1, 1, 1, -4], by
     change ∑ i : Fin 5, (![1, 1, 1, 1, -4] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]
@@ -1302,13 +1302,13 @@ def singletStd (F : Type*) [Field F] : BringStdSubmodule F :=
     ring⟩
 
 /-- Canonical $S_4$-invariant linear functional `x ↦ x 4` on `BringStdSubmodule F`. -/
-def evalFourStd (F : Type*) [Field F] : BringStdSubmodule F →ₗ[F] F where
+def evalFourStd (F : Type*) [CommRing F] : BringStdSubmodule F →ₗ[F] F where
   toFun x := x.1 4
   map_add' _ _ := rfl
   map_smul' _ _ := rfl
 
 /-- Root basis `e_j - e_4` ($j \in \{0,1,2,3\}$) of `BringStdSubmodule F`. -/
-def stdBasisVec (F : Type*) [Field F] (j : Fin 4) : BringStdSubmodule F :=
+def stdBasisVec (F : Type*) [CommRing F] (j : Fin 4) : BringStdSubmodule F :=
   let j5 : Fin 5 := ⟨j.val, by omega⟩
   ⟨fun k => if k = j5 then 1 else if k = 4 then -1 else 0, by
     change (∑ k : Fin 5, (if k = j5 then (1 : F) else if k = 4 then -1 else 0)) = 0
@@ -1316,7 +1316,7 @@ def stdBasisVec (F : Type*) [Field F] (j : Fin 4) : BringStdSubmodule F :=
     fin_cases j <;> simp [j5]⟩
 
 /-- Decomposition of any `x ∈ BringStdSubmodule F` in `stdBasisVec F`. -/
-theorem eq_sum_stdBasisVec {F : Type*} [Field F] (x : BringStdSubmodule F) :
+theorem eq_sum_stdBasisVec {F : Type*} [CommRing F] (x : BringStdSubmodule F) :
     x = ∑ j : Fin 4, (x.1 ⟨j.val, by omega⟩) • stdBasisVec F j := by
   have hsum := x.2
   change ∑ i : Fin 5, x.1 i = 0 at hsum
@@ -1504,7 +1504,7 @@ private theorem permSignField_sq {F : Type*} [Ring F] (σ : Equiv.Perm (Fin 5)) 
 /-- True $S_5 = \mathrm{Aut}^+(\mathcal{B})$ action on Bring's canonical differential space
     $H^0(\mathcal{B}, K_{\mathcal{B}}) \cong V_{\mathrm{std}}(F) \otimes \mathrm{sgn} = [2, 1, 1, 1]$
     (`QOU.Brings.SymmetryQuotientGenus.h0K_character_forced`). -/
-def permActH0K {F : Type*} [Field F] (σ : Equiv.Perm (Fin 5)) :
+def permActH0K {F : Type*} [CommRing F] (σ : Equiv.Perm (Fin 5)) :
     BringStdSubmodule F →ₗ[F] BringStdSubmodule F where
   toFun x := permSignField F σ • permActStd σ x
   map_add' _ _ := by simp [smul_add]
@@ -1513,14 +1513,14 @@ def permActH0K {F : Type*} [Field F] (σ : Equiv.Perm (Fin 5)) :
     change permSignField F σ * (c * x.1 (σ⁻¹ i)) = c * (permSignField F σ * x.1 (σ⁻¹ i))
     ring
 
-@[simp] theorem permActH0K_one {F : Type*} [Field F] (x : BringStdSubmodule F) :
+@[simp] theorem permActH0K_one {F : Type*} [CommRing F] (x : BringStdSubmodule F) :
     permActH0K (1 : Equiv.Perm (Fin 5)) x = x := by
   change permSignField F 1 • permActStd 1 x = x
   have hs1 : permSignField F 1 = 1 := by simp [permSignField]
   rw [hs1, one_smul]
   ext i; simp [permActStd]
 
-theorem permActH0K_mul {F : Type*} [Field F]
+theorem permActH0K_mul {F : Type*} [CommRing F]
     (σ τ : Equiv.Perm (Fin 5)) (x : BringStdSubmodule F) :
     permActH0K (σ * τ) x = permActH0K σ (permActH0K τ x) := by
   have hsm : permSignField F (σ * τ) = permSignField F σ * permSignField F τ := by
@@ -1532,19 +1532,19 @@ theorem permActH0K_mul {F : Type*} [Field F]
   rfl
 
 /-- Hadamard Klein-four vector `u₁ = (1, 1, -1, -1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec1 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec1 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, 1, -1, -1, 0], by
     change ∑ i : Fin 5, (![1, 1, -1, -1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
 
 /-- Hadamard Klein-four vector `u₂ = (1, -1, 1, -1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec2 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec2 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, -1, 1, -1, 0], by
     change ∑ i : Fin 5, (![1, -1, 1, -1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩
 
 /-- Hadamard Klein-four vector `u₃ = (1, -1, -1, 1, 0) ∈ BringStdSubmodule F`. -/
-def kleinVec3 (F : Type*) [Field F] : BringStdSubmodule F :=
+def kleinVec3 (F : Type*) [CommRing F] : BringStdSubmodule F :=
   ⟨![1, -1, -1, 1, 0], by
     change ∑ i : Fin 5, (![1, -1, -1, 1, 0] : Fin 5 → F) i = 0
     rw [Fin.sum_univ_five]; dsimp; ring⟩

@@ -22,7 +22,7 @@ def _refuse_raw(o):
     raise TypeError(f"unserialised value of type {type(o).__name__}")
 
 
-mp.mp.dps = 50
+mp.mp.dps = 70  # COMPUTE_DPS (qou_substrate.precision: 70 compute, 60 output)
 q0 = mp.mpf(Q_50_DIGIT_STR)
 h = q0 - 1 / q0
 C_RULED = q0 ** 2                                   # owner ruling 2026-12-03 (unsigned holonomy), Conditional

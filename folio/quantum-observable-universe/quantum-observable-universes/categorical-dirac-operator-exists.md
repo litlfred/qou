@@ -1,4 +1,4 @@
-Let $R$ be a commutative ring and $\mathbf{C}$ an $R$-linear braided monoidal category with Frobenius–Hopf object $A$, multiplication $\mu \colon A \otimes A \to A$ and :refterm[categorical connection]{#categorical-connection} $\nabla \colon A \to A \otimes \Omega^1(A)$. Let $\iota \colon \Omega^1(A) \to A$ be an interior product, let $q \in R$ be a unit with inverse $q^{-1}$, and let $N \in \mathrm{End}_{\mathbf{C}}(A)$ be an endomorphism representative of $\nabla$. Put
+Over any [aether algebra](#def:aether-parameter) $R$ (with unit $q \in R^{\times}$ and inverse $q^{-1}$), let $\mathbf{C}$ be an $R$-linear braided monoidal category with Frobenius–Hopf object $A$, multiplication $\mu \colon A \otimes A \to A$ and :refterm[categorical connection]{#categorical-connection} $\nabla \colon A \to A \otimes \Omega^1(A)$. Let $\iota \colon \Omega^1(A) \to A$ be an interior product and let $N \in \mathrm{End}_{\mathbf{C}}(A)$ be an endomorphism representative of $\nabla$. Put
 $$
   P \;=\; \mu \circ (1_A \otimes \iota) \circ \nabla \colon A \to A .
 $$

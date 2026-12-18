@@ -1,0 +1,102 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0102",
+  "status": "decided",
+  "kind": "working-instruction",
+  "title": "Review every bean for applicability before draining it",
+  "decides": "Review every bean for applicability before draining it",
+  "statement": "Review every bean for applicability before draining it.",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "accuracy",
+    "conjectures"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L348",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L348",
+      "quote": "Make sure as you do the bean drains, especially the older ones, that they are reviewed for applicability. With the current working assumptions and the revived results. Please do a critical analysis"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "pull-request",
+      "ref": "#9136",
+      "url": "https://github.com/litlfred/qou/pull/9136"
+    },
+    {
+      "kind": "bean",
+      "ref": "qou-bean"
+    }
+  ],
+  "decidedAt": "2026-11-22",
+  "raisedAt": "2026-11-22",
+  "history": [
+    {
+      "at": "2026-11-22",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 348"
+    }
+  ],
+  "summary": "Review every bean for applicability before draining it",
+  "createdAt": "2026-11-22",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L348",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "9136",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

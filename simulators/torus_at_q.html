@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Torus at q: shears and traces</title>
+<link rel="stylesheet" href="lib/qou-figure.css">
+<script src="lib/qou-sim.js"></script>
+<style>
+:root{--ink:#16181c;--ctx:#8a8f96;--ghost:#d5d7da;--acc:#1f4e9e;--c1:#1f4e9e;--c2:#f0a03a;--c3:#2a9d55;--c4:#8e44ad;--c5:#c0392b;--fa:#dfe8f5;--fb:#f6e7cc}
+*{box-sizing:border-box;min-width:0}
+body{font-family:"DejaVu Serif","STIX Two Text",Georgia,serif;margin:0;background:#fff;color:var(--ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:14px 18px}
+h1{font-weight:600;font-size:1.45em;margin:.1em 0 .2em}
+.sub{color:#555;font-size:.92em;margin-bottom:.6em;max-width:95ch}
+.badge{display:inline-block;background:#fde9c8;border:1px solid #e6b35c;border-radius:4px;padding:0 6px;font-size:.8em;font-style:normal}
+.layout{display:grid;grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:16px;align-items:start}
+.panels{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:900px){.layout,.panels{grid-template-columns:minmax(0,1fr)}}
+.card{border:1px solid #e2e2e2;border-radius:6px;padding:10px;background:#fff}
+.card h3{margin:0 0 .3em;font-size:1.02em;font-weight:600}
+.cap{font-size:.84em;color:#444;margin-top:.4em;line-height:1.4}
+label{display:block;margin:.5em 0 .1em;font-size:.93em}
+input[type=range]{width:100%;height:28px;accent-color:#16181c}
+button{font:inherit;font-size:.9em;padding:8px 10px;margin:3px 3px 0 0;border:1px solid #999;border-radius:6px;background:#f5f5f2;cursor:pointer;min-height:40px}
+button.on{background:#16181c;color:#fff;border-color:#16181c}
+table{border-collapse:collapse;font-size:.86em;width:100%}
+td,th{padding:3px 4px;border-bottom:1px solid #eee;text-align:left;vertical-align:top}
+.ok{color:#1d6b38}.bad{color:#b33}
+.sw{display:inline-block;width:18px;height:4px;vertical-align:middle;margin-right:4px;border-radius:2px}
+svg text{font-family:inherit;fill:var(--ink)}
+</style></head><body><div class="wrap">
+<h1>Bring's systole torus is two ideal triangles; three shears fix every trace, and at <i>q</i> = e<sup>2π<i>i</i>/<i>N</i></sup> each trace becomes <i>N</i> quantum eigenvalues</h1>
+<div class="sub">Every number is computed on the page from the shears; <code>computations/figures/torus_at_q/torus_at_q_snapshot.py</code> recomputes the same values in mpmath at 60 digits. Bring's shears solve the exact system of <code>computations/probes/bring_q_geodesics/bring_shears.py</code>.</div>
+<div class="layout">
+ <div class="card" id="ctl">
+  <b>Shears</b>
+  <label><span class="sw" style="background:var(--c1)"></span>edge a: <i>s<sub>a</sub></i> = <span id="vsa"></span></label><input id="sa" type="range" min="-5" max="5" step="0.001">
+  <label><span class="sw" style="background:var(--c2)"></span>edge b: <i>s<sub>b</sub></i> = <span id="vsb"></span></label><input id="sb" type="range" min="-5" max="5" step="0.001">
+  <label><span class="sw" style="background:var(--c3)"></span>edge c: <i>s<sub>c</sub></i> = <span id="vsc"></span></label><input id="sc" type="range" min="-5" max="5" step="0.001">
+  <div><button id="pBring" class="on">Bring's systole torus</button><button id="pSym">Illustrative 1, 1, −1</button></div>
+  <label>Shear panel shows edge</label>
+  <div><button data-e="a">a</button><button data-e="b" class="on">b</button><button data-e="c">c</button></div>
+  <label>Development depth = <span id="vdep"></span></label><input id="dep" type="range" min="1" max="7" step="1" value="5">
+  <label><i>q</i> = e<sup>2π<i>i</i>/<i>N</i></sup>, <i>N</i> odd = <span id="vN"></span></label><input id="N" type="range" min="3" max="11" step="2" value="5">
+  <div class="cap">The quantum panel builds the actual N×N representation; the sign −1 comes out of it (<i>h</i><sup><i>N</i>²</sup> = −1 for odd <i>N</i>).</div>
+  </div>
+ <div class="panels">
+  <div class="card"><h3>A. The torus: a square glued into two ideal triangles</h3><svg id="sq" role="img" aria-label="The torus is a square with opposite sides glued, cut by edge c into two ideal triangles; each closed curve crosses two of the three edges" viewBox="-0.32 -0.34 1.64 1.66" width="100%"></svg>
+   <div class="cap">Opposite sides are glued (matching arrows), so all four corners are one point: the hole. The diagonal <i>c</i> cuts the square into ideal triangles <i>T</i><sub>1</sub> (grey) and <i>T</i><sub>2</sub> (white); both have edges <i>a</i>, <i>b</i>, <i>c</i>. Each closed curve γ<sub>xy</sub> crosses exactly the edges <i>x</i> and <i>y</i> once.</div></div>
+  <div class="card"><h3>B. What a shear is</h3><svg id="sh" role="img" aria-label="A shear is how far one triangle slides along the other: the distance between the feet of the two perpendiculars" viewBox="-1.25 -1.25 2.5 2.5" width="100%"></svg>
+   <div class="cap">The two triangles meeting along the chosen edge, centred on it. From each triangle's third vertex drop the perpendicular to the edge; the shear is the signed hyperbolic distance between the two feet (thick black). It says how far one triangle slides along the other.</div></div>
+  <div class="card"><h3>C. The triangulation developed in the hyperbolic plane</h3><svg id="disk" role="img" aria-label="Gluing copies of the two triangles by the shears tiles a region of the hyperbolic plane bounded by lifts of the hole" viewBox="-1.08 -1.08 2.16 2.16" width="100%"></svg>
+   <div class="cap">Poincaré disk. Every grey triangle is a copy of <i>T</i><sub>1</sub>, every white one a copy of <i>T</i><sub>2</sub>; edges keep their colours a, b, c; the outlined one is the base copy. Crossing an edge places the next vertex by that edge's shear. Dashed: axes of the holonomies of γ<sub>ab</sub>, γ<sub>bc</sub>, γ<sub>ca</sub>. Thick grey: a lift of the hole's boundary geodesic; the triangles spiral onto it, and the white region beyond it is outside the surface.</div></div>
+  <div class="card"><h3>D. Where <i>q</i> enters</h3><svg id="spec" role="img" aria-label="At q a root of unity each curve has N quantum eigenvalues, all solving T_N(lambda) = minus the classical trace" viewBox="0 0 420 300" width="100%"></svg>
+   <div class="cap" id="speccap"></div></div>
+  <div class="card" style="grid-column:1/-1"><h3>Traces, two ways</h3><table id="tab"></table>
+   <div class="cap">Each trace is computed from the trace formula and, independently, from the Möbius map between the base triangle and its developed image. They agree, so the picture is the geometry.</div></div>
+ </div>
+</div></div>
+<script>
+{
+const C=(re,im=0)=>({re,im}),add=(a,b)=>C(a.re+b.re,a.im+b.im),sub=(a,b)=>C(a.re-b.re,a.im-b.im),
+ mul=(a,b)=>C(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re),
+ div=(a,b)=>{const d=b.re*b.re+b.im*b.im;return C((a.re*b.re+a.im*b.im)/d,(a.im*b.re-a.re*b.im)/d)},
+ cabs=a=>Math.hypot(a.re,a.im),csqrt=a=>{const r=cabs(a),t=Math.atan2(a.im,a.re)/2;return C(Math.sqrt(r)*Math.cos(t),Math.sqrt(r)*Math.sin(t))},
+ cexp=a=>C(Math.exp(a.re)*Math.cos(a.im),Math.exp(a.re)*Math.sin(a.im)),
+ ccosh=a=>C(Math.cosh(a.re)*Math.cos(a.im),Math.sinh(a.re)*Math.sin(a.im));
+const BRING={a:4.3180851779638763243,b:0.25835359037439133311,c:3.184426843877024188};
+const PHI=(1+Math.sqrt(5))/2;
+let S={...BRING},depth=5,N=5,edge="b";
+const ORDER="abc",COL={a:"#1f4e9e",b:"#f0a03a",c:"#2a9d55"},CUR={ab:"#16181c",bc:"#16181c",ca:"#16181c"},DASH={ab:".035 .02",bc:".012 .014",ca:".05 .015 .01 .015"},FILL1="#d6dbe1",FILL2="#eef0f2";
+const NS="http://www.w3.org/2000/svg";
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e};
+const txt=(p,x,y,s,a={})=>{const t=el("text",{x,y,...a},p);const parts=String(s).split(/_([A-Za-z0-9]+)/);parts.forEach((q,i)=>{const sp=document.createElementNS(NS,"tspan");sp.textContent=q;if(i%2){sp.setAttribute("baseline-shift","sub");sp.setAttribute("font-size","75%")}t.appendChild(sp)});return t};
+// ---- hyperbolic helpers (all points on or inside the unit disk) ----
+function fromStd(x,y,z,r){const K=mul(C(-1),div(mul(r,sub(z,x)),sub(z,y)));return div(sub(x,mul(K,y)),sub(C(1),K));}
+let SIGN=1;
+function cross(t,e){const i=ORDER.indexOf(e),xl=ORDER[(i+1)%3],yl=ORDER[(i+2)%3];const n={};n[e]=fromStd(t[xl],t[yl],t[e],C(Math.exp(SIGN*S[e])));n[xl]=t[yl];n[yl]=t[xl];return n;}
+const BASE={a:C(0,1),b:cexp(C(0,Math.PI*7/6)),c:cexp(C(0,-Math.PI/6))};
+const m3=(z1,z2,z3)=>[[sub(z2,z3),mul(C(-1),mul(z1,sub(z2,z3)))],[sub(z2,z1),mul(C(-1),mul(z3,sub(z2,z1)))]];
+const mm=(A,B)=>[[add(mul(A[0][0],B[0][0]),mul(A[0][1],B[1][0])),add(mul(A[0][0],B[0][1]),mul(A[0][1],B[1][1]))],[add(mul(A[1][0],B[0][0]),mul(A[1][1],B[1][0])),add(mul(A[1][0],B[0][1]),mul(A[1][1],B[1][1]))]];
+const minv=A=>[[A[1][1],mul(C(-1),A[0][1])],[mul(C(-1),A[1][0]),A[0][0]]];
+const det=A=>sub(mul(A[0][0],A[1][1]),mul(A[0][1],A[1][0]));
+const normal=A=>{const s=csqrt(det(A));return A.map(r=>r.map(x=>div(x,s)))};
+function holo(path){let t={...BASE};for(const e of path)t=cross(t,e);return normal(mm(minv(m3(t.a,t.b,t.c)),m3(BASE.a,BASE.b,BASE.c)));}
+const trH=p=>{const M=holo(p);return cabs(add(M[0][0],M[1][1]))};
+const T=(p,r)=>p*r+1/(p*r)+r/p;
+const UVW=()=>[Math.exp(S.a/2),Math.exp(S.b/2),Math.exp(S.c/2)];
+function trs(){const [u,v,w]=UVW();return {ab:T(u,v),bc:T(v,w),ca:T(w,u)};}
+function pickSign(){SIGN=1;} // counterclockwise labels: the natural sign, fixed (not searched)
+function arc(p,q){const ang=Math.atan2(p.im*q.re-p.re*q.im,p.re*q.re+p.im*q.im);
+ if(Math.abs(Math.abs(ang)-Math.PI)<1e-6)return `L${q.re} ${q.im}`;const r=Math.abs(Math.tan(ang/2));return `A${r} ${r} 0 0 ${ang>0?1:0} ${q.re} ${q.im}`;}
+// geodesic through two interior points a,b of the disk, clipped to the segment a..b
+function seg(a,b){const ab=sub(b,a);const cr=a.re*b.im-a.im*b.re;if(Math.abs(cr)<1e-9)return `M${a.re} ${a.im}L${b.re} ${b.im}`;
+ // circle orthogonal to unit circle through a and b: centre c with |c|^2 = r^2 + 1
+ const A=[[2*a.re,2*a.im],[2*b.re,2*b.im]],rhs=[a.re*a.re+a.im*a.im+1,b.re*b.re+b.im*b.im+1],D=A[0][0]*A[1][1]-A[0][1]*A[1][0];
+ const cx=(rhs[0]*A[1][1]-A[0][1]*rhs[1])/D,cy=(A[0][0]*rhs[1]-rhs[0]*A[1][0])/D,r=Math.sqrt(cx*cx+cy*cy-1);
+ const sw=((a.re-cx)*(b.im-cy)-(a.im-cy)*(b.re-cx))>0?1:0;return `M${a.re} ${a.im}A${r} ${r} 0 0 ${sw} ${b.re} ${b.im}`;}
+// ---- A: the square ----
+function drawSquare(){const g=document.getElementById("sq");g.innerHTML="";const s=el("g",{transform:"translate(0,1) scale(1,-1)"},g);
+ el("polygon",{points:"0,0 1,0 1,1",fill:FILL1},s);el("polygon",{points:"0,0 1,1 0,1",fill:FILL2},s);
+ const L=(x1,y1,x2,y2,c,w=.018,d="")=>el("line",{x1,y1,x2,y2,stroke:c,"stroke-width":w,"stroke-dasharray":d,"stroke-linecap":"round"},s);
+ L(0,0,1,0,COL.a);L(0,1,1,1,COL.a);L(0,0,0,1,COL.b);L(1,0,1,1,COL.b);L(0,0,1,1,COL.c);
+ const arrow=(x,y,dx,dy,n)=>{for(let k=0;k<n;k++){const o=(k-(n-1)/2)*0.05;const px=x+dx*o,py=y+dy*o;
+   el("path",{d:`M${px-dx*.035-dy*.03} ${py-dy*.035-dx*.03}L${px} ${py}L${px-dx*.035+dy*.03} ${py-dy*.035+dx*.03}`,fill:"none",stroke:"#16181c","stroke-width":.012},s)}};
+ arrow(.5,0,1,0,1);arrow(.5,1,1,0,1);arrow(0,.5,0,1,2);arrow(1,.5,0,1,2);
+ // curves: gamma_ca vertical x=.3 ; gamma_bc horizontal y=.7 ; gamma_ab corner arcs
+ L(.3,0,.3,1,CUR.ca,.012,DASH.ca);L(0,.72,1,.72,CUR.bc,.012,DASH.bc);
+ el("path",{d:"M.78 0 L1 .22",stroke:CUR.ab,"stroke-width":.012,"stroke-dasharray":DASH.ab,fill:"none"},s);
+ el("path",{d:"M0 .22 L.78 1",stroke:CUR.ab,"stroke-width":.012,"stroke-dasharray":DASH.ab,fill:"none"},s);
+ for(const [x,y,a0] of [[0,0,0],[1,0,90],[1,1,180],[0,1,270]]){const r=.07,t0=a0*Math.PI/180,t1=t0+Math.PI/2;el("path",{d:`M${x} ${y}L${x+r*Math.cos(t0)} ${y+r*Math.sin(t0)}A${r} ${r} 0 0 1 ${x+r*Math.cos(t1)} ${y+r*Math.sin(t1)}Z`,fill:"#fff",stroke:"none"},s);el("path",{d:`M${x+r*Math.cos(t0)} ${y+r*Math.sin(t0)}A${r} ${r} 0 0 1 ${x+r*Math.cos(t1)} ${y+r*Math.sin(t1)}`,fill:"none",stroke:"#8a8f96","stroke-width":.014},s)}
+ const t=(x,y,str,a={})=>txt(g,x,y,str,{"font-size":.075,"text-anchor":"middle",...a});
+ t(.5,1.11,"a");t(.5,-.04,"a");t(-.08,.53,"b");t(1.08,.53,"b");t(.6,.52,"c");
+ t(.74,.82,"T₁");t(.2,.36,"T₂");
+ t(.3,1.16,"γ_ca (- · -)",{"font-size":.06});t(-.2,.31,"γ_bc (···)",{"font-size":.06});t(1.17,.83,"γ_ab (- -)",{"font-size":.06});
+ t(.5,1.24,`grey corner arcs: the hole, a boundary geodesic of length ${Math.abs(2*(S.a+S.b+S.c)).toFixed(2)}`,{"font-size":.05,fill:"#444"});}
+// ---- B: shear of one edge, centred ----
+function drawShear(){const g=document.getElementById("sh");g.innerHTML="";const s=el("g",{transform:"scale(1,-1)"},g);
+ const sh=S[edge],k=Math.exp(sh/2);
+ // upper half-plane -> disk, centred at the midpoint i*e^{s/2} of the two feet: z -> (z/k - i)/(z/k + i); rotate so the edge is horizontal
+ const map=z=>{if(z==="inf")return C(0,-1);const w=div(C(z.re/k,z.im/k),C(1,0));const r=div(sub(w,C(0,1)),add(w,C(0,1)));return mul(r,C(0,-1));};
+ const P0=map(C(0)),Pinf=map("inf"),Pm=map(C(-1)),Pe=map(C(Math.exp(sh))),F1=map(C(0,1)),F2=map(C(0,Math.exp(sh)));
+ el("circle",{cx:0,cy:0,r:1,fill:"none",stroke:"#16181c","stroke-width":.008},s);
+ const tri=(p,q,r,f)=>el("path",{d:`M${p.re} ${p.im} ${arc(p,q)} ${arc(q,r)} ${arc(r,p)}Z`,fill:f,stroke:"none"},s);
+ tri(P0,Pinf,Pm,FILL1);tri(Pinf,P0,Pe,FILL2);
+ const geo=(p,q,c,w,d="")=>el("path",{d:`M${p.re} ${p.im} ${arc(p,q)}`,fill:"none",stroke:c,"stroke-width":w,"stroke-dasharray":d},s);
+ geo(P0,Pinf,COL[edge],.022);geo(P0,Pm,"#8a8f96",.01);geo(Pinf,Pm,"#8a8f96",.01);geo(P0,Pe,"#8a8f96",.01);geo(Pinf,Pe,"#8a8f96",.01);
+ // perpendiculars: from -1 the geodesic to +1 (hits at i); from e^s the geodesic to -e^s (hits at i e^s)
+ el("path",{d:seg(Pm,F1),fill:"none",stroke:"#16181c","stroke-width":.008,"stroke-dasharray":".03 .02"},s);
+ el("path",{d:seg(Pe,F2),fill:"none",stroke:"#16181c","stroke-width":.008,"stroke-dasharray":".03 .02"},s);
+ el("path",{d:seg(F1,F2),fill:"none",stroke:"#16181c","stroke-width":.045,"stroke-linecap":"round"},s);
+ for(const F of [F1,F2])el("circle",{cx:F.re,cy:F.im,r:.025,fill:"#16181c"},s);
+ const t=(p,str,dx=0,dy=0,a={})=>txt(g,p.re+dx,-p.im+dy,str,{"font-size":.085,"text-anchor":"middle",...a});
+ t(F1,"foot",-.17,.03);t(F2,"foot",.17,.03);
+ txt(g,-.55,-.66,`shear s_${edge} = ${sh.toFixed(4)}`,{"font-size":.085,"text-anchor":"middle"});txt(g,-.55,-.56,sh>=0?"(positive: right triangle slides up)":"(negative)",{"font-size":.06,"text-anchor":"middle",fill:"#444"});
+ t(mul(Pm,C(1)),"third vertex",0,Pm.im>0?-.06:.11,{"font-size":.065});t(mul(Pe,C(1)),"third vertex",0,Pe.im>0?-.06:.11,{"font-size":.065});
+ t(map(C(0,Math.exp(sh/2)*3)),`edge ${edge}`,.22,0,{"font-size":.075});}
+// ---- C: disk ----
+function drawDisk(){const g=document.getElementById("disk");g.innerHTML="";const s=el("g",{transform:"scale(1,-1)"},g);
+ el("circle",{cx:0,cy:0,r:1,fill:"#fff",stroke:"#16181c","stroke-width":.006},s);
+ const tris=[];(function rec(t,from,d){tris.push([t,d]);if(d>=depth)return;for(const e of ORDER){if(e===from)continue;rec(cross(t,e),e,d+1)}})(BASE,null,0);
+ for(const [t,d] of tris)el("path",{d:`M${t.a.re} ${t.a.im} ${arc(t.a,t.b)} ${arc(t.b,t.c)} ${arc(t.c,t.a)}Z`,fill:d%2?FILL2:FILL1,stroke:"none"},s);
+ for(const [t,d] of tris){const w=Math.max(.0015,.007-d*.0009);for(const e of ORDER){const i=ORDER.indexOf(e);const x=t[ORDER[(i+1)%3]],y=t[ORDER[(i+2)%3]];
+   el("path",{d:`M${x.re} ${x.im} ${arc(x,y)}`,fill:"none",stroke:COL[e],"stroke-width":w*1.4,"stroke-dasharray":e==="b"?`${w*4} ${w*2}`:e==="c"?`${w*1.2} ${w*1.6}`:""},s)}}
+ el("path",{d:`M${BASE.a.re} ${BASE.a.im} ${arc(BASE.a,BASE.b)} ${arc(BASE.b,BASE.c)} ${arc(BASE.c,BASE.a)}Z`,fill:"none",stroke:"#16181c","stroke-width":.012},s);
+ for(const p of ["ab","bc","ca"]){const M=holo(p),a=M[0][0],b=M[0][1],c=M[1][0],d=M[1][1];const disc=csqrt(add(mul(sub(d,a),sub(d,a)),mul(C(4),mul(b,c))));
+   const f1=div(add(sub(a,d),disc),mul(C(2),c)),f2=div(sub(sub(a,d),disc),mul(C(2),c));
+   if(Math.abs(cabs(f1)-1)<1e-3&&Math.abs(cabs(f2)-1)<1e-3){el("path",{d:`M${f1.re} ${f1.im} ${arc(f1,f2)}`,fill:"none",stroke:CUR[p],"stroke-width":.009,"stroke-dasharray":DASH[p]},s);
+     const ang=Math.atan2(f1.im+f2.im,f1.re+f2.re),dl=Math.acos(Math.max(-1,Math.min(1,(f1.re*f2.re+f1.im*f2.im))))/2,rm={ab:.88,bc:.74,ca:.6}[p];const fe=p==="ca"?f2:f1,a1=Math.atan2(fe.im,fe.re),lp=C(rm*Math.cos(a1-.12),rm*Math.sin(a1-.12));const tt=txt(g,lp.re,-lp.im,"γ_"+p,{"font-size":.07,"text-anchor":"middle","paint-order":"stroke",stroke:"#fff","stroke-width":.02})}}
+ {const M=holo("abcabc"),a=M[0][0],b=M[0][1],c=M[1][0],d=M[1][1];const disc=csqrt(add(mul(sub(d,a),sub(d,a)),mul(C(4),mul(b,c))));
+   const f1=div(add(sub(a,d),disc),mul(C(2),c)),f2=div(sub(sub(a,d),disc),mul(C(2),c));
+   if(Math.abs(cabs(f1)-1)<1e-3){el("path",{d:`M${f1.re} ${f1.im} ${arc(f1,f2)}`,fill:"none",stroke:"#8a8f96","stroke-width":.018},s);
+   const m=mul(add(f1,f2),C(.5));const k=.62/Math.max(.01,cabs(m));txt(g,m.re*k,-m.im*k,"beyond: the hole",{"font-size":.06,"text-anchor":"middle",fill:"#444"});}}
+ txt(g,0,.08,"T₁",{"font-size":.08,"text-anchor":"middle"});}
+// ---- D: the actual N x N representation (odd N, h = e^{i pi/N}, q = h^2) ----
+const cm=(A,B)=>{const n=A.length,R=[];for(let i=0;i<n;i++){R.push([]);for(let j=0;j<n;j++){let z=C(0);for(let k=0;k<n;k++)z=add(z,mul(A[i][k],B[k][j]));R[i].push(z)}}return R};
+const cadd=(A,B)=>A.map((r,i)=>r.map((z,j)=>add(z,B[i][j]))),cscale=(A,c)=>A.map(r=>r.map(z=>mul(z,c))),eye=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>C(i===j?1:0)));
+function rep(x,y){ // X = x^{1/N} clock, Y = y^{1/N} shift, XY = qYX
+ const h=cexp(C(0,Math.PI/N)),q=mul(h,h),X=[],Y=[];
+ for(let i=0;i<N;i++){X.push([]);Y.push([]);for(let j=0;j<N;j++){X[i].push(i===j?mul(C(Math.pow(x,1/N)),cexp(C(0,2*Math.PI*i/N))):C(0));Y[i].push(i===(j+1)%N?C(Math.pow(y,1/N)):C(0))}}
+ const inv=D=>D.map((r,i)=>r.map((z,j)=>z)); // placeholder
+ const Xi=X.map((r,i)=>r.map((z,j)=>i===j?div(C(1),z):C(0))),Yi=Array.from({length:N},(_,i)=>Array.from({length:N},(_,j)=>j===(i+1)%N?C(1/Math.pow(y,1/N)):C(0)));
+ // Weyl-ordered e(m,n) = h^{-mn} X^m Y^n ; rho(T) = e(1,1) + e(-1,-1) + e(-1,1)
+ const hm=c=>cexp(C(0,-Math.PI*c/N));
+ return cadd(cadd(cscale(cm(X,Y),hm(1)),cscale(cm(Xi,Yi),hm(1))),cscale(cm(Xi,Y),hm(-1)));}
+function chebM(A){let a=cscale(eye(N),C(2)),b=A;if(N===0)return a;for(let k=1;k<N;k++){const c=cadd(cm(A,b),cscale(a,C(-1)));a=b;b=c}return b;}
+function eigs(A){ // characteristic polynomial (Faddeev-LeVerrier) + Durand-Kerner
+ const n=A.length;let M=eye(n),c=[C(1)];let AM;for(let k=1;k<=n;k++){AM=cm(A,M);let tr=C(0);for(let i=0;i<n;i++)tr=add(tr,AM[i][i]);const ck=mul(C(-1/k),tr);c.push(ck);M=cadd(AM,cscale(eye(n),ck));}
+ const P=z=>{let v=C(0);for(const ck of c)v=add(mul(v,z),ck);return v};
+ let r=Array.from({length:n},(_,k)=>mul(C(2.5),cexp(C(0,2*Math.PI*k/n+.4))));
+ for(let it=0;it<500;it++){r=r.map((z,i)=>{let d=C(1);r.forEach((w,j)=>{if(j!==i)d=mul(d,sub(z,w))});return sub(z,div(P(z),d))})}return r;}
+let SPEC={};
+function computeSpec(){const [u,v,w]=UVW(),t=trs();SPEC={};
+ for(const [p,x,y] of [["ab",u,v],["bc",v,w],["ca",w,u]]){const A=rep(x,y);const T=chebM(A);let res=0;
+   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const target=i===j?C(-t[p]):C(0);res=Math.max(res,cabs(sub(T[i][j],target))/t[p])}
+   SPEC[p]={lam:eigs(A),res};}}
+const MARK={ab:"circle",bc:"ring",ca:"square"};
+function drawSpec(){const g=document.getElementById("spec");g.innerHTML="";el("title",{},g).textContent=`Eigenvalues of the quantum trace operators at q = e^(2 pi i/${N})`;
+ const W=420,H=300,cx=W/2,cy=H/2-8;let R=0;for(const p in SPEC)for(const z of SPEC[p].lam)R=Math.max(R,cabs(z));const sc=(Math.min(W,H)/2-34)/(R*1.05);
+ el("line",{x1:12,y1:cy,x2:W-12,y2:cy,stroke:"#d5d7da"},g);el("line",{x1:cx,y1:14,x2:cx,y2:H-40,stroke:"#d5d7da"},g);
+ for(const v of [-2,-1,1,2]){if(Math.abs(v)<R*1.05){el("line",{x1:cx+sc*v,y1:cy-3,x2:cx+sc*v,y2:cy+3,stroke:"#8a8f96"},g);txt(g,cx+sc*v,cy+16,String(v),{"font-size":12,"text-anchor":"middle",fill:"#555"})}}
+ txt(g,W-14,cy-7,"Re λ",{"font-size":13,"text-anchor":"end"});txt(g,cx+6,24,"Im λ",{"font-size":13});
+ const t=trs();for(const p of ["ab","bc","ca"]){const l=Math.acosh(t[p]/2);let d="";for(let j=0;j<=200;j++){const z=mul(C(2),ccosh(C(l/N,2*Math.PI*j/200)));d+=(j?"L":"M")+(cx+sc*z.re)+" "+(cy-sc*z.im)}el("path",{d,fill:"none",stroke:"#d5d7da"},g)}
+ for(const p of ["ca","ab","bc"])for(const z of SPEC[p].lam){const X=cx+sc*z.re,Y=cy-sc*z.im;
+   if(MARK[p]==="circle")el("circle",{cx:X,cy:Y,r:5,fill:"#16181c"},g);else if(MARK[p]==="ring")el("circle",{cx:X,cy:Y,r:8,fill:"none",stroke:"#16181c","stroke-width":1.6},g);else el("rect",{x:X-5,y:Y-5,width:10,height:10,fill:"#fff",stroke:"#16181c","stroke-width":1.6},g)}
+ txt(g,14,H-22,`T_${N}(λ) = −tr γ  for every eigenvalue λ`,{"font-size":14,"font-weight":600});
+ const lg=[["●","γ_ab"],["○","γ_bc"],["□","γ_ca"]].map(([m,n])=>m+" "+n).join("   ");txt(g,14,H-5,lg+"   (γ_ab and γ_bc coincide for Bring)",{"font-size":12,fill:"#444"});
+ document.getElementById("speccap").innerHTML=`<i>q</i> = <i>h</i>², <i>h</i> = e<sup>π<i>i</i>/${N}</sup> (N odd). The quantum torus <i>UV</i> = <i>qVU</i> acts on ℂ<sup>${N}</sup> by <i>U</i> = <i>u</i><sup>1/${N}</sup>·clock, <i>V</i> = <i>v</i><sup>1/${N}</sup>·shift, so the central <i>U</i><sup>${N}</sup>, <i>V</i><sup>${N}</sup> are the classical <i>u</i>, <i>v</i>. Each curve's quantum trace is the ${N}×${N} matrix ρ(γ) = e(1,1) + e(−1,−1) + e(−1,1) (Weyl ordered); the dots are its ${N} eigenvalues, computed from the matrix. Checked: max ‖<i>T</i><sub>${N}</sub>(ρ(γ)) + tr γ · I‖/tr γ = ${Math.max(SPEC.ab.res,SPEC.bc.res,SPEC.ca.res).toExponential(1)} (Chebyshev <i>T<sub>N</sub></i>(<i>x</i>+<i>x</i>⁻¹) = <i>x<sup>N</sup></i>+<i>x</i><sup>−<i>N</i></sup>). The sign −1 is <i>h</i><sup><i>N</i>²</sup>. Grey: the ellipses 2cosh((ℓ+iθ)/${N}) the eigenvalues lie on.`;}
+function drawTable(){pickSign();const t=trs();const [u,v,w]=UVW();const m=(u*v*w)**2;
+ const res=Math.max(SPEC.ab.res,SPEC.bc.res,SPEC.ca.res);
+ const isB=Math.abs(S.a-BRING.a)+Math.abs(S.b-BRING.b)+Math.abs(S.c-BRING.c)<1e-9;
+ const row=(p,lab,target)=>{const f=t[p],h=trH(p),ok=Math.abs(f-h)<1e-9*f;return `<tr><td><span class="sw" style="background:${CUR[p]}"></span>${lab}</td><td>${f.toFixed(8)}</td><td>${h.toFixed(8)} <span class="${ok?"ok":"bad"}">${ok?"agree":"differ"}</span></td><td>${isB?target:"—"}</td></tr>`};
+ document.getElementById("tab").innerHTML=`<tr><th>curve</th><th>trace formula</th><th>from the developed triangles</th><th>exact (Bring)</th></tr>`+
+ row("ab","γ<sub>ab</sub>: <i>uv</i> + 1/(<i>uv</i>) + <i>v</i>/<i>u</i>",`2 + 5φ = ${(2+5*PHI).toFixed(8)}`)+row("bc","γ<sub>bc</sub>: <i>vw</i> + 1/(<i>vw</i>) + <i>w</i>/<i>v</i>",`2 + 5φ = ${(2+5*PHI).toFixed(8)}`)+row("ca","γ<sub>ca</sub>: <i>wu</i> + 1/(<i>wu</i>) + <i>u</i>/<i>w</i>",`12 + 20φ = ${(12+20*PHI).toFixed(8)}`)+
+ `<tr><td>hole: <i>m</i> + 1/<i>m</i>, <i>m</i> = (<i>uvw</i>)²</td><td>${(m+1/m).toFixed(6)}</td><td></td><td>${isB?"648 + 1050φ = "+(648+1050*PHI).toFixed(6):"—"}</td></tr>`+
+ `<tr><td colspan="4"><i>u</i> = e<sup><i>s<sub>a</sub></i>/2</sup> = ${u.toFixed(6)}, <i>v</i> = ${v.toFixed(6)}, <i>w</i> = ${w.toFixed(6)}. Quantum check (matrix): max ‖<i>T<sub>N</sub></i>(ρ(γ)) + tr γ·I‖/tr γ = ${res.toExponential(1)}. ${isB?"Preset: Bring's systole one-holed torus.":"Illustrative shears, not Bring."}</td></tr>`;}
+const $=id=>document.getElementById(id);
+function sync(){for(const k of "abc"){$("s"+k).value=S[k];$("vs"+k).textContent=S[k].toFixed(4)}$("vdep").textContent=depth;$("vN").textContent=N;
+ computeSpec();drawTable();drawSquare();drawShear();drawDisk();drawSpec();}
+for(const k of "abc")$("s"+k).oninput=e=>{S[k]=+e.target.value;$("pBring").className="";sync()};
+$("dep").oninput=e=>{depth=+e.target.value;sync()};$("N").oninput=e=>{N=+e.target.value;sync()};
+$("pBring").onclick=()=>{S={...BRING};$("pBring").className="on";$("pSym").className="";sync()};
+$("pSym").onclick=()=>{S={a:1,b:1,c:-1};$("pSym").className="on";$("pBring").className="";sync()};
+document.querySelectorAll("[data-e]").forEach(b=>b.onclick=()=>{edge=b.dataset.e;document.querySelectorAll("[data-e]").forEach(x=>x.className=x===b?"on":"");sync()});
+sync();
+// URL parameters (QouSim, the sim:torus-at-q views): sa, sb, sc, depth, N
+if (window.QouSim) {
+  const P = QouSim.params;
+  for (const k of "abc") if (P["s" + k] !== undefined) { S[k] = +P["s" + k]; $("pBring").className = ""; }
+  if (P.depth !== undefined) depth = +P.depth;
+  if (P.N !== undefined) N = +P.N;
+  sync();
+  QouSim.register({ ref: "sim:torus-at-q", title: "Torus at q: shears and traces", figure: "#disk",
+    engine: "page JavaScript (float64 drawing)",
+    getParams: () => ({ sa: S.a, sb: S.b, sc: S.c, depth, N }),
+    getData: () => { const t = trs(); return { traces: t, quantumResidual: Math.max(SPEC.ab.res, SPEC.bc.res, SPEC.ca.res) }; },
+    mirrors: ["computations/figures/torus_at_q/torus_at_q_snapshot.py"],
+    uses: ["rem:bring-systole-torus-skein"], empiricalInputs: false });
+  QouSim.chrome("#ctl");
+  QouSim.ready();
+}
+}
+</script></body></html>

@@ -62,11 +62,12 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(HERE.parent))
 
+from _precision import set_compute_dps  # noqa: E402
 from q_parameter import Q_50_DIGIT_STR, Q_MP  # noqa: E402
 from codata_constants import M_E_MEV, Q_BETA_MEV  # noqa: E402
 from qbeta_utils import c3_target_at, substrate_ladder_quantities  # noqa: E402
 
-mp.mp.dps = 80
+set_compute_dps(85)
 
 
 def _repo_root() -> str:
@@ -228,8 +229,7 @@ def main() -> int:
     # resummed) is SMOOTH; test that it CANNOT straddle zero / give 4.075.
     def S_of(qq):
         return c3_target_at(qq, Qc, me) + Vol41
-    # Find q* (S zero) by a short bisection near q₀.
-    lo, hihi = mp.mpf("1.10997858"), mp.mpf("1.10997861")
+    # Find q* (S zero) near q₀.
     qstar = mp.findroot(S_of, q)
     print(f"  S(q) = c₃-target(q) + Vol(4₁);  S-zero  q* = {mp.nstr(qstar, 20)}")
     dS = mp.diff(S_of, q)

@@ -13,12 +13,12 @@ The organizing eigenvalue is the **full-twist eigenvalue**: the full twist
 
     θ_λ = q^{2·c(λ)}.
 
-That statement is **AXIOMATIZED, not proved**. `QOU/BraidKnot/ChiralityWritheRibbon.lean`
-exposes it as the class `RibbonTwistEigenvalue` — whose own docstring says "we
-expose this as an axiom class" — and that class has **ZERO instances**; every
-consumer takes it as a hypothesis. It is sorry-free, but that is not evidence of
-provenness: a class declaration has no `sorry` precisely because it asserts
-rather than proves. Cited to [kassel1995] Ch. XIV and [mathas1999] §3.
+That statement is **proved** for a generic parameter (q ≠ 0, not a root of unity):
+`seminormalRep_gamma_pow` in `BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean`
+shows that γ^{m+1} acts on every seminormal module V_λ as the scalar q^{2c(λ)}
+(owner card 2026-12-11, PR #13400). The older class `RibbonTwistEigenvalue` in
+`QOU/BraidsAndKnots/ChiralityWritheRibbon.lean` still states it as an assumed class
+with no instance; it is not the source of the proof. Cited to [kassel1995] Ch. XIV and [mathas1999] §3.
 
 Note also that this is the **square** of the Lean ribbon twist
 `QOU.BraidKnot.Keystone.theta = q^{c(λ)}`, since Δ² = θ². Explicitly,
@@ -205,8 +205,8 @@ def _emit_witness(thetas, gf, baro, abs_contents, assertions):
         # a numeric anchor the computation never used.
         "q0Anchor": "independent",
         "eigenbasis": "content / twist (Jucys–Murphy content c(λ); full-twist "
-                      "ribbon eigenvalue θ_λ=q^{2c}, Lean-proved in "
-                      "QOU/BraidKnot/ChiralityWritheRibbon.lean)",
+                      "ribbon eigenvalue θ_λ=q^{2c}, Lean-proved for generic q as "
+                      "seminormalRep_gamma_pow in BraidKnotOctonion/AlphaShiftTorus/FullTwistValuation.lean)",
         "twist_eigenvalues": {str(list(lam)): v for lam, v in thetas.items()},
         "framing_generating_function": {
             "form": "Σ_m t^m θ_λ^m χ_λ = χ_λ / (1 − t·q^{2c(λ)})",

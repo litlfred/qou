@@ -15,7 +15,7 @@
   "title": "LR comultiplication bridge for tensor-product braids (trivial-interface, k-factor specialisation)",
   "uses": [
     "papers/quantum-observable-universe/blocks/prop-hecke-branching-trace-decomposition",
-    "papers/quantum-observable-universe/blocks/prop-wenzl-bridge-applicability-qou",
+    "papers/quantum-observable-universe/blocks/conj-wenzl-bridge-applicability-qou",
     "papers/quantum-observable-universe/blocks/def-canonical-braid-interface-composition"
   ],
   "cites": [

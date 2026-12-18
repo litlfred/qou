@@ -24,7 +24,7 @@ Authoritative in-corpus list: H. Murakami, *An introduction to the volume conjec
 | **6₂** | 4.4008325161 | deuteron knot-ID | **PROVED** Ohtsuki–Yokota Thm 1.1 (`library/ki6c/`) |
 | Hopf, T(2,3/5/7) | 0 | photon, leptons | **PROVED** §3.3(4)(5)(6) |
 | **8₁₁** | 8.2863168178 | triton knot-ID | **OPEN** — absent from §3.3 |
-| **7²₁ (L7a6)** | 4.7494999819 | α–α coupling | **UNVERIFIED** — is it a twisted Whitehead link, §3.3(8)? |
+| **7²₁ (L7a6)** | 4.7494999819 | α–α coupling | **No** (2026-12-15): 7²₁ is the two-bridge link b(14,3); twisted Whitehead links are b(4k+4, 2k+1), and 14 is not a multiple of 4. The 7-crossing twisted Whitehead link is 7²₃ = W₃. |
 
 **The three load-bearing anchors are all proved.** The 6₂ citation was cross-checked
 numerically: the paper's ς(6₂) = 0.700414… gives `2π·Re ς = 4.400831` against SnapPy's

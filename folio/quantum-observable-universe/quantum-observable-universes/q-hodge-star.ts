@@ -9,4 +9,8 @@ export default definition({
     validation: "not_checked",
   },
   uses: ["def:categorical-hodge-star", "def:aether-parameter"],
+  rendered: [
+    { mime: "image/svg+xml", url: "rendered/q-hodge-star-0.svg", blockIndex: 0, hash: "2547ef7bd736" },
+  ],
+
 });

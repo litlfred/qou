@@ -1,4 +1,4 @@
-import { proposition } from "../../schema/builders";
+import { conjecture } from "../../schema/builders";
 
 /**
  * Rewritten 2026-08-21 (bean qou-6y28). The original manifest imported
@@ -23,11 +23,15 @@ import { proposition } from "../../schema/builders";
  * it to the paper now would introduce an unscoped C-frame claim. The
  * wiring decision belongs after that re-derivation, or after review.
  */
-export default proposition({
-  label: "prop:qbeta-toroidal-harmonics-basis",
+export default conjecture({
+  label: "conj:qbeta-toroidal-harmonics-basis",
+  tracking: ["qou-0ctx"],
   title: "Toroidal harmonics global basis",
   tags: ["qbeta", "toroidal-harmonics", "habiro", "continuum-limit"],
   uses: [
     "rem:q-beta-categorical-precision-ladder",
+  ],
+  authorNotes: [
+    { kind: "status", date: "2026-12-11", body: "Restated as a conjecture by the result-completeness drain (owner standing rule 2026-12-11, verbatim \"Yes, standing rule (Recommended)\", rule 1), tracked by qou-0ctx. The block's own proof sketch says none of its three steps is proved, and it has no Lean. Still not wired into the chapter manifest, for the reason in the header comment." },
   ],
 });

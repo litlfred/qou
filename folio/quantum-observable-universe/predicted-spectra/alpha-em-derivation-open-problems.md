@@ -15,7 +15,7 @@ This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to 
 
 *Anchor and truncation sensitivity.* The rows above evaluate at the proton-anchored $q_0$ with the geometric tower resummed in closed form, matching [the Chern-Simons block](#rem:em-coupling-chern-simons). Evaluated instead at the lepton-anchored $q$ under the second-order truncation $1 + \delta_{CS} + \delta_{CS}^2\kappa$, Form A gives a residual of $-4.0\times 10^{-7}$ ($-399.53$ ppb) with exact-match parameter $\kappa \approx 1.888$ ($1.8880423$), while Form B evaluated at the lepton-anchored $q$ against CODATA-2018 \cite{codata2018} gives $+6.7\times 10^{-9}$ ($6.672$ ppb).
 
-## Why both prior attempts fail
+**Why both prior attempts fail**
 
 **Form A's $\kappa$ is incorrect.** The Witten-1988 Gram-determinant identification gives $\kappa \approx 1.722$. Matching CODATA at the proton-pinned $q_0$, with the tower resummed, requires $\kappa \approx 1.9153$. The discrepancy is $11.2\%$ and cannot be quadrature error: resummation is worth $11.06$ ppb against a $468$ ppb gap, about one part in forty. The identification $\kappa \approx 1.722$ was never proved.
 
@@ -28,7 +28,7 @@ This agrees with the CODATA-2022 \cite{codata2022} value $137.035999177(21)$ to 
 
 Form A and Form B agree only at $q = q_0$. They give different values for $1/\alpha$ at every other $q$. Form B is a single-point fit.
 
-## Ruled-out derivation paths
+**Ruled-out derivation paths**
 
 Four computational paths to close the $1.55 \times 10^{-3}$ gap are ruled out. They do not produce clean low-degree $q$-rationals:
 
@@ -45,7 +45,7 @@ $$ F - 1 \;\approx\; \frac{\hbar_q^2}{\pi \cdot [2]_q} $$
 
 at $7.4 \times 10^{-4}$ relative residual. This structure relates to $\mathrm{Vol}(S^3_q) = \pi^2[2]_q$ geometry, but it is not exact. A direct closed-form correction in any natural $q$-arithmetic basis at low degree is impossible.
 
-## Insufficiency of block-diagonal Gram deformations
+**Insufficiency of block-diagonal Gram deformations**
 
 A natural ansatz deforms the Gram matrix by a framing correction $\mathcal{A}$ induced by a chiral anomaly on Bring's surface, $G_{\mathrm{CS},n}' = G_{\mathrm{CS},n} \otimes \mathcal{A}$. Every $G$ in this section is a **Chern--Simons** pairing Gram on Bring's surface, indexed by jet level $n$; none of them is the Markov--Gram $\mathrm{tr}_M(b_i b_j)$ of the $H_3(q)$ normal-form basis ([Frobenius Gram matrix](#prop:frobenius-gram-matrix)), whose own determinants appear elsewhere in the corpus under the same glyph and whose $q$-dependence runs through the Markov parameter $z$, which never enters here. There are two sub-cases:
 
@@ -54,14 +54,14 @@ A natural ansatz deforms the Gram matrix by a framing correction $\mathcal{A}$ i
 
 Both sub-cases live in the multiplicative $q$-rational family. The 100-dps PSLQ scan over the 54-element basis ruled out this family. Any Gram deformation preserving block-diagonal structure on $V_{(2)} \oplus V_{(1,1)}$ cannot close the gap.
 
-Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#prop:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch-Suslin pentagon-uniqueness forces every real-valued archimedean realization to coincide with the Bloch-Wigner dilogarithm $D$. The $\pi$ in $2/(3\pi)$ is the unique archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
+Closure requires an off-diagonal approach or an additive form. The additive Bring zero-mode form ([additive Bring zero-mode form of $1/\alpha_{EM}$](#conj:em-coupling-bring-zero-mode)) supplies the correction $2/(3\pi) = 2g/(4\pi(g-1))$ at $g=4$ as a summand. The aether pentagon-coherence factors the quantum observable universe mass-formula state sum through a class in the Bloch group $B(\mathbb{C})$. Bloch-Suslin pentagon-uniqueness forces every real-valued archimedean realization to coincide with the Bloch-Wigner dilogarithm $D$. The $\pi$ in $2/(3\pi)$ is the unique archimedean shadow of aether pentagon data. Two open computations remain: identify the explicit Bloch-group class on Bring's surface, and lift the next-order $\alpha/(4\pi)$ term to a higher Bloch group $B_n(\mathbb{C})$.
 
-## Implications
+**Implications**
 
 **The correction is a genuine two-loop effect.**
-The additive photon zero-mode $2/(3\pi)$ has arithmetic weight $1$. It derives from $b_1/\mathrm{Area}$ and brings the residual to $-4.2\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction has arithmetic weight $3$. Its home is $\zeta(3)$. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight $\le 2$. The parameter-free prediction is complete to $\approx 4\;\mathrm{ppm}$. The finer $\mathcal{O}(\alpha^2)$ correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.
+The additive photon zero-mode $2/(3\pi)$ has arithmetic weight $1$. It is $b_1/\mathrm{Area}$, and its identification as the zero-mode shift is conjectural ([photon IR zero-mode](#conj:photon-ir-zero-mode-bring)); it brings the residual to $-4.2\;\mathrm{ppm}$. The remaining $\mathcal{O}(\alpha^2)$ correction has arithmetic weight $3$. Its home is $\zeta(3)$. Quantum electrodynamics first requires a two-loop diagram at this rung. Classical categorical or tree-level routes have weight $\le 2$. Conditionally on that conjecture, the parameter-free prediction is complete to $\approx 4\;\mathrm{ppm}$. The finer $\mathcal{O}(\alpha^2)$ correction is a genuine two-loop vacuum-polarisation effect. It is not a categorical-level closed form.
 
-## Promising lead: additive QED-style correction
+**Promising lead: additive QED-style correction**
 
 An additive form yields a striking numerical match:
 
@@ -82,7 +82,7 @@ $$
 | $+ \alpha/(4\pi)$ | 137.036007 | $+5.7 \times 10^{-8}$ |
 | CODATA 2022 | $137.035999177(21)$ | — |
 
-The first correction is derived ([Photon IR zero-mode on Bring's surface](#prop:photon-ir-zero-mode-bring)). It is the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
+The first correction is conjectural ([Photon IR zero-mode on Bring's surface](#conj:photon-ir-zero-mode-bring)). The conjecture identifies it with the photon infrared zero-mode on the 2-surface $M_{\text{Bring}}$. The harmonic $1$-form sector $b_1(M_g) = 2g$ normalises by the Gauss–Bonnet area $4\pi(g-1)$:
 
 $$
   \frac{2}{3\pi}

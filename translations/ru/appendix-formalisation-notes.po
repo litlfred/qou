@@ -6,37 +6,45 @@ msgstr ""
 "X-Translation-Status: machine-unreviewed\n"
 "X-Translator: agent\n"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:61
 msgctxt "title"
-msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
-msgstr "Архитектура формализации на Lean 4 и повторно используемые библиотеки сообщества"
+msgid "Bloch-group quotients, crystal combinatorics, and categorical MathlibExt subgraphs"
+msgstr "Факторы группы Блоха, кристаллическая комбинаторика и категорные подграфы MathlibExt"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
-msgstr "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
-msgctxt "title"
-msgid "Tier-A MathlibExt core upstreaming subgraphs"
-msgstr "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий"
-
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:41
 msgctxt "title"
 msgid "Clausen and Bloch--Wigner dilogarithm infrastructure"
 msgstr "Аппарат дилогарифмов Клаузена и Блоха--Вигнера"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#. Title of chapter block "app:formalisation-notes"
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:4
 msgctxt "title"
-msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
-msgstr "Факторы группы Блоха, пятиугольное замыкание и кристаллическая комбинаторика"
+msgid "Formal Verification Architecture, MathlibExt, and Reservoir Libraries"
+msgstr "Архитектура формальной верификации, MathlibExt и библиотеки Reservoir"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:19
 msgctxt "title"
-msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
-msgstr "Категорные джеты, ряды разделённых степеней, мотивные периоды, спектральные последовательности, расслоения и гербы"
+msgid "Four-tier knowledge-graph DAG, constructivist ring stratification, and kernel trust boundary"
+msgstr "Четырёхуровневый DAG графа знаний, конструктивистская стратификация колец и граница доверия ядра"
 
-#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:34
+msgctxt "title"
+msgid "Tier-A MathlibExt core upstreaming subgraphs"
+msgstr "Уровень A: подграфы ядра MathlibExt для передачи в основной репозиторий"
+
+#: folio/quantum-observable-universe/appendix-formalisation-notes/appendix-formalisation-notes.ts:78
 msgctxt "title"
 msgid "Tier-B: Six standalone Lean 4 Reservoir community libraries"
 msgstr "Уровень B: шесть самостоятельных библиотек сообщества Lean 4 Reservoir"
+
+#~ msgctxt "title"
+#~ msgid "Lean 4 Formalization Architecture and Reusable Community Libraries"
+#~ msgstr "Архитектура формализации на Lean 4 и повторно используемые библиотеки сообщества"
+
+#~ msgctxt "title"
+#~ msgid "Bloch-group quotients, pentagon closure, and crystal combinatorics"
+#~ msgstr "Факторы группы Блоха, пятиугольное замыкание и кристаллическая комбинаторика"
+
+#~ msgctxt "title"
+#~ msgid "Categorical jets, divided-power series, motivic periods, spectral sequences, fibrations, and gerbes"
+#~ msgstr "Категорные джеты, ряды разделённых степеней, мотивные периоды, спектральные последовательности, расслоения и гербы"

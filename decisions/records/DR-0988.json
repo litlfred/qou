@@ -1,0 +1,66 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0988",
+  "status": "recommended",
+  "kind": "change-set",
+  "title": "Quantum entropy is -∂F/∂T; phase-transition boundary action uses tr_M, flagged as an ansatz",
+  "decides": "Should PR #13073 land: Quantum entropy is -∂F/∂T; phase-transition boundary action uses tr_M, flagged as an ansatz?",
+  "topics": [
+    "pull-requests"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "litlfred",
+      "kind": "person",
+      "role": "raiser"
+    }
+  ],
+  "sources": [
+    {
+      "kind": "pull-request",
+      "ref": "#13073",
+      "url": "https://github.com/litlfred/qou/pull/13073"
+    }
+  ],
+  "raisedAt": "2026-12-07T18:53:04Z",
+  "history": [
+    {
+      "at": "2026-12-07T18:53:04Z",
+      "transition": "raise",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "PR opened"
+    }
+  ],
+  "summary": "Quantum entropy is -∂F/∂T; phase-transition boundary action uses tr_M, flagged as an ansatz",
+  "createdAt": "2026-12-07T18:53:04Z",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "#13073",
+  "tags": {
+    "roles": [
+      "feedback-provider"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "litlfred"
+      }
+    ],
+    "references": [],
+    "artefacts": [
+      {
+        "kind": "pull-request",
+        "id": "13073",
+        "provider": "github",
+        "repo": "litlfred/qou"
+      }
+    ]
+  }
+}

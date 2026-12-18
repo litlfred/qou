@@ -1,0 +1,104 @@
+{
+  "$schema": "decision-record/1.0.0",
+  "id": "DR-0680",
+  "status": "decided",
+  "kind": "standing-rule",
+  "title": "The coordinator keeps a handoff bean up to date (bean `qou-cohd`); siblings add status, PR, branches, beans to their section; always give the bean link (15:04Z)",
+  "decides": "The coordinator keeps a handoff bean up to date (bean `qou-cohd`); siblings add status, PR, branches, beans to their section; always give the bean link (15:04Z)",
+  "statement": "The coordinator keeps a handoff bean up to date (bean `qou-cohd`); siblings add status, PR, branches, beans to their section; always give the bean link (15:04Z).",
+  "topics": [
+    "pull-requests",
+    "beans",
+    "swarm"
+  ],
+  "participants": [
+    {
+      "id": "github:litlfred",
+      "name": "Carl",
+      "kind": "person",
+      "role": "decider"
+    },
+    {
+      "id": "agent:coordinator",
+      "name": "Project coordinator",
+      "kind": "agent",
+      "role": "relayer"
+    },
+    {
+      "id": "agent:ledger-keeper",
+      "name": "Ledger-keeping agent",
+      "kind": "agent",
+      "role": "triager"
+    }
+  ],
+  "authority": "own-words",
+  "sources": [
+    {
+      "kind": "ledger-row",
+      "ref": "docs/coordination/owner-rulings.md#L881",
+      "url": "https://github.com/litlfred/qou/blob/02276e79a/docs/coordination/owner-rulings.md#L881"
+    }
+  ],
+  "effects": [
+    {
+      "kind": "bean",
+      "ref": "qou-cohd"
+    },
+    {
+      "kind": "file",
+      "ref": "bean `qou-cohd`"
+    }
+  ],
+  "decidedAt": "2026-12-04",
+  "raisedAt": "2026-12-04",
+  "history": [
+    {
+      "at": "2026-12-04",
+      "transition": "decide",
+      "by": "github:litlfred",
+      "task": "Process_DecisionLog#Task_Decide"
+    },
+    {
+      "at": "2026-12-11",
+      "transition": "backfill",
+      "by": "agent:decision-log-backfill",
+      "task": "Process_DecisionLog#Task_Raise",
+      "note": "from owner-rulings.md line 881"
+    }
+  ],
+  "summary": "The coordinator keeps a handoff bean up to date (bean `qou-cohd`); siblings add status, PR, branches, beans to their section; always give the bean link (15:04Z)",
+  "createdAt": "2026-12-04",
+  "priority": "medium",
+  "origin": "human",
+  "targetLabel": "docs/coordination/owner-rulings.md#L881",
+  "tags": {
+    "roles": [
+      "adjudicator",
+      "review-coordinator",
+      "session-coordinator"
+    ],
+    "processes": [
+      "Process_DecisionLog"
+    ],
+    "tasks": [],
+    "identities": [
+      {
+        "provider": "github",
+        "id": "litlfred",
+        "displayName": "Carl"
+      },
+      {
+        "provider": "agent",
+        "id": "coordinator",
+        "displayName": "Project coordinator"
+      },
+      {
+        "provider": "agent",
+        "id": "ledger-keeper",
+        "displayName": "Ledger-keeping agent"
+      }
+    ],
+    "references": [],
+    "artefacts": []
+  }
+}

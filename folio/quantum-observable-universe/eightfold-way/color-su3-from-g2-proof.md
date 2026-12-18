@@ -1,4 +1,4 @@
-**Proof.** The proposition has one positive thread and one negative one. The
+The proposition has one positive thread and one negative one. The
 positive thread runs from the octonions to colour: the multiplication table of
 the seven imaginary units is the Fano plane, the symmetry group of the Fano
 plane is $\mathrm{PSL}(2,7)$, and that group has a pair of complex-conjugate
@@ -20,7 +20,7 @@ $\mathbb{P}^2(\mathbb{F}_2)$ is $\mathrm{GL}(3, \mathbb{F}_2) \cong
 \mathrm{PSL}(2,7)$, of order $168$. That every collineation lifts, after sign
 changes of the units, to an automorphism of $\mathbb{O}$, so that
 $\mathrm{PSL}(2,7)$ is a quotient of a finite subgroup of $G_2$, is the standard
-input and is not proved here.
+input, cited.
 
 *The $S_4$ bridge.* $\mathrm{GL}(3,\mathbb{F}_2)$ acts transitively on the $7$
 points, so the stabiliser of a point $p$ has order $168/7 = 24$; it is the

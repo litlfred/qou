@@ -1,4 +1,4 @@
-**Proof.** The idea is that $H_3(q)$ is a deformation of the group algebra of
+The idea is that $H_3(q)$ is a deformation of the group algebra of
 $S_3$, and $S_3$ is the Weyl group of $A_2$. All of the root data are already
 present in the Coxeter presentation of $S_3$: the single number $m_{12} = 3$,
 the length of the braid relation, fixes the Cartan matrix, the Cartan matrix

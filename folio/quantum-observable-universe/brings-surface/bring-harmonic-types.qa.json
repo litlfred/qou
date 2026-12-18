@@ -4,7 +4,7 @@
     "proof-narrative-lean-equiv": [
       {
         "field_hash": {
-          "md": "4c82aa425033",
+          "md": "2cb4144831b5",
           "ts": "72199e36ccde",
           "lean": "ff8cde67416e",
           "lean_statement": "dc9c205b28e3"
@@ -12,15 +12,15 @@
         "result": "pass",
         "reviewer": {
           "kind": "agent",
-          "id": "agent:bring-drain-reviewer-2026-12-07",
+          "id": "agent:independent-reviewer",
           "version": "v1"
         },
-        "reviewed_at": "2026-12-07T23:35:13.082Z",
-        "reviewed_sha": "a30b4065487b613a4ebbe32e35ba020c0632a3be",
-        "evidence": "QOU.Brings.HarmonicTypes.class_function_expansion (BringHarmonicTypes.lean:143) proves exhaustiveness (item 1); items 2-5 sorry-free in same module; Maschke/integrality cited.",
-        "notes": "Independent reviewer (did not author this block); thread 'Drain Bring's surface proofs', bean qou-lfe3."
+        "reviewed_at": "2026-12-15T18:16:28.830Z",
+        "reviewed_sha": "8003e5ff210f04a1eb305b98b2ca6ba7da483324",
+        "evidence": "Diff vs origin/main: only the link target conj:bring-isospectrality-question -> rem:bring-isospectrality-question (label exists, renamedFrom set; item 1 there is the Sunada-pair statement). No mathematical change. Statement items 1-5 and proof still match QOU.Brings.HarmonicTypes: class_function_expansion/expansion_unique (item 1), fixedDim_table/fixedDim_frobenius/column_2111_is_genus/spheres_miss_2111 (item 2), quotient_matrix_inverse/quotient_matrix_det/recover_types/fixedDim_rows_nodup (item 3), double_transposition_sees_all/C3_sees_all/no_genus_le_one_quotient_sees_all (item 4), cell_characters/hopf_trace_h1/h1_types/vertex_functions_decomposition (item 5).",
+        "notes": "Re-review after link relabel; prior pass 2026-12-07 (agent:bring-drain-reviewer). Not compiled. Cosmetic: BringHarmonicTypes.lean:50 docstring still names conj:bring-isospectrality-question."
       }
     ]
   },
-  "updated_at": "2026-12-07T23:35:13.082Z"
+  "updated_at": "2026-12-15T18:16:28.830Z"
 }

@@ -1,6 +1,6 @@
 [Proposition](#prop:gamma-gamma-two-nucleon-tower-vertex) separates what multi-strand :refterm[photon]{#photon} algebra determines unconditionally along the $H_{12} \to H_6 \to H_3$ tower from what remains structurally underdetermined.
 
-## Order-zero obstruction to rigid strand-climbing shifts
+**Order-zero obstruction to rigid strand-climbing shifts**
 
 When $k$ successive chiral vertices $V_{p_j} = \sigma_{p_j}\sigma_{p_j+1}^{-1}$ are placed at rigidly shifted strand offsets $p_j = s j$ and projected down the tower by the [two-row Markov conditional expectation](#prop:h3-markov-wenzl-weights) at $z = q^3/(q^2 + 1)$ \cite{jones1987,wenzl1988,hoefsmit1974}, only the stationary placement $s = 0$ accumulates a confined three-strand [Borromean core](#prop:borromean-two-photon-factorisation) $V_0^3$. By assertion (2) of [Proposition](#prop:gamma-gamma-two-nucleon-tower-vertex), the upward single-strand shift $s = +1$ collapses in the :refterm[braid group]{#braid-group} to the two-crossing word $\sigma_0\sigma_k^{-1}$. For the remaining non-zero shifts $s \in \{-1, +2, -2, +3\}$, closing the upper strands of three collisions down to $H_3$ already yields a negative standard-representation character in the symmetric-group limit $q = 1$:
 
@@ -13,7 +13,7 @@ $$
 
 with numerator and denominator free of positive roots above $q = 1$. Failure of two-row Frobenius positivity on rigid non-zero shifts is therefore an order-zero permutation invariant rather than a $q$-deformation effect.
 
-## Six-strand selection and scalar $H_{12} \to H_6 \to H_3$ descent
+**Six-strand selection and scalar $H_{12} \to H_6 \to H_3$ descent**
 
 On six strands ($V_0, V_1, V_2, V_3$), free reduction of chiral-vertex words of length at most $6$ yields $5460$ distinct words, of which $1906$ satisfy componentwise linking neutrality and $58$ satisfy two-row Frobenius positivity across $\lambda \in \{(6), (5,1), (4,2), (3,3)\}$ at every intermediate tower level $m \in \{3, 4, 5, 6\}$. At minimal crossing count ($6$ crossings), the unique survivors are the four single-triple Borromean cubes $V_0^3, V_1^3, V_2^3, V_3^3$; all remaining survivors up to six vertices are two-cube block products. At the symmetric-group specialisation $q = 1$, self-neutrality forces every closure cycle to have odd length, and two-row character positivity on six strands forces the closure permutation to be the identity (a pure braid).
 
@@ -25,7 +25,7 @@ $$
 
 which equals $1$ at $q = 1$. Appending disjoint pair-creation blocks at $H_6$ or $H_{12}$ and closing their strands down to $H_6$ or $H_3$ multiplies a lower-level operator only by powers of $1 + O(h^2)$ and therefore supplies no order-unity rescaling factor.
 
-## Open structural boundaries
+**Open structural boundaries**
 
 Two pieces of the one- and two-nucleon tower construction remain open:
 

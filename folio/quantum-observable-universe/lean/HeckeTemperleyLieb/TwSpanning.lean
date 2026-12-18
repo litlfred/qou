@@ -23,7 +23,6 @@ Together with the algebra map of `QOU.Hecke.TwRep` this says the module is a
 the other half and is not proved here.
 -/
 
-open Classical
 namespace QOU.Hecke.TwBasis
 
 variable {B W : Type*} [Group W] {M : CoxeterMatrix B} (cs : CoxeterSystem M W)

@@ -188,6 +188,7 @@ MASS_ASSERTIONS = [
     },
     {
         "name": "substrate q from Vol(4_1) and m_μ/m_e",
+        # reference-literal-intentional: coarse 5-sig-fig check (tol 1e-3) on forward-derived CAL-2 output q; importing q_parameter here would falsify q0Anchor='independent'.
         "expected": 1.10997,
         "tolerance": _tol(0.001),
         "source": "QOU derivation (Ch11)",

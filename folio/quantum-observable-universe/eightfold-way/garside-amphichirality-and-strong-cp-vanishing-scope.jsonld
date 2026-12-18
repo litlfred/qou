@@ -1,0 +1,35 @@
+{
+  "@context": [
+    "https://litlfred.github.io/qou/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/qou/v0/"
+    }
+  ],
+  "@id": "papers/quantum-observable-universe/blocks/rem-garside-amphichirality-and-strong-cp-vanishing-scope",
+  "@type": [
+    "folio-assistant-core:Remark",
+    "doco:Section"
+  ],
+  "label": "rem:garside-amphichirality-and-strong-cp-vanishing-scope",
+  "kind": "remark",
+  "title": "Tree-level strong-CP vanishing $\\theta_{\\mathrm{QCD}}^{\\mathrm{tree}} = 0$ on the amphichiral gluon-unit subalgebra and isolation of the electroweak quark-mass determinant phase",
+  "uses": [
+    "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+    "papers/quantum-observable-universe/blocks/prop-color-su3-from-g2",
+    "papers/quantum-observable-universe/blocks/prop-sl-n-color-framing"
+  ],
+  "interprets": "papers/quantum-observable-universe/blocks/thm-garside-amphichirality-and-strong-cp-vanishing",
+  "cites": [
+    "references/ellis-gaillard1979",
+    "references/pdg2024"
+  ],
+  "tags": [
+    "eightfold-way",
+    "strong-cp",
+    "amphichirality",
+    "color-singlet",
+    "benchmarks"
+  ],
+  "text": "garside-amphichirality-and-strong-cp-vanishing-scope.md",
+  "provenance": "authored"
+}

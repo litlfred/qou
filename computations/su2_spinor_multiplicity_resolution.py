@@ -74,30 +74,14 @@ START = time.monotonic()
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from witness_base import WitnessBuilder  # noqa: E402
+from _precision import fmt, set_compute_dps  # noqa: E402
+from qou_substrate.constants import q_at  # noqa: E402
 
-# Compute precision: match the keystone audit (60 dps) so precisionMetadata
-# aligns. This MUST precede the Q0 block below: both branches there build an
-# mpf, and at mpmath's default 15 dps each is frozen at 53 bits — the literal
-# loses 29 of its 45 digits, and `mp.mpf(str(Q0))` silently downcasts the
-# canonical q0 it has just imported.
-try:
-    from _precision import set_compute_dps  # type: ignore
-    set_compute_dps(60)
-except Exception:  # pragma: no cover
-    mp.mp.dps = 60
-
-# Precision must be raised BEFORE the module-scope constants below: at
-# import time mp.dps is still mpmath's default 15 (~binary64), and a
-# literal rounded there cannot be recovered by raising dps afterwards.
-# Idempotent. Gate: mpf_import_time_dps_audit.py (bean qou-j6gb).
-set_compute_dps()
+# Precision must be raised BEFORE module-scope constants: Gate mpf_import_time_dps_audit.py.
+set_compute_dps(85)
 
 # Canonical substrate q0 (proton-anchored). FALSIFICATION / reference only.
-try:
-    from q_parameter import Q_MP as Q0  # type: ignore
-    Q0 = mp.mpf(str(Q0))
-except Exception:  # pragma: no cover - shim fallback
-    Q0 = mp.mpf("1.10997859561220225731080831999100762523924148")
+Q0 = q_at(85)
 
 # Borromean h^4 falsification reference (NOT a fit target).
 H4_BORROMEAN = Fraction(-3, 4)
@@ -188,7 +172,8 @@ def spin_of_block(lam):
 def theta_j(j: Fraction, q):
     """Ribbon twist eigenvalue theta_j = q^{j(j+1)} (Reshetikhin-Turaev framing
     element). j(j+1) is the SU(2)_q Casimir."""
-    casimir = float(j * (j + 1))
+    cas = j * (j + 1)
+    casimir = mp.mpf(cas.numerator) / mp.mpf(cas.denominator)
     return mp.power(q, casimir)
 
 
@@ -201,8 +186,8 @@ def main():
     w.set_audit_only(
         "docs/audits/2026-06-02-su2-spinor-multiplicity-resolution.md"
     )
-    w.add_parameter("q0", mp.nstr(Q0, 50))
-    w.add_parameter("compute_dps", mp.mp.dps)
+    w.add_parameter("q0", fmt(Q0))
+    w.add_parameter("compute_dps", 85)
     w.add_caveat(
         "EXPLORATORY / audit-only. Tests whether SU(2) spinor (ribbon-twist) "
         "structure FORCES a canonical selection of one (2,1) copy in the "
@@ -225,7 +210,10 @@ def main():
     }
     for name, (expected, got) in ladder_check.items():
         w.add_assertion(
-            f"spin_ladder_{name}", float(got), float(expected), tolerance=0,
+            f"spin_ladder_{name}",
+            fmt(mp.mpf(got.numerator) / mp.mpf(got.denominator)),
+            fmt(mp.mpf(expected.numerator) / mp.mpf(expected.denominator)),
+            tolerance="0",
             source="#1683 theta_j=q^{j(j+1)} ladder table",
         )
     w.add_data("task0_spin_ladder_check",
@@ -304,7 +292,7 @@ def main():
     # OV theorem assertion: contents separate the GT multiplicity basis everywhere.
     w.add_assertion(
         "ov_content_separates_all_multiplicity_spaces",
-        1.0 if separation_by_content_all else 0.0, 1.0, tolerance=0,
+        "1" if separation_by_content_all else "0", "1", tolerance="0",
         source="Okounkov-Vershik: JM content vector labels GT basis uniquely",
     )
 
@@ -370,12 +358,12 @@ def main():
     # `x == x`: tautologically true and rendered as "passed": true. Recording a raw
     # value is what add_data is for. Bean qou-ploj.
     w.add_data("global_canonical_spin_selector_exists_measured",
-               1.0 if global_spin_selector_exists else 0.0)  # RAW, not a target
+               1 if global_spin_selector_exists else 0)  # RAW, not a target
     w.add_data("global_canonical_spin_selector_exists_source",
                "is there a single spin value selecting one copy in EVERY m2 space?")
     w.add_assertion(
         "final_2_1_block_spin_constant_one_half",
-        1.0 if final_block_spin_constant else 0.0, 1.0, tolerance=0,
+        "1" if final_block_spin_constant else "0", "1", tolerance="0",
         source="(2,1) block spin = 1/2 by #1683; same for every copy",
     )
 
@@ -387,12 +375,12 @@ def main():
     # As above: the trailing comment already said "report RAW (not a target)".
     # add_assertion with computed==expected is `x == x`. Bean qou-ploj.
     w.add_data("intermediate_H4_spin_simple_on_all_m2_spaces_measured",
-               1.0 if spin_simple_everywhere else 0.0)  # report RAW (not a target)
+               1 if spin_simple_everywhere else 0)  # report RAW (not a target)
     w.add_data("intermediate_H4_spin_simple_on_all_m2_spaces_source",
                "RAW: does the path-spin (j of lam4) separate the 2 copies?")
     w.add_assertion(
         "content_simple_on_all_m2_spaces",
-        1.0 if content_simple_everywhere else 0.0, 1.0, tolerance=0,
+        "1" if content_simple_everywhere else "0", "1", tolerance="0",
         source="Okounkov-Vershik content separation on the m=2 spaces",
     )
 

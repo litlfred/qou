@@ -1,6 +1,13 @@
 """Pre-registered PREREGISTRATION-hydrogen-capture-and-chirality.md. Arm 1: bond chirality
 (6 strands). Arm 2: corpus capture braid (electron strand encircles the proton cable, 4 strands).
 Exact sympy over Q(q) on sparse vectors; mpmath 60 dps. No float64."""
+import pathlib as _qou_pl, sys as _qou_sys  # noqa: E402
+for _qou_anc in _qou_pl.Path(__file__).resolve().parents:
+    if (_qou_anc / "tools" / "qou-substrate" / "python").is_dir():
+        if str(_qou_anc / "tools" / "qou-substrate" / "python") not in _qou_sys.path:
+            _qou_sys.path.insert(0, str(_qou_anc / "tools" / "qou-substrate" / "python"))
+        break
+from qou_substrate.witness import _mpf_strict_json_default  # noqa: E402
 import json, itertools, sympy as sp, mpmath as mp
 from qou_substrate import constants as C
 mp.mp.dps = 60
@@ -53,7 +60,7 @@ cases = {
 }
 out = {"preregistration": "PREREGISTRATION-hydrogen-capture-and-chirality.md"}
 for lab, (n, w, prot) in cases.items(): out[lab] = pack(run(n, w, prot))
-s_ = json.dumps(out, indent=1)
+s_ = json.dumps(out, indent=1, default=_mpf_strict_json_default)
 open(__file__.replace('.py', '.out.json'), 'w').write(s_ + "\n")
 for lab in cases:
     d = out[lab]; print(lab, {o: (d[o]["B1"]["q0"], d[o]["B2"]["q0"], d[o]["B1"]["q=1"]) for o in ("O+","O-")},

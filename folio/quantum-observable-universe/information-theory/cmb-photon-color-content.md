@@ -10,7 +10,7 @@ $$
 
 Here $\mathbf{1}$ is the degree-$0$ photon identity, $\sigma_0, \sigma_1$ are the Hecke generators, and $\sigma_0\sigma_1^{-1} = \sigma_0\sigma_1 - h\sigma_0$ is the chiral pair-production vertex ([photon](#def:photon)). Each generator maps to a polarization mode on the :refterm[exceptional divisor]{#exceptional-divisor} $\mathcal{S}_p \cong \mathbb{P}^1(\mathbb{C})$. The generator $\sigma_0$ provides horizontal polarization; $\sigma_1$ provides vertical.
 
-## Decomposition by jet degree
+**Decomposition by jet degree**
 
 The four summands distribute across jet degrees.
 
@@ -23,7 +23,7 @@ The four summands distribute across jet degrees.
 
 At a jet horizon $\mathcal{H}$ , the degree-$0$ ideal $\mathfrak{h}$ annihilates $A_0$, removing the photon identity $\mathbf{1}$. Because the higher-degree quotients $A_1/A_0$ and $A_2/A_1$ are unconstrained, the color content $(\varphi_0, \varphi_1, \varphi_{01})$ survives the horizon.
 
-## Surviving color content
+**Surviving color content**
 
 The CMB boundary datum  at a big bang state $\mathcal{S}_0$ collects the degree $\geq 1$ jet data surviving the horizon. As a collection of photons $\{\gamma_k\}$ approaches the boundary, their degree-$0$ identities $\mathbf{1}_k$ vanish. Their color weights $(\varphi_{0,k}, \varphi_{1,k})$ persist as sections of $A_1/A_0$.
 
@@ -46,7 +46,7 @@ The components $\sigma_0$ and $\sigma_1$ determine the independent polarization 
 
 The degree-$2$ data ($A_2/A_0$) detects linking between photons. It isolates the terms $L_{\pm} = \sigma_0\sigma_1$ and $\sigma_1\sigma_0$ from the product formula . These pairwise correlations generate the CMB power spectrum.
 
-## Condensation
+**Condensation**
 
 The initial Planck step condenses the CMB back into particles. When the Reeb flow $f_q$ acts on the boundary datum , the degree-$1$ color content $(\varphi_0, \varphi_1)$ reconstitutes degree-$0$ identities via the Hecke relation:
 

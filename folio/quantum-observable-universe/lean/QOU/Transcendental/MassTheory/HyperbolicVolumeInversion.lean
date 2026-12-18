@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Function.Jacobian
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.Deriv.Inv
-import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import Mathlib.LinearAlgebra.Determinant
 import QOU.Transcendental.MassTheory.HyperbolicVolumeMeasure
 import QOU.Core.UnitSphereInversion
 
@@ -20,9 +20,8 @@ maps upper half-space to itself and preserves `hypVolume`.
 The proof is a change of variables:
 
 * `hasFDerivAt_inversion` — `Dσ(x) h = h/‖x‖² − 2⟨x,h⟩ x/‖x‖⁴`.
-* `det_inversionDeriv` — `det Dσ(x) = −1/‖x‖⁶`. The bracket `I − 2xxᵀ/‖x‖²` is a
-  Householder reflection; here the determinant is computed directly by
-  `Matrix.det_fin_three`.
+* `det_inversionDeriv` — `det Dσ(x) = −1/‖x‖⁶`, read directly off the basis-free
+  `Module.End` Householder determinant `UnitSphereInversion.det_inversionEnd`.
 * `hypDensity_inversion_mul` — `|det Dσ(x)| · (1/(σx)₂³) = 1/x₂³`, since `(σx)₂ = x₂/‖x‖²`.
 * `hypVolume_inversion_image` — `hypVolume (σ '' A) = hypVolume A` for every measurable
   `A ⊆ H³`, via `lintegral_image_eq_lintegral_abs_det_fderiv_mul`. Injectivity is `σ ∘ σ = id`
@@ -53,8 +52,8 @@ namespace QOU.Archimedean.HyperbolicVolume
 open MeasureTheory Set
 
 export QOU.Core.UnitSphereInversion (nsq inversion inversion_apply inversion_apply_two
-  nsq_smul nsq_inversion inversion_inversion inversionMatrix det_inversionMatrix nsq_pos_of_mem
-  inversion_mem)
+  nsq_smul nsq_inversion inversion_inversion dotForm householderEnd inversionEnd
+  det_inversionEnd nsq_pos_of_mem inversion_mem)
 
 /-- The linear form `h ↦ ⟨x, h⟩`. -/
 noncomputable def ip (x : Fin 3 → ℝ) : (Fin 3 → ℝ) →L[ℝ] ℝ :=
@@ -92,21 +91,14 @@ theorem hasFDerivAt_inversion {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
   simp [inversionDeriv, ip]
   ring
 
-open Matrix in
 /-- **The Jacobian determinant of the inversion is `−1/‖x‖⁶`.** -/
 theorem det_inversionDeriv {x : Fin 3 → ℝ} (hx : nsq x ≠ 0) :
     (inversionDeriv x).det = -((nsq x)⁻¹) ^ 3 := by
-  rw [ContinuousLinearMap.det, ← LinearMap.det_toMatrix', Matrix.det_fin_three]
-  simp only [LinearMap.toMatrix'_apply, ContinuousLinearMap.coe_coe, inversionDeriv, ip,
-    ContinuousLinearMap.coe_sub', ContinuousLinearMap.coe_smul', Pi.sub_apply, Pi.smul_apply,
-    ContinuousLinearMap.coe_id', id_eq, ContinuousLinearMap.smulRight_apply,
-    ContinuousLinearMap.add_apply, ContinuousLinearMap.coe_smul', ContinuousLinearMap.proj_apply,
-    smul_eq_mul]
-  simp only [Fin.isValue, Fin.reduceEq, if_true, if_false, mul_one, mul_zero, add_zero, zero_add]
-  have hn : nsq x = x 0 ^ 2 + x 1 ^ 2 + x 2 ^ 2 := rfl
-  field_simp
-  rw [hn]
-  ring
+  have hcoe : (inversionDeriv x : Module.End ℝ (Fin 3 → ℝ)) = inversionEnd x := by
+    ext h i
+    simp [inversionDeriv, ip, inversionEnd, householderEnd, dotForm, Ring.inverse_eq_inv']
+    ring
+  rw [ContinuousLinearMap.det, hcoe, det_inversionEnd hx.isUnit, Ring.inverse_eq_inv']
 
 /-- The density times the Jacobian is the density: `|det Dσ(x)| · 1/((σx)₂)³ = 1/x₂³`. -/
 theorem hypDensity_inversion_mul {x : Fin 3 → ℝ} (hx : x ∈ upperHalfSpace) :
